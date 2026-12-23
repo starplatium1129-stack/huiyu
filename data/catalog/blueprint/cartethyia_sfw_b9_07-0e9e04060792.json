@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_07",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1663,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_07",
     "title": "卡提希娅 · 溪边巨石的擦剑休憩",
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "leather scabbard oil tin and wooden canteen",
+        "caption": "leather scabbard oil tin",
         "bbox": [
-          0.58,
-          0.6,
-          0.9,
-          0.94
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "mossy ferns along shaded earthen bank",
         "bbox": [
-          0.1,
-          0.02,
-          0.68,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "sparkling clear stream cascading over pebbles",
         "bbox": [
-          0.62,
-          0.06,
-          0.96,
-          0.62
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

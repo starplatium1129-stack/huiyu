@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_maid_cafe_serving_deadpan",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1211,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "微屈身姿靠在窗边木桌旁，双手稳稳放下载有茶壶与西瓜切片的银质托盘，白羽翼轻敛于身后",
     "camera": "Calm eye-level cafe interior shot across sunlit wooden tabletop",
@@ -80,39 +80,39 @@
     ],
     "mossObjects": [
       {
-        "caption": "silver serving tray with teapot and watermelon",
+        "caption": "silver serving tray with teapot",
         "bbox": [
-          0.54,
-          0.44,
+          0.57,
           0.74,
-          0.72
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall sunlit paned window with warm glare",
         "bbox": [
-          0.04,
-          0.04,
-          0.68,
+          0.15,
+          0.01,
+          0.55,
           0.28
         ]
       },
       {
-        "caption": "dark walnut cafe table and cushioned booth",
+        "caption": "dark walnut cafe table",
         "bbox": [
-          0.68,
-          0.14,
-          0.98,
-          0.92
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "potted green fern on window ledge",
         "bbox": [
-          0.4,
-          0.08,
-          0.64,
-          0.24
+          0.01,
+          0.03,
+          0.13,
+          0.97
         ]
       }
     ]

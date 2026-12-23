@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_canteen_hotpot",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 727,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在舰内食堂餐桌前微倾上身，执筷从沸腾的九宫格红油锅里夹起食材，目光发亮地盯着锅面。",
     "camera": "略高斜侧构图，借锅口升腾的白雾与桌边餐具拉近临场感",
@@ -72,28 +72,28 @@
       {
         "caption": "bubbling square nine-grid spicy hotpot releasing billowing white steam",
         "bbox": [
-          0.56,
-          0.34,
-          0.9,
-          0.72
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "chilled glass of iced lemon water beside ceramic dipping bowls",
         "bbox": [
-          0.6,
-          0.74,
-          0.86,
-          0.92
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "industrial bulkhead panels with stenciled steel supply lockers",
         "bbox": [
-          0.08,
-          0.02,
-          0.72,
-          0.24
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       }
     ]

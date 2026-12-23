@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_souvenir",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2497,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rena_liechtenauer_after_souvenir",
     "characterId": "rena_liechtenauer",
@@ -16,78 +16,89 @@
     "action": "坐在温泉老街木店门外长凳上低头系紧伴手礼布包",
     "timeOfDay": "afternoon",
     "lighting": "午后柔和斜阳穿过檐廊木格，与暖色店灯和白雾交织",
-    "camera": "略高俯角三分之四广角抓拍，浅景深，横图构图",
+    "camera": "略高俯角三分之四竖屏抓拍，浅景深",
     "mood": "惬意暖心",
-    "promptProse": "Sitting on a weathered cedar bench outside a quiet wooden souvenir shop, she looks down with focused warmth while tying a knot on a cloth-wrapped gift bundle resting on her lap. Beside her sit a twine-tied paper carrier bag and a small bamboo tray holding boxed sweets. A wooden chalkboard sign displays chalked characters, dry cedar leaves lie along the curb, and damp cobblestone crevices glisten near her feet. Slatted shoji doors and hanging noren curtains frame the shopfront to the left, while the sloped hot-spring lane and stone drain channels curve away on the right. Soft afternoon sunlight slices past warm interior glow as pale steam drifts lazily across the lane, shot from a slightly elevated three-quarter candid wide angle with natural depth of field.",
+    "promptProse": "She sits calmly on the rustic wooden bench outside the souvenir shop tying a neat cloth gift wrap around boxed treats while smiling downward. High overhead, weathered dark cedar shop eaves shelter glowing paper lanterns swaying gently under fading twilight skies. Along the left side, warm wooden sliding shopfront doors reveal soft amber interior displays behind clean lattice glass. Across the lower foreground, smooth damp stepping stones border the worn cypress bench edge catching warm lantern puddles. Glowing golden paper lanterns balance cool indigo hot-spring street dusk in a nostalgic vertical perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
+      "solo",
       "sitting",
-      "on bench",
-      "looking down",
-      "tying knot",
-      "wrapped gift",
-      "souvenir shop",
       "wooden bench",
-      "paper bag",
-      "bamboo tray",
-      "chalkboard sign",
-      "cobblestone street",
-      "hot spring town",
-      "shoji",
-      "noren",
+      "looking down",
+      "tying bundle",
+      "gift wrap",
+      "souvenir",
+      "onsen town",
+      "old street",
+      "wooden shop",
+      "paper lantern",
+      "eaves",
       "sliding door",
-      "steam",
-      "afternoon",
-      "dappled sunlight",
-      "warm lighting",
-      "street scene",
-      "fallen leaves",
-      "wood grain",
-      "slightly elevated",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "twilight",
+      "evening",
+      "dusk",
+      "outdoors",
+      "stepping stones",
+      "warm lantern",
+      "cool dusk",
+      "nostalgic",
+      "peaceful",
+      "cozy",
+      "traditional",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "Sitting on a cedar bench outside a wooden souvenir shop, she looks down gently while knotting a cloth-wrapped gift bundle on her lap. A paper carrier bag and a bamboo tray of boxed sweets rest beside her on the plank seat. A small chalkboard sign, damp cobblestone joints, and stray dry leaves clutter the threshold near her feet. Shoji doors and hanging curtains line the shopfront to the left, while the cobblestone hot-spring lane winds downhill on the right. Warm afternoon sun meets soft shop lighting as drifting white steam curls upward, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits peacefully along the weathered shopfront bench securing a tidy wrapped cloth souvenir bundle with quiet downward focus. Dark wooden eaves frame warm glowing paper lanterns hanging beneath soft dusk sky overhead. Lit lattice shop doors brighten the left side while smooth damp stone tiles stretch cleanly below the bench edge. Warm amber hospitality contrasts crisp twilight street air in a gentle vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.36,
+      0.19,
+      0.3,
       0.87,
-      0.63
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "cloth-wrapped souvenir gift bundle being tied",
+        "caption": "dark weathered cedar shop eaves lined with glowing paper lanterns",
         "bbox": [
-          0.55,
-          0.39,
-          0.72,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "paper carrier bag and bamboo tray of sweets on bench",
+        "caption": "warm sunlit wooden lattice sliding door revealing glowing shop interior",
         "bbox": [
-          0.56,
+          0.21,
+          0.01,
           0.64,
-          0.83,
-          0.84
+          0.28
         ]
       },
       {
-        "caption": "wooden shop chalkboard sign beside doorway",
+        "caption": "small carved wooden shop signboard resting beside doorway post",
         "bbox": [
-          0.46,
-          0.08,
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth damp stone street tiles below worn cypress bench edge",
+        "bbox": [
           0.88,
-          0.27
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_rainy_station_waiting",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 176,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sakura_rainy_station_waiting",
     "characterId": "matou_sakura",
@@ -78,28 +78,28 @@
       {
         "caption": "a pale pink umbrella canopy glistening with raindrops",
         "bbox": [
-          0.09,
-          0.24,
-          0.38,
-          0.72
+          0.03,
+          0.01,
+          0.49,
+          0.32
         ]
       },
       {
         "caption": "glowing vending machines along the left station walkway",
         "bbox": [
-          0.22,
-          0.02,
-          0.72,
-          0.24
+          0.51,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "rainy pavement puddles reflecting distant amber streetlights",
         "bbox": [
-          0.7,
-          0.56,
-          0.96,
-          0.98
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

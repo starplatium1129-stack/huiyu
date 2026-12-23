@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_balcony_moonlight_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1872,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "firefly_r18_balcony_moonlight_whisper",
     "characterId": "firefly_hsr",
-    "title": "流萤 · 月下露台的深情相拥",
+    "title": "流萤 · 月下露台的温柔依偎",
     "category": "私密情欲",
     "outfitId": "glamoth_canonical_dress",
     "adult": true,
@@ -16,32 +16,44 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "夜色静谧的私人露台白纱后，流萤的浅绿礼服扣带微解，雪白光滑的美背与锁骨在皎洁月光下一览无遗。少女仰起泛红的面容紧贴在爱人怀里，双手环住脖颈轻颤娇喘——「不管是现实还是梦境……这一刻我的心跳，只属于你一个人。」",
-    "action": "在月光露台纱帘后依偎在怀中，礼服半解露出美背与锁骨，仰头深吻迎合",
-    "location": "夜晚静谧私密露台落地窗前",
+    "action": "轻靠在露台落地窗框旁微仰脸庞，指尖轻拢被微风拂动的半透明纱帘边缘，神情柔和静谧",
+    "location": "夜晚静谧私密露台的落地玻璃门与轻柔纱帘旁",
     "timeOfDay": "深夜",
     "mood": "深情沉溺",
     "lighting": "如水般澄澈的银白月光与室内微暗暖灯",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "横向宽幅夜景构图，银白月光与室内暖黄壁灯交错，远处城市灯火柔焦成光斑",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "adult",
-      "balcony",
-      "curtains",
-      "open dress",
-      "bare shoulders",
-      "bare back",
-      "clinging to partner",
-      "blush",
-      "moonlight",
-      "intimate",
-      "night",
-      "embracing",
+      "solo",
+      "leaning",
+      "holding sheer curtain",
       "looking up",
-      "warm lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "looking away",
+      "gaze away",
+      "tender smile",
+      "serene expression",
+      "private balcony",
+      "glass sliding door",
+      "sheer curtain",
+      "stone terrace",
+      "wrought iron railing",
+      "potted plant",
+      "indoor sconce",
+      "distant city lights",
+      "moonlight",
+      "midnight sky",
+      "indigo haze",
+      "cool silver light",
+      "warm amber glow",
+      "warm-cool contrast",
+      "romantic calm",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "quiet night"
     ],
     "sceneTags": [
       "balcony",
@@ -55,13 +67,48 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from a dreamy slightly low three-quarter angle on a moonlit balcony framed by billowing sheer curtains, silver-haired Firefly clings close to the tall ash-gray-haired Trailblazer in his dark ochre-trimmed sleeveless jacket. Her pale open-backed dress and teal ribbon glow in silver moonlight as she tilts her flushed face up toward him.",
+    "promptProse": "She leans softly against the tall sliding glass doorway frame with her slender fingers gathering the airy edge of a billowing sheer curtain, lifting her serene gaze tenderly toward the glowing moonlit air off-frame. Wide brushed stone terrace tiles cool quietly under the evening breeze next to low wrought-iron railings draped with delicate potted greenery. Behind the tall frame, muted indoor parquet flooring glows warmly from faint amber sconce light shining softly onto smooth plaster walls. Out across the expansive night horizon, distant scattered city lights sparkle cleanly like muted amber pinpoints beneath cool indigo sky haze. Silver moonlight kisses her quiet cheek against warm amber interior spill, framed as a candid wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Framed from a romantic slightly low three-quarter angle between parting sheer balcony curtains in silver moonlight, silver-haired Firefly embraces the ash-gray-haired Trailblazer in her pale open-backed dress with teal ribbon and lifts her flushed face up toward him. Silvery backlight traces her bare shoulders and his dark ochre-edged sleeveless jacket.",
-    "compositionIntent": "group"
+    "animaCaption": "She rests softly against a tall balcony doorframe, gathering the edge of a fluttering translucent curtain gently between her fingers while looking peacefully outward off-frame. Pale stone terrace tiles meet a slender wrought-iron railing beside quiet potted greenery. Inside the glass door, muted warm sconce light pools smoothly across polished timber flooring. Beyond the open balcony, distant night lights glitter faintly through deep indigo haze. Cool silver moonlight contrasts delicately against warm interior glow in candid horizontal framing with soft bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing translucent balcony curtain",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "potted terrace green foliage",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant sparkling indigo skyline",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

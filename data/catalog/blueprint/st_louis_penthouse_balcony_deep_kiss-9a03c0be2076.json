@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_penthouse_balcony_deep_kiss",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2163,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "st_louis_penthouse_balcony_deep_kiss",
     "characterId": "st_louis_azur",
@@ -69,7 +69,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "marble cocktail table with silver ice bucket and burning candle",
+        "caption": "marble cocktail table with silver ice bucket",
         "bbox": [
           0.56,
           0.05,

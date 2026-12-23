@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_staff_desk_rear",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 272,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ereshkigal_nsfw_staff_desk_rear",
     "title": "埃列什基伽勒 · 王座厅石阶的深夜沉思",
@@ -15,7 +15,7 @@
     "action": "跪坐在冷暗石阶中段微微倚靠阶沿，侧首低望身旁静置的华丽长杖与摇曳烛影",
     "timeOfDay": "深夜",
     "lighting": "低处青金冥火与壁灯向上映亮石阶边缘，高耸拱顶沉入厚重冷影",
-    "camera": "略低侧斜宽幅取景，借层叠台阶与巨柱营造庄严空间感",
+    "camera": "竖幅微侧高机位构图，沿冷暗石阶向下拍向人物跪坐沉思侧影，虚化上方高耸石柱与下方华丽长杖，呈现幽深庄严感",
     "mood": "庄肃、静谧、幽深神殿中的短暂松弛",
     "sceneTags": [
       "nsfw",
@@ -27,39 +27,42 @@
       "exposed_pussy",
       "biting_lip"
     ],
-    "promptProse": "She kneels resting one arm calmly against a wide carved obsidian step inside a vast shadowed throne hall, looking downward and to the side toward an ornate golden staff laid horizontally across the cold stone riser. A tall bronze brazier flickers with pale amber embers beside a low stone pedestal holding a wax-stained scroll cylinder. Scattered ash flecks, chipped stone dust, and a small fallen blossom clutter the shadowed grooves along the base of the stairs. Colossal fluted pillars recede up the left gallery, while a distant darkened dais and heavy arched doorways fade into deep cavern gloom on the right. Low golden firelight carves crisp warm rims across cool slate architecture as embers drift lazily upward, framed in a candid low-angle wide shot with deep perspective.",
+    "promptProse": "She kneels quietly midway along broad dark stone steps, resting one hand lightly across the cool step edge above her while tilting her thoughtful gaze downward toward a gilded ceremonial staff resting beside her. High overhead climb soaring fluted stone columns glowing faintly from distant blue flame braziers. At the lower left lies an ornate golden staff resting solidly along the polished stone riser. Down at the lower right stands a short iron candle dish pooling soft amber light across smooth slate. Cool slate blue stone shadows contrast warmly with flickering golden candle pools, photographed from a candid vertical angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "kneeling",
-      "resting on step",
-      "looking down",
-      "looking to the side",
+      "hand on step",
+      "downcast gaze",
+      "pensive expression",
       "off-camera gaze",
-      "obsidian stone steps",
-      "ornate golden staff",
+      "stone steps",
+      "fluted columns",
+      "blue flame glow",
+      "ornate staff",
+      "iron candle dish",
+      "amber candlelight",
+      "slate stone",
       "throne hall",
-      "bronze brazier",
-      "glowing embers",
-      "stone pedestal",
-      "scroll cylinder",
-      "ash flecks",
-      "stone dust",
-      "fallen petal",
-      "fluted pillars",
-      "darkened dais",
-      "arched doorway",
-      "warm firelight",
-      "cool slate shadows",
-      "rim lighting",
-      "rising embers",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field",
-      "grand hall",
-      "solemn fantasy mood"
+      "midnight",
+      "cool indigo shadows",
+      "warm candle pools",
+      "ancient interior",
+      "indoors",
+      "solemn mood",
+      "quiet reflection",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "dramatic light",
+      "vast hall"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,39 +73,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She kneels resting one arm on a wide obsidian step in a vast throne hall, looking down to the side at an ornate golden staff lying across the stone. A bronze brazier glows nearby beside a pedestal holding a sealed scroll cylinder. Fine ash flecks, stone dust, and a tiny fallen petal rest along the stair grooves. Massive fluted pillars climb the left gallery while a dark dais recedes right. Low golden firelight outlines cool slate stone as embers drift upward, captured in a low-angle candid wide shot.",
+    "animaCaption": "She kneels peacefully on the middle tier of dark stone steps, one hand resting along the cool ledge while looking downward thoughtfully toward an ornate gilded staff laid securely beside her. Above her rise massive fluted stone pillars bathed softly in distant pale flame light. Below on the left rests the long ceremonial staff along carved steps, and on the right flickers a low iron candle dish. Cool indigo shadows meet warm flickering amber in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ornate golden staff resting diagonally across dark obsidian stone steps",
+        "caption": "massive fluted stone columns lit faintly by distant flames",
         "bbox": [
-          0.64,
-          0.6,
-          0.88,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall bronze brazier burning with warm glowing embers and faint ash",
+        "caption": "ornate gilded ceremonial staff resting flat along stone step",
         "bbox": [
-          0.22,
-          0.1,
-          0.68,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "low carved stone pedestal holding a wax-sealed parchment scroll",
+        "caption": "low iron candle dish pooling soft amber flame glow",
         "bbox": [
-          0.58,
-          0.76,
-          0.82,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

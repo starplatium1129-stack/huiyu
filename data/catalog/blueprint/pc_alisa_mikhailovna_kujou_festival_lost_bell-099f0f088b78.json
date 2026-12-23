@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_alisa_mikhailovna_kujou_festival_lost_bell",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19003,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_alisa_mikhailovna_kujou_festival_lost_bell",
     "characterId": "alisa_mikhailovna_kujou",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "wooden clipboard log and ballpoint pen",
+        "caption": "wooden clipboard log",
         "bbox": [
           0.62,
           0.64,

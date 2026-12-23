@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_london_cathedral_rainy_steps_compassion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2613,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kanzaki_london_cathedral_rainy_steps_compassion",
     "title": "神裂火织 · 大教堂雨阶的静默驻足",
@@ -15,39 +15,41 @@
     "action": "屈膝靠坐在湿透大理石石阶护栏旁，低头看着被雨水冲刷的刀镡与泛光街面",
     "timeOfDay": "夜晚",
     "lighting": "暖黄煤气路灯透过密集雨幕勾勒石雕与刀鞘，高耸哥特穹门隐没在深蓝雷云中",
-    "camera": "略低仰角竖幅广角取景，强调宏伟哥特石柱与漫长雨阶",
+    "camera": "低角度竖幅偏侧构图，高耸潮湿哥特石拱悬于上方，冷雨与远处暖灯形成对比",
     "mood": "肃穆、孤寂、滂沱雨夜中的慈悲与坚守",
-    "promptProse": "She kneels resting against a wet carved stone balustrade along the grand marble steps of a gothic cathedral in heavy night rain, looking downward silently while gripping the rain-slick hilt of a long sheathed blade resting diagonally beside her. A tall wrought-iron streetlamp flares with soft amber halo beside ornate pointed archways soaked dark from the storm. Flooded stair treads, drifting wet leaves, and tiny silver splash crowns clutter the shadowed granite foreground near her feet. Massive buttresses rise up the left side into misty clouds, while rain-glossed city cobblestones curve down past dim windows on the right. Warm amber lamp glow fractures cool indigo storm shadows as torrential sheets of rain fall vertically, captured in a low-angle candid vertical wide shot.",
+    "promptProse": "She sits leaning back with knees drawn close against the damp stone balustrade, steadying a sheathed katana resting solidly beside her thigh while gazing quietly downward at rain pooling over the steps. High overhead, towering gothic cathedral arches stand dark and drenched against low swirling night storm clouds. Along the left side, carved limestone balustrades shine slick under relentless pouring rain, paired on the right with a hazy amber streetlamp halo glowing through diagonal streaks of water. Beneath her posture, soaked marble stairs fracture warm golden streetlight into shimmering rippling ribbons. Cool midnight rain blues embrace sparse warm amber reflections in poignant vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "leaning on balustrade",
+      "1girl",
+      "solo",
+      "sitting",
+      "knees tucked",
+      "leaning on railing",
+      "sheathed sword",
       "looking down",
-      "off-camera gaze",
-      "gothic cathedral steps",
-      "carved stone balustrade",
-      "long sheathed blade",
-      "marble stairs",
-      "wrought-iron streetlamp",
-      "pointed stone arch",
-      "flooded stair treads",
-      "wet leaves",
-      "rain splashes",
-      "stone buttresses",
-      "wet cobblestones",
-      "heavy night rain",
-      "misty thunderclouds",
-      "amber lamp halo",
-      "cool indigo shadows",
-      "vertical rain streaks",
-      "low-angle view",
-      "vertical wide shot",
+      "pensive expression",
+      "gothic cathedral",
+      "rainy night",
+      "heavy rain",
+      "wet marble steps",
+      "stone balustrade",
+      "portal arch",
+      "streetlamp halo",
+      "puddle reflections",
+      "rain streaks",
+      "stormy sky",
+      "cool blue shadows",
+      "amber highlights",
+      "reflective wet stone",
+      "somber mood",
+      "cinematic",
+      "london atmosphere",
       "candid framing",
-      "depth of field",
-      "solemn gothic mood",
-      "dramatic night lighting",
-      "wet stone reflections"
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She kneels beside a wet stone balustrade on gothic cathedral steps in heavy rain, looking down while gripping the hilt of a long sheathed blade beside her. A wrought-iron streetlamp glows amber near dark soaked pointed archways. Flooded marble treads, wet leaves, and silver splash crowns cover the stairs below. Huge stone buttresses climb the left side while wet cobblestones descend right. Warm amber lamp glow contrasts cold indigo storm shadows through heavy rain, shot from a low-angle vertical wide view.",
+    "animaCaption": "She sits huddled quietly against a wet stone railing with knees tucked close, keeping a sheathed blade rested firmly beside her while gazing thoughtfully downward at streaking rainwater. Overhead, monumental gothic stone arches darken beneath heavy night rain. Slick carved balustrades frame the left edge, a glowing misty streetlamp lingers softly on the right, and flooded marble steps reflect amber ripples below. Chilly slate-blue storm tones contrast tenderly with sparse golden lamp glow in a moody vertical portrait with shallow depth of field.",
     "characterId": "kanzaki_kaori",
     "recommendedSize": "1024x1536",
     "negativeTokens": [
@@ -59,37 +61,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.42,
-      0.24,
-      0.9,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "long sheathed blade resting diagonally along rain-slick marble steps",
+        "caption": "rain-darkened gothic cathedral portal arch looming into stormy night",
         "bbox": [
-          0.68,
-          0.56,
-          0.92,
-          0.88
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall glowing wrought-iron streetlamp haloed in heavy falling rain",
+        "caption": "carved wet limestone balustrade streaked with glistening rainwater",
         "bbox": [
-          0.16,
-          0.72,
-          0.56,
-          0.94
-        ]
-      },
-      {
-        "caption": "flooded carved stone stair tread catching amber street reflection",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.08,
-          0.94,
-          0.34
+          0.17
+        ]
+      },
+      {
+        "caption": "distant wrought-iron streetlamp halo diffusing amber through downpour",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "slick soaked marble stairs pooling fragmented golden lamp reflections",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

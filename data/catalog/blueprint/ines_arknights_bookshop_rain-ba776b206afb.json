@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_bookshop_rain",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2866,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ines_arknights_bookshop_rain",
     "characterId": "ines_arknights",
@@ -16,7 +16,7 @@
     "action": "斜倚在临窗木桌边，一手轻扶窗台一手翻看精装书扉页，目光安静落在纸页字迹上",
     "timeOfDay": "下午",
     "lighting": "阴雨天的冷灰天光穿过挂满水珠的玻璃，与桌面复古黄铜台灯的暖橙光圈形成鲜明对比",
-    "camera": "隔着一角书架的斜向广角抓拍视角，营造静谧私密的雨中阅读空间",
+    "camera": "竖构图偏右主体构图，左侧预留雨滴窗玻璃与温黄台灯纵深，浅景深凸显静谧书香氛围",
     "mood": "沉静孤寂、雨天暖意、思绪悠长",
     "sceneTags": [
       "standing",
@@ -27,38 +27,42 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "She leans softly against a timber reading table beside a rain-streaked shop window, looking down as her fingers turn the title page of a weathered hardcover volume. Foreground props include a glowing brass desk lamp, a steaming ceramic teacup on a saucer, and a folded linen cloth near the saucer edge. Everyday clutter dots the wooden surface with brass reading spectacles, a handwritten receipt slip, and an umbrella resting wetly against the wainscot. Dark floor-to-ceiling bookcases anchor the left wall while blurred rainy cobblestone streetlamps drift beyond the right glass. Cool overcast storm light clashes with the warm lamp pool as raindrops trail downward, captured in a candid angled wide shot with shallow depth of field.",
-    "animaCaption": "She leans against a wooden reading table by a rainy window, looking down while turning the title page of a hardcover book. A brass desk lamp and a steaming teacup sit nearby. Reading spectacles, a receipt slip, and a resting umbrella add quiet clutter. Tall bookcases fill the left side while wet cobblestones and blurred streetlamps show through the right window. Cool rain light contrasts with warm amber glow, framed in a candid angled wide shot.",
+    "promptProse": "Leaning calmly against a dark wooden window desk with one hand steadying the sill, she gently turns the front page of a thick hardcover book supported in her other palm while looking quietly downward off-camera. Above her, dark oak bookshelves climb toward shadowed timber beams washed with soft overcast daylight. Along the left side, rain-streaked glass windowpanes overlook blurry gray rooftops above a warm shaded brass reading lamp glowing on the desk corner. Below her, rich aged walnut desk grain stretches smoothly forward beside a folded paper bookmark resting flat. Cool silver rainlight from outside contrasts richly with warm golden desk lamplight in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Positioned softly right in a vertical composition, she leans by a dark wood window table, one hand bracing the sill as her other hand turns a hardcover book page while reading quietly. Overhead rise tall shadowed oak shelves beneath dim afternoon beams. On the left shine rain-streaked glass panes above a glowing brass desk lamp, with aged walnut desk wood spanning the bottom. Cool overcast rainlight meets warm amber lamplight under shallow depth of field.",
     "promptTokens": [
-      "leaning against table",
-      "looking down",
-      "rainy bookshop",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "leaning",
+      "wooden desk",
+      "turning page",
       "hardcover book",
-      "title page",
+      "hand on windowsill",
+      "quiet focus",
+      "downcast gaze",
+      "off-camera gaze",
+      "old bookshop",
+      "rainy afternoon",
+      "rain on window",
       "brass desk lamp",
-      "ceramic teacup",
-      "folded linen cloth",
-      "reading spectacles",
-      "receipt slip",
-      "resting umbrella",
-      "rain-streaked window",
-      "dark wood bookcases",
-      "cobblestone street",
-      "blurred streetlamps",
-      "cool overcast light",
-      "warm amber glow",
-      "sliding raindrops",
-      "rising steam",
-      "intimate atmosphere",
-      "candid wide shot",
-      "three-quarter view",
-      "depth of field",
-      "subtle vignette",
-      "rich wood grain",
-      "melancholic calm"
+      "oak bookshelves",
+      "walnut table",
+      "paper bookmark",
+      "cool rainlight",
+      "warm lamp glow",
+      "warm-cool contrast",
+      "cozy corner",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "vintage texture",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing brass desk lamp on wood table",
+        "caption": "shadowed timber ceiling beam above tall dark oak bookshelves",
         "bbox": [
-          0.42,
-          0.08,
-          0.72,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rain-streaked antique glass windowpane overlooking misty gray street",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "steaming teacup on saucer",
+        "caption": "shaded brass reading lamp casting warm amber light downward",
         "bbox": [
-          0.68,
-          0.62,
+          0.66,
+          0.01,
           0.86,
-          0.78
+          0.28
         ]
       },
       {
-        "caption": "rain-streaked window pane",
+        "caption": "aged walnut wooden desk surface grain stretching across foreground",
         "bbox": [
-          0.1,
-          0.68,
-          0.64,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

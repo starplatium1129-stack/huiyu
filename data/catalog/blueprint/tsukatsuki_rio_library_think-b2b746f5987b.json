@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_library_think",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 881,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "斜倚在书架旁的金属矮梯上沉思，视线略微偏向侧方长廊",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "略微抬高的四分之三角度广角构图，几何线条干净冷峻，宽画幅",
+    "camera": "竖屏略高斜拍抓拍，干净几何书架长廊营造冷峻纵深",
     "category": "研讨会日常",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
@@ -26,37 +26,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "seminar_uniform",
-    "promptProse": "She perches quietly against the side rail of a sleek metallic library ladder beside towering glass-fronted archive stacks, resting one hand thoughtfully near her chin while looking away down the aisle. Stacked tablet readers sit on a narrow floating shelf beside translucent data folders and a brushed steel stylus. Loose stylus caps, tiny printed index cards, and a dark thermal tumbler gather along the polished slate floor ledge. Floor-to-ceiling luminous shelves fill the left corridor while cool glass partitions and geometric ceiling beams extend far to the right. Crisp afternoon light meets cool cyan accent glow in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
+    "promptProse": "She leans thoughtfully against the slender steel step ladder beside soaring archive shelves, pausing serenely with her calm gaze directed slightly toward the long hushed corridor beyond. Towering overhead, razor-sharp geometric rows of matte white shelving rise smoothly beneath cool fluorescent canopy lines vanishing deeply into symmetry. Along both tight flanks, dense neatly indexed archive folders align tightly beside brushed aluminum railing bars. Beneath her resting ladder base, polished pale gray epoxy flooring captures crisp mirror-like reflections of receding overhead light panels. Cool analytical white lighting contrasts deep crisp slate corridor shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "perching",
+      "solo",
+      "vertical composition",
+      "library",
+      "archive",
+      "indoor",
+      "leaning",
+      "metal ladder",
+      "pensive",
+      "calm expression",
       "looking away",
-      "hand near chin",
-      "library ladder",
-      "archive stacks",
-      "tablet reader",
-      "translucent folders",
-      "metal stylus",
-      "index cards",
-      "thermal tumbler",
-      "slate floor",
-      "glass partitions",
-      "ceiling beams",
-      "cyan accent light",
+      "white bookshelves",
+      "archive folders",
+      "geometric symmetry",
+      "linear lights",
+      "aluminum rail",
+      "epoxy floor",
+      "corridor",
       "cool white light",
-      "geometric architecture",
-      "futuristic library",
-      "minimalist interior",
-      "calm focus",
-      "soft shadows",
-      "clean composition",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "sci-fi library"
+      "slate shadow",
+      "futuristic",
+      "minimalist",
+      "quiet",
+      "clean",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -66,39 +67,48 @@
     ],
     "timeOfDay": "下午",
     "title": "调月莉音 · 绝密档案馆的沉思",
-    "animaCaption": "She perches against a metallic ladder beside tall archive stacks, resting one hand near her chin while looking away down the aisle. Tablet readers, translucent folders, and a steel stylus sit close by. Index cards, a stylus cap, and a dark tumbler rest along the ledge. Luminous shelves fill the left corridor, while glass partitions and beams stretch right. Cool diffused afternoon light blends softly with glowing cyan accent strips in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans composedly along a sleek metallic library ladder inside a towering quiet archive wing, looking thoughtfully aside toward receding rows of lit stacks. Clean geometric shelving climbs cleanly beneath bright cool linear lamps overhead. Tight symmetrical folders border both slim sides evenly down to pale reflective epoxy flooring below. Analytical cool lighting highlights crisp spatial symmetry inside this striking vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.14,
       0.28,
-      0.89,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering luminous glass-fronted archive stacks lining the left aisle",
+        "caption": "geometric matte white shelving beneath crisp linear ceiling lights",
         "bbox": [
-          0.08,
-          0.02,
-          0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "stacked tablet readers and translucent data folders on a sleek shelf",
-        "bbox": [
-          0.46,
-          0.6,
-          0.72,
-          0.86
-        ]
-      },
-      {
-        "caption": "cool geometric glass partitions receding into the right corridor",
-        "bbox": [
-          0.1,
-          0.74,
-          0.78,
+          0.01,
+          0.03,
+          0.26,
           0.97
+        ]
+      },
+      {
+        "caption": "neatly indexed archive folders lined tightly down tall stack",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "brushed aluminum rolling rail reflecting cool corridor glare",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished pale gray epoxy floor mirroring overhead light lines",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

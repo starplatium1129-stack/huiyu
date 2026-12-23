@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ellen_bedroom_gaming_carpet_slouch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1059,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "趴在地毯上翘起小腿打掌机，鲨鱼尾巴垫在身后，专注微咬唇",
-    "camera": "full-body shot, from above",
+    "action": "惬意地俯卧在柔软厚毛地毯上，微微翘起小腿轻晃，双手稳稳握住发光小掌机认真操作，嘴唇轻咬满脸专注",
+    "camera": "竖幅贴近柔和构图，掌机清冷青蓝微光与暖黄夜灯形成有趣对比，浅景深虚化",
     "category": "居家私享",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -16,28 +16,45 @@
     "description": "杂乱温馨的少女卧室内，屏幕光斑在墙上跳跃。艾莲整个人趴在厚实的毛绒羊毛地毯上，双手捧着掌上游戏机全神贯注操作。两条修长的素腿高高翘起在半空交叠晃悠，庞大的鲨鱼尾巴平铺在地毯上充当柔软靠垫，整个人散发着不修边幅的惬意死宅快乐。",
     "id": "ellen_bedroom_gaming_carpet_slouch",
     "lighting": "电视大屏冷光与床头暖色盐灯交融的光影",
-    "location": "少女卧室毛绒地毯与懒人沙发旁",
+    "location": "少女卧室毛绒地毯与懒人豆袋旁",
     "mood": "松弛治愈",
     "negativeTokens": [],
     "outfitId": "streetwear_hoodie",
-    "promptProse": "She lies on the carpet playing with both hands, her lower legs lifted and crossed behind her and her shark tail laid flat behind her on the rug. The cool television glow meets the warm bedside lamp as she concentrates on the game.",
+    "promptProse": "She sprawls comfortably on her stomach across the plush rug, gripping a compact glowing handheld game console firmly with both thumbs while gazing intently downward with slightly pursed lips. Above the floor level, a warm matte bedroom wall washes gently with muted peach-amber ambient light from an unseen bedside lamp. At the lower left, a plump charcoal beanbag cushion slumps comfortably against the shadowed room corner. At the lower right, thick cream shag rug fibers pick up crisp cyan screen reflections gliding smoothly across soft tufts. Gentle warm amber room light contrasts crisply with cool turquoise handheld glow, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "on stomach",
-      "handheld game console",
-      "carpet",
-      "bedroom",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "lying on stomach",
+      "focused expression",
+      "looking down",
+      "pursed lips",
+      "handheld console",
+      "gaming",
+      "plush rug",
+      "cream shag carpet",
+      "beanbag cushion",
+      "bedroom wall",
       "night",
-      "full body",
-      "from above",
-      "playing games",
-      "both hands",
-      "feet up",
-      "crossed ankles",
-      "focused",
-      "screen light",
-      "warm lighting"
+      "cyan screen glow",
+      "warm bedside lamp",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "cozy bedroom",
+      "relaxed pose",
+      "casual moment",
+      "soft textures",
+      "quiet night",
+      "modern room",
+      "fluffy floor",
+      "detailed hands",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "carpet",
@@ -48,7 +65,42 @@
       "shark_tail"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾莲·乔 · 宅室地毯上的掌机时光",
-    "animaCaption": "Her shark tail lies flat behind her, separate from her raised lower legs."
+    "title": "艾莲·乔 · 地毯上的掌机时光",
+    "animaCaption": "She lies comfortably on her stomach across a thick cream shag rug at night, holding a compact glowing handheld game console steadily in both hands while focusing intently downward with a subtle concentrated pout. Warm muted light washes the bedroom wall above. Below left rests a plump charcoal beanbag; below right, fluffy rug fibers shimmer under cool cyan screen light. Warm bedside amber balances crisp turquoise glow in vertical candid framing with shallow depth of field and softly blurred background details.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm beige bedroom wall holding soft nightlight glow",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plump charcoal beanbag cushion resting against corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft cream shag rug fibers glowing dimly",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

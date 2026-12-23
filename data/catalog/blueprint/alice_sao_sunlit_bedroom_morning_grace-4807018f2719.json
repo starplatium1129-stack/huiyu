@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_sunlit_bedroom_morning_grace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2003,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alice_sao_sunlit_bedroom_morning_grace",
     "characterId": "alice_sao",
@@ -12,83 +12,85 @@
     "outfitId": "silk_sanctuary_nightgown",
     "category": "私密温存",
     "description": "晨光洒满的木质卧房里，她坐在柔软的床沿轻轻撑着床褥，侧目望向被金色阳光照亮的雕花窗台与花瓶。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "宁静明亮的晨光卧房",
     "action": "坐在床沿轻撑床褥，侧目望向晨光洒落的雕花窗台",
     "timeOfDay": "day",
     "lighting": "柔和金色晨光斜穿过纱帘，在地板与白褥间铺出温暖明暗",
-    "camera": "略高角度四分之三侧拍，宽幅柔和景深",
+    "camera": "竖构图微侧平拍，上方高窗晨光倾泻而下勾勒床沿与雕花窗台层次",
     "mood": "温柔、纯净、明朗",
-    "promptProse": "She sits perched along the edge of a carved timber bed with one palm resting on the linen mattress, looking sideways toward the sunlit windowsill. A tall ceramic pitcher holding freshly cut white lilies sits on the wooden sill beside billowing sheer curtains. A small folded handkerchief, a resting comb, and a tilted teacup clutter the bedside oak cabinet. Open arched windows frame rolling morning hills on the right background, while a rustic wooden wardrobe and woven tapestry fill the left wall. Radiant pale gold daylight contrasts softly against cool ivory shadows as sheer fabric sways gently in a slightly elevated candid wide shot.",
+    "promptProse": "She sits calmly along the edge of a bright mattress with one palm braced softly beside her hip, turning her serene side gaze quietly toward warm sunlight falling across the window sill. Overhead, a tall arched bedroom window admits broad diffused rays of early morning light brightening the airy plaster wall. Delicate curtains and quiet pale wood molding frame both flanks cleanly without cluttering her poised morning silhouette. Along the bottom foreground, smooth ivory bedding creases lightly beside a carved oak sill glowing brightly in gentle morning warmth. Warm amber dawn sun contrasts delicately against crisp sky-blue window shadows in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "leaning on palm",
-      "looking sideways",
-      "looking out window",
-      "off-camera gaze",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sunlit bedroom",
-      "carved timber bed",
-      "linen mattress",
-      "ceramic pitcher",
-      "white lilies",
-      "sheer curtains",
-      "arched wooden window",
-      "bedside oak cabinet",
-      "wooden comb",
-      "folded linen cloth",
-      "small teacup",
-      "rustic wardrobe",
-      "woven tapestry",
-      "rolling morning hills",
-      "pale gold sunlight",
-      "cool ivory shadows",
-      "swaying fabric",
-      "peaceful atmosphere",
-      "fantasy cottage",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft natural light",
-      "serene morning"
+      "morning light",
+      "edge of bed",
+      "seated",
+      "hand resting",
+      "side glance",
+      "off-camera gaze",
+      "arched window",
+      "ivory bedding",
+      "carved oak sill",
+      "dawn sunbeams",
+      "plaster wall",
+      "airy curtains",
+      "cool blue shadows",
+      "warm golden light",
+      "serene grace",
+      "quiet morning",
+      "minimalist charm",
+      "fresh dawn",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "delicate light",
+      "warm-cool contrast",
+      "clean interior",
+      "calm poise",
+      "natural textures",
+      "peaceful silence",
+      "cinematic morning"
     ],
-    "animaCaption": "She sits on the edge of a carved wooden bed leaning slightly on one palm, gazing sideways toward the bright windowsill. A ceramic pitcher of white lilies rests beside sheer billowing curtains on the sill. A wooden comb, a folded linen cloth, and a small teacup sit scattered on the bedside cabinet. Arched windows reveal soft morning hills on the right, while a rustic wardrobe anchors the left background. Warm pale gold sunlight contrasts with cool indoor shadows as the curtain drifts gently in a slightly elevated candid wide shot.",
+    "animaCaption": "A serene morning vertical portrait places her seated gracefully on the edge of a sunlit bed, resting one palm lightly against the ivory mattress. Her calm gaze drifts sideways off-camera toward golden sunbeams resting across a carved window sill. A tall arched window above washes pale plaster walls cleanly in fresh dawn radiance. Crisp ivory bedding folds and glowing carved oak woodwork ground the lower edge under soft dawn contrast and shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "negativeTokens": [],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.63
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ceramic pitcher with white lilies on sunlit arched windowsill",
+        "caption": "tall arched bedroom window frame admitting soft pale dawn sun",
         "bbox": [
-          0.18,
-          0.7,
-          0.64,
-          0.95
-        ]
-      },
-      {
-        "caption": "bedside oak cabinet with wooden comb and small teacup",
-        "bbox": [
-          0.58,
+          0.01,
           0.04,
-          0.92,
-          0.23
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rustic timber wardrobe resting against the left wall",
+        "caption": "crisp ivory mattress cover pressed smoothly beneath resting palm",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "carved pale oak window sill bathed cleanly in morning gold",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

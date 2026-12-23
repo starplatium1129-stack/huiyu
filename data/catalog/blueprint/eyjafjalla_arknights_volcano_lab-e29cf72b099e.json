@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_volcano_lab",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 546,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "俯身倚靠在实验台边，仔细翻看摊开的火山岩分析图表，右手握笔在数据页上逐行标注参数。",
     "camera": "Side-angle three-quarter framing down the sleek laboratory workbench, glass rock display cases and warm amber holographic charts glowing softly in the distance.",
@@ -76,28 +76,28 @@
       {
         "caption": "magma hologram",
         "bbox": [
-          0.2,
-          0.68,
-          0.56,
-          0.94
+          0.16,
+          0.7,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "basalt core samples",
         "bbox": [
-          0.54,
-          0.08,
-          0.84,
-          0.34
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "specimen jars",
         "bbox": [
-          0.6,
-          0.38,
-          0.82,
-          0.62
+          0.57,
+          0.7,
+          0.97,
+          0.99
         ]
       }
     ]

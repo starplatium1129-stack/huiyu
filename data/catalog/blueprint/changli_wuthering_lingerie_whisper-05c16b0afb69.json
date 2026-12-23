@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3348,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "changli_wuthering_lingerie_whisper",
     "characterId": "changli_wuthering",
     "title": "长离 · 棋盘未收的深夜复盘",
     "category": "私密内衣",
-    "action": "优雅盘坐于竹席案前，朱红丝袍半掩玉肌，两指拈着一枚黑玉棋子悬停半空，红眸深邃含笑凝视来者",
-    "location": "今州府官邸雅致竹帘茶室",
+    "action": "端正盘坐于竹席茶案旁，指尖轻拈一枚黑玉棋子悬停于棋盘上方，眼尾微挑望向侧旁烛火，气度沉静而从容",
+    "location": "雅致竹帘茶室木案前",
     "timeOfDay": "深夜",
     "lighting": "紫铜镂空香炉内升起的袅袅青烟，被暖红宫灯的光芒镀上一层温润的朱砂暖意",
-    "camera": "古雅庄重的正面平视特写，展现出执掌全局的谋士心智与成熟女性的极致温存",
+    "camera": "竖幅典雅偏侧视角，暖琥珀灯笼光辉与冷青竹影交织，浅景深虚化",
     "mood": "优雅知性、运筹帷幄、深谋远虑中的温柔私语",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "今州长夜，烛火幽微。长离卸下平日厚重的谋士官服，换上一袭以金线刺绣浴火凤羽的朱红高开叉真丝睡袍。她优雅地端坐在紫檀木棋桌前，两指轻捏一枚墨玉棋子，睡袍前襟随着动作微微舒展，露出如温玉般细腻的肌肤。看见你深夜登门，她并未惊讶，而是浅笑着点燃了一盘安神香——「长夜漫漫，棋局才至中盘。漂泊者……若无困意，可愿与长离在这局方寸之间，共推天下大势？」",
     "outfitId": "red_silk_undergarment",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,22 +37,77 @@
       "oriental_mastermind"
     ],
     "promptTokens": [
-      "vermilion silk robe",
-      "phoenix embroidery",
-      "kneeling",
-      "holding weiqi stone",
-      "chessboard",
-      "incense",
-      "red hair",
-      "elegant smile",
-      "lantern",
-      "warm lighting",
-      "firelight"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "poised posture",
+      "off-frame gaze",
+      "serene smile",
+      "black stone",
+      "game board",
+      "bamboo mat",
+      "paper lantern",
+      "cedar beams",
+      "celadon teapot",
+      "bamboo tray",
+      "wooden bowl",
+      "tea room",
+      "midnight",
+      "amber glow",
+      "cool jade shadows",
+      "warm-cool contrast",
+      "tranquil mood",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "refined atmosphere",
+      "gentle steam",
+      "elegant hands",
+      "traditional room",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Changli conducting a midnight review over a weiqi chessboard in her refined oriental pavilion. Draped in an opulent vermilion silk wrap robe richly embroidered with golden phoenix plumage and featuring an alluring side slit, she balances an obsidian stone between her fingers. Her luminous vermilion eyes meet the viewer with profound intellect and enchanting, strategic warmth. Warm vermilion lantern light and rising incense smoke weave across the bamboo blinds, casting gentle cinnabar reflections upon the polished chessboard.",
-    "animaCaption": "Changli kneels by a weiqi table, balancing a glossy black stone between her fingers as incense curls through the room. Warm vermilion lantern light and rising incense smoke weave across the bamboo blinds, casting gentle cinnabar reflections upon the polished chessboard.",
+    "promptProse": "She sits gracefully upon the woven bamboo mat beside the low board, lifting a single glossy black stone steadily between two fingers while gazing serenely off-frame toward quiet lantern light. Above the sliding lattice ceiling, a warm paper lantern radiates soft golden amber against shadowy dark cedar beams. At the lower left, a dark celadon teapot rests on a slim bamboo tray trailing faint wisps of cooling steam. At the lower right, a carved wooden bowl holds stacked glossy black stones beside the pale grid corner of the wooden board. Warm amber lantern radiance contrasts strikingly with cool jade-tinted midnight air drifting past the bamboo blinds, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits poised on a woven bamboo mat late at night, holding a glossy black game stone calmly between two fingers above the board while looking serenely sideways off-frame. Overhead, a warm paper lantern illuminates dark cedar rafters. Below left, a celadon teapot emits faint steam on a slim tray; below right, a carved wooden bowl holds spare dark stones. Golden lantern light balances cool jade midnight shadows in vertical candid framing with shallow depth of field and softly blurred background details.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm paper hanging lantern glowing softly amber",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark celadon teapot steaming faintly on tray",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round carved wooden go bowl holding dark stones",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

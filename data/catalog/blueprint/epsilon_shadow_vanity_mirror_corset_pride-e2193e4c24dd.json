@@ -1,95 +1,95 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_vanity_mirror_corset_pride",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2550,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "epsilon_shadow_vanity_mirror_corset_pride",
     "title": "厄普西隆 · 华阁明镜前的得意演算",
     "category": "傲娇秘辛",
     "outfitId": "dressing_silk_chemise",
     "description": "晨光丰沛的奢华寝殿中，她斜坐在镀金椭圆镜旁的矮榻边缘，手持鹅毛笔在羊皮草图上勾画曲线，目光得意地偏望向镜框上的金纹刻度。",
-    "location": "opulent private bedchamber with gilded full-length cheval dressing mirror and plush curtains",
+    "location": "摆有镀金全身立镜与厚重窗帘的奢华私密卧阁",
     "action": "侧坐在天鹅绒矮榻边缘，一手撑在软垫上，一手捏着羽毛笔对照草图与铜质圆规，下巴微扬望向侧方的镀金立镜。",
     "timeOfDay": "早晨",
     "lighting": "明亮晨曦自高窗倾泻而下，在天鹅绒帘幕与镀金镜框间形成通透高光与柔和暗部。",
-    "camera": "略低角度斜侧广角构图，拉长垂坠帘幕与室内空间纵深。",
+    "camera": "竖幅斜侧近景构图，沿天鹅绒矮榻斜切人物微扬下巴的骄傲侧影，虚化上方华丽窗幔与下方草图圆规，凸显古典华阁纵深",
     "mood": "自信、考究、明朗",
-    "promptProse": "She perches sideways on the edge of a tufted velvet chaise beside a gilded cheval mirror, looking away toward the brass scrollwork along the frame while holding a white quill pen over a rolled sketch. A polished brass compass, a lacquered tea tray, and a porcelain cup sit on a low inlaid side table within reach. Crumpled drafting sheets, a velvet ribbon spool, and two scattered wax seals clutter the patterned rug near her feet. Heavy tasseled curtains frame the left alcove, the tall mirror rests at an angle on the right, and dark walnut paneling recedes into the background. Warm morning beams highlight drifting motes against cool recessed shadows in a low-angle three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits angled proudly along the edge of a plush low ottoman, bracing one hand flat on the tufted cushion while holding a slim feather quill aloft with her chin raised slightly toward a gilded cheval mirror off to the side. Overhead gather heavy draped curtains beneath ornate cornice molding lit by warm morning shafts. At the lower left rests an unrolled parchment sketch laid flat upon a wooden stool. Down at the lower right corner sits a polished brass drafting compass gleaming quietly beside the frame. Warm sunlit gold tones contrast softly with cool deep shadows across carved paneling, photographed from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "perching",
-      "sitting sideways",
-      "looking away",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on ottoman",
+      "holding quill",
+      "proud expression",
+      "chin raised",
+      "looking sideways",
       "off-camera gaze",
-      "tufted velvet chaise",
-      "quill pen",
-      "rolled sketch",
-      "gilded cheval mirror",
+      "tufted ottoman",
+      "feather quill",
+      "gilded mirror",
+      "heavy curtains",
+      "cornice molding",
+      "parchment sketch",
       "brass compass",
-      "lacquered tea tray",
-      "porcelain cup",
-      "inlaid side table",
-      "drafting sheets",
-      "ribbon spool",
-      "wax seals",
-      "patterned rug",
-      "tasseled curtains",
-      "walnut paneling",
-      "morning sunlight",
-      "floating dust",
-      "soft shadows",
-      "warm highlights",
-      "gold reflections",
-      "ornate woodwork",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "opulent fantasy room",
-      "rich textures"
+      "luxury bedchamber",
+      "morning",
+      "warm sunbeams",
+      "cool wood shadows",
+      "indoors",
+      "ornate room",
+      "confident mood",
+      "natural light",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "classic interior"
     ],
-    "animaCaption": "Perching on the edge of a tufted velvet chaise, she looks away toward a gilded cheval mirror while holding a quill over a sketch scroll. A brass compass, a tea tray, and a porcelain cup sit on a small inlaid table nearby. Crumpled draft sheets, a ribbon spool, and wax seals rest on the patterned carpet near her feet. Heavy curtains fill the left wall, the angled mirror occupies the right, and wood paneling spans the rear. Sunbeams pierce soft shade while dust floats across a candid low-angle wide shot.",
+    "animaCaption": "She perches confidently sideways upon a cushioned ottoman, supporting one palm on the seat while holding a feather quill gently and lifting her chin proudly toward a tall gilded mirror off-camera. Above her drape opulent heavy curtains beneath sculpted cornice woodwork. Below on the left sits a parchment sketch spread flat across a low table, and on the right rests a gleaming brass compass. Warm golden sunbeams balance cool shaded paneling in a vertical candid angle with shallow depth of field.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.23,
-      0.29,
-      0.89,
-      0.61
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ornate gilded cheval dressing mirror angled on the right",
+        "caption": "heavy draped curtains gathered beneath ornate cornice molding",
         "bbox": [
-          0.1,
-          0.63,
-          0.91,
-          0.94
-        ]
-      },
-      {
-        "caption": "low inlaid side table holding brass compass and porcelain teacup",
-        "bbox": [
-          0.58,
-          0.05,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "heavy tasseled velvet window curtain framing the left side",
-        "bbox": [
-          0.02,
           0.01,
-          0.72,
-          0.19
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "unrolled parchment sketch laid flat upon wooden side stool",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished brass drafting compass resting on dark table edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

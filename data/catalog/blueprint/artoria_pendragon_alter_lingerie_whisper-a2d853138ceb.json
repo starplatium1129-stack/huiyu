@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_alter_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3521,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "artoria_pendragon_alter_lingerie_whisper",
     "characterId": "artoria_pendragon_alter",
@@ -14,7 +14,7 @@
     "location": "暗黑工业风改造的私人起居厅",
     "timeOfDay": "深夜",
     "lighting": "头顶低照度冷白灯带与屏幕青蓝微光交错，真皮表面泛起锐利暗哑高光",
-    "camera": "略低机位斜侧广角构图，突出暗调金属线条与沙发厚重感",
+    "camera": "竖幅工业风人像构图，略偏侧面的平视近景，借暖暗对比与浅景深衬托皮革纹理与暗调空间。",
     "mood": "冷峻、慵懒、反差感十足的深夜独处氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "冷峻暗调的私人起居厅里灯光微弱，她大马金刀地斜靠在软皮单人沙发上，单手握着汉堡包装纸，目光冷淡地瞥向桌面屏幕。",
     "outfitId": "obsidian_boned_corset_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,37 +40,39 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "slouching in armchair",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "reclining",
+      "leaning back",
+      "looking sideways",
       "off-camera gaze",
-      "black leather armchair",
-      "dark lounge",
+      "leather armchair",
       "cheeseburger",
-      "foil wrapper",
+      "parchment wrap",
+      "industrial lounge",
+      "late night",
+      "pendant lamp",
+      "concrete ceiling",
+      "dark brick wall",
+      "walnut table",
+      "soda cup",
       "glowing tablet",
-      "metal coffee table",
-      "paper soda cup",
-      "folded linen cloth",
-      "matte tray",
-      "french fries",
-      "crumpled napkins",
-      "ketchup packet",
-      "concrete panels",
-      "steel rack",
-      "metallic shutters",
-      "cyan screen glow",
-      "amber strips",
-      "lighting contrast",
-      "floating dust",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "sci-fi lounge"
+      "slate coaster",
+      "moody atmosphere",
+      "warm tungsten light",
+      "cool blue reflection",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "shallow depth of field",
+      "cinematic contrast",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She slouches comfortably in a deep black leather armchair inside the dark lounge, holding a half-eaten cheeseburger in foil paper while glancing sideways toward a glowing tablet screen on the low table. A brushed-metal coffee table holds a striped paper soda cup beside a folded dark linen cloth and a matte black tray. Scattered french fries in a cardboard carton, crumpled paper napkins, and a small ketchup packet add unapologetic late-night clutter. On the left, dark concrete wall panels support a minimal steel rack, while on the right sealed metallic viewport shutters reflect faint corridor lights in the background. Cool cyan screen glow clashes crisply against dim overhead amber strips as subtle dust drifts through the room, captured from a low-angle three-quarter wide view with depth of field.",
-    "animaCaption": "She slouches in a black leather armchair in the dark lounge, holding a cheeseburger while glancing at a glowing tablet. A metal coffee table holds a paper soda cup beside a folded dark cloth and matte tray. Cardboard fries, crumpled napkins, and a ketchup packet scatter casually across the table surface. Concrete panels hold a steel rack on the left, while metallic shutters reflect corridor lights in the right background. Cyan screen glow contrasts with dim amber strips as dust drifts in a low-angle three-quarter wide shot.",
+    "promptProse": "She leans back languidly across a deep black leather armchair, one hand cradling a half-eaten cheeseburger wrapped in crisp parchment paper while her cool sideways gaze rests off-camera toward the low table. High overhead, a matte black steel pendant lamp hangs from a raw poured concrete ceiling, casting a focused pool of warm tungsten light. Textured dark brick walls and understated industrial paneling frame the moody late-night lounge behind her quiet silhouette. Across the lower foreground, a dark walnut coffee table displays a frosted soda cup on the left beside a glowing tablet resting solidly against a slate coaster on the right. Focused warm lamp light cuts sharply against cool slate-blue monitor reflections, captured in a candid vertical side angle with shallow depth of field.",
+    "animaCaption": "Captured in vertical portrait framing, she reclines casually in a dark leather armchair, holding a half-eaten cheeseburger wrapped neatly in paper while glancing coolly off-camera toward the coffee table. Above her, a matte black pendant lamp suspends from raw concrete, throwing a tight cone of warm light across moody industrial walls. At the bottom corners, a dark walnut table holds a chilled soda cup opposite a faintly glowing tablet propped on a slate coaster. Rich amber tungsten highlights play off cool blue screen reflections through a candid eye-level vertical angle and smooth shallow depth of field.",
     "nsfwTokens": [
       "black corset camisole",
       "black lace lingerie",
@@ -83,37 +85,37 @@
     "nsfwProse": "She wears a gothic boned black satin corset camisole trimmed with sheer scalloped lace and metal eyelets, paired with tailored black silk tap shorts.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "metal coffee table with soda cup and fries",
+        "caption": "matte black steel pendant lamp suspended from raw concrete ceiling",
         "bbox": [
-          0.54,
-          0.66,
-          0.86,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "dark concrete panel wall and steel rack",
+        "caption": "dark walnut coffee table holding tall frosted soda cup",
         "bbox": [
-          0.1,
-          0.02,
-          0.86,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "metallic viewport shutters reflecting corridor light",
+        "caption": "minimalist glowing tablet screen propped against slate coaster",
         "bbox": [
-          0.06,
-          0.68,
-          0.44,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

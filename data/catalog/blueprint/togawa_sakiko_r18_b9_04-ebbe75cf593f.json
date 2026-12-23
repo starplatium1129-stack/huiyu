@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_r18_b9_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1761,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "togawa_sakiko_r18_b9_04",
     "title": "丰川祥子 · 深夜窄室窗畔孤灯",
@@ -15,7 +15,7 @@
     "action": "斜坐在简朴被褥边缘，低头安静凝视散落手稿与木箱边缘",
     "timeOfDay": "night",
     "lighting": "孤单的暖橙旧台灯在昏暗房间内勾勒出淡淡轮廓与长影",
-    "camera": "略高斜侧广角，突显空间孤寂感，宽画幅",
+    "camera": "竖屏略高斜拍抓拍，散落手稿与孤灯渲染孤寂夜意",
     "mood": "沉郁安静",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,40 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She sits quietly along the edge of a thin folded futon in a modest dimly lit apartment room at night, looking down toward loose sheets of handwritten music scores spread across the floor. Nearby sit an aged wooden tea table holding a plain ceramic mug, a small brass metronome paused at rest, and a folded soft blanket tucked beside the pillow. Realistic humble details include a scuffed cardboard moving box against the baseboard, two stubby graphite pencils beside an eraser, and peeling wallpaper edges near the floor outlet. A narrow sliding window with aluminum frames occupies the left wall, while shadowed plaster walls and a closed wooden door fill the right background. Lonely warm lamp light carves soft pools against deep slate-blue shadows as faint dust floats above the pages, framed in a slightly elevated three-quarter candid wide shot with quiet depth of field.",
+    "promptProse": "She sits angled quietly on the border of sparse folded bedding, lowering her serene melancholic gaze softly toward scattered sheet manuscripts beside an old wooden crate. Overhead, dim plain apartment walls frame quiet darkened timber window frames glowing faintly with cold distant moonlight. A single small desk lamp casts a fragile cone of warm amber light across uneven paper stacks hidden inside hushed corners. Beneath her folded position, faded woven tatami matting catches pale golden lamp dust contrasting steeply against deep slate room shadows. Fragile warm amber lamp light contrasts cool midnight loneliness in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on futon",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "small room",
+      "tatami room",
+      "night",
+      "sitting",
+      "futon edge",
       "looking down",
-      "thin futon",
-      "handwritten music scores",
-      "scattered paper sheets",
-      "small wooden table",
-      "ceramic mug",
-      "brass metronome",
-      "folded soft blanket",
-      "cardboard moving box",
-      "graphite pencils",
-      "rubber eraser",
-      "modest apartment room",
-      "aluminum window frame",
-      "plaster wall",
-      "wooden door",
-      "floating dust",
-      "single warm lamp",
-      "deep slate shadows",
-      "low-key lighting",
-      "melancholic atmosphere",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet solitude",
+      "looking away",
+      "melancholic",
+      "quiet mood",
+      "manuscripts",
+      "scattered papers",
+      "wooden crate",
+      "small lamp",
+      "amber pool",
+      "dark window",
+      "faint moonlight",
+      "faded tatami",
+      "deep shadow",
+      "solitary",
+      "humble",
+      "poignant",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,39 +79,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on the edge of a thin futon in a dim apartment room, looking down at scattered music score pages. A aged wooden table holds a ceramic mug, a brass metronome, and a folded soft blanket in the foreground. A scuffed cardboard box, two graphite pencils, and subtle wall scuffs ground the modest living space. An aluminum window frame sits on the left, while shadowed plaster walls and a door close the right background. Lonely warm desk light meets deep blue shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She perches quietly on the edge of humble floor bedding, gazing thoughtfully downward at scattered handwritten music sheets next to an old wooden crate. Dark timber window frames stand silent against pale faint moonlight overhead. A solitary small lamp brightens uneven papers and faded tatami matting below. Fragile warm amber light pierces deep midnight stillness across this poignant solitary vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.86,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "scattered handwritten music score sheets on the wooden floor",
+        "caption": "dim plain apartment wall beside darkened midnight window frame",
         "bbox": [
-          0.64,
-          0.42,
-          0.92,
-          0.78
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a brass metronome and ceramic mug on a low wooden table",
+        "caption": "scattered handwritten manuscript sheets fanned over faded tatami",
         "bbox": [
-          0.54,
-          0.12,
-          0.84,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a scuffed cardboard box resting near the left wall",
+        "caption": "weathered wooden crate corner bathed in fragile amber lamp glow",
         "bbox": [
-          0.28,
-          0.02,
-          0.62,
-          0.2
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

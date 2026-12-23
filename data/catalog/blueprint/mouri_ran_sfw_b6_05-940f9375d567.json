@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1607,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_05",
     "title": "毛利兰 · 海浪里的沙滩排球",
@@ -12,11 +12,11 @@
     "characterId": "mouri_ran",
     "outfitId": "sfw_beach",
     "description": "小兰穿着蓝白运动泳装在沙滩上屈膝接球，身后的遮阳伞和海水被阳光照得发亮；她把球稳稳托起后朝镜头挥手，长发和笑容一起被海风带起。",
-    "location": "Shonan beach volleyball court",
-    "action": "屈膝用并拢的双臂稳稳托起排球，海风扬起长发。",
+    "location": "湘南海岸明亮开阔的沙滩排球场",
+    "action": "在柔软沙地上低身屈膝，并拢双臂稳稳向上托起排球，海风拂动长发，目光专注追随球影",
     "timeOfDay": "日间",
     "lighting": "bright summer sun with clean ocean reflections",
-    "camera": "low angle, dynamic three-quarter horizontal full body",
+    "camera": "微低机位宽幅横构图，人物偏右，左侧展开球网与蔚蓝海浪",
     "mood": "运动少女的灿烂假日",
     "sceneTags": [
       "swimsuit",
@@ -30,24 +30,41 @@
       "dynamic_angle",
       "full_body"
     ],
-    "promptProse": "Framed from an athletic low three-quarter horizontal angle along a sunlit beach court, Ran drops smoothly into a bent-knee pass in her sporty swimsuit and visor, following the rising volleyball with joined forearms as sea breeze lifts her dark hair against glittering surf and umbrellas.",
+    "promptProse": "Crouching low on the warm beach sand with knees bent, she braces both forearms firmly together to bump a volleyball upward, her eyes focused intently upward on the ball off-frame. Fine golden grains kick up softly around her shifting balance beside crisp white boundary lines. A taut mesh volleyball net stretches across the left side of the sunlit coastal court. Foaming turquoise ocean waves roll steadily toward the shore beneath scattered summer cumulus clouds. Warm midday sunlight illuminates flying sand against cool azure sea tones in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "sporty swimsuit",
-      "visor",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "crouching",
+      "knees bent",
+      "volleyball",
       "beach volleyball",
-      "bent knees",
       "beach",
-      "summer",
-      "joined forearms",
-      "windblown hair",
-      "sunlight",
+      "sand",
+      "net",
       "ocean",
-      "low angle",
-      "dynamic three-quarter view",
-      "full body"
+      "waves",
+      "daytime",
+      "summer",
+      "sunlight",
+      "blue sky",
+      "clouds",
+      "wind",
+      "outdoor",
+      "dynamic pose",
+      "looking away",
+      "focused",
+      "warm light",
+      "cool blue",
+      "sea breeze",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +76,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from a dynamic low three-quarter full-body angle across bright summer sand, Ran bends her knees in her sporty swimsuit and visor with forearms locked after bumping a volleyball high against sparkling ocean waves."
+    "animaCaption": "Crouching low in warm golden sand, she locks both forearms together to bump a volleyball upward while keeping her focused gaze locked on the rising ball off-center. Small puffs of fine sand scatter near the taut court boundary tape. To the side, a wide mesh net stretches above foaming turquoise waves beneath a bright summer sky. Warm sunlight contrasts crisply with cool ocean blues in a candid horizontal wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a taut volleyball net post",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a foaming ocean wave crest",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a drifting white cumulus cloud",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

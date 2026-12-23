@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_nsfw_bed_under_covers_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1483,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mahiru_nsfw_bed_under_covers_solo",
     "title": "椎名真昼 · 雷雨夜被窝畔的微光独处",
@@ -12,10 +12,10 @@
     "characterId": "shiina_mahiru",
     "description": "窗外暴雨敲打玻璃的深夜卧室里，她蜷坐在厚实柔软的棉被间抱紧靠枕，指尖轻捻起被角，目光安静侧望向偶有闪电掠过的窗帘边缘。",
     "location": "深夜暴雨敲窗的安静柔和卧室床铺上",
-    "action": "蜷坐在柔软棉被间抱枕轻捻被角，目光侧望雨夜窗影。",
+    "action": "蜷坐在柔软棉被间抱枕轻捻被角，目光侧望雨夜窗影",
     "timeOfDay": "深夜",
     "lighting": "暖黄床头小夜灯笼罩被褥角落，与窗外偶现的冷白雨夜微光形成反差",
-    "camera": "略高斜侧广角构图，保留宽敞床铺、床头灯与雨滴窗面",
+    "camera": "竖屏略高斜侧视角抓拍，保留雨滴窗面、床头暖灯与浅景深层次",
     "mood": "柔和、静谧、雨夜里充满安心感的私密氛围",
     "sceneTags": [
       "indoors",
@@ -25,41 +25,42 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "She curls comfortably beneath thick soft blankets atop a tidy wooden bed, drawing a plush cushion near her shoulder while looking to the side toward rain-streaked glass behind drawn curtains. A warm ceramic bedside lamp glowing softly, a lidded glass water tumbler, and a closed paperback novel rest neatly on the pale oak nightstand. Raindrops trail steadily down the dark outer pane, faint folds ripple across the pale duvet, and a small digital clock glows quietly with muted amber digits. On the left minimal wall art hangs above a neat bookcase filled with cookbooks, while billowing pale curtains frame cool stormy sky reflections in the right background. Soft amber bedside warmth contrasts with slate-blue storm light flickering subtly off glossy wood as curtains sway gently, framed in a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She curls comfortably against plush pale pillows upon the soft duvet, fingers gently tugging the folded quilt corner while her calm gaze turns aside toward the rain-streaked glass window. High above, dark storm-washed glass panes glitter with fine trailing raindrops reflecting cool slate-blue city lights outside. Along the vertical wall beside the bed, soft shadows mingle with the gentle halo of a small linen-shaded lamp. Down across the foreground foot of the mattress lie thick rumpled cream blanket folds beside a tidy wooden bedside clock. Warm golden bedroom lamp light shelters softly against the cool stormy window in a cozy vertical candid perspective framed with creamy shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
+      "sitting",
       "curled up",
-      "on bed",
-      "looking to the side",
-      "off-camera gaze",
-      "wooden bed",
-      "soft blanket",
-      "plush cushion",
-      "rain-streaked window",
-      "drawn curtains",
-      "ceramic lamp",
-      "water tumbler",
-      "paperback novel",
-      "oak nightstand",
-      "digital clock",
+      "bed",
+      "pillows",
+      "looking away",
+      "rainy night",
+      "bedroom",
       "raindrops",
-      "bedding folds",
-      "wall art",
-      "bookcase",
-      "cookbooks",
+      "wet window",
       "stormy sky",
-      "amber warmth",
-      "slate-blue storm light",
-      "swaying curtains",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "cozy bedroom"
+      "cream duvet",
+      "bedside lamp",
+      "warm light",
+      "cool blue tones",
+      "wooden clock",
+      "cozy mood",
+      "quiet night",
+      "shallow depth of field",
+      "soft bokeh",
+      "intimate shelter",
+      "soft shadows",
+      "candid framing",
+      "peaceful expression",
+      "minimalist room",
+      "warm glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,39 +71,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She curls beneath thick soft blankets on a wooden bed, looking to the side at rain-streaked glass. A ceramic bedside lamp, a glass tumbler, and a closed novel rest on the pale nightstand. Raindrops trail down the pane beside folded bedding and muted digits on a small clock. Minimal wall art and cookbooks sit left, while pale curtains frame stormy night sky rightward. Warm amber lamp light meets slate-blue storm reflections in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits curled loosely against soft pillows atop a thick cream duvet, pinching the quilt corner gently while looking calmly aside toward the rain-covered bedroom window. Above her, dark wet glass panes sparkle with drifting raindrops illuminated by cool night blues outside. Along the lower frame rest softly wrinkled blanket folds next to a small wooden alarm clock. Warm bedside lamp glow offsets cool rainy storm light in a peaceful vertical candid scene with gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing ceramic bedside lamp and water tumbler",
+        "caption": "rain-streaked dark bedroom window",
         "bbox": [
-          0.46,
-          0.06,
-          0.8,
-          0.28
-        ]
-      },
-      {
-        "caption": "rain-streaked window behind swaying pale curtains",
-        "bbox": [
-          0.09,
-          0.68,
-          0.68,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "pale oak nightstand with closed paperback novel",
+        "caption": "rumpled cream cotton duvet",
         "bbox": [
-          0.64,
-          0.06,
-          0.88,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small wooden alarm clock",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

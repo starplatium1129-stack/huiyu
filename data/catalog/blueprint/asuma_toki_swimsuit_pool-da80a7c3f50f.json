@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_swimsuit_pool",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 902,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在泳池边木质躺椅上，低头端详小圆桌上的冰镇果汁与波光",
     "adult": false,
@@ -81,7 +81,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "tall glass of citrus juice, sunglasses, and earpiece case on table",
+        "caption": "tall glass of citrus juice on table",
         "bbox": [
           0.54,
           0.58,

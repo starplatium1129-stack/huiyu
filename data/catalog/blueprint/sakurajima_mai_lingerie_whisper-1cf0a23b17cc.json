@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3208,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakurajima_mai_lingerie_whisper",
     "characterId": "sakurajima_mai",
     "title": "樱岛麻衣 · 海景晨光的静谧时刻",
     "category": "私密内衣",
-    "action": "斜坐在落地窗旁的圆木高脚凳上，双手捧着温热陶瓷马克杯，微微仰头远眺窗外闪光海面",
+    "action": "斜坐在落地窗旁的圆木高脚凳上，双手捧着温热陶瓷马克杯，微微仰头远眺窗外闪光海面。",
     "location": "海景高层公寓客厅，阳台外是晨曦下蔚蓝的海平线",
     "timeOfDay": "初夏清晨七点",
     "lighting": "清透的清晨阳光斜照浅色木地板，海面反射出细碎银白波光",
-    "camera": "略高的三分之二侧面宽幅构图，落地窗框出开阔海景",
+    "camera": "略高的三分之二侧面竖屏构图，落地窗框出开阔海景。",
     "mood": "慵懒、清冽、带着海风咸味与咖啡香气的晨间安宁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "初夏清晨七点的海景公寓，她坐在高脚吧台椅上轻啜黑咖啡，侧脸望向窗外蔚蓝海平线。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,41 +38,40 @@
       "side_view"
     ],
     "promptTokens": [
-      "oceanfront apartment",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "ocean view",
+      "apartment",
       "morning",
-      "sitting",
-      "looking out window",
-      "looking away",
-      "ceramic mug",
-      "black coffee",
+      "sunrise",
+      "tall window",
       "wooden stool",
-      "floor-to-ceiling window",
-      "balcony",
-      "blue ocean",
+      "sitting",
+      "ceramic mug",
+      "holding mug",
+      "looking away",
+      "serene",
+      "relaxed",
+      "turquoise sea",
       "horizon",
-      "newspaper",
-      "glass vase",
-      "white lily",
-      "soft blanket",
-      "woven armchair",
-      "brass spoon",
-      "marble table",
-      "sheer curtains",
-      "framed prints",
-      "coastal ridge",
-      "morning sunlight",
-      "silver reflections",
-      "sea breeze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
+      "dawn sky",
+      "hardwood floor",
+      "sunlight reflection",
+      "cool blue",
+      "warm gold",
+      "airy",
+      "high angle",
       "candid",
-      "depth of field",
-      "photo background"
+      "shallow depth of field",
+      "indoors",
+      "minimal"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits on a slender oak stool beside floor-to-ceiling balcony glass, cradling a matte ceramic mug of black coffee gazing out across the morning ocean horizon. On the windowsill rest a folded newspaper, a vase with one white lily, and a soft blanket draped over an armchair. Everyday home touches include a saucer with a tiny brass spoon, faint condensation rings on the marble side table, and sunlit sheer curtains brushing near her feet. On the left, open balcony doors reveal a steel railing above distant coastal ridges, while on the right pale plaster walls hold minimal framed prints fading into cool interior shade. Crisp silver morning sun contrasts warm wood shadows as sea breeze billows the sheer gauze, captured in a slightly elevated three-quarter candid wide shot with airy depth of field.",
-    "animaCaption": "She sits on a wooden stool by tall balcony glass, holding a ceramic mug of black coffee while looking out at the bright sea. A folded newspaper, glass vase with a white lily, and soft blanket draped on an armchair sit nearby. A saucer, brass spoon, and billowing sheer curtains appear near her feet. Open glass doors frame a distant coastal ridge on the left while pale interior walls recede on the right. Crisp morning sunlight contrasts soft room shade in a slightly elevated candid wide shot.",
+    "promptProse": "She sits sideways on a round wooden stool beside the soaring oceanfront glass, cupping a warm ceramic mug gently in both palms while lifting her gaze toward sparkling morning waves. High across the airy coastal apartment, clear window panes stretch upward revealing pastel dawn clouds floating far over the sea. Along the middle right distance, shimmering turquoise ocean swells glisten brightly beneath the early golden sun rising over the rim. Lower down near the right corner, smooth pale oak floorboards mirror crisp rectangular panes of bright sunrise light. Crisp ocean blue light balances warm honey morning sheen in a slightly elevated vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She sits calmly on a wooden stool beside towering floor-to-ceiling windows overlooking the sea, holding a warm ceramic mug while gazing out toward sparkling water. Overhead, clear glass frames pastel dawn clouds above the ocean. To the right, shimmering turquoise waves gleam above smooth pale hardwood flooring catching crisp sunrise reflections below. Cool coastal blue blends harmoniously with warm morning gold in a vertical candid angle with shallow depth of field. Clean modern lines keep the airy oceanfront apartment serene and bright.",
     "nsfwTokens": [
       "black nightgown",
       "silk slip dress",
@@ -85,37 +84,46 @@
     "nsfwProse": "She wears an inky-black watered-silk slip dress with ultra-thin straps and a high thigh side slit that frames her slender bare legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "glass vase with single white lily on windowsill",
+        "caption": "tall floor-to-ceiling oceanfront window framing pale dawn sky",
         "bbox": [
-          0.46,
-          0.08,
-          0.68,
-          0.24
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "soft blanket draped over woven armchair corner",
+        "caption": "sparkling turquoise ocean horizon glowing under rising sun",
         "bbox": [
-          0.56,
-          0.68,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "white ceramic coffee mug held beside wooden sill",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.92
+          0.99
         ]
       },
       {
-        "caption": "open balcony railing overlooking blue ocean horizon",
+        "caption": "smooth pale hardwood apartment floor catching morning reflection",
         "bbox": [
-          0.16,
-          0.04,
-          0.44,
-          0.28
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

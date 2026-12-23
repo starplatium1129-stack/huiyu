@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_onsen_water_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1492,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chitanda_nsfw_onsen_water_solo",
     "title": "千反田爱瑠 · 神社古泉的清晨水雾",
@@ -15,7 +15,7 @@
     "action": "安静斜倚在温润光滑的天然温泉石壁边，双手轻捧清泉水面，低垂眼眸欣赏飘散的水雾",
     "timeOfDay": "morning",
     "lighting": "清晨金色阳光穿透竹林与浓密白雾，在清澈泉水与湿润青石上折射出晶莹光波",
-    "camera": "略高角度的斜侧广角抓拍，将天然石池、竹林红叶与氤氲热气尽收眼底",
+    "camera": "竖构图微俯水面近景，保留石壁青苔与清晨水雾纵深",
     "mood": "静谧、温润而充满自然禅意的清晨古泉",
     "sceneTags": [
       "morning",
@@ -26,38 +26,42 @@
       "reclining",
       "medium_shot"
     ],
-    "promptProse": "Leaning serenely against smooth moss-kissed natural rock inside a secluded ancient courtyard hot spring, she looks down gracefully while trailing her fingertips through calm steaming warm water. Weathered river boulders and dark wet slate slabs edge the crystal-clear mineral pool around her shoulders. Quiet onsen clutter includes a wooden hinoki water bucket holding a floating dipper, a neatly folded linen cloth set high upon a dry flat boulder, and two stray crimson maple leaves drifting peacefully across the water. To the left, tall green bamboo stalks filter bright shafts of golden morning sunlight piercing billowing white mist, while to the right a traditional wooden shrine fence rises beside stone lanterns glowing softly in the shade. Warm amber sunrise gleams sharply across curling steam ribbons and glittering wet rock textures, captured in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
+    "promptProse": "She reclines calmly against the smooth warm edge of a natural granite hot-spring boulder, cupping clear steaming water lightly in both palms at chest level while her lowered eyes admire drifting ribbons of morning mist. Overhead, drooping mossy cedar boughs arch softly above pale dawn sky glowing gently behind rising vapor. Smooth damp garden boulders and stacked river stones blur gracefully along the rear spring wall. At the bottom edge, translucent emerald spring water ripples outward past mossy stone steps glowing faintly beneath early daylight. Cool misty blue air contrasts warmly with glowing dawn steam at a candid vertical angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "hot spring",
-      "onsen",
-      "natural boulders",
-      "leaning against rock",
-      "looking down",
-      "warm water",
-      "rising steam",
-      "water ripples",
-      "hinoki bucket",
-      "wooden dipper",
-      "folded linen cloth",
-      "maple leaves",
-      "bamboo stalks",
-      "wooden fence",
-      "stone lanterns",
-      "wet slate",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on stone",
+      "natural hot spring",
+      "cupping water",
+      "rippling spring",
+      "eyes lowered",
+      "off-camera gaze",
+      "peaceful smile",
       "morning mist",
-      "sunrise sunbeams",
-      "amber highlights",
-      "emerald shadows",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "ancient shrine",
-      "serene mood"
+      "cedar branches",
+      "mossy rocks",
+      "pale dawn sky",
+      "rising steam",
+      "granite boulder",
+      "emerald water",
+      "submerged steps",
+      "cool blue mist",
+      "warm dawn steam",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "serene garden",
+      "shrine atmosphere",
+      "natural stone",
+      "soft ripples",
+      "tranquil rest"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -68,39 +72,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Leaning against moss-kissed natural rock in an ancient courtyard hot spring, she looks down while trailing her fingertips through steaming warm water. River boulders and dark wet slate line the crystal-clear pool. A hinoki wooden bucket with a dipper, a folded linen cloth on a dry stone, and drifting maple leaves rest nearby. Tall bamboo stalks filter bright morning sunbeams through white mist on the left, while a wooden fence and stone lanterns stand on the right. Warm sunrise shines through curling steam ribbons, framed in a slightly elevated candid wide shot.",
+    "animaCaption": "Resting calmly against a warm natural granite pool edge, she cups clear spring water gently in her palms with her gaze lowered toward soft curling steam. Above, mossy cedar branches hang gracefully beneath a pale luminous morning sky. Along the lower margin, translucent ripples lap over smooth submerged stone steps. Cool misty morning air balances soft warm glowing golden sunrise vapor in candid vertical portrait framing and softly blurred background depth with delicate tonal contrast.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.8,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden hinoki bucket and floating dipper",
+        "caption": "mossy cedar boughs arching gracefully over curling white dawn steam",
         "bbox": [
-          0.64,
-          0.68,
-          0.84,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded linen cloth resting on dry boulder",
+        "caption": "smooth wet granite edge step glowing faintly beneath emerald water",
         "bbox": [
-          0.56,
-          0.14,
-          0.72,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "stone lantern behind bamboo fence",
+        "caption": "translucent rippling spring water corner reflecting pale morning light",
         "bbox": [
-          0.22,
-          0.76,
-          0.56,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

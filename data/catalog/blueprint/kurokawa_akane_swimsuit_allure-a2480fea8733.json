@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3274,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurokawa_akane_swimsuit_allure",
     "characterId": "kurokawa_akane",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "small open spiral notebook and pencil",
+        "caption": "small open spiral notebook",
         "bbox": [
-          0.58,
-          0.42,
-          0.72,
-          0.59
+          0.36,
+          0.68,
+          0.66,
+          0.99
         ]
       },
       {
         "caption": "mirror-smooth ebb tide water reflecting sunset clouds",
         "bbox": [
-          0.54,
-          0.03,
-          0.98,
-          0.97
+          0.68,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "glowing rose and tangerine twilight cloud deck",
+        "caption": "glowing rose",
         "bbox": [
+          0.01,
           0.03,
-          0.04,
-          0.48,
-          0.96
+          0.34,
+          0.97
         ]
       }
     ]

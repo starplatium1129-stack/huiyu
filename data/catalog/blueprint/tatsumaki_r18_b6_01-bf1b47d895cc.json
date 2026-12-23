@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_01",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 1599,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_01",
-    "title": "战栗的龙卷 · 高层公寓暴风雨夜的念动浮空",
+    "title": "战栗的龙卷 · 暴雨夜高层公寓的浮空静望",
     "category": "主控骑乘",
     "characterId": "tatsumaki",
     "description": "S级2位最强超能力者的绝对傲娇。龙卷用念动力掀开标志性的黑色高叉开衩长裙，完全浮空跨坐在你的腰间。翠绿色卷曲短发在念动风暴中飘舞，绿色眼眸带着居高临下的凶狠与掩盖不住的浓郁红晕，双手环抱胸前，娇小却极度诱人的身躯被超能力压制着重重下沉——「看清楚了！我的身体……哪里像小孩子了！……给我好好记住这份重量！」",
-    "location": "高层现代公寓落地窗前·暴风雨夜",
-    "action": "在距离地毯半尺处以念动力轻盈悬浮倚靠窗前沙发上方，微微抱臂傲然侧望窗外雷光",
+    "location": "暴风雨夜电闪雷鸣的高层现代公寓落地窗前",
+    "action": "双臂轻抱胸前悠然悬浮于窗前低矮沙发上方半尺处，微微侧首骄傲望向窗外划破乌云的冷白雷光",
     "timeOfDay": "night",
     "lighting": "绿色念动力照亮近处轮廓，窗外暴雨夜的冷光透入房间",
-    "camera": "dramatic low-angle framing facing the panoramic storm windows, emerald ambient shimmer opposing cool lightning flashes outside",
+    "camera": "竖屏低机位斜拍抓拍，雨痕玻璃与闪电营造强烈高空纵深",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,38 +30,40 @@
       "green_aura",
       "black_dress"
     ],
-    "promptProse": "Torrential rain lashes towering floor-to-ceiling panes inside a sleek minimalist penthouse overlooking a storm-swept metropolis. Hovering effortlessly just above a plush charcoal sofa seat wrapped in a faint shimmering emerald aura, she crosses her arms lightly and tilts her chin upward in composed, haughty poise. Her piercing gaze shifts aside toward brilliant silver lightning forks tearing across thunderhead clouds beyond the wet glass. Sleek matte obsidian side tables, low architectural lighting strips, and dark slate tiles catch vivid green and icy blue reflections across the hushed room. The high-altitude solitude radiates electric tension, balancing commanding supernatural calm against untamed storm energy outside.",
+    "promptProse": "She floats effortlessly just above the low sofa cushions with arms lightly folded, tilting her proud head sideways to observe sharp forks of white lightning tearing through midnight storm clouds. Towering overhead, soaring floor-to-ceiling apartment glass streams heavily with silver raindrops illuminated brilliantly by stormy flashes. Along both slim flanks, sleek dark steel window mullions divide turbulent city skyline clouds from quiet recessed ceiling spots. Below her floating posture, the plush charcoal sofa sits neatly across dark slate flooring reflecting flickering blue storm light. Cold electric lightning flashes contrast warm dim interior amber in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "modern penthouse",
-      "floor to ceiling window",
-      "thunderstorm night",
-      "rain streaked glass",
-      "levitating pose",
-      "emerald energy aura",
-      "charcoal minimalist sofa",
-      "crossed arms",
-      "off-camera gaze",
-      "haughty calm expression",
-      "distant lightning flash",
-      "stormy indigo clouds",
-      "city skyline below",
-      "obsidian side table",
-      "slate tile floor",
-      "dramatic low angle",
-      "green blue contrast",
-      "electric atmosphere",
-      "supernatural tension",
-      "sleek architecture",
-      "sharp reflections",
-      "recessed led strips",
-      "wide composition",
-      "anime illustration",
-      "crisp linework",
-      "rich shadows",
-      "cinematic mood"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "high-rise apartment",
+      "storm",
+      "rain",
+      "lightning",
+      "night",
+      "floating",
+      "levitating",
+      "arms crossed",
+      "proud expression",
+      "looking out window",
+      "looking away",
+      "floor-to-ceiling window",
+      "raindrops on glass",
+      "storm clouds",
+      "steel mullions",
+      "city skyline",
+      "charcoal sofa",
+      "slate floor",
+      "white lightning",
+      "cool blue flash",
+      "warm indoor accent",
+      "dramatic",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -83,7 +85,51 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She floats effortlessly just above the dark cushions of a sleek penthouse sofa during a dramatic midnight thunderstorm. Arms folded coolly across her frame, she holds a faint shimmering emerald halo that lifts nearby loose pages slightly upward. Her sharp eyes angle dismissively sideways toward streaks of bright rain sliding across expansive skyline windows. Distant lightning flashes pierce heavy indigo clouds, throwing crisp icy highlights against polished obsidian tables and slate flooring. Moody architectural lighting frames the high-rise interior in commanding, intimate atmospheric tension.",
-    "compositionIntent": "group"
+    "animaCaption": "She hovers calmly above a minimalist sofa inside a towering apartment, folding her arms lightly while glancing proudly sideways at bright lightning arcing beyond tall glass walls. Rain-streaked panes rise high overhead revealing dense midnight storm clouds flashing white. Slender dark frames border moody skyline silhouettes cleanly along each narrow side. Plush sofa cushions and shadowed slate flooring rest below illuminated sharply by cold storm glare against faint indoor amber in a striking vertical candid framing with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall rain-streaked glass panes lit by bright white lightning",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "sleek dark steel window frame overlooking stormy city clouds",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "recessed ceiling light casting faint amber line near glass",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush low charcoal sofa resting calmly on dark slate floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

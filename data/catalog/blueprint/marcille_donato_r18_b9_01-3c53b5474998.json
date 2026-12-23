@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_r18_b9_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1726,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "marcille_donato_r18_b9_01",
     "title": "玛露希尔 · 迷宫营地篝火帐篷",
     "category": "主控骑乘",
     "characterId": "marcille_donato",
     "description": "地下迷宫深层的安全营地安静温暖，帐篷内挂着柔和魔法提灯，石锅汤气带着安心暖意。",
-    "location": "地下迷宫深处的安全营地帐篷。",
-    "action": "屈膝盘坐在厚实毛毯铺就的营地垫上，双手抱着盛满温汤的木碗，垂眸轻吹热气。",
+    "location": "地下迷宫深处的安全营地帐篷旁",
+    "action": "屈膝盘坐于厚实毛毯铺就的营地垫上，双手稳抱温热木碗轻吹热气",
     "timeOfDay": "night",
     "lighting": "魔法营灯散发金黄暖光，帐外幽冷蓝色洞窟石壁在暗部隐约显现。",
-    "camera": "低角度斜侧抓拍，木碗热气与摊开笔记本在前景轻虚，粗糙岩壁环绕四周。",
+    "camera": "横向广角营地夜景，人物居右倚坐毛毯，左侧篝火暖光与石壁洞穴映衬",
     "mood": "安心、温暖、旅途",
     "sceneTags": [
       "cowgirl",
@@ -29,35 +29,40 @@
       "camp",
       "robe"
     ],
-    "promptProse": "She sits cross-legged atop a thick woven wool blanket inside a sheltered dungeon camp tent, cradling a carved wooden soup bowl with both palms while gazing off-camera at curling warm steam. A glowing glass camp lantern, an iron cooking tripod, and a battered leather journal sit neatly across the stone floor. Scattered dried herbs, wooden spoons, and rolled parchment maps add authentic adventurer clutter. Stacked canvas packs lean along the left tent edge, while the open flap on the right reveals damp ancient cavern masonry receding into cool bluish mist. Rich golden lantern light contrasts vividly with frigid subterranean blues as fragrant soup vapor rises upward, captured from a candid low angle.",
+    "promptProse": "She sits curled comfortably cross-legged atop the thick woven wool blanket spread near the shelter entrance, cradling a brimming carved wooden soup bowl firmly in both palms while leaning forward to blow gently across the rising steam. Rough canvas tent flaps frame her warm alcove just beside sturdy staked birch poles. Close by, glowing firewood crackles within a low ring of smooth darkened river stones. Cool damp limestone cavern walls recede far behind into deep echoing blue-grey shadows. Warm orange campfire light meets cool underground stone shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged",
-      "holding soup bowl",
-      "off-camera gaze",
-      "looking at steam",
-      "dungeon campsite",
-      "expedition tent",
-      "woven wool blanket",
-      "wooden soup bowl",
-      "glass camp lantern",
-      "iron cooking tripod",
-      "leather journal",
-      "dried herbs",
-      "wooden spoons",
-      "rolled maps",
-      "canvas packs",
-      "ancient cavern stone",
-      "damp mist",
-      "warm lantern glow",
-      "cool dungeon blue",
-      "high contrast",
-      "rising steam",
-      "cozy refuge",
-      "adventurous mood",
-      "low angle",
-      "candid framing",
+      "camp tent",
+      "campfire",
+      "cross-legged",
+      "wooden bowl",
+      "holding bowl",
+      "blowing steam",
+      "cave interior",
+      "woven blanket",
+      "stone ring",
+      "glowing embers",
+      "mossy wall",
+      "warm firelight",
+      "cozy night",
+      "underground",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -92,7 +97,42 @@
       "pointy ears"
     ],
     "identityProseOverride": "Marcille Donato from Delicious in Dungeon, with long blonde twintails, a high forehead, pointed ears and green eyes.",
-    "animaCaption": "She sits cross-legged on a heavy wool blanket in an underground camp tent, holding a wooden soup bowl while watching steam rise off-camera. A glowing camp lantern, a small iron stand, and a worn journal rest nearby. Dried herb bundles, carved spoons, and rolled maps enrich the campsite. Packed canvas bags line the left wall, while the parted flap on the right frames damp cool cavern stone. Warm amber lantern glow clashes against deep blue dungeon shadows as soft steam drifts upward, shot from a candid low angle.",
-    "compositionIntent": "group"
+    "animaCaption": "A cozy woman sits cross-legged on a thick woven blanket inside the edge of a camp tent deep underground, supporting a steaming wooden soup bowl carefully in both hands while blowing gently away from the rim. A glowing stone-ringed campfire and damp mossy cavern walls fill the left half of the wide horizontal scene. Sturdy canvas flaps catch dancing golden sparks against cool shadowy limestone receding into quiet depths. Warm firelight balances cool cave darkness with crisp shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling stone-ringed campfire casting lively warm amber sparks upward",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "rough damp cavern wall gleaming softly with deep mossy mineral hues",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "weathered canvas camp tent pitched neatly beside pale timber poles",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

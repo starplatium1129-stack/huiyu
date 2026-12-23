@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "acheron_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3204,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "acheron_lingerie_whisper",
     "characterId": "acheron",
-    "title": "黄泉 · 忘川客舍的解带静夜",
+    "title": "黄泉 · 忘川客舍的月夜茶室",
     "category": "私密内衣",
-    "action": "侧坐在日式榻榻米窗台边，微解开深紫真丝和风晨袍的宽腰带，长发如瀑散落胸前，静静看着窗外孤月，神情清冷静穆带着旅人疲惫卸下后的温柔",
+    "action": "侧坐在日式榻榻米窗台边，一手轻搭低矮木质窗棂，另一手轻抚桌沿瓷杯，静静望向窗外孤月",
     "location": "旅社二层临窗榻榻米茶室",
     "timeOfDay": "深夜",
     "lighting": "清冷如霜的银白月光洒在深紫真丝缎面上，室内只有一盏快燃尽的纸质行灯泛着微弱红晕",
-    "camera": "柔和侧景中景，窗棂斜向投下几何阴影，凸显出旅人的孤寂与卸下心防后的柔和",
+    "camera": "竖幅低机位斜侧构图，浅景深虚化纸拉门与夜色，冷蓝月光与室内微暖茶灯形成对比",
     "mood": "清冷静穆、旅途归客的释然与静谧温存",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜色渐深，忘川客舍外的风声渐渐平息。黄泉褪去沉重的黑衣斗篷，换上一袭幽紫暗纹真丝系带晨袍，内衬半透蕾丝随着微风轻颤。她赤足踩在榻榻米上，微解开腰间系带，侧倚在窗边凝望着暗夜里的残月。察觉到你的脚步声，她微微侧过头，深紫眼眸中闪烁着罕见的安宁——「今夜的梦境不会再有血色……坐下来吧，听听这里的风声就好。」",
     "outfitId": "spider_lily_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,20 +37,76 @@
       "quiet_solace"
     ],
     "promptTokens": [
-      "silk kimono robe",
-      "untied sash",
-      "sheer lace slip",
-      "sitting",
-      "holding teacup",
+      "1girl",
+      "solo",
+      "seated",
       "tatami room",
-      "moonlit window",
-      "quiet gaze",
-      "midnight"
+      "wooden window sill",
+      "ceramic teacup",
+      "looking away",
+      "calm expression",
+      "night sky",
+      "moonlight",
+      "shoji screen",
+      "cedar lattice",
+      "hinoki tray",
+      "stoneware teapot",
+      "woven mat",
+      "cool blue light",
+      "warm dim lamp",
+      "quiet mood",
+      "restful atmosphere",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "natural textures",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful night",
+      "gentle shadows"
     ],
     "negativeTokens": [],
-    "promptProse": "Acheron relaxing late at night within a secluded traditional inn room. She wears a luxurious deep violet silk kimono-inspired wrap robe loosely tied, revealing a delicate black sheer lace chemise beneath. Perched along the edge of a tatami window frame washed in silver lunar light, she turns her crimson-hued gaze with quiet serenity, welcoming companionship in the stillness.",
-    "animaCaption": "Acheron sits beside a paper shoji window in a secluded inn, holding a cup of tea as pale moonlight falls across the tatami.",
+    "promptProse": "She sits quietly sideways on a woven tatami cushion beside the low timber window sill, resting one palm along the warm cedar frame and brushing her fingertips softly against a ceramic teacup anchored on the sill while gazing off toward the pale moonlit sky. High above, slatted cedar transom lattices frame quiet nocturnal indigo sky filtering across shadowed shoji eaves. Along the bottom-left floor corner, a smooth dark hinoki tray holds calm still shadows beside the tatami seam. At the bottom-right corner, a small glazed stoneware teapot rests peacefully atop a folded woven mat. Cool silvery window moonlight softens against faint warm amber indoor glow in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits serenely angled on woven tatami beside a low wooden window ledge, steadying one hand on the cedar sill and resting her other fingers near a ceramic teacup while gazing off into the calm lunar night. High overhead, slatted timber eaves frame dark indigo twilight. A polished hinoki tray sits neatly along the bottom-left floor while a glazed stoneware teapot rests at the bottom-right. Cool silver moonlight blends quietly with dim amber room glow in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted cedar eaves transom",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark hinoki wooden tray",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glazed stoneware teapot",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

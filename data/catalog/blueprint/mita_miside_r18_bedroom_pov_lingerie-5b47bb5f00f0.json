@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_r18_bedroom_pov_lingerie",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19138,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mita_miside_r18_bedroom_pov_lingerie",
     "characterId": "mita_miside",
@@ -99,37 +99,37 @@
       {
         "caption": "frosted brass amber wall sconce glowing softly",
         "bbox": [
-          0.06,
-          0.72,
-          0.36,
-          0.9
+          0.16,
+          0.7,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "plush cream bed with layered cotton pillows",
         "bbox": [
-          0.46,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "timber nightstand with digital clock and book",
+        "caption": "timber nightstand with digital clock",
         "bbox": [
-          0.44,
-          0.7,
-          0.72,
-          0.94
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "wooden headboard molding with framed wall sketch",
         "bbox": [
-          0.04,
-          0.06,
-          0.44,
-          0.42
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

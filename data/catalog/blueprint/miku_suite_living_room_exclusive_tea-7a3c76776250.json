@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miku_suite_living_room_exclusive_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2215,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "miku_suite_living_room_exclusive_tea",
     "characterId": "izayoi_miku",
@@ -65,30 +65,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "tiered pastry tray and teacups on marble coffee table",
+        "caption": "tiered pastry tray",
         "bbox": [
           0.6,
-          0.44,
-          0.86,
-          0.72
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "floor-to-ceiling window overlooking dusk city skyline",
         "bbox": [
-          0.09,
-          0.66,
-          0.72,
-          0.96
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "minimalist arc lamp beside sculpted plaster wall",
         "bbox": [
-          0.1,
-          0.02,
-          0.66,
-          0.24
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_park_bench_script_reading",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1879,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chizuru_park_bench_script_reading",
     "characterId": "mizuhara_chizuru",
@@ -77,28 +77,28 @@
       {
         "caption": "weathered wooden park bench with iron armrests",
         "bbox": [
-          0.52,
-          0.06,
-          0.94,
-          0.92
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "open printed script held in hand",
         "bbox": [
-          0.46,
-          0.34,
-          0.64,
-          0.56
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       },
       {
-        "caption": "sunlit maple tree canopy and gravel path",
+        "caption": "sunlit maple tree canopy",
         "bbox": [
-          0.02,
-          0.02,
-          0.56,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

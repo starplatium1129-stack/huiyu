@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_backless_gown_balcony_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2656,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amau_ako_backless_gown_balcony_breeze",
     "characterId": "amau_ako",
@@ -13,45 +13,49 @@
     "category": "私享时刻",
     "description": "满月之夜的古典宫殿露台上，她斜倚着雕刻精致的大理石栏杆，侧头远眺下方灯火点点的花园喷泉。",
     "action": "斜倚大理石露台栏杆，侧头远眺月光下的庭院与远山",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "满月之下的古典宫殿大理石露台",
     "timeOfDay": "night",
     "lighting": "清冷皎洁的银白月光与拱门内透出的暖琥珀色吊灯光辉形成鲜明冷暖对比",
-    "camera": "略低角度四分之三宽幅构图，囊括夜空满月与露台透视",
+    "camera": "竖构图平视略偏侧的纵向人像取景，借石柱与栏杆建立纵深，柔化远处月夜山影",
     "mood": "高雅、静谧而微凉",
-    "promptProse": "She leans calmly against the carved white marble balustrade of an elevated classical terrace, looking away across the moonlit gardens toward distant rolling hills. A slender fluted crystal glass rests on the wide stone ledge beside a small silver coaster and a single pale gardenia bloom. Subtle terrace details include fine weathered cracks in the stone floor, wind-scattered petals, and a soft woven throw resting across a curved iron bench. To the left, tall arched glass doors glow warmly from a distant chandelier interior; to the right, manicured cypress alleys and a shimmering marble fountain stretch beneath the full moon. Cool silver moonlight contrasts sharply with amber doorway warmth as night breeze ripples the garden foliage, framed in a low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She leans sideways against a cool carved marble balustrade, both forearms resting steadily on the stone coping while her gaze drifts outward toward distant moonlit gardens. High above, a luminous full moon hangs inside a vast deep indigo night sky dotted with sparse drifting clouds. Flanking the vertical frame, a fluted classical marble column catches crisp silver light on the left while a delicate wrought iron wall sconce casts faint amber warmth along stone masonry on the right. Underfoot, weathered marble terrace tiles in muted stone tones carry elongated soft shadows from the railing. Silvery moonlight plays gently against warm lantern highlights in a candid vertical side perspective softened by shallow depth of field.",
     "promptTokens": [
-      "leaning against balustrade",
+      "1girl",
+      "solo",
+      "leaning",
+      "balcony",
+      "marble balustrade",
+      "forearms on railing",
+      "profile view",
       "looking away",
-      "off-camera gaze",
-      "marble terrace",
-      "carved balustrade",
-      "full moon",
-      "crystal glass",
-      "silver coaster",
-      "gardenia bloom",
-      "iron bench",
-      "woven throw",
-      "fallen petals",
-      "arched glass doors",
-      "chandelier glow",
-      "cypress trees",
-      "marble fountain",
-      "moonlit garden",
-      "distant hills",
-      "silver moonlight",
-      "amber doorway light",
-      "warm and cool contrast",
       "night breeze",
-      "classical architecture",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "elegant atmosphere"
+      "calm expression",
+      "full moon",
+      "indigo night sky",
+      "classical terrace",
+      "fluted column",
+      "marble column",
+      "wall sconce",
+      "wrought iron",
+      "stone masonry",
+      "marble tiles",
+      "courtyard shadows",
+      "silver moonlight",
+      "warm amber accent",
+      "cool night atmosphere",
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against the carved marble balustrade of a classical terrace, looking away toward moonlit gardens and distant hills. A fluted crystal glass rests on the stone ledge beside a silver coaster and a white bloom. Fine stone cracks, fallen petals, and a woven throw on an iron bench add quiet detail. Arched doors glow warmly on the left, while cypress alleys surround a fountain on the right. Cool moonlight contrasts with amber interior warmth as breeze moves the leaves in a low-angle wide shot.",
+    "animaCaption": "She rests lazily sideways against a pale marble balcony balustrade, leaning both forearms firmly on the curved stone rim. Her head turns slightly off-camera, taking in the tranquil night breeze and distant shadowed garden silhouettes. Above rises an expansive indigo sky illuminated by a bright full moon, bordered on the left by a carved fluted column. On the right glows a faint wrought iron wall sconce above weathered marble terrace tiles. Cool silver moonlight contrasts gently with soft warm stone reflections in a candid vertical frame with shallow focus.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,37 +72,46 @@
     ],
     "nsfwProse": "She wears a midnight-blue backless evening gown with a dramatic bare back, high side slit, and a slender silver necklace.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.86,
-      0.6
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "crystal glass and pale gardenia bloom on stone ledge",
+        "caption": "luminous full moon suspended inside a deep indigo night sky",
         "bbox": [
-          0.46,
-          0.58,
-          0.64,
-          0.74
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "arched glass doors glowing with warm amber light",
+        "caption": "carved classical marble column catching cool silver moonlight along its fluting",
         "bbox": [
-          0.1,
-          0.04,
-          0.78,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "moonlit marble fountain nestled among cypress trees",
+        "caption": "ornate wrought iron wall sconce radiating faint amber warmth against pale stone",
         "bbox": [
-          0.36,
-          0.68,
-          0.66,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered checkerboard marble terrace tiles reflecting soft nocturnal shadows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

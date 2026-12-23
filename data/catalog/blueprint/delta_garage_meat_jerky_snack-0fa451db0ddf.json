@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_garage_meat_jerky_snack",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2517,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "delta_garage_meat_jerky_snack",
     "characterId": "delta_shadow",
@@ -12,80 +12,93 @@
     "title": "德尔塔 · 仓储木箱的特级肉干",
     "category": "工坊日常",
     "description": "挑高宽阔的木质仓库里，她盘腿坐在高高的货箱顶端，低头专注地咬着风干肉干，周围堆满绳索与滑轮。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "堆满巨型货箱与滑轮的木质补给仓库",
     "action": "盘腿坐在高耸的木箱顶上，双手抓着一块肉干放进嘴边，眼神紧盯着剩余的零食纸包",
     "timeOfDay": "afternoon",
     "lighting": "高处气窗倾泻下粗壮的午后阳光束，照亮飘浮的木屑与微尘",
-    "camera": "略微仰拍的斜向广角，凸显仓库高度与层叠木箱结构",
+    "camera": "竖构图低角度微仰拍，突出高耸木质货箱与滑轮梁纵深",
     "mood": "充满野性活力、松弛而带点憨趣的工坊午后",
-    "promptProse": "Sitting cross-legged atop a towering wooden cargo crate, she looks down eagerly at a thick strip of smoked jerky held in both hands while chewing happily. An open oiled-paper parcel and a heavy burlap grain sack rest beside her knee on the plank surface. Scattered around the crate ledges sit coiled hemp ropes, a brass-hinged iron lantern, and a handful of bent wooden shipping wedges. To the left, stacked supply boxes climb toward exposed timber rafters fitted with iron rope pulleys, while to the right a tall arched warehouse door casts a sharp parallelogram of golden light across the dusty floorboards. Thick afternoon sunbeams slice through drifting sawdust particles as a loose rope swings faintly, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
+    "promptProse": "She sits cross-legged atop a towering sturdy wooden supply crate, holding a strip of dried meat jerky up near her mouth with both hands while her eager focused eyes dart down to the open brown paper snack packet resting steadily beside her knee. High overhead, rustic heavy timber ceiling trusses carry dusty iron pulley wheels softly backlit by high warehouse clerestory windows. Flanking both narrow edges, towering stacked crate walls recede in deep vertical layers of rough pine wood grain. Below the elevated crate corner, sunlit timber planks hold coiled hemp rope resting neatly on the shadowed warehouse floor down to the lower margin. Warm golden clerestory sunbeams contrast crisply with cool dusty warehouse shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "wooden warehouse",
-      "cargo crate",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting cross-legged",
+      "wooden supply crate",
+      "eating jerky",
+      "holding with both hands",
+      "paper snack bag",
+      "eager gaze",
+      "off-camera gaze",
       "looking down",
-      "smoked jerky",
-      "oiled paper parcel",
-      "burlap sack",
-      "hemp rope",
-      "iron lantern",
-      "shipping wedges",
-      "timber rafters",
-      "rope pulleys",
-      "arched doorway",
-      "dusty floorboards",
-      "sawdust",
-      "afternoon sunbeams",
-      "golden light",
-      "deep shadows",
-      "warm wood grain",
-      "volumetric lighting",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "rustic workshop",
-      "relaxed energy"
+      "wooden warehouse",
+      "afternoon",
+      "timber trusses",
+      "iron pulley",
+      "clerestory window",
+      "stacked pine crates",
+      "coiled hemp rope",
+      "plank floor",
+      "warm sunbeams",
+      "cool dusty shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "low angle",
+      "playful appetite",
+      "rustic setting",
+      "rough wood grain",
+      "lively mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting cross-legged atop a tall wooden cargo crate, she looks down eagerly at a thick strip of smoked jerky held in both hands. An open oiled-paper parcel and a heavy burlap sack sit beside her knee. Coiled hemp ropes, an iron lantern, and wooden shipping wedges clutter the nearby ledges. Stacked crates rise along the left beneath timber rafters and rope pulleys, while golden light enters from a tall warehouse door on the right. Bright sunbeams cut through drifting sawdust as a hanging rope sways slightly, framed in a low-angle three-quarter wide shot.",
+    "animaCaption": "Seated cross-legged high on a sturdy wooden crate, she holds a piece of meat jerky to her mouth with both hands while staring intently down at an open paper snack bag resting on the wood beside her. Above, dusty timber trusses support iron pulley wheels lit by high sunlit windows. Narrow side frames hold stacked pine crates rising cleanly over coiled rope on plank floors. Warm window sunbeams balance cool warehouse shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.16,
-      0.36,
-      0.66,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open oiled-paper parcel of jerky",
+        "caption": "heavy rustic timber ceiling trusses holding dusty iron pulley wheels",
         "bbox": [
-          0.54,
-          0.6,
-          0.66,
-          0.72
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "coiled hemp rope and iron lantern",
+        "caption": "tall stacked rough pine supply crates receding along the left margin",
         "bbox": [
-          0.7,
-          0.16,
-          0.88,
-          0.32
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "iron rope pulley hanging from timber rafter",
+        "caption": "vertical weathered plank wall edge bordered by shadowed crate slats",
         "bbox": [
-          0.1,
-          0.14,
-          0.32,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "coiled thick hemp rope resting squarely on dusty wooden floorboards",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

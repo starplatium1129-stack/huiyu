@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 806,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "轻靠并双手撑在梳妆木桌边缘，微偏头温柔望向桌上的鲜花花瓶与柔和镜影。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "斜侧微低构图，借前景花瓶与柔焦窗帘营造优雅纵深",
+    "camera": "竖屏斜侧微低抓拍，借前景花瓶与柔焦窗帘营造优雅纵深，浅景深。",
     "category": "更衣事故",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -27,37 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "dark_green_velvet_gown",
-    "promptProse": "She leans forward resting both palms against the smooth edge of an antique carved dressing table, turning her head aside as her gentle gaze settles on a glass vase of fresh white roses perched on the tabletop. A framed oval tabletop mirror catches diffused sunlight beside a porcelain trinket tray and a fine wooden hairbrush waiting beside a folded card. Two fallen rose petals curl on the polished varnish, faint golden reflection streaks slide across the beveled mirror glass, and a small glass perfume atomizer rests saskew near the corner. A paneled cream wall and gilded picture molding frame the left recess, while tall draped curtains on the right filter rich afternoon sunlight glowing over leafy garden treetops outside. Soft warm window rays mingle smoothly with cool ivory interior shadows as curtains breathe lightly in breeze, captured from a candid angled perspective.",
+    "promptProse": "She rests lightly against a carved wooden vanity table with both hands braced along the beveled rim while turning her head softly toward a crystal flower vase catching afternoon light. Above her, a gilded oval wall mirror reflects sheer ivory window curtains billowing gently under golden sunbeams. Along the lower left corner, a cut-glass vase holds pale blush peonies beside scattered fallen petals on polished mahogany. At the lower right margin, a brass tray displays small frosted perfume bottles catching warm diagonal window highlights. Golden afternoon sunlight blends with soft cream interior shadows in a vertical candid angle with delicate shallow depth of field.",
     "promptTokens": [
-      "leaning on wooden table",
-      "off-camera gaze",
-      "looking at white roses",
-      "antique dressing table",
-      "glass vase white roses",
-      "oval beveled mirror",
-      "porcelain trinket tray",
-      "wooden hairbrush",
-      "folded paper note card",
-      "fallen rose petals",
-      "glass perfume atomizer",
-      "cream paneled wall",
-      "gilded picture molding",
-      "tall draped curtains",
-      "leafy garden treetops",
-      "warm afternoon sunlight",
-      "cool ivory shadows",
-      "soft diffused highlights",
-      "gentle curtain sway",
-      "tender serene mood",
-      "refined quiet warmth",
-      "candid oblique angle",
-      "soft floral foreground",
-      "shallow depth of field",
+      "vertical composition",
       "photo background",
-      "cinematic sunlit palette",
-      "polished wood reflections"
+      "blurred background",
+      "shallow depth of field",
+      "preparation room",
+      "wooden vanity",
+      "oval mirror",
+      "sheer curtains",
+      "afternoon sunlight",
+      "glass vase",
+      "pale peonies",
+      "fallen petals",
+      "brass tray",
+      "perfume bottles",
+      "mahogany wood",
+      "leaning posture",
+      "hands on edge",
+      "gentle glance",
+      "candid framing",
+      "warm sunlight",
+      "cream shadows",
+      "elegant interior",
+      "soft bokeh",
+      "floral arrangement",
+      "polished surface",
+      "golden glare",
+      "quiet afternoon",
+      "graceful mood",
+      "vintage trim",
+      "airy warmth"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -73,40 +76,40 @@
       "open_back"
     ],
     "timeOfDay": "afternoon",
-    "title": "玛夏 · 舞会准备室午后的温柔回眸",
-    "animaCaption": "She leans gently with both palms against an antique wooden dressing table, smiling warmly toward a glass vase of white roses. An oval tabletop mirror reflects soft light beside a porcelain trinket tray, a wooden hairbrush, and a folded note card. Two fallen rose petals rest on dark wood, bright glare touches the beveled mirror, and a perfume bottle rests nearby. Cream wall paneling lines the left while draped curtains filter golden afternoon sun over garden trees on the right. Warm sunlit beams blend smoothly with gentle ivory shadows as curtains sway lightly, shot from a candid oblique angle.",
+    "title": "舞会准备室午后的温柔回眸",
+    "animaCaption": "Leaning softly against an antique wooden vanity, she rests both palms on the smooth beveled rim while glancing sideways at bright flowers. An ornate oval mirror overhead catches soft billowing folds of sunlit cream window drapery. Fresh pale blush peonies spill delicately from a clear glass vase at the lower left edge. Small frosted glass bottles sparkle atop a polished brass tray on the lower right. Warm afternoon sunbeams soften the elegant room in a vertical shallow-focus frame.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass vase of fresh white roses beside a beveled oval tabletop mirror",
+        "caption": "gilded oval wall mirror reflecting bright sheer ivory curtains",
         "bbox": [
-          0.34,
-          0.6,
-          0.78,
-          0.88
-        ]
-      },
-      {
-        "caption": "cream paneled interior wall with delicate gilded molding on the left",
-        "bbox": [
-          0.06,
-          0.02,
-          0.82,
-          0.26
-        ]
-      },
-      {
-        "caption": "tall sunlit window curtains softly glowing with afternoon garden light",
-        "bbox": [
-          0.06,
-          0.7,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "clear cut-glass vase filled with soft pale blush peonies",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished brass tray holding frosted glass perfume bottles",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

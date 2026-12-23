@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rias_morning_boyfriend_shirt_coffee",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1275,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rias_morning_boyfriend_shirt_coffee",
     "title": "莉雅丝 · 晨光微熹的咖啡时光",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "steel espresso machine and toast board on island",
+        "caption": "steel espresso machine",
         "bbox": [
           0.46,
           0.56,
@@ -84,7 +84,7 @@
         ]
       },
       {
-        "caption": "cream upper cabinets and glass spice jars",
+        "caption": "cream upper cabinets",
         "bbox": [
           0.1,
           0.03,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "taihou_seaside_sunset_breeze_bikini",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1077,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "taihou_seaside_sunset_breeze_bikini",
     "title": "大凤 · 暮色海潮的温柔回望",
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "a woven straw basket and folded linen cloth on a dry rock",
+        "caption": "a woven straw basket",
         "bbox": [
           0.58,
           0.68,
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "glistening wet pebbles and clam shells along the receding foam",
+        "caption": "glistening wet pebbles",
         "bbox": [
           0.76,
           0.08,

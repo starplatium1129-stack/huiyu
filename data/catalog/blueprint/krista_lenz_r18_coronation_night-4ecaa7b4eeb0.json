@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_coronation_night",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 999,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "斜倚在白石廊柱边，一手轻抚放在石栏上的金色小王冠，侧首安静望向廊外辽阔云空",
+    "action": "斜倚在白石廊柱边，一手轻抚放在石栏上的金色小王冠，侧首安静望向廊外辽阔云空。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "低角度广角纵深构图，展现连绵拱门与壮丽云天的宏伟比例",
+    "camera": "低角度竖屏纵深构图，展现连绵拱门与壮丽云天的宏伟比例。",
     "category": "成人",
     "characterId": "krista_lenz",
     "coverageTags": [],
@@ -23,36 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_halter_gown",
-    "promptProse": "She leans gracefully against a fluted white marble column in a grand sunlit colonnade, looking away toward distant rolling clouds while resting her fingers beside a slender golden crown on the stone parapet. Foreground details feature polished veined marble tiles, carved floral relief stone, and a small velvet cushion supporting the gleaming diadem. Subtle royal clutter includes faint dust motes floating in sunbeams, fallen white blossom petals drifted inside, and a rolled parchment scroll sealed with wax. Towering sunlit arches stretch deeply along the left corridor while manicured palace rooftops and open bright sky extend across the right background. Radiant daylight cuts cleanly into cool marble shadows as light wind glides through the arches, captured in a low-angle three-quarter wide shot.",
+    "promptProse": "She leans gently against the smooth white marble pillar, resting her fingertips softly against a small golden circlet on the stone ledge while gazing out toward the bright clouds. High overhead, soaring marble archways open dramatically onto a vast pale blue sky filled with sunlit drifting clouds. Flanking her left side, carved white limestone columns rise majestically in sequence along the airy palace gallery. Along her right side, the delicate gold circlet glistens quietly on the warm balustrade above sunlit checkered marble tiles below. Crisp sky blue air balances radiant warm marble light in a low vertical candid framing with gentle shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "palace corridor",
+      "colonnade",
+      "marble arches",
+      "blue sky",
+      "clouds",
+      "leaning on pillar",
+      "touching crown",
+      "golden circlet",
       "looking away",
-      "sunlit colonnade",
-      "white marble column",
-      "golden crown",
-      "velvet cushion",
-      "stone parapet",
-      "veined marble floor",
-      "carved floral relief",
-      "blossom petals",
-      "sealed parchment scroll",
-      "grand arches",
-      "palace rooftops",
-      "rolling clouds",
-      "radiant daylight",
-      "cool marble shadows",
-      "floating dust motes",
-      "light breeze",
-      "royal grandeur",
-      "quiet dignity",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "crisp highlights",
-      "classical fantasy"
+      "serene",
+      "regal",
+      "checkered floor",
+      "balustrade",
+      "white marble",
+      "warm sunlight",
+      "cool sky",
+      "airy",
+      "tall architecture",
+      "low angle",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "daytime",
+      "open air"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "palace",
@@ -68,39 +72,48 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 王宫阳光长廊的静谧",
-    "animaCaption": "She leans against a white marble column in a sunlit colonnade, looking away at bright clouds while touching a golden crown resting on the parapet. Veined marble tiles and a velvet cushion hold the spotlight in front. Drifted blossom petals and a sealed parchment scroll rest nearby. Grand carved arches recede along the left while palace rooftops and bright sky open across the right. Radiant sun carves deep marble shadows, framed in a low-angle wide shot.",
+    "animaCaption": "She leans gracefully beside a white marble pillar along a sunlit palace colonnade, lightly touching a small golden circlet while gazing out toward drifting clouds. Overhead, soaring stone arches open onto a vast blue sky filled with bright cumulus clouds. On both sides, carved columns frame the checkered marble floor stretching down the quiet corridor below. Warm sun on marble meets cool sky light in a low vertical candid angle with shallow depth of field. Long sunlit shadows sweep gracefully across the marble tiles, underscoring the airy height of the gallery.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "golden crown resting on velvet cushion",
+        "caption": "soaring marble arcade archway framing sunlit cumulus clouds",
         "bbox": [
-          0.54,
-          0.54,
-          0.72,
-          0.74
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "fluted white marble colonnade arch",
+        "caption": "carved white limestone colonnade column lit by dawn",
         "bbox": [
-          0.09,
-          0.02,
-          0.78,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "sunlit palace rooftops under bright clouds",
+        "caption": "small golden circlet resting upon warm stone balustrade",
         "bbox": [
-          0.14,
-          0.7,
-          0.52,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit checkered marble corridor floor fading in mist",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

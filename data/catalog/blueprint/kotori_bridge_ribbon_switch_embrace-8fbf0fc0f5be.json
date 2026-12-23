@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_bridge_ribbon_switch_embrace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2251,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kotori_bridge_ribbon_switch_embrace",
     "characterId": "kotori_itsuka",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "curved tactical console edge with holographic clipboard and small dish of lollipops",
+        "caption": "curved tactical console edge with holographic clipboard",
         "bbox": [
           0.56,
           0.14,
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "caption": "panoramic glass canopy overlooking crimson and violet sunset clouds",
+        "caption": "panoramic glass canopy overlooking crimson",
         "bbox": [
           0.06,
           0.64,

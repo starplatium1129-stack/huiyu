@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19153,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
     "characterId": "hiyuki_wuwa",
     "title": "绯雪 · 飞雪樱林古社的铃音祈舞",
     "category": "节日庆典",
-    "action": "跪坐于落雪与绯樱飘落的朱红古社石阶前，轻摇金色神乐铃仰望飞樱",
+    "action": "跪坐于落雪与绯樱飘落的朱红古社石阶前，轻摇金色神乐铃仰望飞樱。",
     "location": "朱红鸟居、寒雪与逆季绯樱同绽的苇原古老神社境内",
     "timeOfDay": "黄昏",
     "lighting": "暮色紫蓝冷光与社殿灯笼暖橙交织，落雪与绯樱逆光发亮",
-    "camera": "low-angle three-quarter view, candid wide shot, depth of field",
+    "camera": "竖构图低角度仰拍，高耸朱红鸟居与樱枝占据上部空间，柔和景深虚化飘落花雪。",
     "mood": "神圣、空灵、雪樱交映的黄昏祈愿感",
     "adult": false,
     "sampleRating": "All",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "暮色中寒雪与逆季绯樱同时飘落于朱红鸟居古社，她跪坐在落满花瓣与薄雪的石阶前，轻摇金色神乐铃仰望飞舞樱雪。",
     "outfitId": "crimson_sakura_furisode",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "formal"
     ],
@@ -36,32 +36,36 @@
       "twilight"
     ],
     "promptTokens": [
-      "kneeling on stone step",
-      "looking upward sideways",
-      "holding brass ritual bell",
-      "ancient wooden shrine",
-      "vermilion torii gate",
-      "off-season cherry blossoms",
-      "falling snowflakes",
-      "stone lantern glow",
-      "wooden offering box",
-      "damp pink petals",
-      "scattered pine needles",
-      "weathered stone treads",
-      "near her feet",
-      "ancient cedar trunks",
-      "lit paper lanterns",
-      "layered shrine eaves",
-      "twilight mist",
-      "warm orange lantern light",
-      "cool indigo dusk",
-      "drifting petals",
-      "tactile stone surface",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "mythic shrine atmosphere"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "kneeling",
+      "looking up",
+      "holding golden bell",
+      "ceremonial bell",
+      "graceful posture",
+      "serene smile",
+      "ancient shrine",
+      "vermilion torii",
+      "sakura branches",
+      "falling petals",
+      "falling snow",
+      "shrine pillar",
+      "lattice screen",
+      "stone steps",
+      "damp granite",
+      "scattered petals",
+      "dusk sunlight",
+      "warm amber glow",
+      "cool twilight blue",
+      "festive stillness",
+      "cinematic contrast",
+      "soft haze"
     ],
     "negativeTokens": [
       "modern city",
@@ -70,43 +74,52 @@
       "hanging temple bell",
       "top loop handle"
     ],
-    "promptProse": "She kneels gracefully on the weathered stone step before an ancient wooden shrine, lifting a brass ritual bell softly while gazing upward sideways at drifting cherry petals and snow. A carved wooden offering box, a glowing stone lantern, and a snow-dusted vermilion torii pillar rise in the foreground and midground. Thin patches of fresh snow mingle with damp pink petals and tiny pine needles scattered across the stone treads near her feet. On the left, cedar trunks and cherry branches stretch across the dusk sky; on the right, lit paper lanterns line the stone path; in the background, dark shrine eaves rise through winter mist. Warm orange lantern light cuts through cool indigo twilight as petals and snowflakes tumble diagonally, captured from a low-angle three-quarter wide shot with soft depth of field.",
-    "animaCaption": "She kneels on a weathered stone step at an ancient shrine, softly ringing a brass ritual bell while looking upward sideways at drifting petals and snow. A wooden offering box, a glowing stone lantern, and a snow-dusted vermilion torii pillar frame the space around her. Damp cherry petals, thin snow patches, and stray pine needles cover the stone edges near her feet. Gnarled flowering branches lean from the left, warm paper lanterns line the right path, and dark shrine eaves loom behind in dusk mist. Amber lantern glow contrasts cool twilight as petals and snowflakes drift past in a low-angle wide shot.",
+    "promptProse": "Kneeling gracefully on the broad weathered stone steps, she lifts a golden ceremonial bell handle carefully with one hand while tilting her chin upward to watch drifting blossom petals. Rising above her, crimson sakura branches mingle with delicate falling snowflakes beneath the tall crossbeam of a vermilion torii gate. To the left stands a mossy wooden lantern column dusted with frost, balanced on the right by vermilion shrine latticework glowing warmly from dusk braziers. Along the bottom edge, pale granite stair treads hold scattered pink petals beside melted snow patches. Warm dusk gold illuminates crimson petals against cool twilight blue in a vertical candid upward angle with shallow depth of field.",
+    "animaCaption": "She kneels gracefully on ancient stone shrine steps, raising a golden ceremonial handbell gently while tilting her head upward toward drifting petals. Above her, vermilion torii beams cross beneath blooming winter sakura branches and falling snowflakes. A frosted wooden shrine pillar borders the left edge, opposite glowing vermilion lattice panels on the right. Scattered pink petals rest across damp granite treads along the bottom margin. Warm sunset gold balances cool winter twilight in a vertical candid low-angle frame with soft blur.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a weathered stone lantern glowing warmly on the left",
+        "caption": "Vermilion torii crossbeam framed by blooming sakura branches",
         "bbox": [
-          0.36,
-          0.08,
-          0.78,
-          0.25
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "a snow-dusted vermilion torii pillar on the right",
+        "caption": "Mossy frosted wooden pillar beside the shrine stairs",
         "bbox": [
-          0.08,
-          0.77,
-          0.86,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "a wooden offering box behind scattered petals",
+        "caption": "Vermilion shrine lattice screen glowing softly at dusk",
         "bbox": [
-          0.46,
-          0.62,
-          0.69,
-          0.76
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "Damp granite stair tread scattered with pink petals",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

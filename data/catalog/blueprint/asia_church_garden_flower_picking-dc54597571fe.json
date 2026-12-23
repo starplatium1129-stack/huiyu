@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_church_garden_flower_picking",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2232,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asia_church_garden_flower_picking",
     "characterId": "asia_argento",
@@ -12,72 +12,92 @@
     "title": "爱西亚 · 教堂庭院草坪俯身编织雏菊花环",
     "category": "现代日常",
     "description": "晴朗午后的宁静教堂庭院野花盛开，爱西亚屈膝轻蹲在铺满阳光的三叶草草坪上，低头微笑着双手灵巧地把刚采摘的嫩黄与纯白雏菊编织成一只小巧花环。身旁草地上放着编织藤篮、盛满鲜花的麻布巾与一把小巧花艺剪刀，草叶间散落着几朵零星雏菊、一本合上的袖珍祈祷书与一只旧草帽，左侧斑驳大树洒下摇曳树影，右侧则是沐浴在金色日光中的古老白石小礼拜堂与铁艺栅栏。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光斑驳的古老教堂庭院野花草坪",
     "action": "屈膝轻蹲在教堂庭院野花草坪上，低头微笑着将刚采摘的雏菊编织成花环",
     "timeOfDay": "afternoon",
     "lighting": "午后树荫筛落的温暖斑驳日光与柔和草地反光",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
+    "camera": "竖幅庭院人像构图，略微俯拍的自然近景，借斑驳树荫与石墙拱窗营造通透纵深浅景深。",
     "mood": "恬静纯净充满暖意的教堂午后草坪",
-    "promptProse": "She kneels lightly on a sunlit wildflower-dotted clover lawn in the quiet church courtyard, looking down with a tender, happy smile as her fingers weave freshly picked yellow and white daisies into a delicate flower crown. Resting on the grass beside her are a shallow woven wicker basket brimming with cut daisies, a folded linen cloth, and small metal garden snips. Scattered loose petals, a closed pocket prayer book, and a ribboned woven sun hat lie casually across the dappled lawn nearby. Leafy courtyard oaks cast soft shifting tree shadows across the grass to the left, while the weathered pale stone facade and arched wooden door of the little chapel glow warmly in the afternoon sun on the right. Warm golden sunlight filters through the leaves and brightens the fresh yellow blooms; framed from a slightly elevated three-quarter candid wide angle.",
+    "promptProse": "She crouches lightly on the soft sunlit lawn with knees bent comfortably together, both hands delicately weaving slender green stems into a fresh daisy crown while her gentle smiling gaze stays fixed downward off-camera. High overhead, a leafy summer canopy filters bright afternoon sunshine into dancing patches against a crisp cerulean sky. Along the left side, a weathered limestone chapel wall bears soft climbing ivy while a quiet wrought-iron bench rests peacefully beneath dappled shadows to the right. Across the lower foreground, lush green clover grass studded thickly with tiny white daisies cushions the garden floor beneath her posture. Warm golden sunspots contrast cleanly with cool leafy green shade, shot from a candid slightly high vertical angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "on grass",
+      "1girl",
+      "solo",
+      "crouching",
+      "weaving flowers",
       "looking down",
-      "making flower crown",
-      "daisies",
-      "yellow flowers",
-      "white flowers",
-      "gentle smile",
-      "wicker basket",
-      "linen cloth",
-      "garden snips",
-      "pocket book",
-      "clover lawn",
-      "wildflowers",
-      "church courtyard",
-      "stone chapel",
-      "oak trees",
-      "outdoors",
+      "off-camera gaze",
+      "daisy crown",
+      "church garden",
       "afternoon",
       "dappled sunlight",
-      "warm sunlight",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "tree canopy",
+      "blue sky",
+      "limestone wall",
+      "green ivy",
+      "wrought-iron bench",
+      "clover lawn",
+      "wild daisies",
+      "gentle smile",
+      "warm sunspots",
+      "cool leafy shade",
+      "slightly high angle",
+      "candid realism",
+      "portrait framing",
+      "natural light",
+      "shallow depth of field",
+      "soft bokeh",
       "blurred background",
-      "photo background"
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kneeling lightly on a sunlit clover lawn in a peaceful church courtyard, she looks down with a tender smile while weaving fresh yellow and white daisies into a flower crown. A shallow wicker basket of picked daisies, a folded linen cloth, small garden snips, and a closed pocket book rest on the dappled grass beside loose petals. Leafy oak trees cast soft shifting shadows to the left while a weathered pale stone chapel glows in warm afternoon light on the right. Dappled golden sunlight warms the blooming wildflowers and lush grass, shot from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Framed vertically inside a quiet chapel garden, she crouches gently on dappled clover grass, hands braiding fresh white daisies into a delicate flower crown while smiling softly downward off-camera. A bright leafy canopy arches across the upper sky, letting warm afternoon sun dappled through clear blue air. Weathered limestone walls clad in green ivy flank the left opposite a resting wrought-iron bench under cool shade to the right. Tiny wild daisies scatter densely across the bottom lawn, contrasting radiant warm light against lush cool shadows with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.09,
-      0.46,
-      0.98,
-      0.88
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Shallow woven wicker basket brimming with fresh yellow and white daisies beside small garden snips on clover grass.",
+        "caption": "sunlit leafy tree canopy swaying against clear blue sky",
         "bbox": [
-          0.58,
-          0.12,
-          0.96,
-          0.46
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Weathered pale stone chapel facade with arched wooden doorway sunlit in the right courtyard background.",
+        "caption": "weathered limestone chapel wall draped with creeping green ivy",
         "bbox": [
-          0.08,
-          0.7,
-          0.66,
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "wrought-iron garden bench resting peacefully under dappled shade",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
           0.99
+        ]
+      },
+      {
+        "caption": "lush clover lawn dotted closely with tiny white daisies",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

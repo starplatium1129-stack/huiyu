@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_r18_b9_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1737,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "dorothy_nikke_r18_b9_01",
     "title": "桃乐丝 · 废墟神殿的羽翼静夜",
     "category": "主控骑乘",
     "characterId": "dorothy_nikke",
     "description": "乐园守护者的动人崩坏。桃乐丝解开粉白色高贵礼服的前胸纽扣，跨坐在你的腰间。头顶标志性的粉白长卷发散落，身后雪白的天使羽翼微微展开。紫色的眸子里带着复仇者的疯狂与孩子般的脆弱，双手捧起你的脸颊，主动剧烈沉腰晃动——「为了方舟战斗了一辈子……最后得到的只有背叛……指挥官……请只爱我一个人……」",
-    "location": "地表伊甸园废墟神殿石阶",
-    "action": "在月夜破败石阶上与同伴并肩依偎而坐，白羽微展垂眸轻倚",
+    "location": "月光轻洒的地表废墟神殿石阶",
+    "action": "她与身旁同伴并肩安静坐在破败洁白的大理石石阶上，一手轻扶粗糙石面，微垂眼帘轻倚同伴肩侧，温柔凝视着石缝间在夜风中摇曳的白花。",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "sweeping wide nocturnal ruin view showcasing white marble columns",
+    "camera": "宽幅横向废墟夜景，人物居于画面右侧，左侧延展断壁残垣、藤蔓石柱与银白月空，浅景深诗意苍凉。",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,36 +30,39 @@
       "angel_wings",
       "open_clothes"
     ],
-    "promptProse": "Amid the silent marble ruins of a hilltop temple deep at night, she sits poised beside a companion on weathered moonlit stone steps, her large pale white wings opening delicately behind her shoulders. Her head leans slightly close in fragile, bittersweet stillness as cool silver moonlight catches a faint shimmering tear along her lowered lashes. Broken fluted columns, scattered rose petals, and cracked mosaic flooring stretch out across the open-air terrace toward distant starlit clouds. Soft pale fog creeps slowly along the base of the colonnade while faint golden embers drift upward into the indigo dome. Dramatic silver rim light contrasts gently against deep nocturnal shadows, turning the shattered sanctuary into an unforgettable emotional tableau.",
+    "promptProse": "She sits softly beside a quiet companion on a weathered marble temple step, resting one palm flat on the cool cracked stone while leaning her shoulder gently inward and lowering her peaceful gaze toward pale night blossoms growing between the flagstones. Fine white flower petals tremble lightly in the evening breeze beside crumbled chunks of carved limestone frieze. Across the left terrace, broken fluted columns wrapped in dark creeping ivy reach upward toward silent silver moonlight. Distant overgrown arches dissolve cleanly into low drifting night mist resting across the sunken courtyard. Cool pearlescent moonbeams balance faint warm horizon haze glowing faintly behind far clouds, rendered in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "marble temple ruins",
-      "deep midnight night",
-      "weathered stone steps",
-      "two people",
-      "seated leaning close",
-      "large pale white wings",
-      "bittersweet fragile mood",
-      "lowered glistening eyes",
-      "off-camera gaze",
-      "broken fluted columns",
-      "scattered rose petals",
-      "cracked mosaic floor",
-      "open-air hilltop terrace",
-      "starlit night clouds",
-      "soft creeping fog",
-      "faint golden embers",
-      "silvery moonlight rim",
-      "deep indigo shadows",
-      "sweeping wide ruin view",
-      "emotional quiet tableau",
-      "dramatic chiaroscuro",
-      "mythic sanctuary",
-      "delicate feather detail",
-      "high contrast moonlight",
-      "timeless tragic grace",
-      "expansive nocturnal sky",
-      "detailed ruin stonework",
-      "sci-fi fantasy blend"
+      "1girl",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated on steps",
+      "leaning gently",
+      "looking down",
+      "serene expression",
+      "hand on stone",
+      "ruined temple",
+      "marble steps",
+      "broken column",
+      "creeping ivy",
+      "white wildflower",
+      "cracked stone",
+      "night mist",
+      "moonlit sky",
+      "quiet courtyard",
+      "night",
+      "outdoor",
+      "cool silver moonlight",
+      "subtle warm haze",
+      "gentle contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "aged limestone texture",
+      "natural grain",
+      "poetic stillness"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -84,7 +87,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "Among moonlit marble temple ruins late at night, she sits quietly close beside a companion atop weathered stone steps with pale white wings gently spread. Her head leans subtly inward with fragile emotion as silver moonlight glints delicately near her lowered eyes. Shattered fluted columns, drifted rose petals, and cracked mosaic tiles span the vast silent terrace beneath stars. Cool mist glides softly across the ruin floor while faint golden sparks float upward into dark sky. Luminous moonlight and deep shadows lend the scene soaring tragic grace.",
-    "compositionIntent": "group"
+    "animaCaption": "A candid wide horizontal night photo shows her sitting peacefully close to a companion on weathered marble steps, steadying one hand on cracked stone while gazing softly down at tiny white wildflowers in the crevices. Broken fluted pillars draped with dark ivy stand quietly across the ruined temple courtyard to the left. Low midnight mist weaves gracefully among shattered stone arches beneath a crisp moonlit sky. Cool silvery moonlight meets subtle warm horizon haze, capturing quiet melancholy and a softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "broken fluted marble column wrapped thickly in dark climbing ivy",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "small cluster of delicate white blossoms sprouting between cracked stones",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "weathered ruined arch silhouette framing thin drifting moonlit clouds",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

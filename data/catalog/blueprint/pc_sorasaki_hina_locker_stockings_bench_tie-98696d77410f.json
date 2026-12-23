@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_locker_stockings_bench_tie",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19070,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_sorasaki_hina_locker_stockings_bench_tie",
     "characterId": "sorasaki_hina",
@@ -15,13 +15,13 @@
     "action": "坐于木制长凳边缘微微低首休息，双手交叠轻按木凳边缘，听到动静后微红耳尖侧首",
     "timeOfDay": "深夜",
     "lighting": "室内柔暖顶灯勾勒暗紫蕾丝边与缎面光泽",
-    "camera": "wide low-key locker room interior shot looking diagonally down the bench and matte steel doors",
+    "camera": "竖屏偏左暖暗抓拍，柔暖壁光勾勒木凳边缘与克制红晕",
     "mood": "安静、害羞、毫无戒备的依赖",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "locker_room",
       "wooden_bench",
@@ -33,37 +33,40 @@
       "indoors"
     ],
     "promptTokens": [
-      "private locker room",
-      "late night",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "private lounge",
+      "evening",
       "wooden bench",
-      "seated pose",
-      "hands on bench",
-      "steel locker doors",
-      "tiled floor",
-      "overhead warm light",
-      "low-key lighting",
-      "soft diagonal shadows",
-      "sideways gaze",
-      "faint blush",
-      "quiet stillness",
-      "weary calm",
-      "intimate solitude",
-      "corridor depth",
-      "matte metal texture",
-      "polished timber",
-      "dim ambient glow",
-      "amber highlights",
-      "cool shadow corners",
-      "wide diagonal shot",
+      "oak slats",
+      "steel lockers",
+      "folded towel",
+      "cove lighting",
+      "matte ceiling",
+      "gray floor tile",
+      "sitting",
+      "braced hands",
+      "head turn",
+      "shy blush",
+      "quiet rest",
+      "warm recessed glow",
+      "cool steel tone",
       "shallow depth of field",
-      "peaceful silence",
-      "minimalist interior",
-      "soft rim light",
-      "after hours mood",
-      "photo background"
+      "intimate stillness",
+      "soft shadow",
+      "candid framing",
+      "wood grain",
+      "minimalist space",
+      "peaceful pause",
+      "calm mood",
+      "no text"
     ],
-    "promptProse": "She rests seated near the center of a smooth dark wooden bench inside a hush-quiet private locker room late at night. Both hands press softly against the worn bench edge to steady her relaxed posture after a long exhausting day. Soft amber overhead fixtures cast gentle diagonal shadows across rows of matte steel locker doors and tiled flooring. Her head turns slightly sideways with faint crimson warmth along her ears as her gaze pauses midway down the quiet corridor. The low-key nocturnal framing evokes rare solitude, weary calm, and delicate, unhurried intimacy.",
-    "animaCaption": "Seated alone on a narrow wooden bench inside a warmly lit private locker room late at night, she pauses in quiet fatigue. Her fingertips rest gently against the polished timber edge while rows of closed steel lockers line the shadowy wall behind. Muted golden ceiling light pools across the clean floor tiles, leaving corners wrapped in peaceful darkness. Hearing a faint sound nearby, she tilts her head sideways with a soft blush and calm, startled stillness. The wide diagonal shot emphasizes quiet architectural lines, warm dim lighting, and serene late-night poise.",
+    "promptProse": "She sits quietly at the edge of a smooth wooden bench resting both hands lightly folded along the timber rim, turning her head slightly sideways with faintly flushed ears and calm lowered shoulders. Overhead, dim recessed cove lighting casts soft amber wash across matte plaster ceiling corners. To the right, tall brushed metal locker doors recede neatly into soft desaturated room shadow. Along the lower edge, warm slatted oak grain rests cleanly over cool pale gray tile flooring beside a neatly folded towel. Intimate warm interior lighting contrasts gently against cool steel locker tones in a quiet vertical perspective with shallow depth of field.",
+    "animaCaption": "She takes a peaceful pause along a smooth wooden bench inside a quiet private lounge, hands lightly braced over the seat edge as she turns sideways with a faint shy blush warming her ears. Soft recessed ceiling glow spreads dimly overhead, while brushed steel lockers line the shadowed right wall. Warm oak slats contrast calmly against matte floor tile below. Muted amber light offsets cool interior shadows in a restrained vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "black satin camisole",
@@ -76,37 +79,46 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wooden bench",
+        "caption": "warm matte plaster ceiling with dim recessed cove lighting",
         "bbox": [
-          0.6,
-          0.08,
-          0.9,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "steel lockers",
+        "caption": "pale brushed steel locker doors lined cleanly in shadow",
         "bbox": [
-          0.08,
-          0.06,
-          0.56,
-          0.94
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "ceiling light fixture",
+        "caption": "folded clean linen towel resting softly along wooden seat",
         "bbox": [
-          0.06,
-          0.42,
-          0.18,
-          0.62
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth oak slatted bench anchored over matte gray flooring",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

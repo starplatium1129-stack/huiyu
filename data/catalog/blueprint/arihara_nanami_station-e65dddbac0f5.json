@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_station",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2445,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arihara_nanami_station",
     "characterId": "arihara_nanami",
@@ -16,42 +16,46 @@
     "action": "安静坐在站台长椅边缘，一手刚将纸质车票收进随身包内，微微仰头望向悬于上方的列车电子时刻表",
     "timeOfDay": "morning",
     "lighting": "morning daylight",
-    "camera": "clean diagonal platform framing leading past yellow tactile paving and overhead departure signs toward open morning sky",
+    "camera": "竖构图平视略偏仰的站台晨景取景，突出高架天棚与长椅纵深，浅景深",
     "mood": "从容",
-    "promptProse": "She sits neatly on a slatted station bench along an open elevated train platform during a crisp early morning. One hand rests beside the clasp of her small travel bag after tucking away a paper ticket while her posture turns slightly toward the tracks. Tilting her face gently upward, she reads the glowing departure times on an overhead electronic board with calm, patient focus. Yellow tactile paving lines, steel canopy pillars, distant suburban rooftops, and parallel iron tracks stretch smoothly toward the bright horizon. Cool silver morning sunlight slants beneath the platform roof, highlighting her hair and casting crisp diagonal shadows across the concrete.",
+    "promptProse": "She sits composedly on the front edge of a wooden elevated platform bench, slipping a small paper ticket neatly into her compact tote resting beside her lap while tilting her head calmly upward toward the overhead board. High above, a suspended brushed steel departure board hangs beneath the bright elevated canopy against luminous crisp morning skies. A sturdy steel support pillar glows softly with early sunlight on the left while open railings frame pale blue sky to the right. Underfoot, clean speckled concrete platform slabs stretch smoothly alongside a crisp textured yellow safety edge. Warm early sunrise beams contrast cleanly against cool sky-lit concrete in a fresh vertical candid shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated on bench",
-      "hand on bag",
-      "looking up",
-      "profile view",
-      "calm expression",
-      "patient mood",
-      "morning",
+      "seated",
+      "platform bench",
+      "tucking ticket",
+      "paper ticket",
+      "looking upward",
+      "off-camera gaze",
+      "calm morning",
+      "elevated station",
       "train platform",
-      "wooden bench",
+      "morning",
       "departure board",
-      "overhead canopy",
-      "yellow tactile paving",
-      "steel pillars",
-      "railway tracks",
-      "distant rooftops",
-      "clear morning sky",
-      "diagonal sunlight",
-      "cool highlights",
-      "crisp shadows",
-      "everyday travel",
-      "wide shot",
-      "leading lines",
-      "clean composition",
-      "peaceful solitude",
+      "station canopy",
+      "steel pillar",
+      "morning sky",
+      "commuter railing",
+      "concrete paving",
+      "yellow edge line",
+      "wooden bench",
+      "daily commute",
+      "golden sunrise",
+      "cool platform shade",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly low angle",
       "shallow depth of field",
-      "photo background"
+      "fresh morning",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "Along an open train platform in the crisp morning air, she sits neatly on a wooden bench with one hand resting on her travel bag. Her head tilts upward as she checks the glowing departure display suspended beneath the canopy roof. A calm, patient expression settles across her profile while waiting quietly for the approaching train. Yellow tactile strips, steel support columns, and gleaming railway tracks extend into the sunlit distance. Clean early morning light casts crisp diagonal shadows across the paved station floor.",
+    "animaCaption": "Seated calmly on the edge of a wooden platform bench during crisp morning light, she tucks a small ticket neatly away. Her relaxed head tilts gently upward off-camera toward the overhead departure display hanging above the tracks. High overhead hangs a brushed steel board sheltered under the bright canopy against open pale blue morning sky. A sunlit steel pillar borders the left, elevated railings open right, and speckled concrete paving stretches below. Golden sunrise highlights balance cool airy platform shade under shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -68,37 +72,46 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.88,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "slatted wooden station bench",
+        "caption": "suspended brushed steel departure board glowing softly under bright elevated canopy",
         "bbox": [
-          0.58,
-          0.14,
-          0.94,
-          0.72
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "overhead electronic train departure board",
+        "caption": "vertical steel station pillar catching warm golden early sunrise highlights",
         "bbox": [
-          0.06,
-          0.56,
-          0.24,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "yellow tactile paving and steel canopy pillars",
+        "caption": "clear pale blue morning sky opening above distant elevated commuter railings",
         "bbox": [
-          0.46,
-          0.66,
-          0.98,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "clean speckled concrete platform paving bordered neatly by a textured yellow line",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

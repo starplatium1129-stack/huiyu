@@ -1,94 +1,96 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_intimate_bed_sensual_embrace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2117,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sunohara_shun_intimate_bed_sensual_embrace",
     "characterId": "sunohara_shun",
     "outfitId": "silk_lingerie_nightdress",
-    "title": "春原瞬 · 暖灯主卧软榻上的安然小憩",
+    "title": "暖灯主卧软榻上的安然小憩",
     "category": "深层欢愉",
     "description": "静谧奢华的主卧夜晚，她侧倚在蓬松羽绒靠枕之间，目光温柔垂落于被暖灯映亮的窗台白玫瑰。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "暖灯笼罩的静谧奢华主卧软榻",
-    "action": "安静地侧倚在宽大软榻的蓬松靠枕上，手指轻搭床边折痕，视线悠然望向窗台玻璃瓶里的白花",
+    "action": "安静地侧倚在宽大软榻的蓬松靠枕上，手指轻搭床边折痕，视线悠然望向窗台玻璃瓶里的白花。",
     "timeOfDay": "night",
     "lighting": "床头柔和琥珀壁灯漫洒在浅色丝缎寝具上，远窗透入沉静深蓝夜色",
-    "camera": "斜侧低视角广角构图，突出典雅安详的呼吸感",
+    "camera": "竖屏略低斜侧抓拍，突出典雅软榻与暖灯白花的静谧层次，浅景深。",
     "mood": "温柔依恋、宁静华美",
-    "promptProse": "She reclines serenely on her side against plush ivory pillows across a spacious canopy bed, resting one hand gently over the smooth sheet while gazing off-camera toward a vase of white roses on the window ledge. A tufted cream headboard, a fluted glass carafe beside a water tumbler, and a soft woven throw define the foreground. Subtle everyday details include a closed book marked with a tassel, a brass alarm clock ticking softly, and a faint ring left by a teacup on the marble nightstand. To the left hang heavy floor-to-ceiling sheer drapes catching city bokeh, to the right stands a dark walnut armoire, and behind her fades the shadowed vaulted ceiling. Warm golden wall sconces clash softly with deep midnight blue glass outside as sheer curtain edges sway lightly, framed from a candid low wide side angle.",
+    "promptProse": "She reclines gracefully sideways against a mound of lofty cream pillows atop a plush upholstered bed, brushing her fingertips gently along a soft sheet crease while gazing lazily toward white blossoms on the windowsill. High above, tall paneled suite walls glow warmly beneath softly pleated sconces casting tranquil amber illumination. Along the lower left corner, rich woven ivory duvet folds cascade smoothly over the carved wooden bedframe rail. At the lower right margin, a clear tall glass vase holds fresh white lilies catching gentle golden edge light on the sill. Warm amber bedroom radiance softens cool dusk curtain shadows in a vertical candid angle with elegant shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
-      "resting against pillows",
-      "off-camera gaze",
-      "looking at roses",
-      "luxury master bedroom",
-      "canopy bed",
-      "tufted headboard",
-      "white roses vase",
-      "fluted glass carafe",
-      "marble nightstand",
-      "brass alarm clock",
-      "tassel bookmark",
-      "woven throw",
-      "sheer floor drapes",
-      "city bokeh lights",
-      "walnut armoire",
-      "vaulted ceiling",
-      "golden wall sconces",
-      "midnight blue contrast",
-      "gentle curtain motion",
-      "serene atmosphere",
-      "tender mood",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "luxury bedroom",
+      "plush bed",
+      "cream pillows",
+      "white flowers",
+      "glass vase",
+      "wall sconces",
+      "amber light",
+      "ivory duvet",
+      "carved bedframe",
+      "paneled wall",
+      "side reclining",
+      "touching crease",
+      "off camera gaze",
+      "candid framing",
+      "warm radiance",
+      "dusk shadows",
       "elegant interior",
-      "low side angle",
-      "wide environmental framing",
-      "candid composition",
-      "depth of field",
-      "photo background"
+      "soft bokeh",
+      "quiet rest",
+      "refined mood",
+      "smooth linen",
+      "gentle comfort",
+      "peaceful evening",
+      "calm grace",
+      "soft folds",
+      "still warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines on her side against plush ivory pillows on a wide canopy bed, gazing off-camera toward white roses on the window ledge. A tufted headboard, fluted glass carafe, and woven throw anchor the foreground. A closed book with a tassel, brass alarm clock, and faint cup ring dot the marble nightstand. Sheer drapes with city bokeh hang left, a walnut armoire stands right, and a vaulted ceiling fades behind. Warm golden sconces contrast with midnight blue outside as drapes sway, shot from a low wide angle.",
+    "animaCaption": "Resting peacefully sideways against thick soft cream pillows, she touches a soft linen crease while gazing calmly toward fresh white lily flowers. Warm pleated wall sconces bathe refined cream paneling above in calm evening amber light. Luxurious ivory bedding folds spill smoothly along the lower left carved bedframe corner. Delicate white blossoms rest inside a clear glass vase on the lower right ledge. Soft golden glow offsets hushed twilight shadows in a serene vertical composition.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
     "mature": false,
     "adult": true,
     "mossCharacterBox": [
-      0.22,
-      0.26,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "white roses in vase by sheer drapes",
+        "caption": "warm amber pleated wall sconces illuminating refined cream paneling",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft woven ivory duvet folds draping carved wooden frame",
+        "bbox": [
+          0.83,
           0.03,
-          0.72,
-          0.26
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "marble nightstand with glass carafe and clock",
+        "caption": "clear tall glass vase holding fresh white lily blossoms",
         "bbox": [
-          0.58,
-          0.68,
-          0.9,
-          0.95
-        ]
-      },
-      {
-        "caption": "tufted cream bed headboard",
-        "bbox": [
-          0.12,
-          0.42,
-          0.46,
-          0.9
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

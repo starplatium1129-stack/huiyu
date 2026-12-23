@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "cecilia_church_stained_glass_praying",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 835,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "安静跪坐于圣坛前的木质祈祷垫上，双手合十闭目虔诚祈祷，薄荷色长发在透过彩窗的金色圣光中散发柔和微芒",
+    "action": "安静跪坐于圣坛前的木质祈祷垫上，双手合十闭目虔诚祈祷，在透过彩窗的金色圣光中神情宁静",
     "adult": false,
-    "camera": "vertical serene architectural shot looking softly down the sunlit stone nave",
+    "camera": "竖幅正面偏侧构图，高耸彩绘玻璃与温暖金色光束贯穿上方，背景木椅浅景深虚化",
     "category": "日常羁绊",
     "characterId": "saint_cecilia",
     "coverageTags": [
@@ -22,35 +22,38 @@
     "mood": "庄严圣洁",
     "negativeTokens": [],
     "outfitId": "saint_nun_habit",
-    "promptProse": "She kneels peacefully upon a woven kneeling cushion before the stone sanctuary rail of a quiet town cathedral in golden afternoon light. Her hands clasp gently together near her chest as her eyes close in serene, uninterrupted prayer, soft mint-green hair glowing warmly under diagonal rays. Towering stained glass windows depict delicate geometric motifs in pale gold, sky blue, and emerald, projecting luminous kaleidoscopic bands across the flagstones. Rows of smooth limestone arches, slender brass candle holders, and tall white altar candles frame the silent chamber with timeless grace. The tall vertical perspective gives radiant soaring weight to the high vaulted ceiling while keeping her quiet devotion softly centered below.",
+    "promptProse": "She kneels serenely on a cushioned wooden prayer mat, pressing both palms together beneath her chin with gently closed eyes in quiet devotion. High above, tall amber-toned stained-glass panels diffuse warm afternoon sunshine into radiant drifting dust motes. Along the left edge, rows of carved oak pews recede softly into shadow, while a slender brass candleholder glows quietly against pale plaster to the right. Underneath her mat, weathered stone flagstones carry clean pools of warm golden light beside cool grey seams. Golden stained-glass brilliance balances soft cool chapel shade in tranquil vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "town cathedral",
-      "kneeling prayer cushion",
-      "clasped hands",
+      "1girl",
+      "solo",
+      "kneeling",
+      "praying",
+      "hands together",
       "closed eyes",
-      "serene devotion",
-      "mint-green hair",
-      "stained glass lancets",
+      "peaceful expression",
+      "small church",
+      "chapel",
+      "stained glass",
+      "arched window",
       "afternoon light",
       "golden sunbeams",
-      "emerald reflections",
-      "amber light bands",
-      "stone sanctuary rail",
-      "brass candle holders",
-      "tall white candles",
-      "limestone arches",
-      "vaulted ceiling",
-      "vertical perspective",
+      "dust motes",
+      "wooden pews",
+      "brass candleholder",
+      "candles",
+      "plaster wall",
       "flagstone floor",
-      "carved wooden pews",
-      "peaceful atmosphere",
-      "warm backlight",
-      "soft haze",
-      "quiet sanctuary",
-      "timeless architecture",
-      "sacred mood",
-      "geometric glass art",
-      "gentle glow"
+      "prayer cushion",
+      "warm light",
+      "cool shadows",
+      "tranquil",
+      "reverent mood",
+      "soft glow",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
     "recommendedSize": "1024x1536",
@@ -66,39 +69,48 @@
     ],
     "timeOfDay": "午后",
     "title": "塞西莉亚 · 圣洁大教堂彩窗祈祷",
-    "animaCaption": "Within a serene town cathedral during mid-afternoon, she kneels softly on a simple prayer cushion facing the sunlit altar rail. With eyes closed and palms pressed gently together, she remains absorbed in quiet prayer as glowing mint hair catches golden backlight. Radiant beams pour down through tall colorful stained glass lancets, scattering emerald and amber tones across smooth stone tiles. Flickering taper candles, carved wooden pews, and tall pale stone pillars enclose the peaceful space. The vertical framing celebrates soaring architectural calm and sacred afternoon luminescence.",
+    "animaCaption": "She kneels peacefully on a wooden prayer cushion, hands joined softly before her heart with eyes closed in calm afternoon prayer. Arched stained-glass windows overhead fill the quiet air with warm amber light rays and floating dust. Dark oak pews line the left side, a glowing brass taper holder rests along the right wall, and patterned flagstones anchor the floor below. Radiant gold highlights meet gentle cool stone shadows inside a serene vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.49,
-      0.31,
-      0.87,
-      0.69
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall colorful stained glass lancet windows",
+        "caption": "arched amber stained glass window filtering warm afternoon sunbeams",
         "bbox": [
+          0.01,
           0.03,
-          0.16,
-          0.44,
-          0.84
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "carved stone sanctuary rail and white taper candles",
+        "caption": "carved dark wooden chapel pew receding into quiet shadow",
         "bbox": [
-          0.56,
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "small brass altar candleholder glowing beside pale plaster wall",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered flagstone sanctuary floor lined with soft sun patches",
+        "bbox": [
+          0.93,
           0.05,
-          0.81,
-          0.32
-        ]
-      },
-      {
-        "caption": "woven kneeling cushion on sunlit flagstone floor",
-        "bbox": [
-          0.8,
-          0.24,
-          0.96,
-          0.76
+          0.99,
+          0.95
         ]
       }
     ]

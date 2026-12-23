@@ -1,52 +1,55 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_bakery_bag",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1989,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_bakery_bag",
-    "title": "墨染希 · 留给你的那只面包",
+    "title": "墨染希 · 晨光面包店的暖香",
     "description": "上午街角面包店门外，她坐在木质长凳上低头轻轻掰开冒热气的面包，纸袋敞开在膝旁。",
     "promptTokens": [
-      "neighborhood bakery",
-      "storefront bench",
-      "sitting on bench",
-      "looking down",
-      "warm bread roll",
-      "kraft paper bag",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "wooden bench",
       "breaking bread",
-      "paper coffee cup",
-      "bread crumbs",
-      "chalkboard menu",
-      "potted rosemary",
-      "canvas tote bag",
-      "brick sidewalk",
-      "glass display window",
-      "bread baskets",
-      "striped awning",
-      "quiet street",
-      "rising steam",
-      "mid-morning sunlight",
-      "soft awning shade",
-      "warm palette",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural light",
-      "slice of life",
-      "photo background"
+      "warm pastry",
+      "looking down",
+      "bakery",
+      "morning light",
+      "shop awning",
+      "storefront window",
+      "potted herbs",
+      "street signage",
+      "sidewalk pavers",
+      "warm sunlight",
+      "cool shade",
+      "shallow depth of field",
+      "soft bokeh",
+      "cheerful mood",
+      "wholesome scene",
+      "candid framing",
+      "sunny morning",
+      "rustic wood",
+      "neighborhood street",
+      "crisp daylight",
+      "peaceful moment",
+      "soft focus"
     ],
-    "promptProse": "She sits comfortably on a weathered wooden bench outside a neighborhood bakery storefront, looking down with a gentle expression as she carefully breaks open a warm crusty bread roll resting atop its crinkled kraft paper bag. A small takeout paper coffee cup with a cardboard sleeve sits beside her on the bench alongside a second unopened bread bag. A few flaky crumbs scatter across the slatted wood, a chalkboard menu leans near the potted rosemary by the doorstep, and a small canvas tote rests on the pavement near her feet. The bakery glass display window filled with wooden bread baskets frames the left side, while sunlit brick sidewalk planters and a quiet side street stretch out on the right. Bright mid-morning sunlight contrasts softly against cool awning shade as faint wisps of steam curl upward in an elevated three-quarter candid wide shot.",
-    "animaCaption": "She sits on a weathered wooden bench outside a neighborhood bakery, looking down as she splits open a warm crusty roll over its kraft paper bag. A paper coffee cup and a second folded bakery bag rest beside her on the bench slats. Scattered bread crumbs, a propped chalkboard menu, and a small canvas tote near her feet add everyday charm. Warm glass display windows lined with bread baskets stand to the left, while sunlit planters and the quiet sidewalk extend to the right. Soft morning light plays against awning shade as delicate steam rises in an elevated three-quarter candid wide shot.",
-    "camera": "略高机位四分之三广角抓拍，带前景街景与虚化店招，横图构图",
-    "recommendedSize": "1536x960",
+    "promptProse": "She sits happily on a weathered wooden bench outside the sunlit neighborhood bakery, breaking open a warm golden pastry gently with both hands while focusing her cheerful lowered gaze on its flaky crisp center. High above, striped canvas shop awnings cast dappled morning sunlight cleanly across warm rustic timber storefront framing. Along the right flank, soft bokeh blurs quiet sidewalk signage and sunlit green potted herbs lining the cozy bakery glass window. Down beneath the wooden bench legs, pale sunlit sidewalk flagstones catch crisp morning tree shadows across the tidy curb. Warm golden morning sunlight blends playfully with cool blue porch shade in a wholesome vertical candid perspective accented by airy shallow depth of field.",
+    "animaCaption": "She sits cheerfully on a plain wooden bench outside a cozy neighborhood bakery, breaking a warm golden bread roll gently in both hands as she looks fondly down at the crisp crumb. A sunlit striped shop awning rises warmly above rustic glass storefront windows overhead. At right blur potted green herbs and gentle street signage above pale sunlit sidewalk pavers. Warm crisp morning sunlight balances cool porch shadows in a friendly vertical candid scene with gentle shallow depth of field.",
+    "camera": "竖屏略高斜侧抓拍，人物居左坐于木凳，右侧虚化店招与街道晨光通透",
+    "recommendedSize": "1024x1536",
     "lighting": "柔和上午自然日光穿过遮阳篷边缘，在石砖地上投下清透斜影",
     "location": "上午阳光明媚的社区面包店木质门廊前",
     "characterId": "sumizome_nozomi",
     "outfitId": "market_casual",
-    "action": "坐在社区面包店门外木凳上，双手低头掰开温热面包，目光专注在酥脆面包切口上",
+    "action": "坐在门外木凳上低头掰开温热面包，目光专注在酥脆面包切口上",
     "timeOfDay": "上午",
     "mood": "松弛温暖、亲切家常",
     "category": "日常相处",
@@ -68,37 +71,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.13,
-      0.35,
-      0.89,
-      0.63
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "chalkboard menu leaning beside potted rosemary outside bakery doorway",
+        "caption": "striped canvas bakery shop awning",
         "bbox": [
-          0.36,
-          0.08,
-          0.84,
-          0.27
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "paper coffee cup and extra kraft bakery bag sitting on weathered wooden bench",
+        "caption": "glass sunlit bakery display window",
         "bbox": [
-          0.56,
-          0.65,
-          0.78,
-          0.83
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "small canvas tote resting on brick pavement beside wooden bench leg",
+        "caption": "potted green sidewalk herb planter",
         "bbox": [
-          0.68,
-          0.22,
-          0.91,
-          0.36
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit pale sidewalk flagstone",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

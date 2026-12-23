@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_summer_sundress_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1870,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "firefly_summer_sundress_breeze",
     "characterId": "firefly_hsr",
@@ -77,28 +77,28 @@
       {
         "caption": "glistening turquoise shallows washing across wet sand",
         "bbox": [
-          0.64,
-          0.02,
-          0.98,
-          0.98
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "scattered pale seashells and smooth beach pebbles",
+        "caption": "scattered pale seashells",
         "bbox": [
-          0.76,
-          0.62,
-          0.94,
-          0.88
+          0.22,
+          0.66,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "vast sunlit cumulus clouds over azure horizon",
         "bbox": [
-          0.02,
-          0.02,
-          0.44,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

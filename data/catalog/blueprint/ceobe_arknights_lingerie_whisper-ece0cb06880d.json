@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3158,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ceobe_arknights_lingerie_whisper",
     "characterId": "ceobe_arknights",
@@ -14,7 +14,7 @@
     "location": "午夜柔和微光下的厨房储藏柜阴影角落",
     "timeOfDay": "午夜",
     "lighting": "冰箱微启时流淌出的幽冷白光，照亮少女嘴角残留的蜂蜜渣与警惕晃动的大耳朵",
-    "camera": "wide playful midnight-kitchen angle framing the ajar pantry door, golden honey biscuit, and cool hallway spill",
+    "camera": "竖构图微俯斜侧，温暖门缝微光勾勒厨房木柜与点心",
     "mood": "憨萌单纯、活泼贪吃、毫无心机的可爱本能",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛深夜空无一人的主厨房。刻俄柏只穿着一件印满小狗爪印的明黄纯棉运动背心和短裤，赤着脚丫蹑手蹑脚地摸进了饼干储藏室。她蹲在木柜角落，嘴里塞满了甜滋滋的刚出炉蜂蜜饼。听到脚步声，两只佩洛兽耳猛然警觉竖起，当看清是博士后，她连忙把剩下的大半块蜜饼背到身后，嘴里鼓鼓囊囊地发出含糊的傻笑——「唔……博、博士！小刻没有偷吃！小刻是在帮厨房……消灭坏掉的甜饼！真的好吃，要分博士一半吗？」",
     "outfitId": "paw_print_pajamas",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,38 +42,38 @@
     ],
     "promptTokens": [
       "1girl",
+      "solo",
       "crouching",
-      "holding biscuit",
-      "honey biscuit",
-      "missing bite",
-      "cheeky grin",
-      "looking sideways",
-      "pantry cabinet",
-      "wooden shelves",
-      "honey jars",
-      "stacked tins",
-      "ajar door",
-      "hallway light strip",
-      "tiled floor",
-      "crumbs",
-      "copper pans",
-      "midnight kitchen",
-      "cool moonlight",
-      "amber accents",
-      "soft shadows",
-      "wide angle",
-      "low angle",
-      "depth of field",
-      "high detail",
-      "playful mood",
-      "warm snack detail",
-      "endearing scene",
-      "muted palette",
-      "quiet night"
+      "kitchen floor",
+      "holding snack",
+      "honey cake",
+      "mischievous grin",
+      "looking away",
+      "peeking",
+      "midnight",
+      "pantry",
+      "wood cabinet",
+      "honey pot",
+      "cedar floor",
+      "pastry crumbs",
+      "warm light",
+      "cool shadows",
+      "playful",
+      "slice of life",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "cozy",
+      "detailed"
     ],
     "negativeTokens": [],
-    "promptProse": "Crouching happily in the cozy shadow beside a wide pantry cabinet deep at night, she cradles a thick golden honey biscuit missing one generous semicircular bite between both hands. Warm crumbs scatter lightly near a ceramic plate on the cool tiled floor as she peeks cheekily sideways toward the narrow wedge of hallway light slipping past the ajar kitchen door. Her playful, mischievous grin glows softly against recessed wooden shelves stocked with neat glass jars of amber honey, rolled tea towels, and stacked tins. Muted moonlight through a high kitchen window casts pale blue gradients along stainless countertops and hanging copper pans. Charming midnight mischief and tactile pantry warmth turn a quiet late-night snack into a lively, endearing vignette.",
-    "animaCaption": "Crouched low beside an open wooden pantry cabinet inside a dimly lit midnight kitchen, she holds a thick golden honey biscuit with both hands. A generous bite is missing from its crisp edge as she glances sideways toward the cracked doorway with a delighted, cheeky grin. Soft silver moonlight and a faint warm strip from the corridor illuminate neat pantry shelves lined with amber honey jars and stacked canisters. Cool ceramic tiles and gleaming copper pots settle gently into dark background shadows. Playful lighting contrast and warm snack detail shape an endearing late-night mischief scene.",
+    "promptProse": "Crouching snugly on the timber kitchen floor beside the lower pantry cabinet, she holds a half-eaten golden honey cake safely with both hands and tilts her head playfully aside, sneaking a mischievous grin toward the doorway off-frame. Upper framing shows matte painted timber cabinet doors dimly edged with cool midnight blue pantry shadows. Below at the lower left, a small stoneware honey pot rests securely on the baseboard next to a wooden dipper. Below at the lower right, a scatter of tiny golden cake crumbs speckles the warm grain of polished cedar planks. Warm honey-amber hallway light spilling from off-frame balances cool midnight kitchen shadows under shallow depth of field.",
+    "animaCaption": "Crouching playfully on the kitchen floor beside a pantry cabinet, she cradles a bitten golden honey cake with both hands. Her mischievous eyes peek sideways with a delighted grin toward the shadowed kitchen doorway off-frame. Above her rise dark painted pantry cabinet doors silhouetted quietly in the cool midnight kitchen. At the lower left sits a stoneware honey pot beside golden crumbs scattered over wood planks at lower right. Warm amber doorway light contrasts cheerfully against cool night shadows in a candid vertical frame with shallow depth of field.",
     "nsfwTokens": [
       "yellow tank top",
       "paw print",
@@ -85,37 +85,37 @@
     ],
     "nsfwProse": "She wears a sunny-yellow ribbed cotton tank top printed with puppy paw motifs and soft charcoal-grey drawstring athletic sleep shorts.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "honey biscuit",
+        "caption": "matte painted wooden pantry cabinet door dimly lit at midnight",
         "bbox": [
-          0.44,
-          0.4,
-          0.6,
-          0.56
-        ]
-      },
-      {
-        "caption": "pantry shelves",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.9,
-          0.44
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "honey jars",
+        "caption": "round stoneware honey pot resting solidly beside a wooden dipper",
         "bbox": [
-          0.22,
-          0.14,
-          0.46,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tiny golden pastry crumbs scattered across polished cedar floorboards",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

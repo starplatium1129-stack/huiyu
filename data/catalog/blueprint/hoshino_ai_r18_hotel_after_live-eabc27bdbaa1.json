@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_r18_hotel_after_live",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 958,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "坐在明亮化妆镜前的皮质转椅上，一手轻搭椅背微偏头望向镜中自己，露出从容温柔的微笑",
+    "action": "坐在明亮化妆镜前的皮质转椅上，一手轻搭椅背微偏头望向镜中自己，露出从容温柔的微笑。",
     "adult": true,
     "adultArtistHint": "@tiv",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "wide intimate dressing-room shot angled past glowing vanity bulbs and flower bouquets toward her seated mirrored profile",
+    "camera": "竖构图微侧平拍，上方环形暖光灯球柔和虚化，前后景深凸显从容神态。",
     "category": "成人",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -28,39 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "main_look",
-    "promptProse": "Inside a quiet backstage dressing room still humming softly after a late concert, she sits perched slightly angled on a plush leather swivel chair facing a broad bulb-framed vanity mirror. One hand rests relaxed along the curved backrest while her gentle, composed smile turns thoughtfully toward her own warm reflection amid scattered backstage stillness. Dazzling amber incandescent bulbs ring the spotless glass, casting luminous halos across neatly arranged cosmetics bottles, hairbrushes, and a lush congratulatory flower bouquet. Deep indigo room shadows gather quietly behind heavy acoustic curtains lining the far wall. Radiant vanity glow softened by post-show fatigue builds an iconic, deeply tender moment of private grace.",
+    "promptProse": "Seated comfortably in a cushioned swivel chair before the illuminated vanity, she drapes one arm lightly across the curved backrest while tilting her head with a serene poised smile toward her reflection. Along the upper mirror edge, a glowing row of warm frosted vanity bulbs blooms softly into golden bokeh. Subtle neutral studio wall panels keep the backstage corner hushed and calm after the bright evening. Along the lower left sits a glass vase holding soft pale blooms, while the lower right shows neatly arranged ceramic jars on the clean tabletop. Warm luminous mirror light contrasts gently with cool shaded backstage shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "seated",
-      "swivel chair",
-      "hand on backrest",
-      "gentle smile",
-      "looking at mirror",
-      "vanity mirror",
-      "vanity bulbs",
-      "amber glow",
-      "mirror reflection",
-      "backstage dressing room",
-      "flower bouquet",
-      "cosmetic bottles",
-      "makeup tray",
-      "acoustic curtains",
-      "indigo shadows",
-      "post-show calm",
-      "nighttime",
-      "soft bokeh",
-      "warm lighting",
-      "wide angle",
-      "depth of field",
-      "high detail",
-      "intimate mood",
-      "luminous halo",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "tender moment",
-      "crisp reflections",
-      "quiet refuge"
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting in chair",
+      "looking away",
+      "arm on backrest",
+      "serene smile",
+      "poised calm",
+      "backstage room",
+      "dressing mirror",
+      "vanity bulbs",
+      "golden bokeh",
+      "studio wall",
+      "swivel chair",
+      "glass vase",
+      "pale flowers",
+      "ceramic jars",
+      "warm amber light",
+      "cool deep shadows",
+      "after show",
+      "quiet relief",
+      "soft contrast",
+      "luminous glow",
+      "evening mood",
+      "candid beauty"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_room",
@@ -76,39 +77,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "星野爱 · 演出后后台化妆镜前",
-    "animaCaption": "Seated gracefully on a padded swivel chair inside a peaceful backstage dressing room at night, she angles lightly toward a grand bulb-lined vanity mirror. Resting one palm gently on the chair edge, she shares a soft, reflective smile with her own image glowing warmly inside the glass. Golden incandescent mirror bulbs cast radiant warmth across tidy makeup trays, shimmering glass bottles, and lush bouquets piled beside the counter. Cool dark curtains behind her hush the lingering quiet after a bright performance. Glowing bokeh highlights and serene post-show calm create a poignant, intimate evening portrait.",
+    "animaCaption": "She sits poised in a cushioned swivel chair before a brightly lit dressing mirror, resting one arm softly along the chair back while glancing with a gentle smile toward her reflection. Above her, glowing frosted vanity bulbs create soft golden bokeh across the upper frame. Neutral studio walls keep the evening backstage calm and uncluttered. A delicate glass vase rests on the lower left counter, balanced by neat ceramic jars on the lower right. Warm vanity glow meets cool quiet shadows in a vertical candid shot.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "vanity mirror",
+        "caption": "Glowing row of warm frosted vanity mirror light bulbs",
         "bbox": [
+          0.01,
           0.04,
-          0.36,
-          0.64,
-          0.94
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "flower bouquet",
+        "caption": "Clear glass vase holding pale delicate flowers on counter",
         "bbox": [
-          0.44,
-          0.68,
-          0.82,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "swivel chair",
+        "caption": "Cluster of neat matte ceramic jars arranged on tabletop",
         "bbox": [
-          0.56,
-          0.2,
-          0.94,
-          0.58
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

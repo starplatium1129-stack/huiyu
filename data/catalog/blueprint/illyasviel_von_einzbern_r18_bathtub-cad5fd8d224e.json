@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_bathtub",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 165,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_bathtub",
     "title": "伊莉雅丝菲尔 · 古堡铜浴缸的温暖夜雾",
@@ -12,10 +12,10 @@
     "characterId": "illyasviel_von_einzbern",
     "description": "静谧奢华的欧式古堡浴室夜晚，蒸汽从宽大的圆形锤纹铜浴缸缓缓升腾，她安静倚在温热池沿轻拨浮在水面的橘瓣与花瓣，神情恬淡惬意。",
     "location": "欧式古堡圆形铜浴缸浴室",
-    "action": "安静斜倚在古堡圆形锤纹铜浴缸光滑温热的卷边沿上，双手轻轻捧起飘浮在水面的一片玫瑰花瓣微晃水波，侧首望向高窗外飘落的静谧雪花。",
+    "action": "安静斜倚在古堡圆形锤纹铜浴缸光滑温热的卷边沿上，双手轻轻捧起飘浮水面的一片玫瑰花瓣微晃水波，侧首望向高窗外飘落的静谧雪花",
     "timeOfDay": "夜晚",
     "lighting": "成排壁灯与浴边矮烛洒下柔和金琥珀暖光，与拱形高窗透入的苍白冬夜雪光交相辉映。",
-    "camera": "略低斜侧广角构图，借铜缸光泽与缭绕白雾营造童话般幽静的古堡夜晚。",
+    "camera": "竖构图微俯拍侧面取景，上方纳入高拱石窗与袅袅蒸汽，下方呈现铜浴缸卷边与水波倒影",
     "mood": "童话静谧、温暖水汽、冬夜雪光、恬淡松弛",
     "sceneTags": [
       "castle_bathroom",
@@ -26,38 +26,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She rests relaxed against the rolled burnished rim of a grand circular hammered copper soaking tub in a castle bathroom at night, cradling a floating pale rose petal above steaming water while her serene dreamy gaze watches quiet snowflakes drifting beyond the arched frosted window. Beside the tub on a marble stool rest a bath oil bottle, a candlestick burning with melted wax, and a porcelain dish of fragrant dried herbs. Details soften the stonework, including warm droplets beading across hammered copper curves, stray petals drifting asurface ripples, and ornate brass lion-head faucet fixtures shining softly. On the left dark vaulted stone walls cradle flickering gilded wall sconces, while on the right gothic arched windows gpale silver with winter moonlight, and shadowy checkerboard marble flooring anchors the background. Golden candlelight warms cool snowy moonbeams as gentle vapor curls upward, from a candid angle.",
+    "promptProse": "Resting peacefully against the warm rolled rim of a circular hammered copper tub veiled in soft white steam, she cups a single floating rose petal gently in both hands while turning her head aside off-camera toward silent snowfall. Above her, pale stone arches frame a tall frosted mullioned window opening onto deep blue winter darkness with curling vapor drifting upward. Along the flanking margins, weathered limestone bathroom walls and brass wall sconces soften behind hazy mist. Below her, rippling steamy bathwater glints against the curved copper rim above warm slate floor tiles. Warm amber wall-sconce light reflects across shimmering copper and steam while cool icy moonlight enters from the high window in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "european castle bathroom",
-      "circular hammered copper tub",
-      "resting on rolled rim",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "resting",
+      "copper bathtub",
+      "thick white steam",
+      "holding rose petal",
+      "gentle ripples",
+      "head turned",
       "off-camera gaze",
-      "watching drifting snowflakes",
-      "floating pale rose petal",
-      "steaming bath water",
-      "carved marble stool",
-      "brass bath oil bottle",
-      "glowing melted candlestick",
-      "porcelain dried herbs dish",
-      "beaded copper droplets",
-      "lion-head brass faucets",
-      "vaulted dark stone walls",
-      "gilded wall sconces",
-      "gothic arched windows",
-      "checkerboard marble floor",
-      "winter moonlight glow",
-      "golden candlelight",
-      "warm cool contrast",
-      "curling bath vapor",
-      "snowy night serenity",
-      "dreamy fairytale mood",
-      "candid low angle",
-      "wide angled perspective",
+      "calm smile",
+      "stone arch",
+      "high frosted window",
+      "snowfall night",
+      "hammered copper",
+      "slate floor tiles",
+      "brass sconce",
+      "warm amber glow",
+      "cool blue moonlight",
+      "warm-cool contrast",
+      "misty atmosphere",
       "shallow depth of field",
-      "cinematic fantasy lighting"
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "castle bathroom",
+      "peaceful night",
+      "realistic texture",
+      "soft haze"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,38 +69,38 @@
     "adultArtistHint": "@anmi",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "She rests against the rim of a circular hammered copper tub in an ornate castle bathroom at night, cradling a floating rose petal while watching snowflakes drift past a tall arched window. A marble stool holds brass bath oil, a glowing candlestick, and dried herbs. Details include beaded copper droplets, drifting petals, and lion-head brass faucets. Vaulted stone walls glow with sconces left, gothic windows shimmer moonlight right, and checkerboard marble fills the background. Golden candlelight contrasts cool winter moonbeams through curling vapor in a candid low angle.",
+    "animaCaption": "In a misty vertical frame, she rests beside the rolled rim of a round hammered copper tub filled with steamy water, gently cupping a floating rose petal in her palms while gazing sideways off-camera toward snowfall. Overhead, tall stone arches hold a frosted arched window against deep blue night. Below her, gentle water ripples catch warm light above dark slate tiles and the hammered copper rim. Warm amber candlelight contrasts softly with cool wintry moonlight through shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "hammered copper tub with steaming water and petals",
+        "caption": "tall frosted arched stone window glowing with blue night",
         "bbox": [
-          0.56,
-          0.14,
-          0.96,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "marble stool holding bath oil and candlestick",
+        "caption": "curved hammered copper bathtub rolled rim with water reflections",
         "bbox": [
-          0.4,
-          0.02,
-          0.82,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "gothic arched window showing drifting winter snow",
+        "caption": "damp dark grey slate bathroom floor tile edge",
         "bbox": [
-          0.06,
-          0.68,
-          0.62,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

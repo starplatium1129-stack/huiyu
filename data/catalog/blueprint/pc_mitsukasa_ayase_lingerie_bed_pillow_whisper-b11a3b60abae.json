@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bed_pillow_whisper",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19051,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bed_pillow_whisper",
     "characterId": "mitsukasa_ayase",
@@ -15,13 +15,13 @@
     "action": "侧靠床头软枕轻拥抱枕，垂眸望向暖黄床头灯晕开的微光",
     "timeOfDay": "深夜",
     "lighting": "床头小灯低饱和暖光洒在肩头与深蓝蕾丝上",
-    "camera": "intimate low-angle three-quarter shot from across the dim bedroom headboard",
+    "camera": "竖屏居中低光暖拍，柔黄灯晕勾勒静谧松弛的枕边氛围",
     "mood": "卸防、依赖、真挚而微颤的心动",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bed",
       "pillows",
@@ -33,39 +33,40 @@
       "intimate"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "side leaning",
-      "resting on pillows",
-      "hugging cushion",
-      "off-camera gaze",
-      "downcast eyes",
-      "soft smile",
+      "indoors",
+      "bedroom",
       "late night",
-      "quiet bedroom",
       "headboard pillows",
-      "wrinkled bedding",
+      "ivory cushion",
+      "cotton sheets",
       "bedside lamp",
-      "amber glow",
-      "wooden nightstand",
-      "drawn curtains",
-      "dark window",
-      "warm key light",
-      "indigo shadows",
-      "soft contrast",
+      "matte wall",
+      "amber halo",
+      "warm diffusion",
+      "reclining",
+      "hugging pillow",
+      "looking down",
+      "gentle relaxation",
+      "quiet mood",
+      "warm golden light",
+      "cool shadow",
       "shallow depth of field",
-      "low-angle three-quarter shot",
-      "intimate mood",
-      "calm expression",
-      "relaxed posture",
-      "indoor scene",
-      "cozy atmosphere",
-      "muted palette",
-      "cinematic lighting",
-      "photo background"
+      "intimate serenity",
+      "soft glow",
+      "candid framing",
+      "linen texture",
+      "calm night",
+      "restful pause",
+      "minimal room",
+      "no text"
     ],
-    "promptProse": "Late at night inside a quiet bedroom, she rests sideways against plump headboard pillows with one arm looped loosely around a soft cushion. Her chin dips near her shoulder as her gaze drifts softly toward the warm amber bedside lamp beside the timber frame. Creased cotton bedding folds across the mattress edge, while drawn drapes hold back the dark city window behind her. Low tungsten light traces her cheek, collarbone shadow, and the curve of her elbow against cool indigo wall shadows. The composition settles into a hushed, candid moment of quiet relief long after the evening crowds have faded.",
-    "animaCaption": "She leans sideways against stacked pillows on a quiet bedroom mattress at night, hugging a soft cushion loosely against her torso. Her head tilts down slightly as she gazes off-camera toward a glowing amber bedside lamp on the wooden nightstand. Deep creases cross the cool linen bedding while heavy curtains seal out the midnight window in the background. Warm tungsten light highlights her profile and relaxed shoulders against muted slate wall shadows. A low-angle three-quarter framing captures the hushed, intimate stillness of late-night rest.",
+    "promptProse": "She reclines sideways against plush headboard pillows hugging a soft ivory cushion loosely against herself, eyes lowered gently toward the velvety amber pool spreading from a bedside lamp. Overhead, matte cream plaster walls absorb smooth gradient light fading effortlessly into calm evening shadow. Quiet bedroom depth frames both margins without clutter, keeping the focus serene and hushed. Along the lower edge, crumpled soft cotton sheets meet the minimal glowing round lamp casting warm highlights. Soft golden lamplight contrasts intimately with cool shadowed linen folds across the quiet room in a relaxed vertical perspective with shallow depth of field.",
+    "animaCaption": "She leans comfortably sideways against tall soft pillows inside a quiet dimly lit bedroom late at night, cradling a plush ivory cushion gently while gazing peacefully downward toward warm bedside glow. Smooth cream wall plaster glows softly above her, fading into restful shadow. Crumpled cotton bedding and a glowing minimal lamp anchor the bottom edge cleanly. Warm amber radiance balances soft evening shadows across this calm resting bedroom in a serene vertical portrait with gentle blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer blue lace",
@@ -78,37 +79,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing amber bedside lamp on a wooden nightstand",
+        "caption": "dim cream bedroom wall washed softly by warm bedside halo",
         "bbox": [
-          0.28,
-          0.72,
-          0.76,
-          0.94
-        ]
-      },
-      {
-        "caption": "stacked soft headboard pillows and creased bedding",
-        "bbox": [
-          0.34,
-          0.08,
-          0.96,
-          0.78
-        ]
-      },
-      {
-        "caption": "heavy drawn bedroom curtains along the dark back wall",
-        "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.48,
-          0.62
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plush ivory throw pillow tucked beside soft linen sheets",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "minimal round bedside lamp glowing with amber diffusion",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

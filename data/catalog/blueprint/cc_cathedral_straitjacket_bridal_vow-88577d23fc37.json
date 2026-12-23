@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_cathedral_straitjacket_bridal_vow",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1313,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "action": "静坐于沐浴破晓金光的残破石阶上，一手轻触身旁飘落的白花花瓣，眼眶微润地望向天窗晨光",
-    "camera": "tall vertical wide composition emphasizing the soaring ruined cathedral arches and light shafts",
+    "camera": "低角度竖幅仰拍，柔和破晓光柱自上方碎裂穹顶斜落，前景石阶与花瓣浅景深虚化",
     "category": "纯白誓约",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -24,35 +24,38 @@
       "wedding gown"
     ],
     "outfitId": "official_straitjacket",
-    "promptProse": "Inside a towering ruined cathedral at daybreak, brilliant shafts of pale gold pour diagonally through jagged openings in the vaulted stone ceiling. She rests seated on the sunlit marble steps before a weathered altar, leaning gently on one palm while her other hand gathers drifting white flower petals beside her. Her face lifts toward the radiant upper archways, wearing a quiet relieved smile as misty light catches the edges of her hair. Ivy coils around fallen fluted pillars and shattered rose-window tracery across the expansive stone nave. Floating dust motes and soft morning haze infuse the sacred ruin with solemn, transcendent calm.",
+    "promptProse": "She sits quietly upon sun-warmed stone steps, letting one fingertip brush fallen white petals resting beside her palm as she looks upward with softened misty eyes toward the morning light. Overhead, a fractured stone skylight frames pale apricot clouds drifting across the quiet dawn sky. To the left, a weathered marble arch braided with green ivy rises through soft mist, balanced on the right by a tumbled carved capital dusted with golden pollen. Across the worn limestone floor below, delicate white blossoms scatter across warm diagonal strips of sunlight. Honeyed sunrise rays counterbalance cool slate ruin shadows in serene vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "touching petals",
+      "looking up",
+      "looking away",
+      "soft smile",
+      "teary eyes",
       "ruined cathedral",
-      "dawn sunbeams",
-      "gothic arches",
-      "marble steps",
-      "weathered altar",
-      "seated pose",
-      "white flower petals",
-      "upward gaze",
-      "relieved smile",
-      "floating dust motes",
-      "creeping ivy",
-      "fallen stone pillars",
-      "rose window tracery",
-      "morning haze",
-      "vertical composition",
-      "tall architecture",
-      "dramatic god rays",
-      "pale gold light",
-      "soft cool shadows",
-      "solemn mood",
-      "detailed masonry",
-      "sacred ruin",
-      "vast interior",
-      "cinematic depth",
-      "atmospheric perspective",
-      "serene silence",
-      "backlit glow"
+      "dawn",
+      "morning light",
+      "skylight",
+      "golden clouds",
+      "sunbeams",
+      "ivy",
+      "marble arch",
+      "fallen column",
+      "limestone steps",
+      "white petals",
+      "blossoms",
+      "mist",
+      "warm sunlight",
+      "cool ruin shadows",
+      "serene",
+      "poetic mood",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -74,39 +77,48 @@
     ],
     "timeOfDay": "清晨破晓",
     "title": "C.C. · 破晓圣堂的晨光誓约",
-    "animaCaption": "Tall ruined cathedral walls frame sweeping beams of dawn sunlight pouring onto weathered altar steps. She sits peacefully along the pale stone staircase, resting one hand on the step while brushing stray white petals with the other. Looking upward toward the luminous ceiling opening, she holds a soft, relieved smile glowing softly with mist. Creeping ivy, cracked stone columns, and high Gothic arches rise majestically into the golden morning haze. Vertical architectural framing and floating dust motes emphasize the hushed, sacred atmosphere.",
+    "animaCaption": "She sits calmly on a ruined stone step, gently touching white flower petals resting beside her while gazing upward toward gentle morning radiance with quiet emotion. Above her, a broken cathedral ceiling opens to soft golden dawn clouds. Ivy trails down a cracked marble arch along the left side, a weathered stone fragment rests on the right, and pale blossoms drift over sunlit steps below. Warm apricot dawn light contrasts softly against cool stone shadows in a delicate vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.46,
-      0.34,
-      0.88,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "soaring broken gothic stone archway backlit by dawn",
+        "caption": "collapsed stone cathedral skylight framing pale dawn golden clouds",
         "bbox": [
-          0.02,
-          0.1,
-          0.44,
-          0.9
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "weathered marble altar and cracked stone steps",
+        "caption": "ivy-wrapped cracked marble arch rising against morning mist",
         "bbox": [
-          0.58,
-          0.04,
-          0.98,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "ivy-draped fallen column beside scattered petals",
+        "caption": "fallen alabaster column capital dusted with pale pollen",
         "bbox": [
-          0.46,
-          0.02,
-          0.82,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sun-warmed limestone altar steps scattered with delicate white blossoms",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

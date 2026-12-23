@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1586,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_04",
     "title": "战栗的龙卷 · 浮空花廊的黄昏微赧",
@@ -16,7 +16,7 @@
     "action": "轻盈浮坐于雕花石栏边缘，指尖微扬让玫瑰花瓣悬于空中，听见远处钟声后微微别脸耳尖泛红",
     "timeOfDay": "黄昏",
     "lighting": "sunset rim light with emerald telekinetic fill",
-    "camera": "elevated three-quarter wide view framing the high-rise rose archway and distant skyline",
+    "camera": "竖屏略高斜拍抓拍，玫瑰拱廊与高空夕阳形成浪漫纵深",
     "mood": "最强超能力者不肯承认的柔软",
     "sceneTags": [
       "wedding_dress",
@@ -31,40 +31,41 @@
       "sunset",
       "rose_bouquet"
     ],
-    "promptProse": "High above a sprawling dusk skyline, a stone promenade winds beneath arched trellises heavy with blooming crimson and ivory roses. She perches lightly along the carved marble balustrade, knees drawn close while one hand lifts effortlessly to suspend a drifting swirl of rose petals in midair. As distant tower chimes echo across the clouds, she turns her head sharply toward the glowing horizon with faint warmth coloring her cheeks. Wrought-iron lanterns flicker awake along the curving walkway, illuminating falling blossoms and shimmering green motes of floating energy. Layers of violet twilight clouds and glittering city lights sink far below the dramatic open terrace.",
+    "promptProse": "She hovers lightly seated atop the carved stone terrace balustrade, raising slender fingertips so crimson rose petals suspend calmly in midair while turning her flushed face slightly sideways at the distant evening bell. Towering overhead, curved wrought-iron trellises overflow with blooming roses silhouetted against radiant peach-gold dusk clouds sweeping over distant skyscrapers. Along both narrow edges, classical stone columns catch soft sunset rose light beside glowing vintage terrace lamps. Below her suspended feet, pale weathered limestone paving mirrors scattered fallen petals beside long cool violet twilight shadows. Warm peach sunset glow balances crisp high-altitude blue shade in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "high-rise promenade",
-      "rose trellis archway",
-      "sunset skyline",
-      "marble balustrade",
-      "perched pose",
-      "levitating petals",
-      "emerald energy motes",
-      "crimson roses",
-      "ivory roses",
-      "wrought-iron lantern",
-      "turned head",
-      "flushed cheeks",
-      "off-camera gaze",
-      "twilight clouds",
-      "distant city lights",
-      "evening breeze",
-      "stone walkway",
-      "elevated perspective",
-      "wide framing",
-      "violet sky",
-      "golden horizon",
-      "warm lantern glow",
-      "magical atmosphere",
-      "falling blossoms",
-      "depth of field",
-      "dramatic scale",
-      "clean linework",
-      "rich lighting",
-      "fantasy terrace"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "rooftop terrace",
+      "rose archway",
+      "sunset",
+      "dusk",
+      "floating",
+      "stone balustrade",
+      "floating petals",
+      "rose petals",
+      "blush",
+      "looking away",
+      "shy expression",
+      "iron trellis",
+      "blooming roses",
+      "peach clouds",
+      "city skyline",
+      "stone columns",
+      "vintage lamp",
+      "limestone paving",
+      "fallen petals",
+      "warm dusk",
+      "violet shadow",
+      "romantic",
+      "dreamy",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -74,39 +75,48 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "A grand high-rise rose promenade stretches above a glowing city at sunset. She sits perched on the carved stone balustrade with a raised hand levitating a gentle stream of crimson rose petals in the air. Her head turns away toward the twilight skyline, wearing a shy flushed expression as evening breezes sweep across the terrace. Ornate floral arches, warm iron lanterns, and distant cloud banks frame the elevated balcony with rich depth. Translucent emerald sparkles drift beside the floating petals against a violet and gold sky.",
+    "animaCaption": "She floats gracefully just above a carved stone balcony rail, suspending swirling crimson rose petals with light fingertips while looking shyly aside into the glowing twilight breeze. Arched iron trellises overflowing with roses frame the bright peach-gold skyline overhead. Stone columns and vintage terrace lamps line both edges neatly above pale limestone paving scattered with petals below. Warm dusk rose balances cool evening blue in a dreamy vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.36,
-      0.84,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "arched rose trellis blooming with crimson and ivory flowers",
+        "caption": "arched iron trellis overflowing with roses beneath peach dusk sky",
         "bbox": [
-          0.02,
-          0.04,
-          0.56,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "ornate carved marble balustrade along the terrace edge",
+        "caption": "carved stone column glowing softly in golden sunset rays",
         "bbox": [
-          0.58,
-          0,
-          0.96,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "glowing wrought-iron lantern beside the stone pillar",
+        "caption": "vintage terrace lamp shining faintly against evening clouds",
         "bbox": [
-          0.18,
-          0.74,
-          0.52,
-          0.9
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale limestone terrace paving dotted with fallen rose petals",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

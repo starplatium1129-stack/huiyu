@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc07",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3907,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于暖黄台灯下的书桌转椅上，低头整理翻开的笔记本与钢笔",
     "adult": false,
-    "animaCaption": "She sits in a cushioned swivel chair beneath a glowing desk lamp, looking down quietly while straightening an open notebook and fountain pen. An articulated metal lamp, a warm ceramic mug, and a small digital clock occupy the birch desktop. Binder clips, a roll of masking tape, and a tucked memo note clutter the front corner. Mounted wall shelves hold paperbacks on the right, while a dark reflective window frames the left background. Amber desk light contrasts with cool midnight-blue shadows in a slightly elevated three-quarter candid wide shot.",
-    "camera": "斜侧略高宽景，近景台灯与书架微虚",
+    "animaCaption": "She sits calmly at her dorm study desk late at night, tidying open notebook pages carefully beside a slim fountain pen while gazing steadily downward beneath a glowing desk lamp. Quiet shelves filled upright with textbooks rise softly into shadow high above. Golden lamp illumination bathes neat papers and crisp pen barrels along the right desk edge. Warm amber tungsten contrasts cool midnight shadows in a peaceful vertical composition featuring softly blurred room depth. Calm studious stillness fills the cozy dorm desk corner before bedtime.",
+    "camera": "vertical quiet midnight dorm desk angle framing warm yellow lamp pool and blurred bookshelves",
     "category": "索拉里斯私密",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
@@ -29,40 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "dorm_silk_pajama_shirt_r15",
-    "promptProse": "She sits angled in a cushioned swivel chair under a warm glowing desk lamp, looking down gently while aligning an open lined notebook beside a capped fountain pen. A sleek articulated metal lamp, a small ceramic mug of herbal tea, and a compact desk clock sit arranged across the birch wood desktop. Two loose binder clips, a half-used roll of masking tape, and a folded memo slip clutter the edge near her wrist. Compact wall shelves filled with paperbacks line the right background, while a dark dorm window streaked with faint reflections anchors the left side. Cozy golden task light contrasts sharply against cool slate-blue midnight shadows as gentle steam rises in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits focused on a swivel desk chair under a warm glowing lamp pool, neatly aligning open handwritten notebook pages beside a slim fountain pen while looking peacefully downward. High above, shadowed dorm shelves display tidy rows of vertical textbooks receding cleanly into midnight darkness. To her right, a small desk lamp bends warmly over crisp paper corners glowing gently against quiet desk shadows. Down along the bottom, smooth light oak desktop surfaces mirror calm golden lamp warmth fading toward cool edges. Cozy warm tungsten light counterbalances deep cool midnight blues in a serene vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting in swivel chair",
-      "organizing notebook",
+      "1girl",
+      "solo",
+      "sitting",
       "looking down",
-      "off-camera gaze",
-      "photo background",
-      "late night dorm room",
-      "birch wood desk",
-      "articulated desk lamp",
-      "open lined notebook",
+      "organizing notes",
+      "open notebook",
       "fountain pen",
-      "ceramic tea mug",
-      "compact desk clock",
-      "binder clips",
-      "masking tape",
-      "folded memo slip",
-      "wall bookshelves",
-      "paperback books",
-      "dark night window",
-      "glass reflections",
-      "amber task light",
-      "midnight-blue shadows",
-      "curling tea steam",
-      "quiet study",
-      "cozy solitude",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "intimate glow",
-      "realistic interior"
+      "desk lamp",
+      "dorm room",
+      "study desk",
+      "oak desktop",
+      "bookshelves",
+      "textbooks",
+      "midnight study",
+      "warm tungsten glow",
+      "cool midnight shadow",
+      "quiet evening",
+      "cozy pool of light",
+      "focused calm",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "student life",
+      "peaceful mood",
+      "wood texture",
+      "soft shadows",
+      "late night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting",
@@ -80,37 +80,46 @@
     "timeOfDay": "深夜",
     "title": "千咲 · 宿舍书桌台灯下的深夜整理",
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.89,
-      0.67
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "articulated metal desk lamp casting warm light over mug",
+        "caption": "shadowed wooden dorm wall shelves lined tightly with upright textbooks",
         "bbox": [
-          0.16,
-          0.04,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "compact gooseneck desk lamp casting cozy warm golden reading pool",
+        "bbox": [
+          0.21,
           0.72,
-          0.27
-        ]
-      },
-      {
-        "caption": "wall bookshelf holding neat rows of paperback books",
-        "bbox": [
-          0.08,
-          0.7,
-          0.56,
-          0.96
-        ]
-      },
-      {
-        "caption": "small desk clock and binder clips on right desk corner",
-        "bbox": [
           0.64,
-          0.71,
-          0.93,
-          0.95
+          0.99
+        ]
+      },
+      {
+        "caption": "open paper study notebook resting steadily beside a slender fountain pen",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm light oak dorm desktop reflecting calm golden evening highlights",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

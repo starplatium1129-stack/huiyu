@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc03",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3903,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在祭典路旁红布木凳上，低头端详并轻轻转动手中红色苹果糖",
     "adult": false,
@@ -79,34 +79,34 @@
       0.08,
       0.46,
       0.97,
-      0.88
+      0.78
     ],
     "mossObjects": [
       {
         "caption": "Carved moss-touched stone lantern glowing warmly beneath overhanging crimson autumn maple branches.",
         "bbox": [
-          0.14,
-          0.72,
-          0.84,
-          0.98
+          0.03,
+          0.8,
+          0.49,
+          0.99
         ]
       },
       {
-        "caption": "Paper sleeve of warm taiyaki, clear water bag with a small goldfish, and pocket tissues on the red-draped bench.",
+        "caption": "Paper sleeve of warm taiyaki.",
         "bbox": [
-          0.58,
-          0.14,
-          0.92,
+          0.51,
+          0.01,
+          0.97,
           0.44
         ]
       },
       {
-        "caption": "Glowing rows of paper festival lanterns and wooden snack stalls receding down the dusk path on the left.",
+        "caption": "Glowing rows of paper festival lanterns on the left.",
         "bbox": [
-          0.08,
-          0.02,
-          0.56,
-          0.36
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       }
     ]

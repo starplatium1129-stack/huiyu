@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_ribbon",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2491,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_ribbon",
     "characterId": "shiiba_tsumugi",
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "porcelain tray with a flower vase and closed wooden keepsake box",
+        "caption": "porcelain tray with a flower vase",
         "bbox": [
           0.6,
           0.62,

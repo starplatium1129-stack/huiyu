@@ -1,92 +1,103 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_intimate_balcony_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1955,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_ichika_intimate_balcony_night",
     "title": "中野一花 · 微风阳台的深夜夜景",
     "outfitId": "silky_negligee",
     "category": "私密温存",
     "description": "深夜公寓露台上夜风拂过丝绸睡衣，一花两手交叠搭在栏杆上。身旁是璀璨的城市夜景，她转头投来缱绻深情的目光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "高层公寓灯火璀璨的露天玻璃阳台边缘",
     "action": "单手肘倚在高层公寓的阳台护栏上，晚风轻拂发丝，侧过脸颊望向远方铺展的城市星海，神色温柔惬意",
     "timeOfDay": "night",
     "lighting": "公寓阳台温柔夜风中的皎洁月光与都市万家灯火",
-    "camera": "wide nocturnal skyline framing along the sleek glass balcony railing with glittering city bokeh stretching into the dark",
+    "camera": "vertical nocturnal skyline framing along clear glass balcony railing toward glittering city lights",
     "mood": "浪漫温存",
-    "promptProse": "She leans comfortably on one elbow against the sleek glass railing of a high-rise apartment balcony late at night. Her opposite hand rests lightly near her shoulder as the gentle night breeze stirs soft strands of hair across her cheek. Turning her head sideways, she gazes calmly over the sprawling ocean of distant city lights with a tender, unhurried smile. Minimalist dark balcony flooring, a low round table with two quiet glass tumblers, and potted bamboo stalks anchor the foreground. Cool midnight blue sky meets glittering golden and cyan urban bokeh, painting delicate rim light along her silhouette and hair.",
+    "promptProse": "She rests one elbow casually along the smooth balcony railing, letting evening breezes stir loose strands of hair while turning her cheek gently toward the sprawling night horizon. High above, a deep indigo sky stretches quietly past wispy nocturnal clouds glowing faintly with city haze. On her left, clear glass railing panels catch crisp reflected orbs of amber light while towering skyscrapers shimmer brightly across the distant right. Along the bottom edge, matte dark aluminum railing trims ground the view cleanly against elevated night air. Cool midnight blues counterbalance sparkling golden urban warmth in a serene vertical candid view with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning on railing",
-      "elbow on rail",
-      "wind-blown hair",
-      "profile view",
-      "looking at skyline",
-      "tender smile",
-      "relaxed mood",
-      "night",
-      "high-rise balcony",
-      "glass railing",
+      "leaning",
+      "resting elbow",
+      "looking away",
+      "gentle smile",
+      "windswept hair",
+      "balcony railing",
+      "glass balcony",
+      "night sky",
       "city skyline",
-      "city bokeh",
-      "patio table",
-      "glass tumblers",
-      "potted bamboo",
-      "dark floorboards",
-      "midnight blue sky",
-      "golden lights",
-      "cyan glow",
-      "rim light",
-      "intimate calm",
-      "urban night",
-      "wide shot",
+      "urban lights",
+      "bokeh",
+      "high rise apartment",
+      "evening breeze",
+      "indigo sky",
+      "golden window lights",
+      "cool blue",
+      "warm amber highlights",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "romantic atmosphere",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "nocturnal mood",
+      "peaceful view",
+      "soft focus",
+      "rooftop height",
+      "quiet night",
+      "atmospheric haze"
     ],
     "negativeTokens": [],
-    "animaCaption": "On a high-rise apartment balcony late at night, she leans casually against the sleek railing overlooking a vast expanse of sparkling city lights. One hand rests softly near her shoulder as the evening breeze moves wisps of hair beside her cheek. She turns her head in a serene three-quarter profile, gazing across the distant skyline with a gentle, affectionate smile. A small round patio table with glass tumblers and sleek balcony plants frames the darkened foreground. Cool blue twilight and warm glowing urban bokeh rim-light her silhouette against the night sky.",
+    "animaCaption": "She leans softly with one arm resting along a high-rise balcony rail, breeze brushing her hair as she gazes sideways across a shimmering night skyline. An expansive indigo sky opens calmly above the urban horizon. Glass partitions reflect gentle amber pinpoints beside densely lit city towers fading into soft circles of light. Crisp evening blue contrasts warm window glow across a tranquil vertical composition with smooth blurred depth. Gentle evening breezes ripple softly through the open balcony air above the glowing nocturnal skyline.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "characterId": "nakano_ichika",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "sleek glass apartment balcony railing",
+        "caption": "vast deep indigo night sky dotted with faint distant clouds",
         "bbox": [
-          0.46,
-          0.02,
-          0.96,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "round patio table with glass tumblers",
+        "caption": "sleek glass balcony partition catching shimmering urban bokeh reflections",
         "bbox": [
-          0.64,
-          0.68,
-          0.94,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "sparkling city skyline bokeh at night",
+        "caption": "towering distant city skyline glowing with dense warm window clusters",
         "bbox": [
-          0.06,
-          0,
-          0.56,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "matte dark balcony railing ledge dusted faintly by evening breeze",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asuna_nsfw_sofa_straddle_climax",
-  "revision": 13,
+  "revision": 15,
   "sortOrder": 1376,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "asuna_nsfw_sofa_straddle_climax",
-    "title": "结城明日奈 · 客厅沙发上的反客为主主控骑乘",
+    "title": "结城明日奈 · 深夜客厅沙发的静谧独坐",
     "category": "成人私密",
     "characterId": "asuna_yuuki",
     "description": "毫无束缚的全身纯白胴体在月光下散发着温香软玉的气息。亚丝娜处于画面的绝对主控中心正面跨坐，双手轻按在自己大腿上主动起伏研磨，修长双腿紧绷，雪白饱满的丰盈双乳随着律动剧烈颤荡，挺拔的粉嫩乳头在月辉下宛如初绽樱花，晶莹的花瓣毫无保留地对准镜头。她微微仰颈，迷离的泪眸凝视着镜头，娇啼细碎动人。",
-    "location": "客厅正中央宽大皮质转角沙发",
-    "action": "反客为主正面主控骑乘机位，双手撑膝主动律动，丰满双乳剧烈摇晃，私密处湿润对准镜头",
+    "location": "深夜柔和壁灯映照的客厅宽大深色转角沙发旁",
+    "action": "放松端坐在深棕色柔软皮质转角沙发角，双手轻抱一只搁在膝头的米白绒面抱枕，神情柔和沉静，侧首望向落地灯暖光",
     "timeOfDay": "深夜",
     "lighting": "高层落地窗外漫天星光与繁华都市万家灯火的浪漫冷暖交织光",
-    "camera": "three-quarter view, cowboy shot",
+    "camera": "竖屏居中柔和低光抓拍，落地灯暖黄光晕营造安静私密氛围",
     "mood": "食髓知味的高潮骑乘、娇妻的极致奉献",
     "sceneTags": [
       "nsfw",
@@ -29,27 +29,46 @@
       "sweat",
       "heavy_blush"
     ],
-    "promptProse": "Seen from a low first-person angle on a living-room sofa before tall moonlit windows overlooking the night skyline, Asuna sits astride her partner with both palms braced on her knees and leans forward with glistening sweat and misty eyes.",
+    "promptProse": "She settles quietly into the deep corner of a dark brown leather sofa with both arms wrapped loosely around a cream velvet pillow in her lap, head turned sideways toward the gentle warmth of a nearby floor lamp. High above, matte plaster walls hold a single minimal framed print washed in dim amber sconce gradients. Soft curtains and quiet shadowed room depth envelop the edges without harsh clutter. Along the lower edge, the sofa cushions tuck neatly beside a slender wooden lamp base over dark oak planks. Soft golden lamplight meets cool midnight blue shadow in a serene vertical perspective with shallow depth of field.",
     "nsfwProse": "Unclothed in a dominant cowgirl position, her bare breasts sway forward in the moonlight as she moves over her partner with deeply flushed cheeks and parted lips.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "hands on shoulders",
-      "teary eyes",
+      "solo",
+      "indoors",
       "living room",
-      "sofa",
-      "moonlight",
-      "city lights",
-      "three-quarter view",
-      "cowboy shot"
+      "late night",
+      "leather sofa",
+      "cream velvet pillow",
+      "floor lamp",
+      "wall sconce",
+      "matte plaster wall",
+      "minimal framed print",
+      "dark oak floor",
+      "sitting",
+      "hugging pillow",
+      "looking away",
+      "serene expression",
+      "relaxed posture",
+      "warm amber glow",
+      "cool night blue",
+      "shallow depth of field",
+      "intimate serenity",
+      "quiet home",
+      "soft shadow",
+      "candid framing",
+      "leather texture",
+      "cozy evening",
+      "peaceful moment",
+      "no text"
     ],
     "negativeTokens": [
       "detached limb",
       "deformed groin"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -69,7 +88,42 @@
       "heavy blush",
       "parted lips"
     ],
-    "animaCaption": "Seen from a three-quarter angle on the moonlit sofa, nude Asuna straddles her male partner with both hands placed neatly on his shoulders, her face flushed and teary in silver city light.",
-    "compositionIntent": "group"
+    "animaCaption": "She rests quietly inside the plush corner of a dark leather sofa late at night, hugging a soft cream velvet pillow gently against herself. Turning her head sideways, she gazes peacefully into the warm halo cast by a tall floor lamp. Quiet plaster walls and a framed print fill the upper region, while deep evening shadow softens the background. Soft cushions and a wooden lamp base anchor the lower foreground. Warm amber light balances cool night hues in a blurred vertical portrait.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "softly lit matte plaster wall with framed minimal line art",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "cream velvet throw pillow resting in a sofa corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm fabric floor lamp base beside dark oak flooring",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

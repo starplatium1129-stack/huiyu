@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_sfw_abandoned_canal_gate",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3510,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rose_oriana_sfw_abandoned_canal_gate",
     "characterId": "rose_oriana",
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "coiled hemp rope and tin oil flask on wet stair",
+        "caption": "coiled hemp rope",
         "bbox": [
           0.68,
           0.06,

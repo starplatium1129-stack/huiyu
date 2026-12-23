@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_mech_garage",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 586,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在滚动铁凳上微仰起头，手握钢制扳手拧紧垂落机甲臂上的液压管线接头",
     "camera": "略低斜角广角构图，突出机械臂体量与人物姿态",
@@ -72,28 +72,28 @@
       {
         "caption": "open red metal toolbox on cart",
         "bbox": [
-          0.58,
-          0.08,
-          0.86,
-          0.31
+          0.62,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "hanging hydraulic mechanical arm",
         "bbox": [
-          0.08,
-          0.42,
-          0.44,
-          0.84
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       },
       {
         "caption": "bright open hangar bay door",
         "bbox": [
-          0.16,
-          0.74,
-          0.68,
-          0.97
+          0.24,
+          0.67,
+          0.6,
+          0.99
         ]
       }
     ]

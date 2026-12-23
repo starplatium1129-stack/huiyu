@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1656,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_02",
     "title": "长离 · 山间灵泉的赤焰夜雾",
@@ -12,10 +12,10 @@
     "characterId": "changli_wuthering",
     "description": "深夜幽静的山间热泉池畔，她慵懒倚靠在温润青石边沿，浮光跃金的水纹与升腾白汽在灯火下交织如画。",
     "location": "今州后山夜色中的离火灵泉石池",
-    "action": "安静地斜倚在热气缭绕的山间温泉青石沿旁，指尖轻拨温暖水波，凤眸微微垂落凝望水中映出的赤金灯影。",
+    "action": "安静地斜倚在热气缭绕的山间温泉青石沿旁，指尖轻拨温暖水波，凤眸微微垂落凝望水中映出的赤金灯影",
     "timeOfDay": "night",
     "lighting": "温热橙红灯笼光与清冷银白月华在水雾间流转，形成极具东方韵味的冷暖对撞。",
-    "camera": "略低的斜侧水面构图，前景红叶与水雾营造出深邃的仙气层次。",
+    "camera": "竖构图微俯平视，柔和蒸汽框定青石灵泉与赤金灯影",
     "mood": "慵懒、隽永、带着如晚霞化入夜水般的魅惑与宁静。",
     "sceneTags": [
       "wet",
@@ -30,40 +30,40 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "She rests languidly against the mossy stone rim of a secluded mountain hot spring at night, parting the warm rippling water with one hand while gazing down at crimson lantern reflections drifting beside floating petals. Along the damp slate terrace sit a lacquered wine tray, a ceramic gourd flask, and a folded paper fan resting beside a brass incense burner. mountain details dot the edge, including fallen scarlet maple leaves stuck to wet stone, translucent beads dripping off mossy cliffs, wisps of curling steam, and glowing ember-like specks drifting over the pool. Left, jagged dark rocks rise into shadowed bamboo groves, right, a carved stone lantern burns with rich amber fire, and behind, misty mountain peaks dissolve beneath a moon. Fiery lantern highlights contrast with cool jade-blue night mist, in a candid angled lakeside perspective.",
+    "promptProse": "Leaning serenely against a smooth dark blue-stone hot spring ledge, she brushes her fingertips lightly over warm drifting water waves while her poised eyes gaze gently downward toward shimmering crimson lantern reflections. Upper framing shows misty dark mountain silhouettes rising peacefully behind glowing wisps of translucent warm spring steam. Below at the lower left, a carved stone garden lantern glows steady vermilion-gold atop moss-softened coastal rock. Below at the lower right, dark wet slate pool stones catch delicate amber reflections along gentle rippling rings. Warm crimson lantern glow contrasts strikingly against cool indigo mountain night mist in a poetic vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "mountain hot spring",
+      "1girl",
+      "solo",
+      "leaning",
+      "stone ledge",
+      "hot spring",
+      "touching water",
+      "ripples",
+      "looking down",
+      "serene",
+      "mountain spring",
       "night",
-      "mossy stone rim",
-      "leaning pose",
-      "off-camera gaze",
-      "looking at water",
-      "stirring water",
-      "floating petals",
-      "crimson reflections",
-      "lacquered tray",
-      "gourd flask",
-      "paper fan",
-      "brass incense burner",
-      "red maple leaves",
+      "steam",
+      "mist",
       "stone lantern",
-      "bamboo grove",
-      "misty peaks",
-      "pale moon",
-      "rising steam",
-      "ember specks",
-      "fiery amber light",
-      "jade blue shadows",
-      "eastern fantasy",
-      "serene allure",
-      "candid angled framing",
-      "low angle view",
-      "wet slate texture",
-      "atmospheric mist",
-      "poetic mood"
+      "crimson glow",
+      "wet slate",
+      "mountain silhouette",
+      "warm red gold",
+      "cool indigo",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "poetic",
+      "detailed"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,39 +76,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests against the mossy stone rim of a secluded mountain hot spring at night, lightly stirring the water while gazing at crimson lantern reflections. A lacquered tray, ceramic gourd flask, folding fan, and brass incense burner sit nearby. Fallen red maple leaves, dripping moss, and curling steam detail the rocks. Bamboo groves shadow the left, a glowing stone lantern illuminates the right, and misty peaks fade behind her. Fiery amber light contrasts with jade-blue night mist in a candid angled shot.",
+    "animaCaption": "Resting gracefully against the cool blue-stone ledge of a mountain hot spring, she trails her fingertips across warm ripples. Her serene gaze drifts gently downward toward the shimmering crimson lantern reflection dancing on the water. Above her fade dark misty mountain ridges partially veiled behind rising curls of luminous night steam. At the lower left glows a carved vermilion stone lantern beside rippled dark wet slate rocks at lower right. Warm red-gold lantern light balances cool blue nocturnal steam in an evocative vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "lacquered tray holding ceramic gourd flask and folding fan",
+        "caption": "misty indigo mountain silhouette veiled behind luminous warm night steam",
         "bbox": [
-          0.58,
-          0.68,
-          0.84,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing carved stone lantern among damp bamboo leaves",
+        "caption": "carved stone garden lantern glowing warm vermilion atop mossy rock",
         "bbox": [
-          0.12,
-          0.06,
-          0.54,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "fallen scarlet maple leaves clinging to wet mossy slate",
+        "caption": "dark wet slate hot spring ledge catching shimmering amber ripples",
         "bbox": [
-          0.76,
-          0.14,
-          0.92,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

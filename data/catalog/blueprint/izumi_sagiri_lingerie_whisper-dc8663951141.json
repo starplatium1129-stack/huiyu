@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3326,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "izumi_sagiri_lingerie_whisper",
     "characterId": "izumi_sagiri",
-    "title": "和泉纱雾 · 门缝探出面具的防备声明",
+    "title": "和泉纱雾 · 门缝微开的探头涂鸦",
     "category": "私密内衣",
-    "action": "房间门开了一条两指宽的缝隙，探出戴着滑稽面具的小脑袋，手拿着数位笔，防备地喊出名台词",
-    "location": "和泉家二楼纱雾紧闭卧室门轴缝隙处",
+    "action": "蹲坐在门内侧软垫边半探出肩头，右手轻握细长哑光数位笔抵住门框木边，略带警惕地望向走廊拐角",
+    "location": "木质二楼走廊虚掩的卧室房门缝隙处",
     "timeOfDay": "午后至深夜",
     "lighting": "二楼阴暗走廊与房间内大开的冷白数位屏强光形成强烈反差，将门缝照得宛如神秘维度",
-    "camera": "dutch angle, slightly low angle, medium close-up",
+    "camera": "竖构图平视略偏斜，门框形成自然画中画遮挡，浅景深虚化走廊壁纸",
     "mood": "死宅自闭、傲娇炸毛、绝对不承认身份的经典名场面",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "和泉家二楼永远反锁的房门前。重度家里蹲插画师和泉纱雾，身上套着一件粉白条纹宽松连体短睡衣。听见门外送晚饭的敲门声，原本紧锁的防盗锁链咔哒一声滑开一条两指宽的狭窄门缝。一个小巧的脑袋戴着纸扎的滑稽绿眼面具从门缝后探出，手里还握着沾着汗水的数位笔，防备万分地大声宣布——「……我不认识叫埃罗芒阿老师的人！那种色情的名字绝对不是我！……饭放在门外就好，哥哥笨蛋，走开啦！」",
     "outfitId": "nsfw_boudoir",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,23 +38,40 @@
       "medium_close_up"
     ],
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "crouching",
       "peeking",
-      "doorway",
-      "door chain",
-      "paper mask",
+      "ajar door",
       "holding stylus",
-      "stylus",
       "hallway",
-      "bedroom",
-      "monitor light",
-      "night",
-      "dutch angle",
-      "slightly low angle",
-      "medium close-up"
+      "off-camera gaze",
+      "shy expression",
+      "warm room glow",
+      "cool corridor light",
+      "indoor",
+      "late night",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a playful slightly low, gently tilted medium close-up outside a barely cracked bedroom door held by its brass safety chain, Sagiri leans into the wedge of cool white monitor glow wearing a funny festival paper mask and her loose pink-and-white striped jersey sleep romper, gripping a digital stylus defensively.",
-    "animaCaption": "Captured in a slightly low dutch-angle medium close-up from the dim hallway, Sagiri cracks her chained bedroom door against bright monitor glare behind her, peeking out in a comical paper mask and pastel-pink striped cotton sleep romper while brandishing her stylus.",
+    "promptProse": "She crouches low just inside a slightly ajar wooden bedroom door, bracing her right fingers holding a sleek dark stylus against the painted jamb while peeking cautiously sideways down the empty hallway. High overhead, a minimalist warm recessed ceiling downlight casts a soft pool across cream hallway plaster. Soft ambient glow filters outward around the narrow hinge seam against muted matte wooden trim. Along the bottom polished oak hallway floor, faint pale light spills across smooth wood grain planks. Warm interior room glow contrasts softly against cool pale hallway tones in playful vertical framing with shallow depth of field.",
+    "animaCaption": "Just behind a slightly opened wooden bedroom door late at night, she crouches on the floor inside, gripping a slender matte stylus against the wooden door edge while peeking shyly down the quiet corridor. Smooth cream plaster ceiling trim runs cleanly along the top edge. Below, polished pale oak floorboards stretch across the left side beside a soft woven floor mat edge on the right. Warm room glow meets cool hallway ambient light in candid vertical framing with shallow depth of field.",
     "nsfwTokens": [
       "pink romper",
       "striped clothes",
@@ -64,6 +81,41 @@
       "loungewear"
     ],
     "nsfwProse": "She wears a comfy, loose-fitting pastel-pink and white striped jersey cotton sleep romper with short sleeves and a neat front button placket.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream hallway ceiling trim with recessed round downlight",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "smooth pale oak hallway floorboards in dim light",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded edge of a soft pastel floor mat",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_bedroom_soles_nun_veil",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 843,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "action": "安静跪坐于彩绘窗前的石质矮台上，双手轻合胸前，视线微仰望向月光与彩窗纹样",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "垂直微仰角构图，凸显高耸彩窗与穹顶纵深",
+    "camera": "低角度竖幅仰拍，冷银月色穿透高耸彩窗倾泻而下，前景石台柔和虚化",
     "category": "私密写真",
     "characterId": "saint_cecilia",
     "coverageTags": [
@@ -30,36 +30,37 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She kneels serenely on a soft woven cushion atop a low stone plinth beneath a towering stained-glass window, clasping her hands quietly while looking up toward the silver moonlight streaming through colored panes. Tall wrought-iron candelabras, a wooden prayer rail, and trailing wax beads define the foreground and midground. Small quiet details include a leather-bound hymn book, brass snuffers, and dried pale lilies resting near her feet. Carved gothic stone pillars soar along the left edge, shadowed wooden benches align on the right, and dark vaulted masonry rises high into the background. Luminous cool moonlight pours across deep indigo shadows as faint candle flames flicker gently, captured in a vertical low-angle three-quarter candid shot with reverent depth of field.",
+    "promptProse": "She kneels quietly upon a smooth stone window bench, resting both joined hands softly over her chest while tilting her face upward toward drifting silver glow. Directly overhead, a circular rose window glows softly against the deep night sky, casting geometric jewel tones into the dusty tower air. On the left side, a weathered limestone arch curves upward beside faint lichen patches, balanced right by a silent bronze bell cradled in heavy timber beams. Below her seat, cool pale moonlight paints crisp translucent patterns across the worn stone sill. Luminous blue-silver rays temper warm residual lantern amber in peaceful vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
+      "hands together",
       "looking up",
-      "church bell tower",
-      "stained glass window",
+      "looking away",
+      "gentle expression",
+      "bell tower",
+      "stone ledge",
       "rose window",
-      "silver moonlight",
-      "stone plinth",
-      "woven cushion",
-      "wrought-iron candelabra",
-      "flickering candles",
-      "prayer rail",
-      "melted wax",
-      "hymn book",
-      "brass snuffer",
-      "pale lilies",
-      "gothic pillars",
-      "wooden benches",
-      "vaulted ceiling",
-      "colored light patterns",
-      "indigo shadows",
-      "cool ambient glow",
-      "serene night",
-      "sacred architecture",
-      "vertical composition",
-      "low-angle view",
-      "three-quarter view",
+      "stained glass",
+      "moonlight",
+      "night",
+      "indigo sky",
+      "limestone arch",
+      "bronze bell",
+      "timber beam",
+      "dusty air",
+      "light patterns",
+      "silver glow",
+      "cool lighting",
+      "soft warm bounce",
+      "quiet atmosphere",
+      "peaceful mood",
       "candid framing",
-      "depth of field"
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "recommendedSize": "1024x1536",
     "sampleRating": "R15",
@@ -85,39 +86,48 @@
       "emerald eyes"
     ],
     "identityProseOverride": "Cecilia from Shiro Seijo to Kuro Bokushi, with long mint-green hair worn loose and emerald eyes.",
-    "animaCaption": "She kneels serenely on a soft woven cushion beneath a tall glowing stained-glass window, looking up toward streaming silver moonlight. Wrought-iron candelabras, a carved wooden prayer rail, and hardened wax droplets frame the midground. Quiet details include a leather hymn book, brass snuffer, and dried pale lilies. Soaring gothic stone pillars rise on the left, wooden benches sit right, and dark vaulted masonry climbs above. Cool blue moonlight pours across deep indigo shadows beside flickering candles, in a vertical low-angle candid shot.",
+    "animaCaption": "She kneels gently on a low stone ledge before the window, hands held lightly together as she gazes upward toward the pale moonlight. Overhead, a circular stained-glass rose window shines with cool silver and deep indigo hues. Rough limestone arches curve down the left border while a silent bronze bell hangs in shadow on the right, over a dusty moonlit sill below. Cool lunar rays balance soft warm wood undertones inside a quiet vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.34,
       0.28,
-      0.88,
-      0.66
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering colorful stained-glass window glowing with silver moonlight",
+        "caption": "circular rose stained glass window glowing softly in moonlight",
         "bbox": [
-          0.04,
-          0.16,
-          0.44,
-          0.84
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall wrought-iron candelabra with softly flickering tapers",
+        "caption": "weathered stone bell tower arch frame speckled with lichen",
         "bbox": [
-          0.46,
-          0.72,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "closed leather hymn book and dried pale lilies beside stone plinth",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.08,
-          0.94,
-          0.3
+          0.17
+        ]
+      },
+      {
+        "caption": "hung bronze chapel bell resting quietly inside timber belfry",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dusty carved stone window ledge illuminated by pale blue stripes",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

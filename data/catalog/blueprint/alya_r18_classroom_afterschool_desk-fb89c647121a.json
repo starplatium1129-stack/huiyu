@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_classroom_afterschool_desk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 784,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "侧坐在靠窗木桌边缘，双肘轻撑桌面，手指拨弄垂落的页角，目光落在窗外渐沉的霞光里。",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "斜侧抓拍视角，前景课桌椅角虚化，窗外夕云与楼影在后景铺展。",
+    "camera": "竖屏偏左构图抓拍，侧逆光勾勒发丝与木桌边缘",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
     "description": "夕阳斜照空荡的私人工作室，浮尘在金色光柱里缓缓飘浮，木桌散着摊开的笔记本。",
@@ -23,39 +23,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "seirei_uniform",
-    "promptProse": "She perches lightly on the edge of a sunlit timber worktable, resting one hand against the smooth grain while turning her gaze off-camera toward the glowing horizon. Open spiral notebooks, a neat stack of textbooks, and a brass desk lamp sit across the foreground desk surface. Scattered colored pencils, a half-used eraser, and loose index cards create authentic late-afternoon clutter. To the left rises a tall chalkboard streaked with faint chalk dust, while wide window frames on the right overlook distant rooftops beneath burning sunset clouds. Deep amber sunset rays slice across cool shadowed corners as fine dust motes drift upward, photographed from a candid tilted angle.",
+    "promptProse": "She perches sideways on the edge of a weathered wooden studio desk with both elbows resting on the grain, fingers idly turning the curled corner of a paper sheet while looking out toward the fading sunset. High overhead, exposed timber ceiling beams frame a warm hanging pendant lamp glowing softly against the darkening plaster. To her right, a tall multi-pane window opens onto layered orange clouds and distant rooftops silhouetted by twilight. Beneath the table edge, a simple wooden stool and stacked sketch folders line the scuffed floorboards. Warm golden sunset light mixes with cool blue twilight shadows in an intimate vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "perching on desk",
-      "hand on table",
-      "off-camera gaze",
-      "looking out window",
-      "sunset glow",
-      "empty study room",
-      "after school",
-      "wooden worktable",
-      "open notebook",
-      "stacked textbooks",
-      "brass desk lamp",
-      "scattered pencils",
-      "eraser",
-      "index cards",
-      "chalkboard",
-      "chalk dust",
-      "tall windows",
-      "distant rooftops",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "studio",
+      "sunset",
+      "afterschool mood",
+      "wooden desk",
+      "multi-pane window",
+      "orange sky",
       "twilight clouds",
-      "dust motes",
-      "amber sunlight",
-      "cool shadows",
-      "warm and cool contrast",
-      "tilted angle",
-      "candid framing",
-      "nostalgic mood",
-      "quiet atmosphere",
+      "timber ceiling beam",
+      "pendant lamp",
+      "notebook pages",
+      "ceramic vase",
+      "wooden sill",
+      "chalkboard wall",
+      "sitting on desk",
+      "looking away",
+      "backlighting",
+      "warm rim light",
+      "cool shadow",
       "shallow depth of field",
-      "photo background"
+      "quiet atmosphere",
+      "candid view",
+      "wood grain texture",
+      "afternoon light",
+      "peaceful moment",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -68,39 +70,48 @@
     ],
     "timeOfDay": "黄昏",
     "title": "艾莉莎 · 放学后的黄昏工作室",
-    "animaCaption": "She perches on the edge of a warm wooden desk, fingertips resting on the wood while she gazes off-camera out the sunset window. Open notebooks, stacked textbooks, and a small brass lamp occupy the midground tabletop. Loose pencils, a rubber eraser, and stray index cards clutter the edge. A dusty chalkboard stands on the left wall, and tall windows line the right side facing distant twilight roofs. Golden sunset light contrasts sharply with cool evening shadows while dust motes float softly, captured from a candid angled view.",
+    "animaCaption": "She sits sideways against a wooden desk in a quiet private studio after sunset, elbows propped lightly as her fingers toy with an open notebook page. Her gaze drifts away toward the glowing horizon outside the tall glass panes. Overhead timber beams and a pendant fixture anchor the upper frame, while a small ceramic vase sits along the right window sill. Weathered oak surface and stacked folders complete the lower edge. Rich amber sunset contrasts against cool twilight shadows in a softly blurred vertical portrait.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.88,
-      0.72
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open spiral notebooks and scattered pencils on wooden desk",
+        "caption": "tall sunlit wooden ceiling beam with hanging pendant lamp",
         "bbox": [
-          0.58,
-          0.08,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "open multi-pane window bathed in amber sunset sky",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "painted wooden sill holding a small ceramic vase",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered oak tabletop corner with curled notebook pages",
+        "bbox": [
           0.88,
-          0.42
-        ]
-      },
-      {
-        "caption": "green chalkboard streaked with faint white chalk dust",
-        "bbox": [
-          0.12,
-          0.04,
-          0.62,
-          0.28
-        ]
-      },
-      {
-        "caption": "tall sunset window overlooking distant town rooftops",
-        "bbox": [
-          0.1,
-          0.74,
-          0.76,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "murasame_r18_futon_mating_press_creampie",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1131,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "侧卧在厚软被褥上，指尖轻搭褶皱边缘，视线静望纸门上的竹影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高的斜侧俯拍三分之四广角抓拍，柔美浅景深",
+    "camera": "vertical quiet tatami room framing angled softly across plush white bedding toward shoji bamboo shadows",
     "category": "深层欢愉",
     "characterId": "murasame",
     "coverageTags": [
@@ -25,37 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_gauze_wrap",
-    "promptProse": "She reclines on her side across a thick soft white futon laid over woven tatami mats, hugging the corner of a plump pillow gently while looking away toward the shadowed paper screen door. Warm light from a traditional wooden floor lantern spills across the folded soft blanket and smooth lacquered tray nearby. A small ceramic teacup, a wooden hairpin tray, and a tiny folding paper fan rest quietly near the mat border. Painted sliding fusuma panels decorated with pale blossoms close the left interior wall, while translucent shoji doors display crisp swaying bamboo silhouettes in the moonlight to the right. Soft amber lantern glow contrasts gently with cool silvery night blue as faint shadows tremble across the paper grid, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She reclines gracefully on her side atop thick white floor bedding, resting her fingertips lightly along folded cotton creases while watching swaying bamboo shadows on the paper screen. Above her, dark cedar ceiling slats meet softly glowing latticework bathed in cool moonlight streaming across the upper wall. Closer to the lower corners, a plump white floor cushion rests along woven tatami edges beside a low wooden tray holding a ceramic tea vessel. Pale cotton folds create gentle ridges catching quiet silver highlights across the resting surface. Cool moonlight silvers contrast against dim amber lamp warmth in a hushed vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "reclining on side",
-      "hugging pillow",
+      "1girl",
+      "solo",
+      "reclining",
+      "lying on side",
       "looking away",
-      "soft expression",
-      "japanese tatami room",
-      "thick white futon",
-      "soft folded blanket",
-      "plump pillow",
-      "woven tatami mats",
-      "wooden floor lantern",
-      "lacquered tray",
-      "ceramic teacup",
-      "wooden hairpin tray",
-      "folding paper fan",
-      "painted fusuma panels",
-      "shoji paper doors",
-      "bamboo silhouettes",
-      "silver moonlight",
-      "warm amber glow",
-      "cool night blue",
-      "serene midnight",
-      "traditional chamber",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "peaceful expression",
+      "white futon",
+      "tatami room",
+      "shoji screen",
+      "bamboo shadow",
+      "moonlight",
+      "cedar ceiling",
+      "floor pillow",
+      "wooden tray",
+      "ceramic vessel",
+      "folded cotton",
+      "dim warm lamp",
+      "cool silver light",
+      "quiet night",
+      "traditional japanese room",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "peaceful silence"
+      "blurred background",
+      "photo background",
+      "calm mood",
+      "soft focus",
+      "gentle shadows",
+      "serene atmosphere",
+      "nocturnal stillness"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "futon",
@@ -74,39 +77,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "和室棉被与月影夜息",
-    "animaCaption": "She reclines on her side upon a plush white futon over tatami mats, resting against a pillow while looking away toward the paper doors. A glowing wooden lantern and soft folded blanket frame the quiet foreground. A ceramic teacup, wooden tray, and small folding fan rest near the tatami border. Blossom-painted sliding panels close the left wall while moonlit bamboo silhouettes cross the right shoji screen. Warm lantern light balances cool night shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She lies gently on her side upon thick white cotton bedding, one hand resting against a soft fabric fold while looking calmly toward shadowed paper doors. Aged cedar beams stretch quietly overhead above pale moonlit lattice screens. A soft cushion and a low wooden tray anchor the lower edges of the woven tatami room. Muted amber lamp light balances cool silver shadows across a peaceful vertical composition with softly blurred surroundings. Delicate shadows ripple softly over clean cotton creases while night stillness fills the tranquil room.",
     "mossCharacterBox": [
-      0.28,
-      0.28,
-      0.8,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing traditional wooden floor lantern",
+        "caption": "warm cedar ceiling lattice glowing gently under dim paper shoji",
         "bbox": [
-          0.22,
-          0.08,
-          0.64,
-          0.24
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "lacquered tray with small teacup near mat edge",
+        "caption": "soft white cotton floor pillow resting beside woven tatami mats",
         "bbox": [
-          0.66,
-          0.66,
-          0.88,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "shoji paper door showing moonlit bamboo shadows",
+        "caption": "low wooden bedside tray holding an unlit ceramic tea vessel",
         "bbox": [
-          0.06,
-          0.68,
-          0.6,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

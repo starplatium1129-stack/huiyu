@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_train_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3022,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "entelechia_arknights_train_window",
     "characterId": "entelechia_arknights",
@@ -16,7 +16,7 @@
     "action": "坐于靠窗座椅上单手轻支下颌，偏首静望宽阔车窗外缓缓后退的晴朗原野与流云",
     "timeOfDay": "上午",
     "lighting": "窗外日光",
-    "camera": "wide morning train interior shot angled along the padded window seat toward rolling sunlit hills",
+    "camera": "竖幅偏左构图，人物安坐左侧靠窗座椅，右侧留出宽阔晴朗车窗与流动原野景深，虚化顶部行李架与底部小桌阴影",
     "mood": "宁静",
     "sceneTags": [
       "sitting",
@@ -25,40 +25,42 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "She sits peacefully inside a quiet morning train compartment nestled beside a broad clear window sweeping past sunlit rolling countryside. Resting her cheek delicately against one propped knuckle near the timber sill, she watches green meadows, distant utility poles, and drifting pale clouds glide smoothly backward. Crisp slanting morning daylight streams across empty upholstered bench seats, polished brass handrail loops, and clean wooden floor slats. A small bound travel notebook lies closed right beside her quiet hand on the sunlit tray table. Her serene outward gaze captures gentle wanderlust, unhurried transit, and radiant morning freshness.",
-    "animaCaption": "Seated comfortably by a broad sunlit window inside a tranquil morning train carriage, she props her cheek lightly on her hand. Rolling green hills, farmsteads, and soft morning clouds drift swiftly past the spotless pane outside. Slanted beams of golden daylight illuminate polished wooden slats, empty padded seats, and a closed notebook resting near her elbow. With calm thoughtful eyes angled sideways toward the bright horizon, she enjoys the quiet journey. The wide carriage framing evokes breezy freedom, nostalgic travel calm, and bright open air.",
+    "promptProse": "She sits comfortably beside a bright train window, propping her chin gently inside one palm braced against the window ledge while her calm gaze drifts sideways past the glass toward sunlit open fields. Overhead runs a brushed aluminum luggage rack bolted cleanly beneath soft curved cabin panels. Along the middle right rushes a broad sunlit view of rolling green pastures drifting under crisp morning clouds, above a small folded paper ticket placed flat atop a narrow tray table. Across the bottom stretches dark patterned floor matting catching crisp slanted window shadows. Crisp golden morning sun contrasts softly with cool slate cabin shadows, photographed from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She sits relaxed on a window train seat, resting her chin comfortably in one palm braced by the sill while gazing quietly sideways toward rolling sunlit meadows outside. Above her runs a brushed metal luggage rack curving along pale ceiling trim. On the right, wide glass frames bright green fields moving past beneath puffy clouds above a narrow tray table holding a small ticket. Textured dark cabin flooring crosses the bottom edge. Warm sunlight balances cool cabin shade in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "train carriage",
-      "morning sunlight",
-      "window seat",
-      "seated pose",
-      "cheek propped on hand",
-      "broad train window",
-      "rolling green hills",
-      "drifting clouds",
-      "moving countryside",
-      "closed travel notebook",
-      "wooden tray table",
-      "upholstered seats",
-      "brass handrail",
-      "slanted sunbeams",
-      "outward sideways gaze",
-      "serene wanderlust",
-      "quiet journey",
-      "bright airy daylight",
-      "wide carriage shot",
-      "shallow depth of field",
-      "clean crisp shadows",
-      "nostalgic transit",
-      "warm wood tones",
-      "fresh atmosphere",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting by window",
+      "chin in hand",
+      "calm expression",
+      "looking sideways",
+      "off-camera gaze",
+      "train interior",
+      "wide window",
+      "luggage rack",
+      "brushed aluminum",
+      "rolling meadows",
+      "morning clouds",
+      "tray table",
+      "paper ticket",
+      "cabin floor",
+      "morning",
+      "warm sunlight",
+      "cool cabin shadows",
+      "left-weighted frame",
+      "indoors",
+      "journey mood",
       "peaceful travel",
-      "gentle motion hint",
-      "golden morning",
-      "open horizon"
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "natural light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +68,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.88,
-      0.6
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "train window",
+        "caption": "brushed aluminum luggage rack running along curved ceiling panel",
         "bbox": [
-          0.08,
-          0.44,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "wide sunlit train window framing green rolling meadow",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.96
+          0.99
         ]
       },
       {
-        "caption": "travel notebook",
+        "caption": "narrow wooden tray table holding folded paper ticket",
         "bbox": [
-          0.68,
-          0.56,
-          0.84,
-          0.78
-        ]
-      },
-      {
-        "caption": "empty padded seats",
-        "bbox": [
-          0.42,
-          0.04,
+          0.66,
+          0.72,
           0.86,
-          0.26
+          0.99
+        ]
+      },
+      {
+        "caption": "dark patterned train floor illuminated by slanted daylight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

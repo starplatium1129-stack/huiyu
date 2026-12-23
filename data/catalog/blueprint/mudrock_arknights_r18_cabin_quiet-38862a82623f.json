@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_cabin_quiet",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 582,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "安静坐在生活舱的木椅上，双手捧着冒起微热白汽的陶杯，微垂眉眼望向杯中茶汤，神态舒缓温和",
+    "action": "安静坐在生活舱的木椅上，双手捧着冒起微热白汽的陶杯，微垂眉眼望向杯中茶汤，神态舒缓温和。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cozy three-quarter interior framing beside the warm bedside lamp and curved bulkhead wall of the quiet cabin",
+    "camera": "竖构图微斜侧近景，柔和暖灯与弧形舱壁营造静谧夜色",
     "category": "成人",
     "characterId": "mudrock_arknights",
     "description": "罗德岛舰船个人生活舱内，厚重的防护防化服整齐立在角落。脱下沉重铠甲的泥岩只穿着一件质朴舒适的灰色工装衬衫，衣袖挽到肘部，露出白皙如凝脂的纤细手腕。银白色的长发柔顺垂在身侧，头顶那对漆黑温润的萨卡兹巨角在暖黄台灯下反射着柔和的光泽。她双手捧着一杯刚泡好的清茶，白瓷般的脸颊泛着淡淡红晕，平静温和的红眸专注地望着坐在对面的你。",
@@ -27,37 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "grey_work_shirt_pants",
-    "promptProse": "She sits peacefully on a smooth wooden chair inside her compact private cabin during a quiet evening. Both hands cup a warm ceramic mug gently near her chest as delicate wisps of steam rise slowly into the amber lamplight. With relaxed shoulders and a tender, shy half-smile, she tilts her head slightly downward to watch the rippling warmth inside the cup. A small desk with neatly placed tools, a potted succulent, curved reinforced wall panels, and a soft woven throw create an intimate sanctuary feel. Warm tungsten glow from the bedside lamp bathes her silver hair and dark horns, leaving the metal bulkhead edges wrapped in deep, restful shadow.",
+    "promptProse": "She sits calmly in a solid wooden cabin chair beside the small desk, cupping a warm ceramic mug releasing delicate wisps of white steam in both hands while looking gently down into the amber tea with a relaxed peaceful expression. High above, curved matte bulkhead walls meet quiet recessed ceiling strips glowing faintly against cool slate night shadows. Along the left side, a compact brass desk lamp sheds soft golden light across neatly stacked field notebooks resting beside a sturdy wooden organizer box. Across the lower edge, smooth muted vinyl deck flooring catches faint warm lamp spill trailing peacefully beneath the solid chair legs. Intimate golden desk lighting balances deep cool evening shadows, captured vertically at a candid three-quarter angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "silver hair",
-      "dark horns",
-      "seated on chair",
+      "seated",
+      "wooden cabin chair",
       "holding ceramic mug",
-      "warm tea",
-      "rising steam",
-      "shy smile",
+      "rising tea steam",
       "looking down",
-      "relaxed posture",
-      "private cabin",
-      "night",
-      "wooden chair",
-      "compact desk",
-      "metal bulkhead",
-      "bedside lamp",
-      "potted succulent",
-      "woven blanket",
-      "warm tungsten light",
-      "amber glow",
-      "soft shadows",
-      "cozy sanctuary",
-      "intimate mood",
-      "quiet solitude",
-      "three-quarter view",
-      "shallow depth of field"
+      "relaxed gentle smile",
+      "quiet living cabin",
+      "curved steel bulkhead",
+      "brass desk lamp",
+      "warm golden glow",
+      "stacked field notebooks",
+      "wooden organizer box",
+      "muted vinyl flooring",
+      "recessed ceiling strip",
+      "cool slate shadows",
+      "peaceful night tea",
+      "intimate cozy mood",
+      "soft bokeh",
+      "vertical composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "amber highlights",
+      "restful silence",
+      "warm timber",
+      "compact interior",
+      "natural calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -71,42 +74,51 @@
     ],
     "timeOfDay": "夜晚",
     "title": "泥岩 · 舱室暖灯下的静夜热茶",
-    "animaCaption": "In a quiet private cabin at night, she sits gently on a wooden chair cradling a steaming ceramic mug in both hands. Warm lamplight illuminates faint curls of rising steam and reflects softly along her silver hair and dark horns. Her gaze lowers peacefully toward the warm tea with a quiet, shyly content smile. Compact metal bulkhead walls, a wooden desk, and a small potted succulent create a calm, sheltered nook. Golden interior glow contrasts richly against the soft, darkened corners of the room.",
+    "animaCaption": "Seated quietly inside a cozy curved living cabin at night, she cradles a steaming ceramic mug of tea in both hands gazing serenely down at the warm amber brew. Matte metal bulkhead panels rise smoothly into muted night shadow above. To the left, a small glowing desk lamp illuminates neatly stacked notebooks over muted vinyl decking below. Warm amber lamplight contrasts softly against cool dark steel tones in a vertical candid shot with gentle ambient bokeh and shallow depth of field.",
     "coverageTags": [
       "iconic"
     ],
     "mossCharacterBox": [
-      0.16,
+      0.19,
       0.3,
-      0.88,
-      0.68
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "steaming ceramic tea mug",
+        "caption": "curved matte steel cabin bulkhead fading into quiet shadow",
         "bbox": [
-          0.48,
-          0.44,
-          0.62,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "compact desk with warm bedside lamp",
+        "caption": "compact brass desk lamp glowing warmly over stacked notebooks",
         "bbox": [
-          0.34,
-          0.7,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden organizer box resting calmly on cabin desk edge",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth muted vinyl cabin floor catching faint golden lamp spill",
+        "bbox": [
           0.88,
-          0.96
-        ]
-      },
-      {
-        "caption": "curved metal cabin bulkhead wall",
-        "bbox": [
-          0.02,
-          0.02,
-          0.74,
-          0.34
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

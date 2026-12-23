@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ellen_victoria_maid_shear_strike_ice",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1053,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "手持巨型冰刃剪刀贴地突进，巨大鲨鱼尾巴甩动激起冰屑气旋，神情冷峻酷飒",
-    "camera": "dynamic low angle, sweeping wide shot",
+    "action": "屈膝低身握紧巨型冰刃剪刀柄部向前突进，长尾横甩激起冰屑气旋，目光冷峻锁向侧前方",
+    "camera": "横向动态宽幅构图，暮色橙红与幽蓝冰晶冷光强烈对撞，前景冰屑飞溅柔焦",
     "category": "战斗执事",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -20,23 +20,41 @@
     "mood": "冷酷英勇",
     "negativeTokens": [],
     "outfitId": "maid_uniform",
-    "promptProse": "She skims across the frozen floor, dragging the heavy shear blades through the ice as her tail sweeps snow behind her. Cold crystal light and the last sunset cut across the Hollow ruins.",
+    "promptProse": "She lunges low with both knees bent sharply, gripping the heavy reinforced handles of giant frost-rimmed shears in both hands while her sleek tail whips backward through swirling ice shards as her sharp gaze locks forward off-frame. Beneath her planted feet, fractured asphalt tiles lie half-buried beneath jagged translucent ice formations jutting cleanly from the ruined floor. Across the wide cavern expanse, towering crystalline spires refract faint amber dusk streaks spilling through high collapsed concrete beams. Fine sparkling frost dust hangs densely in the chilled air between broken urban retaining walls and distant shadowed arches. Cool electric cyan glow from the jagged crystals clashes crisply against warm sunset rim light, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "giant scissors",
-      "sliding",
-      "ice",
-      "crystal",
-      "ruins",
-      "sunset",
-      "wide shot",
-      "from below",
-      "holding scissors",
+      "1girl",
+      "solo",
+      "crouching",
       "dynamic pose",
-      "snow",
-      "cool lighting",
-      "side lighting"
+      "lunging",
+      "bent knees",
+      "holding giant shears",
+      "two-handed grip",
+      "shark tail",
+      "looking away",
+      "looking to the side",
+      "focused expression",
+      "ice shards",
+      "frost particles",
+      "ether crystal",
+      "crystal ruins",
+      "cracked asphalt",
+      "collapsed beams",
+      "dusk",
+      "sunset rim light",
+      "cyan glow",
+      "warm-cool contrast",
+      "dramatic lighting",
+      "motion energy",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "chilled atmosphere"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ice",
       "crystals",
@@ -47,7 +65,42 @@
       "dynamic_pose"
     ],
     "timeOfDay": "黄昏",
-    "title": "艾莲·乔 · 维多利亚执事极寒剪击",
-    "animaCaption": "The shear blades drag through ice while her tail sweeps snow behind her."
+    "title": "艾莲·乔 · 冰晶废墟的寒锋突进",
+    "animaCaption": "She crouches into a dynamic forward lunge, firmly gripping giant ice-edged shears with both hands as her tail sweeps sideways through scattering frost particles, fixing her sharp gaze toward the side off-frame. Broken urban pavement sprawls horizontally across the ruin, covered in sharp translucent ice clusters and scattered rubble. Tall jagged ether crystals frame the distant collapsed beams where faint amber twilight filters into the cavern. Vibrant cyan crystal reflections balance against muted dusk shadows throughout the frosty air. Framed horizontally with shallow depth of field, flying ice dust blurs across the background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "jagged cyan ether crystal spire",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "fractured concrete ruin pillar",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "swirling frost vapor drift",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

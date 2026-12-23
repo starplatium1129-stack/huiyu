@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_bakery_afternoon_tea",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1856,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_nino_bakery_afternoon_tea",
     "characterId": "nakano_nino",
@@ -17,36 +17,38 @@
     "timeOfDay": "午后",
     "mood": "明快甜香、自信温柔、法式午后、精致日常",
     "lighting": "通透温暖的午后斜阳穿透法式格子橱窗，在甜点釉面与描金杯沿上折射出晶莹高光。",
-    "camera": "略高斜侧角度，聚焦精致甜点质感、暖光烘焙背景与她的自信神采。",
+    "camera": "vertical sunlit patisserie framing highlighting ornate porcelain dessert plates and warm pastry glow",
     "promptTokens": [
-      "cozy french bakery",
-      "sitting at round table",
-      "leaning forward gracefully",
-      "off-camera gaze",
-      "admiring berry shortcake",
-      "gold-rimmed porcelain plate",
-      "fresh berry cake",
-      "powdered sugar dusting",
-      "glass fruit teapot",
-      "silver pastry fork",
-      "folded linen napkin",
-      "croissants glass dome",
-      "chalkboard menu tent",
-      "ceramic sugar pot",
-      "embroidered table runner",
-      "cream bay windows",
-      "sunlit cobblestone street",
-      "bakery display counter",
-      "golden fruit tarts",
-      "wooden bread shelves",
-      "golden afternoon sunlight",
-      "cozy interior shadows",
-      "rising tea steam",
-      "proud cheerful mood",
-      "candid elevated angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "confident smile",
+      "holding plate",
+      "cake plate",
+      "patisserie",
+      "french cafe",
+      "round wooden table",
+      "pastry display",
+      "frosted cakes",
+      "porcelain teapot",
+      "brass chandelier",
+      "cream moldings",
+      "sugar dusting",
+      "afternoon tea",
+      "bright daylight",
+      "warm buttery light",
+      "cool blue shade",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
+      "blurred background",
       "photo background",
-      "cinematic warm lighting"
+      "soft focus",
+      "cheerful mood",
+      "refined interior",
+      "crisp details",
+      "cozy cafe"
     ],
     "sceneTags": [
       "bakery",
@@ -62,44 +64,53 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She leans forward at a round wooden table beside the window of a cozy French bakery, setting down a gold-rimmed porcelain plate holding a layered berry shortcake with both steady hands, her proud bright gaze admiring the swirl of and powdered sugar. The embroidered runner tabletop features a steaming glass teapot of fruit tea, a pastry fork laid across a folded linen napkin, and a dome covering butter croissants. Clutter fills the corners, including a chalkboard table tent listing daily specials, scattered berry stems in a saucer, and a sugar pot beside a tray. On the left cream-painted bay windows look out onto sunlit cobblestones, while on the right curved glass bakery display counters showcase rows of tarts, and bread shelves gbehind her. Golden afternoon sunlight gleams across glossy pastries against cozy café shadows as fragrant tea steam drifts upward, from a candid elevated angle.",
+    "promptProse": "She leans forward confidently beside a round walnut cafe table, steadying a gold-rimmed porcelain cake plate with both hands while tilting her head playfully to admire freshly dusted sugar work. Above her, pale cream cafe moldings gleam gently beneath delicate brass pendant globes bathing the room in crisp daylight. To her left, a curved glass display case showcases delicate layered pastries beside a white porcelain teapot resting neatly near the edge. Along the bottom, polished walnut table grain mirrors bright afternoon sunbeams scattered across quiet shadows. Warm buttery pastry light meets cool sunlit blue window hues in a bright vertical candid angle with crisp shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans forward at a round wooden table in a cozy French bakery, setting down a porcelain plate of berry shortcake with both hands while proudly admiring the cream and powdered sugar. The table holds a glass fruit teapot, a silver pastry fork, and croissants under a glass dome. Clutter includes a chalkboard specials sign, berry stems, and a ceramic sugar pot. Sunlit bay windows stand left, pastry display counters gleam right, and bread shelves glow behind her. Golden daylight contrasts cozy interior shadows with rising tea steam in a candid angled view.",
+    "animaCaption": "She sits leaning forward cheerfully at a round wooden cafe table, setting down a delicate white porcelain cake plate carefully while admiring its neat sugar decoration with a proud smile. Brass pendant lights shine brightly beneath clean white cafe ceilings overhead. A curved glass display filled with pastries and a classic porcelain teapot sit warmly along the left border. Golden afternoon light contrasts soft blue daylight shadows in a lively vertical composition with creamy blurred background depth. Delicate glass reflections gleam softly beside freshly frosted pastries throughout the cheerful sunlit cafe.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "berry shortcake and glass teapot on round table",
+        "caption": "bright white plaster cafe moldings glowing beside brass pendant chandeliers",
         "bbox": [
-          0.54,
-          0.22,
-          0.92,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sunlit cream-painted bay window",
+        "caption": "tall curved glass pastry display filled with frosted layered cakes",
         "bbox": [
-          0.06,
-          0.02,
-          0.66,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "curved glass pastry display counter",
+        "caption": "polished porcelain teapot resting beside a small sugar bowl",
         "bbox": [
-          0.18,
-          0.7,
-          0.78,
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "round walnut bistro tabletop catching crisp afternoon window glare",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

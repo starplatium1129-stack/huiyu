@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_adjusting_necktie_caught_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1310,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "双手整理领带动作停滞，手腕被轻握，微微别开脸颊泛起淡淡红晕",
-    "camera": "intimate slightly high three-quarter profile two-shot in Venetian-blind striped sunlight catching held wrists and averted crimson cheek, cowboy shot",
+    "action": "她轻倚在抛光胡桃木镜台边缘，一手轻扶桌面沿边，另一手微微停在脸颊旁，闻声微偏过头，眸光略显意外地望向窗外洒入的晨光。",
+    "camera": "宽幅横向晨景抓拍，人物居于画面左侧，右侧展示椭圆形复古镜面、木质托盘与百叶窗透出的斜阳，浅景深自然柔焦。",
     "category": "反差娇羞",
     "characterId": "cc_code_geass",
     "compositionIntent": "group",
@@ -19,32 +19,45 @@
     "description": "出征前的更衣室内，气氛静谧而微促。C.C.主动走上前，双手动作熟练地为你整理衬衫领带。然而当你突然伸手轻轻握住她微凉的手腕、凝视她双眸时，这位不老不死的魔女罕见地动作一僵。原本平淡如水的眼底泛起波澜，两颊浮现出一抹淡淡的红晕，她轻轻别过头，声音带着一丝不易察觉的慌乱——「……怎么突然这样看着我？领带已经系好了……别闹了。」",
     "id": "cc_adjusting_necktie_caught_blush",
     "lighting": "百叶窗透进来的冷色调战术室内天光",
-    "location": "战备指挥所后方的私人更衣室镜前",
+    "location": "清晨阳光斜照的私人备战室梳妆镜前",
     "mood": "暗流涌动",
     "negativeTokens": [],
     "outfitId": "black_knights_uniform",
-    "promptProse": "Caught in an intimate slightly elevated three-quarter side perspective inside the blind-striped preparation room, C.C. pauses with both hands on the short dark-haired man’s navy necktie as he gently catches her wrists and she averts her reddening cheek.",
+    "promptProse": "She leans lightly against the polished walnut vanity shelf, bracing one palm flat along the wooden rim while lifting her other hand softly near her cheek as she turns slightly away toward the bright morning blinds with a surprised blush. An oval beveled mirror reflects pale plaster walls and soft drifting dust caught inside clean diagonal sunbeams. Beside her fingers sits a shallow ceramic dish, a slender brass comb, and a neatly closed porcelain jar on the wood grain. Farther across the quiet room, slatted wooden shutters filter crisp early sky light onto simple paneled wainscoting. Warm golden morning beams balance cool slate interior shadows in candid wide framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "couple",
-      "adjusting necktie",
-      "held wrists",
-      "subtle blush",
-      "blushing ears",
-      "looking away",
-      "preparation room",
-      "window blinds",
-      "striped shadows",
-      "window light",
-      "soft sunlight",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on vanity",
+      "hand on table",
+      "turning away",
+      "soft blush",
+      "surprised expression",
+      "walnut vanity",
+      "oval mirror",
+      "ceramic dish",
+      "brass comb",
+      "porcelain jar",
+      "wooden blinds",
+      "morning sunbeams",
+      "paneled wall",
+      "quiet room",
+      "early morning",
+      "indoor",
+      "warm golden light",
+      "cool slate shadow",
+      "gentle contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "polished wood grain",
+      "floating dust",
+      "natural grain"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dressing_room",
       "adjusting_necktie",
@@ -61,7 +74,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "出征清晨",
-    "title": "C.C. · 整理领带的反差微怔",
-    "animaCaption": "Pausing mid-motion as she adjusts the dark-haired man's navy tie, she stiffens when he gently catches both her wrists. Striped morning light from the window blinds falls across her averted, blushing cheek."
+    "title": "C.C. · 晨光指挥室镜前的微怔",
+    "animaCaption": "In a wide horizontal morning photograph, she rests lightly beside a dark walnut vanity table, bracing one hand on the wooden edge while her surprised gaze drifts sideways toward sunlit window blinds. A beveled oval mirror and small ceramic dish sit neatly atop the polished shelf beside smooth paneled walls. Crisp shafts of early daylight cut across the room through partially angled wooden slats. Warm golden morning light meets cool indoor shadows, producing gentle editorial intimacy and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "oval beveled wall mirror trimmed with slender brushed brass framing",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "shallow ceramic tray resting neatly flat on dark walnut wood",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "slatted wooden window blind casting crisp golden morning stripe shadows",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

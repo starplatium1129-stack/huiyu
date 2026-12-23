@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_track_finish_sprint",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1960,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_yotsuba_track_finish_sprint",
     "title": "中野四叶 · 操场跑道上的冲线阳光",
@@ -66,28 +66,28 @@
       {
         "caption": "red running track lanes marked cleanly with a bright white finish line",
         "bbox": [
-          0.64,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sunlit green athletic turf bordered by distant white stadium bleachers",
         "bbox": [
-          0.22,
-          0.6,
-          0.62,
-          0.98
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "vibrant summer blue sky crowned with crisp puffy white clouds",
         "bbox": [
-          0.02,
-          0.04,
-          0.36,
-          0.56
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

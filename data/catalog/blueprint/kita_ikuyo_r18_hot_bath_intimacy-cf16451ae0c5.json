@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_hot_bath_intimacy",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1839,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kita_ikuyo_r18_hot_bath_intimacy",
     "characterId": "kita_ikuyo",
@@ -21,36 +21,39 @@
     "timeOfDay": "夜晚",
     "mood": "湿润迷醉",
     "lighting": "竹林石灯笼暖光与银白月光穿透温泉水汽",
-    "camera": "low tranquil water-level angle skimming across misty cedar bath ripples toward glowing stone lanterns in the garden",
+    "camera": "低机位平水竖屏抓拍，掠过桧木水汽涟漪望向庭院石灯笼，浅景深",
     "promptTokens": [
       "1girl",
       "solo",
-      "resting head back",
-      "soaking in bath",
-      "head tilted",
-      "relaxed expression",
-      "eyes half-closed",
-      "soft blush",
-      "gentle smile",
-      "outdoor hot spring",
-      "cypress tub",
-      "wooden rim",
-      "rising steam",
-      "water ripples",
+      "bathing",
+      "hot spring",
+      "onsen",
+      "hinoki",
+      "wooden tub",
+      "closed eyes",
+      "blush",
       "floating petals",
-      "cedar ladle",
-      "mossy rocks",
-      "bamboo forest",
+      "steam",
+      "bamboo",
       "stone lantern",
-      "night garden",
-      "warm amber glow",
-      "silvery mist",
-      "water reflections",
-      "intimate calm",
-      "serene mood",
-      "low angle",
-      "soft focus background",
-      "atmospheric lighting"
+      "garden",
+      "night",
+      "outdoors",
+      "warm lantern",
+      "cool mist",
+      "water ripples",
+      "japanese inn",
+      "ryokan",
+      "serene",
+      "peaceful",
+      "relaxed",
+      "traditional",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "sceneTags": [
       "onsen",
@@ -68,49 +71,49 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She rests deeply relaxed inside an outdoor cypress hot spring bath at night, leaning her head back comfortably against the smooth wooden rim. Rising steam curls delicately around her shoulders and chin as faint rosy warmth tints her cheeks from the mineral water. With eyes half-closed and a peaceful, dreamy smile, she tilts her face toward the quiet bamboo canopy overhead while her hand ripples the warm surface. Thick cedar planking, mossy garden boulders, a wooden water ladle, and pale drifting petals frame the steaming bath edges. Amber glow from stone garden lanterns pierces the silvery mist, creating soft luminous reflections across the calm ripples.",
+    "promptProse": "She leans serenely back inside the steaming cedar bath resting against the curved rim with closed eyes and gently flushed cheeks while swirling floating petals. Overhead, slender dark bamboo stalks frame drifting white vapor beneath velvety indigo night skies. At the lower left corner, a carved mossy stone garden lantern casts glowing golden highlights across dark garden ferns. Across the lower right foreground, delicate pink petals drift lazily across warm rippling translucent spring water. Golden lantern light balances cool blue nocturnal forest mist in a tranquil vertical shot with shallow depth of field and delicate ambient textures across the surrounding room.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Soaking quietly inside an outdoor wooden hot spring bath at night, she rests her head back against the smooth cypress edge. Soft white steam rises around her face as she keeps her eyes relaxed and smiles gently toward the night sky. One hand lightly grazes the steaming water surface, sending faint ripples toward drifting blossoms. Mossy garden stones, bamboo stalks, and a small cedar ladle surround the warm bath basin. Warm amber light from a stone lantern filters softly through the thick evening mist.",
+    "animaCaption": "She rests relaxed up to her shoulders inside the warm cedar hot spring floating fingertips near drifting blossoms with closed eyes. Tall dark bamboo foliage frames thick steam rising toward deep evening skies above the pool. A mossy stone lantern radiates soft amber warmth at lower left while translucent ripples carry pale petals across lower right. Glowing warmth counters crisp cool night air in an enchanting vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "nsfwTokens": [
       "nipples",
       "pussy"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.8,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cypress wooden hot spring rim and steaming water",
+        "caption": "swaying dark green bamboo stalks rising through steaming night air",
         "bbox": [
-          0.44,
+          0.01,
           0.04,
-          0.96,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "glowing stone garden lantern among bamboo",
+        "caption": "carved mossy stone garden lantern glowing softly with amber light",
         "bbox": [
-          0.08,
-          0.74,
-          0.44,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "mossy boulders and wooden bath ladle",
+        "caption": "warm rippling spring water scattered with pale floating flower petals",
         "bbox": [
-          0.56,
-          0.04,
-          0.88,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

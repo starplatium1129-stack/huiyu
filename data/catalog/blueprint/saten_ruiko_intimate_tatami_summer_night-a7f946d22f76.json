@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_tatami_summer_night",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 2042,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "summer_yukata",
@@ -12,49 +12,95 @@
     "title": "佐天泪子 · 夏夜凉席边的风铃浅憩",
     "category": "私密温存",
     "description": "祭典归来的闷热夏夜里，两人并排仰躺在老式和室的蔺草凉席上。电风扇吱呀转动，屋檐下的玻璃风铃清脆作响。泪子的藤紫浴衣衣领微敞，露出光洁优美的锁骨。她侧过头看着近在咫尺的侧脸，悄悄伸出手指勾住了对方的衣角，嘴角浮现满足安详的微笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "敞开移门的夏日榻榻米房间",
-    "action": "侧倚在凉席上轻碰身旁同伴的手背，唇角浮现安心浅笑望向庭院夜色",
+    "action": "侧倚在清爽的榻榻米凉席边，单手轻撑平滑木框边缘，唇角浮现安心浅笑望向庭院夜色。",
     "timeOfDay": "night",
     "lighting": "pale moonlight and soft paper screen shadows",
-    "camera": "low tranquil room view toward open sliding garden doors and wind chime",
+    "camera": "竖屏平视偏侧构图，左侧展开敞开拉门与夏夜庭院微光，浅景深虚化。",
     "mood": "温存与宁静",
-    "promptProse": "Inside a traditional tatami room opened to the humid summer night, she reclines sideways on a cool woven rush mat right beside a resting companion. With quiet warmth, her fingertips gently graze her companion's wrist while her relaxed smile turns peacefully toward the dark leafy courtyard outside. Wide wooden sliding doors stand fully parted, revealing a hanging glass wind chime swaying slowly beneath cool crescent moonlight. A small ceramic mosquito-coil dish, low lacquer tea tray, and softly whirring desk fan rest cleanly in the shaded room corner. Amber interior shadow meets silvery garden air, soaking the late-night rest in breezy, affectionate nostalgia.",
+    "promptProse": "She leans comfortably sideways beside the breezy tatami mat edge, resting one relaxed palm against the smooth wooden track while smiling contentedly out toward the dark garden night. High overhead under the overhanging cedar eaves, a delicate glass wind chime hangs quietly ready for the warm summer breeze. Across the middle left distance, dark garden shrubs shimmer weakly with tiny amber glints against cool indigo night air. Lower down near the left base, smooth wooden tracks trace cool woven straw mats bathed gently by dim interior room glow. Soft golden indoor warmth balances cool dark garden shadows inside a tranquil vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "traditional tatami room",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "tatami room",
       "summer night",
-      "open sliding doors",
-      "woven rush mat",
-      "reclining sideways",
-      "two people",
-      "gentle fingertip touch",
-      "contented soft smile",
-      "off-camera garden gaze",
-      "hanging glass wind chime",
-      "dark leafy courtyard",
-      "crescent moonlight",
-      "low lacquer tea tray",
-      "ceramic coil dish",
-      "small corner fan",
-      "amber room shadows",
-      "cool silver night air",
-      "low tranquil angle",
-      "humid summer breeze",
-      "peaceful intimacy",
-      "wooden eaves silhouette",
-      "soft matte reflections",
-      "nostalgic japan evening",
-      "unhurried rest",
-      "clean natural framing",
-      "delicate contrast",
-      "calm quiet atmosphere",
-      "photo background"
+      "night",
+      "open door",
+      "sliding door",
+      "leaning",
+      "gentle smile",
+      "looking away",
+      "relaxed",
+      "happy",
+      "wind chime",
+      "glass furin",
+      "cedar eaves",
+      "garden night",
+      "woven straw",
+      "wood track",
+      "warm indoor glow",
+      "cool night",
+      "breezy",
+      "tranquil",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "summer",
+      "quiet"
     ],
     "negativeTokens": [],
-    "animaCaption": "On a breezy summer night inside an open tatami room, she rests sideways on a woven mat close beside a quiet companion. Her fingertips lightly touch her companion's wrist while her contented smile faces the shadowed garden beyond open wooden doors. A delicate glass wind chime hangs from the outer eaves, glistening softly against pale midnight sky. A low tea tray and quiet corner fan sit tucked within amber interior shadows. Cool silver moonlight and gentle night air fill the restful room with serene intimacy.",
+    "animaCaption": "She leans happily beside an open wooden sliding door along a cool summer tatami mat, resting one palm on the smooth sill while smiling toward the quiet garden. Overhead, a delicate glass wind chime hangs beneath dark cedar eaves. To the left, lush shadowed garden foliage meets smooth wooden tracks and woven straw mats below. Warm muted indoor light offsets crisp summer night air in a vertical candid angle with shallow depth of field. Gentle shadows across the open doorway preserve the relaxed, breezy charm of a peaceful summer evening.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass wind chime dangling beneath open cedar eaves",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark tranquil summer garden glowing faintly with fireflies",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "open wooden sliding door track running beside tatami",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "cool woven straw tatami mat bathed in dim amber",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

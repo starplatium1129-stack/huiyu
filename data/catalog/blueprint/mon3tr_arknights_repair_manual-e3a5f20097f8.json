@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_repair_manual",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3068,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mon3tr_arknights_repair_manual",
     "characterId": "mon3tr_arknights",
@@ -73,26 +73,26 @@
       {
         "caption": "technical manual",
         "bbox": [
-          0.54,
-          0.42,
-          0.78,
-          0.66
+          0.6,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "status monitors",
         "bbox": [
-          0.14,
-          0.68,
-          0.44,
-          0.94
+          0.2,
+          0.62,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "tool rack",
         "bbox": [
-          0.16,
-          0.06,
+          0.2,
+          0.01,
           0.58,
           0.28
         ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_spire_rooftop_thread_slashes",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2549,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "epsilon_shadow_spire_rooftop_thread_slashes",
     "title": "厄普西隆 · 哥特尖塔之巅的月夜罗网",
@@ -15,37 +15,42 @@
     "action": "轻蹲伏于石雕滴水兽基座旁，十指微张牵引幽紫魔力细丝，冷峻望向远方夜城",
     "timeOfDay": "夜晚",
     "lighting": "满月冷银光辉与幽紫细丝荧光在深灰石雕上划出锐利反光",
-    "camera": "低角度仰斜广角构图，凸显高耸哥特尖塔与交错光丝的竖向张力",
+    "camera": "低角度竖幅仰拍，幽紫魔力细丝与月夜高空形成锋利几何纵深，远方灯海虚化",
     "mood": "凛冽、神秘、凌驾于夜色之上的锋利美感",
-    "promptProse": "She crouches lightly beside a carved gothic stone gargoyle high atop a moonlit cathedral spire, extending her fingers gracefully to weave razor-thin glowing violet threads while looking away over the sprawling sleeping city. Fine violet energy lines crisscross cleanly past jagged pointed limestone finials and cold dew-dampened roof tiles. Drifting night mist, stray chipped stone flecks, and faint moonlit frost cling along the narrow stone ledge near her feet. Steep ribbed flying buttresses plunge downward across the left frame, while a vast glowing silver moon and misty medieval rooftops recede sharply into the deep right horizon. Stark silver moonlight contrasts sharply with electric violet thread glow as wind tugs fine wisps of fog past in a dramatic low-angle vertical wide shot with crisp depth of field.",
+    "promptProse": "She crouches balanced beside a weathered stone ledge, spreading both hands lightly to trace taut luminous violet filaments shimmering between her fingertips as she gazes coldly toward the distant skyline. Far overhead, a sharp full moon hangs beside sweeping charcoal clouds glowing faintly silver along their edges. On the left edge, a sculpted gothic gargoyle crouches in deep shadow, while a slender iron spire rises sharply against hazy purple distance to the right. Beneath her poise, narrow rain-damp cornices overlook soft scattered pinpoints of amber city warmth far below. Electric violet sparks balance cold silver moonlight in taut vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "crouching",
-      "perching",
+      "outstretched fingers",
+      "magic threads",
+      "violet glow",
       "looking away",
-      "off-camera gaze",
-      "gothic cathedral spire",
-      "stone gargoyle",
-      "glowing violet threads",
-      "energy lines",
-      "limestone finials",
-      "damp slate roof",
-      "frost crystals",
-      "flying buttresses",
-      "full silver moon",
-      "sprawling night city",
-      "misty rooftops",
-      "night fog",
-      "high contrast moonlight",
-      "violet magic glow",
-      "dramatic shadows",
-      "vertical composition",
-      "low-angle wide shot",
-      "three-quarter view",
+      "cool expression",
+      "gothic spire",
+      "rooftop",
+      "night",
+      "full moon",
+      "storm clouds",
+      "gargoyle",
+      "stone statue",
+      "iron spire",
+      "narrow ledge",
+      "damp stone",
+      "city lights bokeh",
+      "high altitude",
+      "dramatic lighting",
+      "purple highlights",
+      "silver moonlight",
+      "cool shadows",
+      "tense mood",
       "candid framing",
-      "depth of field",
-      "dark fantasy"
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She crouches beside a stone gargoyle atop a towering gothic spire, guiding luminous violet energy threads while looking away over a moonlit city. Razor-thin glowing lines slice past jagged carved finials and damp slate shingles. Fine frost, drifting mist, and tiny stone chips mark the steep ledge near her feet. Steep flying buttresses plunge down the left side while a huge silver moon shines over distant misty rooftops on the right. Crisp moonlight clashes vividly with glowing violet threads in a low-angle vertical wide shot with rich depth of field.",
+    "animaCaption": "She crouches sharply beside a carved stone plinth, fingers extended to guide glowing violet threads floating delicately in the night air while gazing coolly across the distance. Above her, a bright full moon shines through drifting dark clouds. A shadowed stone gargoyle anchors the left side, an iron turret spire rises on the right, and damp stone ledges frame the high overlook below. Vivid purple highlights play against crisp silver-blue shadows inside a dramatic vertical portrait with shallow depth of field.",
     "characterId": "epsilon_shadow",
     "recommendedSize": "1024x1536",
     "negativeTokens": [],
@@ -54,37 +59,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.24,
       0.28,
-      0.8,
-      0.72
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "carved gothic stone gargoyle jutting from spire",
+        "caption": "silver full moon suspended beside drifting slate storm clouds",
         "bbox": [
-          0.58,
-          0.08,
-          0.86,
-          0.36
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "crisscrossing luminous violet magic threads",
+        "caption": "carved gothic stone gargoyle perched along weathered turret corner",
         "bbox": [
-          0.1,
-          0.62,
-          0.48,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "glowing full moon over misty medieval skyline",
+        "caption": "slender iron lightning spire silhouetted against violet night haze",
         "bbox": [
-          0.12,
-          0.08,
-          0.34,
-          0.38
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "narrow rain-damp spire cornice overlooking distant city glows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

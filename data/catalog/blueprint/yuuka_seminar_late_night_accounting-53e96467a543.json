@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_seminar_late_night_accounting",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 912,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "端坐在现代办公桌前微俯身核对账目，单手敲击计算器低头微蹙眉头",
-    "camera": "略高角度四分之三侧拍，报表堆虚化前景，横图构图",
+    "camera": "竖屏略高斜侧抓拍，报表堆柔和虚化前景",
     "category": "办公日常",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,40 +20,40 @@
     "mood": "严谨、认真、深夜疲惫",
     "negativeTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "She sits upright leaning slightly forward in a sleek black mesh office chair tapping a desktop calculator, looking down with a focused slight furrow at printed budget spreadsheets. Dual glowing frameless monitors, thick spiral ledger binders, and a steaming ceramic mug of coffee sit organized across the broad white laminate desk. Sticky neon flag markers, a small stapler, and crumpled receipt slips clutter the edge beside her calculator hand casually. Floor-to-ceiling tinted windows overlook twinkling midnight skyline towers along the left background, while clean glass partitions and steel cabinets line the right side. Cool pale-blue monitor light mixes sharply with warm amber desk lamp glow in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits upright leaning slightly forward over a modern white office desk, tapping digits briskly on a compact calculator with one hand while furrowing her brow calmly down at dense ledger pages. Far overhead, clean minimalist ceiling fixtures cast crisp balanced light across silent nocturnal office quarters. Along the left side, dark reflective glass mirrors distant glowing city lights hovering beside thick sorted spreadsheets and crisp calculator keys. Beneath her hands, smooth matte tabletop laminate separates tidy stacks casting razor-clean midnight shadows across ordered workspace. Cool crisp office lighting contrasts faint warm ledger pages in a focused vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting at modern desk",
-      "tapping calculator",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "calculator",
+      "spreadsheets",
+      "focused",
+      "furrowed brow",
       "looking down",
-      "slight furrow",
-      "off-camera gaze",
-      "photo background",
-      "modern seminar office",
-      "late night accounting",
-      "mesh office chair",
-      "desktop calculator",
-      "printed spreadsheets",
-      "dual monitors",
-      "spiral ledger binders",
-      "steaming coffee mug",
-      "sticky flag markers",
-      "compact stapler",
-      "receipt slips",
-      "tinted glass windows",
-      "night skyline towers",
-      "glass partitions",
-      "steel cabinets",
-      "cool blue screen light",
-      "amber task lamp",
-      "curling steam",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "crisp contrast",
-      "realistic workspace"
+      "indoor",
+      "modern office",
+      "night",
+      "late night",
+      "white desk",
+      "ceiling strips",
+      "dark window",
+      "city bokeh",
+      "reports",
+      "orderly",
+      "minimalist",
+      "cool white",
+      "crisp shadow",
+      "serious",
+      "quiet",
+      "determined",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "office",
       "desk",
@@ -71,39 +71,48 @@
     "title": "早濑优香 · 研讨会深夜清算",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits forward in a mesh office chair tapping keys on a desktop calculator, looking down closely with a slight frown at printed spreadsheets. Dual glowing monitors, thick ledger binders, and a steaming coffee mug sit arrayed across the wide modern desk. Colorful sticky flags, a compact stapler, and folded receipt slips clutter the tabletop corner. Large dark glass windows reveal glowing night towers on the left, while sleek cabinets and glass walls frame the right. Cool blue screen glow balances warm amber desk lamplight in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She works intently late at night at a clean modern office desk, tapping a compact calculator swiftly while checking dense paper spreadsheets with slightly furrowed brows. Sleek neutral white linear ceiling light strips brightly illuminate the quiet empty midnight office space high overhead. Dark skyline windows and neat calculator keys frame the left edge above crisp organized reports below. Cool focused illumination accentuates quiet determination in a sharp vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.17,
-      0.29,
-      0.89,
-      0.67
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "dual glowing frameless monitors displaying spreadsheet rows",
+        "caption": "sleek modern office ceiling strips casting crisp neutral white midnight light",
         "bbox": [
-          0.16,
-          0.68,
-          0.66,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "floor-to-ceiling night window showing twinkling skyline lights",
+        "caption": "tall dark glass office windows reflecting glittering late-night skyline bokeh",
         "bbox": [
-          0.05,
-          0.02,
-          0.68,
-          0.26
-        ]
-      },
-      {
-        "caption": "thick ledger binders and stapler stacked on lower left",
-        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.04,
-          0.94,
           0.28
+        ]
+      },
+      {
+        "caption": "a compact matte white desktop calculator framed beside dense ledger sheets",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a spotless modern white laminate desk covered cleanly with neat reports",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

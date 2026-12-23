@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_cloister_sunlit_breeze_smile",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 214,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "caren_cloister_sunlit_breeze_smile",
     "title": "修道院回廊的午后微风",
@@ -12,10 +12,10 @@
     "characterId": "caren_hortensia",
     "description": "午后阳光穿透哥特式拱廊的古老修道院回廊石柱间，她轻倚在石柱旁侧身望向中庭繁茂的草木与花圃。",
     "location": "哥特式古老修道院石柱回廊",
-    "action": "斜倚在温暖的雕花石柱上，侧首静看庭院洒满阳光的绿地与石泉。",
+    "action": "斜倚在温暖的雕花石柱上，侧首静看庭院洒满阳光的绿地与石泉",
     "timeOfDay": "午后晴天",
     "lighting": "晴朗阳光穿过尖拱洒下清晰菱形光斑，石柱背阴处泛起静谧冷蓝。",
-    "camera": "低角度斜侧广角取景，深邃景深",
+    "camera": "竖构图平视略偏，右置人物左留回廊拱券与庭院纵深",
     "mood": "宁静、清澈、圣洁",
     "sceneTags": [
       "cloister",
@@ -29,38 +29,40 @@
       "gentle_smile",
       "looking_back"
     ],
-    "promptProse": "She leans gracefully against a weathered carved limestone pillar along a sunlit Gothic cloister walkway, looking away toward the quiet herb courtyard bathed in afternoon breeze. Resting on the stone bench base nearby sit a worn leather-bound hymnal, a slender wooden rosary, and a small clay pot of white blossoms. Fallen dried petals, fine mortar dust, and dappled leaf shadows scatter across the smooth flagstone floor near her feet. On the left, repeating pointed stone arches stretch down the vaulted corridor into cool indigo depth, while lush trimmed hedges surround a mossy stone fountain on the right. Bright golden sunlight slices through slate archway shadows as leaves flutter softly in a candid low-angle wide shot, depth of field.",
+    "promptProse": "Leaning her shoulder gracefully against a warm carved limestone column, she clasps her hands lightly near her waist and turns her profile toward the sunlit courtyard lawn and stone fountain off-frame. High overhead, soaring ribbed Gothic cloister arches frame bright blue afternoon sky peeking through carved tracery. Mid-left across the manicured courtyard grass, a tiered weathered stone fountain catches sparkling white water droplets in the breeze. Lower-left, sculpted boxwood garden hedges line the sunlit gravel walkway in crisp geometric rows. Along the bottom, diagonal sunlight stripes across smooth worn limestone corridor slabs; warm stone glows against cool arcade shade under shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "leaning",
+      "stone pillar",
+      "cloister",
+      "gothic arch",
       "looking away",
-      "limestone pillar",
-      "gothic cloister",
-      "pointed arches",
-      "stone bench",
-      "leather hymnal",
-      "wooden rosary",
-      "clay flower pot",
-      "white blossoms",
-      "fallen petals",
-      "flagstone floor",
-      "vaulted corridor",
-      "herb courtyard",
-      "trimmed hedges",
-      "mossy fountain",
-      "dappled light",
-      "leaf shadows",
-      "golden sunlight",
-      "slate shade",
-      "afternoon breeze",
-      "ancient masonry",
-      "peaceful atmosphere",
-      "clear sky",
-      "depth of field",
-      "low-angle wide shot",
-      "candid angled framing"
+      "profile",
+      "soft smile",
+      "afternoon",
+      "sunlight",
+      "courtyard",
+      "stone fountain",
+      "boxwood hedge",
+      "limestone slab",
+      "diagonal shadow",
+      "blue sky",
+      "warm stone",
+      "cool shade",
+      "breeze",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "european architecture",
+      "serene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "official_exorcist_habit",
     "coverageTags": [
       "daily",
@@ -69,39 +71,48 @@
     ],
     "adult": true,
     "sampleRating": "All",
-    "animaCaption": "She leans against a carved limestone pillar along a Gothic cloister, looking away at a sunlit courtyard garden. A leather hymnal, wooden rosary, and clay flower pot rest on a low stone bench. Fallen petals and dappled leaf shadows scatter across the flagstones. Vaulted pointed arches recede down the corridor on the left, while trimmed hedges surround a mossy fountain on the right. Bright afternoon light contrasts with cool archway shadows in a candid low-angle wide shot, depth of field.",
+    "animaCaption": "Leaning calmly against a carved limestone cloister pillar, she folds her hands lightly and turns toward the garden. Her serene side profile gazes softly across the sunlit green lawn and distant courtyard fountain off-frame. Above her arch weathered Gothic stone vaults framing crisp blue afternoon sky and delicate tracery. To her left gleam a tiered stone fountain and trimmed boxwood hedges above striped limestone corridor slabs below. Warm afternoon sunbeams cut richly across cool shaded cloister stone in a tranquil vertical composition with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "stone bench with leather hymnal and rosary",
+        "caption": "carved Gothic limestone cloister arch against bright blue afternoon sky",
         "bbox": [
-          0.6,
-          0.14,
-          0.86,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "repeating gothic stone arches down corridor",
+        "caption": "tiered weathered courtyard stone fountain sparkling with fine water spray",
         "bbox": [
-          0.1,
-          0.04,
+          0.21,
+          0.01,
           0.64,
           0.28
         ]
       },
       {
-        "caption": "mossy stone fountain in sunlit courtyard",
+        "caption": "neatly sculpted green boxwood garden hedge bordering sunny gravel",
         "bbox": [
-          0.28,
           0.66,
-          0.68,
-          0.96
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn pale limestone corridor slab streaked with diagonal afternoon shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

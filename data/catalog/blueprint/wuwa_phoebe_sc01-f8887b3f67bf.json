@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc01",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3301,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐在教堂深木长椅上微微低头，双手在膝前轻柔翻阅金边厚重圣典",
     "adult": false,
-    "animaCaption": "Seated peacefully on a dark-oak cathedral pew in early morning, she looks down serenely while turning a gilt-edged page of an open scripture book in her lap. A small bundle of white freesias, a silk bookmark ribbon, and a leather pouch rest on the pew beside her above jewel-lit stone tiles. Tall Gothic stained-glass windows cast diagonal sapphire and gold sunbeams through drifting dust on the left while quiet pews and glowing brass candle stands fill the shadowed right. Luminous stained-glass rays balance softly against hushed cathedral shade, framed from a slightly elevated three-quarter candid wide angle.",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "animaCaption": "She rests serenely seated on a dark wooden cathedral pew, gently turning gold-edged pages of a heavy scripture volume while gazing downward beneath glowing colored daylight. A massive stained-glass rose window shines vividly with warm amber and ruby morning hues overhead. Soaring gothic stone pillars and drifting sunlit dust motes frame both peaceful sides evenly. Vibrant golden jewel light balances cool vaulted shadows in a tranquil vertical composition featuring softly blurred cathedral depth. Rich morning reflections dance softly across worn polished oak benches.",
+    "camera": "vertical luminous cathedral angle rising past dark oak pews beneath glowing stained-glass rose window",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
@@ -28,39 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "order_gilded_vestments",
-    "promptProse": "She sits peacefully on a polished dark-oak pew beneath the towering stained glass of the cathedral in early morning, looking down with a serene expression as she gently turns a gilt-edged page of an open scripture book resting on her lap. Lying on the wooden pew beside her are a small bouquet of fresh white freesias tied with twine, a woven silk bookmark ribbon, and a compact leather rosary pouch. Multicolored jewel-toned light patches pool across the worn limestone floor and wooden kneeling rail near her feet. Tall Gothic stained-glass windows pour diagonal shafts of sapphire, amber, and ruby sunlight through drifting incense dust on the left, while rows of quiet dark pews and flickering brass votive candle stands recede into cool stone shade on the right. Radiant morning prism light warms her hair against the hushed cathedral shadows; framed from a slightly elevated three-quarter candid wide angle.",
+    "promptProse": "She sits politely upright on a dark oak cathedral pew beneath the towering stained-glass rose window, gently turning thick gold-edged pages of a heavy scripture book resting steadily on her knees while gazing peacefully downward. High above, intricate jewel-toned stained glass blazes richly with amber, cobalt, and ruby morning sunlight streaming cleanly through vaulted stone. On her left, tall limestone pillars soak up colored light patches while floating dust motes drift gently across the sunlit nave on the right. Along the bottom edge, smooth polished dark pew wood reflects soft pools of radiant morning color. Warm amber jewel light offsets cool gothic limestone shadows in a reverent vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "church pew",
       "looking down",
-      "reading book",
-      "open book",
-      "gilt pages",
-      "serene expression",
-      "white flowers",
-      "freesia",
-      "silk ribbon",
-      "leather pouch",
+      "reading",
+      "turning page",
+      "gold edged book",
+      "cathedral",
       "stained glass",
       "rose window",
-      "sunbeams",
-      "colored light",
+      "oak pew",
+      "gothic pillar",
       "dust motes",
-      "votive candles",
-      "brass stand",
-      "cathedral",
-      "stone pillars",
-      "indoors",
-      "morning",
-      "jewel-toned light",
-      "soft shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "blurred background"
+      "morning sunbeam",
+      "jewel light",
+      "amber ruby glow",
+      "cool stone shadow",
+      "reverent mood",
+      "peaceful morning",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "grand sanctuary",
+      "sacred stillness",
+      "colored reflections",
+      "wood grain",
+      "sunlit nave"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -76,37 +77,46 @@
     "timeOfDay": "清晨",
     "title": "菲比 · 圣咏大教堂彩窗晨光静读圣典",
     "mossCharacterBox": [
-      0.08,
-      0.46,
-      0.97,
-      0.88
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Small twine-tied bouquet of fresh white freesias and a compact leather pouch resting on a dark polished oak pew.",
+        "caption": "giant stained-glass rose window blazing softly with morning amber jewel hues",
         "bbox": [
-          0.58,
-          0.14,
-          0.9,
-          0.44
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Tall Gothic stained-glass cathedral windows pouring diagonal sapphire, ruby, and gold sunbeams from the left.",
+        "caption": "tall gothic limestone pillar washed smoothly in colored morning sunbeams",
         "bbox": [
-          0.02,
-          0.02,
-          0.62,
-          0.36
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "Tiered brass votive candle rack glowing warmly in the shadowed stone cathedral aisle on the right.",
+        "caption": "drifting floating dust motes illuminated warmly beneath vaulted stone arches",
         "bbox": [
-          0.24,
-          0.78,
-          0.78,
+          0.28,
+          0.85,
+          0.76,
           0.99
+        ]
+      },
+      {
+        "caption": "polished dark oak cathedral pew bench gleaming faintly with jewel reflections",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

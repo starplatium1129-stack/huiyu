@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_intimate_whisper_bench",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1965,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_yotsuba_intimate_whisper_bench",
     "title": "中野四叶 · 长椅月光下的解开心结",
@@ -77,28 +77,28 @@
       {
         "caption": "a weathered wooden rooftop bench gleaming softly in cool silver moonlight",
         "bbox": [
-          0.56,
-          0.08,
-          0.96,
-          0.84
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "slender wire safety fencing fronting blurred sparkling city night lights",
         "bbox": [
           0.18,
-          0.6,
           0.66,
-          0.98
+          0.56,
+          0.99
         ]
       },
       {
-        "caption": "pale glowing clouds and faint stars drifting in the indigo night sky",
+        "caption": "pale glowing clouds",
         "bbox": [
-          0.02,
-          0.04,
-          0.42,
-          0.56
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       }
     ]

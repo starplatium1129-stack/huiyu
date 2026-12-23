@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_inn_hearth_nightgown_relax",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2632,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "faln_inn_hearth_nightgown_relax",
     "characterId": "faln_touden",
@@ -12,44 +12,48 @@
     "title": "法琳 · 旅店壁炉前的慵懒舒展",
     "category": "私密温存",
     "description": "冒险者旅店温暖的私密客房内，壁炉里的柴火噼啪作响，橙红火光映照着柔软的羊毛厚地毯。法琳换上贴身轻柔的浅米色睡袍，抱着膝盖坐在地毯上。火光烘烤得她白皙脸颊微微发烫泛红，平日温厚的魔法师微微舒展双臂，眼神中流露着毫无防备的依赖与心动。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "温暖质朴的旅店砖石壁炉前地毯",
     "action": "抱着膝盖蜷坐在厚地毯上，被温暖炉火烘得双颊泛起微红，目光安详追随跳动火花",
     "timeOfDay": "night",
     "lighting": "warm flickering amber and orange firelight illuminating cozy room",
-    "camera": "cozy floor-level diagonal framing showcasing the crackling brick fireplace, woven rug, and golden hearth glow",
+    "camera": "竖构图低位斜拍，人物抱膝坐于中景厚地毯上，上方砖石壁炉拱顶留白，前景火光虚化",
     "mood": "动情与治愈",
-    "promptProse": "Inside a cozy rustic inn room late at night, amber firelight dances brightly from a weathered brick hearth stacked with glowing oak logs. Seated comfortably atop a thick woven wool rug right before the warm stone ledge, she hugs her drawn-up knees loosely while leaning slightly sideways toward the comforting heat. A soft rosy flush warms her fair cheeks as her tranquil eyes follow bright drifting embers upward inside the flue, never glancing outward. Rough timber ceiling beams, a ceramic pitcher, and a carved wooden chair melt into deep velvety shadows behind her. Deep hearth shadows and gentle flickering radiance turn the rustic tavern floor into a warm refuge.",
+    "promptProse": "She curls comfortably atop a thick woven wool rug with both arms hugging her bent knees loosely, gazing peacefully sideways as dancing hearth sparks tint her cheeks with warm blush. Above her, rough mortared hearth bricks rise beneath a dark timber mantel glowing softly under flickering orange firelight. Cool drafty inn shadows soften along rustic plaster walls, heightening the cozy sanctuary right beside the glowing firebox. Below, braided rug fringes curl beside stacked split firewood logs resting solidly on flat slate hearthstones. Rich golden-orange firelight contrasts deeply with cool blue-brown room shadows in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [
-      "rustic inn brick fireplace",
-      "seated on woven rug",
-      "hugging folded knees",
-      "crackling oak logs",
-      "glowing orange hearth",
-      "soft rosy flushed cheeks",
-      "rising golden sparks",
-      "watching dancing flames",
-      "weathered brick hearthstone",
-      "dark timber ceiling beams",
-      "ceramic bedside pitcher",
-      "velvety room shadows",
-      "warm amber firelight",
+      "1girl",
+      "solo",
+      "curled up",
+      "hugging knees",
+      "looking away",
+      "off-camera gaze",
+      "peaceful expression",
+      "rosy cheeks",
+      "cozy inn",
+      "fireplace",
+      "brick hearth",
+      "timber mantel",
+      "woven rug",
+      "firewood logs",
+      "slate stone",
+      "dancing sparks",
+      "orange firelight",
+      "night",
+      "indoor lighting",
+      "warm glow",
+      "cool shadows",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
       "shallow depth of field",
-      "cozy storybook tavern",
-      "relaxed cozy posture",
-      "floor-level diagonal framing",
-      "rich hearth radiance",
-      "peaceful nighttime refuge",
-      "off-camera dreamy gaze",
-      "woven wool texture",
-      "deep shadow depth",
-      "warm comforting stillness",
-      "rustic stone ledge",
-      "gentle glowing contours",
-      "tranquil winter night"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits huddled comfortably on a thick woven rug right in front of a crackling brick fireplace inside a rustic inn room. Hugging her knees gently, she leans slightly toward the radiating heat as soft amber firelight tints her cheeks faintly pink. Her peaceful gaze tracks bright sparks floating up through the glowing logs. Aged timber beams and dark wooden furniture recede quietly into rich warm shadows behind her. Intimate hearth radiance wraps the entire resting scene in storybook comfort.",
+    "animaCaption": "A peaceful young woman sits curled on a thick woven rug before a rustic inn hearth at night, hugging her bent knees softly while gazing toward leaping sparks from the fire. Mortared stone bricks and a dark rough-hewn timber mantel glow warmly in leaping orange firelight overhead. Split firewood rests solidly on flat slate hearthstones near the curled rug fringes below. Rich orange firelight contrasts with cool shadowed inn corners in a candid vertical low angle with shallow bokeh.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -66,37 +70,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.89,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brick hearth fireplace",
+        "caption": "dark rough-hewn timber mantel warmed by flickering brick hearth glow",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.62,
-          0.88,
           0.96
         ]
       },
       {
-        "caption": "woven wool rug",
+        "caption": "braided wool rug fringe resting over smooth slate hearthstone",
         "bbox": [
-          0.62,
-          0.08,
-          0.96,
-          0.86
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "glowing oak logs",
+        "caption": "neatly stacked dry firewood logs beside the stone firebox edge",
         "bbox": [
-          0.56,
-          0.68,
-          0.8,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

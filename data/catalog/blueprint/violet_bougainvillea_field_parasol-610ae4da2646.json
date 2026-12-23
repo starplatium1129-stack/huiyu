@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_bougainvillea_field_parasol",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1385,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "漫步在花瀑下，手握蕾丝阳伞与你的手相牵，草帽随风轻扬，蓝眸羞涩而深情地仰望着你",
+    "action": "安坐在花藤低垂的石砌矮墙上，一手稳握蕾丝边木柄阳伞靠在肩侧，一手轻搭花墙，柔眸望向远海",
     "adult": false,
     "animaStyleHint": "anime_cinematic_scenic",
-    "camera": "wide shot, walking pair and flower-covered path visible",
+    "camera": "侧面宽幅横构图，前景花瓣虚化点缀，暖紫花浪与晴蓝海天映衬",
     "category": "唯美浪漫",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -21,24 +21,44 @@
     "id": "violet_bougainvillea_field_parasol",
     "kreaStyleHint": "anime_cinematic_scenic",
     "lighting": "明媚灿烂的地中海夏日阳光穿透花隙，投下绚丽的紫红与金黄光斑",
-    "location": "沿海山城蜿蜒的紫红九重葛花径",
+    "location": "午后阳光洒满的沿海山城紫红九重葛花径",
     "mood": "清纯唯美、少女情怀",
     "negativeTokens": [],
     "outfitId": "casual_white_summer_dress",
-    "promptProse": "Violet walks beneath the wall of bougainvillea, her lace parasol shading the straw hat with its blue ribbon and her white cotton dress. A dark-haired man in a pale blue linen shirt and charcoal trousers walks on her right. She looks shyly up at him and catches his fingertips with her free silver hand as sunlight breaks through the flowers.",
+    "promptProse": "She sits poised atop a sun-warmed limestone garden wall, holding the slender wooden handle of an open lace parasol steadied lightly against her shoulder while her opposite palm rests gently on the rough stone, gazing softly sideways toward the sea. Vibrant cascades of magenta bougainvillea blossoms arch overhead, filtering bright midday sun into fluttering floral patterns across pale cobblestones. Whitewashed hillside cottages step neatly down the coastal slope toward a calm sparkling bay speckled with tiny fishing skiffs. High crisp summer air carries soft cerulean sky tones above warm terracotta tile roofs gleaming cleanly in the sun. Warm sunlit blossom magenta contrasts against cool turquoise ocean blue in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "lace parasol",
-      "holding hands",
-      "bougainvillea",
+      "solo",
+      "horizontal composition",
       "wide shot",
-      "walking",
-      "looking at companion",
-      "blush",
-      "sunlight"
+      "sitting",
+      "on stone wall",
+      "parasol",
+      "lace parasol",
+      "holding parasol",
+      "looking away",
+      "bougainvillea",
+      "flowers",
+      "floral arch",
+      "coastal town",
+      "cobblestone",
+      "ocean",
+      "afternoon",
+      "sunny",
+      "blue sky",
+      "warm and cool contrast",
+      "outdoor",
+      "romantic",
+      "peaceful",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "flower_garden",
@@ -51,8 +71,43 @@
       "summer"
     ],
     "timeOfDay": "午后",
-    "title": "薇尔莉特 · 九重葛花海的草帽微风",
+    "title": "薇尔莉特 · 九重葛花径的午后阳伞",
     "compositionIntent": "group",
-    "animaCaption": "Violet carries the lace parasol in her white sundress and ribboned straw hat. Her silver fingers meet the bare hand of the short dark-haired man in a pale blue linen shirt walking at her side."
+    "animaCaption": "She sits gracefully on a low stone wall framed by cascading blossoms, cradling the wooden stem of an open lace parasol calmly against her shoulder while gazing peacefully off toward the sunlit bay. Lush magenta bougainvillea vines spill densely across pale plaster arches and curving stone steps. Whitewashed coastal rooftops descend softly toward glittering blue sea water in warm afternoon clarity. Warm bright sunlight balances cool crisp marine blue shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "cascading magenta bougainvillea flower vine",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "whitewashed hillside terracotta-roofed cottage",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "open cream lace wooden-handled parasol",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

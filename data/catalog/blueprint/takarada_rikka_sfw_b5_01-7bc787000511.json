@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1533,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_01",
     "title": "宝多六花 · 旧物店玻璃柜台的午后作业",
@@ -90,28 +90,28 @@
       {
         "caption": "retro radios stacked on wooden shelves",
         "bbox": [
-          0.1,
-          0.03,
-          0.8,
+          0.2,
+          0.01,
+          0.58,
           0.26
         ]
       },
       {
         "caption": "vintage glass counter with rotary phone",
         "bbox": [
-          0.62,
-          0.06,
-          0.94,
-          0.56
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "sunlit storefront window right",
         "bbox": [
-          0.08,
-          0.72,
-          0.66,
-          0.96
+          0.2,
+          0.7,
+          0.58,
+          0.99
         ]
       }
     ]

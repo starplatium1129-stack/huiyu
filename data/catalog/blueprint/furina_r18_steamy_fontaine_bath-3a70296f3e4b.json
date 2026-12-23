@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_steamy_fontaine_bath",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 18,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "furina_r18_steamy_fontaine_bath",
     "title": "芙宁娜 · 大理石玫瑰温汤与水波流光",
     "category": "成人单人",
     "characterId": "furina",
     "description": "氤氲雾气弥漫的枫丹大理石浴室内，她斜倚在温水池台阶边轻拨漂浮的玫瑰花瓣，神色放松。",
-    "location": "枫丹大理石温泉浴室浮满玫瑰花瓣的温水池",
+    "location": "大理石温泉浴室浮满玫瑰花瓣的温水池",
     "action": "斜倚于大理石浴池台阶上，一手轻搭微湿池沿，一手拂动漂浮的玫瑰花瓣，低头注视水面荡开的波纹",
     "timeOfDay": "深夜",
     "lighting": "暖色壁挂灯笼与高窗漏入的清冷月光在水面交织，蒸腾水汽折射出柔亮光晕",
-    "camera": "略高斜侧广角抓拍，利用前景水雾与池沿形成自然景深层次",
+    "camera": "竖构图池边微俯中近景，浅景深虚化水雾高墙与远端烛光，凸显水面涟漪与竖向空间",
     "mood": "温润、松弛、朦胧优雅",
     "sceneTags": [
       "marble_bath",
@@ -29,43 +29,45 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "She rests seated on the submerged marble steps of a steaming bath pool, leaning one arm along the cool stone rim while trailing her fingertips through floating rose petals and gazing down at the ripples. Pale veined marble columns, drifting crimson petals, and flickering glass votive candles frame the tranquil water surface. A folded linen cloth, two ceramic bath oil bottles, and a small brass dish of bath salts sit slightly askew on the broad ledge nearby. Steamed arched windows line the upper left wall, a curved brass faucet pours a thin trickle on the right, and dark blue tiled alcoves dissolve into mist in the background. Amber candle reflections shimmer across cool moonlight on the rippling water as pale steam curls upward, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She leans comfortably back against the submerged marble step, resting one hand on the damp stone ledge while gently skimming her other fingertips across floating rose petals, watching concentric ripples expand downward. Above her, rising clouds of warm steam soften the arched limestone wall and glowing brass wall lanterns. On the bottom left, smooth wet pool ripples scatter pale blue highlights beneath scattered crimson petals. On the bottom right, a polished veined marble ledge gleams beside a folded cream washcloth resting flat. Warm amber lantern reflections dance against cool aqua water tones from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on steps",
-      "leaning on stone rim",
-      "looking down",
+      "1girl",
+      "solo",
+      "leaning back",
+      "bathhouse",
+      "marble pool",
       "touching water",
-      "marble bath pool",
-      "floating rose petals",
-      "warm water",
-      "water ripples",
-      "rising steam",
-      "veined marble columns",
-      "votive candles",
-      "folded linen cloth",
-      "ceramic bottles",
-      "brass dish",
-      "bath salts",
-      "fogged arched window",
-      "brass faucet",
-      "blue tiled alcove",
-      "candlelight reflections",
-      "cool moonlight",
-      "misty atmosphere",
-      "trickling water",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "rose petals",
+      "looking down",
+      "relaxed pose",
       "serene mood",
-      "soft glow"
+      "late night",
+      "rising steam",
+      "limestone arch",
+      "brass lantern",
+      "water ripples",
+      "aqua reflections",
+      "veined marble",
+      "damp ledge",
+      "folded washcloth",
+      "warm amber light",
+      "cool water",
+      "misty air",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "ethereal glow",
+      "peaceful"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -77,39 +79,39 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She sits on the wet marble steps of a warm bath, resting one arm on the rim while brushing floating rose petals and looking down at the water. Veined marble pillars, scattered crimson petals, and glowing votive candles surround the steaming pool. A folded linen cloth, ceramic oil bottles, and a small brass dish clutter the dry stone ledge beside her. Foggy arched windows glow on the left, a brass faucet trickles on the right, and tiled alcoves fade into mist behind. Warm candlelight meets cool blue reflections as delicate steam rises, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "In a tranquil vertical composition, she leans back along a marble bath step, one hand braced on the damp ledge while her other fingers drift through floating rose petals as she watches water ripples. Soft steam drifts upward across arched limestone walls lit by glowing brass fixtures. Across the lower frame, shimmering aqua water filled with petals spans the left and a veined marble edge anchors the right. Warm amber candlelight contrasts with cool turquoise bath reflections, captured from a candid vertical angle and blurred background.",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.85,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "marble ledge with folded linen cloth and ceramic bottles",
+        "caption": "steamy arched limestone wall with brass lantern",
         "bbox": [
-          0.44,
-          0.7,
-          0.84,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "steamed arched window glowing with cool night light",
+        "caption": "rippling aqua water dotted with petals",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.62,
-          0.25
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "floating rose petals and flickering votive candles on water rim",
+        "caption": "polished veined marble pool ledge corner",
         "bbox": [
-          0.68,
-          0.1,
-          0.94,
-          0.42
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miyabi_dojo_kendo_kata_discipline",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1066,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端正跪坐在泛着晨光的桧木地板中央，双手沉稳按抚横放于膝前的木刀剑柄，微闭双目感受晨风与心神合一",
     "camera": "symmetrical low-angle traditional interior framing bathed in crisp morning beams",
@@ -78,28 +78,28 @@
       {
         "caption": "a smooth polished wooden practice sword resting neatly before her knees",
         "bbox": [
-          0.64,
-          0.28,
-          0.82,
-          0.72
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "open sliding timber doors revealing soft misty morning dojo greenery",
         "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.32
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       },
       {
         "caption": "a vertical calligraphy scroll hanging prominently on the dark cedar wall",
         "bbox": [
-          0.06,
-          0.64,
-          0.56,
-          0.88
+          0.22,
+          0.66,
+          0.59,
+          0.99
         ]
       }
     ]

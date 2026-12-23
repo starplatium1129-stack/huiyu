@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3129,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "archetto_arknights_swimsuit_allure",
     "characterId": "archetto_arknights",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "landen_coastal_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -34,7 +34,7 @@
     "location": "临海修道院山崖下的古老石阶与海鸥岩",
     "timeOfDay": "午后",
     "lighting": "明快清澈的午后海滨日光洒满石灰岩阶面，海崖投下凉爽蓝灰阴影",
-    "camera": "略低视角的斜侧广角构图，兼顾海崖肌理与开阔海天纵深",
+    "camera": "竖构图平视略偏右的海岸石阶取景，左侧留出浪花礁石纵深，浅景深",
     "mood": "爽朗、惬意、充满海盐气息的午后松弛感",
     "description": "阳光明亮的午后海风清凉，她坐在背靠海崖的古老石阶上，双手捧着木质马克杯轻抿冰镇麦汁，目光望向远处蔚蓝海平线。",
     "sceneTags": [
@@ -48,67 +48,82 @@
       "relaxed"
     ],
     "promptTokens": [
-      "sitting on steps",
-      "looking out to sea",
+      "1girl",
+      "solo",
+      "seated",
+      "stone steps",
+      "coastal cliff",
+      "holding mug",
+      "wooden mug",
+      "profile view",
+      "looking away",
       "off-camera gaze",
-      "limestone steps",
-      "wooden tankard",
-      "woven picnic basket",
-      "folded linen cloth",
-      "corked glass bottle",
-      "paper wrap",
-      "seagull feather",
-      "sand grains",
-      "mossy cliff wall",
-      "coastal shrubs",
-      "ocean waves",
-      "sea stacks",
-      "turquoise horizon",
-      "afternoon sunlight",
-      "cliffside shadows",
-      "lighting contrast",
-      "sea spray mist",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "fantasy coast",
-      "open air"
+      "sea breeze",
+      "afternoon",
+      "clear sky",
+      "sea birds",
+      "limestone cliff",
+      "foaming waves",
+      "coastal rocks",
+      "granite stairs",
+      "mossy stone",
+      "sparkling ocean",
+      "sunny cliff",
+      "golden sunlight",
+      "cool turquoise sea",
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "refreshing mood",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "She sits comfortably on weathered limestone steps carved into the seaside cliff, holding a carved wooden tankard with both hands while gazing out toward the sparkling turquoise horizon. A small woven picnic basket rests beside a folded linen cloth and a corked glass bottle set in the shaded step corner. Crushed barley pretzels in paper, a stray seagull feather, and damp sand grains collect lightly around the stone edge. On the left, ancient mossy cliff walls rise steeply behind sparse coastal shrubs, while on the right foaming ocean waves roll past rocky sea stacks in the sunlit background. Bright afternoon sunlight contrasts cleanly with cool cliffside shadows as sea spray mist drifts sideways in the breeze, photographed in a slightly low three-quarter wide shot.",
-    "animaCaption": "She sits on weathered cliffside limestone steps, holding a wooden tankard while looking out toward the turquoise horizon. A woven picnic basket sits beside a folded linen cloth and a corked bottle in the shaded corner. Pretzels on paper, a seagull feather, and stray sand grains scatter lightly along the stone edge. Mossy cliff walls rise on the left, while foaming waves roll past sea stacks in the sunlit right background. Bright afternoon sun contrasts with cool cliff shadows as sea spray drifts in a slightly low wide shot.",
+    "promptProse": "She sits comfortably along the edge of worn coastal cliffside stairs, gripping a rustic wooden mug securely in both hands while tilting her head warmly into the ocean breeze toward shimmering waves. High overhead, a crisp pale summer sky opens widely above subtle distant silhouettes of gliding sea birds catching bright glare. On the left, rugged sunlit limestone rock shelves drop steeply downward into foaming azure surf lapping quietly along coastal boulders. Underfoot, ancient moss-flecked granite stair treads carry bright crisp daylight shadows along uneven carved stone edges. Golden seaside sun contrasts vividly with cool turquoise sea spray in a refreshing vertical candid frame with shallow depth of field.",
+    "animaCaption": "Seated relaxed on ancient granite stairs cut into a seaside cliff, she cradles a sturdy wooden mug securely in both hands. Her cheerful profile turns sideways into the cool sea breeze, gazing off-camera across bright sparkling waters. Overhead expands a clear pale coastal sky speckled faintly with distant gliding sea birds. To the left drop sunlit limestone cliffs meeting foaming surf above weathered moss-flecked stone treads below. Bright warm sunshine balances crisp turquoise ocean tones under airy shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "woven picnic basket and glass bottle on step",
+        "caption": "bright clear coastal sky glowing softly above distant circling sea birds",
         "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "mossy cliff wall and coastal shrubs on left",
+        "caption": "rugged sunlit limestone cliffside sloping smoothly down toward foaming waves",
         "bbox": [
-          0.06,
-          0.02,
-          0.86,
-          0.22
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "foaming waves and sea stacks in ocean background",
+        "caption": "weathered oak beverage mug held firmly within sturdy stone step ledges",
         "bbox": [
-          0.08,
           0.66,
-          0.48,
-          0.98
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "ancient moss-flecked granite stair treads bathed in bright salty afternoon light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

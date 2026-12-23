@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_sweaty_camisole_workshop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 773,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rossy_arknights_r18_sweaty_camisole_workshop",
     "characterId": "rossy_arknights",
@@ -12,13 +12,13 @@
     "description": "闷热明亮的重型机修车间里，她疲惫地坐在滚轮工具凳上靠着工作台，握着微凉的金属水壶仰头喘息，阳光照亮空气中浮动的尘埃。",
     "category": "成人",
     "location": "设备林立、光线充沛的重型机修封闭车间",
-    "action": "坐在工具凳上微靠金属工作台，一手握住不锈钢水壶一手拭去额角细汗，目光望向高窗光束",
+    "action": "坐在工具凳上微靠金属工作台，一手握住不锈钢水壶一手拭去额角细汗，目光望向高窗光束。",
     "mood": "劳作后的酣畅、工业硬朗",
     "lighting": "高处工业采光窗投下锐利白昼光柱，与角落冷灰金属阴影形成对比",
     "timeOfDay": "白天",
-    "camera": "斜侧角低景深抓拍，前景散落的扳手与零件盘微微虚化",
+    "camera": "斜侧角竖屏浅景深抓拍，前景散落的扳手与零件盘微微虚化。",
     "outfitId": "wet_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "workshop",
       "wet_camisole",
@@ -32,38 +32,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "heavy repair workshop",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "sitting on shop stool",
-      "off-camera gaze",
-      "looking toward high window",
-      "steel workbench",
-      "insulated metal flask",
-      "open socket kit",
-      "torque wrench",
-      "magnetic bolt bowl",
-      "hex bolts and washers",
-      "coiled air hoses",
-      "shop clipboard",
-      "stacked storage racks",
-      "lifted engine block",
+      "workshop",
+      "garage",
+      "industrial",
+      "afternoon",
+      "sunbeams",
+      "clerestory window",
+      "metal stool",
+      "sitting",
+      "water bottle",
+      "wiping brow",
+      "looking up",
+      "resting",
+      "workbench",
+      "toolbox",
+      "wrenches",
       "concrete floor",
-      "clerestory industrial windows",
-      "sharp daylight beams",
-      "floating dust motes",
-      "slate gray shadows",
-      "warm sunlit highlights",
-      "candid angled framing",
+      "dust motes",
+      "warm sun",
+      "cool steel",
+      "candid",
       "shallow depth of field",
-      "gritty realistic texture",
-      "restful break mood",
-      "authentic workshop clutter",
-      "metallic sheen",
-      "high contrast lighting",
-      "industrial atmosphere",
-      "daytime"
+      "indoors",
+      "daytime",
+      "relaxed",
+      "quiet"
     ],
-    "promptProse": "Sitting heavily on a scuffed rolling shop stool beside a steel workbench, she leans one shoulder back slightly and rests a cool insulated flask against her knee while glancing upward toward the bright clerestory windows. The scarred tabletop holds an open metal socket kit, a heavy torque wrench, and a magnetic bowl brimming with hex bolts and washers. Nearby clutter includes coiled pneumatic air hoses, smeared oil rags stacked neatly near a clipboard, and a dusty thermos cap. To the left, bright beams of afternoon sun slice across stacked storage racks, while the massive silhouette of a lifted engine block fills the dim concrete right background. Sharp daylight beams contrast with deep slate workshop shadows as floating dust motes drift slowly in a candid angled shot.",
+    "promptProse": "She rests seated on a compact metal shop stool beside the heavy workbench, gripping a stainless steel water bottle while lightly wiping her brow and gazing upward toward high window sunbeams. High overhead across the industrial workshop, tall clerestory windows pour dusty shafts of crisp afternoon daylight across exposed steel trusses. Along the middle left edge, heavy bolted metal benches hold tidy red toolboxes stacked beside coiled air hoses. Lower down near the left side, a steel tray holds scattered wrenches over oiled concrete flooring glowing softly under sunbeams. Crisp golden afternoon beams cut vividly through cool shaded workshop iron in a candid vertical perspective with soft shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -75,39 +75,48 @@
     "adultArtistHint": "@tsunako",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits on a worn rolling stool beside a steel workbench, leaning back slightly with a cool insulated flask resting near her knee as she looks toward the high windows. An open socket kit, heavy torque wrench, and magnetic bolt bowl clutter the scratched metal tabletop. Coiled air hoses, clean shop rags, and a smudged clipboard occupy the surrounding work zone. Sharp afternoon sunlight streams past shelving racks on the left while a suspended engine block looms inside deep shadows on the right. Crisp bright daylight cuts through cool industrial shadows as dust floats slowly in a candid angled frame.",
+    "animaCaption": "She sits resting on a metal stool beside a heavy workbench inside an industrial repair shop, holding a stainless steel water bottle while wiping her brow toward sunlit high windows. Overhead, tall clerestory glass streams dusty golden sunbeams across steel rafters. To the left, sturdy benches and scattered wrenches drop toward oiled concrete flooring below. Warm sunlit shafts balance cool industrial steel shadows in a vertical candid angle with shallow depth of field. Floating dust sparkles quietly in the bright beams, giving the busy garage a welcome afternoon lull.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open metal socket kit, torque wrench, and magnetic bowl of bolts on workbench",
+        "caption": "high industrial clerestory window streaming slanted sunbeams",
         "bbox": [
-          0.54,
-          0.56,
-          0.84,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "massive engine block hanging from steel chains in shadowed workshop corner",
+        "caption": "heavy steel workshop bench lined with metal toolboxes",
         "bbox": [
-          0.06,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "brushed stainless water bottle resting near iron wrenches",
+        "bbox": [
           0.66,
-          0.5,
-          0.96
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "bright afternoon sunlight streaming through high industrial clerestory windows",
+        "caption": "oiled concrete garage floor marked by bright sunlight",
         "bbox": [
-          0.05,
-          0.04,
-          0.44,
-          0.3
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

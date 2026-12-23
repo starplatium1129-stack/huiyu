@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_black_thighhighs",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 156,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tohsaka_rin_r18_black_thighhighs",
     "title": "远坂凛 · 月夜窗台的沉思",
@@ -15,7 +15,7 @@
     "action": "侧坐在宽阔的木质窗台软垫上，双手轻扶膝前一本合上的皮革笔记，视线望向窗外月夜庭院",
     "timeOfDay": "月夜",
     "lighting": "银白月光自窗外斜洒，室内仅留远处一盏暖黄小夜灯补光",
-    "camera": "略低角度斜侧广角取景，柔美浅景深，宽画幅",
+    "camera": "竖屏略低斜拍抓拍，月光庭院与宽木窗台拉出柔和景深",
     "mood": "清冷、静谧、诗意、悠然",
     "sceneTags": [
       "window",
@@ -26,37 +26,41 @@
       "standing",
       "tsundere"
     ],
-    "promptProse": "She sits sideways on a wide cushioned wooden window seat with her knees drawn comfortably close, looking out the tall arched window into the moonlit courtyard below. A closed leather-bound journal rests beneath her fingertips beside a small brass pocket watch and a folded linen cloth set on the sill. A stray dried rose stem in a narrow glass bud vase, a delicate brass key, and a tiny velvet pouch sit clustered near the corner molding. Heavy pleated drapes hang pulled back on the left edge overlooking dark cypress trees, while a carved wood bedside cabinet and soft blanket across a distant bed fill the right background. Cool silver moonlight traces the window mullions against faint warm amber light indoors as thin curtains sway in a low-angle wide shot, candid three-quarter framing, depth of field.",
+    "promptProse": "She sits angled gracefully upon the broad padded wooden window seat, resting both palms gently atop a closed leather notebook before her knees while gazing thoughtfully outside toward the moonlit manor courtyard. Overhead, heavy dark velvet drapes frame soaring arched windowpanes washed smoothly in cool silver lunar glow. Intricate swaying garden tree shadows drift quietly across muted plaster walls steeped inside peaceful evening stillness. Beneath her knees, tufted window cushions line polished dark wood paneling glowing subtly beside faint amber indoor hall light. Cool silver courtyard moonlight balances soft warm wood shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting sideways",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "european bedroom",
+      "classical room",
+      "night",
+      "moonlight",
+      "sitting",
       "window seat",
-      "knees drawn up",
-      "looking out window",
-      "bedroom",
-      "arched window",
       "wooden sill",
-      "cushion",
-      "leather journal",
-      "pocket watch",
-      "folded linen cloth",
-      "glass bud vase",
-      "dried rose",
-      "brass key",
-      "velvet pouch",
-      "pleated drapes",
-      "moonlit courtyard",
-      "cypress trees",
-      "wooden cabinet",
-      "soft blanket",
+      "leather notebook",
+      "looking out window",
+      "looking away",
+      "thoughtful",
+      "calm expression",
+      "dark velvet drapes",
+      "arched window",
+      "tree shadows",
+      "plaster wall",
+      "tufted cushion",
+      "wood paneling",
       "silver moonlight",
-      "warm ambient glow",
-      "swaying curtains",
-      "low-angle wide shot",
-      "three-quarter framing",
-      "depth of field"
+      "warm accent",
+      "serene",
+      "elegant",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "sitting_on_bed, bent_knees, black_thighhighs, barefoot, 5_toes, detailed_toes, blushing, moonlight",
@@ -70,39 +74,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits sideways on a wide cushioned window seat, looking out the tall window into a moonlit garden. A closed leather journal, a brass pocket watch, and a folded linen cloth rest beside her on the sill. A narrow vase with a dried rose, a brass key, and a velvet pouch sit near the corner molding. Pleated drapes frame dark trees on the left, while a wooden cabinet and bed fill the right background. Cool moonlight outlines the window against warm interior glow as curtains stir in a low-angle wide shot, candid framing.",
+    "animaCaption": "She rests calmly sideways across a wide cushioned wooden window seat, steadying a closed leather journal gently on her lap while looking out toward swaying moonlit trees. Tall dark curtains rise smoothly beside arched leaded glass glowing silver overhead. Smooth wood paneling below catches quiet blue lunar reflections contrasting faint warm hall light across this serene vertical candid framing with shallow depth of field. Soft natural ambient contrast defines the quiet vertical depth with gentle background blur.",
     "mossCharacterBox": [
-      0.15,
-      0.24,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Arched window framing moonlit courtyard cypress trees",
+        "caption": "tall arched windowpanes framed by dark velvet drapes in moonlight",
         "bbox": [
+          0.01,
           0.04,
-          0.03,
-          0.56,
-          0.26
-        ]
-      },
-      {
-        "caption": "Leather journal and pocket watch on wooden window sill",
-        "bbox": [
-          0.58,
-          0.08,
-          0.76,
-          0.24
-        ]
-      },
-      {
-        "caption": "Carved wood cabinet in dimly lit bedroom background",
-        "bbox": [
-          0.34,
-          0.76,
-          0.82,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "tufted window seat cushion washed softly in silver lunar tint",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished dark wood paneling catching faint warm interior glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_courier_van_backseat_intimacy",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 666,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "靠坐在货车纸箱堆旁轻叼细长巧克力棒，狼耳随雨声微颤，垂眸凝望巷口霓虹倒影",
     "adult": true,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "rain-slick alley illuminated by glowing cyan and amber neon",
+        "caption": "rain-slick alley illuminated by glowing cyan",
         "bbox": [
           0.12,
           0.68,

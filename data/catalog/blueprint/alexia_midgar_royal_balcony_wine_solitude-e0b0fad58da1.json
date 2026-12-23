@@ -1,45 +1,58 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_royal_balcony_wine_solitude",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2539,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alexia_midgar_royal_balcony_wine_solitude",
     "title": "阿蕾克希亚 · 王宫夜宴露台的冷艳独酌",
     "category": "深夜心声",
     "outfitId": "white_royal_corset_dress",
     "description": "王都主堡辉煌的宴会露台外，繁星与王都万家灯火连成一片。阿蕾克希亚身着纯白抹胸轻礼裙独自倚栏，手摇红酒杯冷淡俯瞰人间。",
-    "location": "ornate palace marble balcony overlooking glowing nocturnal fantasy metropolis",
-    "action": "身着纯白抹胸轻礼裙独自倚栏，手摇红酒杯冷淡俯瞰人间",
+    "location": "俯瞰璀璨魔法都城夜景的华丽大理石王宫露台",
+    "action": "独自优雅倚靠在宽阔大理石栏杆上，一手稳持高脚水晶酒杯，另一手轻搭石沿，冷淡望向远方灯火",
     "timeOfDay": "夜晚",
     "lighting": "室内溢出暖金光与清冷星夜月华",
-    "camera": "low wide three-quarter angle along grand palace balustrade against backlit capital skyline, landscape composition",
+    "camera": "竖幅偏右构图，左侧留出雕花石柱与远城灯海虚化，冷夜蓝空与暖金酒杯高光相映",
     "mood": "冷艳傲娇",
-    "promptProse": "Captured from a regal low wide-angle three-quarter perspective along the grand palace balustrade, Princess Alexia in her white corset gown holds a glass of red wine and looks coolly past the railing over the glittering backlit capital.",
+    "promptProse": "She leans calmly against the broad carved marble parapet, holding a stemmed crystal goblet securely with one hand braced lightly against her chest while steadying her opposite palm along the cool balustrade and looking aside toward distant city glow. Overhead, curving limestone archivolts frame a deep velvet sapphire night sky dusted subtly with faint high stars. A massive gilded marble pillar borders the upper left margin, reflecting soft distant golden urban light; below it along the lower left side, a carved stone urn holds quiet trailing ivy silhouetted in cool night shade. Across the bottom border, polished pale terrazzo balcony tiles catch delicate amber reflections from the distant horizon. Cool nocturnal sapphire air balances warm golden highlights glowing through the glass in vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "white royal corset dress",
-      "palace balcony",
-      "marble balustrade",
-      "holding red wine glass",
-      "leaning on railing",
-      "haughty slight smirk",
-      "backlit silhouette",
-      "contrast lighting",
-      "night city lights",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "horizontal composition",
-      "depth of field"
+      "leaning",
+      "marble balcony",
+      "crystal goblet",
+      "looking away",
+      "cool expression",
+      "night sky",
+      "distant lights",
+      "stone archivolt",
+      "gilded pillar",
+      "stone urn",
+      "terrazzo floor",
+      "sapphire night",
+      "warm gold highlights",
+      "solitary mood",
+      "royal terrace",
+      "elegant poise",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed marble",
+      "crisp night air",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet reflection",
+      "glass reflections"
     ],
-    "animaCaption": "Captured from a regal low wide-angle three-quarter view along the marble balustrade, distant city lights shimmer below as she raises her wineglass with a detached smirk.",
+    "animaCaption": "She leans poised along a wide marble palace balcony ledge, steadying a stemmed crystal glass against her chest with one hand and resting her other palm flat on the cool stone rail while looking away across distant lights. Overhead, carved archivolts meet a deep blue starry sky. A grand gilded pillar frames the upper left above a carved stone planter urn. Smooth pale terrace tiles catch soft distant amber reflections below. Cool night blue contrasts with warm golden glass glints in vertical candid framing with shallow depth of field.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -57,6 +70,50 @@
       "three_quarter_view",
       "wide_shot",
       "horizontal_composition"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved limestone balcony archivolt",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "grand gilded marble pillar",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "carved stone planter urn",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished pale terrazzo tile",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

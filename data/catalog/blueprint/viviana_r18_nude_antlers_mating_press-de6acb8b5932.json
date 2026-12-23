@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "viviana_r18_nude_antlers_mating_press",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 690,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "侧卧软榻身穿半透香槟金丝睡裙若隐若现，金色卷发散落枕席，单手托胸另一手深层自抚娇喘",
+    "action": "安静侧卧在松软靠枕间，双手轻捧一本敞开的旧诗集翻阅，目光温柔落在泛黄书页上。",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "three quarter view, wide shot",
+    "camera": "竖构图柔和侧景近景，浅景深虚化前景烛台，暖黄灯晕对比冷青夜雨窗景",
     "category": "深层欢愉",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "viviana_r18_nude_antlers_mating_press",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "书斋多重古铜烛台跳跃的暖金微光洒在半透金丝与光滑雪肌上的极度高雅光晕",
-    "location": "莱塔尼亚书斋软榻纯白丝绸被褥上",
+    "location": "古典书斋窗畔软榻",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "She wears a gossamer sheer champagne-gold silk slip trimmed with ivory lace that clings transparently over her full breasts and curves as she cups her chest and masturbates beneath the hem.",
@@ -36,24 +36,40 @@
       "masturbation"
     ],
     "outfitId": "candle_silk_slip",
-    "promptProse": "Reclining on her side across a plush blue velvet chaise deep within a candlelit Leithanien study, Viviana wears a gossamer semi-transparent champagne-gold silk slip dress edged with delicate ivory lace. With her wavy hair and golden antlers resting against the silk pillows, she gently cups one breast through the sheer fabric while slipping her other hand beneath the slip hem to touch herself slowly, soft tears of longing brightening her eyes. Bronze candelabras cast warm poetic candlelight across the shelves and shimmering silk.",
+    "promptProse": "She reclines gracefully sideways among plush cushions on the study window daybed, cradling an open antique volume of poetry in both hands while gazing tenderly down at the yellowed pages softly lit by warm candlelight. Overhead, dark arched timber window frames reveal cool teal rain slipping softly across leaded glass panes into the silent night. Along the flanks, heavy floor-to-ceiling bookshelves glow warmly beside a small brass candlestick casting gentle golden ripples across the wall. Across the lower corners, soft folded wool throws drape cleanly beside dark carved wooden daybed legs over aged walnut floorboards. Warm amber candlelight contrasts poetically with cool blue-green rainy window shadows, captured vertically from a candid side angle with shallow depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "hand on own breast",
-      "teary eyes",
-      "heavy blush",
-      "couch",
-      "velvet",
-      "library",
-      "bookshelf",
-      "candelabra",
-      "candlelight",
-      "night",
-      "three quarter view",
-      "wide shot"
+      "1girl",
+      "solo",
+      "reclining sideways",
+      "daybed pillows",
+      "reading open book",
+      "antique poetry volume",
+      "looking down",
+      "tender calm gaze",
+      "classical quiet study",
+      "leaded rain window",
+      "teal night rain",
+      "arched timber frame",
+      "tall dark bookshelves",
+      "brass candlestick",
+      "flickering amber glow",
+      "folded wool throw",
+      "aged walnut floorboards",
+      "warm candle radiance",
+      "cool rainy blue",
+      "poetic solitude mood",
+      "vertical composition",
+      "candid side angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft candle bokeh",
+      "rich antique warmth",
+      "peaceful late night",
+      "gentle shadows",
+      "natural texture"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "study",
@@ -71,8 +87,43 @@
       "curled_up"
     ],
     "timeOfDay": "深夜",
-    "title": "薇薇安娜 · 诗意书斋天鹅绒软榻半透香槟金丝裙与金鹿角依恋自抚",
-    "animaCaption": "Reclining on her side across the velvet study chaise in a sheer champagne-gold lace slip, Viviana cups her chest with one hand and masturbates beneath the translucent hem with the other. Warm bronze candlelight glows across her golden antlers, tearful gaze, and silk pillows.",
-    "compositionIntent": "single"
+    "title": "薇薇安娜 · 诗意书斋软榻的烛影沉思",
+    "animaCaption": "Resting sideways among plush pillows on a window daybed inside a quiet antique study, she reads an open vintage book of poetry gently illuminated by flickering candlelight. Dark arched leaded windows glisten with cool teal night rain high overhead. Lower corners frame soft wool throws opposite aged walnut floorboards below. Warm golden lamp glow contrasts delicately with cool rainy shadows in a vertical candid shot with warm cozy ambient bokeh and shallow depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark arched leaded window glistening softly with teal night rain",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft folded wool throw draped cleanly over daybed corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "aged walnut study floorboards glowing faintly near brass candlestick",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_puzzle_piece",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2858,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_puzzle_piece",
     "characterId": "vulpisfoglia_arknights",
@@ -78,28 +78,28 @@
       {
         "caption": "jigsaw puzzle",
         "bbox": [
-          0.62,
-          0.26,
-          0.94,
-          0.78
+          0.82,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "ceramic teapot",
         "bbox": [
-          0.42,
-          0.76,
-          0.66,
-          0.92
+          0.5,
+          0.64,
+          0.8,
+          0.99
         ]
       },
       {
         "caption": "puzzle box lid",
         "bbox": [
           0.5,
-          0.06,
-          0.74,
-          0.24
+          0.01,
+          0.8,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc08",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3908,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐于夕阳映红的白纱帘床沿，双膝并拢低头轻整理床边抱枕",
     "adult": false,
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "caption": "wooden nightstand holding glass carafe and potted succulent",
+        "caption": "wooden nightstand holding glass carafe",
         "bbox": [
           0.54,
           0.69,

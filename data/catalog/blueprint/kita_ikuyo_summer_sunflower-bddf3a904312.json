@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_summer_sunflower",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1827,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kita_ikuyo_summer_sunflower",
     "characterId": "kita_ikuyo",
@@ -77,28 +77,28 @@
       {
         "caption": "cluster of tall golden sunflowers towering along the path",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.34
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       },
       {
         "caption": "bright sunlit sunflower heads framing the right border",
         "bbox": [
-          0.1,
+          0.22,
           0.68,
-          0.82,
-          0.98
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "warm dusty dirt footpath curving into the bright field",
         "bbox": [
-          0.74,
-          0.24,
-          0.98,
-          0.78
+          0.61,
+          0.68,
+          0.97,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_office_teacup",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1995,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "amiya_daily_office_teacup",
     "title": "阿米娅 · 桌角的温热下午茶",
@@ -81,28 +81,28 @@
       {
         "caption": "matte gray display monitor resting behind neat paper stack",
         "bbox": [
-          0.16,
-          0.04,
-          0.66,
-          0.28
+          0.17,
+          0.01,
+          0.56,
+          0.27
         ]
       },
       {
         "caption": "small potted succulent sitting on right side storage cabinet",
         "bbox": [
-          0.54,
-          0.72,
-          0.92,
-          0.95
+          0.58,
+          0.69,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "bright slatted office blinds framing the left upper wall",
         "bbox": [
-          0.04,
-          0.02,
-          0.4,
-          0.25
+          0.01,
+          0.03,
+          0.15,
+          0.97
         ]
       }
     ]

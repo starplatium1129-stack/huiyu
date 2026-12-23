@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1550,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_02",
     "title": "新条茜 · 深夜浴室的裂纹镜影",
@@ -15,7 +15,7 @@
     "action": "屈膝靠坐在冷暗浴缸侧沿微微低头，双手环抱膝前安静出神，眼神落向地砖水渍反光",
     "timeOfDay": "night",
     "lighting": "头顶老旧冷白灯管微微闪动映出青冷质感，雾面窗缝透入一缕暗橙街灯",
-    "camera": "略高斜角宽幅取景，冷调瓷砖空间衬出微妙孤独感",
+    "camera": "略高斜角竖屏抓拍，冷调瓷砖空间衬出微妙孤独感",
     "mood": "脆弱、寂静、卸下喧闹面具后的独处时刻",
     "sceneTags": [
       "wet",
@@ -30,36 +30,41 @@
       "wet_skin",
       "wet_clothes"
     ],
-    "promptProse": "She sits hunched hugging her knees lightly against the cool tiled side of an empty porcelain bathtub in a quiet dim bathroom, looking downward silently toward glistening floor puddles while resting one cheek softly near her forearm. A pair of cracked wire-rimmed glasses rests discarded on a narrow sink ledge beside a small plastic shampoo bottle and a folded cloth. Damp dark grout lines, fallen water beads, and a coiled white shower hose clutter the cold pale ceramic floor tiles. A fogged glass mirror reflects faint pale glare on the left wall, while a tall frosted window admits narrow amber street glow on the right. Cold overhead blue-white light contrasts tiny warm street streaks as moisture beads slowly roll downward, captured in a slightly elevated candid wide shot.",
+    "promptProse": "She sits huddled with drawn knees beside the cold damp rim of an empty bathtub, wrapping both arms loosely around her legs while her quiet distracted gaze rests upon shimmering floor puddles off-camera. Overhead loom glossy pale grey tile walls veiled thinly by lingering damp mist beneath a dim cool fluorescent tube. In the lower left rests a small frosted plastic stool glistening faintly with stray beads of condensed water. Across the lower right stretch cool damp ceramic floor tiles catching distorted pale reflections inside shallow puddles. Bleak cool fluorescent blue offsets subtle muted shadows inside a vertical candid angle shaped by shallow depth of field.",
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "solo",
+      "sitting huddled",
       "hugging knees",
-      "leaning on tub",
       "looking down",
-      "off-camera gaze",
-      "porcelain bathtub",
-      "dim tile bathroom",
-      "cracked wire glasses",
-      "sink ledge",
-      "plastic shampoo bottle",
-      "folded cloth",
-      "coiled shower hose",
-      "floor puddles",
-      "damp grout lines",
-      "water beads",
-      "fogged mirror",
-      "frosted glass window",
-      "cold blue-white light",
-      "amber street streak",
-      "minimalist contrast",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "quiet vulnerable mood",
-      "photo background"
+      "absent expression",
+      "dim bathroom",
+      "ceramic tiles",
+      "empty bathtub",
+      "lingering mist",
+      "fluorescent light",
+      "wet floor tiles",
+      "water puddles",
+      "plastic bath stool",
+      "condensation droplets",
+      "pale grey wall",
+      "cool blue tone",
+      "late night",
+      "lonely mood",
+      "quiet room",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wet tile texture",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -72,39 +77,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She sits hugging her knees against the side of an empty porcelain bathtub at night, looking down quietly toward floor puddles with her cheek resting near her arm. Cracked wire glasses sit discarded on the sink ledge beside a bottle and cloth. Damp grout lines, water beads, and a coiled shower hose clutter pale tile floors. A fogged mirror gleams softly left while narrow amber light enters a frosted window right. Cold blue-white bulb light contrasts faint warm streaks over sliding beads, framed in an elevated candid wide shot.",
+    "animaCaption": "Huddled silently with arms wrapped around her knees beside the damp rim of a bathtub, she gazes absently down toward watery tile reflections in the dim room. Pale glossy wall tiles loom overhead beneath faint mist and cold flickering fluorescent light. A small damp bath stool sits in the lower left beside wet ceramic tiles mirroring shallow grey puddles. Stark cool bathroom blues convey quiet solitude inside a moody vertical candid framing using shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.26,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cracked wire-rimmed glasses resting beside small bottle on sink ledge",
+        "caption": "glossy pale grey bathroom tiles lit dimly by cool fluorescent bulbs",
         "bbox": [
-          0.34,
-          0.08,
-          0.56,
-          0.28
-        ]
-      },
-      {
-        "caption": "coiled white plastic shower hose resting across damp pale tiles",
-        "bbox": [
-          0.68,
-          0.66,
-          0.9,
-          0.9
-        ]
-      },
-      {
-        "caption": "frosted narrow bathroom window glowing faintly with amber street light",
-        "bbox": [
-          0.1,
-          0.74,
-          0.48,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "a small frosted plastic bath stool speckled with condensation beads",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wet ceramic floor tiles mirroring pale distorted puddle reflections",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

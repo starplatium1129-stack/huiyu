@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_bedroom_morning_sheet_stretch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2682,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aozaki_aoko_bedroom_morning_sheet_stretch",
     "characterId": "aozaki_aoko",
@@ -13,43 +13,49 @@
     "category": "私密温存",
     "description": "挑高复古的洋馆卧室内尘埃微浮，她半靠在白色枕席间舒展双臂，唇角带着淡淡笑意，目光望向高窗外透入的晨曦。",
     "action": "半倚白色枕褥间轻舒肩膀，侧头安静望着高窗斜射而下的金色光柱",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "挑高天井与厚重天鹅绒帘幕的复古洋馆卧室",
     "timeOfDay": "morning",
     "lighting": "暖金色清晨光束穿透厚重窗帘缝隙，照亮床单褶皱与深色木纹",
-    "camera": "略俯角的斜侧广角构图，凸显高挑古典空间与光影斜线",
+    "camera": "竖构图平视略偏仰的洋馆晨景取景，凸显挑高窗帘与床品留白，浅景深",
     "mood": "明朗、从容、充满生命力的复古清晨氛围",
-    "promptProse": "She leans back half-reclined against crisp white pillows on the antique bedstead, stretching her arms loosely while looking away toward slanted morning beams entering the tall window. A heavy velvet curtain frames the sunlit sill beside a folded cream blanket and a carved walnut nightstand. A porcelain coffee cup, a small brass pocket watch, and a folded newspaper rest casually across the polished tabletop. On the left, wainscot paneling rises beside a tall gilt mirror, while on the right tall casement windows reveal sunlit tree canopies in the distant background. Brilliant golden sunbeams slice cleanly through deep mahogany shadows as dust motes drift slowly across the room, captured in a slightly elevated three-quarter wide view.",
+    "promptProse": "She props herself lazily against plush white pillows on the grand mattress, gently rolling one shoulder upward to shake off sleep while turning her calm profile toward bright morning sunbeams. High above, a tall arched mansion window framed by heavy pleated curtains pours angled shafts of warm gold across the soaring ceiling. Carved plaster wainscoting and muted antique wallpaper rise gracefully along both vertical edges into serene old-world grandeur. At the lower edge, a crisp white cotton duvet drapes across the dark wooden bed rail beside softly gleaming walnut parquet boards. Brilliant golden sun shafts contrast crisply against cool slate mansion shadows in a poised vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "half-reclined",
-      "stretching arms",
-      "looking out window",
+      "1girl",
+      "solo",
+      "reclining",
+      "mansion bedroom",
+      "morning stretch",
+      "stacked pillows",
+      "relaxed profile",
+      "looking away",
       "off-camera gaze",
-      "white pillows",
-      "antique bedstead",
-      "velvet curtain",
-      "folded cream blanket",
-      "walnut nightstand",
-      "porcelain coffee cup",
-      "brass pocket watch",
-      "folded newspaper",
-      "wainscot paneling",
-      "gilt mirror",
-      "casement windows",
-      "tree canopies",
+      "sleepy calm",
+      "vintage bedroom",
+      "morning",
+      "arched window",
+      "pleated curtains",
       "golden sunbeams",
-      "mahogany shadows",
-      "lighting contrast",
-      "floating dust motes",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "vintage mansion",
-      "photo background"
+      "plaster molding",
+      "antique wallpaper",
+      "white duvet",
+      "wooden bedframe",
+      "parquet floor",
+      "dust motes",
+      "radiant sunlight",
+      "cool slate shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly low angle",
+      "shallow depth of field",
+      "airy grandeur",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans half-reclined against white pillows on the antique bed, stretching while looking toward morning window beams. A heavy velvet curtain frames the sill beside a folded cream blanket and walnut nightstand. A porcelain coffee cup, brass pocket watch, and folded newspaper rest casually on the table. Wainscot paneling borders a gilt mirror on the left, while casement windows show tree canopies in the right background. Golden sunbeams slice through mahogany shadows as dust drifts in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Half-reclining against tall white pillows in a grand vintage mansion bedroom, she rolls her shoulders loosely upon waking. Her relaxed gaze turns quietly off-camera toward bright diagonal sunbeams slicing through the tall window. Overhead rises an arched window draped in heavy pleated curtains channeling warm morning gold across carved walls. Below, crisp white cotton bedding meets the dark wooden bed rail over polished walnut parquet flooring. Radiant sunlit shafts balance cool antique shadows under graceful shallow depth of field.",
     "isNsfw": true,
     "rating": "R18",
     "mature": true,
@@ -68,37 +74,37 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "porcelain coffee cup and brass watch on nightstand",
+        "caption": "tall arched mansion window framed by heavy pleated curtains spilling golden sunbeams",
         "bbox": [
-          0.54,
-          0.66,
-          0.84,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wainscot paneling and tall gilt mirror on left",
+        "caption": "crisp white cotton duvet folded loosely across the antique carved bedframe",
         "bbox": [
-          0.08,
-          0.02,
-          0.86,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall casement window revealing sunlit trees",
+        "caption": "dark walnut parquet floor gleaming softly beneath morning dust motes",
         "bbox": [
-          0.06,
-          0.68,
-          0.48,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

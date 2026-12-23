@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_subway_evening",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 334,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yuzuriha_inori_subway_evening",
     "title": "楪祈 · 地铁通勤",
     "category": "现代日常",
     "characterId": "yuzuriha_inori",
     "description": "傍晚摇晃的地下铁车厢内，换上普通高中生制服的楪祈单手握着头顶的吊环，清澈的双眸静静凝视着窗外飞速后退的隧道灯火。她往你身边轻轻靠了靠——「在人群拥挤的车厢里……只要能感觉到集的气息，就不会觉得害怕了。」",
-    "location": "傍晚驶过隧道的通勤地铁车厢，温暖车灯映照漆黑车窗",
-    "action": "两人并肩坐在靠门金属长椅上，她微微侧身望向漆黑车窗上掠过的隧道光带，指尖轻搭身旁同伴扶手",
+    "location": "傍晚驶过隧道的通勤地铁车厢",
+    "action": "安静坐在靠门金属长椅边缘微微侧身，指尖轻搭玻璃扶手望向漆黑车窗上掠过的隧道光带",
     "timeOfDay": "傍晚",
     "lighting": "暮色与车厢灯光",
-    "camera": "atmospheric wide transit car framing leading along reflective windows and rows of warm overhead lamps",
+    "camera": "横向宽幅映画侧拍，浅景深虚化前景扶手杆与座椅反光，暖白车厢顶灯对比冷黑窗外光轨",
     "mood": "安静疏离",
     "sceneTags": [
       "subway_car",
@@ -30,36 +30,41 @@
       "medium_two_shot",
       "shu_ouma"
     ],
-    "promptProse": "Inside a softly humming evening commuter train gliding swiftly underground, rhythmic amber ceiling lights reflect cleanly against dark racing tunnel glass. Seated quietly side by side along the curved cushioned bench beside a companion, she tilts slightly toward the dark windowpane to watch passing light streaks. Her fingertips rest gently along the brushed metal divider while distant warm station lights flicker briefly across her calm serene profile. Symmetrical rows of empty hanging straps, glossy flooring, and metallic vertical poles stretch softly down the hushed swaying carriage. The atmospheric wide framing blends urban transit melancholy, cinematic reflection symmetry, and silent evening companionship.",
+    "promptProse": "She sits serenely near the edge of the cushioned commuter bench leaning slightly toward the window, resting one delicate hand loosely against the cold steel grab bar while her quiet, reflective gaze follows blurred streaks of tunnel lights across the dark glass. Brushed metallic sliding doors and scuffed pale transit flooring stretch steadily through the swaying car toward softly lit distant carriages. Hanging triangular straps sway gently in steady rhythm overhead beside simple aluminum luggage racks lined with soft overhead lamp panels. Outside the dark square panes, alternating bursts of orange maintenance bulbs flash briefly past smooth concrete tunnel walls. Warm amber tunnel flickers shimmer against cool fluorescent cabin reflections, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "evening subway car",
-      "cushioned transit bench",
-      "dark tunnel windows",
-      "passing light streaks",
-      "hanging hand straps",
-      "brushed metal poles",
-      "fluorescent ceiling lights",
-      "waxed speckled floor",
-      "sliding train doors",
-      "symmetrical carriage",
-      "seated side by side",
-      "calm profile",
+      "subway train",
+      "evening commute",
+      "metal handrail",
+      "dark window reflection",
+      "tunnel lights",
+      "hanging straps",
+      "sliding doors",
+      "quiet carriage",
+      "seated calmly",
+      "reflective gaze",
+      "looking aside",
+      "fluorescent light",
+      "luggage rack",
+      "urban transit",
+      "motion blur",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
       "off-camera gaze",
-      "resting fingertips",
-      "quiet evening transit",
-      "urban melancholy",
-      "window reflections",
-      "warm cool lighting",
-      "subtle motion blur",
-      "hushed atmosphere",
-      "deep one-point perspective",
-      "wide transit framing",
-      "soft shadows",
-      "cinematic mood",
-      "detailed interior",
-      "natural reflection glow",
+      "blurred background",
       "photo background",
-      "shared stillness"
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -73,6 +78,41 @@
     "characterTokens": [
       "shu ouma"
     ],
-    "animaCaption": "She sits quietly beside a companion on the cushioned bench of a softly lit evening subway carriage gliding through a dark tunnel. Resting one hand gently near the cool metal armrest, she gazes calmly outward at blurred streaks of golden tunnel light passing the window. Warm fluorescent strips reflect cleanly across dark window glass, empty rows of hanging straps, and waxed speckled train flooring. Subtle cool dusk shadows frame the receding carriage doors in serene symmetrical perspective. The wide transit shot captures quiet urban stillness, moody cinematic glow, and gentle shared evening transit."
+    "animaCaption": "A woman sits peacefully near the doorway of an evening commuter train, resting her fingertips lightly against a cool steel handrail while gazing thoughtfully at rushing tunnel lights reflected in dark glass. Clean sliding metal doors and worn transit tiles run down the quiet aisle beneath swaying hanging straps. Warm orange tunnel bulbs streak past outside against dark concrete walls. Cool crisp cabin lighting contrasts cinematically with warm amber streaks outside in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a dark subway window streaked with warm orange tunnel lights",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a brushed steel vertical pole along the worn cabin floor",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a row of glowing fluorescent strips inside the curved ceiling",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "ao_dark_closet_steamy_straddle_intimacy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2345,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ao_dark_closet_steamy_straddle_intimacy",
     "characterId": "sorakado_ao",
     "outfitId": "oversized_sleep_shirt",
-    "title": "空门苍 · 壁橱里的闷热紧贴",
+    "title": "空门苍 · 雪松木储藏室的安静午后",
     "category": "私密温存",
     "description": "为了躲避巡查而挤进狭窄的壁橱内，两人的体温在逼仄的空间里急剧攀升。苍跨坐在膝头，衬衫完全湿透紧贴着饱满的胸脯，在近在咫尺的耳畔吐出温热的气息。",
-    "recommendedSize": "832x1216",
-    "location": "cramped cedar wood storage closet filled with folded spare blankets",
-    "action": "苍跨坐在膝头，衬衫完全湿透紧贴着饱满的胸脯，在近在咫尺的耳畔吐出温热的气息",
+    "recommendedSize": "1536x960",
+    "location": "午后安静温暖的雪松木储藏室折迭毛毯堆旁",
+    "action": "安静屈膝坐在厚实软绵的折迭针织毛毯堆上，双手轻扶身旁矮木收纳箱边缘，微微偏头望向木门缝隙透进的一缕午后阳光",
     "timeOfDay": "afternoon",
     "lighting": "dim amber light slicing through closet door slats illuminating glistening sweat droplets",
-    "camera": "close-up, eye level",
+    "camera": "横构图平视柔和取景，门缝温暖日光柱与雪松木柔和暗影交融",
     "mood": "柔媚与水光",
-    "promptProse": "Crowded inside a narrow wooden closet to hide in the dim light, Ao sits astride her partner's lap with her face inches from his ear. Thin slats of light cross their faces as heat builds in the enclosed space.",
+    "promptProse": "She sits peacefully atop a thick neatly stacked pile of soft woven blankets, resting both hands lightly against the rim of a smooth cedar storage crate beside her while glancing quietly off-camera toward the sunlit doorway crack. Warm fragrant cedar wood planks line the narrow interior walls in tight vertical seams filled with gentle shadows. Additional folded cream linens sit tucked tidily on an upper timber shelf overhead. A slender ribbon of bright afternoon daylight slips across the rustic floorboards beneath the quiet closet alcove. Warm sunlit gold contrasts softly with deep cozy cedar-brown shadows, captured in candid framing with shallow depth of field.",
     "promptTokens": [
+      "sitting",
+      "folded blankets",
+      "cedar crate",
+      "looking away",
+      "off-camera gaze",
+      "calm expression",
+      "storage room",
+      "cedar wood",
+      "wood planks",
+      "upper shelf",
+      "sunbeam",
+      "afternoon",
+      "daytime",
+      "indoor",
+      "cozy",
+      "quiet mood",
+      "warm gold",
+      "cedar brown",
+      "lighting contrast",
+      "rustic texture",
+      "soft shadows",
+      "candid",
+      "peaceful",
+      "minimalist",
+      "nostalgic",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "sitting on lap",
-      "closet",
-      "dark room",
-      "cramped",
-      "sweat",
-      "heavy blush",
-      "parted lips",
-      "dim lighting",
-      "close-up"
+      "solo"
     ],
     "negativeTokens": [],
-    "animaCaption": "Huddled inside the cramped dark closet, she straddles her partner's lap in a sweat-dampened pale blue shirt clinging sheerly to her chest, leaning close to his ear with flushed cheeks and parted lips.",
+    "animaCaption": "Seated peacefully atop a thick stack of folded woven blankets, she rests her hands against a smooth cedar storage crate beside her while glancing calmly off-camera toward a narrow shaft of light. Warm vertical cedar wall planks and neatly stacked upper linens frame the quiet alcove. A thin sunbeam stretches softly across the wooden floorboards near the door. Warm afternoon gold balances cozy cedar-brown shadows, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +69,41 @@
       "cleavage",
       "bare thighs"
     ],
-    "nsfwProse": "Her oversized pale-blue sleep shirt is damp with perspiration and unbuttoned down the front, clinging transparently to her curves while its hem rides up over her bare thighs."
+    "nsfwProse": "Her oversized pale-blue sleep shirt is damp with perspiration and unbuttoned down the front, clinging transparently to her curves while its hem rides up over her bare thighs.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a neatly folded stack of cream woven linens",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a slatted cedar wood storage crate resting on floor",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a narrow vertical seam of warm afternoon light",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

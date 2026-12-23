@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3425,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iino_miko_lingerie_whisper",
     "characterId": "iino_miko",
     "title": "伊井野弥子 · 耳机与助眠自然音的蜷缩",
     "category": "私密内衣",
-    "action": "安静蜷缩在床角软被间，戴着大包耳耳机紧紧怀抱小熊抱枕，双眸轻阖面露安心神态",
+    "action": "安静蜷缩在床角软被间，怀抱小熊抱枕，双眸轻阖面露安心神态。",
     "location": "秀知院公寓卧室单人床角落床单上",
     "timeOfDay": "睡前",
     "lighting": "床角小夜灯泛出柔和暖橘微光，房间其余处沉入静谧青蓝夜影",
-    "camera": "略高斜侧广角抓拍，利用床角墙面与暖色夜灯营造包裹感与安全感",
+    "camera": "竖构图微俯拍，柔软床品包裹睡颜，上方微暗夜墙留白营造宁静助眠感。",
     "mood": "治愈、安心、安静柔软",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜的公寓单人床角落，她戴着大包耳耳机紧紧抱着毛绒小熊抱枕，闭眼蜷缩在被窝里享受海浪声。",
     "outfitId": "white_pintuck_nightdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,39 +37,40 @@
       "vulnerable_innocence"
     ],
     "promptTokens": [
-      "curling on bed",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
+      "curled in bed",
+      "closed eyes",
       "hugging plush bear",
-      "over-ear headphones fitted",
-      "eyes closed",
-      "looking away",
-      "over-ear headphones",
-      "teddy bear pillow",
+      "peaceful rest",
+      "serene expression",
+      "quiet bedroom",
       "single bed",
-      "knitted blanket",
-      "pastel cushions",
-      "globe nightlight",
-      "coiled audio cable",
-      "music player",
-      "study notebooks",
-      "bedside tray",
-      "sheer night curtains",
-      "wooden study desk",
-      "cream wallpaper",
-      "apartment bedroom",
-      "warm amber nightlight",
-      "cool indigo shadows",
-      "cozy nook",
-      "still air",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soothing peaceful mood",
-      "photo background"
+      "cotton sheets",
+      "pale headboard",
+      "neutral wall",
+      "bedside speaker",
+      "warm nightlight",
+      "wooden ledge",
+      "warm amber glow",
+      "cool night blue",
+      "bedtime stillness",
+      "soft shadows",
+      "cozy comfort",
+      "gentle mood",
+      "late night",
+      "soft focus",
+      "minimal interior"
     ],
     "negativeTokens": [],
-    "promptProse": "She curls up peacefully in the corner of a cozy single bed, with large over-ear studio headphones fitted softly over her ears while hugging a plush teddy bear pillow tightly with eyes closed and face turned away toward the quiet wall. Soft knitted throw blankets, clustered pastel cushions, and a tiny warm globe nightlight enclose the comforting sleeping nook. A coiled headphone cable, a glowing music player screen, and a stack of neatly aligned study notebooks clutter the small bedside tray. Sheer night curtains drift silently on the left beside city shadows, a slim wooden study desk rises on the right, and soft cream wallpaper borders the back corner. Warm amber nightlight contrasts delicately with cool indigo room shadows as fine dust hangs motionless in the air, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She curls in the corner of a single bed with large headphones over her ears, hugging a plush bear pillow closely with her face turned away peacefully. Knitted throw blankets, soft cushions, and a tiny globe nightlight create a cozy nook. A coiled audio cable, a lit music player, and tidy notebooks clutter the bedside tray. Night curtains fall quietly on the left, a wooden desk stands right, and cream walls frame the back. Gentle amber light contrasts with cool indigo shadows in calm stillness, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Curled safely in the quiet corner of her single bed, she hugs a soft plush bear pillow close against her chest with her eyes gently closed in peaceful rest. Rising above the pale headboard, muted evening walls absorb faint warm bounce from the dim hallway. Delicate crumpled cotton bedsheet folds wrap snugly around her peaceful silhouette. Along the lower left rests a small wireless audio speaker box on the bed tray, while the lower right holds a glowing amber nightlight resting on a wooden shelf. Soft warm nightlight warmth balances cool blue bedtime shadows in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She curls securely inside the soft corner of her single bed, hugging a plush bear cushion close with her eyes peacefully shut in tranquil sleepiness. Above the pale headboard, calm bedroom walls stay bathed in gentle nocturnal shadow. Cozy cotton folds encircle her resting figure. A sleek minimalist audio speaker rests quietly on the lower left, paired with a warm glowing nightlight on a wooden ledge at the lower right. Warm amber glow contrasts cool blue night air in a vertical candid composition.",
     "nsfwTokens": [
       "white nightgown",
       "long sleeves",
@@ -81,37 +82,37 @@
     "nsfwProse": "She wears a prim, double-layered white cotton nightdress with delicate chest pintucks, frilled cuffs, and a modest high collar buttoned neatly to her throat.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bedside tray with globe nightlight and neat notebooks",
+        "caption": "Calm muted bedroom wall above the pale wooden headboard",
         "bbox": [
-          0.46,
-          0.72,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "sheer night curtain hanging beside dark window",
+        "caption": "Compact matte audio speaker resting quietly on a bed tray",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.78,
-          0.25
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "folded knitted blanket resting near bed edge",
+        "caption": "Small glowing amber nightlight perched on a wooden ledge",
         "bbox": [
-          0.66,
-          0.14,
-          0.92,
-          0.36
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

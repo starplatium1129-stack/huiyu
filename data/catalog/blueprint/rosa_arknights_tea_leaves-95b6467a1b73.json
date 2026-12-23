@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_tea_leaves",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2946,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rosa_arknights_tea_leaves",
     "characterId": "rosa_arknights",
@@ -75,28 +75,28 @@
       {
         "caption": "bone china teapot",
         "bbox": [
-          0.5,
-          0.42,
-          0.74,
-          0.64
+          0.51,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "brass tea caddy",
         "bbox": [
-          0.48,
+          0.03,
           0.68,
-          0.7,
-          0.84
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "porcelain teacup",
         "bbox": [
-          0.58,
-          0.18,
-          0.76,
-          0.34
+          0.51,
+          0.01,
+          0.97,
+          0.24
         ]
       }
     ]

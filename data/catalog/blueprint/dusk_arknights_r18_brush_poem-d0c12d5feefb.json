@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_brush_poem",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 575,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "半倚红木画案，手持悬空狼毫笔，黑墨素袍自然垂落，龙角与尾尖微扬，冷艳金眸凝视观众",
+    "action": "半倚在宽厚红木画案旁，右手稳稳执着悬于宣纸上方的狼毫毛笔，左手轻压镇纸端角，冷艳眸光微微斜望窗外清辉",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "dramatic slightly low three-quarter calligraphy-desk angle looking up past parchment scroll and poised ink brush to her slipped black robe, cowboy shot",
+    "camera": "竖幅雅致偏侧构图，暖黄桌案灯火与冷青月影交相映衬，浅景深虚化",
     "category": "成人",
     "characterId": "dusk_arknights",
     "description": "罗德岛幽深安静的画室深处，案头摆放着未干的宣纸与澄亮的水墨。夕一袭宽袖黑色墨纹素袍，单臂撑在长案边，修长的青黑龙尾在红木地板上悠然盘卷。她手中的狼毫笔尖悬在半空，一滴浓墨将坠未坠，冷冽的金色重瞳斜睨过来，眼尾泛着一抹天然的朱砂红晕。墨香在静谧空气中回荡，她微微挑眉，带着一丝孤傲与探寻——「站在那里看什么？若是吵了我的画意……可得留下来陪我点染完这一池春山。」",
     "id": "dusk_arknights_r18_brush_poem",
     "kreaStyleHint": "",
     "lighting": "案头瓷灯柔光与墨迹微光",
-    "location": "岁家画室",
+    "location": "幽静雅致的古风书画室内",
     "mood": "孤高画者的墨意沉醉与摄人心魄",
     "negativeTokens": [
       "from behind",
@@ -27,32 +27,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_ink_robe",
-    "promptProse": "Framed from a striking slightly low three-quarter perspective beside her cluttered ink-wash calligraphy desk, Dusk stands with her draped black robe slipping off one shoulder to reveal delicate collarbone and subtle cleavage, poising an ink brush in warm desk lantern light.",
+    "promptProse": "She sits leaning comfortably along the wide mahogany desk, holding a loaded wolf-hair brush poised above blank rice paper while steadying the corner with her free hand and casting a cool sideward gaze off-frame. Above her, an antique hanging scroll reveals faint misty mountain brushstrokes bathed in hushed amber room glow. Along the right border, a slender celadon brush washer rests directly above a carved dark inkstone brimming with glossy wet black ink. Across the bottom, smooth mahogany tabletop wood displays soft pale rice paper softened by cool blue window shadows. Golden candlelight warmth contrasts gracefully against crisp jade-slate midnight shadows, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "Dusk Arknights",
-      "dragon horns",
-      "dragon tail",
-      "black ink robe",
-      "open robe",
-      "off-shoulder",
-      "bare shoulder",
-      "delicate collarbone",
-      "cleavage",
-      "holding calligraphy brush",
-      "standing at calligraphy desk",
-      "ink paintings",
-      "parchment scrolls",
-      "red eyeliner",
-      "golden eyes",
-      "confident expression",
-      "warm desk lamp",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "leaning",
+      "calligraphy brush",
+      "blank rice paper",
+      "cool gaze",
+      "off-frame gaze",
+      "mahogany table",
+      "hanging scroll",
+      "misty mountains",
+      "celadon washer",
+      "dark inkstone",
+      "wet ink",
+      "study room",
+      "midnight",
+      "warm candlelight",
+      "cool blue shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "artistic mood",
+      "refined elegance",
+      "wood grain",
+      "poetic stillness",
+      "quiet room",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "studio",
@@ -67,10 +76,54 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜",
-    "title": "夕 · 笔落诗成",
-    "animaCaption": "Framed from a striking slightly low three-quarter angle beside her lamplit calligraphy desk, Dusk stands with her black ink robe slipping off one bare shoulder and collarbone holding a poised calligraphy brush above parchment with confident golden eyes.",
+    "title": "夕 · 笔落诗成的深夜画案",
+    "animaCaption": "She leans calmly beside a mahogany painting table late at night, holding a dark calligraphy brush poised over blank rice paper while gazing thoughtfully off-frame past the desk. Above hangs a soft antique scroll of misty peaks. To the right, a celadon brush washer sits above a gleaming dark inkstone. Smooth mahogany wood and pale blank paper anchor the lower edge, contrasting warm desk light against cool midnight blue shadows in vertical candid framing and softly blurred background details.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "hung antique scroll painted with misty mountains",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "slender celadon brush washer filled with pale water",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "carved dark inkstone gleaming with wet black ink",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth mahogany painting table holding blank rice paper",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

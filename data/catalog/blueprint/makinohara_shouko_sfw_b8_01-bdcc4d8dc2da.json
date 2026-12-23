@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 52,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_01",
     "title": "牧之原翔子 · 七里滨暮色潮畔",
@@ -84,7 +84,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "woven paper tote and clear water bottle resting near weathered driftwood",
+        "caption": "woven paper tote resting near weathered driftwood",
         "bbox": [
           0.62,
           0.66,
@@ -93,7 +93,7 @@
         ]
       },
       {
-        "caption": "shallow golden sunset waves and lacy white sea foam rolling onto wet sand",
+        "caption": "shallow golden sunset waves",
         "bbox": [
           0.52,
           0.03,
@@ -102,7 +102,7 @@
         ]
       },
       {
-        "caption": "distant dark coastal hills and faint twinkling harbor lights beneath dusk clouds",
+        "caption": "distant dark coastal hills",
         "bbox": [
           0.18,
           0.56,

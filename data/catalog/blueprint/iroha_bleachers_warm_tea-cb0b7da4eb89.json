@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_bleachers_warm_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 359,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "iroha_bleachers_warm_tea",
     "title": "一色彩羽 · 日落空看台的温热红茶",
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "two warm canned teas and a spiral notebook on concrete",
+        "caption": "two warm canned teas",
         "bbox": [
           0.6,
           0.56,
@@ -101,7 +101,7 @@
         ]
       },
       {
-        "caption": "empty green soccer pitch and distant goal at sunset",
+        "caption": "empty green soccer pitch",
         "bbox": [
           0.06,
           0.68,

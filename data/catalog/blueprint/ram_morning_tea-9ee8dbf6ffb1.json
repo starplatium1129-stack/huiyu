@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_morning_tea",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2048,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ram_morning_tea",
     "title": "拉姆 · 窗边的早茶",
@@ -65,7 +65,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "linen-draped table with teapot and pastry tray",
+        "caption": "linen-draped table with teapot",
         "bbox": [
           0.56,
           0.52,

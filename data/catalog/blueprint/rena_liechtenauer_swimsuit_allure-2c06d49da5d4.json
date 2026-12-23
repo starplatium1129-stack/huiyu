@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3498,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rena_liechtenauer_swimsuit_allure",
     "characterId": "rena_liechtenauer",
@@ -82,28 +82,28 @@
       {
         "caption": "sparkling crystal flute of golden champagne",
         "bbox": [
-          0.18,
-          0.61,
-          0.36,
-          0.72
+          0.22,
+          0.7,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "gleaming chrome railing along polished teak bow deck",
         "bbox": [
-          0.58,
-          0.04,
-          0.95,
-          0.96
+          0.61,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "deep cobalt ocean swells and bright clear sky horizon",
+        "caption": "deep cobalt ocean swells",
         "bbox": [
-          0.04,
-          0.04,
-          0.56,
-          0.96
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

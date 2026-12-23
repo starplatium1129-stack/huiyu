@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 131,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_05",
-    "title": "尤贝尔 · 海边捡到的有趣贝壳",
+    "title": "尤贝尔 · 黑沙海湾的贝壳收藏",
     "category": "海滨度假",
     "characterId": "ubel_frieren",
     "outfitId": "sfw_beach",
     "description": "尤贝尔穿着深绿色分层泳装，赤脚蹲在潮线旁挑选形状古怪的贝壳；她举起一枚像魔法符号的贝壳端详，海浪突然漫过脚踝，侧马尾和裙摆一起被风吹向身后。",
-    "location": "black-sand cove beneath a forest cliff",
-    "action": "潮线旁挑选古怪贝壳，海浪漫过脚踝后举起“有趣”的收藏",
+    "location": "森林悬崖下的静谧日间黑沙海湾",
+    "action": "蹲坐在潮线边圆润的暗色礁石上，双手轻捧一枚纹路奇特的螺旋贝壳细看，侧眸带着兴味浅笑",
     "timeOfDay": "日间",
     "lighting": "soft afternoon sun through sea mist",
-    "camera": "breezy horizontal three-quarter full-body shot along misted black-sand cove shoreline",
+    "camera": "低机位宽幅横构图，浅浪泡沫虚化铺展，暖阳光与冷灰悬崖对比，电影景深",
     "mood": "把假日当作观察实验的魔法使",
     "sceneTags": [
       "swimsuit",
@@ -30,29 +30,41 @@
       "curious_smile",
       "sea_breeze"
     ],
-    "promptProse": "Framed horizontally in a breezy three-quarter full-body shot along the dark volcanic tide line of a secluded cove beneath forested cliffs, Ubel crouches barefoot as gentle surf washes over her ankles, lifting a strange rune-like seashell to inspect with a curious smile while sea breeze lifts her side ponytail. Soft afternoon sunlight diffuses through coastal mist.",
+    "promptProse": "She crouches comfortably along a damp flat basalt rock near the tide line, cradling a spiral speckled seashell delicately between both palms while gazing downward sideways with an amused curious smile. Clear lacy seafoam sweeps over glossy wet black volcanic sand, leaving delicate mirrored films reflecting pale daytime clouds. Steep rugged cliff faces carpeted in dark emerald forest pines rise steeply behind the sheltered crescent cove. Cool ocean spray softens distant dark rock stacks rising quietly out in the rolling slate-blue surf along the wide coast. Warm sunlit shell highlights contrast against cool volcanic sand shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "black sand cove",
-      "forest cliff background",
-      "tide line",
-      "shallow surf",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
       "crouching",
-      "barefoot",
-      "ankle-deep water",
-      "holding unusual seashell",
-      "examining shell",
-      "curious amused smile",
-      "sea breeze",
-      "windblown hair",
-      "afternoon",
-      "soft sea mist",
-      "diffused afternoon sunlight",
-      "full body",
-      "three-quarter view",
-      "depth of field"
+      "on rock",
+      "holding seashell",
+      "seashell",
+      "curious",
+      "smile",
+      "looking down",
+      "black sand",
+      "beach",
+      "cove",
+      "ocean",
+      "waves",
+      "seafoam",
+      "cliff",
+      "forest",
+      "daytime",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "peaceful",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -62,6 +74,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "In a horizontal full-body shot on a misted black-sand cove, she crouches barefoot in ankle-deep surf lifting an unusual seashell with a curious smile as sea breeze lifts her hair in soft afternoon light."
+    "animaCaption": "She crouches balanced on a dark coastal rock beside gentle surf, cupping an unusual spiral seashell carefully in both hands while examining it with a curious side glance. Pale white foaming ripples glide gently over glistening dark black volcanic beach sand along the quiet curved cove. Towering pine-topped sea cliffs and pale blue mist frame the quiet rugged shoreline. Warm bright daylight contrasts against cool dark stone shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "steep pine-covered volcanic sea cliff",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant dark ocean sea stack rock",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "rolling white lacy shoreline wave foam",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

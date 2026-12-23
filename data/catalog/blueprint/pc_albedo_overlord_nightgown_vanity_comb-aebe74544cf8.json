@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_nightgown_vanity_comb",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19011,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pc_albedo_overlord_nightgown_vanity_comb",
     "characterId": "albedo_overlord",
     "outfitId": "cozy_nightwear_lingerie",
-    "title": "雅儿贝德 · 梳妆镜前的漆羽理发",
+    "title": "雅儿贝德 · 梳妆镜前的静夜理发",
     "description": "熄去大半吊灯的寝室里，只留梳妆台两盏水晶壁灯泛着昏黄光晕。雅儿贝德跪坐在丝绒圆凳上，执起骨雕长梳慢慢理顺垂过腰际的黑发，借着镜面望向刚推门进来的身影，唇边浮起一抹明知故问的娇嗔笑意。",
-    "location": "点着水晶壁灯的寝宫古典梳妆台前",
-    "action": "坐在丝绒圆凳上梳理长发，透过梳妆镜含情凝视来人",
+    "location": "点亮暖光水晶壁灯的古典寝宫梳妆台前",
+    "action": "深夜室内，她端坐于软垫圆凳上，手持象牙纹理木梳轻顺长发，微微偏头望向身侧梳妆镜中柔和的烛影",
     "timeOfDay": "深夜",
     "lighting": "水晶壁灯的柔暖琥珀光映亮镜面与肩背线条",
-    "camera": "over-the-shoulder angle, mirror reflection, medium close-up",
+    "camera": "竖构图平视侧拍，琥珀壁灯光晕与暗调胡桃木背景交融，浅景深",
     "mood": "慵懒、亲昵、带着克制的挑逗",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "vanity_table",
       "mirror",
@@ -34,22 +34,40 @@
       "medium_close_up"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "combing hair",
+      "holding comb",
+      "looking away",
+      "gentle smile",
+      "graceful",
+      "night",
+      "indoors",
+      "bedroom",
       "vanity table",
       "mirror",
-      "reflection",
-      "brushing hair",
-      "hairbrush",
-      "sitting",
-      "sheer lace nightgown",
-      "looking through mirror",
-      "bedroom",
-      "warm candlelight",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium close-up"
+      "gilded frame",
+      "crystal sconce",
+      "perfume bottle",
+      "walnut wood",
+      "parquet floor",
+      "wooden stool",
+      "warm amber light",
+      "cool shadows",
+      "classic interior",
+      "quiet night",
+      "candid",
+      "shallow depth of field",
+      "soft lighting",
+      "elegant",
+      "natural grain",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Framed from a sensual over-the-shoulder angle behind her velvet vanity stool, Albedo draws an ivory comb through her cascading black hair while her reflection meets the viewer's gaze in the candlelit mirror. Her sheer web-lace nightgown dips low across her pale bare spine down to the base of her black wings.",
-    "animaCaption": "Viewed from a warm over-the-shoulder angle catching both her bare open-backed silk nightgown and gilded mirror reflection under crystal sconces, Albedo slowly combs her long black hair while locking eyes with the viewer in the glass.",
+    "promptProse": "She sits poised upright on a cushioned vanity stool drawing a smooth wooden comb slowly through her long hair, turning her calm gaze sideways toward the softly lit mirror frame. High overhead, an ornate gilded top crest catches shimmering reflections from twin crystal wall sconces glowing along dark paneled walls. At the lower left, a faceted glass bottle rests squarely on the dark walnut vanity tabletop beside subtle inlaid curves. At the lower right, the rounded edge of the padded stool anchors neatly over polished dark herringbone parquet planks. Warm amber sconce light balances deep cool shadow recesses in a composed candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits gracefully on a round padded vanity stool at night, combing her long hair gently while looking sideways toward the warm mirror reflection. Overhead gleams a carved gilded mirror crest catching bright crystal sconce glow. Below, a glass perfume bottle rests on the walnut desk edge opposite the smooth curved corner of the wooden stool. Rich amber lamplight contrasts cool dark room shadows in a refined vertical candid frame with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "bare back",
@@ -60,6 +78,41 @@
     "nsfwProse": "Fine web-patterned lace clings across her bust while the open back of her silk nightgown reveals her pale spine down to the base of her wings.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate gilded mirror frame glowing softly with crystal sconce light",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved walnut vanity corner holding a glass perfume atomizer",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round cushioned stool edge resting squarely on dark parquet floor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

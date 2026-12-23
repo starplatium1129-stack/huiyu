@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_intimate_kitchen_flour_hug",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2010,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "sumizome_nozomi",
     "outfitId": "stella_yellow",
@@ -67,37 +67,37 @@
       {
         "caption": "flour-dusted wooden pastry counter in foreground",
         "bbox": [
-          0.6,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wooden rolling pin beside ceramic mixing bowl",
         "bbox": [
-          0.62,
-          0.6,
-          0.88,
-          0.92
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "hanging copper utensils against dark brick wall",
         "bbox": [
-          0.08,
-          0.06,
-          0.44,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "warm glowing pendant lamp overhead",
         "bbox": [
-          0.02,
-          0.38,
-          0.24,
-          0.62
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

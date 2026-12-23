@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_dad_shirt_desk_sensual",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1909,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "makina_r18_dad_shirt_desk_sensual",
     "characterId": "irisu_makina",
-    "title": "入巢莳菜 · 宽大白衬衫书桌微汗依偎",
+    "title": "入巢莳菜 · 午后书桌边的安静依靠",
     "description": "宿舍午后的阳光透过蕾丝窗帘洒在书桌上。莳菜仅穿着雄二宽大的白衬衫坐在书桌边缘，下摆堪堪遮过大腿，胸前纽扣散开露出精巧的锁骨。她双手撑在桌沿身体微倾，双颊烧得绯红，眼神迷离而毫无戒备地仰望着你。",
     "category": "成人",
-    "location": "美浜学园雄二的房间书桌前",
-    "action": "坐在书桌边缘，宽大白衬衫领口敞开，双手撑桌羞涩凝望",
+    "location": "午后微风轻拂窗帘的安静木质学生书房",
+    "action": "侧坐在宽大木质书桌边缘微微前倾，双手平稳撑住光滑桌面边缘，侧过头眼神温和安静地望向窗外绿荫",
     "mood": "纯情诱惑",
     "lighting": "透过白蕾丝窗帘的温热午后阳光",
     "timeOfDay": "午后",
-    "camera": "slightly low angle, three-quarter cowboy shot",
+    "camera": "竖构图偏左平视侧拍，右侧保留百叶窗暖光与书架，浅景深营造柔和生活感",
     "outfitId": "oversized_dad_shirt",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "desk",
@@ -36,28 +36,39 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "room",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
       "wooden desk",
-      "oversized dad shirt",
-      "loose white shirt",
-      "top buttons open",
-      "bare shoulders",
-      "collarbone",
-      "bare thighs",
-      "sitting on desk edge",
-      "leaning back",
-      "hands on table",
-      "heavy blush",
-      "glossy lips",
-      "light brown twintails",
-      "blue ribbons",
-      "soft warm sunlight",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "afternoon light",
+      "study room",
+      "window blinds",
+      "off-camera gaze",
+      "calm expression",
+      "warm daylight",
+      "cool indoor shadow",
+      "indoor",
+      "quiet atmosphere",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "promptProse": "Captured from a warm slightly low three-quarter angle beside Yuuji's sunlit wooden desk, Makina sits perched on the edge in his billowing white dress shirt with top buttons open past her collarbones and bare thighs resting freely. Soft afternoon sunlight warms her crimson blush and blue-ribboned light brown pigtails as she looks up breathlessly.",
-    "animaCaption": "Framed from an intimate slightly low three-quarter angle in sunlit afternoon lace-curtain glow, Makina perches on the wooden desk edge wearing only an unbuttoned oversized white shirt over her bare shoulders and thighs, bracing her hands behind her with flushed cheeks and glossy parted lips.",
+    "promptProse": "She sits comfortably along the front edge of a smooth wooden desk leaning slightly forward, bracing both palms securely against the polished tabletop while turning her quiet gaze gently sideways toward bright window foliage. Across the upper wall, pale cream plaster meets soft sunlit shadows cast by partially angled wooden blinds. To the right, a sunlit window recess glows warmly beside neatly stacked matte paperback notebooks. Below along the polished beech floorboards, quiet morning dust floats through pale rectangular light patches. Warm golden afternoon light balances cool pale interior wall shadows in calm vertical framing with shallow depth of field.",
+    "animaCaption": "Inside a quiet sunlit study room in the afternoon, she sits relaxed along the smooth front edge of a wooden desk, steadying both hands lightly on the tabletop while gazing thoughtfully toward the bright window outside. Soft cream walls catch striped blind shadows high overhead. To the right, bright foliage glows beyond the open window pane above clean beech floorboards below. Warm golden afternoon daylight contrasts with cool indoor shadows in candid vertical framing with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -65,6 +76,50 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale cream wall catching striped afternoon blind shadows",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "partially open sunlit wooden window frame with blinds",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "wooden swivel desk chair backrest in soft shadow",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth light beech floorboards illuminated by sun patch",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

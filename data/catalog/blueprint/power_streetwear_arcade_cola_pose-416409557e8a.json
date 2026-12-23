@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_streetwear_arcade_cola_pose",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2689,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "power_streetwear_arcade_cola_pose",
     "characterId": "power",
@@ -13,83 +13,93 @@
     "category": "街头日常",
     "description": "夜晚霓虹闪烁的东京游戏厅深处，娃娃机与街机屏幕映出五彩光影。她单脚踩在矮凳上斜倚机箱边缘，高举汽水罐侧目盯着娃娃机爽朗大笑。",
     "action": "单脚踩在街机矮凳上斜倚机箱边缘，高举汽水罐侧目盯着娃娃机大笑",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "摆满娃娃机与霓虹街机的东京游戏厅内部",
     "timeOfDay": "night",
     "lighting": "洋红与青蓝色霓虹灯管交织的高反差室内夜景",
-    "camera": "低角度斜侧广角抓拍，霓虹虚化光斑",
+    "camera": "竖屏低角度斜侧抓拍，霓虹虚化光斑充满活力",
     "mood": "喧闹张扬、充满活力",
-    "promptProse": "She leans sideways against the glowing trim of an arcade cabinet with one knee propped on a padded vinyl stool, lifting a chilled red soda can high while looking off to the side at a row of claw machines with a loud grin. A scarred coin tray holding silver tokens sits beneath the illuminated joystick panel, and a glass prize case blinks brightly just beyond her shoulder. Stray ticket stubs, condensation rings on a metallic ledge, and a crumpled napkin cluster around the rounded chrome stool rim. On the left, dense banks of colorful CRT screens reflect down the narrow aisle, while on the right tall glass claw machines stacked with plush toys stretch into hazy neon distance. Electric magenta and cyan signage clashes sharply against dark patterned carpet as fizzy droplets bead off the tilted can, framed from a low-angle candid wide view.",
+    "promptProse": "She perches casually leaning one shoulder beside a humming arcade cabinet with one foot resting on a low stool, raising a chilled soda can high while laughing brightly toward glowing prize machines. High above, electric magenta and cyan light tubes zig-zag sharply beneath shadowed industrial ceiling grids. Along the left side, a radiant glass claw machine stacks pastel plush toys neatly above flashing button consoles. Below her, dark patterned arcade carpeting catches saturated pools of shifting neon reflections around scuffed metal stool legs. Vibrant electric pinks clash playfully with cool turquoise screen glow in a dynamic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning on arcade cabinet",
-      "one foot on stool",
-      "looking to the side",
-      "laughing profile",
-      "off-camera gaze",
-      "raised red soda can",
-      "condensation droplets",
-      "tokyo game arcade",
-      "claw machines",
-      "plush toys inside glass",
-      "illuminated joystick panel",
-      "arcade buttons",
-      "silver tokens",
-      "coin tray",
-      "paper ticket stubs",
-      "chrome round stool",
-      "patterned dark carpet",
-      "magenta neon lights",
-      "cyan reflections",
-      "high contrast night",
-      "cramped aisle",
-      "crt screen glow",
-      "glossy metal trim",
-      "energetic atmosphere",
-      "low-angle shot",
-      "candid wide shot",
+      "1girl",
+      "solo",
+      "leaning",
+      "foot on stool",
+      "holding can",
+      "soda can",
+      "laughing",
+      "looking away",
+      "energetic",
+      "cheerful",
+      "indoor",
+      "arcade",
+      "tokyo",
+      "night",
+      "neon lights",
+      "magenta glow",
+      "cyan light",
+      "claw machine",
+      "plush toys",
+      "arcade cabinet",
+      "joystick",
+      "dark carpet",
+      "bokeh",
+      "vibrant",
+      "playful",
       "shallow depth of field",
-      "bokeh lights",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans carelessly against a glowing arcade machine with one leg perched on a round stool, raising a frosted red soda can while looking aside at bright claw machines and laughing. Silver game tokens scatter inside the metal coin tray beside worn arcade buttons. Paper ticket strips, tiny water rings, and an empty paper cup litter the nearby cabinet ledge. Leftward rows of flickering cabinets vanish down the dark aisle, while plush-filled claw machines glow intensely along the right wall. Vivid magenta and cyan neon paints sharp reflections across dark carpet as cool mist clings to the can, shot in a low-angle wide frame.",
+    "animaCaption": "She leans energetically against a glowing arcade machine with one foot braced on a small stool, lifting a cold soda can proudly while laughing cheerfully toward nearby prize machines. Saturated magenta and cyan neon tubes run brightly across the dark arcade ceiling overhead. A tall claw machine full of plush prizes lines the left flank above glowing joystick consoles and dark carpet below. Electric neon warmth clashes dynamically with crisp blue lights in a vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.12,
-      0.24,
-      0.9,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "chilled red aluminum soda can dusted with fine condensation droplets",
+        "caption": "glowing magenta cyan ceiling tube signs pulsing above dark arcade aisles",
         "bbox": [
-          0.18,
-          0.44,
-          0.36,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall glowing glass claw machine cabinet filled with soft plush prizes",
+        "caption": "a tall glass claw machine filled brightly with pastel plush prizes",
         "bbox": [
-          0.1,
+          0.21,
+          0.01,
           0.64,
-          0.88,
-          0.96
+          0.28
         ]
       },
       {
-        "caption": "round padded arcade stool with worn chrome ring beside illuminated joystick tray",
+        "caption": "a retro arcade cabinet joystick console glowing with blinking button lights",
         "bbox": [
-          0.58,
-          0.08,
-          0.92,
-          0.34
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "scuffed patterned dark arcade carpet reflecting vivid electric neon bokeh",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

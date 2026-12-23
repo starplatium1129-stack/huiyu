@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_tea_and_ink",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 569,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "安静跪坐于木廊茶席前，握着墨锭的手轻轻一顿，目光落向砚台波纹与院外摇曳青竹",
-    "camera": "wide painterly horizontal view framing the timber veranda, ink table, and misty bamboo courtyard",
+    "camera": "竖屏对称回廊高景抓拍，青竹柔光与木廊深影形成诗意层次",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -20,37 +20,41 @@
     "mood": "闲适清寂",
     "negativeTokens": [],
     "outfitId": "celadon_studio_hanfu",
-    "promptProse": "Along a serene shaded wooden veranda during a quiet afternoon, pale misty light filters through swaying green bamboo groves into a tranquil courtyard. She kneels neatly before a low dark timber tea table spread with rolled scrolls, pausing delicately with a sleek black inkstick resting lightly inside a carved stone inkstone. Her pensive gaze drifts quietly toward the dark shimmering ink pool and thin wisps of steam rising from a clay teapot nearby. Curved tiled eaves, paper lattice lanterns, and distant grey garden stones frame the classical eastern corridor. Muted jade greens, slate greys, and warm timber tones give the scene painterly meditative stillness.",
+    "promptProse": "She kneels serenely before a low wooden tea tray along the open veranda, pausing with one hand holding a dark inkstick while her gaze settles thoughtfully on the ripples across the inkstone and swaying garden bamboo. Towering overhead, sweeping dark clay roof eaves frame pale overcast daylight filtering beneath timber rafters. To the left, tall green bamboo stalks lean gently through cool misty air, mirrored on the right by a cedar pillar and a hanging paper scroll. Along the bottom foreground, the smooth inkstone, small brush rest, and warm porcelain teapot anchor the worn wood planks. Cool botanical daylight blends with warm cedar timber tones in a tranquil vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
       "wooden veranda",
-      "bamboo courtyard",
-      "tea table",
-      "kneeling pose",
-      "black inkstick",
-      "stone inkstone",
-      "clay teapot",
-      "rising tea steam",
-      "paused hand",
-      "downward gaze",
-      "pensive expression",
-      "rolled paper scrolls",
-      "tiled eaves",
-      "paper lantern",
-      "garden boulders",
-      "misty daylight",
-      "wide horizontal framing",
-      "eastern architecture",
-      "muted jade palette",
-      "warm wood tones",
-      "painterly lighting",
-      "soft shadows",
-      "meditative stillness",
-      "detailed textures",
-      "depth of field",
-      "serene atmosphere",
-      "classical mood"
+      "afternoon",
+      "bamboo garden",
+      "tiled roof eaves",
+      "cedar pillar",
+      "paper scroll",
+      "inkstone",
+      "inkstick",
+      "brush rest",
+      "porcelain teapot",
+      "low wood tray",
+      "kneeling",
+      "pausing hand",
+      "looking down",
+      "thoughtful calm",
+      "overcast daylight",
+      "cool green tones",
+      "warm wood",
+      "shallow depth of field",
+      "poetic tranquility",
+      "candid angle",
+      "misty air",
+      "traditional architecture",
+      "soft shadow",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "veranda",
       "tea",
@@ -65,39 +69,48 @@
     ],
     "timeOfDay": "午后",
     "title": "夕 · 岁家廊下的煮茶研墨",
-    "animaCaption": "A peaceful classical wooden veranda overlooks a misty courtyard filled with swaying green bamboo in soft afternoon light. She kneels calmly beside a low dark tea table, pausing thoughtfully with a black inkstick touching a carved stone inkstone. Looking gently down at the shimmering dark ink and rising clay teapot steam, her expression stays quiet and aloof. Scrolled calligraphy paper, dark tiled eaves, and muted garden boulders deepen the serene eastern corridor. Painterly jade greens, warm timber grains, and diffused daylight compose a timeless meditative atmosphere.",
+    "animaCaption": "She kneels quietly along a traditional wooden veranda beside a low tea and ink tray, pausing mid-motion with an inkstick held softly in hand. Her calm gaze lowers to the dark water surface of the inkstone and the swaying garden beyond. Sweeping tiled eaves crown the upper vertical frame, flanked by tall green bamboo on the left and a wooden pillar on the right. The inkstone and weathered floorboards finish the lower edge. Soft overcast daylight balances rich dark timber shadows in a poetic vertical portrait with gentle background blur.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "low timber table with inkstone, scrolls, and clay teapot",
+        "caption": "sweeping dark tiled veranda eaves hanging over slender bamboo",
         "bbox": [
-          0.56,
-          0.22,
-          0.9,
-          0.78
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "misty courtyard grove of tall swaying green bamboo",
+        "caption": "tall green bamboo stalks swaying beside weathered lattice",
         "bbox": [
-          0.02,
-          0.6,
-          0.56,
-          0.98
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "curved dark tiled veranda eaves framing paper lantern",
+        "caption": "hanging paper scroll brushing softly against a cedar pillar",
         "bbox": [
-          0.02,
-          0.02,
-          0.34,
-          0.42
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "low wooden veranda tray holding an inkstone with inkstick",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

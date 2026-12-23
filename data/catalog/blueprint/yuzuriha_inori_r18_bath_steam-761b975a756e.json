@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_r18_bath_steam",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 335,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yuzuriha_inori_r18_bath_steam",
     "title": "楪祈 · 浮光花瓣的蒸汽浴",
@@ -15,7 +15,7 @@
     "action": "轻倚在白瓷浴缸边缘，微湿长发贴落肩头，指尖轻拨漂浮水面的绯红花瓣，目光温柔低垂",
     "timeOfDay": "夜晚",
     "lighting": "浴室柔和暖灯与水波折射的晶莹微光",
-    "camera": "Dreamy horizontal bathroom composition angled across mist and water surface",
+    "camera": "竖屏梦幻水雾视角，斜切氤氲水面与漂浮花瓣",
     "mood": "空灵歌姬的温润宁静与依恋",
     "sceneTags": [
       "bathroom",
@@ -26,44 +26,45 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Inside a quiet sheltered apartment bathroom at night, she reclines delicately against the smooth curved rim of a warm porcelain soaking tub veiled in rising mist. Damp strands of hair curl softly beside her collarbone as one fingertip ripples lazily across scattered crimson petals floating over the shimmering bathwater. Her tender gaze stays gently lowered to the drifting blossoms rather than outward, framed by a faint, serene curve at the corners of her lips. Soft amber wall sconces gleam dimly through foggy glass tiles while cool pale blue moonlight filters down from a narrow frosted vent window above. Thick layered steam softens every ceramic edge, turning the humble sanctuary into an ethereal refuge of stillness and quiet warmth.",
+    "promptProse": "She leans delicately back along the smooth rim of a white porcelain bathtub, letting damp hair trail softly over her shoulder while stirring floating crimson petals gently with calm lowered eyes. High above, luminous drifting steam clouds soften muted ivory wall tiles retreating quietly into serene misty dusk. At the lower left, vivid red petals float effortlessly across delicate pearlescent ripples expanding calmly outward from her fingertips. At the lower right, curved glossy porcelain rims gleam softly beneath tiny beads of warm evening condensation. Cool misty ivory tones highlight glowing crimson petals in a dreamy vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
-      "leaning on rim",
+      "leaning",
       "touching water",
-      "looking down",
-      "gentle smile",
-      "serene expression",
-      "porcelain bathtub",
-      "rising steam",
       "crimson petals",
-      "rippling water",
-      "wet hair",
-      "ceramic tiles",
-      "wall sconce",
-      "frosted window",
-      "night",
-      "warm amber glow",
-      "cool moonlight",
-      "misty atmosphere",
-      "dreamlike",
-      "soft focus",
-      "intimate lighting",
-      "quiet sanctuary",
-      "horizontal framing",
-      "pastel shadows",
-      "ethereal mood",
-      "water reflections",
-      "calm solitude"
+      "floating petals",
+      "looking down",
+      "serene",
+      "gentle",
+      "indoor",
+      "bathroom",
+      "bathtub",
+      "steam",
+      "mist",
+      "ivory tiles",
+      "porcelain tub",
+      "damp hair",
+      "ripples",
+      "red petal",
+      "pearl light",
+      "dreamy",
+      "ethereal",
+      "quiet",
+      "soft glow",
+      "calm",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -72,51 +73,42 @@
     "adultArtistHint": "@anmi",
     "outfitId": "red_gauze_wrap",
     "sampleRating": "R15",
-    "animaCaption": "She leans serenely against the smooth rim of a warm porcelain bathtub inside a steamy quiet bathroom at night. One hand grazes the drifting water where delicate crimson petals float gently across rippling amber reflections, her soft gaze lowered in quiet wonder. Billowing translucent steam curls around damp wall tiles, frosted glass partitions, and faint golden sconces glowing behind her. Cool moonlight from a high narrow window balances the hushed warm tint across her peaceful face and softened silhouette. The intimate hazy light turns the still bath space into a gentle, dreamlike pause away from the night outside.",
+    "animaCaption": "She rests serenely against a smooth white porcelain tub edge inside a quiet steamy bathroom, brushing floating crimson petals gently across shimmering water with soft lowered eyes. Soft pale swirling bath vapor drifts gracefully across muted glazed ivory wall tiles high overhead. Vivid red petals float calmly at bottom left beside curved glistening porcelain on the right. Soft ethereal lighting balances gentle mist shadows in a poetic vertical candid framing with shallow depth of field.",
     "coverageTags": [
       "iconic"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "smooth curved porcelain bathtub filled with mist",
+        "caption": "soft swirling translucent steam clouds glowing faintly beneath dim ivory tiles",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "scattered crimson petals floating on water",
+        "caption": "vivid crimson flower petals drifting gracefully across rippled clear bathwater",
         "bbox": [
-          0.64,
-          0.2,
-          0.9,
-          0.66
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "warm glowing wall sconce on misty tile wall",
+        "caption": "a smooth curved white porcelain tub rim glistening cleanly with moisture",
         "bbox": [
-          0.1,
-          0.72,
-          0.4,
-          0.88
-        ]
-      },
-      {
-        "caption": "high frosted vent window admitting moonlight",
-        "bbox": [
-          0.02,
-          0.08,
-          0.3,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

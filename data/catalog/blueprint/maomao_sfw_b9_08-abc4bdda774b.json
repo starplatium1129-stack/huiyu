@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_08",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1719,
   "createdAt": "2026-10-26T09:10:15.020Z",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "maomao_sfw_b9_08",
-    "title": "猫猫 · 宫廷园游会的回廊赏灯",
+    "title": "宫廷园游会的回廊赏灯",
     "category": "节日盛宴",
     "characterId": "maomao",
     "outfitId": "sfw_garden_party",
     "description": "黄昏入夜的宫廷园游会华灯初上，朱漆长廊倒映在静谧的莲花池水中。她轻倚在木雕美人靠上，手指轻触身旁灯柱，侧目静望水面上摇曳的暖色灯影。",
     "location": "imperial garden banquet pavilion and vermilion corridor at dusk",
-    "action": "轻倚在宫廷园游会朱漆长廊美人靠上，手扶栏杆侧目望向池塘水面上摇曳的灯影。",
+    "action": "轻倚在朱漆长廊美人靠上，手扶栏杆侧目望向池面摇曳的灯影。",
     "timeOfDay": "黄昏/入夜",
     "lighting": "twilight sapphire sky contrasted with luminous warm amber glow from painted palace silk lanterns reflected on dark lotus pond water",
-    "camera": "slightly elevated diagonal wide shot along the receding vermilion gallery toward the lit pavilion，宽画幅",
+    "camera": "竖屏略高斜侧抓拍，沿朱漆回廊纵深望向点亮灯笼的水畔亭台，浅景深虚化前景。",
     "mood": "tranquil, festive, poetic evening twilight",
     "sceneTags": [
       "imperial_palace",
@@ -32,36 +32,38 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "She leans her forearm gently along a curved vermilion balustrade, resting her other hand against the painted timber while gazing sideways over lantern reflections on the dark lotus pond. Positioned on the lacquered ledge are a celadon wine flask, a tiny porcelain cup, and a folded painted silk fan beside a peony petal. Quiet evening remnants linger along the boards, including a fallen gold-leaf blossom, fine dew on the rail edge, and two scattered lotus petals near the pillar base. To the left crimson columns and hexagonal silk lanterns lead toward an illuminated pavilion, to the right floating water lanterns dot the glassy pond, and weeping willows silhouette dusk hills in the background. Warm amber lantern light shimmers over midnight blue water as floating candles drift in a slightly elevated diagonal wide shot.",
+    "promptProse": "She leans lightly along a curved vermilion balustrade with one palm resting on the lacquered rail while turning her gaze sideways toward drifting lantern reflections on the dark pond. Above her head, tiered dark wooden eaves support glowing paper lanterns strung across carved crossbeams beneath an indigo twilight sky. To the left side, repeating crimson corridor pillars frame receding shadows and misty garden foliage along the covered walkway. Along the right edge and lower margin, dark rippling pond water reflects warm amber light beside damp stone coping blocks. Warm lantern glow contrasts sharply against cool dusk air in a vertical candid angle with crisp subject focus and gentle shallow depth of field.",
     "promptTokens": [
-      "leaning on balustrade",
-      "arm resting on rail",
-      "looking over water",
-      "off-camera gaze",
-      "vermilion balustrade",
-      "lacquered gallery",
-      "hanging silk lanterns",
-      "floating water lanterns",
-      "lotus pond",
-      "lotus leaves",
-      "celadon wine flask",
-      "porcelain cup",
-      "folded silk fan",
-      "fallen lotus petals",
-      "evening dew",
-      "crimson pillars",
-      "tiered pavilion",
-      "weeping willow",
-      "dusk hills",
-      "sapphire twilight sky",
-      "warm amber glow",
-      "water reflections",
-      "drifting candles",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "imperial garden",
-      "slightly elevated angle",
-      "diagonal framing",
-      "wide shot",
-      "depth of field"
+      "vermilion corridor",
+      "wooden eaves",
+      "paper lanterns",
+      "dusk sky",
+      "indigo twilight",
+      "pond reflections",
+      "dark water",
+      "stone coping",
+      "carved crossbeams",
+      "lacquered railing",
+      "warm lantern glow",
+      "cool evening air",
+      "leaning posture",
+      "side glance",
+      "candid framing",
+      "receding pillars",
+      "garden foliage",
+      "misty atmosphere",
+      "natural shadow",
+      "amber lighting",
+      "quiet mood",
+      "palace pavilion",
+      "rippling surface",
+      "wooden walkway",
+      "peaceful dusk"
     ],
     "negativeTokens": [
       "freckles",
@@ -73,7 +75,7 @@
       "underwear",
       "see-through"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -82,39 +84,48 @@
       "iconic",
       "event"
     ],
-    "animaCaption": "She leans casually against a curved vermilion balustrade along an imperial garden corridor, looking sideways across the dark lotus pond glowing with lantern reflections. A celadon wine flask, a tiny porcelain cup, and a folded silk fan rest beside her on the rail. Scattered lotus petals, fine evening dew, and a stray gold-leaf flake soften the polished gallery. Crimson pillars and hanging silk lanterns recede toward a glowing pavilion on the left, floating pond lanterns sparkle on the right, and weeping willows silhouette dusk hills behind. Warm amber lantern glow meets deep sapphire twilight in a slightly elevated wide shot.",
+    "animaCaption": "She rests beside the lacquered railing of a dusk garden corridor, fingers touching the smooth wood as her gaze drifts across the pond. Hanging paper lanterns line the high timber eaves beneath a fading blue evening sky. Vermilion pillars march away along the left while dark ripples gleam with warm reflections on the right. Weathered stone edging anchors the lower foreground against the cool mist. Rich amber lantern light balances deep indigo shadows in a softly focused vertical frame.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.58
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "celadon wine flask and folded silk fan on vermilion railing",
+        "caption": "tiered dark wooden eaves hung with glowing paper lanterns",
         "bbox": [
-          0.56,
-          0.52,
-          0.86,
-          0.78
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "hanging hexagonal silk lanterns recessed along crimson gallery",
+        "caption": "vermilion lacquered corridor pillars receding into twilight shadow",
         "bbox": [
-          0.04,
-          0.02,
-          0.56,
-          0.26
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "dark lotus pond rippling with glowing floating water lanterns",
+        "caption": "misty garden willow branches curving beside the pavilion",
         "bbox": [
-          0.36,
-          0.66,
-          0.9,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "rippling dark pond water reflecting warm amber lantern glow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_tsukihime_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3307,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ciel_tsukihime_swimsuit_allure",
     "characterId": "ciel_tsukihime",
@@ -82,7 +82,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "tall frosted glass of iced tea and enamel menu sign on the wooden bar counter",
+        "caption": "tall frosted glass of iced tea on the wooden bar counter",
         "bbox": [
           0.54,
           0.66,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_plum_garden_tea_nap",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2112,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sunohara_shun_plum_garden_tea_nap",
     "characterId": "sunohara_shun",
@@ -63,7 +63,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "round carved wooden table with teapot, caddy, and pastries",
+        "caption": "round carved wooden table with teapot, caddy",
         "bbox": [
           0.56,
           0.52,
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "stone walkway and tiled pavilion roof in background",
+        "caption": "stone walkway in background",
         "bbox": [
           0.1,
           0.62,

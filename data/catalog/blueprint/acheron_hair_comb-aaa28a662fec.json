@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_hair_comb",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2066,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "acheron_hair_comb",
     "title": "黄泉 · 梳理长发",
@@ -66,28 +66,28 @@
       {
         "caption": "vanity mirror",
         "bbox": [
-          0.08,
-          0.06,
-          0.72,
-          0.44
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       },
       {
         "caption": "wooden comb",
         "bbox": [
-          0.34,
-          0.44,
-          0.54,
-          0.6
+          0.03,
+          0.7,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "glass perfume bottle",
         "bbox": [
-          0.62,
-          0.14,
-          0.84,
-          0.3
+          0.51,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_09",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1538,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_09",
     "title": "宝多六花 · 体育仓库后的阴凉喘息",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "a weathered corrugated metal wall and shutter door behind the steps",
+        "caption": "a weathered corrugated metal wall",
         "bbox": [
           0.08,
           0.02,

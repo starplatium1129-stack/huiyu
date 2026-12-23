@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_battlefield_relic_dawn",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1383,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "在晨曦微光中轻柔单膝跪在古旧石阶旁，双手稳稳合拢轻捧一枚刻花祖母绿吊坠贴在掌心，清澈目光安静凝视宝石里折射出的第一缕破晓微光。",
     "adult": false,
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "broken plinth with leather satchel and sealed letters",
+        "caption": "broken plinth with leather satchel",
         "bbox": [
-          0.54,
-          0.6,
-          0.9,
-          0.94
+          0.58,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "crumbling arched stone pillars in valley mist",
         "bbox": [
-          0.06,
-          0.02,
-          0.66,
-          0.3
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
         "caption": "glowing dawn horizon over distant mountains",
         "bbox": [
-          0.06,
-          0.34,
-          0.38,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

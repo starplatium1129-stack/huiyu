@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_mansion_bath",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 439,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rem_rezero_r18_mansion_bath",
     "title": "雷姆 · 宅邸大理石浴汤的温润水波",
@@ -15,7 +15,7 @@
     "action": "安静浸坐于大理石浴池内侧，一手轻搭池沿，一手捧起微晃的清澈温水垂眸凝视",
     "timeOfDay": "夜晚",
     "lighting": "暖色壁灯透过细腻蒸汽化作柔润琥珀光晕，石面与水面折射出细碎涟漪",
-    "camera": "略高斜侧广角构图，透过前景热气与木桶边缘虚化取景",
+    "camera": "略高斜侧竖屏抓拍，透过前景热气与木桶边缘虚化取景，浅景深",
     "mood": "温润、恬静、雾气朦胧、柔美",
     "sceneTags": [
       "mansion_bath",
@@ -28,43 +28,45 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "She sits relaxed inside a grand marble mansion bath surrounded by warm water, resting one arm along the smooth stone rim while cupping shimmering water in her other palm and looking down at the ripples. On the foreground tiled ledge sit a wooden bathing bucket bound in brass hoops, a glowing warm stone lantern, and a neat porcelain dish holding bath herbs. Subtle atmospheric clutter fills the edge with a neatly folded linen cloth kept dry on a stool, scattered drifting petals on the warm water surface, and a damp ceramic ladle. To the left rise sculpted marble columns veiled in swirling white mist, while tall frosted arched windows glow dimly blue with moonlight along the right background. Golden wall sconces soften through curling steam to meet cool silver moonlight on water droplets from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She rests calmly inside the warm marble bath bracing one hand on the smooth curved rim while cupping shimmering clear bathwater gently downward. High overhead, billowing white steam drifts across grand fluted stone columns beneath high arched manor bathroom windows. At the lower left corner, a polished pale cypress wooden water bucket sits quietly beside a smooth folded white cloth edge. Across the lower right foreground, delicate shimmering water ripples spread gracefully across translucent warm turquoise depths. Warm brass wall sconce light counters cool misty marble tones in a peaceful vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting in bath",
-      "cupping warm water",
-      "looking down",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "bathing",
       "marble bath",
-      "warm water",
-      "stone rim",
+      "bathtub",
+      "cupping water",
+      "looking down",
+      "calm",
+      "steam",
       "water ripples",
+      "mansion",
+      "bathroom",
+      "columns",
+      "arched window",
       "wooden bucket",
-      "brass hoops",
-      "stone lantern",
-      "porcelain herb dish",
-      "folded linen cloth",
-      "drifting petals",
-      "ceramic ladle",
-      "marble columns",
-      "swirling mist",
-      "frosted arched windows",
-      "golden sconces",
-      "cool moonlight",
-      "curling steam",
-      "water droplets",
-      "mansion bathhouse",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "cinematic lighting"
+      "translucent water",
+      "warm light",
+      "cool mist",
+      "night",
+      "indoor",
+      "serene",
+      "quiet",
+      "classic",
+      "elegant",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -73,42 +75,42 @@
     "adultArtistHint": "@anmi",
     "outfitId": "bath_towel",
     "sampleRating": "R15",
-    "animaCaption": "She sits peacefully inside a grand marble bath, resting one arm on the stone rim while cupping warm water and looking down at the ripples. A brass-hooped wooden bucket, a stone lantern, and a porcelain herb dish rest on the tiled ledge. A folded linen cloth, drifting petals, and a ceramic ladle add quiet bathhouse detail. Marble columns veiled in mist stand on the left while frosted arched windows glow blue in the right background. Golden lantern light meets cool moonlight through curling steam in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits quietly within the ornate marble tub cupping warm rippling water carefully with lowered serene gaze. Rising steam blurs fluted stone pillars soaring overhead beside arched glass panes. A neat wooden bucket rests near the lower left ledge while glowing water rings float across lower right. Soft amber sconce light balances cool misted stone tones in a calm vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "coverageTags": [
       "iconic"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.85,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass-hooped wooden bucket and ceramic ladle",
+        "caption": "steamed fluted marble columns beside a grand arched manor window",
         "bbox": [
-          0.58,
+          0.01,
           0.04,
-          0.88,
-          0.26
-        ]
-      },
-      {
-        "caption": "warm glowing stone lantern on tiled ledge",
-        "bbox": [
-          0.46,
-          0.74,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "frosted arched window glowing with moonlight",
-        "bbox": [
-          0.04,
-          0.74,
-          0.44,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "polished wooden bath bucket resting softly on damp marble rim",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "clear shimmering warm bathwater rippling inside curved stone basin",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

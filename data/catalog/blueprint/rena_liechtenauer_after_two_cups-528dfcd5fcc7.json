@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_two_cups",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2496,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rena_liechtenauer_after_two_cups",
     "characterId": "rena_liechtenauer",
@@ -16,80 +16,91 @@
     "action": "跪坐在旅馆木质檐廊矮桌后，轻轻将第二只热茶杯摆正并低头微笑",
     "timeOfDay": "evening",
     "lighting": "廊下纸灯笼暖橙微光与暮色青庭院柔和交织",
-    "camera": "略高斜侧广角抓拍，木廊线条自然向远延伸",
+    "camera": "略高斜侧竖屏抓拍，木廊线条自然向远延伸，浅景深",
     "mood": "柔和安心、静待归人",
-    "promptProse": "She kneels gently behind a low cedar veranda table on a woven rush mat, nudging a second steaming ceramic teacup precisely into alignment beside its mate while looking down with a tender quiet smile. A speckled clay teapot rests neatly upon a dark bamboo trivet near a small saucer holding two sugar-dusted sweets. Stray evening breeze wisps lift the corner of a thin linen coaster, while faint wooden grain rings and a tiny damp droplet mark the smooth low tabletop. On the left, dark sliding shoji frames open straight onto a tranquil stone garden dusted with mossy stepping tiles and twilight hydrangeas, while on the right warm amber paper lanterns glow along the receding hallway. Soft honey lantern illumination balances deep blue dusk outside as delicate tea steam curls sideways, captured from a slightly elevated candid wide angle.",
+    "promptProse": "She kneels quietly behind the low wooden veranda table sliding a second steaming teacup neatly into place with a warm gentle smile angled downward. Overhead, long sloping timber inn eaves shelter pale wooden beams overlooking a hushed twilight garden haze. Along the right edge, cool slate stepping stones border neatly trimmed green garden shrubs softly lit by low stone lamps. Across the lower foreground, dark polished floorboards meet the crisp corner of a lacquered tea tray holding two matching cups. Warm interior amber light meets crisp cool evening breeze in a soothing vertical capture with shallow depth of field.",
     "promptTokens": [
-      "kneeling at low table",
-      "aligning teacup",
-      "looking down",
+      "1girl",
+      "solo",
+      "kneeling",
       "gentle smile",
-      "off-camera gaze",
-      "two ceramic teacups",
-      "rising steam",
-      "speckled clay teapot",
-      "bamboo trivet",
-      "linen coaster",
-      "small pastry saucer",
-      "low cedar table",
-      "woven rush mat",
-      "wooden inn veranda",
-      "open shoji doors",
-      "mossy stepping stones",
-      "twilight hydrangeas",
-      "quiet garden",
-      "hanging paper lanterns",
-      "amber lantern glow",
-      "receding wood hallway",
-      "cool evening dusk",
-      "warm vs cool light",
-      "serene hospitality",
-      "slightly elevated angle",
-      "oblique wide shot",
-      "candid framing",
-      "depth of field",
-      "photo background"
+      "looking down",
+      "teacup",
+      "two cups",
+      "tea tray",
+      "ryokan",
+      "japanese inn",
+      "veranda",
+      "engawa",
+      "wooden floor",
+      "low table",
+      "garden",
+      "twilight",
+      "evening",
+      "steam",
+      "warm light",
+      "cool shadows",
+      "peaceful",
+      "nostalgic",
+      "cozy",
+      "traditional",
+      "outdoors",
+      "shallow depth of field",
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She kneels gracefully on a woven mat behind a low veranda table, aligning a second steaming teacup straight beside the first while smiling downward. A rustic clay teapot and tiny plate of sweet pastries rest across the polished wood. A crisp linen coaster, faint droplets, and fallen petals mark the quiet porch ledge. Leftward sliding doors overlook mossy stepping stones and twilight shrubs, while glowing paper lanterns illuminate the corridor stretching right. Warm amber lantern light meets slate-blue dusk as delicate steam curls slowly, shot in an elevated candid wide view.",
+    "animaCaption": "She kneels thoughtfully at the low veranda table straightening a second warm ceramic cup with a tender smile downward. Traditional wooden inn eaves sweep steadily overhead above hushed dusk garden silhouettes. Mossy shrubs border stepping stones along the right flank while polished veranda timber grounds two steaming teacups below. Gentle amber room glow softens cool indigo twilight in a serene vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.32,
+      0.19,
+      0.06,
       0.87,
-      0.68
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "two steaming handmade ceramic teacups beside clay teapot on bamboo trivet",
+        "caption": "sloping dark timber inn eaves framing quiet twilight sky",
         "bbox": [
-          0.6,
-          0.34,
-          0.86,
-          0.64
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "warm glowing paper lantern hanging softly along receding wooden veranda eaves",
+        "caption": "trimmed green garden shrubs catching faint evening yard light",
         "bbox": [
-          0.08,
+          0.21,
           0.72,
-          0.44,
-          0.9
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "mossy garden stepping stones beside blooming twilight hydrangeas beyond open porch",
+        "caption": "low carved mossy stone garden lantern glowing softly",
         "bbox": [
-          0.36,
-          0.04,
+          0.66,
+          0.72,
           0.86,
-          0.3
+          0.99
+        ]
+      },
+      {
+        "caption": "dark lacquered tea tray holding two matching steaming teacups",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

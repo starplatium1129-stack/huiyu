@@ -1,92 +1,104 @@
 {
   "kind": "blueprint",
   "id": "delta_hearth_rug_tail_curl",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2518,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "delta_hearth_rug_tail_curl",
     "characterId": "delta_shadow",
     "outfitId": "fluffy_dog_hoodie",
-    "title": "暖炉绒毯的卷尾酣梦",
+    "title": "德尔塔 · 暖炉绒毯的卷尾酣梦",
     "category": "温情依偎",
     "description": "夜晚幽静的石造书房壁炉前，她蜷缩在厚实的羊毛绒毯中央抱住蓬松长尾安心酣睡，跳动火光映亮柔和侧颜。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "古老石室暖炉前厚实绒毯",
     "action": "蜷缩在暖炉前的厚绒毯上抱住自己蓬松的长尾安静熟睡。",
     "timeOfDay": "night",
     "lighting": "壁炉内柴火噼啪燃烧洒下暖橘红光，与房间角落幽深冷蓝色阴影形成温馨反差。",
-    "camera": "略高俯拍斜侧广角，柔和浅景深",
+    "camera": "竖构图左侧主体留出右侧石室暖炉与木柴堆纵深",
     "mood": "温暖、安心、慵懒",
-    "promptProse": "She curls snugly onto a thick woven wool rug before a roaring stone hearth inside a cozy gothic den, eyes closed and facing away while hugging her fluffy dark tail like a soft pillow. Resting beside the hearth stones sit a stack of split oak logs, a brass fireplace poker, and a chipped ceramic mug radiating faint steam. Stray wood splinters, folded heavy wool blankets, and two scattered roasted chestnuts dot the rug border near her feet. On the left, massive carved bookshelves disappear into deep indigo shadows, while glowing orange embers crackle bright behind iron grating on the right. Warm flickering firelight contrasts deeply with cool night stones as tiny sparks drift upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She lies curled peacefully in deep sleep atop a thick plush woven rug spread warmly before the stone hearth, holding her fluffy tail snug against her side with quiet steady breaths and closed eyes. Overhead, rustic blackened stone hearth masonry climbs steadily upward beneath heavy smoked oak mantle beams bathed in dim amber firelight. Along the right edge, glowing orange hearth embers illuminate stacked split firewood resting neatly inside the stone hearth nook. Beneath the thick rug fringe, smooth worn gray stone flagstones hold a heavy wrought-iron poker resting quietly across the lower margin. Warm dancing firelight orange balances cool deep stone shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "curled up",
-      "sleeping",
-      "eyes closed",
-      "looking away",
-      "wool rug",
-      "fluffy dark tail",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "curled sleeping",
+      "thick floor rug",
+      "hugging tail",
+      "closed eyes",
+      "off-camera gaze",
+      "peaceful sleep",
       "stone hearth",
-      "oak logs",
-      "brass poker",
-      "ceramic mug",
-      "rising steam",
-      "wood splinters",
-      "folded blankets",
-      "roasted chestnuts",
-      "gothic den",
-      "carved bookshelves",
-      "iron grating",
-      "orange embers",
-      "rising sparks",
-      "warm firelight",
-      "indigo shadows",
-      "late night",
+      "nighttime",
+      "stone masonry",
+      "oak mantle beam",
+      "glowing embers",
+      "split firewood",
+      "flagstone floor",
+      "iron fireplace poker",
+      "warm firelight orange",
+      "cool stone shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "right open space",
       "cozy warmth",
-      "crackling fire",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "rustic chamber",
+      "soft fur texture",
+      "deep rest",
+      "quiet night",
+      "hearth glow"
     ],
     "negativeTokens": [],
-    "animaCaption": "She curls asleep on a thick wool rug before a glowing stone hearth, facing away while hugging her fluffy dark tail. Split oak logs, a brass poker, and a steaming ceramic mug sit near the hearth. Wood splinters, folded blankets, and chestnuts scatter along the rug border. Tall bookshelves fade into dark shadows on the left, while orange embers glow inside the fireplace on the right. Warm firelight contrasts with cool stone in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "Curled snugly in peaceful sleep atop a thick rug beside the hearth, she hugs her fluffy tail calmly with gently closed eyes. Overhead, aged stone masonry rises beneath smoked oak ceiling beams in soft warm firelight. Along the right side, glowing hearth embers warm a neat pile of split firewood over worn stone flagstones. Warm orange firelight offsets cool stone shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.26,
-      0.24,
-      0.86,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "crackling stone fireplace hearth on right",
+        "caption": "aged stone fireplace masonry rising beneath smoked oak ceiling beams",
         "bbox": [
-          0.24,
-          0.66,
-          0.8,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "stacked oak logs and brass poker",
+        "caption": "warm glowing orange embers flickering inside the right hearth nook",
         "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.14,
-          0.88,
-          0.34
+          0.99
         ]
       },
       {
-        "caption": "tall dark wooden bookshelves in shadow",
+        "caption": "neat stack of dry split firewood tucked beside the stone hearth wall",
         "bbox": [
-          0.1,
-          0.04,
-          0.58,
-          0.24
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "heavy wrought-iron fireplace poker resting flat on worn gray flagstones",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

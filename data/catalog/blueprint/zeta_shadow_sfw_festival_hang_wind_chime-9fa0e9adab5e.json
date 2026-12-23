@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_sfw_festival_hang_wind_chime",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3515,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zeta_shadow_sfw_festival_hang_wind_chime",
     "characterId": "zeta_shadow",
@@ -16,7 +16,7 @@
     "action": "安稳跪在矮木凳上抬起双臂，指尖仔细打结将绘纹玻璃风铃系在摊架横梁上，神情认真专注",
     "timeOfDay": "黄昏",
     "lighting": "夕阳暖金斜照木架与通透玻璃风铃，折射出清脆柔和的虹彩光斑，背景渐渐沉入暮紫",
-    "camera": "略低视角的斜侧广角，突出高举悬系的风铃、朱红鸟居与黄昏余光",
+    "camera": "竖屏略低斜侧视角，突出高举悬系的风铃、朱红鸟居与黄昏余光",
     "mood": "专注、轻巧、带着夏祭拉开序幕前微凉晚风的宁静期待",
     "sceneTags": [
       "happi",
@@ -36,41 +36,44 @@
       "from_below",
       "full_body"
     ],
-    "promptProse": "She kneels on a low wooden bench by a festival stall, reaching upward with both hands to tie a delicate painted glass wind chime onto the overhead crossbar while looking up intently at the knot. Resting along the bench edge sit a box of wrapped chimes, a spool of red silk thread, and tiny brass scissors gleaming in sunset light. Details include fluttering paper strips attached beneath the chime, faint sawdust specks resting on raw pine boards, and a folded linen cloth on a crate. To the left, a towering vermilion torii pillar catches fiery evening light; to the right, rows of unlit paper lanterns sway along twine lines; behind, lush shrine cedars darken beneath twilight amber sky. Golden sunset rays refract through clear glass into cool purple shadows as evening breeze stirs the dangling paper tag, in a low-angle three-quarter wide shot.",
-    "animaCaption": "She kneels on a sturdy wooden step bench at a festival stall, reaching up to tie a glass wind chime onto the crossbar while gazing at the knot. A box of wrapped chimes, red thread, and brass scissors sit nearby. Paper strips, pine sawdust, and a draped linen cloth add detail. A vermilion torii pillar catches sunset left, unlit lanterns sway right, and dark cedars base under twilight behind. Golden rays refract through glass into cool purple shade in a low-angle wide shot.",
+    "promptProse": "She kneels steadily atop a sturdy low wooden stool lifting both arms high toward a wooden booth beam, carefully tying a delicate knot to hang a painted glass wind chime with quiet focused concentration. Far overhead, towering vermilion torii crossbeams glow vividly against fading peach and indigo summer dusk sky. To her left, rustic cedar stall posts catch warm golden sunset rims opposite the sparkling translucent chime hanging cleanly to her right. Below her, smooth gravel grounds anchor the solid stool legs inside long quiet festival shadows. Warm dusk sunset hues offset cool evening blue air in a heartwarming vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She kneels carefully on a low wooden stool beside a festival stall near a shrine gate, raising both arms high to tie a painted glass wind chime neatly onto the timber beam with focused calm. Towering vermilion torii crossbeams glow warmly against sunset sky overhead. Cedar stall posts anchor the left side opposite the clear glass chime on the right above smooth dusty gravel below. Golden twilight warmth balances cool summer dusk in a charming vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling on step bench",
-      "reaching upward tying",
-      "looking up at knot",
-      "painted glass wind chime",
-      "festival timber stall",
-      "overhead wood crossbar",
-      "box of wrapped chimes",
-      "red silk thread spool",
-      "tiny brass scissors",
-      "fluttering paper strip",
-      "pine board sawdust",
-      "folded linen cloth",
-      "vermilion torii pillar",
-      "unlit paper lanterns",
-      "twine lantern lines",
-      "dark shrine cedars",
-      "twilight amber sky",
-      "golden sunset refraction",
-      "cool purple shadows",
-      "glass light glint",
-      "evening breeze",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "1girl",
+      "solo",
+      "kneeling",
+      "arms up",
+      "tying knot",
+      "wind chime",
+      "glass chime",
+      "focused",
+      "calm",
+      "outdoor",
+      "shrine",
+      "festival stall",
+      "torii gate",
+      "vermilion",
+      "dusk",
+      "sunset",
+      "peach sky",
+      "cedar post",
+      "wooden stool",
+      "gravel",
+      "summer",
+      "warm gold",
+      "cool dusk",
+      "traditional",
+      "heartwarming",
       "shallow depth of field",
-      "quiet preparation mood",
-      "ancient shrine festival"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
@@ -78,37 +81,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.14,
       0.28,
-      0.88,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "painted glass wind chime",
+        "caption": "vermilion painted wooden shrine torii gate beams glowing warmly at dusk",
         "bbox": [
-          0.1,
-          0.42,
-          0.3,
-          0.56
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "box of tissue-wrapped chimes",
+        "caption": "tall weathered cedar festival booth posts catching golden sunset rim light",
         "bbox": [
-          0.66,
-          0.62,
-          0.88,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "vermilion torii pillar",
+        "caption": "a delicate painted clear glass wind chime dangling brightly against peach sky",
         "bbox": [
-          0.1,
-          0.08,
-          0.84,
-          0.24
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "a low sturdy wooden step stool resting smoothly across dusty gravel ground",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1428,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "安静伏卧在松软床枕之间，微侧首将视线藏入阴影与柔软枕畔。",
+    "action": "安静伏卧在松软床枕之间，微侧首将视线藏入阴影与柔软枕畔",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高俯拍斜侧广角，柔和浅景深",
+    "camera": "竖构图床侧低角度俯拍中近景，柔焦浅景深虚化床头暗墙与柔软枕畔，营造安稳静谧夜感",
     "category": "私密自持",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -37,38 +37,40 @@
       "wet skin"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She reclines facedown sideways into stacked soft cotton pillows on a rumpled modern bed, looking away quietly into the shadows along the pale headboard. A low oak nightstand nearby holds a glowing small glass lamp, a half-empty water tumbler, and a face-down smartphone beside a small tissue box. A crumpled paper tissue, a stray hair elastic, and a neatly folded soft blanket gather along the bed edge near her feet. On the left, sheer charcoal curtains hang softly beside a narrow window tracing distant cool blue city lights, while a quiet minimalist desk stands dark in the corner on the right. Warm amber lamp glow contrasts softly with deep indigo night shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She rests prone and completely relaxed among stacked bed pillows, turning her head gently sideways so her eyes half-close toward the soft shadowed hollow beside the headboard. Above her, smooth slate-gray bedroom walls fade calmly under faint indirect baseboard nightglow. On the bottom left, softly dented cream cotton pillowcases carry deep quiet shadows around smooth stitched seams. On the bottom right, a minimalist folded charcoal throw blanket rests flat over the corner mattress sheet. Warm subtle amber room glow contrasts softly with cool charcoal midnight shadows from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "looking away",
-      "soft pillows",
-      "rumpled bed",
-      "cotton sheets",
-      "oak nightstand",
-      "glass lamp",
-      "water tumbler",
-      "smartphone",
-      "tissue box",
-      "hair elastic",
-      "folded blanket",
-      "charcoal curtains",
-      "narrow window",
-      "city lights",
-      "minimalist desk",
-      "warm amber glow",
-      "indigo shadows",
+      "1girl",
+      "solo",
+      "lying down",
+      "prone",
+      "on bed",
+      "head turned",
+      "eyes half closed",
+      "relaxed",
+      "exhausted calm",
       "late night",
-      "quiet apartment",
-      "soft fabric",
-      "headboard",
-      "moody interior",
-      "restful stillness",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "apartment",
+      "slate gray wall",
+      "dim stillness",
+      "cream pillowcase",
+      "stitched seams",
+      "charcoal throw",
+      "soft mattress",
+      "faint amber glow",
+      "cool charcoal",
+      "quiet solitude",
+      "cozy rest",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft grain",
+      "minimalist room",
+      "peaceful",
+      "deep rest"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -85,39 +87,39 @@
     ],
     "timeOfDay": "night",
     "title": "深夜公寓里的卸下疲惫",
-    "animaCaption": "She reclines sideways into soft cotton pillows on a rumpled bed, looking away into dim shadows. An oak nightstand holds a glowing glass lamp, water tumbler, smartphone, and tissue box. A hair elastic and folded blanket rest along the mattress edge. Charcoal curtains frame cool city lights through the left window, while a dark desk stands on the right. Warm lamp glow meets deep indigo shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "A hushed vertical composition frames her resting quietly prone across plush pillows, turning her head sideways toward soft late-night shadows in peaceful exhaustion. Smooth slate-gray bedroom walls span the upper background in muted dim stillness. Along the bottom edge, softly indented cream pillowcases border the left while a neatly folded charcoal throw blanket anchors the right. Warm faint ambient highlights meet cool deep midnight tones, rendered from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "oak nightstand with glowing lamp and tumbler",
+        "caption": "smooth slate gray bedroom wall shadow",
         "bbox": [
-          0.42,
-          0.68,
-          0.78,
-          0.92
-        ]
-      },
-      {
-        "caption": "charcoal curtains framing narrow night window",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.76,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded soft blanket at bed corner",
+        "caption": "softly dented cream cotton pillowcase edge",
         "bbox": [
-          0.68,
-          0.16,
-          0.9,
-          0.44
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded charcoal throw blanket over sheet",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

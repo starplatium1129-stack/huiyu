@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_sticker_box",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2961,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rosmontis_arknights_sticker_box",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 贴纸盒",
     "category": "泰拉日常",
     "description": "盒子里的贴纸快用完了，她挑出一枚猫咪，贴在笔记本封面。剩下的一张被她留给了朋友。",
-    "location": "活动室",
-    "action": "挑选一枚猫咪贴纸",
+    "location": "下午柔光照耀的活动室原木矮桌",
+    "action": "下午温馨光线中，她跪坐在矮桌旁软垫上，双手从打开的锡盒中细心挑选一枚猫咪造型贴纸，神情认真柔和",
     "timeOfDay": "下午",
     "lighting": "桌面柔光",
-    "camera": "俯角中近景，贴纸盒清晰",
+    "camera": "竖构图微俯侧拍，暖金窗光与柔和室内影调和谐交融，浅景深",
     "mood": "开心",
     "sceneTags": [
       "sitting",
@@ -27,28 +27,92 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "At a sunny bedroom desk, Rosmontis delicately peels a glossy cartoon kitten sticker from an open tin box, ready to decorate the corner of her diary. Morning sunbeams illuminate floating dust specks, miniature toy figures, and pastel washi tape rolls, while her white cat tail sways slowly with contentment.",
-    "animaCaption": "At her sunlit bedroom desk, she carefully peels a glossy kitten sticker from an open tin box to decorate her diary with a contented smile. Morning sunbeams catch pastel washi tape rolls and miniature figures nearby.",
+    "promptProse": "She kneels attentively on the soft cushion beside the low table lifting one delicate cat-shaped sticker gently from an open flat sheet, her innocent eyes focused happily downward. High overhead, soft pale curtains drift faintly along warm golden afternoon sunlight entering the upper window edge. Along the left side rests a shallow patterned tin lid propped open beside a spare glossy sheet of playful paper stickers. Across the lower surface, pale oak tabletop grain glows warmly beneath gentle slanted daylight bands. Warm sunlit amber highlights contrast cool airy indoor shadows in a charming candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young girl kneels happily beside a low wooden activity table in warm afternoon light, gently lifting a tiny cat sticker from an open flat sheet with focused eyes. Overhead, soft pale curtains sway lightly in bright afternoon sun. Along the left sits an open shallow metal tin box beside crisp colorful sticker sheets laid flat. Warm oak wood grain glows softly against gentle cool shadows in a heartwarming candid vertical shot with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "sunny bedroom desk",
-      "peeling kitten sticker",
-      "open tin sticker box",
-      "decorating diary",
-      "miniature toy figures",
-      "pastel washi tape",
-      "morning sunbeams",
-      "swaying cat tail",
-      "sweet contented expression",
-      "medium close-up"
+      "1girl",
+      "solo",
+      "kneeling",
+      "picking up",
+      "sticker",
+      "tin box",
+      "looking down",
+      "gentle smile",
+      "focused",
+      "afternoon",
+      "indoors",
+      "activity room",
+      "low table",
+      "cushion",
+      "curtain",
+      "window light",
+      "sunbeam",
+      "wood grain",
+      "warm sunlight",
+      "cool shadows",
+      "cute",
+      "cozy",
+      "peaceful",
+      "innocent",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "natural color",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm afternoon curtain edge fluttering lightly in soft sunlight",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "open shallow tin box resting squarely on the table corner",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small sheet of cute cat stickers lying flat beside the tin",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth pale oak tabletop glowing softly under slanted window rays",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

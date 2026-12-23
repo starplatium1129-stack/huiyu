@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_hat_wind",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3059,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ceobe_arknights_hat_wind",
     "characterId": "ceobe_arknights",
@@ -76,28 +76,28 @@
       {
         "caption": "woven wicker picnic basket resting beside fluttering paper map",
         "bbox": [
-          0.56,
-          0.62,
-          0.88,
-          0.88
+          0.57,
+          0.58,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "swirling cluster of dry fallen leaves lifted by wind",
         "bbox": [
-          0.22,
-          0.04,
-          0.56,
+          0.16,
+          0.01,
+          0.55,
           0.26
         ]
       },
       {
         "caption": "metallic tumbler resting on gravel beside wooden bench leg",
         "bbox": [
-          0.72,
-          0.6,
-          0.92,
-          0.74
+          0.16,
+          0.58,
+          0.55,
+          0.99
         ]
       }
     ]

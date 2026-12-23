@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3199,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kama_fate_lingerie_whisper",
     "characterId": "kama_fate",
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "caption": "drifting glowing embers and faint light ring along lower right",
+        "caption": "drifting glowing embers",
         "bbox": [
           0.64,
           0.68,

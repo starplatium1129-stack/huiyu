@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_bikini_fitting_malfunction",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1504,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yamada_nsfw_bikini_fitting_malfunction",
-    "title": "山田杏奈 · 摄影棚更衣室的超紧比基尼勒肉事故",
+    "title": "山田杏奈 · 摄影棚休息间的午后发呆",
     "category": "更衣事故",
     "characterId": "yamada_anna",
     "description": "拍摄泳装特辑时，服装师准备的比基尼尺寸偏小。山田撑在更衣台镜子前，超小的布料根本遮挡不住她过于丰满的胸部，两团软肉直接溢出大半，后背系带几乎崩断。她慌忙回头，眼角泪花闪烁——「呜……胸口好勒……系带快解开了……市川！不许笑我肉多……快帮我重新绑一下！」",
-    "location": "杂志拍摄摄影棚更衣室·午后",
-    "action": "一手扶更衣台，一手护住过小比基尼前部，回头向画外求助重新系带",
+    "location": "午后柔和明亮的杂志摄影棚休息室更衣台旁",
+    "action": "单手轻扶简洁的更衣台边缘微俯身，侧过脸带着略显俏皮的神情望向画外一侧。",
     "timeOfDay": "afternoon",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "cowboy shot, slightly low-angle three-quarter rear view turning back at the studio vanity",
+    "camera": "竖幅居中构图，上方柔和补光与下方木质地面呼应，浅景深虚化背景。",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -30,33 +30,42 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Seen from a slightly low three-quarter rear perspective inside the studio dressing room, adult Yamada braces one hand on the vanity desk and clutches the overly tight front of her navy-and-white striped micro bikini with the other, glancing back with an embarrassed blush for help adjusting the straps.",
+    "promptProse": "She leans playfully sideways against a smooth white studio counter, bracing her left palm on the clean surface while looking sheepishly off to the right with soft flushed cheeks and a curious glance. High above, a wide diffused studio softbox casts clean bright daylight evenly down across pale plaster wall molding. Lower left reveals a woven wicker basket resting neatly beside the sleek painted base of the low dressing cabinet. Lower right features pale herringbone oak flooring washed gently in clean afternoon sunlight from an off-camera window. Warm sunlit wood reflections contrast subtly with crisp cool studio whites in vertical candid framing with a shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "cowboy shot",
-      "indoors",
-      "warm lighting",
-      "adult",
-      "navy and white striped micro bikini",
-      "string bikini",
-      "tight clothes",
-      "sideboob",
-      "bare back",
-      "leaning forward",
+      "1girl",
+      "solo",
+      "leaning",
+      "white counter",
+      "hand on table",
       "looking back",
-      "blush",
-      "vanity mirror",
-      "dressing room",
-      "hand on vanity",
-      "holding bikini",
-      "sunlight",
-      "soft lighting",
-      "from behind",
-      "three-quarter view",
-      "slightly low angle"
+      "sheepish smile",
+      "looking away",
+      "off-camera gaze",
+      "afternoon",
+      "studio room",
+      "softbox light",
+      "white wall",
+      "wicker basket",
+      "cabinet base",
+      "oak floor",
+      "herringbone wood",
+      "bright daylight",
+      "clean",
+      "warm wood tone",
+      "cool white light",
+      "warm cool contrast",
+      "soft shadows",
+      "casual",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -67,6 +76,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Captured from a slightly low three-quarter rear angle inside the sunlit studio dressing room, adult Yamada leans forward with one hand braced on the vanity mirror counter while her other secures the tight, straining front of her navy-and-white striped micro string bikini. Turning back with a flustered blush, she flashes deep cleavage as she asks for fitting help."
+    "animaCaption": "She leans playfully against a smooth white counter inside a bright afternoon studio dressing room, resting one palm steady on the edge while turning a slightly shy sideways smile off-camera. A soft diffused overhead light brightens the clean walls. Along the lower left sits a small wicker basket beside the cabinet base above pale herringbone oak floorboards glowing softly on the right. Crisp cool daylight balances warm natural wood tones. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "diffused studio softbox panel glowing bright across ceiling",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small wicker storage basket resting beside the white cabinet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "pale herringbone oak planks brightened by afternoon light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

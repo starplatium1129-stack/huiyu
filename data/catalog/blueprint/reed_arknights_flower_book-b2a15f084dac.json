@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_flower_book",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3089,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reed_arknights_flower_book",
     "characterId": "reed_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在湿润石桌旁的木凳上低头俯身，纤指细致翻阅摊开的湿地水生花卉图鉴",
     "timeOfDay": "下午",
     "lighting": "书架柔光",
-    "camera": "quiet wide conservatory shot framing mossy stone table, botanical encyclopedia, soaring bookshelves, and soft rainy light",
+    "camera": "安静柔和的竖屏温室抓拍，收纳苔藓石桌、植物图鉴与高耸书架，浅景深",
     "mood": "安静",
     "sceneTags": [
       "sitting",
@@ -26,41 +26,43 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "She sits quietly upon a smooth stone stool beside a damp carved garden table tucked beneath the glass alcove of an old library. Leaning gently forward, her fingertips carefully turn a thick illustrated page of a sprawling botanical guide depicting delicate wetland flora. Her peaceful eyes stay lowered in absorbed wonder while cool silvery daylight filters across soft botanical sketches and pressed dried petals. Around her stretch damp flagstones, tall arched bookcases visible through glass doors, potted ferns, and glistening rain droplets on the sill. The expansive wide framing pairs quiet scholarly delicacy with soft mossy green tones and hushed overcast serenity.",
-    "animaCaption": "She perches peacefully by a mossy stone table in a quiet conservatory-library corner, leaning gently over a heavy open botanical encyclopedia. Her delicate fingers turn a textured illustrated page showing wetland water lilies and reeds while her gaze remains quietly absorbed. Dewy potted ferns, glass specimen jars, and tiny pressed flowers rest neatly beside the wide stone slab. Soft overcast daylight pours through tall arched windows, reflecting off damp slate tiles and warm wooden bookshelves beyond. Composed widely in calm side view, the serene scene evokes gentle scholarship, mossy botanical charm, and hushed afternoon peace.",
+    "promptProse": "She sits calmly on a wooden stool beside the damp mossy stone table, turning delicate pages of an open botanical encyclopedia gently downward. High above her, soaring arched conservatory glass panes filter overcast rainy daylight down towering oak bookshelves. Along the left side, lush hanging greenhouse ferns brush gently near dark wrought-iron framing glistening with rain droplets. Across the lower foreground, mossy carved limestone table edges support open illustrated flower plates beside a small ceramic inkpot. Cool misty rainwater light softens warm aged parchment tones in a serene vertical capture with shallow depth of field.",
+    "animaCaption": "She perches calmly on the wooden stool tracing open illustrated wetland flower pages across the damp mossy table. Tall glass conservatory arches diffuse pale rainy light over high antique bookshelves overhead. Hanging green ferns soften the left ironwork while illustrated botanical plates spread cleanly across the weathered stone ledge below. Soft cool overcast rays balance muted warm wood tones in a tranquil vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "promptTokens": [
       "1girl",
       "solo",
-      "library conservatory",
-      "stone table",
-      "seated",
-      "leaning forward",
-      "turning book page",
-      "botanical encyclopedia",
-      "flower illustrations",
-      "absorbed expression",
+      "sitting",
+      "wooden stool",
       "looking down",
-      "pressed petals",
-      "potted ferns",
-      "specimen jars",
-      "arched windows",
-      "overcast daylight",
-      "damp flagstones",
-      "wooden bookcases",
-      "rain droplets",
-      "mossy green",
-      "wide shot",
-      "side view",
-      "scholarly calm",
-      "botanical charm",
-      "fantasy library",
-      "soft shadows",
-      "quiet afternoon",
-      "clean depth",
-      "serene mood"
+      "reading",
+      "open book",
+      "botanical book",
+      "flower book",
+      "conservatory",
+      "greenhouse",
+      "library",
+      "stone table",
+      "moss",
+      "bookshelf",
+      "ferns",
+      "rainy day",
+      "overcast",
+      "soft light",
+      "indoor",
+      "cool light",
+      "warm parchment",
+      "quiet",
+      "serene",
+      "scholarly",
+      "shallow depth of field",
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "heavy open botanical encyclopedia displaying delicate painted wetland flowers",
+        "caption": "arched glass conservatory skylight filtering soft overcast rainy daylight",
         "bbox": [
-          0.54,
-          0.44,
-          0.78,
-          0.74
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "carved mossy stone garden table darkened faintly by ambient dampness",
+        "caption": "lush hanging green greenhouse ferns cascading beside ironwork",
         "bbox": [
-          0.58,
-          0.14,
-          0.96,
-          0.88
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall arched conservatory glass window overlooking damp leafy ferns",
+        "caption": "towering weathered oak library shelf holding vintage volumes",
         "bbox": [
-          0.02,
-          0.6,
-          0.56,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "damp mossy stone table holding open illustrated botanical encyclopedia",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

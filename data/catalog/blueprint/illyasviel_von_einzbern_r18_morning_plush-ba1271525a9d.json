@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_morning_plush",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 168,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_morning_plush",
     "title": "伊莉雅丝菲尔 · 晨光与熊形靠垫",
@@ -12,10 +12,10 @@
     "characterId": "illyasviel_von_einzbern",
     "description": "城堡宽敞卧室的清晨，她倚靠在松软的熊形靠垫前缓缓醒来，目光微垂向窗帘缝隙间洒在床单上的第一缕暖阳。",
     "location": "欧洲古典城堡的采光卧室",
-    "action": "半靠在床头的大号熊形靠垫上，抬手轻揉睡眼，另一手搭在厚实软被边缘",
+    "action": "半靠在床头的大号熊形靠垫上，抬手轻揉睡眼，另一手轻搭在厚实软被边缘",
     "timeOfDay": "清晨",
     "lighting": "清透柔和的晨光穿透薄纱窗帘，照亮床头浮尘与淡色织物",
-    "camera": "略偏侧面的高角度广角抓拍，将床铺、床头柜与高窗纳入同一画面",
+    "camera": "竖构图微俯拍柔和取景，上方纳入晨光洒落的雕花床头上方，下方展示厚实被面与枕边纹理",
     "mood": "柔软、慵懒且充满清晨宁静感的室内氛围",
     "sceneTags": [
       "castle_bedroom",
@@ -25,38 +25,41 @@
       "frosty_window",
       "intimate"
     ],
-    "promptProse": "Sitting drowsily against an oversized plush bear cushion on a wide canopy bed, she rubs one eye lightly while looking away toward the morning sunbeams crossing the soft blanket. Carved dark-wood headboard panels and ruffled linen pillows frame her resting space in the midground. Everyday bedside clutter includes a porcelain bedside lamp, an open picture book turned face-down, and a small brass alarm clock ticking beside a glass carafe. To the left, tall arched castle windows draped in sheer ivory curtains glow with pale golden dawn light, while to the right a patterned rug stretches across polished parquet flooring toward an antique wooden chest. Crisp morning rays gently brighten the swirling dust motes and wrinkled cotton folds, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Half-reclining comfortably against an oversized plush bear cushion, she gently rubs one sleepy eye with the back of her hand while resting her other palm along the folded edge of a thick quilted blanket, eyes glancing softly off-camera. Above her, tall sunlit molding and arched gilded paneling catch bright morning beams drifting across pale dust motes. To either side, sheer fluttering window drapes filter luminous outdoor brightness across the quiet bedroom. Beneath her, deep plush feather bedding folds neatly beside a sturdy walnut bedframe rail. Warm golden sunrise radiance balances crisp pale blue winter shadows inside the room in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "castle bedroom",
-      "canopy bed",
-      "sitting in bed",
-      "looking away",
-      "plush bear cushion",
-      "soft blanket",
-      "carved headboard",
-      "linen pillows",
-      "porcelain lamp",
-      "open book",
-      "brass alarm clock",
-      "glass carafe",
-      "arched window",
-      "ivory curtains",
-      "patterned rug",
-      "parquet floor",
-      "wooden chest",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "reclining",
       "morning light",
-      "dawn sunbeams",
+      "rubbing eye",
+      "sleepy expression",
+      "off-camera gaze",
+      "bear cushion",
+      "thick duvet",
+      "hand on blanket",
+      "castle bedroom",
+      "ornate molding",
+      "sheer curtain",
+      "walnut bedframe",
+      "feather bedding",
+      "sunbeams",
       "dust motes",
-      "soft shadows",
-      "warm highlights",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful mood"
+      "warm golden light",
+      "cool pale shadow",
+      "warm-cool contrast",
+      "cozy morning",
+      "peaceful wake-up",
+      "shallow depth of field",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "soft bokeh",
+      "detailed fabric"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -65,39 +68,39 @@
     "adultArtistHint": "@tiv",
     "outfitId": "red_cotton_nightshirt",
     "sampleRating": "R15",
-    "animaCaption": "Sitting drowsily against an oversized plush bear cushion on a wide canopy bed, she rubs one eye while looking toward sunbeams across the soft blanket. Carved headboard panels and ruffled pillows frame the resting space behind her. A porcelain bedside lamp, an open book, and a brass alarm clock sit near a glass carafe. Tall arched windows with ivory curtains brighten the left wall, while a patterned rug leads toward a wooden chest on the right. Soft dawn light illuminates floating dust motes and wrinkled cotton folds, framed in a slightly elevated candid wide shot.",
+    "animaCaption": "In a bright vertical morning frame, she leans back against a large soft bear cushion, gently rubbing one eye with her hand while the other rests along the thick duvet edge. Overhead, ornate wall moldings glow softly in morning sunbeams. Along the bottom rest billowy feather bedding and a polished walnut bedframe edge. Warm golden sunrise light contrasts delicately with cool pale shadows under shallow depth of field. Gentle airy highlights and soft bedroom depth capture the peaceful waking moment cleanly.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.8,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "oversized plush bear cushion behind bed",
+        "caption": "sunlit ornate bedroom wall molding under bright morning beams",
         "bbox": [
-          0.24,
-          0.56,
-          0.6,
-          0.78
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "porcelain lamp and brass alarm clock on nightstand",
+        "caption": "folded thick white feather duvet resting across mattress",
         "bbox": [
-          0.36,
-          0.14,
-          0.66,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall arched window with ivory curtains",
+        "caption": "polished dark walnut wooden bedframe side rail",
         "bbox": [
-          0.06,
-          0.02,
+          0.83,
           0.52,
-          0.18
+          0.99,
+          0.97
         ]
       }
     ]

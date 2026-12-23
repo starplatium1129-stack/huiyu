@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_halo_festival_track_victory",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 913,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "在红色塑胶跑道终点线旁微弯腰单手撑膝平复呼吸，另一手轻抬向赛道远端喘息微笑",
-    "camera": "斜侧角低机位运动抓拍，虚化终点彩带与沸腾的看台人群",
+    "action": "在红色塑胶跑道终点线旁微弯腰单手撑膝平复呼吸，另一手轻抬向赛道远端露出释然灿烂的喘息微笑",
+    "camera": "横向宽幅动感侧拍，浅景深虚化前景终点白线与看台彩旗，暖金午后日光对比湛蓝晴空",
     "category": "运动竞技",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,38 +20,41 @@
     "mood": "热血沸腾、青春畅快",
     "negativeTokens": [],
     "outfitId": "gym_tracksuit",
-    "promptProse": "Bending forward beside the painted white finish line on the red synthetic track, she rests one palm firmly on her knee to catch her breath while glancing down the sunlit lane toward teammates approaching behind. A fluttering white finish tape curls gently across the lanes beside a digital lap timer mounted on a wheeled metal tripod. Scattered along the track curb sit two bright sports water bottles, a folded stopwatch clipboard, and a fallen paper cup. To the left, crowded tiered stadium stands burst with colorful cheering banners under the blue sky, while towering floodlight masts and festival bunting stretch across the right background. Crisp afternoon sunlight contrasts with long diagonal ground shadows as breeze ripples the pennants in a candid low-angle frame.",
+    "promptProse": "She bends slightly forward past the painted finish line with one palm braced steadily on her knee to catch her breath, lifting her other hand lightly outward while sharing a radiant, breathless smile off toward the far curved lane. Bright crimson synthetic track lanes stretch cleanly backward beside crisp white chalk stripes and a softly swaying ribbon banner resting low. Across the emerald infield grass, white hurdle frames and silver timing tripods stand neatly lined under brilliant afternoon glare. Towering stadium canopies rise steeply behind fluttering triangular festival pennants glowing brightly against deep blue open sky. Warm golden sunshine heats the vivid track against cool shaded grandstand tiers, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "modern sports stadium",
-      "photo background",
-      "bending hands on knees",
+      "stadium track",
+      "finish line",
+      "crimson lanes",
+      "catching breath",
+      "palm on knee",
+      "festival pennants",
+      "emerald turf",
+      "radiant smile",
+      "afternoon sun",
+      "grandstand roof",
+      "looking aside",
+      "sports festival",
+      "white stripes",
+      "bright blue sky",
+      "victory moment",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
       "off-camera gaze",
-      "looking down running lane",
-      "red synthetic running track",
-      "white finish line",
-      "fluttering finish tape",
-      "digital lap timer",
-      "sports water bottles",
-      "stopwatch clipboard",
-      "tiered stadium stands",
-      "colorful cheering banners",
-      "festival bunting flags",
-      "floodlight towers",
-      "clear blue afternoon sky",
-      "bright direct sunlight",
-      "sharp diagonal shadows",
-      "group track event",
-      "energetic youthful mood",
-      "victory celebration energy",
-      "wind-rippled pennants",
-      "candid low angle",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "athletic atmosphere",
-      "crisp daylight contrast",
-      "dynamic sports framing",
-      "naturalistic detail",
-      "sweat-glistening afternoon",
-      "afternoon"
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -70,6 +73,41 @@
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She bends forward at the painted finish line on the red running track, bracing one hand on her knee while looking back down the sunlit lane. A fluttering white finish tape stretches near a wheeled digital lap timer mounted beside the curb. Bright sports bottles, a metal clipboard, and a discarded paper cup add realistic trackside clutter. Tiered stadium stands packed with banners rise on the left while floodlight towers and festival bunting line the right sky. Bright afternoon sun casts crisp diagonal shadows as warm wind ripples the banners in a candid angled shot."
+    "animaCaption": "A woman bends forward lightly past a painted stadium finish line, bracing one palm against her knee while waving her other hand cheerfully toward the distant track with a breathless radiant smile. Crisp white stripes run neatly across vibrant red track lanes bordering lush green field turf and neat sports gear. Colorful triangular festival banners flutter steeply beneath towering white stadium roofs against bright blue sky. Warm sunny track tones contrast crisply with cool grandstand shadows in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a soaring white stadium canopy lined with fluttering pennants",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a neat silver timing tripod resting near emerald infield grass",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a bright blue sky patterned with faint sunlit clouds",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

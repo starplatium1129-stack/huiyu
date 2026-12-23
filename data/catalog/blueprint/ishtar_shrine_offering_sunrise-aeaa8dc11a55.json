@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_shrine_offering_sunrise",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 255,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ishtar_shrine_offering_sunrise",
     "title": "伊什塔尔 · 神殿供品的清晨",
@@ -15,7 +15,7 @@
     "action": "盘腿坐在神殿石座台边缘，双手撑在身旁石沿上微微前倾，低头欣赏散发香气的供品",
     "timeOfDay": "清晨",
     "lighting": "初升朝霞的金红光线穿过高耸石柱，在地面拉出庄严而明亮的光带",
-    "camera": "略低角度的斜向广角抓拍，突出石柱阵列与开阔天际",
+    "camera": "竖构图侧面微俯抓拍，上方呈现晨曦金光与石柱顶檐，下方带出供品托盘与温润石阶",
     "mood": "华丽、明朗而带着一丝神明骄傲与烟火气的清晨",
     "sceneTags": [
       "rebuilt_temple",
@@ -29,38 +29,41 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Sitting cross-legged on the raised limestone dais of a rebuilt ancient temple, she looks down proudly at a hammered bronze offering tray heaped with fresh figs, pomegranates, and honeyed flatbread. Lapis-blue glazed bowls and tall alabaster incense burners flank the low stone table right before her. Everyday shrine clutter includes a small reed broom leaning behind a pillar, scattered dried jasmine petals along the steps, and coiled linen ribbons used for morning garlands. To the left, massive fluted sandstone columns frame the glowing desert horizon under rosy dawn clouds, while to the right carved relief walls catch warm strips of early sunlight. Crisp sunrise rays slice through curling white incense smoke drifting skyward, captured in a low-angle three-quarter wide shot with sweeping depth of field.",
+    "promptProse": "Sitting cross-legged at the sunlit edge of a stone shrine dais with both palms braced comfortably beside her on the smooth ledge, she leans lightly forward gazing downward off-camera with pleased curiosity at fragrant morning offerings. Above her, fresh pale dawn clouds drift peacefully behind reconstructed ochre temple eaves bathed in early sunrise glow. Along the flanking margins, towering timber columns and hanging crimson banners soften cleanly into warm hazy light. Beneath her, pale limestone platform tiles hold a carved wooden offering tray resting neatly beside a clay incense dish. Warm rosy sunrise rays contrast crisply with cool pale blue morning shadows beneath the eaves in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "ancient temple",
-      "limestone dais",
-      "sitting cross-legged",
-      "looking down",
-      "bronze offering tray",
-      "figs",
-      "pomegranates",
-      "flatbread",
-      "lapis bowls",
-      "incense burners",
-      "reed broom",
-      "jasmine petals",
-      "linen ribbons",
-      "sandstone columns",
-      "carved relief wall",
-      "desert horizon",
-      "incense smoke",
-      "sunrise",
-      "golden dawn light",
-      "rosy clouds",
-      "long shadows",
-      "warm stone",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "regal morning"
+      "vertical composition",
+      "1girl",
+      "solo",
+      "cross-legged",
+      "stone dais",
+      "leaning forward",
+      "hands on ledge",
+      "curious smile",
+      "downcast gaze",
+      "off-camera gaze",
+      "temple shrine",
+      "early sunrise",
+      "dawn clouds",
+      "ochre eaves",
+      "timber column",
+      "wooden offering tray",
+      "clay incense dish",
+      "limestone tiles",
+      "warm rosy light",
+      "cool blue shadow",
+      "warm-cool contrast",
+      "morning calm",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "stone texture",
+      "peaceful dawn"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -71,39 +74,39 @@
       "signature",
       "romance"
     ],
-    "animaCaption": "Sitting cross-legged on the limestone dais of a rebuilt ancient temple, she looks down at a bronze offering tray piled with figs, pomegranates, and flatbread. Lapis-blue glazed bowls and alabaster incense burners sit on the low stone table before her. A reed broom leans near a pillar beside scattered jasmine petals and coiled linen ribbons. Massive sandstone columns frame the glowing dawn horizon on the left, while carved relief walls gleam on the right. Crisp sunrise rays pierce drifting incense smoke, framed in a low-angle three-quarter wide shot.",
+    "animaCaption": "In a crisp vertical dawn frame, she sits cross-legged upon a temple stone ledge leaning forward with palms braced beside her, looking down happily at aromatic morning offerings. Overhead, sunlit ochre eaves stand brightly beneath soft rosy dawn clouds. Below lie pale limestone tiles beside a wooden offering tray and a small clay incense dish. Warm sunrise light meets cool shaded blue stonework under shallow depth of field. Crisp morning air and warm golden stone textures complete the tranquil early sunrise scene.",
     "mossCharacterBox": [
-      0.16,
-      0.36,
-      0.8,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bronze offering tray with figs and pomegranates",
+        "caption": "sunlit ochre temple eaves set against rosy dawn clouds",
         "bbox": [
-          0.6,
-          0.42,
-          0.78,
-          0.62
-        ]
-      },
-      {
-        "caption": "tall alabaster incense burner with curling smoke",
-        "bbox": [
-          0.36,
-          0.72,
-          0.78,
-          0.86
-        ]
-      },
-      {
-        "caption": "fluted sandstone column bathed in dawn light",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.84,
-          0.2
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved wooden offering tray resting flat on limestone tiles",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small unglazed clay incense dish resting beside tray",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_bridge_view",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2421,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rena_liechtenauer_bridge_view",
     "characterId": "rena_liechtenauer",
@@ -12,29 +12,96 @@
     "title": "蕾娜·莉希特娜瓦 · 桥上的停步",
     "category": "穗织漫步",
     "description": "木桥下的水流声让蕾娜停下脚步。她倚着栏杆往下看，等水面的一片落叶漂过桥洞。",
-    "location": "wooden bridge over a stream",
-    "action": "停下脚步，倚着栏杆往下看，等水面的一片落叶漂过桥洞",
+    "location": "午后晴朗微风的清澈溪流原木小桥",
+    "action": "午后散步时，她停步倚靠在温润木桥栏杆上，双手轻扶栏顶微俯身躯，目光温柔低望水面一片随波漂过的落叶",
     "timeOfDay": "afternoon",
     "lighting": "daylight",
-    "camera": "cowboy shot",
+    "camera": "竖构图平视略侧，明亮午后暖光与清凉溪水绿影对比，浅景深",
     "mood": "悠闲",
-    "promptProse": "Leaning over the rustic wooden railing of a mossy arched bridge, Lena watches a single scarlet maple leaf float lazily along the clear mountain stream below. Sunlight pierces through a canopy of vibrant red and gold autumn trees, casting dancing reflections across the rippling water and illuminating her serene, contemplative profile.",
+    "promptProse": "She leans gently forward seated along the smooth rail edge of the wooden bridge, resting both relaxed forearms along the sunlit timber bar as she watches softly downward at floating ripples below. Overhead, wispy white clouds drift leisurely across a crisp pale blue afternoon sky brightening the quiet valley. Along the left side, a sturdy weathered wooden railing post catches warm sun beside a single golden leaf drifting gently along the mossy water below. Across the lower foreground, clear shallow stream water reveals rounded pebbles glowing under dappled cool green reflections. Warm afternoon sun highlights cool crystal stream tones in a serene candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "arched wooden bridge",
-      "leaning on railing",
-      "watching floating maple leaf",
-      "clear mountain stream",
-      "autumn tree canopy",
-      "red and golden leaves",
-      "dappled sunbeams on water",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "leaning",
+      "hands on railing",
+      "looking down",
+      "gentle smile",
+      "relaxed",
+      "afternoon",
+      "blue sky",
+      "clouds",
+      "outdoors",
+      "wooden bridge",
+      "stream",
+      "clear water",
+      "ripples",
+      "fallen leaf",
+      "wood grain",
+      "mossy rock",
+      "sunlight",
+      "warm sunlight",
+      "cool water",
+      "peaceful",
+      "scenic",
+      "candid",
+      "shallow depth of field",
+      "natural light",
+      "serene mood",
+      "everyday life",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "Resting her forearms on the mossy wooden bridge railing, she gazes down serenely at a scarlet maple leaf floating along the clear stream. Dappled sunlight filters through autumn foliage across the rippling water.",
+    "animaCaption": "A young woman leans comfortably over the sturdy wooden railing of a small stream bridge in the afternoon, resting her forearms on the sunlit bar while smiling down at the water below. Overhead, soft white clouds drift across bright blue sky. Along the left rises a weathered wooden post near clear shallow ripples carrying a single drifting leaf. Warm sunlight sparkles against cool clear stream water in a peaceful candid vertical photograph with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "drifting pale afternoon clouds glowing across serene blue sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sun-bleached wooden bridge post carved with simple bevel edges",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "single golden autumn leaf drifting slowly past mossy rock",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "clear shallow stream water rippling smoothly beneath bridge deck",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

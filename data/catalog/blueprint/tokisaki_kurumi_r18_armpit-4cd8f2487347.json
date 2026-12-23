@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_armpit",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 83,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_armpit",
     "title": "时崎狂三 · 月夜哥特卧房的慵懒",
@@ -15,7 +15,7 @@
     "action": "慵懒跪坐在松软丝绒暗红床榻间，优雅舒展双臂轻枕脑后，微微侧弯腰身露出一抹充满神秘魅力的幽魅浅笑望向月影",
     "timeOfDay": "夜晚",
     "lighting": "cold moonlight and candle glow",
-    "camera": "dramatic chiaroscuro gothic bedroom framing under luminous silver arched moonlight",
+    "camera": "竖屏略低斜拍抓拍，银月明暗对比营造哥特魅惑层次",
     "mood": "危险魅惑",
     "sceneTags": [
       "gothic_bedroom",
@@ -26,38 +26,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She kneels languidly atop deep crimson velvet bedding inside a richly shadowed gothic bedroom washed by luminous silver moonlight at midnight. Raising both arms gracefully upward to cradle lightly behind her head, she curves her torso gently sideways in poised, effortless late-night relaxation. A captivating enigmatic smile plays softly across her lips as her gaze glides thoughtfully toward long slender shadows cast by an antique brass pendulum clock along dark paneled walls. Tall arched leaded-glass windows pour crisp pale blue moonlight over carved mahogany bedposts, dripping wax candelabra, and ornate baroque curtains. Dramatic chiaroscuro framing balances cool silvery midnight tension with sumptuous dark velvet mystery.",
+    "promptProse": "She kneels languidly atop the plush dark crimson velvet bed, lifting both arms gracefully behind her head with a slight sideways curve while sending a mysterious playful smile toward the glowing moonlight. Overhead, pointed gothic arched windows open smoothly onto luminous silver moonbeams slicing sharply through dark sheer curtains. Deep charcoal wallpaper fades quietly along shadowed vintage corners enriched faintly with ruby velvet sheen. Beneath her knees, rumpled dark red bedding folds dramatically toward a carved black bedside table holding an ornate tall candle stand. Crisp silver moonlight contrasts rich crimson-amber shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
       "gothic bedroom",
-      "crimson velvet bedding",
-      "kneeling languidly",
-      "raised arms behind head",
-      "arched leaded window",
-      "silver moonlight",
-      "chiaroscuro shadows",
-      "carved mahogany bedpost",
-      "antique pendulum clock",
-      "wax candelabra",
-      "dark paneled walls",
-      "ornate heavy curtains",
-      "enigmatic mysterious smile",
-      "sideways moonlight gaze",
-      "opulent dark interior",
-      "midnight atmosphere",
-      "cool blue backlight",
-      "sumptuous velvet texture",
-      "languid poise",
-      "dramatic contrast",
-      "classic baroque mood",
-      "quiet nocturnal hush",
-      "subtle silver rim",
-      "deep moody palette",
-      "graceful side curve",
-      "sharp window shadows",
-      "rich depth"
+      "classical room",
+      "night",
+      "moonlight",
+      "kneeling",
+      "velvet bed",
+      "arms behind head",
+      "enigmatic smile",
+      "looking away",
+      "arched window",
+      "silver moonbeams",
+      "dark curtains",
+      "crimson bedding",
+      "charcoal wall",
+      "black nightstand",
+      "candle stand",
+      "chiaroscuro",
+      "lunar silver",
+      "ruby shadow",
+      "dramatic",
+      "gothic",
+      "elegant",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -69,39 +72,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Deep inside an opulent gothic bedroom lit solely by pale silver moonlight, she kneels relaxed atop plush dark crimson bedding. Both arms lift gracefully behind her head as she leans lightly sideways with serene enigmatic allure and calm unhurried elegance. Her mysterious half-smile turns gently toward crisp shadow patterns cast across dark timber walls by a tall antique clock. Carved mahogany posts, ornate heavy drapes, and tall leaded-glass windows glow faintly blue against rich velvet shadows. Moody chiaroscuro framing enhances striking nocturnal depth, classic gothic grace, and alluring quiet stillness.",
+    "animaCaption": "She kneels comfortably across thick dark crimson velvet covers, folding her arms lightly behind her head while tilting sideways with an enigmatic smile toward quiet silver moonlight. Tall arched gothic glass frames bright beams slicing cleanly through dark floating drapes overhead. Creased scarlet bedding spills neatly beside an ornate carved black side table below. Stark lunar silver contrasts rich ruby shadows across this dramatic vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.21,
-      0.3,
-      0.89,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall arched leaded-glass window pouring silver moonlight",
+        "caption": "tall pointed gothic arched window glowing in silver moonlight",
         "bbox": [
+          0.01,
           0.04,
-          0.66,
-          0.64,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "plush dark crimson velvet bedding and carved bedpost",
+        "caption": "crumpled crimson velvet bedding draped softly over dark bed",
         "bbox": [
-          0.54,
-          0.04,
-          0.96,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "antique brass candelabra and ornate dark wooden clock",
+        "caption": "carved black wooden nightstand supporting ornate candle stand",
         "bbox": [
-          0.14,
-          0.05,
-          0.56,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

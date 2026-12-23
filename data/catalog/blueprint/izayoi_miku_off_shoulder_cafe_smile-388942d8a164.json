@@ -1,43 +1,99 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_off_shoulder_cafe_smile",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2757,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T14:11:57.455912400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "izayoi_miku_off_shoulder_cafe_smile",
     "characterId": "izayoi_miku",
     "outfitId": "casual_diva_off_shoulder_knit",
-    "title": "诱宵美九 · 露天咖啡座露肩针织的私密笑靥",
+    "title": "诱宵美九 · 露天咖啡座的午后浅笑",
     "category": "Date A Live",
     "description": "高级街角的露天遮阳伞下，美九换上私服露肩米白软针织衫，双手轻托咖啡杯，眼波流转露出唯你独享的倾城笑意。",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "location": "欧式林荫道露天咖啡馆",
-    "action": "坐在铸铁雕花椅上，双手环抱瓷白拿铁杯，歪头凝视镜头，嘴角噙着宠溺俏皮的浅笑",
+    "action": "坐在铸铁雕花椅上，双手轻捧温热的瓷白拿铁杯，歪头侧望林荫道旁摇曳的梧桐树影",
     "timeOfDay": "午后阳光",
     "lighting": "树影斑驳的柔和日光，咖啡杯升腾的细弱蒸汽透光晶莹",
-    "camera": "近景平视人像特写，背景精致法式街景大光圈虚化",
+    "camera": "平视偏侧宽画幅取景，前景叶影虚化，浅景深",
     "mood": "甜美心动，私密约会",
-    "promptProse": "Miku Izayoi enjoys an intimate afternoon rendezvous at a quaint outdoor Parisian-style street cafe under dappled tree shade. Dressed casually in a cozy, slouchy off-the-shoulder cream knit sweater that reveals a smooth bare shoulder, she cradles a warm porcelain latte cup in both hands. Tilting her head playfully, her amber-violet eyes crinkle with affectionate mirth meant for her companion alone.",
+    "promptProse": "She sits comfortably on a scrolled wrought-iron cafe chair, cradling a warm white ceramic latte cup securely in both hands while tilting her head playfully toward the breezy boulevard. A round marble bistro table displays a silver spoon, a crisp napkin, and dappled shadows cast by overhead foliage. Cobblestone walkways line charming limestone storefronts trimmed with terracotta window boxes bursting with blooms. Sunlight filters brightly through overarching plane tree branches above quiet distant benches in the parkway. Golden afternoon warmth balances cool blue storefront shadows in a candid wide horizontal shot with shallow depth of field.",
     "promptTokens": [
-      "off-shoulder knit sweater",
-      "cream sweater",
-      "sitting at cafe table",
-      "holding coffee cup",
-      "steaming latte",
-      "outdoor terrace",
-      "tree shadow",
-      "french boulevard",
-      "dappled sunlight",
-      "playful head tilt",
-      "sweet smile"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "on iron chair",
+      "holding cup",
+      "both hands",
+      "looking away",
+      "head tilt",
+      "gentle smile",
+      "outdoor cafe",
+      "marble table",
+      "ceramic cup",
+      "latte art",
+      "silver spoon",
+      "cobblestone path",
+      "limestone facade",
+      "window box",
+      "blooming flowers",
+      "plane tree",
+      "dappled light",
+      "afternoon sun",
+      "leaf shadows",
+      "warm sunlight",
+      "warm cool contrast",
+      "european street",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Cradling a hot cup of latte at an outdoor cafe, Miku tilts her head with an affectionate, private smile.",
+    "animaCaption": "Seated relaxed on a dark wrought-iron terrace chair, she cradles a white ceramic latte cup warmly in both hands and glances sideways toward sunlit boulevard trees. Dappled leaf patterns play across a small marble tabletop beside crisp linen napkins and silver flatware. Historic limestone facades and leafy plane canopies stretch softly along the peaceful cobblestone avenue. Warm golden afternoon sunshine contrasts with cool blue shade in a wide candid composition with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "round marble table",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "terracotta window box",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "plane tree canopy",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

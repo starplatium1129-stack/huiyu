@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_bedroom_silk_chemise_pillow_whisper",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1935,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "talulah_r18_bedroom_silk_chemise_pillow_whisper",
     "characterId": "talulah_arknights",
-    "title": "暖灯枕畔 · 深夜双人床的柔和低语",
+    "title": "深夜双人床的柔和低语",
     "description": "深夜暖色调的私密卧室内，她慵懒侧卧在松软双人枕间，一手轻拢微皱床单，视线安静望向床头暖橘台灯映亮的玻璃水杯与暗木墙面。",
     "category": "成人",
     "location": "暖色调私密寝室的双人大床软枕间",
-    "action": "侧卧在松软床枕间，指尖轻攥被角，侧望向床头暖橘台灯微光",
+    "action": "侧卧在松软床枕间，指尖轻攥被角，侧望向床头暖橘台灯微光。",
     "mood": "深沉温柔、带着微弱疲惫与依恋感的静谧深夜",
     "lighting": "低矮暖橘床头灯在枕畔铺开柔绒般暗金光影",
     "timeOfDay": "深夜",
-    "camera": "略高机位斜侧广角构图，温柔私密景深",
+    "camera": "竖屏略高斜侧抓拍，温柔私密景深突出暖橘台灯与丝滑床枕。",
     "outfitId": "private_silk_chemise",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -32,39 +32,39 @@
       "blush"
     ],
     "promptTokens": [
-      "lying on side",
-      "reclining",
-      "looking to the side",
-      "off-camera gaze",
-      "double bed",
-      "plush pillows",
-      "rumpled blankets",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "warm bedroom",
+      "ivory pillows",
+      "silky duvet",
+      "shaded table lamp",
       "walnut nightstand",
-      "bedside lamp",
-      "glass tumbler",
-      "brass dish",
-      "hairpins",
-      "folded linen cloth",
-      "paperback book",
-      "textured sheets",
-      "heavy curtains",
-      "wood paneling",
-      "ajar doorway",
-      "warm amber light",
-      "midnight slate shadows",
-      "dust motes",
-      "soft glow",
-      "quiet bedroom",
-      "intimate warmth",
-      "late night",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "charcoal wall",
+      "amber gradient",
+      "sheet corner",
+      "deep shadows",
+      "evening glow",
+      "side reclining",
+      "holding sheet",
+      "side glance",
+      "candid framing",
+      "warm orange",
+      "espresso shadow",
+      "quiet intimacy",
+      "soft bokeh",
+      "serene night",
+      "soft folds",
+      "hushed atmosphere",
+      "smooth linen",
+      "gentle warmth",
+      "calm solitude",
+      "dim radiance",
+      "restful mood"
     ],
-    "promptProse": "She lies gently on her side nestled between plush deep-cream pillows on a warm-toned double bed late at night, curling one hand lightly around the rumpled blanket edge while looking sideways toward the soft orange bedside lamp. On the dark walnut nightstand sit a simple glass tumbler of water, a tiny brass dish holding two hairpins, and a folded linen cloth resting next to a closed paperback book. Soft shadows pool along the textured bedsheets, faint dust particles hang glowing near the lamp shade, and a subtle crease indents the empty pillow beside her. To the left heavy taupe curtains cover tall bedroom windows against the quiet city night, while on the right pale wood paneling leads toward a dimly lit hallway doorway resting slightly ajar. Rich amber bedside lighting softens cool midnight slate tones in a slightly elevated candid wide shot with shallow focus.",
-    "animaCaption": "She lies sideways between plush cream pillows on a warm double bed at night, holding the rumpled blanket edge while looking sideways at the bedside lamp. A water tumbler, a brass dish with hairpins, and a folded linen cloth beside a paperback rest on the walnut nightstand. Soft folds shadow the sheets, faint dust glows near the shade, and a crease marks the neighboring pillow. Heavy taupe curtains drape the left windows, while dark wood paneling leads to a slightly ajar doorway on the right. Amber lamplight softens cool midnight tones in a slightly elevated candid wide shot.",
+    "promptProse": "She reclines softly on her side across plush ivory pillows, gathering a small corner of soft cream sheet lightly between her fingers while turning her serene gaze sideways toward warm orange glow from a bedside lamp. High above, muted charcoal-brown bedroom walls absorb smooth gradients of amber radiance drifting quietly upward toward the shadowed ceiling. Along the lower left corner, silky draped ivory duvet creases glow gently with rich honey highlights beside soft dark folds. At the lower right margin, a dark walnut bedside table holds a round shaded table lamp radiating tranquil golden warmth. Intimate amber bedside lighting balances deep warm espresso shadows in a vertical candid angle with hushed shallow depth of field.",
+    "animaCaption": "Lounging sideways across lush pale pillows, she lightly holds a soft sheet edge while looking calmly toward warm amber bedside light. Muted dark plaster walls above absorb smooth rising gradients of mellow evening lamp glow. Silky ivory duvet folds curve smoothly across gentle shadowed creases on the lower left. A rounded glowing table lamp sits calmly atop dark walnut wood at the lower right. Warm tangerine radiance balances hushed deep brown shadows in a tranquil vertical view.",
     "negativeTokens": [
       "nude",
       "topless"
@@ -87,37 +87,37 @@
     "nsfwProse": "She wears a minimal deep-crimson silk chemise trimmed with black lace along the sweetheart neckline, one spaghetti strap slipped down her arm to bare her shoulder, collarbone, and cleavage.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.27,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "warm glowing orange bedside lamp beside a water glass and paperback on walnut wood",
+        "caption": "muted dark plaster wall washed in smooth rising amber lamp gradient",
         "bbox": [
-          0.46,
-          0.74,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "heavy taupe curtains draped cleanly across tall dark bedroom windows",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.82,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "slightly ajar dark wooden bedroom door revealing faint shadow in the hallway",
+        "caption": "softly draped ivory duvet folds catching warm honey-toned highlights",
         "bbox": [
-          0.08,
-          0.74,
-          0.42,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark walnut nightstand supporting glowing round shaded bedside lamp",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

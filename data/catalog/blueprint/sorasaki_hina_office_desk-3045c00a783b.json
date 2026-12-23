@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_office_desk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 854,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "深陷高背转椅，黑翼垂落于椅侧，银紫长发散落，双手捧温茶杯，紫瞳含倦温存凝望观众",
+    "action": "深陷在高背皮质转椅里，双手稳稳捧着温热陶瓷茶杯，垂下疲惫眼帘安静望向桌角微光",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low three-quarter angle beside executive desk, cowboy shot, night skyline bokeh",
+    "camera": "横向宽幅平视构图，人物居左对应右侧堆叠文件与百叶窗夜色，浅景深虚化",
     "category": "日常",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "sorasaki_hina_office_desk",
     "kreaStyleHint": "",
     "lighting": "案头台灯暖色聚光与深夜办公室暗调背景",
-    "location": "深夜风纪委员会办公室",
+    "location": "深夜风纪委员会办公桌高背椅",
     "mood": "威严会长卸下重担后的纯粹信赖与心疼",
     "negativeTokens": [
       "from behind",
@@ -30,31 +30,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gehenna_uniform",
-    "promptProse": "Captured from a slightly low three-quarter angle beside her executive desk, Hina sits at the edge with her heavy uniform coat slipping off her shoulders to reveal her collarbone and unbuttoned shirt; her halo and dark wings frame her tired, affectionate gaze above the softly blurred city skyline.",
+    "promptProse": "She settles deeply into the tall cushioned office chair with both hands cupped steadily around a warm ceramic mug resting close to the desk edge, lowering her tired peaceful gaze gently toward faint steam curling upward. Neatly stacked manila document folders rise in dense quiet columns beside brass paperweights and unclipped fountain pens across dark walnut grain. Tall dark office blinds seal out cool indigo city skies dotted faintly with scattered midnight tower lights. Behind the desk, dark paneled storage cabinets fade cleanly into deep silent corners untouched by lamp rays. Warm amber desk lamp pools contrast tenderly against cool blue window slats in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "eye contact",
-      "very long hair",
-      "halo",
-      "large black wings",
-      "Gehenna uniform coat draped over shoulders",
-      "unbuttoned white shirt",
-      "delicate collarbone",
-      "bare neck",
-      "slender arms",
-      "sitting on executive desk",
-      "holding coffee cup",
-      "sleepy eyes",
-      "soft blush",
-      "panoramic office window",
-      "night city lights",
-      "warm desk lamp",
-      "cowboy shot",
-      "three-quarter view",
-      "slightly low angle",
-      "depth of field",
-      "bokeh"
+      "1girl",
+      "solo",
+      "sitting",
+      "office chair",
+      "holding warm mug",
+      "looking down",
+      "tired calm",
+      "night",
+      "office desk",
+      "walnut surface",
+      "ceramic mug",
+      "rising steam",
+      "stacked folders",
+      "brass desk lamp",
+      "window blinds",
+      "midnight city",
+      "dark cabinets",
+      "warm amber light",
+      "cool blue slats",
+      "warm-cool contrast",
+      "quiet late night",
+      "peaceful fatigue",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "office",
@@ -71,6 +80,41 @@
     ],
     "timeOfDay": "深夜",
     "title": "空崎日奈 · 办公室深夜的疲惫卸防",
-    "animaCaption": "Captured from a slightly low three-quarter angle beside her executive desk, her draped coat and unbuttoned shirt reveal her collarbone against glowing city night lights."
+    "animaCaption": "She sinks comfortably into the high-backed office chair, cradling a warm ceramic mug securely between both palms while gazing gently downward toward delicate rising wisps of steam. Stacks of quiet paper folders and sleek dark desk tools stretch across the polished walnut work surface. Cool midnight blue light filters thinly between slatted blinds overlooking distant darkened city rooftops. Warm amber lamp light balances softly with cool nocturnal office shadows, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm ceramic tea mug steaming",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall stacked office paper folders",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm shaded brass desk lamp",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

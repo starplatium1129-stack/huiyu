@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3281,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asuka_langley_lingerie_whisper",
     "characterId": "asuka_langley",
@@ -14,7 +14,7 @@
     "location": "傍晚独立卧房地毯与床边",
     "timeOfDay": "晚间",
     "lighting": "卧室内明亮热烈的白炽灯光，照亮飞扬的发丝与亮红背心下紧致的身形",
-    "camera": "energetic wide bedroom angle framing flying hair strands and vanity lamp",
+    "camera": "竖幅傍晚人像构图，略微仰拍的活泼侧角，以暖橘夕照与浅景深衬托生动发丝动态。",
     "mood": "自信好胜、傲娇张扬、绝不服输的青春活力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "葛城公寓沐浴后的晚间时光。惣流·明日香·兰格雷洗完澡，换上一套亮红色的细带莫代尔背心和平角短裤。她光着脚踩在吸水地毯上，把红色吹风机立在梳妆台旁，任凭被热风吹干的茶红长发在空中肆意飘扬。双手叉在腰间，胸口随着呼吸起伏，她挑眉斜视着门外的你——「笨蛋真嗣……你站在那里发什么呆？洗手间我已经用完了！再偷看的话，我就叫美里把你踢出去睡玄关哦！」",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,73 +38,73 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "cozy teen bedroom",
-      "warm evening interior",
-      "woven bedside rug",
-      "perched confident pose",
-      "compact hairdryer",
-      "billowing long hair",
-      "flying sunlit strands",
-      "hand on waist",
-      "proud competitive grin",
-      "off-camera mirror gaze",
-      "coiled power cord",
-      "wooden floorboards",
-      "study desk notebooks",
-      "glowing desk lamp",
-      "slatted window blinds",
-      "cool twilight blue",
-      "energetic wide angle",
-      "youthful buoyant spark",
-      "amber room light",
-      "dynamic hair motion",
-      "warm cool contrast",
-      "wall mirror edge",
-      "lived-in personal room",
-      "crisp lighting",
-      "candid evening routine",
-      "soft fabric bedding",
-      "vivid cheerful energy",
-      "solo composition",
-      "photo background"
+      "1girl",
+      "solo",
+      "sitting",
+      "chin up",
+      "confident smile",
+      "off-camera gaze",
+      "hairdryer",
+      "windswept hair",
+      "bedroom",
+      "evening",
+      "sunset glow",
+      "coral light",
+      "painted wall",
+      "woven rug",
+      "black cord",
+      "ceramic holder",
+      "low table",
+      "lively energy",
+      "warm dusk light",
+      "cool violet shadows",
+      "slightly low angle",
+      "candid realism",
+      "portrait framing",
+      "natural lighting",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a bright cozy bedroom during warm evening hours, she sits perched confidently along the edge of a soft woven rug beside her bed, aiming a compact hairdryer smoothly up through her billowing long hair. Chin lifted proudly with a spirited competitive grin directed sideways toward her wall mirror, she rests her free hand firmly at her waist. The coiled power cord loops neatly across smooth floorboards near a wooden desk piled casually with notebooks, posters, and a glowing warm desk lamp. Deep twilight blue filters through half-drawn blinds, contrasting crisply against lively amber room light illuminating flying sunlit strands. Energetic hair motion and buoyant posture fill the intimate bedroom corner with unmistakable youthful spark.",
-    "animaCaption": "In a warm sunlit-turned-evening bedroom, she sits perched near the bed edge using a compact hairdryer to sweep her long hair into lively motion. With one hand resting confidently at her waist, her spirited grin points proudly toward the nearby wall mirror. A coiled dryer cord rests across wooden planks beside stacked study notebooks and a bright glowing desk lamp. Cool blue evening twilight peeks softly through slatted window blinds against vibrant amber interior light. Dynamic flying strands and cheerful energy give the personal room vivid evening bounce.",
+    "promptProse": "She sits boldly on the soft rug leaning lightly against the bed edge, holding a sleek handheld hairdryer aloft to sweep warm air through her hair while raising her chin with a confident smirk aimed off-camera. High across the upper frame, vivid coral sunset light streams diagonally through the bedroom window, painting broad luminous bands against clean painted drywall. Fine airborne hair strands catch bright golden rim highlights across the lively, energetic evening apartment space. Near the lower corners, a neatly looped black power cord rests on the woven carpet to the left while a ceramic brush holder sits firmly beside a low table edge on the right. Warm tangerine dusk light balances cool violet room shadows, captured from a candid slightly low vertical angle with shallow depth of field.",
+    "animaCaption": "Framed vertically in warm evening light, she sits on a soft rug propped against the bed edge, lifting a compact hairdryer smoothly as she tilts her chin up with a confident grin off-camera. Coral-toned sunset light splashes across the upper bedroom wall, illuminating lively windswept strands with bright golden rim edges. Along the lower frame, a coiled black cord rests across woven carpet fibers opposite a ceramic holder set cleanly beside a low table. Rich amber dusk warmth contrasts against cool violet shadows through a candid slightly low angle and natural shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "compact hairdryer",
+        "caption": "warm coral sunset glow pouring across bedroom upper wall",
         "bbox": [
-          0.34,
-          0.56,
-          0.5,
-          0.72
-        ]
-      },
-      {
-        "caption": "bedside edge",
-        "bbox": [
-          0.54,
-          0.06,
-          0.94,
-          0.42
-        ]
-      },
-      {
-        "caption": "window with blinds",
-        "bbox": [
-          0.08,
-          0.68,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "coiled black electrical cord resting neatly across woven rug",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round ceramic brush holder positioned securely beside low table",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

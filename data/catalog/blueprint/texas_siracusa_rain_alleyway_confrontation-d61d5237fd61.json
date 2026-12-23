@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "texas_siracusa_rain_alleyway_confrontation",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 665,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "在雨夜狭巷中持剑半出鞘踏步向前，眼神凌厉威严，风衣下摆飞扬",
-    "camera": "cowboy shot, dramatic low angle",
+    "action": "屈膝低身蹲靠在湿润石砌拱柱阴影下，一手按住斜靠身侧的细长刀鞘，一手轻触地面青石，冷眸锐利侧望巷口",
+    "camera": "低机位宽幅横构图，积水倒影拉长纵深，暖街灯与冷雨夜强对比",
     "category": "狭巷激斗",
     "characterId": "texas_arknights",
     "coverageTags": [
@@ -16,23 +16,44 @@
     "description": "叙拉古阴雨绵绵的古老石砌窄巷深处，昏暗的壁灯在湿滑石墙上投下斑驳的光斑。德克萨斯踏着水洼向前一步，指间刺剑瞬间出鞘半寸，金色的剑芒刺破雨雾，冷冽的杀气让阴影中的杀手们不寒而栗——「不要再跟过来了。我不想让家族的血，再次弄脏这条街道。」",
     "id": "texas_siracusa_rain_alleyway_confrontation",
     "lighting": "复古壁灯暖黄局部照明与冷色雨丝漫射",
-    "location": "叙拉古古城雨夜石砌窄巷",
+    "location": "夜晚阴雨连绵的叙拉古古城石砌窄巷",
     "mood": "肃杀凌厉",
     "negativeTokens": [],
     "outfitId": "omertosa_mafia",
-    "promptProse": "Texas steps into a puddle, one hand steadying her scabbard, the other drawing the rapier a few inches; a wall lamp catches its gold edge as she watches distant pursuers in the rainy alley.",
+    "promptProse": "She crouches low beside a rain-slicked limestone archway pillar, steadying her balance with one palm flat against the wet cobble while her other hand rests firmly along the wrapped hilt of a slim sword braced across her knee, gazing sharply down the alley side. Steady night rain lashes uneven basalt flagstones, shattering amber puddle reflections into shimmering ripples of gold and slate. Towering weathered plaster facades close in overhead, linked by iron balcony railings, dripping copper gutters, and shuttered timber windows. A lone glowing wall lantern pierces the drifting mist far down the winding corridor before vanishing into deep nocturnal shadow. Warm sodium lantern bounce contrasts against cool steel-blue rain reflections in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "rapier",
-      "alley",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "crouching",
+      "low posture",
+      "sword",
+      "sword hilt",
+      "looking away",
+      "serious",
+      "alleyway",
       "rain",
-      "low angle",
-      "cowboy shot",
-      "drawing sword",
-      "hand on scabbard",
+      "night",
+      "cobblestone",
       "puddle",
-      "wall lamp"
+      "reflection",
+      "stone arch",
+      "lantern",
+      "mist",
+      "balcony",
+      "warm and cool contrast",
+      "outdoor",
+      "dramatic",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "wet surfaces",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "alley",
       "stone_wall",
@@ -46,8 +67,43 @@
       "wolf_ears"
     ],
     "timeOfDay": "夜晚阴雨",
-    "title": "德克萨斯 · 狭巷对峙与冷冽锋芒",
+    "title": "德克萨斯 · 叙拉古雨夜狭巷的锋芒",
     "compositionIntent": "group",
-    "animaCaption": "One hand steadies the scabbard while the other draws the rapier a few inches above the puddle."
+    "animaCaption": "She crouches poised against a damp stone archway corner, one hand braced solidly on wet cobblestones while the other grips the hilt of a narrow sword resting securely at her side, eyes fixed down the alley. Heavy raindrops bounce across glistening stone pavers streaked with golden streetlight reflections. Narrow aged plaster walls and wrought-iron balconies rise into misty night skies overhead. Warm amber wall lanterns contrast against cool blue rain shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted wrought-iron upper alley balcony",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing amber stone wall lantern",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "rain-rippled puddle on cobblestone street",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3495,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_lingerie_whisper",
     "characterId": "bazett_fraga_mcremitz",
@@ -14,7 +14,7 @@
     "location": "清晨阳光铺满的客房木地板与瑜伽垫上",
     "timeOfDay": "清晨",
     "lighting": "和式庭院晨光从纸拉门穿透而入，打在汗水微光的古铜白皙皮肤上，线条充满张力与力量感",
-    "camera": "crisp low floor-level framing capturing sunlit wood grain, exercise mat, and serene morning dust motes",
+    "camera": "竖构图微低角度平视，框入透光拉门与木地板纵深",
     "mood": "干练利落、严于律己、武者英武下的天然迟钝",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "卫宫邸宁静的清晨五点。魔术协会封印指定执行官巴泽特已经完成了五百次单手俯卧撑与深蹲。她穿着一套炭黑工装系带运动打底背心与拳击短裤，单膝跪在木地板的练习垫上。灰色的运动毛巾挂在颈后，她单手拉着毛巾擦拭从下巴滴落的汗珠，微湿的棕紫短发下是坚毅清爽的面容。看见起早准备早餐的你，她端正地点头致意——「早安。肌肉在清晨激活能最大程度维持对逆光剑斩击的反应神经……嗯？我这身打扮很失礼吗？抱歉，习惯了执行官基地的训练规程，我马上去换正装。」",
     "outfitId": "charcoal_boxing_cami_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,36 +40,39 @@
       "side_view"
     ],
     "promptTokens": [
-      "photo background",
-      "sunlit wooden guest room",
-      "kneeling on exercise mat",
-      "morning workout pause",
-      "steady calm breathing",
-      "polished timber floorboards",
-      "brushed metal water bottle",
-      "early golden sunbeams",
-      "floating morning dust motes",
-      "pale paper window screen",
-      "sideways tranquil gaze",
-      "strong relaxed shoulders",
-      "minimal quiet interior",
+      "1girl",
+      "solo",
+      "one knee",
+      "kneeling",
+      "exercise mat",
+      "wiping brow",
+      "small towel",
+      "looking away",
+      "morning",
+      "room",
+      "shoji screen",
+      "hardwood floor",
+      "water flask",
+      "stainless bottle",
+      "sunlight",
+      "calm expression",
+      "quiet rest",
+      "warm sunbeam",
+      "cool shadows",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
       "shallow depth of field",
-      "realistic home room",
-      "warm amber wood tones",
-      "crisp diagonal light",
-      "disciplined serene mood",
-      "low floor-level framing",
-      "gentle natural sweat sheen",
-      "clean airy morning",
-      "dark matte exercise mat",
-      "soft morning shadows",
-      "calm athletic composure",
-      "peaceful dawn solitude",
-      "fresh crisp daylight"
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "minimal interior",
+      "natural light"
     ],
     "negativeTokens": [],
-    "promptProse": "Fresh morning sunbeams slant warmly across the polished wooden floorboards of a sparse quiet guest room. Having just completed her dawn conditioning routine, she rests neatly on one knee atop a dark rolled-edge exercise mat, catching her breath with relaxed strong shoulders. One hand rests lightly near her collarbone as she pauses quietly, tilting her head sideways toward pale glowing paper windows streaked with early gold. A simple metal water bottle sits within easy reach beside the mat, anchoring the disciplined, serene stillness of early morning. Crisp dawn air and golden floor grain accentuate quiet athletic discipline in the tranquil room.",
-    "animaCaption": "She rests on one knee atop a dark exercise mat stretched across sunlit wooden floorboards in a quiet morning room. Relaxing her shoulders after training, she pauses to steady her breathing with one hand lifted softly toward her brow. Diagonal rays of early sunlight illuminate floating dust motes and warm polished timber grain around her. A brushed metal water bottle rests neatly beside the mat edge. Calm disciplined focus and crisp dawn brightness fill the minimal space.",
+    "promptProse": "Resting on one knee atop a rolled-out slate exercise mat, she presses a folded small cotton towel lightly against her brow with one hand while breathing steadily, her calm gaze fixed on the glowing paper window off-frame. Upper framing displays tall cedar-framed shoji sliding screens diffused with crisp cool-white early morning daylight. Below at the lower left, a matte stainless steel water flask sits upright firmly on the natural hardwood plank floor. Below at the lower right, the textured navy edge of the foam exercise mat curls slightly along gleaming timber grain. Soft golden sunrise beams cut across cool pale wood shadows in a calm vertical candid angle with shallow depth of field.",
+    "animaCaption": "Kneeling on one knee atop a dark exercise mat, she dabs her forehead gently with a small folded cotton towel. Her steady, composed gaze looks outward toward the bright translucent sliding screens beyond the frame. Overhead, tall wooden shoji lattices glow softly with filtered early morning sunlight. At the lower left rests an upright steel water flask, while the textured mat edge meets warm timber floorboards at lower right. Warm diagonal morning light contrasts with cool interior shadows in a clean vertical frame with shallow depth of field.",
     "nsfwTokens": [
       "dark grey tank top",
       "ribbed athletic camisole",
@@ -82,37 +85,37 @@
     "nsfwProse": "She wears a ribbed charcoal-grey tactical athletic camisole and black drawstring boxing sleep shorts fitted cleanly over her toned martial frame.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "dark exercise mat",
+        "caption": "tall cedar-framed shoji sliding screen glowing with morning daylight",
         "bbox": [
-          0.66,
-          0.1,
-          0.96,
-          0.88
-        ]
-      },
-      {
-        "caption": "metal water bottle",
-        "bbox": [
-          0.52,
-          0.72,
-          0.8,
-          0.86
-        ]
-      },
-      {
-        "caption": "sunlit window screen",
-        "bbox": [
-          0.06,
-          0.62,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "matte stainless steel water flask resting upright on hardwood floor",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "textured slate-blue foam exercise mat corner on timber grain",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

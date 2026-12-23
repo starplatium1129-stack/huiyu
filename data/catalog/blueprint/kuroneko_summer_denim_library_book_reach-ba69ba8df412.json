@@ -1,43 +1,106 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_summer_denim_library_book_reach",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2788,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kuroneko_summer_denim_library_book_reach",
     "characterId": "kuroneko",
     "outfitId": "sweet_casual_denim_summer_outfit",
-    "title": "五更琉璃 · 图书馆书架前牛仔短裙的垫脚偶遇",
+    "title": "五更琉璃 · 午后图书馆书架前的轻声寻书",
     "category": "Oreimo",
     "description": "阳光静谧的市立图书馆，琉璃换上罕见的甜美夏日便装——白色短袖泡泡袖上衣配牛仔半裙，踮起双脚伸手够取高层书架上的轻小说。",
-    "recommendedSize": "832x1216",
-    "location": "藏书丰富的安静图书馆过道",
-    "action": "双足踮起伸展右臂够取高处的书籍，白色短袖微微上提露出一截白皙纤腰，察觉到目光回眸羞嗔",
+    "recommendedSize": "1024x1536",
+    "location": "午后静谧阳光斜照的高大图书馆过道",
+    "action": "半蹲在矮木阅览凳前微微倾身，右手轻抽稳置在书架中层的厚皮书脊，听见脚步微偏头望向长廊尽头",
     "timeOfDay": "午后静谧时光",
     "lighting": "百叶窗透入的一道道斑马条纹阳光，木质书架充满书香氛围",
-    "camera": "仰视近全景，突出娇小身材与偶遇的心动瞬间",
+    "camera": "竖构图偏左纵深微仰，右侧预留成排高大木质书架与窗光，浅景深柔化背景",
     "mood": "青涩纯情，邻家心动",
-    "promptProse": "Kuroneko browses the quiet aisles of the municipal library on a bright summer afternoon, dressed in an uncharacteristically sweet casual outfit featuring a white puff-sleeve crop blouse and a high-waisted denim skirt. Standing on her tiptoes with one arm outstretched toward a high bookshelf, her top lifts slightly to reveal her fair waist. Startled by approaching footsteps, she turns around with a sharp, defensive blush.",
+    "promptProse": "She crouches lightly beside a low wooden library aisle stool, easing a thick clothbound volume partway out from a middle shelf with her right hand while turning her attentive gaze sideways down the sunlit corridor. Overhead, high recessed wooden ceiling beams filter soft golden afternoon bounce down into the quiet stacks. To the right, tall mahogany bookcases stretch smoothly backward, holding dense rows of muted matte spines. Along the bottom polished linoleum aisle, faint dusty sunbeams draw sharp pale rectangles across the floor. Warm afternoon sunlight balances cool shaded wooden aisle depths in serene vertical framing with shallow depth of field.",
     "promptTokens": [
-      "white puff sleeve blouse",
-      "denim mini skirt",
-      "reaching up for book",
-      "standing on tiptoes",
-      "exposed midriff",
-      "library bookshelf",
-      "bookshelves corridor",
-      "sunlight through blinds",
-      "wooden floor",
-      "startled blush",
-      "looking back"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "crouching",
+      "library",
+      "pulling book",
+      "afternoon sunlight",
+      "tall bookshelves",
+      "off-camera gaze",
+      "attentive expression",
+      "warm sunbeams",
+      "cool wood shadows",
+      "indoor",
+      "quiet mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reaching on tiptoes for a high volume among the library bookshelves, Kuroneko turns with a flustered, startled blush.",
+    "animaCaption": "Inside a quiet sunlit library aisle in the afternoon, she crouches gracefully beside a low wooden stool, slipping a hardcover book gently halfway off the wooden shelf while glancing attentively toward the sunny corridor end. High timber ceiling beams frame the upper space cleanly. To the right, tall rows of matte hardcover books recede gently above gleaming pale floor tiles below. Warm window sunbeams balance cool shaded library tones in candid vertical framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "high wooden ceiling beams glowing softly in daylight",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall mahogany bookcase section lined with matte volumes",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "sturdy low wooden library step stool in shadow",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished pale aisle flooring crossed by diagonal sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

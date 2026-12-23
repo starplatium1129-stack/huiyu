@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_book_return",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2998,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "horn_arknights_book_return",
     "characterId": "horn_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "她按书脊上的编号找到空位，将借来的书放回去。临走前，她又替旁边歪倒的两本书扶正。",
     "location": "晨光微斜的安静图书馆高耸书架旁",
-    "action": "坐靠在移动木梯矮阶上微微仰身，双手稳稳将厚重典籍推进木质书架空位",
+    "action": "坐靠在移动木梯矮阶上微微仰身，双手稳稳将厚重典籍推进木质书架空位。",
     "timeOfDay": "上午",
     "lighting": "书架间柔光",
-    "camera": "wide three-quarter environmental shot looking down the quiet aisle of towering oak bookshelves",
+    "camera": "竖构图低角度仰拍，高耸书架与木梯垂直延展，斜射晨光柔和照亮浮尘。",
     "mood": "认真",
     "sceneTags": [
       "standing",
@@ -26,40 +26,42 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "She perches steadily on the lower wooden step of a rolling library ladder inside a tall, sunlit archive aisle in the morning. Extending both hands carefully upward, she slides a clothbound hardcover volume neatly into an open slot between neatly ordered spines. Crisp slanted rays of daylight enter through arched upper windows, tracing faint dust motes across polished oak shelving and parquet floors. A small rolling cart holding two remaining reference volumes rests silently beside the ladder rail. Her eyes remain focused intently on the neat alignment of book edges, capturing disciplined, tranquil order.",
-    "animaCaption": "Perched neatly on the bottom steps of a wooden rolling ladder inside a quiet morning library, she leans upward toward the tall shelves. Both hands carefully slot a thick hardcover book smoothly back into its proper place among rows of leather spines. Slanted daylight streams across polished oak bookcases, revealing tiny suspended dust motes in the calm air. A wooden book cart waits beside the aisle floor with a couple of remaining volumes. Her calm focused gaze stays on the shelf row, emphasizing quiet diligence and airy depth.",
+    "promptProse": "Seated securely on a lower rung of the rolling wooden library ladder, she leans slightly upward while pushing a thick hardcover volume cleanly into an open shelf slot with both hands. Towering above her, tiers of dark walnut bookshelves rise toward warm coffered library ceilings. Dense rows of leather-bound volumes anchor the left bay, balanced on the right by a brass rail and slanted morning sunbeam cutting softly through dust. Along the lower edge, smooth parquet floorboards show warm diagonal bars of morning light. Golden morning rays contrast nicely against cool shadowed stack aisles in a vertical candid upward angle with shallow depth of field.",
+    "animaCaption": "She sits securely on a low step of a rolling wooden ladder, leaning gently upward to slide a heavy hardcover volume into place with both hands. Towering walnut bookshelves climb overhead beneath a quiet coffered ceiling. Rows of bound books stack neatly along the left, opposite a polished brass ladder rail gleaming in morning light on the right. Warm parquet floorboards span the bottom border with diagonal sunbeams. Golden morning light balances deep cool stack shadows in a vertical candid low-angle frame.",
     "promptTokens": [
-      "quiet library",
-      "morning daylight",
-      "tall oak bookshelves",
-      "rolling wooden ladder",
-      "perched pose",
-      "hardcover book",
-      "returning book",
-      "leather book spines",
-      "arched upper windows",
-      "slanted sunbeams",
-      "floating dust motes",
-      "parquet floor",
-      "wooden book cart",
-      "focused gaze",
-      "upward reach",
-      "neat alignment",
-      "serene order",
-      "disciplined mood",
-      "wide aisle perspective",
-      "three-quarter view",
-      "warm wood tones",
-      "cool window light",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "airy archive",
-      "peaceful atmosphere",
-      "crisp shadows",
-      "classic interior",
-      "quiet stillness"
+      "candid framing",
+      "low angle",
+      "sitting on ladder",
+      "looking up",
+      "shelving book",
+      "hardcover volume",
+      "two hands",
+      "focused expression",
+      "grand library",
+      "rolling wooden ladder",
+      "walnut bookshelves",
+      "coffered ceiling",
+      "brass rail",
+      "morning sunbeam",
+      "floating dust",
+      "parquet floor",
+      "quiet morning",
+      "warm gold light",
+      "cool shadows",
+      "calm diligence",
+      "soft contrast",
+      "tall architecture",
+      "natural light",
+      "interior calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
       0.28,
-      0.88,
-      0.68
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "oak bookshelves",
+        "caption": "High walnut bookshelf canopy beneath a coffered ceiling",
         "bbox": [
-          0.06,
-          0.04,
-          0.88,
-          0.44
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "hardcover book",
+        "caption": "Dense bay of weathered leather-bound books",
         "bbox": [
-          0.3,
-          0.4,
-          0.46,
-          0.56
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "wooden book cart",
+        "caption": "Polished brass library ladder rail catching morning sun",
         "bbox": [
-          0.56,
-          0.68,
-          0.92,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "Warm parquet wooden floorboards lined with diagonal light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

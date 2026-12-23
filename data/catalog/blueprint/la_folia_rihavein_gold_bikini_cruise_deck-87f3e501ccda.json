@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_gold_bikini_cruise_deck",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2743,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "la_folia_rihavein_gold_bikini_cruise_deck",
     "characterId": "la_folia_rihavein",
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "caption": "brass side table with silver ice bucket and sunglasses",
+        "caption": "brass side table with silver ice bucket",
         "bbox": [
           0.56,
           0.6,

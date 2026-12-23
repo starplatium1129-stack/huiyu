@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cecilia_bakery_scone_lesson",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 842,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "微俯身轻靠原木台面双手揉压面团，目光低垂专注观察面坯。",
     "adult": false,
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "flour-dusted rolling pin and biscuit cutter on oak",
+        "caption": "flour-dusted rolling pin",
         "bbox": [
           0.58,
-          0.56,
-          0.84,
-          0.86
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "stacked wicker bread baskets beside warm brick oven",
         "bbox": [
-          0.14,
-          0.02,
-          0.72,
-          0.28
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
         "caption": "stoneware mixing bowl holding wooden measuring spoons",
         "bbox": [
-          0.46,
-          0.68,
-          0.7,
-          0.9
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       }
     ]

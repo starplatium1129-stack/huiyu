@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_christmas_candle_cake",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19134,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mita_miside_christmas_candle_cake",
     "characterId": "mita_miside",
@@ -14,7 +14,7 @@
     "location": "挂满串灯与圣诞树装饰的温暖冬夜公寓客厅",
     "timeOfDay": "夜晚",
     "lighting": "跳跃的蜡烛微光与暖黄圣诞串灯交融，窗外是深蓝冬夜微雪与远处街灯",
-    "camera": "slightly elevated three-quarter view, candid wide shot, warm bokeh depth of field",
+    "camera": "竖屏略高斜拍抓拍，圣诞串灯与烛光营造温暖冬夜层次",
     "mood": "温馨、甜美、充满冬夜独处的亲密惊喜感",
     "adult": false,
     "sampleRating": "All",
@@ -22,7 +22,7 @@
     "animaStyleHint": "soft_daily_illustration",
     "description": "挂满串灯与圣诞树装饰的冬夜客厅里，她跪坐在暖灯圣诞树旁的矮桌边，双手捧着插满烛光的草莓蛋糕低头微笑。",
     "outfitId": "christmas_santa_dress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -36,35 +36,37 @@
       "warm"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "apartment",
+      "living room",
+      "christmas",
+      "winter night",
       "kneeling",
+      "dining table",
       "holding cake",
+      "strawberry cake",
+      "lit candles",
+      "candlelight",
+      "warm smile",
       "looking down",
-      "gentle smile",
-      "strawberry shortcake",
-      "lit birthday candles",
-      "low oak table",
-      "decorated christmas tree",
-      "ceramic dessert plates",
-      "brass forks",
-      "plaid linen cloth",
-      "wrapping paper scraps",
-      "pine needles",
-      "wooden nutcracker",
-      "steaming cocoa mug",
-      "frosted apartment window",
-      "falling snow outside",
-      "warm string lights",
-      "cozy living room",
-      "wood paneling",
-      "candlelight glow",
-      "cool blue night contrast",
-      "warm bokeh",
-      "rising smoke wisp",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "intimate holiday mood",
+      "looking away",
+      "christmas tree",
+      "fairy lights",
+      "glass ornaments",
+      "garlands",
+      "dark window",
+      "wooden tabletop",
+      "napkins",
+      "amber glow",
+      "festive",
+      "cozy",
+      "heartwarming",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
@@ -73,43 +75,52 @@
       "horror",
       "scary"
     ],
-    "promptProse": "She kneels warmly beside a low oak dining table near a glowing decorated pine tree, holding a frosted strawberry cake dotted with lit taper candles and looking down at the dancing flames with a gentle smile. Beside her elbows lie ceramic dessert plates, two brass forks, and a neatly folded plaid linen cloth. Torn wrapping paper scraps, pine needles dusted on the tabletop, and a tiny wooden nutcracker sit casually near a steaming mug of hot cocoa. The tinsel-draped Christmas tree sparkles softly to the left, a frosted apartment window showing drifting snow borders the right, and warm string lights drape across the cozy paneled background. Amber candlelight glows warmly against cool snowy-blue twilight while faint wax smoke curls upward in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She kneels beside a low oak table near a sparkling pine tree, gently holding a frosted strawberry cake glowing with lit candles while smiling downward. Ceramic dessert plates, two small forks, and a folded plaid linen cloth rest beside her. Scattered wrapping paper scraps, fallen pine needles, and a mug of steaming cocoa add natural holiday clutter. The lit Christmas tree rises on the left, a snowy winter window frames the right, and warm string lights stretch across the cozy background. Golden candlelight contrasts with deep blue night shadows as soft bokeh shimmers in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels happily beside the cozy dining table, holding a frosted strawberry cake glowing with slender lit candles between both hands while smiling warmly downward at the tiny golden flames. Overhead, draped warm fairy lights sparkle softly across quiet apartment ceiling corners filled with festive dusk glow. On the right, a tall decorated evergreen Christmas tree shimmers with glass ornaments and twinkling golden garlands beside dark curtained glass. Beneath the candlelit rim, polished wood table grain mirrors glowing amber wax reflections next to neat folded napkins. Warm golden candlefire contrasts cool dark winter window shadows in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels warmly by a wooden apartment table, presenting a candle-lit strawberry cake gently between her palms while smiling affectionately downward at the soft flames. Sparkling fairy lights drape evenly across the quiet upper wall. On the right, a decorated evergreen tree glitters with warm ornaments beside evening windows. Wood tabletop grain glows softly beneath in a festive vertical night scene. Warm golden candlefire contrasts cool winter night window shadows across the cozy dining corner in a vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.78
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "frosted strawberry cake glowing with lit candles on ceramic dish",
+        "caption": "draped warm fairy lights sparkling softly across dark ceiling edge",
         "bbox": [
-          0.56,
-          0.4,
-          0.8,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing decorated Christmas tree wrapped in warm string lights",
+        "caption": "decorated evergreen christmas tree glittering with glass ornaments",
         "bbox": [
-          0.06,
-          0.02,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "wrapped festive gift boxes resting beneath lower pine boughs",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished wood dining table catching warm golden candle glow",
+        "bbox": [
           0.88,
-          0.32
-        ]
-      },
-      {
-        "caption": "frosted apartment window showing drifting winter snow",
-        "bbox": [
-          0.08,
-          0.76,
-          0.56,
-          0.98
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

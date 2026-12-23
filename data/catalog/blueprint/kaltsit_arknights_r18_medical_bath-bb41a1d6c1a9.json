@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_medical_bath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 533,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "半靠在温热的池内石阶长凳上，一手轻搭微湿的瓷砖池沿，侧过头静静望向漂浮在蒸汽里的玻璃监测灯。",
+    "action": "半靠在温热的池内石阶长凳上，一手轻搭微湿的瓷砖池沿，侧过头静静望向漂浮在蒸汽里的玻璃监测灯",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Elevated diagonal wide shot looking across the pale tiled thermal basin, soft indirect ceiling strip lighting reflecting cleanly through swirling evening mist.",
+    "camera": "竖屏略高斜侧抓拍，借瓷砖水波反光与轻雾营造清冷层次",
     "category": "成人",
     "characterId": "kaltsit_arknights",
     "description": "成年凯尔希穿着湿白内衫靠在浴池的水下长凳，一手撑住瓷砖，另一手沿大腿内侧检查治疗线；蓝光映着水汽。",
@@ -33,38 +33,40 @@
       "wet skin"
     ],
     "outfitId": "white_bath_undershirt",
-    "promptProse": "Reclining quietly against the smooth submerged ledge of a private medical recovery bath, she lets one hand rest steadily along the glossy white ceramic coping at her side. Her other arm curves lightly downward through clear, gently rippling warm water tinted pale seafoam under recessed wall illumination. Wisps of quiet steam rise smoothly from the tiled basin, softening the crisp geometry of brushed-steel handrails and neatly arranged frosted glass bottles on an adjacent shelf. She turns her profile slightly away toward the muted amber glow of a recessed humidity gauge embedded in the tiled wall. The hushed clinical sanctuary holds a calm, contemplative stillness untouched by the noise of late-night corridors beyond the frosted door.",
+    "promptProse": "She leans halfway back along a warm submerged stone bench, resting one calm hand against the damp tiled rim while turning her head softly toward a glowing glass monitor drifting through mist. High above, indirect ceiling strip lights diffuse cleanly through quiet tendrils of rising thermal vapor. At the lower left, crisp pale ceramic pool edging glistens smoothly with neat trails of clear water droplets. At the lower right, serene aquamarine water ripples faintly with cool reflected telemetry light across submerged steps. Clinical cool turquoise brightness softens into velvety quiet night shadows in a crisp vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "medical bath room",
-      "nighttime",
-      "white ceramic tiles",
-      "reclining pose",
-      "submerged ledge",
-      "hand on tile rim",
-      "feline ears",
-      "silver-green hair",
-      "side gaze",
-      "off-camera gaze",
-      "calm expression",
-      "seafoam water",
-      "gentle ripples",
-      "rising steam",
-      "indirect strip lighting",
-      "steel handrails",
-      "frosted glass bottles",
-      "amber wall indicator",
-      "minimalist interior",
-      "quiet sanctuary",
-      "elevated diagonal shot",
-      "water reflections",
-      "cool soft palette",
-      "misty air",
+      "1girl",
+      "solo",
+      "reclining",
+      "sitting",
+      "indoor",
+      "tiled bath",
+      "thermal basin",
+      "night",
+      "steam",
+      "mist",
+      "white tile",
+      "ceramic ledge",
+      "calm water",
+      "aquamarine",
+      "ripples",
+      "looking away",
+      "profile",
+      "composed",
+      "serene",
+      "strip lighting",
+      "minimalist",
+      "cool blue",
+      "soft diffusion",
+      "glass light",
+      "quiet",
       "shallow depth of field",
-      "intimate serenity",
-      "clean geometry",
-      "anime illustration"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -78,40 +80,40 @@
     ],
     "timeOfDay": "夜晚",
     "title": "凯尔希 · 医疗部静水间",
-    "animaCaption": "Reclining quietly against the submerged ceramic ledge of a private medical recovery bath at night, she rests one hand along the smooth tiled rim. Clear seafoam-tinted water ripples gently around her submerged shoulder as fine ribbons of steam curl upward through cool indirect lighting. Brushed-steel handrails and frosted glass bottles line the minimalist white tile wall beside the basin. Her gaze drifts sideways toward a muted amber wall indicator recessed near the frosted doorway. Elevated diagonal framing captures hushed nocturnal serenity and glassy reflections.",
+    "animaCaption": "She rests calmly half-reclining on a submerged bench inside a quiet tiled thermal room, placing one hand lightly along the wet rim while looking aside toward faint mist-wrapped indicator lights. Soft indirect ceiling light strips glow evenly through pale drifting thermal steam overhead. Pale damp ceramic edges frame bottom left beside tranquil rippled aquamarine water on the right. Cool sterile blues harmonize with soft tranquil night shadows in a serene vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.26,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steel handrail",
+        "caption": "sleek matte ceiling light strips diffused gently through swirling mist",
         "bbox": [
-          0.26,
-          0.08,
-          0.64,
-          0.26
-        ]
-      },
-      {
-        "caption": "frosted glass bottles",
-        "bbox": [
-          0.34,
-          0.76,
-          0.6,
-          0.92
-        ]
-      },
-      {
-        "caption": "water ripples",
-        "bbox": [
-          0.66,
+          0.01,
+          0.04,
           0.16,
-          0.9,
-          0.84
+          0.96
+        ]
+      },
+      {
+        "caption": "a pale ceramic pool ledge glistening with neat droplets of steam",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "calm aquamarine thermal water rippling beneath glowing glass indicators",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

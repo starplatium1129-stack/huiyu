@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_morning_camisole_window_stretch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2726,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "viper_nikke_morning_camisole_window_stretch",
     "characterId": "viper_nikke",
@@ -12,45 +12,48 @@
     "title": "毒蛇 · 晨曦窗纱的初醒微风",
     "category": "私密温存",
     "description": "清晨的阳光穿过轻盈飘动的薄纱窗帘洒满卧室，她坐在软垫窗台边沿微微后仰舒展肩背，目光懒散地望向窗外初升的淡金天光。",
-    "action": "坐在软垫窗台边微微后仰舒展肩背，目光懒洋洋望向晨曦窗外",
-    "recommendedSize": "1536x960",
+    "action": "坐在软垫窗台边微微后仰舒展肩背，目光懒洋洋望向晨曦窗外。",
+    "recommendedSize": "1024x1536",
     "location": "阳光充盈的豪华公寓卧室窗边",
     "timeOfDay": "morning",
     "lighting": "晨光穿透半透明纱帘在柔软床铺与木地板上铺开温暖柔光",
-    "camera": "略微抬高的四分之三角度广角构图，飘动窗纱营造轻盈呼吸感",
+    "camera": "竖构图略高斜侧近景，飘动窗纱营造轻盈通透呼吸感",
     "mood": "慵懒、柔媚、晨间微暖的呼吸",
-    "promptProse": "She sits relaxed along a wide cushioned window seat with her hands braced softly behind her as she stretches gently, looking out the bright window to the side through billowing white sheer curtains. A smooth low bedside table holds a frosted crystal vase of pale tulips beside a ceramic mug and a small glossy magazine. Stray sunlit dust motes, a softly rumpled blanket edge, and a tiny perfume bottle rest nearby across the pale linen cushion. Tall sunlit balcony doors frame the left wall while a plush minimalist bed and framed art recede toward the right interior. Warm golden dawn light glows tenderly across floating curtains in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits relaxed along the broad cushioned window ledge leaning lightly back to stretch her shoulders gracefully, gazing lazily outward through sunlit glass toward the bright city morning sky. High above, tall pale sheer curtains billow effortlessly across clean architectural ceiling tracks drenched softly in golden early morning sunlight. Along the left side, luminous misty city skyscrapers shimmer faintly behind sparkling window panes beside a delicate potted indoor fern. Across the lower edge, smooth pale oak apartment flooring gleams cleanly beneath the built-in upholstered window seat edge. Airy golden morning rays soften cool pale blue sky shadows across the serene room, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "sitting on window seat",
-      "stretching",
+      "solo",
+      "seated on ledge",
+      "leaning back",
+      "stretching shoulders",
+      "lazy morning gaze",
       "looking out window",
-      "sheer curtains",
-      "morning sunlight",
-      "bedroom interior",
-      "cushioned seat",
-      "tulip vase",
-      "ceramic mug",
-      "magazine",
-      "dust motes",
-      "soft blanket",
-      "perfume bottle",
-      "balcony door",
-      "minimalist bed",
-      "framed art",
-      "golden dawn",
-      "warm glow",
-      "soft shadows",
-      "airy atmosphere",
-      "lazy morning",
+      "bright luxury apartment",
+      "padded window seat",
+      "billowing sheer curtains",
+      "tall sunlit windows",
+      "golden morning sunlight",
+      "pale city skyline",
+      "sparkling glass panes",
+      "potted green fern",
+      "pale oak flooring",
+      "built in bench edge",
+      "warm sunrise glow",
+      "cool pale sky",
+      "airy fresh morning",
+      "vertical composition",
       "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft dreamy bokeh",
+      "peaceful awakening",
+      "bright calm interior",
+      "natural breeze"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits relaxed on a cushioned window seat stretching gently back, looking out through billowing sheer curtains. A bedside table holds a tulip vase, a ceramic mug, and a glossy magazine. Dust motes, a rumpled blanket, and a tiny bottle dot the cushion. Sunlit balcony doors frame the left wall, while a plush bed and art recede right. Warm golden dawn light glows softly across billowing sheer curtains and dust motes in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated comfortably on a bright apartment window ledge stretching lightly backward, she gazes lazily out through glowing morning glass toward the pale skyline. Billowing sheer curtains float gracefully across tall sunlit panes high overhead. To the left, shimmering distant towers appear beside a small green fern above pale oak flooring below. Warm golden sunrise balances crisp cool daylight hues in a slightly elevated vertical candid shot with soft airy bokeh and shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,36 +71,45 @@
       "cowboy_shot"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "billowing white sheer curtains glowing brightly in golden morning sun",
+        "caption": "tall billowing sheer white curtains glowing in golden sunrise",
         "bbox": [
-          0.06,
-          0.02,
-          0.84,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a frosted crystal vase of pale tulips on a low bedside table",
+        "caption": "hazy morning city skyline visible beyond sparkling window glass",
         "bbox": [
-          0.54,
+          0.21,
+          0.01,
           0.64,
-          0.84,
-          0.86
+          0.28
         ]
       },
       {
-        "caption": "a plush minimalist bed draped with a softly rumpled blanket",
+        "caption": "small potted indoor green fern resting on bright ledge",
         "bbox": [
-          0.36,
-          0.72,
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth pale oak apartment flooring beneath padded window seat",
+        "bbox": [
           0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_magic_library",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 106,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "frieren_magic_library",
     "title": "芙莉莲 · 魔法书研究",
@@ -12,10 +12,10 @@
     "characterId": "frieren",
     "description": "古老图书馆的高耸书架间浮动着微尘，悬浮的魔法阵在泛黄古籍上方散发出幽蓝的辉光。寿命逾千年的精灵魔法使推了推耳边的白发，专注地研读着失传的民间魔导书——「这是能把温红茶变成甜葡萄汁的魔法。虽然看似没什么用处，但辛美尔当年……一定会觉得很有趣吧。」",
     "location": "高耸拱顶与悬浮古籍环绕的幽静魔法图书馆",
-    "action": "盘腿坐在宽大的雕花石台上，怀中摊开厚重皮革魔法书，指尖轻划泛起淡蓝荧光的古奥术式。",
+    "action": "盘腿坐在宽大的雕花石台上，怀中摊开厚重皮革魔法书，指尖轻划泛起淡蓝荧光的古奥术式",
     "timeOfDay": "白天",
     "lighting": "高窗暖日光，微蓝法阵只照书页",
-    "camera": "Low-angle wide shot emphasizing towering vaulted bookshelves and drifting cyan runes glowing around her small seated figure.",
+    "camera": "竖幅偏右构图，左侧高耸弧形书架与光柱微尘纵深延展，前景石台柔和虚化",
     "mood": "静谧求知",
     "sceneTags": [
       "library",
@@ -29,73 +29,84 @@
       "warm_light",
       "medium_shot"
     ],
-    "promptProse": "Seated cross-legged atop a carved stone reading plinth inside an immense vaulted magic library, she leans calmly over an ancient leather-bound grimoire resting open across her lap. As her pale slender fingers trace worn silver ink lines down the parchment, delicate cyan geometric runes lift smoothly into the air and orbit gently around her shoulders. Soft arcane illumination washes over her silver twin-tails, pointed elf ears, and serene distant gaze absorbed in the floating equations. Massive oak shelves spiral upward toward stained lancet windows filtering pale dusty shafts of daylight across thousands of aged spines. Floating brass astrolabes and stacked parchment scrolls complete the timeless hush of endless arcane scholarship.",
+    "promptProse": "She sits cross-legged atop a broad carved stone plinth, balancing an open leather-bound grimoire securely across her lap as one fingertip gently traces pale blue glowing runes across the parchment. High overhead, ribbed wooden vaults suspend quiet orbs of soft floating light above drifting motes of dust. Along the left side, towering shelves of aged mahogany crowd tightly with weathered spines, descending toward bundled parchment scrolls resting beside a small brass astrolabe. Beneath her seat, smooth pale stone catches quiet diagonals of afternoon warmth contrasting against cool dusty shadow. Luminous cyan rune glow harmonizes with golden library sunbeams in peaceful vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "reading",
+      "open book",
+      "grimoire",
+      "glowing runes",
+      "tracing page",
+      "looking down",
+      "calm expression",
       "magic library",
-      "daytime",
-      "vaulted ceiling",
-      "tall bookshelves",
-      "seated cross-legged",
-      "stone plinth",
-      "open grimoire",
-      "floating cyan runes",
-      "silver twin-tails",
-      "elf ears",
-      "absorbed gaze",
-      "off-camera gaze",
-      "tracing parchment",
-      "glowing arcane circle",
-      "dusty sunbeams",
-      "arched windows",
+      "wooden vault",
+      "floating lights",
+      "bookshelves",
+      "leather tomes",
       "parchment scrolls",
       "brass astrolabe",
-      "cool cyan glow",
-      "warm wood tones",
-      "low-angle vertical",
-      "vast architectural scale",
-      "timeless atmosphere",
-      "drifting light motes",
-      "detailed spines",
-      "mystical mood",
+      "stone plinth",
+      "dust motes",
+      "sunbeams",
+      "cyan glow",
+      "warm wood light",
+      "cool shadows",
+      "quiet study",
+      "candid framing",
       "shallow depth of field",
-      "anime illustration"
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
     "outfitId": "sfw_archive_travel_robe",
-    "animaCaption": "Seated cross-legged on a carved stone plinth inside a towering vaulted magic library, she studies an ancient open grimoire across her lap. Pale fingers trace glowing silver ink along the parchment as delicate cyan runes drift upward around her shoulders. Cool arcane radiance illuminates her silver twin-tails, elf ears, and quiet absorbed gaze directed at the text. Towering oak bookshelves spiral toward high arched windows shedding dusty daylight across aged volumes. Low-angle vertical framing captures vast scale and timeless magical stillness.",
+    "animaCaption": "She sits cross-legged on a wide stone study plinth, holding a thick open grimoire across her lap while tracing softly glowing cyan runes with one fingertip. Overhead, soaring timber arches cradle gently floating light orbs amidst shimmering dust. Tall mahogany bookshelves line the left side above stacked antique scrolls and a quiet brass astrolabe, grounded by sunlit stone below. Cool arcane blue glow balances warm golden library light in a calm vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.36,
-      0.28,
-      0.88,
-      0.72
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "floating runes",
+        "caption": "arched wooden library ceiling lined with floating pale light orbs",
         "bbox": [
-          0.18,
-          0.16,
-          0.56,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open grimoire",
+        "caption": "towering mahogany bookshelf stacked tightly with weathered leather tomes",
         "bbox": [
-          0.62,
-          0.34,
-          0.82,
-          0.68
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "arched window",
+        "caption": "stacked antique parchment scroll bundle resting beside brass astrolabe",
         "bbox": [
-          0.04,
-          0.3,
-          0.32,
-          0.7
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "broad carved stone study plinth dusted with soft golden sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_02",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 310,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medea_caster_r18_b7_02",
-    "title": "美狄亚 · 工房药草汤池的夜光",
+    "title": "工房药草汤池的夜光",
     "category": "水光湿身",
     "characterId": "medea_caster",
     "description": "深夜幽静的古代炼金工房汤池里，她安静倚靠在微温石壁旁，飘浮的药草花瓣与淡紫水晶灯映亮水面微光。",
@@ -15,7 +15,7 @@
     "action": "安静地斜倚在石砌药草汤池的温润内壁旁，指尖轻拨浮着紫瓣的水波，微微仰头望向石顶垂下的淡紫微光水晶。",
     "timeOfDay": "night",
     "lighting": "紫色魔导水晶与暖黄油灯在水汽间交错，石墙泛出古老神秘的青铜暗影。",
-    "camera": "微斜侧景低角度构图，借由漂浮药草与水晶光斑突出神秘柔和感。",
+    "camera": "竖屏微斜低角抓拍，借漂浮药草与水晶光斑突出神秘柔和感，浅景深。",
     "mood": "迷醉、宁静、带着远离尘嚣的魔法夜色与安详。",
     "sceneTags": [
       "wet",
@@ -30,40 +30,41 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "She rests leaning her shoulder against the warm carved stone wall of a secluded alchemy herb bath late at night, trailing one hand through floating pale blossoms while tilting her gaze upward toward shimmering violet crystal lamps suspended overhead. Arranged along the wide damp coping sit an engraved glass potion flask, a ceramic mortar with crushed herbs, and a brass oil dish glowing faintly. workshop clutter fills the dim corner, including dried lavender bundles hanging above a shelf, mineral droplets glistening on stone mortar edges, curling ribbons of aromatic steam, and glowing dust particles rising slowly. Left, mossy stone arches frame stacked leather tomes, right, faint violet runes illuminate calm water ripples, and behind, dark arched vaults retreat into misty shadow. Enchanted lavender light contrasts with sparse amber oil flames, in a candid low angled perspective.",
+    "promptProse": "She leans serenely against the warm smooth curve of a stone herbal bath pool, trailing one fingertip lightly through purple petals floating on the water while tilting her head softly toward glowing crystals overhead. High above, faceted pale amethyst crystal clusters hang naturally from a damp arched cavern ceiling casting soft lavender speckles. Along the lower left corner, fragrant dried lavender blossoms drift atop dark emerald ripples beside the mossy stone rim. At the lower right edge, small glass apothecary vials sit carefully arranged beside a steaming brass incense burner. Ethereal lavender crystal radiance contrasts softly with warm amber steam highlights in a vertical candid angle with gentle shallow depth of field.",
     "promptTokens": [
-      "alchemy workshop",
-      "herb bath",
-      "night",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "alchemy bath",
       "stone pool",
-      "leaning on wall",
-      "off-camera gaze",
-      "looking up",
+      "purple petals",
+      "amethyst crystals",
+      "cavern ceiling",
+      "herbal water",
       "floating blossoms",
-      "trailing hand",
-      "aromatic steam",
-      "violet crystal lamp",
-      "potion flask",
-      "ceramic mortar",
-      "crushed herbs",
-      "brass oil dish",
-      "dried lavender",
-      "stone arches",
-      "leather tomes",
-      "faint glowing runes",
-      "dark vaults",
+      "apothecary vials",
+      "brass burner",
+      "rising steam",
+      "mossy rim",
+      "reclining posture",
+      "trailing fingers",
+      "upward gaze",
+      "candid framing",
       "lavender glow",
-      "amber oil flame",
-      "mystical calm",
-      "ancient magic",
-      "candid low angle",
-      "angled framing",
-      "wet stone texture",
-      "glowing dust",
-      "serene solitude"
+      "warm amber",
+      "mystic refuge",
+      "soft bokeh",
+      "rippling surface",
+      "midnight calm",
+      "ancient stone",
+      "tranquil mood",
+      "dim cavern",
+      "soft speckles",
+      "soothing haze"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,39 +79,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She leans calmly against the stone wall of an alchemy herb bath at night, trailing one hand among floating blossoms while gazing up at shimmering violet crystal lamps. A glass potion flask, ceramic mortar, and brass oil dish rest on the damp coping. Hanging dried lavender, glowing dust, and aromatic steam enrich the space. Stone arches and tomes line the left, faint runes shimmer on the right, and dark vaults fade behind her. Lavender light meets warm oil flames in a candid angled frame.",
+    "animaCaption": "Resting against the curved inner rim of a stone herbal bath, she brushes purple petals across the calm water while looking upward. Hanging amethyst crystal formations glow delicately along the vaulted stone ceiling above. Dark herbal ripples carry floating lilac petals past the lower left pool edge. Small glass vials rest neatly beside a warm brass burner along the lower right ledge. Soft violet crystal glow mingles with quiet steam in a serene vertical composition.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "engraved glass potion flask and ceramic mortar on stone rim",
+        "caption": "damp arched stone vault hung with glowing pale amethyst crystals",
         "bbox": [
-          0.58,
-          0.68,
-          0.84,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "hanging dried lavender bundles above glowing brass oil dish",
+        "caption": "dark emerald thermal water dotted with floating purple flower petals",
         "bbox": [
-          0.12,
-          0.06,
-          0.56,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "shimmering violet crystal lamp illuminating drifting steam",
+        "caption": "tiny glass apothecary vials standing beside warm brass incense burner",
         "bbox": [
-          0.09,
-          0.66,
-          0.34,
-          0.86
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

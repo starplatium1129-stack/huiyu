@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_tatami_fox_tail_lift_doggystyle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1075,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "安静侧坐在道场实木长凳边缘，一手轻按温润木面，另一手轻理身畔漆木收纳盒，目光低垂望向榻榻米月影",
+    "action": "安静侧坐在道场实木长凳边缘，一手轻按温润木面，另一手轻理身畔漆木收纳盒，目光低垂望向榻榻米月影。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略低角度的四分之三侧面广角，纸窗几何光影与深色木柱层次井然",
+    "camera": "竖构图略低角度斜侧近景，纸窗几何光影与深色木柱层次井然",
     "category": "深层欢愉",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -34,38 +34,40 @@
       "masturbation"
     ],
     "outfitId": "dojo_training",
-    "promptProse": "She sits quietly upon the smooth edge of the solid cedar bench in the silent late-night dojo, resting one hand on the dark wood grain while looking down thoughtfully at the pale moonlight stripes across the tatami mats. A lacquered wooden storage box sits beside a neatly rolled bamboo scroll and a small stoneware tea cup near the far corner of the bench. Stray wood dust, folded linen cloths, and a resting wooden training token lie cleanly arranged along the floor edge. To the left, translucent shoji paper screens glow faintly under cool silver moonlight; to the right, towering cedar pillars frame a shadowed alcove holding a rack of resting practice rods in the background. Stark silvery light carves crisp geometric grid shadows across deep tranquil shade in a low-angle three-quarter candid wide shot with composed depth of field.",
+    "promptProse": "She sits calmly sideways along the polished edge of a dark hardwood dojo bench, pressing one palm gently on the timber while tidying a glossy lacquer storage box with her other hand as she gazes down at moonlit shadows. High above, dark cedar roof beams intersect pale plaster transoms framed cleanly by soft silvery moonlight streaming through high clerestory openings. Along the right flank, translucent shoji lattice screens glow with cool nocturnal silver casting crisp geometric bars beside a vertical hinoki pillar. Across the lower frame, woven rush tatami mats meet darkened edge borders streaked gently by pale rectangular moonlight patterns. Crisp silver moonlight contrasts sharply with deep warm cedar shadows, photographed from a low vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
+      "1girl",
+      "solo",
+      "seated sideways",
+      "hardwood dojo bench",
+      "hand on wood",
+      "lacquer storage box",
       "looking down",
-      "solid cedar bench",
-      "tatami mats",
-      "shoji paper screens",
-      "lacquered wood box",
-      "rolled bamboo scroll",
-      "stoneware tea cup",
-      "folded linen cloth",
-      "wooden token",
-      "cedar pillars",
-      "shadowed alcove",
-      "wooden practice rods",
-      "late-night dojo",
+      "serene expression",
+      "midnight dojo",
+      "shoji lattice screens",
       "silver moonlight",
-      "geometric grid shadows",
-      "deep tranquil shade",
-      "wood grain texture",
+      "geometric window shadows",
+      "dark cedar beams",
+      "hinoki wooden pillar",
+      "pale plaster wall",
+      "woven tatami mats",
+      "tatami border trim",
+      "quiet contemplation",
+      "cool moonlight",
+      "warm dark wood",
+      "vertical composition",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
       "minimalist interior",
-      "cool palette",
-      "still atmosphere",
-      "calm focus",
-      "traditional architecture",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "composed depth of field",
-      "cinematic silence"
+      "crisp shadows",
+      "still night mood",
+      "traditional architecture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dojo",
@@ -81,40 +83,49 @@
     ],
     "timeOfDay": "深夜",
     "title": "星见雅 · 深夜道场长凳的静思",
-    "animaCaption": "She sits on the solid cedar bench in the silent dojo, resting one hand on the wood while looking down at moonlit tatami mats. A lacquered box, bamboo scroll, and stoneware cup sit near the far bench corner. Folded linen cloths and a wooden token rest neatly along the floor edge. Shoji screens glow softly on the left, while cedar pillars frame a rack of practice rods on the right. Crisp silver moonlight casts geometric shadows in a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "In the stillness of a moonlit midnight dojo, she perches sideways on a smooth hardwood bench resting one hand on a lacquer box while contemplating pale floor shadows. Dark timber rafters cross the upper plaster wall above translucent shoji lattice windows. Along the right side, cool silver light filters past dark pillars down onto woven rush tatami mats below. Chilly moonlight balances rich cedar wood tones in a low vertical candid composition with soft natural bokeh and shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.35,
-      0.9,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "translucent shoji screen glowing with silver moonlight",
+        "caption": "dark cedar ceiling beams crossing pale plaster wall",
         "bbox": [
-          0.06,
-          0.04,
-          0.72,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "lacquered wooden box and stoneware cup on bench",
+        "caption": "translucent shoji lattice screen glowing with silver moonlight",
         "bbox": [
-          0.6,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "vertical hinoki wood pillar beside sliding screen track",
+        "bbox": [
           0.66,
-          0.84,
-          0.88
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "shadowed rack of wooden practice rods against alcove",
+        "caption": "woven rush tatami mats patterned with geometric moonlight",
         "bbox": [
-          0.14,
-          0.72,
-          0.6,
-          0.94
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

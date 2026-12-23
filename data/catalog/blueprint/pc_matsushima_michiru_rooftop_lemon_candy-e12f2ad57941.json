@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_matsushima_michiru_rooftop_lemon_candy",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3930,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_matsushima_michiru_rooftop_lemon_candy",
     "characterId": "matsushima_michiru",
@@ -81,30 +81,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a glowing yellow lemon drop and its fluttering wrapper pressed on the ledge",
+        "caption": "a glowing yellow lemon drop on the ledge",
         "bbox": [
-          0.46,
-          0.48,
-          0.62,
-          0.68
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "a sun-warmed concrete parapet beneath a tall rooftop chain-link fence",
         "bbox": [
-          0.22,
-          0.02,
-          0.94,
-          0.96
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "a glittering coastal bay framed by coral-lit cumulus clouds",
         "bbox": [
-          0.04,
-          0.56,
-          0.52,
-          0.98
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_r18_castle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 161,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "illyasviel_r18_castle",
     "title": "伊莉雅 · 古堡书房的冬夜壁炉",
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "steaming mug of cocoa and open illustrated book on low stool",
+        "caption": "steaming mug of cocoa",
         "bbox": [
           0.6,
           0.68,
@@ -98,7 +98,7 @@
         ]
       },
       {
-        "caption": "arched gothic window with frost and falling winter snow",
+        "caption": "arched gothic window with frost",
         "bbox": [
           0.09,
           0.7,

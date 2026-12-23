@@ -1,35 +1,56 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_icefield_march",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 722,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "扛着熔光大剑稳步前行",
-    "camera": "full body",
+    "action": "单膝屈蹲于覆着薄雪的玄武岩台边稍作停歇，双手稳稳撑住斜插雪地的巨剑护手，侧眸冷峻远望漫天风雪",
+    "camera": "冷暖对比侧角竖屏抓拍，冰川冷蓝天幕与剑锋余烬对比鲜明",
     "category": "塔罗斯科幻",
     "characterId": "laevatain_arknights",
     "description": "终末地工业开辟的极寒冰原之上，莱瓦汀单手扛着散发着耀眼熔岩赤芒的重型动力大剑，沉重的战靴在厚厚的坚冰上踩出阵阵白雾。她甩开火红色层次发束回眸露出狂放好战的笑容——「冰原的严寒根本不值一提！管理员，前方的侵蚀体巢穴已经锁定，看我一剑把它们全部烧成灰烬！」",
     "id": "laevatain_arknights_icefield_march",
     "lighting": "pale ice light with warm sword glow",
-    "location": "塔罗斯-II 冰原",
+    "location": "辽阔苍茫的极地冰原风雪岩台",
     "mood": "炽烈与寒冰",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Laevatain carries her greatsword on one shoulder and glances back at the viewer while striding across the ice. Its molten glow warms the edge of her hair against the pale frozen landscape.",
+    "promptProse": "She kneels on one knee atop a snow-dusted basalt ledge, gripping the crossguard of a heavy greatblade planted firmly in frost while turning her cool gaze sideways across blowing snow off-camera. Overhead stretches a stark glacier-blue winter sky swirled with sweeping silver snow clouds and icy wind streaks. Along the left side rise jagged frost-rimmed mountain ridges fading softly into pale arctic mist. Beneath her lie dark volcanic basalt stones speckled with crisp snowdrifts illuminated subtly by warm amber embers. Fierce cool glacial blue contrasts vividly with dark orange ember warmth in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "greatsword",
-      "walking",
-      "snow",
-      "icefield",
-      "full body",
-      "sword over shoulder",
-      "looking back",
-      "glowing blade",
-      "reflected light"
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee down",
+      "gripping sword hilt",
+      "looking away",
+      "stoic expression",
+      "polar icefield",
+      "basalt ledge",
+      "blowing snow",
+      "glacier blue sky",
+      "snow clouds",
+      "jagged mountain ridges",
+      "arctic mist",
+      "volcanic rock",
+      "snowdrifts",
+      "orange embers",
+      "wind streaks",
+      "cold atmosphere",
+      "epic mood",
+      "cool warm contrast",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "dramatic light",
+      "high detail"
     ],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "icefield",
       "snow",
@@ -39,7 +60,51 @@
       "frost"
     ],
     "timeOfDay": "白天",
-    "title": "莱瓦汀 · 冰原行军",
-    "animaCaption": "The greatsword rests on one shoulder as she looks back while striding across the ice."
+    "title": "莱瓦汀 · 冰原行军的赤焰余光",
+    "animaCaption": "Pausing briefly on one knee atop a windswept basalt ledge, she braces both hands against the hilt of a greatblade driven into frost while gazing sideways into blowing arctic snow. A cold glacier-blue sky swirls high above jagged ice-capped mountain peaks fading into pale mist. Dark volcanic stones and crisp snowdrifts anchor the foreground beside faint orange embers. Harsh polar blue meets glowing ember warmth inside a dramatic vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "a stark glacier-blue winter sky swept with drifting silver snow clouds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "jagged frost-covered mountain peaks receding into pale arctic mist",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "wind-carved snowdrifts banked tightly against dark volcanic stone",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark frost-dusted basalt rock ledges speckled with faint amber embers",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

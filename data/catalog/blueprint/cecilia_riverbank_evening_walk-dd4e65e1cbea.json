@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "cecilia_riverbank_evening_walk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 843,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "提着草帽散步，晚风拂过裙摆",
+    "action": "她安静坐在临水低矮石砌护栏旁，双手轻轻捧住搁在膝侧的一顶编织草帽边缘，微微转头望向晚风吹皱的金色河面与远处石桥。",
     "adult": false,
-    "camera": "full-body shot",
+    "camera": "宽幅横向黄昏构图，人物居于画面左侧，右侧铺展弯曲河道、古朴石桥与染成暖橘的晚霞云层，浅景深温柔自然。",
     "category": "日常羁绊",
     "characterId": "saint_cecilia",
     "compositionIntent": "group",
@@ -18,27 +18,45 @@
     "description": "夕阳西下的清凉河畔草坡上，塞西莉亚提着草帽赤脚踩在柔软的浅草间，晚风吹拂着她轻盈的白色长裙。她转过身拉住你的手，翠绿眼眸中映着整片晚霞——「镇上的人们都说圣女带来了奇迹……但对我而言，能遇到劳伦斯才是世界上最棒的奇迹。」",
     "id": "cecilia_riverbank_evening_walk",
     "lighting": "golden_hour",
-    "location": "小镇河畔",
+    "location": "晚霞映照的小镇河畔青石堤岸",
     "mood": "温柔细腻",
     "negativeTokens": [],
     "outfitId": "sfw_riverbank_sundress_barefoot",
-    "promptProse": "Cecilia walks barefoot along the riverbank, straw hat in one hand and the other linked with Lawrence's. Her mint-green hair and ankle-length white sundress catch the gold light, while Lawrence's short dark hair and charcoal pastor's coat are in profile beside her. The full-body view includes their joined hands and the evening water behind them.",
+    "promptProse": "She sits comfortably along the broad stone lip of the riverbank parapet, holding the brim of a woven straw hat steadied lightly on her lap while she gazes sideways toward the rippling golden river with a peaceful evening smile. Tufts of soft riverside clover and smooth worn cobbles trace the curved promenade curving smoothly toward the water's edge. Downstream, a mossy single-arch stone bridge spans the calm current where warm cloud reflections scatter gently across the surface. Low tiled town rooftops and slender cypress silhouettes line the far bank beneath deepening peach dusk. Warm apricot sunset light contrasts gracefully against cool lavender twilight shadows along the masonry, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "couple",
-      "riverbank",
-      "holding hands",
-      "sunset",
-      "full body",
-      "walking",
-      "barefoot",
-      "holding hat",
-      "wind",
-      "windblown clothes",
-      "water reflection"
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "seated on parapet",
+      "holding straw hat",
+      "looking sideways",
+      "gentle smile",
+      "evening breeze",
+      "stone riverbank",
+      "mossy bridge",
+      "calm river",
+      "sunset reflection",
+      "wild clover",
+      "cobblestone path",
+      "distant rooftops",
+      "cypress trees",
+      "dusk clouds",
+      "golden hour",
+      "outdoor",
+      "warm apricot light",
+      "cool lavender shadow",
+      "soft contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "weathered stone texture",
+      "natural grain",
+      "peaceful twilight"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "riverbank",
       "golden_hour",
@@ -50,7 +68,42 @@
       "flowers"
     ],
     "timeOfDay": "evening",
-    "title": "塞西莉亚 · 河畔黄昏散步",
-    "animaCaption": "Barefoot Cecilia carries the straw hat in one hand and takes Lawrence's hand with the other. Lawrence has short dark hair and a dark pastor's coat; her white sundress moves in the river breeze beside him."
+    "title": "塞西莉亚 · 河畔黄昏的微风小憩",
+    "animaCaption": "In a wide horizontal dusk scene, she rests on a low stone riverbank ledge, gently steadying a woven straw hat across her lap as she looks out over the glowing evening river with a calm smile. Mossy stones and slender riverbank grasses trace the quiet promenade leading toward a curved stone bridge. Warm sunset clouds shimmer gently across the water beside dark distant rooftops on the far shore. Soft apricot sunlight contrasts against cool lavender dusk shadows, creating nostalgic warmth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "moss-covered arched stone bridge spanning calmly across glistening river",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "woven straw hat resting flat on weathered stone ledge edge",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "soft apricot cloud band drifting smoothly above slender cypress tops",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

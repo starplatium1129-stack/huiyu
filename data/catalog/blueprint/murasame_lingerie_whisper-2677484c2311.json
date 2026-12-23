@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "murasame_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3294,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "murasame_lingerie_whisper",
     "characterId": "murasame",
-    "title": "丛雨 · 神刀微鸣的灵体傲娇",
+    "title": "丛雨 · 神社内殿的月夜傲娇",
     "category": "私密内衣",
-    "action": "飘浮盘坐在半空中，双手抱胸神气活现，娇小脚尖轻点虚空，金瞳微嗔，发带随灵力飘摇，脸颊鼓起可爱的弧度。",
-    "location": "丛雨神社神圣内殿，古老神刀静静供奉在紫檀木刀架上，御币微颤",
+    "action": "静谧月夜，她盘坐在抛光木台边缘，双臂轻抱胸前微微鼓起脸颊，眼神略带傲娇地斜睨身旁神木",
+    "location": "月光洒入的古朴神社内殿木廊深处",
     "timeOfDay": "神社静谧月夜",
     "lighting": "窗外如霜的皎洁月色，配合神刀散发的淡淡金白灵力辉光，将整座木殿笼罩在神话氛围中",
-    "camera": "low angle, wide shot",
+    "camera": "竖构图低角度仰拍微斜，清冷月光与暖色纸灯余韵交织，浅景深",
     "mood": "灵动可爱、童颜神明的傲娇与跨越数百年的亲昵依恋",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "丛雨神社神圣内殿，古老神刀静静供奉在紫檀木刀架上，御币微颤。飘浮盘坐在半空中，双手抱胸神气活现，娇小脚尖轻点虚空，金瞳微嗔，发带随灵力飘摇，脸颊鼓起可爱的弧度。 她微微抬眸轻语——“呼哈哈！即便吾是寄宿在神剑里的灵体，也是有女孩子的矜持的！不过……看在汝是主人的份上，特许汝再看一眼吧！”",
     "outfitId": "spirit_sarashi_haori",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,41 @@
       "low_angle"
     ],
     "promptTokens": [
-      "floating",
-      "indian style",
-      "crossed arms",
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "arms crossed",
       "pout",
-      "looking down",
-      "shrine interior",
-      "wooden hall",
-      "katana on stand",
-      "gohei",
-      "spiritual glow",
-      "moonlight",
+      "looking away",
+      "side glance",
       "night",
+      "moonlight",
+      "indoors",
+      "shrine",
+      "tatami",
+      "cypress wood",
+      "wooden beam",
+      "sacred rope",
+      "wooden stand",
+      "paper lantern",
+      "warm glow",
+      "cool moonlight",
+      "shadows",
+      "calm mood",
+      "playful",
       "low angle",
-      "wide shot"
+      "candid",
+      "shallow depth of field",
+      "mystical",
+      "traditional architecture",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Floating effortlessly cross-legged mid-air inside her silent shrine sanctuary at night, Murasame folds her arms with a proud, cute pout in a crimson gold-embroidered short spirit haori with sheer sleeves over a white linen sarashi bodice. Pale moonlight streams past paper gohei onto the lacquered katana stand resting below.",
-    "animaCaption": "Floating cross-legged mid-air inside the quiet wooden shrine in a crimson gold-crested short haori and white sarashi wrap, she folds her arms with puffed cheeks and a proud, playful pout. Pale moonlight and soft spirit glow shimmer above her katana stand.",
+    "promptProse": "She sits cross-legged on the smooth raised platform with her arms folded neatly across her chest, cheeks puffed slightly as her golden eyes dart sideways past the pillar. High above, a carved dark cypress lintel supports a thick twisted sacred straw rope catching thin silver moonlight. At the lower left, a polished dark wooden stand rests securely along the braided border of the woven mat. At the lower right, a round paper floor lantern sits squarely on dark floorboards, emitting a warm honeyed glow across nearby grain lines. Cool silver moonlight contrasts warm lantern warmth in a quiet vertical candid composition with shallow depth of field.",
+    "animaCaption": "A young woman sits cross-legged on a raised shrine platform with arms folded playfully, cheeks puffed gently as she glances sideways toward the timber pillar. Overhead, a dark carved lintel beam holds a thick sacred straw rope lit softly by night moonlight. At the bottom left sits an empty lacquered wooden stand while a glowing round paper lantern rests on the floorboards to the right. Cool moonlight contrasts warm amber glow in an atmospheric vertical frame with shallow depth of field.",
     "nsfwTokens": [
       "red short haori",
       "gold embroidery",
@@ -65,6 +82,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a crimson gold-embroidered short spirit haori with sheer wide sleeves and red tassel cords over a snug white linen sarashi bodice.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved wooden lintel beam adorned with twisted sacred rope",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "lacquered wooden sword stand resting solidly on tatami edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round paper floor lantern glowing softly on dark cypress wood",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

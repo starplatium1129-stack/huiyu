@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_aurora_cliff_stand",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 699,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "typhon_arknights_aurora_cliff_stand",
     "characterId": "typhon_arknights",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "immense twilight sky streaked with pale emerald aurora and bright first star",
+        "caption": "immense twilight sky streaked with pale emerald aurora",
         "bbox": [
-          0.02,
-          0.02,
-          0.48,
-          0.98
+          0.01,
+          0.03,
+          0.28,
+          0.97
         ]
       },
       {
         "caption": "weathered stone rooftop parapet ledge overlooking quiet glowing roofs",
         "bbox": [
-          0.58,
-          0.02,
-          0.96,
-          0.98
+          0.65,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "distant village roofs dotted with tiny warm amber attic window lights",
         "bbox": [
-          0.46,
+          0.3,
           0.66,
-          0.72,
-          0.98
+          0.63,
+          0.99
         ]
       }
     ]

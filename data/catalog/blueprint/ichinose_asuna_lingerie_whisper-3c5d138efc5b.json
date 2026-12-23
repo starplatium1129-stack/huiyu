@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ichinose_asuna_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3291,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ichinose_asuna_lingerie_whisper",
     "characterId": "ichinose_asuna",
     "title": "一之濑明日奈 · 羽绒软床上的元气笑意",
     "category": "私密内衣",
-    "action": "趴伏在蓬松羽绒被与枕堆间轻晃双腿，双手托着脸颊，带着灿烂元气的笑意望向窗边阳光",
+    "action": "趴伏在蓬松羽绒被与枕堆间轻晃双腿，双手托着脸颊，带着灿烂元气的笑意望向窗边阳光。",
     "location": "特勤宿舍主卧的特大号羽绒软床正中",
     "timeOfDay": "睡前",
     "lighting": "柔和暖色床头灯与窗外晴朗晚霞余光共同铺满白色床单，气氛明朗温暖",
-    "camera": "略高斜侧广角抓拍，清楚呈现宽松大床层次与周围日常小物件",
+    "camera": "竖构图微俯拍，蓬松床品与温暖窗光形成明亮纵向层次，柔焦虚化背景墙面。",
     "mood": "元气、温暖、轻松欢快",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "温馨明亮的特勤宿舍卧室内，她俯身靠在特大号羽绒软床中央的松软枕堆间，开朗地望向窗边暖光。",
     "outfitId": "white_silk_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,73 +37,74 @@
       "golden_retriever_energy"
     ],
     "promptTokens": [
-      "reclining on bed",
-      "propped on elbows",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
+      "lying on stomach",
+      "looking away",
       "chin in hands",
-      "looking sideways",
       "bright smile",
-      "fluffy down bed",
-      "white pillows",
-      "rumpled duvet",
-      "accent cushions",
-      "bedside lamp",
-      "wooden nightstand",
-      "open tablet",
-      "glass mug",
-      "earbuds",
-      "curtained windows",
-      "dusk streetlights",
-      "tidy study desk",
-      "paper binders",
-      "framed wall prints",
-      "modern dormitory room",
+      "cheerful energy",
+      "relaxed pose",
+      "sunny bedroom",
+      "fluffy pillows",
+      "down quilt",
+      "padded headboard",
+      "pastel wall",
+      "window sunshine",
+      "white duvet",
+      "ceramic mug",
+      "wooden ledge",
       "warm golden light",
-      "cool twilight blue",
-      "floating dust motes",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cheerful cozy mood",
-      "photo background"
+      "cool pale blue",
+      "airy mood",
+      "soft contrast",
+      "weekend rest",
+      "natural daylight",
+      "candid joy"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans forward joyfully across a huge fluffy down bed, resting her chin in both palms atop stacked white pillows while looking sideways toward the warm evening light drifting through the window. Deep wrinkled duvets, plush accent cushions, and a low warm bedside lamp fill the bright comfortable bedroom center. A half-open tablet displaying colorful notes, an empty glass mug, and a scattered pair of earbuds clutter the wooden nightstand nearby. Curtained tall windows open onto faint dusk streetlights on the left, a tidy desk with stacked binders anchors the right wall, and minimalist framed prints decorate the background. Golden lamp light contrasts softly with cool twilight blue along the window frame as floating dust motes shimmer slowly, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She lounges propped on her elbows across a plush down bed, resting her chin in her hands while smiling away toward the lit evening window. Rumpled white duvets, layered cushions, and a glowing bedside lamp anchor the cozy center. An open tablet, an empty glass mug, and coiled earbuds clutter the wooden nightstand beside her. Curtained windows show soft dusk on the left, a neat desk stands right, and framed prints hang behind. Warm golden light meets cool twilight blue along the folds as dust drifts gently, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Lying playfully on her stomach amid fluffy down pillows and quilts, she props her chin cheerfully in both cupped palms while smiling brightly sideways toward the sunlit window. Above the padded headboard, crisp pale bedroom walls glow softly with diffused afternoon window light. Airy linen folds surround her frame, conveying bright weekend ease and openness. Along the lower left mounds a plush quilted duvet corner, while the lower right holds a clean pastel ceramic mug resting on a small bedside shelf. Warm honeyed sunshine contrasts cleanly with cool pale blue wall shadows in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She lounges playfully on her stomach atop plush pillows and soft down quilts, propping her chin cheerfully in both palms while smiling brightly sideways toward glowing window sunlight. Above her, clean pastel bedroom walls catch airy afternoon bounce light. Soft billowing duvet creases wrap around her relaxed pose. A fluffy white pillow corner fills the lower left, opposite a compact pastel ceramic mug on a wooden ledge at the lower right. Warm golden sun meets cool sky-blue shadows in a vertical candid frame.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.13,
-      0.28,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand with open tablet and glass mug",
+        "caption": "Clean pale bedroom wall washed in diffused afternoon sunlight",
         "bbox": [
-          0.44,
-          0.73,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "curtained bedroom window catching cool dusk light",
+        "caption": "Fluffy white quilted duvet mounded along the bed edge",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.78,
-          0.24
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "stacked accent cushions near rumpled duvet edge",
+        "caption": "Minimalist pastel ceramic mug resting on a bedside ledge",
         "bbox": [
-          0.58,
-          0.14,
-          0.9,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

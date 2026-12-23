@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_home_pajama",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 500,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "放松地趴卧在松软床上，双手抱着一只柔软毛绒玩偶垫在下巴下，偏眼看向床头正在亮起的暖色小台灯。",
-    "camera": "贴近床面的斜侧低角度，前景玩偶绒毛与软枕轻虚，海报墙与书架温暖虚化。",
+    "action": "放松地趴卧在松软床上，双手抱着一只柔软毛绒玩偶垫在下巴下，偏眼看向床头正在亮起的暖色小台灯",
+    "camera": "贴近床面的斜侧低角度竖屏抓拍，前景玩偶绒毛与软枕轻虚，海报墙与书架温暖虚化，浅景深",
     "category": "温馨日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -16,42 +16,44 @@
     "description": "夜间卧室暖黄温馨，宽大软床上堆着松软抱枕与可爱毛绒玩偶，墙边串灯闪烁柔和光晕。",
     "id": "kitagawa_marin_home_pajama",
     "lighting": "床头台灯与墙角细小暖光串灯交错，给被面与墙纸洒上奶油般的柔和光泽。",
-    "location": "温馨放松的夜晚个人卧室。",
+    "location": "温馨放松的夜晚个人卧室",
     "mood": "俏皮、暖心、轻松",
     "negativeTokens": [],
     "outfitId": "silk_pajamas",
-    "promptProse": "She rests comfortably on her stomach across a soft rumpled bed, hugging a plush stuffed bear beneath her chin while gazing off-camera toward warm glowing string lights. A sleek wooden nightstand holds a framed snapshot, a pastel bedside lamp, and a small glass tumbler. Scattered fashion magazines, colorful hair clips, and a tucked pillow add lively cozy bedroom clutter. A wall decorated with neat small posters and fairy lights fills the left background, while drawn soft drapes on the right hold back dim midnight skies. Warm buttery lamp tones blend effortlessly into gentle lavender shadows as the soft bedroom stays calm and bright, captured from a candid low angle.",
+    "promptProse": "She lounges comfortably prone on the soft mattress resting her chin atop a fluffy plush toy while glancing happily toward the warm bedside lamp. Overhead, colorful framed wall posters decorate pastel plaster walls glowing gently in calm evening shadows. At the lower left corner, a petite rounded wooden nightstand supports a glowing yellow dome table lamp spreading warm amber pools. Across the lower right foreground, soft tousled coral fleece blankets ripple around plump printed bed pillows. Cozy amber lamp glow balances cool dusky bedroom corners in an inviting vertical portrait with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "lying on stomach",
-      "hugging plush bear",
-      "off-camera gaze",
-      "looking at string lights",
-      "cozy bedroom",
-      "nighttime relaxation",
-      "rumpled bedsheets",
-      "plush stuffed bear",
-      "wooden nightstand",
-      "pastel bedside lamp",
-      "photo frame",
-      "glass tumbler",
-      "open magazines",
-      "hair clips",
-      "extra pillows",
-      "wall posters",
-      "fairy string lights",
-      "soft window drapes",
-      "warm buttery glow",
-      "lavender shadows",
-      "gentle contrast",
-      "cheerful mood",
-      "comfortable stillness",
-      "low angle",
-      "candid framing",
+      "on bed",
+      "chin rest",
+      "hugging plush",
+      "plush toy",
+      "looking away",
+      "relaxed",
+      "bedroom",
+      "bed",
+      "pillows",
+      "fleece blanket",
+      "posters",
+      "nightstand",
+      "table lamp",
+      "warm lighting",
+      "night",
+      "evening",
+      "cozy",
+      "cool shadows",
+      "indoor",
+      "soft light",
+      "cheerful",
+      "domestic",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -66,39 +68,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "喜多川海梦 · 夜晚卧室抱偶小憩",
-    "animaCaption": "She lounges happily on her stomach across a soft bed, cuddling a plush bear while glancing off-camera toward delicate wall lights. A wooden nightstand carries a photo frame, a pastel lamp, and a water cup. Open magazines, stray clips, and bunched pillows add authentic teenage-room clutter. Tiny posters and fairy lights glow on the left wall, while soft curtains on the right hide cool night air. Warm golden lamplight blends smoothly into soft muted shadows with cozy evening ease, framed from a candid low angle.",
+    "animaCaption": "She rests relaxed on her stomach propping her chin on a soft plush doll while looking fondly toward the glowing bedside lamp. Bright framed posters decorate the quiet bedroom wall softly shadowed overhead. A cheerful dome table lamp lights the lower left corner balanced by tousled coral fleece blankets across the lower right bed. Golden lamp warmth contrasts calm violet shadows in a cozy vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.22,
-      0.26,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand with pastel lamp and small photo frame",
+        "caption": "framed colorful pop art posters lining a dimly lit bedroom wall",
         "bbox": [
-          0.44,
-          0.74,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "wall posters glowing beneath delicate warm fairy lights",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.56,
-          0.3
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "open magazines and hair clips scattered near bed corner",
+        "caption": "compact dome bedside lamp radiating warm golden evening light",
         "bbox": [
-          0.68,
-          0.12,
-          0.94,
-          0.44
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tousled soft coral fleece blanket pooled beside bed pillow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

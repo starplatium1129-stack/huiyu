@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_rain_window",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 599,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "伏靠在铺着软垫的宽阔窗台上，下巴轻枕交叠的手腕，微微偏头静静凝望玻璃外不断汇合滑落的晶莹雨滴。",
-    "camera": "Quiet side-profile waist-up framing inside the softly shadowed room, cool silver raindrops glistening cleanly against distant overcast skyline bokeh.",
+    "camera": "竖屏高窗对称静景抓拍，冷白阴雨天光勾勒柔和脸部轮廓",
     "category": "泰拉日常",
     "characterId": "goldenglow_arknights",
     "coverageTags": [
@@ -20,37 +20,41 @@
     "mood": "安静悠远",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Resting peacefully with both forearms folded smoothly across a padded wooden window seat inside a quiet residential lounge, she nests her chin lightly against her wrists. Her soft pink-tinted feline ears droop gently in restful daydream as large warm amber eyes track clear wandering raindrops sliding slowly down the cold exterior glass. Tiny glowing spark wisps float barely above a nearby ceramic mug radiating thin curls of hot chamomile tea steam. Outside the wide picture window, cool steel-gray clouds loom softly above blurred rain-washed deck railings and glistening distant lamps. Cozy muted shadows wrap the quiet interior in gentle rainy-day comfort.",
+    "promptProse": "She rests comfortably leaning over a wide padded window sill with her chin nestled gently upon crossed wrists, head tilted slightly aside to watch glistening rain tracks merge across the cool glass pane. Towering above, a tall aluminum-framed window reveals layered slate clouds and soft overcast mist washing the city beyond. On the left, sheer white curtains filter pale daylight softly, balanced on the right by a potted green plant brightening the quiet matte concrete corner. Along the lower edge, a tufted pale cushion covers the wide white bench cleanly without clutter. Cool misty rainlight offsets subtle warm interior tones in a soothing vertical framing with shallow depth of field.",
     "promptTokens": [
-      "rainy window sill",
-      "overcast day",
-      "padded window seat",
-      "resting on forearms",
-      "chin on wrists",
-      "feline ears",
-      "soft pink hair",
-      "watching raindrops",
-      "off-camera gaze",
-      "daydreaming expression",
-      "glass raindrops",
-      "sliding water trails",
-      "ceramic tea mug",
-      "rising steam",
-      "cool gray daylight",
-      "blurred distant lights",
-      "rain-washed window",
-      "quiet residential room",
-      "cozy shadows",
-      "gentle calm",
-      "side-profile waist-up",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bay window",
+      "rainy day",
+      "window sill",
+      "padded cushion",
+      "rain streaks",
+      "overcast sky",
+      "sheer curtain",
+      "potted plant",
+      "concrete wall",
+      "aluminum frame",
+      "leaning on wrists",
+      "resting chin",
+      "looking away",
+      "peaceful gaze",
+      "cool rainlight",
+      "soft diffused glow",
       "shallow depth of field",
-      "warm cool balance",
-      "tranquil mood",
-      "soft bokeh",
-      "rainy day comfort",
-      "anime illustration"
+      "cozy solitude",
+      "muted palette",
+      "quiet atmosphere",
+      "candid view",
+      "water droplets",
+      "minimal room",
+      "gentle mood",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "window",
       "rain",
@@ -61,39 +65,48 @@
     ],
     "timeOfDay": "雨天",
     "title": "澄闪 · 雨窗",
-    "animaCaption": "Resting softly with folded forearms across a padded window sill on a quiet rainy day, she cushions her chin gently along her wrists. Her drooping feline ears frame peaceful daydreaming eyes watching clear raindrops trace slow curving paths down cold window glass. Delicate curls of herbal steam rise beside a warm ceramic mug perched nearby on the ledge. Soft overcast gray skies and blurred rain-dampened distant deck lights cool the glass outside. Side-profile waist-up framing evokes tranquil rainy-afternoon stillness.",
+    "animaCaption": "She curls forward across a cushioned bay window sill on a rainy afternoon, resting her chin comfortably on crossed wrists while watching droplets trail down the tall glass. Large window panes fill the upper vertical space with pale silver clouds and drifting mist. Sheer white fabric hangs softly on the left, while a potted green plant sits calmly on the right. A padded cushion lines the wide sill below. Cool diffused daylight blends gently with soft indoor shadow in a tranquil vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.18,
       0.28,
-      0.88,
-      0.68
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rain-streaked window",
+        "caption": "tall aluminum-framed window soaked in silver rain streaks",
         "bbox": [
-          0.04,
-          0.04,
-          0.68,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "ceramic tea mug",
+        "caption": "steamy sheer white curtain softly catching overcast sky",
         "bbox": [
-          0.56,
-          0.72,
-          0.82,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "padded window sill",
+        "caption": "potted green indoor plant resting near a concrete corner",
         "bbox": [
-          0.68,
-          0.04,
-          0.94,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "padded bay window cushion draped across wide white sill",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

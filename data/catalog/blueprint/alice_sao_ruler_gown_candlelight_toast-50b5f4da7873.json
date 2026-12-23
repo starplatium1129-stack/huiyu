@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_ruler_gown_candlelight_toast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2693,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alice_sao_ruler_gown_candlelight_toast",
     "characterId": "alice_sao",
@@ -13,84 +13,95 @@
     "category": "礼服名流",
     "description": "夜幕下的大理石宴会廊柱旁，爱丽丝斜倚着拱门石栏，指尖轻晃盛满金液的高脚酒杯，静静望向灯火通明的大教堂中庭。",
     "action": "微倚拱门大理石栏杆，单手轻扶金色高脚酒杯，侧眸远眺庭院灯海",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "俯瞰大教堂夜色中庭的大理石宴会厅拱门廊台",
     "timeOfDay": "night",
     "lighting": "室内暖金烛台与庭院清冷月光交织，形成典雅冷暖层次",
-    "camera": "三四分侧后方广角镜头，前景石栏微虚化",
+    "camera": "竖构图居中偏低仰拍，高耸拱门烛辉与星辉庭院拉升垂直仪式感",
     "mood": "高贵、沉思、微凉",
-    "promptProse": "Alice leans gracefully against a carved marble archway overlooking the night courtyard, cradling a gilded goblet lightly with both hands while looking out toward the illuminated cathedral spires. On the wide stone parapet beside her sit a hammered brass candleholder, a linen napkin folded neatly beneath a crystal decanter, and two unlit tapered candles. Beads of cooled wax trail down the saucer rim, tiny golden wine droplets mark the marble coaster, and a forgotten silver menu card slips near the base molding. Towering velvet drapes frame the warmly glowing banquet interior to the left, while lantern-lit arched walkways curve around the cool courtyard below on the right. Warm amber candlelight contrasts with deep sapphire night air as flame tips flicker gently in a candid slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans lightly beside a grand marble archway balustrade with one hand cradling a slender golden goblet supported securely against her palm, turning her calm gaze out toward lantern-lit gardens below. High above, towering cathedral arches soar into warm amber radiance cast by rows of gilded wall sconces tucked along pale stonework. A sculpted ivory pillar grounds the left side cleanly, while expansive twilight courtyard trees shimmer far off to the right. Along the bottom foreground, gleaming marble rail stone catches delicate warm reflections beneath her tranquil poised stance. Radiant golden sconce glow balances cool cobalt night sky in a candid vertical perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning against parapet",
-      "looking out window",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "cathedral balcony",
+      "marble archway",
+      "nighttime",
+      "leaning on rail",
       "holding goblet",
       "golden goblet",
-      "marble archway",
-      "palace balcony",
-      "cathedral courtyard",
-      "brass candleholder",
-      "tapered candles",
-      "crystal decanter",
-      "linen napkin",
-      "melted wax",
-      "silver card",
-      "velvet drapes",
-      "banquet hall",
-      "arched walkways",
-      "lantern light",
-      "illuminated spires",
-      "night sky",
+      "side gaze",
+      "off-camera gaze",
+      "gilded sconces",
+      "marble pillar",
+      "lantern courtyard",
+      "cobalt night sky",
+      "polished balustrade",
+      "amber reflections",
+      "grand architecture",
+      "poised calm",
+      "solemn beauty",
       "warm candlelight",
-      "cool blue night",
-      "flickering flame",
-      "color contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "elegant mood"
+      "cool evening shadows",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "layered height",
+      "warm-cool contrast",
+      "elegant terrace",
+      "twinkling garden",
+      "smooth marble",
+      "nocturnal serenity",
+      "cinematic night"
     ],
     "negativeTokens": [],
-    "animaCaption": "Alice leans against a carved marble archway overlooking the courtyard, holding a gilded goblet while looking out toward the lit cathedral spires. A brass candleholder, a crystal decanter on a linen napkin, and tapered candles sit on the parapet beside her. Cooled wax trails the saucer rim beside faint coaster droplets and a slipped silver card. Tall banquet drapes glow warmly to the left, while lantern-lit walkways curve across the dark courtyard on the right. Warm candlelight contrasts with sapphire night air in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A stately vertical night portrait places her leaning lightly beside a grand marble cathedral balcony, fingers poised gracefully around a golden goblet. Her calm gaze drifts sideways off-camera across a twinkling lantern-lit courtyard far below. Soaring cathedral marble arches glow warmly overhead while a fluted ivory column cleanly frames the quiet left flank. Polished white balustrade stone anchors the lower plane under rich warm amber gold and cool cobalt night blue contrast with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.89,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "brass candleholder with glowing tapered candles on parapet",
+        "caption": "soaring cathedral marble archway lined with glowing gilded sconces",
         "bbox": [
-          0.46,
-          0.08,
-          0.74,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "crystal decanter resting on folded linen napkin",
+        "caption": "fluted ivory marble arch pillar brushed softly by amber flame",
         "bbox": [
-          0.56,
-          0.72,
-          0.8,
-          0.9
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "illuminated cathedral spires across distant night courtyard",
+        "caption": "expansive courtyard garden glimmering far below with golden lanterns",
         "bbox": [
-          0.12,
-          0.7,
-          0.48,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished white marble balcony balustrade reflecting warm candlelight",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

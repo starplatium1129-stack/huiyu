@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "caren_stigmata_fever_hugged_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 212,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "caren_stigmata_fever_hugged_blush",
-    "title": "卡莲 · 圣痕发作的拥抱索温",
+    "title": "卡莲 · 烛光忏悔室的静谧依偎",
     "category": "反差娇羞",
     "characterId": "caren_hortensia",
     "description": "教会昏暗静谧的忏悔室内，卡莲因圣痕共鸣引发高烧与寒颤。她娇小的身躯蜷缩在长木椅上微微发颤，双手无力地揪住你的衣襟，整个人被你紧紧揽入怀中取暖。原本苍白的双颊泛起异样的潮红，琥珀色眼眸水润迷离，嘴唇紧咬却忍不住发出微弱的呢喃——「身体……好冷……但是，被你抱住的地方……又烫得像要烧融了一样……」",
-    "location": "幽暗狭窄、烛光摇曳的教会私密忏悔室",
-    "action": "蜷缩在怀中双手紧揪对方衣襟索取体温，双颊泛着高烧潮红，眼神水润迷乱",
+    "location": "幽暗狭窄、烛光摇曳的教会木质忏悔室",
+    "action": "她蜷坐在冰冷长木凳角落，双臂抱拢怀中轻倚温热木雕隔板，微微垂眸，脸颊泛起浅淡暖红，目光安静落在膝前晃动的微弱烛影上。",
     "timeOfDay": "深夜",
     "lighting": "忏悔室单盏微弱烛台的暖橙光泽",
-    "camera": "eye level, pov, close-up",
+    "camera": "宽幅横向室内微光构图，人物置于画面左侧，右侧呈现雕花木格窗、蜡烛灯台与古旧石墙，浅景深细腻刻画明暗。",
     "mood": "极度依恋",
     "sceneTags": [
       "confession_booth",
@@ -29,29 +29,45 @@
       "teary_eyes",
       "parted_lips"
     ],
-    "promptProse": "Curled closely on the narrow wooden bench of a dim midnight confessional, Caren wears her black-and-white gold-embroidered clerical vestments and clutches her partner's coat collar with both hands while leaning against his shoulder for warmth. Fever-flushed and teary-eyed, she glows beneath a single amber candle beside the carved partition.",
+    "promptProse": "She sits curled gently into the corner of a dark oak bench, cradling her arms close as she rests her cheek lightly against the warm carved lattice partition while her quiet eyes lower toward trembling candlelight on the floorboards. Fine diamond fretwork separates the hushed booth, casting delicate crisscross shadows across the worn timber planking. To the right, a wrought-iron sconce holds two slender beeswax tapers whose golden tips sway slightly in a faint draft. Rough limestone masonry behind the paneling absorbs the dim glow, grounding the narrow chamber in aged stillness. Warm amber flame light contrasts against deep cool slate shadows in the recessed corners, framed candidly wide with a shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "curled up",
-      "hugging",
-      "grabbing collar",
-      "heavy blush",
-      "teary eyes",
-      "fever",
-      "confessional",
-      "wooden partition",
-      "candlelight",
-      "eye level",
-      "pov",
-      "close-up"
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "seated curled",
+      "leaning on divider",
+      "looking down",
+      "soft blush",
+      "quiet mood",
+      "wooden booth",
+      "oak bench",
+      "carved lattice",
+      "iron sconce",
+      "beeswax candle",
+      "worn floorboards",
+      "limestone wall",
+      "night",
+      "historic interior",
+      "flickering light",
+      "warm amber glow",
+      "cool slate shadow",
+      "dramatic chiaroscuro",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "aged wood grain",
+      "lattice shadow",
+      "film grain",
+      "serene atmosphere"
     ],
     "negativeTokens": [
       "burning clothing",
       "choking"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_exorcist_habit",
     "coverageTags": [
       "gap_moe",
@@ -60,7 +76,7 @@
     ],
     "adult": true,
     "sampleRating": "All",
-    "animaCaption": "Curled against the viewer inside the dim confessional booth in her black-and-white clerical vestments, she clutches their coat collar tightly with both hands and gazes up with fever-flushed cheeks and glossy teary eyes. A single flickering candle warms the carved wooden lattice.",
+    "animaCaption": "In a wide horizontal interior scene, she rests curled on a dark oak bench inside a quiet wooden booth, leaning gently near the carved lattice divider with lowered eyes and softly flushed cheeks illuminated by candlelight. Worn floorboards catch delicate crisscross shadows thrown through the fine timber screen. Opposite her seat, a wrought-iron wall sconce holds slender beeswax candles beside aged rough limestone masonry. Warm golden flame tones meet deep cool stone shadows, creating hushed emotional intimacy and a softly blurred background.",
     "compositionIntent": "group",
     "nsfwTokens": [
       "black and white vestments",
@@ -70,6 +86,41 @@
       "sweat",
       "flushed skin"
     ],
-    "nsfwProse": "She wears her black-and-white gold-embroidered clerical vestments with white cross collar and detached sleeves, trembling with fever as she presses into her partner's shoulder."
+    "nsfwProse": "She wears her black-and-white gold-embroidered clerical vestments with white cross collar and detached sleeves, trembling with fever as she presses into her partner's shoulder.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron wall sconce holding a glowing slender beeswax taper",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "carved oak lattice screen casting sharp geometric shadows",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "aged rough limestone arch edge disappearing softly into dark rafters",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

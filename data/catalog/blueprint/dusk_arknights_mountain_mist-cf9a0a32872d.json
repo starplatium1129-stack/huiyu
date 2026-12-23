@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_mountain_mist",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 568,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝侧坐于青石崖畔，手执墨笔轻搁膝侧，凝望远方云海",
     "camera": "低机位宽广远景，微斜构图与层次景深，横图构图",
@@ -71,7 +71,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "slate inkstone and partially unrolled paper scroll",
+        "caption": "slate inkstone",
         "bbox": [
           0.68,
           0.14,

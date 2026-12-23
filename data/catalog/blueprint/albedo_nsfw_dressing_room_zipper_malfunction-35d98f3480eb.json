@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "albedo_nsfw_dressing_room_zipper_malfunction",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1310,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "albedo_nsfw_dressing_room_zipper_malfunction",
-    "title": "雅儿贝德 · 更衣室礼服脱落的失控低语",
+    "title": "雅儿贝德 · 更衣室烛台旁的静夜沉思",
     "category": "更衣事故",
     "characterId": "albedo_overlord",
     "description": "私密更衣室的落地镜前，雅儿贝德正准备换下纯白晚礼服，后背的系带与拉链却卡在腰臀之间。整件白裙的前襟完全滑脱至腹部，圆润丰满的雪乳完全弹跳而出，粉嫩的小巧乳晕在更衣室暖光下泛着光泽。因为一手伸到背后尝试够拉链，胸口的软肉被挤压出极深的事业线，下身裙摆凌乱。她双腿夹紧，单手悄悄探入腿心，眼眸湿润娇喘——「呜……拉链卡住了……安兹大人……快来帮帮我……」",
-    "location": "四周挂满华贵衣饰的私人豪华更衣室",
-    "action": "白裙半脱至腹部一手伸到背后够拉链，饱满胸部完全外露，双腿夹紧单手抚向腿心娇喘",
+    "location": "装饰华贵的私人复古起居室梳妆台前",
+    "action": "优雅侧坐在绒面圆凳边缘，单手轻扶雕花黄铜镜框，微微偏头望向跳动的壁灯烛影流露柔情",
     "timeOfDay": "深夜",
     "lighting": "更衣室明亮柔和的壁灯与落地镜反光",
-    "camera": "over-the-shoulder mirror angle, three-quarter cowboy shot",
+    "camera": "竖幅低机位构图，浅景深虚化丝绒帷幔与雕花镜面，暖金烛火与冷深石影相衬",
     "mood": "色气诱惑",
     "sceneTags": [
       "dressing_room",
@@ -29,28 +29,41 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from a voyeuristic over-the-shoulder three-quarter angle angled toward the tall dressing-room mirror, Albedo stands with her white formal gown slipped completely to her waist, exposing her bare breasts beneath her gold-and-emerald collar. While one hand reaches behind her black wings for the stubborn rear zipper, her other hand slips between her thighs in heavy blush under warm wall sconces.",
+    "promptProse": "She sits poised sideways upon a velvet-cushioned vanity stool, resting one palm smoothly on the carved oak tabletop while touching the cool ornate brass mirror frame lightly and turning her gaze aside toward the soft lamp glow. Overhead, heavy pleated burgundy drapes frame ornate plaster ceiling moldings washed in quiet shadowed dimness. Along the bottom-left corner, a crystal perfume decanter gleams softly atop the polished marble floor edge. At the bottom-right corner, a tall gilded brass floor sconce anchors the quiet shadowed dressing alcove. Warm golden candle reflections contrast cleanly against cool shadowy velvet depth in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "dressing room",
-      "mirror",
-      "white dress",
-      "open clothes",
-      "topless",
-      "bare breasts",
-      "hand behind back",
-      "legs together",
-      "blush",
-      "gold necklace",
-      "green gemstone",
-      "mirror reflection",
-      "hand between legs",
-      "soft lighting",
-      "over-the-shoulder",
-      "three-quarter view",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "seated",
+      "vanity stool",
+      "looking away",
+      "gentle expression",
+      "brass mirror",
+      "oak table",
+      "velvet drapes",
+      "ceiling molding",
+      "crystal decanter",
+      "floor sconce",
+      "marble floor",
+      "warm candlelight",
+      "cool shadows",
+      "refined luxury",
+      "evening mood",
+      "quiet elegance",
+      "intimate room",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "rich textures",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful night",
+      "soft gleam"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "outfitId": "official_white_dress",
     "coverageTags": [
       "nsfw",
@@ -62,6 +75,41 @@
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
-    "animaCaption": "Framed from an intimate over-the-shoulder three-quarter angle catching her mirror reflection in a lamp-lit dressing room, Albedo's white gown slips down to her waist baring her breasts as one hand fumbles behind her back for the zipper while her other hand presses flush between her thighs."
+    "animaCaption": "She sits delicately angled on a cushioned vanity stool, placing one hand securely on the oak tabletop and resting her fingertips on a carved brass mirror rim while looking off toward soft candlelight. Overhead, rich draped curtains frame ornate ceiling plasterwork in deep evening shade. A faceted crystal decanter rests on the bottom-left marble corner beside a gilded brass sconce pedestal on the bottom-right. Warm candle tones balance cool dark room shadows in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate plaster ceiling molding",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "faceted crystal glass decanter",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "gilded brass sconce base",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_r18_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 71,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "futaba_rio_r18_b8_04",
     "title": "双叶理央 · 深夜卧室休息",
@@ -12,10 +12,10 @@
     "characterId": "futaba_rio",
     "description": "成年理央独自在凌乱的床上休息，床单盖住身体，松开的马尾散在枕边，眼镜放在一旁。她眼中仍有泪光，暖色台灯照着安静的房间。",
     "location": "深夜柔暗灯光下的整洁卧室床榻",
-    "action": "静静仰卧在松软床垫与轻薄被褥间休息，微偏着头凝望床头暖光与枕畔安静搁置的细框镜架",
+    "action": "静静仰卧在松软床垫与轻薄被褥间休息，微偏着头凝望床头暖光与安静的木质床头柜",
     "timeOfDay": "night",
     "lighting": "warm desk lamp",
-    "camera": "wide gentle side-elevation bedroom shot angled across the crisp pillows, soft quilt folds, and glowing bedside lamp",
+    "camera": "竖构图床侧俯拍中近景，柔焦浅景深虚化床头暗墙与暖灯柔晕，营造安稳静谧夜感",
     "mood": "独处与安静休息",
     "sceneTags": [
       "adult",
@@ -27,40 +27,41 @@
       "night",
       "lamplight"
     ],
-    "promptProse": "Inside a peaceful bedroom wrapped in deep midnight stillness, she reclines comfortably atop crisp cotton bedding with a lightweight duvet draped softly across her shoulders and torso. Her head settles deeply into a plump white pillow, angled sideways toward the soft amber glow of a shaded bedside lamp and a delicate optical frame resting undisturbed beside the cushion. Her calm, unguarded eyes linger softly in the warm dimness while faint moonlight slips through pleated curtain seams along the opposite wall. A closed hardcover book, a glass water carafe, and tidy wooden shelving fade gently into velvet-dark shadows. Silky bedding folds and balanced warm-versus-cool night illumination cultivate a restful, understated private sanctuary.",
+    "promptProse": "She lies peacefully supine across the soft mattress, turning her head slightly toward one side to gaze quietly at the soft amber glow of the bedside lamp without straining. Above her, a smooth matte dark headboard rises gently against a calm plaster wall bathed in soft shadows. On the bottom left, crisply folded cotton duvet layers drape neatly across the lower corner of the mattress. On the bottom right, a minimalist wooden nightstand supports a small shaded reading lamp glowing dimly. Warm amber lamplight contrasts gently with cool slate midnight tones from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "reclining",
-      "resting in bed",
-      "sideways head",
-      "calm expression",
+      "solo",
+      "lying down",
+      "on bed",
+      "supine",
+      "head turned",
       "looking away",
-      "white pillows",
-      "cotton quilt",
-      "bedding folds",
+      "restful",
+      "calm expression",
+      "night",
+      "late night",
+      "bedroom",
+      "matte headboard",
+      "cotton duvet",
+      "soft pillow",
+      "wooden nightstand",
       "bedside lamp",
       "amber glow",
-      "nightstand",
-      "water glass",
-      "hardcover book",
-      "curtain seams",
-      "faint moonlight",
-      "cool shadows",
-      "modern bedroom",
-      "midnight",
-      "wooden shelving",
-      "plaster wall",
-      "wide angle",
-      "depth of field",
-      "high detail",
-      "soft lighting",
-      "restful mood",
+      "cool indigo",
+      "minimalist room",
+      "dim lighting",
+      "peaceful silence",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "warm contrast",
-      "quiet night"
+      "soft shadows",
+      "fine grain",
+      "cozy"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "",
@@ -81,40 +82,40 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Reclining peacefully on a wide bed deep at night, she rests her head against soft white pillows beneath a light draped cotton quilt. Turning gently sideways, her tranquil gaze drifts toward the muted amber glow cast by a fabric bedside lamp and a folded optical frame sitting quietly beside the pillow. Subtle silver moonlight filters past dark window curtains, softening the folds of bedding and surrounding pale plaster walls. A hardcover book and clear water glass rest neatly upon the compact timber nightstand. Calm shadows and warm lamplight create a serene, restorative late-night atmosphere.",
+    "animaCaption": "A restful vertical composition finds her lying comfortably on a neat soft bed, head turned gently sideways toward a glowing bedside lamp in quiet late-night stillness. A clean matte headboard spans the upper edge beneath shaded bedroom plaster. At the bottom margin, smoothly folded light cotton bedding occupies the left while a minimalist wooden nightstand with a warm lamp occupies the right. Warm tungsten light balances cool midnight indigo shadows, captured with a candid vertical angle and softly blurred background.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.28,
-      0.22,
-      0.8,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "white pillow",
+        "caption": "smooth matte headboard against shaded wall",
         "bbox": [
-          0.3,
-          0.14,
-          0.62,
-          0.44
-        ]
-      },
-      {
-        "caption": "bedside lamp",
-        "bbox": [
-          0.1,
-          0.74,
-          0.46,
-          0.92
-        ]
-      },
-      {
-        "caption": "cotton quilt",
-        "bbox": [
-          0.5,
+          0.01,
+          0.04,
           0.16,
-          0.94,
-          0.84
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly folded cotton duvet corner edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "minimalist wooden nightstand holding dim lamp",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

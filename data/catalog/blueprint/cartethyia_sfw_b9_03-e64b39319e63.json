@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1647,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_03",
     "title": "卡提希娅 · 雨廊下的躲雨与烤面包",
@@ -12,11 +12,11 @@
     "characterId": "cartethyia",
     "outfitId": "sfw_town",
     "description": "小镇面包房檐下躲雨，店主认出她塞来刚出炉的面包；她抱着温热的纸袋小口啃着，光环也挡不住那股普通的、属于小镇女孩的幸福。",
-    "location": "雨中小镇面包房屋檐下",
-    "action": "倚靠在温暖石墙屋檐下微俯身接过刚出炉的温热面包，面露惊喜与温柔笑意",
+    "location": "雨中小镇石墙面包房的木质屋檐下",
+    "action": "她倚靠在温暖干燥的浅色石墙屋檐下，微微俯身用双手稳稳接住牛皮纸包裹的刚出炉热面包，面露惊喜与柔和温暖的笑意。",
     "timeOfDay": "日间",
     "lighting": "bakery_light",
-    "camera": "inviting wide three-quarter framing under the timber bakery awning, warm hearth light meeting silvery falling rain outside",
+    "camera": "宽幅横向雨天街景，人物位于画面左侧，右侧铺展湿润石板路、滴水屋檐与温暖透光的面包房橱窗，浅景深细腻柔和。",
     "mood": "自然日常",
     "sceneTags": [
       "bakery",
@@ -31,35 +31,39 @@
       "bakery_light",
       "medium_shot"
     ],
-    "promptProse": "Steady afternoon rain patters across cobblestone lanes outside a charming stone-built town bakery tucked beneath projecting cedar eaves. Pausing comfortably beneath the dry wooden arcade beside a fogged display window, she leans slightly forward as warm golden bakery light spills across her hands receiving a paper-wrapped loaf fresh from the oven. Her eyes curve warmly downward toward the crusty golden bread instead of the lens, brightened by genuine surprise. Inside the steamy glass behind her, tiered wire racks gleam with braided rolls, copper trays, and chalk-written menu boards. Silver rain curtains shimmer softly down the wet street beyond, creating crisp contrast between chilly wet stone and inviting oven warmth.",
+    "promptProse": "She leans lightly against the dry plaster wall beneath a sheltered wooden awning, cradling a warm brown-paper parcel of fresh bread between both hands while she looks down at the steaming crust with a delighted, gentle smile. Raindrops drum quietly off the overhanging timber eaves and splash softly along a dark stone gutter running past the doorstep. Beyond the shelter, glistening cobblestones wind past shuttered village cottages and puddles trembling under steady silver drizzle. Golden light spills warmly from the bakery's paned display window across the damp wooden bench beside her. Warm hearth amber balances cool slate rainfall tones in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "town bakery awning",
-      "rainy cobblestone street",
-      "stone arcade pillar",
-      "sheltering from rain",
-      "leaning forward",
-      "warm bread loaf",
-      "paper bakery bag",
-      "off-camera gaze",
-      "gentle happy smile",
-      "fogged display window",
-      "golden pastry racks",
-      "warm hearth glow",
-      "falling rain curtains",
-      "wet stone reflections",
-      "silver overcast sky",
-      "european fantasy town",
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on wall",
+      "holding bread parcel",
+      "looking down",
+      "gentle smile",
+      "warm expression",
+      "bakery awning",
       "wooden eaves",
-      "inviting contrast",
-      "wide three-quarter angle",
-      "steamy bakery interior",
-      "chalk menu board",
-      "atmospheric rain",
+      "plaster wall",
+      "wet cobblestones",
+      "falling rain",
+      "puddle ripple",
+      "wooden bench",
+      "warm window light",
+      "village lane",
+      "overcast day",
+      "outdoor",
+      "warm amber glow",
+      "cool rain tones",
+      "cozy contrast",
       "shallow depth of field",
-      "painterly anime",
-      "rich textures",
-      "warm cool balance",
-      "heartwarming mood"
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "damp stone texture",
+      "steam wisp",
+      "natural grain"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -71,6 +75,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She shelters cheerfully beneath the wide wooden eaves of a cozy European-style town bakery during a gentle rainstorm. Resting slightly against the stone pillar, she leans forward gently to cradle a warm paper-wrapped loaf offered from the glowing doorway. Her soft gaze falls happily onto the steaming crust with a bright, grateful smile. Misty display glass behind her reveals golden pastries, copper trays, and flickering amber pendant bulbs inside the shop. Rain streaks ripple down wet cobblestones beyond the awning, balancing silvery storm light with cozy golden hearth glow."
+    "animaCaption": "In a wide horizontal rainy-day scene, she pauses beneath a village bakery awning, holding a warm paper-wrapped loaf gently with both hands as she looks down with a soft, surprised smile. Rain streaks fall past the dark timber roof edge onto wet cobblestone paving bordered by a low wooden bench. Warm golden glow radiates from the nearby shop window, contrasting with misty gray streets and damp rooftops beyond. Rich amber window light against cool silver rain tones creates cozy shelter depth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bakery display window glowing warmly behind damp glass panes",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "low rain-speckled wooden bench resting flat beside the doorway",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark sloped timber eave dripping steady clear rain droplets",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

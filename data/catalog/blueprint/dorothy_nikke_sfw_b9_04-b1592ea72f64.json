@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1730,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_04",
     "title": "桃乐丝 · 伊甸园玫瑰拱门休憩",
@@ -84,7 +84,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "blooming white and pink rose archway overhead",
+        "caption": "blooming white",
         "bbox": [
           0.02,
           0.14,

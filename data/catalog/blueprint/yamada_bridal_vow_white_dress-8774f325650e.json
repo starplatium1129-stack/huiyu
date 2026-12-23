@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yamada_bridal_vow_white_dress",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1497,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yamada_bridal_vow_white_dress",
-    "title": "山田杏奈 · 白裙时装秀的谢幕",
+    "title": "山田杏奈 · 白花舞台的温柔谢幕",
     "category": "圣洁花嫁",
     "characterId": "yamada_anna",
     "outfitId": "bridal_wedding_dress",
     "description": "白裙主题的时装秀来到尾声，杏奈穿着带长裙摆的白色礼服，手捧玫瑰走到T台尽头。头纱和马尾在追光里轻轻晃动，她听见台下熟悉的加油声，便停稳脚步，把练习了很久的谢幕笑容送向那个方向，眼睛里带着完成演出的激动。",
-    "location": "时尚T台尽头白玫瑰圣坛前",
-    "action": "在白裙时装秀T台尽头站稳，双手捧白玫瑰，听见加油声后微笑谢幕。",
+    "location": "时尚秀场尽头白玫瑰花拱前",
+    "action": "步履轻盈行至白玫瑰花拱中央，微微屈膝倾身双手稳稳怀抱白色花束，侧眸绽放灿烂微笑",
     "timeOfDay": "evening",
     "lighting": "white runway spotlights",
-    "camera": "full body, dramatic low-angle three-quarter runway perspective from the audience edge",
+    "camera": "横向宽幅柔焦侧拍，浅景深虚化前景散落花瓣与远处舞台灯海，暖金顶灯对比冷白花光",
     "mood": "超模高光、唯你一人",
     "sceneTags": [
       "fashion_show",
@@ -35,22 +35,44 @@
       "from_below",
       "three_quarter_view"
     ],
-    "promptProse": "Captured from a radiant low three-quarter full-body perspective rising from the audience edge toward the runway tip, Yamada clasps a bouquet of white roses in both hands with her sweeping white bridal train spread behind her, smiling brightly under dramatic white spotlights.",
+    "promptProse": "She pauses mid-bow near the center of the floral platform with her knees softly bent, cradling a lush bouquet of white roses securely against her waist with both hands while turning her radiant smile sideways toward glowing lights. Reflective white runway panels mirror soft floral silhouettes and scattered green petals along the wide walkway leading away into haze. Tall cascading columns of white roses and eucalyptus greenery frame the far edge beside glowing brass floor lamps. Above the open hall, shimmering strings of warm fairy bulbs drape across draped translucent banners fading softly into cool overhead shadow. Warm golden spotlighting meets cool ivory ambient glow across the festive venue, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
       "white roses",
-      "runway",
-      "spotlight",
-      "full body",
-      "holding bouquet",
-      "both hands",
-      "smile",
-      "white spotlight",
-      "low angle",
-      "from below",
-      "three-quarter view"
+      "floral bouquet",
+      "runway stage",
+      "gentle bow",
+      "flower arch",
+      "fairy lights",
+      "glossy floor",
+      "scattered petals",
+      "radiant smile",
+      "looking aside",
+      "celebration hall",
+      "soft haze",
+      "warm spotlight",
+      "eucalyptus leaves",
+      "festive ambiance",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +83,41 @@
       "iconic"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Shot from a dramatic low three-quarter angle at the audience edge looking up toward the spotlighted runway tip, Yamada stands in a sweeping white bridal gown and veil holding a bouquet of white roses in both hands. Her long train fans behind her beneath crisp white stage spotlights as she smiles warmly toward a familiar face in the crowd."
+    "animaCaption": "A woman pauses gracefully in a gentle mid-bow on a glowing runway stage, cradling a large bouquet of white roses steadily in both arms while offering a bright smile off to the side. Glossy pale floor panels reflect soft floral shadows and scattered loose petals stretching back through warm haze. Tall white rose arches flank the ceremonial edge beneath drooping strands of sparkling fairy bulbs. Warm golden stage rays contrast cleanly against cool ivory highlights in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall white rose floral arch draped with eucalyptus",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing brass floor lamp along the reflective runway",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a garland of shimmering warm fairy bulbs draped overhead",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

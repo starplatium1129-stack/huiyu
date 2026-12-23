@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3489,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ogiso_setsuna_lingerie_whisper",
     "characterId": "ogiso_setsuna",
@@ -14,7 +14,7 @@
     "location": "冬夜初雪敲窗的音乐教室角落，钢琴旁整齐叠放着未完成的五线谱",
     "timeOfDay": "冬夜初雪敲窗时",
     "lighting": "窗外白雪反射的清冷微光与室内走廊投进的微暖泛光交织，形成透明冷艳的空气感",
-    "camera": "gentle wintry twilight shot framing the acoustic guitar beside the glossy grand piano and snow-dusted glass",
+    "camera": "竖屏居中低光抒情抓拍，雪夜蓝光衬托木吉他温润琥珀色",
     "mood": "经典白学冬日恋曲的深情与哀愁，纯粹至极的依恋",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "峰城大附属音乐教室角落，钢琴旁整齐叠放着未完成的五线谱。怀抱木吉他坐在琴凳上，微低下头拨弄着琴弦，柔顺长发滑落遮住侧颊，眼神带着深切的依恋与患得患失的柔情。 她微微抬眸轻语——“春希君……明明约定好了不再贪心的，可是每当我换上这件睡衣看着你，就又想把整颗心都交给你了。”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,38 +36,41 @@
       "eye_level"
     ],
     "promptTokens": [
-      "winter music room",
-      "acoustic guitar",
-      "closed grand piano",
-      "wooden piano stool",
-      "unfinished sheet music",
-      "frosted tall windows",
-      "falling snow outside",
-      "warm desk lamp",
-      "deep blue twilight",
-      "soft indoor shadows",
-      "seated hugging guitar",
-      "plucking strings",
-      "head lowered softly",
-      "tender yearning gaze",
-      "in-scene focus",
-      "quiet nostalgia",
-      "warm spruce wood",
-      "cool snow contrast",
-      "hushed acoustics",
-      "emotional stillness",
-      "gentle rim light",
-      "intimate wide framing",
-      "shallow depth of field",
-      "tactile wood sheen",
-      "detailed interior",
-      "romantic mood",
+      "vertical composition",
       "photo background",
-      "1girl"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "music classroom",
+      "snowy night",
+      "acoustic guitar",
+      "wooden bench",
+      "upright piano",
+      "sheet music",
+      "frosty window",
+      "falling snow",
+      "cobalt sky",
+      "spruce wood",
+      "sitting",
+      "playing guitar",
+      "looking down",
+      "tender expression",
+      "quiet longing",
+      "warm indoor glow",
+      "cool snowy blue",
+      "shallow depth of field",
+      "lyrical mood",
+      "soft shadow",
+      "candid framing",
+      "wood grain",
+      "winter solitude",
+      "serene song",
+      "no text"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a silent music room during winter's first snowfall, pale blue evening drifts beyond tall frosty windowpanes as tiny flakes settle quietly outside. Seated gently on a cushioned wooden stool beside a closed glossy grand piano, she cradles a warm spruce acoustic guitar close against herself. Lowering her face softly over the curved soundboard, her slender fingers pluck delicate chords while soft hair slips gracefully beside her cheek. Neatly stacked sheets of handwritten musical scores rest quietly beside a dim golden desk lamp glowing warmly against the chilly blue room. The tender wide composition captures fragile wintry nostalgia, quiet yearning melody, and heartfelt intimate stillness.",
-    "animaCaption": "She sits gently on a wooden piano stool cradling an acoustic guitar inside a quiet wintry music room during soft evening snowfall. Lowering her head thoughtfully, her slender fingertips touch the warm guitar strings as quiet longing softens her tender expression. A glossy closed grand piano and neat stacks of unfinished sheet music rest softly beside her beneath one warm golden lamp. Outside the tall frosted windows, gentle snowflakes drift quietly through deep blue twilight shadows. The intimate wide framing blends chilly winter serenity, warm acoustic wood tone, and poignant romantic stillness.",
+    "promptProse": "She sits gracefully on a piano bench cradling a warm wooden acoustic guitar softly against herself, head bowed gently as slender fingers pluck muted chords with tender affection in her lowered gaze. High overhead, tall frost-rimmed classroom windows reveal silent falling snowflakes glowing softly against deep cobalt winter darkness. Dark acoustic paneling and shadowed upright piano edges enclose the hushed musical corner quietly. Below, neat stacks of unfinished staff paper rest peacefully beside the gleaming spruce guitar soundboard. Intimate warm classroom glow contrasts poignantly with crisp snowy blue night outside in a lyrical vertical perspective with shallow depth of field.",
+    "animaCaption": "She sits quietly on a wooden bench inside a snowy music classroom at night, holding a smooth acoustic guitar tenderly while lowering her gaze softly to pluck gentle strings. Tall frost-touched glass windows fill the upper space with drifting winter snow against deep midnight blue. Stacked music staff sheets and gleaming spruce wood anchor the lower margin cleanly. Warm golden room light balances cold winter blues inside the quiet snowy classroom in a poignant vertical portrait with gentle blurred background.",
     "nsfwTokens": [
       "white knit slip dress",
       "long nightgown",
@@ -79,37 +82,37 @@
     "nsfwProse": "She wears a pure snow-white fine-knit ankle-length slip dress tied with a soft white pom-pom ribbon bow at the neckline.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "acoustic guitar",
+        "caption": "frost-rimmed classroom window dusted with falling winter snowflakes",
         "bbox": [
-          0.42,
-          0.34,
-          0.82,
-          0.62
-        ]
-      },
-      {
-        "caption": "grand piano",
-        "bbox": [
-          0.14,
-          0.6,
-          0.72,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "snowy window",
+        "caption": "stacked music staff sheets piled beside an upright piano",
         "bbox": [
-          0.04,
-          0.04,
-          0.56,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished acoustic wooden guitar body held gently nearby",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

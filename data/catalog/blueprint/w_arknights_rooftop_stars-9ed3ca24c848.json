@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_rooftop_stars",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2942,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "w_arknights_rooftop_stars",
     "characterId": "w_arknights",
@@ -12,11 +12,11 @@
     "title": "W / 维什戴尔 · 楼顶数星星",
     "category": "泰拉日常",
     "description": "屋顶上比室内安静。她数了几颗星就嫌太慢，索性躺靠在椅背上，听你继续认星座。",
-    "location": "屋顶",
-    "action": "坐在长椅上看夜空",
+    "location": "夜晚静谧空旷的都市建筑天台长椅",
+    "action": "独自坐在天台长椅上微微仰首，双手轻撑在身侧木条间，带着淡笑望向辽阔夜空。",
     "timeOfDay": "夜晚",
     "lighting": "城市远光与星光",
-    "camera": "远景，屋顶和夜空同框",
+    "camera": "竖幅抓拍构图，人物偏左，右侧夜空护栏与城市远光形成层次，浅景深虚化背景。",
     "mood": "放松",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,90 @@
       "night",
       "wide shot"
     ],
-    "promptProse": "Lounging back against the weathered concrete ledge of an open rooftop, W tilts her head upward toward a brilliant canopy of twinkling stars and a glowing silver moon. The sprawling night skyline of the city glimmers with distant tower beacons and moving headlights below, while soft city ambient light illuminates her silhouette.",
-    "animaCaption": "Reclining back against the weathered concrete rooftop ledge, she tilts her head upward toward the glowing silver moon and brilliant starry sky. Soft nocturnal glow from the sprawling city skyline shimmers far below.",
+    "promptProse": "She sits comfortably on a weathered wooden rooftop bench, planting both palms lightly beside her hips as she leans back slightly to gaze upward with an amused grin into the night sky off to the right. High above, a deep clear midnight sky stretches effortlessly across faint constellations and drifting thin cirrus haze. To the mid-right, a tall chain-link safety fence frames blurred warm city horizon glows humming silently far away. Lower right features a small empty tin can resting beside dusty gray concrete slabs across the quiet terrace floor. Cool indigo starlight contrasts subtly against distant warm amber city haze in vertical candid framing with a shallow depth of field.",
+    "animaCaption": "She sits relaxed on a weathered wooden bench atop a quiet city rooftop at night, bracing both hands casually against the slats while leaning back to smile up at faint stars overhead. A tall chain-link fence runs along the right side overlooking softly glowing distant skyline lights. Below rests a small tin can beside bare concrete slabs stretching across the terrace floor. Cool midnight blues contrast with faint warm urban glow. Vertical candid framing with shallow depth of field and softly blurred background.",
     "promptTokens": [
-      "reclining on ledge",
-      "rooftop ledge",
-      "lounging back",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden bench",
+      "hands on bench",
       "looking up",
-      "starry sky",
-      "moon",
-      "city skyline",
+      "amused smile",
+      "looking away",
+      "off-camera gaze",
       "night",
-      "distant city lights",
-      "concrete ledge",
-      "wide shot"
+      "rooftop",
+      "starry sky",
+      "chain link fence",
+      "city glow",
+      "tin can",
+      "concrete floor",
+      "quiet night",
+      "night breeze",
+      "urban rooftop",
+      "cool night sky",
+      "warm distant lights",
+      "warm cool contrast",
+      "relaxed",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear midnight sky dotted faintly with tiny bright stars",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "chain-link rooftop fence glowing softly with city haze",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "empty tin soda can resting neatly along the bench end",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered concrete rooftop deck fading in dusk shadow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

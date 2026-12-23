@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_summer_festival_apple_candy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1288,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "akeno_summer_festival_apple_candy",
     "title": "姬岛朱乃 · 仲夏夜祭的灯笼花火",
@@ -15,7 +15,7 @@
     "action": "静坐于古老石阶旁的矮石栏上，单手轻持晶莹红亮的苹果糖，在远处绽放的烟花光影下侧首轻笑",
     "timeOfDay": "夏夜祭典",
     "lighting": "红色纸灯笼暖光与空中绽放的金色烟火",
-    "camera": "tall vertical wide shot leading up the red lantern-lined shrine steps toward fireworks",
+    "camera": "竖幅偏右人物构图，左侧延伸暖红灯笼与石阶纵深，远方夜空烟花形成柔和散景",
     "mood": "浪漫唯美",
     "sceneTags": [
       "festival",
@@ -29,35 +29,38 @@
       "exposed_nape",
       "gentle_smile"
     ],
-    "promptProse": "Along a steep hillside shrine staircase during a lively midsummer night festival, twin rows of vermilion paper lanterns cast glowing pools across weathered granite steps. She sits gracefully along the low mossy stone curb beside the walkway, holding a glossy crimson candy apple loosely near her lap. Turning her face gently upward toward the distant blooming fireworks over the cedar treetops, she wears an enchanted affectionate smile. Dark wooden torii silhouettes, fluttering festival banners, and tiny sparkling bursts paint the deep indigo night sky overhead. Warm lantern crimson harmonizes effortlessly with golden firework sparks for rich nostalgic summer magic.",
+    "promptProse": "She sits lightly on a low granite balustrade beside the stairway, holding a glossy crimson candy apple on its wooden stick near her cheek as she smiles warmly off to the side. High above, delicate golden fireworks burst across a velvety indigo summer sky dusted with drifting embers. Along the left side, a glowing red paper lantern hangs warmly beneath cedar leaves, framing the mossy carved stone railing below it. Beneath her seat, broad worn granite steps catch pools of amber glow scattered across cool damp stone. Warm lantern radiance contrasts against deep twilight blue in intimate vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "shrine stone steps",
-      "summer festival",
-      "red paper lanterns",
-      "night fireworks",
-      "mossy stone curb",
-      "seated pose",
-      "candy apple",
+      "1girl",
+      "solo",
+      "sitting",
+      "perched",
+      "holding candy apple",
+      "wooden stick",
+      "looking away",
       "gentle smile",
-      "upward gaze",
-      "cedar treetops",
-      "wooden torii silhouette",
-      "indigo night sky",
-      "golden firework sparks",
-      "vermilion glow",
-      "vertical composition",
-      "tall architecture",
-      "granite steps",
-      "nostalgic magic",
-      "warm shadows",
-      "shallow depth of field",
+      "side glance",
+      "summer festival",
+      "night",
+      "fireworks",
+      "indigo sky",
+      "paper lantern",
+      "red lantern",
+      "stone steps",
+      "granite",
+      "stone balustrade",
+      "moss",
+      "shrine stairs",
+      "amber glow",
+      "warm light",
+      "cool shadows",
+      "soft bokeh",
       "festive atmosphere",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "detailed masonry",
-      "crisp night light",
-      "rich contrast",
-      "sparkling sky",
-      "serene charm"
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -67,39 +70,48 @@
       "festival",
       "yukata"
     ],
-    "animaCaption": "Glowing red paper lanterns ascend a steep traditional shrine staircase beneath a dark festival night sky. She sits calmly along the mossy stone curb beside the steps, holding a shiny crimson candy apple on a wooden stick. Her head turns softly upward toward blossoming golden fireworks above the distant cedar canopy, smiling warmly. Weathered granite treads, dark timber shrine gates, and trailing firework sparks shape the soaring vertical view. Rich vermilion lantern glow and sparkling night highlights evoke timeless midsummer festival wonder.",
+    "animaCaption": "She perches comfortably on a low stone railing along a quiet stairway, holding a gleaming candied apple on a wooden stick in one hand while turning her gentle smile toward the side. Overhead, golden fireworks shimmer across the dark summer night sky. A glowing red paper lantern hangs along the left edge above mossy stone steps that reflect soft pools of amber light. Warm orange lantern hues meet cool indigo night shadows inside a vertical candid portrait rendered with soft shallow depth of field.",
     "mossCharacterBox": [
-      0.44,
-      0.34,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing row of vermilion paper lanterns ascending steps",
+        "caption": "golden festival fireworks blooming across deep indigo night sky",
         "bbox": [
-          0.16,
-          0.06,
-          0.62,
-          0.42
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "golden summer fireworks blooming in indigo sky",
+        "caption": "warm glowing crimson paper lantern hanging from timber rail",
         "bbox": [
-          0.02,
-          0.28,
-          0.28,
-          0.86
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "glossy crimson candy apple held gently on wooden stick",
+        "caption": "mossy stone balustrade railing beside worn stairway",
         "bbox": [
-          0.54,
-          0.54,
-          0.68,
-          0.66
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered granite shrine steps dappled with amber lantern light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

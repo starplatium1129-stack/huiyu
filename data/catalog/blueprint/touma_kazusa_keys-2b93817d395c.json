@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_keys",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2389,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "touma_kazusa_keys",
     "characterId": "touma_kazusa",
@@ -70,28 +70,28 @@
       {
         "caption": "piano keyboard",
         "bbox": [
-          0.54,
-          0.36,
-          0.78,
-          0.9
+          0.51,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sheet music",
         "bbox": [
-          0.22,
-          0.44,
-          0.5,
-          0.74
+          0.03,
+          0.6,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "piano bench",
         "bbox": [
-          0.66,
-          0.14,
-          0.94,
-          0.5
+          0.51,
+          0.01,
+          0.97,
+          0.18
         ]
       }
     ]

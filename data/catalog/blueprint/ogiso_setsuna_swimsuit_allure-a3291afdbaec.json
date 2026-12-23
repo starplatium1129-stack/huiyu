@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3488,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ogiso_setsuna_swimsuit_allure",
     "characterId": "ogiso_setsuna",
@@ -82,28 +82,28 @@
       {
         "caption": "weathered whitewashed timber bollard at the ocean pier edge",
         "bbox": [
-          0.34,
-          0.56,
-          0.96,
-          0.78
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "receding wooden pier planks lined with slender rope railings",
         "bbox": [
           0.58,
-          0.04,
-          0.98,
-          0.96
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
-        "caption": "glassy twilight sea reflecting peach and lavender sunset clouds",
+        "caption": "glassy twilight sea reflecting peach",
         "bbox": [
-          0.06,
-          0.04,
-          0.54,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

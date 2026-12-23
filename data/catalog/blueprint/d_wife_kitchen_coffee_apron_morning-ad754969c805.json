@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_kitchen_coffee_apron_morning",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2727,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "d_wife_kitchen_coffee_apron_morning",
     "characterId": "d_killer_wife",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "glass dripper carafe and bean jar beside digital scale",
+        "caption": "glass dripper carafe",
         "bbox": [
           0.58,
           0.06,
@@ -84,7 +84,7 @@
         ]
       },
       {
-        "caption": "minimalist white kitchen cabinets and hanging brass utensils",
+        "caption": "minimalist white kitchen cabinets",
         "bbox": [
           0.12,
           0.72,

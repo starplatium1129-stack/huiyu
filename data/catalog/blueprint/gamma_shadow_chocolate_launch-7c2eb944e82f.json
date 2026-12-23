@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_chocolate_launch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2797,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "gamma_shadow_chocolate_launch",
     "characterId": "gamma_shadow",
@@ -12,44 +12,47 @@
     "title": "伽玛 · 巧克力新品发布会",
     "category": "商会帝国",
     "description": "水晶吊灯璀璨的展厅内，她倚在丝绒长展台边轻轻掀起深色绸布一角，低头细看排列整齐的烫金巧克力礼盒并露出满意浅笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "水晶吊灯下的商会新品展厅与礼盒长台",
-    "action": "倚靠在长展台边缘，轻掀深色绸布展示整齐陈列的巧克力礼盒，低头核对包装细节",
+    "action": "倚靠在长展台边缘，轻掀深色布帘一角展示整齐陈列的巧克力礼盒，低头核对包装细节",
     "timeOfDay": "day",
     "lighting": "华丽吊灯暖金光晕与大厅侧窗柔光交织，在丝绒与烫金纸盒上泛出光泽",
-    "camera": "略低斜三分之二广角构图，突出大厅对称纵深",
+    "camera": "竖构图展厅侧拍中近景，浅景深虚化璀璨水晶吊灯与大理石柱廊，凸显垂直纵深",
     "mood": "华美、从容而充满商业自信的揭幕时刻",
-    "promptProse": "She leans gracefully beside a velvet-draped presentation table inside a grand launch hall, lifting one corner of dark silk cloth while looking down at embossed chocolate gift boxes. Nearby rest a stack of cream tasting brochures, a brass display plaque, and a porcelain platter glistening with neat dark truffles. Trimmed gold ribbon ends, a tiny notepad, and faint glass reflections mark the polished edge near her hand. Tall marble columns frame the left hall edge, draped banner frames line the right side, and shimmering chandelier tiers glow across the arched rear gallery. Warm golden chandelier light contrasts against cool marble shadows as silk settles gently in a low-angle candid three-quarter wide shot.",
+    "promptProse": "She leans gracefully against the edge of the long display counter, lifting one corner of the draped cloth to inspect neat rows of wrapped gift boxes below with a poised downward gaze. Above her, a sparkling multi-tiered crystal chandelier hangs beneath recessed gilded ceiling coffers glowing warmly. Along the mid-left edge, polished dark mahogany display risers showcase tiny brass label holders, while the lower left reveals stacked foil-wrapped chocolate boxes resting cleanly on the counter. Across the bottom margin, the heavy draped burgundy tablecloth stretches smoothly over veined marble flooring. Warm golden chandelier light contrasts against deep cool espresso wood shadows from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning on table",
+      "1girl",
+      "solo",
+      "leaning",
+      "display table",
       "looking down",
-      "off-camera gaze",
-      "velvet display table",
-      "chocolate gift boxes",
-      "dark silk cloth",
-      "dark truffles",
-      "porcelain platter",
-      "brass plaque",
-      "tasting brochures",
-      "gold ribbon trim",
-      "pocket notepad",
-      "marble columns",
-      "banner frames",
+      "inspecting",
+      "poised expression",
+      "daytime",
+      "grand showroom",
       "crystal chandelier",
-      "arched gallery",
-      "launch hall",
+      "gilded ceiling",
+      "mahogany riser",
+      "gift boxes",
+      "chocolate box",
+      "burgundy cloth",
+      "marble floor",
       "warm gold light",
-      "cool marble shadows",
-      "rich reflections",
-      "elegant atmosphere",
-      "gentle fabric motion",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "cool espresso shadows",
+      "refined interior",
+      "elegant hall",
+      "soft highlights",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "luxury atmosphere",
+      "crisp detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans beside a velvet-draped display table in the launch hall, lifting dark silk cloth while looking down at embossed chocolate boxes. Cream tasting brochures, a brass plaque, and a platter of dark truffles sit neatly nearby. Gold ribbon trims, a pocket notepad, and soft reflections dot the polished table edge. Marble columns rise on the left, banner frames line the right, and glowing chandeliers fill the rear gallery. Warm golden light contrasts with cool marble shadow in a low-angle three-quarter wide shot.",
+    "animaCaption": "A refined vertical composition frames her leaning along a grand showroom table, gently lifting a dark draped cloth corner to inspect neatly arranged gift boxes beneath a focused downward gaze. A glittering crystal chandelier illuminates high gilded ceiling coffers overhead. Along the left side, tiered mahogany risers descend toward neat stacks of chocolate boxes, while deep burgundy table draping borders the bottom margin. Warm chandelier gold contrasts richly against cool dark wood shadows, rendered from a candid vertical angle with a blurred background.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -57,36 +60,45 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,
-      0.34,
-      0.85,
-      0.65
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "stack of embossed chocolate gift boxes",
+        "caption": "sparkling crystal chandelier under gilded ceiling",
         "bbox": [
-          0.56,
-          0.56,
-          0.8,
-          0.82
-        ]
-      },
-      {
-        "caption": "tall fluted marble gallery column",
-        "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.82,
-          0.24
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing crystal chandelier overhead",
+        "caption": "polished dark mahogany display riser shelf",
         "bbox": [
-          0.04,
-          0.38,
-          0.24,
-          0.72
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked gift boxes resting on counter",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "draped burgundy tablecloth edge stretching flat",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

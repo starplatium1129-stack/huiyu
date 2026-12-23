@@ -1,51 +1,55 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_used_guidebook",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1981,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "inaba_meguru_daily_used_guidebook",
     "title": "因幡巡 · 旧书架上的隐藏关卡",
     "description": "下午的旧书店弥漫着纸墨香气，她盘坐在矮木凳上托着翻旧的游戏攻略书脊，低头细读泛黄页角上的地图批注。",
     "promptTokens": [
-      "sitting on step stool",
-      "looking down",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "low stool",
+      "leaning forward",
+      "holding open book",
+      "reading intently",
+      "downcast gaze",
+      "off-camera gaze",
       "used bookstore",
-      "worn guidebook",
-      "creased paper spine",
-      "bookmark ribbon",
-      "retro book stack",
-      "wooden bookshelves",
-      "shelf dividers",
-      "price stickers",
-      "woven basket",
-      "vintage magazines",
       "narrow aisle",
-      "distant counter",
-      "dusty sunbeam",
-      "warm fluorescent glow",
-      "deep corner shadows",
-      "paper texture",
+      "tall bookshelves",
+      "paperback spines",
+      "folded map page",
+      "globe pendant lamp",
+      "linoleum floor",
+      "kraft paper bag",
+      "warm indoor light",
+      "cool shadow",
+      "warm-cool contrast",
+      "afternoon light",
       "nostalgic mood",
-      "quiet focus",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "film grain",
-      "photo background"
+      "shallow depth of field",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "soft bokeh",
+      "cozy atmosphere"
     ],
-    "promptProse": "She sits on a low wooden step stool between towering secondhand shelves, looking down with absorbed focus at a worn paper strategy guidebook resting across her hands. Foreground props include the creased paperback spine, a faded bookmark ribbon, and a small stack of boxed retro guidebooks beside her knee. Realistic clutter fills the narrow aisle with penciled shelf dividers, loose price stickers, and a kicked-back woven basket. On the left rise tightly packed vintage magazines while a sunlit front counter sits far in the right background. Soft dusty light filters from a high window into warm aisle shadows as tiny paper fibers drift upward, captured in a slightly elevated candid wide shot.",
-    "animaCaption": "She sits on a low wooden step stool, looking down intently at an open worn strategy guidebook held in both hands. Stacked retro books and a bookmark ribbon rest nearby. Penciled shelf tags, price stickers, and a woven basket clutter the narrow aisle. Tall magazine shelves line the left while a bright distant counter glows on the right. Soft filtered daylight mixes gently with warm indoor aisle bulbs as dust drifts slowly, framed in a slightly elevated candid wide shot with depth of field.",
-    "camera": "略微俯拍的通道斜角广角构图，层叠书脊向背景自然延伸，宽画幅",
-    "recommendedSize": "1536x960",
+    "promptProse": "Sitting on a low wooden stool and leaning slightly forward, she cradles the worn spine of an open vintage strategy guidebook in both palms, eyes lowered off-camera in absorbed focus over its folded map pages. Above her, tall wooden aisle shelving recedes upward beneath a warm hanging globe lamp illuminating quiet ceiling rafters. To the left and right, densely packed rows of secondhand paperbacks and stacked hardcover volumes soften into cozy tunnel depth. Below her, worn linoleum aisle flooring sits beneath a neat kraft-paper shopping bag resting flat beside her stool leg. Warm golden overhead store lighting contrasts delicately with cool shadowed shelf corners in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Framed vertically down a narrow aisle, she sits on a low wooden stool leaning forward, steadying an open secondhand guidebook in both hands while reading its folded map intently. Overhead, tall wooden shelves rise beneath a warm glowing globe lamp. Colorful secondhand book spines line both sides above worn aisle flooring and a resting paper bag below. Warm amber shop light meets cool recessed shadows under shallow depth of field. Rich blurred paper rows and gentle ambient grain reinforce the nostalgic quiet bookstore corner.",
+    "camera": "竖构图略高微仰抓拍通道纵深，两侧夹带密集书脊书架，上方收进暖黄吊灯与梁架",
+    "recommendedSize": "1024x1536",
     "lighting": "高处天窗与暖色荧光灯混合照明，在窄窄的书架通道内形成柔和纸张反光与深邃角落阴影",
     "location": "旧书店靠里的游戏与漫画书架通道",
     "characterId": "inaba_meguru",
     "outfitId": "bookshop_knit",
-    "action": "坐在矮木凳上身体微前倾，双手托着翻开的旧攻略书书脊，低头专注阅读折页地图",
+    "action": "坐在矮木凳上身体微前倾，双手托稳翻开的旧攻略书书脊，低头专注阅读折页地图",
     "timeOfDay": "下午",
     "mood": "怀旧专注、纸香安静、寻宝乐趣",
     "category": "日常相处",
@@ -67,37 +71,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open worn strategy guidebook with maps",
+        "caption": "warm glowing glass globe lamp hanging between wooden ceiling rafters",
         "bbox": [
-          0.48,
-          0.4,
-          0.72,
-          0.62
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "stack of retro paperback books on floor",
+        "caption": "tall timber bookcase packed with worn paperback spines",
         "bbox": [
-          0.74,
-          0.08,
-          0.94,
-          0.3
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "tall wooden bookshelves packed with spines",
+        "caption": "stacked vintage hardcover volumes lining wooden shop shelf",
         "bbox": [
-          0.1,
-          0.68,
-          0.88,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn pale linoleum aisle floor running beneath stool legs",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mash_kyrielight_shield_drill_target_reset",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3929,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_mash_kyrielight_shield_drill_target_reset",
     "characterId": "mash_kyrielight",
@@ -78,28 +78,28 @@
       {
         "caption": "massive brushed steel shield resting on the chalk line",
         "bbox": [
-          0.22,
+          0.18,
+          0.66,
           0.56,
-          0.88,
-          0.82
+          0.99
         ]
       },
       {
         "caption": "fallen practice target disc near white chalk dust",
         "bbox": [
-          0.68,
-          0.16,
-          0.84,
-          0.34
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "digital timer console mounted near the edge",
         "bbox": [
-          0.34,
-          0.08,
-          0.62,
-          0.24
+          0.18,
+          0.01,
+          0.56,
+          0.32
         ]
       }
     ]

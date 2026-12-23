@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_tea_temperature",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3070,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mon3tr_arknights_tea_temperature",
     "characterId": "mon3tr_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "她看了看温度计，等茶稍微凉一些，才将杯子推给坐在对面的朋友。",
     "location": "整洁温暖的休息茶水间木质吧台旁",
-    "action": "微倾身伏在操作台边缘，低头专注查看冒着白汽的瓷杯旁银色探针温度计读数，指尖轻稳底座",
+    "action": "微倾身伏在操作台边缘，低头专注查看冒着白汽的瓷杯旁银色探针温度计读数，指尖轻稳底座。",
     "timeOfDay": "下午",
     "lighting": "暖色室内光",
-    "camera": "eye-level close-wide interior framing along the wooden pantry counter",
+    "camera": "竖构图平视斜侧近景，沿木质茶水台面舒展前景蒸汽与器具层次",
     "mood": "平静",
     "sceneTags": [
       "sitting",
@@ -26,40 +26,42 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "She leans forward with both elbows braced on a smooth wooden pantry counter inside a sunlit lounge kitchen during late afternoon. Her head tilts downward as she examines a sleek metal probe thermometer resting beside a steaming ceramic teacup filled with amber brew. Delicate wisps of steam rise past her attentive profile, catching pale golden light streaming across tiled backsplashes and stainless steel shelves. A brushed kettle, small porcelain saucers, and neatly lined glass storage jars occupy the far side of the counter, anchoring the quiet sci-fi station interior. The low horizontal framing preserves ample breathing room across the upper wall cabinets and warm afternoon shadows fading toward the corridor doorway.",
-    "animaCaption": "Inside a calm afternoon pantry, she perches leaning against a timber countertop while closely inspecting a slim metal thermometer beside a steaming teacup. Her fingers steady the small ceramic saucer as translucent curls of vapor drift upward into diagonal sunbeams. Her eyes stay fixed on the delicate gauge dial rather than turning outward, giving the quiet moment genuine absorbed stillness. Behind her sit an electric kettle, ceramic mugs on floating racks, and clean metallic trim under soft overhead fixtures. Balanced interior depth keeps the foreground cup crisp against gently muted corridor shadows.",
+    "promptProse": "She leans softly forward along the edge of the smooth wooden pantry counter, steadying the base of a steaming white porcelain teacup with her fingertips while peering intently down at the reading of a slender silver probe thermometer beside it. High above, clean ceramic subway tiles gleam softly beneath slender under-cabinet warm LED strip lighting stretching quietly along pale oak shelves. Along the left side, soft curling wisps of warm white steam drift upward beside a tidy stainless electric kettle sitting near the tiled backsplash. Across the lower edge, warm honey-toned butcher block grain frames neatly folded linen hand towels along the counter corner. Cozy warm under-cabinet light contrasts delicately with crisp cool morning daylight, photographed vertically from an eye-level candid angle with shallow depth of field.",
+    "animaCaption": "Leaning closely over a tidy wooden pantry counter, she rests her fingertips gently beside a steaming porcelain mug while attentively checking a silver probe thermometer reading. Pale oak wall shelves glow beneath warm linear lighting across clean white tiles above. On the left, a stainless steel kettle stands near delicate curling steam rising over the honey-toned butcher block below. Warm cabinet light complements cool morning window tones in a vertical candid shot with airy soft bokeh and shallow depth of field.",
     "promptTokens": [
-      "sci-fi pantry",
-      "wooden counter",
-      "ceramic teacup",
-      "rising steam",
-      "metal thermometer",
-      "probe gauge",
-      "leaning posture",
-      "afternoon sunlight",
-      "attentive expression",
-      "downward gaze",
-      "tiled backsplash",
-      "electric kettle",
-      "porcelain saucer",
-      "storage jars",
-      "overhead cabinets",
-      "stainless shelf",
-      "amber tea",
-      "diagonal sunbeam",
-      "soft shadows",
-      "quiet interior",
-      "clean architecture",
-      "warm wood grain",
-      "shallow focus foreground",
-      "corridor doorway",
-      "pale golden light",
-      "steam wisps",
-      "calm atmosphere",
-      "natural contact pose"
+      "1girl",
+      "solo",
+      "leaning forward",
+      "wooden pantry counter",
+      "steaming porcelain cup",
+      "silver probe thermometer",
+      "checking temperature",
+      "looking down",
+      "focused calm gaze",
+      "tidy tea pantry",
+      "ceramic subway tiles",
+      "under cabinet lighting",
+      "pale oak wall shelves",
+      "rising white steam",
+      "stainless electric kettle",
+      "butcher block counter",
+      "folded linen towel",
+      "warm honey wood",
+      "cool morning daylight",
+      "quiet domestic ritual",
+      "vertical composition",
+      "eye level angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "gentle steam bokeh",
+      "clean cozy interior",
+      "natural realism",
+      "calm morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.9,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "steaming ceramic teacup and metal probe thermometer",
+        "caption": "pale oak wall shelves glowing under warm linear light",
         "bbox": [
-          0.56,
-          0.44,
-          0.72,
-          0.62
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "electric kettle on smooth wooden pantry countertop",
+        "caption": "stainless electric kettle steaming beside tiled backsplash",
         "bbox": [
-          0.46,
-          0.7,
-          0.71,
-          0.89
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tiled wall backsplash with glass storage jars",
+        "caption": "white porcelain teacup releasing delicate curling steam",
         "bbox": [
-          0.14,
-          0.06,
-          0.56,
-          0.34
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "honey toned butcher block countertop with folded linen towel",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

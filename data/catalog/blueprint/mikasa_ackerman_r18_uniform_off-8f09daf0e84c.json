@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_uniform_off",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 989,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "倚靠在木质隔断墙面旁放松双肩，一手轻拢湿润发尾，目光平静投向透光百叶窗外的晨景。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "微低斜侧构图，借木百叶光条与水汽景深营造克制的电影感",
+    "camera": "竖屏微低斜拍抓拍，借木百叶光条与水汽景深营造克制质感",
     "category": "成人",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
@@ -23,36 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "military_underlayer",
-    "promptProse": "She leans against a warm planked cedar partition beside tilted wooden window louvers, tilting her chin upward as her steady off-camera gaze follows pale golden morning light filtering through drifting steam toward distant courtyard pines. A small round metal soap dish rests on a narrow wall shelf beside a worn brass wall spigot and a wooden duckboard laid flush over damp slate floor tiles. Fine condensation droplets slide steadily down frosted lower glass, dark moisture streaks trace the plank grain beneath the shelf, and wisps of warm vapor shimmer brightly inside every sunbeam. Parallel cedar divider slats recede along the left edge in rich umber shadow, while the sunlit shuttered window on the right slices bright morning gold across cool muted blue-gray tiled walls. High-contrast sunbeams pierce translucent rising mist as water droplets glint softly, captured from a candid low diagonal angle.",
+    "promptProse": "She leans easily against the warm timber partition wall with relaxed shoulders, lifting one hand gently to gather damp hair ends while casting a serene gaze toward the bright louvered window. Above her head, angled wooden slats slice crisp morning sunbeams cleanly through drifting translucent curls of warm bath steam. Pale ceramic tiles border the shadowy wooden frame softly catching tiny shimmering droplets of morning condensation. Beneath the misty lower edge, a wooden bath bench sits beside damp pale stone floorboards glistening with thin ribbons of water. Golden morning sun stripes balance cool damp cedar shadow in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning on wooden partition",
-      "off-camera gaze",
-      "looking at sunlit shutters",
-      "tilted wooden louvers",
-      "planked cedar wall",
-      "brass wall spigot",
-      "round metal soap dish",
-      "wooden floor duckboard",
-      "damp slate tiles",
-      "condensation water beads",
-      "dark damp wood grain",
-      "rising warm steam",
-      "shimmering morning mist",
-      "sunbeam light stripes",
-      "cool blue-gray shadows",
-      "rich umber timber",
-      "quiet serene mood",
-      "restrained cinematic calm",
-      "morning awakening vibe",
-      "low diagonal angle",
-      "candid side framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "bathroom",
+      "bathhouse",
+      "morning",
+      "steam",
+      "mist",
+      "leaning on wall",
+      "wooden partition",
+      "hand in hair",
+      "damp hair",
+      "looking away",
+      "serene expression",
+      "wooden louvers",
+      "blinds",
+      "sun stripes",
+      "sunbeams",
+      "ceramic tiles",
+      "condensation",
+      "wooden bench",
+      "wet stone floor",
+      "warm sunlight",
+      "cool shade",
+      "quiet morning",
+      "candid",
       "shallow depth of field",
-      "volumetric light shafts",
-      "high contrast light",
-      "textured wet wood",
-      "soft vapor haze"
+      "atmospheric",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "shower",
@@ -72,39 +76,39 @@
     ],
     "timeOfDay": "清晨",
     "title": "三笠 · 训练营清晨百叶窗的阳光与水汽",
-    "animaCaption": "She leans peacefully against a cedar partition beside tilted wooden shutters, gazing softly toward bright morning light through drifting steam. A round metal soap dish, brass wall spigot, and wooden duckboard rest along the narrow wet shelf and slate floor. Condensation droplets trail down lower glass, damp streaks darken wood grain, and warm mist sparkles inside sunbeams. Dark cedar planks anchor the left shadow while sunlit louvers slice sharp golden stripes across cool tiled walls right. Crisp sunrise shafts contrast against muted blue shadows as steam rises gently, framed from a candid low side angle.",
+    "animaCaption": "She rests relaxed against a damp wooden partition inside a quiet morning bathhouse, brushing wet hair aside gently while looking out toward sunlit louvered slats. Crisp dawn rays pierce through rising steam across the upper timber blinds. Dewy ceramic tiles and a compact wooden stool rest softly near the wet stone floor below. Warm striped sunlight softens cool mist in a calm vertical scene. Golden morning sun stripes cut softly across cool damp cedar shadows inside the bathhouse in a vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tilted wooden window shutters slicing bright golden morning light",
+        "caption": "angled wooden window louvers slicing bright dawn sunbeams",
         "bbox": [
-          0.06,
-          0.64,
-          0.58,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "narrow wet shelf holding a round metal soap dish and brass spigot",
+        "caption": "compact damp wooden bath stool beside misty air",
         "bbox": [
-          0.46,
-          0.08,
-          0.72,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden slatted duckboard resting flush on damp slate floor tiles",
+        "caption": "pale wet stone floorboards glistening with thin water streaks",
         "bbox": [
-          0.76,
+          0.83,
           0.52,
-          0.96,
-          0.92
+          0.99,
+          0.97
         ]
       }
     ]

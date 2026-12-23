@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_sofa_morning_shirt",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 786,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在藤编椅上轻倚栏杆，侧头静看城市初醒的晨曦",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高角度四分之三宽幅构图，透视展现阳台与远方城市",
+    "camera": "竖构图居中偏低仰拍，高空晨曦天色与玻璃阳台纵深垂直舒展",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
@@ -26,38 +26,42 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_nightshirt",
-    "promptProse": "She sits comfortably in a low woven rattan chair beside the clear glass balcony railing, looking away toward the pale golden dawn breaking over distant apartment towers. A small matte ceramic mug rests on a compact metal bistro table next to a terracotta pot of trailing rosemary and an open notebook. Realistic balcony clutter includes a folded soft blanket draped over the chair corner, a cork coaster, and a wooden clothespin resting on the tiled sill. To the left, sliding aluminum glass doors lead back into a cool quiet living room; to the right, crisp morning sky opens over wide city rooftops and drifting cirrus clouds. Warm sunrise edge light contrasts with cool blue urban shade as gentle breeze sways the herb leaves, framed in a slightly elevated three-quarter wide shot with soft depth of field.",
+    "promptProse": "She sits comfortably relaxed inside a woven rattan chair leaning lightly beside the railing, turning her serene head off-camera toward cool morning air and waking city towers. High above, clear pastel apricot sunrise fades softly upward into crisp azure sky across towering horizon silhouettes. A frameless glass railing reflects clean pale daylight along the left, balanced against a warm terracotta planter with fresh green foliage on the right. Along the bottom foreground, textured rattan chair weave meets neat pale balcony deck tiles warmed gently by low sunrise. Warm peach sunrise light contrasts smoothly against cool morning blue sky in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting in chair",
-      "looking away",
-      "off-camera gaze",
-      "apartment balcony",
-      "woven rattan chair",
-      "glass railing",
-      "ceramic mug",
-      "metal bistro table",
-      "potted rosemary",
-      "open notebook",
-      "soft blanket",
-      "cork coaster",
-      "wooden clothespin",
-      "sliding glass doors",
-      "living room interior",
-      "city skyline",
-      "morning rooftops",
-      "cirrus clouds",
-      "pale golden sunrise",
-      "cool urban shadow",
-      "gentle breeze",
-      "swaying leaves",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "morning atmosphere"
+      "glass balcony",
+      "high-rise apartment",
+      "early morning",
+      "rattan chair",
+      "seated",
+      "leaning gently",
+      "off-camera gaze",
+      "side profile",
+      "pastel sunrise",
+      "city skyline",
+      "frameless glass rail",
+      "terracotta planter",
+      "green herbs",
+      "deck tiles",
+      "cool morning breeze",
+      "peach dawn light",
+      "azure sky",
+      "calm waking",
+      "airy height",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "natural textures",
+      "warm-cool contrast",
+      "fresh morning",
+      "serene poise",
+      "clean balcony",
+      "soft shadows",
+      "cinematic dawn"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "balcony",
@@ -70,39 +74,48 @@
     ],
     "timeOfDay": "清晨",
     "title": "艾莉莎 · 晨光阳台的凉风",
-    "animaCaption": "She sits in a woven rattan chair beside the glass balcony railing, looking away at pale golden dawn over distant towers. A ceramic mug rests on a small metal table beside potted rosemary and an open notebook. A folded soft blanket, cork coaster, and wooden clothespin add quiet balcony clutter. Sliding glass doors open toward a dim living room on the left, while city rooftops stretch right. Warm sunrise contrasts with cool morning shade as breeze moves the leaves, captured in an elevated three-quarter wide shot.",
+    "animaCaption": "A breezy morning vertical portrait places her seated comfortably on a woven rattan chair along a high-rise glass balcony. Leaning gently near the glass rail, she gazes sideways off-camera at the waking city skyline bathed in soft pastel dawn. Clear pastel peach-to-blue skies open cleanly overhead beside sparkling frameless glass reflections and a green potted plant. Textured rattan weave and sunlit pale deck tiles ground the lower margin under peach-to-blue dawn contrast and airy shallow focus.",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.85,
-      0.56
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "metal bistro table with ceramic mug and notebook",
+        "caption": "clear pastel sunrise sky blooming smoothly above pale city towers",
         "bbox": [
-          0.56,
-          0.56,
-          0.86,
-          0.82
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "terracotta pot of rosemary swaying in morning breeze",
+        "caption": "frameless tempered glass balcony rail catching cool morning reflection",
         "bbox": [
-          0.42,
-          0.72,
-          0.64,
-          0.9
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "glass balcony railing overlooking hazy sunrise skyline",
+        "caption": "terracotta balcony planter holding fresh green potted herbs",
         "bbox": [
-          0.16,
-          0.58,
-          0.54,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "woven rattan balcony chair resting cleanly on light deck tiles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

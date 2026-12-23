@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_living_room_warm_towel_care",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2292,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "itsuwa_living_room_warm_towel_care",
     "characterId": "itsuwa",
@@ -12,44 +12,48 @@
     "title": "五和 · 榻榻米客厅的温热照料",
     "category": "现代日常",
     "description": "温馨的单身公寓榻榻米上，围着围裙的五和跪坐在你身前，双手捧着冒着白气的热毛巾，温柔地为你擦拭脸颊与双手。少女眼波如水，满面通红却透着令人心融的极度贤惠。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "摆放茶壶的温暖日式榻榻米客厅",
     "action": "端正跪坐在暖黄灯光下的榻榻米上，双手轻捧温热陶瓷茶杯微微前倾，神情温婉关怀",
     "timeOfDay": "night",
     "lighting": "warm amber indoor lantern light casting tender glows on flushed cheeks",
-    "camera": "eye-level side three-quarter framing, warm domestic tungsten light",
+    "camera": "竖构图偏右坐姿取景，左侧安排暖色立灯与陶瓷茶壶纵深，下方带出草席边缘层次",
     "mood": "温存与神圣",
-    "promptProse": "Kneeling gracefully with poised posture across woven green tatami mats in a cozy domestic living room, she leans forward gently toward a low lacquered table. Both hands cradle a warm handmade ceramic teacup rising with faint delicate curls of white steam. Her softened gaze directs sideways toward the empty floor cushion opposite her, filled with sincere warmth and unhurried gentleness. Amber light from a paper pendant lamp washes evenly over sliding shoji doors, a whistling cast-iron kettle on a trivet, and neat woven coasters. Soft domestic shadows gather quietly behind low bookshelves, framing an intimate sanctuary of evening care.",
+    "promptProse": "Kneeling politely on woven tatami mats and leaning slightly forward, she cradles a warm glazed ceramic teacup carefully in both palms while gazing gently off-camera with quiet caring warmth. Above her, soft dark timber ceiling slats catch diffuse golden bounce light spreading across the snug traditional living room. Along the left side, a warm glowing rice-paper floor lamp illuminates a dark wooden tea table holding a round clay teapot. Beneath her, fine rush tatami weave runs smoothly toward a thin dark cloth seam along the foreground mat. Warm golden lamp illumination contrasts peacefully with cool indigo night shadows lingering outside the distant screen in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "tatami living room",
-      "woven tatami mats",
-      "kneeling pose",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
       "leaning forward",
+      "two hands holding",
       "ceramic teacup",
-      "rising white steam",
-      "cradling hands",
       "caring smile",
-      "sideways gaze",
-      "low lacquered table",
-      "cast iron kettle",
-      "shoji sliding doors",
-      "paper pendant lamp",
-      "warm tungsten light",
-      "empty floor cushion",
-      "wooden serving tray",
-      "cozy domestic mood",
-      "gentle shadows",
-      "amber palette",
-      "eye level framing",
-      "three quarter composition",
-      "serene hospitality",
-      "soft steam wisps",
-      "tactile wood",
-      "quiet evening"
+      "gentle expression",
+      "off-camera gaze",
+      "japanese living room",
+      "tatami mats",
+      "paper lamp",
+      "clay teapot",
+      "low wood table",
+      "timber ceiling",
+      "night warmth",
+      "warm amber glow",
+      "cool indigo shadow",
+      "warm-cool contrast",
+      "quiet care",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "cozy atmosphere",
+      "woven rush texture",
+      "peaceful evening"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels warmly on woven tatami mats inside a traditional living room lit by a soft paper pendant lamp. Leaning slightly forward, she cradles a steaming ceramic teacup carefully in both hands beside a low lacquered table. Looking gently sideways toward an empty cushion across the table, she offers a calm, caring smile. A cast-iron kettle, wooden tray, and glowing shoji screen panels fill the intimate room with gentle amber warmth. The side three-quarter framing highlights quiet hospitality and authentic household textures.",
+    "animaCaption": "Positioned softly right in a warm vertical frame, she kneels gently upon tatami mats leaning forward slightly, holding a warm ceramic teacup cleanly in both hands with caring off-camera gaze. Overhead, wooden ceiling slats catch diffuse amber light. To the left glow a tall paper floor lamp and a clay teapot resting on a low wood table above woven tatami matting below. Warm golden lamplight contrasts softly against cool nocturnal shadows under shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -67,37 +71,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "low lacquered wooden table holding cast-iron kettle",
+        "caption": "dark timber ceiling slats reflecting soft golden bounce light",
         "bbox": [
-          0.54,
-          0.36,
-          0.94,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "steaming handmade ceramic teacup cupped in hands",
+        "caption": "warm glowing rice-paper floor lamp diffusing amber light",
         "bbox": [
-          0.42,
-          0.44,
-          0.6,
-          0.58
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "warm glowing shoji paper sliding screens behind table",
+        "caption": "round glazed clay teapot resting atop low timber table",
         "bbox": [
-          0.02,
-          0.04,
-          0.62,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "woven rush tatami matting bordered by dark cloth trim",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

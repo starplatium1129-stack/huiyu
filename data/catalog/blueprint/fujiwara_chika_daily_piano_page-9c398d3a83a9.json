@@ -1,50 +1,56 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_piano_page",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2009,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fujiwara_chika_daily_piano_page",
     "title": "藤原千花 · 从这一小节重新来",
     "description": "琴房里只听得见翻谱声。千花用手指压住刚翻过去的一页，另一只手轻放琴键，等纸页安静下来再弹。",
     "promptTokens": [
-      "piano practice room",
+      "1girl",
+      "solo",
+      "sitting",
+      "piano bench",
+      "sideways",
+      "leaning slightly",
+      "looking down",
+      "focused",
+      "hand on paper",
+      "hovering hand",
+      "practice room",
       "upright piano",
-      "wooden bench",
-      "seated pose",
-      "ivory keys",
-      "sheet music",
-      "steadying page",
-      "hovered hand",
-      "lowered gaze",
-      "focused expression",
-      "afternoon sun",
-      "windowpane shadows",
-      "lacquered wood",
-      "metronome",
-      "stacked songbooks",
-      "wainscoting wall",
-      "side framing",
-      "warm daylight",
-      "soft depth",
-      "musical mood",
-      "polished reflections",
-      "calm concentration",
-      "cream tones",
-      "quiet afternoon",
-      "photo background"
+      "wooden molding",
+      "afternoon sunlight",
+      "window blinds",
+      "glossy wood",
+      "piano keys",
+      "sheet paper",
+      "tufted cushion",
+      "hardwood floor",
+      "warm amber light",
+      "cool shadows",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "quiet mood",
+      "natural light",
+      "wood grain",
+      "intimate space"
     ],
-    "promptProse": "She sits poised on a tufted wooden piano bench beside an open upright piano, body angled gently along the row of ivory keys. One hand presses flat to steady a freshly turned sheet music page while the other hovers gracefully a breath above the middle keys. Her gaze remains locked thoughtfully on the printed musical notation, expression bright and quietly absorbed. Afternoon sunlight slants across polished dark lacquer, casting crisp windowpane shadows along pale wainscoting and a framed portrait wall. A wooden metronome and stacked songbooks sit neatly atop the cabinet edge in warm soft focus.",
-    "animaCaption": "She sits on a cushioned wooden bench before a glossy upright piano, angled gracefully beside the keyboard. One hand steadies an open sheet music page while the other pauses softly above the ivory keys. Her gaze stays focused on the musical score with gentle sunlit concentration. Afternoon light slices through tall classroom windows, casting windowpane shadows across the dark lacquered wood and plaster walls. A brass metronome and stacked music books rest neatly along the top cabinet edge.",
-    "camera": "angled side framing running parallel to the glossy black piano keyboard",
-    "recommendedSize": "1536x960",
+    "promptProse": "She sits sideways on the cushioned bench, pressing one hand lightly against the corner of an open sheet page while suspending her other hand above the keys, eyeing the notes intently. Above her, a warm plaster practice-room wall and tall paneled wooden molding receive slanted afternoon beams from side blinds. Along the mid-left edge, the glossy dark upright piano case displays a curved brass hinge beneath a carved wooden music rack, while the lower left exposes the polished keyboard fallboard. Across the bottom margin, the tufted dark bench cushion anchors her posture beside smooth hardwood floorboards. Warm amber afternoon light meets cool shaded timber tones from a vertical candid angle with shallow depth of field.",
+    "animaCaption": "A serene vertical composition finds her seated sideways on a padded piano bench, steadying a turned sheet page with one hand while the other hovers over the ivory keys. She gazes intently down at the printed staff lines in afternoon light streaming from high blinds above. Along the left side, the glossy wooden piano frame descends toward the polished keybed, meeting the tufted cushion edge across the bottom. Golden sunlight balances cool timber shadows, photographed with a vertical candid angle and softly blurred background.",
+    "camera": "竖构图琴房侧拍中近景，浅景深虚化远端木质护墙与百叶窗光影，突出垂直琴身与谱架层次",
+    "recommendedSize": "1024x1536",
     "lighting": "soft music-room daylight",
     "location": "午后阳光洒落的钢琴练习室",
     "characterId": "fujiwara_chika",
     "outfitId": "music_recital",
-    "action": "坐在软垫琴凳上微微侧身，一手轻按刚翻过去的乐谱边角，另一手悬停在黑白琴键上方，侧眸专注看向谱面记号。",
+    "action": "坐在软垫琴凳上微微侧身，一手轻按摊开乐谱的页角，另一手悬停在黑白琴键上方，侧眸专注看向谱面记号",
     "timeOfDay": "午后",
     "mood": "认真沉静",
     "category": "日常相处",
@@ -67,37 +73,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.32,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "sheet music",
+        "caption": "sunlit wooden wall molding with window blind shadows",
         "bbox": [
-          0.24,
-          0.42,
-          0.48,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "piano keyboard",
+        "caption": "glossy dark upright piano upper wooden case",
         "bbox": [
-          0.56,
-          0.24,
-          0.78,
-          0.86
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "metronome",
+        "caption": "polished piano fallboard framing ivory keys",
         "bbox": [
-          0.2,
-          0.14,
-          0.4,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "tufted dark leather piano bench cushion",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

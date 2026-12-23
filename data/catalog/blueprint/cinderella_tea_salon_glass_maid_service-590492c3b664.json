@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_tea_salon_glass_maid_service",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1904,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "cinderella_tea_salon_glass_maid_service",
     "characterId": "cinderella_nikke",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "an engraved silver tea tray with crystal teapot and gilded porcelain cups",
+        "caption": "an engraved silver tea tray with crystal teapot",
         "bbox": [
-          0.48,
-          0.34,
-          0.72,
-          0.64
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "soaring transparent glass arches overlooking a bright sea of clouds",
         "bbox": [
-          0.02,
-          0.58,
-          0.66,
-          0.98
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "gleaming white marble columns framed by softly billowing sheer curtains",
         "bbox": [
-          0.04,
-          0.04,
-          0.74,
-          0.3
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       }
     ]

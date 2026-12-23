@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_sunset_grain_selection",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 710,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shu_arknights_sunset_grain_selection",
     "characterId": "shu_arknights",
@@ -77,34 +77,34 @@
       0.1,
       0.46,
       0.98,
-      0.9
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Woven bamboo basket and full canvas grocery tote overflowing with fresh leafy greens and bright red tomatoes.",
+        "caption": "Woven bamboo basket.",
         "bbox": [
-          0.54,
-          0.14,
-          0.96,
-          0.5
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Low oak entryway bench holding a brass keyring, supermarket receipt, and a brown paper bag of fresh bread.",
+        "caption": "Low oak entryway bench holding a brass keyring, supermarket receipt.",
         "bbox": [
-          0.4,
-          0.68,
-          0.86,
-          0.98
+          0.51,
+          0.8,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "Ceramic umbrella stand and two neat pairs of house slippers lined along the sunlit wooden foyer floor.",
+        "caption": "Ceramic umbrella stand lined along the sunlit wooden foyer floor.",
         "bbox": [
-          0.68,
-          0.02,
-          0.98,
-          0.24
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       }
     ]

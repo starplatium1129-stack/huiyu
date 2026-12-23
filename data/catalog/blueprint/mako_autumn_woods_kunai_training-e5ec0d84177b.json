@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mako_autumn_woods_kunai_training",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1135,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "踩在岩石上舒展腰身投掷苦无，身体前倾发力，枫叶随劲风环绕飞舞",
-    "camera": "full body, from below",
+    "action": "单膝轻踏稳踩青苔岩石，侧身蓄力轻举练习苦无，目光锐利斜望林间",
+    "camera": "横向广角秋林景，人物居左倚岩蓄势，右侧红枫落叶与古道纵深延展",
     "category": "武道特训",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -20,21 +20,42 @@
     "mood": "飒爽果敢",
     "negativeTokens": [],
     "outfitId": "ninja_suit",
-    "promptProse": "Mako plants one foot on the mossy rock, her right arm extended just after releasing the kunai. The blade crosses the falling maple leaves beneath the gold-red canopy light.",
+    "promptProse": "She drops low with one knee braced securely against the broad moss-covered boulder, steadying a dark iron training kunai delicately between poised fingers while focusing her alert gaze off through the maple grove. Layers of damp crimson and amber fallen leaves carpet the curving packed-earth path around the rock. Sunlight breaks obliquely through dense autumn canopies, gilding floating leaves in crisp warm beams. Deep misty cedar trunks rise calmly in the shadowy forest distance behind glowing foliage. Warm fiery maple light contrasts crisply with cool mossy stone shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
+      "autumn forest",
+      "red maple",
+      "kneeling on rock",
       "kunai",
-      "throwing",
-      "rock",
-      "forest",
-      "maple leaves",
-      "full body",
-      "foot on rock",
-      "extended right arm",
-      "falling leaves",
-      "sunlight",
-      "from below"
+      "holding kunai",
+      "mossy boulder",
+      "fallen leaves",
+      "forest trail",
+      "sunbeams",
+      "focused expression",
+      "drifting leaves",
+      "afternoon light",
+      "dynamic pose",
+      "japanese woods",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "autumn_leaves",
       "maple_trees",
@@ -47,6 +68,41 @@
     ],
     "timeOfDay": "下午",
     "title": "常陆茉子 · 红枫树下的忍道飞掷",
-    "animaCaption": "One foot braces on the mossy rock, her right arm extended just after releasing the kunai."
+    "animaCaption": "An agile woman braces low on one knee atop a mossy forest boulder in autumn, holding a small dark training kunai cleanly in hand while directing her sharp gaze away into the maple woods. Crimson branches and a leaf-strewn dirt trail stretch across the right half of the wide horizontal scene. Slanted golden afternoon sunbeams illuminate drifting maple leaves against dark cool distant tree trunks. Warm autumn foliage tones contrast beautifully with cool shaded moss and shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "vibrant crimson maple branch glowing gently under angled afternoon sunlight",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "moss-covered woodland boulder nestled among layered golden fallen leaves",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "winding packed earth forest trail receding into misty amber trees",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

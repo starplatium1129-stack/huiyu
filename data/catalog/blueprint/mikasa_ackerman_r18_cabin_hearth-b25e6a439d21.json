@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_cabin_hearth",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 988,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静倚坐在铺有厚垫的宽大木窗台上，单手轻托下颌，视线越过窗棂望向晨林",
     "adult": true,
@@ -85,30 +85,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a rustic table holding a steaming enameled mug and clay jug of twigs",
+        "caption": "a rustic table holding a steaming enameled mug",
         "bbox": [
-          0.54,
-          0.04,
-          0.88,
-          0.3
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "wide paned windows looking out onto a misty sunlit pine forest",
         "bbox": [
-          0.06,
-          0.08,
-          0.46,
-          0.64
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
-        "caption": "a cast-iron stove and stacked firewood beside the right cedar wall",
+        "caption": "a cast-iron stove beside the right cedar wall",
         "bbox": [
-          0.34,
-          0.72,
-          0.86,
-          0.96
+          0.61,
+          0.7,
+          0.97,
+          0.99
         ]
       }
     ]

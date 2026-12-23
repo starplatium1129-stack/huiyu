@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_swimsuit_beach",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 901,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在海滨遮阳伞下的折叠椅上，低头专注品尝双球薄荷巧克力冰淇淋",
     "adult": false,
@@ -87,7 +87,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Low white plastic beach side table holding a tube of sunscreen, sunglasses, and a condensation-beaded cup of lemon soda.",
+        "caption": "Low white plastic beach side table holding a tube of sunscreen, sunglasses.",
         "bbox": [
           0.58,
           0.14,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "Woven straw beach tote bag and bunched striped towel resting on sun-warmed pale sand.",
+        "caption": "Woven straw beach tote bag resting on sun-warmed pale sand.",
         "bbox": [
           0.74,
           0.66,

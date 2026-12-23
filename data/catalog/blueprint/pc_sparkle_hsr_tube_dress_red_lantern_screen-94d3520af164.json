@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_sparkle_hsr_tube_dress_red_lantern_screen",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19077,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pc_sparkle_hsr_tube_dress_red_lantern_screen",
     "characterId": "sparkle_hsr",
     "outfitId": "elation_cutout_tube_dress",
-    "title": "花火 · 朱漆屏风后的愚者密戏",
+    "title": "花火 · 朱漆屏风后的夜灯戏笑",
     "description": "匹诺康尼隐秘雅间的绘金朱漆屏风前挂着几盏微晃的红纸灯笼，花火赤足斜倚在铺着绯红锦缎的矮榻上，指尖漫不经心地勾着腰侧金铃细绳轻晃出清脆声响。绯红漆金镂空抹胸睡裙在暖红灯影里显得妖冶又危险，她眯起红眸坏笑着邀你猜猜下一幕是谁的回合。",
     "location": "绘金屏风与红纸灯笼掩映的幽暗和风雅间",
-    "action": "斜倚锦缎矮榻轻晃腰间金铃细绳，眯眼狡黠坏笑",
+    "action": "深夜雅间内，她斜倚在深色软垫矮榻上，指尖轻拨身旁悬垂的小金铃，微微眯眼露出狡黠愉悦的侧颜浅笑",
     "timeOfDay": "深夜",
     "lighting": "绯红灯笼暖光与屏风金箔反光交错，营造戏剧舞台感",
-    "camera": "微俯四分之三中景，狐面、金铃与高开衩薄纱构图张力十足",
+    "camera": "竖构图低角度微斜，朱红灯笼暖光与幽蓝暗影戏剧对比，浅景深",
     "mood": "戏谑、魅惑、危险而令人目眩的欢愉气息",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "folding_screen",
       "red_lanterns",
@@ -33,18 +33,40 @@
       "dramatic_lighting"
     ],
     "promptTokens": [
-      "ornate gold folding screen",
-      "glowing red paper lanterns",
-      "reclining on crimson silk daybed",
-      "playing with gold cord",
-      "mischievous alluring smile",
-      "barefoot",
-      "warm crimson dramatic lighting",
-      "three-quarter view",
-      "indoors"
+      "1girl",
+      "solo",
+      "reclining",
+      "on side",
+      "smirk",
+      "half-closed eyes",
+      "looking away",
+      "playful",
+      "night",
+      "indoors",
+      "traditional room",
+      "folding screen",
+      "gold leaf",
+      "red lantern",
+      "paper lantern",
+      "brass bell",
+      "lacquered tray",
+      "tatami",
+      "crimson light",
+      "warm glow",
+      "cool shadows",
+      "dramatic lighting",
+      "mysterious",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "cinematic",
+      "high contrast",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Reclining barefoot on a crimson silk daybed in front of a gilded folding screen and glowing red lanterns, Sparkle toys lazily with the gold side-lacing cords of her scarlet cutout tube dress. Miniature gold bells glint in the warm theatrical light as she narrows her eyes in an unmistakable, teasing grin.",
-    "animaCaption": "Reclining before a gilded screen and red lanterns, she toys with her gold side cords and grins mischievously.",
+    "promptProse": "She reclines playfully on her side across the plush low divan, tapping a tiny brass bell resting along the cushion edge while glancing sideways with a mischievous half-closed smile. High overhead, a plump crimson paper lantern hangs beneath dark wooden ceiling beams shedding warm rosy light across the upper edge. At the lower left, a gilded folding screen panel angles quietly behind thin shadows accented by subtle metallic shimmer. At the lower right, a plain black lacquered tray sits neatly flat on the dark woven floor mat catching soft red reflections. Warm scarlet lantern radiance contrasts deep cool plum shadows in an alluring candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman reclines mischievously on a low cushioned divan inside a dim traditional room, lightly tapping a small brass bell beside the armrest while smiling sideways. Overhead hangs a glowing red paper lantern beneath dark timber rafters. At the bottom corners, an ornate gold folding screen edges the left opposite a sleek dark lacquered tray resting on the floor mat. Rich crimson lantern glow balances deep cool shadows in a dramatic candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "strapless cutout tube dress",
@@ -55,6 +77,41 @@
     "nsfwProse": "Laced gold cords trace the geometric side cutouts of her scarlet-and-gold tube dress above the asymmetrical high-slit sheer hem.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "round crimson paper lantern glowing warmly beneath dark rafters",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "ornate gold-leaf folding screen panel angled across the corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small lacquered tea tray resting cleanly on dark woven flooring",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

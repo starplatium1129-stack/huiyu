@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_hunting_triumph_pounce",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2476,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "delta_hunting_triumph_pounce",
     "characterId": "delta_shadow",
@@ -12,70 +12,93 @@
     "title": "德尔塔 · 森林空地的凯旋雀跃",
     "category": "忠犬喜悦",
     "description": "阳光穿透巨树的原始森林空地上，她单膝跪在厚实青苔草坪间，微仰侧头望向枝叶缝隙洒下的金光，身旁散落着猎获的树枝与松果。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光穿透树冠的原始森林空地",
     "action": "单膝轻跪在松软青苔草地上，双手轻撑草面微微前倾，目光望向侧前方林间飞过的小鸟",
     "timeOfDay": "day",
     "lighting": "粗壮树冠切开明亮日光，在绿荫、飞尘与苔藓石块间形成鲜活光柱",
-    "camera": "略低角度四分之三宽幅构图，拉出参天古木纵深与空气感",
+    "camera": "竖构图低角度微仰拍，突出高耸古树树冠与阳光光柱纵深",
     "mood": "欢快、野性、生机勃勃",
-    "promptProse": "She kneels eagerly on one knee across a sunlit patch of soft moss inside a dense primeval forest clearing, looking up to the side toward bright sunbeams slanting between giant trunks. Fallen mossy logs, clusters of pale woodland ferns, and a smooth river boulder anchor the immediate foreground. Scattered dry twigs, cracked pine cones, and fluttering golden leaves clutter the rich forest floor around her knees. On the left, towering ancient bark columns disappear into emerald canopy mist, while on the right, wildflower thickets glow under shimmering midday light. Radiant golden shafts contrast sharply against cool deep woodland shadows as pollen and loose leaves drift across the air in a low-angle three-quarter wide shot.",
+    "promptProse": "She kneels eagerly on one knee over soft mossy forest turf, leaning forward energetically with both palms pressed lightly into the resilient green grass while her bright excited gaze locks sideways onto a tiny forest bird flitting past the sunlit clearing. High overhead, towering ancient cedar canopies weave dense emerald leaves around dramatic vertical shafts of golden afternoon sunlight. Flanking both narrow edges, thick mossy tree trunks and tall fern fronds blur richly into layered sunlit woodland depth. Below her bracing hands, thick velvet moss cushions fallen pale pine needles and twigs neatly along the bottom margin. Warm golden sunbeam rays contrast freshly with cool deep emerald woodland shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "looking away",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "one-knee kneel",
+      "hands on grass",
+      "forward lean",
+      "excited gaze",
+      "off-camera gaze",
+      "looking sideways",
       "forest clearing",
-      "soft moss",
-      "mossy logs",
-      "woodland ferns",
-      "river boulder",
-      "dry twigs",
-      "pine cones",
-      "fallen leaves",
-      "ancient trees",
-      "giant trunks",
-      "emerald mist",
-      "wildflower thickets",
-      "sunbeams",
-      "golden shafts",
-      "deep woodland shadow",
-      "drifting pollen",
-      "primeval nature",
-      "lush foliage",
-      "joyful energy",
-      "midday light",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field"
+      "afternoon",
+      "ancient cedar canopy",
+      "emerald leaves",
+      "sunlight shafts",
+      "mossy tree trunk",
+      "fern fronds",
+      "velvet moss",
+      "fallen pine needles",
+      "warm golden rays",
+      "cool emerald shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "low angle",
+      "wild energy",
+      "crisp woodland",
+      "natural foliage",
+      "bright daylight",
+      "playful focus"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels on one knee upon soft moss in a primeval forest clearing, looking upward sideways at golden sunbeams through giant trees. Mossy logs, woodland ferns, and a smooth boulder frame the foreground. Dry twigs, pine cones, and fallen leaves clutter the forest floor. Massive trunks fade leftward into green mist, while wildflowers glow brightly on the right. Crisp shafts of sunlight balance deep cool forest shadows over drifting pollen in a low-angle three-quarter wide shot.",
+    "animaCaption": "Kneeling eagerly on one knee in a sunlit forest clearing, she leans forward with both hands steadying on soft mossy grass while watching a small bird dart off sideways among the trees. High above, ancient cedar canopies split golden sunlight into bright vertical shafts. Narrow sides hold mossy tree trunks and soft fern clusters over needle-dusted forest moss. Warm sunbeams balance cool deep woodland greens through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Moss-covered fallen log and woodland ferns in foreground",
+        "caption": "towering ancient cedar canopy pierced by golden vertical sunlight shafts",
         "bbox": [
-          0.58,
-          0.04,
-          0.88,
-          0.3
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Towering sunlit tree trunks and golden pollen shafts",
+        "caption": "thick moss-covered ancient tree trunk rising cleanly on the left flank",
         "bbox": [
-          0.1,
-          0.68,
-          0.66,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "cluster of tall sunlit green forest fern fronds framing the right edge",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "soft velvet forest moss dusted neatly with pale fallen pine needles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

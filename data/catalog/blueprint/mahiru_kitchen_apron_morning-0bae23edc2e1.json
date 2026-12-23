@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mahiru_kitchen_apron_morning",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1470,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "mahiru_kitchen_apron_morning",
-    "title": "椎名真昼 · 邻家厨房清晨的温热早餐",
+    "title": "椎名真昼 · 清晨厨房的温热早餐",
     "category": "居家日常",
     "characterId": "shiina_mahiru",
     "outfitId": "home_cooking_apron",
     "description": "穿着粉色荷叶边围裙的真昼正在料理台前忙碌。晨光透过窗台把她的金发染成明亮的琥珀色，她手里端着刚出锅的日式玉子烧与味噌汤，侧头看向揉着惺忪睡眼的周，眼神里满是妻子般的娇嗔。",
     "location": "清晨阳光通透的开放式厨房料理台前",
-    "action": "在料理台前微侧身回头，双手稳稳端着冒着热气的玉子烧木托盘，嘴角微翘露出温柔笑意",
+    "action": "倚坐料理台边高凳微侧身，双手稳稳托起木质早餐托盘露出温柔笑意",
     "timeOfDay": "清晨",
     "lighting": "朝阳晨光穿透玻璃窗洒在白净料理台与围裙上",
-    "camera": "wide bright open-kitchen framing angled across the sunlit oak breakfast counter toward the warm stove and steaming tray",
+    "camera": "横向广角晨景，人物居左微侧回头，右侧餐桌晨光与厨房陈设舒展",
     "mood": "日常被惯成废人、温柔投喂",
     "sceneTags": [
       "kitchen",
@@ -29,37 +29,40 @@
       "blonde_hair",
       "gentle_smile"
     ],
-    "promptProse": "Inside a spotless sunlit open kitchen buzzing gently with morning warmth, she turns halfway near the pale oak breakfast counter holding a wooden serving tray with both hands. Freshly rolled golden tamagoyaki, two steaming ceramic rice bowls, and crisp side dishes release soft wisps of warm vapor catching the angled golden daylight. Her tender, slightly teasing smile turns smoothly toward her seated companion across the counter, illuminated softly by clean skylight reflections off tiled backsplashes. Neat hanging ladles, a quiet simmering kettle on the gas burner, and tidy spice jars line the bright background workspace. Crisp morning sunlight and comforting breakfast aroma convey heartfelt everyday affection and cozy home harmony.",
+    "promptProse": "She settles half-turned on a light oak stool beside the sunlit kitchen island, steadying a warm wooden breakfast tray cleanly on the polished stone counter while glancing shyly away toward the bright dining corner. Soft warm steam rises gently from neatly plated rolled omelet resting beside a small pale porcelain bowl. Brushed stainless fixtures and pale glazed tiled backsplashes glow brightly with reflected early morning clarity. Translucent window blinds slice angled golden sunbeams cleanly across the smooth honey oak wood grain. Warm morning sunlight balances crisp cool white counter shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "two people",
-      "open kitchen",
-      "holding tray",
-      "wooden serving tray",
-      "tamagoyaki",
-      "rice bowls",
-      "rising steam",
+      "kitchen",
+      "oak stool",
+      "seated",
+      "wooden tray",
+      "morning sunlight",
+      "steam",
+      "ceramic teapot",
+      "stone countertop",
+      "white tile",
       "gentle smile",
-      "looking sideways",
-      "oak counter",
-      "morning sunbeams",
-      "tiled backsplash",
-      "gas stove",
-      "steaming kettle",
-      "spice jars",
-      "hanging ladles",
-      "bright apartment",
-      "dawn light",
-      "diagonal rays",
-      "dust motes",
-      "wide angle",
-      "depth of field",
-      "high detail",
-      "appetizing texture",
-      "home harmony",
+      "sunbeams",
+      "homey atmosphere",
+      "bright interior",
+      "looking aside",
+      "1girl",
+      "solo",
+      "blurred background",
       "photo background",
-      "warm palette",
-      "cozy morning",
-      "natural lighting"
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -72,6 +75,41 @@
       "girlfriend"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Turning lightly beside a bright oak breakfast counter inside a sunlit morning kitchen, she carries a wooden tray loaded with steaming home-cooked dishes toward her seated companion. Golden rolled omelet slices and delicate porcelain bowls emit soft curls of translucent steam into crisp diagonal beams of dawn light. A warm, affectionate smile curves gently across her face as she pauses near the polished countertop. Clean tiled walls, neatly lined spice jars, and a gently steaming kettle fill the inviting open-plan interior. Airy golden tones and homey detail evoke comforting everyday warmth and tender companionship."
+    "animaCaption": "A gentle woman sits half-turned on a wooden stool beside a sunlit kitchen counter in the morning, supporting a wooden breakfast tray solidly on the tabletop while turning her warm smile off to the side. A ceramic teapot and clean oak cabinetry fill the right side of the bright horizontal layout. Golden sunlight streams through frosted windows, drawing soft parallel shadows over smooth pale tiles. Warm sunlit highlights balance cool interior shadows with pleasant natural shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted glass window pouring soft golden morning sunbeams onto wooden counters",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "clean ceramic teapot resting quietly on a light oak kitchen countertop",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "minimalist white overhead range hood illuminated by soft warm cabinet lights",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

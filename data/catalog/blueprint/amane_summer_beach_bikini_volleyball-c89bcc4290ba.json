@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "amane_summer_beach_bikini_volleyball",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1178,
   "createdAt": null,
-  "updatedAt": "2026-10-30T12:50:30.495203100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "amane_summer_beach_bikini_volleyball",
-    "title": "周防天音 · 耀阳金滩的细带艳红惊艳",
+    "title": "周防天音 · 耀阳金滩的排球午后",
     "category": "盛夏海滨",
     "characterId": "suou_amane",
     "outfitId": "summer_bikini",
@@ -15,11 +15,11 @@
       "summer"
     ],
     "description": "碧海连天的热带细白沙滩排球场边，海风扬起漫天细沙。天音身穿一套极为火辣大胆的深红细带微型比基尼，难以遮掩的极品巨乳与高挑曼妙的沙漏腰臀在烈日下闪闪发亮。她单手托起排球回眸，酒红长发与发环在海风中肆意舞动，水珠顺着饱满的胸骨滑落，散发出无人能抵御的成熟女性荷尔蒙。",
-    "location": "热带海滩排球场白沙浪花边",
-    "action": "单手托排球侧身回眸，极细比基尼勾勒出震撼身段，汗水流淌，神态自信热烈",
+    "location": "正午阳光灿烂的热带海滨白沙滩排球场旁",
+    "action": "坐在沙滩木质休息长凳上，双手稳稳抱住搁在膝头的一颗白色排球，侧身微转回望，露出明朗自信的笑意",
     "timeOfDay": "正午",
     "lighting": "万里无云的热带透亮骄阳与碧蓝海面折射的晶莹焦散光斑",
-    "camera": "full body, 3/4 dynamic perspective, athletic hourglass focus",
+    "camera": "横构图平视略偏宽取景，正午海风吹拂白沙与湛蓝海面波光",
     "mood": "热烈美艳",
     "sceneTags": [
       "beach",
@@ -31,26 +31,76 @@
       "hair_rings",
       "large_breasts"
     ],
-    "promptProse": "Beside the beach-volleyball net, Amane balances the ball on one palm and looks back with a confident smile as the sea breeze lifts her hair and sarong. Wet sand in the foreground leads to white surf and the blue ocean; noon sunlight lights the ball and glitters across the water.",
+    "promptProse": "She sits poised on a low bleached-timber beach bench, cradling a classic white volleyball resting securely against her lap while turning a bright, confident smile off-camera toward the sunlit shore. Fine warm sand piles softly around the bench posts near a taut woven volleyball net receding into the midday glare. Turquoise ocean swells break gently into crisp white foam lines along the bright curved coast. Farther out, clear summer sky meets hazy pale cumulus clouds above the sparkling horizon. Warm bright beach sunlight contrasts refreshingly with cool turquoise sea shadows, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "beach",
+      "sitting",
+      "wooden bench",
       "volleyball",
-      "looking back",
-      "smile",
-      "full body",
-      "holding ball",
-      "sweat",
-      "ocean",
-      "wind",
+      "bright smile",
+      "confident",
+      "looking away",
+      "off-camera gaze",
+      "beach",
+      "white sand",
+      "turquoise sea",
+      "ocean waves",
       "volleyball net",
+      "summer",
+      "midday",
+      "daytime",
       "sunlight",
-      "waves",
-      "sea foam",
-      "wet sand",
-      "water reflection"
+      "clear sky",
+      "cumulus clouds",
+      "warm sunlight",
+      "cool turquoise",
+      "lighting contrast",
+      "outdoor",
+      "coastal",
+      "candid",
+      "fresh mood",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "She balances the volleyball on one palm beside the net; wet sand leads toward white surf and the blue sea behind her."
+    "recommendedSize": "1536x960",
+    "animaCaption": "Seated relaxed on a weathered timber bench by the shore, she steadies a white volleyball resting in her lap while turning a radiant smile off-camera. Soft golden sand surrounds a taut volleyball net stretched beside gentle turquoise surf breaking along the curve of the beach. Pale cumulus clouds drift cleanly across the bright summer sky. Warm sunlit sand balances cool ocean turquoise shadows, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a taut woven beach volleyball net stretched on wooden poles",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sun-bleached wooden beach marker post",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a gentle crest of turquoise surf foaming on sand",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_unfinished_book",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2502,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_unfinished_book",
     "characterId": "mitsukasa_ayase",
@@ -16,42 +16,43 @@
     "action": "斜靠在沙发柔软靠背与抱枕间，双手轻抚膝上合拢的书本与露出的丝线书签，神情放松。",
     "timeOfDay": "night",
     "lighting": "角落落地灯投出暖黄光圈，照亮沙发抱枕与茶几轮廓，远端保持沉静暗色",
-    "camera": "沙发斜侧前方低角度取景，前景虚化茶几花瓶，营造安静依偎的夜色氛围",
+    "camera": "竖构图沙发斜侧前方低角度取景，前景虚化茶几花瓶，营造安静夜色氛围",
     "mood": "安心、温柔、留待明日继续的夜晚松弛",
-    "promptProse": "Reclining softly against plush fabric cushions along the corner of a living room sofa, she directs her relaxed off-camera gaze toward the dim glass window while resting both hands lightly over a half-finished book marked with a protruding paper slip. Right across the low oak coffee table sit two ceramic mugs with faint tea rings, a wooden coaster set, and a small brass candle holder burning quietly. Loose paperbacks stacked askew, a crumpled tissue, and a tiny woven basket holding remote controls complete the grounded evening clutter. Warm pleated floor lamp glow anchors the left side, soft drawn drapes line the right window wall, and a dim bookshelf alcove recedes across the quiet background. Cozy amber light balances cool midnight blue glass reflections as delicate candle flicker dances subtly in a low diagonal candid shot.",
+    "promptProse": "She settles back against stacked cushions on the soft sofa, both hands resting lightly over a closed hardcover book on her lap where a thin braided bookmark trails out while gazing serenely downward. Above her head, dark midnight wainscoting blends into a softly lit plaster wall crowned by a quiet ceiling shadow. To the side, a ceramic table lamp casts small amber pools across textured wallpaper beside a draped cotton curtain. Down along the bottom corners, a clear glass vase holding a single eucalyptus sprig stands near the rounded corner of a walnut coffee table. Soft golden lamplight contrasts with deep indigo night shadows, composed from a low vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "living room sofa",
-      "photo background",
-      "looking away",
-      "off-camera gaze",
-      "half-finished book",
-      "paper bookmark",
-      "fabric cushions",
-      "oak coffee table",
-      "ceramic mugs",
-      "wooden coasters",
-      "brass candle",
-      "stacked paperbacks",
-      "woven basket",
-      "floor lamp",
-      "drawn drapes",
-      "bookshelf alcove",
-      "amber light",
-      "midnight blue glass",
-      "candle flicker",
-      "cozy night",
-      "gentle mood",
-      "relaxed warmth",
+      "1girl",
+      "solo",
+      "seated",
+      "leaning on pillows",
+      "holding closed book",
+      "braided bookmark",
+      "looking down",
+      "peaceful expression",
+      "late night living room",
+      "plush sofa",
+      "stacked cushions",
+      "dark plaster wall",
+      "ceramic table lamp",
+      "cotton curtain",
+      "glass vase",
+      "eucalyptus sprig",
+      "walnut coffee table",
+      "quiet night mood",
+      "warm golden glow",
+      "cool indigo shadows",
+      "vertical composition",
       "low angle",
-      "diagonal framing",
-      "candid composition",
+      "candid framing",
       "shallow depth of field",
-      "cinematic softness",
-      "quiet"
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "restful atmosphere",
+      "intimate interior",
+      "gentle lighting"
     ],
-    "animaCaption": "Reclining softly against plush living room sofa cushions, she looks away toward a dark quiet window while resting her hands over a half-read book with a tucked bookmark. Two ceramic mugs, wooden coasters, and a glowing brass candle sit on the oak coffee table. Stacked paperbacks, a basket of remotes, and soft creases add authentic evening clutter. A glowing floor lamp stands left, drawn drapes frame the right, and a dim bookshelf fades behind. Warm amber light meets cool midnight reflections in a low diagonal candid frame.",
-    "recommendedSize": "1536x960",
+    "animaCaption": "Resting peacefully during late night, she leans into plush sofa pillows with her hands gently cradling a closed hardcover book marked by a slender thread bookmark. The upper plaster wall fades into quiet midnight shadow above the padded sofa backrest. Lower corners reveal a glass vase with a single botanical sprig opposite a dark walnut coffee table edge. Intimate warm lamplight contrasts against deep cool night tones in a vertical candid shot with airy soft bokeh and shallow depth of field.",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -70,37 +71,37 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a glowing pleated floor lamp beside the sofa",
+        "caption": "softly lit plaster wall rising above sofa backrest",
         "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.72,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a low oak coffee table with two mugs and a candle",
+        "caption": "clear glass vase holding single eucalyptus sprig",
         "bbox": [
-          0.6,
-          0.48,
-          0.92,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "soft drawn curtains covering the night window",
+        "caption": "dark walnut coffee table corner in dim shadow",
         "bbox": [
-          0.06,
-          0.7,
-          0.62,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

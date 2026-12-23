@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_bird_reference",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3071,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mon3tr_arknights_bird_reference",
     "characterId": "mon3tr_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "她在图鉴里找到窗外那只鸟，比较羽毛上的花纹后，把书轻轻转向你。",
     "location": "阳光静谧的图书馆深色木桌与高耸书架旁",
-    "action": "伏身坐在厚重阅览桌前的木椅上，一手轻按摊开的鸟类生态图鉴书页，一手轻扶下颌专注端详彩绘插图",
+    "action": "伏身坐在厚重阅览桌前的木椅上，一手轻按摊开的鸟类生态图鉴书页，一手轻扶下颌专注端详彩绘插图。",
     "timeOfDay": "上午",
     "lighting": "书架柔光",
-    "camera": "elevated three-quarter reading-table composition framed by tall arched bookcases and diagonal shafts of morning sun",
+    "camera": "竖构图略高斜侧俯拍，高耸拱形书架与斜射晨光纵深舒展",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -26,39 +26,42 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "She sits absorbed at a sturdy dark oak reading table inside a quiet sunlit library during the morning. One hand rests flat on the margin of an open illustrated bird reference book while her opposite hand props lightly beneath her chin in thoughtful study. Her gaze remains lowered intently across the finely printed pages filled with feathered silhouettes and handwritten botanical notes. Tall wooden bookshelves, a green-shaded brass desk lamp, neatly stacked encyclopedias, and a small notebook populate the surrounding study nook. Clean morning light beams down from tall windows behind the stacks, illuminating drifting dust motes and polishing the grain of the timber desk.",
-    "animaCaption": "Inside a peaceful library in the morning, she sits at a dark oak reading table absorbed in a thick open bird encyclopedia. One hand holds down the illustrated page while her chin rests lightly on her opposite fingers. She looks downward in quiet curiosity at the detailed drawings of wings and nesting birds. Towering bookshelves, stacked reference volumes, and a classic brass desk lamp enclose the warm study corner. Sunbeams pierce diagonally through high windows, casting crisp highlights across the wooden table and dust motes.",
+    "promptProse": "She leans attentively forward in a carved wooden chair at the heavy reading table, pressing one hand flat beside an open illustrated bird field guide while cradling her chin calmly as she studies the delicate painted plates. High above, sweeping arched oak bookcases soar past brass library railings catching bright morning dust motes in diagonal sunbeams. Along the left side, neatly aligned leather-bound volumes fill towering shelves descending calmly toward the quiet wooden gallery rail. To the right flank, tall mullioned library windows cast luminous morning squares across the aged table surface lined with stacked notebooks. Below, thick oak tabletop grain borders worn parquet flooring in warm shade, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Studying quietly inside a grand sunlit library, she leans forward over an open illustrated bird encyclopedia resting her chin thoughtfully while inspecting the detailed plates. Tall arched oak bookcases climb overhead beneath bright shafts of morning light. Dense rows of leather volumes anchor the left side opposite luminous mullioned windows on the right. Golden diagonal sunshine contrasts gently with rich dark wood shadows in a slightly elevated vertical candid composition with warm ambient bokeh and shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated at desk",
-      "reading book",
-      "chin on hand",
+      "seated",
+      "leaning forward",
+      "studying open book",
+      "bird field guide",
+      "hand on chin",
       "focused expression",
-      "looking down",
-      "open encyclopedia",
-      "bird illustrations",
-      "library",
-      "tall bookshelves",
-      "dark oak table",
-      "brass desk lamp",
-      "stacked books",
-      "notebook",
-      "wooden chair",
-      "high windows",
-      "morning",
-      "sunbeams",
-      "dust motes",
-      "warm wood tones",
-      "quiet atmosphere",
-      "scholarly mood",
-      "elevated angle",
-      "three-quarter view",
-      "depth of field",
-      "crisp paper texture"
+      "grand quiet library",
+      "arched oak bookcases",
+      "brass gallery rail",
+      "diagonal morning sunbeams",
+      "floating dust motes",
+      "leather bound books",
+      "tall mullioned windows",
+      "heavy reading table",
+      "stacked notebooks",
+      "parquet wooden floor",
+      "warm sunlit wood",
+      "cool shaded stacks",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "scholarly calm mood",
+      "natural daylight",
+      "soft bokeh",
+      "rich wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.3,
-      0.86,
-      0.66
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open illustrated bird reference book on desk",
+        "caption": "sweeping arched oak bookcase crown beneath diagonal morning sunbeams",
         "bbox": [
-          0.62,
-          0.34,
-          0.88,
-          0.72
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "dark oak table with brass reading lamp",
+        "caption": "towering wooden shelves lined with leather bound reference volumes",
         "bbox": [
-          0.42,
-          0.7,
-          0.86,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "towering wooden bookshelves in sunlit background",
+        "caption": "tall mullioned library window glowing with bright morning daylight",
         "bbox": [
-          0.02,
-          0.02,
-          0.66,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "heavy aged oak reading tabletop displaying open illustrated guide",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

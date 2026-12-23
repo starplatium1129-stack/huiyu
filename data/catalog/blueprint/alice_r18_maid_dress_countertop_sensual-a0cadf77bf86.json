@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_maid_dress_countertop_sensual",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1897,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alice_r18_maid_dress_countertop_sensual",
     "characterId": "alice_nikke",
@@ -78,28 +78,28 @@
       {
         "caption": "brushed-steel espresso machine on back counter",
         "bbox": [
-          0.24,
-          0.68,
-          0.62,
-          0.94
+          0.15,
+          0.67,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "stacked wooden barstools receding on the left",
         "bbox": [
-          0.46,
-          0.04,
-          0.9,
-          0.24
+          0.57,
+          0.01,
+          0.97,
+          0.23
         ]
       },
       {
         "caption": "rain-speckled storefront window with streetlamp glow",
         "bbox": [
-          0.06,
-          0.68,
-          0.4,
-          0.98
+          0.01,
+          0.03,
+          0.13,
+          0.97
         ]
       }
     ]

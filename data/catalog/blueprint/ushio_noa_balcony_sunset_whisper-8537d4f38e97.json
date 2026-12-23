@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_balcony_sunset_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2090,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ushio_noa_balcony_sunset_whisper",
     "characterId": "ushio_noa",
@@ -12,80 +12,92 @@
     "title": "生盐诺亚 · 黄昏天台的微风侧颜",
     "category": "都市风景",
     "description": "落日余晖铺满高层摩天大楼的空中花园，她斜倚在石砌露台护栏旁，微风拂动发丝，侧首望向远方被霞光染透的城市轮廓。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "高层摩天大楼黄昏屋顶花园",
-    "action": "斜倚露台石栏微侧身回望远方天际，落日勾勒柔和侧颜",
+    "action": "斜倚露台石栏微侧身回望远方天际，落日勾勒柔和侧颜。",
     "timeOfDay": "sunset",
     "lighting": "低垂的落日将高楼与云层染成瑰丽金橙，发梢与肩线泛着通透暖光",
-    "camera": "略微抬高的四分之三角度广角构图，舒展露台花园与夕阳远景",
+    "camera": "竖构图略高斜侧角度，舒展露台花园与夕阳远景层次",
     "mood": "从容、温柔、摄人心魄的暮色",
-    "promptProse": "She leans gracefully against the broad stone railing of a high-rise rooftop garden, looking away to the side as warm sunset wind lifts loose strands of hair past her serene profile. Terracotta planter boxes brim with blooming lavender beside a pair of iron garden chairs and a slim metal notebook resting flat. Fallen blossoms, tiny terracotta chips, and a chilled glass cup dot the paved stone parapet. Lush sculpted shrubs frame the left terrace edge while glittering skyscrapers and molten amber clouds expand toward the right horizon. Golden sunset rim lighting cuts cleanly across cooling indigo shadows in a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "promptProse": "She leans lightly sideways against the smooth carved stone terrace balustrade high atop the skyscraper, turning her face gently back toward the warm sunset horizon while evening breeze stirs softly across her loose hair. High above, sweeping apricot and lilac dusk clouds stretch broadly across an open pastel twilight sky fading softly into cool blue. Along the right flank, manicured rooftop terrace hedges catch fiery golden rim light beside sleek distant glass skyscraper spires. Across the lower edge, pale sandstone terrace pavers glow softly with long oblique sunset shadows running calmly along the parapet base. Warm honey twilight light contrasts cleanly with cool high-altitude lavender shadows, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "leaning on railing",
-      "looking to the side",
-      "rooftop garden",
-      "stone railing",
-      "lavender planters",
-      "iron chairs",
-      "slim notebook",
-      "glass cup",
-      "fallen blossoms",
-      "stone parapet",
-      "sculpted shrubs",
-      "city skyline",
-      "skyscrapers",
-      "amber clouds",
-      "golden sunset",
-      "warm rim light",
-      "indigo shadows",
-      "gentle breeze",
-      "serene profile",
-      "urban dusk",
-      "romantic atmosphere",
+      "solo",
+      "leaning on balustrade",
+      "side profile",
+      "looking at horizon",
+      "gentle calm smile",
+      "skyscraper rooftop garden",
+      "sunset twilight",
+      "stone terrace railing",
+      "apricot dusk clouds",
+      "pastel lilac sky",
+      "evening breeze",
+      "manicured rooftop hedge",
+      "glass tower spires",
+      "golden rim light",
+      "sandstone terrace pavers",
+      "long oblique shadows",
+      "warm honey glow",
+      "cool lavender dusk",
+      "airy serene height",
+      "vertical composition",
       "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft city bokeh",
+      "peaceful evening",
+      "refined mood",
+      "natural light"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against a stone railing in a high-rise rooftop garden, looking aside as sunset wind lifts strands of hair. Planter boxes with lavender, iron chairs, and a slim notebook line the terrace. Fallen blossoms and a chilled glass cup dot the stone. Sculpted shrubs frame the left edge, while skyscrapers and amber clouds stretch right. Golden sunset rim light contrasts warmly with cooling indigo terrace shadows in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "Resting casually beside the carved stone railing of a high skyscraper rooftop garden at sunset, she turns her profile gracefully toward the glowing horizon in the gentle evening breeze. Apricot twilight clouds glide smoothly across the pastel sky overhead. To the right, trimmed terrace shrubs catch golden sun rays opposite distant glass towers above sandstone pavers below. Warm sunset light balances cool lavender city shadows in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "terracotta planter boxes brimming with blooming lavender shrubs",
+        "caption": "sweeping apricot dusk clouds drifting across pastel twilight sky",
         "bbox": [
-          0.46,
-          0.04,
-          0.88,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "slim metal notebook and chilled glass cup resting on the ledge",
+        "caption": "distant glass skyscraper spires glowing brightly in golden sunset",
         "bbox": [
-          0.58,
-          0.62,
-          0.8,
-          0.84
-        ]
-      },
-      {
-        "caption": "glittering skyscrapers silhouetted against molten amber clouds",
-        "bbox": [
-          0.1,
-          0.7,
+          0.21,
+          0.72,
           0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "manicured rooftop garden hedge beside carved stone balustrade",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale sandstone terrace pavers striped with long sunset shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

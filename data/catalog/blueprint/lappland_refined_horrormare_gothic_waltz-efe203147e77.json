@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_refined_horrormare_gothic_waltz",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 672,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "倚靠在舞厅大理石廊柱边，单手轻撩手中的雕花蕾丝眼罩面具，侧目望向高处水晶吊灯。",
     "camera": "low-angle diagonal wide shot framed past a foreground marble pillar, deep cinematic shadows",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "gilded console table with crystal wine decanter and candelabra",
+        "caption": "gilded console table with crystal wine decanter",
         "bbox": [
           0.54,
           0.6,

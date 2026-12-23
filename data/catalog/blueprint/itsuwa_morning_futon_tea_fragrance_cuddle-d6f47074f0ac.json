@@ -1,46 +1,61 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_morning_futon_tea_fragrance_cuddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2297,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "itsuwa_morning_futon_tea_fragrance_cuddle",
     "characterId": "itsuwa",
     "outfitId": "pure_white_cotton_nightdress",
-    "title": "五和 · 晨光榻榻米被褥里的甜美依恋",
+    "title": "五和 · 晨光榻榻米茶香小憩",
     "category": "私密温存",
     "description": "晨光洒满榻榻米被单，散发着初夜后温存的余香。五和整个人像小猫一样贴在你的怀中，小脸枕在你的臂弯里，双手紧紧搂着你的腰身，带着极致幸福的微笑安宁小憩。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched morning Japanese tatami bedroom",
-    "action": "整个人像小猫一样贴在你的怀中，小脸枕在你的臂弯里，双手紧紧搂着你的腰身",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的日式榻榻米和室",
+    "action": "屈膝端坐在温润的榻榻米垫上，双手稳稳托住温热陶制茶杯，低头轻嗅袅袅升起的清茶香气",
     "timeOfDay": "morning",
     "lighting": "golden morning sunlight streaming across white sheets and tatami",
-    "camera": "soft overhead top-down angle across sunlit morning tatami futon and tangled white sheets, close-up",
+    "camera": "平视偏低宽画幅取景，纸门晨光柔化，浅景深",
     "mood": "温存与宁静",
-    "promptProse": "Seen from a serene overhead top-down angle across the golden morning tatami futon, Itsuwa curls tightly against her partner’s side with her cheek on his arm and both hands wrapped around his waist, her flushed bare shoulders peeking above tangled white sheets.",
+    "promptProse": "She sits neatly with her knees tucked to one side on woven straw tatami mats, cradling a warm glazed stoneware teacup firmly in both hands while gazing downward into the curling steam. Folded ivory bedding rests neatly in the sunlit corner beside a low cedar tea table bearing a cast-iron teapot. Translucent shoji paper screens diffuse crisp early morning rays into luminous grid shadows across the calm timber wall. Outside the slightly ajar veranda door, dewy bamboo leaves shimmer gently in cool blue-green garden shade. Golden dawn warmth plays softly against pale celadon shadows in a candid wide horizontal shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "lying together",
-      "cuddling",
-      "hugging waist",
-      "closed eyes",
-      "blissful gentle smile",
-      "soft blush",
-      "futon",
-      "tatami",
-      "golden morning sunlight",
-      "from above",
-      "overhead",
-      "top-down",
-      "close-up",
-      "depth of field"
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "sideways pose",
+      "holding teacup",
+      "both hands",
+      "looking down",
+      "looking away",
+      "gentle smile",
+      "serene mood",
+      "tatami room",
+      "woven straw",
+      "stoneware teacup",
+      "rising steam",
+      "cedar table",
+      "iron teapot",
+      "folded bedding",
+      "shoji screen",
+      "wooden veranda",
+      "bamboo leaves",
+      "morning light",
+      "soft sunbeams",
+      "garden shade",
+      "warm cool contrast",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from a serene overhead top-down angle across the sunlit morning futon, she curls snugly against her partner’s arm with bare shoulders above rumpled sheets and a blissful smile.",
+    "animaCaption": "Seated calmly sideways upon woven tatami mats, she cradles a warm stoneware teacup carefully in both palms while watching delicate wisps of rising steam. A low cedar table holds a cast-iron teapot beside neatly folded ivory futon bedding near the quiet corner. Bright morning sunlight filters softly through lattice shoji doors framing cool green bamboo leaves beyond the veranda. Warm amber sunbeams balance crisp jade garden shade gently in a wide candid composition with soft background blur.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,6 +84,41 @@
       "overhead",
       "top_down",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast iron teapot",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "lattice shoji screen",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dewy bamboo stem",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

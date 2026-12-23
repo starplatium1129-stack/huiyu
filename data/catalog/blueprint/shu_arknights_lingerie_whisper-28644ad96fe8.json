@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3372,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shu_arknights_lingerie_whisper",
     "characterId": "shu_arknights",
-    "title": "稻浪黄昏 · 木栈回廊的晚风夜话",
+    "title": "黍 · 稻浪黄昏的木栈回廊",
     "category": "私密内衣",
-    "action": "侧坐在水田边的木回廊边缘，单手轻扶木栏，视线侧望向金黄稻浪",
-    "location": "大荒城外的水田木栈道，金黄稻浪与远山炊烟暮霭",
+    "action": "侧坐在水田边木回廊边缘，单手轻扶木栏，视线侧望向金黄稻浪",
+    "location": "大荒城外的水田木栈道，金黄稻浪与暮霭",
     "timeOfDay": "秋日丰收的黄昏向晚",
     "lighting": "夕阳余晖洒满金黄稻穗，暮色蓝紫渐染远山",
-    "camera": "微高机位斜侧广角构图，温柔田园景深",
+    "camera": "竖屏微高斜侧抓拍，人物居左倚廊侧望，右侧金黄稻海与远山暮霭舒展",
     "mood": "丰收宁静、温暖包容的黄昏归家感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "秋日丰收黄昏的大荒城外水田木栈道，她侧坐在温热木回廊边缘，双足悬在浅水上方轻晃，视线温柔望向远处沉甸甸的金黄稻浪与暮霭炊烟。",
     "outfitId": "wheat_linen_grain_wrap_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,39 +40,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting sideways",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "sideways",
+      "wooden rail",
       "looking away",
-      "off-camera gaze",
-      "weathered wooden veranda",
-      "rice paddies",
-      "golden rice stalks",
-      "bamboo basket",
-      "clay teapot",
-      "ceramic teacups",
-      "folded linen cloth",
-      "river stone",
-      "stray grains",
-      "paper charm",
-      "wooden lattice doors",
-      "irrigation channels",
-      "misty mountains",
-      "evening smoke",
-      "warm sunset light",
-      "cool twilight shadows",
-      "amber rim light",
+      "rice paddy",
+      "golden harvest",
+      "autumn dusk",
+      "boardwalk",
+      "sunset clouds",
+      "apricot sky",
+      "distant mountains",
+      "evening mist",
+      "irrigation water",
       "swaying stalks",
-      "dust motes",
-      "dragon horns",
-      "natural timber texture",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "warm golden light",
+      "cool blue haze",
+      "shallow depth of field",
+      "soft bokeh",
+      "pastoral mood",
+      "tranquil evening",
+      "candid framing",
+      "peaceful expression",
+      "countryside",
+      "weathered timber",
+      "soft focus"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits sideways along the edge of a weathered wooden veranda over rice paddies at dusk, leaning on the timber beam and looking toward golden fields. Beside her on the planks sit a woven bamboo basket filled with freshly cut rice stalks, a clay teapot with two handleless cups, and a smooth river stone resting on a folded linen cloth. A few stray grains scatter near the board seams, muddy footprints fade along the stepping path, and a small paper charm flutters weakly from a corner post. Left, golden rice sways beside channels; right, wood lattice doors open toward smoky hills. Rich amber sunset light cuts across cool indigo twilight shadows as drifting husks catch the breeze in a slightly elevated candid wide shot with depth of field.",
-    "animaCaption": "She sits sideways on a weathered wooden veranda above flooded rice paddies at dusk, resting one hand on the beam while looking away across the golden fields. A bamboo basket holding rice stalks, a clay teapot with two cups, and a folded linen cloth sit nearby on the planks. Stray rice grains line the wood seams, faint earthen marks dot the edge, and a small paper charm sways on the post. Golden paddies stretch left toward glowing water channels, while lattice doors on the right open beside distant smoky hills. Warm sunset gold meets cool twilight blue in a slightly elevated candid wide shot.",
+    "promptProse": "She sits sideways comfortably upon the warm timber walkway overlooking wide terraced paddies, bracing one hand gently along the wooden balustrade while turning her peaceful gaze outward across golden waves of swaying autumn rice. High above, sweeping dusk clouds glow in soft apricot and faded violet over distant hazy mountain ridges draped in gentle evening mist. Along the right side, tall ripe golden stalks bend gracefully in rhythmic patterns beside still shimmering irrigation water reflecting sunset warmth. Down beneath her seat edge, weathered wooden boardwalk planks meet warm damp stones dusted gently with stray fallen husks. Warm sunset gold blends harmoniously with cool misty mountain blues in a serene vertical candid perspective shaped by delicate shallow depth of field.",
+    "animaCaption": "She rests sideways on a weathered wooden boardwalk bordering golden rice paddies, steadying one hand on the timber rail while looking gently out over swaying autumn grain fields. Soft apricot dusk clouds float gracefully above hazy distant mountain hills overhead. To the right stretch dense sunlit rice stalks above warm timber planks lining still glowing paddy water. Warm harvest gold balances cool twilight shadows in a poetic vertical candid composition with gentle shallow depth of field.",
     "nsfwTokens": [
       "yellow robe",
       "linen robe",
@@ -86,37 +87,46 @@
     "nsfwProse": "She wears a warm wheat-yellow rustic linen wrap robe embroidered with golden grain tassels draped loosely over a jade-green tube top, barefoot above the paddy water.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.11,
-      0.3,
+      0.19,
+      0.06,
       0.87,
-      0.68
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "woven bamboo basket brimming with cut golden rice stalks on wooden planks",
+        "caption": "apricot dusk mountain horizon",
         "bbox": [
-          0.56,
-          0.06,
-          0.85,
-          0.27
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "clay teapot and two small cups resting beside a folded linen cloth",
+        "caption": "golden swaying rice stalks",
         "bbox": [
-          0.6,
+          0.21,
           0.72,
-          0.82,
-          0.92
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "half-open traditional wooden lattice sliding door under the veranda eave",
+        "caption": "calm reflective paddy water",
         "bbox": [
-          0.1,
-          0.74,
-          0.56,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered wooden boardwalk plank",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

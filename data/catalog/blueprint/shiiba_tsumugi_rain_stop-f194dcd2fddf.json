@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_rain_stop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2413,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiiba_tsumugi_rain_stop",
     "characterId": "shiiba_tsumugi",
@@ -16,44 +16,44 @@
     "action": "侧身轻倚在湿润的木质廊柱旁，一手扶住斜靠的透明长柄伞，另一手轻轻探出檐外试探雨势",
     "timeOfDay": "rainy afternoon",
     "lighting": "阴雨天清冷蓝灰天光映照湿漉沥青，店内暖黄窗灯在地面拉出温柔倒影",
-    "camera": "略低的斜侧三分之二宽幅构图，雨帘在前景与远景交错，宽画幅",
+    "camera": "略低斜侧三分之二竖屏抓拍，前景与远景雨帘交错",
     "mood": "温柔、安静、带着湿润泥土气息的雨天等待",
-    "promptProse": "She leans gently against a damp timber post beneath a shop awning, one hand steadying a clear vinyl umbrella while she extends her other palm slightly out to test the rain, looking down the wet street. Nearby sit a damp wooden bench, a woven tote against the wall, and a ceramic umbrella holder. Realistic rainy details include silver droplets bouncing off stone steps, rippling puddles mirroring neon shop signs, and a stray soaked maple leaf resting near her feet. On the left, warm cafe window panes glow amber behind frosted lettering, while on the right rain-veiled utility poles curve down a quiet empty avenue. Cool overcast rain light contrasts glowing storefront warmth as glistening streaks fall diagonally across dark eaves, captured in a slightly low three-quarter candid wide shot with lush depth of field.",
+    "promptProse": "She leans gently against a damp wooden eave pillar with one hand steadying a clear vinyl umbrella beside her, extending her other palm slightly beyond the shelter to feel falling raindrops off-camera. Above her overhang dark wet timber roof eaves dripping steady silver threads of rain against overcast skies. Along the left side blur shimmering diagonal rain curtains drifting past darkened storefront glass glowing softly warm. Beneath her glisten slick dark slate pavement stones mirroring broken amber reflections across growing shallow puddles. Cool overcast slate rainlight meets cozy warm shop glow in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "rainy afternoon",
-      "street awning",
+      "1girl",
+      "solo",
       "leaning",
-      "looking away",
+      "reaching out hand",
       "clear umbrella",
-      "reaching hand",
-      "falling rain",
-      "wooden post",
-      "wooden bench",
-      "woven tote",
-      "umbrella stand",
-      "wet pavement",
-      "puddle reflections",
-      "maple leaf",
-      "cafe window",
-      "warm amber glow",
-      "frosted glass",
-      "utility poles",
-      "empty avenue",
+      "looking away",
+      "gentle expression",
+      "wooden eave",
+      "shelter from rain",
+      "rainy street",
+      "falling raindrops",
+      "wet timber pillar",
+      "rain curtains",
+      "storefront glow",
       "overcast sky",
-      "cool rain light",
-      "water droplets",
-      "damp stone",
-      "peaceful rain",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "wet slate pavement",
+      "rain puddles",
+      "amber reflections",
+      "cool rain blue",
+      "warm shop light",
+      "quiet moment",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "wet texture",
+      "natural grain",
+      "high detail"
     ],
-    "animaCaption": "She leans against a damp post under a shop awning, steadying a clear umbrella while reaching one hand toward falling rain and looking down the street. A slatted bench, woven tote, and ceramic umbrella stand rest along the dry wall. Bouncing droplets, rippling puddles, and a wet maple leaf scatter near her feet. Amber cafe windows glow on the left while rain-veiled avenue poles stretch on the right. Cool overcast daylight contrasts warm storefront glow in a slightly low candid wide shot.",
+    "animaCaption": "Sheltering beneath a wet wooden eave during steady rainfall, she steadies a leaning clear umbrella while reaching one hand out to catch passing raindrops. Dark timber eaves overhead shed glistening threads of silver rain into misty grey air. Diagonal rain curtains streak past softly glowing storefront glass along the left side above slick dark pavement. Cool overcast blue rain tones balance warm amber shop reflections inside a crisp vertical candid view using shallow focus across the natural vertical frame.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -71,37 +71,46 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open clear vinyl umbrella glistening with raindrops",
+        "caption": "dark wet timber roof eaves dripping steady silver threads of rain",
         "bbox": [
-          0.18,
-          0.6,
-          0.56,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic umbrella stand beside damp wooden bench",
+        "caption": "shimmering diagonal rain curtains drifting past softly lit storefront glass",
         "bbox": [
-          0.58,
-          0.08,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a damp weathered wooden pillar splashed softly by bouncing droplets",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
           0.28
         ]
       },
       {
-        "caption": "rippling rain puddle reflecting amber cafe light",
+        "caption": "slick dark slate pavement stones mirroring broken amber puddle reflections",
         "bbox": [
-          0.76,
-          0.66,
-          0.94,
-          0.92
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

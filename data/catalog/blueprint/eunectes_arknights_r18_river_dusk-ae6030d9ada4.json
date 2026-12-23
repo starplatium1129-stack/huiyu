@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_river_dusk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 593,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在苔藓河石上，指尖轻划缓缓流淌的浅水，侧头望向河湾尽头的暮霭与垂藤",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "微俯斜三分之二广角构图，突出水面反射与河湾纵深",
+    "camera": "竖构图偏左构图，人物坐于左侧苔石，右侧留出河湾与垂藤层次，底部流水波纹虚化",
     "category": "成人",
     "characterId": "eunectes_arknights",
     "description": "雨林河湾被夕照染成琥珀与绛紫，她半坐在温润青苔巨石上轻拂水面波纹，湿润发梢贴在颊侧，静静侧望远方薄雾。",
@@ -26,38 +26,41 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits sideways on a smooth mossy boulder at the river edge, trailing fingertips through slow shallow ripples while looking away toward the misty bend. A folded linen cloth, a woven reed basket, and flat river pebbles rest together across a dry stone slab nearby. Floating broad leaves, wet twig fragments, and tiny water striders disturb the glassy edge near her feet. Dense rainforest ferns crowd the left bank, hanging lianas frame the right shore, and violet dusk clouds reflect along the distant winding channel. Amber sunset light glides across rippling water against deep emerald canopy shadows in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits calmly atop a broad mossy river boulder, brushing her fingertips through cool shallow current while turning her head toward distant mist drifting along the bend. Overhead, tangled rainforest canopy branches and dangling pale vines hang beneath a fading apricot and indigo twilight sky. To the right, dark glossy reeds lean over glassy river water reflecting soft lavender clouds around far misty banks. Below, clear shallow ripples slide across rounded ochre pebbles and wet patches of emerald moss clinging to the stone. Warm fading sunset coral reflects against cool deep teal shadows in a candid vertical off-center angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on boulder",
+      "1girl",
+      "solo",
+      "sitting",
+      "finger in water",
       "looking away",
       "off-camera gaze",
-      "mossy river rock",
-      "shallow water",
-      "trailing fingertips",
-      "water ripples",
-      "folded linen cloth",
-      "reed basket",
-      "flat pebbles",
-      "floating leaves",
-      "wet twigs",
-      "rainforest ferns",
-      "hanging lianas",
+      "profile view",
+      "calm expression",
+      "rainforest",
       "river bend",
-      "misty dusk",
-      "sunset reflection",
-      "amber light",
-      "emerald shadows",
-      "tropical forest",
-      "warm cool contrast",
-      "gentle mist",
-      "quiet mood",
-      "slightly elevated view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "natural scenery"
+      "mossy boulder",
+      "shallow water",
+      "flowing ripples",
+      "hanging vines",
+      "tree canopy",
+      "river reeds",
+      "smooth pebbles",
+      "emerald moss",
+      "misty bank",
+      "dusk",
+      "twilight",
+      "apricot sky",
+      "indigo cloud",
+      "warm-cool contrast",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "serene mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "river",
@@ -68,39 +71,48 @@
     ],
     "timeOfDay": "黄昏",
     "title": "森蚺 · 河湾暮色",
-    "animaCaption": "She sits sideways on a mossy boulder at the river bend, trailing fingertips through shallow ripples while looking away toward drifting mist. A folded linen cloth, woven reed basket, and flat pebbles lie on a dry rock slab nearby. Floating leaves, wet twigs, and faint foam trace the quiet water edge. Lush ferns bank the left shore, hanging vines frame the right, and dusk clouds glow over the rear channel. Warm sunset reflects against cool emerald shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A serene young woman sits on a mossy river boulder in a rainforest bend at dusk, trailing her fingertips across shallow flowing water while gazing off toward distant mist and hanging vines. Tangled canopy branches frame a fading apricot twilight sky above. Tall dark reeds border the right bank above smooth ochre pebbles submerged in clear rippling water below. Warm sunset coral meets cool teal river shadows in a candid vertical angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.23,
-      0.34,
-      0.86,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "folded linen cloth and woven basket on slab",
+        "caption": "tangled rainforest branches draped with long hanging green vines",
         "bbox": [
-          0.6,
-          0.08,
-          0.84,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "lush rainforest fern cluster",
+        "caption": "dark slender river reeds leaning gently over glassy current",
         "bbox": [
-          0.16,
-          0.02,
-          0.56,
-          0.25
-        ]
-      },
-      {
-        "caption": "hanging jungle lianas over glowing river",
-        "bbox": [
-          0.1,
-          0.68,
+          0.21,
           0.72,
-          0.96
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth wet river stone partially submerged along shallow edge",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "clear shallow river ripples gliding over rounded ochre pebbles",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

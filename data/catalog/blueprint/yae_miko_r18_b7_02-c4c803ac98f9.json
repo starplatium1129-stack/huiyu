@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 39,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yae_miko_r18_b7_02",
     "title": "八重神子 · 影向山夜樱汤池的微澜",
@@ -15,7 +15,7 @@
     "action": "倚坐在温泉池畔的朱红木栏边，单手托腮，微侧脸庞注视着随水雾飘落在池面的粉白神樱花瓣",
     "timeOfDay": "night",
     "lighting": "暖橙色和纸灯笼照亮朱栏与水雾，与清冷的深蓝山夜天空形成柔美对比",
-    "camera": "微俯拍斜侧面广角构图，兼顾神樱枝干、水面花瓣与山谷远景",
+    "camera": "竖屏居中夜樱雾气抓拍，粉白花瓣漂浮暖雾温泉映衬柔媚侧颜",
     "mood": "慵懒、雅致、带着神明特有的从容与仙气",
     "sceneTags": [
       "onsen",
@@ -27,42 +27,46 @@
       "bath_towel",
       "facing_viewer"
     ],
-    "promptProse": "She leans lazily against a weathered vermilion wooden railing beside the steaming outdoor pool, propping her chin lightly on one palm while looking sideways at pale cherry blossoms drifting across the dark water. On the flat stone ledge nearby rest a floating cedar tray holding a ceramic sake flask, two shallow porcelain cups, and a glowing hexagonal paper lantern. Wet pink sakura petals scattered along the timber posts, subtle condensation glistening on the damp rocks, and a folded linen cloth behind the pillar adds quiet realism. To the left arch gnarled sacred cherry branches heavy with blossoms, to the right stretches a misty drop over dark forested valleys, and distant shrine roofs glow faintly in the background. Warm amber lantern light glimmers through cool indigo mountain mist as steam ribbons curl gracefully upward, framed from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans gracefully seated beside a vermilion wooden rail at the edge of a mountain hot spring resting her cheek lightly against one palm, watching pale pink petals float lazily through swirling warm steam. High above, luminous night sakura boughs sweep gracefully across deep indigo mountain sky framed in misty air. Soft drifting vapor softens rocky outcrops along both shadowed margins calmly. Along the lower edge, smooth lacquered red railing meets dark thermal water glistening with floating blossoms and amber lantern reflections. Warm steam haze contrasts poetically with cool midnight cherry glow in an intimate vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against railing",
-      "resting chin on palm",
-      "looking aside",
-      "off-camera gaze",
-      "vermilion wooden railing",
-      "steaming hot spring",
-      "warm water",
-      "floating sakura petals",
-      "cedar tray",
-      "ceramic flask",
-      "porcelain cups",
-      "paper lantern",
-      "wet rocks",
-      "folded linen cloth",
-      "sacred cherry tree",
-      "misty valley",
-      "shrine roofs",
-      "amber lantern light",
-      "indigo night mist",
-      "rising steam",
-      "water reflections",
-      "mountain onsen",
-      "traditional shrine aesthetic",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "serene elegance"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "hot spring",
+      "night",
+      "night sakura",
+      "floating petals",
+      "vermilion rail",
+      "warm steam",
+      "dark thermal water",
+      "indigo sky",
+      "mountain rock",
+      "amber reflection",
+      "leaning",
+      "resting chin",
+      "looking away",
+      "gentle smile",
+      "warm vapor glow",
+      "cool night blue",
+      "shallow depth of field",
+      "intimate serenity",
+      "dreamy mist",
+      "candid angle",
+      "lacquer wood",
+      "blossoming night",
+      "soft ripple",
+      "secluded calm",
+      "no text"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -73,39 +77,39 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She leans against a vermilion railing by a steaming mountain pool, resting her chin on her palm while looking aside at drifting cherry blossoms. A floating cedar tray holds a ceramic flask, porcelain cups, and a glowing paper lantern rests on the stone rim. Wet sakura petals, glistening rock moisture, and a folded linen cloth behind the pillar add quiet realism. Gnarled cherry branches arch from the left, misty valleys fall right, and shrine roofs glow in the background. Warm amber lantern light shines through cool blue mist as steam curls upward in a slightly elevated wide shot.",
+    "animaCaption": "She rests comfortably near the vermilion rail of a secluded mountaintop hot spring at night, chin nestled softly in one hand while observing pink petals drift gently across steaming water. Glowing cherry branches arch overhead against dark indigo night sky softened by rising mist. Painted red timber and shimmering blossom-dotted water ground the lower margin cleanly. Soft amber vapor light blends peacefully with cool nocturnal blues inside the serene spring in an alluring vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.86,
-      0.67
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing hexagonal paper lantern on stone ledge",
+        "caption": "blossoming night sakura branches overhanging warm misty hot spring",
         "bbox": [
-          0.34,
-          0.68,
-          0.72,
-          0.88
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "floating cedar tray with ceramic flask and cups",
+        "caption": "vermilion wooden deck rail dotted with soft pale petals",
         "bbox": [
-          0.64,
-          0.26,
-          0.88,
-          0.56
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "gnarled cherry blossom branches overhead",
+        "caption": "steaming dark stone hot spring water reflecting glowing blossoms",
         "bbox": [
-          0.02,
-          0.02,
-          0.34,
-          0.68
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

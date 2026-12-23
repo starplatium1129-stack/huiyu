@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1739,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_03",
     "title": "不知火舞 · 清晨木梳妆台的传承",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "a hanging calligraphy scroll and cedar door on the right",
+        "caption": "a hanging calligraphy scroll on the right",
         "bbox": [
           0.08,
           0.72,

@@ -1,42 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kotori_living_room_kotatsu_nap",
-  "revision": 2,
+  "revision": 4,
   "sortOrder": 2780,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kotori_living_room_kotatsu_nap",
     "characterId": "kotori_itsuka",
     "outfitId": "raizen_junior_uniform",
-    "title": "五河琴里 · 暖桌旁水手服白发带的稚气熟睡",
+    "title": "五河琴里 · 暖桌午后的甜梦小憩",
     "category": "Date A Live",
     "description": "初春微凉的午后五河家客厅，琴里戴着纯白软妹发带，穿着来禅中学水手服钻在暖桌里，怀里抱着巨型玩偶甜甜入睡，嘴角带着晶莹微笑。",
-    "recommendedSize": "832x1216",
-    "location": "五河家客厅暖桌旁",
-    "action": "下半身钻入日式暖桌，上半身趴在桌面软垫上，怀抱毛绒小熊闭目熟睡，白发带轻软垂落",
+    "recommendedSize": "1024x1536",
+    "location": "阳光温馨的日式客厅木质暖桌旁",
+    "action": "安静坐在榻榻米暖桌旁将上身轻伏于软垫桌面，双臂环抱着毛绒小熊布偶贴近脸颊，闭目香甜小憩。",
     "timeOfDay": "午后小憩",
     "lighting": "阳光穿透阳台白纱，在客厅地板与暖桌被子上织出柔和光晕",
-    "camera": "俯拍特写，捕捉纯真妹妹模式毫无心防的恬静面容",
+    "camera": "竖屏柔和侧景构图，午后暖阳穿过移门洒在暖桌棉被上，冷灰屋角留白，浅景深虚化。",
     "mood": "稚气纯真，暖心治愈",
-    "promptProse": "Kotori Itsuka slumbers peacefully on a chilly afternoon, snug from the waist down inside a warm wooden kotatsu in the family living room. Wearing her white Raizen Junior High sailor uniform adorned with innocent white ribbons, she slumps forward on the padded tabletop, clutching a giant stuffed bear to her chest. Sunlight through sheer curtains highlights her soft, untroubled sleeping expression.",
+    "promptProse": "She rests her upper body gently across the quilted kotatsu tabletop, hugging a soft plush bear close against her cheek with eyes peacefully closed in an afternoon nap. High across the quiet tatami room, translucent shoji sliding doors glow brightly under golden winter sunbeams. Near the lower left corner, the stitched seam of the plush bear presses into the warm padded blanket draping the low table edge. Beside the lower right edge, a white ceramic bowl holds bright orange mandarins atop the smooth woven quilt surface. Golden window light contrasts with cool slate room corners in a tender vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "school uniform sailor top",
-      "white ribbons",
-      "tucked under kotatsu",
-      "hugging plush teddy bear",
-      "asleep on table",
-      "japanese living room",
-      "tatami mat",
-      "soft window light",
-      "innocent sleeping face",
-      "peaceful smile"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "living room",
+      "tatami",
+      "kotatsu",
+      "napping",
+      "sleeping",
+      "closed eyes",
+      "hugging plushie",
+      "teddy bear",
+      "peaceful",
+      "cozy",
+      "shoji doors",
+      "afternoon sun",
+      "warm light",
+      "cool shadows",
+      "quilt blanket",
+      "ceramic bowl",
+      "mandarins",
+      "winter afternoon",
+      "homey",
+      "soft glow",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "quiet"
     ],
     "negativeTokens": [],
-    "animaCaption": "Tucked comfortably into the warm kotatsu, Kotori hugs her stuffed bear and dozes off with an innocent, peaceful expression.",
+    "animaCaption": "She naps calmly beside a sunlit kotatsu table, resting her cheek near a plush bear wrapped in her arms with eyes gently closed. Above her, translucent shoji doors glow with warm afternoon sunlight. Below, soft quilted bedding frames the plush bear alongside a ceramic bowl of orange mandarins. Warm amber sun meets cool indoor shadows in a quiet vertical candid angle with shallow depth of field. Golden streaks warm the woven quilt edge while cool room corners hold the stillness of a quiet nap.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent shoji sliding doors illuminated by golden sun",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plush brown teddy bear resting against padded tabletop",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "ceramic bowl holding bright orange tangerines on quilt",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

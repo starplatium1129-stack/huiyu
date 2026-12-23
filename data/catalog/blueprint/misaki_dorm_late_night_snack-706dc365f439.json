@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_dorm_late_night_snack",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 405,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "舒适地盘坐在厚实浅色地毯上，一手轻扶雕花矮桌边缘，一手拿起银色小叉子指向桌中央草莓蛋糕，偏头含笑",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "略低斜侧构图，凸显精致温馨的少女宿舍夜话感",
+    "camera": "竖屏略低斜拍抓拍，精致矮桌与甜品烘托柔和夜话感",
     "category": "专属羁绊",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -27,38 +27,41 @@
       "readable writing"
     ],
     "outfitId": "sfw_silk_dorm_robe",
-    "promptProse": "She sits comfortably tucked onto a plush pale woven rug beside a low white lacquer coffee table, steadying the rim with one hand while offering a gleaming silver dessert fork off-camera toward an empty cushion opposite. A layered strawberry shortcake on a scalloped porcelain plate, two matching teacups, and a small glass teapot define the foreground. Cozy late-night clutter includes a folded floral napkin, a stray berry crumb on the glossy wood, and a small decorative star-shaped coaster peeking under her cup. To the left rise heavy ruffled curtains framing soft city lights outside, to the right rests a neatly made canopy bed strewn with pastel plush pillows, and behind her gleams a polished wooden vanity desk. Warm golden bedside light balances soft cool lavender shadows as faint steam drifts from the teapot spout, captured from a candid low three-quarter angle.",
+    "promptProse": "She sits comfortably cross-legged on the thick pale rug, bracing one hand delicately against the carved low table edge while lifting a tiny silver fork toward the strawberry cake and tilting her head with a playful smile. Overhead, warm crystal chandelier glow softens scalloped pastel wallpaper and quiet framed trim along the refined dormitory room. To the left, a porcelain teapot rests near tiered scalloped ceramic plates illuminated by a small glowing bedside shade. Underneath her folded knees, plush cream carpeting spreads gently beside ornate gilded table legs casting crisp warm shadows. Golden indoor lamplight balances soft rose-tinted shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on plush rug",
-      "offering dessert fork",
-      "off-camera gaze",
-      "looking across table",
-      "boarding school dorm",
-      "low white lacquer table",
-      "strawberry shortcake",
-      "scalloped porcelain plate",
-      "silver dessert fork",
-      "matching teacups",
-      "glass teapot",
-      "floral napkin",
-      "star-shaped coaster",
-      "ruffled curtains",
-      "city night lights",
-      "plush pillows",
-      "wooden vanity desk",
-      "golden bedside lamp",
-      "cool lavender shadows",
-      "rising teapot steam",
-      "sweet cozy mood",
-      "late night snack",
-      "intimate warmth",
-      "low three-quarter angle",
-      "candid framing",
-      "depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "dorm room",
+      "night",
+      "sitting",
+      "cross-legged",
+      "low table",
+      "strawberry cake",
+      "holding fork",
+      "silver fork",
+      "tilted head",
+      "playful smile",
+      "looking away",
+      "carved table",
+      "porcelain teapot",
+      "ceramic plates",
+      "chandelier glow",
+      "pastel wallpaper",
+      "cream carpet",
+      "plush rug",
+      "gilded legs",
+      "warm amber light",
+      "rose shadows",
+      "refined",
+      "cozy evening",
+      "candid",
+      "shallow depth of field",
       "soft bokeh",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "dormitory",
@@ -79,39 +82,48 @@
     ],
     "timeOfDay": "night",
     "title": "食蜂操祈 · 深夜宿舍的甜品矮桌",
-    "animaCaption": "She sits tucked on a plush woven rug beside a low white coffee table, offering a silver dessert fork off-camera beside a cake plate. Strawberry shortcake, matching teacups, and a glass teapot anchor the foreground. A floral napkin, stray crumb, and star-shaped coaster add charming clutter. Ruffled curtains frame city lights left, a pillow-strewn bed rests right, and a vanity desk glows behind. Golden lamp light contrasts softly with cool lavender shadows as teapot steam curls upward, shot from a low three-quarter angle.",
+    "animaCaption": "She curls relaxed atop a plush cream carpet beside an ornate low table, lifting a slender silver fork cheerfully toward a frosted strawberry cake with a warm smile off to the side. Crystal fixture lighting softens delicate wallpaper patterns above. Along the left side, a dainty teapot gleams beside ceramic snack plates. Gilded table legs and soft pile rug anchor this charming vertical night scene. Golden indoor lamplight balances soft rose-tinted parlor shadows around the low table in a refined vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "strawberry shortcake and teacups on low table",
+        "caption": "warm crystal fixture glowing against scalloped pastel wallpaper",
         "bbox": [
-          0.58,
-          0.5,
-          0.92,
-          0.88
-        ]
-      },
-      {
-        "caption": "ruffled curtains framing city bokeh left",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.72,
-          0.24
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "pillow-strewn bed corner on the right",
+        "caption": "delicate porcelain teapot beside frosted ceramic dessert plates",
         "bbox": [
-          0.16,
-          0.7,
-          0.68,
-          0.96
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "carved gilded table legs casting warm evening shadows",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "thick plush cream rug softening the lower floor edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

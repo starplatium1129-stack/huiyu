@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_underground_shelter_tape_bomb_barrage",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2615,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "frenda_underground_shelter_tape_bomb_barrage",
     "title": "芙兰达 · 地下掩体的红光布雷",
@@ -15,79 +15,89 @@
     "action": "单膝跪蹲在防爆门掩体后，低头麻利地摆弄胶带卷与引爆器，嘴角带起自信锐气",
     "timeOfDay": "夜晚",
     "lighting": "顶棚红色应急警报灯切裂浓重白烟，地面火花与冷灰混凝形成剧烈反差",
-    "camera": "略低仰角侧斜广角取景，凸显压抑隧道纵深与危险动势",
+    "camera": "竖构图偏右低拍，人物跪蹲右侧防爆门后，左侧延伸红光走廊与浓烟纵深，底部碎石虚化",
     "mood": "狂野、紧迫、地下爆破战的躁动张力",
-    "promptProse": "She kneels crouched beside a heavy scarred blast door inside a smoke-filled underground bunker corridor, looking down intently at her hands as she tapes a compact detonator beside coiled rolls of adhesive explosive tape. An open weathered metal ammo case sits beside her knees next to a scuffed steel flashlight casting a narrow beam across cracked concrete. Loose rubble chunks, tangled copper wire clippings, and scattered empty tape cores litter the dusty grated floor. Thick warning-striped pipes hug the left concrete wall, while the long shadowed corridor vanishes into rolling haze and flashing red beacons on the right. Strobe crimson emergency lighting slices sharply through slate-gray smoke as drifting ash eddies past her feet, shot from a low-angle candid wide view.",
+    "promptProse": "She kneels cleanly on one knee behind a thick steel blast door, twisting a roll of industrial tape decisively with one hand while pressing a compact matte detonator against the other palm with a sharp confident smirk. Overhead, reinforced concrete bunker beams glow intermittently under pulsing red warning cage lamps filtering through curling gray haze. To the left, peeling utility pipes trace the smoky bunker corridor deep into cool damp slate darkness. Below, cracked concrete floor dust collects scattered metal rivets near a sturdy canvas gear bag resting solidly flat. Urgent crimson emergency glow contrasts starkly against cold blue-gray bunker smoke in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "crouching",
+      "confident smirk",
+      "holding tape roll",
+      "holding detonator",
       "looking down",
       "off-camera gaze",
-      "scarred blast door",
       "underground bunker",
-      "concrete corridor",
-      "adhesive tape rolls",
-      "compact detonator",
-      "metal ammo case",
-      "steel flashlight",
+      "blast door",
+      "industrial corridor",
+      "red warning light",
+      "smoke haze",
+      "concrete beam",
+      "rusty pipes",
       "cracked concrete",
-      "loose rubble",
-      "copper wire",
-      "empty tape cores",
-      "grated floor",
-      "warning-striped pipes",
-      "red emergency beacon",
-      "rolling smoke",
-      "crimson lighting",
-      "slate-gray haze",
-      "high contrast shadows",
-      "drifting ash",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field",
-      "tense action",
-      "industrial grit"
+      "metal rivets",
+      "canvas bag",
+      "night",
+      "crimson glow",
+      "cool blue-gray",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
-    "animaCaption": "She kneels crouched beside a scarred blast door in a smoky bunker corridor, looking down at her hands while securing a compact detonator with adhesive tape rolls. An open metal ammo case and a scuffed flashlight rest on cracked concrete beside her. Loose rubble, clipped copper wire, and empty tape cores scatter across the grated floor. Warning-striped pipes line the left wall while a hazy corridor vanishes toward red beacons right. Crimson emergency lights cut sharply through gray smoke and drifting ash, captured in a low-angle candid wide shot.",
+    "animaCaption": "A sharp-eyed young woman kneels behind a thick steel blast door inside an abandoned industrial bunker, adjusting a roll of tape and compact detonator with a confident smirk. Pulsing red warning cage lamps shine dimly through curling gray haze from concrete rafters overhead. Peeling pipes run down the smoky corridor on the left above cracked dusty concrete below. Urgent crimson alert light contrasts with cold blue-gray smoke in a candid vertical low angle with shallow bokeh.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open weathered metal ammo case resting on cracked concrete",
+        "caption": "pulsing red emergency cage lamp glowing fiercely through curling bunker smoke",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "peeling steel utility pipe curving darkly down smoky bunker wall",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "heavy scratched steel hinge bolted cleanly into concrete wall frame",
+        "bbox": [
           0.66,
-          0.88,
-          0.9
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "coiled rolls of adhesive tape beside clipped copper wiring",
+        "caption": "cracked dusty bunker concrete dotted lightly with loose gray rubble",
         "bbox": [
-          0.7,
-          0.14,
           0.88,
-          0.34
-        ]
-      },
-      {
-        "caption": "flashing red emergency beacon mounted along the smoky right wall",
-        "bbox": [
-          0.14,
-          0.76,
-          0.38,
-          0.94
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

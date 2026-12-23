@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_r18_apartment_bath",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 419,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "makima_r18_apartment_bath",
     "title": "玛奇玛 · 公寓浴室的静谧水汽",
@@ -12,10 +12,10 @@
     "characterId": "makima",
     "description": "深夜整洁克制的公寓浴室里，她安静地靠在白色浴缸边缘，目光平淡地落在水面倒影与微微起雾的瓷砖墙上。",
     "location": "深夜简约公寓的白色瓷砖浴室",
-    "action": "安静地仰靠在温热的公寓浴缸边沿，指尖轻搭在冰凉的釉面瓷沿上，视线不疾不徐地投向半起雾的磨砂小窗。",
+    "action": "安静地仰靠在温热的公寓浴缸边沿，指尖轻搭釉面瓷沿，视线不疾不徐地投向半起雾的磨砂小窗",
     "timeOfDay": "夜晚",
     "lighting": "头顶柔和的暖白壁灯穿过薄雾，与窗缝透入的冷灰都市微光交织。",
-    "camera": "略偏侧面的静物式斜角构图，突出秩序感与微雾瓷砖的肌理。",
+    "camera": "竖屏静物式斜角抓拍，突出秩序感与微雾瓷砖肌理",
     "mood": "冷静、克制、带有无法捉摸的安静压迫感。",
     "sceneTags": [
       "apartment_bathroom",
@@ -25,40 +25,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She rests against the porcelain backrest of a minimalist apartment bathtub at night, letting one hand linger along the ceramic rim while turning her composed gaze off-camera toward the fogged high window. On the tile shelf beside the tub sit an amber glass bottle of bath oil, a folded linen square, and a sleek steel faucet dripping slowly. domestic details punctuate the calm room, including beaded moisture along the grout lines, a circular drain grate, a subtle watermark ring near the waterline, and steam clinging to the mirror edge. Left, square tiles rise toward a recessed light bar, right, a translucent frosted pane filters dim slate-blue city glow, and behind, a simple glass shower partition softens into mist. Muted warm fixture light contrasts with steel-gray shadows as slow ripples expand across the surface, in a candid angled perspective.",
+    "promptProse": "She reclines effortlessly against the straight white porcelain edge of the compact apartment tub, resting relaxed fingertips lightly along the cool glazed rim while directing a calm unhurried gaze toward the misty frosted window. Above her, orderly grids of glossy white ceramic wall tiles reflect crisp pale fluorescence softened by delicate curls of bath steam. Along the narrow vertical wall edge, a slender chrome showerhead pipe rises cleanly beside pale foggy glass. Down along the dry tiled floor rest a minimalist matte bottle dispenser and a neatly squared dark grey bath mat. Cool sterile blue window light balances faint warm steam reflections in a disciplined vertical candid composition shaped by gentle shallow depth of field.",
     "promptTokens": [
-      "apartment bathroom",
-      "night",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "minimalist bathtub",
-      "reclining pose",
-      "off-camera gaze",
-      "looking at window",
-      "hand on rim",
-      "porcelain tub",
-      "pale square tiles",
-      "amber oil bottle",
-      "steel faucet",
-      "water ripples",
-      "fogged glass window",
-      "light steam",
-      "moisture beads",
-      "recessed wall light",
-      "glass partition",
-      "slate blue night",
-      "warm white glow",
-      "cool gray shadows",
-      "composed expression",
-      "orderly space",
-      "candid angled framing",
-      "quiet solitude",
-      "minimalist interior",
-      "subtle tension",
-      "ceramic reflections",
-      "water sheen"
+      "reclining",
+      "bathtub",
+      "looking away",
+      "calm expression",
+      "steam",
+      "minimalist bathroom",
+      "white tiles",
+      "frosted window",
+      "night",
+      "chrome pipe",
+      "cool light",
+      "soft haze",
+      "ceramic rim",
+      "soap dispenser",
+      "grey bath mat",
+      "orderly grid",
+      "shallow depth of field",
+      "soft bokeh",
+      "quiet evening",
+      "clean interior",
+      "glazed porcelain",
+      "candid framing",
+      "muted palette",
+      "composed mood",
+      "modern apartment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,39 +70,39 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "bath_unclothed",
     "sampleRating": "R15",
-    "animaCaption": "She rests calmly against a minimalist apartment bathtub, fingers lingering on the rim while gazing off-camera toward a fogged window. Nearby sit an amber bath oil bottle, a folded linen square, and a dripping steel faucet. Beaded moisture on tile grout, subtle water rings, and misty mirror edges ground the space. Pale tiles glow on the left, frosted glass filters slate-blue light on the right, and a glass partition fades behind her. Warm sconce light meets cool gray shadows in a candid angled shot.",
+    "animaCaption": "She rests calmly against the straight rim of a clean white apartment tub, fingertips lightly poised on the cool glazed edge as she looks steadily toward a steamed frosted window. Crisp white tile grids climb vertically behind soft wisps of rising evening mist. Near the dry tiled floor sit a minimalist pump dispenser bottle and a neat dark grey bath mat. Cool subdued night light meets soft hazy highlights in a poised vertical candid scene with subtle shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "amber glass bath oil bottle resting on pale tile shelf",
+        "caption": "steamed frosted apartment window",
         "bbox": [
-          0.54,
-          0.72,
-          0.74,
-          0.86
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "fogged high bathroom window filtering slate-blue night glow",
+        "caption": "minimalist matte pump dispenser",
         "bbox": [
-          0.1,
-          0.68,
-          0.42,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sleek dripping steel faucet and subtle water ripples",
+        "caption": "folded dark grey bath mat",
         "bbox": [
-          0.64,
-          0.08,
-          0.88,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

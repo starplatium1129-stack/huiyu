@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3424,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "iino_miko_swimsuit_allure",
     "characterId": "iino_miko",
@@ -90,28 +90,28 @@
       {
         "caption": "waterproof clipboard with clipped paper sheets",
         "bbox": [
-          0.42,
-          0.44,
-          0.66,
-          0.6
+          0.51,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "weathered wooden windbreak rail and posts",
+        "caption": "weathered wooden windbreak rail",
         "bbox": [
-          0.56,
-          0.04,
-          0.96,
-          0.48
+          0.51,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "coiled hemp rope on drifted beach sand",
         "bbox": [
-          0.76,
+          0.03,
           0.68,
-          0.95,
-          0.89
+          0.49,
+          0.99
         ]
       }
     ]

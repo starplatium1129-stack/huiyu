@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_07",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1537,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_07",
     "title": "宝多六花 · 夏祭的捞水球",
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "warm string bulbs and festival stall curtain on left",
+        "caption": "warm string bulbs on left",
         "bbox": [
           0.02,
           0,
@@ -98,7 +98,7 @@
         ]
       },
       {
-        "caption": "glowing red festival lanterns and blurred night alley",
+        "caption": "glowing red festival lanterns",
         "bbox": [
           0.08,
           0.66,

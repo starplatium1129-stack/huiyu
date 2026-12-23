@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_rooftop_magic_threads",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2481,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "epsilon_rooftop_magic_threads",
     "characterId": "epsilon_shadow",
@@ -63,30 +63,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "glossy ebony grand piano with open lid and ivory keys",
+        "caption": "glossy ebony grand piano with open lid",
         "bbox": [
-          0.36,
-          0.42,
-          0.94,
-          0.96
+          0.6,
+          0.63,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "open engraved sheet music on wooden music rack",
         "bbox": [
-          0.34,
-          0.5,
-          0.52,
-          0.69
+          0.21,
+          0.63,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "tall sunlit windows draped with sheer cream curtains",
         "bbox": [
-          0.04,
-          0.04,
-          0.72,
-          0.3
+          0.21,
+          0.01,
+          0.58,
+          0.23
         ]
       }
     ]

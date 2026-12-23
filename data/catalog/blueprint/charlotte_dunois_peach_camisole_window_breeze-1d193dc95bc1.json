@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_peach_camisole_window_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2733,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "charlotte_dunois_peach_camisole_window_breeze",
     "characterId": "charlotte_dunois",
@@ -13,47 +13,47 @@
     "category": "私密温存",
     "description": "静谧的夏夜微风轻拂卧室白纱窗帘。夏洛特身穿一袭轻柔贴身的蜜桃粉真丝细吊带睡裙坐在窗台软垫上，金黄色的长发松散垂在光滑雪白的香肩上。月光如水洒在她泛红的脸颊与精致锁骨间，少女双手轻轻交握在膝上，碧蓝美眸倒映着月华，神情极尽温柔与恋慕。",
     "action": "抱膝坐在宽大窗台软垫上，侧首迎着吹起轻纱窗帘的夜风静望星空",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "夜空下微风轻拂的温馨卧室窗台软垫",
     "timeOfDay": "night",
     "lighting": "silver moonlight illuminating sheer silk fabric and soft blonde locks",
-    "camera": "soft side-angle wide shot framing the deep cushioned bay window seat, billowing translucent curtains catching cool starlight and warm lamp glow",
+    "camera": "竖构图侧面柔光近景，保留窗外夜空与窗台软垫纵深",
     "mood": "温存与动情",
-    "promptProse": "Inside a serene bedroom late at night, she sits tucked comfortably on a wide cushioned window seat framed by open timber panes. Her knees draw softly toward her chest as one arm rests smoothly along the cool wooden sill beside an open ceramic mug of chamomile tea. Turning her profile gently outward, she watches pale stars scatter across the deep indigo sky while a cool summer breeze billows the sheer curtains around her. Warm muted amber light from a bedside floor lamp glows behind her cushions, balancing the crisp silvery moonlight brushing her cheek. The gentle drifting wind and quiet night silence fill the intimate alcove with tender, dreamy tranquility.",
+    "promptProse": "She sits with her knees drawn close on a wide padded window seat, tilting her head gently toward the evening breeze stirring the sheer curtains while her gaze drifts quietly out toward the starry sky. Above the recessed window frame, dark navy night clouds drift behind a slender pale wooden curtain rod in quiet vertical balance. Flanking the sash edges, breezy folds of translucent curtain fabric ripple upward into the cool blue twilight. Below the upholstered bench edge, a smooth painted timber sill meets a small ceramic cup resting on the ledge corner. Cool indigo starlight balances warm indoor lamp spill at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "bedroom window seat",
-      "nighttime",
-      "seated knees up",
-      "bay window",
-      "billowing curtains",
-      "sheer fabric",
-      "open window",
-      "starry night sky",
-      "cool breeze",
-      "wooden sill",
-      "ceramic teacup",
-      "paperback book",
-      "seat cushions",
-      "indigo sky",
-      "warm indoor light",
-      "cool moonlight",
-      "profile view",
-      "off-camera gaze",
-      "serene expression",
-      "side-angle",
-      "wide shot",
-      "intimate alcove",
-      "dreamy mood",
-      "soft contrast",
-      "delicate folds",
-      "quiet solitude",
-      "natural depth",
-      "evening calm",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "window seat",
+      "hugging knees",
+      "padded bench",
+      "head tilted",
+      "looking out window",
+      "off-camera gaze",
+      "night breeze",
+      "sheer curtains",
+      "starry sky",
+      "wooden curtain rod",
+      "dark indigo sky",
+      "painted sill",
+      "ceramic cup",
+      "cool starlight",
+      "warm room glow",
+      "shallow depth of field",
+      "candid portrait",
+      "side angle",
+      "peaceful expression",
+      "soft shadows",
+      "cozy bedroom",
+      "airy motion",
+      "clean framing",
+      "night atmosphere",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests seated with knees hugged close on a plush bedroom bay window cushion beneath an open star-filled night sky. Translucent white curtains lift and drift gracefully in the cool evening breeze as she gazes pensively outward toward the distant horizon. A small ceramic teacup and a closed paperback rest neatly on the wooden sill beside her elbow. Soft golden indoor lighting warms the textured seat pillows, contrasting beautifully with cool blue moonlight entering the room. The hushed window corner radiates peaceful solitude, gentle warmth, and midnight calm.",
+    "animaCaption": "Drawing her knees comfortably on a wide cushioned window seat, she turns her head into the gentle breeze while looking out peacefully toward the starry night sky. Overhead, a slim wooden curtain rod frames dark indigo clouds drifting past the upper glass. At the lower sill, painted timber supports a small ceramic mug beside the padded bench corner. Cool starlight meets warm bedroom glow in a calm vertical composition with softly blurred vertical background depth and crisp natural textures.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +69,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "billowing sheer curtains",
+        "caption": "slender wooden curtain rod mounted above the recessed night window",
         "bbox": [
+          0.01,
           0.04,
-          0.56,
-          0.78,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "cushioned window seat",
+        "caption": "painted timber windowsill corner beneath the upholstered bench",
         "bbox": [
-          0.6,
-          0.14,
-          0.94,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "ceramic teacup",
+        "caption": "small ceramic cup resting steadily on the flat ledge",
         "bbox": [
-          0.5,
-          0.66,
-          0.64,
-          0.78
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

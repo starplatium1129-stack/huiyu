@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_summer_fan",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2990,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoshiguma_arknights_summer_fan",
     "characterId": "hoshiguma_arknights",
@@ -76,28 +76,28 @@
       {
         "caption": "paper folding fan",
         "bbox": [
-          0.36,
-          0.44,
-          0.54,
-          0.6
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "wooden street bench",
         "bbox": [
           0.58,
-          0.12,
-          0.92,
-          0.84
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "chilled tea bottle",
         "bbox": [
-          0.54,
-          0.68,
-          0.72,
-          0.78
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

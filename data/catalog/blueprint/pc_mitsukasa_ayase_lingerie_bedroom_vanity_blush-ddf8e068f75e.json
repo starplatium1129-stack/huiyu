@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19050,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
     "characterId": "mitsukasa_ayase",
@@ -15,13 +15,13 @@
     "action": "侧坐在细框穿衣镜前的软垫圆凳上，指尖轻抚耳畔发尾，目光安静落在镜面边缘微亮的灯晕上。",
     "timeOfDay": "深夜",
     "lighting": "落地台灯的柔暖琥珀光沿木地板铺开，镜面后景留有淡淡冷蓝夜色。",
-    "camera": "斜侧抓拍视角，木框镜边缘虚化在近处，室内暖灯与窗帘形成柔和纵深。",
+    "camera": "竖屏居中暖调抓拍，镜面边缘柔光晕染发梢与室内暗部",
     "mood": "腼腆、柔静、安心",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "mirror",
@@ -38,35 +38,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting on round stool",
-      "tucking hair",
-      "off-camera gaze",
-      "looking at mirror",
-      "nighttime bedroom",
-      "tall wooden floor mirror",
-      "brass floor lamp",
-      "glass perfume bottle",
-      "ceramic tray",
-      "hair ties",
-      "folded ribbon",
-      "open hardcover book",
-      "bedside table",
-      "sheer window drapes",
-      "wooden desk",
-      "soft reflections",
-      "warm amber lamp",
-      "cool midnight tones",
-      "gentle contrast",
-      "quiet mood",
-      "intimate atmosphere",
-      "side angle",
-      "candid framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom vanity",
+      "late night",
+      "tall mirror",
+      "brass frame",
+      "vanity stool",
+      "pale velvet",
+      "perfume bottle",
+      "amber halo",
+      "plaster wall",
+      "sitting sideways",
+      "touching hair",
+      "looking away",
+      "calm expression",
+      "quiet grace",
+      "warm golden light",
+      "cool midnight shadow",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "intimate room",
+      "soft reflection",
+      "candid angle",
+      "glass gleam",
+      "minimal clutter",
+      "serene mood",
+      "warm lamp",
+      "no text"
     ],
-    "promptProse": "She sits poised on a small cushioned stool before a tall wooden floor mirror, resting one palm lightly on her knee while smoothing a strand beside her temple, her gaze directed off-camera into the soft reflection. A slender brass floor lamp, a glass perfume bottle, and a ceramic tray on a bedside table occupy the midground. Scattered hair ties, a folded ribbon, and an open hardcover novel add intimate room clutter. The tall framed mirror anchors the left side of the composition, while sheer drawn curtains and a neat wooden desk soften the shadowy right background. Warm amber lamplight collides subtly with dim cool midnight tones as distant streetlights shimmer faintly outside, photographed from a candid angled perspective.",
-    "animaCaption": "She sits gracefully on a round stool before a tall floor mirror, tucking hair gently while glancing off-camera into the reflection. A brass floor lamp, a glass bottle, and a small tray stand beside her. Loose hair ties, a neat ribbon, and an open book add gentle bedroom clutter. The wooden mirror rises along the left edge, while quiet drapes and a compact desk soften the right wall. Warm amber glow balances faint cool night tones as curtains barely tremble in room air, shot from a candid side angle.",
+    "promptProse": "She sits sideways on a padded round vanity stool gently brushing loose hair strands near her ear with delicate fingertips, eyes resting quietly on soft golden light glimmering along the mirror frame. High above, the tall slender brass-framed mirror reflects velvety warm bulb glow against hushed bedroom plaster walls. Dim ambient shadows envelop distant room corners calmly, creating quiet depth around the luminous glass edge. Along the lower foreground, soft velvet stool upholstery sits beside a delicate glass perfume bottle gleaming subtly. Intimate amber vanity glow contrasts gently against cool midnight shadows in a poised vertical perspective with shallow depth of field.",
+    "animaCaption": "She perches gently sideways upon a cushioned round stool beside a slender framed mirror late at night, fingers brushing softly against loose hair while gazing quietly at luminous amber reflections along the glass border. Tall mirror edges catch subtle glowing bulbs overhead inside the dim hushed bedroom. Soft pale velvet seating and a tiny glass perfume bottle ground the bottom margin cleanly. Warm golden glow offsets calm evening shadows in a refined vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "translucent blue lace camisole",
@@ -79,36 +84,36 @@
     ],
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.88,
-      0.72
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden floor mirror reflecting warm amber room light",
+        "caption": "slender brass-framed tall mirror catching soft amber bulb glow",
         "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.86,
-          0.3
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "brass floor lamp glowing beside small wooden bedside table",
+        "caption": "round cushioned vanity stool upholstered in pale velvet",
         "bbox": [
-          0.18,
-          0.74,
-          0.76,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open hardcover book and glass bottle on wooden tray",
+        "caption": "minimal glass perfume bottle glowing softly beside mirror edge",
         "bbox": [
-          0.64,
-          0.56,
-          0.9,
-          0.82
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3382,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yamada_ryo_lingerie_whisper",
     "characterId": "yamada_ryo",
@@ -14,7 +14,7 @@
     "location": "下北泽Livehouse后台乐器存放间",
     "timeOfDay": "深夜贝斯独奏练习结束后",
     "lighting": "角落一盏暖色立式工作灯与音箱待机红绿指示灯交织出昏暗复古色调",
-    "camera": "微低角度斜侧面广角构图，增强紧凑空间的层次与故事感",
+    "camera": "竖屏居中暗调摇滚抓拍，音箱微光指示灯映照后台松弛氛围",
     "mood": "慵懒、冷淡、带着独立音乐人的随性与不羁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜演出结束后的后台狭小而充满生活感，旧沙发、音箱堆栈、效果器与喝剩的罐装咖啡构成典型的地下乐队氛围。",
     "outfitId": "indigo_tank_bralette_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -44,38 +44,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "lounging on sofa",
-      "looking aside",
-      "off-camera gaze",
-      "black vinyl sofa",
-      "flight case",
-      "canned coffee",
-      "electric bass",
-      "open instrument case",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "backstage room",
+      "late night",
+      "worn leather sofa",
+      "bass guitar case",
+      "stacked amps",
+      "amp indicator led",
       "audio cables",
-      "taped setlist",
-      "pedalboard",
-      "amplifier stack",
-      "band stickers",
-      "steel storage shelf",
-      "gaffer tape",
-      "concrete floor",
-      "ajar door",
-      "indicator lights",
-      "amber work lamp",
-      "cool corridor light",
-      "dust motes",
-      "backstage green room",
-      "indie music aesthetic",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "gritty realism",
-      "photo background"
+      "acoustic foam",
+      "scuffed floor",
+      "lounging",
+      "looking away",
+      "cool indifference",
+      "relaxed posture",
+      "dim green glow",
+      "deep moody shadow",
+      "shallow depth of field",
+      "underground vibe",
+      "quiet break",
+      "candid framing",
+      "leather texture",
+      "indie music",
+      "soft bokeh",
+      "night calm",
+      "no text"
     ],
     "negativeTokens": [],
-    "promptProse": "She lounges back deeply into a cracked black vinyl backstage sofa, resting her arm along the cushion edge while looking off to the side toward the blinking indicator lights of a towering amplifier stack. On a scarred flight case beside her sit a half-empty canned iced coffee, a small clear bag of crispy green herb snacks, and a blue electric bass leaning securely inside its open velvet-lined hard case. Tangled black audio cables across the concrete floor, stamped paper setlists taped to the wall, and a scuffed pedalboard clutter the room. To the left loom stacked guitar amplifiers covered in band stickers, a steel shelf holds spare strings on the right, and a hallway door sits ajar. Warm amber work-lamp light contrasts with cool fluorescent bleed from the corridor as subtle dust drifts over the amp grilles, framed from a low-angle three-quarter wide shot.",
-    "animaCaption": "She lounges deep on a cracked black vinyl sofa, resting her arm on the cushion while looking aside at blinking amplifier lights. A scarred flight case holds a canned coffee, a small snack bag, and an open hard case showing a blue electric bass. Tangled audio cables, taped paper setlists, and a scuffed pedalboard clutter the concrete floor. Sticker-covered amplifiers stack on the left, a metal shelf holds spare strings on the right, and an ajar door fills the background. Warm amber lamp light meets cool corridor bleed as dust floats quietly in a low-angle three-quarter wide shot.",
+    "promptProse": "She lounges casually slanted across a worn dark leather sofa resting relaxedly near a hard black bass case, head turned calmly sideways toward glowing amplifier indicator lights glowing dimly in the quiet storage corner. High above, charcoal acoustic foam panels soak up faint green and amber LED reflections drifting from stacked gear walls. Dim cluttered backstage atmosphere wraps both edges softly into deep moody shadow. Along the lower foreground, coiled rubber audio cables weave neatly past scuffed leather seams and sturdy metal case latches. Cool desaturated backstage shadows offset crisp glowing indicator pinpoints in an effortlessly cool vertical perspective with shallow depth of field.",
+    "animaCaption": "She sprawls relaxedly across a weathered leather couch inside a hushed livehouse instrument room late at night, turning her head calmly toward glowing indicator lights across stacked guitar amps. Dark acoustic wall panels absorb subtle green and amber pinpoint reflections overhead. A black hardshell bass case and coiled rubber audio cables ground the lower edge cleanly. Moody underground lighting contrasts smoothly against cool relaxed shadows throughout the quiet backstage room in a stylish vertical portrait with gentle blurred background.",
     "nsfwTokens": [
       "dark green tank top",
       "bralette",
@@ -87,37 +89,37 @@
     "nsfwProse": "She wears an androgynous minimalist dark indigo-teal athletic tank bralette with raw hem accents and matching relaxed boy-shorts baring her shoulders, midriff, and legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.87,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open hard case with electric bass guitar",
+        "caption": "acoustic foam backstage wall glowing dimly with tiny green amp LEDs",
         "bbox": [
-          0.54,
-          0.66,
-          0.9,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "amplifier stack covered in faded band stickers",
+        "caption": "hardshell black bass guitar case resting beside worn floor cables",
         "bbox": [
-          0.1,
-          0.02,
-          0.78,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "flight case with canned coffee and cables",
+        "caption": "scuffed dark leather couch cushion indented smoothly in shadow",
         "bbox": [
-          0.58,
-          0.14,
-          0.88,
-          0.36
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

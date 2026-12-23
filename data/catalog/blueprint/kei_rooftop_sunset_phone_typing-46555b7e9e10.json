@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_rooftop_sunset_phone_typing",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2771,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kei_rooftop_sunset_phone_typing",
     "characterId": "karuizawa_kei",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "a chilled drink can and memo pad resting on concrete",
+        "caption": "a chilled drink can resting on concrete",
         "bbox": [
           0.68,
           0.56,

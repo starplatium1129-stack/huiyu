@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_bread_bag",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3047,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ptilopsis_arknights_bread_bag",
     "characterId": "ptilopsis_arknights",
@@ -76,28 +76,28 @@
       {
         "caption": "a glowing bakery window filled with golden croissants",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
+          0.16,
+          0.01,
+          0.55,
           0.28
         ]
       },
       {
         "caption": "a crisp kraft paper bag holding fresh bread loaves",
         "bbox": [
-          0.46,
-          0.36,
-          0.78,
-          0.6
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "sunlit cobblestones receding past quiet street fronts",
         "bbox": [
-          0.22,
-          0.7,
-          0.9,
-          0.98
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

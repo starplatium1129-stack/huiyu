@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_training_hall",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 482,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "背倚粗壮的红松木柱轻坐于擦亮的木地板上，一手轻搭膝侧，侧脸望向窗外晨光",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略低的侧面四分之三广角构图，突出道馆木柱节奏与宽阔地板",
+    "camera": "竖幅偏右构图，人物倚靠右侧粗壮红松木柱静坐，左侧留出训练木刀架与晨光格窗，虚化上方梁木与前景地板反光",
     "category": "成人",
     "characterId": "eris_greyrat",
     "coverageTags": [],
@@ -23,38 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "inn_rest_shirt",
-    "promptProse": "She sits leaning back against a thick weathered cedar pillar on the gleaming hardwood floor of a morning dojo, resting one palm flat on cool polished planks while looking away toward slanted golden sunlight streaming across the hall. A polished wooden practice sword, a folded linen cloth, and a cool ceramic water flask occupy the foreground and midground. Morning training details include stray chalk smudges, floating sunlit dust motes, and faint sweat droplets dark against pale wood grain. Tall sliding lattice shoji doors line the left edge, neat weapon racks hold practice blades along the right wall, and a quiet framed calligraphy scroll hangs high in the shadowed background. Crisp amber sunrise bars slice brightly through cool indigo interior shade as gentle breeze stirs distant garden bamboo, framed in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits resting calmly against a thick red-pine pillar on gleaming polished floorboards, bracing one forearm lightly across her bent knee while her relaxed profile gazes sideways toward crisp morning light streaming across the hall. High above rise dark timber rafters framing wide translucent paper screens washed soft white by sunrise. On the middle left stands a tall wooden weapon rack neatly holding practiced wooden swords, beside a damp folded cloth towel placed steadily beside a ceramic water jug. Across the bottom gleams warm waxed cedar flooring lined softly with sunlit window grid patterns. Crisp golden morning sun balances cool shaded timber recesses, photographed from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting on floor",
-      "leaning against pillar",
-      "looking away",
+      "leaning on pillar",
+      "arm on knee",
+      "relaxed expression",
+      "looking sideways",
+      "off-camera gaze",
       "wooden dojo",
-      "cedar pillar",
-      "wooden sword",
-      "folded linen cloth",
-      "ceramic water flask",
-      "polished hardwood",
-      "chalk smudge",
-      "sunlit dust",
-      "shoji doors",
-      "weapon rack",
-      "calligraphy scroll",
-      "garden bamboo",
-      "morning sunlight",
-      "light stripes",
-      "amber glow",
-      "cool interior shadows",
-      "crisp contrast",
-      "traditional architecture",
-      "calm energy",
-      "post-training rest",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "red-pine pillar",
+      "timber rafters",
+      "paper screens",
+      "wooden sword rack",
+      "ceramic water jug",
+      "cedar floorboards",
+      "morning",
+      "warm dawn light",
+      "cool wood shadows",
+      "right-weighted frame",
+      "indoors",
+      "quiet rest",
+      "traditional hall",
+      "natural light",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "clean atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dojo",
@@ -72,39 +74,48 @@
     ],
     "timeOfDay": "清晨",
     "title": "艾莉丝 · 晨光剑道馆的歇息",
-    "animaCaption": "She sits leaning back against a thick weathered cedar pillar on a gleaming sunlit dojo floor, looking away toward bright striped morning rays. A polished wooden practice sword, folded linen cloth, and cool ceramic water flask rest nearby. Small training details include stray chalk smudges, floating sunlit dust motes, and faint dark droplets on pale wood. Sliding lattice shoji doors line the left, neat wooden weapon racks hold blades right, and a framed calligraphy scroll hangs behind. Crisp amber sunrise bars cut brightly across cool interior shadows, in a low-angle candid wide shot.",
+    "animaCaption": "She sits relaxed leaning her back solidly against a thick pine column, resting one arm loosely across her knee while looking sideways toward bright slanted morning rays. Overhead span wide wooden rafters bordered by bright sunlit paper screens. Along the left side stands a vertical wooden sword rack beside a ceramic water jug sitting on a flat floor edge. Warm polished cedar planks stretch smoothly across the bottom frame. Golden dawn beams contrast cleanly with cool shaded wood in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "polished wooden practice sword resting flat beside ceramic water flask",
+        "caption": "dark timber dojo rafters above sunlit translucent paper screens",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "vertical wooden rack holding neatly aligned practice swords",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "glazed ceramic water jug resting steadily on floor edge",
         "bbox": [
           0.66,
-          0.58,
-          0.9,
-          0.88
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "sliding wooden lattice shoji doors pouring striped morning sunbeams",
+        "caption": "polished cedar floorboards patterned with bright window grid shadows",
         "bbox": [
-          0.06,
-          0.04,
-          0.62,
-          0.26
-        ]
-      },
-      {
-        "caption": "wall-mounted wooden weapon rack neatly holding aligned practice blades",
-        "bbox": [
-          0.16,
-          0.72,
-          0.62,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

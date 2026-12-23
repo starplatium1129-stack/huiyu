@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3178,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tohsaka_rin_lingerie_whisper",
     "characterId": "tohsaka_rin",
@@ -14,7 +14,7 @@
     "location": "古典欧式洋馆起居书房，石砌壁炉、深色书桌与木质书架",
     "timeOfDay": "午夜魔力修习告一段落",
     "lighting": "温暖橘红壁炉火光自侧方照亮房间，与窗外深蓝夜空形成古典油画般对比",
-    "camera": "略高角度四分之三广角构图，自然浅景深",
+    "camera": "竖屏略高斜拍抓拍，古典壁炉与宝石书桌构成厚重纵深",
     "mood": "典雅、沉静、微暖、专注",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "午夜魔术修习告一段落，她坐在欧式古典扶手椅上，侧眸望向壁炉跳跃的火焰与桌案上的未切割宝石。",
     "outfitId": "scarlet_eyelash_lace_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -45,35 +45,39 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "wingback armchair",
-      "crossed legs",
-      "looking to the side",
-      "red gemstone",
+      "1girl",
+      "solo",
+      "vertical composition",
       "classical study",
-      "mahogany table",
-      "open grimoire",
-      "brass candlestick",
-      "velvet tray",
-      "uncut gems",
-      "porcelain teacup",
-      "parchment scrolls",
-      "magnifying glass",
-      "antique bookshelves",
-      "stone fireplace",
-      "marble mantel",
-      "crackling embers",
-      "warm firelight",
-      "cool blue shadows",
-      "polished wood",
-      "cinematic lighting",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "european manor",
+      "night",
+      "fireplace",
+      "sitting",
+      "armchair",
+      "legs crossed",
+      "holding gemstone",
+      "red ruby",
+      "looking away",
+      "calm expression",
+      "mahogany bookshelf",
+      "leather books",
+      "velvet curtains",
+      "carved molding",
+      "antique rug",
+      "hearth glow",
+      "amber firelight",
+      "indigo shadow",
+      "aristocratic",
+      "warm atmosphere",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits angled in a carved European wingback armchair with her legs crossed comfortably, looking to the side toward a glowing stone hearth while turning a small faceted red gemstone in her fingertips. A dark mahogany side table holds an open leather-bound grimoire, a brass candlestick, and a velvet tray filled with uncut colored stones. A ceramic teacup on a gilt saucer, several rolled parchment scrolls tied with twine, and a silver magnifying glass clutter the tabletop corner. Floor-to-ceiling bookshelves packed with antique volumes line the left wall, while a crackling fireplace with a carved marble mantel anchors the right background. Warm orange hearth light ripples across polished wood against cool deep blue shadows as embers drift upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
-    "animaCaption": "She sits angled in a carved wingback armchair with crossed legs, looking aside at a hearth while holding a red gemstone. A mahogany side table holds an open leather grimoire, a brass candlestick, and a velvet tray of uncut stones. A gilt teacup, rolled parchment scrolls, and a silver magnifying glass clutter the table corner. Tall antique bookshelves line the left wall, while a crackling marble fireplace dominates the right background. Warm firelight contrasts with cool blue night shadows as embers rise in a slightly elevated three-quarter view, candid wide shot.",
+    "promptProse": "She sits poised inside the antique upholstered armchair with legs lightly crossed, holding a faceted crimson gemstone delicately between her fingertips while glancing sideways toward leaping hearth flames. Overhead, tall carved mahogany bookshelves rise beneath rich dark wood molding illuminated softly by flickering orange firelight. Quiet cool indigo twilight drifts faintly past draped velvet curtains opposite glowing warm fireplace bricks. Below her resting position, a dark antique study rug frames heavy carved wood chair feet beside gleaming crimson facets catching tiny sparks of amber. Warm crackling firelight balances cool deep manor shadows in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She settles gracefully inside an antique study armchair, holding a faceted red gem lightly upward while turning her gaze peacefully toward dancing fireplace flames. Dark carved bookshelves tower silently overhead washed dimly by flickering amber glow. Classic patterned carpet spreads neatly across shadowed timber beneath carved wooden chair legs below. Warm crackling orange hearth light contrasts cool indigo room corners inside this rich vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "nsfwTokens": [
       "red lingerie",
       "red bra",
@@ -86,37 +90,37 @@
     "nsfwProse": "She wears a heavy crimson silk bralette trimmed in black eyelash lace, matching low-rise briefs, and lace-topped black over-knee thigh-high stockings.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.23,
-      0.87,
-      0.71
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Mahogany side table with open grimoire and gemstone tray",
+        "caption": "carved mahogany bookshelves shadowed softly beneath wood molding",
         "bbox": [
-          0.54,
+          0.01,
           0.04,
-          0.88,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Crackling stone fireplace with carved marble mantel",
+        "caption": "patterned antique study rug catching glowing fireplace sparks",
         "bbox": [
-          0.18,
-          0.74,
-          0.86,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "carved dark wooden chair legs lit dimly in amber flame",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
-        ]
-      },
-      {
-        "caption": "Tall wooden bookshelves filled with leather volumes",
-        "bbox": [
-          0.04,
-          0.02,
-          0.5,
-          0.22
         ]
       }
     ]

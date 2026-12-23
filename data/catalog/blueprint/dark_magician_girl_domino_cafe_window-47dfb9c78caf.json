@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_domino_cafe_window",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19107,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dark_magician_girl_domino_cafe_window",
     "characterId": "dark_magician_girl",
@@ -84,30 +84,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "ceramic plate with strawberry crepe and steaming porcelain teacup on oak table",
+        "caption": "ceramic plate with strawberry crepe",
         "bbox": [
-          0.62,
-          0.24,
-          0.88,
-          0.56
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "rain-streaked cafe window with blurred evening street lights",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.31
+          0.15,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
         "caption": "hanging warm glass pendant lamp above the wooden booth",
         "bbox": [
-          0.02,
-          0.64,
-          0.28,
-          0.82
+          0.15,
+          0.74,
+          0.55,
+          0.99
         ]
       }
     ]

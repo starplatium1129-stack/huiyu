@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_silk_restraint",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 715,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shu_arknights_r18_silk_restraint",
     "characterId": "shu_arknights",
@@ -12,13 +12,13 @@
     "description": "月光透过窗格洒在寝榻上，黍自愿以柔软丝带将手腕松松系在床头，赤裸跪坐在床上，身体向前倾出优雅弧线。她回眸微笑，裸露的胸口与分开的双腿被暖灯照亮，金色手指与盘绕床侧的龙尾细节清晰可见。",
     "category": "成人",
     "location": "炎国庭院的月夜木质寝阁",
-    "action": "静谧跪坐在铺设素雅软席的月夜寝榻上，双手轻轻交叠在身前，回首望向窗外竹影与银月神色柔和",
+    "action": "静谧跪坐在素雅软席寝榻上，双手轻轻交叠身前，回首望向窗外竹影与银月",
     "mood": "温柔顺从而大胆",
     "lighting": "窗外银蓝月光与床边暖灯交映",
     "timeOfDay": "夜晚",
-    "camera": "serene architectural side framing, luminous silver moonlight",
+    "camera": "竖屏建筑侧角抓拍，突出清朗银月与室内木构层次",
     "outfitId": "unclothed",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "moonlight",
@@ -29,34 +29,38 @@
       "looking_back"
     ],
     "promptTokens": [
-      "courtyard sleeping pavilion",
-      "carved wooden dais",
-      "woven pale reed mats",
-      "kneeling pose",
-      "folded resting hands",
-      "over shoulder glance",
-      "serene expression",
-      "open lattice doors",
-      "swaying bamboo shadows",
-      "silver moonlight",
-      "ceramic incense burner",
-      "curling incense smoke",
-      "painted folding screen",
-      "paper floor lantern",
-      "warm amber accent",
-      "jade blue shadows",
-      "dark timber beams",
-      "poetic stillness",
-      "nocturnal elegance",
-      "side architectural framing",
-      "balanced contrast",
-      "moonlit garden",
-      "timeless grace",
-      "hushed atmosphere",
-      "soft floor sheen",
-      "shallow depth"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "kneeling",
+      "woven mat",
+      "folded hands",
+      "looking away",
+      "wooden dais",
+      "moonlight",
+      "bamboo shadow",
+      "lattice window",
+      "sleeping pavilion",
+      "night",
+      "lacquered tray",
+      "incense dish",
+      "dark beams",
+      "cool silver light",
+      "warm candle accent",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "graceful posture",
+      "traditional interior",
+      "candid framing",
+      "quiet night",
+      "architectural calm",
+      "soft shadows",
+      "peaceful atmosphere"
     ],
-    "promptProse": "Kneeling gracefully with calm composure upon woven pale reed mats covering a carved dark-wood sleeping platform, she rests both hands folded softly in front of her lap. Turning her head serenely back over her shoulder toward open lattice doors, she gazes quietly at silvery bamboo shadows swaying across the moonlit courtyard. Pale luminous moonbeams pour across smooth wooden floorboards, a ceramic incense burner releasing thin curling smoke, and delicate painted folding screens. Warm muted amber from a solitary paper floor lantern balances the cool jade-blue night air drifting gently indoors. The poised architectural framing blends quiet nocturnal mystery with timeless poetic grace.",
+    "promptProse": "She kneels with poised gentleness atop a smooth woven floor mat across the elevated sleeping platform, folding both hands calmly in front of her while looking back softly toward silver moonlight and swaying bamboo silhouettes outside. High above, dark refined wooden ceiling beams frame clean geometric lattice panels glowing crisply with pale nocturnal radiance. Along the tranquil back wall, serene horizontal timber lines create balanced architectural calm steeped in quiet midnight stillness. Down beside the woven mat border rest a low lacquered serving stand and a small pale ceramic incense dish emitting faint wisps of smoke. Cool silver moonlight counters faint warm chamber candle haze in a serene vertical candid perspective accented by silky shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -67,39 +71,39 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She kneels serenely on pale woven mats across a carved wooden sleeping dais inside a tranquil moonlit courtyard pavilion. Resting both hands softly folded in front of her, she turns gracefully sideways toward open lattice screens framed by swaying bamboo silhouettes. Cool silver moonlight illuminates drifting curls of incense smoke, painted folding screens, and smooth dark timber beams. A single low paper lantern adds faint warm amber beside the cool jade shadows of the night garden. The side architectural framing feels hushed, poetic, and quietly intimate.",
+    "animaCaption": "She kneels gracefully on a plain woven mat atop a serene wooden sleeping dais, hands folded calmly before her while glancing softly back toward bright silver moonlight and bamboo shadows. Refined dark timber ceiling beams frame crisp moonlit latticework overhead. Along the lower mat margin rest a low lacquered wooden tray and a delicate pale incense dish. Cool lunar silver softens subtle warm chamber shadows in a poised vertical candid view with gentle shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.88,
-      0.6
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "carved wooden sleeping dais with woven reed mats",
+        "caption": "moonlit wooden lattice window",
         "bbox": [
-          0.54,
+          0.01,
           0.04,
-          0.96,
-          0.92
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "open lattice doors revealing moonlit bamboo shadows",
+        "caption": "low lacquered wooden stand",
         "bbox": [
-          0.02,
-          0.56,
-          0.66,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "solitary paper floor lantern and ceramic incense burner",
+        "caption": "pale ceramic incense dish",
         "bbox": [
-          0.46,
-          0.06,
-          0.78,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_sheer_nightgown_morning_wake",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2710,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinano_sheer_nightgown_morning_wake",
     "characterId": "shinano",
@@ -13,43 +13,47 @@
     "category": "私密温存",
     "description": "黎明初绽的温柔寝殿内，她轻侧卧在松软云纹软榻上，蓬松洁白的狐尾微微舒展，偏头安静望着薄纱帘外渐染玫瑰金色的破晓天光。",
     "action": "安静侧卧在松软的软榻床铺间，一手轻搭身旁蓬松的软枕边缘，偏头望向飘动薄纱外的破晓晨光",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "薄纱丝帘飘拂、晨曦初照的宏大古典软榻寝室",
     "timeOfDay": "morning",
     "lighting": "淡粉与浅金交织的清晨曦光穿透层叠薄纱，在床榻与白尾之间渲染出通透温暖的羽化光晕",
-    "camera": "略高角度的四分之三斜侧广角构图，借由前景飘动薄纱打造轻盈柔美的梦醒质感",
+    "camera": "略高三分之二斜侧竖屏抓拍，借前景飘动薄纱打造轻盈梦醒质感",
     "mood": "柔和、朦胧、如诗如画的破晓初醒时分",
-    "promptProse": "She reclines softly on her side across a wide plush bed veiled by flowing dawn-lit curtains, resting one hand lightly against a feather-stuffed pillow while looking away toward the pale rosy light filtering outside. On the low carved bedside shelf sit a shallow water basin, a folded linen cloth draped smoothly, and a bronze dish holding a faint smoldering stick of morning incense. Soft white fox tails curl over a folded blanket beside a blue plum vase. To the left, sheer billowing silk drapes frame a wide wooden veranda opening toward misty hills, while ornate shadowed screens line the tranquil right background wall. Soft rose-gold dawn light softens pale lavender shadows as translucent curtains sway gently in the morning breeze, captured in a slightly elevated three-quarter candid wide shot with airy depth of field.",
+    "promptProse": "She lies gracefully on her side nestled amid towering plush bed pillows, resting one palm lazily along a pillow edge while turning her sleepy gaze toward drifting translucent curtains glowing off-camera. Above her billow sheer pearl-white canopy drapes catching luminous rosy-gold rays breaking across the chamber ceiling. In the lower left glows a tall carved wooden bedside frame softly touched by cool misty dawn shadows. Across the lower right ripple thick cloud-soft cream linen bedsheets warmed delicately by expanding early-morning sunbeams. Airy golden sunrise light balances delicate cool dawn blues in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "reclining on side",
+      "1girl",
+      "solo",
+      "lying on side",
+      "sleepy gaze",
+      "resting hand",
       "looking away",
-      "off-camera gaze",
-      "hand on soft pillow",
-      "plush white fox tails",
-      "soft folded blanket",
-      "wide traditional bed",
-      "billowing sheer curtains",
-      "carved bedside shelf",
-      "shallow water basin",
-      "folded linen cloth",
-      "bronze incense dish",
-      "blue porcelain vase",
-      "single plum blossom sprig",
-      "misty dawn hills",
-      "open wooden veranda",
-      "dark ornate screens",
-      "rose-gold morning light",
-      "pale lavender shadows",
-      "floating sunlit dust",
-      "gentle morning breeze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "ethereal waking mood"
+      "morning wake",
+      "grand bedroom",
+      "sheer canopy drapes",
+      "pearl white curtains",
+      "billowing drapes",
+      "plush pillows",
+      "cream linen sheets",
+      "carved wooden frame",
+      "rosy gold dawn",
+      "early sunrise",
+      "cool morning shadow",
+      "airy light",
+      "soft dreamlike",
+      "quiet morning",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "natural daylight",
+      "soft texture",
+      "serene mood",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lies softly on her side across a plush bed beneath flowing curtains, hand resting on a pillow while looking toward rosy dawn light. A carved bedside shelf holds a shallow basin, folded linen cloth, and incense dish. Fluffy white tails rest across a soft blanket beside a tiny blue porcelain vase with a plum sprig. Billowing sheer drapes reveal misty hills from the left veranda, while dark ornate screens frame the right background. Rose-gold morning light softens pale lavender shadows as fabric sways gently, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Waking softly on her side among plush pillows inside a vast sunlit chamber, she rests one hand lightly on a pillow edge while watching billowing morning curtains. Translucent pearl-white drapes catch rosy-gold dawn rays floating across high ceilings overhead. Carved dark wood bed edges anchor the lower left beside bright cream linen sheets warmed by morning sunlight. Luminous sunrise gold balances gentle cool dawn blues inside a dreamy vertical candid view using shallow focus across the natural vertical frame.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -67,37 +71,37 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.12,
-      0.24,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "blue porcelain vase with plum sprig and basin on shelf",
+        "caption": "billowing pearl-white sheer canopy drapes catching rosy-gold dawn rays",
         "bbox": [
-          0.54,
-          0.72,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "billowing sheer silk drape catching rose-gold dawn light",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.84,
-          0.23
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded soft blanket along the lower edge of the bed",
+        "caption": "a carved wooden bed frame tinted softly by cool dawn shadows",
         "bbox": [
-          0.7,
-          0.14,
-          0.92,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "cloud-soft cream linen bedsheets warmed gently by early sunrise beams",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

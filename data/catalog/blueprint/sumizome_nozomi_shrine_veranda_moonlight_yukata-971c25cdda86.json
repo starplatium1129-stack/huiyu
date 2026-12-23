@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_shrine_veranda_moonlight_yukata",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2647,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sumizome_nozomi_shrine_veranda_moonlight_yukata",
     "characterId": "sumizome_nozomi",
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "bamboo lantern and ceramic teacup beside a folded linen cloth on wooden planks",
+        "caption": "bamboo lantern on wooden planks",
         "bbox": [
           0.58,
           0.72,

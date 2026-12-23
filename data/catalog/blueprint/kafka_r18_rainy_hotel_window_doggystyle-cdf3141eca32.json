@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_rainy_hotel_window_doggystyle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1043,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kafka_r18_rainy_hotel_window_doggystyle",
     "title": "卡芙卡 · 雨夜车厢·倾盆暴雨车窗与深紫微光",
@@ -15,9 +15,9 @@
     "action": "侧倚深色皮革座椅，单肘撑在窗台边沿，轻晃手中的红酒杯，侧脸望向窗外雨幕",
     "timeOfDay": "深夜",
     "lighting": "车厢壁灯透出低沉暖琥珀光，窗外蓝紫雨夜流光映亮玻璃水滴与桌沿",
-    "camera": "微俯三分之二侧角广角取景，浅景深自然虚化前景酒具与远处窗框",
+    "camera": "竖屏微俯三分之二侧角抓拍，浅景深自然虚化前景酒具与窗框",
     "mood": "静谧、深邃、微醺而带有电影感余韵",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -45,38 +45,38 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "She reclines sideways against the deep leather banquette beside a panoramic train window, resting one elbow along the sill looking away toward the rain-streaked glass and holding a crystal wine glass lightly in her other hand. Nearby sit a low brass side table holding a dark glass decanter and a folded dark linen cloth near her feet. Clutter includes a leather itinerary, a damp silver coaster, and a charging cable tucked beside the armrest. To the left stretches the dark paneled compartment wall with a recessed brass sconce, to the right the rain-lashed panoramic window frames blurred neon streaks passing through the night, and the corridor doorway recedes behind her. Warm amber cabin light contrasts with cool indigo stormlight while raindrops race diagonally across the glass, captured in a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
+    "promptProse": "She reclines sideways along a plush leather booth, propping one elbow against the narrow window ledge while swirling a crystal wineglass and looking past the glass into the storm. Above her, sleek dark cabin paneling glows with subtle deep violet ceiling accents. On the left side, a tall panoramic window blurs rushing city lights behind heavy sheets of rain above a brass ledge holding a decanter. Beneath her, smooth tufted charcoal seating captures drifting reflections from streetlights passing rapidly outside. Cool rain-blue exterior light blends with warm wine-tinted interior shadows in a sleek vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "leaning sideways",
-      "looking out window",
-      "looking away",
-      "holding wine glass",
-      "leather banquette",
-      "panoramic window",
-      "rain streaks",
-      "raindrops on glass",
-      "dark train compartment",
-      "brass side table",
-      "wine decanter",
-      "crystal glass",
-      "folded linen cloth",
-      "leather notebook",
-      "silver coaster",
-      "amber wall sconce",
-      "wood paneling",
-      "armrest",
-      "night cityscape bokeh",
-      "cool blue stormlight",
-      "warm amber lighting",
-      "lighting contrast",
+      "sitting",
+      "indoor",
+      "train cabin",
+      "luxury carriage",
       "night",
-      "cinematic atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "dark mood"
+      "rainy night",
+      "rain on window",
+      "panoramic window",
+      "wineglass",
+      "holding glass",
+      "swirling wine",
+      "looking away",
+      "profile",
+      "composed",
+      "leather seat",
+      "brass ledge",
+      "decanter",
+      "violet glow",
+      "passing lights",
+      "cool blue",
+      "warm shadow",
+      "moody",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -90,40 +90,49 @@
       "black high heels"
     ],
     "nsfwProse": "She wears only a sheer deep-purple spiderweb-lace camisole with one strap slipped off her shoulder so her bare breasts and nipples show through the translucent lace, paired with black stiletto heels.",
-    "animaCaption": "She reclines sideways on a deep leather seat beside a rain-covered train window, looking out at the passing night lights with a wine glass in one hand. A brass side table holds a dark decanter and a folded linen cloth near her feet. Clutter includes a small leather notebook, a damp coaster, and a thin cable along the armrest. Warm wood paneling lines the left wall, the storm-lit panoramic window fills the right side, and the dim compartment doorway recedes behind her. Amber sconce light meets cool rainlight while water streaks slide down the glass, framed from a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans smoothly against a dark leather carriage seat, bracing an elbow on the window sill while gently swirling a wineglass and gazing into the pouring rain outside. Subtle deep violet strip lighting softly trims the sleek dark overhead cabin ceiling. Rain-streaked glass spans the left wall above a slender decanter, while dark tufted seating anchors the bottom edge. Passing cool city blues contrast moody amber cabin highlights in a vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.88,
-      0.72
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a low brass side table holding a dark glass wine decanter and coaster",
+        "caption": "a sleek dark train cabin ceiling strip glowing deep violet",
         "bbox": [
-          0.58,
-          0.05,
-          0.94,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a wide panoramic train window streaked with heavy rain and passing blue lights",
+        "caption": "a tall panoramic window pane streaked heavily with rushing rain",
         "bbox": [
-          0.06,
-          0.68,
-          0.78,
-          0.98
-        ]
-      },
-      {
-        "caption": "a folded dark linen cloth resting on the edge of the leather seat",
-        "bbox": [
-          0.72,
+          0.21,
+          0.01,
           0.64,
-          0.92,
-          0.88
+          0.28
+        ]
+      },
+      {
+        "caption": "a narrow brass windowsill holding a slender crystal wine decanter",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a tufted charcoal leather seat gleaming beneath passing city lights",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

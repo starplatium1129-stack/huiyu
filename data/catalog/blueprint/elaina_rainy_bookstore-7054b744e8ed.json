@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_rainy_bookstore",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 385,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "elaina_rainy_bookstore",
     "title": "伊雷娜 · 雨天书店",
@@ -15,7 +15,7 @@
     "action": "安静坐在临窗矮椅上，左手托着摊开的厚重典籍，右手轻翻书页；合拢雨伞斜靠椅脚，专注阅读。",
     "timeOfDay": "雨天",
     "lighting": "overcast window light from the left with warm bookstore lamps behind to the right",
-    "camera": "cozy horizontal framing beside rain-streaked glass looking back toward warm wooden book aisles",
+    "camera": "竖幅偏左构图，人物安坐左侧临窗矮椅，右侧留出雨滴窗棂与窄道书架纵深，微侧角度虚化顶部书脊与底部木地伞影",
     "mood": "安静惬意",
     "sceneTags": [
       "rainy_bookstore",
@@ -32,76 +32,89 @@
       "warm_interior_lamps",
       "medium_shot"
     ],
-    "promptProse": "She sits comfortably on a low cushioned wooden chair directly beside a rain-streaked shop window inside an inviting old bookstore on a gloomy day. Her left palm steadies a thick open tome across her lap while her right fingers delicately turn a crisp yellowing page. Absorbed entirely in reading, her serene downward gaze remains fixed off-camera across the fine inked diagrams and notes. A neatly closed umbrella leans quietly against the curved wooden chair leg beside low bookshelves leading into a warm narrow aisle. Cool silver rain light glides down glistening glass beads outdoors, harmonizing gently with warm golden ceiling lamps indoors.",
+    "promptProse": "She sits quietly in a low wooden reading chair, cradling a thick open tome solidly in her left palm while her right fingertips gently turn a page, eyes absorbed downward in peaceful focus. High overhead stretch dark wooden ceiling shelves lined densely with aged leather book spines. Along the middle right rain droplets trickle slowly down tall glass windowpanes overlooking a misty stone street, above a furled dark umbrella propped securely beside a narrow wooden bookshelf corner. Across the bottom gleams worn oak flooring catching cool window reflections. Cool overcast rainlight contrasts with soft amber lamp warmth deeper inside, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "cozy antique bookstore",
-      "rainy day atmosphere",
-      "seated on low wooden chair",
-      "holding open thick tome",
-      "turning yellowed page",
-      "absorbed downward gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on chair",
+      "reading book",
+      "turning page",
+      "thick tome",
+      "downcast gaze",
+      "focused expression",
       "off-camera gaze",
-      "folded umbrella by chair",
-      "rain-streaked window pane",
-      "glistening glass raindrops",
-      "wet cobblestone street outside",
-      "low timber bookcases",
-      "narrow warm book aisle",
-      "hanging warm reading lamps",
-      "cool silver rain light",
-      "warm amber indoor glow",
-      "aged bookbindings",
-      "quiet literary shelter",
-      "peaceful overcast mood",
-      "horizontal window framing",
+      "old bookstore",
+      "low wooden chair",
+      "tall bookshelves",
+      "book spines",
+      "rainy window",
+      "rain droplets",
+      "furled umbrella",
+      "oak floorboards",
+      "rainy day",
+      "overcast",
+      "cool daylight",
+      "warm interior glow",
+      "left-weighted frame",
+      "indoors",
+      "candid angle",
       "shallow depth of field",
-      "tactile wood and paper",
-      "warm cool contrast",
-      "serene reading pause",
-      "gentle indoor shadows",
-      "classic cozy charm"
+      "soft bokeh",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "rainy_window",
     "animaStyleHint": "rainy_window",
     "outfitId": "sfw_rainy_bookshop_cape",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She rests seated on a low wooden chair next to a misty rain-streaked window inside a quiet antique bookstore. Balancing a large open book in her left hand, she gracefully flips a soft paper page with her right fingers. Her tranquil eyes stay completely absorbed downward on the pages while a folded umbrella leans against her chair leg. Low timber bookcases line a snug aisle behind her, glowing softly under hanging warm reading lamps. Grey wet cobblestones gleam faintly beyond the dripping window glass, pairing crisp rain with cozy indoor warmth.",
+    "animaCaption": "She sits peacefully upon a low timber chair by the window, balancing a heavy open book in one hand while turning a page delicately with the other, her eyes lowered serenely onto the pages. Overhead, tall cramped bookshelves line the upper wall in shadowed rows. On the right, rain streaks slide across tall glass panes above a furled umbrella leaning against a narrow shelf corner. Below stretch warm worn oak floorboards. Cool rainy daylight blends with warm interior reading light in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "rain-streaked shop window",
+        "caption": "high wooden shelves packed densely with aged book spines",
         "bbox": [
-          0.04,
-          0.04,
-          0.78,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "folded umbrella beside chair",
+        "caption": "tall rain-streaked glass window overlooking misty street",
         "bbox": [
-          0.56,
-          0.62,
-          0.94,
-          0.76
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "warm wooden book aisle",
+        "caption": "furled dark umbrella leaning against wooden shelf corner",
         "bbox": [
-          0.08,
-          0.68,
-          0.92,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn oak floorboards reflecting dim window daylight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

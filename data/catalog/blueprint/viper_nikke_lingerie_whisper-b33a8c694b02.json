@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3450,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "viper_nikke_lingerie_whisper",
     "characterId": "viper_nikke",
     "title": "毒蛇 · 霓虹套房的微醺私语",
     "category": "私密内衣",
-    "action": "侧卧在铺满粉色绒面抱枕的圆床上，单手托着亮屏手机微倾轻笑，眼波流转望向身侧霓虹光晕",
+    "action": "侧卧在铺满粉色绒面抱枕的圆床上，单手托着亮屏手机微倾轻笑，眼波流转望向身侧霓虹光晕。",
     "location": "地下奢华情人套房，粉红霓虹与绒面抱枕环绕",
     "timeOfDay": "午夜诱捕行动进行时",
     "lighting": "床头粉红霓虹灯与冷白化妆镜补光灯交织，将肌肤渲染上浓烈的蜜桃粉与晶莹高光",
-    "camera": "intimate elevated side framing, neon magenta and cyan glow",
+    "camera": "竖构图略高斜侧近景，粉红霓虹与青色冷光柔和交融",
     "mood": "致命毒蛇的甜美陷阱，极致火辣、危险心机与无可抗拒的肉体狂欢",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "方舟外围地下奢华情人套房，到处是粉红霓虹与香槟心形抱枕。侧卧在铺满粉色绒毛抱枕的圆床上，一手托着粉色手机自拍，一手勾起睡衣细肩带向下拉扯，粉色长发披散，红宝石般的双眸闪烁着危险甜腻的媚光。 她微微抬眸轻语——“喂~亲爱的指挥官，看到我发给你的自拍了吗？还不快点过来……毒蛇小姐可是会因为寂寞而咬人的哦？”",
     "outfitId": "cozy_bedroom_lace_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,36 +39,40 @@
       "low_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "reclining sideways",
+      "round plush bed",
+      "holding glowing phone",
+      "playful gentle smile",
+      "looking to the side",
       "luxury neon suite",
-      "circular bed",
-      "velvet pink cushions",
-      "heart pillow",
-      "reclining side pose",
-      "pink phone",
-      "sideways glance",
-      "teasing smile",
-      "magenta neon light",
-      "cyan accent glow",
-      "mirrored wall panel",
-      "crystal stemware",
-      "silver ice bucket",
-      "curved nightstand",
-      "deep plum shadows",
-      "midnight atmosphere",
-      "soft satin folds",
-      "moody interior",
-      "ambient reflections",
-      "sultry tone",
-      "elevated side framing",
-      "shallow depth",
-      "glossy highlights",
-      "intimate space",
-      "nocturnal luxury",
-      "soft bokeh"
+      "pink velvet pillows",
+      "magenta neon glow",
+      "cyan led strips",
+      "mirrored dark ceiling",
+      "padded wall panels",
+      "tinted side table",
+      "clear glass tumblers",
+      "dark luxury carpet",
+      "electric neon reflections",
+      "cool cyan shadows",
+      "vibrant rose ambience",
+      "intimate modern night",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "smooth neon bokeh",
+      "glamorous mood",
+      "soft lighting",
+      "rich texture"
     ],
     "negativeTokens": [],
-    "promptProse": "Reclining gracefully on her side across a plush circular bed heaped with velvety pink and heart-shaped cushions, she props her cheek lightly on one bent arm. Her other hand tilts a glossy pink phone angled casually beside the soft sheets, its screen throwing delicate pale light over her fingertips. Turning her eyes sideways toward the glowing neon strip reflecting across a dark wall mirror, she holds a teasing, velvet-soft smile. Magenta and electric-blue neon tubes pulse along the curved suite ceiling, rimming crystal flutes and a chilled silver ice bucket on the bedside stand. Deep plum shadows anchor the foreground folds, creating an alluring, tasteful midnight mood.",
-    "animaCaption": "She reclines on her side atop a round bed filled with velvety pink cushions inside a sleek neon-lit suite. Propping her chin lightly on one arm, she holds a glossy pink phone with her free hand while glancing sideways toward reflections of magenta neon. Warm rose highlights and cool cyan accents gleam across satin bedsheets, crystal stemware, and a silver ice bucket resting on the curved nightstand. Dark mirrored wall panels multiply the ambient neon glow behind the upholstered headboard. The elevated side framing builds sultry, atmospheric depth with tasteful restraint.",
+    "promptProse": "She reclines gracefully sideways across a plush round bed surrounded by soft pink velvet throw pillows, holding a bright glowing smartphone loosely in one hand while tilting her head playfully with a faint smile toward nearby neon ambience. Overhead, sleek dark mirrored ceiling accents reflect subtle strips of glowing magenta and cool cyan ambient lighting curving smoothly across the walls. Along the flanks, padded charcoal acoustic panels catch rich neon rim glows beside a tinted glass side table holding two clear tumblers. Across the lower corners, smooth plush pink velvet cushion edges meet dark luxury carpeting bathed softly in magenta-blue twilight. Vibrant rose neon warmth contrasts sharply with cool electric cyan shadows, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Lounging sideways across a plush round bed heaped with soft pink velvet pillows, she holds a glowing phone loosely while glancing playfully toward ambient magenta neon lights. Sleek dark walls mirror vivid pink and cyan LED strips high overhead. Lower corners frame plush velvet cushion folds opposite dark luxury carpet bathed in cool neon shadows. Vibrant rose illumination balances electric cyan glow in a slightly elevated vertical candid shot with smooth bokeh and shallow depth of field.",
     "nsfwTokens": [
       "pink lingerie",
       "black lace",
@@ -81,37 +85,37 @@
     "nsfwProse": "She wears a hot-pink and sheer black lace plunge underwire bralette with criss-cross waist harness straps and cheeky thong briefs, tugging one narrow strap playfully down her shoulder.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.16,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plush circular bed covered in velvety pink cushions",
+        "caption": "sleek dark wall reflecting glowing magenta neon strips",
         "bbox": [
-          0.34,
-          0.02,
-          0.98,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "glossy pink phone held beside folded sheets",
+        "caption": "plush pink velvet throw pillow resting softly on bed",
         "bbox": [
-          0.38,
-          0.56,
-          0.56,
-          0.68
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "curved nightstand with crystal stemware and ice bucket",
+        "caption": "dark luxury bedroom carpet bathed gently in cyan neon",
         "bbox": [
-          0.28,
-          0.74,
-          0.66,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 785,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "端坐在茶会扶手椅上轻执瓷杯，视线微微偏向一侧与同席宾客交谈",
+    "action": "端坐在丝绒雕花扶手椅上，双手优雅托持骨瓷茶杯与杯碟停在胸前，视线轻柔偏向侧方窗景",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "稍低的侧面广角构图，自然纳入同席宾客与长桌陈设",
+    "camera": "侧面宽幅横构图，窗棂光斑洒落茶桌，暖金与淡青对比",
     "category": "日常生活",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -19,39 +19,42 @@
     "id": "suou_yuki_sfw_b8_02",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "高窗透进的日间柔和散射光铺满白桌布，瓷器与银质茶匙泛着清亮光泽",
-    "location": "光线通透的洋馆茶会沙龙",
+    "location": "光线通透的欧式洋馆茶会沙龙",
     "mood": "端庄、优雅、暗藏从容",
     "negativeTokens": [],
     "outfitId": "sfw_formal",
-    "promptProse": "She sits poised in a cushioned armchair at a sunlit salon table, looking to the side toward seated elders while balancing a delicate porcelain teacup above its saucer. A tiered pastry stand laden with small tarts rests beside a fluted porcelain teapot and a silver sugar bowl across the white tablecloth. Folded linen napkins, a half-turned menu card, and a tiny tarnished spoon gather near the table rim. Tall draped windows brighten the left wall while wood-paneled alcoves, framed paintings, and soft chairs extend down the right side of the room. Diffused daylight lifts faint steam from the cups, framed in a low-angle candid wide shot with balanced depth of field.",
+    "promptProse": "She sits poised in a carved wooden armchair, cradling a delicate white porcelain teacup above its matching saucer steadied in her palms while turning her gaze serenely toward the sunlit garden window. Soft morning daylight glides across crisp linen tablecloths, tiered pastry trays, and polished silver spoons arranged along the salon table. Ornate plaster wainscoting and tall French casement doors frame sculpted boxwood hedges glowing emerald outside the parlor. A gilded wall sconce and quiet antique sideboard dissolve softly into cool shadowed depths across the parquet floor. Warm cream daylight highlights contrast against cool muted sage shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
       "sitting",
-      "looking to the side",
-      "teacup",
-      "porcelain saucer",
       "armchair",
+      "teacup",
+      "porcelain cup",
+      "saucer",
+      "holding cup",
+      "looking away",
+      "side view",
       "tea party",
-      "tiered pastry stand",
-      "porcelain teapot",
-      "silver sugar bowl",
-      "white tablecloth",
-      "linen napkin",
-      "menu card",
-      "tea spoon",
-      "draped window",
-      "wood paneling",
-      "framed painting",
-      "salon interior",
-      "rising steam",
-      "daylight",
-      "soft shadows",
-      "warm highlights",
-      "refined atmosphere",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "photo background"
+      "salon",
+      "french window",
+      "garden view",
+      "sunlight",
+      "morning",
+      "linen tablecloth",
+      "indoor",
+      "warm and cool contrast",
+      "elegant",
+      "serene",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "SFW",
@@ -67,8 +70,43 @@
       "medium_shot"
     ],
     "timeOfDay": "日间",
-    "title": "周防有希 · 茶会上的得体应对",
+    "title": "周防有希 · 洋馆茶会的优雅侧影",
     "compositionIntent": "group",
-    "animaCaption": "She sits poised in a cushioned armchair at a salon table, looking to the side toward seated companions while holding a porcelain teacup. A tiered pastry stand, a fluted teapot, and a silver sugar bowl fill the white tablecloth. Folded napkins, a menu card, and a small spoon rest near the rim. Draped windows line the left wall, while wood paneling and paintings recede to the right. Soft daylight catches drifting steam in a low-angle candid wide shot with natural depth of field."
+    "animaCaption": "She sits gracefully in an upholstered parlor armchair, balancing a fine porcelain teacup and saucer calmly in both hands while looking serenely sideways toward the bright window. Lace-edged linen drapes and silver cutlery glisten gently beside the sunlit tea table. Tall arched wooden French windows reveal soft sunlit green garden foliage resting peacefully outside the historic parlor salon. Warm golden morning light meets cool sage interior shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered silver porcelain pastry stand",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall arched wooden french window",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "ornate gilded wall light sconce",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

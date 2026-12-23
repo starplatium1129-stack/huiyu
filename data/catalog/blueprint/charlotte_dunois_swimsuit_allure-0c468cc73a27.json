@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3453,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "charlotte_dunois_swimsuit_allure",
     "characterId": "charlotte_dunois",
@@ -81,30 +81,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "double-scoop strawberry and vanilla waffle ice cream cone",
+        "caption": "double-scoop strawberry",
         "bbox": [
-          0.42,
-          0.5,
-          0.6,
-          0.64
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "white wrought-iron cafe table over sunlit cobblestones",
         "bbox": [
-          0.6,
-          0.04,
-          0.99,
-          0.92
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "blooming pink bougainvillea beside pale limestone arch",
         "bbox": [
-          0.02,
-          0.64,
-          0.54,
-          0.98
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_sfw_b7_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1643,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shorekeeper_sfw_b7_05",
     "title": "守岸人 · 灯塔下的潮汐贝壳",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "a clear shallow tidepool dotted with silver shells and sea glass",
+        "caption": "a clear shallow tidepool dotted with silver shells",
         "bbox": [
           0.58,
           0.64,

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_01",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 309,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "medea_caster_r18_b7_01",
     "title": "美狄亚 · 地下工房深夜术式",
     "category": "主控骑乘",
     "characterId": "medea_caster",
     "description": "深夜地下神殿工房寂静神秘，古老石台上烛火跳动，淡紫色符文微光在空气中明灭。",
-    "location": "幽静神秘的地下神殿魔术工房。",
-    "action": "端坐在雕花石座边缘，单手轻抚摊开的古籍羊皮纸页，另一手悬在微亮符文上方，眼神沉静专注。",
+    "location": "幽静神秘的地下神殿魔术工房",
+    "action": "端坐于雕花石座边缘，一手轻抚羊皮古籍页角，另一手悬于微亮符文上方",
     "timeOfDay": "night",
     "lighting": "跳动的橙红烛台光影与石台浮现的冷紫色魔力微光交织。",
-    "camera": "斜侧偏低构图，前景黄铜烛台与水晶瓶虚化，石柱与符文阵铺展在深远后景。",
+    "camera": "横向广角古神殿景，人物居右端坐石座，左侧微光法阵与石柱纵深神秘",
     "mood": "神秘、幽雅、肃静",
     "sceneTags": [
       "cowgirl",
@@ -30,35 +30,40 @@
       "off_shoulder",
       "elf_ears"
     ],
-    "promptProse": "She sits poised along the carved ledge of an ancient stone altar inside a cavernous underground sanctum, tracing faint lettering on open parchment while gazing off-camera at shimmering geometric runes. A cluster of tall beeswax tapers, a brass astrolabe, and glass phials filled with glowing violet liquid rest on the rough stone table. Dripped candle wax, curled scroll fragments, and tiny quartz shards create authentic workshop clutter. Weathered temple pillars rise into darkness on the left, while hanging incense braziers and etched chalk circles fill the shadowed right recess behind her. Flickering amber candlelight clashes richly with cool violet arcane luminescence as pale smoke curls lazily upward, captured from a candid angled perspective.",
+    "promptProse": "She sits composed upon the carved edge of the pale marble seat, steadying an open leather-bound parchment book firmly across her lap while hovering her free hand delicately above faint glowing runes suspended nearby. Tall fluted marble pillars soar gracefully upward along the quiet deeply shadowed underground sanctum perimeter. Smooth polished dark flagstones show subtle etched geometric inlays catching dim turquoise and violet luminescence. Twin bronze braziers burn steadily in the far corners, softly warming textured ancient masonry. Warm amber flame glow balances cool mystical violet tones in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on stone altar",
-      "tracing ancient parchment",
-      "off-camera gaze",
-      "looking at runes",
-      "underground sanctum",
-      "arcane workshop",
+      "underground temple",
+      "stone seat",
+      "seated",
+      "open tome",
       "glowing runes",
-      "beeswax candles",
-      "brass astrolabe",
-      "glass phials",
-      "violet liquid",
-      "melted wax",
-      "curled scrolls",
-      "quartz shards",
-      "weathered stone pillars",
-      "incense braziers",
-      "chalk circles",
-      "floating smoke",
-      "amber candlelight",
-      "violet luminescence",
-      "high contrast",
-      "mystical atmosphere",
-      "solemn mood",
-      "low angle",
-      "candid framing",
+      "hovering hand",
+      "marble column",
+      "bronze brazier",
+      "ancient workshop",
+      "violet light",
+      "calm focus",
+      "dark flagstones",
+      "mystic ambiance",
+      "side gaze",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -82,7 +87,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits perched on a carved stone altar in a dim subterranean workshop, hovering her fingers over glowing runes while looking off-camera. Beeswax candles, a brass astrolabe, and violet-filled glass vials occupy the table. Melted wax, rolled scrolls, and quartz shards scatter workshop clutter. Massive stone pillars guard the left shadow, while swinging braziers and chalk circles glow softly across the right background. Warm candle flames clash against cool arcane violet as thin incense drifts upward, framed from a candid low angle.",
-    "compositionIntent": "group"
+    "animaCaption": "A serene woman sits gracefully on the carved edge of a stone seat inside an ancient underground temple workshop, steadying an open parchment tome on her lap while guiding one poised hand above softly glowing geometric runes. Weathered marble columns and a tall flickering bronze brazier frame the left half of the wide horizontal chamber. Pale violet rune luminescence reflects calmly across polished dark floor flagstones in quiet depth. Warm golden flame contrasts smoothly with cool mystic shadows and soft shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "ancient fluted marble temple column carved with subtle weathered geometric bands",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "floating pale lavender geometric rune circle hovering calmly above dark stone",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall bronze brazier emitting a steady soft amber flame in darkness",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

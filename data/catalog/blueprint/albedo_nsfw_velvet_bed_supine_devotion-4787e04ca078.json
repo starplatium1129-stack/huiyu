@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_nsfw_velvet_bed_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1307,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "albedo_nsfw_velvet_bed_supine_devotion",
     "title": "雅儿贝德 · 天鹅绒大床的静夜仰卧",
@@ -15,7 +15,7 @@
     "action": "屈膝靠卧在松软深邃的黑色天鹅绒床褥间，一手轻按胸口，另一手优雅搭在锦被褶皱上，侧眸望向跳动的银质烛台",
     "timeOfDay": "深夜",
     "lighting": "温暖烛台幽光与黑丝绒床单反射的微光",
-    "camera": "regal high-angle diagonal framing across opulent dark velvet bedding and candlelight",
+    "camera": "竖构图微微侧俯拍，收拢暗夜床幔、深邃床褥褶皱与银质烛台暖焰",
     "mood": "痴狂献身",
     "sceneTags": [
       "bedroom",
@@ -30,40 +30,43 @@
       "teary_eyes",
       "parted_lips"
     ],
-    "promptProse": "Reclined gracefully across the center of an expansive four-poster bed draped in plush obsidian velvet, she rests her head deeply against gilded bolster pillows while her knees bend softly beneath her. Her right hand rests tenderly over her heart while her left fingers linger along the rich rumpled folds of the dark silk quilt beside her hip. Her luminous gaze turns gently sideways toward tall silver candelabras flickering quietly across the paneled chamber, her smile serene and deeply devoted. Heavy velvet canopy drapes, faint moonbeams slipping between arched stone mullions, and drifting golden dust motes encircle the aristocratic sanctuary. Warm amber candle glow sculpts delicate ivory contours against sumptuous midnight shadows, balancing quiet grandeur with tender nocturnal intimacy.",
+    "promptProse": "She reclines softly against stacked dark pillows with her knees gently bent, resting one palm near her heart while the other lies gracefully along plush folded bedding as she glances sideways toward flickering candlelight. High above, dark draped bed curtains rise smoothly toward shadowed ceiling arches touched delicately by pale silvery moonlight. Ornamental wall molding and hushed indigo shadows enclose both sides with serene nocturnal grandeur. Along the bottom foreground, deeply creased dark bedding textures glow dimly beside an ornate silver candelabra radiating warm amber flame. Warm candlelight gold balances cool obsidian moonlight in a candid vertical perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "solo",
-      "1girl",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "grand bedroom",
+      "late night",
       "reclining",
-      "lying down",
-      "bent knees",
+      "knees bent",
       "hand on chest",
-      "looking aside",
-      "serene smile",
-      "devoted expression",
-      "soft blush",
-      "four-poster bed",
-      "black velvet",
-      "silk quilt",
-      "ornate pillows",
-      "canopy drapes",
+      "resting hand",
+      "side glance",
+      "off-camera gaze",
+      "dark bedding",
+      "canopy curtains",
       "silver candelabra",
-      "candles",
-      "arched window",
-      "carved wood",
-      "stone chamber",
-      "night",
-      "candlelight",
-      "moonbeam",
-      "amber glow",
-      "deep shadows",
-      "opulent interior",
-      "intimate atmosphere",
-      "fantasy castle",
-      "depth of field"
+      "warm candlelight",
+      "silver moonlight",
+      "obsidian shadows",
+      "tufted cushions",
+      "bedside table",
+      "plaster molding",
+      "serene poise",
+      "nocturnal mood",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "rich fabric texture",
+      "warm-cool contrast",
+      "classic luxury",
+      "quiet devotion",
+      "soft flicker",
+      "layered darks",
+      "cinematic night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "official_white_dress",
@@ -76,7 +79,7 @@
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwProse": "Her white backless gown and gold necklace are pulled down off her torso, leaving her breasts bare as one hand cups her chest and the other lingers between her parted thighs.",
-    "animaCaption": "She reclines gracefully across an enormous four-poster bed heaped with dark velvet quilts and ornate pillows. One hand rests softly over her chest while her other curls gently against the sumptuous folded bedding beside her. Her serene, devoted expression turns calmly sideways toward the flickering silver candelabras lining the bedroom wall. Heavy midnight drapes, tall arched stone windows, and carved dark timber frame the opulent quiet chamber. Warm golden candlelight pools across deep obsidian shadows to create a regal, deeply intimate mood.",
+    "animaCaption": "A serene vertical night portrait depicts her reclining gracefully amidst plush dark bedding with knees loosely bent, one hand resting calmly over her heart. Her other hand trails elegantly over deep folds of quilt as she looks sideways off-camera toward warm silver candlelight. Tall charcoal canopy drapery rises quietly overhead into moonlit ceiling shadows. Warm amber candlelight reflections from the silver candelabra graze rich dark bedding textures along the lower edge in gentle shallow focus.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "white dress",
@@ -88,37 +91,37 @@
       "gold necklace"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a tall silver candelabra glowing warmly with flickering wax candles",
+        "caption": "tall arched charcoal bed canopy framed in faint silver moonlight",
         "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "plush black velvet quilts and gilded bolster pillows across the grand bed",
+        "caption": "plush dark tufted bedding creased deeply beneath resting fingers",
         "bbox": [
-          0.46,
-          0.12,
-          0.96,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "heavy midnight canopy drapes framing a narrow moonlit stone archway",
+        "caption": "ornate silver candelabra glowing softly atop a bedside table",
         "bbox": [
-          0.04,
-          0.72,
-          0.64,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

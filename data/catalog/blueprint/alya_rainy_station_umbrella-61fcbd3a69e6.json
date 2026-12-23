@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "alya_rainy_station_umbrella",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 775,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "坐在站台金属长凳上，侧头看着透明雨伞边缘滑落的雨滴",
-    "camera": "略高角度四分之三宽幅构图，强调雨廊纵深与湿润地面",
+    "action": "安静坐在站台金属长凳上，双手握住倚在身旁地面撑开的透明雨伞伞柄，侧头凝望伞缘滑落的晶莹雨滴",
+    "camera": "横构图平视微侧取景，雨廊暖黄照明与阴雨冷青天色交融",
     "category": "现代日常",
     "characterId": "alisa_mikhailovna_kujou",
     "compositionIntent": "group",
@@ -17,40 +17,42 @@
     "description": "阴雨天的电车站台入口雨廊下，她坐在金属长凳边缘倚着立柱，侧头望向雨廊外被雨滴打湿的站前广场。",
     "id": "alya_rainy_station_umbrella",
     "lighting": "阴雨天冷青色自然光与雨廊上方白色荧光灯管交织，地面反光清晰",
-    "location": "阴雨天的电车站台入口雨廊",
+    "location": "阴雨天清凉清透微潮的电车站台入口金属雨廊",
     "mood": "微凉、安静而充满都市日常感",
     "negativeTokens": [],
     "outfitId": "seirei_uniform",
-    "promptProse": "She sits on a perforated steel station bench beside a painted support pillar under the covered arcade, looking away toward rain falling across the glistening plaza outside. A clear plastic umbrella leans open beside the bench end, beaded with silver droplets next to a compact dark canvas bag. Everyday transit clutter includes a faded yellow tactile paving strip, small wind-blown wet leaves, and a damp timetable leaflet tucked inside a clear holder. To the left, glowing ticket gates and glass vending machines line the dry tiled walkway; to the right, wet concrete steps descend past distant commuters and parked bicycles. Cool overcast daylight contrasts with warm station signboard reflections shimmering in puddles as rain splashes steadily along the gutter, framed in a slightly elevated three-quarter wide shot with natural depth of field.",
+    "promptProse": "She sits quietly on a slender painted-metal station bench, holding the curved handle of a clear plastic umbrella whose tip rests firmly on the damp concrete beside her while watching raindrops bead off-camera along the canopy edge. Fine silver rain streaks fall steadily past the corrugated steel overhang into puddles shimmering across the outer asphalt. Wet ceramic platform tiles catch diffused sky reflections extending down the covered walkway. Distant dark tree crowns soften into pale mist beyond the station railing. Warm amber platform canopy lighting contrasts smoothly with cool steel-gray rainlight, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
+      "sitting",
+      "metal bench",
+      "clear umbrella",
+      "umbrella handle",
+      "raindrops",
       "looking away",
       "off-camera gaze",
-      "train station arcade",
-      "perforated steel bench",
-      "support pillar",
-      "clear plastic umbrella",
-      "water droplets",
-      "dark canvas bag",
-      "tactile paving",
-      "wet leaves",
-      "timetable leaflet",
-      "ticket gates",
-      "vending machines",
-      "concrete steps",
-      "parked bicycles",
-      "rainy plaza",
-      "puddle reflection",
-      "overcast daylight",
-      "fluorescent tube light",
-      "warm signboard glow",
-      "falling rain",
-      "cool urban tone",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "quiet expression",
+      "train station",
+      "platform",
+      "rainy day",
+      "overhang",
+      "wet pavement",
+      "puddle",
+      "mist",
+      "overcast",
+      "daytime",
+      "cool steel gray",
+      "warm canopy light",
+      "lighting contrast",
+      "outdoor",
+      "modern",
+      "tranquil",
+      "candid",
+      "reflections",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -64,6 +66,41 @@
     ],
     "timeOfDay": "阴雨天",
     "title": "艾莉莎 · 雨后车站檐下",
-    "animaCaption": "She sits on a perforated steel bench under the station arcade, looking away at rain falling over the wet plaza. A clear plastic umbrella beaded with water leans beside a dark canvas bag. Yellow tactile paving, wet leaves, and a damp timetable leaflet clutter the walkway. Glowing ticket gates and vending machines line the left, while wet steps descend toward bicycles on the right. Cool overcast light contrasts with warm signboard reflections in puddles, captured in an elevated three-quarter wide shot."
+    "animaCaption": "Seated peacefully on a metal station bench, she holds the handle of a clear umbrella resting upright on the damp concrete beside her while looking quietly off-camera at falling raindrops. Beyond the corrugated steel overhang, fine rain ripples across shallow puddles on the wet pavement. Diffused reflections gleam along tiled platform flooring fading into misty trees. Warm canopy lighting balances cool gray-blue rainlight, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a corrugated steel station overhang roof",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a shallow rain puddle shimmering on wet asphalt",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a clear wet glass station windbreak panel",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

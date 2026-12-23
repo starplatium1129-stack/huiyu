@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_r18_b6_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1385,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asada_shino_r18_b6_03",
-    "title": "朝田诗乃 · 战术紧身衣背后散热阀卡壳事故",
+    "title": "朝田诗乃 · 备战室冷光下的静思回眸",
     "category": "更衣事故",
     "characterId": "asada_shino",
     "description": "高强度战斗后战术紧身衣的背部散热拉链卡死在防弹夹层里。诗乃一手撑在弹药箱上，另一手伸到背后尝试拉开卡住的拉链，身体前倾塌腰，过紧的作战服将娇小的腰身与浑圆挺翘的臀部勾勒得极为惊人，前胸被勒得紧绷几乎透肉。她转头咬着下唇，满脸潮红喘息——「体温已经超过警报线了……快点用刀把后背切开啦！」",
-    "location": "GGO准备室·出击前夕",
-    "action": "一手撑住弹药箱、另一手伸到背后拉住卡住的拉链，眉头压低回眸",
+    "location": "夜间出击前夕安静整洁的钢铁备战室",
+    "action": "一手稳撑金属弹药箱边缘微微前倾，另一手轻抚箱面搭扣，侧首低眉望向冷白顶灯投下的微尘",
     "timeOfDay": "night",
     "lighting": "GGO战备更衣室全息控制台绿光与暖白筒灯",
-    "camera": "cowboy shot, eye level",
+    "camera": "竖幅偏低斜侧构图，浅景深凸显金属磨损质感，冷蓝顶灯与暗橙警示灯形成对比",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,20 +30,41 @@
       "stuck_zipper",
       "clothes_pull"
     ],
-    "promptProse": "She leans forward with one hand braced on the ammunition crate and the other reaching behind for the rear vent zipper jammed against the lining. Green terminal light meets the soft overhead preparation-room light on her suit.",
+    "promptProse": "She leans calmly forward over a rugged olive-steel supply crate, planting one palm steadily against the stamped metal corner while resting her opposite fingertips lightly along the edge and turning her focused gaze aside with furrowed brows. High above, industrial corrugated steel rafters support recessed fluorescent tubes casting crisp wintry cyan light downward. At the bottom-left floor corner, a weathered steel equipment latch rests quietly beside scuffed concrete. At the bottom-right corner, a matte black hard-shell gear case sits firmly anchored against the wall. Cool clinical cyan fluorescence opposes faint warm amber status glow in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "combat suit unzipped",
-      "bare back",
-      "tactical gear",
-      "ggo locker room",
-      "holographic monitor glow",
-      "overhead warm lighting",
-      "bench",
-      "flushed face",
-      "rim light"
+      "1girl",
+      "solo",
+      "leaning forward",
+      "metal crate",
+      "looking away",
+      "focused expression",
+      "preparation room",
+      "steel rafters",
+      "fluorescent light",
+      "scuffed concrete",
+      "hard-shell case",
+      "industrial space",
+      "cool cyan light",
+      "subtle amber glow",
+      "quiet tension",
+      "matte metal",
+      "weathered edges",
+      "tactical mood",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed steel",
+      "crisp atmosphere",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "resolute pause",
+      "clean composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,6 +87,41 @@
       "human ears"
     ],
     "identityProseOverride": "Shino Asada (Sinon) in her Gun Gale Online form from Sword Art Online, with short pale-blue hair and human ears.",
-    "animaCaption": "Soft locker room overhead lights and glowing green terminals reflect off Sinon's flushed shoulders as she struggles with the zipper."
+    "animaCaption": "She leans poised over a sturdy steel supply crate, bracing one hand on the flat metal rim and keeping her other fingertips steady along the edge while turning her resolute gaze off toward cool overhead light. High above, exposed steel ceiling trusses hold bright fluorescent tubes casting crisp pale cyan illumination. A scuffed concrete floor corner meets a dark steel latch at bottom-left opposite a black hard-shell case on bottom-right. Cool blue industrial glare balances faint amber shadows in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "corrugated steel ceiling truss",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "scuffed concrete floor tile",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "matte black hard-shell case",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

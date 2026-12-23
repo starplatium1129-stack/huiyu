@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "albedo_office_desk_grinding_ink_duty",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1298,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "albedo_office_desk_grinding_ink_duty",
     "title": "雅儿贝德 · 书房公文与墨水",
     "category": "职场日常",
     "characterId": "albedo_overlord",
     "description": "午后安静的总管书房内，她坐在雕花办公桌侧的扶手椅上，低头整理摊开的羊皮纸公文与墨水瓶。",
-    "location": "堆满古老文献的雕花木质书房办公桌旁",
-    "action": "坐在办公桌侧，低头持羽毛笔在羊皮纸公文旁轻点标注",
+    "location": "午后阳光斜射的雕花木质书房办公桌旁",
+    "action": "端坐在高背木椅上微倾身体，右手执羽毛笔轻点搁在桌面砚台旁，左手稳稳按住厚实羊皮纸公文边缘，专注审阅",
     "timeOfDay": "午后",
     "lighting": "高窗斜射的午后琥珀光柱与桌面烛台的微暖光线交叠",
-    "camera": "略高角度四分之三宽幅构图，展现宏大书房纵深",
+    "camera": "横构图平视略偏侧取景，书房高窗暖阳照亮木纹与纸页质感",
     "mood": "庄重、专注而沉稳",
     "sceneTags": [
       "office",
@@ -28,36 +28,38 @@
       "side_angle",
       "cowboy_shot"
     ],
-    "promptProse": "She sits at the side of an ornate mahogany study desk, looking down intently as she holds a pale feather quill poised above an open stack of heavy parchment ledgers. A cut-glass inkwell rests beside a brass wax seal stamp and a tarnished candlestick dripping pale wax along its base. Everyday desk clutter includes bound ribbon scrolls, scattered brass paperweights, and a slightly skewed magnifying glass resting on crimson blotter paper. To the left, tall leaded windows channel slanted dusty sunlight over stacked folios; to the right, floor-to-ceiling timber bookcases rise into cool shadow behind a secondary reading chair. Warm candlelight contrasts with cool dusty sunbeams as ink dries softly on textured paper, framed in a slightly elevated three-quarter wide shot with rich depth of field.",
+    "promptProse": "She sits poised on a carved high-back timber chair, holding a pale feather quill steadied beside a dark stone inkwell while her other hand presses the margin of a thick parchment sheet flat on the desk, gazing focused off-camera down at the page. Neat stacks of unlabeled archival folios and wooden seal stamps sit organized along the expansive walnut desktop. Floor-to-ceiling paneled bookshelves fill the rear study wall beneath soft drifting dust motes. Sunbeams angle sharply through tall mullioned windows overlooking quiet garden treetops outside. Warm golden afternoon daylight contrasts smoothly with cool shaded timber recesses, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting at desk",
-      "looking down",
-      "off-camera gaze",
-      "mahogany desk",
+      "sitting",
+      "wooden chair",
+      "writing desk",
       "feather quill",
-      "parchment ledgers",
-      "glass inkwell",
-      "brass wax seal",
-      "candlestick",
-      "melted wax",
-      "bound scrolls",
-      "paperweights",
-      "magnifying glass",
-      "blotter paper",
-      "leaded windows",
-      "dusty sunbeams",
-      "tall bookcases",
-      "old folios",
-      "reading chair",
-      "gothic study",
-      "warm candlelight",
-      "cool shaft of light",
-      "chiaroscuro",
-      "ornate wood grain",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "inkwell",
+      "parchment",
+      "looking away",
+      "focused expression",
+      "study room",
+      "walnut wood",
+      "bookshelf",
+      "folio stack",
+      "mullioned window",
+      "dust motes",
+      "afternoon",
+      "daytime",
+      "sunlight",
+      "warm gold",
+      "cool shade",
+      "lighting contrast",
+      "indoor",
+      "classic study",
+      "candid",
+      "peaceful mood",
+      "soft shadows",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -68,6 +70,41 @@
       "devotion"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits beside an ornate mahogany desk, looking down with a feather quill held above open parchment ledgers. A glass inkwell sits beside a brass wax seal and a dripping candlestick. Ribbon-tied scrolls, brass paperweights, and a magnifying glass clutter the blotter. Tall leaded windows cast dusty sunbeams from the left, while soaring bookcases frame a second chair on the right. Warm candlelight contrasts with cool afternoon shafts in a slightly elevated three-quarter wide shot with rich depth."
+    "animaCaption": "Seated at a carved walnut writing desk, she holds a feather quill beside a stone inkwell while pressing a parchment document flat with her other hand, focused quietly off-camera. Tall wood-paneled bookshelves and organized stacks of unlabeled folios fill the sunlit study behind her. Angled rays enter through tall mullioned windows framing distant garden foliage. Warm afternoon sunlight contrasts gently with cool timber shadows, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall mullioned study window glowing with afternoon sun",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a neat stack of thick unlabeled archival folios",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a turned wooden desk seal resting on a coaster",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

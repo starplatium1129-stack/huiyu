@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_r18_bath_towels",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 543,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在浴间木凳上低头用柔软棉布轻拭湿润发梢",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和浅景深",
+    "camera": "竖构图侧身中近景，纵向呈现灯带镜面与木凳石砖层次",
     "category": "成人",
     "characterId": "chen_arknights",
     "description": "柔和灯光与氤氲水汽弥漫现代浴间，她坐在木凳上低头用柔软棉布轻拭湿润发梢。",
@@ -23,39 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_towel_wrap",
-    "promptProse": "She sits comfortably on a low hinoki wood stool inside a steam-softened bathroom, looking down gently as both hands press a soft folded linen cloth against the damp ends of her hair. Along the pale marble vanity sit a glass facial mist bottle, a wooden wide-tooth comb, and a ceramic soap dish glistening under warm light. Faint condensation streaking the backlit mirror edges, a couple of stray droplets near her feet on the slate tiles, and a wicker basket holding neatly rolled spare linen cloths add authentic quietness. A frosted glass shower partition holds wisps of fading steam to the left, while the illuminated wall mirror and floating stone counter anchor the right. Soft warm mirror lighting glows through misty air against cool slate shadows as delicate steam curls dissolve slowly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits upright on a compact hinoki wood stool, bowing her head gently as both hands press a soft cotton hand towel against her damp hair tips with her gaze angled downward. Overhead, a sleek frosted glass ceiling strip diffuses cool misty white light across dark charcoal wall tiles. Subtle condensation beads soften the tall rear mirror edge while faint steam curls upward toward the vent louver. Below the wooden stool legs, grooved pale stone floor tiles glisten faintly next to a simple cedar bucket resting flat beside the drain grate. Cool diffused ceiling illumination balances warm linear mirror glow at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "wooden stool",
-      "looking down",
-      "linen cloth",
-      "damp hair",
-      "bathroom",
-      "illuminated mirror",
-      "condensation",
-      "marble vanity",
-      "mist bottle",
-      "wooden comb",
-      "soap dish",
-      "wicker basket",
-      "frosted glass",
-      "shower partition",
-      "rising steam",
-      "slate tiles",
-      "water droplets",
-      "warm backlighting",
-      "soft glow",
-      "cool shadows",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "sitting on stool",
+      "wooden bath stool",
+      "drying hair",
+      "cotton cloth",
+      "head lowered",
+      "off-camera gaze",
+      "quiet bathhouse",
+      "nighttime",
+      "frosted ceiling light",
+      "charcoal wall tiles",
+      "mirror edge steam",
+      "pale stone tiles",
+      "cedar bucket",
+      "warm mirror glow",
+      "cool ambient mist",
+      "shallow depth of field",
+      "candid portrait",
+      "side angle",
+      "damp hair tips",
+      "calm atmosphere",
+      "soft steam",
+      "natural wood grain",
+      "stone texture",
+      "clean vertical lines",
+      "restful mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -66,39 +67,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "陈 · 浴后镜前木凳的轻拭湿发",
-    "animaCaption": "She sits on a low hinoki stool in a steam-softened bathroom, looking down while pressing a folded linen cloth against her damp hair. A glass mist bottle, a wooden comb, and a ceramic soap dish rest on the marble vanity. Condensation streaks on the mirror, tiny droplets near her feet, and a wicker basket of linen cloths feel lived-in. A frosted glass shower partition glows faintly to the left, while the illuminated wall mirror anchors the right. Warm mirror light softens misty air as steam wisps fade in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "Seated quietly on a wooden bath stool, she leans slightly forward and presses a soft cotton cloth against her damp hair ends, eyes lowered calmly away from the lens. Above, a frosted linear ceiling light spreads misty illumination over charcoal tiles. Along the lower floor, wet pale stone tiles support a cedar basin resting next to the stool base. Cool overhead mist contrasts gently with warm mirror strip light through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "mossCharacterBox": [
-      0.15,
-      0.34,
-      0.87,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "illuminated wall mirror streaked with soft steam condensation",
+        "caption": "frosted glass ceiling light strip mounted above dark charcoal tiles",
         "bbox": [
-          0.06,
-          0.62,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "frosted glass shower partition holding fading mist",
+        "caption": "small cedar bath bucket resting flat on grooved stone tiles",
         "bbox": [
-          0.05,
+          0.83,
           0.03,
-          0.88,
-          0.28
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden comb and glass mist bottle on marble vanity",
+        "caption": "corner edge of the pale stone floor drain area",
         "bbox": [
-          0.58,
-          0.64,
-          0.86,
-          0.88
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_dorm_headlock_affection",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2485,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "claire_dorm_headlock_affection",
     "characterId": "claire_kagenou",
@@ -12,70 +12,93 @@
     "title": "克莱尔 · 寝室门前的晚间叮嘱",
     "category": "姐弟日常",
     "description": "傍晚的学园宿舍木质走廊内，她侧靠在半开的寝室门框边微倾身体，抱臂侧睨着门廊地板，神情带着一丝别扭的关切。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "学园宿舍门前暖色木走廊",
     "action": "侧身靠在厚重雕花门框上，手指轻扣门边木棱，目光斜望向走廊尽头透入的晚霞微光",
     "timeOfDay": "evening",
     "lighting": "柔和的琥珀壁灯与门外夕阳余晖交织，在温润木地板上拉出修长影子",
-    "camera": "微侧四分之三宽幅构图，展现宿舍长廊与半开房门纵深",
+    "camera": "竖构图左侧主体留出右侧暖色走廊纵深，平视近景",
     "mood": "傲娇、温暖、日常亲切",
-    "promptProse": "She leans casually against the carved wooden doorframe of a dormitory doorway, looking to the side down the warm corridor with her hand resting lightly on the brass knob. A neat woven floor mat, a brass umbrella holder, and a small wall-mounted key hook frame the immediate entrance. Stray mail envelopes, a pair of dropped pens, and tiny scuff marks clutter the polished oak threshold. On the left, tall arched hallway windows bathe the wooden wainscot in golden evening dusk, while on the right, the half-open bedroom reveals a tidy study desk and soft bed shadow. Rich amber hallway sconces contrast against cool twilight shadows as dust drifts softly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans her shoulder casually against a thick carved wooden doorway frame, her fingers tapping lightly along the raised timber molding while her gaze angles calmly down the corridor toward soft evening glow. Overhead, pale warm ceiling plaster carries recessed round brass hallway fixtures glowing smoothly into the dusk. Along the right margin, warm paneled wooden doors and shadowed wainscoting stretch back softly out of focus toward a bright window slit. Beneath her resting stance, glossy honey-toned hardwood hallway boards reflect warm golden strips neatly across the bottom margin. Warm glowing hallway amber balances cool dusk window blue at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against doorframe",
-      "looking to the side",
-      "wooden doorframe",
-      "brass doorknob",
-      "woven floor mat",
-      "umbrella holder",
-      "key hook",
-      "mail envelopes",
-      "dropped pens",
-      "oak floorboards",
-      "arched windows",
-      "evening dusk",
-      "dormitory hallway",
-      "wooden wainscot",
-      "half-open door",
-      "study desk",
-      "amber sconce light",
-      "cool twilight shadow",
-      "dust motes",
-      "warm interior",
-      "fantasy academy",
-      "everyday mood",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on doorframe",
+      "carved wooden door",
+      "fingers tapping",
+      "looking aside",
+      "off-camera gaze",
+      "dormitory corridor",
+      "early evening",
+      "brass ceiling light",
+      "plaster ceiling",
+      "wood wainscoting",
+      "paneled doors",
+      "sunset glow",
+      "honey hardwood",
+      "glossy reflection",
+      "warm amber hall",
+      "cool dusk blue",
+      "shallow depth of field",
+      "candid portrait",
+      "right open space",
+      "eye-level vertical",
+      "calm pause",
+      "classic academy",
+      "natural wood grain",
+      "soft shadows",
+      "quiet warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against a carved dormitory doorframe, looking sideways down the hall with one hand on the brass knob. A woven mat, umbrella holder, and key hook border the entrance. Stray envelopes, dropped pens, and floor scuffs clutter the oak threshold. Arched windows flood the left wall with evening light, while a tidy desk sits inside the open room on the right. Warm sconce light contrasts with cool dusk shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Leaning casually sideways against a thick carved door frame, she taps her fingers gently along the wood edge while glancing off toward fading sunset light down the hall. Above, warm plaster ceilings hold brass hallway lights shining softly in early evening. To the right, paneled corridor doors recede over glossy honeyed hardwood planks. Warm amber lamp light balances cool distant dusk through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Brass umbrella holder and woven floor mat beside oak door",
+        "caption": "warm cream hallway ceiling featuring recessed brass round fixtures",
         "bbox": [
-          0.58,
-          0.06,
-          0.86,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Half-open doorway revealing tidy study desk in soft shadow",
+        "caption": "recessed paneled wooden corridor door framed in soft dusk light",
         "bbox": [
-          0.22,
-          0.7,
-          0.78,
-          0.94
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "tall wooden wainscoting corner receding down the right corridor",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished honey-toned hardwood floorboards reflecting warm amber light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

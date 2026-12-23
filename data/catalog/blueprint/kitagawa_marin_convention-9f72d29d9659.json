@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_convention",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 495,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "身着精致的黑紫哥特萝莉女仆装，手提洋伞，紫瞳中闪烁着对角色极致热爱的自信光芒",
-    "camera": "cowboy shot, dynamic slightly low-angle three-quarter view from the photographer pit",
+    "action": "在展厅长廊边的白色石阶旁微微侧坐歇息，双手轻扶斜靠肩旁的雕花木柄洋伞，眉眼含笑仰望天窗洒下的光束",
+    "camera": "竖屏远侧构图，天窗暖日光束与展厅冷灰钢架对比鲜明，浅景深虚化背景人流",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -17,29 +17,46 @@
     "description": "人山人海的夏季大型漫展现场，完美还原角色的海梦站在聚光灯与无数摄影镜头前自信摆出帅气的招牌姿势。一转头在人群中看到你，她立刻打破酷冷形象开心地挥手——「哇！你真的来看我出 cos 了！待会儿拍完合影我们一起去逛摊位吧！」",
     "id": "kitagawa_marin_convention",
     "lighting": "展馆高顶聚光灯与闪光灯交织，高光勾勒蕾丝花边与丝绒质感",
-    "location": "东京国际展示场漫展大厅",
+    "location": "挑高穹顶采光充沛的大型国际会展大厅",
     "mood": "自信惊艳",
     "negativeTokens": [
       "readable banners"
     ],
     "outfitId": "gothic_lolita",
-    "promptProse": "Captured from a lively slightly low three-quarter angle past the crowd of photographers, Marin strikes a dazzling pose in her Shizuku Kuroe gothic lolita maid costume, holding a lace parasol in one hand while waving brightly toward the viewer as convention spotlights and camera flashes illuminate the frills.",
+    "promptProse": "She sits gracefully along the smooth white hall steps steadying a carved wooden-handle parasol beside her shoulder while smiling up into streaming skylight beams. High above her, sweeping vaulted glass skylights crisscross cool slate steel trusses flooding vast sunlit space downward. Along the left edge, sleek architectural glass railings run steadily past bright sunlit exhibition banners. To the right, brushed steel atrium columns anchor softly blurred hall walkways stretching into the background. Golden afternoon beams cut sharply across crisp cool steel tones in a radiant vertical perspective with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
-      "Shizuku Kuroe cosplay",
-      "parasol",
-      "photographers",
-      "convention",
-      "spotlight",
+      "1girl",
+      "solo",
+      "sitting",
+      "stone steps",
+      "smiling",
+      "looking up",
       "holding parasol",
-      "waving",
-      "smile",
-      "flash photography",
-      "cowboy shot",
-      "slightly low angle",
-      "three-quarter view",
-      "dynamic angle"
+      "parasol",
+      "sunlight",
+      "convention hall",
+      "atrium",
+      "skylight",
+      "steel trusses",
+      "vaulted ceiling",
+      "glass railing",
+      "pillars",
+      "bright",
+      "airy",
+      "daytime",
+      "warm beams",
+      "cool steel",
+      "indoor",
+      "modern architecture",
+      "cheerful",
+      "shallow depth of field",
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "convention_hall",
       "cosplay",
@@ -52,7 +69,7 @@
       "dynamic_angle"
     ],
     "timeOfDay": "午后",
-    "title": "喜多川海梦 · 漫展高光·黑江雫 Cosplay",
+    "title": "喜多川海梦 · 展厅光廊的蕾丝阳伞",
     "compositionIntent": "group",
     "identityTokensOverride": [
       "kitagawa_marin",
@@ -65,6 +82,50 @@
       "sono_bisque_doll_wa_koi_wo_suru"
     ],
     "identityProseOverride": "Kitagawa Marin from My Dress-Up Darling, a gyaru with long blonde hair fading to pink tips, purple contact lenses for her Shizuku cosplay and silver ear piercings.",
-    "animaCaption": "Shot from a dynamic slightly low three-quarter angle rising above the convention photographers, Marin poses in her Shizuku Kuroe gothic lolita cosplay holding a frilled parasol in one hand. Spotting the viewer beyond the flashing cameras, she waves brightly under dramatic hall spotlights."
+    "animaCaption": "She pauses calmly on white exhibition hall steps supporting a carved wood-handle parasol while gazing smilingly upward into tall skylight beams. Soaring geometric steel trusses support massive glazed skylights towering high overhead. Clean glass balustrades border the left edge balanced by sleek structural steel pillars lining the right flank. Polished pale stone steps anchor the lower base in an expansive vertical shot with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "soaring glass atrium skylight criss-crossed by pale steel trusses",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "sleek frameless glass balcony railing overlooking sunlit concourse",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "tall brushed steel structural atrium column in bright light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished white stone hall steps catching angled skylight glare",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

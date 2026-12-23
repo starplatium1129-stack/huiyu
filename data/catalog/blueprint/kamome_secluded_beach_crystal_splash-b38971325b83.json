@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_secluded_beach_crystal_splash",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2348,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kamome_secluded_beach_crystal_splash",
     "characterId": "kushima_kamome",
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "caption": "woven reed tote bag and driftwood on dry sand",
+        "caption": "woven reed tote bag",
         "bbox": [
           0.68,
           0.72,

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_cafeteria",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 204,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "negativeTokens": [
       "jacket worn"
     ],
     "id": "mash_kyrielight_cafeteria",
-    "title": "玛修 · 食堂午餐",
+    "title": "食堂午餐",
     "category": "温馨日常",
     "characterId": "mash_kyrielight",
     "description": "明亮整洁的迦勒底食堂内，微凉的日光灯带与窗外雪山柔光交织。她坐在光滑的白色餐桌前，一手轻扶餐盘边缘，低头认真地将银色餐具摆得整整齐齐。",
     "location": "Chaldea sci-fi research facility cafeteria",
-    "action": "坐在迦勒底食堂餐桌前，一手扶着餐盘，另一手低头整齐摆好银色餐具与水杯。",
+    "action": "坐在食堂餐桌前，一手扶着餐盘，另一手低头整齐摆好银色餐具与水杯。",
     "timeOfDay": "白天",
     "lighting": "clean cool diffuse daylight through wide reinforced viewing windows blended with crisp white recessed ceiling panels",
-    "camera": "slightly elevated three-quarter wide shot across the neighboring table edge, tidy depth of field，宽画幅",
+    "camera": "竖屏略高斜侧抓拍，越过邻桌边缘取景，呈现洁净未来感食堂纵深与浅景深。",
     "mood": "calm, orderly, quietly heartwarming routine",
     "sceneTags": [
       "chaldea_cafeteria",
@@ -34,75 +34,86 @@
       "midday_light",
       "medium_shot"
     ],
-    "promptProse": "She sits upright on a molded white chair at a sleek composite table, steadying a brushed metallic tray with one hand while aligning a steel fork beside her bowl and looking down attentively. Arranged neatly on the tray are a steaming ceramic bowl of golden curry rice, a crisp garden salad dish, and a clear tumbler of chilled water. Everyday base details soften the futuristic space, including a folded white napkin under the spoon, a crooked salt packet, and subtle condensation rings beside the cup. To the left wide reinforced windows overlook snowy mountain peaks, to the right polished metallic serving counters display digital screens, and empty dining tables stretch into the luminous background. Crisp cool daylight crosses clean tabletops against warm rising steam in a slightly elevated candid wide shot.",
+    "promptProse": "She sits upright at a sleek white cafeteria table, steadying a matte gray serving tray with one hand while neatly aligning a stainless fork and glass water cup with her eyes lowered toward the tabletop. Far overhead, clean curved metallic ceiling panels carry bright white linear light strips reflecting softly off glass partitions. Along the mid-left side, brushed steel dining tables and molded white chairs recede cleanly toward illuminated counter bays. Across the lower foreground, smooth polished composite tile reflects crisp indoor glare beside a glossy tray corner. Cool sterile facility lighting softens gently against warm meal steam in a vertical candid angle with neat shallow depth of field.",
     "promptTokens": [
-      "sitting at cafeteria table",
-      "arranging cutlery",
-      "looking down",
-      "off-camera gaze",
-      "metallic lunch tray",
-      "curry rice bowl",
-      "garden salad",
-      "steel cutlery",
-      "water tumbler",
-      "folded paper napkin",
-      "condiment packet",
-      "white composite table",
-      "molded white chair",
-      "reinforced windows",
-      "snowy mountain peaks",
-      "serving counter",
-      "digital menu screen",
-      "recessed ceiling lights",
-      "clean sci-fi interior",
-      "rising steam",
-      "cool daylight",
-      "soft warm food glow",
-      "brushed metal texture",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "neat composition"
+      "modern cafeteria",
+      "white table",
+      "serving tray",
+      "silver cutlery",
+      "water glass",
+      "linear lights",
+      "metallic ceiling",
+      "glass partition",
+      "molded chairs",
+      "composite tile",
+      "bright interior",
+      "seated pose",
+      "arranging tableware",
+      "downward gaze",
+      "candid framing",
+      "cool lighting",
+      "clean aesthetic",
+      "facility hall",
+      "soft bokeh",
+      "lunchtime calm",
+      "brushed steel",
+      "orderly space",
+      "minimalist design",
+      "daylight crispness",
+      "reflective floor",
+      "quiet meal"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "chaldea_cafeteria_jacket_off",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits upright at a sleek white cafeteria table, steadying a metallic lunch tray with one hand while neatly aligning steel cutlery beside her bowl and looking down attentively. The tray holds a steaming bowl of curry rice, a crisp salad dish, and a glass of chilled water. A folded paper napkin, a small condiment packet, and faint cup condensation keep the meal grounded. Reinforced windows reveal snowy mountain peaks on the left, metallic serving counters line the right, and rows of tidy tables fade behind. Cool clean daylight contrasts subtly with warm rising steam in a slightly elevated wide shot.",
+    "animaCaption": "Seated at a bright cafeteria table, she steadies her meal tray while tidily setting silverware beside a clear water glass. Smooth metallic ceiling ribs overhead glow with crisp white linear lighting fixtures. Rows of clean tables and white chairs stretch back along the left side of the hall. Polished pale floor tiles reflect soft glare beneath the table corner along the bottom. Cool futuristic lighting pairs calmly with gentle midday focus in a vertical shot.",
     "mossCharacterBox": [
-      0.15,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "metallic cafeteria tray holding curry rice, salad, and water",
+        "caption": "curved white metallic ceiling embedded with bright linear light strips",
         "bbox": [
-          0.58,
-          0.34,
-          0.92,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wide reinforced viewing window overlooking bright snowy mountains",
+        "caption": "receding sleek steel cafeteria table beside molded white chair",
         "bbox": [
-          0.04,
-          0.02,
-          0.62,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "brushed metallic serving counter with glowing digital menu board",
+        "caption": "frosted glass corridor partition framing muted dining space",
         "bbox": [
-          0.12,
-          0.74,
-          0.68,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth pale composite floor tile reflecting crisp indoor glare",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

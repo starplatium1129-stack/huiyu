@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_hot_spring_wet",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 766,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_hot_spring_wet",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,9 +16,9 @@
     "mood": "娇羞动人",
     "lighting": "温泉水汽中透射的柔和晨光与石壁灯",
     "timeOfDay": "早晨",
-    "camera": "low water-level wide shot skimming across misty emerald thermal water toward bamboo silhouettes",
+    "camera": "竖屏低角度水景视角，横掠翠绿雾气泉水望向远方竹林",
     "outfitId": "spring_bath_wrap",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "onsen",
       "towel",
@@ -30,34 +30,38 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "natural outdoor hot spring",
-      "seated on wet rock ledge",
-      "dense rising geothermal steam",
-      "emerald thermal water",
-      "concentric water ripples",
-      "mossy volcanic boulders",
-      "trailing fingertips water",
-      "morning golden mist",
-      "distant bamboo grove",
-      "overhanging maple branches",
-      "dew-tipped green leaves",
-      "glistening wet stone",
-      "serene side profile",
-      "off-camera peaceful gaze",
-      "soft dawn backlighting",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "touching water",
+      "looking away",
+      "serene",
+      "calm",
+      "outdoor",
+      "hot spring",
+      "geothermal pool",
+      "morning",
+      "mist",
+      "fog",
+      "steam",
+      "bamboo forest",
+      "emerald water",
+      "aquamarine",
+      "ripples",
+      "blue stone",
+      "wet rocks",
+      "peaceful",
+      "meditative",
+      "cool mist",
+      "natural",
       "shallow depth of field",
-      "tranquil private sanctuary",
-      "translucent water reflections",
-      "muted jade and gold",
-      "drifting vapor veils",
-      "low water-level framing",
-      "quiet natural solitude",
-      "damp stone textures",
-      "calm therapeutic warmth",
-      "gentle organic curves",
-      "luminous misty morning"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Soft morning light pierces dense geothermal steam rising off a secluded outdoor hot spring ringed by mossy volcanic boulders. Seated comfortably along a smooth wet stone ledge partially submerged in warm emerald water, she rests one palm behind her on the glistening rock while her other hand trails delicately through gentle concentric ripples. Thick swirling vapor softly drapes the scene in serene privacy, and her peaceful profile turns sideways toward misty bamboo groves beyond the garden wall. Dew-tipped maple branches lean overhead, dripping clear droplets into the tranquil steaming basin. Warm mineral vapor and hushed garden stillness cradle the tranquil morning escape in effortless grace.",
+    "promptProse": "She sits serenely leaning against a warm smooth slate boulder at the edge of an outdoor geothermal pool, trailing delicate fingertips lightly through rippling water while letting her calm gaze drift peacefully toward misty bamboo groves. Far overhead, tall emerald bamboo stalks fade gracefully into luminous pale morning fog drifting silently across serene mountain air. At the lower left, crystal aquamarine thermal springs shimmer gently with expanding concentric ripples warmed cleanly by rising steam. At the lower right, damp rounded blue-stone rocks gleam softly catching cool quiet pearl sky reflections. Crisp misty morning blues soften warm tranquil water tones in a meditative vertical candid perspective with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -67,39 +71,39 @@
     "adultArtistHint": "@anmi",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits relaxed along a mossy stone ledge at the edge of a secluded geothermal hot spring wrapped in swirling morning steam. One hand rests lightly on the damp rock while her fingertips trace slow ripples across the warm translucent water. Soft golden dawn filters through overhanging maple leaves and distant bamboo silhouettes. Her tranquil gaze drifts across the misty surface away from the frame. Luminous steam clouds and wet stone reflections lend the scene calm natural intimacy.",
+    "animaCaption": "She rests calmly against smooth wet stones along a steaming natural geothermal spring, tracing soft ripples gently across emerald water while gazing peacefully toward a misty morning bamboo grove. Tall misty emerald bamboo forest silhouettes dissolve gently into luminous pale morning fog high overhead. Clear steaming thermal ripples anchor bottom left beside glistening blue-stone boulders on the right. Cool morning mist balances soothing warm water in a tranquil vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.89,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "mossy stone ledge",
+        "caption": "tall misty emerald bamboo forest silhouettes rising gently into morning fog",
         "bbox": [
-          0.56,
-          0.1,
-          0.9,
-          0.88
-        ]
-      },
-      {
-        "caption": "steaming thermal water",
-        "bbox": [
-          0.64,
-          0.14,
-          0.98,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "bamboo silhouettes",
+        "caption": "clear steaming aquamarine thermal water rippling softly across submerged slate",
         "bbox": [
-          0.08,
-          0.68,
-          0.58,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth wet dark blue-stone boulders curving peacefully along the pool edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

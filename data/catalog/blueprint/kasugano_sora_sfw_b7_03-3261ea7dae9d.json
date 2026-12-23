@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1615,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_03",
     "title": "春日野穹 · 树荫石阶的安静停驻",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_refined_daily",
     "description": "午后浓密树荫笼罩着神社石阶，她安稳坐在凉爽石面上，低头轻轻拍掉落在身旁石板上的几片枯叶。",
     "location": "午后树荫下的宁静神社石阶",
-    "action": "安静坐在树荫下的古老石阶边缘，一手轻扶石面，另一手轻轻拂去身旁飘落的枯黄树叶，神情沉静柔和。",
+    "action": "安静坐在树荫下的古老石阶边缘，一手轻扶石面，另一手轻轻拂去身旁飘落的枯黄树叶，神情沉静柔和",
     "timeOfDay": "afternoon",
     "lighting": "明朗午后阳光穿透参天古树缝隙，在布满青苔的石阶表面洒下柔和跳动的斑驳光影。",
-    "camera": "沿石阶斜上方的低机位抓拍，前景蕨类植物虚化出清幽自然层次。",
+    "camera": "沿石阶斜上方的低机位竖屏抓拍，前景蕨类植物虚化出清幽自然层次，浅景深",
     "mood": "安稳、清冷、静谧、夏日树荫",
     "sceneTags": [
       "shrine_steps",
@@ -29,37 +29,43 @@
       "tree_shade",
       "medium_shot"
     ],
-    "promptProse": "She sits quietly midway up a shaded stone shrine stairway, resting one open palm softly against the cool granite step while brushing stray fallen leaves away from the stone beside her with lowered eyes. A small white cotton handkerchief, a mossy stone lantern base, and tufts of delicate green fronds frame the immediate foreground. Natural woodland details include pale speckles of lichen on aged rocks, scattered crisp autumn leaves, and warm flickers of sunlight dancing over smooth worn treads. To the left thick cedar trunks climb upward through dappled haze, to the right low wooden railings trace the descending path, and sunlit temple eaves peek softly through green boughs in the background. Cool forest shade balances crisp afternoon sunspots as breeze rustles high canopy leaves overhead, captured from a candid low stair angle.",
+    "promptProse": "She pauses seated along the weathered stone step edge, bracing one palm on the cool rock while gently brushing aside a fallen autumn leaf as she looks downward. High above her, a towering canopy of dark green cedar branches filters bright afternoon light into dancing speckles. On the left, moss-draped stone balustrades climb steadily alongside wild woodland foliage. Along the right edge, aged shrine lantern masonry stands quietly beside slender fern fronds. Cool emerald tree shade contrasts with warm golden dapple beams in a peaceful vertical view with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
-      "sitting on stone steps",
-      "brushing fallen leaves",
-      "off-camera gaze",
-      "lowered eyes",
-      "shaded shrine stairs",
-      "cool granite steps",
-      "mossy lantern base",
-      "green woodland fronds",
-      "white cotton handkerchief",
-      "pale rock lichen",
-      "scattered fallen leaves",
-      "worn stone treads",
-      "thick cedar trunks",
-      "low wooden railing",
-      "distant temple eaves",
-      "dense forest canopy",
-      "cool dappled shade",
-      "afternoon sunspots",
-      "rustling leaves",
-      "serene calm mood",
-      "quiet solitary moment",
-      "candid low angle",
-      "foreground leaf bokeh",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking down",
+      "touching leaf",
+      "autumn leaf",
+      "stone steps",
+      "shrine",
+      "stairs",
+      "tree canopy",
+      "trees",
+      "cedar",
+      "moss",
+      "ferns",
+      "dappled sunlight",
+      "shade",
+      "afternoon",
+      "outdoors",
+      "quiet",
+      "serene",
+      "peaceful",
+      "nature",
+      "stone railing",
+      "warm sunlight",
+      "cool shadows",
+      "forest",
       "shallow depth of field",
-      "traditional quiet shrine",
-      "natural woodland tones"
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -67,39 +73,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits quietly midway up shaded shrine steps, one hand resting on cool granite while brushing stray leaves from the stone with lowered eyes. A small white handkerchief, mossy lantern base, and green fronds fill the foreground. Pale lichen speckles, crisp leaves, and dancing sunspots dot the aged treads. Thick cedar trunks rise left, low wooden railings descend right, and temple eaves peek through leaves behind. Cool forest shade meets afternoon sunspots in a candid low angle.",
+    "animaCaption": "She rests on the old stone stair edge brushing dry leaves lightly off the rock while keeping her gaze calmly downward. Vast overlapping tree boughs soar above the secluded shrine steps catching bright afternoon sky. Mossy stone railings ascend on the left edge while delicate ferns frame a weathered lantern pillar on the right. Dappled golden sun softens cool forest shadows across the bottom steps in a quiet vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.88,
-      0.65
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "mossy stone lantern base and green fronds along the left steps",
+        "caption": "dense towering cedar tree canopy glowing with dappled sunlight",
         "bbox": [
-          0.54,
-          0.08,
-          0.92,
-          0.36
-        ]
-      },
-      {
-        "caption": "thick cedar trunks rising into shaded canopy on the left",
-        "bbox": [
-          0.04,
+          0.01,
           0.03,
-          0.56,
-          0.28
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "low wooden railing curving down sunlit steps on the right",
+        "caption": "mossy weathered stone shrine balustrade climbing into shade",
         "bbox": [
-          0.22,
-          0.7,
-          0.84,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "wild green woodland ferns sprouting beside aged stone masonry",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered granite step ledge scattered with dry golden leaves",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

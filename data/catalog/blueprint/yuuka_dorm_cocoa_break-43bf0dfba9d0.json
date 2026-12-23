@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_dorm_cocoa_break",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 946,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "characterId": "hayase_yuuka",
     "outfitId": "pajamas_loungewear",
@@ -15,41 +15,43 @@
     "timeOfDay": "夜晚",
     "mood": "踏实、治愈、忙完繁琐工作后的放松感",
     "description": "深夜安静的学生宿舍小桌旁，她放松地靠在椅背上双手捧起冒着热气的可可杯，闭合的账本安静躺在桌角。",
-    "action": "坐在宿舍小桌旁双手捧着温热陶瓷杯，微微低头吹散杯口热气，目光落在水面微澜上轻笑。",
-    "promptProse": "She sits comfortably at a compact wooden dorm table after finishing her evening chores, cupping a steaming ceramic mug of hot cocoa with both hands while gazing calmly down into the swirling warmth. A thick closed ledger bound with elastic, a resting scientific calculator, and a glowing articulated desk lamp define the clean foreground arrangement. A tidy pen cup, a small wooden coaster, a stray eraser shaving, and a clipped receipt slip add quiet academic authenticity beside the mug. On the left a dark window frames distant city lights behind sheer curtains, on the right a neatly lined bookshelf stands beside a small potted plant, and in the background a single bed glows dimly in warm residual light. Cozy amber lamp illumination contrasts gently with cool night window hues as faint ribbons of steam rise gracefully, shot from a candid angled perspective.",
+    "action": "坐在宿舍小桌旁双手捧着温热陶瓷杯，微微低头吹散杯口热气，目光落在水面微澜上轻笑",
+    "promptProse": "She sits comfortably at a tidy wooden dorm table, cradling a steaming ceramic mug gently in both hands while lowering her face to blow softly across swirling cocoa foam with a peaceful smile. High above, clean cream walls and simple wooden shelves hold soft warm amber reflections across quiet evening calm. Along the right flank, neatly aligned study notebooks sit carefully beside tidy pens above delicate rising ribbons of steam. Beneath her elbows, smooth pale birch tabletop grain gleams softly with reassuring warm light marking finished late work. Cozy golden lamp radiance offsets mild cool room shadows in a heartwarming vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting at desk",
-      "cupping warm mug",
-      "hot cocoa",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding mug",
+      "cocoa",
+      "steam",
+      "blowing steam",
+      "smiling",
       "looking down",
-      "off-camera gaze",
-      "relaxed satisfied smile",
-      "compact dorm room",
-      "wooden study table",
-      "steaming ceramic mug",
-      "closed ledger book",
-      "scientific calculator",
-      "articulated desk lamp",
-      "pen cup",
-      "wooden coaster",
-      "clipped receipt",
-      "sheer window curtains",
-      "distant city lights",
-      "tidy bookshelf",
-      "small potted plant",
-      "nighttime break",
-      "warm amber lighting",
-      "cool window blue",
-      "rising steam ribbons",
-      "cozy comforting mood",
-      "candid angled framing",
-      "shallow depth of field",
+      "relaxed",
+      "indoor",
+      "dorm room",
+      "study desk",
+      "evening",
+      "birch table",
+      "ceramic mug",
+      "notebooks",
+      "wall shelves",
+      "tidy",
+      "cozy",
+      "warm lamp",
+      "soft shadow",
       "slice of life",
+      "peaceful",
+      "calm",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "camera": "斜侧平视微低机位，柔和虚化后方床铺与书架",
+    "camera": "竖屏斜侧平视微低抓拍，柔和虚化后方床铺与书架",
     "lighting": "暖色护眼台灯照亮桌面杯具与纸页，窗外城市夜景泛起柔和冷蓝微光",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -78,39 +80,48 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits relaxed at a small wooden dorm table, holding a steaming mug of hot cocoa in both hands while looking down at the warm drink. A closed elastic-bound ledger, scientific calculator, and articulated desk lamp rest on the tidy desk. A pen cup, wooden coaster, stray receipt, and small eraser add natural lived-in detail. City lights glow beyond sheer curtains on the left, a bookshelf and small plant stand on the right, and a dim bed recedes behind. Warm amber lamplight contrasts with cool night glass and rising steam from a candid angle.",
+    "animaCaption": "She rests calmly at a neat wooden dorm desk after finishing accounts, holding a steaming ceramic cocoa mug gently while leaning in softly to blow away warm steam with a quiet smile. Tidy cream wall shelves glow warmly under desk lighting overhead. Stacked notebooks and steaming cocoa anchor the right side above pale birch wood below. Soft amber room light balances gentle evening shadows in a cozy vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "thick closed ledger book resting beside a calculator on the right side of the desk",
+        "caption": "tidy cream dormitory wall shelving bathed softly in warm desk lamp light",
         "bbox": [
-          0.58,
-          0.64,
-          0.9,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "articulated desk lamp glowing warmly on the left edge of the wooden table",
+        "caption": "neatly stacked accounting notebooks resting cleanly beside an orderly pen holder",
         "bbox": [
-          0.22,
-          0.04,
+          0.21,
           0.72,
-          0.28
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "sheer window curtains softening distant blue city lights in the upper background",
+        "caption": "a steaming matte cream ceramic cocoa mug rising gently with warm mist",
         "bbox": [
-          0.06,
-          0.14,
-          0.42,
-          0.56
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a smooth pale birchwood study desk glowing softly under amber evening light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_living_room_hugged_blush_fang",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1321,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "坐于沙发边缘被身后的同伴轻柔环抱，双手反握住手臂害羞泛红地别开视线",
-    "camera": "warm golden-hour wide framing beside the soft apartment couch, long amber sunset rays cutting gently across the wooden floor",
+    "action": "安静坐在米色布艺沙发边缘，双手轻轻抱紧怀中一颗柔软奶油色抱枕，双颊泛着淡淡绯红，害羞地偏开视线望向窗外晚霞",
+    "camera": "横构图平视微侧取景，斜阳金光在客厅地板拉出温暖修长的光影",
     "category": "反差娇羞",
     "characterId": "arcueid_brunestud",
     "compositionIntent": "group",
@@ -19,42 +19,42 @@
     "description": "黄昏的客厅沙发旁，当你突然从背后将毫无防备的爱尔奎特整个揽入怀中、将下巴搁在她柔软的发窝时，这位活了数百年的真祖少女瞬间僵住。整张脸颊与白皙的耳根迅速被绯红吞没，双手羞涩地抓着你的手臂，小小的吸血犬齿在咬唇时隐约若现，声音微颤却舍不得挣脱——「突、突然抱过来干什么啦……我的心跳声……都要被你听到了啦……」",
     "id": "arcueid_living_room_hugged_blush_fang",
     "lighting": "窗外如蜂蜜般浓郁的金黄夕阳余晖",
-    "location": "夕阳斜照的温馨公寓客厅沙发旁",
+    "location": "夕阳斜照的温馨公寓客厅米色布艺沙发旁",
     "mood": "反差心动",
     "negativeTokens": [],
     "outfitId": "official_white_sweater_purple_skirt",
-    "promptProse": "Inside a cozy apartment living room glowing with rich late-afternoon sunset light, she perches lightly against the edge of the sofa as a companion embraces her from behind. Her hands reach up nervously to grip the wrapping forearms while her entire face flushes a bright, startled crimson up to her ears. Biting her lower lip in flustered shyness with a tiny playful fang peeking out, she turns her head swiftly away from the embrace toward the sunlit wall. Warm amber rays pour past sheer balcony curtains, casting crisp silhouettes across the bookshelf, wooden coffee table, and plush floor rug. The sudden moment overflows with lively warmth, flustered sweetness, and glowing sunset charm.",
+    "promptProse": "She sits shyly near the edge of a plush beige fabric sofa, hugging a soft cream throw pillow snugly against her lap while turning her faintly flushed gaze off-camera toward the warm dusk window. Smooth pale oak flooring gleams beneath broad diagonal sunbeams entering past sheer white curtains. A tidy low timber coffee table sits nearby holding a single pale ceramic vase with dried wheat stems. Neutral matte plaster walls create a serene, uncluttered backdrop washed in soft apricot light. Warm sunset amber tones balance cool slate-blue shadows tucked beneath the sofa frame, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "apartment living room",
-      "sunset",
-      "two people",
-      "hug from behind",
-      "seated on sofa",
-      "gripping arms",
-      "bright blush",
-      "flustered shyness",
-      "head turned away",
+      "sitting",
+      "beige sofa",
+      "throw pillow",
+      "blush",
+      "shy expression",
+      "looking away",
       "off-camera gaze",
-      "tiny fang",
-      "parted lips",
-      "golden hour",
-      "amber sunbeams",
-      "sheer curtains",
-      "wooden floor",
-      "bookshelf",
-      "throw pillows",
+      "living room",
+      "oak floor",
+      "sheer curtain",
       "coffee table",
-      "wide shot",
-      "warm shadows",
-      "floating dust",
-      "tender surprise",
-      "cozy interior",
-      "dynamic mood",
-      "soft depth",
-      "natural light",
-      "evening glow",
+      "ceramic vase",
+      "dried stems",
+      "dusk",
+      "sunset light",
+      "diagonal light",
+      "indoor",
+      "warm apricot",
+      "cool slate shadows",
+      "lighting contrast",
+      "cozy apartment",
+      "quiet mood",
+      "candid",
+      "soft shadows",
+      "serene",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "1girl",
+      "solo"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -70,7 +70,42 @@
       "shy"
     ],
     "timeOfDay": "黄昏",
-    "title": "爱尔奎特 · 客厅突袭相拥的娇羞发颤",
-    "animaCaption": "Seated together beside a cushioned living room couch at golden hour, she leans back surprised as a companion wraps their arms gently around her shoulders. Blushing deeply from cheek to ear, she turns her head shyly aside with a tiny cute fang peeking past her parted lips. Her hands hold tightly onto the arms resting across her middle in playful, flustered embarrassment. Warm orange sunset light spills through wide apartment windows, lighting dust motes and soft throw pillows behind them. The lively evening room radiates tender surprise, warmth, and charming affection."
+    "title": "爱尔奎特 · 客厅黄昏的害羞小憩",
+    "animaCaption": "Seated shyly on a plush beige sofa, she hugs a soft cream throw pillow lightly in her lap while glancing off-camera with faintly flushed cheeks. Broad diagonal sunset rays sweep past sheer white curtains across polished pale oak floorboards. A low wooden coffee table holds a simple ceramic vase filled with dried stems. Warm apricot dusk light contrasts gently with cool slate-blue interior shadows, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a slender cream ceramic vase holding dried wheat stems",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a billowing sheer white linen window curtain",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a smooth low pale-oak living room coffee table",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

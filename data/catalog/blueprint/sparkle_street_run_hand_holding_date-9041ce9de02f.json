@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_street_run_hand_holding_date",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1044,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sparkle_street_run_hand_holding_date",
     "title": "花火 · 霓虹巷口的栏边回眸",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "vibrant pink and amber glowing arcade signs stacked up left wall",
+        "caption": "vibrant pink",
         "bbox": [
           0.09,
           0.02,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "wet cobblestone puddle reflecting bright magenta lights and confetti",
+        "caption": "wet cobblestone puddle reflecting bright magenta lights",
         "bbox": [
           0.76,
           0.14,

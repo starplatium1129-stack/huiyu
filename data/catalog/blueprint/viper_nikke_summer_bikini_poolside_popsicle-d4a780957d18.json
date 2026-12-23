@@ -1,49 +1,59 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_summer_bikini_poolside_popsicle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2723,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "viper_nikke_summer_bikini_poolside_popsicle",
     "characterId": "viper_nikke",
     "outfitId": "sweet_summer_halter_bikini",
-    "title": "毒蛇 · 盛夏泳池畔的水果冰棒",
+    "title": "毒蛇 · 盛夏泳池畔的冰凉小憩",
     "category": "盛夏海滨",
     "description": "高空奢华度假酒店无边泳池旁，毒蛇身穿甜美可爱的粉红条纹挂脖比基尼坐在池边白瓷台阶上，双腿荡在碧蓝池水中。粉色波浪长发湿润披肩，她一手轻举着红色的草莓冰棒，微咬着下唇，翡翠绿眸波光粼粼地斜睨镜头，散发出元气满满又极尽诱惑的夏日小恶魔光芒。",
-    "action": "身穿甜美可爱的粉红条纹挂脖比基尼坐在池边白瓷台阶上",
-    "recommendedSize": "832x1216",
-    "location": "rooftop infinity pool deck with sun loungers under clear summer sky",
+    "action": "悠然坐在泳池边缘微凉的白瓷台阶上，一手后撑池沿，一手稳稳拿着彩色水果冰棒停在颊边，侧眸微笑",
+    "recommendedSize": "1536x960",
+    "location": "午后晴空无云的屋顶无边泳池白瓷露台",
     "timeOfDay": "afternoon",
     "lighting": "dazzling summer sunlight reflecting crystal ripples onto fair skin and pink bikini",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "侧面宽幅横构图，池面波纹闪耀前景，暖日白与碧蓝池水交映",
     "mood": "俏皮灵动",
-    "promptProse": "Shot from a bright slightly low three-quarter angle along the edge of a glittering infinity pool, Viper dips her bare feet into the water wearing her pink halter bikini. Holding a melting red popsicle near her lips as breeze lifts her wavy pink hair, she winks down with playful, dangerous charm.",
+    "promptProse": "She sits comfortably on the sunlit white ceramic step along the pool edge, bracing one palm firmly back on the dry tile while holding a frosted pastel fruit popsicle lightly near her cheek with her other hand, smiling playfully off to the side. Crisp afternoon sunlight dances across sparkling turquoise ripples, casting bright caustic web lines down the shallow tiled basin. Striped canvas cabanas and neat rows of white resort loungers stretch cleanly along the warm composite deck behind her. A seamless glass terrace edge reveals hazy summer skyline silhouettes glowing brightly under an expansive azure sky. Warm golden sunbeams contrast against cool cerulean pool water in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "wavy pink hair",
-      "bikini",
-      "halter bikini",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "midriff",
-      "popsicle",
+      "horizontal composition",
+      "wide shot",
       "sitting",
-      "swimming pool",
-      "water droplets",
-      "sunlight",
-      "flirty smile",
-      "winking",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "poolside",
+      "rooftop pool",
+      "popsicle",
+      "holding popsicle",
+      "playful smile",
+      "looking away",
+      "summer",
+      "afternoon",
+      "blue sky",
+      "turquoise water",
+      "caustics",
+      "tile steps",
+      "lounge chair",
+      "umbrella",
+      "warm and cool contrast",
+      "outdoor",
+      "bright",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "relaxed",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a sunlit slightly low three-quarter angle beside an infinity pool, Viper sits at the water's edge in her pink halter bikini holding a red popsicle to her lips with a sparkling, flirtatious wink.",
+    "animaCaption": "She sits casually on the white tiled step of a sunny rooftop pool, resting one hand behind her on the dry deck while holding a melting colorful fruit popsicle near her face and glancing playfully sideways. Crystal turquoise pool water shimmers with bright sunlit caustic lines beside clean stone coping. Neatly aligned white loungers and shade umbrellas rest quietly along the breezy open terrace. Warm bright summer sunlight balances crisp cyan water shadows in candid wide framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +69,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "white poolside resort lounge chair",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "striped canvas outdoor shade umbrella",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sparkling turquoise tile swimming pool",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

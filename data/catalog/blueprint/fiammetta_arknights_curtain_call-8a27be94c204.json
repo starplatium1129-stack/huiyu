@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_curtain_call",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2985,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fiammetta_arknights_curtain_call",
     "characterId": "fiammetta_arknights",
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "metal flight case with coiled black cable and cup",
+        "caption": "metal flight case with coiled black cable",
         "bbox": [
           0.66,
           0.08,

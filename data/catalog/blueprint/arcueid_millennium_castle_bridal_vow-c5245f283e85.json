@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_millennium_castle_bridal_vow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1324,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在铺满白玫瑰的大理石圣坛台阶上轻捧白山茶花束，侧颜仰望破晓圣光",
     "camera": "低角度广角斜侧拍，宏伟柱廊纵深，宽画幅",
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "tall fluted marble pillar beside bronze brazier and floral urn",
+        "caption": "tall fluted marble pillar beside bronze brazier",
         "bbox": [
           0.06,
           0.02,

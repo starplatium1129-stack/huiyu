@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_final_battle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 139,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "artoria_final_battle",
     "title": "阿尔托莉雅 · 暖意客厅的鲷鱼烧投喂",
@@ -15,7 +15,7 @@
     "action": "跪坐在暖桌旁双手捧起刚出炉的金黄红豆鲷鱼烧，轻鼓双颊吹散温热白气，满眼期待",
     "timeOfDay": "evening",
     "lighting": "warm amber indoor lamp glow blending with soft dusk window light",
-    "camera": "Intimate tabletop-level interior framing across the warm kotatsu, soft evening lamp glow illuminating the steam.",
+    "camera": "竖屏偏右温暖近景抓拍，暖桌柔光照亮食物白雾与面部轮廓",
     "mood": "宁静与雪景",
     "sceneTags": [
       "living_room",
@@ -33,71 +33,85 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "She kneels happily beside a low wooden kotatsu table inside a snug traditional living room lined with pale tatami mats and warm sliding doors. Both hands lift a freshly baked golden taiyaki pastry close to her lips as she gently blows away wisps of delicate white steam. Her bright, earnest eyes focus warmly on the sweet treat while a soft evening glow brushes across her neat hair and cheerful face. A porcelain teapot, two small ceramic cups, and a bamboo basket of pastries rest neatly across the tabletop. Homey domestic warmth fills the quiet wooden room, radiating peaceful comfort after a long day.",
+    "promptProse": "She kneels comfortably beside a heated kotatsu table holding a freshly baked golden taiyaki between both hands, cheeks puffed softly as she blows away rising wisps of warm steam while gazing down at the treat. Overhead, warm cedar ceiling boards frame a square paper hanging lamp glowing serenely. Along the left side, soft evening light glows through translucent shoji paper screens behind a low ceramic teapot and plate. Below, a thick quilted kotatsu blanket folds heavily across woven tatami mats. Cozy amber household light contrasts with cool blue twilight outside the window in a candid vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
+      "indoors",
+      "japanese living room",
+      "evening",
+      "kotatsu",
+      "quilted blanket",
+      "taiyaki pastry",
+      "steam",
+      "green teapot",
+      "ceramic plate",
+      "paper hanging lamp",
+      "shoji screen",
+      "cedar ceiling",
+      "tatami mat",
       "kneeling",
-      "kotatsu table",
-      "tatami floor",
-      "holding taiyaki",
       "blowing steam",
       "looking down",
-      "happy expression",
-      "porcelain teapot",
-      "ceramic teacups",
-      "bamboo basket",
-      "japanese living room",
-      "sliding paper door",
-      "warm ceiling light",
-      "evening",
-      "indoor",
-      "cozy atmosphere",
-      "homey mood",
-      "rising steam",
-      "golden pastry",
-      "cedar wood",
-      "soft shadows",
-      "tabletop perspective",
-      "gentle lighting",
-      "peaceful"
+      "happy anticipation",
+      "warm light",
+      "cool twilight",
+      "shallow depth of field",
+      "cozy mood",
+      "candid view",
+      "home comfort",
+      "soft glow",
+      "woven straw",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "casual",
-    "animaCaption": "Seated comfortably on tatami beside a cozy wooden kotatsu, she holds up a golden freshly baked taiyaki pastry with both hands. Leaning forward slightly, she gently puffs air to cool the rising white steam while gazing down at the treat with bright satisfaction. Warm overhead room lighting softens the sliding paper doors, low tea tray, and ceramic teapot arranged neatly nearby. Muted cedar tones and golden pastry highlights create an inviting homey evening atmosphere. Wholesome domestic mood, soft shadows, crisp foreground details, gentle tabletop-level perspective.",
+    "animaCaption": "She kneels happily at a cozy wooden kotatsu inside a traditional Japanese living room, cradling a warm golden taiyaki pastry with both hands. She puffs her cheeks gently to cool the steaming sweet while focusing intently on it. A square paper lamp illuminates the wooden ceiling above, and shoji screens filter soft twilight along the left wall. Quilted bedding and a ceramic teapot complete the warm lower frame. Inviting amber indoor lighting meets subtle evening shadows in a blurred vertical portrait.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.84,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "freshly baked golden taiyaki pastry held in both hands",
+        "caption": "warm wooden ceiling panel with hanging square paper lantern",
         "bbox": [
-          0.4,
-          0.42,
-          0.54,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "low wooden kotatsu table draped with a quilted cover",
+        "caption": "sliding shoji window diffusing golden evening room light",
         "bbox": [
-          0.62,
-          0.08,
-          0.98,
-          0.92
-        ]
-      },
-      {
-        "caption": "porcelain teapot and ceramic cups resting on a tray",
-        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.68,
-          0.84,
-          0.9
+          0.28
+        ]
+      },
+      {
+        "caption": "steaming white ceramic plate beside a small green teapot",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "quilted kotatsu blanket draping over tatami flooring",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

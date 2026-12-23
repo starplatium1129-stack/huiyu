@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_archery_dojo_glance",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 177,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sakura_archery_dojo_glance",
     "characterId": "matou_sakura",
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "small ceramic resin dish and folded linen cloth on sill",
+        "caption": "small ceramic resin dish on sill",
         "bbox": [
           0.58,
           0.1,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_flashing_rapier_dungeon",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1362,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "asuna_flashing_rapier_dungeon",
     "characterId": "asuna_yuuki",
@@ -91,30 +91,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "baking counter with cookies sugar jar and teapot",
+        "caption": "baking counter with cookies sugar jar",
         "bbox": [
-          0.54,
-          0.16,
-          0.92,
-          0.8
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
-        "caption": "glowing oven glass and warm tiled wall",
+        "caption": "glowing oven glass",
         "bbox": [
-          0.14,
-          0.02,
-          0.68,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "sunlit double windows showing leafy garden",
         "bbox": [
-          0.06,
-          0.7,
-          0.58,
-          0.97
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

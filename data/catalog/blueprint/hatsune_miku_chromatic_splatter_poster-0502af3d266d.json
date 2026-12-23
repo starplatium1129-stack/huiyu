@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_chromatic_splatter_poster",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19161,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hatsune_miku_chromatic_splatter_poster",
     "characterId": "hatsune_miku",
@@ -14,7 +14,7 @@
     "location": "高饱和青绿底色与荧光粉黄泼彩构成的潮流艺术海报空间",
     "timeOfDay": "不限",
     "lighting": "high-energy neon magenta and electric lemon rim highlights against saturated teal wash",
-    "camera": "vertical art-poster composition, dynamic slightly tilted three-quarter framing, vivid depth",
+    "camera": "竖幅偏右动态构图，左侧高饱和青绿与荧光粉黄泼彩强烈炸开，浅景深柔化",
     "mood": "vibrant, kinetic, pop-art",
     "adult": false,
     "sampleRating": "All",
@@ -34,32 +34,35 @@
       "pop_art"
     ],
     "promptTokens": [
-      "sitting sideways",
-      "reaching hand",
-      "looking to the side",
-      "off-camera gaze",
-      "neon paint stream",
-      "teal backdrop",
-      "magenta petals",
-      "electric lemon splash",
-      "hot pink strokes",
-      "acrylic droplets",
-      "geometric prism shards",
-      "halftone dots",
-      "ink spray flecks",
-      "paint drips",
-      "cyan halftone field",
+      "1girl",
+      "solo",
+      "sitting",
+      "side pose",
+      "reaching out",
+      "looking away",
+      "bright smile",
+      "abstract poster",
+      "paint splatter",
+      "neon magenta",
+      "electric yellow",
+      "vibrant teal",
+      "cyan droplets",
+      "floating petals",
+      "acrylic arc",
+      "glossy texture",
+      "pop art",
+      "vivid colors",
       "high saturation",
-      "fluorescent highlights",
-      "deep teal shadows",
-      "pop art poster",
-      "dynamic motion",
-      "spinning petals",
-      "abstract art space",
-      "vertical composition",
-      "tilted angle",
-      "three-quarter view",
-      "vivid depth"
+      "kinetic energy",
+      "warm pink glow",
+      "cool teal shadows",
+      "modern graphic",
+      "playful mood",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "realistic room",
@@ -67,43 +70,52 @@
       "cluttered stage equipment",
       "muted dull colors"
     ],
-    "promptProse": "Sitting sideways with one knee drawn close against a vivid burst of teal pigment, she reaches out gracefully and gazes sideways toward floating ribbons of neon paint. Glossy translucent acrylic droplets, shattered geometric prism shards, and drifting magenta flower petals hover sharply across the foreground plane. Raw halftone dot clusters, crisp ink spray flecks, and sharp brush-edge drips scatter playfully across the bottom corner canvas. Electric lemon splatters erupt up the left margin, hot pink diagonal sweeps cut across the right border, and a saturated cyan halftone field fills the upper background. High-energy fluorescent highlights pop boldly against deep teal shadow planes as floating petals spin midair, framed in a vertical dynamic three-quarter art-poster composition.",
-    "animaCaption": "She sits sideways against a bold teal backdrop, reaching gently toward floating neon paint streams while gazing off to the side. Glossy acrylic droplets, geometric prism shards, and magenta petals drift brightly across the foreground. Halftone dot patterns, fine ink sprays, and bold pigment drips clutter the bottom edge of the paper. Electric lemon splashes burst on the left, hot pink diagonal strokes cut across the right, and saturated cyan halftone fills the top behind. Vibrant neon rim light pops against deep teal shadows as spinning petals sweep past in a vertical three-quarter poster shot.",
+    "promptProse": "She sits sideways perched lightly on an unseen step, extending one open fingertip softly to greet suspended streams of glowing paint while smiling bright toward the drifting streaks off to the side. High overhead, electric bursts of neon magenta pigment erupt cleanly against saturated teal space. Along the left side, bright yellow petals float weightlessly inside sweeping turquoise acrylic arcs painted with crisp edges. Below her seat, glossy droplets of vivid cyan scatter smoothly across clean minimal ground catching soft specular shine. Neon warm-pink highlights pop dynamically against cool turquoise shadows in lively vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits perched lightly sideways, reaching one hand playfully toward floating streaks of vivid pigment while looking happily off toward the left. Overhead, bursts of bright magenta paint splash dynamically across a saturated teal background. Floating yellow petals drift beside glossy turquoise arcs along the left flank, anchored by crisp cyan paint droplets glistening below. Electric neon pink warmth contrasts sharply with cool cyan depths inside a vibrant vertical portrait with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.84,
-      0.78
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "electric lemon acrylic paint splatters bursting along left border",
+        "caption": "neon magenta paint splatter bursting across vibrant teal canvas",
         "bbox": [
-          0.14,
+          0.01,
           0.03,
-          0.68,
-          0.22
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hot pink diagonal strokes and drifting petals on right side",
+        "caption": "floating electric yellow petal suspended within graphic ink halo",
         "bbox": [
-          0.18,
-          0.76,
-          0.72,
-          0.96
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "geometric prism shards and ink drips near bottom canvas edge",
+        "caption": "glossy turquoise acrylic arc curling through crisp white air",
         "bbox": [
-          0.85,
-          0.08,
-          0.97,
-          0.92
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "scattered bright cyan paint droplets glistening on flat plane",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

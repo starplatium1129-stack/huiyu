@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "viviana_knight_chapel_candle_prayer",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 687,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "单膝跪于暗红长毯上低头双手合十，静穆凝视膝前横放的细剑与烛光。",
-    "camera": "略低角度广角对称偏斜抓拍，突出教堂穹顶与纵深感。",
+    "action": "单膝跪于暗红长毯上，低头双手合十轻抵心口，静穆凝视膝前横放于石阶上的长剑与摇曳烛光",
+    "camera": "竖幅微俯斜角构图，浅景深虚化圣坛烛台与彩窗，暖金烛火与冷暗石影柔和交融",
     "category": "圣堂祈愿",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -20,36 +20,38 @@
     "mood": "庄严、圣洁、安静而充满信仰力量。",
     "negativeTokens": [],
     "outfitId": "candle_knight_armor",
-    "promptProse": "She kneels on one knee along a faded crimson carpet runner before a grand stone altar, clasping her hands softly with bowed head while looking down toward a slender rapier resting cleanly beside her. Clusters of glowing beeswax candles line brass tiered holders flanking the altar steps, alongside a small silver censer and a leather-bound prayer book. Quiet ceremonial details scatter lightly across the cold flagstones, including melted wax drippings, a folded linen cloth near her feet, and delicate drifts of cooling incense smoke. To the left rise soaring ribbed gothic pillars bathed in tall amber candle tiers, while massive stained-glass lancet windows glowing faintly with pale blue dawn light tower across the background right. Warm golden candlelight cuts brightly against deep cobalt cathedral shadows as incense threads drift upward, framed in a low-angle three-quarter view, candid wide shot with majestic depth of field.",
+    "promptProse": "She kneels reverently on one knee atop a thick crimson sanctuary runner, bowing her head with both hands pressed gently together before her heart while gazing downward toward a steel blade resting flat on the smooth step ahead. High overhead, towering ribbed stone arches cradle warm gilded apse tracery illuminated faintly by distant dawn. Tall wrought-iron taper candelabras flicker steadily along the outer left and right edges, dripping pale pools of warm light. Across the bottom edge, cool carved limestone step treads meet the plush woven border of the deep red aisle carpet. Golden fluttering candle flames balance softly against cool predawn slate shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "gothic cathedral",
-      "crimson carpet runner",
-      "kneeling on one knee",
-      "head bowed",
+      "1girl",
+      "solo",
+      "kneeling",
+      "crimson runner",
+      "folded hands",
       "looking down",
-      "slender rapier",
-      "stone altar",
-      "beeswax candles",
-      "brass candle holders",
-      "silver censer",
-      "prayer book",
-      "melted wax",
-      "folded linen cloth",
-      "incense smoke",
-      "ribbed stone pillars",
-      "stained-glass windows",
-      "blue dawn light",
-      "golden candle glow",
-      "cobalt shadows",
-      "solemn serenity",
-      "vertical architecture",
-      "fantasy chapel",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "majestic scale",
-      "warm cool contrast",
-      "stone flagstones"
+      "serene expression",
+      "gothic chapel",
+      "ribbed arches",
+      "dawn light",
+      "wrought-iron candelabra",
+      "warm candles",
+      "limestone steps",
+      "resting blade",
+      "solemn mood",
+      "quiet prayer",
+      "warm-cool contrast",
+      "dramatic shadows",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed masonry",
+      "peaceful atmosphere",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "reflective moment",
+      "soft haze"
     ],
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -67,39 +69,48 @@
     ],
     "timeOfDay": "破晓黎明",
     "title": "薇薇安娜 · 骑士圣堂的烛光祷念",
-    "animaCaption": "She kneels on a crimson runner before a stone altar, hands clasped and head bowed toward a slender rapier nearby. Tiered brass holders filled with beeswax candles flank the steps beside a silver censer and prayer book. Melted wax drops, a folded linen cloth near her feet, and curling incense smoke texture the flagstones. Ribbed gothic pillars rise left, while towering stained-glass windows glow pale blue in the upper background right. Golden candlelight meets deep cobalt dawn shadows as incense rises, captured in a low-angle candid wide shot.",
+    "animaCaption": "She kneels reverently on one knee atop a crimson carpet runner, bowing her head slightly with folded hands held near her heart as she contemplates a resting blade placed horizontally on the step below. High overhead, gothic ribbed arches frame pale golden dawn light. Tall wrought-iron candelabras glow quietly along the left and right margins. Weathered limestone steps border the lower foreground. Flickering warm candlelight contrasts cleanly against cool blue stone shadows in vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.32,
       0.28,
-      0.86,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tiered brass candelabra covered in glowing beeswax candles",
+        "caption": "vaulted gothic apse archway",
         "bbox": [
-          0.36,
-          0.04,
-          0.72,
-          0.24
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall stained-glass lancet windows glowing with blue dawn light",
+        "caption": "tall wrought-iron candelabra",
         "bbox": [
-          0.06,
-          0.56,
-          0.36,
-          0.9
-        ]
-      },
-      {
-        "caption": "slender rapier resting horizontally beside crimson carpet edge",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.14,
-          0.88,
-          0.42
+          0.17
+        ]
+      },
+      {
+        "caption": "glowing brass taper holder",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered carved limestone step",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

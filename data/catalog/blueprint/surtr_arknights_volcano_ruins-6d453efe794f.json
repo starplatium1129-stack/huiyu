@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_volcano_ruins",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 518,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "半跪倚在焦黑石柱边扶剑回望侧方，远处熔岩裂谷间巨大暗影若隐若现",
-    "camera": "低角度广角构图，兼顾前方人物与远方熔岩巨人轮廓",
+    "action": "半跪倚靠在焦黑玄武岩石柱旁，双手交叠稳扶扎入岩缝的长剑剑柄，侧首冷冽凝视裂谷远方",
+    "camera": "低机位宽幅横构图，熔岩火光映亮轮廓，火橙与暮紫强对比",
     "category": "泰拉自然",
     "characterId": "surtr_arknights",
     "coverageTags": [
@@ -16,39 +16,43 @@
     "description": "黄昏的火山熔岩裂隙遗迹热浪翻涌，她半蹲在黑曜石断柱旁，单手按住肩旁炙热的巨剑柄，侧首望向远处裂谷中升腾的巨影。",
     "id": "surtr_arknights_volcano_ruins",
     "lighting": "地底涌出的炽烈熔岩橙光与黄昏紫红云层在焦黑石面上交错燃烧",
-    "location": "萨卡兹火山熔岩裂隙遗迹",
+    "location": "黄昏赤红云层下的萨卡兹火山熔岩裂隙遗迹",
     "mood": "宏大、炽烈、史诗感压迫",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "She crouches low beside a fractured basalt pillar with one hand gripping the blazing hilt of a colossal sword resting across the stone edge, looking off to the side toward the chasm. Cracked volcanic flagstones glow orange along deep fissures beside weathered ruin tablets and cooling obsidian shards. Drifting cinders, swirling ash flakes, and tumbled gravel pile unevenly across the foreground ledge. Jagged ruin arches frame the left ridge while molten rivers and the colossal shadowy silhouette of a flame giant loom across the right horizon. Fiery underglow clashes against indigo dusk smoke and rising sparks in a sweeping low-angle wide shot with deep focus.",
+    "promptProse": "She kneels on one knee beside a fractured basalt column, gripping the heavy pommel of a tall dark greatsword planted upright into cracked volcanic stone while gazing sharply toward the smoldering canyon side. Fine gray ash drifts across jagged obsidian ledges warmed from below by glowing fissures of molten amber magma. Collapsed ancient stone arches tilt across the rugged ravine, their weathered carvings rimmed in flickering orange firelight. Thick twilight clouds tinged deep violet roll heavily above the distant volcanic ridge, absorbing the fading sunset. Warm molten lava glow contrasts against cool indigo dusk shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "crouching",
-      "looking to the side",
-      "blazing sword",
-      "basalt pillar",
-      "volcano ruins",
-      "lava fissures",
-      "obsidian shards",
-      "weathered tablets",
-      "stone arches",
-      "molten river",
-      "flame giant silhouette",
-      "rising sparks",
-      "drifting cinders",
-      "ash smoke",
-      "volcanic rock",
-      "foreground gravel",
-      "dusk clouds",
-      "indigo twilight",
-      "orange magma glow",
-      "high contrast",
-      "heat haze",
-      "epic scale",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "fantasy landscape"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "kneeling",
+      "one knee",
+      "greatsword",
+      "sword hilt",
+      "resting on pillar",
+      "looking away",
+      "side view",
+      "volcano",
+      "lava",
+      "ruins",
+      "basalt",
+      "ash",
+      "dusk",
+      "sunset",
+      "clouds",
+      "dramatic lighting",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "epic",
+      "dark stone",
+      "embers",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,8 +70,43 @@
       "wide_shot"
     ],
     "timeOfDay": "黄昏",
-    "title": "史尔特尔 · 熔岩遗迹的烈焰余光",
+    "title": "史尔特尔 · 熔岩遗迹的余晖",
     "compositionIntent": "group",
-    "animaCaption": "She crouches by a fractured basalt pillar gripping a blazing sword across the stone, looking aside toward the chasm. Glowing volcanic cracks split weathered slabs beside ruin tablets and obsidian shards. Drifting cinders, ash flakes, and gravel scatter along the ledge. Ruin arches frame the left ridge, while lava rivers and a looming shadowy giant rise on the right. Orange magma light collides dramatically with indigo dusk smoke in a sweeping low-angle wide shot with deep atmospheric focus."
+    "animaCaption": "She rests in a half-kneeling stance beside a scorched basalt pillar, both hands braced firmly atop the hilt of a planted greatsword while looking intensely sideways across the canyon. Cracked volcanic rock glows softly from deep magma veins drifting with faint ash. Crumbling ancient stone ruin arches stretch steadily into smoky twilight mist across the steep wide volcanic ravine. Warm amber lava light contrasts against cool violet dusk skies in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "fractured ancient basalt stone arch",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing crack of molten amber lava",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "heavy violet dusk volcanic cloud bank",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

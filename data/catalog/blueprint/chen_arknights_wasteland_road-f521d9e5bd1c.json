@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_wasteland_road",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 647,
   "createdAt": null,
-  "updatedAt": "2026-11-21T19:19:41.751431800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "背负双剑，逆风独行",
+    "action": "她安静坐在古道旁一块风化的灰白巨石上，双手稳稳扶住横放于身前石沿的双柄长剑剑鞘，微微仰头望向被落日染红的远方峡谷云层。",
     "adult": false,
-    "camera": "three quarter view, cowboy shot",
+    "camera": "宽幅横向黄昏远景，人物居于画面右侧，左侧铺展蜿蜒砂石路、枯黄灌木与苍茫远山，浅景深营造辽阔孤寂。",
     "category": "泰拉旅路",
     "characterId": "chen_arknights",
     "coverageTags": [
@@ -17,34 +17,47 @@
     "description": "辞去警服后的泰拉荒原，残阳如血。身着行者风衣的陈背负双剑孑然独行，风沙掠过墨绿色双马尾与龙尾，身影在古道尽头挺拔如松——「龙门的陈警司已经留在昨天了。前路还长，走吧。」",
     "id": "chen_arknights_wasteland_road",
     "lighting": "落日红光照亮夹克迎风的一侧，远崖沉在冷影里",
-    "location": "泰拉荒原古道",
+    "location": "黄昏疾风吹拂的荒原碎石古道",
     "mood": "苍凉坚毅",
     "negativeTokens": [
       "city buildings"
     ],
     "outfitId": "wayfarer_wanderer",
-    "promptProse": "Ch’en walks into the wind toward a broken sandstone arch on an ancient road through the Terran badlands. She glances back over one shoulder, leaving both sword handles visible above her dusty sage-green hooded jacket. The black scabbard crosses the shorter red one between her shoulders. Wind tugs at her ribbons, and the rust-red sunset picks out the grit at the edge of the rutted track. The path curls through the arch and toward blue-shadowed cliffs.",
+    "promptProse": "She sits steadily on a weathered gray boulder beside the dusty trail, bracing both hands squarely along the twin dark scabbards resting across the stone surface while she gazes sideways toward the sunset-lit canyon rim with resolute calm. Packed ochre gravel winds between dry tussock grass and wind-carved rock outcrops along the barren highland ridge. Across the middle valley, crumbling stone road markers fade slowly into trailing ribbons of golden evening dust. Far beyond, jagged desert mesas layer into muted violet haze beneath sweeping streaked clouds. Warm burnt-orange sunbeams graze the ridge edges against cool slate shadows pooling in the gullies, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "looking back",
-      "over shoulder",
-      "sword on back",
-      "multiple swords",
-      "scabbard",
-      "sheathed",
-      "wasteland",
-      "dirt road",
-      "ruins",
-      "arch",
-      "cliff",
-      "rock",
-      "walking",
-      "wind",
-      "dust",
-      "sunset",
-      "red sky",
-      "cowboy shot"
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "seated on boulder",
+      "resting on scabbard",
+      "looking sideways",
+      "resolute expression",
+      "side profile",
+      "wasteland road",
+      "weathered rock",
+      "sheathed sword",
+      "dry grass",
+      "winding trail",
+      "desert mesa",
+      "dust haze",
+      "dusk clouds",
+      "golden sunset",
+      "open valley",
+      "outdoor",
+      "warm copper light",
+      "cool slate shadow",
+      "dramatic contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "gritty gravel texture",
+      "atmospheric scale",
+      "natural grain"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dirt road",
       "ruins",
@@ -54,7 +67,42 @@
       "sunset"
     ],
     "timeOfDay": "黄昏",
-    "title": "陈 · 荒野古道独行",
-    "animaCaption": "As she heads toward the sandstone arch, Ch'en glances back over her shoulder. A black scabbard and a red scabbard cross high on her jacket, their two hilts visible above her shoulders."
+    "title": "陈 · 荒野古道的暮色驻足",
+    "animaCaption": "A candid wide horizontal dusk scene shows her seated calmly atop a flat weathered boulder beside a rocky desert road, hands resting securely on two sheathed blades laid across the stone as she looks sideways across the open valley. Dry brush and scattered pebbles line the winding dirt track stretching far toward distant mesas. Layered rock ridges fade gently into dusty violet haze beneath dramatic glowing sunset clouds. Warm copper sunlight balances cool blue canyon shadows, capturing frontier solitude with a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered stone trail marker planted steadily along dusty curve",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "cluster of dry wind-swept highland scrub clinging to gravel bank",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "layered red sandstone canyon ridge glowing beneath streaked dusk clouds",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

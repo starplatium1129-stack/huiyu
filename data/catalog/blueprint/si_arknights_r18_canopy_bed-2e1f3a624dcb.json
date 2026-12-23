@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_canopy_bed",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1769,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "si_arknights_r18_canopy_bed",
     "characterId": "si_arknights",
-    "title": "罗帐深宵 · 雕花软榻的烛影微澜",
+    "title": "祀 · 雕花软榻的烛影微澜",
     "category": "成人",
     "action": "半倚在松软床褥与靠枕间，指尖轻触软被边缘，低眸望向榻旁烛火",
     "location": "幽静古风私密寝殿的雕花罗帐软榻",
     "timeOfDay": "深夜",
     "lighting": "暖红案头烛光与窗外淡青月色在纱帐间交融",
-    "camera": "微斜高机位广角构图，朦胧柔焦景深",
+    "camera": "竖屏微斜高视角抓拍，柔焦呈现朦胧烛影与罗帐层次",
     "mood": "暧昧静谧、古典幽微的深夜氛围",
     "adult": true,
     "sampleRating": "R15",
     "description": "深夜幽静的古风闺房雕花软榻间，她半倚在堆叠的软枕与微皱锦被上，指尖轻捻被角，视线微垂望向榻边矮几上跳动的红烛暖焰。",
     "outfitId": "nsfw_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",
@@ -33,73 +33,74 @@
       "moonlight"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "reclining",
-      "leaning back",
-      "looking to the side",
-      "off-camera gaze",
-      "carved canopy bed",
-      "stacked cushions",
-      "soft blankets",
-      "sheer curtains",
-      "lacquered tray",
-      "porcelain teapot",
-      "brass incense burner",
-      "incense smoke",
-      "folded linen cloth",
-      "carved hairpin",
-      "stitched booklet",
-      "candlestick",
-      "melted wax",
-      "fallen petal",
-      "folding screen",
-      "lattice paper window",
-      "polished floorboards",
-      "warm candlelight",
-      "cool moonlight",
-      "crimson shadows",
-      "vintage chamber",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "canopy bed",
+      "pillows",
+      "touching quilt",
+      "looking down",
+      "candlelight",
+      "traditional bedroom",
+      "carved wood",
+      "sheer canopy",
+      "brass candlestick",
+      "warm amber light",
+      "cool deep shadows",
+      "night",
+      "quiet chamber",
+      "soft bokeh",
+      "shallow depth of field",
+      "dreamy mood",
+      "intimate atmosphere",
+      "lacquer wood",
+      "candid framing",
+      "peaceful expression",
+      "soft focus",
+      "high angle",
+      "golden glow",
+      "restful night"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines against stacked silk cushions and rumpled blankets on a carved wooden canopy bed late at night, her gaze turned sideways toward the flickering candle flame on the bedside table. Sheer crimson bed curtains are swept partly aside, revealing a low lacquered tray holding a porcelain teapot, a brass incense burner curling pale smoke, and a folded linen cloth. A carved hairpin lies forgotten beside an open stitched booklet, faint wax drips pool at the candlestick base, and a stray petal rests near the dark mattress frame. To the left a painted folding screen fades into deep shadow, while on the right a lattice paper window lets silver moonlight spill across polished floorboards toward the background corner. Warm candlelight glows against cool lunar blue hues as thin incense ribbons drift upward in a slightly elevated candid wide shot with depth of field.",
-    "animaCaption": "She reclines against soft stacked cushions and rumpled blankets on a carved canopy bed at night, looking sideways toward a flickering bedside candle. Parted crimson bed curtains frame a low lacquered tray with a porcelain teapot, a brass incense burner, and a folded linen cloth. A hairpin rests near a stitched booklet, wax pools beside the brass holder, and one fallen petal sits near the frame. A painted folding screen fills the shadowed left side, while moonlight filters through a paper lattice window on the right. Warm candle glow meets cool silver moonlight as smoke curls in a slightly elevated candid wide shot.",
+    "promptProse": "She reclines gently among plump embroidered bolsters inside the quiet carved canopy bed, resting relaxed fingertips lightly along the folded quilt border while lowering her dreamy gaze toward flickering golden candlelight beside the rail. High above, intricately carved dark timber beams suspend pale cascading gauze curtains softly tinted by warm amber radiance. Along the serene recessed chamber alcove, hushed nocturnal shadows lend deep painterly quietude to aged lacquer woodwork. Down beside the lower frame rest a tall brass candlestick holding a steady glowing taper and a small folded silk cushion edge. Warm amber candle illumination contrasts cool deep violet shadows in a hushed vertical candid perspective softened by dreamy shallow depth of field.",
+    "animaCaption": "She leans softly against thick soft pillows inside a carved wooden canopy bed, touching the folded quilt rim gently as her quiet eyes lower toward glowing bedside candlelight. Airy pale curtains drape overhead beneath ornate dark timber beams bathed in golden flame haze. Along the lower bed rail stand a gleaming brass candlestick and softly folded patterned bedding layers. Warm amber flame light balances deep cool night shadows in an intimate vertical candid scene with silky shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass incense burner and glowing candle with melted wax on a low lacquered bedside table",
+        "caption": "ornate carved dark canopy beam",
         "bbox": [
-          0.54,
-          0.74,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "painted wooden folding screen resting softly lit in the left corner",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.78,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sheer crimson canopy curtain gathered beside a carved timber bedpost",
+        "caption": "tall gleaming brass candlestick",
         "bbox": [
-          0.06,
-          0.76,
-          0.48,
-          0.95
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded pale quilt corner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

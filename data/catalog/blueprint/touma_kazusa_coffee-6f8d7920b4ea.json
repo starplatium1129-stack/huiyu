@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_coffee",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2384,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "touma_kazusa_coffee",
     "characterId": "touma_kazusa",
@@ -16,79 +16,89 @@
     "action": "坐在窗边木椅上双手捧着温热的黑咖啡杯，静静望着窗外渐渐停下的雪花，暂时没有翻开面前的乐谱",
     "timeOfDay": "afternoon",
     "lighting": "overcast window light",
-    "camera": "wide side-angle cafe table composition through subtle glass reflections toward the snowy street outside",
+    "camera": "竖屏微侧斜拍抓拍，窗外落雪与室内黑咖啡呈现宁静层次",
     "mood": "休息",
-    "promptProse": "Seated beside a broad pane window inside a hushed afternoon cafe, she cups a warm ceramic mug of dark coffee between both palms. Her calm, distant gaze follows the last stray snowflakes drifting past the frost-edged glass toward the quiet pavement outside. A closed sheet music folio and a fountain pen rest untouched beside a small porcelain saucer on the polished walnut tabletop. Pale overcast winter daylight blends with the soft amber spill of a pendant lamp overhead, sketching crisp curls of steam rising from the brew. Blurred wooden booths, espresso glass jars, and quiet street trees outside create a contemplative, refined winter sanctuary.",
+    "promptProse": "She sits quietly in the curved wooden cafe chair beside the booth window, wrapping both palms calmly around a warm mug of black coffee while gazing peacefully out toward slowing afternoon snowfall. Overhead, warm hanging glass pendants glow dimly against muted timber-paneled café walls bathed gently in calm winter dusk. On the right, broad condensation-edged glass panes overlook quiet snowy streetlamps framed softly beneath overcast pearl skies. Below her resting elbows, a sleek dark tabletop holds closed cream sheet music resting neatly beside a ceramic saucer. Warm interior cafe amber contrasts crisp snowy daylight blue in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "seated",
-      "cafe window",
+      "solo",
+      "vertical composition",
+      "cafe",
+      "coffee shop",
+      "winter afternoon",
+      "snowing",
+      "window seat",
+      "sitting",
+      "wooden chair",
       "holding mug",
       "black coffee",
-      "ceramic cup",
-      "rising steam",
-      "looking outside",
-      "quiet expression",
+      "looking out window",
+      "looking away",
+      "calm expression",
       "sheet music",
-      "fountain pen",
-      "porcelain saucer",
-      "walnut table",
-      "frost on glass",
-      "falling snow",
-      "overcast daylight",
-      "pendant lamp",
-      "amber interior",
-      "cool exterior",
-      "winter afternoon",
-      "wooden booth",
-      "side angle",
-      "wide framing",
+      "saucer",
+      "glass pendant",
+      "timber wall",
+      "snowy street",
+      "streetlamp",
+      "condensation",
+      "warm amber",
+      "cool snow blue",
+      "serene",
+      "cozy",
+      "candid",
       "shallow depth of field",
-      "high detail",
-      "calm atmosphere",
-      "soft reflections",
-      "photo background",
-      "muted palette"
+      "blurred background",
+      "photo background"
     ],
-    "animaCaption": "She sits comfortably at a polished walnut booth by a large cafe window, cradling a ceramic mug of black coffee with both hands. Her serene gaze drifts past the frost-rimmed glass toward delicate snowflakes tapering off above the quiet winter street. Beside her saucer lies an unopened sheet music binder paired with a slim dark pen resting still on the wood. Soft overcast daylight mingles with warm overhead pendant light, illuminating faint tendrils of steam rising above the mug. Muted espresso tones and layered window reflections create a peaceful, introspective afternoon mood.",
+    "animaCaption": "She rests calmly beside a cozy cafe window, holding a steaming black coffee cup warmly with both hands while gazing thoughtfully out at tapering winter snow. Warm glass pendant lights brighten muted wooden paneling softly overhead. Wide frosty windowpanes on the right frame silent snow-dusted lampposts outside. Dark tabletop grain supports closed sheet music calmly below inside this serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
-      0.26,
-      0.88,
-      0.6
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "coffee mug",
+        "caption": "warm hanging glass pendants glowing softly against wood paneling",
         "bbox": [
-          0.5,
-          0.44,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "frost-edged cafe window overlooking tapering afternoon snowfall",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "silent snowy streetlamp glowing faintly beyond misty glass",
+        "bbox": [
           0.66,
-          0.58
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "sheet music",
+        "caption": "dark wooden cafe table holding closed cream sheet music",
         "bbox": [
-          0.68,
-          0.54,
           0.88,
-          0.82
-        ]
-      },
-      {
-        "caption": "cafe window",
-        "bbox": [
-          0.04,
-          0.02,
-          0.68,
-          0.52
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

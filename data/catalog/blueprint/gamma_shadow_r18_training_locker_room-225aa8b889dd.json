@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_r18_training_locker_room",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2828,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "gamma_shadow_r18_training_locker_room",
     "characterId": "gamma_shadow",
@@ -12,12 +12,12 @@
     "title": "伽玛 · 训练场更衣室的战后小憩",
     "category": "头脑特化",
     "description": "训练结束的更衣室里，伽玛背靠金属柜门拉开史莱姆战服的前襟散热，汗水顺着锁骨滑下。理论满分的她今天又摔了三跤——但拉链拉开的那一刻，精灵的身段可一点都不“最弱”。",
-    "recommendedSize": "1536x960",
-    "location": "白天光影安静的阴影庭园训练场更衣室",
+    "recommendedSize": "1024x1536",
+    "location": "白天光影安静的训练场更衣室",
     "action": "疲惫地靠坐在木质长凳上，一手轻抵额角平复呼吸，另一手搭在身旁微敞的金属储物柜边，微仰头望向高窗斜射入室的光束",
     "timeOfDay": "白天",
     "lighting": "yellow work lamps and a shaft of daylight in the locker room",
-    "camera": "quiet diagonal interior framing inside a dimly lit sunlit locker room",
+    "camera": "竖构图长凳斜侧微仰中近景，浅景深虚化高窗光束与金属储物柜，营造安静休息感",
     "mood": "野性反差",
     "sceneTags": [
       "locker_room",
@@ -26,36 +26,37 @@
       "sweat",
       "training"
     ],
-    "promptProse": "Inside a hushed training locker room after intense drills, she leans back heavily against a row of cool slate metal lockers while seated along a narrow wooden bench. Her right fingertips brush lightly across her flushed brow to calm her uneven breathing, while her left hand rests weakly against the smooth bench plank beside a glass water bottle. She tilts her head slightly upward with parted lips and half-lidded eyes, watching dust motes swirl leisurely inside a pale sunbeam slanting down from high clerestory vents. Row upon row of neatly closed steel doors, hanging training wooden swords in a distant rack, and faint sweat glinting softly along her neck capture realistic exertion. Clean cool shadow tones balance warm afternoon glare, crafting a quiet, intimate moment of well-earned rest.",
+    "promptProse": "She sits exhausted on the slatted wooden bench, leaning one temple lightly into her palm to steady her breathing while her other hand rests flat on the cool bench edge, gazing upward toward slanted daylight. Above her, narrow high clerestory windows admit crisp angled sunbeams illuminating floating dust motes against pale concrete walls. On the bottom left, an open brushed steel locker door reflects subtle shadows beside smooth matte painted louvers. On the bottom right, a neatly folded cotton gym mat rests flat beside worn wooden bench supports. Warm sunlight shafts contrast with cool brushed-steel shadows from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "solo",
       "1girl",
-      "seated",
-      "leaning back",
+      "solo",
+      "sitting",
       "wooden bench",
+      "resting",
       "hand on forehead",
-      "flushed face",
-      "looking upward",
-      "tired relief",
-      "parted lips",
-      "locker room",
-      "metal lockers",
-      "water bottle",
-      "training room",
-      "clerestory window",
-      "dust motes",
-      "sunbeam",
-      "sweat glisten",
-      "polished floor",
-      "deep shadows",
+      "looking up",
+      "looking away",
+      "tired expression",
       "daytime",
-      "diagonal light",
-      "cool slate tones",
-      "warm highlights",
-      "quiet mood",
-      "intimate rest",
-      "fantasy academy",
-      "depth of field"
+      "locker room",
+      "clerestory window",
+      "sunbeams",
+      "dust motes",
+      "concrete wall",
+      "steel locker",
+      "slatted wood",
+      "rolled mat",
+      "warm light shaft",
+      "cool steel shadow",
+      "quiet pause",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural light",
+      "fine grain",
+      "calm"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -69,39 +70,39 @@
       "sweaty skin"
     ],
     "nsfwProse": "",
-    "animaCaption": "She sits exhausted on a narrow wooden bench leaning back against cool steel lockers inside a quiet training room. One hand brushes lightly across her damp brow as she steadies her breathing while the other rests beside a water bottle. Her head tilts upward, eyes half-closed in peaceful relief as she watches sunlit dust drift down from high narrow windows. Neat rows of slate metal lockers and soft floor reflections recede quietly into deep cool afternoon shadows. Warm diagonal shafts of daylight lend the restful locker room an understated, intimate stillness.",
+    "animaCaption": "A grounded vertical composition frames her resting on a wooden bench, pressing one hand softly to her forehead while gazing up toward crisp daylight entering from high windows above. Pale concrete walls and narrow clerestory glass cut bright diagonal beams across the upper space. Across the lower edge, a brushed steel locker door anchors the left corner while a rolled cotton mat sits neatly on the right bench end. Warm sunbeams balance cool slate metallic shadows, photographed from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a row of cool slate metal storage lockers lining the wall",
+        "caption": "high clerestory windows casting angled sunbeams",
         "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.84,
-          0.36
-        ]
-      },
-      {
-        "caption": "a clear glass water bottle resting along the wooden locker bench",
-        "bbox": [
-          0.64,
-          0.6,
-          0.88,
-          0.78
-        ]
-      },
-      {
-        "caption": "a warm diagonal sunbeam streaming down from high clerestory windows",
-        "bbox": [
-          0.04,
-          0.56,
-          0.54,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "brushed steel locker door with louvers",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "neatly rolled cotton mat on bench",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

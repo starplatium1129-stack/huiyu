@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_office_midnight_rest",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2016,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "restday_knit",
@@ -62,28 +62,28 @@
       {
         "caption": "desk lamp",
         "bbox": [
-          0.2,
-          0.08,
-          0.62,
-          0.28
+          0.24,
+          0.01,
+          0.6,
+          0.26
         ]
       },
       {
         "caption": "paper stacks",
         "bbox": [
-          0.56,
-          0.64,
-          0.82,
-          0.9
+          0.62,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "observation window",
         "bbox": [
-          0.1,
-          0.36,
-          0.44,
-          0.88
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       }
     ]

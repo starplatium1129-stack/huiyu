@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_bath",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 7,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "raiden_shogun_r18_bath",
     "title": "雷电将军 · 天守阁汤殿的夜色水汽",
@@ -15,7 +15,7 @@
     "action": "优雅侧倚在温热石砌池沿上，单臂轻搭暗色青石，微扬下颌闭目任水汽拂过面颊与肩头",
     "timeOfDay": "夜晚",
     "lighting": "warm steam and soft violet lantern glow",
-    "camera": "Low tranquil water-level horizontal shot across dark stone bath",
+    "camera": "竖屏低角度静谧水景视角，突出暗色青石与缭绕雾气",
     "mood": "冷艳与氤氲水汽",
     "sceneTags": [
       "japanese_bath",
@@ -30,40 +30,41 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Inside the hushed stone bathhouse of the castle keep at night, she reclines gracefully beside the dark basalt rim with one forearm draped smoothly over the wet edge. Lifting her chin gently against the drifting steam, she lets her deep violet gaze rest along the trembling amber reflections gliding across the mineral water. Thick curls of pale mist rise between dark cedar pillars and carved stone lanterns set neatly into mossy recesses along the courtyard wall. Fallen violet petals float slowly around the rippling edge of the pool, carrying quiet elegance across the mirror-dark surface. Warm lantern glow meets cool blue night air streaming through the high slatted eaves, evoking serene, regal stillness.",
+    "promptProse": "She reclines gracefully sideways against the warm stone rim of a deep thermal bath, resting one arm calmly along dark basalt while lifting her chin slightly with eyes softly closed amid gentle rising vapor. Above her, soft ribbons of translucent steam drift smoothly beneath heavy shadowed cedar rafters receding into quiet night. At the lower left, sleek dark blue-stone edging glistens calmly with crisp warm beads of condensed mist. At the lower right, glassy calm bathwater mirrors faint ripples of deep amethyst lantern light across serene darkness. Cool midnight violet tones soften faint amber moisture highlights in a hushed vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "reclining",
-      "leaning on rim",
-      "resting arm",
-      "looking aside",
-      "off-camera gaze",
-      "serene expression",
+      "resting",
+      "eyes closed",
       "chin up",
-      "hot spring",
+      "serene",
+      "regal",
+      "indoor",
       "stone bath",
-      "basalt rim",
-      "rising steam",
-      "rippling water",
-      "floating petals",
-      "stone lantern",
-      "cedar pillars",
-      "mossy rocks",
-      "castle bathhouse",
+      "hot spring",
+      "onsen",
       "night",
-      "amber reflections",
-      "cool blue shadows",
-      "lantern glow",
-      "misty air",
-      "tranquil mood",
-      "low angle",
-      "cinematic lighting",
-      "fantasy architecture",
-      "regal stillness"
+      "steam",
+      "mist",
+      "basalt rim",
+      "dark stone",
+      "cedar beams",
+      "calm water",
+      "ripples",
+      "violet glow",
+      "amber hint",
+      "tranquil",
+      "quiet",
+      "luxury",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -74,48 +75,39 @@
     "adultArtistHint": "@tiv",
     "outfitId": "bath_unclothed",
     "sampleRating": "R15",
-    "animaCaption": "She rests sideways along the wet dark basalt rim of an indoor castle hot spring at night, draping one arm calmly over the stone edge. Her chin lifts slightly as translucent ribbons of warm steam drift upward, while her violet gaze drifts peacefully across flickering water reflections. Carved stone lanterns, dark cedar beams, and mossy rock walls enclose the quiet bath chamber in dignified stillness. A few pale blossoms float lazily across the dark rippling surface beside the tiled steps. Golden lantern light contrasts softly with cool midnight air beneath the high timber eaves, creating a refined nocturnal sanctuary.",
+    "animaCaption": "She rests serenely along the smooth edge of a dark stone bath, draping one arm across damp basalt while raising her chin peacefully with closed eyes inside swirling warm vapor. Soft translucent pale bath steam rises gracefully beneath heavy dark cedar ceiling beams overhead. Glistening dark basalt anchors bottom left beside calm violet-lit mineral water on the right. Cool nocturnal purple glows soften faint amber highlights in a tranquil vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.84,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wet dark basalt rim of hot spring pool",
+        "caption": "drifting pale bath steam curling quietly beneath dark cedar ceiling beams",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.96,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "glowing carved stone lantern in mossy recess",
+        "caption": "smooth dark basalt pool rim glistening softly with clear moisture droplets",
         "bbox": [
-          0.16,
-          0.72,
-          0.54,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "floating pale petals on dark rippling water",
+        "caption": "mirror-calm thermal mineral water reflecting faint muted violet lantern glow",
         "bbox": [
-          0.7,
-          0.14,
-          0.94,
-          0.62
-        ]
-      },
-      {
-        "caption": "dark cedar pillar framing upper eaves",
-        "bbox": [
-          0.02,
-          0.04,
-          0.76,
-          0.18
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

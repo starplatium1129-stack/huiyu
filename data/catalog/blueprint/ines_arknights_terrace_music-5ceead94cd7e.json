@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_terrace_music",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2875,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ines_arknights_terrace_music",
     "characterId": "ines_arknights",
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "glass water carafe and wine glass on low stone plinth",
+        "caption": "glass water carafe",
         "bbox": [
           0.64,
           0.14,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "quiet garden hedges and cypress trees in indigo dusk",
+        "caption": "quiet garden hedges",
         "bbox": [
           0.22,
           0.66,

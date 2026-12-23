@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_casino_bunny_vip_beaming_smile",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 938,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "优雅倚靠在抛光大理石吧台边，一手托着银质鸡尾酒托盘，另一手轻抬向侧方致意，唇边洋溢明媚笑意",
     "camera": "slightly low three-quarter perspective framing the curved marble bar and towering chandelier reflections",
@@ -74,28 +74,28 @@
       {
         "caption": "polished silver tray holding two chilled crystal coupes",
         "bbox": [
-          0.4,
-          0.56,
-          0.58,
-          0.8
+          0.15,
+          0.68,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "curved marble bar counter with gleaming brass rail",
         "bbox": [
-          0.6,
-          0.05,
-          0.98,
-          0.95
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tiered crystal chandelier casting golden light overhead",
         "bbox": [
-          0.02,
-          0.18,
-          0.24,
-          0.82
+          0.01,
+          0.03,
+          0.13,
+          0.97
         ]
       }
     ]

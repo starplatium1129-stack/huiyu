@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_luxury_suite_morning_cuddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2165,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "st_louis_luxury_suite_morning_cuddle",
     "characterId": "st_louis_azur",
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "walnut nightstand with a ceramic coffee mug, rose vase, and brass clock",
+        "caption": "walnut nightstand with a ceramic coffee mug, rose vase",
         "bbox": [
           0.46,
           0.73,
@@ -97,7 +97,7 @@
         ]
       },
       {
-        "caption": "tall glass window opening onto soft bright clouds and distant city rooftops",
+        "caption": "tall glass window opening onto soft bright clouds",
         "bbox": [
           0.08,
           0.72,

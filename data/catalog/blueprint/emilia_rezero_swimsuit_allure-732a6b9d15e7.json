@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3222,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "emilia_rezero_swimsuit_allure",
     "characterId": "emilia_rezero",
@@ -83,28 +83,28 @@
       {
         "caption": "luminous floating crystalline ice snowflake above hands",
         "bbox": [
-          0.43,
-          0.41,
+          0.23,
+          0.01,
           0.59,
-          0.58
+          0.29
         ]
       },
       {
         "caption": "clear turquoise lagoon shallows with sandy seabed ripples",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
+          0.61,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "distant sunlit green coastal headlands across bay",
         "bbox": [
-          0.24,
-          0.68,
-          0.48,
-          0.97
+          0.23,
+          0.7,
+          0.59,
+          0.99
         ]
       }
     ]

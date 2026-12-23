@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_nsfw_locker_room_rain_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 366,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iroha_nsfw_locker_room_rain_solo",
     "title": "一色彩羽 · 暴雨器材室的雨声独处",
@@ -15,7 +15,7 @@
     "action": "坐在略湿的木质长椅上微侧身体，一手轻撑椅面边缘，安静望向雨雾朦胧的高窗与滴水玻璃",
     "timeOfDay": "放学后的雨天",
     "lighting": "高窗渗入的阴天冷灰雨光与走廊微弱暖灯交错，映亮湿润水泥地面与金属储物柜",
-    "camera": "略低斜侧广角抓拍，利用前景长椅延伸感与金属储物柜构筑纵深",
+    "camera": "竖构图侧面平视取景，上方纳入雨雾高窗与昏暗天花，下方带出木质长椅与微湿瓷砖",
     "mood": "微凉、静谧、青春映画感",
     "sceneTags": [
       "track_and_field",
@@ -26,40 +26,42 @@
       "cowboy_shot",
       "eye_level"
     ],
-    "promptProse": "She sits sideways on a weathered wooden locker-room bench, resting one palm along the slatted seat while leaning slightly forward and gazing away toward the rain-fogged high transom window. Rows of pale blue steel lockers, scattered damp droplets across the concrete floor, and a neatly folded linen cloth frame the quiet afternoon shelter. An umbrella dripping lightly into a plastic tray, a canvas sports bag, and a small bottle of iced tea sit casually near her feet. Foggy rain-streaked windows glow slate-gray along the upper left wall, an ajar painted door lets in warm hallway light on the right, and tiled benches recede into shadow behind. Cool overcast storm light contrasts subtly against faint warm fluorescent spill as raindrops patter steadily outside the glass, framed in a low-angle three-quarter candid wide shot with cinematic depth of field.",
+    "promptProse": "Sitting sideways on a slightly damp wooden locker bench with one palm braced steadily along the seat edge, she turns her serene profile off-camera toward high frosted glass streaked with heavy afternoon rain. Above her, high rectangular transom windows diffuse pale slate stormlight under darkened industrial ceiling conduits. Along the side edges, quiet rows of brushed metal lockers dissolve into cool blue-grey rain shadow. Beneath her, smooth varnished slatted bench wood sits above matte ceramic floor tiles speckled faintly with damp drops. Cool overcast stormlight from above contrasts subtly with a faint warm yellow exit sconce glowing behind her in a vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting sideways",
-      "resting hand on bench",
-      "looking away",
-      "looking at rain window",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
       "wooden bench",
-      "steel lockers",
-      "concrete floor",
-      "damp water droplets",
-      "folded linen cloth",
-      "wet umbrella",
-      "plastic drip tray",
-      "canvas sports bag",
-      "iced tea bottle",
+      "hand bracing seat",
+      "profile gaze",
+      "calm expression",
+      "off-camera gaze",
+      "rainy afternoon",
+      "locker room",
       "high transom window",
-      "rain-streaked glass",
-      "ajar painted door",
-      "warm hallway spill",
-      "gym locker room",
-      "overcast storm light",
-      "cool slate gray",
-      "warm and cool contrast",
-      "cinematic mood",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet rainy atmosphere",
-      "photo background"
+      "rain streaks",
+      "metal lockers",
+      "slatted bench",
+      "matte floor tiles",
+      "damp drops",
+      "cool stormlight",
+      "warm faint sconce",
+      "warm-cool contrast",
+      "quiet solitude",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "moody atmosphere",
+      "after school",
+      "realistic wood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,39 +72,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She sits sideways on a wooden bench inside a quiet locker room, bracing one hand on the wood while looking away toward the rainy high window. Blue steel lockers, faint damp patches on concrete, and a folded linen cloth define the sheltered interior. A wet umbrella, a canvas sports bag, and an iced tea bottle rest on the floor near her feet. Fogged windows glow gray on the left, a cracked door leaks warm light on the right, and dim benches fade behind. Cool stormy daylight meets soft warm corridor spill as rain streaks the panes, captured in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "In a moody vertical frame, she sits sideways along a wooden bench with one hand bracing its edge, looking calmly off-camera toward high rain-streaked glass panes. Overhead, high transom windows shed cool slate stormlight across dim ceiling pipes. Below rest varnished wooden bench slats above matte grey floor tiles speckled lightly with rain droplets. Cool overcast rain tones contrast gently against faint warm interior light under shallow depth of field. Muted rain reflections and quiet blurred lockers deepen the calm rainy after-school solitude.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "row of pale blue steel lockers along shadowy wall",
+        "caption": "high frosted transom window streaked with heavy afternoon rain",
         "bbox": [
-          0.08,
-          0.72,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "rain-fogged high window glowing with overcast gray light",
+        "caption": "varnished wooden slatted bench surface catching cool rainlight",
         "bbox": [
-          0.05,
+          0.83,
           0.03,
-          0.42,
-          0.28
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "canvas sports bag and wet umbrella resting near bench",
+        "caption": "matte grey ceramic floor tiles dotted with faint raindrops",
         "bbox": [
-          0.62,
-          0.08,
-          0.94,
-          0.32
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

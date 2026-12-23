@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3360,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiranui_mai_lingerie_whisper",
     "characterId": "shiranui_mai",
@@ -14,7 +14,7 @@
     "location": "不知火流古风和室道场内庭，庭院石灯笼在夜樱树下散发暖红火光",
     "timeOfDay": "春夜忍术修习后的月下微凉",
     "lighting": "庭院石灯笼散发温柔暖红火光，映照夜樱粉瓣与暗色回廊木梁，形成妖娆而典雅的夜景反差",
-    "camera": "略低角度的四分之三斜侧广角视角，前景飘落樱瓣与远方石灯构建出极具东方韵味的景深",
+    "camera": "略低三分之二斜侧竖屏抓拍，前景飘落樱瓣与远方石灯拉开景深",
     "mood": "妩媚、典雅、樱吹雪与春夜石灯交融的古典风情",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "春夜微凉的古风道场内庭，她斜倚坐在雕花木质回廊栏杆边，单手轻展红白折扇半遮唇角，目光柔和地望向石灯笼暖光下缓缓飘落的夜樱花瓣。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,37 +38,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "perching on veranda rail",
-      "looking to the side",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
       "holding folding fan",
-      "red and white fan",
+      "fan near lips",
+      "looking sideways",
+      "gentle expression",
+      "dojo courtyard",
       "carved wooden railing",
-      "traditional dojo veranda",
-      "drifting cherry petals",
-      "night cherry blossoms",
+      "night sakura",
+      "cherry blossoms",
+      "drifting petals",
       "stone garden lantern",
-      "lacquer tea tray",
-      "steaming ceramic teapot",
-      "small clay teacups",
-      "folded linen cloth",
-      "mossy stepping stones",
-      "scattered pink petals",
-      "illuminated shoji panels",
-      "gnarled cherry branches",
-      "indigo spring night",
-      "vermilion lantern glow",
-      "cool spring moonlight",
-      "gentle night breeze",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "elegant classical mood"
+      "reddish amber glow",
+      "indigo night sky",
+      "cedar veranda",
+      "fallen petals",
+      "traditional japan",
+      "poetic night",
+      "cool warm contrast",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "ambient light",
+      "high detail"
     ],
     "negativeTokens": [],
-    "promptProse": "She perches gracefully sideways against the carved wooden railing of a traditional veranda, holding a partially opened red-and-white folding fan near her chin while gazing off to the side at drifting cherry blossom petals. On the weathered timber floor behind her sit a dark lacquer tray with a steaming ceramic teapot, two small cups, and a glowing stone lantern just beyond the eaves. Pink petals scatter across dark planks beside a folded linen cloth and mossy stones. To the left, illuminated sliding shoji panels radiate soft golden warmth, while gnarled cherry branches heavy with blossoms arch gracefully across the cool indigo night sky in the right background. Warm vermilion lantern fire contrasts richly against cool spring moonlight as petals drift slowly on the night breeze, captured in a low-angle three-quarter candid wide shot with lush depth of field.",
-    "animaCaption": "She sits sideways against a carved wooden veranda rail, holding a red-and-white folding fan near her chin while looking at drifting petals. A lacquer tea tray, ceramic teapot, and glowing garden stone lantern anchor the midground. Scattered pink petals, a folded linen cloth, and mossy stepping stones add seasonal detail. Glowing shoji panels brighten the left wall, while cherry blossom branches arch across the cool night sky in the right background. Warm red-gold lantern light contrasts with spring moonlight as blossoms fall softly, seen in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits angled beside a carved dark wooden veranda railing, lifting an open red-and-white folding fan delicately near her lips while gazing sideways across drifting blossom petals off-camera. Above her arch flowering nocturnal cherry branches glowing warmly against deep midnight indigo skies. Along the left side stands a traditional weathered stone garden lantern emitting rich reddish-amber flame pools through swaying petals. Beneath her gleam polished dark cedar veranda planks dusted sparsely with fallen pale pink sakura blossoms. Warm crimson-amber lantern glow balances cool midnight blossom blues in a vertical candid angle using shallow depth of field.",
+    "animaCaption": "Resting elegantly beside a carved wooden dojo railing at night, she lifts an open folding fan near her lips while watching cherry blossoms drift through warm garden air. Flowering night sakura branches arch heavily beneath deep indigo skies overhead. A stone lantern casts reddish-amber light along the left side above polished dark cedar planks dusted with fallen petals. Rich crimson warmth offsets cool nocturnal blue inside a poetic vertical candid view rendered with shallow focus.",
     "nsfwTokens": [
       "red lingerie",
       "silk",
@@ -83,37 +86,46 @@
     "nsfwProse": "She wears a scarlet silk open-back halter dudou nightgown tied at the waist with fine gold cords and flowing into sheer high-slit side panels.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.1,
-      0.28,
+      0.19,
+      0.3,
       0.87,
-      0.64
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing stone garden lantern beneath cherry blossom branches",
+        "caption": "flowering night cherry branches glowing beneath deep midnight indigo skies",
         "bbox": [
-          0.34,
-          0.72,
-          0.84,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "dark lacquer tea tray with teapot on wooden veranda",
+        "caption": "a weathered granite garden lantern emitting rich reddish-amber light",
         "bbox": [
-          0.68,
-          0.08,
-          0.92,
-          0.26
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "illuminated shoji screen radiating soft warm light",
+        "caption": "swirling pale pink sakura petals drifting past darkened timber pillars",
         "bbox": [
-          0.06,
-          0.02,
           0.66,
-          0.2
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished dark cedar veranda planks dusted lightly with fallen petals",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_spear_rooftop_sunset_vigil",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2741,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "himeragi_yukina_spear_rooftop_sunset_vigil",
     "characterId": "himeragi_yukina",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "faded canvas bag and open notebook on concrete ledge",
+        "caption": "faded canvas bag",
         "bbox": [
           0.64,
           0.08,

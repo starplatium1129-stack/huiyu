@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_mirror_hall_glass_slippers_refinement",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1812,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cinderella_mirror_hall_glass_slippers_refinement",
     "title": "灰姑娘 · 镜廊晶刃映辉",
@@ -17,9 +17,9 @@
     "action": "斜坐于冰晶镜面棱台，指尖轻触悬浮水晶飞刃，侧眸凝视无限镜廊折射",
     "timeOfDay": "极夜",
     "lighting": "深邃极夜幽蓝辉光与悬浮棱镜折射出的冷银彩斑交错",
-    "camera": "略低三四分广角构图，利用对称镜面反射拉出无限纵深，横图构图",
+    "camera": "竖构图微低角度仰拍，拉升冰晶镜廊无限纵向折射",
     "mood": "圣洁、冷艳、孤高",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "iconic",
       "action",
@@ -46,36 +46,36 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "perching",
-      "looking to the side",
-      "touching floating crystal",
-      "floating weapon pods",
-      "mirror hall",
-      "infinite reflections",
-      "crystal prism",
-      "ice buttresses",
-      "dark mirror floor",
-      "glass shards",
-      "silver petals",
-      "frost cracks",
-      "prism dust",
-      "condensation mist",
-      "mirror arches",
-      "midnight sky",
-      "starlight",
-      "silver cyan light",
-      "iridescent motes",
-      "deep indigo shadows",
-      "high contrast",
-      "ethereal mood",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "seated sideways",
+      "crystal pedestal",
+      "touching crystal shard",
+      "floating crystal",
+      "looking sideways",
+      "off-camera gaze",
+      "mirror corridor",
+      "infinite reflection",
+      "polar night",
+      "ice crystal arch",
+      "starry glass ceiling",
+      "refracted beams",
+      "mirror floor tiles",
+      "frost pattern",
+      "crystal cluster",
+      "cool glacial cyan",
+      "pearl highlights",
+      "shallow depth of field",
+      "candid portrait",
       "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "sci-fi fantasy"
+      "ethereal stillness",
+      "crisp geometry",
+      "crystalline glow",
+      "clean vertical lines",
+      "serene majesty"
     ],
-    "promptProse": "Cinderella perches gracefully on a low crystalline prism ledge inside the endless mirrored corridor, brushing her fingertips against a hovering glass blade pod while looking sideways into the fractured reflections. Several faceted crystal shards float cleanly beside her shoulder, while frosted silver petals and delicate ice dust rest near her feet on the flawless dark mirror floor. Tiny hairline frost fractures trace the mirror seams, faint prism dust collects in recessed floor bevels, and condensation mists the lowest edge of the nearest glass pillar. Infinite echoing mirror arches stretch deep into indigo darkness to the left, while soaring translucent ice buttresses catch sharp starlight on the right. Luminous silver-cyan rim glow clashes with deep midnight shadows as faint iridescent motes drift across a low-angle three-quarter wide shot with crisp depth of field.",
+    "promptProse": "She sits poised sideways atop a faceted crystal mirror pedestal, touching one fingertip lightly against a gleaming crystalline shard hovering beside her shoulder while her calm gaze reflects off into the endless mirrored corridor. High overhead, towering ice-crystal arches multiply into symmetrical vertical bands beneath polar-night stars shimmering faintly across the glass ceiling. Sharp refracted silver beams descend smoothly down the distant glassy gallery walls out of focus. Below her faceted seat, polished dark mirror tiles mirror delicate frost patterns next to small crystalline rock clusters anchored cleanly along the base corner. Cool glacial cyan refractions contrast crisply with luminous pearl-white highlights at a candid vertical angle with shallow depth of field.",
     "negativeTokens": [
       "blue skin",
       "monochrome blue",
@@ -84,39 +84,39 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "allowRepeatedSubject": true,
-    "animaCaption": "Cinderella perches on a low crystal prism ledge inside the mirrored hall, touching a hovering glass pod while looking sideways into reflections. Faceted crystal shards float beside her above frosted silver petals near her feet. Hairline frost cracks trace mirror seams beside faint dust in floor bevels and misty pillar bases. Infinite mirror arches recede into dark indigo to the left, while ice buttresses catch starlight on the right. Silver-cyan rim light meets midnight shadows as iridescent motes drift in a low-angle wide shot.",
+    "animaCaption": "Seated gracefully sideways on a faceted ice-crystal pedestal, she touches one fingertip gently to a floating crystal shard while looking calmly along the endless mirrored hallway. Above, repeating crystal arches rise into dark polar-night ceilings glittering with pale starlight. At the lower floor, sleek mirror tiles catch fine frost lines beside anchored crystal clusters. Cool glacial cyan tones balance luminous pearl highlights through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.89,
-      0.66
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "hovering crystalline glass blade pod radiating cold glow",
+        "caption": "repeating faceted ice-crystal arches multiplying beneath polar-night glass",
         "bbox": [
-          0.28,
-          0.68,
-          0.68,
-          0.9
-        ]
-      },
-      {
-        "caption": "faceted ice prism shards drifting beside mirror pillar",
-        "bbox": [
-          0.22,
-          0.08,
-          0.62,
-          0.28
-        ]
-      },
-      {
-        "caption": "frosted silver petals scattered across dark mirror floor",
-        "bbox": [
-          0.76,
+          0.01,
+          0.04,
           0.16,
-          0.96,
-          0.78
+          0.96
+        ]
+      },
+      {
+        "caption": "small anchored clear crystal cluster resting beside the pedestal corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished dark mirror floor tile etched with faint frost lines",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

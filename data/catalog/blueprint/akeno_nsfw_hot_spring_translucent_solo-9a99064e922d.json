@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_hot_spring_translucent_solo",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1299,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "akeno_nsfw_hot_spring_translucent_solo",
     "title": "姬岛朱乃 · 竹林秘汤雾夜低语",
@@ -15,7 +15,7 @@
     "action": "斜倚在温热温泉石池边缘，指尖轻拨浮在水面的红叶与涟漪，目光安静垂向荡漾的水面。",
     "timeOfDay": "深夜温泉",
     "lighting": "岸边石灯笼的暖橘烛光穿透乳白雾气，在深青水面与竹叶间晕出柔和光斑。",
-    "camera": "低机位斜侧构图，近处湿润青石与水雾虚化，竹林剪影铺满后景。",
+    "camera": "竖构图微俯侧拍，上方竹影夜雾垂落至池沿青石与飘落红叶水面",
     "mood": "朦胧、静谧、幽微",
     "sceneTags": [
       "onsen",
@@ -34,39 +34,43 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She leans comfortably against the curved mossy stone rim of an outdoor hot spring pool, trailing her fingertips across drifting ripples while gazing off-camera at floating autumn leaves. A carved stone lantern, a lacquered wooden tray holding a ceramic flask, and a smooth hinoki bucket rest along the wet ledge. Scattered maple petals, tiny condensation droplets, and mossy river pebbles clutter the dark basalt edge. Dense bamboo stalks rise sharply along the left border, while a dark timber privacy fence and misty hillside boulders frame the right and deep background. Warm amber lantern light slices through cool bluish night steam as pale mist curls upward, captured with a candid low angled camera.",
+    "promptProse": "She leans comfortably along the smooth rim of a thermal stone bath, trailing her fingertips across delicate ripples around a floating red maple leaf while her eyes rest quietly on the water. High above, slender bamboo stalks sway silently into wisps of translucent steam drifting beneath the deep indigo mountain sky. Moss-tufted volcanic boulders and soft lantern glow enclose both flanks of the secluded outdoor spring with natural forest calm. At the bottom edge, wet granite rim stones meet glassy amber-lit ripples carrying scattered autumn leaves across the tranquil surface. Warm paper-lantern light balances cool forest mist in a serene vertical candid perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "reclining in hot spring",
-      "leaning against stone rim",
-      "trailing fingertips in water",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bamboo forest",
+      "outdoor hot spring",
+      "late night",
+      "leaning on rim",
+      "touching water",
+      "downcast gaze",
       "off-camera gaze",
-      "looking at water ripples",
-      "outdoor onsen",
-      "nighttime bamboo forest",
-      "rising steam",
-      "carved stone lantern",
-      "wooden tray",
-      "ceramic flask",
-      "hinoki bucket",
-      "maple leaves on water",
-      "mossy rocks",
-      "wet basalt ledge",
-      "water droplets",
-      "bamboo stalks",
-      "wooden fence",
-      "misty background",
+      "red maple leaf",
+      "water ripples",
+      "tall bamboo",
+      "drifting steam",
+      "mossy granite",
+      "stone bath",
       "warm lantern glow",
-      "cool night shadows",
-      "steam diffusion",
-      "serene atmosphere",
-      "mysterious mood",
-      "low angle",
-      "candid framing",
+      "indigo night sky",
+      "forest mist",
+      "calm surface",
+      "autumn leaves",
+      "secluded nature",
+      "tranquil mood",
       "shallow depth of field",
-      "cinematic lighting"
+      "candid vertical",
+      "soft bokeh",
+      "wet stone texture",
+      "warm-cool contrast",
+      "atmospheric vapor",
+      "serene night",
+      "natural setting",
+      "gentle reflections"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "purple_lace_negligee",
     "coverageTags": [
       "nsfw",
@@ -78,7 +82,7 @@
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
-    "animaCaption": "She reclines against the mossy stone rim of a steaming outdoor bath, brushing ripples gently as she watches floating leaves off-camera. On the wet ledge sit a carved stone lantern, a wooden tray with ceramic drinkware, and a hinoki bucket. Fallen maple petals, wet pebbles, and water droplets speckle the dark stone. Tall bamboo stalks crowd the left edge while mist-wrapped rocks and a dark wooden fence anchor the right background. Warm orange lantern glow cuts through cool night steam while mist rises slowly, shot from a candid low angle.",
+    "animaCaption": "In a tranquil midnight vertical portrait, she rests comfortably against the wet stone rim of a secluded bamboo-forest hot spring. Her fingertips softly disturb calm ripples around a floating crimson maple leaf while her gaze stays quietly downcast toward the water. Tall bamboo trunks fade above her into curling pale steam under cool night sky tones. Mossy wet granite edges and lantern-lit crimson autumn leaves anchor the bottom edge in serene warm-cool contrast and gentle shallow focus.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "purple negligee",
@@ -91,36 +95,36 @@
     ],
     "nsfwProse": "Her sheer violet silk negligee with black lace trim is soaked through and clings transparently over her chest and waist, while one hand rests submerged between her parted thighs.",
     "mossCharacterBox": [
-      0.28,
-      0.3,
-      0.9,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "carved stone lantern glowing softly on wet rock ledge",
+        "caption": "tall bamboo stalks rising into drifting white mountain steam",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.06,
-          0.58,
-          0.24
+          0.96
         ]
       },
       {
-        "caption": "lacquered wooden tray with ceramic flask and small cup",
+        "caption": "rough mossy granite pool rim wet from rising thermal mist",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "dense bamboo stalks fading into swirling night mist",
+        "caption": "crimson maple leaf floating gently across rippled spring water",
         "bbox": [
-          0.06,
-          0.76,
-          0.68,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

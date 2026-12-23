@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_tea_house",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2989,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoshiguma_arknights_tea_house",
     "characterId": "hoshiguma_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "棋局拖得比预想久，她端起茶杯，又把棋子放回原处。想好下一步后，星熊抬眼催你别走神。",
     "location": "古朴雅致的木质茶馆包间，格栅窗外洒入温暖午后日光",
-    "action": "稳稳坐在矮桌前的蒲团上，单手托腮凝神思考木质棋盘上的落子位置，手边瓷杯热气袅袅",
+    "action": "稳稳坐在矮桌前的蒲团上，单手托腮凝神思考木质棋盘上的落子位置，手边瓷杯热气袅袅。",
     "timeOfDay": "下午",
     "lighting": "窗边柔光",
-    "camera": "three-quarter angled environmental shot looking across the wooden board game table toward sunlit lattice screens",
+    "camera": "竖构图侧面平拍，左侧专注身影与右侧格栅暖窗形成舒适留白，浅景深虚化棋子边缘。",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,41 +26,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Inside a tranquil wooden tea house during late afternoon, golden light filters softly through delicate shoji lattice screens onto woven tatami mats. She sits comfortably on a thick floor cushion before a low carved table, resting her chin lightly in one hand while studying a wooden strategy board. Smooth black and white game stones are scattered in thoughtful clusters across the grid beside a glazed ceramic teapot and two shallow cups. Thin ribbons of fragrant steam drift upward past painted wall scrolls and dark cedar pillars softened by ambient afternoon haze. The three-quarter framing emphasizes quiet patience, tactile timber textures, and the unhurried rhythm of a peaceful game.",
-    "animaCaption": "She sits on a woven cushion at a low wooden table inside a quiet traditional tea house. Resting her chin thoughtfully against one palm, she studies the black and white stones arranged across a carved strategy board. Warm afternoon sunlight glows through shoji lattice windows, illuminating rising wisps of steam from a ceramic teapot and cups. Dark timber beams, bamboo blinds, and painted hanging scrolls create soft layered depth behind the seating area. The angled three-quarter composition highlights her composed concentration and the serene atmosphere of the room.",
+    "promptProse": "Seated steadily on a woven round cushion beside the low tea table, she rests her chin thoughtfully on one palm while gazing calmly down across the wooden game board before her. Above the room, dark exposed timber crossbeams support hanging warm paper lanterns in peaceful symmetry. To the mid-right, delicate wooden lattice screens diffuse bright afternoon sunshine, above a steaming glazed porcelain teacup sitting on the lower-right table corner. Along the lower edge, the smooth amber cedar tabletop frames neat dark wood grain texture. Warm golden lattice sunlight balances cool shaded interior timber in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits comfortably on a woven cushion at a low wooden table, resting her chin gently in one hand while studying the wooden game board in quiet concentration. Overhead, dark timber rafters frame a peaceful suspended paper lantern. Carved wooden lattice windows diffuse golden afternoon light along the mid-right wall, above a steaming porcelain teacup perched neatly on the lower right. Warm cedar tabletop textures line the bottom edge. Golden sunshine contrasts softly with deep timber shadows in a vertical candid shot.",
     "promptTokens": [
-      "traditional tea house",
-      "wooden interior",
-      "low tea table",
-      "strategy board game",
-      "black white stones",
-      "ceramic teapot",
-      "steaming teacups",
-      "floor cushion",
-      "tatami mats",
-      "shoji lattice windows",
-      "afternoon sunlight",
-      "hanging scroll",
-      "cedar pillars",
-      "seated pose",
-      "chin resting on hand",
-      "thoughtful expression",
-      "in-scene gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting on cushion",
+      "looking down",
+      "chin on hand",
+      "focused gaze",
+      "calm expression",
+      "tea house",
+      "private room",
+      "wooden game board",
+      "timber rafters",
+      "paper lantern",
+      "lattice window",
+      "afternoon sun",
+      "porcelain teacup",
       "rising steam",
-      "warm ambient light",
-      "peaceful atmosphere",
-      "tactile wood grain",
-      "bamboo blinds",
-      "soft shadows",
-      "three-quarter angle",
-      "layered depth",
-      "serene mood",
-      "detailed background",
-      "painterly lighting",
-      "1girl"
+      "cedar tabletop",
+      "warm gold light",
+      "cool timber shadow",
+      "quiet game",
+      "nostalgic mood",
+      "soft contrast",
+      "natural light",
+      "traditional calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.9,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "board game table",
+        "caption": "Dark exposed timber rafters holding a warm paper lantern",
         "bbox": [
-          0.56,
-          0.34,
-          0.92,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic teapot",
+        "caption": "Carved wooden lattice window glowing with afternoon sunshine",
         "bbox": [
-          0.44,
-          0.66,
-          0.62,
-          0.82
-        ]
-      },
-      {
-        "caption": "shoji lattice screen",
-        "bbox": [
-          0.06,
-          0.04,
+          0.21,
+          0.72,
           0.64,
-          0.46
+          0.99
+        ]
+      },
+      {
+        "caption": "Glazed porcelain teacup emitting gentle wisps of steam",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "Smooth oiled cedar tabletop along the lower foreground",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

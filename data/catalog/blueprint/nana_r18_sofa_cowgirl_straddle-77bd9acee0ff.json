@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_sofa_cowgirl_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1276,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "屈腿斜靠在深色真皮大沙发的靠垫间，一手轻按柔软扶手，另一手轻抚抱枕边角，眼神带着几分倦意与傲娇望向客厅昏暗的角落。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "斜侧低视角近景抓拍，以茶几上的玻璃杯与抱枕层次营造纵深",
+    "camera": "vertical cozy living room sofa angle across blurred glass tumbler and soft evening cushions",
     "category": "深层欢愉",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -25,38 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_denim_no_pet",
-    "promptProse": "She lounges crookedly across the deep cushions of a wide dark leather sofa, tucking her legs sideways while gripping the edge of a soft accent pillow and glancing toward the dim glow of a corner lamp. Nearby rest a gleaming low glass coffee table, a half-full tumbler of cold water resting on a cork coaster, and a chunky knit throw bunched loosely beside her elbow. Small details include a misplaced wooden hair comb, a pair of neatly stacked magazines, and a half-peeled mandarin left on a tiny ceramic plate. To the left, tall window blinds hold back the quiet midnight city haze; to the right, a low wooden media console and potted indoor palm fade into deep shadow. Soft amber lamplight gleams along the dark leather creases against cool blue night tones as faint breeze moves the palm fronds, in a candid angled side view.",
+    "promptProse": "She reclines lazily with legs tucked sideways across deep dark leather sofa cushions, pressing one palm lightly onto the padded armrest while brushing a throw pillow corner with the other and glancing drowsily toward shadowed corners. High above, subtle cove lighting washes warm diffused amber gently over clean dark living room walls. Along the bottom left, smooth stitched leather upholstery catches soft satin reflections from a floor lamp. To the lower right, a heavy glass tumbler gleams quietly atop a polished walnut coffee table. Warm amber evening shadows blend cleanly into cool midnight blues in a relaxed vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "lounging on leather sofa",
-      "legs tucked sideways",
-      "holding soft pillow",
-      "looking toward lamp",
-      "off-camera gaze",
-      "midnight living room",
-      "dark leather sofa",
-      "glass coffee table",
-      "water tumbler",
-      "cork coaster",
-      "knit throw blanket",
-      "wooden hair comb",
-      "stacked magazines",
-      "ceramic plate",
-      "mandarin orange",
-      "window blinds",
-      "wooden media console",
-      "potted indoor palm",
-      "amber corner lamp",
-      "leather surface gleams",
-      "cool blue night",
-      "warm cool contrast",
-      "candid angled shot",
-      "slight low angle",
+      "1girl",
+      "solo",
+      "lounging",
+      "curled legs",
+      "looking away",
+      "sleepy gaze",
+      "throw pillow",
+      "leather sofa",
+      "armrest",
+      "stitched leather",
+      "glass tumbler",
+      "walnut table",
+      "living room",
+      "cove lighting",
+      "midnight quiet",
+      "warm amber glow",
+      "cool blue shadow",
+      "satin sheen",
+      "cozy lounge",
+      "relaxed mood",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "lazy cozy mood",
-      "quiet late night vibe",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm atmosphere",
+      "evening rest",
+      "dim light",
+      "modern home"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
@@ -68,39 +70,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "娜娜 · 深夜沙发的慵懒蜷坐",
-    "animaCaption": "She lounges sideways on a wide dark leather sofa, holding the edge of a soft pillow while glancing lazily toward a dim corner lamp. A low glass coffee table, a cold water tumbler on a coaster, and a bunched knit throw anchor the foreground. A wooden comb, stacked magazines, and a small plate with a mandarin add casual clutter. Window blinds obscure midnight haze on the left, while a media console and indoor palm recede rightward. Warm amber lamplight gleams on dark leather against cool blue shadows in a candid angled view.",
+    "animaCaption": "She lounges comfortably on a wide dark leather living room sofa, legs drawn softly aside as she rests one hand on the armrest and glances sleepily across the dimly lit room. Muted cove lighting glows softly high along smooth plaster ceilings. Textured dark leather creases and a glass tumbler on a walnut table ground the lower corners steadily. Warm golden shadows balance cool midnight blues in a calm vertical composition featuring creamy blurred living room depth. Soft satin highlights trace smooth dark leather curves through the hushed late-night living room.",
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.89,
-      0.65
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass coffee table holding a tumbler and small plate of fruit",
+        "caption": "warm recessed living room ceiling cove glowing dimly at midnight",
         "bbox": [
-          0.62,
-          0.58,
-          0.9,
-          0.88
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "soft knit throw bunched loosely across the sofa armrest",
+        "caption": "dark stitched leather sofa armrest glistening softly under lamp light",
         "bbox": [
-          0.46,
-          0.08,
-          0.78,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "potted indoor palm beside the wooden media console",
+        "caption": "clear heavy glass tumbler resting calmly over a low walnut table",
         "bbox": [
-          0.14,
-          0.72,
-          0.58,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

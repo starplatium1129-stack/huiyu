@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_festival_yukata_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1451,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "在长椅边并肩停驻轻牵着手，烟花绽放时侧头微笑望向夜空",
+    "action": "安静坐在树荫木长椅边缘，双手轻叠置于膝前，烟花绽放时侧首微笑望向绚丽夜空",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "slightly low wide street angle framing lantern stalls and fireworks",
+    "camera": "横向宽幅平视微仰构图，人物居左呼应右侧灯笼街景与高空花火，浅景深虚化",
     "category": "和风祭典",
     "characterId": "kochou_shinobu",
     "compositionIntent": "group",
@@ -26,38 +26,38 @@
     "mood": "并肩温暖、人海心动",
     "negativeTokens": [],
     "outfitId": "festive_purple_yukata",
-    "promptProse": "Along a lively summer festival street at night, she sits briefly beside a companion on a low wooden curb near glowing timber stalls, hands loosely linked. As distant fireworks bloom overhead, she turns her head sideways with a gentle smile directed toward the bright sky above the rooftops. Strings of vermilion paper lanterns stretch across dark eaves, casting dappled amber light over damp cobblestones and carved wooden booth counters. Soft silhouettes of passing festivalgoers drift through warm lantern haze in the deeper background without crowding the frame. Sparks of gold and violet burst across the indigo sky, echoing warmly on wet stone and painted paper shades.",
+    "promptProse": "She sits gracefully along the edge of a quiet cedar park bench, folding both hands peacefully near her knees while turning her smiling profile upward toward blossoming summer fireworks high above the trees. Glowing strings of crimson and amber paper lanterns drape across wooden festival stalls along the damp stone walkway. Soft unfocused crowds of paper fans and sparkling water basins recede cleanly into warm shadowed foliage down the lively lane. Far overhead, delicate golden chrysanthemum fireworks dissolve slowly into sparkling embers drifting across an ink-dark sky. Warm amber lantern brilliance offsets deep cobalt nocturnal air in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "summer festival",
-      "night street",
-      "stone pavement",
-      "wooden stall",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden bench",
+      "folded hands",
+      "looking up",
+      "gentle smile",
+      "summer night",
+      "festival street",
       "paper lanterns",
-      "vermilion glow",
-      "fireworks in sky",
-      "indigo night",
+      "fireworks",
       "golden sparks",
-      "perched on curb",
-      "side profile smile",
-      "linked hands",
-      "two people",
-      "off-camera gaze",
-      "damp cobblestones",
-      "amber reflections",
-      "timber eaves",
-      "warm lantern haze",
-      "distant crowd silhouettes",
+      "stone walkway",
+      "wooden stalls",
+      "indigo sky",
+      "tree silhouettes",
+      "amber glow",
+      "red lantern",
+      "warm-cool contrast",
       "festive atmosphere",
-      "wide street angle",
-      "slightly low angle",
-      "bokeh lights",
-      "shallow background blur",
-      "warm key light",
-      "cool night shadows",
-      "traditional street",
-      "lively yet tender",
-      "detailed environment",
-      "photo background"
+      "evening bokeh",
+      "peaceful moment",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "SFW",
@@ -72,7 +72,42 @@
       "date"
     ],
     "timeOfDay": "祭典夜",
-    "title": "蝴蝶忍 · 夏祭夜路的并肩",
-    "animaCaption": "At a night summer festival, she perches beside a companion on a low wooden curb near lantern-lit stalls with fingers gently linked. She turns her head to the side with a calm smile directed toward blooming fireworks in the night sky. Rows of glowing vermilion paper lanterns hang overhead, bathing timber eaves and damp cobblestones in amber light. Blurred silhouettes of strolling visitors add depth along the curving street. Golden sparks scatter against the deep indigo sky and reflect softly across the stone path."
+    "title": "蝴蝶忍 · 夏祭夜路的灯影微笑",
+    "animaCaption": "She sits serenely along a smooth wooden bench near the edge of the summer festival lane, hands folded quietly beside her knees as she smiles sideways up toward glowing fireworks. Strings of warm red and amber paper lanterns illuminate wooden stall beams framing the damp stone pathway. Delicate golden firework sparks bloom across the deep indigo sky far above dark silhouetted tree branches. Warm festival lantern light contrasts elegantly with cool evening shadows, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red festival paper lantern",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "bursting gold summer sky firework",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered cedar festival booth beam",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

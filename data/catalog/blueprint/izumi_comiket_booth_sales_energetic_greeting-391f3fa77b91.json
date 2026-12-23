@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_comiket_booth_sales_energetic_greeting",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2619,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "izumi_comiket_booth_sales_energetic_greeting",
     "title": "波岛出海 · 夏日同人展摊位的元气准备",
@@ -71,7 +71,7 @@
         ]
       },
       {
-        "caption": "metal cash box and cardboard price sign",
+        "caption": "metal cash box",
         "bbox": [
           0.6,
           0.66,

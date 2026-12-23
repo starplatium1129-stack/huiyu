@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_cat_cafe",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 78,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tokisaki_kurumi_cat_cafe",
     "title": "时崎狂三 · 猫咪咖啡厅的柔暖午后",
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Tall cafe window overlooking sunlit street trees and awning",
+        "caption": "Tall cafe window overlooking sunlit street trees",
         "bbox": [
           0.1,
           0.04,
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "Tiered birch cat tree and espresso counter in warm shadow",
+        "caption": "Tiered birch cat tree",
         "bbox": [
           0.18,
           0.7,

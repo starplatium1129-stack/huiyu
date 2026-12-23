@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "megumi_slope_white_beret",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1436,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "megumi_slope_white_beret",
-    "title": "加藤惠 · 樱花坡道的午后微风",
+    "title": "樱花坡道的午后微风",
     "category": "经典邂逅",
     "characterId": "katou_megumi",
     "outfitId": "white_beret_dress",
     "description": "春日午后的坡道樱花纷飞，她轻倚在矮矮的石砌护墙边，一手扶着脚边纸袋，微风拂起花瓣掠过眼帘，目光温和地望向斜下方铺满落樱的坡道。",
     "location": "春日樱花盛开的安静社区坡道石墙边",
-    "action": "侧身轻倚在长满青苔的坡道矮石墙旁，一手轻搭石面稳住身形，另一手轻按身畔纸袋提手，目光偏望飞舞的落樱",
+    "action": "侧身轻倚在长满青苔的坡道矮石墙旁，一手轻搭石面稳住身形，另一手轻按身畔纸袋提手，目光偏望飞舞的落樱。",
     "timeOfDay": "春日下午",
     "lighting": "柔和春日午后日光透过层层樱枝洒下斑驳碎影，花瓣在微光中晶莹轻舞",
-    "camera": "沿坡道略微低角度斜拍的广角，纵深延展的樱花隧道与电线杆极具日系感",
+    "camera": "竖屏沿坡道略低斜侧抓拍，纵深延展的樱花隧道与电线杆极具日系感，浅景深。",
     "mood": "轻盈、怀旧、如初见般宁静温柔",
     "sceneTags": [
       "slope",
@@ -28,40 +28,41 @@
       "slight_smile",
       "iconic"
     ],
-    "promptProse": "She leans gently against the low mossy stone retaining wall along the cherry blossom slope, steadying one hand on a kraft paper shopping bag while looking away down the petal-dusted street. Overhead flowering branches arch gracefully above painted metal guardrails and a classic round traffic mirror. Drifted pink petals, scattered tiny twigs, and dappled leaf shadows carpet the weathered asphalt curb. To the left, quiet timber fences border small sunlit residential gardens; to the right, the steep paved slope winds downward toward distant tiled rooftops under a pale blue spring sky. Warm afternoon sunlight illuminates swirling pink petals in midair as soft shadows sway slowly in a low-angle three-quarter candid wide shot with dreamy depth of field.",
+    "promptProse": "She leans lightly sideways against a low mossy stone retaining wall along a quiet hillside slope, bracing one palm gently on the warm stone while holding a paper bag handle as her gaze drifts toward swirling cherry petals. High above, arching canopies of pale pink cherry blossoms stretch across a crisp azure spring sky crisscrossed by dark utility wires. To the left side, a weathered concrete utility pole rises straight beside dense sunlit blossom clusters drifting downward. Along the right margin and bottom, sun-warmed gray asphalt slopes gently away dotted with scattered soft pink fallen petals. Crisp spring afternoon sunshine balances soft cool tree shade in a vertical candid angle with airy shallow depth of field.",
     "promptTokens": [
-      "leaning against stone wall",
-      "holding paper bag",
-      "looking away",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "cherry blossom slope",
-      "pink petals",
-      "mossy stone wall",
-      "flowering branches",
-      "metal guardrail",
-      "traffic mirror",
-      "kraft shopping bag",
-      "asphalt curb",
-      "dappled leaf shadows",
-      "wooden fences",
-      "residential gardens",
-      "tiled rooftops",
-      "pale blue sky",
-      "spring afternoon",
+      "cherry canopy",
+      "stone retaining wall",
+      "mossy stone",
+      "paper bag",
+      "falling petals",
+      "blue spring sky",
+      "utility wires",
+      "concrete pole",
+      "gray asphalt",
+      "afternoon breeze",
+      "leaning posture",
+      "hand on stone",
+      "off camera gaze",
+      "candid framing",
       "warm sunlight",
-      "swirling petals",
-      "gentle breeze",
+      "cool tree shade",
+      "japanese neighborhood",
+      "soft bokeh",
+      "pink blossoms",
+      "airy spring",
+      "peaceful walk",
       "nostalgic street",
-      "soft shadows",
-      "quiet neighborhood",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "airy mood",
-      "photo background"
+      "natural charm",
+      "petal drift",
+      "bright calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,39 +71,48 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "She leans against the mossy stone wall along the blossom slope, holding a kraft paper bag while looking away down the street. Flowering branches arch over metal guardrails and a convex road mirror. Drifted pink petals and dappled leaf shadows carpet the asphalt curb. Wooden fences border quiet gardens on the left, while the sloped road descends toward distant rooftops on the right. Warm spring sunlight lights swirling petals in a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "Leaning softly against a mossy hillside stone wall, she steadies her palm while watching pink blossoms swirl across the breeze. Dense arching cherry blossom branches frame clear blue spring skies and thin utility wires overhead. A tall weathered concrete pole rises calmly along the left edge amid sunlit petals. Warm gray neighborhood asphalt below lies speckled softly with delicate fallen pink blossoms. Bright natural spring sunlight softens gentle cool shade in a breezy vertical view.",
     "mossCharacterBox": [
-      0.16,
-      0.36,
-      0.9,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "kraft paper shopping bag resting on stone ledge",
+        "caption": "arching pale pink cherry blossom canopy crossing clear blue spring sky",
         "bbox": [
-          0.62,
-          0.14,
-          0.88,
-          0.32
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "arching cherry blossom branches heavy with pink petals",
+        "caption": "weathered concrete utility pole rising behind sunlit cherry blossom branches",
         "bbox": [
-          0.04,
-          0.04,
-          0.34,
-          0.64
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "convex traffic mirror beside sunlit metal guardrail",
+        "caption": "mossy textured hillside stone retaining wall dappled with shade",
         "bbox": [
-          0.24,
-          0.72,
-          0.56,
-          0.92
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm gray asphalt road surface scattered with fallen pink petals",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

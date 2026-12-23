@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1625,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_03",
     "title": "春日野穹 · 闷热午后的玄关小憩",
@@ -12,10 +12,10 @@
     "characterId": "kasugano_sora",
     "description": "闷热安静的卧室玄关边，窗帘半掩滤出柔白光线，她轻轻倚着低矮白木柜微垂眼眸，手里拨弄着一只小巧的陶瓷风铃。",
     "location": "卧室玄关白木矮柜旁",
-    "action": "屈腿坐在卧室玄关微凉的木地板上，背靠洁白低矮储物柜，双手轻轻捧着一只彩绘玻璃风铃，侧头听着风铃在窗风里发出的微弱轻响。",
+    "action": "屈腿坐在卧室玄关微凉的木地板上，背靠洁白低矮储物柜，双手轻轻捧着一只彩绘玻璃风铃，侧头听着风铃在窗风里发出的微弱轻响",
     "timeOfDay": "afternoon",
     "lighting": "午后浓白日光透过半透白纱帘温柔扩散，与走廊门框内侧的浅灰阴影交织出清淡层次。",
-    "camera": "微低斜侧角度，透过门口木框形成安静柔美的私密窥视构图。",
+    "camera": "微低斜侧竖屏抓拍，借用门框构出安静柔美的空间层次，浅景深",
     "mood": "闷热慵懒、清淡易碎、静谧午后、柔和留白",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,39 +30,41 @@
       "clothes_pull",
       "hands_behind_back"
     ],
-    "promptProse": "She sits curled on pale wood flooring beside a white storage cabinet near a bedroom entryway, leaning lightly against the panel while turning a glass wind chime between her fingers, her dreamy gaze lost toward sunlit dust outside. On the cabinet sit a ceramic vase holding a single white cosmos, a chilled barley water carafe, and an open wooden box. Clutter gathers below, including woven straw fans leaning against the wall, stacked pastel paperbacks, and a brass key resting beside a tray. Sheer white curtains billow on the left, a dim hallway doorway retreats on the right, and pale plaster walls anchor the serene background. Hazy afternoon light washes across cool muted shadows as curtain folds drift smoothly, from a candid low angle.",
+    "promptProse": "She sits on the cool wooden entryway floor resting against a low white cabinet, gently cupping a painted glass wind chime while tilting her head to listen away from the doorway. Above her, bright afternoon air filters down a pale doorway transom beside a plain white plaster ceiling. Along the left side, a tall sunlit wooden doorframe outlines a narrow corridor leading toward a breezy window. Down the lower left and floor, sun-bleached oak planks stretch smoothly toward a woven straw floor mat. Soft amber afternoon beams temper cool shaded hallway tones in an intimate vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "quiet bedroom entryway",
-      "sitting on wood floor",
-      "leaning on white cabinet",
-      "off-camera gaze",
-      "dreamy distant look",
-      "painted glass wind chime",
-      "ceramic cosmos vase",
-      "glass water carafe",
-      "open wooden box",
-      "woven straw fans",
-      "stacked pastel paperbacks",
-      "brass key on tray",
-      "pale oak floorboards",
-      "sheer white curtains",
-      "billowing curtain motion",
-      "dim hallway doorway",
-      "pale plaster wall",
-      "humid summer afternoon",
-      "hazy diffused daylight",
-      "cool muted shadows",
-      "soft delicate contrast",
-      "floating sunlit dust",
-      "fragile quiet mood",
-      "candid low angle",
-      "doorway framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "knees up",
+      "back against cabinet",
+      "holding wind chime",
+      "glass chime",
+      "listening",
+      "looking away",
+      "entryway",
+      "hallway",
+      "white cabinet",
+      "wooden floor",
+      "doorframe",
+      "afternoon",
+      "breeze",
+      "summer",
+      "quiet",
+      "peaceful",
+      "sunlight",
+      "cool shadows",
+      "indoor",
+      "soft lighting",
+      "straw mat",
+      "minimalist",
       "shallow depth of field",
+      "candid",
+      "blurred background",
       "photo background",
-      "natural soft lighting"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on pale wood flooring beside a low white cabinet near a bedroom entryway, leaning lightly against it while turning a glass wind chime and gazing toward sunlit dust outside. The cabinet holds a single cosmos flower vase, a water carafe, and an open wooden box. Clutter includes straw fans, stacked pastel paperbacks, and a brass key. Sheer white curtains billow left, a dim hallway doorway retreats right, and pale plaster walls anchor the background. Hazy afternoon light contrasts cool muted shadows as curtains drift in a candid low angle.",
+    "animaCaption": "She rests quietly against the low white cabinet holding a painted glass wind chime while listening softly toward the breeze. Overhead, pale sunlight washes across the plain doorway transom and smooth wall. A tall wooden doorframe fills the left edge opening toward a distant window, while sun-washed floorboards run across the bottom foreground beside a straw mat. Warm humid rays balance cool interior shade in a gentle vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "white cabinet with flower vase and carafe",
+        "caption": "bright white plaster ceiling above a sunlit doorway transom",
         "bbox": [
-          0.36,
-          0.04,
-          0.86,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "billowing sheer white curtains",
+        "caption": "tall natural wood doorframe opening to a bright narrow hallway",
         "bbox": [
-          0.06,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low white painted wooden storage cabinet edge",
+        "bbox": [
           0.66,
-          0.62,
-          0.96
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "stacked pastel paperbacks and straw fan",
+        "caption": "cool pale oak floorboards beside a woven straw entryway mat",
         "bbox": [
-          0.64,
-          0.64,
-          0.94,
-          0.94
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

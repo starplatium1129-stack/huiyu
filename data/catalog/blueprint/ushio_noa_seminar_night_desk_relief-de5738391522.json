@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_seminar_night_desk_relief",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2654,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ushio_noa_seminar_night_desk_relief",
     "characterId": "ushio_noa",
@@ -67,27 +67,27 @@
         "caption": "a hovering translucent cyan holographic dossier displaying structured data charts",
         "bbox": [
           0.16,
-          0.64,
-          0.54,
-          0.94
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
-        "caption": "a slim amber task lamp illuminating an open ledger and silver stylus",
+        "caption": "a slim amber task lamp illuminating an open ledger",
         "bbox": [
-          0.46,
-          0.06,
-          0.78,
-          0.28
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "floor-to-ceiling glass overlooking a blurred midnight city skyline",
         "bbox": [
-          0.05,
-          0.02,
-          0.62,
-          0.22
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

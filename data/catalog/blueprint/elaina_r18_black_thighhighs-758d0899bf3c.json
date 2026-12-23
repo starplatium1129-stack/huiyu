@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_black_thighhighs",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 389,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "elaina_r18_black_thighhighs",
     "title": "伊雷娜 · 旅店木窗的夜灯驻足",
@@ -15,7 +15,7 @@
     "action": "端坐在木床边微微侧身，目光越过桌面望向窗台铜提灯与小镇夜景",
     "timeOfDay": "夜晚",
     "lighting": "床头油灯暖黄辉光映亮原木墙板，窗外深蓝夜空透入微凉星色",
-    "camera": "略高侧后方三分之二广角，前景桌面笔记本微虚，景深柔和",
+    "camera": "竖幅微侧近景构图，沿床边木桌向窗台铜灯斜向取景，虚化上方梁木窗棂与下方行李皮箱，营造异乡夜色纵深",
     "mood": "静谧惬意、带着旅行日记感的异乡夜色氛围",
     "sceneTags": [
       "inn_room",
@@ -26,39 +26,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She sits poised along the side of a timber-framed inn bed, angling her body gently toward the open casement window while gazing out at distant terracotta rooftops twinkling below. A rumpled quilt, plump cream pillow, and a worn leather satchel rest close beside her on the woven bedcover. Traveler clutter includes an open parchment journal with a brass fountain pen, a porcelain teacup steaming faintly, and a small copper oil lantern near the sill. On the left dark oak wall paneling softens into warm shadow beneath a tiny framed map, while to the right fluttering curtains reveal a deep cobalt night sky dusted with stars. Warm amber lamp glow balances crisp cobalt twilight as gentle night air stirs the journal pages in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits neatly poised along the edge of a carved wooden bed, twisting her torso slightly so her calm eyes gaze past a compact table toward an uncurtained window outside. Overhead span exposed oak ceiling beams framing dark plaster walls and the upper latch of a rustic timber window. At the lower left sits a glowing brass oil lantern resting solidly atop the wooden windowsill. Down at the lower right corner rests a weathered leather travel trunk latched shut against the baseboard. Warm lantern amber contrasts softly against cool indigo night air outside the panes, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting on bed",
-      "looking out window",
-      "gazing aside",
-      "timber inn bed",
-      "woven bedcover",
-      "rumpled quilt",
-      "leather travel satchel",
-      "open parchment journal",
-      "brass pen",
-      "porcelain teacup",
-      "copper oil lantern",
-      "casement window",
-      "village rooftops",
-      "starry cobalt sky",
-      "fluttering curtains",
-      "oak wall paneling",
-      "framed map",
-      "amber lamp glow",
-      "cool night breeze",
-      "soft shadows",
-      "cozy inn room",
-      "poetic traveler mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "turned torso",
+      "calm expression",
+      "looking sideways",
+      "off-camera gaze",
+      "wooden bed frame",
+      "rustic inn room",
+      "oak ceiling beams",
+      "wooden window",
+      "brass lantern",
+      "windowsill",
+      "leather suitcase",
+      "wooden table",
       "night",
-      "fantasy inn"
+      "warm lantern light",
+      "cool indigo night",
+      "cozy atmosphere",
+      "indoors",
+      "travel mood",
+      "plaster walls",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "quiet scene",
+      "vintage interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -75,39 +77,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits quietly on a timber inn bed, leaning gently toward the open casement window while gazing out over twinkling village rooftops. A rumpled quilt and worn leather travel satchel lie beside her. Traveler details include an open parchment journal, a brass pen, a porcelain teacup, and a copper lantern on the sill. Oak paneling and a framed map shadow the left wall, while fluttering curtains open to a starry cobalt sky on the right. Warm amber lamplight meets cool night blue as a journal page curls softly in a slightly elevated candid wide shot.",
+    "animaCaption": "She sits composed on the side of a timber bed, pivoting lightly to gaze past a narrow table toward the warm light of a brass lantern and quiet town roofs outside. Above her stretch dark oak ceiling rafters framing rustic wooden window shutters. Below on the left sits a glowing brass lantern upon the wide windowsill, and on the right rests a sturdy vintage leather suitcase on floorboards. Amber flame glow balances cool midnight blue from a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.25,
-      0.9,
-      0.6
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open casement window with copper lantern",
+        "caption": "exposed oak ceiling beams above rustic timber window frame",
         "bbox": [
-          0.06,
-          0.68,
-          0.66,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "wooden desk with open journal and teacup",
+        "caption": "glowing brass lantern resting solidly on wooden windowsill",
         "bbox": [
-          0.58,
-          0.04,
-          0.9,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "worn leather travel satchel on floor",
+        "caption": "weathered leather travel trunk resting against wood baseboard",
         "bbox": [
-          0.7,
-          0.66,
-          0.94,
-          0.88
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

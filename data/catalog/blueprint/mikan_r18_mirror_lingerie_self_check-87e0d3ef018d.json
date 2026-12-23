@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_mirror_lingerie_self_check",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1781,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mikan_r18_mirror_lingerie_self_check",
     "title": "结城美柑 · 镜前黄昏的轻怯侧影",
@@ -13,12 +13,12 @@
     "adult": true,
     "category": "镜前心动",
     "action": "安坐在穿衣镜前的软垫圆凳上，上身微侧双手轻拢身前，目光微垂偏望镜框木纹一侧，脸颊带着暮色暖晕",
-    "camera": "略微侧后的四分之三角度广角，借助落地镜折射增加空间层次",
+    "camera": "竖屏略侧斜拍抓拍，木框穿衣镜折射温柔暮色层次",
     "lighting": "傍晚低垂的橘金余晖从窗侧斜照，将镜面与米色墙纸染上一层细腻暖意",
     "location": "卧房角落木框椭圆落地穿衣镜前",
     "mood": "私密、安静、细腻温暖的暮色悸动",
     "timeOfDay": "黄昏",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "full_length_mirror",
@@ -38,73 +38,75 @@
     ],
     "description": "黄昏暖光斜照的少女卧房角落，木框椭圆落地镜泛着温润光影，她坐在镜前圆凳上微偏头注视镜框边缘，双肩微收神情腼腆。",
     "promptTokens": [
-      "sitting on stool",
-      "folded hands",
-      "looking down",
-      "oval floor mirror",
-      "curved wood frame",
-      "upholstered round stool",
-      "knit floor rug",
-      "drawer cabinet",
-      "hairpin dish",
-      "folded linen cloth",
-      "paperback book",
-      "half-drawn curtains",
-      "study desk",
-      "soft blanket",
-      "tidy bed edge",
-      "amber twilight",
-      "lavender shadows",
-      "dust motes",
-      "warm wallpaper",
-      "polished floorboards",
-      "cozy bedroom",
-      "quiet dusk",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "bedroom",
+      "dusk",
+      "sunset",
+      "mirror",
+      "oval mirror",
+      "wooden frame",
+      "sitting",
+      "round stool",
+      "hands folded",
+      "lowered gaze",
+      "looking away",
+      "blush",
+      "soft expression",
+      "textured wallpaper",
+      "peach twilight",
+      "evening violet",
+      "wooden stand",
+      "woven rug",
+      "dark wood floor",
+      "sunset stripe",
       "soft reflection",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "delicate mood",
+      "quiet corner",
+      "candid",
+      "shallow depth of field",
+      "warm glow",
+      "blurred background",
       "photo background"
     ],
-    "promptProse": "She sits quietly on a low upholstered round stool beside the oval wooden floor mirror, resting her folded hands near her lap while looking down slightly away from the glass reflection. A small knit rug anchors the polished floorboards between the curved mirror frame and a bedside drawer cabinet. A stray ceramic hairpin dish, a folded linen cloth, and a closed paperback book rest along the cabinet top. On the left, warm dusk light slants through half-drawn curtains across a corner study desk; on the right, a soft blanket drapes over the edge of the tidy bed in the background. Soft amber twilight deepens into lavender wall shadows as dust motes drift gently past the mirror in a candid three-quarter wide shot with delicate depth of field.",
+    "promptProse": "She perches delicately on the cushioned round stool before the oval floor mirror, resting her hands quietly together in front while lowering her gaze toward the carved wooden frame with a warm dusk blush. Above the mirror crest, soft peach twilight washes gently across quiet textured wallpaper and framed glass reflections. Shadowed bedroom corners soften gently behind the angled mahogany stand beside muted hanging shadows. Beneath her feet, a low woven rug overlaps dark polished floor planks speckled with lingering orange sunset stripes. Warm sunset amber meets cool evening violet in a vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits on an upholstered stool beside an oval floor mirror, resting folded hands near her lap while looking down away from the reflection. A knit rug anchors the floor between the mirror frame and a drawer cabinet. A hairpin dish, folded linen cloth, and paperback book rest on the cabinet. Dusk light cuts past curtains on the left, while a soft blanket drapes the bed edge on the right. Warm twilight fades into lavender shadows in a candid three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits quietly upon a padded round stool in front of an oval floor mirror, holding her hands together while looking softly aside toward the polished wooden frame. Pale dusk hues wash across the quiet bedroom wall above the arched glass. Long twilight shadows fall gently over the woven rug and dark timber floor below. Soft nostalgic light fills this tender vertical scene with gentle bokeh. Warm peach sunset light meets cool evening violet shadows across the bedroom corner in a quiet vertical candid framing with shallow depth of field.",
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.36,
-      0.9,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall oval wooden-framed floor mirror",
+        "caption": "carved oval wooden mirror crest against dusk-lit wallpaper",
         "bbox": [
-          0.08,
-          0.08,
-          0.84,
-          0.34
-        ]
-      },
-      {
-        "caption": "drawer cabinet with ceramic hairpin dish",
-        "bbox": [
-          0.54,
-          0.68,
-          0.88,
-          0.9
-        ]
-      },
-      {
-        "caption": "soft blanket draped over edge of bed",
-        "bbox": [
-          0.36,
-          0.72,
-          0.74,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "round velvet-cushioned stool base on dark wood planks",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "woven bedroom rug bathed in a warm orange sunset stripe",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

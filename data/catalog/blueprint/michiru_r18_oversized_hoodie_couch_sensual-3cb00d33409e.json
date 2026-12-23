@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_r18_oversized_hoodie_couch_sensual",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1913,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "michiru_r18_oversized_hoodie_couch_sensual",
     "characterId": "matsushima_michiru",
@@ -16,9 +16,9 @@
     "mood": "娇羞难耐",
     "lighting": "昏暗房间角落台灯投下的微弱暖橙光泽",
     "timeOfDay": "深夜",
-    "camera": "Low cozy living-room framing angled across deep plush sofa cushions",
+    "camera": "竖屏略低斜拍抓拍，柔和浅景深勾勒温暖客厅夜色",
     "outfitId": "cozy_oversized_hoodie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "living_room",
       "sofa",
@@ -35,36 +35,37 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "curled up",
-      "seated",
-      "hugging pillow",
-      "leaning on armrest",
-      "gentle smile",
-      "looking aside",
-      "off-camera gaze",
-      "fabric sofa",
-      "quilted cushion",
-      "dorm living room",
-      "coffee table",
-      "ceramic mug",
-      "table lamp",
-      "bookshelf",
-      "paperbacks",
-      "balcony blinds",
-      "moonlight",
-      "warm amber light",
+      "vertical composition",
+      "living room",
+      "dorm lounge",
       "night",
-      "cozy atmosphere",
-      "soft shadows",
+      "couch",
+      "sofa",
+      "curled up",
+      "hugging pillow",
+      "cushion",
+      "tilted head",
+      "gentle smile",
+      "looking away",
+      "half-closed eyes",
+      "warm table lamp",
+      "amber lighting",
+      "cool night window",
+      "framed art",
+      "cream wall",
+      "coffee table",
+      "woven rug",
+      "cozy",
+      "relaxed",
+      "quiet evening",
+      "candid",
       "shallow depth of field",
-      "horizontal framing",
-      "photo background",
-      "quiet solitude",
-      "intimate warmth",
-      "relaxed pose"
+      "soft focus",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Late at night in a quiet dormitory living room, she curls comfortably into the plush corner of a deep fabric sofa with a large quilted cushion hugged lightly against her arms. With her head tilted sideways against the padded armrest, she gazes softly across the room toward the warm amber glow of a small glass table lamp. Low shelves lined with paperbacks, an open wooden coffee table, and a cooled ceramic mug sit peacefully in the soft shadowy foreground. Faint silvery moonlight slips past half-closed blinds at the far balcony window, blending gently with the warm domestic pool of lamplight. Quiet nighttime hush settles evenly across every cushioned fold, evoking an unhurried, deeply comforting hour of solitude.",
-    "animaCaption": "She curls comfortably inside the corner of a deep upholstered sofa in a quiet dormitory living room late at night. Hugging a soft quilted throw pillow loosely against her shoulder, she rests her head lightly on the padded armrest while gazing peacefully toward a small glowing table lamp. A wooden coffee table, ceramic mug, and paperback books sit neatly inside the low shadowed foreground. Soft moonlight filters dimly through slatted balcony blinds behind the bookshelf wall. Warm amber pools contrast gently with quiet slate shadows, crafting a calm, snug nocturnal mood.",
+    "promptProse": "She curls comfortably in the corner of the plush fabric sofa, embracing a large soft cushion against her side while tilting her head toward the dim table lamp with a gentle smile. Above the upholstered backrest, framed botanical prints hang across the muted cream wall beneath soft indirect ceiling glow. Dark midnight window blinds and quiet shelving soften the side corners inside the hushed dormitory lounge. Below her folded legs, a low wooden coffee table sits beside a thick woven rug catching pools of honeyed lamplight. Amber bulb warmth contrasts cool night glass in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She tucks herself into the cozy corner of a fabric sofa, holding a plump cushion softly while glancing sideways toward a glowing table lamp with a calm smile. Quiet framed art lines the warm wall above the sofa back. Soft shadows settle around the low wooden table and glowing fixture. A woven rug anchors the lower edge of this relaxed vertical night scene with soft bokeh. Soft amber bulb light mixes naturally with cool evening glass reflections in a quiet vertical candid framing enhanced by delicate shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -74,46 +75,37 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep upholstered fabric sofa with quilted cushions",
+        "caption": "framed botanical prints on a quiet cream wall",
         "bbox": [
-          0.36,
+          0.01,
           0.04,
-          0.96,
-          0.94
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing glass table lamp on side stand",
+        "caption": "low wooden coffee table catching amber lamplight",
         "bbox": [
-          0.18,
-          0.72,
-          0.56,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "low wooden coffee table with ceramic mug",
+        "caption": "thick woven living room rug in soft shadow",
         "bbox": [
-          0.68,
+          0.83,
           0.52,
-          0.98,
-          0.94
-        ]
-      },
-      {
-        "caption": "half-closed balcony blinds filtering moonlight",
-        "bbox": [
-          0.02,
-          0.04,
-          0.44,
-          0.34
+          0.99,
+          0.97
         ]
       }
     ]

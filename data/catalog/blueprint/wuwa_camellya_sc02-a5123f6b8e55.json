@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc02",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3102,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐倚木廊朱漆柱旁手持漆器茶盏，侧首望向纸灯与夜樱",
     "adult": false,
-    "animaCaption": "She sits leaning beside a vermilion wooden veranda pillar, holding a dark lacquer teacup while looking sideways toward warm paper lanterns and falling night cherry blossoms. A cast-iron teapot, a small plate of delicate sweets, and a folded linen cloth rest on the polished cedar boards. Scattered pink petals, a bamboo scoop, and faint evening dew settle along the deck edge. Glowing paper lanterns brighten the stone garden path on the left, while moonlit sakura boughs hang over a dark pond on the right. Amber lantern glow meets cool silver moonlight across drifting blossoms in a slightly elevated diagonal wide view.",
-    "camera": "slightly elevated diagonal wide shot, drifting blossom foreground blur",
+    "animaCaption": "She rests seated against a glossy vermilion corridor pillar, holding a lacquered teacup effortlessly while glancing sideways toward softly glowing lanterns and nocturnal cherry blossoms. Flowering branches arch delicately under shadowed wooden eaves high overhead. Glowing paper garden lamps and dark mossy stones fill the quiet left courtyard warmly. Rich golden light contrasts deep indigo night air in a graceful vertical composition featuring softly blurred petal depth. Fallen pale blossoms dot dark polished floorboards along the tranquil veranda.",
+    "camera": "vertical night garden veranda angle framed softly through drifting pale cherry blossom petals",
     "category": "索拉里斯日常",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
@@ -28,36 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "crimson_botanical_kimono",
-    "promptProse": "She sits leaning comfortably against a smooth vermilion-lacquered veranda pillar, cradling a dark wooden lacquer teacup between both hands while turning her head sideways toward the glowing garden lanterns and drifting cherry petals. On the polished cedar floorboards beside her rest a cast-iron teapot on a woven trivet, a shallow porcelain dish of wagashi sweets, and a neatly folded linen cloth. Quiet courtyard clutter dots the veranda edge, including fallen pink cherry petals, a resting bamboo scoop, and faint damp dew glinting along the timber grain. To the left, hanging paper andon lanterns cast soft honey-gold halos over dark stone steps, while the right opens onto a moonlit garden pond framed by blossoming sakura branches drifting in the breeze. Warm amber lantern light threads through cool indigo shadows and floating petals from a slightly elevated diagonal wide shot.",
+    "promptProse": "She sits leaning comfortably beside a vermilion lacquered veranda column, holding a smooth lacquered teacup neatly in one hand while turning her head playfully sideways toward paper lanterns and night blossoms. High above, drifting pale cherry blossom boughs glow gently under dark timber eaves against indigo evening sky. To her left, rich vermilion wood pillars frame a quiet paper garden lantern tucked softly among dark mossy stones. Along the bottom edge, polished dark cypress floorboards gleam lightly with scattered pale petals. Warm amber lantern radiance offsets cool midnight blossom blues in a poetic vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden veranda",
-      "leaning against pillar",
-      "looking sideways",
-      "watching falling petals",
-      "vermilion lacquer pillar",
-      "dark lacquer teacup",
-      "cast-iron teapot",
-      "woven trivet",
-      "porcelain sweet dish",
-      "folded linen cloth",
-      "bamboo tea scoop",
-      "polished cedar floorboards",
-      "glowing paper lanterns",
-      "night cherry blossoms",
-      "falling sakura petals",
-      "moonlit garden pond",
-      "dark stepping stones",
-      "eastern courtyard architecture",
-      "amber lantern light",
-      "cool silver moonlight",
-      "drifting blossom blur",
-      "evening dew",
-      "slightly elevated angle",
-      "diagonal wide shot",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "holding teacup",
+      "looking away",
+      "gentle smile",
+      "night sakura",
+      "cherry blossoms",
+      "vermilion pillar",
+      "wooden veranda",
+      "paper lantern",
+      "mossy rocks",
+      "cypress floor",
+      "fallen petals",
+      "lacquered cup",
+      "warm amber glow",
+      "cool midnight blue",
+      "japanese garden",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "poetic night mood"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "poetic mood",
+      "evening tea",
+      "drifting petals",
+      "calm atmosphere",
+      "serene night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "leaning against pillar",
@@ -73,37 +77,46 @@
     "timeOfDay": "夜晚",
     "title": "椿 · 绯椿廊下夜樱茶席",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a warm glowing paper andon lantern hung beside dark mossy stepping stones",
+        "caption": "overhanging dark courtyard eaves illuminated gently beneath blooming night cherry blossoms",
         "bbox": [
-          0.12,
-          0.04,
-          0.56,
-          0.24
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a cast-iron teapot and porcelain dish of sweets on a cedar veranda",
+        "caption": "vermilion lacquered wooden corridor pillar glowing dimly in lantern warmth",
         "bbox": [
-          0.6,
-          0.52,
-          0.8,
-          0.72
-        ]
-      },
-      {
-        "caption": "blossoming night cherry branches overhanging a dark moonlit garden pond",
-        "bbox": [
-          0.06,
-          0.68,
+          0.21,
+          0.01,
           0.64,
-          0.96
+          0.28
+        ]
+      },
+      {
+        "caption": "soft glowing paper garden lantern resting peacefully beside mossy rocks",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished dark cypress veranda boards speckled sparsely with fallen pale petals",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

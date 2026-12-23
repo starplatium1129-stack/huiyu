@@ -1,90 +1,103 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_intimate_kagura_steps",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2008,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "characterId": "sumizome_nozomi",
     "outfitId": "white_inner_kimono",
     "id": "sumizome_nozomi_intimate_kagura_steps",
-    "title": "墨染希 · 神乐殿阶梯的月下静倚",
+    "title": "神乐殿阶梯的月下静倚",
     "category": "私密温存",
     "description": "祭典曲终人散的神社神乐殿前，银色月光洗练石阶。希褪去了宽厚繁复的千早外袍，仅着轻薄素白的襦绊。她坐在红漆木柱边，将发烫的脸颊贴在青梅竹马的手背上，自幼相伴的深情在此刻化作无声的依偎。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "月光如霜的神社木质露台与朱漆廊柱旁",
-    "action": "安静坐在红漆木柱旁的木阶上，微闭眼眸轻轻依偎，静听夏夜庭院里轻柔的虫鸣",
+    "action": "安静坐在红漆木柱旁的木阶上，微闭眼眸轻轻依偎，静听夏夜庭院里轻柔的虫鸣。",
     "timeOfDay": "night",
     "lighting": "pure silver moonlight against red wooden pillars",
-    "camera": "poetic moonlit shrine framing highlighting vermilion wooden pillars, cool silver deck shadows, and quiet forest backdrop",
+    "camera": "竖屏略低斜侧抓拍，突出朱漆廊柱、银白月光露台与静谧林木背景，浅景深。",
     "mood": "温存与神圣",
-    "promptProse": "Cool silver moonlight bathes the sweeping wooden terrace of a hushed mountain shrine nestled deep among dark whispering cedars. Seated gracefully beside a tall weathered vermilion pillar along the broad polished steps, she tilts her warm resting cheek gently inward against the quiet shade with her eyes softly closed in serene trust. Hanging bronze lanterns cast faint amber dots far down the silent gallery while crisp shadows of pine needles dance quietly over dark timber slats. Peaceful night air and sacred solitude enfold the tender moonlit pause. Rich vermilion timber and calm silver moonbeams shelter the hushed shrine terrace in timeless serenity.",
+    "promptProse": "She sits calmly upon a weathered cedar step beside a vermilion shrine pillar, resting her shoulder softly against the lacquered wood with eyelids closed peacefully toward the summer night breeze. Far overhead, dark curved temple eaves cast cool silver highlights beneath a bright moonlit indigo sky. To the left side, sturdy crimson wooden gallery columns march backward into deep shadowed forest foliage. Along the right edge and bottom floor, pale silver-lit timber deck planks slope calmly above quiet garden stones. Cool lunar illumination contrasts softly with warm dark cedar timber in a vertical candid angle with serene shallow depth of field.",
     "promptTokens": [
-      "moonlit mountain shrine terrace",
-      "seated on wooden steps",
-      "vermilion lacquered pillar",
-      "peacefully closed eyes",
-      "resting leaning posture",
-      "silver moonlight shadows",
-      "dark towering cedar trees",
-      "distant hanging bronze lantern",
-      "weathered timber deck slats",
-      "subtle warm amber dot",
-      "cool pine needle shadows",
-      "whispering night breeze",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "sacred nocturnal calm",
-      "vermilion and indigo palette",
-      "poetic shrine framing",
-      "gentle tender solitude",
-      "polished old wood grain",
-      "quiet elevated terrace",
-      "serene night reflection",
-      "deep forest backdrop",
-      "soft ambient glow",
-      "delicate peaceful mood",
-      "crisp moonlight sheen",
-      "timeless quiet beauty",
-      "tranquil dusk sanctuary"
+      "shrine terrace",
+      "vermilion pillar",
+      "wooden steps",
+      "moonlit night",
+      "curved eaves",
+      "indigo sky",
+      "forest backdrop",
+      "deck planks",
+      "garden stones",
+      "summer breeze",
+      "seated pose",
+      "closed eyes",
+      "resting shoulder",
+      "candid framing",
+      "silver moonlight",
+      "warm cedar",
+      "quiet shrine",
+      "soft bokeh",
+      "shadowed trees",
+      "cool evening",
+      "peaceful stillness",
+      "traditional temple",
+      "timber grain",
+      "serene night",
+      "poetic mood",
+      "calm rest"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits quietly along the broad wooden terrace steps of a serene shrine illuminated by silver moonlight. Leaning gently near a tall vermilion lacquered pillar, she rests with peacefully closed eyes and a soft serene expression. Dark mountain cedars tower quietly behind the timber eaves as subtle lantern light glints warmly along distant steps. Cool pale moonbeams paint long soft diagonal shadows across the weathered deck flooring. Sacred nocturnal calm and gentle emotional warmth anchor the poetic scene.",
+    "animaCaption": "Seated calmly along the wooden step beside a tall vermilion pillar, she closes her eyes softly to listen to quiet summer night air. Dark curved shrine eaves frame luminous silver moonlight spilling downward from an indigo sky overhead. Tall crimson gallery columns recede gently into shadowed forest trees along the left edge. Silver-washed wooden deck boards line the bottom margin beside damp stone garden edging. Cool moonlight softens deep warm wood shadows in a tranquil vertical composition.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
       0.28,
-      0.89,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "vermilion lacquered pillar",
+        "caption": "dark curved shrine eaves beneath luminous silver moonlit indigo sky",
         "bbox": [
-          0.06,
-          0.14,
-          0.88,
-          0.34
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden shrine steps",
+        "caption": "tall vermilion lacquered gallery pillar backed by shadowed forest",
         "bbox": [
-          0.64,
-          0.1,
-          0.96,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "dark cedar trees",
+        "caption": "pale silver mist drifting across dark quiet cedar foliage",
         "bbox": [
-          0.04,
-          0.64,
-          0.56,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered cedar wooden terrace planks gleaming in cool moonlight",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

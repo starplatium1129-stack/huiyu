@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_nsfw_skirt_zipper_malfunction",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 367,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iroha_nsfw_skirt_zipper_malfunction",
     "title": "一色彩羽 · 活动室窗边的暮色余光",
@@ -12,10 +12,10 @@
     "characterId": "isshiki_iroha",
     "description": "放学后的活动室安静了下来，她轻倚在木质窗台上低头整理散落的笔记卡片，斜阳透过纱帘在桌面上铺开柔和光斑。",
     "location": "放学后的活动室靠窗木台",
-    "action": "微倾身子倚靠在活动室宽木窗台边缘，双手撑稳台面并偏头望向窗外操场与飘动的窗帘，神情略带羞赧与放松。",
+    "action": "微倾身子倚靠在活动室宽木窗台边缘，双手撑稳台面并偏头望向窗外操场与飘动的窗帘，神情略带羞赧与放松",
     "timeOfDay": "放学后的黄昏",
     "lighting": "夕阳从窗口倾泻而入，暖橘逆光勾勒轮廓，室内角落保持沉静的冷蓝色调。",
-    "camera": "微斜侧后方景深构图，以半透明窗帘作为前景虚化层次。",
+    "camera": "竖构图侧面微俯拍视角，上方带出飘动的浅色窗帘顶部，下方展现宽木台面与课桌边沿",
     "mood": "柔和、静谧、带有青春独处时的微妙张力。",
     "sceneTags": [
       "indoors",
@@ -25,41 +25,42 @@
       "dim_lighting",
       "medium_shot"
     ],
-    "promptProse": "She leans gracefully against the broad wooden windowsill of a quiet clubroom after school, palms resting firmly along the sun-warmed ledge while turning her gaze away toward the swaying sheer curtains and distant trees. Resting on the sill beside her are a stack of banded index cards, a small ceramic teacup, and a brass desk bell. Everyday clubroom clutter settles across the interior, including chalk dust along the tray, a half-empty kettle on a side shelf, a misplaced paperback, and curled masking tape at the bulletin board edge. To the left long wooden tables hold folded folders, to the right tall glass panes glow with late-afternoon amber haze, and in the background tidy bookshelves recede into dim indigo corners. Warm backlit radiance brushes past floating dust motes against cool indoor shadows while the curtains drift softly, framed with a candid angled perspective.",
+    "promptProse": "Leaning gently forward against a broad wooden clubroom ledge with both palms resting steadily on the smooth sill, she turns her slightly flushed face off-camera toward the quiet sunlit schoolyard and swaying drapes. Above her, soft cream fabric curtains billow gently beside an upper aluminum window track bathed in late afternoon apricot light. Along the flanking margins, chalkboard edge shadows and distant pale school trees soften smoothly into golden haze. Beneath her, smooth honey-toned laminated sill wood runs next to a compact folded notebook resting cleanly on the ledge corner. Warm sunset glow flooding sideways contrasts pleasantly with cool lavender-grey classroom shadows inside in a vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "clubroom",
-      "after school",
-      "sunset",
-      "photo background",
-      "leaning on windowsill",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "leaning",
+      "wooden windowsill",
+      "hands on ledge",
+      "shy smile",
+      "soft blush",
+      "relaxed mood",
       "off-camera gaze",
-      "hands braced on ledge",
-      "sheer curtains",
-      "swaying fabric",
-      "wooden tables",
-      "index cards",
-      "ceramic teacup",
-      "brass bell",
-      "bookshelves",
-      "chalk dust",
-      "bulletin board",
-      "amber backlight",
-      "cool indigo shadows",
-      "dust motes",
-      "tall windows",
-      "distant trees",
-      "candid angled framing",
-      "foreground blur",
-      "quiet atmosphere",
-      "warm glow",
-      "golden hour",
-      "natural clutter",
-      "intimate mood",
-      "window ledge"
+      "clubroom",
+      "swaying curtains",
+      "after school",
+      "golden sunset",
+      "schoolyard haze",
+      "laminated wood sill",
+      "closed notebook",
+      "warm orange light",
+      "cool lavender shadow",
+      "warm-cool contrast",
+      "quiet evening",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "nostalgic light",
+      "soft breeze",
+      "smooth wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,39 +71,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She leans against a broad wooden windowsill in an after-school clubroom, hands braced on the ledge while gazing off-camera toward swaying sheer curtains and distant trees. Nearby sit banded index cards, a ceramic teacup, and a small brass bell. Chalk dust, a side-shelf kettle, and a misplaced paperback fill out the room. Wooden tables line the left, tall amber-lit windows shine on the right, and bookshelves soften into cool shadows behind her. Warm golden backlight meets dim indigo interiors in a candid angled shot.",
+    "animaCaption": "In a warm vertical after-school frame, she leans softly against a wide wooden windowsill with both hands resting steadily on the surface, turning aside with a relaxed shy smile toward swaying curtains off-camera. Overhead, breezy cream curtains frame late golden afternoon light. Below lie smooth laminated sill wood and a neat closed notebook resting near the edge. Warm sunset glow contrasts gently with cool interior classroom shadows under shallow depth of field. Soft golden bokeh and fluttering curtain edges complete the relaxed dusk clubroom moment.",
     "mossCharacterBox": [
-      0.15,
-      0.31,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "small ceramic teacup on sun-warmed wooden windowsill",
+        "caption": "billowing pale cream clubroom curtains catching late golden glow",
         "bbox": [
-          0.58,
-          0.65,
-          0.72,
-          0.76
-        ]
-      },
-      {
-        "caption": "sheer white window curtain drifting in breeze",
-        "bbox": [
-          0.09,
-          0.72,
-          0.85,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "wooden clubroom table with stacked folders",
+        "caption": "smooth honey-toned wooden windowsill edge in warm sunlight",
         "bbox": [
-          0.64,
-          0.05,
-          0.92,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "closed kraft-covered notebook resting flat on wood ledge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

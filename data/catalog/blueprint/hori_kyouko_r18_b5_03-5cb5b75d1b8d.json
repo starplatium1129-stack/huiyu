@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1565,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_03",
     "title": "堀京子 · 夜晚梳妆台前的发饰整理",
     "category": "更衣事故",
     "characterId": "hori_kyouko",
     "description": "夜间卧室暖灯柔和亮起，木质梳妆台前散落着发夹与细小首饰盒。",
-    "location": "灯光温润的私人卧室梳妆台旁。",
-    "action": "微身倚靠着木质梳妆台边缘，一手轻扶桌面稳住重心，另一手轻理耳侧被风吹乱的发丝，目光落在台面小镜里。",
+    "location": "灯光温润的私人卧室梳妆台旁",
+    "action": "微身倚靠着木质梳妆台边缘，一手轻扶桌面稳住重心，另一手轻理耳侧散落的发丝，目光落在台面小镜里。",
     "timeOfDay": "night",
     "lighting": "镜框两侧暖白台灯洒下温柔光晕，后景窗帘边透进幽微夜色。",
-    "camera": "斜侧偏低构图，前景桌面玻璃瓶虚化，镜面倒影与灯光形成层次。",
+    "camera": "竖构图侧面平拍，镜面反光与暖黄台灯形成层次，浅景深虚化卧室背景。",
     "mood": "日常、柔软、静谧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,37 +30,41 @@
       "earrings",
       "pierced_ears"
     ],
-    "promptProse": "She leans gently against the rim of a wooden vanity table, bracing one palm flat on the surface while lifting her other hand toward loose strands near her ear, her gaze fixed off-camera on a tilted tabletop mirror. A framed oval mirror, a small velvet jewelry box, and a frosted glass diffuser sit neatly across the foreground. Scattered bobby pins, an uncapped lip balm, and a ceramic catchall dish add realistic bedroom clutter. A tall wooden wardrobe sits against the left wall, while drawn beige drapes on the right soften the cool moonlight entering the room behind her. Warm vanity bulb light contrasts delicately with muted blue shadows as sheer curtain edges sway barely, photographed from a candid side angle.",
+    "promptProse": "Leaning slightly beside the warm wooden vanity desk, she steadies herself with one palm pressed flat on the tabletop while gently tucking loose strands of hair behind her ear with the other hand, gazing softly toward the tabletop mirror. Above her, framed wallpaper panels meet soft golden warmth cast from recessed evening lights. Subtle bedroom curtains drape softly down the rear edge, keeping the corner tranquil and uncluttered. Along the lower left sits an open wooden comb resting beside the edge, while the lower right holds a compact brass mirror frame tilted gently upward. Amber tabletop warmth contrasts softly against muted twilight shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning on vanity",
-      "hand on table",
-      "fixing hair",
-      "off-camera gaze",
-      "looking at mirror",
-      "nighttime bedroom",
-      "wooden vanity table",
-      "oval mirror",
-      "trinket box",
-      "glass diffuser",
-      "hairpins",
-      "ceramic catchall dish",
-      "wooden wardrobe",
-      "soft window drapes",
-      "moonlight rim",
-      "warm vanity bulbs",
-      "muted blue shadows",
-      "gentle contrast",
-      "intimate atmosphere",
-      "calm mood",
-      "realistic clutter",
-      "side angle",
-      "candid framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "candid framing",
+      "eye level",
+      "leaning on table",
+      "looking away",
+      "hand in hair",
+      "palm on table",
+      "gentle gaze",
+      "calm focus",
+      "private bedroom",
+      "wooden vanity",
+      "tabletop mirror",
+      "bedroom wall",
+      "soft curtains",
+      "wooden comb",
+      "brass mirror frame",
+      "warm amber light",
+      "cool evening shadows",
+      "evening routine",
+      "quiet corner",
+      "soft contrast",
+      "relaxed posture",
+      "warm wood grain",
+      "diffused glow",
+      "interior scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -73,38 +77,38 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans lightly against a wooden vanity, steadying one hand on the table while smoothing hair beside her ear, looking off-camera into the mirror. An oval mirror, a small trinket box, and a glass diffuser stand in front. Loose hairpins, a small balm tube, and a ceramic tray create lived-in clutter. A wooden cabinet fills the left corner, while soft drapes on the right hold back faint blue night light. Warm bulb glow meets pale cool shadows as faint air shifts the curtain, captured from a candid side angle.",
+    "animaCaption": "She leans calmly beside a smooth wooden vanity table, bracing one palm gently on the surface while lifting her other hand to tuck stray hair behind her ear, gazing softly into the tabletop mirror. Above her, muted bedroom walls catch soft golden glow from warm evening ceiling lights. Tranquil background drapes keep the vertical frame serene. A carved wooden comb lies on the lower left, balanced by a small brass vanity mirror frame on the lower right. Warm amber glow meets cool twilight shadows in a vertical candid shot.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.88,
-      0.74
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "framed oval vanity mirror lit by warm bulbs",
+        "caption": "Muted bedroom wallpaper illuminated by warm evening ceiling light",
         "bbox": [
-          0.14,
-          0.08,
-          0.62,
-          0.32
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden vanity surface with trinket box and ceramic dish",
+        "caption": "Smooth carved wooden comb resting on the vanity edge",
         "bbox": [
-          0.64,
-          0.12,
-          0.92,
-          0.56
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "drawn beige drapes softening faint blue night light",
+        "caption": "Compact brass-framed mirror tilted gently on the desk",
         "bbox": [
-          0.08,
-          0.78,
-          0.78,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lala_bedroom_nightgown_tail_touch_giggle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1238,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "侧卧在柔软白色床褥间，轻抱圆润抱枕偏头低笑，尾巴尖端轻卷在被褥边缘",
-    "camera": "略低平斜侧角构图，前景柔软被褶形成自然框景",
+    "camera": "略低平斜侧角竖屏抓拍，前景柔软被褶形成自然框景",
     "category": "日常挑逗",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -22,40 +22,40 @@
       "nude"
     ],
     "outfitId": "pajamas_negligee",
-    "promptProse": "Reclining on her side across the plush white bedding, she tucks one cheek toward a round cushion and glances down smiling faintly as her slender tail curls playfully beside the pillow edge. A glowing globe lamp on the white nightstand casts soft honey highlights across a half-empty mug of warm milk and a neat stack of picture books. Nearby clutter includes a pastel notebook, a pair of colorful hair clips, and a small glass jar of star-shaped candies. To the left, sheer window curtains billow gently against the deep midnight sky, while a wooden shelf lined with potted succulents stretches quietly along the right background. Warm bedside amber balances cool moonlight blue as soft dust motes drift slowly in a candid angled frame.",
+    "promptProse": "She lies playfully on her side across crisp white bedsheets hugging a plush round pillow close, turning her head slightly away with a soft cheerful giggle directed off-camera. High above drapes a warm string of glowing star-shaped fairy lights curving gracefully across a pastel wall. In the lower left glows a small frosted orb nightlight radiating gentle peach warmth beside a wooden tray. Across the lower right ripple thick cloud-soft white duvets faintly shaded by cool midnight blue window light. Warm golden fairy lights balance cool pastel night shadows in a vertical candid angle shaped by shallow depth of field.",
     "promptTokens": [
-      "cozy modern bedroom",
-      "photo background",
-      "reclining on side",
-      "off-camera gaze",
-      "smiling downward",
-      "plush white bedding",
-      "round throw cushion",
-      "curling playful tail",
-      "glowing globe night lamp",
-      "white nightstand",
-      "mug of warm milk",
-      "stacked picture books",
-      "pastel notebook",
-      "star candy jar",
-      "small hair clips",
-      "sheer window curtains",
-      "deep midnight sky",
-      "wooden wall shelf",
-      "potted succulents",
-      "warm amber lamplight",
-      "cool blue moonlight",
-      "soft dreamy shadows",
-      "gentle breeze",
-      "candid angled framing",
-      "low bedside perspective",
+      "1girl",
+      "solo",
+      "lying on side",
+      "hugging pillow",
+      "round cushion",
+      "soft giggle",
+      "looking away",
+      "cheerful expression",
+      "cozy bedroom",
+      "white bedsheets",
+      "fluffy duvet",
+      "star fairy lights",
+      "string lights",
+      "pastel wall",
+      "orb nightlight",
+      "wooden tray",
+      "midnight blue tint",
+      "warm golden glow",
+      "cool night shadow",
+      "playful mood",
+      "late night",
+      "vertical composition",
+      "low candid angle",
       "shallow depth of field",
-      "sweet playful mood",
-      "relaxed cozy atmosphere",
-      "soft pillow texture",
-      "night"
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient glow",
+      "soft texture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -71,39 +71,39 @@
     "title": "菈菈 · 深夜床畔的星灯轻笑",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She reclines on her side in soft white bedding, hugging a round cushion and smiling downward while her tail curls playfully near the pillow edge. A small glowing globe lamp lights a ceramic mug of warm milk and stacked books on the nightstand. A pastel notebook, small hair clips, and a jar of star candies add cozy everyday clutter. Sheer curtains sway beside midnight windows on the left while a wooden shelf with potted succulents runs across the right background. Warm amber lamplight meets cool blue moonlight as faint air movement stirs the curtains in a candid angled shot.",
+    "animaCaption": "Curled happily on her side across fluffy white bedding late at night, she hugs a soft round pillow and giggles quietly toward twinkling starlight off-camera. Warm glowing star fairy lights drape softly across the pale bedroom wall high overhead. A glowing frosted orb nightlight anchors the lower left beside crisp white duvet folds tinged with cool night blue. Playful golden sparkles balance gentle twilight shadows in a cozy vertical candid framing with gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.2,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing globe night lamp and ceramic mug of warm milk on white nightstand",
+        "caption": "warm glowing star-shaped fairy lights draped across a pastel wall",
         "bbox": [
-          0.34,
-          0.72,
-          0.68,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden shelf holding small potted succulents and pastel notebooks",
+        "caption": "a small frosted orb nightlight radiating gentle peach evening warmth",
         "bbox": [
-          0.06,
-          0.62,
-          0.34,
-          0.94
-        ]
-      },
-      {
-        "caption": "sheer billowing curtains framing the dark midnight bedroom window",
-        "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.68,
-          0.24
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "fluffy white duvet folds lightly tinted by cool midnight window light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3132,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pozyomka_arknights_lingerie_whisper",
     "characterId": "pozyomka_arknights",
@@ -14,7 +14,7 @@
     "location": "皮面精装书堆叠、复古打字机静立的私人书房",
     "timeOfDay": "深秋落叶雨夜",
     "lighting": "绿罩复古银行家台灯投射温润琥珀光池，高窗外雨夜冷蓝微光衬托书堆剪影",
-    "camera": "略高斜侧广角构图，透过前景精装书脊与墨水瓶虚化取景",
+    "camera": "竖屏略高斜侧抓拍，透过前景精装书脊柔和虚化取景",
     "mood": "典雅、诗意、静谧、醇厚",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深秋雨夜的私人书房中，她侧身坐在红木书桌前，指尖轻持钢笔停在诗稿边缘，望向打字机旁微弱的台灯光晕。",
     "outfitId": "birch_corset_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,40 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting sideways",
-      "cushioned chair",
-      "looking down",
-      "off-camera gaze",
-      "mahogany desk",
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways",
+      "holding pen",
       "fountain pen",
-      "vintage typewriter",
-      "ink bottle",
-      "banker lamp",
-      "leather-bound books",
-      "twine",
-      "crumpled drafts",
-      "porcelain teacup",
-      "magnifying glass",
-      "bookshelves",
-      "autumn rain",
-      "window panes",
-      "umber shadows",
-      "golden light pool",
-      "cool blue dusk",
+      "looking down",
+      "tender",
+      "poetic",
+      "indoor",
       "private study",
-      "poetic mood",
-      "warm wood textures",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "evening",
+      "mahogany desk",
+      "vintage typewriter",
+      "glass inkwell",
+      "leather notebooks",
+      "wood paneling",
+      "botanical print",
+      "desk lamp",
+      "warm amber",
+      "espresso shadow",
+      "nostalgic",
+      "quiet",
+      "literary",
+      "intimate",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits sideways in a cushioned chair beside a massive mahogany writing desk, resting a fountain pen lightly near her lips while looking thoughtfully down toward an unfinished page inside a vintage typewriter. On the foreground blotter sit an ink bottle with a brass cap, a brass banker lamp glowing warm amber, and a stack of leather-bound poetry volumes tied with twine. Rich study clutter gathers nearby with crumpled draft sheets, a steaming porcelain teacup, and a small magnifying glass resting beside her notes near her feet on a lower footrest. To the left tower floor-to-ceiling bookshelves bathed in deep umber shadow, while rain-beaded autumn window panes glint cold blue along the right background. Warm pools of golden desk light clash richly with chilly rainy dusk as soft steam curls from the tea from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She sits sideways in a cushioned chair by a mahogany desk, resting a fountain pen near her lips while looking down at a vintage typewriter page. An ink bottle, a glowing banker lamp, and twine-tied leather books sit on the foreground desk. Crumpled drafts, a steaming teacup, and a magnifying glass add realistic study clutter. Floor-to-ceiling bookshelves tower on the left while rain-beaded autumn windows glow cool blue in the right background. Warm golden desk light meets chilly dusk shadows with rising tea steam in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits sideways in a cushioned study chair before a mahogany desk, tapping the nib of a fountain pen lightly along paper margins while gazing tenderly toward an unfinished poem inside a typewriter. Above her, warm timber wall panels display muted botanical sketches receding smoothly into quiet late-evening stillness. Along the left side, a black vintage typewriter holds a crisp ivory page beside a small glistening glass inkwell. Beneath her, deep mahogany tabletop grain pools golden light reflected gently off antique brass hardware and stacked journals. Warm amber reading-lamp illumination balances deep espresso wood shadows in a poetic vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She perches gently in a padded study chair at a vintage desk, resting a fountain pen lightly against paper edges while gazing affectionately down toward a sheet loaded inside a mechanical typewriter. Framed botanical sketches line quiet wood-paneled walls high overhead. The black typewriter and glass inkwell anchor the left flank above glossy mahogany grain below. Warm golden lamp pools soften deep dark wood shadows in a contemplative vertical candid angle with shallow depth of field.",
     "nsfwTokens": [
       "burgundy slip dress",
       "velvet nightgown",
@@ -83,37 +85,46 @@
     ],
     "nsfwProse": "She wears a deep raspberry-burgundy velvet corseted slip dress trimmed with vintage cream lace and a high side slit showing her bare legs.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.7
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "vintage typewriter with unfinished paper sheet",
+        "caption": "warm wood-paneled study walls lined quietly with framed vintage botanical sketches",
         "bbox": [
-          0.46,
-          0.04,
-          0.78,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a matte black vintage mechanical typewriter holding a crisp cream sheet",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "glowing banker lamp and stacked leather books",
+        "caption": "a faceted glass inkwell resting cleanly beside stacked leather notebooks",
         "bbox": [
-          0.22,
-          0.74,
-          0.62,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "ink bottle and steaming porcelain teacup",
+        "caption": "a polished mahogany writing desk glowing gently under warm lamp halos",
         "bbox": [
-          0.66,
-          0.72,
           0.88,
-          0.94
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

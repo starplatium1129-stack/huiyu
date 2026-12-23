@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_desk_tail_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1274,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "屈膝靠坐于夕照窗台软垫上，微偏羞红侧脸望向窗外渐暗的玫瑰色晚霞",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "warm intimate three-quarter shot framed along the sunlit studio window seat",
+    "camera": "vertical sunlit studio window seat angle looking along soft cushions into rose dusk sky",
     "category": "深层欢愉",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -25,40 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Nestled snugly atop cushioned seating built along a tall studio window at dusk, she leans sideways against the wooden casing with both knees drawn gently close. One hand rests lightly over the textured linen pillow beside her while her slender tail curls smoothly along the sunlit bench corner. A soft shy blush tints her cheeks as her eyes wander off-camera out through gleaming panes toward rose-gold clouds drifting over quiet rooftops. Deep amber shafts illuminate faint dust motes and potted ivy vines trailing down from the upper frame. Rich golden-hour warmth wraps the secluded window nook in nostalgic, quiet tenderness.",
+    "promptProse": "She rests curled gracefully with knees drawn upon thick studio window seat cushions, turning her softly flushed profile aside to gaze peacefully out toward fading rose dusk clouds. High above, tall arched window panes frame vivid magenta and soft peach twilight sky melting quietly into indigo. Along the bottom left, smooth fabric window cushions gather warm golden remnants of fading late sunlight. To the lower right, neat leather sketchbooks sit calmly beside a compact brass table lamp waiting quietly for night. Warm rose sunset hues counterbalance cool evening cobalt shadows in a poetic vertical candid view with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "curled on window seat",
-      "knees drawn up",
-      "slender tail",
-      "shy blush",
-      "off-camera gaze",
-      "window sill",
-      "studio nook",
-      "linen cushions",
+      "sitting",
+      "drawn up knees",
+      "looking away",
+      "soft blush",
+      "profile view",
+      "window seat",
+      "arched window",
+      "rose dusk",
+      "sunset clouds",
+      "twilight sky",
+      "padded cushion",
+      "sketchbooks",
+      "brass lamp",
+      "studio room",
+      "peach glow",
+      "cool cobalt shadow",
       "golden sunset",
-      "rose-gold clouds",
-      "evening rooftops",
-      "dust motes",
-      "potted ivy",
-      "wooden casing",
-      "amber rim light",
-      "warm shadows",
-      "quiet tenderness",
-      "twilight glow",
-      "three-quarter shot",
+      "poetic mood",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "cozy atmosphere",
-      "warm palette",
-      "intimate corner",
-      "crisp glass glare",
-      "peaceful dusk",
-      "soft texture",
-      "nostalgic mood",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm solitude",
+      "evening glow",
+      "warm light",
+      "dreamy atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -75,39 +75,39 @@
     ],
     "timeOfDay": "黄昏",
     "title": "娜娜 · 黄昏工作室窗台软垫的静谧依靠",
-    "animaCaption": "She sits curled sideways on padded linen cushions lining a wide studio window seat flooded with golden evening sunset light. Her slender tail arcs softly along the cushioned edge while her fingertips press lightly against a plush bolster beside her. A gentle blush warms her profile as she gazes off-camera through sparkling glass panes toward glowing dusk rooftops. Trailing ivy leaves and drifting golden dust soften the warm amber shadows stretching across the wooden sill. An intimate three-quarter angle frames quiet reflection inside a cozy twilight hideaway.",
+    "animaCaption": "She sits comfortably with bent knees along a cushioned studio window bench, turning her rosy cheek gently aside to watch rosy sunset clouds darken outdoors. Tall arched glass panes reveal rich peach and violet dusk skies high above. Padded bench cushions, stacked sketchbooks, and a brass lamp anchor the bottom edges neatly. Rose-gold twilight balances cool interior shadows in a dreamy vertical composition with creamy blurred background depth. Soft rose twilight reflects faintly off brass lamp metal and neat stacked sketchbook covers.",
     "mossCharacterBox": [
       0.18,
-      0.26,
-      0.9,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "padded linen window seat cushions and bolster pillow",
+        "caption": "tall arched studio window glowing richly with fading rose dusk clouds",
         "bbox": [
-          0.56,
+          0.01,
           0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft padded window seat cushions bathed warmly in golden sunset",
+        "bbox": [
+          0.83,
+          0.03,
           0.99,
-          0.92
+          0.48
         ]
       },
       {
-        "caption": "tall sunset-lit studio window with rose-gold sky outside",
+        "caption": "small brass desk lamp switched off softly beside neat sketchbooks",
         "bbox": [
-          0.02,
-          0.56,
-          0.62,
-          0.98
-        ]
-      },
-      {
-        "caption": "trailing potted ivy vines framing upper window casing",
-        "bbox": [
-          0,
-          0.02,
-          0.34,
-          0.3
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

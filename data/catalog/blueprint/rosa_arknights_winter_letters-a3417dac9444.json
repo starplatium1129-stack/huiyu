@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_winter_letters",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2948,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rosa_arknights_winter_letters",
     "characterId": "rosa_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在木质书桌前握着蘸水笔在信封表面工整书写收件人，目光低垂望向暖灯照亮的信纸",
     "timeOfDay": "傍晚",
     "lighting": "落日照亮纸张",
-    "camera": "calm side-profile framing beside the frosted windowpane, warm desk lamp balancing cold blue twilight snow",
+    "camera": "安静侧颜竖屏抓拍，磨砂窗玻璃映着冷蓝暮雪与暖桌灯对比，浅景深",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -26,39 +26,42 @@
       "sunset light",
       "medium shot"
     ],
-    "promptProse": "Pale blue dusk hangs outside a tall timber-framed window dusted along the corners with crisp crystalline frost. Seated upright at a heavy carved writing desk, she angles her shoulders slightly toward the warm amber pool cast by a shaded brass desk lamp. Holding a slender dark fountain pen steadily, she guides its nib across the cream cotton paper of an unsealed envelope, her eyes softly lowered to her neat cursive lines. A glass inkwell, a brass wax seal stamp, and a neat stack of tied parchment letters occupy the polished wood surface to her left. Snowflakes drift silently against dark evergreens beyond the glass while indoor candlelight glows softly across the back wall.",
-    "animaCaption": "She sits gracefully beside a frosted window at twilight, leaning gently over a dark carved wooden desk. A slender fountain pen moves slowly in her fingers as she addresses a crisp cream envelope under warm lamplight. Her eyes stay fixed on the ink lines with serene concentration. A cut-glass inkwell, a brass wax seal, and bundled letters lie neatly arranged across the blotter pad beside her elbow. Cool winter twilight pours through the frosted glass pane, contrasting delicately against the golden amber glow pooling around her workspace.",
+    "promptProse": "She sits quietly before the wooden window desk guiding a slender dip pen neatly across a cream envelope while focusing calmly downward on the lit paper. High overhead, frosted blue winter twilight clouds glow outside tall timber panes lined delicately with soft condensation. Along the left side, an angled warm brass desk lamp sheds intimate golden pools beside a dark cut-glass inkwell bottle. Across the lower foreground, stacked stationery envelopes rest neatly alongside sealed wax stamps across rich dark oak grain. Warm golden lamplight balances cool sapphire dusk snow outside in a tender vertical perspective with shallow depth of field.",
+    "animaCaption": "She sits serenely at the window desk addressing a crisp paper envelope carefully with a fine dip pen under warm light. Deep blue snowy twilight presses quietly against frosted upper window glass overhead. A glowing brass desk lamp warms a glass inkwell on the left while stacked letters rest cleanly across the bottom oak desk. Cozy amber illumination counters chilly winter blue in a calm vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "promptTokens": [
-      "frosted window",
-      "winter twilight",
-      "carved wooden desk",
-      "seated gracefully",
-      "fountain pen",
-      "cream envelope",
-      "wax seal stamp",
-      "glass inkwell",
-      "bundled letters",
-      "brass desk lamp",
-      "warm amber glow",
-      "cold blue dusk",
-      "falling snow outside",
-      "evergreen silhouettes",
-      "downward gaze",
-      "serene expression",
-      "side profile",
-      "rich wood grain",
-      "leather desk blotter",
-      "tactile paper",
-      "atmospheric lighting",
-      "quiet solitude",
-      "fantasy winter study",
-      "refined anime art",
-      "crisp ink details",
-      "balanced contrast",
-      "shallow depth of field"
+      "1girl",
+      "solo",
+      "sitting",
+      "desk",
+      "writing",
+      "dip pen",
+      "envelope",
+      "letter",
+      "looking down",
+      "focused",
+      "window",
+      "frosted glass",
+      "winter",
+      "snow",
+      "twilight",
+      "desk lamp",
+      "brass lamp",
+      "inkwell",
+      "wooden desk",
+      "evening",
+      "warm light",
+      "cool blue",
+      "indoor",
+      "quiet",
+      "peaceful",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.9,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "cream envelope",
+        "caption": "frosted window panes glowing faintly with deep blue winter twilight",
         "bbox": [
-          0.6,
-          0.42,
-          0.8,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass desk lamp",
+        "caption": "angled warm brass desk lamp radiating intimate golden pools",
         "bbox": [
-          0.14,
-          0.7,
-          0.56,
-          0.92
-        ]
-      },
-      {
-        "caption": "frosted window",
-        "bbox": [
-          0.08,
-          0.04,
-          0.74,
+          0.21,
+          0.01,
+          0.64,
           0.28
+        ]
+      },
+      {
+        "caption": "dark cut-glass inkwell bottle resting neatly beside blotter pad",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "cream paper stationery envelopes stacked neatly across oak desk",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

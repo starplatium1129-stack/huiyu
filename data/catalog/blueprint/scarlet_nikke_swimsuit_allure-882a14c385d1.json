@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3442,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "scarlet_nikke_swimsuit_allure",
     "characterId": "scarlet_nikke",
@@ -82,28 +82,28 @@
       {
         "caption": "sweeping crest of colossal natural coastal rock arch",
         "bbox": [
-          0.54,
-          0,
-          0.98,
-          1
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "rustic green bamboo flask tilted in evening light",
         "bbox": [
-          0.22,
-          0.44,
-          0.42,
-          0.58
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "fiery coral sunset clouds above circling seabirds",
         "bbox": [
-          0,
-          0.04,
-          0.36,
-          0.96
+          0.16,
+          0.62,
+          0.49,
+          0.99
         ]
       }
     ]

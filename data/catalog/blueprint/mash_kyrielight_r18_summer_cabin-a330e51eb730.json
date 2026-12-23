@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_r18_summer_cabin",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 206,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
@@ -86,27 +86,27 @@
         "caption": "a steaming turquoise hot spring pool cradling a floating wooden bucket",
         "bbox": [
           0.6,
-          0.14,
-          0.96,
-          0.88
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "a weathered bamboo privacy fence topped by lush sunlit palm fronds",
         "bbox": [
-          0.04,
-          0.04,
-          0.56,
-          0.36
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       },
       {
         "caption": "wet mossy boulders glowing warmly beneath drifting white mist",
         "bbox": [
-          0.16,
-          0.64,
-          0.72,
-          0.98
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       }
     ]

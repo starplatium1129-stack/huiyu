@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_bedroom_tatami_tearful_saint_devotion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2301,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kanzaki_bedroom_tatami_tearful_saint_devotion",
     "characterId": "kanzaki_kaori",
     "outfitId": "sheer_indigo_silk_nightrobe",
-    "title": "神裂火织 · 卧房榻榻米上的圣人动情献身",
+    "title": "神裂火织 · 和室榻榻米的静夜心语",
     "category": "私密温存",
     "description": "昏黄静谧的和风卧室内，深蓝真丝睡袍从高挑雪白的香肩滑落。平时威严无双的圣人跪伏在被单间，乌黑长马尾散落，双颊绯红、眼泛泪光地抱住你的颈项，在急促娇喘中奉献出全部身心。",
-    "recommendedSize": "832x1216",
-    "location": "dim peaceful Japanese bedroom with soft white futon",
-    "action": "平时威严无双的圣人跪伏在被单间，乌黑长马尾散落，双颊绯红、眼泛泪光地抱住你的颈项",
+    "recommendedSize": "1536x960",
+    "location": "铺有纯白棉被的安静日式卧房",
+    "action": "屈膝端坐在温润榻榻米垫上，双手轻覆在膝前安静交叠，偏首凝望昏黄纸灯旁摇曳的烛光",
     "timeOfDay": "night",
     "lighting": "dim warm ambient lantern light glowing on statuesque curves and flushed skin",
-    "camera": "close-up, eye level",
+    "camera": "平视偏侧宽画幅取景，灯晕前景虚化，浅景深",
     "mood": "柔媚与神圣",
-    "promptProse": "In a dimly lit Japanese bedroom warmed by paper-lantern glow, Kaori sets aside her stern composure on the futon, wrapping both arms around her partner's neck with breathless, tearful devotion.",
+    "promptProse": "She sits composed and upright upon woven straw tatami mats next to a neatly turned white cotton futon, folding both hands gently in her lap while gazing sideways toward a soft glowing paper lamp. Warm wooden ceiling beams and textured earthen walls enclose the tranquil minimalist sleeping quarters. A narrow cedar tray sits calmly nearby holding a glazed ceramic teapot and folded cotton hand towel. Beyond the wooden lattice shutters, crisp blue moonlight drifts silently over dark swaying courtyard pines. Honey-gold lantern radiance contrasts peacefully against cool sapphire night shade in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "kneeling",
-      "hug",
-      "arms around neck",
-      "teary eyes",
-      "heavy blush",
-      "parted lips",
-      "futon",
-      "tatami",
-      "paper lantern",
-      "warm lighting",
-      "close-up"
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "upright posture",
+      "hands clasped",
+      "looking away",
+      "side profile",
+      "serene expression",
+      "calm mood",
+      "tatami room",
+      "white futon",
+      "straw mat",
+      "paper lamp",
+      "cedar tray",
+      "ceramic teapot",
+      "earthen wall",
+      "timber beam",
+      "lattice shutter",
+      "moonlight",
+      "courtyard pine",
+      "amber light",
+      "sapphire shadow",
+      "warm cool contrast",
+      "quiet night",
+      "japanese room",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kneeling close across the lantern-lit tatami futon with both arms looped tightly around her partner's neck, she presses near with flushed cheeks and shining happy tears as her midnight-indigo silk lace nightgown slips off her bare shoulders.",
+    "animaCaption": "Seated gracefully with folded hands along woven tatami mats beside clean white bedding, she gazes calmly sideways toward the soft glow of a low paper lamp. A cedar tray holding a glazed teapot rests near warm earthen plaster walls and quiet dark timber beams. Silver moonlight streams delicately through slatted wooden panes framing dark garden pines outside. Warm amber lamp glow offsets crisp blue night shadows in a wide horizontal shot with gentle background blur.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +70,41 @@
       "bare shoulders",
       "cleavage"
     ],
-    "nsfwProse": "Her flowing midnight-indigo silk slip nightgown trimmed in sheer white lace slides down off her bare shoulders, framing her collarbones and cleavage."
+    "nsfwProse": "Her flowing midnight-indigo silk slip nightgown trimmed in sheer white lace slides down off her bare shoulders, framing her collarbones and cleavage.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glazed ceramic teapot",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden lattice shutter",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark courtyard pine",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

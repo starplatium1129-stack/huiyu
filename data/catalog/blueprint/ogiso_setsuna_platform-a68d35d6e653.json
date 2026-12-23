@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_platform",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2375,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ogiso_setsuna_platform",
     "characterId": "ogiso_setsuna",
@@ -16,78 +16,90 @@
     "action": "安静坐在站台长椅上，手里轻握亮着微光的手机，抬头望向轨道尽头的暮色信号灯",
     "timeOfDay": "evening",
     "lighting": "天际紫橘晚霞与站台顶部冷白灯管交错，金属轨道泛出细长反光",
-    "camera": "沿站台纵深斜侧广角拍摄，引导视线投向远方轨道弯道，宽画幅",
+    "camera": "竖屏高站台纵深抓拍，晚霞橙紫晕染铁轨与长椅边缘",
     "mood": "微凉期待、城市孤寂、暮色温柔",
-    "promptProse": "She sits quietly near the edge of a brushed-metal station bench, turning her gaze sideways away from the viewer down the empty tracks while resting a glowing smartphone lightly in her hands. A structured dark tote bag, a paper transit card holder, and a warm canned coffee sit neatly beside her on the slatted seat. Faint scuff marks, a dropped ticket stub, and drifting dry leaves rest near the yellow tactile paving strip. Tall concrete platform pillars march away along the left side, steel rails curve off into dusk on the right, and distant illuminated city towers glow against the violet background sky. Cool overhead fluorescent light meets warm sunset horizons as evening wind stirs loose leaves along the tracks, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits patiently on a weathered station bench holding a faintly glowing smartphone lightly in both palms, lifting her calm gaze away toward distant rail signal lights glowing along the empty horizon. Towering overhead, steel platform eaves cut crisp geometric lines against sweeping bands of soft orange and lavender evening clouds. To the left, painted concrete columns carry crisp architectural shadow, balanced on the right by gleaming distant steel tracks vanishing into twilight haze. Along the bottom foreground, textured yellow warning tiles anchor the wooden bench slats cleanly. Rich sunset amber meets cool slate evening air in a quiet vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "looking to the side",
-      "looking away",
-      "smartphone glow",
-      "train platform",
-      "metal bench",
-      "dark tote bag",
-      "transit card holder",
-      "canned coffee",
-      "yellow tactile paving",
-      "paper ticket stub",
-      "dry leaves",
-      "concrete pillars",
-      "steel train rails",
-      "distant city skyline",
-      "violet dusk sky",
-      "overhead fluorescent light",
-      "amber horizon",
-      "warm and cool contrast",
-      "evening breeze",
-      "reflective rails",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "candid framing",
+      "vertical composition",
       "photo background",
-      "urban twilight",
-      "quiet anticipation"
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "train platform",
+      "sunset",
+      "wooden bench",
+      "smartphone",
+      "screen glow",
+      "steel canopy",
+      "concrete pillar",
+      "rail signal",
+      "steel tracks",
+      "yellow tiles",
+      "orange clouds",
+      "sitting",
+      "holding phone",
+      "looking away",
+      "patient calm",
+      "warm sunset light",
+      "cool twilight shadow",
+      "shallow depth of field",
+      "quiet commute",
+      "soft haze",
+      "candid view",
+      "architectural lines",
+      "evening sky",
+      "peaceful pause",
+      "no text"
     ],
-    "animaCaption": "She sits calmly on a metal train platform bench, glancing away down the empty tracks while holding a softly lit smartphone. A dark tote bag, a transit pass holder, and a warm canned coffee rest neatly beside her. Scuff marks, a stray paper stub, and dry leaves dot the edge near the yellow platform strip. Concrete pillars line the left edge, steel rails stretch right, and glowing city towers silhouette against twilight violet. Cool overhead lights contrast with amber sunset skies as breeze rolls along the platform, framed in a low-angle wide shot.",
+    "animaCaption": "She waits peacefully seated on a station platform bench at sunset, lightly holding a softly lit smartphone while gazing far down the empty tracks toward a glowing signal light. Sweeping steel canopy roofing rises overhead against bright amber clouds melting into twilight purple. A solid concrete pillar frames the left edge, mirrored by receding steel rails on the right. Yellow safety tiles anchor the bottom edge cleanly. Warm golden glow balances cool station shadows in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.88,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "glowing smartphone held gently between her hands",
+        "caption": "weathered metal station canopy lit softly by glowing sunset sky",
         "bbox": [
-          0.46,
-          0.42,
-          0.56,
-          0.52
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "dark structured tote bag resting on the bench",
+        "caption": "concrete platform pillar bearing minimal commuter signage",
         "bbox": [
-          0.62,
-          0.64,
-          0.84,
-          0.82
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "tall concrete pillar along the empty platform",
+        "caption": "distant amber rail signal glowing over converging steel tracks",
         "bbox": [
-          0.06,
-          0.08,
-          0.84,
-          0.24
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "wooden commuter bench resting across textured yellow tiles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

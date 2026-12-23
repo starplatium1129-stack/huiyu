@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_r18_b7_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 307,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chloe_von_einzbern_r18_b7_03",
     "title": "克洛伊 · 泳池更衣室长椅的午后歇息",
@@ -15,7 +15,7 @@
     "action": "斜坐在温润木条长椅上，一手轻撑椅面，侧眸望向高窗映出的柔和波光",
     "timeOfDay": "afternoon",
     "lighting": "高处磨砂气窗透入明亮午后光束，在淡蓝瓷砖与水渍上反射清透涟漪",
-    "camera": "略高的四分之三广角取景，凸显长椅透视与清凉更衣室氛围",
+    "camera": "竖构图侧身平视，突出高窗水波折射与木条长椅层次",
     "mood": "轻快、调皮、带着放学后松弛感的午后",
     "sceneTags": [
       "dressing_malfunction",
@@ -29,36 +29,41 @@
       "clothes_pull",
       "dark_skin"
     ],
-    "promptProse": "She sits relaxed at a slight angle along a slatted wooden locker room bench after an afternoon swim, propping one palm lightly on the smooth plank while looking sideways toward bright ripples cast from high frosted windows. A clear sports water bottle, a neatly rolled swim kickboard, and a small plastic storage pouch rest beside her on the warm wood. Faint damp droplets, a neatly folded linen cloth, and scattered hair ties dot the clean light-blue floor tiles near her feet. Rows of pastel steel lockers stretch down the left wall, while misted glass doors leading toward the bright pool deck glow cleanly in the right background. Crisp cool pool reflections mix gently with warm afternoon sunbeams as soft moisture shimmers in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits relaxed sideways along a warm slatted wooden changing-room bench, supporting herself lightly with one palm planted on the timber surface while turning her gaze peacefully toward soft shimmering water reflections dancing across the high frosted window. Overhead, crisp matte white ceiling panels catch playful pale-blue caustics rippling brightly from the nearby indoor pool. Clean rows of pale sky-blue ceramic wall tiles descend behind the quiet vertical bench line. Below the sturdy steel bench legs, speckled dry pale terrazzo flooring borders a neatly folded white cotton towel resting flat at the lower corner. Warm honeyed wood slats contrast refreshingly with cool aqua tile reflections at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "leaning on hand",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting sideways",
+      "slatted wooden bench",
+      "hand on bench",
+      "looking aside",
       "off-camera gaze",
-      "locker room",
-      "wooden slatted bench",
-      "steel lockers",
-      "frosted high windows",
-      "clear water bottle",
-      "foam kickboard",
-      "plastic pouch",
-      "folded linen cloth",
-      "hair ties",
-      "pale blue tiles",
-      "water droplets",
-      "misty glass doors",
-      "pool light reflection",
-      "afternoon sunlight",
-      "cool indoor light",
-      "quiet interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "shimmering reflections",
+      "poolside locker room",
+      "bright afternoon",
+      "high frosted window",
+      "white ceiling",
+      "water caustics",
+      "sky-blue tiles",
+      "terrazzo floor",
+      "folded white towel",
+      "warm wood slats",
+      "cool aqua light",
+      "shallow depth of field",
+      "candid portrait",
+      "eye-level vertical",
+      "fresh atmosphere",
+      "quiet break",
+      "clean geometry",
+      "crisp daylight",
+      "smooth ceramic",
+      "airy mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,39 +76,39 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits angled along a wooden locker room bench, leaning lightly on one hand while looking sideways toward high frosted windows. A clear water bottle, foam kickboard, and plastic pouch rest nearby on the slats. Tiny water droplets, a folded linen cloth, and loose hair ties dot the pale blue tiles below. Neat steel locker doors line the left wall while misty glass doors open toward bright pool light on the right. Crisp cool aquatic reflections contrast with soft afternoon warmth in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated effortlessly sideways on a slatted wooden bench, she leans lightly on one hand while gazing calmly toward dancing water light on the high frosted window. Overhead, white ceiling panels ripple with soft pale-blue pool reflections. Along the bottom floor, clean terrazzo tiles sit neatly beside a folded white towel resting next to the bench leg. Warm timber tones balance cool aqua tile light in a candid vertical portrait frame with softly blurred background depth and gentle tonal balance.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "rows of pastel steel locker doors on left",
+        "caption": "high frosted transom window shimmering with pale-blue water caustics",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.72,
-          0.28
-        ]
-      },
-      {
-        "caption": "foam kickboard and water bottle on wood bench",
-        "bbox": [
-          0.6,
-          0.66,
-          0.88,
-          0.9
-        ]
-      },
-      {
-        "caption": "frosted glass door glowing with bright pool light",
-        "bbox": [
-          0.12,
-          0.68,
-          0.5,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "neatly folded white cotton towel resting flat on dry terrazzo flooring",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark steel bench support leg anchored squarely on pale terrazzo",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

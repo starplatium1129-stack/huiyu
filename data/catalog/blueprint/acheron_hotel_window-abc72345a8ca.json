@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_hotel_window",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2065,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "acheron_hotel_window",
     "title": "黄泉 · 旅店雨声",
@@ -15,42 +15,46 @@
     "action": "静静倚坐在宽阔窗台上屈膝而坐，手背轻靠凉爽玻璃边缘，偏首静望窗外划过的雨痕",
     "timeOfDay": "雨夜",
     "lighting": "街灯透过雨窗",
-    "camera": "wide moody night shot angled past the rain-streaked glass toward distant blurred city lights",
+    "camera": "竖构图微低机位侧拍，沿落地窗纵深层层铺开雨滴玻璃、窗台与室内暖灯散景",
     "mood": "安静",
-    "promptProse": "She rests quietly perched on the deep padded sill of a tall hotel window overlooking a rainy metropolis late at night. Drawing one knee lightly up near her chest, she balances her hand lazily along the cold aluminum frame while listening to steady raindrops tapping the pane. Bright streaks of distant neon magenta and pale cyan blur softly through meandering trails of water running down the exterior glass. Inside the hushed room, muted ambient glow outlines her calm side profile as her gaze drifts silently outward into the storm. The cinematic nocturnal composition balances glassy cool reflections, solitary poise, and hypnotic rainy stillness.",
+    "promptProse": "She sits curled on a wide window ledge with one knee drawn close, resting the back of her hand against the cool glass pane while turning her head away to watch streaking rain outside. Above her, tall floor-to-ceiling hotel glass glistens with vertical rain trails and blurred amber bokeh from distant city streets across the dark night. Dark window mullions frame the vertical glass expanse cleanly, while the muted interior wallpaper recedes into quiet shadow beside her silhouette. Along the bottom edge, the sturdy timber ledge and soft folds of a warm-lit bedside curtain ground her seated posture in crisp indoor texture. Cool blue rainwater contrasts gently with soft amber room lighting in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "hotel window",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "rainy night",
-      "deep window sill",
-      "seated side pose",
-      "leaning against frame",
-      "rain-streaked glass",
-      "running water trails",
-      "blurred city lights",
-      "indigo night glow",
-      "violet neon bokeh",
-      "side profile gaze",
-      "outward contemplation",
-      "cool glass reflections",
-      "dim hotel room",
-      "padded sill",
-      "hand on frame",
-      "solitary poise",
-      "steady rain",
-      "wide moody framing",
+      "hotel room",
+      "floor-to-ceiling window",
+      "window sill",
+      "seated",
+      "knees drawn up",
+      "hand on glass",
+      "off-camera gaze",
+      "profile view",
+      "rain streaks",
+      "water droplets",
+      "city lights bokeh",
+      "warm lamplight",
+      "cool blue ambient",
+      "wood ledge",
+      "draped curtain",
+      "quiet mood",
+      "candid angle",
       "shallow depth of field",
-      "cinematic shadows",
-      "amber highlights",
-      "quiet storm",
-      "nocturnal stillness",
-      "hypnotic mood",
-      "glassy textures",
-      "soft rim light",
-      "muted interior"
+      "cinematic lighting",
+      "soft shadows",
+      "glass reflection",
+      "indoor night",
+      "contemplative",
+      "rich textures",
+      "warm-cool contrast",
+      "detailed background",
+      "atmospheric",
+      "intimate framing"
     ],
-    "animaCaption": "Seated gently on a wide hotel window sill during a quiet rainstorm at night, she leans casually against the cool pane. Her hand rests near the dark frame while countless raindrops trace shimmering vertical paths across the glass beside her. Far beyond the drenched window, blurred urban lights shimmer softly in deep indigo, amber, and violet hues. Her peaceful side-profile gaze lingers calmly outward through the wet reflections. The wide atmospheric shot captures quiet solitude, glossy rain textures, and moody late-night calm.",
+    "animaCaption": "A serene vertical portrait captures her seated with drawn-up knees on a broad hotel window sill during a rainy night, gazing off-camera toward the glistening glass. The back of her hand rests lightly against the cold pane as silver droplets trace long paths down the tall window above her. Distant city lights dissolve into creamy amber and cyan bokeh behind the rain-streaked surface, framing the quiet upper space. Below, dark timber grain and a gently draped curtain catch muted lamplight while shallow focus keeps her contemplative profile crisp.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -60,37 +64,37 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.24,
-      0.88,
-      0.58
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "rain-streaked window",
+        "caption": "tall rain-streaked hotel floor-to-ceiling glass window panel",
         "bbox": [
-          0.06,
-          0.44,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "padded window sill",
+        "caption": "thick dark wooden interior window ledge holding water droplets",
         "bbox": [
-          0.68,
-          0.08,
-          0.94,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "blurred city bokeh",
+        "caption": "soft pleated bedside linen curtain edge catching warm amber glow",
         "bbox": [
-          0.18,
-          0.58,
-          0.66,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

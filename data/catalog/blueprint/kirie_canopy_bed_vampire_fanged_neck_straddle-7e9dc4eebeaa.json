@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kirie_canopy_bed_vampire_fanged_neck_straddle",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 2367,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kirie_canopy_bed_vampire_fanged_neck_straddle",
     "characterId": "kagari_no_kirie",
     "outfitId": "midnight_velvet_lingerie",
-    "title": "篝之雾枝 · 古堡四柱床的血之初拥",
+    "title": "篝之雾枝 · 古堡四柱床的月影微憩",
     "category": "私密温存",
     "description": "挂满深色帷幔的古典四柱大床上，吊带黑丝与束腰勾勒出妖异至极的曲线。雾枝骑坐在对方腰间，獠牙刺入颈项吸吮血液的同时，下身紧紧贴合在一起，发出既痛苦又沉沦的喘息。",
-    "recommendedSize": "832x1216",
-    "location": "grand gothic bedchamber on ornate four-poster canopy bed with heavy velvet drapery",
-    "action": "雾枝骑坐在对方腰间，獠牙刺入颈项吸吮血液的同时，下身紧紧贴合在一起，发出既痛苦又沉沦的喘息",
+    "recommendedSize": "1024x1536",
+    "location": "垂着厚重丝绒帷幔的哥特古堡四柱床边",
+    "action": "斜倚在四柱床雕花床柱旁的厚软丝绒靠垫上，指尖轻搭木质扶手边沿，微微侧脸望向窗外洒入的冷白月光",
     "timeOfDay": "night",
     "lighting": "flickering candelabra light reflecting off single droplet of blood on pale throat",
-    "camera": "close-up, eye level",
+    "camera": "竖屏侧景抓拍，烛火暖光与窗外银冷月色交错，浅景深虚化幽深石砌寝室",
     "mood": "柔媚与坚毅",
-    "promptProse": "Beneath the dark drapes of an antique four-poster bed, Kirie sits astride her partner's lap and bends down to bite his neck with sharp vampire fangs. Soft dim light catches a slender crimson trickle on his skin and her flushed, entranced expression.",
+    "promptProse": "She reclines languidly against deep crimson velvet cushions beside the carved canopy post, resting fingertips gently on dark timber while turning toward cool moonlight. Overhead, heavy draped burgundy canopy curtains hang beneath carved dark oak bedposts stretching high into shadowed stone vaults. Along the lower left corner, a slender wrought-iron candelabrum glows with steady amber beeswax flames. Across the lower right foreground, tufted dark velvet bedding gathers softly alongside intricate wooden scrollwork. Silver moonbeams collide with warm candlelight across ancient stone in a moody vertical view with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "neck bite",
-      "fangs",
-      "blood",
+      "solo",
+      "reclining",
+      "on bed",
       "canopy bed",
+      "looking away",
+      "velvet cushion",
+      "carved wood",
+      "gothic",
+      "castle",
+      "bedroom",
       "curtains",
-      "heavy blush",
-      "parted lips",
-      "dim lighting",
-      "close-up"
+      "drapes",
+      "dark oak",
+      "candelabrum",
+      "candlelight",
+      "moonlight",
+      "stone wall",
+      "night",
+      "indoor",
+      "warm glow",
+      "cool shadows",
+      "moody",
+      "aristocratic",
+      "elegant",
+      "shallow depth of field",
+      "cinematic lighting",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Straddling her partner's waist on the curtained four-poster bed in a midnight-black velvet corset, lace bra, and gartered sheer stockings, she leans into his throat to sink her fangs with a faint trickle of blood as their hips press tightly together.",
+    "animaCaption": "She leans gracefully against plush velvet cushions near the carved bedpost turning calmly toward pale lunar glare. Thick draped canopy fabric hangs high beneath shadowed timber beams above the grand antique bed. Flickering candles glow on an iron holder at lower left while dark tufted bedding pools richly along lower right. Cool silver moonlight duels warm amber flame tones in a dramatic vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -53,6 +70,41 @@
       "bare thighs",
       "sex"
     ],
-    "nsfwProse": "Dressed in a black velvet corset with eyelash-lace cups, attached satin garter straps, and sheer black thigh-high stockings, she grinds her hips closely against her partner."
+    "nsfwProse": "Dressed in a black velvet corset with eyelash-lace cups, attached satin garter straps, and sheer black thigh-high stockings, she grinds her hips closely against her partner.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "draped dark burgundy velvet canopy curtains beneath oak beams",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "slender wrought iron candelabrum holding glowing taper candles",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tufted deep velvet bedding folded beside carved timber edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "momo_starry_balcony_night_whisper",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1251,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "action": "侧身轻倚在露天木质阳台栏杆上，身姿微微倾近低声轻语，目光温柔地偏望身侧夜色",
-    "camera": "略微侧后的四分之三角度广角，前景木栏与高远星河自然铺开",
+    "camera": "微低机位宽幅横构图，人物偏右，左侧铺展深蓝星空与远山灯火",
     "category": "深情轻语",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -27,35 +27,37 @@
       "two tails"
     ],
     "outfitId": "harem_negligee",
-    "promptProse": "She leans softly forward against the smooth dark wooden railing of the quiet second-floor balcony, tilting her head gently as if sharing a hushed secret while looking to the side beneath the glittering night sky. A woven outdoor chair sits beside a small wooden table holding twin glass tumblers and a citronella candle glowing faintly. Stray dry petals, a folded linen cloth, and a tiny potted succulent rest along the weathered deck planks. On the left, warm amber indoor light spills through slightly parted sliding glass doors; on the right, dark suburban rooftops sleep under an expansive indigo canopy dotted with bright summer stars. Cool moonlight balances cozy candle glow as faint night breeze stirs nearby tree leaves in a candid three-quarter wide shot with dreamy depth of field.",
+    "promptProse": "Resting her forearms gently along the weathered wooden balcony railing, she leans sideways with a soft whisper, her gaze drifting warmly across the quiet terrace off to the side. Aged cedar deck boards stretch across the second-floor veranda beside a low wicker side table. A small glass lantern glows softly near the doorway, spilling amber light over trailing potted vines. Beyond the railing, deep indigo sky filled with faint stars frames dark distant rooftops along the ridge. Warm lantern highlights contrast with cool nocturnal starlight across a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "leaning against railing",
-      "tilted head",
-      "looking to the side",
-      "wooden balcony",
-      "second-floor terrace",
-      "woven outdoor chair",
-      "glass tumblers",
-      "glowing candle",
-      "dry petals",
-      "folded linen cloth",
-      "potted succulent",
-      "weathered deck planks",
-      "sliding glass doors",
-      "warm indoor spill",
-      "suburban rooftops",
-      "indigo night sky",
-      "bright summer stars",
-      "cool moonlight",
-      "amber candle glow",
-      "gentle shadows",
-      "night breeze",
-      "stirring tree leaves",
-      "quiet intimacy",
-      "three-quarter view",
-      "candid wide shot",
-      "dreamy depth of field",
-      "romantic night",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "leaning",
+      "balcony",
+      "wooden railing",
+      "terrace",
+      "night",
+      "starry sky",
+      "stars",
+      "lantern",
+      "warm glow",
+      "cool light",
+      "blue night",
+      "potted plant",
+      "vines",
+      "rooftops",
+      "outdoor",
+      "deck",
+      "looking away",
+      "soft smile",
+      "whispering",
+      "tranquil",
+      "bokeh",
+      "night sky",
+      "depth of field",
+      "blurred background",
       "photo background"
     ],
     "recommendedSize": "1536x960",
@@ -74,9 +76,44 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "group",
-    "animaCaption": "She leans softly against the dark wooden balcony railing, tilting her head as if whispering while looking to the side beneath the stars. A woven chair sits beside a table with two glass tumblers and a faint candle. Dry petals, a folded linen cloth, and a potted succulent rest on the deck. Warm indoor light spills from glass doors on the left, while rooftops sleep under bright stars on the right. Moonlight blends with candle glow in a candid three-quarter wide shot with depth of field.",
+    "animaCaption": "Resting her forearms lightly on a wooden balcony railing, she turns slightly sideways with a quiet tender smile, looking softly out toward the dark night sky off to the side. Weathered deck planks run beside potted climbing vines and a small glowing glass lantern near the doorway. A deep starry sky stretches beyond the terrace over silhouetted rooftops. Warm amber lantern light contrasts with cool indigo moonlight in a candid wide horizontal view with shallow depth of field.",
     "characterTokens": [
       "yuuki rito"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a hanging glass lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a wicker side table",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dark starry night sky expanse",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_sakurasou_kitchen_morning_cooking_rush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2603,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nanami_sakurasou_kitchen_morning_cooking_rush",
     "title": "青山七海 · 樱花庄厨房的破晓早餐",
@@ -72,28 +72,28 @@
       {
         "caption": "steaming soup pots over the glowing morning burner",
         "bbox": [
-          0.54,
-          0.14,
-          0.78,
-          0.36
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "stacked ceramic breakfast bowls on the counter",
         "bbox": [
-          0.58,
+          0.57,
           0.66,
-          0.8,
-          0.88
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "prep tray with sliced morning vegetables",
         "bbox": [
-          0.68,
-          0.38,
-          0.86,
-          0.58
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       }
     ]

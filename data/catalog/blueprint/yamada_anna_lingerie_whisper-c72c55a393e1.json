@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_anna_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3320,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yamada_anna_lingerie_whisper",
     "characterId": "yamada_anna",
@@ -14,7 +14,7 @@
     "location": "宽敞整洁的现代卧室床沿与零食满溢的床头柜旁",
     "timeOfDay": "深夜突击补刀零食的幸福时刻",
     "lighting": "床头暖黄台灯照亮局部床面与零食袋，窗外深蓝夜色形成柔和冷暖反差",
-    "camera": "略低角度斜侧中近景抓拍，以床头柜和散落抱枕作前景层次",
+    "camera": "竖屏居中暖光抓拍，床头暖灯营造深夜悄悄享用点心的可爱氛围",
     "mood": "慵懒惬意、俏皮温馨、深夜独处的小确幸",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜温暖台灯下，她抱着大袋家庭装小熊饼干蜷坐在整洁卧室的床沿，腮帮微微鼓起，眉眼弯弯地看向手中的饼干包装。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,39 +41,41 @@
       "high_angle"
     ],
     "promptTokens": [
-      "sitting on bed edge",
-      "knees tucked up",
-      "hugging snack bag",
-      "looking down at cookie",
-      "off-camera gaze",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
       "modern bedroom",
-      "quilted blanket",
+      "late night",
+      "bed edge",
+      "cookie bag",
+      "biscuit",
+      "snack boxes",
       "wooden nightstand",
-      "colorful snack pouches",
-      "ceramic bedside lamp",
+      "white bedsheet",
+      "wall sconce",
+      "cream wall",
+      "curled sitting",
+      "smelling cookie",
+      "flushed cheeks",
+      "playful smile",
+      "looking down",
       "warm amber glow",
-      "milk carton",
-      "paper napkin",
-      "coiled charging cable",
-      "paperback book",
-      "sheer curtains",
-      "night window",
-      "upholstered headboard",
-      "plush pillows",
-      "framed wall prints",
-      "cool indigo twilight",
-      "warm cool contrast",
-      "floating dust motes",
-      "candid angled shot",
-      "low side perspective",
+      "cool soft shadow",
       "shallow depth of field",
-      "cozy midnight mood",
-      "playful quiet atmosphere",
-      "photo background"
+      "cozy mischief",
+      "intimate warmth",
+      "candid view",
+      "cotton texture",
+      "quiet night",
+      "sweet mood",
+      "no text"
     ],
     "negativeTokens": [],
-    "promptProse": "She perches sideways along the cushioned edge of a modern bed, knees tucked neatly up as she hugs a large family-sized biscuit bag and gazes sheepishly down at a cookie in her fingertips. Foreground and midground props feature a plump quilted blanket, a wooden nightstand piled high with colorful hidden snack pouches, and a small ceramic lamp glowing warmly. Everyday clutter fills the corner with a half-empty carton of milk, a crumpled paper napkin, and a charging cable coiled carelessly near a paperback book. To the left, sheer curtains hang over a dark night window; to the right, a soft plush pillow rests against the upholstered headboard, and neatly framed wall prints recede into the quiet bedroom background. Amber lamplight carves soft shadows against cool indigo twilight from the window as dust motes drift gently, captured in a candid angled low-side view.",
-    "animaCaption": "She perches sideways on the edge of a soft bed, knees tucked close while hugging a large biscuit bag and looking down at a cookie between her fingers. Around her lie a quilted blanket, a wooden nightstand crowded with snack pouches, and a glowing ceramic bedside lamp. A milk carton, a crumpled napkin, and a coiled charging cable clutter the surface beside a paperback book. Sheer curtains frame a dark window on the left, while pillows and framed prints anchor the right and background. Warm amber lamplight meets cool night blue shadows in a candid angled low-side frame.",
+    "promptProse": "She sits curled sideways along the plush edge of a modern bed hugging an opened family-sized cookie bag happily against herself, delicate fingers holding one small biscuit beneath her nose with shyly flushed cheeks and a playful secret smile. Overhead, clean cream bedroom walls absorb soft golden wash spilling warmly from a minimal bedside sconce. Cozy quiet bedroom depth frames both edges calmly without clutter. Along the lower foreground, crisp white sheets meet a wooden nightstand stacked high with unopened snack boxes glowing faintly in amber light. Warm late-night bedside radiance offsets cool soft wall shadows in a charming vertical perspective with shallow depth of field.",
+    "animaCaption": "She curls happily on the soft edge of her bed late at night, hugging an opened bag of cookies closely while sniffing a small biscuit with rosy cheeks and a cheeky shy smile. Smooth cream plaster glows gently overhead under a minimal wall lamp. White cotton bedding and a nightstand crowded with snack boxes anchor the bottom edge cleanly. Cozy amber room light softens cool evening shadows in a sweet vertical portrait with blurred background.",
     "nsfwTokens": [
       "green slip",
       "striped dress",
@@ -86,37 +88,37 @@
     "nsfwProse": "She wears a breezy oversized pale-mint pinstriped cotton slip dress with thin shoulder straps and a soft ruffled hem over her bare shoulders and legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.89,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand crowded with snack pouches and a glowing ceramic lamp",
+        "caption": "tidy cream bedroom wall lit gently by warm bedside sconce",
         "bbox": [
-          0.38,
+          0.01,
           0.04,
-          0.78,
-          0.27
-        ]
-      },
-      {
-        "caption": "open family-sized biscuit bag hugged in her lap",
-        "bbox": [
-          0.5,
-          0.42,
-          0.76,
-          0.62
-        ]
-      },
-      {
-        "caption": "sheer curtains hanging beside the dark bedroom window",
-        "bbox": [
-          0.12,
-          0.74,
-          0.65,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "opened family-sized snack bag nestled softly against white sheet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wooden nightstand edge piled high with colorful cookie boxes",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_boyfriend_shirt_flustered_lean",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1774,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kotegawa_boyfriend_shirt_flustered_lean",
     "title": "古手川唯 · 更衣室晨光前的微倾思忖",
@@ -12,13 +12,13 @@
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "坐在木凳上微微前倾，双手轻搭在身旁木箱边缘，目光微微偏开避开穿衣镜中央",
-    "camera": "略微抬高的斜向广角视角，巧妙纳入木地板纹理与高挑落地镜反光",
+    "action": "坐在木凳上微微前倾，双手轻搭在身旁木箱边缘，目光微微偏开避开穿衣镜中央。",
+    "camera": "略微抬高的斜向竖屏视角，巧妙纳入木地板纹理与高挑落地镜反光。",
     "lighting": "清澈晨光斜穿过高处气窗，在浅色木地板与镜面边缘拉出纤长光影条纹",
     "location": "学园部室旁带有落地镜的木地板更衣室",
     "mood": "羞涩拘谨、晨间宁静、清新柔和",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "dressing_room",
       "mirror",
@@ -36,70 +36,74 @@
     ],
     "description": "早晨的木地板更衣室安静温暖，她坐在落地穿衣镜旁的矮木凳上微微前倾，双手轻轻搭在膝侧桌面，偏开视线难为情地低头。",
     "promptTokens": [
-      "sitting on stool",
-      "looking down",
-      "wooden dressing room",
-      "tall floor mirror",
-      "oak floorboards",
-      "woven basket",
-      "folded linen cloth",
-      "locker stool",
-      "tally boards",
-      "ceramic mug",
-      "metal lockers",
-      "slatted window",
-      "morning sunbeams",
-      "dust motes",
-      "cool shadows",
-      "warm wood tones",
-      "quiet shy mood",
-      "school clubroom",
-      "gentle contrast",
-      "clean lines",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural grain",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "changing room",
+      "locker room",
+      "wooden bench",
+      "leaning forward",
+      "looking away",
+      "shy",
+      "quiet",
+      "morning light",
+      "transom window",
+      "frosted glass",
+      "full length mirror",
+      "wooden frame",
+      "reflection",
+      "wooden floor",
+      "oak grain",
+      "storage crate",
+      "soft light",
+      "cool tones",
+      "warm wood",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "school",
+      "morning"
     ],
-    "promptProse": "She sits slightly forward on a low cedar stool beside a tall wooden floor mirror, looking down shyly away from the glass while steadying both hands on a nearby bench edge. Foreground props include the polished oak floorboards, a woven storage basket, and a folded linen cloth resting neatly atop a locker stool. Realistic clubroom clutter dots the corner with wooden tally boards, a chipped ceramic mug, and dusty chalk dust beneath a low shelf. Tall metal lockers anchor the left wall while morning sunbeams pour across a slatted high window in the right background. Soft golden morning light contrasts gently with cool interior shadows as dust motes float slowly, captured in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits on the wooden bench leaning slightly forward, resting her palms softly against the edge of a storage crate while averting her eyes away from the mirror center. Above the quiet changing room, a high frosted transom window admits crisp pale morning daylight across the matte ceiling. Down along the lower left side, a tall wooden framed mirror catches angled streaks of soft window reflection. Near the lower right edge, polished oak flooring meets the smooth grain of a low storage bench in tidy alignment. Cool pale dawn brightness meets muted warm timber tones in a slightly elevated vertical candid framing with gentle shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits slightly forward on a low wooden stool by a tall mirror, looking down shyly toward the floor. A woven basket and folded linen cloth rest neatly on a bench. Tally boards and a ceramic mug clutter the corner shelf. Metal lockers line the left while morning sunlight streams from a high window on the right. Soft golden morning beams contrast gently with cool interior room shadows as tiny dust motes float slowly, framed in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits leaning slightly forward on a wooden bench inside a quiet changing room, resting her hands on a nearby crate while looking away from the tall mirror. Overhead, a frosted transom window filters pale morning daylight downward. Below, an angled wooden mirror reflects soft light opposite warm polished floorboards. Cool morning hues contrast gently with oak tones in a vertical candid angle with shallow depth of field. Clean timber lines and muted indoor reflections maintain a quiet, unhurried rhythm across the changing room.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.9,
-      0.65
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden-framed floor mirror",
+        "caption": "frosted transom window admitting crisp pale morning daylight",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "woven storage basket and folded linen cloth",
-        "bbox": [
-          0.66,
-          0.68,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "row of gray metal lockers",
-        "bbox": [
-          0.12,
-          0.72,
-          0.66,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "tall wooden framed mirror angled beside quiet corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished wooden locker bench with natural oak grain",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

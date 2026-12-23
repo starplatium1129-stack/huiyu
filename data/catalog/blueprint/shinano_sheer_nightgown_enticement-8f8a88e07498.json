@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_sheer_nightgown_enticement",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2145,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinano_sheer_nightgown_enticement",
     "characterId": "shinano",
@@ -12,44 +12,48 @@
     "title": "信浓 · 月下寝殿纸门前的静夜独坐",
     "category": "私密温存",
     "description": "清辉洒落的月夜寝殿中，她端坐在厚实柔软的云纹坐垫中央，指尖轻抚垂落的流苏枕角，安静地将目光投向纸门外如水的银白月色。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "银白月光透过障子拉门洒落的古典神殿寝室",
     "action": "静坐在厚软的云纹坐垫中央，单手轻触身旁垂坠的软枕流苏，侧首望向障子纸门外宁静的银白夜色",
     "timeOfDay": "night",
     "lighting": "清冷如水的银青月光透过格子纸门斜映，与角落暖金纸灯形成优雅细腻的冷暖辉映",
-    "camera": "略低角度的四分之三斜侧广角视角，前景低矮香炉青烟缥缈，尽显古典寝殿静美",
+    "camera": "略低三分之二斜侧竖屏抓拍，前景低矮香炉青烟缥缈",
     "mood": "高雅、幽静、宛若月光倾泻的清幽长夜",
-    "promptProse": "She sits poised atop a broad plush cushion in the center of a moonlit traditional bedchamber, brushing her fingertips gently along a smooth silk tassel while looking sideways toward the luminous paper lattice doors. On a low dark lacquer stand in front of her rest an ornate ceramic lantern glowing warm amber, a small tray holding tea bowls, and a folded linen cloth resting neatly near the rim. Nearby drift pale incense smoke, stacked scrolls, and a fallen cherry petal on tatami. To the left, tall shoji doors cast sharp silver lattice shadows across the woven floor, while draped indigo curtains frame deep dark pillars in the quiet right background. Cool silvery moonlight merges gently with soft amber lantern warmth as fine smoke threads curl upward, captured in a low-angle three-quarter candid wide shot with serene depth of field.",
+    "promptProse": "She sits calmly upon a plush cloud-patterned floor cushion, brushing her fingertips gently along a dangling cushion tassel while turning her head quietly toward silvery moonlight outside off-camera. High above span dark polished cedar ceiling slats brushed subtly by drifting wisps of translucent white incense smoke. Along the right flank glow tall translucent shoji sliding doors illuminated clearly by crisp cool silver moonlight. Beneath her lie finely woven rush tatami mats resting a low bronze incense burner curling pale fragrant plumes. Cool nocturnal silver moonlight balances muted warm interior amber in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on cushion",
-      "looking to the side",
-      "off-camera gaze",
-      "touching pillow tassel",
-      "plush floor cushion",
-      "moonlit bedchamber",
-      "shoji lattice doors",
-      "silver grid shadows",
-      "low lacquer stand",
-      "ceramic amber lantern",
-      "tea bowl tray",
-      "folded linen cloth",
-      "curling incense smoke",
-      "rolled parchment scrolls",
-      "fallen cherry petal",
-      "indigo draped curtains",
-      "dark wooden pillars",
-      "tatami floor mats",
-      "cool silver moonlight",
-      "warm amber glow",
-      "serene night atmosphere",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "elegant fantasy interior"
+      "1girl",
+      "solo",
+      "sitting",
+      "touching tassel",
+      "looking away",
+      "calm expression",
+      "shrine bedroom",
+      "cloud floor cushion",
+      "shoji sliding doors",
+      "silver moonlight",
+      "cedar ceiling slats",
+      "incense smoke",
+      "bronze incense burner",
+      "woven tatami mats",
+      "night stillness",
+      "traditional japan",
+      "cool moonbeam",
+      "warm amber shadow",
+      "quiet solitude",
+      "delicate mood",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wood texture",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits quietly on a plush cushion inside a moonlit bedchamber, fingers touching a pillow tassel while looking toward glowing lattice doors. A lacquer stand holds an amber ceramic lantern, tea bowls, and a folded linen cloth. Wisps of incense smoke, rolled scrolls, and a fallen petal rest calmly nearby. Tall shoji doors cast silver grid shadows from the left, while dark wooden pillars and indigo drapes recede into the right background. Silvery moonlight contrasts softly with warm amber glow as smoke curls upward, seen in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "Seated gracefully on a plush patterned cushion inside a moonlit shrine chamber, she touches a silky pillow tassel lightly while gazing quietly toward silvery night light outside. Thin drifting incense plumes rise gracefully beneath dark cedar ceiling slats overhead. Tall glowing shoji sliding doors brighten the right side above woven tatami mats holding a bronze burner. Serene silver moonbeams offset soft warm amber shadows inside a poised vertical candid view using shallow focus across the natural vertical frame.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -66,37 +70,46 @@
       "low_angle"
     ],
     "mossCharacterBox": [
-      0.11,
-      0.28,
+      0.19,
+      0.06,
       0.87,
-      0.64
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "ceramic amber lantern and tea tray on lacquer stand",
+        "caption": "dark polished cedar ceiling slats brushed by curling incense wisps",
         "bbox": [
-          0.58,
-          0.66,
-          0.88,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall shoji doors casting silver moonlight grid shadows",
+        "caption": "tall translucent shoji doors glowing brightly with crisp silver moonlight",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.22
-        ]
-      },
-      {
-        "caption": "rolled parchment scrolls stacked beside indigo curtain",
-        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.08,
-          0.9,
-          0.24
+          0.99
+        ]
+      },
+      {
+        "caption": "a low bronze incense burner releasing delicate pale smoke plumes",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "finely woven rush tatami mats tinted softly in moonlit shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

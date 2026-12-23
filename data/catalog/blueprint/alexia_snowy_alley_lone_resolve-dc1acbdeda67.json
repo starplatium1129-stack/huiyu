@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_snowy_alley_lone_resolve",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2475,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alexia_snowy_alley_lone_resolve",
     "characterId": "alexia_midgar",
@@ -86,7 +86,7 @@
         ]
       },
       {
-        "caption": "berry soda and menu board on planter wall",
+        "caption": "berry soda",
         "bbox": [
           0.54,
           0.62,

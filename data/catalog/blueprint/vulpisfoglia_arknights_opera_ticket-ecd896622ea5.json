@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_opera_ticket",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2856,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_opera_ticket",
     "characterId": "vulpisfoglia_arknights",
@@ -16,7 +16,7 @@
     "action": "侧身轻靠在温润的米白色大理石廊柱上，低头看着手中微折的歌剧票根与节目单，神情平和宁静",
     "timeOfDay": "夜晚",
     "lighting": "门廊上方复古暖金壁灯倾泻而下，与广场夜空中清冷的蓝黑街光形成戏剧性冷暖对比",
-    "camera": "略低视角的斜侧广角，突出石柱阵列与散场后开阔的夜色纵深",
+    "camera": "vertical opera portico candid framing rising past cream marble columns into quiet evening sky",
     "mood": "优雅、余韵悠长、安静松弛的深夜时刻",
     "sceneTags": [
       "standing",
@@ -26,39 +26,42 @@
       "lamplight",
       "medium shot"
     ],
-    "promptProse": "She leans her shoulder peacefully against a fluted marble pillar beneath the opera house portico, looking down at a cream ticket stub and a folded paper program held loosely in her fingers. Beside her base sit a brass rope stanchion, a glazed ceramic ashtray base, and a curved stone bench reflecting the overhead lights. Details include a discarded crimson confetti ribbon near her feet, faint damp footprints across the granite tiles, and a tiny crease across the embossed ticket edge. To the left, tall arched glass doors glow warmly behind carved stone frames; to the right, broad wet steps descend toward a quiet paved plaza; behind, vintage streetlamps halo against deep midnight sky. Golden portico sconces contrast with cool indigo street shadows as gentle night breeze lifts loose hair strands, in a low-angle three-quarter wide shot.",
-    "animaCaption": "She leans lightly against a fluted marble pillar under the opera portico, gazing down at a cream ticket stub and folded program. A brass stanchion, stone bench, and carved door frame occupy the midground. A stray crimson ribbon, faint footprints on granite, and a creased ticket corner add quiet realism. Warm glass doors glow on the left, broad stone steps descend right, and streetlamps dot the dark plaza behind. Golden sconce light meets cool indigo shadows as breeze stirs the air in a low-angle wide shot.",
+    "promptProse": "She leans softly sideways against a warm fluted marble column outside the quiet opera house, looking peacefully downward at a slightly folded paper ticket held lightly beside her open program booklet. High overhead, carved cream stone lintels glow warmly beneath antique wall sconces set against deep midnight sky. Along the left, pale marble colonnade pillars rise cleanly while open evening plaza lights soften into dark haze across the right. Down along the bottom, smooth travertine portico steps mirror faint pools of warm amber radiance. Warm gilded theatre glow contrasts cool night indigo shadows in a tranquil vertical candid framing with soft shallow depth of field.",
+    "animaCaption": "She rests casually against a creamy marble portico pillar after the evening performance, lowering her gaze calmly toward a folded paper ticket tucked gently beside her folded program. Carved stone cornices shine softly under warm brass wall lamps high above her. Tall colonnade columns frame dark open plaza lights fading quietly into cool evening air. Warm golden theatre light contrasts deep indigo night shadows in a serene vertical composition featuring softly blurred architectural depth. Smooth travertine steps catch gentle pools of amber glow throughout the quiet post-show portico.",
     "promptTokens": [
-      "leaning against marble pillar",
-      "looking down at ticket",
-      "cream ticket stub",
-      "folded paper program",
-      "opera house portico",
-      "fluted marble column",
-      "brass rope stanchion",
-      "curved stone bench",
-      "granite floor tiles",
-      "faint footprints",
-      "stray crimson ribbon",
-      "arched glass doors",
-      "carved stone frame",
-      "broad stone steps",
-      "paved evening plaza",
-      "vintage streetlamps",
-      "deep midnight sky",
-      "golden wall sconce",
-      "indigo night shadows",
-      "warm cool lighting",
-      "gentle night breeze",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "1girl",
+      "solo",
+      "leaning",
+      "looking down",
+      "calm smile",
+      "holding ticket",
+      "opera program",
+      "opera house",
+      "marble column",
+      "portico",
+      "travertine steps",
+      "wall sconce",
+      "cream marble",
+      "night plaza",
+      "warm amber glow",
+      "cool indigo night",
+      "after performance",
+      "architectural colonnade",
+      "peaceful mood",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "quiet night atmosphere",
-      "reflective stone floor"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "quiet evening",
+      "golden light",
+      "stone texture",
+      "refined atmosphere",
+      "serene moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.88,
-      0.58
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "curved marble bench",
+        "caption": "carved cream opera portico architrave glowing beneath warm sconce lamps",
         "bbox": [
-          0.64,
-          0.6,
-          0.86,
-          0.9
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "brass rope stanchion",
+        "caption": "fluted pale marble colonnade pillar catching soft golden reflections",
         "bbox": [
-          0.48,
-          0.1,
-          0.86,
-          0.22
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "warm arched opera glass doors",
+        "caption": "deep nocturnal plaza glowing dimly beyond stone balustrade railings",
         "bbox": [
-          0.16,
-          0.08,
-          0.62,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished travertine portico steps reflecting subtle amber lantern warmth",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

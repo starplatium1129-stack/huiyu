@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_arcade",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 512,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kisara_engage_kiss_arcade",
     "title": "木更 · 游戏厅",
@@ -78,7 +78,7 @@
         ]
       },
       {
-        "caption": "flashing button deck and coin cup",
+        "caption": "flashing button deck",
         "bbox": [
           0.58,
           0.5,

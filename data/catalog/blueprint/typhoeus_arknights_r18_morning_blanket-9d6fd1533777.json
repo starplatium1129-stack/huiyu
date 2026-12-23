@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_r18_morning_blanket",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19092,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "typhoeus_arknights_r18_morning_blanket",
     "characterId": "typhoeus_arknights",
     "title": "提弗洛斯 · 晨光毛毯间的苏醒",
     "category": "成人",
-    "action": "斜倚在松软枕头与厚实羊毛毯之间，双手轻拢毯角，视线望向窗边斜照进室内的金色晨光",
+    "action": "斜倚在松软枕头与厚实羊毛毯之间，双手轻拢毯角，视线望向窗边斜照进室内的金色晨光。",
     "location": "温馨清晨私密卧室，原木床头板、浅米纱帘与柔软羊毛毯",
     "timeOfDay": "清晨",
     "lighting": "清透温暖的清晨阳光透过薄纱漫射室内，阴影柔软明亮",
-    "camera": "略高角度四分之三广角取景，柔亮浅景深",
+    "camera": "竖构图略高斜侧近景，柔亮晨光与羊毛毯质感温柔通透",
     "mood": "慵懒、温暖、清新、宁静",
     "adult": true,
     "sampleRating": "R18",
     "description": "清晨柔和阳光穿透纱帘洒上床榻，她斜倚在柔软羊毛毯与枕头间，安静望着空气中漂浮的微尘。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",
@@ -32,73 +32,77 @@
       "intimate"
     ],
     "promptTokens": [
-      "leaning back",
-      "on bed",
-      "soft blanket",
-      "linen pillows",
-      "looking out window",
-      "morning bedroom",
-      "oak nightstand",
-      "ceramic coffee mug",
-      "folded linen cloth",
-      "glass bud vase",
-      "wildflowers",
-      "open paperback",
-      "analog alarm clock",
-      "wooden comb",
-      "sheer curtains",
-      "billowing fabric",
-      "wooden wardrobe",
-      "woven rug",
-      "dust motes",
-      "morning sunlight",
-      "soft shadows",
-      "warm airy tones",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "1girl",
+      "solo",
+      "reclining",
+      "holding blanket edge",
+      "waking up",
+      "looking toward window",
+      "sleepy gentle gaze",
+      "cozy morning bedroom",
+      "oak wooden headboard",
+      "sheer cream curtains",
+      "golden morning sunbeams",
+      "floating dust motes",
+      "plush down pillows",
+      "thick wool blanket",
+      "crisp cotton sheets",
+      "wooden nightstand",
+      "ceramic morning mug",
+      "sunlit floorboards",
+      "warm honey light",
+      "cool linen shadows",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "airy soft bokeh",
+      "peaceful awakening",
+      "bright calm interior",
+      "natural light"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans back comfortably against stacked linen pillows wrapped lightly near a thick woven wool soft blanket on a sunlit bed, looking out toward sheer curtains glowing in early morning light. A pale oak bedside table holds a small ceramic mug of steaming coffee, a folded linen cloth, and a tiny glass bud vase with wildflowers. An open paperback book resting face down, a simple round analog alarm clock, and a hair comb clutter the narrow tabletop margin. Sun-bleached cotton curtains billow gently around the tall left window, while a minimalist wooden wardrobe and woven floor rug anchor the quiet right background. Golden dawn sunlight cuts soft diagonal stripes across cool morning shadows as dust motes float idly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
-    "animaCaption": "She leans against linen pillows beside a thick wool soft blanket in bed, looking toward glowing morning curtains. A pale oak nightstand holds a steaming coffee mug, a folded linen cloth, and a small wildflower vase. An open paperback, an analog alarm clock, and a wooden comb clutter the tabletop edge. Sheer cotton curtains billow at the left window, while a wooden wardrobe and rug fill the right background. Warm dawn rays stripe soft morning shadows as dust floats in a slightly elevated three-quarter view, candid wide shot.",
+    "promptProse": "She reclines sleepily among plush down pillows and a heavy woven wool blanket, gathering the soft folded edge gently between both hands while gazing serenely sideways toward bright golden morning light streaming across the bedroom window. Overhead, airy pale cream sheer curtains glow luminously across warm plaster framed above a solid horizontal oak headboard. Along the flanks, soft diagonal morning sunbeams illuminate floating dust motes beside a minimalist wooden nightstand holding a ceramic mug. Down across the lower corners, deep cozy folds of thick cream wool drape smoothly across pale cotton bedding beside sunlit floorboards. Radiant golden morning sunshine balances airy cool linen shadows inside the peaceful room, shot from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Waking gently in a sunlit private bedroom, she leans comfortably against soft pillows pulling the corner of a thick wool blanket close while looking toward golden window rays. Sheer cream curtains glow warmly above the solid oak headboard high overhead. Below, thick folded wool blanket pleats rest cleanly against crisp cotton bedding. Warm bright morning sunshine balances soft cool shadows in a slightly elevated vertical candid shot with airy bokeh and shallow depth of field.",
     "nsfwTokens": [
       "nude",
       "nipples"
     ],
     "nsfwProse": "Her unadorned upper body is bathed in warm morning sunlight with a soft blanket resting lightly across her lower hips.",
     "mossCharacterBox": [
-      0.15,
-      0.25,
-      0.86,
-      0.74
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Oak nightstand with steaming mug and small wildflower vase",
+        "caption": "luminous sheer cream curtains diffusing golden morning window light",
         "bbox": [
-          0.48,
-          0.74,
-          0.82,
-          0.95
-        ]
-      },
-      {
-        "caption": "Billowing sheer cotton curtains backlit by golden morning sun",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.56,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Woven floor rug beside minimalist wooden wardrobe",
+        "caption": "thick cream woven wool blanket folded across bed edge",
         "bbox": [
-          0.64,
-          0.74,
-          0.92,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "minimalist oak nightstand corner catching warm morning sunbeam",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

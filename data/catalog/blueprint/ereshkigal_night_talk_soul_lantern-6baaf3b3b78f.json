@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_night_talk_soul_lantern",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 269,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "ereshkigal_night_talk_soul_lantern",
     "title": "埃列什基伽勒 · 魂灯夜话",
     "category": "专属羁绊",
     "characterId": "ereshkigal_fate",
     "description": "幽蓝的魂灯顺流漂向远方，埃列什基伽勒与你并肩坐在河畔的黑曜石上。她抱着膝盖，声音轻轻的——「以前的我，只能等别人死后来这里。……现在会有一个人，特意活着跑来看我。这种事……比整个冥界都重哦。谢谢你。」",
-    "location": "冥界河畔黑曜石岸",
-    "action": "抱膝坐岸边看魂灯漂流，轻声道谢红瞳湿润",
+    "location": "冥界河畔光滑的黑曜石岸边",
+    "action": "屈膝抱腿坐在黑曜石河岸边，轻偏脑袋望向漂浮在水面的暖光魂灯，眼角微微湿润露出柔和谢意",
     "timeOfDay": "深夜",
     "lighting": "冥界魂灯暖金微光与幽冥深处微蓝荧光",
-    "camera": "wide two-shot, two clothed companions seated on the riverbank",
+    "camera": "横向宽幅夜景构图，暖橙魂灯倒影与冷冽黑曜石蓝影辉映，河面光斑柔焦",
     "mood": "千年孤独、一句感谢",
     "sceneTags": [
       "underworld_riverbank",
@@ -28,23 +28,42 @@
       "blue_lantern_light",
       "wide_two_shot"
     ],
-    "promptProse": "Ereshkigal sits on an obsidian rock with her knees drawn up and her gold cage lantern warming her damp eyes. Shoulder to shoulder on the same ledge sits a traveler with close-cropped black hair and a deep red coat, looking out at the blue soul lanterns drifting below them. The wide riverbank framing retains both seated figures.",
+    "promptProse": "She sits curled gently on the smooth obsidian bank with her arms wrapped loosely around her drawn-up knees, tilting her head sideways as her glistening eyes follow glowing drifting lanterns off-frame. Broad polished slabs of dark volcanic stone slope cleanly into the quiet river edge, mirroring faint streaks of warm amber light across their glossy grain. On the tranquil water surface, dozens of tiny translucent spirit lanterns float slowly downstream in winding luminous ribbons. Opposite the wide channel, shadowy slate cliffs rise softly into deep indigo haze pierced by faint distant pinpoint lights. Warm honeyed lantern glow illuminates her softened profile against crisp midnight-blue reflections, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "holding soul lantern",
-      "golden lantern",
-      "warm glow",
-      "floating souls",
-      "blue wisps",
-      "underworld crystals",
-      "gentle smile",
-      "blush",
-      "volumetric lighting",
-      "soft ambient light",
-      "magical particles"
+      "hugging knees",
+      "drawn up legs",
+      "looking away",
+      "looking at lanterns",
+      "gaze away",
+      "touched expression",
+      "soft smile",
+      "obsidian shore",
+      "dark volcanic rock",
+      "quiet river",
+      "floating lanterns",
+      "soul lantern",
+      "amber glow",
+      "water reflections",
+      "distant slate cliffs",
+      "indigo haze",
+      "deep night",
+      "midnight blue",
+      "warm lantern light",
+      "cool stone shadows",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "poetic mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -56,6 +75,41 @@
       "romance"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Ereshkigal hugs her knees beneath her gold tiara, her long blond twin tails lit by the cage lantern. A short-haired traveler in a deep red coat sits at her side, facing the blue soul lights on the river."
+    "animaCaption": "She sits peacefully on the dark obsidian shoreline with both arms hugging her bent knees, gazing softly toward drifting glowing lanterns beyond the frame. Smooth volcanic rock slabs line the quiet bank, reflecting ripples of amber light across their polished surfaces. Translucent soul lanterns glide steadily downstream over dark mirror-like water. Distant slate cliffs dissolve gently into cool indigo night haze under a calm starless vault. Warm lantern luminescence contrasts gracefully with cold midnight shadows in candid wide framing with creamy background bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating amber soul lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "dark polished obsidian riverbank",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "shadowy distant slate cliff",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

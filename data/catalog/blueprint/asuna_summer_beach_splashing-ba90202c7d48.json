@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asuna_summer_beach_splashing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1366,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asuna_summer_beach_splashing",
-    "title": "结城明日奈 · 碧海晴空的细带比基尼戏水",
+    "title": "结城明日奈 · 碧海晴空的夏日戏水",
     "category": "海滨盛夏",
     "characterId": "asuna_yuuki",
     "description": "湛蓝透亮的碧海白浪翻涌，椰影婆娑。亚丝娜身着一套勾勒出极品腰臀曲线的鲜红细带比基尼泳装，雪白大腿与紧致平坦的小腹在阳光下泛着诱人的水珠。她倒退着踏在清凉的浪花中，捧起一簇晶莹的海水朝你欢快泼洒，娇躯花枝乱颤，展露出无可挑剔的元气运动美感。",
-    "location": "海滨度假区碧海细白沙滩浅水区",
-    "action": "赤脚踏在浅海浪花中后退，双手捧起海水向你泼洒，鲜红比基尼勾勒完美马甲线，笑容如夏日阳光般灿烂",
+    "location": "盛夏正午碧海晴空的细白沙滩浅水区边缘",
+    "action": "轻松坐在浅水边平滑晒暖的白色浅礁石上，双手轻拢搁在膝旁的一枚光滑洁白海螺壳，微侧回首绽开如夏日阳光般灿烂的笑意",
     "timeOfDay": "盛夏正午",
     "lighting": "热烈明朗的高饱和热带夏日强日光，海面泛着千万枚耀眼光斑",
-    "camera": "exuberant low water-level tilted wide angle capturing sparkling seawater spray thrown toward lens under bright summer sun",
+    "camera": "横构图平视略宽视角，正午清澄日光折射出剔透碧蓝浅浪高光",
     "mood": "元气热情、性感迷人",
     "sceneTags": [
       "beach",
@@ -32,25 +32,41 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Frozen from an exuberant water-skimming low tilted wide perspective in crystal turquoise shallows, Asuna laughs brightly as she scoops shimmering waves toward the camera with both hands under blazing summer sunshine.",
+    "promptProse": "She sits happily on a smooth sun-warmed pale boulder at the edge of the crystalline shallows, holding a polished white conch shell rested softly in her palm against her knee while turning a radiant summer smile off-camera toward the sparkling coast. Clear turquoise water swirls gently across fine white sand ripples around the rock's base. Bright foamy surf lines curve smoothly far back along the expansive sunlit bay beneath pale wisps of clouds. Lush emerald coastal pines border the distant sandy dunes under crisp summer clarity. Warm bright midday sun contrasts vividly with cool aquamarine water shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
+      "sitting",
+      "coastal boulder",
+      "conch shell",
+      "bright smile",
+      "radiant",
+      "looking away",
+      "off-camera gaze",
       "beach",
-      "splashing",
-      "laughing",
-      "ocean",
+      "shallow water",
+      "white sand",
+      "turquoise sea",
+      "coastal pines",
       "summer",
-      "wide shot",
-      "both hands",
-      "water spray",
+      "midday",
+      "daytime",
       "sunlight",
-      "from below",
-      "low angle",
-      "dutch angle",
-      "foreshortening",
-      "depth of field"
+      "clear sky",
+      "warm sunlight",
+      "cool aquamarine",
+      "lighting contrast",
+      "outdoor",
+      "coastal",
+      "candid",
+      "cheerful",
+      "fresh",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_cinematic_scenic",
@@ -62,6 +78,41 @@
       "summer",
       "swimsuit"
     ],
-    "animaCaption": "Frozen from an exuberant water-skimming low tilted wide angle in bright summer surf, Asuna backs through sparkling shallows in her red bikini scooping glittering ocean spray toward you with joyful laughter."
+    "animaCaption": "Seated joyfully on a smooth sun-warmed boulder beside the clear shallows, she holds a pale conch shell gently in her hand while turning a radiant summer smile off-camera. Turquoise ripples curl gracefully across powdery white sand framing distant foamy surf curves. Crisp green coastal pines line the bright bay beneath light drifting summer clouds. Warm midday sunshine balances cool aquamarine ocean reflections, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a polished pale ribbed conch shell resting near sand",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a gentle crest of clear aquamarine coastal surf",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cluster of bright emerald coastal pines on dunes",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

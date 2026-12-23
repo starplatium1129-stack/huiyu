@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1707,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vivy_r18_b9_03",
     "title": "Vivy · 散场后台的微光休整",
@@ -15,7 +15,7 @@
     "action": "坐在后台软凳上微倾身体，双手轻撑桌面边缘，安静凝望镜前散落的乐谱与暖黄灯泡微晕。",
     "timeOfDay": "night",
     "lighting": "镜前暖黄球泡灯照亮桌面花束与金属接口，室内四周浸入清冷幽蓝暮色",
-    "camera": "略低斜侧近景，借镜框反光与散落花束拉出深邃层次",
+    "camera": "竖构图略低斜侧近景，借镜框反光与散落花束拉出深邃层次",
     "mood": "静谧、微凉、谢幕后如梦初醒的余韵与温柔",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,38 +30,41 @@
       "stuck_zipper",
       "clothes_pull"
     ],
-    "promptProse": "She sits quietly on a cushioned backstage stool before a wide wooden vanity table after the final curtain, bracing both hands along the edge while gazing pensively at a faint reflection off-camera. A graceful bouquet of pale blue roses in a crystal vase, an open bound sheet-music folio, and a glowing row of warm round vanity bulbs anchor the foreground. Coiled optical cables, scattered tissue papers, a tiny glass tray holding silver tuning picks, and resting hairpins bring subtle post-concert realism. On the left dark curtains hang beside an exit sign, on the right metal racks hold microphone stands, and in the background a long tiled hallway recedes cleanly into cool sapphire gloom. Warm amber bulb light contrasts sharply with deep slate-blue shadows as fine dust drifts slowly past the illuminated mirror, framed from a candid angled perspective.",
+    "promptProse": "She sits quietly upon the cushioned stool inside the empty dressing room after the final curtain, bracing both hands softly along the edge of the dark counter while gazing serenely forward toward scattered sheet music beside glowing vanity bulbs. Overhead, a broad frameless mirror lined neatly with dimmed round incandescent bulbs casts soft warm amber haloes against muted dark plaster. Along the flanks, resting bouquets wrapped lightly in crisp matte paper sit beside faint reflections of folded score pages across the desk surface. Across the lower corners, smooth worn dark timber floorboards catch gentle golden light pools beside the sleek rounded legs of the padded stool. Warm lingering amber bulb light balances deep cool silence inside the empty backstage room, shot vertically from a slightly low candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
-      "hands on vanity edge",
-      "pensive quiet gaze",
-      "off-camera gaze",
-      "serene soft expression",
-      "backstage vanity room",
-      "wooden makeup table",
-      "warm vanity bulbs",
-      "crystal vase",
-      "pale blue roses",
-      "sheet music folio",
-      "coiled optical cables",
-      "scattered tissues",
-      "tuning picks tray",
-      "loose hairpins",
-      "dark acoustic curtains",
-      "exit sign glow",
-      "microphone stand rack",
-      "tiled hallway background",
-      "after concert night",
-      "warm amber lighting",
-      "cool sapphire shadows",
-      "drifting dust motes",
-      "melancholic peaceful mood",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "seated",
+      "hands on counter edge",
+      "looking at desk",
+      "serene resting gaze",
+      "empty backstage room",
+      "post concert quiet",
+      "vanity bulb mirror",
+      "dim incandescent bulbs",
+      "warm amber haloes",
+      "scattered sheet music",
+      "wrapped floral bouquet",
+      "matte paper wrapping",
+      "dark counter surface",
+      "worn timber floorboards",
+      "rounded stool legs",
+      "deep cool silence",
+      "lingering warmth",
+      "poetic aftermath mood",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
       "shallow depth of field",
-      "cinematic sci-fi indoor"
+      "blurred background",
+      "photo background",
+      "soft golden bokeh",
+      "intimate solitude",
+      "calm atmosphere",
+      "natural grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -76,39 +79,39 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits quietly on a backstage stool before a wooden vanity, bracing both hands lightly along the edge while gazing pensively off-camera. Pale blue roses in a crystal vase, an open sheet-music folio, and warm vanity bulbs anchor the desk. Coiled cables, tissues, tuning picks, and hairpins add post-concert detail. Dark curtains frame an exit light left, microphone racks stand right, and a cool sapphire hallway recedes behind. Warm amber bulbs contrast with deep slate shadows and drifting dust from a candid angle.",
+    "animaCaption": "Seated calmly in a silent backstage dressing room after the concert ends, she rests both palms lightly on the counter edge gazing gently at scattered music scores under glowing mirror bulbs. Dim incandescent vanity bulbs illuminate muted dark plaster high overhead. Lower corners frame wrapped flower petals opposite worn timber floorboards in warm shadow. Soft lingering amber light contrasts with deep cool silence in a slightly low vertical candid shot with gentle bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "crystal vase holding pale blue roses beside an open sheet-music folio",
+        "caption": "broad backstage vanity mirror framed by dimmed warm round bulbs",
         "bbox": [
-          0.54,
-          0.64,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "warm round vanity bulbs glowing along the left mirror frame",
-        "bbox": [
-          0.08,
-          0.03,
-          0.62,
-          0.26
-        ]
-      },
-      {
-        "caption": "metal storage rack holding spare microphone stands along the right wall",
-        "bbox": [
-          0.1,
-          0.7,
-          0.5,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "scattered folded sheet music resting beside wrapped bouquet edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "worn dark timber dressing room floorboards in golden shadow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

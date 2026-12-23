@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_marble_throne_bridal_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 226,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "saber_alter_marble_throne_bridal_vow",
     "title": "黑呆 · 纯白圣座的红黑玫瑰誓约",
@@ -12,10 +12,10 @@
     "characterId": "artoria_pendragon_alter",
     "description": "古老辉煌的纯白大理石圣殿内，漆黑的魔力彻底被圣洁的誓约驱散。阿尔托莉雅·Alter身披一袭剪裁庄重的露肩哥特纯白婚纱与及地蕾丝长头纱，手中握着一束深红色的黑天鹅绒玫瑰。暗金色的眼眸中第一次褪去了所有的残虐与冷漠，眼底泛着泪光凝望着你，嘴角勾起霸道的幸福浅笑——「本王已接受你的求婚。从今天起，你的生命、你的灵魂与你的爱……全都被我一人所征服占有。」",
     "location": "纯白大理石圣殿中央高耸王座圣坛前",
-    "action": "端庄坐在高耸纯白大理石王座上，双手轻捧红黑玫瑰花束微微侧首望向斜射圣光神色威严动容",
+    "action": "端庄坐在高耸纯白大理石王座上，双手稳稳捧住置于腿前的深红黑玫瑰花束，微微侧首望向斜射光柱",
     "timeOfDay": "正午圣光",
     "lighting": "高耸穹顶投射下来的耀眼纯净白色天光",
-    "camera": "symmetrical low wide framing, towering white marble sanctuary",
+    "camera": "竖幅偏右斜角构图，左侧留出圣柱与圣坛空间，浅景深虚化大理石纹理与浮尘",
     "mood": "霸道神圣",
     "sceneTags": [
       "marble_throne",
@@ -32,34 +32,38 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seated with commanding poise upon a towering carved white marble throne atop tiered sanctuary steps, she rests both hands gracefully around a bound bouquet of deep crimson and obsidian-dark roses. Turning her face slightly off-center toward colossal sunbeams pouring diagonally through high stained-glass lancets, she holds a solemn, proud gaze softened by quiet emotion. Shafts of bright sacred daylight slice through drifting incense haze, gilding fluted ivory pillars, polished floor inlays, and ornate carved reliefs behind the dais. Delicate scattered rose petals dot the broad pale marble stairs descending quietly into the foreground. The monumental vertical framing accentuates sovereign majesty and crystalline architectural height.",
+    "promptProse": "She sits composedly upon a carved white marble dais seat, cradling a dense bouquet of deep crimson and obsidian roses supported solidly across both palms over her lap while turning her head slightly toward the diagonal light shaft off-frame. Across the upper span, soaring fluted white marble ribs converge toward bright sunlit clerestory tracery in pale alabaster tones. A towering alabaster nave column anchors the upper left margin, softening cool shadowed stone grooves; below it along the lower left side, a tall stepped marble candelabrum pedestal catches warm scattered highlights. Along the bottom floor, mirror-smooth ivory stone flagstones streaked with diagonal sunbeams ground the serene space. Crisp white sunlight contrasts subtly against cool slate shadows across the marble in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "white marble cathedral",
-      "towering carved throne",
-      "tiered marble steps",
-      "crimson dark roses",
-      "bouquet held",
-      "seated regal pose",
-      "proud sideways gaze",
-      "solemn expression",
-      "high stained glass",
-      "sacred sunbeams",
-      "incense haze",
-      "fluted ivory pillars",
-      "polished floor inlays",
-      "ornate stone reliefs",
-      "scattered rose petals",
-      "monumental architecture",
-      "vertical framing",
-      "sovereign majesty",
-      "dramatic light shafts",
-      "bright highlights",
-      "cool marble shadows",
-      "quiet grandeur",
-      "ceremonial mood",
-      "crisp stone texture",
-      "luminous sanctuary",
-      "shallow depth"
+      "1girl",
+      "solo",
+      "seated",
+      "marble throne",
+      "crimson bloom bouquet",
+      "looking away",
+      "composed expression",
+      "white marble",
+      "alabaster arches",
+      "sunbeam",
+      "fluted column",
+      "stone candelabrum",
+      "ivory flagstones",
+      "grand sanctuary",
+      "cool shadows",
+      "warm daylight",
+      "regal atmosphere",
+      "solemn mood",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed carving",
+      "polished stone",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet majesty",
+      "balanced contrast"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -69,39 +73,48 @@
       "vow",
       "tyrant"
     ],
-    "animaCaption": "She sits commandingly on a towering carved white marble throne centered atop tiered cathedral stairs. Cradling a striking bouquet of deep crimson and dark obsidian roses, she looks proudly sideways toward radiant beams piercing tall stained-glass windows. Bright golden sunshafts cut softly through faint incense smoke, lighting fluted ivory columns and smooth marble floor tiles. Scattered crimson petals rest silently across the pale foreground steps below the dais. The tall vertical framing evokes sovereign dignity, sacred radiance, and dramatic architectural height.",
+    "animaCaption": "She sits upright and poised on a grand white marble throne seat, resting a rich bouquet of dark crimson roses firmly on both palms in her lap while gazing slightly aside into slanted light. Overhead, sweeping alabaster vault ribs frame bright clerestory panes. A fluted white stone column occupies the upper left margin above a carved marble candelabrum pedestal. Glossy ivory flagstones stretch quietly across the floor. Bright warm sunbeams meet cool slate marble shadows in vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.88,
-      0.76
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "towering carved white marble throne atop sanctuary dais",
+        "caption": "alabaster cathedral vaulted arch",
         "bbox": [
-          0.16,
-          0.14,
-          0.82,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bouquet of deep crimson and dark roses",
+        "caption": "fluted white marble column",
         "bbox": [
-          0.46,
-          0.36,
-          0.62,
-          0.6
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tiered marble steps dotted with fallen rose petals",
+        "caption": "carved marble candelabrum pedestal",
         "bbox": [
-          0.76,
-          0,
-          1,
-          1
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished ivory stone flagstone",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

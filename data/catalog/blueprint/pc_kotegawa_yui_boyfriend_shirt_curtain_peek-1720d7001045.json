@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kotegawa_yui_boyfriend_shirt_curtain_peek",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19044,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_kotegawa_yui_boyfriend_shirt_curtain_peek",
     "characterId": "kotegawa_yui",
@@ -87,28 +87,28 @@
       {
         "caption": "white window curtains",
         "bbox": [
-          0.04,
-          0.54,
-          0.78,
-          0.96
+          0.2,
+          0.6,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "pale futon",
         "bbox": [
-          0.62,
-          0.06,
-          0.96,
-          0.78
+          0.6,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "low study desk",
         "bbox": [
-          0.34,
-          0.04,
-          0.66,
-          0.26
+          0.2,
+          0.01,
+          0.58,
+          0.22
         ]
       }
     ]

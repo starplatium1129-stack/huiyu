@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_sandbeast_home",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2906,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ray_arknights_sandbeast_home",
     "characterId": "ray_arknights",
@@ -82,28 +82,28 @@
       {
         "caption": "wooden sandbox",
         "bbox": [
-          0.52,
-          0.36,
-          0.92,
-          0.9
+          0.6,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "smooth pebbles",
         "bbox": [
-          0.62,
-          0.5,
-          0.78,
-          0.72
+          0.2,
+          0.6,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "potted succulents",
         "bbox": [
-          0.14,
-          0.04,
-          0.48,
-          0.24
+          0.2,
+          0.01,
+          0.58,
+          0.22
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_rainy_garden_flower_care_smile",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1191,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sachi_rainy_garden_flower_care_smile",
     "title": "小岭幸 · 润物细雨的花圃静候",
@@ -16,10 +16,10 @@
     ],
     "description": "美浜学园中庭盛开着各色绣球花的花圃小径旁，天空飘洒着细密的初夏微雨。幸双手握着一把小巧的绿色浇水壶，伫立在湿润的花丛中央。细雨在她的白色女仆围裙与蕾丝发箍上凝成一颗颗晶莹剔透的水珠。她转过身，向着撑伞走来的雄二露出无比温柔清澈的微笑，宛如雨后初霁的一抹纯净白莲。",
     "location": "学园中庭绣球花与石子路花圃",
-    "action": "双手握浇水壶在花丛中回眸微笑，细雨沾湿发丝与围裙，眼神纯真澄澈",
+    "action": "屈膝蹲在湿润碎石花圃边，双手稳握金属洒水壶柄轻倾壶口，偏头温柔望向盛开的绣球花丛",
     "timeOfDay": "上午",
     "lighting": "雨天均匀柔和的冷白天光与花瓣水珠上的晶莹反光",
-    "camera": "cowboy shot, eye level, approaching companion and umbrella visible",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧雨幕中层层叠叠的绣球花与石径，浅景深虚化",
     "mood": "纯真清澈",
     "sceneTags": [
       "garden",
@@ -31,30 +31,81 @@
       "pink_hair",
       "peaceful"
     ],
-    "promptProse": "Sachi holds a small green watering can in both hands among the rain-beaded hydrangeas. Her pink hair peeks out from her lace maid headdress as she turns to smile. Yuuji approaches in a navy jacket with short black hair visible beneath his gray umbrella.",
+    "promptProse": "She crouches balanced beside the damp gravel path with both hands steadying the curved handle of a metal watering can tilted gently downward, gazing softly sideways at a cluster of blooming blue hydrangeas. Dewy raindrops bead tightly along broad serrated leaves and delicate pastel petals overhanging mossy border stones. Wet rounded pebbles glisten along the winding courtyard walkway stretching beneath dark wooden trellis beams and dripping ivy tendrils. In the misty distance, soft gray brick garden walls fade into gentle morning drizzle beneath overhanging camphor boughs. Cool overcast skylight highlights fresh green foliage against faint warm terracotta planters in this candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "watering can",
-      "hydrangea",
-      "rain",
-      "garden",
-      "smile",
-      "cowboy shot",
+      "solo",
+      "crouching",
+      "garden path",
       "holding watering can",
-      "both hands",
-      "sunlight",
-      "overcast",
-      "soft lighting",
-      "kazami yuuji"
+      "looking away",
+      "gentle smile",
+      "morning",
+      "light rain",
+      "courtyard garden",
+      "blue hydrangeas",
+      "wet gravel",
+      "raindrops",
+      "mossy stones",
+      "wooden trellis",
+      "ivy tendrils",
+      "misty background",
+      "terracotta pot",
+      "overcast sky",
+      "cool daylight",
+      "warm-cool contrast",
+      "fresh greenery",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "group",
     "characterTokens": [
       "kazami_yuuji",
       "kazami yuuji"
     ],
-    "animaCaption": "Sachi, in a lace maid headdress and white apron, smiles back over the hydrangeas with the watering can in both hands. Short black-haired Yuuji approaches along the path in a navy jacket, carrying a gray umbrella."
+    "animaCaption": "She crouches comfortably along the wet gravel garden path, holding a metal watering can carefully with both hands while turning a gentle smile sideways toward blooming blue hydrangeas. Fresh morning raindrops glisten on broad green leaves and mossy border stones flanking the quiet stone walkway. Damp wooden trellises and soft misty garden walls recede smoothly beneath dripping ivy in steady light drizzle. Cool overcast daylight balances gently against warm terracotta accents, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage galvanized metal watering can",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "lush blue hydrangea flower bush",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden garden trellis pergola beam",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

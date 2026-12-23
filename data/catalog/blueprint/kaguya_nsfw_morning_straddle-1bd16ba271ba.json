@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_morning_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1407,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "跪坐在浅色软毯上略微前倾，双手轻搭在身前木质早茶托盘边缘，低头凝视杯中热气",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略微抬高的三分之二侧角广角构图，虚化前景花瓶与窗边微风",
+    "camera": "竖屏略高三分之二侧角抓拍，虚化前景花瓶与窗边微风",
     "category": "主控骑乘",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -26,40 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "Her crimson silk dressing gown slips open off her shoulders and her scalloped red lace bra is pushed beneath her bare breasts above delicate garter straps.",
     "outfitId": "sensual_lace_lingerie",
-    "promptProse": "She kneels calmly near the center of a wide bed on a soft cream blanket, leaning forward slightly with her hands resting along the rim of a wooden breakfast tray while looking down at the rising tea steam. Nearby rest a porcelain teapot, matching cups, and a vase of white camellias. Clutter includes a folded newspaper beside the pillows, an unsealed paper envelope near her feet, and a silver pocket watch set on the tray corner. To the left stands a tall dark lacquered screen and a minimalist bedside table, to the right tall windows draped in sheer curtains flood the floor with morning sun, and the polished corridor door recedes into the background. Crisp daylight balances soft indoor shadows as steam curls upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She kneels gently forward across a soft pale blanket, resting both hands lightly against the rim of a wooden breakfast tray while gazing downward into delicate curls of morning tea steam. High above, airy sheer curtains ripple gently beside wide sunlit panes flooding the upper wall with luminous clarity. At the lower left, a pale cedar tray holds a warm ceramic teapot casting tiny quiet shadows across the weave. At the lower right, crisp ivory linens fold gracefully across the sunlit corner of the wide bed. Fresh cool morning air softens warm honeyed sunlight in a peaceful vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
       "leaning forward",
+      "indoor",
+      "bedroom",
+      "morning",
+      "morning light",
+      "wooden tray",
+      "teapot",
+      "steam",
       "looking down",
-      "averted gaze",
-      "wide bed",
-      "soft cream blanket",
-      "wooden breakfast tray",
-      "porcelain teapot",
-      "ceramic teacup",
-      "tea steam",
-      "white camellias",
-      "ceramic vase",
-      "folded newspaper",
-      "paper envelope",
-      "silver pocket watch",
-      "lacquered screen",
+      "serene",
+      "gentle",
       "sheer curtains",
-      "tall windows",
-      "morning sunlight",
-      "soft shadows",
-      "polished wood floor",
-      "warm natural lighting",
-      "quiet morning",
-      "minimalist interior",
-      "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural tones"
+      "white curtains",
+      "sunlight",
+      "ivory blanket",
+      "linen bed",
+      "cedar tray",
+      "calm",
+      "airy",
+      "warm honey",
+      "cool shadow",
+      "peaceful",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -93,40 +93,40 @@
       "red eyes"
     ],
     "identityProseOverride": "Kaguya Shinomiya from Kaguya-sama: Love Is War, with loose black hair, parted bangs, sidelocks, red eyes and gently downturned eye corners",
-    "animaCaption": "She kneels on a soft cream blanket on a wide bed, leaning slightly forward and looking down at a wooden breakfast tray. A porcelain teapot, ceramic teacup, and a white camellia vase sit in the foreground. Small morning details include a folded newspaper, a paper envelope near her feet, and a silver pocket watch. A dark lacquered screen stands on the left, sunlit sheer curtains billow on the right, and a wooden door fades into the background. Bright morning light meets soft pillow shadows while tea steam drifts upward, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She kneels comfortably forward on pale bedding during a bright holiday morning, lightly touching the edge of a wooden tea tray while watching delicate steam rise quietly. Bright sunlit sheer white morning curtains float softly high overhead in a gentle breeze. A warm ceramic teapot rests on the cedar tray at bottom left beside neat ivory linens on the right. Clear golden morning light softens cool shadows in a tender vertical candid framing with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a wooden breakfast tray with a porcelain teapot and silver pocket watch",
+        "caption": "billowing sheer white morning curtains catching soft pale sunlight",
         "bbox": [
-          0.62,
-          0.3,
-          0.9,
-          0.62
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a tall window draped in billowing sheer white curtains",
+        "caption": "a pale cedar breakfast tray holding a steaming ceramic teapot",
         "bbox": [
-          0.05,
-          0.74,
-          0.8,
-          0.98
-        ]
-      },
-      {
-        "caption": "a dark lacquered folding screen beside a minimalist bedside table",
-        "bbox": [
-          0.12,
+          0.83,
           0.03,
-          0.82,
-          0.24
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft ivory woven bed blankets arranged neatly across smooth linen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

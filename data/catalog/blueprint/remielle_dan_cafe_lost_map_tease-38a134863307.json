@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_cafe_lost_map_tease",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19144,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "remielle_dan_cafe_lost_map_tease",
     "characterId": "remielle_dan",
@@ -87,28 +87,28 @@
       {
         "caption": "open folded hand-drawn neighborhood map lifting slightly in a warm breeze",
         "bbox": [
-          0.54,
-          0.3,
-          0.78,
-          0.6
+          0.51,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "tall iced matcha glass with water droplets beside flaky croissant on ceramic plate",
         "bbox": [
-          0.54,
-          0.64,
-          0.82,
-          0.88
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "terracotta flowerpots overflowing with bright green trailing ivy beside striped awning",
         "bbox": [
-          0.1,
-          0.04,
-          0.68,
-          0.24
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       }
     ]

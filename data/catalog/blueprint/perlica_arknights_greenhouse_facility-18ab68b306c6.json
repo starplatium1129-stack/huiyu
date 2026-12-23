@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_greenhouse_facility",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 717,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静蹲在金属栽培槽旁，指尖小心翼翼触碰刚破土的翠绿嫩芽，眉眼专注带着欣慰浅笑",
     "camera": "clean wide sci-fi greenhouse shot along gleaming hydroponic trays leading toward curved reinforced dome glass",
@@ -72,28 +72,28 @@
       {
         "caption": "hydroponic tray",
         "bbox": [
-          0.48,
-          0.44,
-          0.88,
-          0.94
+          0.61,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "green sprout",
         "bbox": [
-          0.42,
-          0.5,
-          0.6,
-          0.66
+          0.22,
+          0.64,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "grow light bar",
         "bbox": [
-          0.04,
-          0.06,
-          0.24,
-          0.94
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

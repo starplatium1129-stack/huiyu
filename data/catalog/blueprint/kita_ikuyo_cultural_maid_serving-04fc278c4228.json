@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_cultural_maid_serving",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1836,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kita_ikuyo_cultural_maid_serving",
     "characterId": "kita_ikuyo",
@@ -17,38 +17,39 @@
     "timeOfDay": "午后",
     "mood": "明朗欢快、校园活力",
     "lighting": "明亮午后窗光配合暖色调手工艺彩灯",
-    "camera": "微斜角中近景抓拍，前景餐桌花瓶与远处黑板形成景深",
+    "camera": "微斜角竖屏抓拍，前景餐桌花瓶与远处黑板形成景深，浅景深",
     "promptTokens": [
-      "school festival cafe",
-      "photo background",
-      "leaning on wooden counter",
-      "off-camera gaze",
-      "looking down at tray",
-      "serving tray",
-      "steaming omelet rice",
-      "ketchup squeeze bottle",
-      "wrapped silver spoons",
-      "ceramic oval plate",
-      "handwritten menu sign",
-      "pastel paper napkins",
-      "mason jar wildflowers",
-      "checkered tablecloths",
-      "classroom windows",
-      "colorful paper garlands",
-      "chalkboard menu",
-      "warm fairy lights",
-      "bright afternoon sunlight",
-      "rising food steam",
-      "cheerful energetic mood",
-      "vibrant campus atmosphere",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "leaning",
+      "looking down",
+      "holding tray",
+      "omurice",
+      "food",
+      "cafe",
+      "school festival",
+      "classroom",
+      "chalkboard",
+      "menu",
+      "bunting",
+      "pennants",
+      "flags",
+      "counter",
+      "wooden counter",
+      "flower vase",
+      "daisy",
+      "afternoon",
+      "daytime",
+      "cheerful",
+      "warm light",
+      "cool shadows",
+      "indoor",
       "shallow depth of field",
-      "crisp natural daylight",
-      "warm highlights",
-      "clean indoor colors",
-      "lively festival clutter",
-      "soft bokeh lights",
-      "afternoon"
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "sceneTags": [
       "classroom",
@@ -66,45 +67,54 @@
       "three_quarter_view",
       "foreshortening"
     ],
-    "promptProse": "Leaning lightly beside the decorated wooden service counter, she holds a rounded serving tray steady and looks down brightly at a freshly plated omelet rice dish. On the tray sit a steaming ceramic oval plate topped with glossy ketchup lettering, a bright red squeeze bottle, and a pair of paper-wrapped silver spoons. Across the counter edge cluster a handwritten chalk menu sign, stacked pastel paper napkins, and a small mason jar holding wildflowers. To the left, tall classroom windows flood the checkerboard tablecloth rows with sunny afternoon light, while colorful paper garlands and a chalk-drawn menu board fill the right background. Warm fairy lights sparkle against bright daylight as steam curls upward in a candid angled shot.",
+    "promptProse": "She leans cheerfully beside the wooden cafe counter steadying a serving tray with plated omelet rice while checking the garnish downward. High overhead, cheerful colorful paper bunting pennants hang across clean classroom ceiling tubes above a chalked menu board. Along the left edge, vibrant chalkboard lettering highlights daily cafe specials framed inside dark green painted trim. Down on the lower left, a clear glass bud vase holds a bright yellow daisy resting over a checkered cloth corner. Warm classroom daylight contrasts soft slate shadows in a lively vertical perspective with shallow depth of field and delicate ambient textures across the surrounding room.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans beside the wooden service counter, steadying a serving tray while smiling down at a steaming plate of omelet rice. The tray carries the oval ceramic plate, a red ketchup squeeze bottle, and paper-wrapped spoons. A small chalk menu card, folded pastel napkins, and a tiny flower jar crowd the counter surface. Sunny classroom windows illuminate table rows on the left while paper garlands and a decorated chalkboard span the right background. Crisp afternoon daylight blends with warm string lights as faint steam rises in a candid angled frame.",
+    "animaCaption": "She pauses comfortably by the wooden cafe counter holding a tray with freshly plated omelet rice as she glances down at the dish. Bright paper festival flags stretch overhead above the cozy makeshift dining room. A cheerful handwritten chalkboard menu occupies the left side while a delicate daisy vase sits near the lower left table corner. Sunny afternoon rays blend gently with muted indoor shadows in a charming vertical capture with shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.25,
-      0.9,
-      0.63
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "serving tray with steaming omelet rice plate and red squeeze bottle",
+        "caption": "colorful paper bunting pennants strung across bright classroom ceiling",
         "bbox": [
-          0.46,
-          0.46,
-          0.72,
-          0.74
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "mason jar with wildflowers and folded napkins beside chalk menu sign",
+        "caption": "green classroom chalkboard covered in neat white cafe menu writing",
         "bbox": [
-          0.56,
-          0.74,
-          0.8,
-          0.92
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "decorated chalkboard menu and colorful paper garlands on classroom wall",
+        "caption": "small clear glass vase holding a single bright yellow daisy",
         "bbox": [
-          0.06,
-          0.62,
-          0.46,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm grained wooden cafe counter edge beside checkered cloth",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

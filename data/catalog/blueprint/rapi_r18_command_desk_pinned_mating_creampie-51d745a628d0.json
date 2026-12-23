@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_command_desk_pinned_mating_creampie",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 1804,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rapi_r18_command_desk_pinned_mating_creampie",
     "title": "拉毗 · 深夜指挥室案头档案",
@@ -13,13 +13,13 @@
     "outfitId": "nsfw_nude",
     "adult": true,
     "description": "夜深人静的指挥官办公室安静庄重，厚重红木办公桌上整齐摊着未完的行动文件与台灯微光。",
-    "location": "深夜寂静的私人办公室红木桌前。",
-    "action": "俯身倚靠在宽大的红木办公桌边沿，双手轻按展开的地图两角，低头专注审视标注线路。",
+    "location": "深夜寂静的私人办公室红木桌前",
+    "action": "俯身倚靠在宽大的红木办公桌边沿，双手轻按展开的地图两角，低头专注审视标注线路",
     "timeOfDay": "夜晚",
     "lighting": "黄铜绿色台灯照亮桌面中央与纸页，后景窗帘边沉淀着沉稳幽蓝夜色。",
-    "camera": "斜侧低俯抓拍，桌面文件与钢笔位于近处焦点，宽大书架与窗景退入深沉暗部。",
+    "camera": "微高机位竖屏抓拍，人物偏右，左侧展现暖灯照亮的红木桌面地图与整齐书架，浅景深",
     "mood": "沉稳、专注、静谧",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -42,35 +42,38 @@
       "red_eyes"
     ],
     "promptTokens": [
-      "leaning on desk",
-      "hands on table",
-      "off-camera gaze",
-      "studying map",
-      "command office",
-      "late night interior",
+      "1girl",
+      "solo",
+      "leaning forward",
+      "desk",
       "mahogany desk",
-      "tactical map",
-      "green banker lamp",
-      "leather ledger",
-      "coffee mug",
-      "brass paperweight",
-      "clipped reports",
-      "fountain pens",
-      "tall bookshelves",
-      "venetian blinds",
-      "city night glow",
-      "warm desk light",
-      "cool charcoal shadows",
-      "high contrast",
-      "focused mood",
-      "quiet authority",
-      "diagonal framing",
-      "candid angle",
+      "looking down",
+      "focused",
+      "map",
+      "studying",
+      "office",
+      "study",
+      "bookshelf",
+      "brass lamp",
+      "green lamp",
+      "archive",
+      "folders",
+      "night",
+      "late night",
+      "indoor",
+      "quiet",
+      "warm lighting",
+      "cool shadows",
+      "classic",
+      "elegant",
+      "serious",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "She leans forward steadily over the edge of a broad mahogany command desk, bracing both hands beside an unfurled tactical map while gazing off-camera across inked route markers. A green-shaded banker lamp, a leather-bound ledger, and a ceramic mug of black coffee sit across the foreground wood. Scattered brass paperweights, clipped reports, and uncapped pens add disciplined late-night office clutter. Floor-to-ceiling bookshelves fill the dim left wall, while tall venetian blinds on the right reveal faint amber streetlamps far below behind her. Focused warm lamp pools contrast sharply against cool slate office shadows as fine dust drifts softly in the beam, photographed from a candid angled perspective.",
+    "promptProse": "She leans forward over the broad mahogany desk pressing both palms softly on opposite corners of an unfolded map while examining marked routes downward. Above her, tall dark timber wall bookshelves hold neat rows of archival volumes illuminated by faint ceiling shadows. Along the left side, a classic green-shaded brass desk lamp radiates warm amber glow across brass dividers and dark folders. Across the lower foreground, crisp folded map paper spreads flat over the gleaming reddish wood desk edge. Warm amber lamplight offsets cool midnight window reflections in a focused vertical capture with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "nude",
@@ -84,8 +87,52 @@
       "parted lips"
     ],
     "nsfwProse": "Completely unclothed during standing rear entry against the desk, her hips press back to meet her partner while warm cum drips down along her inner thighs.",
-    "animaCaption": "She leans lightly on a heavy mahogany desk, steadying an open map with both hands while studying markings off-camera. A classic banker lamp, a leather ledger, and a dark coffee mug anchor the surface. Brass paperweights, clipped folders, and spare pens create realistic late-night clutter. Tall dark bookshelves frame the left wall, while closed blinds on the right filter faint city light. Warm concentrated lamp glow meets cool charcoal shadows as faint dust settles quietly, shot from a candid angled view.",
+    "animaCaption": "She bows gracefully over the wide mahogany desk pinning down corners of a detailed map with steady downward focus. Floor-to-ceiling timber shelves pack orderly archival files high above the quiet study. A glowing brass desk lamp illuminates the left corner while crisp unfolded route paper dominates the lower table edge. Cozy amber light tempers cool slate night shadows in a crisp vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "sampleRating": "R15",
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark wood archival bookshelves lining the shadowed office wall",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "classic brass desk lamp glowing warmly over dark wood corner",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "neat pile of heavy dark leather-bound reference folders",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "unfolded marked tactical route map across gleaming mahogany desk",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

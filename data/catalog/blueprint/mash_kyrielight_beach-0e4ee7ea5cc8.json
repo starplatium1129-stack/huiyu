@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_beach",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 201,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "negativeTokens": [
       "cropped feet"
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "woven wicker basket and water bottle on folded linen cloth",
+        "caption": "woven wicker basket",
         "bbox": [
-          0.54,
+          0.57,
           0.62,
-          0.86,
-          0.92
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "swaying tropical palm fronds curving above bright coastal boulders",
         "bbox": [
-          0.02,
-          0.02,
-          0.56,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.22
         ]
       },
       {
         "caption": "crystalline aquamarine surf foaming over wet rippled shoreline",
         "bbox": [
-          0.6,
-          0.04,
-          0.96,
-          0.44
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

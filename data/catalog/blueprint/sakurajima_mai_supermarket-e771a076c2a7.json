@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_supermarket",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 46,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sakurajima_mai_supermarket",
     "title": "樱岛麻衣 · 超市采购",
@@ -82,7 +82,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "chrome shopping cart holding eggs, oranges, and milk",
+        "caption": "chrome shopping cart holding eggs, oranges",
         "bbox": [
           0.5,
           0.58,

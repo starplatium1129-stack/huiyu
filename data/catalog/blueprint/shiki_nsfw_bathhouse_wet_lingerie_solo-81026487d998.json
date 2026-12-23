@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_bathhouse_wet_lingerie_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1354,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "微倚着湿润的木桶浴池边缘闭目休憩，温热泉水轻没肩侧，水珠沿发梢滑落，神色冷峻中带着难得的松弛",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "atmospheric low water-level perspective through curling steam past dark cedar walls and flickering paper wall lamps",
+    "camera": "贴近水面的低机位竖屏抓拍，穿过袅袅蒸汽映出暗杉木墙与纸壁灯",
     "category": "水光私语",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -26,38 +26,40 @@
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "black_lace_sensual_lingerie",
-    "promptProse": "She reclines effortlessly against the damp polished edge of a traditional cedar soaking bath late at night. One forearm drapes loosely along the warm timber rim while faint beads of condensation glisten across her brow and damp dark hair. With eyelids half-lowered and lips parted slightly, she turns her gaze aside into the drifting steam with quiet, detached serenity. Thick wooden slats, a small cedar bucket, mossy stone tiles along the drain, and a slatted bamboo screen frame the secluded sanctuary. Soft amber lantern glow filters through swirling white vapor, creating rich chiaroscuro shadows across the glistening water surface.",
+    "promptProse": "She leans back silently against the damp wooden curve of a deep cedar soaking tub, eyes closed softly as warm mineral water ripples around her and glistening droplets rest near her temple off-camera. Above her glow dark vertical cedar wall slats softly illuminated by a recessed flickering paper wall lantern. In the lower left drifts thick pearly steam curving calmly across damp slatted wooden bathhouse decking. Across the lower right ripple dark amber-lit mineral pool waters mirroring hushed flickering paper-lamp reflections. Warm amber lantern glow contrasts cleanly against deep shadowed cedar wood in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "damp hair",
-      "reclining against edge",
-      "arm on rim",
-      "eyes half-closed",
-      "looking away",
-      "calm expression",
-      "relaxed posture",
-      "night",
-      "traditional bathhouse",
+      "leaning back",
+      "closed eyes",
+      "resting",
+      "wet hair",
       "cedar soaking tub",
-      "dense steam",
-      "water ripples",
-      "water droplets",
-      "cedar bucket",
-      "wet stone tiles",
-      "bamboo screen",
-      "paper lantern",
-      "warm amber glow",
-      "chiaroscuro",
-      "deep shadows",
-      "misty air",
-      "water reflections",
-      "serene solitude",
-      "low angle",
-      "intimate mood",
-      "soft focus background"
+      "private bathhouse",
+      "thick rising steam",
+      "dark cedar walls",
+      "paper wall lantern",
+      "amber lantern glow",
+      "rippling mineral water",
+      "damp wood decking",
+      "quiet contemplation",
+      "late night",
+      "serene mood",
+      "cool wood shadows",
+      "warm flickering light",
+      "traditional japan",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wet wood texture",
+      "natural grain",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "onsen",
@@ -79,39 +81,39 @@
     "title": "两仪式 · 氤氲木浴池畔的深夜沉思",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Late at night inside a steam-filled traditional cedar bathhouse, she leans her back quietly against the damp wooden tub edge. One arm rests lazily across the polished rim while moisture beads delicately on her damp dark hair. Her eyes drift half-shut as she looks off into the swirling white mist with calm, distant composure. Dark wet timber walls, a cedar water bucket, and smooth river stones frame the intimate soaking pool. Warm lantern light slices softly through thick vapor, reflecting amber ripples across the quiet water.",
+    "animaCaption": "Resting quietly with closed eyes against the wet rim of a cedar soaking tub, she unwinds calmly inside thick curling plumes of warm mineral bath steam. Dark cedar wall slats glow dimly beneath a flickering paper wall lantern overhead. Thick white mist curls across the lower left beside dark pool waters catching soft amber lantern reflections. Hushed golden warmth counters cool shadowed wood inside an atmospheric vertical candid perspective using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
+      0.18,
+      0.14,
       0.82,
-      0.72
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "damp cedar soaking tub rim and steaming water",
+        "caption": "dark vertical cedar wall slats lit by a flickering paper lantern",
         "bbox": [
-          0.44,
+          0.01,
           0.04,
-          0.96,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "small wooden bath bucket on stone tiles",
+        "caption": "thick pearly steam drifting softly across damp cedar decking",
         "bbox": [
-          0.58,
-          0.72,
-          0.86,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "warm glowing wall lantern behind bamboo screen",
+        "caption": "dark mineral pool water catching hushed amber lantern reflections",
         "bbox": [
-          0.06,
-          0.08,
-          0.44,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

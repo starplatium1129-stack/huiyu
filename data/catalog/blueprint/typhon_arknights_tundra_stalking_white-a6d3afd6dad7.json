@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_tundra_stalking_white",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 698,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "typhon_arknights_tundra_stalking_white",
     "characterId": "typhon_arknights",
@@ -12,13 +12,13 @@
     "description": "街角咖啡店里，提丰穿松绿绞花针织与黑色连裤袜的完整便装，坐在窗边双人桌的一侧。她把对面椅子轻轻拉开，抬头看向刚到的你；桌上两杯热饮还冒着气，围巾收在椅背上。",
     "category": "相伴日常",
     "location": "午后阳光透入玻璃窗的街角复古咖啡店木质双人桌",
-    "action": "安静坐在靠窗木椅上，一手轻轻拉开对面空着的木椅靠背，微抬眼眸望向窗外洒满阳光的街景",
+    "action": "安静坐在靠窗木椅上，一手轻轻拉开对面空着的木椅靠背，微抬眼眸望向窗外洒满阳光的街景。",
     "mood": "有点腼腆的期待",
     "lighting": "咖啡店柔和窗光",
     "timeOfDay": "下午",
-    "camera": "cozy candid three-quarter table perspective balancing the bright sunlit windowpane and warm cafe wood interior",
+    "camera": "竖构图斜侧餐桌近景，平衡窗外明亮日光与温暖木质内饰",
     "outfitId": "rhodes_casual_knit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cafe",
       "window",
@@ -36,71 +36,84 @@
       "looking_up"
     ],
     "promptTokens": [
-      "cozy corner cafe",
-      "sunlit window table",
-      "seated on wooden chair",
-      "pulling empty chair",
-      "steaming ceramic latte",
-      "small flower vase",
-      "calm gentle smile",
-      "off-camera window gaze",
-      "tall framed glasspane",
-      "afternoon sunlight glow",
-      "warm brick interior",
-      "bentwood cafe chairs",
-      "round wooden tabletop",
-      "soft street bokeh",
-      "golden rim highlights",
-      "quiet welcoming mood",
-      "three-quarter perspective",
-      "floating dust motes",
-      "cozy coffee nook",
-      "natural window light",
-      "tranquil afternoon pause",
-      "warm timber textures",
-      "soft shadow contrast",
-      "relaxed open gesture",
-      "peaceful daytime calm",
-      "muted outdoor trees"
+      "1girl",
+      "solo",
+      "seated",
+      "vintage bentwood chair",
+      "hand on chair back",
+      "looking out window",
+      "calm pleasant gaze",
+      "corner vintage cafe",
+      "wooden two seat table",
+      "sunlit windowpanes",
+      "hanging potted plants",
+      "bright afternoon light",
+      "ceramic espresso cup",
+      "glass water tumbler",
+      "oiled wooden tabletop",
+      "checkerboard floor tiles",
+      "carved table legs",
+      "diagonal sunbeams",
+      "warm walnut wood",
+      "cool window glare",
+      "vertical composition",
+      "candid side angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "inviting cozy cafe",
+      "soft bokeh",
+      "sunny afternoon",
+      "natural realism",
+      "peaceful moment"
     ],
-    "promptProse": "She sits comfortably at a small round wooden corner table right beside a tall sunlit window inside a quiet neighborhood cafe. With one arm resting casually across the table edge near a steaming ceramic latte cup, she reaches across to pull the opposite empty wooden chair slightly open in silent invitation. Her serene, approachable gaze turns gently off-camera toward the passing afternoon street shadows beyond the glass. Soft window glare illuminates delicate dust motes, small dried flower vases, and warm brick wall textures across the cozy nook. Muted street trees and soft afternoon bokeh flicker calmly outside, deepening the welcoming quiet of the table.",
+    "promptProse": "She sits calmly on a vintage bentwood chair beside a sunny corner cafe window, resting one hand gently along the curved backrest of the empty wooden chair opposite her while lifting her gaze casually toward the bright sunlit street outside. High above, tall painted wooden window panes let bright golden afternoon sunshine pour warmly across subtle potted hanging greens. Along the right flank, crisp daylight gleams off a neat ceramic espresso cup beside a glass water tumbler resting atop the round oiled tabletop. Across the lower edge, dark checkerboard cafe tiles meet the slender carved legs of the vintage wooden table striped with afternoon sunlight. Bright natural window daylight warms rich vintage walnut interior shadows, captured vertically from a candid side angle with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated at a cozy window table inside a quiet afternoon coffee shop, she rests lightly beside a warm ceramic cup and tiny glass flower vase. One hand reaches gently across to draw the opposite empty wooden chair outward in an understated welcoming gesture. Her calm, gentle smile directs softly toward the bright street view off-frame rather than directly forward. Clear afternoon sunlight pours through tall framed glass panes, catching golden rim highlights along curved bentwood chairs. Warm timber textures and soft outdoor foliage bokeh frame the peaceful resting corner.",
+    "animaCaption": "Seated calmly at a sunny corner table inside a vintage street cafe, she gently pulls the back of the opposite wooden chair while looking cheerfully out toward the bright afternoon street. Tall sunlit windowpanes and hanging potted plants fill the upper background. To the right, a ceramic cup rests neatly on the oiled tabletop over checkered floor tiles below. Crisp golden daylight complements rich dark wood tones in a vertical candid shot with soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.9,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "small round wooden cafe table with steaming ceramic latte cup",
+        "caption": "tall sunlit cafe window panes hung with trailing greenery",
         "bbox": [
-          0.56,
-          0.3,
-          0.96,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "opposite empty bentwood wooden chair drawn slightly outward",
+        "caption": "ceramic espresso cup resting on smooth oiled wooden table",
         "bbox": [
-          0.46,
-          0.58,
-          0.94,
-          0.92
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "tall sunlit cafe window framing soft afternoon street trees",
+        "caption": "empty curved vintage wooden chair backrest facing window",
         "bbox": [
-          0.02,
-          0.02,
-          0.68,
-          0.32
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark checkerboard cafe floor tiles streaked with afternoon sun",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

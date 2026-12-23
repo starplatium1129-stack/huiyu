@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_campfire_roast_meat_share",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2477,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "delta_campfire_roast_meat_share",
     "characterId": "delta_shadow",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "crackling stone-ringed campfire with iron pot and glowing embers",
+        "caption": "crackling stone-ringed campfire with iron pot",
         "bbox": [
           0.6,
           0.14,

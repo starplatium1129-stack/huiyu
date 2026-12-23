@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_auditorium_blackboard_chalk_equations",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2566,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurisu_auditorium_blackboard_chalk_equations",
     "title": "牧濑红莉栖 · 阶梯教室黑板前的推演",
@@ -12,71 +12,93 @@
     "outfitId": "lab_coat_classic",
     "description": "下午的大学阶梯教室里，她轻倚在宽大的讲台边缘，指尖夹着一截白色粉笔，侧头回望身后密布公式的深绿石板黑板。",
     "location": "大学阶梯教室黑板与讲台旁",
-    "action": "微倚靠在木质讲台边缘，右手轻捏白色粉笔，目光侧回落在黑板上的复杂物理公式",
+    "action": "微倚靠在木质讲台边缘，右手轻捏白色粉笔，目光侧回落在黑板上的复杂物理公式。",
     "timeOfDay": "下午",
     "lighting": "高侧窗倾泻的午后斜阳划过粉尘浮动的讲台，与黑板深沉暗绿形成清晰明暗层次",
-    "camera": "微侧低角度四分之三宽幅构图，囊括黑板公式与阶梯座椅纵深",
+    "camera": "微侧低角度四分之三竖屏构图，囊括黑板公式与阶梯座椅纵深。",
     "mood": "睿智、利落、学术氛围浓郁",
-    "promptProse": "She leans casually against the front edge of a tall oak lectern inside a vast university lecture hall, looking to the side toward rows of dense white equations chalked across the massive slate blackboard. A dusty wooden chalk tray, a felt eraser block, and a sleek open laptop rest right beside her elbow. Scattered broken chalk stubs, handwritten note cards, and fine pale powder smudges clutter the dark ledge. On the left, tall clerestory windows pour bright afternoon beams across floating chalk dust, while on the right, curved wooden tiers of empty auditorium seats sweep upward into quiet shadow. Crisp golden window shafts contrast against deep slate-green shadows in a low-angle three-quarter wide shot.",
+    "promptProse": "She leans calmly against the edge of the wooden lectern, holding a slim stick of white chalk delicately in her fingers while glancing sideways back at dense equations across the slate. Across the upper frame, a tall matte green chalkboard displays crisp white physics derivations illuminated smoothly by recessed ceiling lamps. Along the middle right side, empty tiered rows of wooden lecture seating ascend quietly into soft fluorescent shadow. Down near the lower right edge, chalk dust collects along the wooden tray above gleaming linoleum flooring stretching across the stage. Crisp cool overhead hall lighting warms slightly against honey oak seating in a low vertical candid framing with gentle shallow depth of field.",
     "promptTokens": [
-      "leaning against lectern",
-      "looking to the side",
-      "chalk equations",
-      "slate blackboard",
-      "oak lectern",
-      "chalk tray",
-      "felt eraser",
-      "open laptop",
-      "chalk stubs",
-      "note cards",
-      "chalk powder",
-      "clerestory windows",
-      "tiered wooden seats",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "lecture hall",
-      "empty auditorium",
-      "afternoon sunbeams",
-      "floating dust",
-      "deep slate green",
-      "golden light",
-      "academic atmosphere",
-      "scholarly calm",
-      "architectural scale",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "photo background"
+      "auditorium",
+      "university",
+      "chalkboard",
+      "equations",
+      "physics formulas",
+      "leaning on lectern",
+      "holding chalk",
+      "looking away",
+      "focused",
+      "thinking",
+      "wooden seats",
+      "empty hall",
+      "chalk dust",
+      "linoleum floor",
+      "fluorescent light",
+      "cool lighting",
+      "warm wood",
+      "academic",
+      "quiet",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "daytime"
     ],
-    "animaCaption": "She leans comfortably against an oak lectern inside a vast lecture hall, looking sideways at white chalk equations spanning a massive slate blackboard. A wooden chalk tray, felt eraser, and open laptop rest beside her. Broken chalk stubs, note cards, and pale dust clutter the ledge. Clerestory windows pour sunlight leftward through floating dust, while curved wooden seats climb rightward into shadow. Crisp golden shafts balance deep slate tones in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans casually beside a wooden lectern in a quiet university auditorium, holding white chalk while glancing sideways toward physics equations on the board. Overhead, a tall green chalkboard displays crisp white formulas under clean fluorescent tubes. To the right, tiered empty wooden seats step upward above the chalk-dusted rail and gleaming linoleum stage below. Cool hall brightness balances warm wood seating in a low vertical candid angle with shallow depth of field. Clean geometric rows of seating recede smoothly into soft shadow, framing the quiet focus of the lecture hall.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Massive slate blackboard covered in dense white chalk equations",
+        "caption": "tall green slate chalkboard covered in white physics equations",
         "bbox": [
-          0.1,
-          0.04,
-          0.56,
-          0.54
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Curved wooden tiers of empty lecture hall seating",
+        "caption": "tiered rows of empty wooden lecture hall seating",
         "bbox": [
-          0.22,
-          0.7,
-          0.84,
-          0.96
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "narrow wooden lectern edge dusted with white chalk",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished linoleum floor glowing under cool fluorescent light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

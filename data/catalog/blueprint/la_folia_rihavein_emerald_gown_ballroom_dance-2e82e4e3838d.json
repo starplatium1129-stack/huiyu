@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_emerald_gown_ballroom_dance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2745,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "la_folia_rihavein_emerald_gown_ballroom_dance",
     "characterId": "la_folia_rihavein",
@@ -12,83 +12,94 @@
     "title": "拉·芙利亚 · 宫廷舞厅的水晶吊灯回旋",
     "category": "礼服名流",
     "description": "镜厅舞厅金碧辉煌，巨型水晶吊灯将星点暖光折射在巴洛克式拱镜之中。她轻倚在雕花大理石栏柱边，手执绘金折扇，侧目静望头顶璀璨摇曳的灯火。",
-    "action": "轻倚在镜厅雕花大理石栏柱边，单手轻执绘金折扇，侧目仰望璀璨的水晶吊灯。",
-    "recommendedSize": "1536x960",
-    "location": "hall of mirrors ballroom with gilded baroque architecture and crystal chandelier",
+    "action": "轻倚在镜厅雕花大理石栏柱边，单手轻执绘金折扇，侧目仰望璀璨的水晶吊灯",
+    "recommendedSize": "1024x1536",
+    "location": " gilded 巴洛克镜厅舞厅，宏伟水晶吊灯高悬",
     "timeOfDay": "night",
     "lighting": "dazzling warm sparkle from multi-tiered crystal chandeliers reflecting across gilded mirrors against cool midnight window shadows",
-    "camera": "low-angle diagonal wide shot capturing mirrored depth and crystal ceiling geometry",
+    "camera": "低角度斜向竖屏抓拍，放大镜厅纵深与水晶穹顶几何感",
     "mood": "opulent, dreamy, poised evening gala",
-    "promptProse": "She leans gracefully against a carved white marble balustrade above the parquet floor, holding a partially opened gilded fan while glancing up sideways toward the sparkling crystal chandelier. On a nearby pedestal stand a coupe glass of pale champagne, a floral urn holding white garden roses, and an embossed invitation card. Quiet gala details linger nearby, including fallen rose petals along the molding, faint wax drips on a holder, and a stray gilded tassel on the ledge. To the left towering gilt-framed mirrors multiply glowing candle reflections, to the right tall draped terrace doors reveal deep sapphire night gardens, and sweeping baroque moldings converge toward the distant background. Warm crystal shimmer contrasts against cool night reflections as dust sparkles overhead in a low-angle diagonal wide shot.",
+    "promptProse": "She leans lightly beside a carved marble column, holding a delicately painted folding fan with one hand while tilting her head sideways to gaze upward toward sparkling chandelier crystals off-camera. High above spans a gilded baroque vaulted ceiling suspending a magnificent tiered crystal chandelier sparkling with warm light. Flanking both left and right sides rise tall arched wall mirrors trimmed with ornate cream plasterwork and gold leaf. Beneath her gleam checkered pale ivory marble floorboards catching long shimmering golden chandelier reflections. Radiant amber chandelier sparkle balances cool reflective marble tones in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against balustrade",
+      "1girl",
+      "solo",
+      "leaning",
       "holding folding fan",
-      "looking up sideways",
-      "off-camera gaze",
-      "marble balustrade",
-      "crystal chandelier",
+      "looking up",
+      "serene expression",
+      "baroque ballroom",
       "hall of mirrors",
-      "baroque architecture",
-      "gilded mirrors",
-      "parquet dance floor",
-      "champagne coupe",
-      "white garden roses",
-      "floral urn",
-      "invitation card",
-      "fallen petals",
-      "candle wax drips",
-      "draped terrace doors",
-      "night garden",
-      "golden sparkle",
-      "warm candlelight",
-      "cool blue glass",
-      "mirror reflections",
-      "opulent interior",
-      "low-angle view",
-      "diagonal framing",
-      "wide shot",
-      "cinematic bokeh",
-      "depth of field"
+      "crystal chandelier",
+      "gilded ceiling",
+      "marble column",
+      "arched wall mirrors",
+      "gold leaf trim",
+      "plaster molding",
+      "ivory marble floor",
+      "shimmering reflections",
+      "grand architecture",
+      "warm amber sparkle",
+      "cool marble tones",
+      "elegant hall",
+      "quiet poise",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "classic luxury",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans gracefully against a carved marble balustrade above a polished ballroom floor, holding a gilded folding fan while looking up and sideways toward the crystal chandelier. A nearby pedestal holds a champagne coupe, a vase of white garden roses, and an embossed invitation card. Fallen petals, subtle wax drips, and a faint glass ring add authentic gala texture. Tall arched gilt mirrors line the left wall, dark night terrace doors frame the right, and baroque moldings stretch across the background. Dazzling amber chandelier light meets cool midnight glass reflections in a low-angle wide shot.",
+    "animaCaption": "Leaning gracefully next to a carved marble pillar in a grand mirrored hall, she holds an ornate folding fan while turning her eyes upward toward dazzling hanging crystals. A monumental crystal chandelier sparkles beneath gilded baroque ceiling arches overhead. Tall framed mirrors line both grand sides above polished ivory marble floors shimmering brightly with warm golden crystal reflections. Brilliant amber chandelier glow offsets cool marble tones inside a vertical candid angle using shallow focus across the natural vertical scene.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.58
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "multi-tiered crystal chandelier glowing with warm amber candles",
+        "caption": "a magnificent tiered crystal chandelier hanging beneath gilded ceiling arches",
         "bbox": [
-          0.02,
-          0.36,
-          0.3,
-          0.84
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "marble pedestal holding champagne coupe and white rose urn",
+        "caption": "a tall arched baroque wall mirror framed in cream plasterwork",
         "bbox": [
-          0.54,
-          0.58,
-          0.9,
-          0.86
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "tall arched gilt-framed mirror reflecting glowing ballroom",
+        "caption": "a carved classical marble column accented with delicate gold trim",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.24
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished ivory marble floorboards reflecting shimmering golden chandelier light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

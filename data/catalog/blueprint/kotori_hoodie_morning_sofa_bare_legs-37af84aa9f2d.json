@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kotori_hoodie_morning_sofa_bare_legs",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2782,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kotori_hoodie_morning_sofa_bare_legs",
     "characterId": "kotori_itsuka",
     "outfitId": "oversized_hoodie_loungewear",
-    "title": "五河琴里 · 晨光沙发珊瑚绒连帽衫的娇懒卷曲",
+    "title": "五河琴里 · 晨光大沙发上的慵懒小憩",
     "category": "Date A Live",
     "description": "清晨阳光洒在客厅沙发上，琴里裹在宽大的粉红猫耳珊瑚绒长卫衣中，光洁小腿蜷缩在沙发上，揉着惺忪睡眼小口打着哈欠。",
-    "recommendedSize": "832x1216",
-    "location": "客厅柔软大沙发",
-    "action": "双腿蜷在沙发垫上，两只手缩在长长的卫衣袖子口里揉眼睛，小嘴微张打哈欠",
+    "recommendedSize": "1024x1536",
+    "location": "清晨阳光洒满客厅的柔软布艺大沙发",
+    "action": "屈膝蜷坐在宽大厚实的沙发坐垫上，双臂轻松环抱曲起的双膝轻打哈欠，睡眼惺忪望向晨光洒落的地板",
     "timeOfDay": "清晨醒来",
     "lighting": "温润初升朝阳照亮漂浮微尘，珊瑚绒面料泛着毛茸茸的高光",
-    "camera": "近景平视，极致展现娇憨依恋的私密生活感",
+    "camera": "竖构图略低平视微居中，保留沙发扶手与阳光光斑，浅景深温柔虚化背景",
     "mood": "软萌无防备，晨曦慵懒",
-    "promptProse": "Kotori Itsuka curls lazily on the wide living room sofa in the quiet early morning, wrapped in an oversized plush pastel pink hoodie with cat-ear hood details. With her slender bare legs tucked close beneath the fleece and extra-long sleeves engulfing her hands, she rubs her sleepy crimson eyes and gives a tiny, unguarded yawn as warm dawn sunlight floods across the cushions.",
+    "promptProse": "She curls up sleepily atop the deep cushions of a plush living-room sofa, wrapping both arms loosely around her tucked knees while rubbing one eye softly and blinking sideways toward bright morning sunlight. Overhead, clean cream plaster walls soften beneath warm diffused light bouncing off the upper window frame. Pale linen drapery gathers loosely against the wall edge, catching gentle golden sunrise highlights. Below along the smooth hardwood floorboards, soft rectangular sunbeams illuminate a quiet woven rug corner. Warm golden morning light balances cool pale blue dawn shadows in relaxed vertical framing with shallow depth of field.",
     "promptTokens": [
-      "oversized pink hoodie",
-      "cat ears hoodie",
-      "long sleeves covering hands",
-      "curled on couch",
-      "bare legs",
-      "rubbing eyes",
-      "yawning",
-      "living room sofa",
-      "morning sunshine",
-      "red hair twin tails",
-      "drowsy expression",
-      "sunlight",
-      "warm lighting"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "curled up",
+      "sofa",
+      "morning light",
+      "sleepy expression",
+      "living room",
+      "off-camera gaze",
+      "warm sunlight",
+      "cool morning shadow",
+      "cozy atmosphere",
+      "indoor",
+      "relaxed pose",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Bundled up in a fluffy oversized hoodie, Kotori curls on the morning couch rubbing her sleepy eyes with a small yawn.",
+    "animaCaption": "In a quiet sunlit living room early in the morning, she curls comfortably into the plush cushions of a wide sofa, resting her chin lightly over her tucked knees while blinking drowsily toward the bright side window. Pale cream wall molding frames the upper space cleanly. Below, a soft woven throw rug stretches along the left floor edge beside a small round wooden coaster on the right. Golden morning rays blend with cool soft indoor shadows in candid vertical framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale cream wall trim catching warm sunrise glow",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "corner of a soft braided cream floor rug",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round wooden coaster resting on polished oak floor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

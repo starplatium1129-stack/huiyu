@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_gem_bath",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 154,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tohsaka_rin_r18_gem_bath",
     "title": "远坂凛 · 宝石汤浴的氤氲夜色",
@@ -15,7 +15,7 @@
     "action": "倚靠在装满温热清水的古典浴缸内缘，指尖轻拈一枚透亮水晶宝石，视线垂向水面上闪烁的折射光斑",
     "timeOfDay": "夜晚",
     "lighting": "暖色蜡烛光穿透升腾水雾，与高窗透入的幽蓝夜色柔美交织",
-    "camera": "略高角度四分之三广角俯拍，自然浅景深",
+    "camera": "竖屏略高俯拍抓拍，铜制龙头与浮瓣折射光构成典雅夜感",
     "mood": "氤氲、松弛、奢雅、静谧",
     "sceneTags": [
       "mansion_bathroom",
@@ -25,36 +25,42 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She reclines back against the curved rim of a deep porcelain soaking tub filled with steaming warm water and drifting pale petals, looking down at a faceted crystal gemstone lifted delicately between her fingers. An antique brass floor tray beside the bath holds three flickering pillar candles, a folded linen cloth, and a frosted glass bottle of bath oil. A small ceramic dish of translucent polished pebbles, a wooden bath brush, and a half-melted beeswax taper sit cluttered near the tiled lip. Tall arched tiles framed by a hanging fern dominate the left wall, while a narrow frosted transom window glows deep indigo above carved cabinetry in the right background. Warm amber candlelight refracts through rising steam against cool blue night tones as ripples widen slowly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She reclines calmly inside the deep vintage clawfoot bath brimming with warm clear water, pinching a glowing translucent crystal gemstone lightly between her fingers while gazing downward at shimmering prismatic light dancing across the surface. Overhead, dark glazed ceramic subway tiles rise toward antique frosted wall sconces softened inside drifting layers of translucent steam. Polished vintage brass pipes and classic cross-handle faucets gleam warmly across shadowy quiet corners. Beneath her wrist, sparkling bathwater carries scattered crimson rose petals floating peacefully near smooth white porcelain rims. Warm golden brass highlights balance cool dark ceramic shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "vintage bathroom",
+      "european bath",
+      "night",
+      "steam",
+      "mist",
       "reclining",
-      "in bathtub",
-      "warm water",
+      "porcelain tub",
+      "holding crystal",
+      "gemstone",
       "looking down",
-      "crystal gemstone",
-      "classical bathroom",
-      "porcelain soaking tub",
-      "floating petals",
-      "rising steam",
-      "brass tray",
-      "pillar candles",
-      "folded linen cloth",
-      "bath oil bottle",
-      "polished pebbles",
-      "wooden bath brush",
-      "ceramic tile",
-      "hanging fern",
-      "frosted window",
-      "carved cabinetry",
-      "warm candlelight",
-      "cool blue tones",
+      "looking away",
+      "calm expression",
+      "dark ceramic tiles",
+      "brass faucet",
+      "copper pipes",
+      "rose petals",
       "water ripples",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "refraction light",
+      "wall sconce",
+      "warm brass glow",
+      "cool dark tile",
+      "elegant",
+      "luxurious",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,39 +72,39 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "She reclines against the rim of a porcelain tub filled with warm water and petals, looking down at a gemstone. A brass tray holds flickering pillar candles, a folded linen cloth, and a frosted glass bath oil bottle. A ceramic dish of smooth pebbles, a wooden brush, and a taper candle rest along the tiled lip. Arched tiles and a hanging fern occupy the left wall, while a frosted window glows above cabinets on the right. Warm candlelight cuts through rising steam and blue night glow as water ripples in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "She leans comfortably back inside a deep classical porcelain bath filled with steaming clear water, examining a gleaming crystal prism softly while watching shimmering reflections ripple downward. Dark glossy tiles frame glowing frosted wall lamps rising through soft vapor above. Scattered crimson petals drift gently near gleaming vintage brass taps along the lower rim. Warm golden reflections balance cool dark shadows in this serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.85,
-      0.74
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Brass tray with burning candles and bath oil bottle",
+        "caption": "dark glazed ceramic tiles rising beneath frosted glowing sconces",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.78,
-          0.24
-        ]
-      },
-      {
-        "caption": "Hanging green fern against dark ceramic wall tiles",
-        "bbox": [
-          0.05,
-          0.04,
-          0.36,
-          0.21
-        ]
-      },
-      {
-        "caption": "Frosted arched window glowing blue above wood cabinet",
-        "bbox": [
-          0.06,
-          0.75,
-          0.52,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "clear steaming bathwater sparkling with floating crimson petals",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished antique brass cross-handle faucet gleaming inside mist",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

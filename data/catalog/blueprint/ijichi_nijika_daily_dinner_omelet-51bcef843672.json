@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_dinner_omelet",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2006,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ijichi_nijika_daily_dinner_omelet",
     "title": "伊地知虹夏 · 煎蛋卷要趁热吃",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "ceramic plate and butter dish on counter",
+        "caption": "ceramic plate on counter",
         "bbox": [
           0.64,
           0.08,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "spice rack and folded linen cloth",
+        "caption": "spice rack",
         "bbox": [
           0.36,
           0.74,

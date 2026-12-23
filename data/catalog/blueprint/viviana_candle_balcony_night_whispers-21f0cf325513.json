@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "viviana_candle_balcony_night_whispers",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 686,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "身着丝绸睡裙赤足倚靠在露台栏杆上，手扶胸口仰望星空，烛火摇曳",
-    "camera": "three quarter view, full body",
+    "action": "静静倚靠在温润大理石栏杆旁，一手轻抚胸前，仰首凝望满天星斗与摇曳烛影。",
+    "camera": "竖幅抓拍构图，人物偏右，左侧烛台与宫廷星空形成层次，浅景深虚化远景。",
     "category": "闺阁日常",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -16,28 +16,44 @@
     "description": "大骑士领宁静夜色下的宫殿露台上，微风吹拂着白色的轻纱幔帐。薇薇安娜身着一袭香槟金色的丝绸吊带睡裙，赤足倚靠在大理石雕花栏杆边，数盏玻璃烛台在身旁静静燃烧。她单手轻抚胸口，仰望漫天繁星，神情中带着一抹诗人的淡淡忧郁与期盼——「今夜的星空很美，愿这缕夜风……能将我的思念送到你身旁。」",
     "id": "viviana_candle_balcony_night_whispers",
     "lighting": "冷月光从城里照向栏杆，近处玻璃烛灯照亮香槟色裙边",
-    "location": "宫殿私人露台大理石雕花护栏边",
+    "location": "深夜宫殿私人露台的大理石雕花护栏边",
     "mood": "凄美浪漫",
     "negativeTokens": [],
     "outfitId": "candle_silk_slip",
-    "promptProse": "Late at night on the palace terrace, Viviana leans her right hip against the carved marble railing and rests one hand at her collarbone as she watches the stars. A glass lantern low on the ledge lights the hem of her champagne silk slip and the ivory lace around it. The loose white curtain of the arched doorway lifts in the night air. Beyond the balusters, slate roofs and a few lit windows step down into the distant city. A low three-quarter view includes her bare feet, the candle in the near corner and the moonlit rooftops beyond her.",
+    "promptProse": "She leans softly sideways against a carved marble balcony rail, resting her left hand gently against her collarbone while lifting her serene face off to the left toward sparkling midnight stars. High overhead, pale rooftop finials pierce a vast velvet indigo sky dusted quietly with distant winter stars. To the mid-left, a sculpted marble balustrade stretches outward into cool breeze softened by gentle candlelight. Lower left reveals a tall brass candelabra resting stably beside pale travertine terrace tiles glistening under moonlight. Warm golden candle flicker balances cool silver starlight shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "leaning",
-      "hand on own chest",
+      "marble balustrade",
+      "hand on chest",
       "looking up",
-      "barefoot",
-      "balcony",
-      "railing",
-      "curtains",
-      "lantern",
-      "candlelight",
-      "cityscape",
+      "looking away",
+      "off-camera gaze",
+      "serene smile",
+      "late night",
+      "palace balcony",
       "starry sky",
-      "moonlight",
-      "three quarter view",
-      "full body"
+      "rooftop spires",
+      "brass candelabra",
+      "candlelight",
+      "travertine tiles",
+      "night breeze",
+      "noble",
+      "poetic",
+      "warm candle glow",
+      "cool starlight",
+      "warm cool contrast",
+      "quiet night",
+      "atmospheric",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "balcony",
       "terrace",
@@ -53,7 +69,51 @@
     ],
     "timeOfDay": "深夜",
     "title": "薇薇安娜 · 烛影露台的夜风私语",
-    "animaCaption": "Leaning barefoot against the carved marble balcony railing, she rests one hand over her collarbone and gazes up into the starry night. A glass candle lantern warms the hem of her champagne silk slip while moonlight traces the billowing curtain and distant slate rooftops.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans gently against a carved marble balcony rail overlooking quiet palace gardens at night, raising one hand lightly near her chest while gazing peacefully up into the starry sky. Palace spires silhouette softly against deep indigo darkness overhead. On the left, a carved balustrade glows warmly beside a tall brass candelabra resting firmly atop pale travertine terrace tiles. Warm golden flame highlights offset cool silvery moonlight. Vertical candid framing with shallow depth of field and blurred background.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep indigo starry sky glowing above palace rooftop finials",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved marble balustrade glowing softly in flickering light",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall brass candelabra resting beside the stone corner",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "pale travertine terrace tiles catching moonlight sheen",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

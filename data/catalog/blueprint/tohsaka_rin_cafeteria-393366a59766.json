@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_cafeteria",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 152,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tohsaka_rin_cafeteria",
     "title": "学校食堂的午间餐盘",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "arranged lunch tray with omelet dish and soup",
+        "caption": "arranged lunch tray with omelet dish",
         "bbox": [
-          0.58,
-          0.28,
-          0.88,
-          0.66
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "tall sunlit windows overlooking courtyard trees",
         "bbox": [
-          0.06,
-          0.7,
+          0.18,
           0.64,
-          0.98
+          0.5,
+          0.99
         ]
       },
       {
         "caption": "distant vending machines along the cafeteria wall",
         "bbox": [
-          0.16,
-          0.04,
-          0.56,
-          0.24
+          0.18,
+          0.01,
+          0.5,
+          0.32
         ]
       }
     ]

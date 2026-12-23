@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_r18_leather_chair_cowgirl_glasses_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1210,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yuria_r18_leather_chair_cowgirl_glasses_straddle",
     "title": "春寺由梨亚 · 深夜办公转椅上的倦意小憩",
@@ -19,7 +19,7 @@
     "action": "斜蜷在高背真皮转椅中单腿轻搭扶手，指尖轻抵太阳穴低眸望向微光桌面",
     "timeOfDay": "深夜",
     "lighting": "办公桌台灯柔和金光照耀在起伏的雪肤与高背真皮转椅上的流光",
-    "camera": "moody low-angle three-quarter shot across the dim midnight executive desk",
+    "camera": "竖屏低角度斜侧抓拍，聚焦午夜微光桌面与高背皮椅质感",
     "mood": "极乐沉沦",
     "sceneTags": [
       "office",
@@ -34,43 +34,43 @@
       "masturbation",
       "heavy_blush"
     ],
-    "promptProse": "Late past midnight inside a hushed executive office, she settles diagonally into a plush high-back leather swivel chair. One knee curls loosely over the padded armrest while her fingertips press gently against her temple in quiet, lingering exhaustion. Her downcast eyes trace the faint reflection of a shaded brass desk lamp pooling across neatly squared folders and a cool glass carafe. Venetian blinds stripe the floor-to-ceiling city window behind her with silver streetlight glow and muted indigo shadows. The intimate chiaroscuro isolates a rare moment of soft vulnerability far removed from daytime authority.",
+    "promptProse": "She curls sideways deep inside a high-back executive leather chair, hooking one knee casually over the armrest while pressing her fingertips lightly to her temple and lowering weary eyes toward the faintly glowing desk. Above her, muted dark ceiling panels absorb hushed stillness hanging heavy over midnight working hours. Along the left flank, dark horizontal blinds frame distant glittering city specks above a dimly lit tablet screen resting cleanly on wood. Beneath her, smooth espresso leather cushions capture soft subtle sheen tracing fatigued late-night comfort. Cool digital screen glow balances quiet warm wood shadows in a moody vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "curled in chair",
-      "leather swivel chair",
-      "hand on temple",
-      "off-camera gaze",
-      "downcast eyes",
-      "tired calm",
-      "late night office",
-      "brass desk lamp",
-      "warm pool of light",
-      "venetian blinds",
-      "city night window",
-      "indigo shadows",
-      "tidy folders",
-      "glass carafe",
-      "mahogany desk",
-      "tufted leather",
-      "quiet solitude",
-      "moody atmosphere",
-      "chiaroscuro",
-      "low-angle three-quarter shot",
+      "curled up",
+      "sitting",
+      "swivel chair",
+      "leather chair",
+      "finger to temple",
+      "tired",
+      "looking down",
+      "indoor",
+      "office",
+      "night",
+      "late night",
+      "executive desk",
+      "mahogany",
+      "tablet",
+      "glowing screen",
+      "window blinds",
+      "city lights",
+      "espresso leather",
+      "moody",
+      "cool glow",
+      "warm shadow",
+      "quiet",
+      "intimate",
       "shallow depth of field",
-      "intimate stillness",
-      "warm vs cool",
-      "midnight hour",
-      "cinematic shadows",
-      "refined interior",
-      "relaxed posture",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -86,40 +86,49 @@
       "masturbation"
     ],
     "nsfwProse": "Her white blouse hangs open at the chest and her charcoal suit skirt is pushed high around her waist to expose garter straps and black thigh-high stockings as one hand cups her breast and the other works inside her panties.",
-    "animaCaption": "She curls sideways inside a high-back dark leather swivel chair during the quiet hours past midnight in a dim office. One hand presses softly against her temple while her relaxed posture rests against the tufted cushion and wide armrest. Her gaze lowers off-camera toward warm golden light spilling from a brass desk lamp across tidy document folders. Silver streetlights slice gently through horizontal window blinds overlooking the hushed urban night behind her. A moody low-angle three-quarter shot frames quiet fatigue and warm nocturnal stillness.",
+    "animaCaption": "She slouches sideways in a tall espresso leather swivel chair late at night, resting one fingertip gently against her temple while looking wearily down at the glowing desktop surface. Dark ceiling panels float quietly into midnight shadow high overhead. Window blinds and a lit tablet anchor the left side above smooth leather cushioning below. Restrained cool blue display light softens deep warm mahogany tones in a moody vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "high-back tufted dark leather executive swivel chair",
+        "caption": "dark executive office ceiling recessed dimly with cool midnight shadows",
         "bbox": [
-          0.14,
-          0.16,
-          0.94,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "shaded brass desk lamp illuminating tidy folders",
+        "caption": "tall dark blinds revealing faint glowing urban office tower silhouettes",
         "bbox": [
-          0.36,
-          0.72,
-          0.84,
-          0.96
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "venetian blinds glowing with silver midnight city light",
+        "caption": "a softly illuminated sleek modern tablet resting across mahogany desk grain",
         "bbox": [
-          0.02,
-          0.02,
-          0.56,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth espresso leather swivel chair cushion gleaming gently in dim glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

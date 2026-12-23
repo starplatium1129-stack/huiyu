@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_museum_postcard",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2878,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "muelsyse_arknights_museum_postcard",
     "characterId": "muelsyse_arknights",
@@ -74,19 +74,19 @@
       {
         "caption": "Wooden rotating postcard stand filled with colorful illustrated botanical postcards beside a sunlit window.",
         "bbox": [
-          0.14,
-          0.08,
-          0.92,
-          0.44
+          0.51,
+          0.01,
+          0.97,
+          0.46
         ]
       },
       {
-        "caption": "Miniature glass moss terrariums, stacked nature field guides, and a small woven shopping basket on a display table.",
+        "caption": "Miniature glass moss terrariums.",
         "bbox": [
-          0.56,
-          0.68,
-          0.98,
-          0.98
+          0.03,
+          0.01,
+          0.49,
+          0.46
         ]
       }
     ]

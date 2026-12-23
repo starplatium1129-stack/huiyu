@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_bridal_portrait",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 488,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aisha_greyrat_bridal_portrait",
     "title": "爱夏 · 花廊暮色小憩",
@@ -14,9 +14,9 @@
     "timeOfDay": "傍晚",
     "lighting": "金色夕阳斜穿藤蔓叶隙，形成温暖丁达尔光束与柔冷廊下阴影",
     "mood": "柔和、恬静、眷恋",
-    "camera": "略高机位三四分广角偷拍视角，自然景深虚化前景花枝，横图构图",
+    "camera": "竖构图偏左坐姿拍摄，右侧展开藤蔓石柱与暮色花园花丛纵深",
     "category": "唯美",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bridal",
       "wedding",
@@ -25,77 +25,88 @@
       "adult_portrait"
     ],
     "description": "傍晚金色余晖穿透爬满繁花的宅邸花廊，爱夏侧坐在石雕长椅上，指尖轻理白玫瑰花束，侧眸望向庭院深处。",
-    "promptProse": "Aisha sits sideways on a carved limestone bench inside a blooming garden arbor, cradling a lush bouquet of white roses while looking out past the ivy-draped arch toward the evening lawn. A woven wicker basket, a satin-wrapped keepsake ribbon spool, and a ceramic teacup rest on the bench edge near her feet. Fallen rose petals dust the mossy flagstones, trimmed climbing vines trail loosely from the latticework, and a watering can leans awkwardly by the pillar base. Dense flowering bushes hedge the winding gravel path to the left, while sunlit stone terrace steps descend toward the distant mansion lawn on the right. Warm golden-hour shafts pierce cool arbor shadows as loose petals drift across a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits sideways on a carved stone garden bench with fingers gently smoothing a bouquet of white roses and baby's breath resting securely across her lap, turning her head toward the twilight garden. High above, weathered timber pergola rafters support thick garlands of pale climbing roses bathed in soft peach-gold sunset sky. To the right, a fluted limestone pillar draped in deep emerald ivy guides the eye into layered rose bushes blooming brightly along the estate lawn. Along the lower frame, pale flagstone pavers scattered with stray white petals ground the tranquil outdoor terrace. Warm apricot dusk sunlight plays gently against cool shaded ivy greens in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "sideways on bench",
-      "looking away",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "garden pergola",
+      "sunset",
+      "twilight",
+      "stone bench",
+      "seated sideways",
       "holding bouquet",
       "white roses",
-      "garden arbor",
-      "carved stone bench",
-      "ivy vines",
-      "climbing flowers",
-      "wicker basket",
-      "ceramic teacup",
+      "baby's breath",
+      "lap support",
+      "side profile",
+      "off-camera gaze",
+      "wooden rafters",
+      "climbing roses",
+      "limestone pillar",
+      "trailing ivy",
+      "rose bush",
+      "flagstone path",
       "fallen petals",
-      "mossy flagstones",
-      "watering can",
-      "gravel path",
-      "flowering hedges",
-      "stone terrace steps",
+      "peach sunset glow",
+      "cool green shade",
+      "romantic atmosphere",
       "estate garden",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "natural textures",
       "golden hour",
-      "warm sunlight",
-      "dappled light",
-      "cool shadows",
-      "drifting petals",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "romantic atmosphere"
+      "warm-cool contrast",
+      "delicate lighting"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [
       "burgundy sash"
     ],
-    "animaCaption": "Aisha sits sideways on a carved stone bench beneath a blooming arbor, cradling white roses while looking out into the evening garden. A wicker basket, a teacup, and a ribbon spool rest beside her on the mossy ledge. Fallen petals scatter across damp flagstones beside trailing vines and a tilted watering can. Flowering hedges border the gravel path to the left, while sunlit terrace steps descend toward the distant lawn on the right. Warm golden-hour light pierces cool arbor shadows as petals drift in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "In a romantic twilight vertical portrait, she sits poised on a carved stone bench beneath a blooming garden pergola, cradling a bouquet of white roses on her lap. Her fingers brush delicately over the blossoms as she turns her head off-camera toward the glowing dusk lawn. Above her, wooden trellis beams overflow with pale roses, while an ivy-wrapped limestone pillar frames the right side. Fallen petals across pale flagstones anchor the lower space under warm sunset light and soft shallow focus.",
     "mossCharacterBox": [
-      0.18,
-      0.3,
-      0.89,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "lush bouquet of white roses held over the stone bench",
+        "caption": "wooden pergola beam intertwined with blooming white climbing roses",
         "bbox": [
-          0.54,
-          0.24,
-          0.72,
-          0.46
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "woven wicker basket and ceramic teacup on bench edge",
+        "caption": "carved cream limestone colonnade pillar wrapped in trailing ivy",
         "bbox": [
-          0.6,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "blooming garden rose bush catching soft peach sunset glow",
+        "bbox": [
           0.66,
-          0.82,
-          0.86
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "tilted metal watering can near mossy pillar base",
+        "caption": "sun-warmed flagstone garden path lined with fallen petals",
         "bbox": [
-          0.72,
-          0.08,
-          0.94,
-          0.26
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

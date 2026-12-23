@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_boyfriend_hoodie_dorm_floor_switch",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2774,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kei_boyfriend_hoodie_dorm_floor_switch",
     "characterId": "karuizawa_kei",
@@ -80,28 +80,28 @@
       {
         "caption": "compact handheld game console glowing with soft pastel screen light",
         "bbox": [
-          0.52,
-          0.44,
+          0.61,
           0.68,
-          0.62
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "plush cream shag rug covered with soft pastel cushions on the floor",
         "bbox": [
-          0.58,
-          0.04,
-          0.96,
-          0.96
+          0.61,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "delicate warm fairy lights strung softly above the bedside headboard",
         "bbox": [
-          0.06,
-          0.54,
-          0.4,
-          0.96
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       }
     ]

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3370,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "typhon_arknights_lingerie_whisper",
     "characterId": "typhon_arknights",
     "title": "提丰 · 萨米雪屋里的火塘暖意",
     "category": "私密内衣",
-    "action": "盘腿坐在厚实毛皮垫上，复合猎弓靠在原木墙角，双手捧木碗轻吹温热浆果茶并望向跳动的炉火",
+    "action": "盘腿坐在厚实软垫上，复合猎弓靠在原木墙角，双手捧木碗轻吹温热浆果茶并望向跳动的炉火。",
     "location": "极北冰原深处的猎人木屋火塘畔",
     "timeOfDay": "极夜极光降临之时",
     "lighting": "火塘跳跃的金红火舌在原木墙壁与白皙健美的肌肤上泼洒出一层金蜜色的暖辉",
-    "camera": "low hearth-level wide framing placing the glowing stone firepit in the foreground corner and rustic timber walls behind",
+    "camera": "竖构图低角度火塘平视近景，跳动炉火映照粗犷原木墙面",
     "mood": "冰原猎手脱下防寒重袄后的纯净质朴，极北严寒与木屋温存的极致对比",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "萨米极北冰原深处的猎人木屋，中央石火塘里跳动着干燥松木的温暖火焰。盘腿坐在厚厚的驯鹿毛皮上，把巨大的复合猎弓靠在墙角，双手捧着木碗小口喝着热浆果茶，淡金短发微翘，好奇又纯朴地睁大红宝石眼眸看着博士。 她微微抬眸轻语——“萨米的夜晚很冷，但只要钻进这堆毛皮里，就一点都不怕了。博士……坐近一点，我们一起分这碗热茶吧！”",
     "outfitId": "hunter_green_fur_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,36 +43,40 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "timber hunter cabin",
-      "stone hearth firepit",
-      "cross-legged on fur pelts",
-      "cradling wooden bowl",
+      "1girl",
+      "solo",
+      "cross legged",
+      "holding wooden bowl",
       "steaming berry tea",
-      "composite hunting bow",
-      "crackling pine logs",
-      "glowing orange embers",
-      "frosted cabin window",
-      "faint green aurora",
-      "rough log walls",
-      "warm firelight glow",
-      "icy blue exterior",
-      "relaxed curious gaze",
-      "gazing at firelight",
-      "polar winter night",
+      "blowing gently",
+      "watching fire",
+      "calm warm gaze",
+      "winter hunting cabin",
+      "stone hearth firepit",
+      "dancing orange flames",
+      "rough spruce logs",
+      "dark wooden rafters",
+      "hunting gear in corner",
+      "birch firewood stack",
+      "river stone ring",
+      "glowing hearth embers",
+      "woven wool rug",
+      "aged cabin planks",
+      "warm crackling firelight",
+      "vertical composition",
+      "low hearth angle",
+      "candid framing",
       "shallow depth of field",
-      "cozy rustic shelter",
-      "hand-carved wood grain",
-      "soft amber rim light",
-      "intimate warmth contrast",
-      "hearth-level wide framing",
-      "drifting wood smoke",
-      "peaceful winter refuge",
-      "rich shadow depth",
-      "warm tranquil mood"
+      "blurred background",
+      "photo background",
+      "cozy arctic refuge",
+      "soft ember bokeh",
+      "cool frost shadows",
+      "natural warmth"
     ],
     "negativeTokens": [],
-    "promptProse": "Deep within the polar snowfield inside a timber hunter cabin, she sits cross-legged atop thick layered fur pelts beside a circular stone hearth glowing with crackling pine logs. A large recurve composite bow leans securely against the rough log corner behind her shoulder while both hands cradle a carved wooden bowl steaming with hot berry tea. Her gaze rests warmly and curiously on the dancing amber embers rather than outward, cheeks kissed by gentle firelight. Frosted windowpanes reveal ribbons of faint aurora green outside, contrasting richly against the golden hearth sanctuary. Soft wood smoke and crisp pine shadows weave deep winter warmth across every rough timber seam.",
-    "animaCaption": "She sits cross-legged on thick fur pelts inside a rustic snowy cabin, cradling a steaming wooden bowl of berry tea near a glowing stone hearth. Behind her, a large composite hunting bow rests upright against the timber log wall. Firelight dances softly across her calm profile as she watches the crackling pine embers off-camera. Frosted windowpanes show faint polar aurora glow drifting through the deep winter night outside. Warm amber tones balance the icy blue twilight beyond the glass.",
+    "promptProse": "She sits cross-legged on a thick plush padded mat beside the crackling firepit, cradling a carved wooden bowl of steaming berry tea in both hands while blowing gently across the rim and watching dancing hearth flames. High above, rough-hewn spruce cabin logs converge under dark soot-warmed rafters radiating quiet shelter from the icy wilderness beyond. Along the flanks, a sturdy curved wooden hunting arc leans quietly against the timber corner beside stacked birch firewood gleaming faintly amber. Across the lower corners, rounded river stones ring bright glowing embers next to warm handwoven wool rug borders on dark planks. Rich crackling amber firelight contrasts warmly with chilly blue frost creeping near the tiny window, shot vertically at low hearth level with shallow depth of field.",
+    "animaCaption": "Resting warmly inside a snowbound timber hunting cabin, she sits cross-legged holding a carved wooden bowl of steaming berry tea while watching lively hearth flames. Rough-hewn dark spruce logs rise cleanly overhead beside a resting wooden hunting arc resting in the corner. Below, glowing hearth stones sit near thick woven rug borders on aged planks. Warm amber firelight balances frosty blue cabin shadows in a low vertical candid shot with soft firelight bokeh and shallow depth of field.",
     "nsfwTokens": [
       "green camisole",
       "linen",
@@ -84,37 +88,37 @@
     "nsfwProse": "She wears a rustic hunter-green linen camisole set with criss-cross back cords and matching tap shorts trimmed softly with white faux-fur edging.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.24,
-      0.89,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "stone hearth fire",
+        "caption": "rough hewn dark spruce cabin logs under warm rafters",
         "bbox": [
-          0.44,
-          0.64,
-          0.92,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden tea bowl",
+        "caption": "ring of rounded river stones enclosing glowing hearth embers",
         "bbox": [
-          0.48,
-          0.36,
-          0.64,
-          0.5
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "composite hunting bow",
+        "caption": "thick woven wool rug edge spread across aged timber",
         "bbox": [
-          0.14,
-          0.08,
-          0.82,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

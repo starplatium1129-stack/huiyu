@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asuna_balcony_sunset_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1368,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asuna_balcony_sunset_whisper",
     "title": "结城明日奈 · 云海露台的黄昏誓约",
     "category": "深情誓约",
     "characterId": "asuna_yuuki",
     "description": "晚霞满天的大圣堂高台护栏边，两人并肩依偎在石质栏杆旁俯瞰翻涌云海，夕阳将石柱与长廊染成温热金色。",
-    "location": "大圣堂前俯瞰云海的高台石栏露台",
-    "action": "两人安静依偎在高台石栏旁，轻轻靠拢彼此额头轻声低语，目光共同投向远方金红色云海。",
+    "location": "黄昏晚霞俯瞰无垠云海的高台石栏露台",
+    "action": "安静端坐在高台石栏旁的长石凳上，双手交叠轻轻搭在膝上，微侧头颅露出一抹安心温柔的微笑，目光望向远方金红色云海",
     "timeOfDay": "黄昏晚霞",
     "lighting": "绚烂的金红与玫瑰色夕照从地平线涌来，在石柱与栏杆背面留下深紫蓝长影",
-    "camera": "略低斜侧中远景视角，借宏伟石栏与远方云海营造史诗浪漫氛围",
+    "camera": "横构图平视略宽构图，漫天晚霞映亮雕花石栏与翻涌云海",
     "mood": "神圣、温柔、誓约许下后的宁静永恒",
     "sceneTags": [
       "balcony",
@@ -32,35 +32,38 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Two figures lean closely together beside a broad carved stone balustrade overlooking a glowing sea of clouds, resting against the warm ledge with eyes turned toward the sunset horizon. A sheathed ceremonial blade resting cleanly against the base of a fluted marble pillar, a small bouquet of wind-swept wildflowers, and tall bronze braziers anchor the foreground terrace. Cracked mortar lines, tiny mossy crevices, scattered golden petals drifting across flagstones, and weathered carving details bring tangible age to the heights. On the left soaring cathedral arches rise gracefully into darkening twilight skies, on the right endless cloud banks burn crimson and gold beneath distant spires, and in the background the sun dips beneath a layered horizon. Rich amber rim light contrasts magnificently with cool indigo stone shadows as warm high-altitude wind lifts glowing dust specks upward, framed from a candid angled panoramic perspective.",
+    "promptProse": "She sits gracefully on a smooth pale stone bench beside a high balcony balustrade, folding both hands gently in her lap while turning a serene, reassuring smile off-camera toward the glowing expanse of evening clouds. Intricate carved stone arches frame the broad terrace suspended cleanly above boundless sunlit cloud banks. Deep crimson, peach, and soft molten-gold streaks ripple quietly across the twilight horizon. Weathered pale limestone tiles along the floor reflect faint rosy highlights beneath the open air. Warm sunset rose-gold light contrasts elegantly with cool lavender-blue dusk shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning on balustrade",
-      "two figures together",
-      "resting close",
-      "looking at horizon",
+      "sitting",
+      "stone bench",
+      "hands folded",
+      "serene smile",
+      "looking away",
       "off-camera gaze",
-      "grand stone terrace",
-      "carved marble balustrade",
-      "sea of clouds",
-      "sheathed blade",
-      "fluted marble pillar",
-      "bronze brazier",
-      "wildflower bouquet",
-      "scattered petals",
-      "flagstone floor",
-      "cathedral arches",
-      "distant spires",
-      "golden sunset horizon",
-      "crimson cloud banks",
-      "high-altitude wind",
-      "amber rim lighting",
-      "cool indigo shadows",
-      "floating golden dust",
-      "epic romantic mood",
-      "fantasy cathedral",
-      "candid angled framing",
+      "balcony",
+      "balustrade",
+      "cloud sea",
+      "sunset",
+      "dusk",
+      "limestone tiles",
+      "stone arch",
+      "warm rose gold",
+      "cool lavender blue",
+      "lighting contrast",
+      "outdoor",
+      "grand terrace",
+      "expansive",
+      "peaceful",
+      "candid",
+      "romantic mood",
+      "scenic",
+      "evening",
+      "soft shadows",
       "shallow depth of field",
-      "panoramic composition"
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -76,6 +79,41 @@
       "confession"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Two figures lean closely along a carved stone balcony overlooking an endless sea of clouds, gazing softly toward the burning sunset horizon. A sheathed blade against a marble pillar, a small wildflower bouquet, and bronze braziers ground the terrace. Weathered mortar lines, mossy cracks, and scattered petals lend rich texture to the flagstones. Cathedral arches tower on the left, crimson cloud banks roll across the right, and distant spires sit along the dipping sun horizon. Golden rim light contrasts with cool indigo shadows and rising windborne dust from a candid angle."
+    "animaCaption": "Seated serenely on a smooth stone bench next to a carved balcony balustrade, she folds her hands calmly in her lap while smiling softly off-camera toward the sunset clouds. Endless billows of golden and crimson clouds roll softly below the elevated terrace arches. Pale limestone floor tiles catch gentle evening reflections under the wide twilight sky. Warm rose-gold dusk light balances cool lavender-blue shadows, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a carved pale-limestone balcony balustrade railing",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sweeping layer of glowing crimson-gold sunset clouds",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a tall arched pale-stone terrace pillar",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_convenience_snack",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1766,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "si_arknights_convenience_snack",
     "characterId": "si_arknights",
@@ -75,28 +75,28 @@
       {
         "caption": "steaming paper cup of warm broth snacks",
         "bbox": [
-          0.47,
-          0.37,
-          0.61,
-          0.5
+          0.22,
+          0.01,
+          0.59,
+          0.32
         ]
       },
       {
-        "caption": "narrow timber window counter and stool",
+        "caption": "narrow timber window counter",
         "bbox": [
-          0.58,
-          0.08,
-          0.94,
-          0.92
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "broad plate-glass window reflecting night streetlights",
         "bbox": [
-          0.05,
-          0.04,
-          0.6,
-          0.64
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

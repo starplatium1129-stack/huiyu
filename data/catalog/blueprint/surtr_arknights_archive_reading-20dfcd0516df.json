@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_archive_reading",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 521,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "倚坐在长桌边单手扶桌沿，另一手轻翻摊开的旧典籍，视线落在书页上",
-    "camera": "略微俯视的四分之三角度广角抓拍，书架纵深清晰延展",
+    "action": "倚坐在长桌边单手扶桌沿，另一手轻翻摊开的旧典籍，视线落在书页上。",
+    "camera": "竖屏略俯斜侧抓拍，书架纵深清晰延展，浅景深。",
     "category": "泰拉日常",
     "characterId": "surtr_arknights",
     "coverageTags": [
@@ -16,41 +16,44 @@
     "description": "午后的综合图书档案室十分安静，她倚坐在长木桌边缘，一手轻按桌沿，另一手指尖翻动泛黄旧书页，目光垂落在密密麻麻的字迹上。",
     "id": "surtr_arknights_archive_reading",
     "lighting": "高窗斜落下的暖金午后光柱与档案室深色木架形成明暗对比",
-    "location": "罗德岛综合图书档案室长桌旁",
+    "location": "综合图书档案室长桌旁",
     "mood": "沉静、克制、微带古卷尘香",
     "negativeTokens": [],
     "outfitId": "liberte_echec",
-    "promptProse": "She leans seated against the corner of a heavy archive desk, looking down intently as her fingertips turn a brittle yellowed page in an open chronicle. A weighted brass lamp sits beside stacked leather folios and a rolled parchment map pinned by a metal paperweight. Loose index slips, a chipped ceramic mug, and a sharpened pencil scatter near the edge of the blotter. Towering timber bookshelves crowd the left corridor while rolling ladders and arched clerestory windows stretch along the far right wall. Warm afternoon shafts pierce drifting paper dust in a slightly elevated three-quarter candid wide shot with deep atmospheric focus.",
+    "promptProse": "She leans seated beside a broad steel-trimmed oak archive table, bracing one palm on the smooth table rim while flipping a thick parchment page of an open antique codex with her eyes directed calmly downward. Overhead, tall industrial ceiling beams support linear white skylight diffusers casting crisp neutral afternoon light. Along the mid-left side, heavy dark steel archive stacks packed with labeled folders rise steeply toward the rear aisle. Across the lower left and bottom edge, glossy gray concrete flooring reflects cool overhead lights beneath heavy table legs. Cool architectural archive lighting contrasts gently with warm aged parchment hues in a vertical candid angle with sharp shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "leaning on desk",
-      "looking down",
-      "open book",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "archive room",
+      "oak table",
+      "antique book",
+      "parchment pages",
+      "steel shelves",
+      "labeled folders",
+      "ceiling beams",
+      "linear lights",
+      "concrete floor",
+      "table legs",
+      "seated pose",
       "turning page",
-      "yellowed paper",
-      "archive library",
-      "brass lamp",
-      "leather folios",
-      "rolled map",
-      "paperweight",
-      "index slips",
-      "ceramic mug",
-      "wooden pencil",
-      "tall bookshelves",
-      "rolling ladder",
-      "clerestory window",
-      "afternoon sunbeam",
-      "dust motes",
-      "warm gold light",
-      "dark wood",
-      "quiet atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "sci-fi archive"
+      "downward gaze",
+      "candid framing",
+      "cool light",
+      "warm parchment",
+      "quiet study",
+      "soft bokeh",
+      "industrial hall",
+      "orderly space",
+      "afternoon focus",
+      "deep perspective",
+      "calm mood",
+      "aged binding",
+      "crisp clarity",
+      "neutral palette"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "standing",
       "leaning_on_table",
@@ -65,39 +68,48 @@
       "eye_level"
     ],
     "timeOfDay": "午后",
-    "title": "史尔特尔 · 档案室午后的萨卡兹志",
-    "animaCaption": "She leans seated against a heavy archive desk, looking down while turning a yellowed page in an open chronicle. A brass lamp, stacked leather folios, and a rolled map with a paperweight sit beside her. Loose index slips, a chipped mug, and a pencil lie near the desk edge. Tall bookshelves frame the left corridor, while rolling ladders and high windows line the right wall. Golden sunbeams cut through drifting dust in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "title": "档案室午后的旧典阅读",
+    "animaCaption": "Seated calmly beside a wide archive desk, she steadies the edge while turning an aged heavy book page with downward focus. Linear ceiling lights overhead shine cleanly across steel beams inside the towering reading hall. Packed dark storage shelves loaded with thick folders climb away along the left aisle. Smooth polished gray flooring anchors the heavy table edge across the bottom foreground. Crisp cool hall light contrasts smoothly with warm antique paper in a vertical frame.",
     "mossCharacterBox": [
-      0.13,
-      0.28,
-      0.89,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a brass desk lamp and stacked leather folios on a heavy wooden table",
+        "caption": "tall industrial ceiling beams carrying bright linear skylight diffusers",
         "bbox": [
-          0.44,
-          0.56,
-          0.78,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a towering dark wooden bookshelf lining the left archive corridor",
+        "caption": "dark steel archive stacks packed tightly with labeled document folders",
         "bbox": [
-          0.1,
-          0.02,
-          0.9,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "a rolling library ladder beneath arched sunlit clerestory windows",
+        "caption": "thick leather-bound reference volume waiting beside oak table corner",
         "bbox": [
-          0.12,
-          0.74,
-          0.76,
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth polished gray concrete floor reflecting cool overhead light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

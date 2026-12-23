@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_sunny_picnic_lawn_reclining",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1312,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "单手支颐侧卧在草地野餐垫上，发丝铺散，神情慵懒戏弄地看着视角",
-    "camera": "breezy slightly high diagonal three-quarter lawn angle across sunlit picnic blanket framing reclining C.C. and seated reader, cowboy shot",
+    "action": "她单手轻支面颊慵懒侧卧在格纹棉麻野餐垫上，另一手轻搭垫面保持舒适姿态，微垂长眸带着从容惬意的浅笑望向湖畔微风。",
+    "camera": "宽幅横向春日抓拍，人物居于画面左侧，右侧铺展柳条野餐篮、盛开野花、静谧湖水与稀疏树荫，色彩明亮轻盈。",
     "category": "春日野餐",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -18,7 +18,7 @@
     "description": "春日微风吹拂的青青草地上，红白格子的野餐垫上散落着精美的三明治与果汁。C.C.侧卧在松软的草地上，单手支着下巴，翠绿的长发如绿色锦缎般铺展在花草之间。她嘴里衔着一根青草，微眯起金珀色的眼眸注视着正在看书的你，嘴角挂着一丝戏谑的慵懒——「书有什么好看的，难道我还不如那几张纸有趣吗？」",
     "id": "cc_sunny_picnic_lawn_reclining",
     "lighting": "透过树梢洒下温暖和煦的金色春日阳光",
-    "location": "开满雏菊与蒲公英的湖畔青草地野餐垫上",
+    "location": "开满白色雏菊与蒲公英的湖畔青草地野餐垫上",
     "mood": "惬意调侃",
     "negativeTokens": [
       "Cheese-kun",
@@ -28,30 +28,41 @@
       "2girls"
     ],
     "outfitId": "casual_oversized_sweater",
-    "promptProse": "Captured from a gentle diagonal view over a sunlit meadow picnic blanket, green-haired C.C. lies on her side on the left propping her chin on one hand with a grass stem in her lips, watching a brown-haired male companion in a navy linen shirt reading a book beside sandwiches and juice on the right.",
+    "promptProse": "She reclines leisurely along her side on a woven cotton picnic blanket, propping her cheek comfortably in one palm while her other hand rests flat beside her as she gazes sideways across the sunlit lawn with an amused, unhurried smile. Scattered white daisies and fluffy dandelion heads poke brightly through trimmed clover grass bordering the cloth edge. To the right, a lidded wicker picnic basket sits steady near a ceramic plate holding sliced green apples and a glass carafe. Farther back, shimmering lake water reflects pale spring clouds beneath overhanging weeping willow branches. Warm golden afternoon sunlight contrasts softly against cool mint shadows dappled across the grass, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "couple",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "reclining sideways",
+      "cheek on palm",
+      "looking away",
+      "relaxed smile",
+      "lazy afternoon",
       "picnic blanket",
-      "reclining",
-      "grass",
-      "spring",
-      "lying on side",
-      "chin in hand",
-      "grass stem",
-      "short brown hair",
-      "navy shirt",
-      "reading",
-      "sandwich",
-      "juice",
-      "dappled sunlight",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "wicker basket",
+      "green lawn",
+      "white daisies",
+      "dandelion",
+      "glass carafe",
+      "calm lake",
+      "willow branch",
+      "spring sky",
+      "sunny day",
+      "outdoor",
+      "warm sunlight",
+      "cool leafy shade",
+      "airy contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "grass texture",
+      "dappled light",
+      "natural grain"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "meadow",
       "grass",
@@ -72,6 +83,41 @@
     "timeOfDay": "春日午后",
     "title": "C.C. · 阳光草坪的慵懒侧卧",
     "compositionIntent": "group",
-    "animaCaption": "Reclining on her side on the sunlit picnic blanket on the left, C.C. props her chin on one hand with a grass stem in her lips, watching a brown-haired male companion in a navy shirt read on the right."
+    "animaCaption": "In a wide horizontal spring photograph, she lies comfortably on her side across a woven picnic blanket, resting her cheek against one palm with a relaxed, playful gaze directed toward the sunlit meadow off to the side. Tiny daisies and clover dot the grassy lawn surrounding a wicker picnic basket and a glass water carafe. Beyond the open turf, calm lake water glimmers beneath soft willow canopies and drifting afternoon clouds. Warm sunlight contrasts cleanly with cool leafy grass shadows, producing breezy spring charm and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "lidded woven wicker picnic basket resting squarely on green lawn",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "clear glass water carafe sitting neatly on a small folded napkin",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "graceful drooping willow branch framing sunlit shimmering lake water",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

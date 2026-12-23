@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3160,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mon3tr_arknights_lingerie_whisper",
     "characterId": "mon3tr_arknights",
@@ -91,28 +91,28 @@
       {
         "caption": "waveform monitors",
         "bbox": [
-          0.1,
-          0.06,
-          0.46,
-          0.42
+          0.24,
+          0.01,
+          0.52,
+          0.2
         ]
       },
       {
         "caption": "metallic bench",
         "bbox": [
-          0.6,
-          0.1,
-          0.92,
-          0.9
+          0.84,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "emerald crystal shards",
         "bbox": [
-          0.18,
-          0.62,
-          0.56,
-          0.88
+          0.24,
+          0.8,
+          0.52,
+          0.99
         ]
       }
     ]

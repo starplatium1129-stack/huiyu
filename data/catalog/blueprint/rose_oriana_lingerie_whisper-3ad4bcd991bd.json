@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3509,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rose_oriana_lingerie_whisper",
     "characterId": "rose_oriana",
@@ -90,27 +90,27 @@
       {
         "caption": "moonlit reflecting pool",
         "bbox": [
-          0.62,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "slender sword against pedestal",
         "bbox": [
-          0.28,
-          0.72,
-          0.78,
-          0.88
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "broken marble temple pillars",
         "bbox": [
-          0.04,
-          0.06,
-          0.64,
+          0.16,
+          0.01,
+          0.55,
           0.32
         ]
       }

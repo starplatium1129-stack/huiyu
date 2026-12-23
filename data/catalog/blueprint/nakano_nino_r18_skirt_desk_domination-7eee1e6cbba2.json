@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_skirt_desk_domination",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1861,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "nakano_nino_r18_skirt_desk_domination",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 课后反锁教室的强硬索求",
+    "title": "中野二乃 · 黄昏教室的课桌独坐",
     "category": "私密情欲",
     "outfitId": "asahi_high_school_uniform",
     "adult": true,
@@ -16,31 +16,43 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "门锁紧扣的黄昏教室里，二乃主动跨坐在你的大腿上，制服短裙被狠狠掀至腰际，黑色过膝袜衬托着雪白柔滑的腿根。纯白蕾丝内裤被粗暴地褪在一侧，少女一手撑着你的胸口，一手在湿漉漉的腿心引导着侵入，眼角噙着泛红的媚泪——「别想敷衍我……今天不许看别人，你的全部……都只能属于我！」",
-    "action": "跨坐在对方腿上，短裙掀起内裤半褪，一手按胸主动套弄，神情霸道沉沦",
-    "location": "门锁紧闭的黄昏旭高校教室",
+    "action": "侧坐在黄昏课桌边沿，一手轻撑桌面支撑身姿，微扬下颌偏望窗外橘红晚霞",
+    "location": "夕阳斜照的黄昏旭高校教室",
     "timeOfDay": "黄昏",
     "mood": "霸道索求",
     "lighting": "窗帘缝隙透入的金红夕阳浓烈斜照",
-    "camera": "intense first-person low-angle seated perspective looking up at straddling Nino against blazing amber classroom sunset, cowboy shot",
+    "camera": "微低机位宽幅横构图，人物偏右，左侧铺展整排空课桌与洒满夕阳的教室窗",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "sitting on lap",
-      "hand on chest",
-      "teary eyes",
-      "heavy blush",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "on desk",
+      "school desk",
       "classroom",
+      "wooden floor",
       "chair",
+      "chalkboard",
+      "window",
       "sunset",
-      "warm lighting",
-      "cowboy shot",
-      "pov",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "depth of field"
+      "evening",
+      "golden hour",
+      "long shadows",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "looking away",
+      "confident",
+      "slight smile",
+      "quiet",
+      "after school",
+      "dust motes",
+      "sunbeams",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "classroom",
@@ -59,13 +71,13 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seen from an intense first-person low-angle perspective looking up from the wooden chair in the amber sunset classroom, Nino straddles her partner’s lap with one palm planted firmly on his chest and tear-rimmed eyes blazing with fierce affection.",
+    "promptProse": "Perched sideways atop the corner of a wooden school desk, she props one palm firmly against the polished surface while resting her other hand lightly on her knee, looking confidently toward the sunset window off-frame. Rows of quiet empty desks and tubular chairs stretch across the warm floor in long diagonal shadows. Tall sunlit windows bathe the left side of the classroom in rich tangerine evening rays. A broad green chalkboard rests silently along the back wall beside neatly stacked chalk boxes. Warm golden sunset illumination balances cool dusty blue classroom shadows in a candid wide frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Seen from an intense first-person low-angle perspective looking up from the wooden chair in the locked sunset classroom, Nino straddles your lap in her cream uniform sweater, lifted black pleated skirt, black thigh-highs, and shifted white lace panties, planting one hand firmly on your chest with fierce tear-rimmed blush.",
+    "animaCaption": "Seated confidently sideways on the corner of a wooden classroom desk, she supports her weight with one palm braced on the tabletop while gazing proudly out toward the glowing sunset windows off-frame. Empty wooden desks and neat chairs line the wide floor beneath long diagonal evening shadows. Rich amber sunlight streams through tall glass panes across the pale plaster interior and dark chalkboard. Warm sunset glow contrasts with cool shadowed corners in a candid wide horizontal view with shallow depth of field.",
     "compositionIntent": "group",
     "nsfwTokens": [
       "white sweater",
@@ -77,6 +89,41 @@
       "sex",
       "cowgirl position"
     ],
-    "nsfwProse": "Her oversized cream sweater rests over her hiked-up black pleated skirt and black thigh-high stockings, with her white lace panties pulled aside to expose her pussy as she lowers herself onto his lap."
+    "nsfwProse": "Her oversized cream sweater rests over her hiked-up black pleated skirt and black thigh-high stockings, with her white lace panties pulled aside to expose her pussy as she lowers herself onto his lap.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "an empty wooden student desk",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dark green chalkboard",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing sunset window pane",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

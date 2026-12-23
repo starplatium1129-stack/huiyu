@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ellen_school_train_station_sunset_wait",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1058,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "斜倚在高架站台微温的银灰金属护栏上，一手插在身侧，另一手轻拨着手机屏幕切歌，侧头望向轨道尽头逐渐亮起的车头暖灯。",
-    "camera": "略低斜侧纵深构图，沿着黄线与钢轨拉出城市暮色透视。",
+    "camera": "竖幅居中偏下构图，人物倚靠金属护栏，上方留出绚丽橘紫日落云层与架空电线，两侧虚化立柱与站台指示牌，底部延展水泥地砖",
     "category": "校园黄昏",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -20,38 +20,40 @@
     "mood": "黄昏慵懒、微风拂面、都市放学、电影感余晖",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "She leans against the steel guardrail of an elevated commuter train platform at sunset, tapping a glowing smartphone screen while gazing down curving tracks toward an approaching headlamp. Near her rest a canvas bag clipped with an enamel charm, a peach soda can, and a transit pass case on a scuffed bench. Clutter lines the floor, including painted yellow tactile tiles, a route map cabinet, and windblown receipts caught beside the post. Glowing arrival signboards hang on the left, steel catenary wires cross fiery clouds on the right, and metropolitan towers fade into purple haze behind her. Amber sunset rays ignite flying hair strands against cool canopy shadows as train wind sweeps the platform, from a candid low angle.",
+    "promptProse": "She leans casually sideways against a warm silver-gray metal platform railing, holding a compact smartphone securely in one palm while her other hand rests near her hip and her unhurried gaze turns sideways down the rail line. Overhead spans an expansive sunset sky painted in glowing tangerine clouds crisscrossed by slender overhead catenary wires. To the left stands a tall painted station pillar streaked faintly with warm golden glare. On the right stretches a metal safety signpost softened cleanly out of focus. Across the bottom runs textured concrete platform paving bordered by a yellow tactile strip, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "elevated train platform",
-      "leaning on steel guardrail",
-      "off-camera gaze",
-      "looking down tracks",
-      "tapping smartphone screen",
-      "canvas bag with charm",
-      "scuffed station bench",
-      "peach soda can",
-      "transit pass case",
-      "yellow tactile paving",
-      "route map cabinet",
-      "windblown paper receipts",
-      "glowing arrival signboards",
-      "corrugated canopy roof",
-      "overhead catenary wires",
-      "fiery sunset clouds",
-      "metropolitan skyline haze",
-      "approaching train headlamp",
-      "blazing amber sunlight",
-      "cool slate shadows",
-      "warm cool contrast",
-      "train wind motion",
-      "blowing hair strands",
-      "golden hour atmosphere",
-      "candid low angle",
-      "deep track perspective",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "cinematic sunset lighting"
+      "leaning on railing",
+      "holding phone",
+      "smartphone",
+      "relaxed expression",
+      "looking sideways",
+      "off-camera gaze",
+      "train platform",
+      "metal railing",
+      "sunset sky",
+      "tangerine clouds",
+      "overhead wires",
+      "station pillar",
+      "yellow tactile strip",
+      "concrete paving",
+      "golden hour",
+      "sunset",
+      "warm orange light",
+      "cool slate shadows",
+      "outdoors",
+      "centered vertical frame",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "urban evening",
+      "quiet wait"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "train_station",
       "platform",
@@ -63,39 +65,48 @@
     ],
     "timeOfDay": "日落",
     "title": "艾莲·乔 · 暮色站台的黄昏候车",
-    "animaCaption": "She leans against the steel guardrail of an elevated open-air train platform at sunset, tapping a smartphone screen while gazing down the curving tracks toward an approaching train light. Beside her rest a heavy canvas bag with an enamel charm, a peach soda can, and a transit pass case. Clutter includes yellow tactile paving, a route map cabinet, and windblown receipts. Arrival signboards hang left, steel wires cross fiery clouds right, and city towers fade into purple haze behind her. Amber sunset light contrasts cool canopy shadows as wind sweeps the platform in a candid low angle.",
+    "animaCaption": "She leans effortlessly back against a smooth metal platform guardrail, fingers resting lightly around her smartphone as her head tilts sideways toward approaching evening lights down the tracks. High above glows a brilliant sunset sky cut cleanly by thin overhead railway cables. Flanking the left stands a weathered steel column, and on the right blurs a tall station lamp frame. Textured concrete tiles and a raised yellow strip span the bottom edge. Fiery orange sunset light contrasts with cool slate shadows in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.9,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "steel guardrail along yellow tactile paving",
+        "caption": "brilliant sunset clouds crisscrossed by slender railway cables",
         "bbox": [
-          0.54,
-          0.04,
-          0.96,
-          0.94
-        ]
-      },
-      {
-        "caption": "glowing arrival signboard under canopy",
-        "bbox": [
-          0.06,
-          0.04,
-          0.34,
-          0.36
-        ]
-      },
-      {
-        "caption": "fiery sunset clouds and city towers",
-        "bbox": [
-          0.08,
-          0.62,
-          0.56,
+          0.01,
+          0.03,
+          0.26,
           0.97
+        ]
+      },
+      {
+        "caption": "tall steel station pillar catching warm golden evening glare",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "blurred metal platform light fixture rising along track edge",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "textured concrete paving bordered by yellow tactile strip",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

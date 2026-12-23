@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_chapel_cross_bridal_vow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1335,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "跪坐在圣坛前的软垫上，双手轻合于胸前捧着银质十字架，低垂目光静静祈愿",
-    "camera": "略高的侧向四分之三广角构图，舒展石坛纵深与彩窗光瀑",
+    "camera": "竖构图微低角度仰拍，拉升哥特彩窗穹顶与光束纵深",
     "category": "纯白誓约",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -25,37 +25,40 @@
       "transparent gown"
     ],
     "outfitId": "sfw_white_bridal_gown",
-    "promptProse": "She kneels gracefully atop a soft ivory cushion before a sunlit white marble altar, cradling a slender silver cross between her palms while looking down gently in quiet reflection. Tall gilded candlesticks, overflowing white rose arrangements, and sheer sunlit drapes anchor the foreground and midground. Small reverent details include scattered pale rose petals, a closed gilt-edged prayer book, and warm beeswax droplets hardened on marble. Soaring limestone columns sweep down the left nave, glowing rainbow stained-glass panels rise along the right, and a radiant circular window shines high in the misty background. Ethereal beams of daylight carve luminous shafts through cool cathedral shadows as floating dust drifts slowly, captured in a slightly elevated three-quarter candid wide shot with serene depth of field.",
+    "promptProse": "She kneels devoutly atop a plush cream kneeling cushion before the chapel altar, both hands joined gently near her chest holding a slender silver cross resting against her clasped palms while her eyes lower peacefully in silent prayer. High overhead, soaring gothic ribbed vaults frame tall glowing stained-glass windows casting soft prismatic shafts through quiet incense haze. Flanking both narrow edges, pale limestone pillars rise gracefully out of focus beside neat carved pew corners. Below her kneeling pad, smooth checkered pale marble floor tiles reflect soft pastel light patches down to the bottom margin. Warm glowing amber candle-haze contrasts serenely with cool pastel stained-glass rays at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "looking down",
-      "grand chapel",
-      "marble altar",
-      "silver cross",
-      "ivory cushion",
-      "white roses",
-      "gilded candlesticks",
-      "scattered petals",
-      "prayer book",
-      "wax droplets",
-      "stained glass",
-      "rose window",
-      "limestone columns",
-      "sunlight beams",
-      "floating dust",
-      "sheer drapes",
-      "cool shadows",
-      "bright highlights",
-      "serene mood",
-      "sacred architecture",
-      "peaceful interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "architectural backdrop"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "kneeling on cushion",
+      "chapel altar",
+      "holding silver cross",
+      "joined hands",
+      "eyes lowered",
+      "off-camera gaze",
+      "silent prayer",
+      "stained-glass window",
+      "gothic vault",
+      "sunlight shafts",
+      "incense haze",
+      "limestone pillar",
+      "carved pew",
+      "marble floor",
+      "checkered tiles",
+      "warm candle amber",
+      "cool pastel rays",
+      "shallow depth of field",
+      "candid portrait",
+      "low angle",
+      "sacred stillness",
+      "serene vow",
+      "clean symmetry",
+      "soft light",
+      "graceful posture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "chapel",
       "altar",
@@ -77,39 +80,48 @@
     ],
     "timeOfDay": "day",
     "title": "希耶尔 · 纯白圣堂的誓约微光",
-    "animaCaption": "She kneels gracefully on a soft ivory cushion before a sunlit white marble altar, looking down gently while cradling a slender silver cross. Tall gilded candlesticks, blooming white roses, and sheer sunlit drapes anchor the midground. Small reverent details include scattered pale rose petals, a closed gilt prayer book, and hardened wax droplets. Soaring limestone columns line the left nave, glowing stained glass shines right, and a bright rose window gleams behind. Pure shafts of daylight pierce cool cathedral shadows with drifting dust, in a candid wide shot.",
+    "animaCaption": "Kneeling calmly on a cream cushion before the chapel altar, she cradles a small silver cross between her joined hands at chest height with her eyes lowered peacefully in quiet prayer. Above, towering gothic vaults hold tall stained-glass windows shining gently through soft haze. Narrow margins frame pale limestone columns descending onto smooth checkered marble tiles. Warm golden candlelight glow harmonizes with cool stained-glass tones in a candid vertical portrait composition with softly blurred background depth and crisp natural contrast.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.3,
-      0.88,
-      0.56
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "white marble altar adorned with tall gilded candlesticks and white roses",
+        "caption": "soaring gothic ribbed stone vaults framing tall stained-glass windows",
         "bbox": [
-          0.36,
-          0.62,
-          0.88,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glowing tall stained glass window casting pale beams downward",
+        "caption": "fluted pale limestone column rising beside blurred chapel shadows",
         "bbox": [
-          0.06,
-          0.04,
-          0.52,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "scattered pale rose petals and closed gilt prayer book on step",
+        "caption": "carved dark oak pew corner positioned cleanly on the right side",
         "bbox": [
-          0.74,
-          0.08,
-          0.94,
-          0.3
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth checkered pale marble sanctuary floor reflecting soft light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

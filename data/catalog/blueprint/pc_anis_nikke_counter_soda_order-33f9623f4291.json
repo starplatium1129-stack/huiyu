@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_anis_nikke_counter_soda_order",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3912,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_anis_nikke_counter_soda_order",
     "characterId": "anis_nikke",
@@ -80,30 +80,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a tall frosted glass of sparkling amber soda with ice cubes and straw",
+        "caption": "a tall frosted glass of sparkling amber soda with ice cubes",
         "bbox": [
-          0.46,
-          0.44,
-          0.76,
-          0.62
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "a brushed metal serving tray resting on the polished wooden cafe counter",
         "bbox": [
-          0.64,
-          0.14,
-          0.94,
-          0.72
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
-        "caption": "glowing pendant lamps and stacked mugs near a steel espresso machine",
+        "caption": "glowing pendant lamps",
         "bbox": [
-          0.06,
-          0.62,
-          0.54,
-          0.96
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       }
     ]

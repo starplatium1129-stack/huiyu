@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_inn_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 109,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "frieren_r18_inn_bath",
     "title": "芙莉莲 · 炉火余韵的微湿长发",
@@ -15,7 +15,7 @@
     "action": "安静坐在木床沿，微湿白发披散，目光恬淡望向烛光与热气",
     "timeOfDay": "夜晚",
     "lighting": "壁炉低沉红光与桌上黄铜烛台火苗相映，空气中弥漫柔和水汽光晕",
-    "camera": "略高侧后方三分之二广角，前景热气与木桶沿微虚，层次温润",
+    "camera": "竖构图平视斜拍，人物安静坐于中景木床沿，上方暖烛光影与木壁留白，前景余烬虚化",
     "mood": "安详松弛、洗去旅途寒意后的静谧夜间氛围",
     "sceneTags": [
       "wooden_inn",
@@ -31,39 +31,40 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "She sits calmly along the edge of a sturdy oak bed inside a northern inn room, resting her palms beside a folded linen cloth while looking thoughtfully sideways at a flickering brass candlestick on the table. Damp silver hair trails softly over her shoulders in the lingering warmth of a nearby cedar soaking tub brimming with steaming warm water. Authentic inn details include a wooden ladle resting across the tub rim, a small ceramic soap dish, and an open travel trunk peeking from under the bench. On the left stone hearth embers glow faintly orange across wide timber planks, while to the right dark shutters muffle howling winter winds outside. Warm candlelight melts gently into cool indigo window drafts as thin steam ribbons drift smoothly upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits peacefully along the edge of a sturdy carved wooden bed with damp silver hair falling loosely beside her shoulders, gazing quietly sideways toward flickering candlelight mingling with faint curling bath steam. Above her, aged dark timber wall boards glow softly under warm tallow-candle reflection drifting gently into quiet attic shadow. Cool northern night chill stays softened beyond thick oak panes while cozy indoor stillness fills the room. Below, rumpled cream linen sheets edge cleanly past a simple wooden floorboard near a small ceramic candleholder resting flat. Warm golden candle glow contrasts delicately against cool pale-blue night shadow in a candid vertical eye-level angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed",
-      "hands near cloth",
-      "looking sideways",
-      "gazing aside",
-      "oak inn bed",
-      "folded linen cloth",
-      "cedar soaking tub",
-      "warm water",
-      "rising steam",
-      "wooden ladle",
-      "ceramic soap dish",
-      "brass candlestick",
-      "flickering flame",
-      "open travel trunk",
-      "stone hearth embers",
-      "timber floorboards",
-      "dark window shutters",
-      "warm candlelight",
-      "cool indigo shadows",
-      "ancient northern inn",
-      "peaceful steamy mood",
-      "soft haze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "1girl",
+      "solo",
+      "sitting",
+      "calm expression",
+      "looking away",
+      "off-camera gaze",
+      "damp hair",
+      "old wooden inn",
+      "carved bedframe",
+      "cream linen",
+      "timber wall",
+      "candlelight",
+      "tallow candle",
+      "bath steam",
+      "ceramic holder",
+      "wooden floorboards",
       "night",
-      "fantasy interior"
+      "indoor lighting",
+      "warm golden glow",
+      "cool blue shadow",
+      "warm-cool contrast",
+      "eye-level angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "fireplace, soft lighting, elf_ears, bare_shoulders, bathrobe, blushing",
@@ -85,39 +86,39 @@
       "pointy_ears",
       "gold_earrings"
     ],
-    "animaCaption": "She sits quietly on a sturdy oak bed in an old northern inn, hands resting near a folded linen cloth while gazing sideways at a flickering brass candlestick. Damp hair drapes softly in the warmth of a cedar soaking tub filled with steaming water. Inn details include a wooden ladle on the tub rim, a ceramic soap dish, and an open travel trunk. Faint hearth embers glow orange on the left, while dark window shutters seal out winter night on the right. Soft candlelight blends with cool shadows as delicate steam rises gently in a slightly elevated candid wide shot.",
+    "animaCaption": "A serene young woman sits calmly on the edge of a carved wooden bed in an old northern inn, damp silver hair resting softly by her shoulders as she watches flickering candlelight and faint bath steam. Aged dark timber wall boards glow softly under warm tallow-candle reflection overhead. Rumpled cream linen sheets drop past worn wooden floorboards beside a small ceramic candleholder below. Warm golden candlelight balances cool night shadows in a candid vertical eye-level angle with shallow bokeh.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.25,
-      0.9,
-      0.6
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steaming cedar soaking tub with wooden ladle",
+        "caption": "aged dark timber inn wall lit softly by warm flickering candle glow",
         "bbox": [
-          0.46,
-          0.64,
-          0.92,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "stone hearth embers glowing warm orange",
+        "caption": "crumpled cream linen sheet resting neatly along carved bed edge",
         "bbox": [
-          0.34,
-          0.02,
-          0.86,
-          0.23
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "flickering brass candlestick on oak table",
+        "caption": "small ceramic dish holding a burning pale tallow candle stub",
         "bbox": [
-          0.16,
-          0.72,
-          0.44,
-          0.9
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

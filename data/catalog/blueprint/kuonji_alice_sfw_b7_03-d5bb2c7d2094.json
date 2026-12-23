@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1625,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_03",
     "title": "久远寺有珠 · 冬日清晨的坡道白气",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_winter",
     "description": "冬日清晨通往学院的安静坡道覆着薄霜，她停在铁艺栏杆旁略作靠倚，微偏头望向空气中消散的淡白呼吸。",
     "location": "覆着薄霜的冬日上学坡道铁栏旁",
-    "action": "倚靠在冬日坡道的铁艺栏杆边稍作歇息，轻扶栏杆冰凉金属面，侧眸望向呼出的淡淡白气。",
+    "action": "安静斜倚在凝着薄霜的坡道铁艺栏杆旁小憩，双手轻扶冰凉金属横杆，微侧脸庞望向晨风中缓缓散开的淡淡白气。",
     "timeOfDay": "清晨",
     "lighting": "清冷低角度冬日晨光穿透光秃梧桐枝桠，在霜面石阶拉出纤细蓝灰长影",
-    "camera": "略低斜侧构图，沿着倾斜坡道与铁栏杆线条望向远处雾气",
+    "camera": "宽幅清冷侧景，初升冬日暖阳洒亮屋檐霜花，背阴石阶泛冷蓝，浅景深虚化坡道。",
     "mood": "凛冽清雅、静谧孤独、冬日诗意",
     "sceneTags": [
       "school_road",
@@ -31,35 +31,38 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "She pauses leaning sideways against a wrought-iron slope railing on a winter morning, watching a delicate plume of white breath dissipate into the frosty air while one palm rests across the ciron bar. A neat leather satchel sits upright beside her along the frost-rimmed concrete ledge next to a sealed tin coffee can warmed inside a paper wrap. Fine silver hoarfrost sparkles across dead maple leaves trapped near the curb, faint footprints mark a thin patch of sidewalk snow, and dew crystals trace the railing scroll. Dark bare sycamore trunks and ivy-tangled stone walls rise steeply along the left incline, while the right background descends toward pale gabled roofs veiled in soft morning haze beneath a crisp winter sky. Pale golden sunrise glints across frozen asphalt against cool slate shadows as faint mist drifts uphill, framed from a candid low oblique angle.",
+    "promptProse": "She leans quietly against the frost-rimmed wrought-iron railing beside the sloped hillside path, resting both palms lightly atop the cold curved metal while turning her gaze sideways into drifting pale morning breath. Delicate white hoarfrost sparkles along stone retaining walls and fallen bronze leaves collected neatly along the gutter curb. Down the steep winding residential lane, slate rooftops catch crisp early sunlight beneath clear pale-azure winter skies. Bare slender tree branches etch fine dark silhouettes against distant mist rising from the sleeping town valley. Warm low sunrise peach contrasts crisp frosty blue shadows in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "leaning on iron railing",
+      "winter morning",
+      "hillside slope",
+      "iron railing",
+      "leaning pose",
+      "hand on rail",
       "off-camera gaze",
-      "looking at frosty breath",
-      "wrought-iron slope rail",
-      "winter morning fog",
-      "structured leather satchel",
-      "warm canned coffee",
-      "silver hoarfrost sparkles",
-      "frosted fallen leaves",
-      "thin sidewalk snow",
-      "bare sycamore trunks",
-      "stone retaining wall",
-      "sloping urban lane",
-      "misty gabled rooftops",
-      "pale winter sunrise",
-      "cool slate shadows",
-      "drifting morning mist",
-      "delicate breath vapor",
-      "crisp quiet mood",
-      "elegant winter calm",
-      "low oblique angle",
-      "leading slope lines",
-      "candid side framing",
+      "looking sideways",
+      "quiet expression",
+      "morning breath",
+      "white frost",
+      "stone wall",
+      "fallen leaves",
+      "slate rooftops",
+      "bare branches",
+      "misty valley",
+      "pale blue sky",
+      "low sunrise",
+      "warm cool contrast",
+      "peach sunlight",
+      "icy shadow",
+      "crisp air",
+      "candid framing",
+      "wide shot",
       "shallow depth of field",
+      "blurred background",
       "photo background",
-      "frosty air clarity",
-      "restrained cool palette"
+      "soft bokeh",
+      "serene dawn",
+      "frost texture",
+      "high detail"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -71,6 +74,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She leans lightly against a wrought-iron railing on a frosty morning slope, calmly watching soft white breath dissolve in air. A structured leather satchel and a warm canned coffee rest securely beside her along the concrete curb. Silver hoarfrost coats curled dry leaves, faint tracks cross thin snow, and tiny frost crystals line the ironwork. Bare sycamore trees and stone walls climb left while misty gabled rooftops slope softly away toward the right. Low pale winter sun warms frosty edges against cool blue shadows as morning haze drifts, shot from a candid angle."
+    "animaCaption": "She pauses leaning lightly beside a frosted black iron railing on a steep hillside lane, both bare palms resting lightly on the cold bar as she gazes gently off toward wisps of pale winter breath. Sparkling white frost coats weathered stone curbs and quiet fallen leaves along the slope. Tile-roofed houses and bare winter branches descend softly into misty pale-blue town distance. Low golden dawn warmth contrasts icy slate shadows inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered stone bollard lightly dusted with crisp morning white frost",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a cluster of fallen bronze maple leaves curled gently along the damp curb",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a bare dark winter tree branch arching gracefully across pale peach skies",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

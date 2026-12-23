@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_bath_halo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 563,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "安静斜坐在白色浴缸圆润边缘，单手轻触微凉陶瓷台面，另一手轻划泛起波纹的水面，视线落向窗边雾气",
+    "action": "安静斜坐在白色浴缸圆润边缘，一手轻触微凉陶瓷台面，另一手轻划泛起波纹的水面，视线落向窗边雾气",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "斜侧微低构图，留出大片洁净留白与细腻水雾层次",
+    "camera": "竖屏斜侧微低视角抓拍，保留上方水雾留白与浅景深层次",
     "category": "成人",
     "characterId": "lemuen_arknights",
     "description": "静谧夜晚的圣堂宿舍浴间内，她安静倚坐在洁白陶瓷浴缸外沿，目光温柔垂落于水面映出的细碎光晕。",
@@ -25,38 +25,40 @@
       "nipples"
     ],
     "outfitId": "nude_state",
-    "promptProse": "She rests serenely sideways along the smooth rim of a deep white porcelain bathtub, letting one hand trail near warm rippling water while gazing off-camera toward steam on frosted glass. A ceramic soap dish, an amber glass bottle of bath oil, and folded linen cloths anchor the foreground. Subtle details include fine condensation beads on cool wall tiles, faint white bubbles drifting quietly, and a wooden brush on the ledge. To the left stands a tall arched frosted window diffusing silver moonlight, to the right stretches cream masonry lined with brass fixtures, and behind her glows a halo-shaped wall sconce. Warm amber bounce contrasts softly with cool pale blue mist as steam rises, framed from a candid low three-quarter angle.",
+    "promptProse": "She sits sideways on the rounded rim of a white ceramic tub, bracing one palm against the cool porcelain ledge while her other fingertips skim gentle ripples across the bathwater, her gaze drifting toward the misty windowpane. Above her, soft recessed ceiling lamps filter warm illumination through drifting ribbons of steam against smooth pale wall tiles. Along the surrounding vertical planes, frosted glass panes blur the quiet evening sky into cool muted blue. Below, folded pale towels rest beside a minimalist soap tray along the dry tiled floor edge. Warm amber sconce reflections contrast against cool damp porcelain under a candid vertical low-angle perspective with creamy shallow depth of field.",
     "promptTokens": [
-      "sitting on bathtub rim",
-      "trailing hand near water",
-      "off-camera gaze",
-      "looking at window",
-      "quiet serene bathroom",
-      "white porcelain bathtub",
-      "ceramic soap dish",
-      "amber bath oil bottle",
-      "folded linen cloths",
-      "wooden bath brush",
-      "drifting white bubbles",
-      "tile condensation",
-      "arched frosted window",
-      "cream masonry wall",
-      "brass fixtures",
-      "recessed wall sconce",
-      "silver moonlight",
-      "warm amber bounce",
-      "delicate rising steam",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "sideways",
+      "bathtub",
+      "looking away",
+      "touching water",
       "water ripples",
-      "peaceful solitude",
-      "soft holy glow",
-      "minimalist elegance",
-      "low three-quarter angle",
+      "steam",
+      "mist",
+      "bathroom",
+      "white ceramic tiles",
+      "frosted window",
+      "recessed ceiling light",
+      "warm sconce light",
+      "cool ambient light",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "quiet evening",
+      "soap dish",
+      "folded towels",
+      "tiled floor",
+      "low angle",
       "candid framing",
-      "depth of field",
-      "airy mist",
-      "clean textures"
+      "soft lighting",
+      "peaceful atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -67,39 +69,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "蕾缪安 · 宿舍浴室的微光水雾",
-    "animaCaption": "She rests sideways along a smooth white porcelain bathtub rim, trailing one hand near rippling water while gazing off-camera at frosted glass. A ceramic soap dish, amber bath oil bottle, and folded linen cloths anchor the foreground. Tile condensation droplets, faint drifting bubbles, and a wooden brush add quiet detail. An arched frosted window diffuses moonlight left, cream masonry with brass fixtures stands right, and a glowing wall sconce fades behind. Warm amber bounce meets cool mist as steam rises, shot from a low three-quarter angle.",
+    "animaCaption": "She perches gently on the rounded rim of a white bath tub, resting one hand on the cool ledge while trailing her other fingertips over calm rippling water, gazing aside toward a steamed window. Overhead, recessed lamps glow softly through pale drifting mist against clean ceramic wall tiles. Along the lower tiled edge sit a ceramic soap dish and neatly stacked white bath towels. Warm lamp reflections meet cool blue window light in a quiet vertical candid composition framed with gentle shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.9,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "arched frosted window glowing with moonlight",
+        "caption": "steamed frosted bathroom window",
         "bbox": [
-          0.06,
-          0.03,
-          0.62,
-          0.26
-        ]
-      },
-      {
-        "caption": "ceramic soap dish and amber oil bottle",
-        "bbox": [
-          0.6,
-          0.64,
-          0.92,
-          0.94
-        ]
-      },
-      {
-        "caption": "cream masonry wall with brass fixture",
-        "bbox": [
-          0.12,
-          0.72,
-          0.66,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "minimalist ceramic soap dish",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded white cotton towel",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

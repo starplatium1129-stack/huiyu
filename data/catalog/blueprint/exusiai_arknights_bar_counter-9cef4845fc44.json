@@ -1,54 +1,58 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_bar_counter",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 627,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "趴坐在高脚吧台前，一手轻轻晃动装满冰块的气泡饮玻璃杯，歪头望着跳动的杯中气泡。",
-    "camera": "沿吧台边缘斜向抓拍，前景玻璃杯与冰块虚化，后排酒架在景深后方化作光斑。",
+    "action": "伏坐在高脚吧台木面旁，单手轻轻晃动盛满冰块的气泡饮玻璃杯，歪头笑望杯中升腾气泡",
+    "camera": "横向宽幅夜景构图，暖橙木质吧台灯与窗外青蓝霓虹倒影对比，酒瓶陈列架柔焦",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "compositionIntent": "group",
     "description": "夜间酒馆木质吧台暖光融融，杯中气泡向上翻涌，窗外隐约透入繁华都市的霓虹倒影。",
     "id": "exusiai_arknights_bar_counter",
     "lighting": "吧台吊灯的琥珀暖光与玻璃门外洋红青蓝的霓虹微光交织。",
-    "location": "夜间都市街角的温馨酒馆吧台。",
+    "location": "夜间都市街角的温馨酒馆吧台",
     "mood": "轻快、鲜活、惬意",
     "negativeTokens": [
       "wine glass"
     ],
     "outfitId": "standard",
-    "promptProse": "She leans forward eagerly onto a polished wooden bar counter, cradling a tall glass of sparkling citrus soda while gazing off-camera at rising effervescent bubbles. Across the counter stand several colorful mixed drinks, a metal cocktail shaker, and a small bowl of salted snacks. Scattered cardboard coasters, bent straws, and a napkin dispenser create lively urban bar clutter. Rows of backlit glass bottles gleam across the tiered shelf on the left, while warm pendant lamps frame the right edge above street-facing glass glowing with neon reflections. Rich amber interior light collides with crisp cyan and magenta city glow as tiny bubbles fizz upward, shot from a candid angled perspective.",
+    "promptProse": "She perches casually on a cushioned high barstool leaning one elbow along the polished wooden counter, swirling clear ice cubes gently inside a tall soda glass held loosely by its damp base while tilting her head playfully downward off-frame. Subtle condensation rings mark the warm varnished oak slab near a woven coaster and a small ceramic dish of roasted snacks. Behind the wide counter, staggered backlit glass shelves hold rows of dark unlabelled bottles glowing softly in amber and emerald hues. Beyond the large corner window beside the entry, rain-dampened urban streets glimmer faintly with electric cyan and magenta reflections against midnight haze. Warm amber bar lamps kiss her smiling cheek against cool cyan city glow, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "leaning on bar counter",
-      "holding soda glass",
-      "off-camera gaze",
-      "looking at drink",
-      "urban tavern",
-      "polished wood counter",
-      "sparkling citrus drink",
-      "ice cubes",
-      "cocktail shaker",
-      "snack bowl",
-      "paper coasters",
-      "straws",
-      "napkin holder",
-      "backlit bottle shelf",
-      "hanging pendant lamps",
-      "neon street reflections",
-      "bokeh lights",
-      "amber interior light",
-      "cyan and magenta glow",
-      "rising bubbles",
-      "lively mood",
-      "casual night out",
-      "diagonal framing",
-      "candid angle",
+      "1girl",
+      "solo",
+      "sitting on barstool",
+      "leaning on counter",
+      "holding glass",
+      "swirling drink",
+      "head tilt",
+      "looking down",
+      "gaze away",
+      "playful smile",
+      "cozy bar",
+      "wooden bar counter",
+      "iced soda glass",
+      "condensation",
+      "coaster",
+      "backlit shelves",
+      "glass bottles",
+      "corner window",
+      "urban night",
+      "rain-dampened street",
+      "amber bar lamp",
+      "cyan neon glow",
+      "warm-cool contrast",
+      "nightlife mood",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "atmospheric bokeh"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -65,6 +69,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "能天使 · 龙门霓虹酒馆吧台",
-    "animaCaption": "She leans on a polished bar counter, holding a sparkling citrus drink while watching rising bubbles off-camera. Colorful glasses, a steel shaker, and a snack bowl line the wooden surface. Paper coasters, straws, and a napkin holder add casual bar clutter. Backlit bottle shelves fill the left wall, and warm hanging lamps border the right near neon-lit street windows. Golden bar light mixes with vivid cyan and magenta reflections as soda bubbles climb quickly, framed from a candid diagonal angle."
+    "animaCaption": "She leans lazily on a polished wooden bar counter from a tall stool, swirling a chilled glass packed with ice cubes while glancing playfully down at rising bubbles off-frame. Damp coaster rings rest smoothly across the varnished oak slab beside a small ceramic snack bowl. Behind the bar, illuminated shelving displays neat unlabelled bottles radiating soft amber light. Outside the corner window, cool cyan urban night lights glimmer weakly across the dark street. Warm interior glow contrasts sharply against cool neon reflections in candid wide framing with creamy bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "backlit amber glass bottle shelf",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "ceramic snack bowl on oak",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "cyan neon street window glow",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

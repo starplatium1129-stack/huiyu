@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 280,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_04",
     "title": "美杜莎 Rider · 暮色图书馆的旧书与花束",
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "green-felt reading table with brass lamp and open catalog drawer",
+        "caption": "green-felt reading table with brass lamp",
         "bbox": [
           0.56,
           0.56,

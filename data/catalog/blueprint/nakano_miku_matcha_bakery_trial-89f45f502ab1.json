@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_matcha_bakery_trial",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1846,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_miku_matcha_bakery_trial",
     "characterId": "nakano_miku",
@@ -80,28 +80,28 @@
       {
         "caption": "ceramic plate with two fresh green matcha buns",
         "bbox": [
-          0.56,
-          0.34,
-          0.72,
-          0.56
+          0.45,
+          0.01,
+          0.84,
+          0.32
         ]
       },
       {
         "caption": "wire cooling rack with baked bread on the right",
         "bbox": [
-          0.54,
+          0.45,
           0.66,
-          0.78,
-          0.9
+          0.84,
+          0.99
         ]
       },
       {
-        "caption": "bamboo whisk and small dish of matcha powder",
+        "caption": "bamboo whisk",
         "bbox": [
-          0.64,
-          0.14,
-          0.8,
-          0.3
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

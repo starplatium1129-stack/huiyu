@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_boyfriend_shirt_sly_tease",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1773,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "momo_boyfriend_shirt_sly_tease",
     "title": "梦梦 · 晨光软榻边的狡黠轻语",
@@ -12,13 +12,13 @@
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "斜倚在松软大靠垫上单手轻托腮边，眉眼弯起狡黠浅笑，目光俏皮投向窗畔飘动的光尘",
-    "camera": "warm morning bed-level side framing with sheer curtains diffusing golden light across soft cushions",
+    "action": "斜倚在松软大靠垫上单手轻托腮边，眉眼弯起狡黠浅笑，目光俏皮投向窗畔飘动的光尘。",
+    "camera": "竖构图晨光榻面平视侧拍，薄纱窗帘柔化金色光线",
     "lighting": "室内透过百叶软帘的暖白漫射柔光，局部带有朦胧空气感",
     "location": "清晨阳光洒入的静谧卧房软榻边",
     "mood": "小恶魔戏谑",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "lounge_couch",
@@ -35,70 +35,74 @@
     ],
     "description": "清晨柔和的光线下，梦梦倚在软榻上的大靠垫旁。宽大的白衬衫领口两端顺势滑落至上臂，露出光洁优美的香肩与锁骨。她双手提着领角微偏头凝视，心形尾巴尖在身后轻俏勾起，紫眸里泛着小恶魔专属的狡黠笑意——「早上好呀，穿成这样……您心动了吗？」",
     "promptTokens": [
-      "sunlit morning bedroom",
-      "reclining on ivory cushions",
-      "chin propped on hand",
+      "1girl",
+      "solo",
+      "reclining",
+      "daybed lounge",
+      "cheek on hand",
       "playful sly smile",
-      "slender curved devil tail",
-      "sheer white curtains",
-      "golden dawn sunbeams",
-      "rumpled morning bedding",
+      "looking toward window",
       "floating dust motes",
-      "sideways sparkling gaze",
-      "ceramic teacup edge",
-      "warm cream interior",
-      "soft diffused daylight",
+      "morning bedroom",
+      "sheer white curtains",
+      "early golden sunlight",
+      "crown molding",
+      "oversized floor cushions",
+      "cream wall paneling",
+      "stoneware vase",
+      "delicate branch",
+      "rumpled cotton throw",
+      "hardwood floorboards",
+      "airy pastel shadows",
+      "warm morning glow",
+      "vertical composition",
+      "daybed level angle",
+      "candid framing",
       "shallow depth of field",
-      "relaxed lounging posture",
-      "airy peaceful warmth",
-      "bed-level side framing",
-      "gentle pastel shadows",
-      "lighthearted intimate mood",
-      "plump soft pillows",
-      "glowing window light",
-      "calm morning solitude",
-      "delicate curved lines",
-      "cozy sunlit sanctuary",
-      "bright neutral palette",
-      "serene playful charm"
+      "blurred background",
+      "photo background",
+      "soft diffused light",
+      "playful calm mood",
+      "bright interior",
+      "natural realism"
     ],
-    "promptProse": "Bright early morning sunbeams drift through sheer white curtains into a tranquil bedroom where she reclines playfully sideways against a mound of plump ivory cushions. Resting one elbow deep into the soft mattress, she props her chin gently on curled knuckles while a playful small dark devil tail curls upward lazily behind the pillows. A sly knowing smile softens her features as her sparkling gaze darts sideways toward drifting golden motes in the sunlight, staying away from the camera. Warm cream walls, rumpled morning sheets, and a delicate ceramic cup craft bright, lighthearted charm. Bright dawn reflections and playful stillness fill the airy bedroom corner with effortless lighthearted warmth.",
+    "promptProse": "She reclines playfully against plush oversized floor cushions along the sunny daybed, resting her cheek lightly on one hand while curving a sly gentle smile toward floating dust motes near the morning window. High above, billowing sheer white curtains diffuse crisp early golden sunshine across pale painted crown molding along the calm bedroom ceiling. Along the flanks, gentle sunlit stripes stretch quietly across woven cream paneling beside a delicate branch resting inside a stoneware vase. Down at the lower corners, rumpled textured cotton bedding drapes gently opposite a polished hardwood floor strip glowing brightly in the sun. Bright honey-colored morning sunlight softens cool bedroom shadows into airy pastels, framed vertically at daybed level with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She lounges sideways among plump ivory cushions on a sunlit morning bed, propping her chin playfully on one hand. A slender dark tail curves slyly upward from behind the layered pillows in buoyant amusement. Golden dawn light streams through sheer curtains across soft crumpled sheets while her bright gaze glances sideways toward the glowing window breeze. Her faint teasing smile brings cheerful warmth to the airy bedroom nook. Soft cream tones and diffused morning glow anchor the lighthearted scene.",
+    "animaCaption": "Lounging comfortably against soft pillows on a sunlit daybed, she props her cheek on one hand with a playful smile watching golden morning dust drift beside the window. Billowing sheer white curtains filter crisp early light across the upper bedroom wall. Below, rumpled cotton throws drape cleanly beside warm glowing hardwood flooring. Bright honey morning sunshine contrasts gently with soft pastel shadows in a vertical candid shot with airy soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.89,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plump ivory cushions",
+        "caption": "billowing sheer white window curtains diffusing golden morning light",
         "bbox": [
-          0.36,
-          0.12,
-          0.9,
-          0.88
-        ]
-      },
-      {
-        "caption": "sheer sunlit curtain",
-        "bbox": [
+          0.01,
           0.04,
-          0.68,
-          0.68,
-          0.98
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "curved dark tail",
+        "caption": "soft rumpled cotton throw piled beside cushion edge",
         "bbox": [
-          0.34,
-          0.16,
-          0.62,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished pale hardwood floor strip bathed in morning sun",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

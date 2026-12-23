@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_festival_fan",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3115,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "swire_arknights_festival_fan",
     "characterId": "swire_arknights",
     "outfitId": "prosperous_visage",
-    "title": "诗怀雅 · 宴会厅的彩绘折扇",
+    "title": "宴会厅的彩绘折扇",
     "category": "亲密时刻",
     "description": "金红交织的节庆宴会厅灯火辉煌，雕花宫灯散发暖融融的光芒。她坐在铺着素色亚麻桌布的长桌旁，手执彩绘折扇半掩唇角，侧望廊外流动的灯火。",
     "location": "opulent oriental festival banquet hall draped with glowing lanterns",
-    "action": "坐在宴会厅铺着亚麻桌布的长桌旁，手执彩绘折扇半掩唇角侧望灯火",
+    "action": "坐在宴会厅铺着亚麻桌布的长桌旁，手执彩绘折扇半掩唇角侧望灯火。",
     "timeOfDay": "夜晚",
     "lighting": "rich warm lantern glow contrasted against deep crimson shadowed rafters",
-    "camera": "slightly elevated diagonal wide shot, candid composition, shallow depth of field",
+    "camera": "竖屏略高斜侧抓拍，华美红灯笼宴会厅纵深层次分明，浅景深。",
     "mood": "festive, poised, atmospheric",
     "sceneTags": [
       "holding folding fan",
@@ -29,40 +29,42 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "She sits upright in a carved lacquer chair beside a long banquet table covered in a pale linen cloth, lifting a painted folding fan lightly near her lips while glancing sideways toward floating hall lanterns. A porcelain wine ewer, small gilded bowls, and a ceramic platter of delicate mooncakes rest gracefully within arm's reach across the crisp tablecloth. Festive table clutter includes a fallen red paper tassel, scattered melon seed shells in a saucer, wooden chopsticks on ceramic rests, and faint wax pools beside brass candlesticks. Massive vermilion lacquered pillars line the left corridor, while strings of glowing golden paper lanterns recede across the deep wooden hall on the right. Warm amber lantern illumination contrasts with rich burgundy shadows as lantern tassels sway lightly in a slightly elevated diagonal wide shot.",
-    "animaCaption": "She sits on a carved lacquer chair beside a banquet table lined with pale linen cloth, holding a painted folding fan near her lips while looking sideways toward glowing lanterns. A porcelain ewer, gilded bowls, and mooncake platter sit nearby on the table. A fallen red tassel, chopsticks on rests, and melted wax near brass candlesticks add lively realism. Vermilion pillars anchor the left side, while rows of golden paper lanterns recede into the right hall background. Warm amber light glows against deep crimson shadows in an elevated diagonal wide shot.",
+    "promptProse": "She sits gracefully beside a banquet table draped in crisp pale linen, lifting a painted folding fan softly near her lower cheek while glancing sideways toward glittering red festival lanterns glowing down the hall. High above, soaring gilded ceiling rafters hold clusters of round glowing silk lanterns casting vibrant crimson warmth. To the left side, lacquered carved timber pillars frame distant warm dining silhouettes immersed in festive bokeh. Along the right edge and bottom floor, patterned crimson banquet carpeting blends smoothly beside white linen tablecloth folds. Rich golden lantern radiance balances deep ruby interior shadows in a vertical candid angle with festive shallow depth of field.",
+    "animaCaption": "Seated with quiet poise beside a crisp banquet table, she raises a painted folding fan while gazing sideways toward warm glowing lanterns. High ornate ceiling beams overhead suspend clusters of luminous red silk festival lanterns. Carved crimson pillars march back into sparkling golden hall bokeh along the left margin. Rich patterned carpet and neat linen tablecloth folds anchor the lower foreground edge. Opulent amber glow enriches deep ruby evening shadows in a graceful vertical composition.",
     "promptTokens": [
-      "sitting on lacquer chair",
-      "holding folding fan",
-      "looking sideways",
-      "off-camera gaze",
-      "oriental banquet hall",
-      "pale linen tablecloth",
-      "painted paper fan",
-      "porcelain wine ewer",
-      "gilded bowls",
-      "mooncake platter",
-      "wooden chopsticks",
-      "brass candlesticks",
-      "red paper tassel",
-      "vermilion pillars",
-      "golden paper lanterns",
-      "carved wooden rafters",
-      "festive lighting",
-      "amber glow",
-      "crimson shadows",
-      "swaying lantern tassels",
-      "warm cool contrast",
-      "slightly elevated angle",
-      "diagonal wide shot",
-      "candid framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "ceremonial atmosphere",
-      "handcrafted porcelain",
-      "rich wood grain"
+      "banquet hall",
+      "folding fan",
+      "silk lanterns",
+      "gilded rafters",
+      "linen tablecloth",
+      "crimson pillars",
+      "festival bokeh",
+      "patterned carpet",
+      "round lanterns",
+      "warm hall",
+      "seated pose",
+      "holding fan",
+      "side glance",
+      "candid framing",
+      "amber radiance",
+      "ruby shadows",
+      "opulent celebration",
+      "soft bokeh",
+      "festive night",
+      "graceful mood",
+      "painted paper",
+      "rich glow",
+      "evening banquet",
+      "poised calm",
+      "warm wood",
+      "ornate interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -70,37 +72,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.89,
-      0.54
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "banquet table with porcelain ewer, mooncakes, and candlesticks",
+        "caption": "gilded timber banquet rafters hung with glowing red silk lanterns",
         "bbox": [
-          0.58,
-          0.52,
-          0.96,
-          0.92
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "massive vermilion lacquered pillar along left side",
+        "caption": "carved crimson lacquered hall pillar framed by warm lantern bokeh",
         "bbox": [
-          0.02,
-          0,
-          0.86,
-          0.19
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "rows of glowing golden paper lanterns overhead",
+        "caption": "soft golden tassel hanging beside translucent red silk lantern",
         "bbox": [
-          0.04,
-          0.56,
-          0.44,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "crisp white linen tablecloth edge meeting patterned crimson floor carpet",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

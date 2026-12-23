@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3405,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ijichi_nijika_swimsuit_allure",
     "characterId": "ijichi_nijika",
@@ -80,28 +80,28 @@
       {
         "caption": "tray of chilled triangular watermelon slices",
         "bbox": [
-          0.4,
-          0.36,
+          0.2,
+          0.01,
           0.58,
-          0.6
+          0.32
         ]
       },
       {
         "caption": "frosty blue cooler box on straw beach mat",
         "bbox": [
-          0.58,
-          0.08,
-          0.88,
-          0.3
+          0.6,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "sunlit golden beach and turquoise ocean waves",
+        "caption": "sunlit golden beach",
         "bbox": [
-          0.1,
+          0.2,
           0.66,
-          0.62,
-          0.98
+          0.58,
+          0.99
         ]
       }
     ]

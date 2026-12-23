@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_bikini_twilight_parasol_pier",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19080,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_yarai_miu_bikini_twilight_parasol_pier",
     "characterId": "yarai_miu",
@@ -89,28 +89,28 @@
       {
         "caption": "open translucent dark parasol with slender wooden handle tilted over shoulder",
         "bbox": [
-          0.06,
+          0.01,
+          0.03,
           0.2,
-          0.44,
-          0.68
+          0.97
         ]
       },
       {
         "caption": "weathered timber boardwalk railing stretching into twilight perspective",
         "bbox": [
-          0.54,
-          0.02,
-          0.96,
-          0.98
+          0.61,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "warm glowing amber pier lantern post reflecting off calm twilight water",
         "bbox": [
-          0.16,
-          0.72,
-          0.64,
-          0.86
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       }
     ]

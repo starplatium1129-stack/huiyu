@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_beach_volleyball_spike_sunlight",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2597,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "lemon_beach_volleyball_spike_sunlight",
     "title": "烧盐柠檬 · 碧海热浪里的沙排跃动",
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "caption": "woven tote bag and water bottle on sand",
+        "caption": "woven tote bag on sand",
         "bbox": [
           0.68,
           0.72,

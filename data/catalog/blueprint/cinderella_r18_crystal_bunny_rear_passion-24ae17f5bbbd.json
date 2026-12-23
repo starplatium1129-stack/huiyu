@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_r18_crystal_bunny_rear_passion",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1905,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "cinderella_r18_crystal_bunny_rear_passion",
     "characterId": "cinderella_nikke",
@@ -12,11 +12,11 @@
     "description": "私密镜廊套房的落地水晶巨镜前，灰姑娘身着银白色高开叉亮面连体兔女郎装。头戴透明水晶兔耳，双手扶在镜面冰凉的玻璃上支撑身体，镜中映出她泛红的眼角与微张的樱唇，平日的傲岸在热浪中尽数化为温驯沉沦。",
     "category": "成人",
     "location": "水晶宫殿私密套房落地镜前",
-    "action": "优雅跪坐在厚绒白毯上轻扶高耸落地水晶镜框，微回首凝望镜中折射的璀璨晶光神情迷离",
+    "action": "优雅跪坐在厚绒白毯上轻扶高耸落地水晶镜框，微回首凝望镜中折射的璀璨晶光神情静谧",
     "mood": "高贵沉溺",
     "lighting": "幽蓝地灯与水晶镜面的折射冷暖光交织",
     "timeOfDay": "夜晚",
-    "camera": "tall vertical mirror framing, luminous silver crystal glow",
+    "camera": "低角度竖幅近景构图，上方悬垂水晶饰帘映出冷暖交融微光，前景白毯柔化虚化",
     "outfitId": "regal_crystal_bunny",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -32,35 +32,37 @@
       "sensual"
     ],
     "promptTokens": [
-      "crystal palace suite",
-      "towering floor mirror",
-      "ornate mirror frame",
-      "ivory plush rug",
-      "kneeling pose",
+      "1girl",
+      "solo",
+      "kneeling",
+      "looking over shoulder",
+      "looking away",
+      "calm gaze",
       "hand on mirror",
-      "over shoulder glance",
-      "dreamlike expression",
-      "crystal chandelier",
-      "prismatic sparkles",
-      "white marble floor",
-      "fluted columns",
-      "sheer frosted drapes",
-      "arched lattice window",
-      "pale moonlight",
-      "brass wall sconce",
-      "ice blue shadows",
-      "silver highlights",
-      "regal elegance",
-      "vertical framing",
-      "tall architecture",
-      "luminous mood",
-      "faceted glass",
-      "quiet grandeur",
-      "soft reflections",
-      "shallow depth"
+      "crystal palace",
+      "floor mirror",
+      "crystal beads",
+      "sparkling light",
+      "ivory rug",
+      "plush texture",
+      "evening light",
+      "champagne glow",
+      "silver reflections",
+      "luxury interior",
+      "soft shadows",
+      "warm ambient",
+      "cool highlights",
+      "dreamy bokeh",
+      "elegant",
+      "quiet room",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Kneeling gracefully on a thick ivory plush rug before a towering gilded floor mirror inside a crystal suite, she lifts one delicate hand to steady herself against the beveled mirror frame. Turning her head gracefully back over her shoulder toward the shimmering reflection, she carries a poised, dreamlike expression catching soft silver highlights. Faceted glass chandeliers suspended overhead scatter delicate prismatic sparkles across polished white marble floors, fluted columns, and sheer frosted drapes. Pale moonlight pours through arched lattice windows behind her, layering crisp ice-blue shadows beside warm candlelit brass sconces. The tall vertical framing captures majestic glasswork height and luminous crystalline elegance.",
-    "animaCaption": "She kneels gracefully on a plush ivory rug before a towering ornate floor mirror in a crystalline suite. Resting one hand lightly against the sculpted mirror frame, she turns back over her shoulder with a soft, dreamlike gaze toward the shimmering glass reflection. Faceted crystal chandeliers scatter crisp prismatic highlights across polished white marble, fluted pillars, and sheer drifting curtains. Pale moonlight meets faint amber sconce glow along arched frosted windows far behind her. The tall vertical framing accentuates grand architectural height and luminous silver-white serenity.",
+    "promptProse": "She kneels gracefully on a plush ivory rug, resting one palm lightly against the beveled edge of a tall floor mirror while glancing back softly toward its cool shimmering surface. High overhead, draped strands of clear crystal beads sparkle gently under muted evening sconce illumination. Across the lower left floor, thick cream wool gathers in quiet shadowed folds illuminated by delicate amber light. On the lower right, a faceted mirror corner returns faint silver glints drawn from across the hushed chamber. Warm champagne wall glow contrasts effortlessly with cool silvery mirror shimmer in refined vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels softly upon a thick ivory rug, bracing one hand gently along a tall crystal mirror frame as she turns her head thoughtfully toward glittering glass reflections. Overhead, delicate crystal bead curtains shimmer in quiet golden light. Textured cream wool softens the lower left floor while a beveled mirror corner catches cool silver highlights on the right. Warm champagne ambient tones balance crisp silvery highlights inside an intimate vertical portrait with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -70,37 +72,37 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.9,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "towering ornate beveled floor mirror",
+        "caption": "draped crystal bead valence catching warm gilded sconce highlights",
         "bbox": [
-          0.06,
-          0.14,
-          0.88,
-          0.84
-        ]
-      },
-      {
-        "caption": "plush ivory rug across polished marble floor",
-        "bbox": [
-          0.76,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "faceted crystal chandelier glowing overhead",
+        "caption": "plush ivory wool rug textured with soft shadowed folds",
         "bbox": [
-          0,
-          0.34,
-          0.22,
-          0.68
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tall faceted glass floor mirror corner reflecting silver glints",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

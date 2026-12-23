@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc10",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3610,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "倚靠在温热的大理石池沿上，双臂交叠轻搭石缘，微微仰首望向缀满星辰的夜空与池面飘散的水雾",
     "adult": true,
@@ -102,7 +102,7 @@
         ]
       },
       {
-        "caption": "terracotta incense burner and copper ladle",
+        "caption": "terracotta incense burner",
         "bbox": [
           0.56,
           0.69,

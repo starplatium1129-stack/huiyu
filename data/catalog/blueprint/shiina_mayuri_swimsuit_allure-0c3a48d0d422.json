@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mayuri_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3480,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiina_mayuri_swimsuit_allure",
     "characterId": "shiina_mayuri",
@@ -101,7 +101,7 @@
         ]
       },
       {
-        "caption": "small cooler box and colorful seashell bucket beside the mat",
+        "caption": "small cooler box",
         "bbox": [
           0.58,
           0.06,

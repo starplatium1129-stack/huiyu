@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_rainy_bus_stop_accidental_fall",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1262,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "略显狼狈地滑坐在避雨亭长椅旁，双掌急忙撑住微湿水泥地面稳住平衡，微抬起头望向画面外雨声淅沥的街道与闪烁街灯。",
-    "camera": "极低角度斜侧近景抓拍，以积水水洼与长椅木条作为前景层次",
+    "camera": "极低角度斜侧竖屏抓拍，以积水水洼与长椅木条作为前景层次。",
     "category": "名场面跌倒",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -20,35 +20,40 @@
     "mood": "微惊慌、雨夜湿凉中带着真实日常戏剧感",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "She catches herself seated clumsily beside the painted bench of a small bus shelter on a rainy night, bracing both palms on the damp floor while glancing toward the pouring street beyond the shelter roof. Nearby rest a slatted wooden transit bench slick with stray mist, a metal drainage grate channeling rainwater along the curb, and a bright backlit bus timetable map mounted behind glass. Small details include a folded clear vinyl umbrella tipped near the bench leg, wet shoe prints fading across the pavement, and fallen dark leaves caught in shimmering puddles. To the left, thick sheets of falling rain blur passing amber headlights; to the right, dim storefronts and utility poles recede into cool midnight haze. Stark overhead white fluorescent light clashes with warm crimson traffic reflections on wet asphalt as rain splashes briskly outside, in a candid angled low ground shot.",
+    "promptProse": "She slips onto the damp pavement right beside the shelter bench, bracing both palms hurriedly against the wet concrete while glancing upward off-side toward the rain-streaked street lights. Above the narrow stop, a corrugated glass shelter roof collects dense beads of falling rain beneath the misty night sky. Along the middle left edge, a wet slatted wooden bench glistens softly under an amber overhead bulb. Lower down along the left side, a round metal signpost marks the curb above soaked concrete puddles reflecting fractured neon glow. Warm sodium street light clashes crisply against cool rainy blue mist in a low vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on damp floor",
-      "palms braced on concrete",
-      "startled off-camera gaze",
-      "rainy night bus stop",
-      "wooden transit bench",
-      "metal drainage grate",
-      "backlit route map",
-      "clear vinyl umbrella",
-      "shimmering puddles",
-      "fallen wet leaves",
-      "pouring rain sheets",
-      "blurred car headlights",
-      "dim street storefronts",
-      "utility poles",
-      "midnight rain haze",
-      "overhead fluorescent light",
-      "warm crimson reflections",
-      "wet asphalt sheen",
-      "splashing rain drops",
-      "candid angled shot",
-      "low ground perspective",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bus stop",
+      "rain",
+      "night",
+      "wet pavement",
+      "puddles",
+      "neon reflection",
+      "slipped",
+      "sitting on ground",
+      "hands on ground",
+      "looking away",
+      "surprised",
+      "shelter roof",
+      "raindrops",
+      "wooden bench",
+      "metal signpost",
+      "streetlamp",
+      "sodium light",
+      "cool blue",
+      "mist",
+      "low angle",
+      "candid",
       "shallow depth of field",
-      "surprised dramatic mood",
-      "crisp night realism",
-      "photo background"
+      "outdoors",
+      "city street",
+      "wet surface"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rainy_bus_stop",
       "slipped_on_wet_ground",
@@ -76,39 +81,48 @@
       "to_love-ru"
     ],
     "identityProseOverride": "Kotegawa Yui from To LOVE-Ru, with very long straight black hair, a thin white hairband and golden-brown eyes.",
-    "animaCaption": "She sits startled beside a wet bus shelter bench on a rainy night, bracing both palms on damp concrete while looking off toward the pouring street. A slatted wooden bench, a curb drainage grate, and a backlit route map stand in the midground. A tipped clear umbrella, glistening puddles, and fallen leaves add authentic rainy detail. Falling rain blurs amber car lights left, while dim storefronts recede rightward. Cold overhead fluorescent light contrasts warm wet street reflections in a candid angled low shot.",
+    "animaCaption": "She sits awkwardly on damp concrete beside a rainy bus shelter bench, bracing both palms to steady herself while looking off-side toward the wet street. Overhead, raindrops dot the corrugated shelter roof beneath dim night mist. To the left, a glistening wooden bench aligns beside a metal signpost and puddle reflections below. Warm streetlamp glow contrasts against cool rainy blues in a low vertical candid angle with shallow depth of field. Scattered rain droplets shimmer softly on the concrete edge, anchoring the spontaneous movement inside the wet night.",
     "mossCharacterBox": [
-      0.22,
+      0.19,
       0.3,
-      0.9,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "slatted wooden bus shelter bench slick with rain mist",
+        "caption": "corrugated glass shelter roof beaded with falling raindrops",
         "bbox": [
-          0.4,
-          0.04,
-          0.8,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "wet slatted wooden bus bench glistening under streetlamp",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "backlit glass bus route map mounted on the shelter wall",
+        "caption": "round metal signpost gleaming faintly beside curb edge",
         "bbox": [
-          0.12,
-          0.68,
-          0.56,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "clear vinyl umbrella tipped near the wet concrete edge",
+        "caption": "rain soaked concrete pavement reflecting scattered neon puddles",
         "bbox": [
-          0.68,
-          0.68,
-          0.9,
-          0.88
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

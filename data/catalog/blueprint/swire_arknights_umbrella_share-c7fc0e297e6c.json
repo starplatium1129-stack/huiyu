@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_umbrella_share",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3114,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "swire_arknights_umbrella_share",
     "characterId": "swire_arknights",
     "outfitId": "rain_cape",
-    "title": "诗怀雅 · 雨夜伞下的放慢脚步",
+    "title": "雨夜伞下的放慢脚步",
     "category": "亲密时刻",
     "description": "雨夜的龙门街头霓虹迷离，她斜倚在街灯旁的金属护栏边，指尖轻握透明雨伞伞柄，侧首望向被雨水打湿的石板路面与灯影。",
-    "location": "霓虹映照的龙门雨夜街头",
-    "action": "斜倚街边护栏倾斜透明雨伞，侧目望向雨夜长街的积水倒影",
+    "location": "霓虹映照的雨夜街头",
+    "action": "斜倚街边护栏倾斜透明雨伞，侧目望向雨夜长街的积水倒影。",
     "timeOfDay": "雨夜",
     "lighting": "暖黄路灯与街边店铺霓虹在湿润柏油路与伞面雨滴间晕开迷人光斑",
-    "camera": "略低的四分之三角度广角抓拍，前景水洼倒映绚烂夜色",
+    "camera": "竖屏略低斜侧抓拍，前景积水倒映绚烂霓虹夜色，浅景深。",
     "mood": "温柔、缱绻、雨夜里的安心",
     "sceneTags": [
       "holding umbrella",
@@ -28,39 +28,42 @@
       "neon reflections",
       "medium close-up"
     ],
-    "promptProse": "She leans gently against a wet dark metal street railing beneath a clear domed umbrella, looking to the side toward shimmering neon puddles stretching down the avenue. Raindrops bead heavily across the arched canopy beside a glowing streetlamp post and a damp paper takeaway cup tucked onto the ledge. Fallen wet petals, drifting mist, and crumpled ticket stubs cling along the dark asphalt curb. Illuminated shopfronts and glass awnings fill the left sidewalk while glowing traffic reflections and blurred city towers fade into the far right night. Cool rainlight clashes against rich amber and cyan neon reflections in a low-angle three-quarter candid wide shot with soft bokeh.",
-    "animaCaption": "She leans against a wet metal railing under a clear umbrella, looking aside toward neon puddles along the street. Raindrops cling to the canopy beside a glowing lamp post and a damp takeaway cup on the ledge. Wet petals and ticket stubs dot the asphalt curb. Lit shopfronts fill the left sidewalk, while blurred city lights recede into the right night. Cool rain meets amber and cyan neon reflections in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She leans lightly beside a wet metal street guardrail, tilting a clear plastic umbrella over her shoulder while glancing sideways toward shimmering neon signage reflecting across the rain-slicked avenue. High above, dark drizzling night skies illuminate tall vertical glowing signs pulsing magenta and electric cyan through steady mist. To the left side, glistening wet shop awnings shed fine vertical rain streaks into bright blurred streetlamp bokeh. Along the right margin and bottom edge, dark asphalt puddles ripple vibrantly with distorted rainbow neon reflections. Cool electric rain tones contrast boldly against warm storefront amber in a vertical candid angle with cinematic shallow depth of field.",
+    "animaCaption": "Leaning softly against a damp steel rail, she tilts a clear umbrella back while gazing calmly into shimmering wet street reflections. Glowing vertical neon signage overhead pierces deep drizzling night haze in magenta and cyan. Slick shop awnings drip steady rain ribbons across blurred city bokeh along the left. Dark street puddles shimmer vibrantly with distorted neon colors across the bottom edge. Electric urban rain hues balance warm amber doorway light in a moody vertical view.",
     "promptTokens": [
-      "1girl",
-      "leaning on railing",
-      "looking to the side",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "rainy street",
       "clear umbrella",
-      "raindrops",
-      "rainy night",
+      "neon signs",
       "wet asphalt",
-      "neon reflection",
-      "puddles",
-      "streetlamp",
-      "metal railing",
-      "takeaway cup",
-      "wet petals",
-      "ticket stub",
-      "lit shopfront",
-      "glass awning",
-      "city skyline",
+      "street puddles",
+      "metal guardrail",
+      "rain streaks",
+      "shop awning",
       "night mist",
-      "amber light",
-      "cyan neon",
-      "bokeh",
-      "urban atmosphere",
-      "low-angle wide shot",
-      "three-quarter view",
+      "city bokeh",
+      "leaning posture",
+      "tilting umbrella",
+      "side glance",
       "candid framing",
-      "depth of field",
-      "photo background"
+      "cyan glow",
+      "magenta neon",
+      "rainy night",
+      "soft bokeh",
+      "urban reflection",
+      "moody evening",
+      "damp street",
+      "amber doorway",
+      "vibrant puddles",
+      "quiet pause",
+      "cinematic mood",
+      "cool drizzle"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -68,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.12,
       0.28,
-      0.89,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a clear domed umbrella covered in glistening raindrops",
+        "caption": "tall vertical glowing neon street signs shining through dark rain mist",
         "bbox": [
-          0.1,
-          0.22,
-          0.34,
-          0.7
-        ]
-      },
-      {
-        "caption": "a glowing streetlamp illuminating wet awnings on the left sidewalk",
-        "bbox": [
-          0.14,
+          0.01,
           0.03,
-          0.82,
-          0.24
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "shimmering neon puddles along the dark asphalt curb",
+        "caption": "damp overhanging shop awning dripping vertical beads of rainwater",
         "bbox": [
-          0.72,
-          0.56,
-          0.96,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "blurred bright golden streetlamp bokeh shimmering across wet air",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark asphalt rain puddle rippling with vibrant distorted neon colors",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

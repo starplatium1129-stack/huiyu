@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_r18_biker_leather_solo_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1189,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amane_r18_biker_leather_solo_fingering",
     "title": "周防天音 · 深夜车库的重型机车旁倚坐",
@@ -19,7 +19,7 @@
     "action": "斜坐在金属维修矮架上轻靠重型机车油箱，单手轻扶宽阔车把，另一手自然垂于膝侧，偏头凝望暖灯下的机械轮廓",
     "timeOfDay": "深夜",
     "lighting": "车库昏黄工作灯与机车镀铬配件反射的温暖金属光泽",
-    "camera": "low dramatic garage three-quarter framing across gleaming chrome exhaust pipes and concrete tool shelves",
+    "camera": "竖构图微低侧拍，收拢暖黄工业吊灯、重型机车轮廓与金属维修矮架",
     "mood": "极乐沉沦",
     "sceneTags": [
       "masturbation",
@@ -30,39 +30,43 @@
       "heavy_blush",
       "teary_eyes"
     ],
-    "promptProse": "She perches confidently on a sturdy metal repair stool right beside a heavy parked motorcycle inside a quiet private garage late at night. One hand grips the smooth black handlebar gently while her posture leans slightly sideways against the glossy curve of the fuel tank. With relaxed confidence and a faint, quiet half-smile, she glances down along the gleaming chrome pipes rather than outward. Organized pegboard tool walls, steel rolling cabinets, spare rubber tires, and a coiled air hose line the concrete workspace. Warm amber light from an overhead industrial pendant lamp reflects sharply off the metallic engine parts and carves deep moody shadows across the garage floor.",
+    "promptProse": "She perches angled atop a low metal workshop stool leaning lightly against a heavy motorcycle fuel tank, resting one hand steadily on the wide handlebar while her other relaxes beside her knee as she gazes quietly off-camera. Overhead, a caged industrial pendant lamp bathes the dark garage ceiling beams in rich pools of amber nocturnal glow. Hanging wrenches, weathered corrugated siding, and silent rubber tire stacks melt cleanly into deep cool shadows along both flanks. Along the bottom foreground, the compact rolling stool sits firmly beside gleaming dark metallic curves mirroring soft yellow light across the fuel tank. Warm amber tungsten glow contrasts dramatically with cool midnight garage steel in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "perched on stool",
-      "leaning by motorcycle",
-      "hand on handlebar",
-      "looking away",
-      "looking down",
-      "composed expression",
-      "slight smile",
-      "night",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "private garage",
-      "heavy motorcycle",
-      "chrome exhaust",
-      "glossy fuel tank",
-      "metal repair stool",
-      "tool cabinet",
-      "pegboard wall",
-      "spare tires",
-      "coiled hose",
-      "concrete floor",
-      "pendant lamp",
-      "warm amber light",
-      "specular reflections",
-      "deep shadows",
-      "moody atmosphere",
-      "low angle",
-      "three-quarter view",
-      "photo background"
+      "late night",
+      "motorcycle",
+      "mechanic stool",
+      "perched seated",
+      "leaning on tank",
+      "hand on handlebar",
+      "relaxed arm",
+      "off-camera gaze",
+      "cage pendant lamp",
+      "dark rafters",
+      "fuel tank",
+      "amber highlights",
+      "corrugated siding",
+      "rubber tires",
+      "cool steel shadows",
+      "industrial calm",
+      "night workshop",
+      "mechanical curves",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "metallic texture",
+      "warm-cool contrast",
+      "quiet pause",
+      "tungsten glow",
+      "moody shadows",
+      "authentic garage",
+      "cinematic night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -77,40 +81,40 @@
       "masturbation"
     ],
     "nsfwProse": "Her front-zip black leather riding bodysuit is unzipped wide to bare her breasts and waist, while her free hand slips down past the loosened leather between her thighs.",
-    "animaCaption": "Late at night inside a dimly lit private garage, she sits on a low metal stool leaning slightly beside a heavy parked motorcycle. One hand rests naturally on the handlebar while her gaze lowers quietly along the gleaming chrome engine frame. A subtle, composed half-smile softens her expression beneath the warm glow of an overhead industrial lamp. Rolling tool chests, pegboard wrenches, and stacked tires fade softly into the shadowed concrete background. Crisp amber reflections shimmer across the dark painted fuel tank and brushed steel exhaust.",
+    "animaCaption": "A moody late-night vertical portrait captures her perched casually on a low steel workshop stool leaning gently against a heavy motorcycle. One hand rests securely along the wide handlebar while her serene head turns off-camera toward warm-lit mechanical contours. Above her, a caged industrial pendant lamp drops warm golden illumination across dark timber rafters and cool shadows. Gleaming dark metallic fuel tank curves and cool workshop steel anchor the lower frame under rich tungsten contrast and crisp shallow focus.",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.62
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "heavy parked motorcycle with chrome exhaust",
+        "caption": "warm industrial cage pendant lamp glowing brightly beneath dark rafters",
         "bbox": [
-          0.28,
-          0.42,
-          0.94,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rolling steel tool cabinet and pegboard wall",
+        "caption": "compact steel rolling mechanic stool positioned beside rubber tires",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "warm overhead industrial pendant lamp",
+        "caption": "curved dark metallic motorcycle fuel tank gleaming with amber highlights",
         "bbox": [
-          0.02,
-          0.44,
-          0.22,
-          0.62
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

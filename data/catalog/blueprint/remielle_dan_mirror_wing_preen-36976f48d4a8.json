@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_mirror_wing_preen",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19146,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "remielle_dan_mirror_wing_preen",
     "characterId": "remielle_dan",
     "title": "蕾米埃尔·丹 · 暖灯梳妆镜前的理羽低笑",
     "category": "私密内衣",
-    "action": "侧坐在雕花梳妆台圆凳上，一手轻理身侧柔羽羽梢，微红着耳尖对镜面折射出的柔暖灯光狡黠轻笑。",
+    "action": "侧坐在雕花梳妆台圆凳上，一手轻理身侧柔羽羽梢，微红着耳尖对镜面折射出的柔暖灯光狡黠轻笑",
     "location": "铺着厚绒地毯与柔暖壁灯的私密卧房梳妆镜前",
     "timeOfDay": "夜晚",
     "lighting": "梳妆镜一圈暖金微光穿透半透真丝睡裙轮廓，勾勒洁白羽翼纹理与柔润肩背曲线",
-    "camera": "elegant horizontal framing angled past the carved vanity mirror, capturing layered reflection and warm wall sconces",
+    "camera": "优雅柔和的竖屏侧拍，掠过雕花梳妆镜收拢层次反光与暖灯，浅景深",
     "mood": "慵懒亲密、褪去防备后罕见流露柔软与微撩戏谑的夜晚独处",
     "adult": false,
     "sampleRating": "R15",
@@ -23,7 +23,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "卧房梳妆镜四周亮起温暖的琥珀小灯，半透星紫真丝睡裙的细肩带顺着白皙肩头轻轻滑落。正抬手细心梳理洁白羽翼边缘的蕾米埃尔·丹，在镜面中倏然撞见推门而入的你。她精灵尖耳微微染上一抹淡粉，却丝毫不慌，反而借着镜中倒影冲你挑起眉梢低笑——「偷看一位淑女整理羽毛，可是要付出代价的哦……比如，过来帮我系好肩带？」",
     "outfitId": "silk_angel_negligee",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,32 +37,36 @@
       "r15"
     ],
     "promptTokens": [
-      "plush luxury bedroom",
-      "warm wall sconce lighting",
-      "seated on vanity stool",
-      "smoothing wing feather tips",
-      "hand on marble tabletop",
-      "playful gentle smile",
-      "softly flushed ears",
-      "off-camera gaze",
-      "gazing at mirror reflection",
-      "ornate carved vanity mirror",
-      "beveled glass reflections",
-      "cut crystal perfume bottles",
-      "small brass vanity tray",
-      "thick plush carpet",
-      "velvet cushion trim",
-      "golden ambient sconces",
-      "velvety deep shadows",
-      "whimsical serene ritual",
-      "elegant horizontal framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "vanity stool",
+      "smiling",
+      "blush",
+      "looking away",
+      "feather",
+      "wings",
+      "mirror",
+      "vanity",
+      "gilt frame",
+      "wall sconce",
+      "perfume bottle",
+      "crystal",
+      "carpet",
+      "bedroom",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "elegant",
+      "playful",
+      "soft light",
+      "intimate",
+      "luxury",
       "shallow depth of field",
-      "soft feather texture",
-      "polished marble grain",
-      "intimate evening warmth",
-      "rich gilded details",
-      "calm cozy luxury",
-      "gentle bokeh highlights"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "swords",
@@ -73,43 +77,43 @@
       "duplicate face",
       "disconnected wings"
     ],
-    "promptProse": "She perches gracefully sideways upon a cushioned round stool in front of an ornate carved vanity mirror inside a plush candlelit bedroom at night. One slender hand brushes gently down the soft tips of her delicate wing feathers while her other palm rests on the polished marble tabletop. With faintly reddened ear tips and a playful curving smile, her eyes linger off-camera upon the golden sconce reflections shimmering in the glass. Cut crystal perfume bottles, brass hair combs, and velvet cushion trim scatter gently across the vanity surface above deep plush carpeting. Soft amber wall lamps wrap the quiet dressing corner in velvety shadows, giving the intimate ritual a whimsical, luxurious glow.",
-    "animaCaption": "She sits poised sideways on a velvet stool before a carved vanity mirror in a warmly lit bedroom. Her fingertips carefully smooth soft wing feather tips while a mischievous smile brightens her slightly flushed cheeks. She directs a playful glance off-camera toward warm glowing sconces reflected deep within the beveled glass. Crystal fragrance bottles, small brass trays, and soft plush carpet frame the intimate dressing corner. Honeyed wall-lamp light weaves through gilded wood carvings, creating a hushed, luxurious evening stillness.",
+    "promptProse": "She perches sideways on a carved vanity stool smoothing soft feather tips beside her shoulder while casting a playful blushing smile toward the warm mirror reflection. Above her, ornate gilt vanity mirror moldings gleam gently beneath glowing frosted-glass bedroom wall sconces. At the lower left corner, a thick cream velvet floor rug cushions sculpted carved wooden vanity table legs. Across the lower right foreground, cut-crystal perfume atomizers sit neatly beside gilded hand mirror trays catching golden sparkles. Warm amber wall lamps offset cool muted plaster shadows in an enchanting vertical portrait with shallow depth of field.",
+    "animaCaption": "She rests effortlessly on the gilded vanity stool tending soft feather tips with a shy amused smile turned toward bright glass reflections. Sculpted golden mirror framing gleams high above beneath soft glowing bedroom sconces. Plush cream carpet anchors lower left while cut-crystal perfume bottles sparkle atop a gilt tray at lower right. Rich amber glow softens cool neutral shadows in a refined vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.88,
-      0.68
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ornate carved vanity mirror",
+        "caption": "ornate gilt vanity mirror crown glowing under warm wall sconces",
         "bbox": [
+          0.01,
           0.04,
-          0.06,
-          0.82,
-          0.42
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "marble vanity tabletop",
+        "caption": "thick plush cream velvet rug beneath carved wooden table leg",
         "bbox": [
-          0.6,
-          0.04,
-          0.94,
+          0.83,
+          0.03,
+          0.99,
           0.48
         ]
       },
       {
-        "caption": "soft wall sconce lamp",
+        "caption": "cut-crystal perfume bottle gleaming upon a small golden tray",
         "bbox": [
-          0.1,
-          0.72,
-          0.42,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

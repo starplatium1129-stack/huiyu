@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_open_air_jacuzzi_intimacy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2200,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "la_folia_open_air_jacuzzi_intimacy",
     "characterId": "la_folia_rihavein",
@@ -12,85 +12,85 @@
     "title": "露天露台的金辉水汽",
     "category": "私密温存",
     "description": "星空下的私人屋顶露天按摩池畔，温热白雾随晚风袅袅升腾，她倚在温润石质池沿内侧，目光静静望向远处星海。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "星空璀璨的私人屋顶露天石砌按摩浴池",
     "action": "斜倚在温润石砌池沿，一手轻搭池边扶手，偏头仰望夜空繁星",
     "timeOfDay": "night",
     "lighting": "水下暖金射灯映亮微起涟漪的泉水与升腾水汽，深邃星空与海风夜色形成通透冷暖对比",
-    "camera": "微俯角宽画幅构图，沿石砌池沿斜向取景，景深层次自然过渡至远方海平线",
+    "camera": "微俯角竖屏抓拍，沿石砌池沿纵向取景，景深柔化远方海平线",
     "mood": "微醺、浪漫、开阔宁静的深夜屋顶氛围",
-    "promptProse": "She leans back softly along the smooth stone rim of the outdoor jacuzzi, her head tilted to the side as she gazes out toward the distant starry horizon. Warm rippling water fills the foreground basin around a wooden deck tray holding two tall glass tumblers and a flickering lantern. A neatly folded linen cloth sits near the dry corner of the ledge beside a ceramic aroma dish and scattered water droplets glistening on dark slate tiles. On the left a low glass balustrade opens directly to the night ocean, while wooden pergola beams rise on the right and potted palms frame the shadowed background terrace. Underwater amber lamps illuminate rising curls of steam against the cool indigo sky, captured in a slightly elevated candid wide shot with natural depth of field.",
+    "promptProse": "She leans back calmly along the smooth stone ledge of the rooftop pool, resting one palm lazily on the brushed metal handrail while tilting her head upward toward the starry sky off-camera. High above arches an expansive midnight indigo sky sprinkled with crisp faint stars drifting above distant mist. In the lower left glows a low stone lantern emitting a soft pool of warm golden light across curling steam. Across the lower right ripple dark turquoise waters reflecting golden ripples against wet dark slate edging. Warm amber lantern reflections counter crisp nocturnal sea blue in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against rim",
-      "looking away",
-      "off-camera gaze",
-      "outdoor jacuzzi",
-      "warm water",
-      "rising steam",
-      "rippling surface",
-      "stone basin",
-      "slate tiles",
-      "water droplets",
-      "wooden deck tray",
-      "glass tumblers",
-      "glowing lantern",
-      "folded linen cloth",
-      "ceramic aroma dish",
-      "glass balustrade",
+      "1girl",
+      "solo",
+      "leaning back",
+      "resting hand",
+      "looking up",
+      "serene expression",
+      "rooftop pool",
+      "open-air terrace",
+      "stone ledge",
+      "metal handrail",
       "starry night sky",
-      "wooden pergola",
-      "potted palms",
-      "distant ocean",
-      "underwater amber light",
-      "cool indigo night",
-      "soft mist motion",
-      "rooftop terrace",
-      "candid wide shot",
-      "slightly elevated angle",
-      "three-quarter view",
-      "depth of field",
-      "cinematic night",
-      "photo background"
+      "midnight indigo",
+      "drifting steam",
+      "stone lantern",
+      "warm golden light",
+      "turquoise rippling water",
+      "wet slate edging",
+      "distant mist",
+      "night ocean breeze",
+      "calm atmosphere",
+      "cool warm contrast",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "evening glow",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans back against the smooth stone rim of an outdoor jacuzzi, turning her gaze sideways toward the distant starry sky. Warm bubbling water fills the stone basin next to a wooden tray holding glass tumblers and a small glowing lantern. A folded linen cloth, a ceramic aroma dish, and glistening water droplets rest on the dark slate ledge nearby. A glass balustrade opens to the ocean on the left, wooden pergola beams stand on the right, and potted palms line the background terrace. Golden underwater light cuts through rising steam under an indigo sky, shot from a slightly elevated candid wide angle.",
+    "animaCaption": "Resting comfortably against the smooth stone rim of an open-air rooftop pool, she lets one hand rest on a sleek handrail while gazing upward into the calm starry sky. Deep indigo night air stretches overhead dusted with delicate glowing stars. A warm low stone lantern illuminates drifting mist on the lower left beside dark rippling turquoise water. Golden lantern light balances cool night air in a peaceful vertical candid perspective using soft shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.24,
-      0.34,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a wooden tray with two glass tumblers and a small lantern on the stone edge",
+        "caption": "an expansive midnight indigo sky scattered with crisp faint stars",
         "bbox": [
-          0.58,
-          0.08,
-          0.86,
-          0.34
-        ]
-      },
-      {
-        "caption": "a folded linen cloth and ceramic dish on the dark slate ledge",
-        "bbox": [
-          0.62,
-          0.72,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "potted palm foliage beside wooden pergola beams at the right terrace",
-        "bbox": [
-          0.08,
-          0.7,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "a low stone terrace lantern glowing warmly through rising mist",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "rippling dark turquoise pool water catching soft golden reflections",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

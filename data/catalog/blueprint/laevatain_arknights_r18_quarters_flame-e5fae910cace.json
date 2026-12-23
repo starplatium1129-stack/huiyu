@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_quarters_flame",
-  "revision": 13,
+  "revision": 15,
   "sortOrder": 732,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "坐在舱室床沿与伴侣并肩轻靠，指尖跃动微弱琥珀色火光，龙尾轻卷床边软毯，脸颊泛红地凝望指间火星。",
+    "action": "安静坐在简约舱室软垫床沿，单手稳撑身侧金属床架，另一手掌心跃动微弱琥珀色火光，微红脸颊凝望指间火星",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "atmospheric horizontal framing inside the compact metallic ship quarters, illuminated by warm fingertip ember light",
+    "camera": "舱室斜侧竖屏抓拍，指间暖橙微光与舷窗星辉纵向交错",
     "category": "成人",
     "characterId": "laevatain_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "laevatain_arknights_r18_quarters_flame",
     "kreaStyleHint": "",
     "lighting": "舱内柔和淡蓝环境光与床头暖灯，白嫩肌肤泛着微热红晕",
-    "location": "研究舰单人休息舱床沿，金属壁灯昏黄",
+    "location": "研究舰单人休息舱昏黄金属壁灯旁",
     "mood": "私密温存与异种性感",
     "negativeTokens": [
       "nude",
@@ -37,36 +37,40 @@
       "panties"
     ],
     "outfitId": "light_bandeau",
-    "promptProse": "She sits perched along the edge of a compact bunk inside a quiet steel-walled research vessel cabin beside her seated companion late at night. A small curl of gentle amber flame flickers delicately above her lifted fingertips, casting warm dancing sparks across both faces. Her slender dark draconic tail curls subtly around the corner of the thick bunk blanket as a faint rosy blush warms her cheeks. Her luminous eyes rest shyly off-camera on the tiny floating ember rather than the dim riveted bulkheads behind them. Low industrial sconces blend softly with the vivid golden firelight, forging an intimate, glowing pocket of warmth within the cool ship corridor.",
+    "promptProse": "She sits calmly at the edge of a compact padded bunk, bracing one palm against the metal rail while cradling a tiny flickering amber spark in her other hand as she gazes gently at it off-camera. Overhead spans brushed gunmetal ship paneling accented by a dim narrow warm wall sconce glowing softly. Along the right flank opens a rounded spacecraft porthole showing crisp deep indigo starlight across distant cosmos. Beneath her fold crisp charcoal utility sheets draped cleanly across a dark riveted cabin floor mat. Warm amber flame glow counters cool cosmic indigo light in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sci-fi ship cabin quarters",
-      "late night stillness",
-      "seated on bunk edge",
-      "side-by-side closeness",
-      "tiny fingertip amber flame",
-      "dancing warm sparks",
-      "slender draconic tail",
-      "tail coiled near blanket",
-      "soft rosy blush",
-      "dreamy shy gaze",
-      "off-camera gaze",
-      "two-person intimate composition",
-      "brushed steel bulkheads",
-      "riveted metal panels",
-      "compact bunk mattress",
-      "thick wool blanket",
-      "dim industrial wall sconces",
-      "glowing golden firelight",
-      "cool indigo shadows",
-      "warm cool contrast",
-      "horizontal cabin framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "bracing on rail",
+      "small palm flame",
+      "amber spark",
+      "looking down",
+      "gentle blush",
+      "quiet expression",
+      "spacecraft cabin",
+      "compact bunk",
+      "metal bed rail",
+      "gunmetal paneling",
+      "dim wall sconce",
+      "round porthole",
+      "deep indigo starlight",
+      "cosmic background",
+      "charcoal sheets",
+      "riveted floor mat",
+      "warm orange glow",
+      "cool space blue",
+      "quiet night",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "metallic hull reflections",
-      "quiet emotional warmth",
-      "soft ember bokeh",
-      "intimate nocturnal shelter"
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "scifi_bedroom",
@@ -80,8 +84,52 @@
       "blushing"
     ],
     "timeOfDay": "深夜",
-    "title": "莱瓦汀 · 舱室余烬·温热龙尾与床榻微光",
-    "animaCaption": "She sits quietly on the edge of a steel-framed cabin bunk close beside her partner deep in the night. Delicate amber firelight dances playfully above her fingertips, throwing soft golden reflections onto her softly blushing cheeks. Her slender scaled dragon tail coils lightly near the soft wool blanket along the bed frame. Fixing her dreamy eyes off-camera on the tiny hovering spark, she shares a tender moment of quiet wonder. Cool brushed metal bulkheads and dim corridor dials recede into dark indigo shadow behind the glowing embers.",
-    "compositionIntent": "group"
+    "title": "莱瓦汀 · 舱室余烬的微光凝望",
+    "animaCaption": "Seated quietly on a narrow ship bunk inside dim sleeping quarters, she steadies herself on the metal rail while watching a small amber flame dance gently above her open palm. Brushed gunmetal wall panels hold a soft dimmed sconce high overhead. A round spacecraft porthole anchors the right side displaying deep indigo starlight above folded charcoal bedding. Warm orange spark light contrasts neatly with cold space blue in a vertical candid view using shallow focus.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed gunmetal ship ceiling panels fitted with a dim amber sconce",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a rounded spacecraft porthole revealing deep indigo cosmic starlight",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a riveted metal bulkhead shelf holding a compact steel canteen",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "charcoal bunk bedding folded smoothly above a dark cabin floor mat",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

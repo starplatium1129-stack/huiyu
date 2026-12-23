@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_summer_festival",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 396,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "稳稳蹲在夏日祭典灯笼映照的木质水槽边，一手轻轻扶住膝侧，另一手捏紧纸网小心翼翼潜入水中，眼神炯炯紧盯着灵巧游动的红白金鱼。",
     "camera": "极低角度斜俯近景抓拍，以晃动水纹与纸灯笼倒影作前景焦点",
@@ -73,30 +73,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "shallow festival trough rippling with lantern reflections and fish",
+        "caption": "shallow festival trough rippling with lantern reflections",
         "bbox": [
           0.58,
-          0.48,
-          0.9,
-          0.92
+          0.67,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "small plastic catch bowl and spare paper scoops beside basin",
+        "caption": "small plastic catch bowl",
         "bbox": [
-          0.64,
-          0.1,
-          0.88,
+          0.58,
+          0.01,
+          0.97,
           0.28
         ]
       },
       {
         "caption": "glowing red festival paper lanterns swaying above the booth",
         "bbox": [
-          0.06,
+          0.18,
+          0.67,
           0.56,
-          0.28,
-          0.94
+          0.99
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_bridal_vow_white_chapel",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1356,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "双手捧白花站在彩窗光柱中，抬头向走近的伴侣露出含泪浅笑",
+    "action": "安静跪坐在木质长椅前方的白色石阶上，双手虔诚捧着一束纯净白玫瑰置放膝前，抬头望向彩窗光柱露出温柔浅笑。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "wide shot, environmental portrait, stained glass light rays, sacred bridal atmosphere",
+    "camera": "宽幅圣洁侧景，正午暖金彩窗光束与教堂冷青石壁辉映，浅景深虚化长椅队列。",
     "category": "圣洁花嫁",
     "characterId": "vladilena_milize",
     "compositionIntent": "group",
@@ -22,25 +22,44 @@
     "id": "lena_bridal_vow_white_chapel",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "彩绘玻璃折射的圣洁彩色光柱笼罩全身",
-    "location": "基地附属小教堂彩绘玻璃长廊",
+    "location": "彩绘玻璃光柱倾泻的基地附属白色小教堂",
     "mood": "神圣圣洁、泪光心动",
     "negativeTokens": [],
     "outfitId": "white_bridal_gown",
-    "promptProse": "Silver-haired Lena stands at the brightly lit end of the chapel aisle with her veil and white bouquet held in both hands. A groom with cropped brown hair and a dark navy dress uniform walks toward her between the pews. She lifts a tearful smile into the colored rays from the stained glass.",
+    "promptProse": "She kneels serenely along the smooth white limestone step beside carved chapel pews, cradling a fresh bouquet of pure white roses steadily between both hands while gazing gently upward into glowing stained-glass light shafts. Luminous multicolored rays pierce quiet drifting dust above clean pale stone flooring running straight down the hushed aisle. Rows of dark polished oak benches flank tall whitewashed masonry walls framed by graceful arched lancet windows. Soft cool slate shadows rest peacefully under quiet stone vaults rising high overhead. Warm radiant window gold contrasts cool serene stone blues in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "bouquet",
-      "chapel",
-      "noon",
+      "white chapel",
+      "stained glass",
+      "light beams",
+      "kneeling pose",
+      "white roses",
+      "both hands holding",
+      "off-camera gaze",
+      "looking up",
+      "gentle smile",
+      "wooden pews",
+      "limestone step",
+      "arched window",
+      "pale flagstones",
+      "stone vault",
+      "quiet nave",
+      "drifting dust",
+      "warm cool contrast",
+      "golden sunbeam",
+      "cool stone shade",
+      "sacred peace",
+      "bright midday",
+      "candid framing",
       "wide shot",
-      "holding bouquet",
-      "both hands",
-      "tears",
-      "smile",
-      "light rays"
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "serene grace",
+      "clean stone",
+      "high detail"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",
@@ -53,7 +72,42 @@
       "smile"
     ],
     "timeOfDay": "正午",
-    "title": "芙拉蒂蕾娜 · 纯白花嫁的军装誓约",
-    "animaCaption": "The silver-haired bride holds her white bouquet at the altar. The groom in the aisle has cropped brown hair and a dark navy military dress uniform."
+    "title": "芙拉蒂蕾娜 · 彩窗圣堂的纯白花束",
+    "animaCaption": "She kneels calmly beside polished wooden pews inside the quiet whitewashed chapel, holding a delicate bundle of white roses steadily in both palms while lifting a gentle tear-bright smile toward sparkling stained-glass sunbeams. Rich colored rays wash gently across pale flagstones and neat dark timber benches. Tall arched windows and muted stone ceilings retreat serenely into hushed luminous depth. Warm gilded daylight offsets cool peaceful chapel shadows inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall slender brass candle stand glowing softly beside the white altar",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a fresh ceramic vase holding crisp white lilies along the carved pew end",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a radiant arched stained-glass lancet window pouring warm golden shafts overhead",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

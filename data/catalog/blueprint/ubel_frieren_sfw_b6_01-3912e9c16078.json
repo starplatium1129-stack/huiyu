@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 127,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_01",
     "title": "尤贝尔 · 考试会场的等候长椅",
@@ -81,7 +81,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "an open parchment registration form with a wax seal and wooden dip pen",
+        "caption": "an open parchment registration form with a wax seal",
         "bbox": [
           0.58,
           0.48,

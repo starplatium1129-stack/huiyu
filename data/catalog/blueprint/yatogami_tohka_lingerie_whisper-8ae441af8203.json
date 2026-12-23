@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3332,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yatogami_tohka_lingerie_whisper",
     "characterId": "yatogami_tohka",
@@ -14,7 +14,7 @@
     "location": "周六午后阳光温暖的居家客厅矮几旁",
     "timeOfDay": "周六午后点心分享时光",
     "lighting": "明亮清透的午后阳光从宽敞阳台窗洒满地毯与木几，整体显得温暖明亮",
-    "camera": "斜侧微俯近景抓拍，以热麦茶杯与面包包装袋作前景层次",
+    "camera": "竖屏偏右暖光抓拍，午后柔光清晰呈现面包糖霜与纯真笑容",
     "mood": "纯真幸福、午后点心分享时的明朗温暖",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@tsunako",
     "description": "周六午后阳光洒满温馨客厅，她盘腿坐在柔软地毯上，双手珍重地捧着金黄饱满的黄豆粉面包，嘴角沾着细细糖霜，眉眼洋溢纯粹喜悦。",
     "outfitId": "sandalphon_chiffon_babydoll",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,37 +41,41 @@
       "front_view"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "living room",
+      "afternoon",
+      "woven rug",
+      "sweet bread",
+      "sugar dust",
+      "low oak table",
+      "sheer curtain",
+      "balcony glass",
+      "cream wall",
+      "sunbeams",
       "sitting cross-legged",
-      "cradling golden bread",
-      "smiling down at pastry",
-      "off-camera gaze",
-      "kinako bread",
-      "dusted sugar flecks",
-      "plush living room rug",
-      "low wooden table",
-      "two barley tea cups",
-      "rising tea steam",
-      "open bakery bag",
-      "linen placemat",
-      "wooden coaster",
-      "ceramic snack jar",
-      "sheer window curtains",
-      "suburban balcony view",
-      "fabric sofa",
-      "potted indoor plant",
-      "bright afternoon sunlight",
-      "warm golden glow",
-      "soft interior shadows",
-      "candid angled shot",
-      "three-quarter side view",
+      "holding bread",
+      "happy smile",
+      "looking down",
+      "innocent joy",
+      "warm daylight",
+      "soft shadow",
       "shallow depth of field",
-      "innocent joyful mood",
-      "weekend afternoon vibe",
-      "photo background"
+      "cozy weekend",
+      "candid view",
+      "fluffy texture",
+      "afternoon snack",
+      "peaceful home",
+      "bright warmth",
+      "no text"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged on a plush living room rug beside a low wooden coffee table, cradling a plump golden kinako bread in both hands while smiling down at the fine dusting of sugar on its crust. Nearby rest two steaming ceramic cups of roasted barley tea, a thick crinkled bakery bag resting open on the table, and a neatly folded linen placemat underneath the bread tray. Small details include stray flecks of sugar resting on the wood, a small wooden coaster, and a decorative ceramic snack jar set near the corner. To the left, sunlit sheer curtains frame a peaceful suburban balcony; to the right, a comfortable fabric sofa and potted indoor greenery recede warmly into the bright room background. Crisp golden afternoon daylight balances soft interior shadows as faint steam drifts upward from the tea cups, in a candid angled side view.",
-    "animaCaption": "She sits cross-legged on a soft rug beside a low coffee table, holding a golden kinako bread carefully in both hands while smiling down at its sugared crust. Two cups of steaming barley tea, an open bakery bag, and a linen placemat rest across the wood. Fine sugar flecks, a wooden coaster, and a ceramic snack jar add cozy detail. Sunlit sheer curtains frame the left balcony, while a fabric sofa and potted greenery recede rightward. Warm golden afternoon light balances soft interior shadows in a candid angled frame.",
+    "promptProse": "She sits cross-legged happily upon a soft woven rug beside a low oak table cradling a golden sugar-dusted bread roll delicately in both hands, head bowed softly with a bright joyful smile focused completely on the afternoon treat. High overhead, crisp cream living room walls catch cheerful diagonal weekend sunshine pouring warmly across quiet domestic shelves. Along the left edge, light translucent curtains stir gently over bright sunlit balcony panes. Across the lower foreground, warm oak tabletop grain rests peacefully beside fluffy rug fibers absorbing bright afternoon rays. Warm cheerful daylight balances soft indoor shadows in a cozy vertical framing with shallow depth of field.",
+    "animaCaption": "She sits cross-legged comfortably across a soft living room rug on a sunny Saturday afternoon, holding a golden sugar-dusted sweet bread roll carefully in both hands while smiling brightly downward at her treat. Bright sunlit walls and sheer fluttering curtains anchor the upper and left margins warmly. A low wooden coffee table and fluffy rug finish the bottom edge cleanly. Cheerful golden afternoon sunlight softens quiet shadows in a heartwarming vertical portrait with blurred background.",
     "nsfwTokens": [
       "purple babydoll",
       "chiffon dress",
@@ -83,37 +87,46 @@
     "nsfwProse": "She wears an airy royal-violet double-layer chiffon babydoll nightdress fastened at the bust with a delicate silver starburst clasp and a light fluttering hem.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
+      0.19,
       0.3,
-      0.89,
-      0.65
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "two steaming ceramic cups of barley tea on the low coffee table",
+        "caption": "bright sunlit living room wall warmed softly by weekend rays",
         "bbox": [
-          0.58,
-          0.6,
-          0.82,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open crinkled bakery bag resting near the table left side",
+        "caption": "sheer white curtain billowing subtly near sunlit balcony glass",
         "bbox": [
-          0.54,
-          0.1,
-          0.84,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "potted indoor plant beside the fabric sofa in the background",
+        "caption": "golden soybean flour bread dusted cleanly with fine sugar",
         "bbox": [
-          0.14,
-          0.72,
-          0.56,
-          0.95
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "low oak coffee table edge resting over plush woven rug",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

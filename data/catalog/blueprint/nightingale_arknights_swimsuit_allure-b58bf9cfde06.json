@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3153,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "nightingale_arknights_swimsuit_allure",
     "characterId": "nightingale_arknights",
-    "title": "夜莺 · 晨曦微风中赤足轻踏微波的自由呼吸",
+    "title": "夜莺 · 晨曦浅滩的微风小憩",
     "category": "夏日海滩",
-    "action": "缓步涉入退潮后平缓的金色水镜浅滩中，双手轻轻提着长泳裙下摆防湿，闭上双眸感受迎面海风",
-    "location": "晨曦笼罩下的广袤无人细沙镜面浅海滩",
+    "action": "清晨日出时，她安坐于浅滩一块平缓温润的礁石边，轻闭双眸微微仰脸迎受海风，双手轻搭膝前静享宁静",
+    "location": "日出时分平静如镜的广袤无人细沙浅滩",
     "timeOfDay": "清晨日出",
     "lighting": "初升红日的万道金光穿透晨雾，在广阔平静的海滩水膜上打出长长的金色倒影，如梦似幻",
-    "camera": "low angle, full body",
+    "camera": "竖构图低角度侧拍，金色朝霞水镜与淡青晨空遥相呼应，浅景深",
     "mood": "重获自由的圣洁释怀、宁静感动与梦醒般的平静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "鸟笼的阴影终于被无垠的大海融化。丽兹赤足踩在如镜面般平整的浅滩水波中，纯白蕾丝裙摆随风摇曳，仿佛随时会化作羽翼飞去。她微微仰起柔美的脸庞，任由温热的第一缕阳光抚摸眼睑，嘴角泛起久违的恬静弧度——「大海的尽头……原来没有锁链。海风是暖的，没有药水的气味。闪灵说得对……世界真的很广阔。」",
     "outfitId": "dawn_lace_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -40,24 +40,41 @@
       "early_morning"
     ],
     "promptTokens": [
-      "wading",
-      "holding skirt",
+      "1girl",
+      "solo",
+      "sitting",
       "closed eyes",
-      "serene smile",
-      "wind",
-      "shallow water",
-      "water reflection",
-      "beach",
+      "facing wind",
+      "peaceful",
+      "gentle smile",
       "sunrise",
-      "sunbeams",
-      "morning light",
-      "warm lighting",
-      "low angle",
-      "full body"
+      "morning",
+      "dawn",
+      "outdoors",
+      "beach",
+      "shallow water",
+      "tidewater",
+      "sea breeze",
+      "shoreline rock",
+      "seashell",
+      "wet sand",
+      "water reflection",
+      "pastel sky",
+      "clouds",
+      "warm sunrise",
+      "cool blue",
+      "tranquil mood",
+      "candid",
+      "shallow depth of field",
+      "soft light",
+      "serene",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Nightingale wades barefoot across a mirror-flat shallow tide at sunrise, wearing a pure white embossed floral-lace empire-waist swimdress with a drifting sheer mint-green chiffon shawl. Holding her hem lightly above the ripples with her eyes closed in serene relief, she glows in warm golden sunrise rays reflecting across the tranquil beach.",
-    "animaCaption": "Wading barefoot in mirror-still shallows in a white floral-lace swimdress and sheer mint shawl, she lifts her hem and closes her eyes to the breeze. Golden sunrise rays shimmer across the glassy tide at her feet.",
+    "promptProse": "She sits gracefully on a low rounded shoreline rock with her hands resting loosely on her knees, eyes gently closed as she tilts her serene face sideways into the sea breeze. High overhead, delicate pastel sunrise clouds drift across a brightening pale morning sky reflected far down the water. Along the left side, a smooth damp boulder rises from gentle ripples near a tiny pale seashell tucked halfway into wet shore sand. Across the lower edge, shallow mirror-like tidewater carries unbroken ribbons of soft gold and rose light over smooth ripples. Warm peach sunrise illumination contrasts cool slate-blue sea tones in a serene candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits peacefully on a smooth shoreline stone at sunrise, hands folded softly on her knees with eyes closed as she faces the morning ocean breeze. Overhead, soft pastel clouds glow faintly across a widening dawn sky. On the left rests a wet sea boulder beside a small pale seashell nestled in damp sand. Calm shallow water across the bottom mirrors golden morning reflections against cool blue ripples in a tranquil candid vertical frame with shallow depth of field.",
     "nsfwTokens": [
       "white swimdress",
       "floral lace",
@@ -66,6 +83,50 @@
       "sheer shawl",
       "barefoot"
     ],
-    "nsfwProse": "She wears a pure white embossed floral-lace empire-waist swimdress paired with a floating sheer mint-green chiffon shoulder shawl."
+    "nsfwProse": "She wears a pure white embossed floral-lace empire-waist swimdress paired with a floating sheer mint-green chiffon shoulder shawl.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "pastel sunrise cloud band glowing above a calm pale horizon",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "smooth wet sea boulder rising gently from shallow ripples",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small pale seashell resting partially nested in damp sand",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "shallow mirror-like tidewater reflecting soft gold sunrise light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

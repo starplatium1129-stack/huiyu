@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_r18_b7_01",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1659,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shorekeeper_r18_b7_01",
     "title": "守岸人 · 黑石海岸流光圣殿的深夜低语",
     "category": "主控骑乘",
     "characterId": "shorekeeper",
     "description": "黑白数据蝴蝶环绕的超脱之夜。守岸人解开流光黑白礼服的前襟，跨坐在你的腰间。黑蝶发饰在蓝色的长发间扇动微光，那双仿佛能看透过去未来的深邃眸子泛起动情的水汽，双手捧住你的脸颊，纤细的腰身带着神性与极度的眷恋主动下沉——「历经千万次回响……这一刻……我终于拥有了触碰你的温度。」",
-    "location": "黑海岸彼岸神殿·深夜",
-    "action": "轻倚在黑曜石祭坛边缘仰望漂浮的微光蝶群，星辉与冷蓝波光交织出静谧亲密的氛围",
+    "location": "黑海岸彼岸神殿黑曜石祭坛边",
+    "action": "轻倚在平滑黑曜石祭坛边缘，双手轻叠置于光滑石沿，仰望空中缓缓漂浮的微光蓝蝶",
     "timeOfDay": "night",
     "lighting": "liquid_reflection_lighting",
-    "camera": "sweeping wide three-quarter framing inside the obsidian coastal sanctuary, luminescent sea-mist curling along reflective black stone",
+    "camera": "横向宽幅平视微仰构图，人物居右展开左侧流光圣殿穹顶与星辉海面，浅景深虚化",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,35 +30,38 @@
       "open_clothes",
       "butterflies"
     ],
-    "promptProse": "Silent tides wash beneath an open-air sanctuary carved from mirror-smooth obsidian stone overlooking a starlit nocturnal sea. Seated sideways along a broad curved plinth bordered by glowing cerulean runes, she leans lightly backward on one braced palm, her silhouette luminous against swirling wisps of pale mist. Her gaze lifts thoughtfully toward delicate translucent butterflies drifting upward like drifting embers around suspended crystalline shards. Long silver-white ripples cross the shallow reflective water basin filling the sanctuary floor, mirroring deep indigo clouds and distant nebula light. Cool moonlight blends softly with bioluminescent cyan accents, casting an intimate, ethereal hush across the tranquil shrine.",
+    "promptProse": "She leans softly sideways against the cool mirror-polished obsidian altar edge with both palms folded gently over the smooth stone rim, tilting her serene gaze upward toward luminous blue butterflies drifting quietly overhead. Shallow reflection pools surround the dark sculpted dais, capturing crisp inverted ripples of crystalline stars and arched sanctuary vaults. Slim carved dark marble pillars stretch seamlessly into twilight mists shimmering faintly along distant water horizons. Soft glowing mineral dust floats gently around delicate suspended glass facets glistening quietly in midair. Ethereal cyan starlight radiance balances delicately against subtle warm pale gold reflections in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "obsidian sanctuary",
-      "coastal temple",
-      "midnight starlight",
-      "seated on plinth",
-      "leaning back",
-      "translucent butterflies",
-      "floating crystals",
-      "bioluminescent cyan",
-      "reflective water floor",
-      "sea mist",
-      "indigo sky",
-      "nebula glow",
-      "carved stone arches",
-      "glowing runes",
-      "off-camera gaze",
-      "serene intimacy",
-      "ethereal atmosphere",
-      "wide three-quarter angle",
-      "cool luminous palette",
-      "mirror reflections",
-      "soft bloom",
-      "quiet solitude",
-      "fantasy sci-fi shrine",
-      "detailed architecture",
-      "painterly anime",
-      "delicate lighting",
-      "deep shadows"
+      "1girl",
+      "solo",
+      "leaning",
+      "obsidian altar",
+      "folded hands",
+      "looking up",
+      "serene expression",
+      "night",
+      "coastal sanctuary",
+      "blue butterfly",
+      "glowing motes",
+      "reflection pool",
+      "dark marble pillars",
+      "starlight sky",
+      "arched vault",
+      "crystal facets",
+      "misty horizon",
+      "cyan glow",
+      "pale gold",
+      "warm-cool contrast",
+      "ethereal mood",
+      "calm solitude",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -82,7 +85,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits gracefully along the edge of an obsidian stone plinth inside a vast seaside sanctuary at night. Leaning back gently with one palm planted on the smooth dark surface, she watches translucent luminous butterflies curl upward toward floating crystal prisms. Shallow mirror-still water covers the temple floor around her, catching shimmering streaks of starlight and soft cyan runes. Ethereal sea mist drifts lazily across distant carved arches open to the indigo horizon. Delicate bioluminescent glow wraps the quiet coastal shrine in intimate, dreamlike serenity.",
-    "compositionIntent": "group"
+    "animaCaption": "She leans serenely against the sleek obsidian altar edge, resting her hands calmly together on polished dark stone while gazing peacefully upward toward luminous blue butterflies floating softly above. Mirror-like reflection pools circle the sculpted dais beneath soaring dark pillars dissolving into glowing starlit mist. Delicate floating motes of cyan luminescence shimmer gently across the tranquil coastal sanctuary. Cool ethereal starlight contrasts gently with faint pale gold highlights, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "luminous translucent blue glass butterfly",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "dark polished obsidian stone altar",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "shimmering starlight indoor water basin",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

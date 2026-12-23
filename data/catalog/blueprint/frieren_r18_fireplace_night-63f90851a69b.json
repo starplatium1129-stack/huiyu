@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_fireplace_night",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 113,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "frieren_r18_fireplace_night",
     "title": "芙莉莲 · 炉火地毯的温暖夜话",
@@ -106,7 +106,7 @@
         ]
       },
       {
-        "caption": "wicker firewood basket and leather book",
+        "caption": "wicker firewood basket",
         "bbox": [
           0.66,
           0.68,

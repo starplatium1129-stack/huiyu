@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_rover_wind_ride",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 760,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rossy_arknights_rover_wind_ride",
     "characterId": "rossy_arknights",
@@ -78,28 +78,28 @@
       {
         "caption": "curved metal riverside guardrail along the stone walkway",
         "bbox": [
-          0.54,
-          0.04,
-          0.96,
-          0.94
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wide shimmering river reflecting golden sunset clouds",
         "bbox": [
-          0.22,
+          0.18,
+          0.64,
           0.56,
-          0.72,
-          0.98
+          0.99
         ]
       },
       {
         "caption": "distant arching bridge silhouetted against peach twilight sky",
         "bbox": [
-          0.06,
-          0.08,
-          0.34,
-          0.62
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

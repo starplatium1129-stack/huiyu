@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc06",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3706,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于雕花竖琴旁的石凳上，双手轻拨银弦，垂眸注视琴弦与琴身。",
     "adult": false,
-    "animaCaption": "She sits on a carved marble bench beside a silver-stringed harp, looking down calmly at her fingers resting across the strings. The ornate harp leans near the stone balustrade while a music folio and brass tuning key sit beside her on the ledge. Wax droplets gather under a floor lantern, curled score notes rest nearby, and stray petals scatter across the cold tiles. Fluted pillars fill the left in shadow while the right opens onto a moonlit courtyard and distant terraces beneath night stars. Silver moonlight contrasts with warm lantern glow as breeze moves distant vines, framed from a candid low side angle.",
-    "camera": "低角度斜侧构图，透过前景石柱边缘自然取景，景深柔和",
+    "animaCaption": "She perches serenely on a carved marble stool beside an ornate temple harp, gently plucking luminous silver strings with both hands while gazing calmly downward along the curved wood frame. Moonlit white stone lintels frame clear starry skies high above the open colonnade. Gleaming harp strings and tall fluted marble columns balance the quiet left foreground gracefully. Cool silver moonlight contrasts deep midnight blue shadows in a poetic vertical composition featuring softly blurred architectural depth. Pale stone pavers shimmer gently with tranquil celestial radiance throughout the night.",
+    "camera": "vertical moonlit temple colonnade angle peering softly past white marble pillar edge toward silver harp",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
@@ -28,39 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "celestial_harpist_gown",
-    "promptProse": "She sits gracefully on a carved marble bench beside a towering silver-stringed harp, tilting her head downward as her gaze rests quietly on her poised fingers touching the taut strings. The ornate harp frame rests securely against the balustrade while an open parchment music folio and a brass tuning key lie on the low ledge beside her. Scattered wax droplets collect beneath an iron floor lantern, a folded sheet of annotated scales curls at one corner, and pale night-blooming petals drift across the tiled steps. Thick fluted marble columns line the left corridor in deep blue shadow, while the open colonnade on the right reveals a silver-lit stone courtyard and distant hillside terraces beneath a clear nocturnal sky. Cool moonlight cuts sharply against the lantern's amber glow as soft breeze ripples distant ivy, captured from a candid low three-quarter angle.",
+    "promptProse": "She sits composed upon a carved stone bench beside a tall silver-stringed harp in the moonlit temple colonnade, gently plucking shimmering strings with both hands while lowering her gaze peacefully toward the instrument frame. High above, smooth white marble cornices open cleanly into vast starry midnight skies glowing softly with pale lunar haze. To her left, delicate gleaming harp strings rise neatly beside fluted white column bases stretching crisp dark shadows. Down along the bottom, cool polished marble floorboards shine faintly with liquid pools of silver moonlight. Pure cool lunar silver dominates subtle deep indigo shadows in an ethereal vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on marble bench",
-      "off-camera gaze",
-      "looking at harp strings",
-      "silver-stringed harp",
-      "ancient marble colonnade",
-      "fluted stone pillars",
-      "moonlit temple corridor",
-      "parchment music folio",
-      "brass tuning key",
-      "iron floor lantern",
-      "wax droplets",
-      "drifting night petals",
-      "carved stone balustrade",
-      "distant stone courtyard",
-      "starry night sky",
-      "cool moonlight",
-      "warm lantern glow",
-      "chiaroscuro shadows",
-      "gentle night breeze",
-      "swaying ivy leaves",
-      "low three-quarter angle",
-      "candid oblique framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "playing harp",
+      "silver strings",
+      "looking down",
+      "calm grace",
+      "marble temple",
+      "moonlit colonnade",
+      "fluted pillar",
+      "stone stool",
+      "starry night",
+      "silver moonlight",
+      "indigo sky",
+      "carved harp",
+      "cool lunar glow",
+      "deep blue shadow",
+      "ethereal mood",
+      "quiet melody",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "cinematic composition",
-      "serene atmosphere",
-      "sacred stillness",
-      "high detailed background",
-      "volumetric moonbeams",
-      "textured marble floor"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "serene beauty",
+      "classic architecture",
+      "stone sheen",
+      "peaceful night",
+      "gentle light"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -76,37 +77,46 @@
     "timeOfDay": "夜晚",
     "title": "尤诺 · 月光柱廊拨动银弦竖琴",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.9,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall ornate silver-stringed harp leaning beside the stone balustrade",
+        "caption": "tall moonlit marble temple cornice opening cleanly toward starry indigo sky",
         "bbox": [
-          0.16,
-          0.56,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "ornate carved harp frame strung delicately with gleaming silver strings",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "fluted white marble column base casting long crisp midnight shadows",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "cool pale marble gallery floor gleaming softly under pure silver moonlight",
+        "bbox": [
           0.88,
-          0.84
-        ]
-      },
-      {
-        "caption": "carved marble column casting long shadows along the left corridor",
-        "bbox": [
-          0.04,
-          0.04,
-          0.96,
-          0.26
-        ]
-      },
-      {
-        "caption": "iron floor lantern glowing warmly with melted wax droplets on the tiles",
-        "bbox": [
-          0.68,
-          0.08,
-          0.95,
-          0.25
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

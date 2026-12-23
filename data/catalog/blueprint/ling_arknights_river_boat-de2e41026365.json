@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_river_boat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 654,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
-    "action": "倚舫栏对月举盏吟诗",
-    "camera": "atmospheric wide three-quarter shot at riverboat bow framing moonlit water and raised cup",
+    "action": "倚坐船头木栏对月举盏低吟，目光柔和望向江面",
+    "camera": "横向广角构图，人物居左倚栏侧赏月色，右侧江波与远山留白，电影景深",
     "category": "泰拉自然",
     "characterId": "ling_arknights",
     "description": "月夜下的江面浮光跃金，一艘描金画舫缓缓行于水上。令倚在舫头凭栏，素白羽衣的衣摆浸着水光，提着一只酒盏遥遥对月。江风送来她低低的吟诵——「醉后不知天在水，满船清梦压星河。」",
@@ -19,27 +19,42 @@
       "daylight"
     ],
     "outfitId": "zhuoying",
-    "promptProse": "Framed in a poetic wide three-quarter shot at the gilded bow of a night riverboat, Ling leans one forearm along the carved wooden railing and lifts a shallow wine cup toward the moon with a tranquil smile. Warm golden lantern light from the cabin kisses her flowing sleeves against the silver moonlit river ripples.",
+    "promptProse": "She reclines seated along the curved wooden prow railing of the river boat, cradling a shallow ceramic cup against her forearm while turning her calm gaze out over the water. Dark varnished deck planks show fine wood grain dusted with cool night dew beside coiled mooring ropes. A wide expanse of calm river stretches across the far side beneath faint misty mountain ridges. Soft silver ripples shimmer with fractured reflections beneath a low lantern hanging under the arched cabin roof. Warm amber deck glow meets cool moonlight over dark waves in candid wide framing with shallow depth of field.",
     "promptTokens": [
       "river boat",
-      "wooden railing",
-      "leaning forward",
-      "forearm on railing",
-      "holding wine cup",
-      "raising cup",
-      "looking up",
-      "serene smile",
-      "night",
+      "wooden prow",
+      "seated",
+      "ceramic cup",
+      "holding cup",
       "moonlight",
-      "river",
-      "shimmering water",
-      "warm cabin lanterns",
-      "silver reflections",
-      "wide shot",
-      "three-quarter view",
-      "depth of field"
+      "full moon",
+      "dark river",
+      "distant mountains",
+      "wood grain",
+      "night mist",
+      "calm expression",
+      "profile view",
+      "water reflection",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "boat",
       "river",
@@ -51,6 +66,41 @@
     ],
     "timeOfDay": "月夜",
     "title": "令 · 江上画舫夜航",
-    "animaCaption": "In a wide three-quarter shot at a moonlit riverboat bow, she leans one forearm on the carved railing and lifts a wine cup toward the moon between warm cabin lanterns and silver water ripples."
+    "animaCaption": "A composed woman reclines seated on the carved wooden bow railing of a traditional river boat, supporting a small ceramic cup on her forearm while looking away across the moonlit river. Aged timber planks and a gently hanging lantern anchor the edges of the wide horizontal composition. Broad dark water mirrors silver clouds and distant mountain silhouettes under the night sky. Warm cabin light contrasts smoothly against crisp cool moonlight with natural bokeh and shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale full moon rising above soft layered silver river clouds",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark river water rippling with crisp broken moonlight reflections",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "carved wooden boat eaves draped in subtle warm paper lantern light",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

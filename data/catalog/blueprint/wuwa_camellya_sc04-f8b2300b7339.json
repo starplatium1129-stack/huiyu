@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3104,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在海崖天然石阶上，单手轻拢被海风吹起的发丝偏头俯瞰海浪",
     "adult": false,
@@ -82,7 +82,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Antique brass storm lantern and scattered crimson camellia blossoms resting on a dark basalt rock ledge.",
+        "caption": "Antique brass storm lantern resting on a dark basalt rock ledge.",
         "bbox": [
           0.62,
           0.16,
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "Glowing crimson-gold ocean sunset and foaming surf stretching across the left horizon.",
+        "caption": "Glowing crimson-gold ocean sunset across the left horizon.",
         "bbox": [
           0.1,
           0.02,

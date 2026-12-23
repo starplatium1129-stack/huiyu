@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_school_poolside_sukumizu_sit",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1255,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "抱膝坐在泳池边双腿浸水，紧身死库水勾勒出丰满身段，侧脸微红眼神纯情",
-    "camera": "full body, seated side three-quarter view",
+    "action": "安静坐在泳池边沿光滑的深蓝瓷砖台阶上，双臂轻环膝盖将下颌微抵臂弯，双脚浸入清澈池水，侧脸泛红安静望向波光。",
+    "camera": "宽幅平视侧景，正午艳阳在池底投下碎金波纹，冷蓝池水与暖白池岸映衬，浅景深虚化。",
     "category": "夏日校园",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -20,23 +20,40 @@
     "mood": "纯真清凉",
     "negativeTokens": [],
     "outfitId": "school_swimsuit",
-    "promptProse": "Yui turns from the pool edge with her knees drawn close and her lower legs still in the water, her long black hair damp over the navy swimsuit. Short brown-haired Rito approaches along the tiles in a white athletic shirt and dark shorts. Reflected sunlight drifts across her shoulders while his profile comes into view.",
+    "promptProse": "She sits quietly upon the smooth deep-blue tiled poolside step, wrapping both arms gently around her raised knees with bare feet submerged in clear rippling water while gazing shyly sideways across bright reflections. Shimmering sun caustics tremble across cobalt mosaic walls just beneath the calm surface line. Sun-bleached concrete decking borders neat chain-link fencing and lush summer canopies towering along the campus perimeter. High pale cumulus clouds drift slowly across a vivid azure midday sky above the quiet swimming yard. Warm bright sunlight meets cool cobalt water shadows in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
+      "school pool",
+      "tiled step",
+      "cobalt water",
+      "seated pose",
       "hugging knees",
-      "sitting",
       "feet in water",
-      "poolside",
-      "water reflections",
-      "blush",
-      "wet skin",
-      "full body",
-      "sunlight",
-      "water reflection",
-      "yuuki rito"
+      "off-camera gaze",
+      "shy profile",
+      "looking sideways",
+      "water ripples",
+      "caustic reflections",
+      "mosaic tile",
+      "concrete deck",
+      "summer trees",
+      "chain-link fence",
+      "midday sunlight",
+      "blue sky",
+      "cumulus cloud",
+      "warm cool contrast",
+      "cool water shade",
+      "quiet pool",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "peaceful summer",
+      "wet tile sheen",
+      "high detail"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "swimming_pool",
       "poolside",
@@ -48,11 +65,46 @@
       "white_hairband"
     ],
     "timeOfDay": "正午",
-    "title": "古手川唯 · 校园池畔的死库水抱膝静候",
+    "title": "古手川唯 · 校园池畔的抱膝静候",
     "compositionIntent": "group",
-    "animaCaption": "Long black-haired Yui sits at the edge in her navy school swimsuit, lower legs in the water. She turns as short spiky brown-haired Rito approaches along the tiles in a white athletic T-shirt and dark shorts.",
+    "animaCaption": "She rests shyly on the glazed blue pool step, hugging her knees softly while letting her feet linger in cool clear water and glancing sideways over shimmering ripples. Dancing caustic reflections illuminate the submerged cobalt mosaic edge along her side. Beyond the wide pale concrete deck, green schoolyard trees and distant fencing melt softly under crisp midday clouds. Warm summer sunshine contrasts cool turquoise shadows inside a calm candid wide frame with shallow depth of field.",
     "characterTokens": [
       "yuuki rito"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a neatly coiled blue vinyl pool safety buoy resting on dry concrete",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a low stainless steel pool ladder gleaming beside the tiled basin edge",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a fluffy white cumulus cloud drifting across vivid blue summer skies",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

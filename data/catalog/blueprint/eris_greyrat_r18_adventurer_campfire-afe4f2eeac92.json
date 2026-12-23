@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_adventurer_campfire",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 481,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "跪坐在温暖铺盖与营火旁，低头专注整理行囊与铁制水壶",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高斜侧广角，前景营地道具清晰自然",
+    "camera": "竖屏林冠高景抓拍，篝火橙光与林间晨蓝冷光形成鲜明对比",
     "category": "成人",
     "characterId": "eris_greyrat",
     "coverageTags": [
@@ -25,35 +25,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "travel_leather_armor",
-    "promptProse": "She kneels briskly beside a folded wool bedroll inside a quiet woodland camp at sunrise, looking down carefully while checking a scuffed leather satchel and steel water canteen spread on the ground. In the foreground, glowing wood embers smolder inside a circle of river stones beneath a soot-darkened iron kettle releasing wisps of morning steam. Rugged traveler clutter includes split firewood scattered near a chopping stump, two coiled hemp ropes, and a tin cup resting sideways on a flat rock. A canvas shelter tent angled tightly against pine trunks marks the left edge, while sunlit misty hills and soaring tall trees deepen the right background. Crisp golden sunrise beams cut through cool blue forest shadows as drifting ash sparks catch the light, captured in a slightly elevated three-quarter candid wide shot with rich depth of field.",
+    "promptProse": "She kneels steadily beside a rolled camp bed near crackling embers, hands working carefully to fasten a strap beside a weathered iron kettle while keeping her focus lowered intently on her gear. Towering overhead, thick pine canopy branches part slightly to reveal pale rose streaks across the waking dawn sky. On the left, rough mossy tree bark catches warm flickering orange reflections, balanced on the right by a strapped canvas pack resting against cool gray boulders. Along the lower edge, glowing wood coals curl faint morning smoke around the blackened kettle base. Warm amber firelight contrasts vibrantly with crisp misty forest blue in a candid vertical framing with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "looking down",
-      "woodland campsite",
-      "folded wool bedroll",
-      "leather satchel",
-      "steel canteen",
-      "stone campfire circle",
-      "smoldering embers",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "forest camp",
+      "sunrise",
+      "pine canopy",
+      "dawn sky",
+      "campfire",
+      "glowing embers",
       "iron kettle",
-      "rising steam",
-      "split firewood",
-      "coiled hemp rope",
-      "tin cup",
-      "canvas tent",
-      "pine tree trunks",
-      "misty forest hills",
-      "drifting ash",
-      "golden sunrise beams",
-      "cool blue forest shadows",
-      "warm and cool contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "fantasy adventure camp",
-      "crisp morning mood"
+      "canvas travel pack",
+      "mossy tree trunk",
+      "gray boulders",
+      "camp bed",
+      "kneeling",
+      "organizing gear",
+      "looking down",
+      "focused mood",
+      "morning smoke",
+      "warm firelight",
+      "cool forest blue",
+      "shallow depth of field",
+      "adventurer calm",
+      "candid framing",
+      "wood texture",
+      "crisp air",
+      "peaceful clearing",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "tent",
@@ -71,39 +77,48 @@
     ],
     "timeOfDay": "日出",
     "title": "艾莉丝 · 林间营地晨光整备",
-    "animaCaption": "She kneels beside a folded wool bedroll in a woodland camp at sunrise, looking down to check a scuffed satchel. Glowing embers in a stone campfire circle, a soot-darkened kettle, and a steel canteen occupy the foreground. Split firewood, coiled hemp ropes, and a tin cup on flat stone add authentic camp detail. A canvas tent sits beneath pine trunks on the left, while misty sunlit hills stretch across the right background. Golden sunrise beams cut through cool forest shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She kneels attentively near a glowing campfire in a peaceful forest clearing at sunrise, adjusting her gear beside a soot-darkened iron kettle. Her focused gaze remains lowered toward her morning preparations rather than the forest trail. Tall pine canopies open gently to pale rose dawn light overhead, framed by mossy bark on the left and a canvas pack on the right. Glowing wood embers anchor the bottom foreground. Warm orange firelight balances cool misty morning hues in a crisp vertical shot with blurred background.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.86,
-      0.62
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a soot-darkened iron kettle over glowing camp embers",
+        "caption": "dense pine forest canopy opening to pale rose dawn sky",
         "bbox": [
-          0.6,
-          0.14,
-          0.88,
-          0.4
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "a weathered canvas tent pitched beneath tall pine trunks",
+        "caption": "rough mossy tree trunk illuminated by flickering campfire warmth",
         "bbox": [
-          0.1,
-          0.02,
-          0.62,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "misty sunlit hills beyond tall forest trees on the right",
+        "caption": "strapped canvas travel pack leaning against smooth boulders",
         "bbox": [
-          0.08,
-          0.66,
-          0.56,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "glowing wood embers beneath a battered iron kettle",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

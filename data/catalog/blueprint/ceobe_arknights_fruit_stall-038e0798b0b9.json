@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_fruit_stall",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3060,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ceobe_arknights_fruit_stall",
     "characterId": "ceobe_arknights",
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "stacked wicker basket with apples and hand-written price card",
+        "caption": "stacked wicker basket with apples",
         "bbox": [
           0.58,
           0.04,

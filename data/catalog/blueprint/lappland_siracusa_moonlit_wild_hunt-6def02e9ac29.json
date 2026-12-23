@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_moonlit_wild_hunt",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 670,
   "createdAt": null,
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "手持苍蓝电弧双刃凌空跃起斩击，白狼尾狂甩，狂气大笑露出尖牙",
-    "camera": "wide shot, low angle",
+    "action": "单膝屈蹲于残破石柱顶台蓄势前倾，双手反握泛着苍蓝电弧的双刃稳撑石面，唇角微扬露出凌厉狂气侧眸远眺。",
+    "camera": "宽幅史诗侧景，苍蓝电弧冷光与远处荒原火光暖橙对撞，浅景深虚化破败石拱。",
     "category": "战场决胜",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -20,22 +20,40 @@
     "mood": "狂放狂乱",
     "negativeTokens": [],
     "outfitId": "standard_mercenary",
-    "promptProse": "Lappland leaps through the colosseum ruins with both blades arcing blue lightning beneath the blood moon. Pale moonlight from a blood-red crescent moon cuts through the darkness, clashing with the blinding azure electric light of Originium lightning crackling along her twin blades.",
+    "promptProse": "She crouches tensely on one knee atop a cracked limestone arena plinth, steadying her twin bladed hilts downward against rough masonry as faint azure arcs crackle softly around the steel and she gazes sharply sideways across open ruins. Sweeping tiered stone arches curve around the silent colosseum ring carpeted sparsely in pale windblown weeds. Silver moonlight slashes sharply across ancient weathered facades pitted by centuries of harsh desert storms. Low midnight mist drifts calmly around distant jagged ridges lit weakly by faint warm amber torches. Crisp electric blue blade sparks contrast subtle warm orange embers in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "dual wielding",
-      "swords",
-      "blue lightning",
-      "jumping",
-      "ruins",
-      "blood moon",
-      "wide shot",
       "colosseum ruins",
-      "moonlight",
-      "crescent moon",
-      "lightning",
-      "dim lighting"
+      "moonlit night",
+      "stone plinth",
+      "crouching pose",
+      "twin blades",
+      "electric arcs",
+      "off-camera gaze",
+      "looking sideways",
+      "fierce smirk",
+      "azure sparks",
+      "weathered arches",
+      "limestone rubble",
+      "dry weeds",
+      "desert wind",
+      "misty ridge",
+      "amber torch",
+      "warm cool contrast",
+      "icy blue glow",
+      "warm fire glint",
+      "dramatic night",
+      "wild energy",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "dynamic poise",
+      "rough stone",
+      "high detail"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ruins",
       "colosseum",
@@ -52,7 +70,42 @@
       "wolf_tail"
     ],
     "timeOfDay": "狂月之夜",
-    "title": "拉普兰德 · 狂月下的双刃猎杀",
-    "animaCaption": "Blue lightning follows both blades through the ruined colosseum. Pale moonlight from a blood-red crescent moon cuts through the darkness, clashing with the blinding azure electric light of Originium lightning crackling along her twin blades."
+    "title": "拉普兰德 · 狂月遗迹的电弧双刃",
+    "animaCaption": "She drops low into a poised crouch upon a ruined limestone ledge, planting the tips of her curved twin swords cleanly onto ancient stone while pale blue sparks hiss silently and she glances fiercely sideways across moonlit rubble. Soaring broken arches ring the desolate amphitheater beneath dramatic stormy moonlight. Misty pale dust drifts quietly past crumbled pillars touched far away by warm amber torchlight. Icy electric azure flashes balance faint warm shadows inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a jagged limestone rubble chunk frosted softly with crisp silver moonlight",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a flickering bronze wall torch burning weakly inside a far stone niche",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a towering weathered colosseum arch framing drifting pale night clouds",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

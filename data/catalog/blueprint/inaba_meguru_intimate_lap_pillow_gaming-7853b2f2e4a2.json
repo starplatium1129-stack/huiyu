@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_lap_pillow_gaming",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "home_checks",
@@ -67,28 +67,28 @@
       {
         "caption": "game controller",
         "bbox": [
-          0.68,
-          0.56,
+          0.57,
+          0.7,
           0.84,
-          0.74
+          0.99
         ]
       },
       {
         "caption": "plush throw pillow",
         "bbox": [
-          0.3,
-          0.16,
-          0.64,
-          0.42
+          0.28,
+          0.01,
+          0.55,
+          0.2
         ]
       },
       {
         "caption": "low wooden table",
         "bbox": [
-          0.18,
-          0.66,
-          0.54,
-          0.96
+          0.28,
+          0.7,
+          0.55,
+          0.99
         ]
       }
     ]

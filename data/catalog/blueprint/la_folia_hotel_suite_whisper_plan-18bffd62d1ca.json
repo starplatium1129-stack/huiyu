@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_hotel_suite_whisper_plan",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2198,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "la_folia_hotel_suite_whisper_plan",
     "characterId": "la_folia_rihavein",
@@ -12,80 +12,93 @@
     "title": "拉·芙利亚 · 晚宴酒廊的夜景微语",
     "category": "浪漫约会",
     "description": "俯瞰璀璨夜空的总统套房酒廊内，她斜靠在深色皮质软沙发扶手上，轻摇盛着琥珀香槟的水晶杯，目光悠远落向落地窗外灯海。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "落地窗俯瞰璀璨都市夜色的豪华套房酒廊",
     "action": "优雅斜倚在酒廊软沙发宽扶手上，指尖轻拈水晶杯沿，偏头望向窗外流光溢彩的城市夜景",
     "timeOfDay": "night",
     "lighting": "暖金壁灯映照桌面水晶与玻璃反光，巨大落地窗透入深蓝紫都市散景",
-    "camera": "略高侧角宽幅取景，奢华桌面与远方灯海层叠铺展",
+    "camera": "略高侧角竖屏抓拍，奢华桌面与远方灯海纵向层叠铺展",
     "mood": "华丽、从容、暗夜酒廊里的浪漫默契",
-    "promptProse": "She reclines gracefully against the plush armrest of a low lounge sofa inside a dimly lit penthouse suite, looking away toward twinkling city lights while holding a sparkling crystal champagne flute lightly at her side. A sleek dark glass coffee table displays a silver ice bucket, a second untouched glass, and a small bowl of chilled fruit. Folded cocktail napkins, a resting brass room key, and condensation rings clutter the reflective tabletop surface. Floor-to-ceiling windows reveal sprawling glittering skylines across the right wall, while framed abstract artwork and warm sconces soften the left lounge corner. Warm amber wall glow clashes gently with cool indigo city bokeh as rising champagne bubbles shimmer subtly, captured from a slightly elevated candid wide shot.",
+    "promptProse": "She leans gracefully against the broad armrest of a lounge sofa, her fingertips touching the rim of a slender crystal glass as she turns her head thoughtfully toward glowing skyline lights off-camera. Overhead rises a dark mirrored lounge ceiling trimmed with soft recessed linear amber lighting strips. Along the right flank stretch floor-to-ceiling glass panes revealing glittering distant skyscrapers across a deep sapphire night. Beneath her extends a sleek dark marble table surface reflecting pinpoint golden reflections from city lights. Warm interior bronze light counters cool midnight sapphire haze in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "leaning on sofa",
+      "1girl",
+      "solo",
+      "leaning",
+      "touching glass rim",
+      "crystal glass",
       "looking away",
-      "looking out window",
-      "off-camera gaze",
-      "plush lounge sofa",
-      "champagne flute",
-      "dark glass table",
-      "silver ice bucket",
-      "fruit bowl",
-      "cocktail napkins",
-      "brass key",
-      "condensation rings",
-      "floor-to-ceiling window",
-      "city skyline lights",
-      "warm wall sconce",
-      "abstract artwork",
-      "amber interior glow",
-      "indigo night bokeh",
-      "sparkling bubbles",
-      "glass reflections",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "luxury suite",
-      "photo background"
+      "thoughtful expression",
+      "luxury hotel lounge",
+      "floor-to-ceiling windows",
+      "city skyline",
+      "night lights",
+      "sapphire night",
+      "mirrored ceiling",
+      "linear amber lighting",
+      "plush sofa armrest",
+      "dark marble table",
+      "golden reflections",
+      "city bokeh",
+      "warm bronze light",
+      "cool midnight haze",
+      "elegant mood",
+      "quiet evening",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines against the plush armrest of a low lounge sofa in a penthouse suite, looking away toward city lights while holding a crystal champagne flute. A dark glass coffee table holds a silver ice bucket, another glass, and chilled fruit. Cocktail napkins, a brass key, and condensation rings rest on the dark surface. Tall windows reveal glittering skylines right while warm sconces line the shadowed left wall. Warm amber lamplight contrasts cool indigo city bokeh as bubbles glint softly, shot from an elevated candid wide angle.",
+    "animaCaption": "Leaning effortlessly against a plush suite sofa armrest, she touches the delicate edge of a crystal glass while turning toward glittering night skyscrapers beyond the glass. Sleek amber light strips run neatly across a dark lounge ceiling overhead. Towering floor-to-ceiling windows fill the right side above a polished dark marble tabletop glowing with soft golden evening city bokeh. Warm bronze interior light plays against deep sapphire city tones in a vertical candid view with shallow focus.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "silver champagne ice bucket beside a bowl of chilled fresh fruit",
+        "caption": "a dark mirrored ceiling trimmed with warm linear amber light strips",
         "bbox": [
-          0.58,
-          0.66,
-          0.86,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "small glowing brass wall sconce softening the dark left corner",
+        "caption": "floor-to-ceiling lounge windows framing glittering distant night skyscrapers",
         "bbox": [
-          0.18,
-          0.06,
-          0.42,
-          0.22
-        ]
-      },
-      {
-        "caption": "tall glass window reflecting warm light over sprawling city bokeh",
-        "bbox": [
-          0.1,
+          0.21,
           0.72,
-          0.6,
-          0.96
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a slender glass side lamp casting subtle bronze evening light",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a polished dark marble table reflecting golden skyline bokeh lights",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

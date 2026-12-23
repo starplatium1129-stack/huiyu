@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_data_archive",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 716,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在检索台前的人体工学椅上微微前倾，指尖轻滑发光终端屏幕，专注低头核对档案数据",
     "camera": "沿数据架通道斜侧广角拍摄，展现高耸对称的科幻档案空间",
@@ -71,28 +71,28 @@
       {
         "caption": "angled glowing archive terminal showing cyan data",
         "bbox": [
-          0.46,
-          0.36,
-          0.68,
-          0.58
+          0.45,
+          0.01,
+          0.84,
+          0.32
         ]
       },
       {
         "caption": "tall matte server stack lined with subtle status lights",
         "bbox": [
-          0.06,
-          0.04,
-          0.88,
-          0.28
+          0.03,
+          0.01,
+          0.43,
+          0.32
         ]
       },
       {
-        "caption": "metallic tablets and ceramic mug on the console",
+        "caption": "metallic tablets",
         "bbox": [
-          0.6,
-          0.64,
-          0.78,
-          0.86
+          0.45,
+          0.66,
+          0.84,
+          0.99
         ]
       }
     ]

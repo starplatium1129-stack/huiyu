@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_wedding_supine_devotion",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1405,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "仰卧在层叠柔软的雪白床榻上，墨黑长发铺散在枕面之间，微微仰头望向飘洒窗影的夜空，笑意温婉微颤。",
+    "action": "仰卧在层叠柔软的雪白床榻上，墨黑长发铺散在枕面之间，微微仰头望向飘洒窗影的夜空，笑意温婉微颤",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "Gentle high-angle oblique framing gazing softly across sprawling white linen pillows and warm bedside candle halos in deep blue stillness.",
+    "camera": "竖屏柔美斜俯角构图，突出雪白枕席与深蓝星夜静谧",
     "category": "成人私密",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -26,38 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "Reclining serenely upward against deep layers of smooth snow-white linen pillows, she lets her glossy jet-black hair fan gracefully outward like ink across pressed cotton folds. Her slender fingers curve lightly against the cool soft mattress beside her waist as her knees draw upward into a relaxed resting contour. Warm amber candlelight from a slender bedside taper softens crisp slate shadows cast by tall mullioned windows revealing a luminous midnight garden outside. Her glistening crimson eyes tilt calmly toward the drifting moonlight tracing delicate pale leaf shadows across the wall. Tender unhurried stillness fills the refined room, framed with gentle poetic delicacy.",
+    "promptProse": "She lies gently back across layered snow-white pillows, tilting her chin faintly upward toward shadowed windowpanes with a tender hesitant smile gleaming in soft silence. Far above the soft bed, an arched tall window reveals deep indigo night sky speckled faintly with quiet stars drifting past sheer drapes. At the lower left, crisp stacked linen pillows hold smooth silver shadows sculpted by cool moonbeams. At the lower right, a delicate glass votive candle pools faint amber warmth along the bedside border. Silver moonlight offsets subtle candlelit gold in an intimate vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "moonlit bedroom",
-      "midnight",
-      "reclining on bed",
-      "snow-white pillows",
-      "linen folds",
-      "jet-black hair",
-      "hair spread out",
+      "1girl",
+      "solo",
+      "lying",
+      "on back",
       "gentle smile",
-      "looking upward",
-      "off-camera gaze",
-      "crimson eyes",
-      "slender hands",
-      "bedside candle",
-      "amber candlelight",
-      "mullioned windows",
-      "leaf shadows",
-      "cool moonlight",
-      "slate-blue shadows",
-      "tender atmosphere",
-      "refined interior",
-      "high-angle oblique",
+      "looking up",
+      "looking away",
+      "tender",
+      "indoor",
+      "bedroom",
+      "night",
+      "starry sky",
+      "arched window",
+      "moonlight",
+      "white pillows",
+      "linen bedding",
+      "candlelight",
+      "glass holder",
+      "silver light",
+      "indigo sky",
+      "warm amber",
+      "quiet",
+      "romantic",
+      "serene",
+      "soft bokeh",
       "shallow depth of field",
-      "warm cool contrast",
-      "soft vignette",
-      "peaceful stillness",
-      "poetic mood",
-      "crisp linen texture",
-      "anime illustration"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -88,39 +90,39 @@
       "red eyes"
     ],
     "identityProseOverride": "Kaguya Shinomiya from Kaguya-sama: Love Is War, with loose black hair, parted bangs, sidelocks, red eyes and gently downturned eye corners",
-    "animaCaption": "Reclining serenely across layers of smooth snow-white pillows in a quiet moonlit bedroom, she lets her glossy jet-black hair fan cleanly across pressed linen folds. Slender fingers rest gently against the soft mattress while cool moonlight paints pale leaf shadows across the plaster wall. A slender bedside candle casts warm amber halos that balance the hushed midnight blues outside tall mullioned windows. Her glistening crimson eyes turn gently upward with a soft, deeply moved smile. High-angle oblique framing evokes tender quiet elegance.",
+    "animaCaption": "She rests softly supine among layered white pillows on a moonlit night, raising her gaze gently toward shadowed window mullions with a delicate tender smile. A tall arched bedroom window neatly frames the deep starry night sky across the upper edge. Crisp white pillows anchor bottom left while a small glass candle glows softly on the right. Cool silver moonbeams blend gently with warm amber flicker in a quiet vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.86,
-      0.76
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bedside candle",
+        "caption": "a tall arched balcony window framing a starry midnight sky",
         "bbox": [
-          0.34,
-          0.76,
-          0.64,
-          0.9
-        ]
-      },
-      {
-        "caption": "mullioned window",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.56,
-          0.3
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "white linen pillows",
+        "caption": "stacked crisp white linen pillows casting soft moonlight contours",
         "bbox": [
-          0.16,
-          0.18,
-          0.54,
-          0.82
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a delicate glass candle holder radiating faint golden warmth",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

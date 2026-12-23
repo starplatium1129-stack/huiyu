@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1590,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_02",
     "title": "吹雪 · 咖啡馆的空白日程",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open blank planner and latte on marble table",
+        "caption": "open blank planner",
         "bbox": [
-          0.56,
-          0.24,
-          0.92,
-          0.72
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "tall sunlit window with sycamore shadows",
         "bbox": [
-          0.06,
+          0.16,
           0.68,
-          0.64,
-          0.97
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "timber wainscoting with monochrome prints",
         "bbox": [
-          0.08,
-          0.02,
-          0.56,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

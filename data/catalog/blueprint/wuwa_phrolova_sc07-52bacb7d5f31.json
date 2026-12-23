@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc07",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3507,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐于灯球化妆镜前单手轻理长发，侧目安静端详镜中倒影",
     "adult": false,
@@ -104,7 +104,7 @@
         ]
       },
       {
-        "caption": "crystal perfume bottle and white lilies vase on counter",
+        "caption": "crystal perfume bottle on counter",
         "bbox": [
           0.64,
           0.05,

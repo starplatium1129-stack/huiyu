@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_starlit_ruins_water_touch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2559,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aurora_shadow_starlit_ruins_water_touch",
     "title": "奥萝拉 · 星穹回廊的静夜戏水",
@@ -15,77 +15,89 @@
     "action": "安静蹲坐在浸泡于浅水的古老大理石台阶边，纤细指尖轻触星光水面，微微侧目遥望星穹",
     "timeOfDay": "夜晚",
     "lighting": "璀璨深紫与青蓝色星云倒影充盈整片水面，在古白石柱表面洒下梦幻冷光",
-    "camera": "略低角度的斜侧广角抓拍，将倒映银河的水面与宏伟断柱尽数纳入画框",
+    "camera": "竖幅星夜人像构图，贴近水面的低角度侧拍，借星云倒影与浅水涟漪打造梦幻浅景深。",
     "mood": "空灵、妩媚而带有一丝孤寂沧桑感的星夜幻境",
-    "promptProse": "Kneeling gracefully on the shallowly submerged marble edge of a floating ancient sanctuary colonnade, she looks softly to the side while dipping her fingertips into a cosmic nebula reflecting pool. Smooth pale stone steps break gently beneath clear shimmering ripples carrying violet and silver starlight right near her feet. Mythical ruin details include weathered carved pillar fragments resting half-submerged, drifting translucent petals glowing faintly across the surface, and tiny beads of water shimmering along mossy stone cracks. To the left, broken fluted marble columns frame a breathtaking expanse of swirling violet and cyan galaxies overhead, while to the right curved sandstone arches vanish slowly into pale silver star-mist. Luminous cosmic reflections shine boldly against deep midnight shadows as faint iridescent ripples expand outward silently, captured in a low-angle three-quarter candid wide shot with sweeping depth of field.",
+    "promptProse": "She crouches serenely atop shallow submerged marble steps beside the starlit ruin pool, extending one delicate fingertip down to skim luminous water ripples while tilting her head calmly off-camera toward the glowing horizon. High across the upper frame, an expansive cosmic night sky unfolds in swirling ribbons of deep indigo, pale cyan, and shimmering starlit nebula clouds. Along the left side, a broken fluted marble column rises quietly from the glassy pool above delicate concentric silver ripples expanding outward. Across the lower foreground, mirror-smooth shallow water reflects scattered constellations cleanly over weathered pale stone edges. Cool celestial cyan starlight balances subtle warm pearl reflections on the marble, captured from a candid low vertical angle with shallow depth of field.",
     "promptTokens": [
-      "cosmic ruins",
-      "floating sanctuary",
-      "marble colonnade",
-      "kneeling",
-      "looking to the side",
-      "reflecting pool",
-      "warm water",
-      "water ripples",
-      "pillar fragments",
-      "glowing petals",
-      "fluted columns",
-      "curved arches",
-      "swirling nebula",
-      "violet galaxy",
-      "cyan stars",
-      "silver mist",
+      "1girl",
+      "solo",
+      "crouching",
+      "touching water",
+      "looking sideways",
+      "off-camera gaze",
+      "starlit ruins",
       "night",
-      "cosmic glow",
-      "midnight shadows",
-      "ethereal reflections",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "fantasy ruins",
-      "wistful mood"
+      "nebula sky",
+      "indigo cosmos",
+      "marble steps",
+      "broken column",
+      "water ripples",
+      "reflective pool",
+      "submerged stone",
+      "mirror water",
+      "star reflections",
+      "celestial hush",
+      "cool cyan starlight",
+      "warm pearl highlights",
+      "low angle",
+      "candid realism",
+      "portrait framing",
+      "ethereal night",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "Kneeling on the submerged marble edge of a floating ancient colonnade, she looks sideways while dipping her fingertips into a cosmic reflecting pool. Smooth stone steps shimmer beneath clear ripples reflecting violet starlight. Carved pillar fragments, glowing drifting petals, and mossy stone cracks dot the shallow water. Broken fluted columns frame swirling violet and cyan galaxies on the left, while curved arches fade into silver mist on the right. Luminous cosmic glow dances against midnight shadows, framed in a low-angle candid wide shot.",
+    "animaCaption": "In a dreamy vertical night portrait, she crouches softly on shallow submerged marble steps, fingertips skimming delicate silver ripples across a reflective ruin pool while glancing sideways off-camera toward the starry horizon. A vast cosmic sky arches across the upper frame filled with shimmering indigo nebula clouds. To the left, a weathered broken marble column rises quietly above expanding concentric ripples across the still surface. Glass-like shallow water below mirrors twinkling constellations, blending cool cyan starlight with faint warm pearl tones in shallow depth of field.",
     "characterId": "aurora_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.84,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "broken fluted marble column rising from pool",
+        "caption": "vast cosmic night sky brimming softly with luminous nebula clouds",
         "bbox": [
-          0.06,
-          0.04,
-          0.68,
-          0.24
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "curved sandstone arch fading into star-mist",
+        "caption": "broken fluted marble column rising silently from reflective pool",
         "bbox": [
-          0.12,
-          0.72,
-          0.72,
-          0.96
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "cosmic nebula reflecting pool with ripples",
+        "caption": "concentric silver water ripples expanding gently around submerged steps",
         "bbox": [
-          0.68,
-          0.26,
-          0.9,
-          0.68
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "shallow mirror-smooth pool reflecting twinkling indigo starlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

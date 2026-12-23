@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_daily_desk_sticker",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1991,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hiuchidani_mei_daily_desk_sticker",
     "title": "火打谷爱衣 · 课桌上的猫咪贴纸",
@@ -79,28 +79,28 @@
       {
         "caption": "small cat sticker",
         "bbox": [
-          0.36,
-          0.56,
-          0.5,
-          0.68
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "wooden student desk",
         "bbox": [
-          0.62,
-          0.16,
-          0.94,
-          0.78
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sliding classroom window",
         "bbox": [
-          0.08,
-          0.66,
-          0.68,
-          0.98
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

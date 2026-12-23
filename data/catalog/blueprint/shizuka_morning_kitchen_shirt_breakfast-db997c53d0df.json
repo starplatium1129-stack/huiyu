@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_morning_kitchen_shirt_breakfast",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2249,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shizuka_morning_kitchen_shirt_breakfast",
     "characterId": "shizuka_hiratsuka",
@@ -69,7 +69,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "heavy dark frying pan with sizzling bacon and metal tongs",
+        "caption": "heavy dark frying pan with sizzling bacon",
         "bbox": [
           0.56,
           0.58,
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "folded newspaper and pepper grinder on sunlit stone counter",
+        "caption": "folded newspaper",
         "bbox": [
           0.64,
           0.74,

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ayase_aragaki_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3468,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ayase_aragaki_lingerie_whisper",
     "characterId": "ayase_aragaki",
     "title": "新垣绫濑 · 抱枕后的微羞静坐",
     "category": "私密内衣",
     "action": "跪坐在柔软床榻上双手抱紧心形软枕，略微偏头把视线投向床头桌面",
-    "location": "柔和暖灯映照的少女房间地毯与床榻一角",
+    "location": "柔和暖灯映照的少女房间床榻一角",
     "timeOfDay": "晚间",
     "lighting": "柔和的吸顶暖白光与床头粉调台灯叠加，阴影轻浅自然",
-    "camera": "略高于视平线的侧向三分之二广角，前景地毯绒毛微虚",
+    "camera": "竖构图微俯近景，柔焦浅景深烘托暖灯与床面层次",
     "mood": "略带羞涩戒备、清新日常的晚间居所氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "柔和的室内暖灯照亮铺着厚绒地毯的客宿角落，她屈膝跪坐在床榻边缘，双手轻轻抱住一只心形软枕挡在身前，微红的脸颊略微别向一旁，目光落在床头闹钟与散落的杂志上。",
     "outfitId": "sheer_violet_silk_slip_nightgown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,72 +37,74 @@
       "tsundere_warning"
     ],
     "promptTokens": [
-      "kneeling on bed",
+      "1girl",
+      "solo",
+      "kneeling",
+      "on bed",
       "hugging pillow",
-      "looking sideways",
+      "heart-shaped cushion",
+      "head tilt",
       "looking away",
-      "gazing aside",
-      "heart-shaped pillow",
-      "pastel quilt",
-      "folded throw blanket",
-      "cream headboard",
-      "fashion magazines",
-      "digital alarm clock",
-      "ceramic tray",
-      "shag rug",
-      "wooden study desk",
-      "pencil cup",
-      "cream window blinds",
-      "bedside nightstand",
-      "warm indoor light",
-      "pastel color palette",
-      "soft shadows",
-      "cozy bedroom",
-      "neat clutter",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "looking aside",
+      "bedroom",
+      "warm lighting",
+      "pendant lamp",
+      "nightstand",
+      "ceramic lamp",
+      "woven carpet",
+      "wooden bed frame",
       "evening",
-      "photo background"
+      "twilight",
+      "amber glow",
+      "cool shadows",
+      "high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "detailed textures",
+      "cozy interior"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels carefully on the cushioned bed edge, hugging a plush heart-shaped pillow close against her chest while turning her face sideways to look toward a cluttered nightstand. Softly pleated pastel quilts and a folded woven throw blanket rest behind her along the cream headboard. Everyday bedroom details include a stack of glossy fashion magazines, a small digital alarm clock, and a ceramic hairbrush tray. On the left a plush shag rug meets a low wooden study desk holding a pastel pencil cup, while to the right cream blinds cover a dark evening window. Gentle warm room light softens the pastel tones against subtle corner shadows as a loose magazine page curls slightly in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She kneels on the soft bed edge, hugging a plush heart-shaped pillow while turning her head away toward the bedside table. Pastel quilted bedding and a folded throw blanket gather behind her along the cream headboard. Everyday clutter includes stacked fashion magazines, a digital alarm clock, and a small ceramic tray. On the left a thick shag rug borders a low wooden desk, while closed cream blinds frame the dark window on the right. Soft warm indoor lighting balances gentle shadows as a magazine page lifts slightly in a slightly elevated candid wide shot.",
+    "promptProse": "Kneeling upright on a plush quilted mattress, she hugs a soft heart-shaped cushion tightly against her chest with both arms, her chin tilted slightly aside while her shy gaze drifts toward the nightstand off-frame. Above her, warm amber light radiates from a pleated paper pendant shade suspended against a matte cream ceiling. Below on the lower left, a smooth ceramic table lamp base rests securely on the pale oak bedside ledge beside a folded linen mat. Along the lower right, thick woven beige carpet fibers meet the curved wooden corner of the low bed frame in soft focus. Warm bedside tungsten glows against cool twilight shadows in a slightly high-angle vertical candid framing with shallow depth of field.",
+    "animaCaption": "In a vertical candid frame, she kneels on a soft quilted mattress while hugging a plump heart-shaped cushion with both hands. Her head turns slightly aside so her gentle gaze rests on the wooden nightstand beyond the frame. Above her hangs a warm paper pendant shade casting diffused amber tones over the pale bedroom wall. Along the bottom edge sit a ceramic bedside lamp base on oak wood and textured woven carpet fibers beside the bed frame. Warm interior lamplight balances cool evening shadows under a shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.32,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "nightstand with magazines and digital clock",
+        "caption": "warm pleated paper pendant lamp shade hanging against a cream ceiling",
         "bbox": [
-          0.46,
-          0.69,
-          0.9,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "low wooden study desk with pencil cup",
+        "caption": "smooth ceramic bedside lamp base on a pale oak ledge",
         "bbox": [
-          0.34,
-          0.04,
-          0.82,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "closed cream window blinds",
+        "caption": "thick woven beige carpet edge beside a low wooden bed corner",
         "bbox": [
-          0.04,
-          0.72,
-          0.44,
-          0.96
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

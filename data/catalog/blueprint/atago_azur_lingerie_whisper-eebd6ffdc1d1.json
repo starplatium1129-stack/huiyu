@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3447,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "atago_azur_lingerie_whisper",
     "characterId": "atago_azur",
-    "title": "爱宕 · 榻榻米上的膝枕召唤",
+    "title": "爱宕 · 榻榻米上的静夜浅笑",
     "category": "私密内衣",
-    "action": "侧身跪坐在铺着羽绒褥子的榻榻米上，睡袍领口微敞露出优美的锁骨，单手拍着自己丰腴修长的大腿，眼波流转带着宠溺诱人的笑意",
-    "location": "重樱风格指挥官休息室的障子门前",
+    "action": "侧身端雅跪坐在铺着软垫的榻榻米上，一手轻抚身侧垫沿，另一手轻托下巴侧望障子门外月光温柔微笑",
+    "location": "和风休息室障子门前的温暖榻榻米角落",
     "timeOfDay": "深夜",
     "lighting": "纸质障子门内透射出的昏黄暖灯，与榻榻米上的月影相映，弥漫着浓郁的荷尔蒙与温柔乡气息",
-    "camera": "high angle, 极度撩人的微俯视角，将丰腴修长的黑丝/白嫩双腿与犬耳大姐姐的包容展现到极致",
+    "camera": "竖幅平视偏低构图，浅景深凸显木质拉门与柔和灯影，暖黄纸灯与冷蓝月光柔和对比",
     "mood": "成熟包容、极致诱惑、宠溺至极的大姐姐膝枕",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜的重樱风格指挥官套房。爱宕解下厚重的军服佩刀，换上一袭绯红半透的大花真丝和风睡袍。她侧身跪坐在厚实的羽绒被褥旁，睡袍前襟半敞，犬耳惬意地前后抖动，大尾巴在榻榻米上轻抚。她含笑凝望着满身疲惫的你，玉手轻轻拍了拍自己丰腴温热的大腿——「辛苦了呢，指挥官～今晚的工作终于结束了吗？快过来……姐姐的膝枕随时都为你准备着哦。今晚就什么都不要想，在姐姐怀里好好睡一觉吧♡」",
     "outfitId": "sakura_crimson_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,76 @@
       "high_angle"
     ],
     "promptTokens": [
-      "high angle",
-      "indoors",
-      "bedroom",
-      "night",
-      "moonlight",
-      "warm lighting",
+      "1girl",
+      "solo",
       "kneeling",
-      "smile",
-      "crimson kimono robe",
-      "patting lap",
-      "kneeling on tatami",
-      "voluptuous",
-      "seductive smile"
+      "tatami room",
+      "floor cushion",
+      "tender smile",
+      "looking away",
+      "cedar lattice",
+      "shoji screen",
+      "moonlight",
+      "lacquered table",
+      "paper lantern",
+      "warm amber glow",
+      "cool blue night",
+      "traditional charm",
+      "serene poise",
+      "evening calm",
+      "soft shadows",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "woven textures",
+      "quiet night",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful warmth",
+      "refined grace"
     ],
     "negativeTokens": [],
-    "promptProse": "Atago creating an irresistible haven of comfort late at night in a traditional Japanese tatami chamber. She wears an intoxicating crimson sheer silk kimono robe adorned with painted sakura blooms, loosely draped to reveal her radiant neckline. Patting her lap with an affectionate, indulgent smile while her black dog ears twitch happily, she beckons the Commander to rest his weary head.",
-    "animaCaption": "Atago creating an irresistible haven of comfort late at night in a traditional Japanese tatami chamber. She wears an intoxicating crimson sheer silk kimono robe adorned with painted sakura blooms, loosely draped to reveal her radiant neckline.",
+    "promptProse": "She sits poised sideways on a thick quilted floor cushion over woven tatami, anchoring one palm gently upon the plush mat rim while resting her chin lightly near her fingers and gazing aside toward the lantern-lit shoji with a tender smile. Overhead, neat cedar latticework joins pale paper shoji transom panels diffusing soft indigo moonlight quietly inward. At the bottom-left corner, a low black lacquered table reflects muted amber warmth from across the room. At the bottom-right corner, a freestanding paper floor lantern glows steadily in peaceful dim shadow. Warm golden paper-lantern glow counters cool indigo moonlight outside in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits gracefully angled on a thick cushioned tatami mat, bracing one palm calmly on the floor pad and resting her other hand softly beside her cheek while smiling warmly off-frame toward soft shoji glow. Overhead, cedar ceiling trim borders cool pale moonlit transom panels. A black lacquered low table sits in the bottom-left corner opposite a glowing paper floor lantern on the bottom-right. Warm amber lantern radiance opposes cool blue twilight tones in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale moonlit shoji transom",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "low black lacquered table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glowing square paper lantern",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

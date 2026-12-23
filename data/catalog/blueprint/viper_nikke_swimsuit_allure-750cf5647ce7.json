@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3449,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "viper_nikke_swimsuit_allure",
     "characterId": "viper_nikke",
-    "title": "毒蛇 · 霓虹水吧台前的心跳陷阱",
+    "title": "毒蛇 · 霓虹水吧台的夜色微醺",
     "category": "夏日海滩",
-    "action": "侧身斜坐在水吧半浸水中的旋转高脚椅上，一只修长玉腿勾在椅脚，单手撑腮，另一只手端着装饰着樱桃的粉红鸡尾酒，金发垂落胸前，桃粉眼眸带着极致诱惑的蜜意凝视",
-    "location": "海滨俱乐部奢华水上露天吧台高脚凳",
+    "action": "侧坐在半浸水中的旋转高脚椅上，单手轻撑面颊，另一手端持装饰樱桃的粉红鸡尾酒杯置于大理石台沿，斜眸微笑",
+    "location": "夜晚海滨俱乐部奢华露天水上吧台高脚凳",
     "timeOfDay": "夜晚",
     "lighting": "吧台粉紫霓虹与水底射灯交相辉映，肌肤泛着晶莹光泽",
-    "camera": "dutch angle, three-quarter close-up",
+    "camera": "低机位宽幅横构图，水面霓虹倒影晃动，暖桃粉与冷青水色对比",
     "mood": "极致魅惑、撩人危险、甜蜜陷阱",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "水上俱乐部流光溢彩的午夜吧台。毒蛇换上魅惑毒粉蛇纹高叉挂脖细带比基尼，斜倚在池中高脚转椅上。她单手托腮，摇晃着红樱桃鸡尾酒，金发披肩，粉晶般的眸子里闪烁着致命而甜蜜的挑逗光芒，用蜜糖般的声音向你布下无人能逃的夏夜陷阱。",
     "outfitId": "sweet_summer_halter_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,27 +40,74 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long wavy pink hair",
-      "green eyes",
-      "neon pink snakeskin bikini",
-      "gold string ties",
-      "rhinestone waist chain",
+      "horizontal composition",
+      "wide shot",
       "sitting",
+      "bar stool",
       "pool bar",
-      "holding cocktail",
-      "leaning chin on hand",
-      "pool lights",
-      "violet neon lighting",
-      "seductive smile",
-      "sultry night",
-      "dutch angle",
-      "three-quarter view",
-      "close-up"
+      "cocktail",
+      "glass",
+      "resting chin",
+      "smile",
+      "looking away",
+      "neon lights",
+      "night",
+      "water reflection",
+      "marble counter",
+      "palm tree",
+      "resort",
+      "warm and cool contrast",
+      "outdoor",
+      "atmospheric",
+      "relaxed",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "glamorous",
+      "side view",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a sultry dutch-angle three-quarter close-up along a luxury swim-up pool bar glowing with violet neon reflections, Viper wears her holographic neon-pink snakeskin bikini with metallic gold ties and a sparkling waist chain. Propping her chin upon her hand beside a garnished pink cocktail, her wavy pink hair framing her face, she locks eyes with an intoxicating, playfully dangerous smile.",
-    "animaCaption": "Framed in an intoxicating dutch-angle three-quarter close-up at a violet-lit swim-up pool bar at night, Viper lounges in her holographic neon-pink snakeskin string bikini and rhinestone waist chain, resting her chin on one palm beside a pink cocktail with a dangerously sweet smile.",
+    "promptProse": "She sits angled gracefully atop a chrome swivel stool half-submerged in the glowing pool bar, resting her chin lightly in one palm while steadying the stem of a chilled pink cocktail glass atop the wet marble counter with her other hand, smiling alluringly sideways. Vibrant coral and magenta neon tube reflections ripple continuously across glassy night water lapping quietly around the stool base. Backlit frosted glass bottles align smoothly inside a curved stone bar cove framed by swaying silhouette palm fronds. Cool starlit ocean darkness expands far behind the low cabana edge under thin silvery drifting coastal clouds. Warm neon rose highlights contrast against cool electric cyan pool glow in candid wide horizontal framing with shallow depth of field.",
+    "animaCaption": "She sits sideways on a chrome bar stool anchored inside an illuminated pool bar, chin propped smoothly on one palm while her other hand steadies a cherry-garnished pink cocktail glass on the marble ledge. Neon magenta and turquoise lights ripple softly across the dark glistening pool surface around her. Swaying palm leaves and glowing backlit bottles soften gracefully inside the open-air night lounge. Warm rose neon bounce balances cool cyan water shadows in candid wide framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved backlit glass bottle bar shelf",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "swaying dark silhouette tropical palm leaf",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "neon-rippled cyan pool bar water surface",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

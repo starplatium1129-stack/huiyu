@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_balcony_wine_night_city",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 370,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "haruno_balcony_wine_night_city",
     "title": "雪之下阳乃 · 深夜阳台的霓虹与酒杯",
@@ -13,10 +13,10 @@
     "outfitId": "elegant_evening_gown",
     "description": "深夜豪华高层公寓的观景阳台上，她微倚玻璃护栏轻晃高脚杯，侧身望向脚下流动的霓虹灯海。",
     "location": "豪华高层公寓玻璃观景阳台旁",
-    "action": "微倚玻璃阳台护栏单手轻摇红酒杯，侧目望向远方城市霓虹。",
+    "action": "微倚玻璃阳台护栏单手轻摇红酒杯，侧目望向远方城市霓虹灯海",
     "timeOfDay": "深夜",
     "lighting": "室内暖白灯带透过玻璃门映出柔光，城市蓝紫霓虹在杯壁折射星点。",
-    "camera": "略低角度四分之三广角抓拍，霓虹光斑在远景大面积柔焦。",
+    "camera": "竖构图阳台斜侧微仰中近景，浅景深虚化远方高层灯海与玻璃护栏，凸显城市垂直纵深",
     "mood": "洒脱、通透、带着深夜都市独有的微凉与张力。",
     "sceneTags": [
       "balcony",
@@ -30,38 +30,40 @@
       "mature_female",
       "melancholy"
     ],
-    "promptProse": "She leans effortlessly against a frameless glass terrace guardrail high above the sleeping metropolis, tilting a crystal goblet gently while looking sideways across dazzling neon skylines. On a sleek dark-slate side table sit a dark vintage bottle, a folded linen cloth, and a polished stainless ice bucket gleaming softly in night glow. Crisp modern details texture the balcony tiles, including light moisture beading on the glass rim, a round condensation ring on slate, and distant red taillight trails far below. To the left slide open dark-framed balcony doors glowing with restrained amber living-room light, while towering illuminated skyscrapers scatter violet and gold bokeh across the background right. Cool midnight neon reflections play vividly across crystal glass against warm interior highlights as high-altitude breezes drift softly, shot from a low-angle three-quarter view, candid wide shot with cinematic bokeh depth.",
+    "promptProse": "She leans her forearm gracefully along the brushed-metal railing, gently swirling a crystal wine glass held securely by its stem while glancing sideways across glittering distant skyline lights. Above her, dark indigo night clouds drift high above faint blurred skyscraper rooftops reaching skyward. On the left edge, sleek transparent glass balustrade panels mirror tiny amber city dots, while the right edge shows cool concrete balcony pillar masonry fading into shadow. Across the bottom strip, dark porcelain outdoor deck tiles anchor the frame cleanly beneath the night breeze. Warm amber wine-glass reflections contrast sharply against cool cobalt city bokeh from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "luxury high-rise balcony",
-      "frameless glass rail",
-      "leaning against rail",
-      "looking out over city",
-      "crystal goblet",
-      "dark slate table",
-      "dark glass bottle",
-      "folded linen cloth",
-      "stainless ice bucket",
-      "moisture beads",
-      "condensation ring",
-      "distant taillights",
-      "glass balcony doors",
-      "warm living-room glow",
-      "neon skyscrapers",
-      "violet gold bokeh",
-      "high-altitude breeze",
-      "urban nightscape",
-      "cool neon reflection",
-      "warm interior contrast",
-      "sophisticated cool mood",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
+      "1girl",
+      "solo",
+      "leaning",
+      "balcony railing",
+      "holding glass",
+      "wine glass",
+      "side glance",
+      "looking away",
+      "poised smile",
+      "late night",
+      "high rise",
+      "city skyline",
+      "neon bokeh",
+      "indigo sky",
+      "glass balustrade",
+      "concrete pillar",
+      "porcelain tile",
+      "night breeze",
+      "warm amber glint",
+      "cool cobalt blue",
+      "urban luxury",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "modern architecture",
-      "crisp reflections"
+      "soft bokeh",
+      "moody elegance",
+      "crisp"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,39 +74,48 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans against a frameless glass terrace rail above the city, tilting a crystal goblet while watching neon skylines. A dark-slate table holds a vintage bottle, a folded linen cloth, and a stainless ice bucket nearby. Glass moisture beads, slate condensation rings, and distant taillight trails enrich the sleek overlook. Amber living-room doors glow on the left, while illuminated skyscrapers scatter violet bokeh across background right. Midnight neon glints off crystal against warm interior light, captured in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "A cinematic vertical composition frames her leaning gracefully against a high-rise balcony rail, swirling a stemmed crystal wine glass casually while gazing sideways across glowing city lights. Dark midnight sky and distant skyscraper tops span the upper frame. Glass railing panels border the left edge, a dark concrete pillar closes the right, and matte porcelain deck tiles run across the bottom strip. Warm amber reflections pop against cool cobalt urban bokeh, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.27,
-      0.89,
-      0.56
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "dark-slate table holding vintage bottle and stainless ice bucket",
+        "caption": "dark indigo sky above blurred rooftops",
         "bbox": [
-          0.54,
-          0.6,
-          0.8,
-          0.82
-        ]
-      },
-      {
-        "caption": "amber-lit living-room balcony doors glowing behind glass",
-        "bbox": [
-          0.12,
+          0.01,
           0.03,
-          0.6,
-          0.2
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "illuminated skyscraper skyline melting into violet bokeh",
+        "caption": "transparent glass balcony railing panel edge",
         "bbox": [
-          0.16,
-          0.64,
-          0.48,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "dark concrete balcony pillar masonry corner",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "matte dark porcelain outdoor balcony tiles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

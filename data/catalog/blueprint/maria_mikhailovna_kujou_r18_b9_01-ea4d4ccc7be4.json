@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_01",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 804,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "跪坐在柔软的浅色绒毯上，身体微前倾，单手轻捧温热陶杯，视线投向炉膛火光",
+    "action": "跪坐在柔软浅色绒毯上，身体微前倾，单手轻捧温热陶杯，视线投向炉膛火光。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "微低角度四分之三宽幅构图，烘托居家冬夜的治愈感",
+    "camera": "竖屏微低斜侧抓拍，借前景地毯绒面与炉膛火光营造冬夜居家暖意，浅景深。",
     "category": "私密依偎",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -26,37 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cream_hearth_cardigan",
-    "promptProse": "She kneels comfortably on a thick woven rug before a crackling stone fireplace, looking to the side toward the dancing amber flames while cradling a warm ceramic mug. A folded wool throw blanket, a brass poker holder, and stacked birch logs rest beside the brick hearth. Scattered pine cones, a small dish of dried orange slices, and an open paperback book clutter the low wooden coffee table edge. On the left, tall double-glazed windows show gentle snowfall drifting past frosted glass, while on the right, cream armchairs and a softly lit bookshelf settle into quiet dusk shadow. Rich orange firelight contrasts against cool slate-blue winter night outside as tiny embers drift upward in a low-angle three-quarter wide shot.",
+    "promptProse": "She kneels gently on a thick cream-toned wool rug, leaning slightly forward as both hands cradle a warm ceramic mug while her gaze rests quietly on the flickering hearth fire off to the side. Above her, a matte plaster mantelpiece displays tall tapered candles beside framed winter sketches beneath dim ceiling shadows. Along the mid-right side, stacked birch logs sit tucked inside a forged iron hearth rack glowing orange at the edges. Across the lower foreground, plush woven rug fibers catch shifting golden firelight beside a folded knit throw. Rich amber hearth light contrasts warmly with cool slate winter shadows in a vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "looking to the side",
-      "stone fireplace",
-      "crackling flames",
-      "woven rug",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "winter night",
+      "fireplace hearth",
+      "cream wool rug",
       "ceramic mug",
-      "folded wool blanket",
+      "warm beverage",
       "birch logs",
-      "brass fire tools",
-      "wooden coffee table",
-      "pine cones",
-      "dried orange slices",
-      "open paperback",
-      "frosted window",
-      "falling snow",
-      "cream armchair",
-      "bookshelf",
-      "orange firelight",
-      "slate-blue night",
-      "rising embers",
-      "winter evening",
+      "iron rack",
+      "flickering fire",
+      "mantelpiece",
+      "tapered candles",
+      "kneeling pose",
+      "holding mug",
+      "off camera gaze",
+      "candid framing",
+      "amber light",
+      "cool shadows",
       "cozy living room",
-      "soft shadows",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "photo background"
+      "soft texture",
+      "golden reflections",
+      "quiet evening",
+      "home warmth",
+      "gentle bokeh",
+      "intimate mood",
+      "woven fibers",
+      "hearth glow",
+      "serene night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "adult",
@@ -71,40 +74,49 @@
       "rug"
     ],
     "timeOfDay": "night",
-    "title": "玛夏 · 冬夜壁炉地毯旁的暖意依偎",
-    "animaCaption": "She kneels on a plush woven rug before a lit stone fireplace, looking sideways at amber flames while holding a ceramic mug. A folded wool blanket, brass fire tools, and birch logs rest beside the hearth. Pine cones, dried orange slices, and a paperback book clutter the low coffee table. Frosty windows on the left reveal quiet falling snow, while armchairs and bookshelves recede rightward. Warm firelight contrasts with cool blue winter dusk as glowing sparks rise gently in a low-angle three-quarter wide shot.",
+    "title": "冬夜壁炉地毯旁的暖意依偎",
+    "animaCaption": "Kneeling calmly upon a plush pale rug, she holds a steaming ceramic mug close while gazing quietly toward the open hearth fireplace. A matte painted mantelpiece above holds tall cream candles beneath soft evening room shadows. Crackling pale birch logs rest inside a dark forged iron grate along the right side of the frame. Thick woven rug fibers absorb golden firelight across the lower foreground edge. Warm amber embers balance the cool winter darkness in a cozy vertical shot.",
     "mossCharacterBox": [
-      0.28,
-      0.3,
-      0.86,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Stone hearth with glowing birch logs and brass fire tools",
+        "caption": "cream plaster fireplace mantelpiece holding tall unlit taper candles",
         "bbox": [
-          0.22,
-          0.7,
-          0.82,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Frosted double-glazed window overlooking drifting night snow",
+        "caption": "stacked pale birch firewood logs tucked inside iron rack",
         "bbox": [
-          0.1,
-          0.04,
-          0.56,
-          0.26
-        ]
-      },
-      {
-        "caption": "Low wooden coffee table holding book and ceramic dish",
-        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.08,
+          0.99
+        ]
+      },
+      {
+        "caption": "glowing orange brick fireplace hearth edged with ash",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "thick plush cream wool rug lit by golden firelight",
+        "bbox": [
           0.88,
-          0.3
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_morning_light",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 450,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "emilia_rezero_r18_morning_light",
     "title": "爱蜜莉雅 · 晨光寝宫的初醒时刻",
@@ -15,7 +15,7 @@
     "action": "坐在宽大的雕花床沿轻轻揉着眼睛，神态带着刚醒的慵懒与柔和，望向洒满金色晨光的窗畔。",
     "timeOfDay": "清晨",
     "lighting": "清亮柔和的金色晨光穿过长纱窗帘洒满地毯与床褥，角落保留浅紫蓝色清凉暗影",
-    "camera": "略低斜侧近景，以床幔与花瓶前景营造梦幻柔和感",
+    "camera": "竖幅斜侧近景构图，沿沐浴晨光的床沿向明亮高窗延伸，虚化顶部飘逸窗幔与下方软枕书册，突出通透金色朝光",
     "mood": "纯净、朦胧、静谧高雅的清晨苏醒气息",
     "sceneTags": [
       "royal_bedroom",
@@ -29,39 +29,41 @@
       "horizontal_composition",
       "depth_of_field"
     ],
-    "promptProse": "She sits peacefully along the plush edge of a grand carved bed, raising one hand sleepily near her eyes while gazing toward the sunlit window off-camera. Billowing sheer bed drapes gathered loosely around tall wooden posts, an ornate porcelain pitcher on a marble nightstand, and a small glass vase of fresh white lilies anchor the space. A folded linen throw, an open storybook face down, a stray silver haircomb, and soft floor cushions rest naturally nearby. On the left towering arched windows flood the room with gentle morning light through gauzy curtains, on the right gilded wall molding frames a delicate dressing mirror, and in the background a painted double door sits quietly in cool shade. Pure golden sunrise rays contrast delicately with pale lavender interior shadows as sheer drapery billows softly in the breeze, shot from a candid angled perspective.",
+    "promptProse": "She sits drowsily along the edge of a broad carved bed, gently rubbing one eye with her curled knuckles while her soft waking gaze drifts sideways toward bright morning sunlight flooding the floor. Overhead billow airy pale curtains drawn wide across tall arched windowpanes washed in gold. At the lower left rests a small glass water carafe placed steadily on a pale marble nightstand. Down at the lower right corner sits a plump embroidered cushion pressed softly into the thick mattress. Bright warm morning sunlight contrasts gently with cool pale blue shadow hollows under the pillows, shot from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "sleepy morning gesture",
-      "looking at window",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on bed",
+      "rubbing eye",
+      "sleepy expression",
+      "looking sideways",
       "off-camera gaze",
-      "gentle drowsy expression",
-      "grand palace bedroom",
-      "carved wooden bed",
-      "sheer canopy drapes",
+      "just woken up",
+      "carved bed",
+      "airy curtains",
+      "arched window",
+      "golden sunlight",
+      "glass carafe",
       "marble nightstand",
-      "porcelain water pitcher",
-      "white lilies vase",
-      "folded linen throw",
-      "open storybook",
-      "silver haircomb",
-      "plush floor cushions",
-      "tall arched windows",
-      "gauzy morning curtains",
-      "gilded wall molding",
-      "dressing mirror",
-      "painted double doors",
-      "golden morning sunlight",
-      "pale lavender shadows",
-      "billowing sheer drapery",
-      "pure serene mood",
-      "fantasy palace",
-      "candid angled framing",
+      "plump cushion",
+      "morning",
+      "classic bedroom",
+      "warm morning light",
+      "cool pale shadows",
+      "bright interior",
+      "indoors",
+      "fresh mood",
+      "natural light",
+      "candid angle",
       "shallow depth of field",
-      "cinematic indoor"
+      "soft bokeh",
+      "airy atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -70,39 +72,39 @@
     "adultArtistHint": "@atdan",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "She sits along the edge of a grand carved bed, brushing one hand sleepily near her eyes while gazing softly toward the bright morning window. Sheer bed drapes, a porcelain pitcher on a marble nightstand, and a vase of white lilies frame the spot. A folded throw, face-down storybook, silver comb, and floor cushions add gentle morning clutter. Tall arched windows shine on the left, a dressing mirror sits on the right, and painted doors wait behind in shade. Golden dawn rays meet soft lavender shadows and billowing curtains from a candid angle.",
+    "animaCaption": "She sits sleepily on the edge of a tall ornate bed, lightly rubbing one eye with her hand as her gentle face angles toward crisp golden sunlight pouring across the chamber. Above her, tall drawn curtains flank wide arched morning windows. Below on the left sits a clear glass carafe upon a nightstand, and on the right rests a soft plump cushion on the mattress. Warm sunrise brilliance balances cool airy shadows in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "marble nightstand holding a porcelain water pitcher and vase of white lilies",
+        "caption": "tall arched morning windows framed by airy drawn curtains",
         "bbox": [
-          0.52,
-          0.66,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "tall arched windows veiled in glowing sheer curtains on the left",
-        "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.28
-        ]
-      },
-      {
-        "caption": "gilded wooden bedpost draped with sheer flowing canopy curtains on the upper right",
-        "bbox": [
+          0.01,
           0.04,
-          0.66,
-          0.44,
-          0.94
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "clear glass water carafe resting on marble nightstand",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plump embroidered cushion nestled smoothly on thick mattress",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

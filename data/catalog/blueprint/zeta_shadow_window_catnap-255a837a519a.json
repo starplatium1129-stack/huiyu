@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_window_catnap",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2814,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "zeta_shadow_window_catnap",
     "characterId": "zeta_shadow",
@@ -65,19 +65,19 @@
       {
         "caption": "sunlit window with rooftops",
         "bbox": [
-          0.04,
-          0.06,
-          0.52,
-          0.94
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       },
       {
         "caption": "plush cushioned window seat",
         "bbox": [
-          0.58,
-          0.04,
-          0.98,
-          0.96
+          0.62,
+          0.72,
+          0.97,
+          0.99
         ]
       }
     ]

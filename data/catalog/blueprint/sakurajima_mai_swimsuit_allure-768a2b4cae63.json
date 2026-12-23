@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3207,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sakurajima_mai_swimsuit_allure",
     "characterId": "sakurajima_mai",
@@ -82,28 +82,28 @@
       {
         "caption": "weathered concrete breakwater railing along sea",
         "bbox": [
-          0.48,
-          0,
-          0.72,
-          1
+          0.57,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sinking crimson sun glowing over shimmering ocean swells",
         "bbox": [
-          0.06,
-          0.52,
-          0.48,
-          1
+          0.16,
+          0.6,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "distant harbor lamps turning on along curved seawall",
         "bbox": [
-          0.36,
-          0.02,
-          0.58,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.22
         ]
       }
     ]

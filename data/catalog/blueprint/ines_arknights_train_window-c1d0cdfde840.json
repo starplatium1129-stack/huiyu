@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_train_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2868,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ines_arknights_train_window",
     "characterId": "ines_arknights",
@@ -16,7 +16,7 @@
     "action": "坐于靠窗深色座椅单手托腮，沉静望向车窗外飞快后退的旷野田地与远山",
     "timeOfDay": "白日",
     "lighting": "明亮白昼日光从车窗斜射进入，在桌面与过道留下移动的明暗光斑",
-    "camera": "斜侧角近景抓拍，前景窗台纸杯与玻璃反光交叠",
+    "camera": "竖构图偏左坐姿取景，右侧大片展开列车宽窗与飞驰旷野，下方带出木纹小桌板边缘",
     "mood": "冷静悠远、旅途沉思",
     "sceneTags": [
       "sitting",
@@ -26,42 +26,42 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Sitting relaxed in the dark green window seat of the quiet passenger carriage, she rests her chin softly against one curled palm and gazes outward across rolling fields drifting past the glass. The narrow wooden fold-down tray beside her supports a paper coffee cup, a small folded route map, and a dark metallic lighter. Subtle travel clutter includes a worn canvas satchel tucked beside the radiator rail, a crumpled ticket stub, and a brass curtain hook glinting faintly. To the left, panoramic golden meadows and distant blue ridges glide past blurred power poles, while empty rows of upholstered seats retreat down the shaded carriage aisle on the right background. Crisp afternoon window glare meets cool cabin shadows as subtle motion blurs the scenery in a candid angled shot.",
-    "animaCaption": "She sits quietly in the window seat of the slow train carriage, resting her chin on her hand as she watches open countryside drift past. A narrow wooden tray table holds a paper coffee cup, folded route map, and dark metal lighter. A canvas satchel near the wall rail, crumpled ticket stub, and brass curtain hook add lived-in travel texture. Rolling golden fields pass outside the left window while empty green seats recede down the shaded aisle to the right. Bright sunlight contrasts with cool interior shade as scenery blurs gently past in a candid angled frame.",
+    "promptProse": "Seated gracefully in a deep upholstered train seat with one elbow propped firmly on the wooden table edge to rest her chin in her palm, she gazes quietly off-camera past passing sunlit fields. Above her, brushed brass luggage racks curve cleanly below the cream arched ceiling panel of the vintage carriage. Along the right flank, a tall panoramic carriage window frames soft motion-blurred golden grasslands and distant mountain ridges above a recessed curtain tassel. Below her, a smooth laminated wood folding tray sits neatly beside a ceramic travel cup held steady in its ring slot. Bright crisp daylight pouring through the window contrasts warmly with rich shadowed timber tones inside in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Framed vertically slightly left, she sits in a dark vintage train seat resting her chin lightly on her palm, gazing peacefully off-camera through the passing countryside view. Overhead curves a cream carriage ceiling with a brass luggage rack. On the right stretches a wide train window filled with blurred green plains above a neat wooden tray table and resting travel cup below. Bright cool daylight meets warm interior timber shadows with shallow depth of field.",
     "promptTokens": [
-      "vintage train carriage",
-      "sitting by train window",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "train seat",
+      "chin in palm",
+      "elbow on table",
+      "calm gaze",
       "off-camera gaze",
-      "looking out at fields",
-      "chin resting on hand",
-      "dark green window seat",
-      "wooden fold-down tray",
-      "paper coffee cup",
-      "folded route map",
-      "dark metal lighter",
-      "crumpled ticket stub",
-      "worn canvas satchel",
-      "brass curtain hook",
-      "golden rolling meadows",
-      "distant blue ridges",
-      "motion-blurred scenery",
-      "receding carriage aisle",
-      "bright daylight glare",
-      "cool cabin shadows",
-      "window glass reflections",
-      "contemplative calm mood",
-      "solitary journey atmosphere",
-      "candid angled framing",
+      "nostalgic train",
+      "carriage window",
+      "motion blur fields",
+      "distant mountains",
+      "brass luggage rack",
+      "cream ceiling",
+      "wooden tray table",
+      "ceramic travel cup",
+      "bright daylight",
+      "warm wood shadow",
+      "warm-cool contrast",
+      "afternoon journey",
+      "peaceful travel",
       "shallow depth of field",
-      "authentic travel clutter",
-      "weathered wood and metal",
-      "quiet afternoon travel",
-      "cinematic composition",
-      "soft motion blur",
-      "daytime"
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "vintage carriage",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -69,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.28,
-      0.9,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "narrow wooden tray holding paper coffee cup, folded route map, and ticket stub",
+        "caption": "curved cream carriage ceiling holding brushed brass luggage rack",
         "bbox": [
-          0.56,
-          0.34,
-          0.84,
-          0.62
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "motion-blurred golden fields and distant hills framed by the train window",
+        "caption": "wide vintage train window showing motion-blurred sunlit fields",
         "bbox": [
-          0.06,
-          0.04,
-          0.62,
-          0.34
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "empty green upholstered seats receding down the shaded train aisle",
+        "caption": "braided curtain tieback tassel hanging along window molding",
         "bbox": [
-          0.14,
           0.66,
-          0.82,
-          0.96
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "laminated wood folding tray table with recessed cup ring",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

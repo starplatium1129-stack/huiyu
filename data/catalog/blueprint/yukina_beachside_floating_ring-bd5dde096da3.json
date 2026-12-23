@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukina_beachside_floating_ring",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2192,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-08T13:12:09.860563600+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yukina_beachside_floating_ring",
     "characterId": "himeragi_yukina",
@@ -12,37 +12,51 @@
     "title": "姬柊雪菜 · 碧海晴空的浅滩涉水",
     "category": "浪漫约会",
     "description": "碧空如洗的人工海滩浅水区，透明的浅蓝浪花轻快拍打着脚踝。雪菜双手紧紧抱着白粉相间的圆形游泳圈，被突如其来的小海浪冲得身子微晃。她脚下一滑轻呼出声，水花溅湿了纯白比基尼与发梢。抬头望向身旁伸手扶住她的前辈，少女双颊鼓起微红，既惊魂未定又带着被逗笑的娇嗔。",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "location": "清澈透明的热带海滨浅水滩",
-    "action": "双手抱游泳圈在浅水中涉浪微倾，微抬脸颊被浪逗笑轻嗔",
+    "action": "双手紧紧抱住蓝白条纹游泳圈在浅水中轻快涉浪微倾，微抬脸颊被浪花逗笑露出娇俏神情",
     "timeOfDay": "盛夏正午",
     "lighting": "水面折射出的粼粼水波焦散光与明媚阳光",
-    "camera": "全身微仰景，浪花飞溅与碧海蓝天尽收眼底",
+    "camera": "横向宽幅清新海拍，浅景深虚化前景清澈波纹与远处礁石，暖金烈日对比湛蓝晴空",
     "mood": "欢快生动，元气娇憨",
-    "promptProse": "Wading through crystal-clear shallow ocean waves under bright azure skies, Yukina clutches a pastel striped swim ring with both hands. A playful crest of sea foam splashes against her ankles, causing her to stagger cutely with a surprised gasp. Her pure white frilled bikini glistens in the dazzling sun caustics as she pouts playfully, looking upward with wet hair and a charming rosy blush.",
+    "promptProse": "She leans gently sideways while wading slowly through clear ankle-deep waves, clasping a crisp blue-and-white striped swim ring securely in both arms as stray sea spray tickles her raised cheek and draws a playful amused expression off to the side. Glassy turquoise swells reveal pale rippled sand patterns and occasional shimmering pebbles drifting smoothly underneath the sunlit shallows. Across the curving shoreline, jagged coastal rocks meet frothy white breakers beneath lush green cliffs softening into coastal haze. High summer sunlight illuminates crisp azure skies crossed only by wisps of drifting silver trade-wind clouds. Warm bright golden light glistens against cool crystal-blue ocean ripples, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
+      "tropical shallows",
+      "striped swim ring",
+      "wading slowly",
+      "sea spray",
+      "playful smile",
+      "turquoise waves",
+      "rippled sand",
+      "coastal rocks",
+      "green cliffs",
+      "azure sky",
+      "summer midday",
+      "looking aside",
+      "crystal water",
+      "breeze",
+      "clear horizon",
+      "1girl",
       "solo",
-      "standing in water",
-      "shallow water",
-      "wading",
-      "holding swim ring",
-      "swim ring",
-      "white bikini",
-      "splashing water",
-      "ocean waves",
-      "beach",
-      "tropical sea",
-      "bright sunlight",
-      "lens flare",
-      "water caustics",
-      "wet hair",
-      "pouting",
-      "blush",
-      "dynamic pose",
-      "full body"
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "animaCaption": "Wading in the shallow ocean waves with a swim ring, pouting adorably in her white bikini under the summer sun.",
+    "animaCaption": "A woman leans lightly as she wades through crystal-clear shallow beach waves, hugging a blue-and-white striped swim float steadily with both arms while smiling in playful surprise as light spray lifts nearby. Turquoise ripples show rippled pale sand and gleaming pebbles clearly beneath the sunlit water. Frothy breakers roll past distant dark rocks and green coastal cliffs under an open blue sky. Warm bright midday sunlight contrasts freshly with cool aqua ocean hues in candid wide framing.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -51,6 +65,41 @@
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a jagged dark coastal rock splashed by white sea spray",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a shimmering ridge of clear turquoise shallow ripples",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a crisp azure summer sky with thin silver wind clouds",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_rooftop_stargazing_shoulder_rest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1322,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "并肩坐着头靠在视角肩头，双手抱膝，侧首含情脉脉仰望夜空与视角",
-    "camera": "cowboy shot, eye level",
+    "action": "并膝坐在铺着柔软薄垫的天台矮台面上，双手环膝轻拢，侧首柔和仰望漫天星光与宁静远方城市灯火",
+    "camera": "横构图平视略偏宽视角，深蓝星空与远方暖黄街灯交相辉映",
     "category": "温柔陪伴",
     "characterId": "arcueid_brunestud",
     "compositionIntent": "group",
@@ -19,27 +19,44 @@
     "description": "夜幕降临的高楼天台边缘，晚风吹拂着她轻盈的白裙裙摆。爱尔奎特安静地并肩依偎在你身侧，将毛茸茸的金发脑袋轻轻靠在你的肩头，双手环抱着曲起的小腿。红宝石般的眼眸中映照着漫天繁星与城市灯火，收敛了所有王者的霸道，唯有恋人间最温柔的眷恋——「如果一直留在你身边，即便吸血冲动发作……我也绝对能战胜它呢。」",
     "id": "arcueid_rooftop_stargazing_shoulder_rest",
     "lighting": "幽蓝夜空微光与远处城市金黄灯海",
-    "location": "俯瞰整座安宁城市的公寓楼顶露台",
+    "location": "俯瞰安静城市的公寓楼顶水泥矮墙露台",
     "mood": "深情依恋",
     "negativeTokens": [],
     "outfitId": "casual_summer_sundress",
-    "promptProse": "Arcueid sits barefoot in her white sundress at the rooftop edge, knees hugged close and blonde bob against her companion's shoulder. Beside her, the short dark-haired man in a slate jacket looks up at the stars. Cool night light outlines both figures above the warm city windows.",
+    "promptProse": "She sits relaxed with knees drawn gently together atop a padded rooftop bench, resting her forearms calmly around her knees while turning a soft, dreamy smile off-camera up toward the clear starry sky. Low painted concrete parapet walls frame the wide open terrace above a tranquil sea of distant apartment windows. Faintly glowing amber streetlamps weave narrow ribbons far below across the hushed nocturnal neighborhood. Crisp constellations shimmer steadily overhead inside a deep velvety indigo sky. Cool deep-indigo starlight contrasts gently with warm amber horizon glow, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "couple",
-      "rooftop",
       "sitting",
-      "knees up",
-      "head on shoulder",
-      "stars",
-      "city lights",
-      "night",
-      "cowboy shot",
+      "rooftop",
+      "padded bench",
       "hugging knees",
-      "night sky"
+      "dreamy smile",
+      "looking away",
+      "off-camera gaze",
+      "starry sky",
+      "city lights",
+      "concrete parapet",
+      "terrace",
+      "night",
+      "indoor-outdoor",
+      "outdoor",
+      "breeze",
+      "cool indigo",
+      "warm amber glow",
+      "lighting contrast",
+      "quiet mood",
+      "nostalgic",
+      "serene",
+      "candid",
+      "bokeh",
+      "night sky",
+      "peaceful",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "night_sky",
@@ -52,7 +69,42 @@
       "gentle_smile"
     ],
     "timeOfDay": "深夜",
-    "title": "爱尔奎特 · 天台夜风中的倚肩私语",
-    "animaCaption": "Arcueid, with a blonde bob and white sundress, hugs her knees and rests her head against her companion. His close-cropped dark hair and slate jacket show in profile against the night sky as they sit side by side."
+    "title": "爱尔奎特 · 天台夜风中的星空凝望",
+    "animaCaption": "Seated quietly on a padded rooftop bench with knees folded softly, she rests her forearms around her knees while gazing dreamily off-camera toward the starry sky. A low concrete parapet overlooks a peaceful expanse of distant glowing apartment windows below. Crisp stars twinkle across the velvety midnight sky above the calm horizon. Cool deep-indigo starlight balances warm amber city glow, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low weathered concrete rooftop safety parapet wall",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a faint shimmering ribbon of distant city lights",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a small warm glowing rooftop utility bulkhead lamp",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_snowy_station_departure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1980,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aozaki_aoko_snowy_station_departure",
     "characterId": "aozaki_aoko",
@@ -12,47 +12,49 @@
     "outfitId": "traveler_trench_coat",
     "category": "旅途日常",
     "description": "飘雪的深夜铁道站台上，她坐在落雪微沾的木质候车长椅上，一手轻按深棕色复古皮箱，安静望向远方亮起的进站灯轨。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "灯光微黄的雪夜火车站台",
     "action": "坐在雪夜站台木椅上，一手按在复古皮箱上望向进站灯轨",
     "timeOfDay": "night",
     "lighting": "站台暖黄灯柱与幽蓝雪夜及远方列车车灯形成鲜明冷暖对比",
-    "camera": "低角度沿铁轨斜向宽拍，落雪景深散景",
+    "camera": "竖构图平视略偏左的站台夜景取景，右侧留出灯轨与落雪纵深，浅景深凸显氛围",
     "mood": "清冷、告别、诗意",
-    "promptProse": "She sits on a frosted wooden platform bench resting one palm firmly on a dark brown leather suitcase beside her, looking sideways down the glowing snowy tracks. A cast-iron station lamp post, a metal trash bin dusted with snow, and yellow tactile paving tiles line the edge of the concrete platform. Damp melted footprints, a stray train ticket stub tucked near the bench slats, and drifted snow clumps clutter the ground near her feet. Twin steel rails curve past a dark signal box on the left background, while frosted overhead wires and a softly lit timetable shelter frame the right side. Warm golden station lamps cut through cold cobalt snowfall as snowflakes streak softly downward in a low-angle candid wide shot.",
+    "promptProse": "She sits calmly upon a weathered timber station bench, resting one steady hand firmly atop an upright vintage suitcase beside her knee as her determined gaze follows approaching light down the snowy tracks. Overhead, a snow-dusted corrugated platform canopy shelters a receding row of warm amber pendant lamps piercing dark winter air. On the right, glinting iron rails vanish quietly into drifting snow flurries and faint distant golden headlight mist. Below, frosted concrete platform slabs lie dusted cleanly with fresh powdery snowflakes around the sturdy wooden bench legs. Warm yellow station lamps contrast strikingly against crisp cobalt snowy darkness in a cinematic vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
+      "1girl",
+      "solo",
+      "seated",
+      "station bench",
       "hand on suitcase",
-      "looking down tracks",
+      "leather suitcase",
+      "looking away",
       "off-camera gaze",
+      "resolute expression",
+      "snowy platform",
+      "train station",
+      "winter night",
+      "station canopy",
+      "amber lamps",
+      "falling snow",
+      "iron tracks",
+      "headlight haze",
+      "frosted concrete",
+      "powdery snow",
+      "timber bench",
+      "departure",
+      "warm yellow light",
+      "cobalt night sky",
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "cinematic winter",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "snowy train platform",
-      "night railway",
-      "frosted wooden bench",
-      "brown leather suitcase",
-      "cast-iron lamp post",
-      "falling snowflakes",
-      "yellow tactile tiles",
-      "steel railway tracks",
-      "signal box",
-      "timetable shelter",
-      "overhead wires",
-      "snowdrifts",
-      "melted footprints",
-      "warm station light",
-      "cobalt night shadows",
-      "winter stillness",
-      "travel departure",
-      "crisp cold air",
-      "reflective wet stone",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid composition",
-      "depth of field",
-      "glowing snow bokeh",
-      "realistic outdoor"
+      "vertical composition"
     ],
-    "animaCaption": "She sits on a snow-dusted wooden platform bench resting one hand on a vintage leather suitcase, gazing sideways down the lit railway tracks. A cast-iron lamp post, a snow-capped bin, and yellow platform paving run along the snowy concrete edge. Faint footprints, small snowdrifts, and a damp ticket stub rest near the bench feet. Steel rails curve into the dark left distance, while a lit timetable shelter and overhead wires stand on the right. Warm amber platform lights contrast with cold cobalt snow as flakes drift downward in a low-angle candid wide shot.",
+    "animaCaption": "Seated composedly on a dark timber platform bench during a snowy night, she rests one hand solidly atop a vintage leather suitcase. Her calm, resolute gaze drifts off-camera down the empty rail corridor awaiting the glowing headlight ahead. Overhead extends a snow-dusted station canopy dotted with warm amber pendant bulbs against falling winter snow. To the right glisten wet iron tracks beside frosted concrete platform slabs dusted with powdery snow. Golden platform glow contrasts sharply with deep cobalt winter night shadows under shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -70,36 +72,45 @@
       "cowboy_shot"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.29,
-      0.89,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "vintage brown leather suitcase resting on frosted wooden bench",
+        "caption": "snow-dusted corrugated canopy roof lit beneath a row of amber pendant lamps",
         "bbox": [
-          0.56,
-          0.67,
-          0.9,
-          0.92
-        ]
-      },
-      {
-        "caption": "cast-iron station lamp glowing over falling snow on left",
-        "bbox": [
-          0.04,
+          0.01,
           0.03,
-          0.72,
-          0.24
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "lit glass timetable shelter situated in the right background",
+        "caption": "glinting iron railway tracks receding through swirling snow toward distant headlight haze",
         "bbox": [
-          0.12,
+          0.21,
           0.72,
-          0.56,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "vintage brown leather suitcase resting upright cleanly beside the wooden bench",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "frosted concrete platform slabs speckled with fresh powdery drifting snowflakes",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

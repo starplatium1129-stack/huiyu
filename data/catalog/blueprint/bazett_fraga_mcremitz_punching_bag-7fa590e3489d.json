@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_punching_bag",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2401,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_punching_bag",
     "characterId": "bazett_fraga_mcremitz",
@@ -74,7 +74,7 @@
         ]
       },
       {
-        "caption": "brushed steel timer and water bottle resting on rubber mat",
+        "caption": "brushed steel timer resting on rubber mat",
         "bbox": [
           0.68,
           0.1,

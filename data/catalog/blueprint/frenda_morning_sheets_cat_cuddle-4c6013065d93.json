@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "frenda_morning_sheets_cat_cuddle",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2309,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "frenda_morning_sheets_cat_cuddle",
     "characterId": "frenda_seivelun",
     "outfitId": "sheer_pink_lace_babydoll",
-    "title": "芙兰达 · 晨光棉被里的金发小猫依恋",
+    "title": "芙兰达 · 晨光棉被里的慵懒赖床",
     "category": "私密温存",
     "description": "早晨明媚的阳光穿透窗纱，被窝里暖烘烘的。芙兰达像只粘人的波斯猫一样整个人趴在你的身上，金发散落在你的胸口，睡眼惺忪地蹭着你的下巴，嘴角挂着得逞的甜笑。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit bright morning bedroom with rumpled white duvet",
-    "action": "像只粘人的波斯猫一样整个人趴在你的身上，金发散落在你的胸口，睡眼惺忪地蹭着你的下巴",
+    "recommendedSize": "1536x960",
+    "location": "阳光明媚的清晨卧室与蓬松白被褥",
+    "action": "伏趴在温暖蓬松的白色棉被上，下巴轻抵叠起的手臂与软枕，睡眼惺忪侧眸微笑",
     "timeOfDay": "morning",
     "lighting": "warm radiant morning sunbeams bathing white bedspread and golden hair",
-    "camera": "eye level, close-up",
+    "camera": "横向宽幅明亮晨光构图，百叶窗暖金光条铺洒床面，室内背景柔和虚化",
     "mood": "俏皮与治愈",
-    "promptProse": "Sprawled like a sleepy cat across her partner's chest amid tangled white morning sheets, Frenda Seivelun wears a translucent pastel-pink chiffon babydoll nightgown with scalloped lace trim. Nuzzling playfully against his chin with bare shoulders and a blissful sweet smile, she basks in radiant morning sunbeams.",
+    "promptProse": "She sprawls comfortably on her stomach across the rumpled sunlit duvet with her chin resting sleepily on her folded forearms atop a fluffy pillow, gazing languidly sideways off-frame with a drowsy smile. Deep natural creases ripple brightly across warm cotton bedding bathed in slanted bands of crisp golden daylight. Nearby on the pale hardwood bedroom floor sits a woven straw basket beside soft cream-painted baseboard trim. Across the airy room, slightly tilted wooden blinds slice the cool pale blue sky outside into bright linear light stripes drifting across the ceiling. Warm honeyed morning beams gently balance cool ambient linen shadows, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "lying on chest",
-      "cuddling",
-      "nuzzling",
-      "sweet smile",
-      "sleepy",
-      "white duvet",
-      "messy bed",
-      "bedroom",
-      "morning sunbeams",
-      "eye level",
-      "close-up"
+      "solo",
+      "lying on stomach",
+      "chin on arms",
+      "sleepy smile",
+      "drowsy expression",
+      "looking away",
+      "gaze away",
+      "relaxed posture",
+      "sunlit bedroom",
+      "rumpled white duvet",
+      "fluffy pillow",
+      "cotton sheets",
+      "hardwood floor",
+      "woven basket",
+      "wooden window blinds",
+      "morning light",
+      "sunlight stripes",
+      "early morning",
+      "warm golden rays",
+      "cool linen shadows",
+      "warm-cool contrast",
+      "cozy lazy morning",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "bright airy feel"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sprawled affectionately across her partner's chest like a clingy cat in her sheer pastel-pink lace babydoll nightgown, she nuzzles sleepily against his chin with a blissful morning smile. Warm golden sunbeams wash across the rumpled white duvet.",
+    "animaCaption": "She rests lazily on her stomach atop a fluffy sunlit duvet, propping her chin on folded arms over a soft pillow while blinking drowsily sideways off-frame. Bright crumpled cotton bedding stretches horizontally across warm golden patches of morning sunlight. Light hardwood flooring sits quietly beside smooth pastel bedroom trim and a woven basket. Slanted wooden window blinds divide cool bright daylight across the quiet walls. Warm sunrise rays play calmly against cool sheet shadows in candid horizontal framing with soft bokeh.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +68,41 @@
       "bare shoulders",
       "collarbone"
     ],
-    "nsfwProse": "She wears a translucent pastel-pink chiffon babydoll nightgown with scalloped lace trim and delicate thin straps over her bare shoulders."
+    "nsfwProse": "She wears a translucent pastel-pink chiffon babydoll nightgown with scalloped lace trim and delicate thin straps over her bare shoulders.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "slanted sunlit wooden window blind",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "woven natural straw floor basket",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "rumpled golden-lit white pillow",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

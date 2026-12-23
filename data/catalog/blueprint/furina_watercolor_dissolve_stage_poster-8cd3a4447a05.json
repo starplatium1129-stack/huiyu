@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_watercolor_dissolve_stage_poster",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19163,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "furina_watercolor_dissolve_stage_poster",
     "characterId": "furina",
@@ -14,7 +14,7 @@
     "location": "群青、鎏金与湖蓝水彩泼溅交织的戏剧抽象海报空间",
     "timeOfDay": "不限",
     "lighting": "radiant golden watercolor backlight dissolving into cool ultramarine and turquoise wash",
-    "camera": "vertical art-poster composition, dynamic low-angle three-quarter framing, painterly depth",
+    "camera": "竖幅偏左构图，右侧大片群青与鎏金泼彩展开戏剧张力，浅景深虚化",
     "mood": "whimsical, dramatic, luminous",
     "adult": false,
     "sampleRating": "All",
@@ -34,32 +34,35 @@
       "colorful"
     ],
     "promptTokens": [
-      "reclining pose",
-      "looking up diagonally",
-      "off-camera gaze",
-      "swirling watercolor wash",
-      "ultramarine pigment",
-      "turquoise splash",
-      "gold leaf flecks",
-      "floating glass droplets",
-      "cerulean ink bloom",
-      "wet-on-wet rings",
-      "paint splatters",
-      "textured cotton paper",
-      "dissolving light halo",
-      "abstract stage light",
-      "radiant golden backlight",
-      "indigo shadows",
-      "color contrast",
-      "shimmering specks",
+      "1girl",
+      "solo",
+      "reclining",
+      "leaning back",
+      "arched side",
+      "looking up",
+      "looking away",
+      "playful grace",
+      "abstract stage",
+      "watercolor splash",
+      "ultramarine",
+      "cobalt blue",
+      "liquid gold",
+      "cerulean droplets",
+      "lake blue wash",
+      "ivory paper",
+      "floating pigment",
+      "theatrical lighting",
+      "shimmering light",
+      "warm gold accents",
+      "cool blue shadows",
       "dynamic flow",
-      "dramatic poster",
-      "painterly illustration",
-      "vertical composition",
-      "low-angle view",
-      "three-quarter view",
-      "expressive brushwork",
-      "artistic concept"
+      "artistic poster",
+      "airy composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "realistic theater seats",
@@ -67,43 +70,52 @@
       "cluttered props",
       "dull grey"
     ],
-    "promptProse": "Reclining lightly against an ethereal curtain of swirling watercolor washes, she stretches her side gracefully and looks upward diagonally toward cascading ribbons of liquid pigment. Floating translucent glass droplets, drifting shimmering gold-leaf specks, and dissolving cerulean ink blooms suspend dynamically around the foreground. Fine rough-edged splatter marks, delicate wet-on-wet bleed rings, and crisp white paper textures remain visible along the lower corners. Deep ultramarine strokes sweep vertically up the left edge, vibrant turquoise and amber splatters splash along the right margin, and a bright pale spotlight halo fades into the upper background. Radiant golden backlight contrasts smoothly against cool indigo pigment shadows as shimmering specks arc across the air, framed in a vertical low-angle three-quarter art-poster composition.",
-    "animaCaption": "She reclines gracefully inside swirling watercolor stage light, stretching slightly sideways while gazing upward toward cascading streams of luminous pigment. Floating glass droplets, glittering gold-leaf flecks, and blooming cerulean ink clouds suspend across the foreground. Wet-on-wet bleed rings, delicate splatters, and raw textured cotton paper show along the bottom edge. Deep ultramarine washes climb the left side, turquoise and amber splashes fill the right, and a bright luminous halo dissolves upward behind. Golden backlight meets cool indigo watercolor shadows as luminous specks drift upward in a vertical low-angle three-quarter shot.",
+    "promptProse": "She reclines playfully across a translucent sunlit arc, arching her side lightly with one hand poised gracefully near her cheek while glancing upward toward shimmering painted light far above. High overhead, dramatic sweeping bursts of ultramarine watercolor flare elegantly across bright textured cotton paper. Along the right edge, luminous bands of shimmering liquid gold curl beside suspended cerulean droplets sparkling inside airy silver haze. Below her graceful curve, soft translucent washes of lake-blue pigment dissolve smoothly outward into crisp white breathing space. Warm gilded highlights balance cool cobalt watercolor depth in expressive vertical candid framing with shallow depth of field.",
+    "animaCaption": "She reclines gracefully within an abstract sunlit stage space, leaning smoothly back with one relaxed hand poised gently near her cheek while gazing upward toward flowing luminous colors off to the side. Overhead, bold ultramarine watercolor splashes spread elegantly across bright textured paper. Curving gold pigment streaks drift along the right edge beside sparkling cerulean droplets, melting softly into lake-blue washes below. Warm golden highlights contrast vividly with cool cobalt blues inside a theatrical vertical portrait with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.84,
-      0.78
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "deep ultramarine watercolor bloom sweeping along the left edge",
+        "caption": "luminous ultramarine watercolor splash arcing across ivory paper",
         "bbox": [
-          0.12,
+          0.01,
           0.03,
-          0.64,
-          0.22
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "vibrant amber and turquoise paint splatters drifting on the right",
+        "caption": "shimmering liquid gold pigment streak curling upward in air",
         "bbox": [
-          0.2,
-          0.76,
+          0.21,
           0.72,
-          0.96
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "textured paper edge with wet ink drips along bottom border",
+        "caption": "crystalline cerulean droplet cluster suspended against pale haze",
         "bbox": [
-          0.85,
-          0.06,
-          0.97,
-          0.94
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "translucent lake-blue watercolor wash dissolving into clean edges",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3194,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoshimi_miyabi_lingerie_whisper",
     "characterId": "hoshimi_miyabi",
     "title": "星见雅 · 居合太刀静默入鞘的冥想",
     "category": "私密内衣",
-    "action": "端坐冥想于道场榻榻米中央，太刀横陈膝前，双目微阖呼吸绵长",
+    "action": "端坐冥想于道场榻榻米中央，太刀横陈膝前，双目微阖呼吸绵长。",
     "location": "深夜道场实木地板榻榻米前",
     "timeOfDay": "深夜",
     "lighting": "道场外新艾利都空洞结界折射出的淡紫荧光与室内极简和风地灯交融，冷艳出尘",
-    "camera": "symmetrical low-angle wide shot centered along the vast woven tatami floor, pale moonlight striping softly across the sliding shoji screens",
+    "camera": "竖构图平视端正拍摄，上方木梁与素雅纸屏纵向对称，静谧柔光营造禅意氛围。",
     "mood": "空灵孤绝、剑心入定、超脱凡尘的清冷神性",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "新艾利都对空六课深夜的演武道场。被誉为‘虚狩’的星见雅换下一身繁琐的制服铠甲，身着一件极简玄色和风单肩系带衬衣。她端正地盘坐在道场草席正中央，名刀横陈在紧绷修长的大腿上，双目微闭运转着斩裂以太的呼吸法。狐耳警觉地感知着方圆百米的气流，清冷白发随室内轻微气旋浮动。她并未睁眼，却已精准感知到你的存在，声音清冷如碎玉——「心神未定，气息微乱……是空洞的鸣响扰乱了你的心智么？坐下吧。在我的剑锋结界之内，任何以太侵蚀皆不可近身。」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,39 +39,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "martial arts dojo",
-      "midnight",
-      "cross-legged meditation",
-      "tatami floor",
-      "sheathed katana",
-      "lacquered scabbard",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting upright",
       "closed eyes",
-      "deep breathing",
-      "shoji screens",
-      "silver moonlight",
-      "cedar floorboards",
-      "calligraphy scroll",
-      "wooden rack",
-      "austere poise",
-      "cool blue shadows",
-      "soft glow",
+      "meditation pose",
+      "calm breathing",
+      "sheathed katana",
+      "quiet dojo",
+      "tatami mat",
+      "cedar beam",
+      "shoji screen",
+      "nighttime stillness",
+      "incense holder",
+      "delicate smoke",
+      "bamboo border",
+      "warm faint amber",
+      "cool moonlight",
+      "zen atmosphere",
+      "serene focus",
+      "soft contrast",
       "minimalist interior",
-      "low-angle",
-      "wide shot",
-      "symmetrical balance",
-      "quiet discipline",
-      "serene stillness",
-      "crisp atmosphere",
-      "traditional architecture",
-      "ambient night",
-      "calm focus",
-      "muted palette",
-      "frosty elegance",
-      "anime illustration"
+      "midnight quiet",
+      "balanced frame",
+      "still mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a vast, austere martial arts dojo wrapped in midnight stillness, she sits cross-legged in immaculate formal poise across the woven tatami floor. A dark lacquered katana resting snugly inside its scabbard lies horizontal right before her knees, balanced delicately across her resting fingertips. Her eyes stay calmly closed in deep breath meditation, projecting serene frost-like composure undisturbed by the dark quiet hall. Pale silver moonlight filters softly through tall translucent shoji lattice screens along the back wall, striping the polished cedar perimeter boards. A single hanging calligraphy scroll and unlit wooden rack frame the austere space, radiating crisp focus and quiet discipline.",
-    "animaCaption": "Seated in perfect tranquil meditation at the center of a quiet wooden dojo at night, she balances a sheathed katana horizontally before her. Eyes gently closed and breathing slow, her austere profile catches cool silvery beams streaming across the room. Expansive tatami mats lead toward glowing moonlit shoji paper screens flanking a distant minimalist wall alcove. Long soft shadows stretch evenly across the spotless cedar floorboards with zero clutter to break the stillness. The solemn nocturnal hall feels crisp, dignified, and serene like fresh mountain frost.",
+    "promptProse": "Sitting upright in composed meditation on the dojo mat, she closes her eyes peacefully with her hands resting steadily near the lacquered sheathed katana laid horizontally across the floor in front of her knees. High above, dark cedar dojo beams stretch symmetrically across the pale ceiling line beneath faint night shadows. Quiet shoji paper panels glow softly behind her, free of distraction to emphasize complete stillness. Along the lower left sits a neatly folded bamboo meditation mat corner, while the lower right displays a small ceramic incense holder sending up a single slender thread of smoke. Warm faint lantern light balances cool moonlight filtering through shoji panels in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits upright in calm meditation upon a woven dojo mat, eyes gently closed and hands poised serenely beside a sheathed katana resting horizontally on the floor before her. Overhead, dark cedar beams frame pale ceiling timber in quiet symmetry. Softly diffused shoji screens form an uncluttered nocturnal backdrop. A neat tatami border anchors the lower left, opposite a tiny ceramic incense holder trailing delicate smoke on the lower right. Subtle warm amber meets cool night silver in a vertical candid composition.",
     "nsfwTokens": [
       "black dress",
       "one-shoulder",
@@ -83,37 +84,37 @@
     "nsfwProse": "She wears a minimalist matte-black bamboo-silk asymmetrical one-shoulder boudoir wrap secured with traditional cords, leaving one shoulder and her long legs cleanly bare.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.32,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "sheathed katana",
+        "caption": "Dark symmetrical cedar dojo beams beneath the quiet ceiling",
         "bbox": [
-          0.64,
-          0.24,
-          0.78,
-          0.76
-        ]
-      },
-      {
-        "caption": "shoji screens",
-        "bbox": [
+          0.01,
           0.04,
-          0.04,
-          0.56,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "tatami mat",
+        "caption": "Neatly woven corner edge of the dojo tatami mat",
         "bbox": [
-          0.6,
-          0.04,
-          0.98,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Small ceramic incense holder trailing a thin wisp of smoke",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

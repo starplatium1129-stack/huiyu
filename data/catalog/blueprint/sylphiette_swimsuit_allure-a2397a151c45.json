@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3251,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sylphiette_swimsuit_allure",
     "characterId": "sylphiette",
-    "title": "希露菲叶特 · 湖畔白桦林的羞怯试探",
+    "title": "希露菲叶特 · 高山湖畔的静谧水岸",
     "category": "夏日海滩",
-    "action": "站在湖水漫过脚踝的圆润鹅卵石上，双手紧张地攥在身前泳裙边沿，精灵尖耳泛着淡红，白发下的红润眼眸带着羞涩而依恋的神情，小心翼翼地抬眼看过来",
-    "location": "森林深处清凉无人的高山湖泊浅湾",
+    "action": "安静坐在水岸边平滑的圆石上，双手交叠轻轻按在膝头，低眸带着恬静微红神色望向波光水面",
+    "location": "森林深处清凉静谧的高山湖泊鹅卵石浅湾",
     "timeOfDay": "午后",
     "lighting": "树叶筛过的柔和光斑，森林绿意与温暖日光平衡",
-    "camera": "柔和半身中景，背景是白桦林倒影与粼粼清波",
+    "camera": "侧面宽幅横构图，前景树叶虚化，林荫冷绿与午后暖阳交映",
     "mood": "羞涩柔美、温存依恋、纯净空灵",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "无人的高山林海湖湾清凉怡人。希露菲叶特穿着森之妖精薄荷绿叶脉系带连身泳裙，赤足踩在清澈见底的鹅卵石上。精灵长耳羞怯地微微下垂泛红，她攥着裙角微红着脸看向你，眼神里满是不安而又无比依恋的纯真爱意。",
     "outfitId": "forest_leaf_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,19 +37,76 @@
       "shy_tenderness"
     ],
     "promptTokens": [
-      "elf ears",
-      "short white hair",
-      "mint green swimdress",
-      "holding skirt",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on rock",
+      "folded hands",
+      "looking down",
+      "shy",
       "lake",
-      "forest reflections",
-      "shy blush",
-      "soft sunlight"
+      "alpine lake",
+      "pebbles",
+      "clear water",
+      "ripples",
+      "birch tree",
+      "forest",
+      "pine trees",
+      "reflection",
+      "afternoon light",
+      "dappled sunlight",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "peaceful",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "promptProse": "Sylphiette standing ankle-deep within the pristine waters of a secluded alpine forest lake. She wears a sweet mint-green halterneck swimdress accented with botanical leaf-vein lace and soft pale yellow ribbons. Her pointed elf ears flush pink with timid affection as her small hands gently clutch the hem of her skirt, gazing up with vulnerable, devoted warmth beneath dappled foliage light.",
-    "animaCaption": "Sylphiette standing ankle-deep within the pristine waters of a secluded alpine forest lake. She wears a sweet mint-green halterneck swimdress accented with botanical leaf-vein lace and soft pale yellow ribbons.",
+    "promptProse": "She sits delicately upon a broad smooth boulder at the lake margin, resting her folded hands gently against her knees while gazing shyly downward toward the gentle concentric ripples. Crystal-clear mountain water laps over mossy gray pebbles, scattering sparkling ribbons of midday light across the submerged stones. Slender white birch trunks lean gracefully along the opposite bank, framing dense emerald pine foliage mirrored in the quiet cove. Cool alpine breeze rustles the high canopy, filtering bright golden flecks through drifting summer mist above the far ridge. Warm dappled sunlight contrasts against cool jade forest shadows in candid wide horizontal framing with shallow depth of field.",
+    "animaCaption": "She sits calmly atop a smooth lakeside boulder, hands resting lightly together on her knees while gazing gently downward across the clear rippling water. Smooth round submerged pebbles glimmer clearly beneath cool shallow mountain water along the gentle curving forest shoreline. Slender pale silver birch trees and deep evergreen forest pines mirror cleanly across the tranquil glassy cove. Warm dappled afternoon sunlight balances cool green forest shade in candid wide framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender white birch tree trunk",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "smooth moss-covered lakeside boulder",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sunlit alpine pine forest canopy",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

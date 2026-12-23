@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_starry_tower",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 388,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "elaina_r18_starry_tower",
     "title": "伊雷娜 · 星光塔顶的夜风",
@@ -15,7 +15,7 @@
     "action": "倚坐于微凉的石质塔顶护栏内沿，单肘轻撑栏面，视线悠然望向星空与云海",
     "timeOfDay": "夜晚",
     "lighting": "银白星辉与暖黄塔顶提灯交相映照，把古老石雕边缘勾勒得柔和通透",
-    "camera": "垂直微仰角构图，突出塔顶孤高感与漫天星河",
+    "camera": "低角度竖幅仰拍，浩瀚银河铺展上方夜空，下方云海微光形成梦幻景深",
     "mood": "空灵、惬意、俯瞰尘世",
     "sceneTags": [
       "witch_tower",
@@ -25,34 +25,38 @@
       "intimate",
       "stone_balustrade"
     ],
-    "promptProse": "She sits perched along the broad carved stone parapet at the summit of an ancient tower, leaning one elbow comfortably against weathered limestone while looking out across drifting clouds beneath a blaze of stars. A wrought-iron star lantern, stacked astronomy charts, and a brass spyglass occupy the foreground and midground. Quiet rooftop details include spilled wax rings, tiny glowing dust motes, and dry moss nestled inside stone crevices. Ornate gothic battlements curve dramatically along the left edge, an arched wooden hatch door glows dimly on the right, and distant luminous clouds blanket the valley far below. Warm amber lantern rays illuminate stone edges against cool infinite cosmos as night breeze stirs high above, framed in a vertical three-quarter candid shot with deep atmospheric clarity.",
+    "promptProse": "She leans seated against the cool inner wall of the parapet, resting one elbow comfortably atop the stone ledge while gazing calmly out across distant night skies. Far overhead, a luminous band of stars arcs through deep indigo darkness sprinkled with faint silver nebulae. On the left edge, weathered stone battlements catch hints of quiet moss, while a slender brass weather vane silhouettes crisply against low horizon light to the right. Beneath her seat, broad aged tower flagstones gleam faintly beneath drifting wisps of cool lunar mist. Crisp starry indigo light balances warm distant cloud-edge amber in serene vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "perching on parapet",
-      "looking out",
-      "tower summit",
-      "stone battlements",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "elbow resting",
+      "looking away",
+      "calm expression",
       "starry sky",
-      "sea of clouds",
-      "iron lantern",
-      "astronomy charts",
-      "brass spyglass",
-      "melted wax",
-      "mossy stone",
-      "arched hatch door",
-      "glowing dust",
-      "gothic stonework",
-      "infinite cosmos",
-      "amber lantern glow",
-      "indigo night",
-      "warm cool contrast",
-      "high altitude",
-      "gentle night wind",
-      "fantasy tower",
-      "serene solitude",
-      "vertical composition",
-      "three-quarter view",
+      "milky way",
+      "night",
+      "indigo sky",
+      "tower rooftop",
+      "stone parapet",
+      "battlements",
+      "moss",
+      "weather vane",
+      "brass",
+      "flagstones",
+      "cloud sea",
+      "night breeze",
+      "silver starlight",
+      "cool lighting",
+      "soft horizon glow",
+      "wanderlust",
+      "quiet mood",
       "candid framing",
-      "depth of field"
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -64,39 +68,48 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "star_edge_sleep_robe",
     "sampleRating": "R15",
-    "animaCaption": "She sits perched along a carved stone tower parapet, leaning comfortably on weathered limestone while looking out across drifting moonlit clouds and stars. A glowing wrought-iron lantern, stacked astronomy charts, and a polished brass spyglass anchor the midground. Small rooftop details include hardened wax rings, tiny glowing dust motes, and dry moss inside stone cracks. Ornate gothic battlements curve dramatically left, a dim arched wooden hatch glows right, and luminous cloud banks float far below. Warm lantern light contrasts deeply with infinite indigo starlight high above, in a vertical candid shot.",
+    "animaCaption": "She sits leaning comfortably along the inner edge of a stone parapet, resting one elbow casually on the ledge while looking out peacefully toward the horizon. High overhead, the glowing milky way stretches across a vast indigo night sky. Mossy stone battlements frame the left edge, a slim brass weather vane stands against fading twilight on the right, and weathered flagstones shimmer below. Cool silver starlight contrasts gently with muted amber horizon bounce inside a quiet vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.32,
       0.28,
-      0.88,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "glowing wrought-iron lantern hung from stone battlement bracket",
+        "caption": "luminous milky way band arcing across deep midnight sky",
         "bbox": [
-          0.22,
-          0.72,
-          0.5,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "vast glowing sea of clouds floating beneath bright Milky Way",
+        "caption": "weathered limestone battlement merlon carved with faint moss",
         "bbox": [
-          0.04,
-          0.06,
           0.28,
-          0.92
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "brass spyglass resting atop rolled astronomy charts on stone ledge",
+        "caption": "small brass wind vane silhouetted against horizon starlight",
         "bbox": [
-          0.72,
-          0.08,
-          0.92,
-          0.34
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "flagged stone tower deck gleaming softly in pale lunar glow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

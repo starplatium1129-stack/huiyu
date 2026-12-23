@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc03",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3803,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在地下武器库高脚凳上俯身工作台，低头用螺丝刀校准拆解的猎魔手枪",
     "adult": false,
@@ -79,36 +79,36 @@
     "title": "嘉贝莉娜 · 地下武器库工作台拆装双枪",
     "mossCharacterBox": [
       0.08,
-      0.48,
+      0.46,
       0.97,
-      0.9
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Dark rubber work mat holding disassembled pistol parts, brass oil dropper, cleaning brushes, and a second handgun.",
+        "caption": "Dark rubber work mat holding disassembled pistol parts, brass oil dropper, cleaning brushes.",
         "bbox": [
-          0.52,
-          0.1,
-          0.94,
-          0.56
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Chipped ceramic coffee mug, dog-eared notebook, and open plastic parts tray resting at the workbench corner.",
+        "caption": "Chipped ceramic coffee mug resting at the workbench corner.",
         "bbox": [
-          0.66,
-          0.02,
-          0.96,
-          0.28
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
-        "caption": "Metal workshop pegboard hung with wrenches, pliers, and calipers mounted on a weathered red brick wall.",
+        "caption": "Metal workshop pegboard hung with wrenches, pliers.",
         "bbox": [
-          0.06,
-          0.04,
-          0.54,
-          0.36
+          0.03,
+          0.8,
+          0.49,
+          0.99
         ]
       }
     ]

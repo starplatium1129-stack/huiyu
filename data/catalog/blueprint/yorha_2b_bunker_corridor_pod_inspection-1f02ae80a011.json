@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_bunker_corridor_pod_inspection",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1109,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yorha_2b_bunker_corridor_pod_inspection",
     "title": "2B · 残破大教堂的纯白誓约花束",
@@ -105,7 +105,7 @@
         ]
       },
       {
-        "caption": "weathered brass candleholder and fallen petals on marble steps",
+        "caption": "weathered brass candleholder",
         "bbox": [
           0.68,
           0.62,

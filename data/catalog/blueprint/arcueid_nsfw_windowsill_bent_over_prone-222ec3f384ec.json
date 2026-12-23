@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arcueid_nsfw_windowsill_bent_over_prone",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1330,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "一手撑在玻璃窗上俯身弓腰翘臀，裙摆被撩起，单手探入内裤自抚花瓣，回头含泪咬唇喘息",
+    "action": "俯身轻靠在宽阔冷冽的大理石窗台上，双手交叠稳扶冰凉窗沿，偏头望向洒满月色的寂静夜空",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "side view, cowboy shot",
+    "camera": "竖幅低角度斜侧构图，浅景深虚化玻璃窗面与城市微光，清凉月蓝与微暖室内光交织",
     "category": "私密承载",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -29,25 +29,40 @@
       "protrusion"
     ],
     "outfitId": "official_white_sweater_purple_skirt",
-    "promptProse": "Before a panoramic high-rise window overlooking the night city, Arcueid leans over the cold marble sill with one hand braced on the glass, her breath misting the pane. Bright moonlight streams across her arched back and flushed profile.",
+    "promptProse": "She leans gracefully forward across a wide cool marble window sill, folding both forearms solidly upon the smooth beveled stone ledge while turning her head softly aside to gaze quietly toward the bright moonlit sky. High above, expansive floor-to-ceiling glass panes reveal crisp silver moonlight slicing past soft drifting nocturnal haze. Along the bottom-left floor corner, smooth pale oak boards catch long angled pools of cool lunar glare. At the bottom-right corner, a tall ceramic floor vase holds calm shadowy silhouettes near the wall. Icy silvery moonlight contrasts gently against faint warm interior wall reflections in vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "window",
-      "marble sill",
-      "bent over",
-      "hand on glass",
-      "looking back",
-      "heavy blush",
-      "teary eyes",
-      "night",
-      "full moon",
+      "leaning forward",
+      "marble windowsill",
+      "folded arms",
+      "looking away",
+      "serene expression",
+      "tall window",
       "moonlight",
-      "city lights",
-      "side view",
-      "cowboy shot"
+      "night haze",
+      "oak floorboards",
+      "ceramic vase",
+      "silver glow",
+      "cool blue tones",
+      "warm room dimness",
+      "quiet solitude",
+      "lunar night",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "smooth stone",
+      "glass reflections",
+      "peaceful atmosphere",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "tranquil night",
+      "soft shadows"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "window",
@@ -65,8 +80,8 @@
       "horizontal_shot"
     ],
     "timeOfDay": "深夜月色",
-    "title": "爱尔奎特 · 落地月光窗前的毛衣半褪自抚",
-    "animaCaption": "Seen from a clean side view before the moonlit high-rise window, Arcueid leans over the marble sill with both hands resting on the cold glass, her white sweater lifted and purple skirt hiked slightly as she glances back blushing.",
+    "title": "爱尔奎特 · 落地月光窗前的静谧俯眺",
+    "animaCaption": "She leans softly forward on a broad marble window sill, resting her folded forearms firmly against the cool stone slab while turning her face serenely aside toward the glowing night sky. Overhead, soaring clear glass panes admit bright silvery moonlight through wispy haze. Smooth pale oak boards gleam along the bottom-left floor beside a sleek ceramic vase at the bottom-right. Cool blue moonshine balances gentle dim room warmth in vertical candid framing with shallow depth of field.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "white sweater",
@@ -77,6 +92,41 @@
       "topless",
       "bare breasts"
     ],
-    "nsfwProse": "Her white wool turtleneck is bunched high above her bare breasts and her long purple skirt is lifted to her waist, revealing her panties pulled aside as her free hand touches herself."
+    "nsfwProse": "Her white wool turtleneck is bunched high above her bare breasts and her long purple skirt is lifted to her waist, revealing her panties pulled aside as her free hand touches herself.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall moonlit clear glass pane",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "smooth pale oak floorboard",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "sleek tall ceramic floor vase",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

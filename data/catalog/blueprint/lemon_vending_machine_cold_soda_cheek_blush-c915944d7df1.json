@@ -1,95 +1,104 @@
 {
   "kind": "blueprint",
   "id": "lemon_vending_machine_cold_soda_cheek_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2598,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "lemon_vending_machine_cold_soda_cheek_blush",
     "title": "烧盐柠檬 · 体育馆荫下的冰汽水小憩",
     "category": "校园日常",
     "outfitId": "tsuwabuki_summer_sailor_uniform",
     "description": "午后绿荫蔽日的体育馆外红砖小径旁，她斜坐在低矮花坛沿上，一手轻握刚买来的结霜柠檬汽水罐，目光明亮望向树荫间晃动的光斑。",
-    "location": "shady red brick pathway beside school gymnasium and glowing beverage vending machine",
-    "action": "坐在红砖小道旁的矮水泥花坛边，一手拿着沾满冷凝水珠的冰柠檬汽水罐轻轻贴在自己微红的脸颊旁降温，侧首望向远处的操场绿荫。",
+    "location": "体育馆红砖墙外荫凉小道与发光饮料售货机旁",
+    "action": "坐在红砖小道旁的矮水泥花坛边，一手拿着沾满冷凝水珠的冰柠檬汽水罐轻轻贴在自己微红的脸颊旁降温，侧首望向远处的操场绿荫",
     "timeOfDay": "下午",
     "lighting": "树荫下清爽的午后散射光与自动售货机柔亮灯箱交融，水珠折射出微弱亮斑。",
-    "camera": "略低斜侧广角抓拍，将红砖路、发光售货机与体育馆外墙收入画面。",
+    "camera": "略低斜侧竖屏抓拍，纵向收入红砖路、发光售货机与体育馆外墙",
     "mood": "爽朗、青春、俏皮",
-    "promptProse": "She sits casually on a low concrete planter ledge beside a glowing beverage vending machine along a shaded red brick pathway, looking to the side toward the sunlit schoolyard while pressing a frosted citrus soda can lightly against her cheek. A small folded sports cloth, a zippered canvas gym bag, and a second condensation-beaded can rest beside her on the warm concrete rim. A few fallen green leaves, damp drips beneath the vending slot, and faint chalk streaks mark the dusty brick pavers. The weathered gymnasium wall borders the left, the bright vending machine anchors the right foreground, and lush summer trees frame the sunlit background. Cool leafy shade clashes with glowing machine light and bright afternoon sunbeams in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits perched on a low concrete planter rim pressing a condensation-beaded citrus soda can gently against her slightly flushed cheek while glancing sideways toward shaded athletic field trees off-camera. Overhead extend dense green summer tree canopies dappling bright noon sunlight above weathered red-brick gymnasium walls. Along the left side glows a tall humming beverage vending machine casting crisp cool-white illuminated display panels. Beneath her run warm textured terracotta walkway bricks scattered neatly with cool leafy afternoon shadows. Bright summer warmth balances refreshing cool vending-machine light in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on ledge",
-      "looking to the side",
-      "off-camera gaze",
-      "frosted soda can",
-      "condensation",
-      "vending machine",
-      "red brick pathway",
-      "concrete planter",
-      "canvas gym bag",
-      "folded cloth",
-      "fallen leaves",
-      "water drips",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding soda can",
+      "can against cheek",
+      "gentle blush",
+      "looking away",
       "school gymnasium",
-      "summer trees",
+      "red brick wall",
+      "concrete planter",
+      "vending machine",
+      "glowing display panel",
+      "summer foliage",
+      "tree canopy",
+      "brick walkway",
       "dappled sunlight",
-      "cool leafy shade",
-      "glowing lightbox",
-      "afternoon light",
-      "warm and cool contrast",
-      "refreshing mood",
-      "everyday school",
+      "leafy shadows",
+      "condensation droplets",
+      "warm summer day",
+      "cool white glow",
+      "refreshing break",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
       "photo background",
-      "realistic bricks",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "youthful vibe",
-      "natural outdoor",
-      "bright highlights"
+      "blurred background",
+      "natural daylight",
+      "everyday slice",
+      "high detail"
     ],
-    "animaCaption": "Sitting on a low concrete ledge beside a vending machine, she looks to the side toward the schoolyard while resting a frosted soda can against her cheek. A folded cloth, a canvas gym bag, and another cold can sit on the planter rim. Fallen leaves, small water drips, and dusty brick joints clutter the shaded pathway. The school gym wall fills the left, the lit vending machine sits right, and bright summer trees rise behind. Cool shade meets glowing machine light and warm sunbeams in a low-angle candid wide shot.",
+    "animaCaption": "Resting on a low concrete planter edge beside a school gym, she presses a chilled citrus soda can against her flushed cheek while gazing sideways toward shaded playing field trees. Thick summer foliage filters bright sunlight above red-brick gym walls overhead. A softly glowing beverage vending machine anchors the left side above warm brick walkway pavers. Sun-warmed terracotta tones balance cool machine light inside a bright vertical candid perspective with natural shallow depth of field.",
     "characterId": "yakishio_lemon",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.21,
-      0.28,
-      0.89,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing outdoor beverage vending machine lined with chilled cans",
+        "caption": "dense sunlit green summer tree canopies overhanging red-brick gym walls",
         "bbox": [
-          0.06,
-          0.66,
-          0.89,
-          0.96
-        ]
-      },
-      {
-        "caption": "canvas gym bag and spare cold soda can on concrete planter ledge",
-        "bbox": [
-          0.64,
-          0.08,
-          0.89,
-          0.27
-        ]
-      },
-      {
-        "caption": "shady brick gymnasium wall with climbing summer ivy on left",
-        "bbox": [
-          0.02,
           0.01,
-          0.56,
-          0.23
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a glowing schoolyard beverage vending machine casting cool display light",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a low weathered concrete planter rim catching cool leafy afternoon shade",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm textured terracotta walkway bricks dappled with crisp canopy shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

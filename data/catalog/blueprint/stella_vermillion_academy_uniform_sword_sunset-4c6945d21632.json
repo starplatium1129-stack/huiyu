@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_academy_uniform_sword_sunset",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2737,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "stella_vermillion_academy_uniform_sword_sunset",
     "characterId": "stella_vermillion",
@@ -69,28 +69,28 @@
       {
         "caption": "polished broadsword resting horizontally across knees",
         "bbox": [
-          0.54,
-          0.24,
-          0.72,
-          0.76
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "wooden practice weapon rack beside arena steps",
         "bbox": [
-          0.46,
-          0.03,
-          0.88,
-          0.24
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
         "caption": "blazing orange sunset clouds over sandy fighting ring",
         "bbox": [
-          0.06,
-          0.66,
-          0.44,
-          0.98
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3433,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kakudate_karin_lingerie_whisper",
     "characterId": "kakudate_karin",
@@ -14,7 +14,7 @@
     "location": "宿舍单人间深色双人床上",
     "timeOfDay": "深夜",
     "lighting": "书桌旁的护眼台灯斜照出温暖光锥，房间其余角落浸在柔和蓝灰夜影中",
-    "camera": "略微俯拍的斜侧广角构图，前景自然虚化床边工具盒",
+    "camera": "竖屏略微俯拍斜侧抓拍，前景自然虚化床边工具盒",
     "mood": "专注、放松、真实而富有日常气息",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜安静的宿舍单人间里，台灯映亮铺开的机械图纸，她俯卧在深色床垫上双肘撑床，低头专注翻阅厚重的维护手册。",
     "outfitId": "espresso_satin_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,73 +37,73 @@
       "c&c_karin"
     ],
     "promptTokens": [
-      "lying on stomach",
-      "propping on elbows",
+      "1girl",
+      "solo",
+      "lying",
+      "on stomach",
+      "elbows on bed",
+      "reading",
+      "focused",
       "looking down",
-      "reading manual",
-      "averted gaze",
-      "dark mattress",
-      "technical manual",
-      "printed diagrams",
-      "mechanical pencil",
-      "cleaning kit",
-      "sticky note tabs",
-      "schematic sheet",
-      "paperweight",
-      "coffee mug",
-      "folded linen cloth",
-      "dorm desk",
-      "articulated desk lamp",
-      "venetian blinds",
-      "streetlight streaks",
-      "wooden wardrobe",
-      "warm task lighting",
-      "cool night shadows",
-      "dust motes",
+      "finger pointing",
+      "indoor",
+      "dorm room",
+      "bedroom",
       "night",
-      "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet study"
+      "dark mattress",
+      "manual",
+      "open book",
+      "schematics",
+      "corkboard",
+      "blueprint notes",
+      "steel box",
+      "cozy",
+      "quiet",
+      "calm",
+      "task lighting",
+      "warm shadow",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She lies on her stomach across a dark quilted mattress, propping herself up on both elbows while turning a page of an open technical manual and looking down carefully at the printed diagrams. Nearby rest a folded dark linen cloth, a mechanical pencil, and a small matte-black cleaning kit opened beside the binder. Clutter includes a ceramic coffee mug with a faint ring stain, sticky note tabs protruding from the manual, and an unrolled schematic sheet under a paperweight. To the left sits a metal-framed bunk desk lit by a warm articulated lamp, to the right a closed Venetian blind catches muted streetlight streaks, and a wooden wardrobe recedes behind her. Focused warm task lighting contrasts with cool ambient night tones as dust motes drift slowly across the lamp beam, in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She lies on her stomach on a dark mattress, resting on both elbows as she looks down at an open technical manual. A mechanical pencil, a dark cleaning kit, and a folded linen cloth sit in the foreground. Dorm clutter includes a coffee mug, colorful sticky tabs, and a weighted schematic sheet. A cluttered desk with an articulated lamp stands on the left, closed blinds line the right wall, and a wooden wardrobe recedes behind her. Warm task light meets cool night shadows while dust motes float softly, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She lies prone across a dark mattress propping herself comfortably on both elbows, sliding one fingertip slowly along printed schematics in an open manual with focused lowered eyes. Above her, a neat dormitory corkboard displays pinned reference notes framed beneath soft warm overhead light. At the lower left, crisp manual pages open wide revealing clean monochrome mechanical diagrams beside faint pencil marks. At the lower right, a compact matte steel organizer sits tidily along the quiet corner of the bedding. Cool reading-lamp clarity balances warm evening dorm shadows in a grounded vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She rests on her stomach across a quiet dorm bed supported by both elbows, tracing technical diagrams inside an open maintenance manual with steady concentration. A tidy dormitory corkboard covered with pinned blueprint sheets hangs cleanly overhead across the upper wall. Printed schematic pages anchor bottom left beside a small steel organizer resting near the right corner. Clean focused task light balances warm cozy shadows in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.84,
-      0.74
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a cluttered dorm desk with an articulated glowing desk lamp",
+        "caption": "a neat dormitory corkboard pinned with quiet technical blueprint notes",
         "bbox": [
-          0.14,
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "an open printed maintenance manual showing clean mechanical schematics",
+        "bbox": [
+          0.83,
           0.03,
-          0.74,
-          0.22
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "an open technical manual with sticky note tabs and a mechanical pencil",
+        "caption": "a compact steel organizer box resting neatly near the mattress edge",
         "bbox": [
-          0.64,
-          0.32,
-          0.94,
-          0.68
-        ]
-      },
-      {
-        "caption": "closed window blinds catching faint cool streaks of streetlight",
-        "bbox": [
-          0.08,
-          0.76,
-          0.66,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

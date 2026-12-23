@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_morning_bed_oversized_hoodie_yawn",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2698,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iino_miko_morning_bed_oversized_hoodie_yawn",
     "characterId": "iino_miko",
@@ -12,47 +12,48 @@
     "title": "伊井野弥子 · 晨曦床榻的初醒呵欠",
     "category": "私密温存",
     "description": "周末清晨明媚的晨曦照亮了卧室。弥子裹在宽大的毛绒连帽衫里，从被单间探出身子。长长的卫衣领口歪斜滑落，露出白皙小巧的锁骨与粉嫩香肩。她微微打着小小的呵欠，水汪汪的棕眸泛着晨起的困倦泪光，像一只软糯的小仓鼠般揉着眼睛，展露出全无防备的极致可爱。",
-    "action": "微蜷坐在被窝边缘，轻轻揉着眼睛打起小小呵欠，眼神朦胧带着晨起的柔润困意",
-    "recommendedSize": "1536x960",
+    "action": "微蜷坐在被窝边缘，轻轻揉着眼睛打起小小呵欠，眼神朦胧带着晨起的柔润困意。",
+    "recommendedSize": "1024x1536",
     "location": "晨光斑驳的温馨现代公寓卧室床榻",
     "timeOfDay": "morning",
     "lighting": "pure cheerful morning sunbeams washing across pastel sheets",
-    "camera": "wide airy morning-bedroom shot angled through golden window rays across rumpled sheets and glowing wood flooring",
+    "camera": "竖构图平视略俯拍，柔和晨光斜照床榻，浅景深虚化窗边纱帘。",
     "mood": "动情与神圣",
-    "promptProse": "Awakening lazily inside a sun-dappled modern apartment bedroom, she sits curled gently amid rumpled white sheets and plush morning pillows. One hand brushes delicately beside her drowsy eye while she stifles a tiny soft yawn, her misty gaze blinking peacefully against bright golden sunlight spilling across the bed. Sheer linen curtains billow lightly in the crisp early breeze, scattering warm leaf-shaped rays over pale oak floorboards, a tidy wooden desk, and potted windowsill greenery. A small digital clock and a ceramic water mug rest still upon the compact nightstand beside the bedframe. Airy ivory brightness and delicate morning dust motes wrap the unguarded wake-up moment in cozy, wholesome tenderness.",
+    "promptProse": "Sitting sleepily on the edge of the cozy bedding, she raises one hand lightly to rub her eye mid-yawn while gazing dreamily off toward the sunlit morning curtain. High above her, soft dappled morning rays trace pale diagonal stripes across the tranquil plaster wall. Airy sheer curtains diffuse bright early sun softly behind the bed frame. Along the lower left drapes a rumpled cream duvet corner, while the lower right displays a compact wooden alarm clock resting quietly on the bedside stand. Warm golden morning light contrasts gently with cool pale blue indoor shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "seated in bed",
-      "rubbing eye",
-      "small yawn",
-      "drowsy expression",
-      "morning light",
-      "crumpled sheets",
-      "white pillows",
-      "sheer curtains",
-      "billowing breeze",
-      "golden sunbeams",
-      "dust motes",
-      "oak floorboards",
-      "potted plant",
-      "windowsill",
-      "digital clock",
-      "ceramic mug",
-      "nightstand",
-      "modern apartment",
-      "cozy bedroom",
-      "wide angle",
-      "depth of field",
-      "high detail",
-      "airy brightness",
-      "soft creases",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "wholesome morning",
-      "warm ivory palette",
-      "natural lighting"
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
+      "sitting on bed",
+      "looking away",
+      "rubbing eye",
+      "tiny yawn",
+      "sleepy gaze",
+      "soft morning",
+      "apartment bedroom",
+      "rumpled bedding",
+      "cream duvet",
+      "plaster wall",
+      "sheer curtains",
+      "morning sunbeams",
+      "wooden alarm clock",
+      "nightstand",
+      "warm sunrise glow",
+      "cool morning blue",
+      "waking up",
+      "cozy stillness",
+      "soft contrast",
+      "gentle light",
+      "natural daylight",
+      "candid charm"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated loosely among crumpled white sheets on a sunlit modern bed, she rubs one sleepy eye gently while letting out a quiet morning yawn. Warm golden dawn rays stream past billowing sheer curtains, gilding her soft drowsy expression and casting bright pools across plump pillows. Pale timber flooring, neat apartment shelves, and a small potted plant along the bright sill frame the cozy room behind her. A bedside digital clock and ceramic mug rest orderly beside the mattress edge. Bright natural clarity and soft fabric creases capture a tender, unhurried start to the morning.",
+    "animaCaption": "She sits sleepily tucked near the bed edge, lifting one hand gently to rub her eye while releasing a tiny morning yawn with dreamy gaze angled sideways. Above her, soft diagonal morning sunshine paints calm pale bedroom walls. Diffused light filters through translucent curtains behind her. A rumpled cream duvet softens the lower left, opposite a compact wooden alarm clock perched on the lower right nightstand. Warm sunrise amber meets cool blue morning shade in a vertical candid frame.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +70,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "white pillows",
+        "caption": "Calm plaster wall striped with soft diagonal morning sunbeams",
         "bbox": [
-          0.34,
-          0.14,
-          0.64,
-          0.48
-        ]
-      },
-      {
-        "caption": "sheer curtains",
-        "bbox": [
+          0.01,
           0.04,
-          0.6,
-          0.64,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "nightstand",
+        "caption": "Rumpled cream duvet draped gently across the mattress edge",
         "bbox": [
-          0.56,
-          0.68,
-          0.9,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Compact wooden alarm clock resting on the nightstand",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

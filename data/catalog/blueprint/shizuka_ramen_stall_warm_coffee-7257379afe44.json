@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_ramen_stall_warm_coffee",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2244,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shizuka_ramen_stall_warm_coffee",
     "characterId": "shizuka_hiratsuka",
@@ -12,80 +12,93 @@
     "title": "平冢静 · 深夜拉面店外的暖罐咖啡",
     "category": "现代日常",
     "description": "深夜安静的街头拉面摊外，她慵懒倚靠在红色跑车车门旁，手握微温的黑咖啡罐望向暖黄门帘。",
-    "recommendedSize": "1536x960",
-    "location": "深夜静谧日本街头，暖黄灯笼拉面摊与停靠一旁的红色跑车",
+    "recommendedSize": "1024x1536",
+    "location": "深夜静谧街头，暖黄灯笼拉面摊与红色跑车旁",
     "action": "背靠红色跑车车门微曲一膝，指尖轻握温热咖啡罐，侧头望着拉面摊暖灯",
     "timeOfDay": "night",
     "lighting": "拉面摊暖红灯笼光芒与路灯青白光影在微潮柏油路面上交融",
-    "camera": "略低的四分之三广角取景，拉出跑车流线与街头灯笼纵深",
+    "camera": "竖屏略低斜侧抓拍，人物居右倚车，左侧街边灯笼与湿润路面纵深分明",
     "mood": "飒爽、温柔、略带沧桑而松弛的深夜",
-    "promptProse": "She leans back comfortably against the glossy door of a parked red sports car along a quiet late-night street, warming her palms around a canned black coffee while looking sideways toward a glowing ramen stall. A folded cloth napkin, car keys resting on the edge of a low concrete curb, and a small glass ashtray sit neatly nearby beside shimmering oil reflections. Damp fallen leaves and faint tire dampness cling to the dark asphalt edge near her feet. Crimson paper lanterns, billowing white cooking steam, and a wooden stool counter brighten the left sidewalk, while quiet shuttered shops and utility poles fade into the deep navy sky on the right background. Warm amber stall glow contrasts sharply against cool midnight street lighting as thin steam curls skyward in a slightly low three-quarter candid wide shot.",
+    "promptProse": "She leans lazily against the glossy crimson door of a parked sports car, cradling a warm steel coffee can gently in her fingertips while turning her relaxed profile toward glowing yellow lanterns hanging outside a late-night ramen stall. High above, dark urban power lines slice across a quiet indigo midnight sky lightly misted with distant city haze. Along the left side, soft golden paper lanterns radiate inviting warmth across pale fabric stall curtains fluttering faintly in the night breeze. Beneath her, damp dark asphalt pavement mirrors stretched ribbons of warm amber lantern light beside painted curb stones. Warm golden street stall glow offsets cool metallic car reflections in a cinematic vertical candid perspective enriched by velvety shallow depth of field.",
     "promptTokens": [
-      "leaning against car",
-      "resting",
-      "looking to the side",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning",
       "red sports car",
-      "warm coffee can",
-      "late night street",
+      "holding can",
+      "looking away",
+      "profile",
+      "street night",
       "ramen stall",
-      "paper lanterns",
-      "rising steam",
-      "wooden counter",
-      "car keys",
-      "concrete curb",
-      "damp asphalt",
-      "dry leaves",
-      "shuttered storefronts",
-      "utility poles",
-      "amber lantern glow",
-      "cool night lighting",
+      "paper lantern",
+      "warm glow",
+      "wet asphalt",
+      "power lines",
+      "indigo sky",
+      "fabric curtain",
+      "reflections",
+      "cool night air",
+      "shallow depth of field",
+      "soft bokeh",
+      "relaxed mood",
+      "late night",
+      "urban japan",
+      "low angle",
+      "candid framing",
       "color contrast",
-      "reflective pavement",
-      "slightly low angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "amber light",
+      "quiet street"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans casually against a red sports car door at midnight, holding a warm coffee can while looking sideways at a ramen stall. Car keys rest on a low concrete curb beside damp asphalt reflecting vivid red light. Stray dry leaves and subtle dampness gather along the gutter edge near her feet. Glowing paper lanterns and rising broth steam fill the left sidewalk while dark shuttered shops recede under a navy sky on the right. Warm amber lantern light clashes cleanly with cool night street shadows in a slightly low three-quarter candid wide shot.",
+    "animaCaption": "She leans back calmly against a glossy red sports car door, holding a warm canned coffee lightly while glancing sideways toward glowing paper lanterns outside a quiet midnight noodle stall. Overhead, dark night skies frame overhead cables above softly illuminated streetfront awnings. To the left hang warm yellow stall lanterns glowing over wet asphalt pavement reflecting bright amber streaks. Warm golden street light balances cool blue midnight air in an evocative vertical candid composition with rich shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.2,
+      0.19,
       0.3,
-      0.88,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing red ramen stall lanterns and rising steam",
+        "caption": "dark midnight urban power line",
         "bbox": [
-          0.12,
-          0.04,
-          0.66,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glossy parked red sports car hood and door",
+        "caption": "glowing yellow paper lantern",
         "bbox": [
-          0.46,
+          0.21,
+          0.01,
           0.64,
-          0.88,
-          0.96
+          0.28
         ]
       },
       {
-        "caption": "dark shuttered shops and street utility pole",
+        "caption": "pale ramen stall fabric curtain",
         "bbox": [
-          0.1,
-          0.68,
-          0.44,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet reflective asphalt pavement",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

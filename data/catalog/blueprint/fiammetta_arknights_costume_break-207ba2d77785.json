@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_costume_break",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2979,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fiammetta_arknights_costume_break",
     "characterId": "fiammetta_arknights",
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "folded crimson cloth and teacup on table",
+        "caption": "folded crimson cloth on table",
         "bbox": [
           0.58,
           0.14,

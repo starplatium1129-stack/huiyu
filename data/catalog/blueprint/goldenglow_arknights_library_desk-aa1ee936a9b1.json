@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_library_desk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 596,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "侧身倚靠木质理发台边，低头用软布专注擦拭银色理发剪",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "camera": "竖构图台侧斜拍中近景，浅景深虚化圆镜光影与壁挂木架，保留整洁明亮的垂直层次",
     "category": "泰拉日常",
     "characterId": "goldenglow_arknights",
     "coverageTags": [
@@ -17,45 +17,44 @@
     "description": "午后暖阳斜照进罗德岛生活区的温馨理发沙龙，澄闪侧身倚靠在木质理发台边，低头用软布细心擦拭一把银色理发剪。台面上整齐摊开麂皮工具卷、木柄圆梳与装满温水的喷雾瓶，一旁小推车堆着叠好的白毛巾、发夹托盘与充电中的电推剪，左侧落地窗透进明媚日光，右侧则是镜面与置物架上的洗护瓶罐。",
     "id": "goldenglow_arknights_library_desk",
     "lighting": "午后斜射窗边暖阳与柔和室内台灯补光",
-    "location": "罗德岛生活区理发沙龙操作台旁",
+    "location": "生活区理发沙龙操作台旁",
     "mood": "细致温柔的午后小店氛围",
     "negativeTokens": [],
     "outfitId": "salon_dreamer_work_apron",
-    "promptProse": "She leans casually with one hip against a warm wooden salon counter, looking down with gentle concentration as she polishes a pair of silver hairdressing shears with a soft folded microfiber cloth. Spread across the counter beside her are an unrolled suede tool pouch, a wooden round brush, and a clear water spray bottle catching the sunlight. A wheeled salon trolley nearby holds neatly folded white towels, a shallow tray of hair clips, a plugged-in hair clipper with a coiled cord, and a half-empty mug of tea. Tall sunlit windows with sheer curtains brighten the left side of the room, while a framed wall mirror and shelves of shampoo bottles line the shaded right wall. Warm afternoon sunbeams cut across the counter and highlight floating dust motes; captured from a slightly elevated three-quarter candid angle.",
+    "promptProse": "She leans sideways against the smooth wooden styling counter, holding a pair of silver barber shears steadily over a soft cloth while polishing the blades carefully under a focused downward gaze. Above her, a warm plaster wall supports floating oak shelves holding neat ceramic spray bottles bathed in afternoon daylight. Along the mid-right, a tall arched mirror reflects diffused window light, while the lower right displays a wooden comb tray neatly arranged beside a brushed steel canister. Across the bottom margin, the warm walnut countertop anchors the frame with fine natural wood grain. Warm honeyed sunlight contrasts with cool silver tool reflections from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against counter",
+      "1girl",
+      "solo",
+      "leaning",
+      "salon counter",
+      "holding shears",
+      "polishing",
+      "soft cloth",
       "looking down",
-      "holding scissors",
-      "wiping",
-      "microfiber cloth",
-      "hairdressing shears",
-      "wooden counter",
-      "suede pouch",
-      "hairbrush",
-      "spray bottle",
-      "rolling cart",
-      "folded towels",
-      "hair clips",
-      "hair clipper",
-      "tea mug",
-      "mirror",
-      "shampoo bottles",
-      "barbershop",
-      "hair salon",
-      "sheer curtains",
-      "window sunlight",
-      "dust motes",
-      "indoors",
+      "focused",
       "afternoon",
+      "barber shop",
+      "floating shelf",
+      "spray bottle",
+      "arched mirror",
+      "walnut counter",
+      "wooden tray",
+      "steel canister",
+      "wood grain",
       "warm sunlight",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "cool silver glint",
+      "tidy space",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
       "blurred background",
-      "photo background"
+      "photo background",
+      "natural light",
+      "soft bokeh",
+      "peaceful mood",
+      "crisp detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "hair_salon",
       "barbershop",
@@ -66,39 +65,48 @@
     ],
     "timeOfDay": "午后",
     "title": "澄闪 · 理发沙龙午后擦拭理发剪",
-    "animaCaption": "Leaning one hip against a wooden salon counter, she looks down intently while polishing silver hairdressing shears with a folded microfiber cloth. An unrolled suede tool roll, wooden round brush, and clear spray bottle sit across the counter, while a nearby rolling trolley carries folded white towels, hair clips, a corded clipper, and a ceramic tea mug. Sheer sunlit windows open on the left and a framed mirror with shelves of shampoo bottles anchors the right wall. Warm afternoon sunlight cuts across the workspace with crisp highlights and soft indoor shadow, framed from a slightly elevated three-quarter candid angle.",
+    "animaCaption": "A bright vertical composition shows her leaning calmly beside a wooden salon counter, focused downward as she polishes silver shears with a soft cloth held securely in both hands. Floating oak shelves line the upper wall bathed in calm afternoon sun. Along the right edge, an arched mirror catches soft daylight above a neat wooden tray of combs, while the rich walnut counter anchors the bottom frame. Warm wood tones balance cool metallic gleams, rendered from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.09,
-      0.48,
-      0.98,
-      0.9
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Unrolled suede hairdressing tool pouch, wooden round brush, and clear water spray bottle on a sunlit wooden counter.",
+        "caption": "floating oak wall shelf with bottles",
         "bbox": [
-          0.56,
-          0.12,
-          0.88,
-          0.48
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Wheeled salon trolley stacked with folded white towels, a tray of hair clips, and a corded clipper.",
+        "caption": "tall arched salon mirror reflecting daylight",
         "bbox": [
-          0.6,
-          0.02,
-          0.99,
-          0.28
-        ]
-      },
-      {
-        "caption": "Framed salon mirror and wooden wall shelves lined with colorful shampoo and conditioner bottles.",
-        "bbox": [
-          0.1,
-          0.78,
-          0.68,
+          0.21,
+          0.72,
+          0.64,
           0.99
+        ]
+      },
+      {
+        "caption": "wooden comb tray beside steel canister",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth walnut styling countertop wood grain",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

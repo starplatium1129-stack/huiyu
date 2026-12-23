@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_blanket_black_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2018,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "restday_knit",
@@ -12,83 +12,85 @@
     "title": "阿米娅 · 暴风雨夜的暖茶微光",
     "category": "私密温存",
     "description": "窗外暴雨敲打玻璃的深夜起居舱内，她裹着蓬松厚毛毯窝在沙发角落，双手捧着冒白汽的热红茶凝望雨滴划落的窗景。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "窗外暴雨如注、室内温暖昏黄的起居休息舱",
     "action": "屈膝窝坐于柔软布艺沙发角落，双手捧着热气腾腾的红茶马克杯望向被雨幕模糊的落地窗",
     "timeOfDay": "night",
     "lighting": "落地灯散发柔暖橘黄光晕，与窗外闪电泛起的冷蓝雨夜对比",
-    "camera": "斜侧角近中景抓拍，前景茶几蜡烛与窗面雨痕虚化",
+    "camera": "竖构图微俯的室内人像视角，拉出雨夜玻璃与温暖沙发的纵深对比，浅景深凸显氤氲水汽",
     "mood": "安心依恋、雨夜温存",
-    "promptProse": "Tucked snugly into the plush corner of the cushioned lounge sofa, she cradles a steaming ceramic mug of black tea between both palms and watches rain streaks slide down the dark windowpane. A low timber coffee table sits beside her knees holding a round glass coaster, a small tin of tea leaves, and an open hardcover novel. Everyday details include a folded wool throw draped over the armrest, a distant brass reading lamp, and a small potted fern soaking up warm amber light. To the left, glowing floor-lamp warmth envelopes the cozy lounge wall, while torrential storm rain blurs distant city lights into silver smudges across the right glass wall. Cozy amber lamplight contrasts strongly with cold stormy indigo as delicate steam wisps curl upward in a candid angled shot.",
+    "promptProse": "She tucks her knees comfortably into the corner of a plush sofa, cradling a steaming ceramic mug of black tea with both hands as she gazes softly toward the rain-blurred floor-to-ceiling glass. Above her, the tall cabin window shimmers with diagonal rain streaks catching faint amber reflections against dark rolling storm clouds. Muted metallic cabin walls and softly drawn dark side drapes bracket the vertical frame, holding indoor warmth tightly inside the room. Along the bottom edge, a thick ribbed knit throw drapes smoothly over the lower cushion beside a small wooden tray resting steadily atop a padded ottoman. Cozy golden cabin light meets stormy indigo rain outside in an intimate vertical perspective softened by gentle shallow depth of field.",
     "promptTokens": [
-      "cozy stormy cabin lounge",
-      "photo background",
-      "curled on lounge sofa",
+      "1girl",
+      "solo",
+      "curled up",
+      "sofa",
+      "knees tucked",
+      "cradling mug",
+      "steaming tea",
+      "looking away",
       "off-camera gaze",
-      "watching rain on window",
-      "steaming ceramic mug",
-      "hot black tea",
-      "low timber coffee table",
-      "tea leaf tin",
-      "open hardcover novel",
-      "glass coaster",
-      "folded wool throw",
-      "warm floor reading lamp",
-      "potted indoor fern",
-      "rain-streaked glass window",
-      "blurred city lights",
-      "heavy night rainstorm",
-      "cold stormy indigo",
-      "warm amber lamplight",
-      "rising tea steam",
-      "cozy comforting mood",
-      "quiet intimate shelter",
-      "candid angled framing",
+      "gentle expression",
+      "cabin lounge",
+      "stormy night",
+      "rainy window",
+      "rain streaks",
+      "storm clouds",
+      "dark curtains",
+      "metal bulkhead",
+      "knit throw",
+      "wooden tray",
+      "padded ottoman",
+      "ceramic mug",
+      "cozy amber glow",
+      "cool indigo rain",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
       "shallow depth of field",
-      "soft cushion textures",
-      "dramatic warm-cool contrast",
-      "gentle night ambience",
-      "rainy window bokeh",
-      "restful evening",
-      "night"
+      "rising steam",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She tucks herself comfortably into the soft corner of the lounge sofa, holding a steaming ceramic mug of tea while watching raindrops race down the window. On the wooden coffee table sit a glass coaster, loose-leaf tea tin, and open hardcover novel. A folded throw over the sofa arm, glowing reading lamp, and small potted fern add cozy lived-in warmth. Warm amber light fills the left lounge while heavy storm rain smears distant lights across the right glass wall. Golden interior glow contrasts against cold blue storm shadows as steam rises gently in a candid angled frame.",
+    "animaCaption": "Curled warmly inside the corner of a plush sofa, she holds a steaming ceramic mug of black tea gently in both hands. Her calm gaze drifts off-camera toward heavy rain streaking smoothly down the tall cabin window. Above stretches dark storm-streaked glass catching faint indoor reflections, framed by muted cabin panels and dark curtains. Below sits a folded ribbed knit throw beside a tidy wooden tray resting cleanly on a padded ottoman. Golden amber indoor warmth contrasts vividly against cool stormy blue rain light with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden coffee table with steaming tea tin, coaster, and open hardcover book",
+        "caption": "tall rain-streaked cabin window reflecting blurred amber droplets against storm clouds",
         "bbox": [
-          0.6,
-          0.5,
-          0.88,
-          0.8
-        ]
-      },
-      {
-        "caption": "rain-streaked windowpane blurring distant storm-lit night lights outside",
-        "bbox": [
-          0.06,
-          0.66,
-          0.62,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "warm glowing floor lamp illuminating a potted fern in the cozy corner",
+        "caption": "thick ribbed knit throw draped loosely across the lower sofa corner",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wooden tray resting safely atop a padded ottoman beneath rising tea steam",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

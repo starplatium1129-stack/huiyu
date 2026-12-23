@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_marble_bath_translucent_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1288,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rias_nsfw_marble_bath_translucent_solo",
     "title": "莉雅丝 · 玫瑰大理石浴池的水光私语",
     "category": "水光私语",
     "characterId": "rias_gremory",
     "description": "洒满深红玫瑰花瓣的大理石温泉浴池中，温热的白雾弥漫升腾。莉雅丝仅穿着极薄的半透明深红真丝薄纱晨袍斜靠在池壁边，浸水的丝绸紧紧吸附在她饱满胸脯与大腿曲线上，透出粉嫩诱人的肌肤肉色。她眼眸含羞，单手在清澈的水波下悄然探入腿心，因羞耻与愉悦而娇喘微微——「水温刚刚好……但不知为什么，被你看着，身体反而变得更烫了呢……」",
-    "location": "洒满新鲜玫瑰花瓣的奢华大理石私密浴室",
-    "action": "优雅斜倚在浮满深红玫瑰花瓣的温热大理石浴池边缘，指尖轻拨涟漪凝望烛光微咬下唇浅笑",
+    "location": "洒满新鲜花瓣的奢华大理石私密浴室",
+    "action": "优雅斜倚在浮满深红花瓣的温热大理石浴池边缘，指尖轻拨涟漪凝望烛光浅笑",
     "timeOfDay": "深夜沐浴",
     "lighting": "水波荡漾的金色水下射灯与朦胧水汽",
-    "camera": "intimate low angled framing, warm flickering candlelight and steam",
+    "camera": "柔和低角度竖屏抓拍，暖烛微光与氤氲水汽交织，浅景深",
     "mood": "唯美水光",
     "sceneTags": [
       "onsen",
@@ -30,37 +30,41 @@
       "heavy_blush",
       "sensual_solo"
     ],
-    "promptProse": "Reclining gracefully along the smooth curved rim of a grand sunken marble bath strewn generously with crimson rose petals, she rests one relaxed arm across the warm stone coping. Her other fingers drift slowly through shimmering rose-scented water, stirring gentle concentric ripples and floating velvet petals around her wrist. Turning her gaze sideways toward flickering golden pillar candles resting on carved pedestals, she wears a quiet, alluring half-smile softened by curling steam. Polished veined marble columns, brass lionhead spouts, and tall arched glass panes reflect soft amber flame across the misty chamber. Rich nocturnal luxury wraps the private bath in atmospheric, tasteful warmth.",
+    "promptProse": "She reclines gracefully inside the warm marble bath brushing floating crimson flower petals lightly across shimmering ripples while smiling softly toward flickering candlelight. High overhead, soaring veined white marble columns disappear gradually behind fragrant curling bath steam bathed in soft amber radiance. At the lower left corner, a gilded brass candelabrum radiates golden halos across smooth damp stone steps. Across the lower right foreground, vivid deep crimson petals float serenely upon glowing translucent warm turquoise ripples. Rich warm candlelight pairs luxuriously with cool misty stone tones in an alluring vertical capture with shallow depth of field.",
     "promptTokens": [
-      "luxury marble bath",
-      "sunken stone pool",
-      "crimson rose petals",
-      "reclining edge pose",
-      "trailing fingers",
-      "rippling bath water",
-      "sideways gaze",
-      "alluring half smile",
-      "flickering pillar candles",
-      "carved candle pedestals",
-      "rising warm steam",
-      "veined marble columns",
-      "brass water spout",
-      "tall arched glass",
-      "golden amber glow",
-      "misty atmosphere",
-      "deep shadows",
-      "tactile stone",
-      "nocturnal elegance",
-      "low angled framing",
-      "intimate warmth",
-      "mirror reflections",
-      "velvet petal texture",
-      "hushed serenity",
-      "shallow depth",
-      "soft candlelight"
+      "1girl",
+      "solo",
+      "bathing",
+      "marble bath",
+      "bathtub",
+      "smiling",
+      "looking away",
+      "touching water",
+      "flower petals",
+      "crimson petals",
+      "steam",
+      "candles",
+      "candelabrum",
+      "candlelight",
+      "marble columns",
+      "luxury",
+      "bathroom",
+      "water ripples",
+      "night",
+      "indoor",
+      "warm glow",
+      "cool mist",
+      "serene",
+      "elegant",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "crimson_silk_bath_robe",
     "coverageTags": [
       "nsfw",
@@ -74,39 +78,39 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She reclines gracefully against the smooth curved rim of a sunken marble bath floating with crimson rose petals. Trailing one hand gently across rippling water, she watches warm flickering pillar candles sideways with an alluring, hushed half-smile. Delicate curls of warm steam rise around polished veined marble columns, ornate brass spouts, and drifting deep-red petals across the mirror-like bath surface. Tall shadowed archways and soft amber candlelight deepen the hushed nocturnal atmosphere behind her. The low angled framing highlights tactile stone luxury and restrained intimate serenity.",
+    "animaCaption": "She lounges serenely against smooth marble rim tracing floating crimson petals across shimmering warm bathwater with gentle smile. Tall veined marble pillars rise gracefully through billowing steam overhead. Glowing golden candles brighten damp steps at lower left while scattered deep red petals drift across lower right ripples. Warm amber flame shimmer enriches cool misted stone in a regal vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "sunken marble bath surface floating with crimson rose petals",
+        "caption": "soaring veined white marble columns veiled in glowing warm steam",
         "bbox": [
-          0.46,
-          0.02,
-          0.98,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "cluster of flickering pillar candles on marble pedestal",
+        "caption": "gilded brass candelabrum burning warmly beside damp stone ledge",
         "bbox": [
-          0.18,
-          0.68,
-          0.54,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "polished veined marble column rising through steam",
+        "caption": "vivid crimson flower petals floating gently across rippling bathwater",
         "bbox": [
-          0,
-          0.04,
-          0.64,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

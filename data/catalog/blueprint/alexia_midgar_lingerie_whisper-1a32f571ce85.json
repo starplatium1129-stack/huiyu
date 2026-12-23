@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3506,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alexia_midgar_lingerie_whisper",
     "characterId": "alexia_midgar",
-    "title": "阿蕾克希亚 · 学院宿舍的傲慢试探",
+    "title": "阿蕾克希亚 · 学院宿舍的傲然回眸",
     "category": "私密内衣",
-    "action": "盘腿坐在华丽四柱床边缘，单手支着床柱，微昂下巴睥睨着站在床前的你，虽然脸颊微红，语气却故意带着王女的盛气凌人",
-    "location": "米德加魔剑士学园王女豪华单人宿舍",
+    "action": "盘腿稳坐在宽大四柱床边缘，单手支着雕花木床柱，微昂下巴望向侧方窗外夜色，神情带着倔强浅笑",
+    "location": "米德加学园王女豪华单人宿舍床畔",
     "timeOfDay": "夜晚",
     "lighting": "水晶吊灯调暗后的柔和漫射光，照耀着天鹅绒床帷与象牙白丝绸睡裙",
-    "camera": "slightly low three-quarter angle beside four-poster canopy bed emphasizing regal chin-lifted pose and blush, cowboy shot",
+    "camera": "竖幅平视偏低构图，浅景深凸显木质床柱与柔和灯影，暖黄台灯与冷蓝窗外夜光对比",
     "mood": "傲娇霸道、王女威严下的纯情动摇",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "学园宵禁后的王女起居室。阿蕾克希亚解下束缚身体的剑带，换上绣有米德加王家火漆红纹的象牙白真丝吊带裙。她坐在丝绸大床上，一条修长玉腿随性曲起，银白短发被海风撩动。她轻哼一声扬起下巴，红眸紧盯着你——「谁允许你随随便便把视线挪开的？作为侍从，好好打量本王女选的睡衣也是你的职责之一……还不快评价一下？」",
     "outfitId": "royal_ivory_silk_chemise",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,25 +41,76 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "ivory silk slip",
-      "crimson trim",
-      "canopy bed",
-      "haughty gaze",
-      "blush",
-      "royal room",
-      "chandelier",
-      "soft lighting",
-      "ambient lighting",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "cross-legged",
+      "four-poster bed",
+      "bedpost",
+      "looking away",
+      "proud smile",
+      "dormitory room",
+      "coffered ceiling",
+      "canopy beams",
+      "walnut nightstand",
+      "woven rug",
+      "oak floor",
+      "warm lamplight",
+      "cool night light",
+      "refined interior",
+      "evening mood",
+      "relaxed poise",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed wood",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet night",
+      "balanced tone"
     ],
     "negativeTokens": [],
-    "promptProse": "Shot from a slightly low three-quarter angle beside her lavish four-poster canopy bed in dimmed crystal chandelier light, Alexia Midgar sits on the bed edge in an ivory silk slip edged with imperial crimson velvet, resting one hand on the mahogany post with chin lifted as crimson eyes lock downward through a flustered blush.",
-    "animaCaption": "Shot from a slightly low three-quarter angle beside her four-poster canopy bed, Alexia rests one hand on the mahogany post in her crimson-trimmed ivory silk slip with chin held high and a telltale royal blush.",
+    "promptProse": "She sits comfortably cross-legged near the tufted edge of a wide four-poster bed, bracing one palm firmly against the tall carved mahogany bedpost while tilting her chin slightly upward and gazing proudly off toward the dark arched window. High above, dark draped wooden canopy beams span ornate coffered plaster ceilings shaded in peaceful nocturnal indigo. At the bottom-left corner, a carved walnut nightstand corner supports soft folds of warm lamp shadow. At the bottom-right corner, a thick woven wool runner softens the dark polished oak floor beside the bed. Warm amber bedside glow meets cool moonlight drifting past the curtains in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits poised with legs tucked neatly on a plush four-poster bed edge, bracing one hand against a carved mahogany post while lifting her chin slightly and glancing off toward the window with a spirited faint smile. High overhead, canopy timber beams meet recessed plaster ceiling panels. A walnut nightstand rests along the bottom-left corner opposite a thick woven wool rug on the bottom-right floor. Warm amber lamp light balances cool indigo window shadows in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved wooden canopy beam",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark walnut bedside cabinet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick woven wool rug",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

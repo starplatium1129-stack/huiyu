@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_boyfriend_shirt_cheerful_wave",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1772,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "lala_boyfriend_shirt_cheerful_wave",
     "title": "菈菈 · 晨风露台的栏边挥手",
@@ -13,12 +13,12 @@
     "adult": false,
     "category": "展会纪念",
     "action": "侧身斜倚在白色露台护栏上，一手高高举起朝远处轻快挥手，另一手轻搭栏面，目光投向远方晴空",
-    "camera": "略微抬高的四分之三侧面广角抓拍，浅景深自然虚化远景屋顶",
+    "camera": "略微抬高的四分之三侧面竖屏抓拍，浅景深自然虚化远景屋顶",
     "lighting": "通透明亮的早晨阳光斜洒露台，玻璃护栏折射清澈高光，瓷砖地面拉出柔和短影",
     "location": "天清气朗的住宅开阔露台白色护栏旁",
     "mood": "明快、清爽、充满晨间活力",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "balcony",
       "outdoors",
@@ -36,74 +36,83 @@
     ],
     "description": "天清气朗的住宅开阔露台，晨风掠过盆栽绿植与玻璃护栏，她斜倚在白色护栏上单手高举轻快致意，细长尾尖在身侧轻晃，望向远方街区。",
     "promptTokens": [
-      "leaning against railing",
-      "raised hand",
+      "1girl",
+      "solo",
+      "leaning",
+      "waving hand",
+      "raised arm",
       "looking away",
-      "balcony terrace",
-      "white balustrade",
-      "ceramic mug",
-      "woven patio chair",
-      "potted rosemary",
-      "terracotta saucer",
-      "watering can",
-      "folded newspaper",
-      "glass sliding door",
-      "tiled floor",
-      "suburban rooftops",
-      "clear morning sky",
-      "morning sunlight",
-      "soft shadows",
-      "gentle breeze",
-      "drifting petals",
-      "potted plants",
-      "outdoor railing",
-      "bright daylight",
-      "crisp highlights",
-      "warm reflections",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "clean composition",
-      "photo background"
+      "bright smile",
+      "sunny balcony",
+      "open terrace",
+      "white railing",
+      "azure morning sky",
+      "cumulus clouds",
+      "pastel rooftops",
+      "morning haze",
+      "terracotta tiles",
+      "crisp railing shadows",
+      "morning breeze",
+      "golden daylight",
+      "cool sky blue",
+      "cheerful mood",
+      "airy outdoor",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural sunlight",
+      "fresh atmosphere",
+      "high detail"
     ],
-    "promptProse": "She leans casually against the sunlit white balcony railing with one hand raised in a lively greeting toward the distant avenue, her gaze turned away across the bright morning rooftops. A ceramic mug of warm tea rests beside a low woven patio chair and a potted rosemary bush in the foreground. Scattered terracotta saucers, folded newspaper pages, and a watering can sit neatly along the tiled edge. On the left, glass terrace doors remain slightly ajar into a tidy interior; on the right, flowering potted plants line the balustrade above a sunlit suburban skyline. Crisp morning sunlight skims across the tiles, catching gentle wisps of breeze and fluttering petals in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She leans cheerfully against a crisp white terrace railing with one hand resting lightly on the rail, raising her other arm high to wave brightly toward distant horizons off-camera. Above her opens a vivid clear azure morning sky scattered with bright fluffy sunlit cumulus clouds. Along the left side stretch sunlit pastel neighborhood rooftops softened by airy morning haze. Beneath her lie pale terracotta terrace tiles patterned with clean cool diagonal shadows cast by the railing slats. Bright morning golden sunlight contrasts cleanly with cool sky blues in a vertical candid angle using shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans against the white terrace railing with one hand raised toward the distant street, looking away across the bright sky. A ceramic mug sits beside a woven chair and a potted herb plant in the foreground. Terracotta saucers, folded papers, and a small watering can rest along the tiled ledge. Glass terrace doors open on the left, while sunlit rooftops stretch beyond the right railing. Bright morning light catches moving petals and breezy shadows in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "Leaning happily beside a painted white balcony railing under bright morning skies, she raises one hand high in a lively wave toward the distant sunlit horizon. Crisp white clouds drift slowly across a vivid azure sky high above her. Sunlit pastel rooftops fill the left distance above pale terracotta terrace tiles crossed by crisp railing shadows. Energetic golden daylight balances cool morning sky tones inside a vertical candid view with crisp shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "ceramic mug on a small patio ledge",
+        "caption": "a vivid clear azure sky scattered with bright fluffy white clouds",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sunlit pastel neighborhood rooftops softened by light morning haze",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.14,
-          0.8,
           0.28
         ]
       },
       {
-        "caption": "potted rosemary bush in terracotta planter",
+        "caption": "a crisp painted white balcony railing overlooking quiet garden treetops",
         "bbox": [
-          0.58,
-          0.72,
-          0.92,
-          0.9
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "metal watering can resting on tiled floor",
+        "caption": "pale terracotta terrace tiles crossed by clean diagonal railing shadows",
         "bbox": [
-          0.74,
-          0.1,
-          0.93,
-          0.26
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

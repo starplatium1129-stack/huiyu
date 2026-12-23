@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_living_room_gentle_bandage",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2233,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "asia_living_room_gentle_bandage",
     "characterId": "asia_argento",
@@ -65,7 +65,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open first-aid kit with antiseptic bottle and scissors",
+        "caption": "open first-aid kit with antiseptic bottle",
         "bbox": [
           0.58,
           0.5,
@@ -74,7 +74,7 @@
         ]
       },
       {
-        "caption": "wooden sideboard holding framed photos and potted fern",
+        "caption": "wooden sideboard holding framed photos",
         "bbox": [
           0.16,
           0.02,

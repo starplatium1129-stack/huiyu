@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc07",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3707,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐于银月洒入的拱窗床沿轻抚发梢，侧目仰望窗外满月",
     "adult": false,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "brass incense burner and crystal vial on stone ledge",
+        "caption": "brass incense burner on stone ledge",
         "bbox": [
           0.58,
           0.7,

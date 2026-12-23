@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_snow_tracks",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2852,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pramanix_arknights_snow_tracks",
     "characterId": "pramanix_arknights",
@@ -77,28 +77,28 @@
       {
         "caption": "crisp line of small tracks pressed into fresh white snow",
         "bbox": [
+          0.6,
           0.66,
-          0.04,
-          0.99,
-          0.92
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "snow-capped weathered wooden village path fence",
         "bbox": [
-          0.24,
-          0.02,
-          0.72,
-          0.3
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       },
       {
         "caption": "heavily snow-laden pine boughs above misty rooftops",
         "bbox": [
-          0.02,
+          0.2,
           0.66,
-          0.48,
-          0.98
+          0.58,
+          0.99
         ]
       }
     ]

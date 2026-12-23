@@ -1,49 +1,98 @@
 {
   "kind": "blueprint",
   "id": "nanami_snowy_shopping_street_red_bean_soup",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2605,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "nanami_snowy_shopping_street_red_bean_soup",
     "title": "青山七海 · 雪夜归途的一杯关西甜汤",
     "category": "假日出行",
     "outfitId": "suimei_school_uniform",
     "description": "鹅毛大雪纷飞的水明商业街冬夜，红灯笼与店铺暖光打在积雪砖道上。七海与身旁的人共围一条长围巾，双手捧着热呼呼的红豆汤罐头，呵出白气忍不住说起家乡关西腔。",
-    "location": "snow-blanketed suburban shopping street illuminated by warm shop windows and streetlamps",
-    "action": "七海与身旁的人共围一条长围巾，双手捧着热呼呼的红豆汤罐头，呵出白气忍不住说起家乡关西腔",
+    "location": "积雪覆盖的郊外暖灯商业街",
+    "action": "坐在路边长椅上双手捧着温热的红豆汤罐头，微微呵出白气，笑意盈盈地偏望雪夜橱窗暖光",
     "timeOfDay": "夜晚",
     "lighting": "街边暖黄路灯与雪地洁白反光",
-    "camera": "wide shot, landscape composition",
+    "camera": "平视宽幅横构图，人物偏右，左侧铺展积雪街灯与柔和反光的商店街橱窗",
     "mood": "冬夜暖心",
-    "promptProse": "Nanami carries a steaming red-bean soup can in both hands, her brown ponytail falling over a light camel coat. The short-haired man walking alongside her wears a graphite padded jacket and holds the far end of their shared red scarf. Red lanterns light both figures against the falling snow.",
+    "promptProse": "Seated comfortably on a dry timber bench beneath the awning, she wraps both hands around a warm metal can of sweet red bean soup for comfort, smiling brightly sideways toward the softly falling snow. Delicate plumes of white breath curl upward into the crisp winter air above the steaming drink. Snow-dusted pavement reflects glowing amber shop windows stretching softly down the quiet left street. Dark overhanging eaves hold neat mounds of fresh powder illuminated by overhead streetlamps. Warm inviting shopfront glow contrasts with cool blue snowy twilight across a candid wide frame with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "walking",
-      "holding drink",
-      "canned soup",
-      "shared scarf",
-      "flushed cheeks",
-      "breath vapor",
-      "snowing",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "bench",
+      "drink can",
+      "red bean soup",
+      "warm drink",
+      "breath",
+      "snow",
       "snowy street",
-      "shop windows",
+      "shopping street",
+      "shop window",
+      "winter",
       "night",
       "streetlamp",
-      "warm lighting",
-      "three-quarter view",
-      "wide shot"
+      "pavement",
+      "outdoor",
+      "warm glow",
+      "cool blue",
+      "looking away",
+      "cheerful smile",
+      "cozy",
+      "bokeh",
+      "quiet night",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "animaCaption": "Walking the snowy shopping street under a shared red scarf, Nanami cradles a steaming red-bean soup can beside a short-haired man in a graphite jacket. Warm shop windows and red lanterns glow through the falling snow.",
+    "animaCaption": "Seated neatly on a sheltered wooden bench along the snowy arcade, she cradles a warm canned red bean drink in both hands while smiling brightly sideways at the quiet winter street. Faint puffs of warm breath rise through crisp falling snowflakes lit by nearby storefront glass. Soft powder rests on dark pavement beside glowing amber window reflections. Warm retail light contrasts with cool blue snowy dusk in a candid wide horizontal view with shallow depth of field.",
     "characterId": "aoyama_nanami",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing amber shop window",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a snow-covered asphalt curb",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a hanging warm streetlamp bulb",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

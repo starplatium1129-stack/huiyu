@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 972,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在圆木凳上，低头微笑着端详木托盘里的复古小物件",
     "adult": false,
@@ -77,7 +77,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "tiered oak display shelf filled with amber jars and dried flowers",
+        "caption": "tiered oak display shelf filled with amber jars",
         "bbox": [
           0.12,
           0.64,
@@ -86,7 +86,7 @@
         ]
       },
       {
-        "caption": "woven display tray with wrapping paper and twine on counter",
+        "caption": "woven display tray with wrapping paper on counter",
         "bbox": [
           0.58,
           0.06,

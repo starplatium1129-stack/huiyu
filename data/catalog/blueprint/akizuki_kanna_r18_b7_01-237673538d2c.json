@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1162,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "斜坐在吧台前的高脚木凳上，单手轻托腮边，指尖轻拨瓷碟里的小银勺，目光安静落在微凉的咖啡杯沿。",
+    "action": "斜坐在吧台前的高脚木凳上，单手轻托腮边，另一手指尖轻搭瓷碟里的小银勺，目光安静落在微凉的咖啡杯沿",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "沿木吧台斜侧抓拍，近景玻璃糖罐与咖啡壶微虚，后排咖啡器具安静收底。",
+    "camera": "横构图平视微侧取景，吧台暖黄吊灯与深蓝夜街窗影柔和交织",
     "category": "主控骑乘",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "akizuki_kanna_r18_b7_01",
     "kreaStyleHint": "",
     "lighting": "吧台正上方琥珀吊灯投下集中暖光，四周座椅与书架沉入柔和蓝灰暗影。",
-    "location": "打烊熄灯后仅留一盏暖灯的咖啡馆吧台。",
+    "location": "打烊熄灯后仅留一盏暖灯的木质咖啡馆吧台前",
     "mood": "慵懒、静谧、复古",
     "negativeTokens": [],
     "nsfwProse": "Her black maid dress and white ruffled apron are opened and gathered down at her waist above gartered black thigh-high stockings, baring her breasts as she moves in a cowgirl position.",
@@ -36,38 +36,38 @@
       "cowgirl position"
     ],
     "outfitId": "black_maid_uniform",
-    "promptProse": "She rests relaxed on a tall wooden stool at a dark after-hours cafe counter, propping one elbow lightly on the polished wood while nudging a tiny silver spoon against a porcelain saucer off-camera. A gooseneck pour-over kettle, a glass sugar canister, and a half-empty espresso cup anchor the foreground counter. Scattered coffee beans, a damp coaster, and a closed leather ledger add authentic closing-time clutter. Shelved ceramic mugs and vintage tins gleam dimly along the left wall, while dark shuttered storefront glass frames cool distant streetlight reflections behind her on the right. Single warm amber pendant light contrasts dramatically with cool midnight cafe shadows as subtle dust drifts gently downward, shot from a candid diagonal angle.",
+    "promptProse": "She perches angled on a tall timber barstool, resting one cheek lightly against her palm while her other hand steadies a tiny silver spoon inside a porcelain saucer resting on the counter, her quiet gaze lowered off-camera. Behind the long dark oak counter sit neat rows of unlabelled glass syrup bottles and matte ceramic mugs beneath dim shelves. A polished espresso machine and stacked saucers rest softly out of focus along the workspace. Dark windowpanes across the room hold muted reflections of cool blue streetlamps after closing time. Warm tungsten pendant light contrasts cleanly with cool nocturnal slate shadows, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bar stool",
-      "elbow on counter",
-      "holding silver spoon",
-      "off-camera gaze",
-      "looking at teacup",
-      "after-hours cafe",
-      "closing time",
-      "polished wood counter",
-      "pour-over kettle",
-      "glass sugar jar",
-      "espresso cup",
+      "sitting",
+      "barstool",
+      "hand on cheek",
+      "silver spoon",
       "porcelain saucer",
-      "coffee beans",
-      "damp coaster",
-      "leather ledger",
-      "shelved ceramic mugs",
-      "vintage tins",
-      "dark storefront window",
-      "streetlight reflections",
-      "single pendant lamp",
-      "amber light pool",
-      "blue-gray shadows",
-      "high contrast",
-      "nostalgic mood",
-      "quiet stillness",
-      "diagonal framing",
-      "candid angle",
+      "coffee cup",
+      "looking away",
+      "off-camera gaze",
+      "quiet expression",
+      "cafe counter",
+      "oak wood",
+      "espresso machine",
+      "ceramic mug",
+      "after hours",
+      "night",
+      "indoor",
+      "pendant lamp",
+      "warm tungsten",
+      "cool slate shadows",
+      "lighting contrast",
+      "calm mood",
+      "soft bokeh",
+      "candid",
+      "minimalist cafe",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo",
+      "resting"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "R15",
@@ -85,7 +85,42 @@
     ],
     "timeOfDay": "night",
     "title": "明月栞那 · 打烊咖啡馆微光吧台",
-    "animaCaption": "She sits casually on a high wooden stool at an after-hours cafe counter, resting her chin while turning a small spoon off-camera. A pour-over kettle, a glass sugar jar, and a porcelain cup stand on the wood. Stray coffee beans, a damp coaster, and a closed ledger lend closing-time realism. Stacked mugs and vintage tins line the left shelf, while shadowed glass panes on the right mirror faint streetlights. One focused warm pendant lamp pierces cool blue-gray darkness while quiet dust settles slowly, framed from a candid diagonal angle.",
-    "compositionIntent": "group"
+    "animaCaption": "Seated angled on a wooden barstool, she rests her chin softly in one hand while touching a small silver spoon seated in a porcelain saucer on the oak counter, gazing quietly off-camera. The after-hours cafe counter features clean ceramic mugs, unlabeled glass bottles, and a softly blurred espresso machine. Dark street-facing windows reflect cool midnight hues from outside. Warm tungsten pendant lighting balances deep slate shadows throughout the quiet interior, photographed candidly with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing amber glass pendant lamp",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a gleaming brushed-steel espresso machine",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a neatly stacked pile of matte ceramic mugs",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

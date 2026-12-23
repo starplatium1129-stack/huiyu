@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_phone_booth_rain",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2043,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "sakugawa_sailor",
@@ -12,82 +12,92 @@
     "title": "佐天泪子 · 雨天公用电话亭的避雨时刻",
     "category": "私密温存",
     "description": "黄昏暴雨骤降，狭窄复古公用电话亭成为暂时的避雨角落。她背靠被暴雨冲刷的玻璃壁，微红着耳根望向门外倾泻的雨幕。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "黄昏暴雨倾泻的狭窄复古公用电话亭",
-    "action": "背靠被暴雨冲刷的复古电话亭玻璃壁，微红着耳根望向门外雨幕",
+    "action": "背靠被暴雨冲刷的复古电话亭玻璃壁，微红着耳根望向门外雨幕。",
     "timeOfDay": "dusk",
     "lighting": "亭内昏黄旧灯与外部青灰暴雨街景霓虹微光",
-    "camera": "略低隔雨侧角广角，水膜折射街灯散景",
+    "camera": "略低隔雨侧角竖屏构图，水膜折射街灯散景。",
     "mood": "微窘亲近、雨夜温存",
-    "promptProse": "She rests her back quietly against the rain-streaked glass wall inside a narrow retro telephone booth, folding her fingers lightly together near her waist while looking away with slightly flushed ears toward the pouring twilight curtain outside. A gray weathered payphone unit with dangling chrome cord occupies the far corner beside a damp clear vinyl umbrella leaned upright. Tiny water droplets sliding off the bent umbrella tip pool across scuffed concrete floor slats alongside faded adhesive notice strips. On the left, dense sheets of rain blur glowing bakery signs and distant traffic headlights into painterly cobalt streaks, while on the right soaked steel booth framing encloses warm steamy air inside. Muted amber overhead tube light contrasts sharply against chilly storm-gray dusk as fierce droplets drum against the glass, photographed from a slightly low candid wide angle.",
+    "promptProse": "She leans her back sheltered against the rain-drenched phone booth glass wall, flushing slightly sideways while gazing quietly out through heavy sheets of pouring dusk rain. High overhead in the tight vintage stall, wet aluminum framing vibrates gently under bright yellow glare from the streetlamp beyond. Along the middle left edge, thick streams of rain distort distant city bokeh into shimmering warm amber and cool teal ribbons. Lower down near the left wall, a retro green push-button payphone hangs neatly above wet concrete pavement gleaming beneath downpour. Vivid warm streetlight bokeh contrasts softly against cool stormy twilight blues in a low vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "leaning back on glass",
-      "hands clasped lightly",
-      "looking out at rain",
-      "flushed cheeks",
-      "off-camera gaze",
-      "retro phone booth",
-      "gray payphone unit",
-      "chrome coiled cord",
-      "clear vinyl umbrella",
-      "dripping rainwater puddle",
-      "peeling sticker scraps",
-      "fogged wet glass",
-      "heavy dusk downpour",
-      "running rain streaks",
-      "blurred traffic lights",
-      "stormy twilight street",
-      "scuffed booth frame",
-      "warm amber tube light",
-      "cool slate storm blue",
-      "steamy glass interior",
-      "high contrast rain",
-      "reflected street bokeh",
-      "quiet shelter mood",
-      "urban evening",
-      "slightly low angle",
-      "side wide shot",
-      "candid framing",
-      "depth of field",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "phone booth",
+      "rain",
+      "heavy rain",
+      "downpour",
+      "dusk",
+      "evening",
+      "sheltering",
+      "leaning on glass",
+      "blush",
+      "looking away",
+      "shy",
+      "retro payphone",
+      "green phone",
+      "wet glass",
+      "rain streaks",
+      "bokeh",
+      "streetlamp",
+      "warm amber",
+      "cool stormy blue",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "city street",
+      "nostalgic"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans back against fogged glass inside a narrow retro phone booth, hands clasped lightly while looking aside with flushed cheeks at heavy rain. A gray payphone and clear wet umbrella propped in the corner anchor the shelter. Puddles pool beneath the dripping umbrella tip across worn threshold bars and peeling stickers. Leftward panes smear streetlamps and dusk neon through rain sheets, while damp metal panels frame warm mist on the right. Dim amber booth light balances stormy twilight blue as droplets race downward, shot in a low candid wide view.",
+    "animaCaption": "She shelters inside a narrow vintage phone booth during a heavy evening downpour, leaning against the wet glass panel while glancing shyly toward the rain outside. Overhead, yellow streetlights glow down across the rain-lashed aluminum roof. To the left, streaked glass panels and a retro green payphone drop toward glistening pavement below. Warm blurred bokeh contrasts crisply with cool stormy dusk blues in a low vertical candid angle with shallow depth of field. Heavy trails of rain distort the city outside, keeping the sheltered booth intimate and nostalgic.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.13,
+      0.19,
       0.3,
-      0.88,
-      0.64
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "clear dripping vinyl umbrella propped neatly inside cramped phone booth corner",
+        "caption": "rain-lashed aluminum phone booth roof illuminated by streetlamp",
         "bbox": [
-          0.46,
-          0.66,
-          0.9,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "weathered gray payphone unit with hanging chrome cord on narrow booth panel",
+        "caption": "clear glass booth panel streaked heavily with pouring rain",
         "bbox": [
-          0.22,
-          0.6,
-          0.56,
-          0.78
-        ]
-      },
-      {
-        "caption": "fogged booth glass smeared with torrential dusk rain and blurred cobalt streetlights",
-        "bbox": [
-          0.06,
-          0.04,
-          0.82,
+          0.21,
+          0.01,
+          0.64,
           0.28
+        ]
+      },
+      {
+        "caption": "retro green push-button payphone mounted against steel frame",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet sidewalk tiles catching blurry golden bokeh orbs",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

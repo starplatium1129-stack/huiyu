@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_night_apartment_coffee_unbuttoned",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1198,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yuria_night_apartment_coffee_unbuttoned",
     "title": "春寺由梨亚 · 私寓深夜的黑咖啡温香",
@@ -83,37 +83,37 @@
       {
         "caption": "polished stone kitchen island counter",
         "bbox": [
-          0.6,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "dark ceramic mug emitting delicate white steam",
         "bbox": [
-          0.44,
-          0.44,
-          0.6,
-          0.56
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "minimalist brass pendant lamp overhead",
         "bbox": [
-          0.02,
-          0.36,
-          0.24,
-          0.62
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "wide glass window showing glowing city skyline",
         "bbox": [
-          0.04,
-          0.66,
-          0.58,
-          0.96
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

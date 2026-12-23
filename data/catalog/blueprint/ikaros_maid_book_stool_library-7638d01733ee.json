@@ -1,46 +1,57 @@
 {
   "kind": "blueprint",
   "id": "ikaros_maid_book_stool_library",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3943,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
     "id": "ikaros_maid_book_stool_library",
     "characterId": "ikaros",
     "outfitId": "maid_uniform",
-    "title": "伊卡洛斯 · 最上层书架空出来一格",
+    "title": "伊卡洛斯 · 高处书架前的垫脚归书",
     "category": "居家日常",
     "description": "书柜最上面缺了本书。伊卡洛斯站上矮凳，一手扶住层板，另一手把归还的书推回空位。书背对齐了，她才放下踮着的脚跟。",
-    "location": "空美町家中的书柜",
-    "action": "站上矮凳，把合起的书推回最高一层",
+    "location": "午后阳光斜照的家庭木质书房",
+    "action": "双膝半屈跪坐在稳固的双层木凳顶面，双手平稳托起合拢的精装书脊推向高处空格，微仰头望向书架",
     "timeOfDay": "上午",
     "lighting": "晴日窗光从书柜左侧照入",
-    "camera": "low-angle three-quarter full-body library shot looking up from low stool toward top shelf space and morning window beam",
+    "camera": "竖构图略低平视偏右，左侧保留书架立柱与窗光，浅景深自然虚化前景，电影景深",
     "mood": "认真",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
       "solo",
-      "quiet library",
-      "tall wooden bookcase",
-      "low wooden stool",
-      "standing on stool",
-      "tiptoes",
-      "reaching up",
-      "sliding book onto shelf",
-      "hand bracing shelf",
-      "looking up",
-      "calm serene expression",
-      "morning",
-      "clear morning window light",
-      "soft library shadows",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "full body",
-      "depth of field"
+      "kneeling",
+      "holding book",
+      "wooden bookcase",
+      "home study",
+      "morning sunlight",
+      "off-camera gaze",
+      "calm expression",
+      "warm wood tones",
+      "cool shadows",
+      "quiet mood",
+      "indoor",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "promptProse": "Shot from a crisp low-angle three-quarter full-body perspective beside a towering wooden home bookcase, Ikaros stands rising lightly onto her toes atop a low wooden stool, bracing one hand on the shelf while sliding a returned volume neatly into the top gap. Clear morning window light streams from the left across the tidy rows of books.",
-    "animaCaption": "From a low-angle three-quarter full-body view beside a tall bookcase, she stands on tiptoes atop a low wooden stool sliding a book neatly into the top shelf under clear morning window light.",
+    "promptProse": "She kneels securely atop a sturdy low wooden step stool, holding a thick clothbound hardcover book with both palms as she slides it gently into the upper shelf gap while looking upward at the wooden edge. Above the shelf line, a clean white plaster crown molding runs beside softly glowing recessed ceiling vents. To the left, a tall sunlit wooden bookcase column frames neatly aligned matte spines in muted earth tones. Along the polished oak floor below, woven slippers rest parallel next to a small stack of returned paperbacks. Warm late-morning sunlight cuts across cool shaded wood alcoves in quiet vertical framing with shallow depth of field.",
+    "animaCaption": "In a peaceful sunlit study during late morning, she kneels carefully on a low wooden step stool, lifting a closed hardcover book with both hands toward the upper wooden shelf while watching her hands closely. Pale crown molding stretches along the top edge above the bookshelves. To the left, tall wooden shelves hold orderly rows of muted books, while a neatly stacked pile of paperbacks rests on the oak floor below. Warm window light contrasts softly with cool interior shadows in vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -51,7 +62,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "library",
       "bookshelf",
@@ -64,6 +75,50 @@
       "low_angle",
       "three_quarter_view",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "white plaster crown molding along the upper study wall",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall oak bookcase section filled with matte books",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "sturdy low wooden stool base resting beside shelves",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "tidy stack of paperbacks resting on polished oak floorboards",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

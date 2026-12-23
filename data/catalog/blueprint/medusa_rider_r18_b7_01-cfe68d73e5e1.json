@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 301,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_01",
-    "title": "美杜莎 Rider · 鲜血神殿王座黑色乳胶紧身衣主控跨坐",
+    "title": "美杜莎 · 地下神殿石座的静谧沉思",
     "category": "主控骑乘",
     "characterId": "medusa_rider",
     "description": "紫发蛇妖的绝对主导。美杜莎摘下眼罩露出深邃的魔眼，身上那套高叉黑色乳胶连体战袍拉链拉开到腹部。极长的紫色秀发垂落在两人之间，修长矫健的大腿跨坐在你腰间，主动下压沉腰，眼神如捕食猎物般危险而狂热——「作为我的供品……今晚要将一切都奉献给我哦，Master。」",
-    "location": "鲜血神殿深处石座·深夜",
-    "action": "跨坐石座乳胶衣深V大开，摘眼罩露魔眼，极长紫发垂落主动起伏",
+    "location": "幽暗庄严的地下神殿深处石座",
+    "action": "优雅倚坐于宽大石质宝座扶手旁，单手托腮静思，长发自然垂落石阶",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "横向广角庄严景，人物居左倚座侧望，右侧幽暗长廊与冷月微光层层退远",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,26 +30,43 @@
       "highleg_bodysuit",
       "deep_v"
     ],
-    "promptProse": "From the seated viewer's perspective atop a dark stone throne in the depths of the temple at night, Medusa straddles their lap with her blindfold removed and her high-leg black latex bodysuit unzipped wide to expose her breasts. Flickering wall torches gleam across the taut latex and illuminate the quiet intensity of her unshielded mystic eyes.",
+    "promptProse": "She reclines gracefully seated atop the broad dark basalt throne, resting one composed elbow solidly against the carved stone armrest while supporting her chin softly and turning her calm gaze sideways down the shadowed hall. Heavy ancient masonry blocks rise steeply around broad smooth stone steps dusted with cool silence. A slender diagonal shaft of pale moonlight streams quietly from a high arched opening overhead. Still dark basin water along the opposite colonnade mirrors crisp silver beams across quiet stone edges. Warm distant torch flicker contrasts with cool nocturnal stone blue in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "no blindfold",
-      "mystic eyes",
       "stone throne",
-      "temple",
-      "torches",
-      "warm firelight",
-      "night",
-      "from below",
-      "pov",
-      "cowboy shot"
+      "dark temple",
+      "reclining seated",
+      "resting chin on hand",
+      "basalt pillar",
+      "moonlight shaft",
+      "water basin",
+      "ancient hall",
+      "calm gaze",
+      "thoughtful pose",
+      "stone steps",
+      "solemn ambiance",
+      "side profile",
+      "silver reflection",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,6 +88,41 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Straddling the viewer's lap on the stone throne with her blindfold removed and glossy black latex bodysuit unzipped wide to bare her chest, she lowers herself deliberately while fixing them with glowing mystic eyes. Flickering torchlight casts warm reflections over the dark latex and stone."
+    "animaCaption": "A poised woman reclines gracefully seated upon a broad dark basalt throne in a vast ancient stone hall, resting her elbow firmly on the carved armrest while cradling her chin thoughtfully and gazing sideways. Towering dark pillars and a narrow shaft of cool moonlight shape the right side of the wide horizontal sanctum. Shallow still water along the floor quietly mirrors pale silver light against deep textured masonry. Faint warm distant glow balances cool solemn stone shadows with natural shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive sculpted dark basalt pillar receding into towering shadow",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "slender pale shaft of moonlight piercing gently through a high stone arch",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "shallow reflective dark stone water basin catching faint silver ripples",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3346,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "akizuki_kanna_lingerie_whisper",
     "characterId": "akizuki_kanna",
@@ -14,7 +14,7 @@
     "location": "咖啡馆二楼复古阁楼起居室",
     "timeOfDay": "黄昏入夜",
     "lighting": "窗外街灯初上透入的幽蓝暮色，与室内小壁炉投射在摇椅上的金红炭火形成冷暖交织",
-    "camera": "cozy dusk parlor view framing wooden rocking chair and street window",
+    "camera": "竖构图微侧近拍，自阁楼斜梁暖灯向下收束至木摇椅与茶杯热气",
     "mood": "哥特慵懒、傲娇内向与心跳微颤的陪伴",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "咖啡馆打烊后的阁楼。明月栞那换上一件黑白蝶翼蕾丝裹胸吊带裙，双腿蜷在深棕色木摇椅里，胸前抱着那只熟悉的黑猫玩偶。红茶升腾的薄雾模糊了她清秀的眉眼，银色长发垂落在膝间。她微微别过通红的耳尖，小声嘟囔着——「我只是因为红茶泡多了才叫你上来的……别误会了，死神可不会专门为了谁留门。」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,39 +37,42 @@
       "tsundere_comfort"
     ],
     "promptTokens": [
-      "retro attic lounge",
-      "dusk twilight hour",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "attic room",
+      "cafe loft",
+      "dusk",
       "wooden rocking chair",
-      "curled cozy pose",
-      "plush cat pillow",
-      "steaming porcelain teacup",
-      "sipping warm tea",
-      "calm serene gaze",
-      "off-camera window gaze",
-      "pleated fabric floor lamp",
-      "low wooden bookshelves",
-      "soft woven rug",
-      "aged pine floorboards",
-      "narrow leaded window",
-      "deepening cobalt sky",
-      "distant shop lights",
-      "warm amber lamp glow",
-      "cool blue window rim",
-      "cozy parlor angle",
-      "comforting evening calm",
-      "delicate steam wisps",
-      "vintage attic charm",
-      "soft fabric texture",
-      "unhurried tea break",
-      "gentle shadow gradient",
-      "quiet poised mood",
-      "detailed home decor",
-      "solo composition",
-      "photo background"
+      "curled up",
+      "hugging cat pillow",
+      "sipping tea",
+      "porcelain teacup",
+      "off-camera gaze",
+      "sloped rafters",
+      "pendant bulb",
+      "oak floorboards",
+      "curved chair runner",
+      "rising steam",
+      "bookshelf blur",
+      "warm honey light",
+      "cool twilight blue",
+      "calm expression",
+      "retro interior",
+      "cozy nook",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "aged wood texture",
+      "warm-cool contrast",
+      "quiet evening",
+      "nostalgic mood",
+      "soft shadows",
+      "intimate portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a charming vintage attic lounge just as dusk settles outside, she curls comfortably inside a curved wooden rocking chair hugging a plump cat-shaped cushion quietly against her side. With one delicate hand she raises a steaming porcelain teacup to sip warm black tea, her calm eyes gazing thoughtfully off toward the twilight street window. Warm amber glow from a pleated fabric floor lamp illuminates low bookshelves, brass trinkets, and soft woven rugs scattered across aged pine flooring. Deepening cobalt sky glows past the narrow leaded glass panes overlooking distant glowing shop signs below. Cozy steam wisps and gentle wooden warmth balance her cool serene demeanor with comforting evening calm.",
-    "animaCaption": "In a cozy retro attic lounge at dusk, she curls softly inside a wooden rocking chair cradling a plush cat-shaped pillow. Turning lightly sideways, she lifts a steaming porcelain teacup to take a quiet sip while watching twilight deepen outside the window. A pleated floor lamp spreads soft amber glow across low bookshelves, rugs, and warm pine floorboards. Cool indigo evening sky glows softly through narrow glass panes above distant street lights. Tender warmth and serene composure define the intimate evening tea break.",
+    "promptProse": "She curls softly inside a wooden rocking chair hugging a plush cat-shaped pillow securely against her side, tilting her head gently as she takes a quiet sip from a warm porcelain teacup. Overhead, slanted dark attic rafters and beadboard paneling frame a warm vintage pendant bulb casting soft honeyed light across the loft. Retro framed prints and warm bookshelves blur smoothly along the cozy side walls, lending nostalgic quietness to the dusk retreat. Along the lower margin, curved bentwood chair runners rest firmly across aged oak floorboards beside soft amber wisps from the hot tea. Warm amber bulb light offsets cool twilight window blue in a candid vertical perspective rendered with shallow depth of field.",
+    "animaCaption": "A cozy dusk vertical portrait captures her curled comfortably inside a wooden rocking chair in a vintage cafe attic, holding a plush cat pillow close. She tilts her head calmly off-camera while sipping gently from a warm porcelain teacup supported smoothly in hand. Above her, sloped timber rafters glow softly beneath a warm hanging filament bulb. Curved bentwood rocking runners and worn oak floorboards ground the lower frame in warm honeyed tones and creamy shallow focus.",
     "nsfwTokens": [
       "bare thighs",
       "collarbone"
@@ -77,36 +80,36 @@
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.62
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden rocking chair",
+        "caption": "sloped dark timber attic rafters lit by a pendant bulb",
         "bbox": [
-          0.34,
-          0.18,
-          0.94,
-          0.68
-        ]
-      },
-      {
-        "caption": "steaming teacup",
-        "bbox": [
-          0.4,
-          0.44,
-          0.52,
-          0.56
-        ]
-      },
-      {
-        "caption": "twilight street window",
-        "bbox": [
-          0.08,
-          0.68,
-          0.6,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "curved bentwood rocking chair runner resting on oak planks",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "steaming porcelain teacup held steadily by a ceramic saucer",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

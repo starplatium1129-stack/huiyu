@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_r18_hotel",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 45,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakurajima_mai_r18_hotel",
     "title": "樱岛麻衣 · 海景套房的深夜微醺",
@@ -12,10 +12,10 @@
     "characterId": "sakurajima_mai",
     "description": "二十岁以上成年后的麻衣结束夜间拍摄，独自在海景酒店套房卸下黑丝绒兔女郎装。侧拉链停在腰际，她坐在床沿将一侧罩杯向下拨开，黑丝长腿交叠后又缓慢分开；城市灯海映在窗上，她红着脸仍保持女演员般的镇定——「镜头已经关了……现在只准记住真正的我，笨蛋。」",
     "location": "高级海景酒店套房大床边缘",
-    "action": "优雅坐在柔软大床边缘双腿自然斜叠，一手轻撑床垫另一手轻晃酒杯偏头望向落地窗海面夜景",
+    "action": "优雅坐在柔软大床边缘双腿自然斜叠，一手轻撑床垫另一手轻晃酒杯偏头望向落地窗海面夜景。",
     "timeOfDay": "深夜",
     "lighting": "床头暖色壁灯与窗外月光交织，柔和漫反射勾勒曼妙身材",
-    "camera": "intimate elevated side framing, moody amber lamp and blue sea night",
+    "camera": "略高侧角竖屏构图，暖色台灯与深蓝海面夜景相映。",
     "mood": "妩媚诱人",
     "sceneTags": [
       "hotel_bedroom",
@@ -24,37 +24,41 @@
       "soft_lighting",
       "sheer_tights"
     ],
-    "promptProse": "Seated with poised elegance along the cushioned edge of a king-size bed in a quiet oceanfront hotel suite, she crosses her legs naturally sideways while bracing one palm gently on the crisp ivory duvet. Her free hand tilts a delicate crystal stemware glass holding pale amber liquid beside a soft golden reflection. Turning her head gracefully to the side toward towering floor-to-ceiling windows, she gazes across shimmering moonlit sea swells with a calm, teasing half-smile. Warm low light from a minimalist bedside sconce balances cool sapphire reflections drifting in from the distant coastline. Plush dark curtains, polished walnut paneling, and hushed midnight stillness wrap the suite in refined allure.",
+    "promptProse": "She sits gracefully along the edge of the plush hotel bed with one palm resting calmly on the mattress, swirling a slender wine glass lightly while gazing toward the dark sea. High across the quiet luxury suite, expansive floor-to-ceiling windows reveal deep indigo night waters stretching peacefully toward distant dark horizons. Along the middle right distance, delicate shoreline lights twinkle faintly like golden dust over soft coastal waves below. Lower down near the right corner, soft warm bedside lamp glow kisses plush cream carpet fibers along the dark frame. Warm amber interior glow clashes elegantly against cool indigo ocean night in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "oceanfront hotel suite",
-      "king size bed",
-      "crisp ivory duvet",
-      "seated edge pose",
-      "crossed legs",
-      "crystal wine glass",
-      "palm on mattress",
-      "sideways glance",
-      "teasing half smile",
-      "floor to ceiling window",
-      "moonlit ocean view",
-      "distant coastal lights",
-      "bedside wall sconce",
-      "warm amber glow",
-      "cool sapphire night",
-      "walnut wall panels",
-      "plush carpet",
-      "drawn sheer drapes",
-      "refined luxury",
-      "midnight stillness",
-      "elevated side framing",
-      "balanced contrast",
-      "poised elegance",
-      "shallow depth",
-      "intimate mood"
+      "hotel suite",
+      "luxury room",
+      "night",
+      "ocean view",
+      "tall window",
+      "bed edge",
+      "sitting gracefully",
+      "wine glass",
+      "swirling glass",
+      "looking away",
+      "poised",
+      "elegant",
+      "indigo sea",
+      "shoreline lights",
+      "cream carpet",
+      "bedside lamp",
+      "amber glow",
+      "cool ocean",
+      "dim lighting",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "evening",
+      "solitude"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "soft lighting, bedroom, sensual, blushing",
@@ -66,39 +70,48 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits gracefully along the edge of a plush hotel bed overlooking a moonlit ocean nightscape. Supporting one palm on the crisp ivory duvet, she gently swirls a crystal glass while glancing sideways through expansive floor-to-ceiling windows. Her composed, subtly teasing half-smile catches soft amber warmth from a minimalist bedside lamp against cool sapphire sea light. Sleek walnut wall panels, plush floor carpet, and drawn sheer drapes create refined midnight depth behind her. The elevated side framing blends high-floor tranquility with intimate poised elegance.",
+    "animaCaption": "She sits gracefully on the edge of a large hotel bed late at night, gently swirling a slender wine glass while looking out across the dark oceanfront glass. Overhead, vast midnight sky fades softly above deep indigo waves. To the right, tiny distant harbor lights gleam softly above plush cream carpet lit by warm bedside glow below. Moody amber lamplight balances cool ocean blue in a vertical candid angle with shallow depth of field. Crisp glass highlights lend the hushed suite a poised and cinematic late-evening calm.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.6
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "plush king-size hotel bed with crisp ivory duvet",
+        "caption": "expansive dark oceanfront glass showing deep indigo night sea",
         "bbox": [
-          0.44,
-          0.02,
-          0.98,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "floor-to-ceiling window overlooking moonlit ocean night",
+        "caption": "distant shoreline lights glittering along horizon curve",
         "bbox": [
-          0,
-          0.56,
+          0.21,
           0.72,
-          1
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "delicate crystal glass held near bedside warm glow",
+        "caption": "slender stemmed wine glass catching amber room glints",
         "bbox": [
-          0.38,
-          0.5,
-          0.56,
-          0.62
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush cream suite carpet beneath warm bedside glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_tatami_fold_paper",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3300,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "murasame_sfw_tatami_fold_paper",
     "characterId": "murasame",
@@ -87,27 +87,27 @@
         "caption": "shallow bamboo tray holding finished diamond paper folds",
         "bbox": [
           0.58,
-          0.64,
-          0.84,
-          0.9
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "low cedar table with crisp white washi sheet",
         "bbox": [
-          0.56,
-          0.06,
-          0.98,
-          0.96
+          0.58,
+          0.01,
+          0.97,
+          0.24
         ]
       },
       {
         "caption": "lattice window letting bright morning sunlight across tatami",
         "bbox": [
-          0.02,
-          0.02,
-          0.5,
-          0.34
+          0.18,
+          0.01,
+          0.56,
+          0.24
         ]
       }
     ]

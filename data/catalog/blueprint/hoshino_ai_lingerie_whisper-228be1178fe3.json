@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3273,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hoshino_ai_lingerie_whisper",
     "characterId": "hoshino_ai",
-    "title": "星野爱 · 卸妆镜前的狡黠眨眼与星眸",
+    "title": "星野爱 · 后台妆镜前的眨眼星眸",
     "category": "私密内衣",
-    "action": "坐在后台化妆镜前，手指在右脸颊俏皮比心，星形瞳孔在镜中闪耀着虚实莫辨的究极偶像魅力",
-    "location": "巨蛋演唱会后台VIP专属更衣室大镜前",
+    "action": "端坐在软垫矮凳上微微倾身，右手轻点脸颊做出俏皮比心手势，侧眸望向镜面边缘",
+    "location": "巨蛋演唱会后台私密休息室梳妆镜前",
     "timeOfDay": "深夜",
     "lighting": "化妆镜环形暖白灯泡的聚光，在闪耀紫粉亮片真丝吊带裙上激荡出如舞台聚光灯般的璀璨星光",
-    "camera": "slightly low angle, three-quarter close-up",
+    "camera": "竖构图平视略偏侧方近景抓拍，浅景深虚化暖光灯泡与桌面器物",
     "mood": "究极谎言、绝对魅力、令人沉沦的偶像魔力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "数万人狂热欢呼的东京巨蛋巡演落幕。B小町的绝对C位星野爱卸下耀眼的演出裙，换上一袭如极光般流转的紫粉爱心亮片真丝吊带睡裙。她坐在卸妆镜前，单手托着下巴，另一只手指尖在脸颊旁俏皮地比出心形。那对标志性的六角星形双眸在灯火中迸发出摄人心魄的光彩，嘴角勾勒出完美却深不可测的偶像笑意——「呐……今天的爱，也把‘爱你们’的谎言表演得无可挑剔对吧？……嘘，但这身睡衣只展示给特定的你一个人看……这个秘密，可绝对不能告诉歌迷们哦♡」",
     "outfitId": "pink_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,22 +38,76 @@
       "close_up"
     ],
     "promptTokens": [
-      "magenta sequin silk slip",
-      "vanity mirror",
-      "winking",
-      "finger heart",
-      "star pupils in purple eyes",
-      "stunning smile",
-      "bright lightbulbs",
-      "warm lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "close-up"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "backstage room",
+      "vanity bulbs",
+      "playful wink",
+      "cheek gesture",
+      "off-camera gaze",
+      "warm glow",
+      "cool shadows",
+      "indoor",
+      "late night",
+      "quiet atmosphere",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a magnetic slightly low three-quarter close-up in her private post-concert dressing room, Hoshino Ai wears a shimmering magenta-pink silk slip dusted with star spangles before the glowing vanity mirror. Forming a teasing finger-heart near her cheek and winking with mesmerizing star-pupiled purple eyes, she reveals an intimate glimmer behind her idol persona.",
-    "animaCaption": "Framed from an enchanting slightly low three-quarter close-up before glowing backstage vanity bulbs after a dome concert, Ai sits in a shimmering magenta sequin silk slip dress, winking her star-pupiled eyes while raising a playful finger-heart beside her cheek.",
+    "promptProse": "She sits perched on a cushioned low stool leaning slightly forward, her right fingers touching her cheek in a playful heart gesture while her gaze drifts toward the side edge of the mirror. Overhead, a row of round warm vanity bulbs frames the dark upper ceiling trim in soft bokeh halos. Along the recessed mirror border, frosted metal sconces cast gentle amber reflections against the pale plaster wall. Below on the dark counter edge, a porcelain tray rests beside a folded linen hand towel in smooth cool shadow. Warm vanity glow balances cool backstage ambient fill, rendered in candid vertical framing with shallow depth of field.",
+    "animaCaption": "In a quiet backstage dressing room, she sits on a cushioned stool with her elbow braced lightly against her thigh, touching her cheek in a playful wink while looking off toward the mirror rim. A line of glowing round vanity bulbs sits across the upper wall above her. Below, a small porcelain tray on the left counter edge and a neatly folded linen towel on the right balance the composition. Soft warm mirror light blends with cool shadows in a candid vertical portrait with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of glowing round vanity bulbs across the upper wall",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "shallow porcelain organizer tray resting on the counter",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded pale linen hand towel on the wooden counter",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

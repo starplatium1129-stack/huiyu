@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "megumi_kitchen_ponytail_cooking",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1441,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "megumi_kitchen_ponytail_cooking",
     "title": "加藤惠 · 厨房里的第一次翻面",
@@ -98,7 +98,7 @@
         ]
       },
       {
-        "caption": "coffee dripper and toaster along white tiles",
+        "caption": "coffee dripper",
         "bbox": [
           0.36,
           0.72,

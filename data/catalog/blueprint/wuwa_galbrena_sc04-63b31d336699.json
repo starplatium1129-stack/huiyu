@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3804,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐于星空荒原营地木箱上双手捧着热锡杯咖啡，凝望跳动篝火浅笑",
     "adult": false,
@@ -84,7 +84,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "crackling campfire with glowing embers and blackened kettle",
+        "caption": "crackling campfire with glowing embers",
         "bbox": [
           0.48,
           0.03,
@@ -102,7 +102,7 @@
         ]
       },
       {
-        "caption": "rolled canvas bedroll and camp stool on dusty ground",
+        "caption": "rolled canvas bedroll",
         "bbox": [
           0.64,
           0.7,

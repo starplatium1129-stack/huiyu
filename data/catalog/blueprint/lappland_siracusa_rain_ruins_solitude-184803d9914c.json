@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_rain_ruins_solitude",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 676,
   "createdAt": null,
-  "updatedAt": "2026-11-08T14:37:35.838189900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "独自坐在雨夜古堡断壁顶端，双刀插在身侧，仰天狂笑，任由暴雨冲刷",
-    "camera": "cowboy shot, low angle",
+    "action": "独坐于湿滑锯齿状石砌断壁顶端微微后仰，右手轻抚斜插身旁石缝中的金属刀柄，仰头凝望雷云裂隙",
+    "camera": "竖构图偏右微仰，左侧留出倾盆暴雨与断拱远景，浅景深突显孤傲气场",
     "category": "孤狼叙事",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -16,25 +16,44 @@
     "description": "暴雨倾盆的叙拉古荒废古堡顶端，雷鸣撕裂夜空。拉普兰德独自坐在坍塌的断壁残垣边缘，将双刀随意插在脚边碎石中。雨水浇透了她的衣服与发丝，她却仰起头对着雷云狂放地大笑，眼角闪烁着不知是雨水还是泪光的痕迹——「雷霆、暴雨、鲜血……这才是叙拉古最悦耳的交响乐！」",
     "id": "lappland_siracusa_rain_ruins_solitude",
     "lighting": "划破夜空的刺目闪电蓝白强光与阴郁雨夜冷调",
-    "location": "叙拉古暴雨雷鸣荒废古堡残垣",
+    "location": "暴雨雷鸣交错的古老荒废石砌城堡残垣",
     "mood": "狂暴凄美",
     "negativeTokens": [],
     "outfitId": "nomad_wasteland",
-    "promptProse": "Lappland sits atop the ruined wall with both swords planted beside her, laughing into the storm. A blue-white lightning flash reveals her rain-soaked hair and the broken stone against the dark sky. Blinding flashes of white lightning shatter the rainy night sky above stone ruins, casting stark fleeting highlights and mirroring across drenched puddle reflections.",
+    "promptProse": "She sits perched defiantly atop a jagged wet stone ruin wall leaning slightly back, her right hand resting steadily on the hilt of a sword planted firmly into rock beside her while tilting her head upward toward stormy clouds. High above, turbulent slate storm clouds split faintly beneath pale blue lightning haze and slashing rain. To the left, a crumbling Gothic stone archway stands silhouetted silently against sheets of wind-driven drizzle. Below along broken courtyard flagstones, dark puddles ripple continuously beneath bouncing silver rain splashes. Cool electric storm-blue highlights contrast sharply against deep wet charcoal stone shadows in fierce vertical framing with shallow depth of field.",
     "promptTokens": [
-      "swords",
-      "sitting",
-      "laughing",
-      "castle ruins",
-      "storm",
-      "from below",
-      "swords planted",
-      "wet hair",
-      "lightning",
-      "puddle reflection",
-      "dim lighting"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "stone ruins",
+      "rainstorm",
+      "night sky",
+      "wild grin",
+      "sword hilt",
+      "off-camera gaze",
+      "cool storm blue",
+      "dark charcoal shadow",
+      "outdoor",
+      "dramatic rain",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "ruins",
       "castle",
@@ -48,7 +67,51 @@
       "wolf_ears"
     ],
     "timeOfDay": "深夜暴雨",
-    "title": "拉普兰德 · 废墟雨夜的孤狼狂想",
-    "animaCaption": "Both swords stand planted beside her on the ruined wall. Blinding flashes of white lightning shatter the rainy night sky above stone ruins, casting stark fleeting highlights and mirroring across drenched puddle reflections."
+    "title": "拉普兰德 · 暴雨古堡断壁上的狂放夜笑",
+    "animaCaption": "Perched high amid crumbling stone ruins during a raging midnight storm, she sits boldly atop a wet broken wall, resting one hand firmly against a sword planted deep into stone beside her while glancing upward with a wild grin at the thunderclouds. Dense storm clouds swirl heavily across the upper sky. To the left, a jagged stone archway looms faintly above rain-lashed courtyard puddles shimmering along the bottom edge. Cold electric blue lightning glow meets dark charcoal stone shadows in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "turbulent dark storm clouds streaked with diagonal rain",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "crumbling gothic stone ruin archway in misty drizzle",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet fallen limestone rubble piled beside mossy wall",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "rain-lashed dark courtyard flagstones glistening with ripples",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

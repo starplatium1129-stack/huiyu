@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_evening_library_reading_together",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1386,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "两人并肩坐在深色长木椅上，她身子轻轻倚靠在同伴肩头，手指柔和按着泛黄书页闭眼休憩神色恬静",
+    "action": "安坐在深色雕花长木椅上微微倚靠扶手，双手柔和轻按膝上泛黄硬壳书页，闭眼恬静休憩",
     "adult": false,
     "animaStyleHint": "anime_warm_domestic",
-    "camera": "majestic warm twilight interior shot looking along tall carved bookshelves bathed in amber sunset rays",
+    "camera": "侧面宽幅横构图，高拱书架纵深拉伸，夕阳暖金与深木冷影平衡",
     "category": "温馨陪伴",
     "characterId": "violet_evergarden",
     "compositionIntent": "group",
@@ -22,7 +22,7 @@
     "id": "violet_evening_library_reading_together",
     "kreaStyleHint": "anime_warm_domestic",
     "lighting": "晚霞透过高耸彩绘玻璃投射的浓郁暖橙与古铜金斜射光",
-    "location": "黄昏余晖洒入的皇家藏书馆一角，高耸拱形书架静谧庄严",
+    "location": "黄昏余晖洒入的高耸拱形皇家藏书馆",
     "mood": "沉静治愈、心照不宣",
     "negativeTokens": [
       "prosthetic hand on boy",
@@ -30,36 +30,38 @@
       "robot hand on man"
     ],
     "outfitId": "casual_white_summer_dress",
-    "promptProse": "Inside a grand vaulted royal library filled with towering carved oak bookshelves, warm amber sunset shafts pour lazily through soaring leaded glass windows. Seated side by side on a polished dark wooden bench, she leans her head softly onto the shoulder of a quiet companion beside her. Her graceful fingertips rest lightly atop an open leather-bound volume with yellowed pages while her eyelids close in peaceful trust. Floating dust motes gleam richly in diagonal golden beams illuminating brass ladders, stacked folios, and silent upper gallery railings. The majestic wide framing balances cathedral-scale historical grandeur with tender hushed companionship.",
+    "promptProse": "She sits serenely leaning slightly sideways against the carved wooden armrest of a long library bench, resting her fingers gently atop the yellowed open pages of a leather-bound volume cradled on her lap with eyelids softly lowered. Slanted golden dusk light pours through towering stained-glass lancet windows, catching floating dust motes above waxed dark oak tables. Immense arched mahogany bookcases ascend two stories high, linked by brass rolling ladders and hushed reading galleries. Cool indigo twilight gathers peacefully inside the vaulted ceiling ribs, deepening the timeless stillness of the grand hall. Warm amber sunset beams contrast against cool slate library shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "royal grand library",
-      "soaring oak bookshelves",
-      "leaded glass windows",
-      "golden sunset beams",
-      "dark wooden bench",
-      "open leather book",
-      "yellowed book pages",
-      "brass rolling ladder",
-      "upper gallery railing",
-      "floating dust motes",
-      "seated side by side",
-      "leaning on shoulder",
-      "eyes gently closed",
-      "peaceful expression",
-      "resting fingertips",
-      "tender companionship",
-      "vaulted ceiling",
-      "amber twilight glow",
-      "deep warm shadows",
-      "historical elegance",
-      "cathedral scale",
-      "quiet sanctuary",
-      "wide interior framing",
-      "deep perspective",
-      "tactile wood leather",
-      "detailed masonry",
-      "serene warmth",
-      "painterly lighting"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "resting",
+      "eyes closed",
+      "open book",
+      "antique book",
+      "on lap",
+      "royal library",
+      "bookshelf",
+      "arched window",
+      "sunbeam",
+      "dust motes",
+      "evening",
+      "sunset",
+      "wooden bench",
+      "ladder",
+      "indoor",
+      "warm and cool contrast",
+      "peaceful",
+      "serene",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "SFW",
@@ -74,7 +76,7 @@
       "intimate"
     ],
     "timeOfDay": "黄昏",
-    "title": "薇尔莉特 · 暮色藏书馆的肩头轻倚",
+    "title": "薇尔莉特 · 暮色藏书馆的恬静小憩",
     "identityProseOverride": "Violet Evergarden from Violet Evergarden, an Auto Memories Doll with loose golden-blonde hair, red hair ribbons, blue eyes and articulated silver prosthetic hands.",
     "identityTokensOverride": [
       "violet_evergarden",
@@ -85,6 +87,41 @@
       "blue eyes",
       "mechanical hands"
     ],
-    "animaCaption": "She sits quietly beside a companion on a dark wooden bench inside a grand sunset-lit royal library lined with soaring bookshelves. Leaning softly against the shoulder beside her, she keeps her fingers delicately resting on the yellowed pages of an open leather book. Warm golden dusk pours through tall leaded windows, suspending sparkling dust motes across brass rolling ladders and carved oak rails. Her calm sleeping profile glows gently in the soft amber radiance framing their quiet shared solitude. The wide twilight composition evokes timeless elegance, sacred quietude, and deeply affectionate trust."
+    "animaCaption": "She rests peacefully seated on a dark wooden bench, leaning lightly toward the carved armrest while her fingers rest softly across an open antique book on her lap with eyes gently closed. Golden evening sunbeams stream across towering arched bookcases and quiet polished tables. High vaulted stone ribs fade softly into cool gathering twilight above brass library ladders. Warm amber dusk rays balance cool dark mahogany shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering arched mahogany library bookshelf",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall stained-glass lancet evening window",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "rolling brass antique bookshelf ladder",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

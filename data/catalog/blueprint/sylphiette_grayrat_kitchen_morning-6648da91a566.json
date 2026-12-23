@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_grayrat_kitchen_morning",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 472,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "轻坐在料理岛台旁的高脚木凳上，手持面包刀整理木砧板上的面包片，唇角含笑望向窗外绿意",
     "adult": false,
@@ -77,27 +77,27 @@
         "caption": "crusty bread loaf on timber cutting board",
         "bbox": [
           0.58,
-          0.44,
-          0.88,
-          0.82
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "open wooden casement window with morning mist",
         "bbox": [
-          0.06,
-          0.68,
-          0.6,
-          0.96
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "warm brick hearth chimney on left",
         "bbox": [
-          0.1,
-          0.03,
-          0.78,
-          0.26
+          0.18,
+          0.01,
+          0.56,
+          0.22
         ]
       }
     ]

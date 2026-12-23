@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_archive_margins",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2896,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoolheyak_arknights_archive_margins",
     "characterId": "hoolheyak_arknights",
@@ -75,28 +75,28 @@
       {
         "caption": "rolled ancient map",
         "bbox": [
-          0.56,
-          0.36,
-          0.86,
-          0.78
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "green banker lamp",
         "bbox": [
-          0.22,
-          0.72,
-          0.54,
-          0.92
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "glass paperweight",
         "bbox": [
-          0.6,
-          0.14,
-          0.74,
-          0.26
+          0.51,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

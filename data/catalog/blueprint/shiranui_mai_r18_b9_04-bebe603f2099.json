@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_r18_b9_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1750,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiranui_mai_r18_b9_04",
     "title": "不知火舞 · 道场后院榻榻米的静夜灯影",
@@ -15,7 +15,7 @@
     "action": "斜倚在叠好的软垫与折叠亚麻薄被间，一手轻握合拢的折扇置于榻榻米上，视线望向障子门外",
     "timeOfDay": "night",
     "lighting": "昏黄纸灯笼暖光铺满和室木格，与门外青冷月夜竹影形成优雅对比",
-    "camera": "微俯侧前方四分之三宽幅构图，强调纵深障子门与木质格栅，宽画幅",
+    "camera": "微俯侧前方三分之二竖屏抓拍，强调纵深障子门与木质格栅",
     "mood": "温婉、静谧、古雅深沉",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,41 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines gracefully across thick woven cushions on clean tatami flooring, looking away toward shifting bamboo shadows cast across the paper shoji screen. A folded linen blanket, a painted folding fan, and a low lacquered tea tray rest carefully beside her knees. Scattered brass incense ash, a ceramic teapot with one cup, and a fallen camellia blossom clutter the dark tray surface. On the left, translucent sliding doors reveal a stone garden bathed in quiet silver moonlight, while on the right, a hanging calligraphy scroll and wooden alcove post anchor the shadowed interior. Warm paper-lantern glow contrasts with cool blue lunar light drifting over gentle garden mist in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She reclines sideways among neatly stacked floor cushions and folded linen bedding, holding a closed folding fan resting loosely against the straw mat while her serene gaze turns toward translucent doors off-camera. Above her glow crisp timber-framed shoji sliding doors illuminated faintly by cool nocturnal courtyard shadows. In the lower left rests a smooth low lacquered lamp stand casting hushed warm amber pools across tatami edges. Across the lower right fold soft neutral cotton linen sheets neatly aligned beside wooden lattice borders. Quiet amber lantern glow contrasts peacefully against cool night-paper blues in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
+      "holding closed fan",
       "looking away",
-      "tatami room",
-      "woven cushions",
-      "folded linen blanket",
-      "painted folding fan",
-      "lacquered tea tray",
-      "ceramic teapot",
-      "incense ash",
-      "camellia blossom",
-      "paper shoji door",
-      "bamboo shadows",
-      "stone garden",
-      "silver moonlight",
-      "hanging scroll",
-      "wooden alcove",
-      "paper lantern glow",
-      "cool blue contrast",
-      "garden mist",
-      "traditional japanese interior",
-      "night tranquility",
-      "refined mood",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
-      "wood grain"
+      "calm expression",
+      "backyard tatami room",
+      "dojo annex",
+      "stacked cushions",
+      "folded linen",
+      "shoji sliding doors",
+      "wooden lattice",
+      "lacquered floor lamp",
+      "warm amber pool",
+      "cool night shadow",
+      "woven straw tatami",
+      "quiet evening",
+      "traditional japan",
+      "minimalist elegance",
+      "soft stillness",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wood texture",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,30 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines across woven cushions on tatami matting, looking away toward bamboo shadows on the paper shoji door. A folded linen blanket, a painted folding fan, and a lacquered tea tray rest beside her. Incense ash, a ceramic teapot, and a fallen camellia sit on the tray. Sliding doors on the left open toward a moonlit stone garden, while a hanging scroll anchors the right alcove. Warm lantern light contrasts against cool silver moonlight in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Reclining comfortably between stacked cushions and folded linen late at night, she rests a closed folding fan on the tatami while looking quietly toward shoji doors. Timber-framed paper sliding doors glow softly with cool night air high overhead. A low lacquered floor lamp anchors the lower left beside crisp neutral linen folds lining the straw floor. Gentle golden lantern warmth offsets cool evening blue inside a serene vertical candid view using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.32,
-      0.26,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Translucent paper shoji door showing bamboo silhouettes in moonlight",
+        "caption": "timber-framed shoji sliding doors glowing with cool nocturnal garden shadows",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.68,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Dark wood alcove with hanging calligraphy scroll and warm lantern",
+        "caption": "a low lacquered floor lamp casting warm amber pools across straw",
         "bbox": [
-          0.12,
-          0.72,
-          0.76,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded neutral linen bedding resting cleanly beside woven tatami mats",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

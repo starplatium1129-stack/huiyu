@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_courtyard_flowers",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2920,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "archetto_arknights_courtyard_flowers",
     "characterId": "archetto_arknights",
@@ -75,28 +75,28 @@
       {
         "caption": "weathered terracotta pot blooming with yellow daisies",
         "bbox": [
-          0.56,
-          0.44,
-          0.86,
-          0.68
+          0.61,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "copper watering can beside woven gardening basket",
         "bbox": [
-          0.58,
-          0.68,
-          0.88,
-          0.92
+          0.22,
+          0.62,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "shaded stone cloister arches framed by climbing ivy",
         "bbox": [
-          0.1,
-          0.04,
-          0.72,
-          0.28
+          0.22,
+          0.01,
+          0.59,
+          0.26
         ]
       }
     ]

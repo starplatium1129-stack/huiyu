@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_hospital_solitude",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1012,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "安静端坐在整洁的病床边缘，双手轻轻捧起搁在膝前的细金属框，垂首沉默凝视。",
-    "camera": "门侧斜前方远中距构图，大面积留白凸显极简冷清的空间与微弱晨光",
+    "camera": "竖幅黎明人像构图，略偏侧面的平视近景，借极简白墙与清冷晨光烘托安静浅景深。",
     "category": "现代日常",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -20,39 +20,39 @@
     "mood": "孤寂、澄澈、克制而宁静的黎明时刻",
     "negativeTokens": [],
     "outfitId": "hospital_bandages_gown",
-    "promptProse": "Seated quietly along the crisp edge of a minimalist hospital bed, she lowers her gaze away toward a delicate metal frame resting carefully in both cupped palms while keeping her posture still against the pale room silence. On the rolling tray table immediately beside her sit a plain glass water tumbler, a neat folded cotton gauze roll, and a small white plastic medicine cup. Creased sheets pressed into quiet folds, a pale rubber IV stand wheel peeking underneath, and faint water streaks along the lower pane add stark realism. A tall pale steel curtain track borders the left wall, cold blue dawn light pours from frosted window panes on the right, and a flat unornamented doorway rests faintly in the muted background. Cool cyan twilight contrasts stark white bedding as faint air drifts quietly inside a diagonal candid frame.",
+    "promptProse": "She sits quietly upright at the crisp edge of a neatly made white bed, both hands cradling a slender empty metal frame gently near her lap while her bowed head holds a still silent gaze downward off-camera. High across the upper frame, tall frosted glass window panes filter crisp pale dawn light smoothly across austere minimalist white walls. Quiet diagonal light patches settle gently over sterile linoleum flooring inside the hushed early-morning room. Near the lower corners, a simple metal rolling stand holds a clear water cup on the left while taut tucked cotton bedding anchors the right edge cleanly. Chilly pale blue dawn illumination contrasts delicately against faint warm amber hallway bounce, framed from a candid vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "seated",
-      "bed edge",
-      "hospital room",
-      "minimalist interior",
-      "photo background",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding metal frame",
       "looking down",
       "off-camera gaze",
-      "cupped hands",
-      "water tumbler",
-      "rolled gauze",
-      "white cup",
-      "tray table",
-      "creased sheets",
-      "curtain track",
+      "minimalist room",
+      "dawn",
+      "hospital room",
+      "white bed",
       "frosted window",
-      "dawn light",
-      "pale blue tint",
-      "stark white",
-      "long grey shadows",
-      "quiet solitude",
-      "stillness",
-      "sparse composition",
-      "negative space",
-      "diagonal framing",
-      "candid shot",
+      "pale blue light",
+      "austere wall",
+      "metal stand",
+      "water cup",
+      "cotton sheet",
+      "linoleum floor",
+      "silent solitude",
+      "cool dawn light",
+      "subtle warm bounce",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "clean minimalism",
       "shallow depth of field",
-      "cinematic minimalism",
-      "melancholic",
-      "serene"
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "hospital_room",
       "white_bed",
@@ -71,39 +71,39 @@
     ],
     "timeOfDay": "黎明",
     "title": "绫波丽 · 黎明极简病房的静默微光",
-    "animaCaption": "Seated softly on the edge of a sparse hospital bed, she gazes down at a delicate metal frame cupped carefully within both hands. A plain water glass, neatly rolled gauze, and a tiny white cup sit on the bedside tray table. Pressed sheet creases, a rolling stand wheel, and faint pane streaks heighten quiet realism. A curtain track borders the left, frosted dawn glass shines cold blue on the right, and a blank doorway recedes behind. Cool early light washes pale shadows across a wide diagonal candid shot.",
+    "animaCaption": "In a hush vertical dawn portrait, she sits neatly along the edge of a sparse white bed, cradling a thin empty metal frame calmly in both hands while bowing her head in silent contemplation off-camera. Tall frosted window panes span the upper wall, filtering crisp pale blue morning light across clean minimalist plaster. Below, a simple metal bedside stand supports a clear water cup opposite smooth tucked white cotton sheets. Cool early dawn clarity contrasts subtly against faint warm indoor shadows through a candid side angle and clean shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a frosted hospital window glowing with cold dawn light",
+        "caption": "tall pale frosted window admitting crisp cool dawn light",
         "bbox": [
-          0.06,
-          0.68,
-          0.66,
-          0.98
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a rolling tray table with a plain glass tumbler",
+        "caption": "simple metal rolling stand supporting clear plastic water cup",
         "bbox": [
-          0.54,
-          0.08,
-          0.88,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a pale steel curtain track along the left wall",
+        "caption": "neatly tucked white cotton sheet stretching flat along mattress",
         "bbox": [
-          0.02,
-          0.02,
-          0.78,
-          0.14
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

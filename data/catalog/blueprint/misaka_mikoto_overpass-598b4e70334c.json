@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_overpass",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 391,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "双肘倚靠天桥金属护栏，侧头望向远方驶来的电车与夕霞天际。",
     "camera": "略低角度斜侧广角抓拍，铁轨与高楼透视强烈。",
@@ -69,7 +69,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "gleaming overhead power lines and railway tracks below",
+        "caption": "gleaming overhead power lines",
         "bbox": [
           0.55,
           0.04,

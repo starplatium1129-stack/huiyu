@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_r18_footbath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 347,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yukinoshita_yukino_r18_footbath",
     "title": "雪之下雪乃 · 庭院木廊的足浴时分",
@@ -15,7 +15,7 @@
     "action": "安静坐在木廊边缘，双手轻撑身侧光滑木板，微微前倾注视着面前桧木盆里热气袅袅的温水与漂浮的枫叶",
     "timeOfDay": "夜晚",
     "lighting": "moonlight along the veranda with a warm light beside the footbath",
-    "camera": "quiet side-angled framing along the warm lantern-lit wooden veranda",
+    "camera": "竖屏静谧侧角抓拍，沿暖灯照亮的木质回廊延伸庭院景深",
     "mood": "冰融的慵懒",
     "sceneTags": [
       "veranda",
@@ -25,42 +25,43 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Seated gracefully along the polished edge of a traditional wooden veranda at night, she rests her palms lightly on the warm cedar planks beside her hips. Directly below her sits a round hinoki wood basin filled with steaming clear water and two resting crimson maple leaves illuminated by soft amber porch light. She inclines her head slightly downward, watching delicate curls of steam drift quietly out toward the shadowed bamboo garden instead of the bright hallway behind her. Sliding paper shoji doors radiate mellow golden illumination onto stepping stones, mossy lanterns, and slender maple branches rustling gently in the cool evening breeze. The tranquil blend of warm wood tones, rising mist, and crisp dark foliage evokes peaceful solitude at the close of day.",
+    "promptProse": "She sits composed along the edge of a quiet wooden veranda, bracing both hands neatly beside her on polished planks while leaning gently forward to watch drifting crimson maple leaves inside a steaming cypress basin. Above her, deep cedar roof eaves frame hushed midnight garden silhouettes under clear dark sky. Along the left side, a warm paper lantern glows softly through foliage near delicate wisps of vapor curling upward from the round wooden tub. Beneath her, smooth aged timber boards gleam gently with soft amber streaks trailing toward shadowed garden pebbles. Warm lantern gold balances cool nocturnal autumn air in a serene vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "solo",
       "1girl",
-      "seated",
-      "veranda",
-      "engawa",
+      "solo",
+      "sitting",
+      "leaning forward",
       "hands on wood",
       "looking down",
-      "calm expression",
-      "serene mood",
-      "relaxed pose",
-      "hinoki basin",
-      "wooden tub",
-      "steaming water",
-      "rising steam",
-      "maple leaves",
-      "shoji doors",
-      "warm interior glow",
-      "garden lantern",
-      "stepping stones",
-      "bamboo",
-      "mossy garden",
+      "serene",
+      "calm",
+      "outdoor",
+      "veranda",
+      "engawa",
       "night",
-      "cool breeze",
-      "amber lighting",
-      "deep shadows",
-      "tranquil atmosphere",
-      "traditional home",
-      "depth of field",
+      "footbath",
+      "hinoki basin",
+      "steam",
+      "maple leaves",
+      "crimson leaf",
+      "paper lantern",
+      "garden",
+      "cedar eaves",
+      "wooden planks",
+      "warm amber",
+      "cool night",
+      "traditional",
+      "autumn",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
       "school uniform"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -72,39 +73,48 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits composed along the smooth edge of a cedar veranda overlooking a tranquil Japanese garden at night. Hands resting lightly beside her, she watches gentle curls of warm steam curl upward from a round wooden footbath basin below. Two fallen red maple leaves float softly across the warm rippling water lit by nearby sliding shoji doors. Stone garden lanterns, dark moss, and swaying bamboo recede quietly into the cool nocturnal courtyard. Warm indoor amber glow contrasts gracefully with deep twilight greenery, completing the restful moment.",
+    "animaCaption": "She sits calmly along a lantern-lit traditional wooden veranda at night, bracing both palms gently on smooth planks while leaning slightly forward to observe maple leaves floating inside a steaming cypress footbath. Deep cedar eaves overhang a quiet dark garden sky overhead. A glowing paper lantern and steaming wooden basin anchor the left flank above polished veranda floorboards below. Warm autumn lantern light softens cool midnight garden tones in a tranquil vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.84,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a round hinoki wood basin brimming with steaming water and maple leaves",
+        "caption": "dark overhanging cedar veranda eaves silhouetted faintly against starry midnight garden",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a softly glowing traditional paper garden lantern nestled beside dark foliage",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.28,
-          0.96,
-          0.66
+          0.28
         ]
       },
       {
-        "caption": "glowing paper shoji sliding doors casting warm amber light on the veranda",
+        "caption": "a round hinoki wooden footbath basin swirling gently with crimson maple leaves",
         "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "a shadowed stone lantern and bamboo leaves in the dark courtyard garden",
+        "caption": "smooth aged veranda floorboards gleaming quietly beneath warm evening lantern glow",
         "bbox": [
-          0.12,
-          0.68,
-          0.72,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

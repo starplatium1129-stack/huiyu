@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_white_lighthouse_stair_sailor_turn",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2582,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kamome_white_lighthouse_stair_sailor_turn",
     "title": "久岛鸥 · 白色灯塔旋梯的海风回望",
@@ -15,38 +15,41 @@
     "action": "轻坐在白色螺旋石阶中段，单手轻扣海风微凉的铁栏杆，侧望向辽阔的蔚蓝海面",
     "timeOfDay": "白天",
     "lighting": "明亮海滨日光洒在洁白粉刷塔身与浅蓝阴影间，色调清透纯净",
-    "camera": "低角度仰拍三四分之三竖幅构图，突出螺旋阶梯与高耸塔身",
+    "camera": "低角度竖幅仰拍，纯白灯塔圆壁与晴朗夏空向上延伸，远方碧海微光浅景深虚化",
     "mood": "明朗、轻快、无忧无虑",
-    "promptProse": "She sits resting gracefully halfway up a spiral stone staircase encircling a pristine white seaside lighthouse, looking away toward the glittering bay while resting one hand lightly against the cool iron railing. Painted white plaster curves, bolted iron balusters, and a small brass lantern bracket frame the narrow vertical climb. Stray dry sea grass stems, tiny flecks of weathered white paint, and faint sand grains clutter the stone step corners. On the left, the sweeping sea stretches under crisp horizon clouds, while on the right, the towering cylindrical lighthouse wall climbs steeply into deep azure sky. Brilliant midday sunshine contrasts with cool cerulean shadows sweeping across the curved stairs in a low-angle vertical three-quarter wide shot.",
+    "promptProse": "She sits comfortably mid-way along the curving stone stairs, gripping a cool dark iron handrail lightly with one hand while turning her bright profile out toward the breezy sparkling sea. Above her head, the curved whitewashed cylinder of the coastal lighthouse rises cleanly into a vivid summer cerulean sky. Along the left side, salt-weathered iron bars trace gentle shadows upward, mirrored on the right by endless turquoise ocean shimmering brightly under crisp midday sun. Beneath her seat, sun-bleached white stone treads glow warmly against cool azure stair-riser shadows. Radiant coastal sunlight dances briskly against crisp marine blue shadows in breezy vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
+      "holding railing",
+      "side profile",
       "looking away",
-      "spiral stone stairs",
-      "white lighthouse",
-      "iron railing",
-      "brass lantern bracket",
-      "white plaster",
-      "iron balusters",
-      "dry grass stems",
-      "paint flakes",
-      "fine sand",
-      "glittering bay",
-      "horizon clouds",
-      "azure sky",
-      "towering cylinder",
-      "midday sunshine",
-      "cerulean shadows",
-      "vertical architecture",
+      "gentle smile",
+      "lighthouse",
+      "spiral stairs",
+      "whitewashed stone",
+      "iron handrail",
       "coastal breeze",
-      "carefree mood",
-      "clean palette",
-      "bright summer",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "photo background"
+      "summer sky",
+      "cerulean sky",
+      "turquoise ocean",
+      "horizon",
+      "seafoam",
+      "bright sunlight",
+      "crisp shadows",
+      "warm daylight",
+      "cool blue shadows",
+      "refreshing mood",
+      "airy",
+      "seaside",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She sits halfway along the spiral stone stairs of a white seaside lighthouse, looking away across the sparkling bay while touching the iron railing. Smooth white plaster, iron balusters, and a brass bracket frame the climb. Dry grass stems, paint flakes, and fine sand clutter the stone steps. Open sea sparkles on the left, while the tall white tower rises sharply rightward against azure sky. Crisp sunlight meets cool blue stair shadows in a low-angle vertical three-quarter wide shot.",
+    "animaCaption": "She sits easily midway up a curving outdoor stairway, resting one hand loosely on a cool iron railing while turning her head happily toward the open sea off to the side. Overhead, the smooth whitewashed lighthouse wall climbs sharply into a crisp blue summer sky. Wrought-iron bars curve up the left edge while bright turquoise water stretches softly right, over sunlit white stone steps below. Crisp warm sunshine balances breezy cobalt shadows inside a refreshing vertical portrait with shallow depth of field.",
     "characterId": "kushima_kamome",
     "recommendedSize": "1024x1536",
     "negativeTokens": [],
@@ -55,28 +58,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.34,
       0.28,
-      0.78,
-      0.7
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "White cylindrical lighthouse wall rising into azure sky",
+        "caption": "curved whitewashed lighthouse tower rising into crisp cerulean sky",
         "bbox": [
-          0.1,
-          0.56,
-          0.6,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Sparkling blue bay and soft horizon clouds far below",
+        "caption": "salt-weathered dark iron handrail winding upward along stair edge",
         "bbox": [
-          0.16,
-          0.04,
-          0.66,
-          0.3
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "shimmering turquoise ocean horizon speckled with white seafoam",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sun-bleached white stone spiral step catching bright blue sky shadow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

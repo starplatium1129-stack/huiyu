@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_r18_b5_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1526,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiina_mashiro_r18_b5_04",
     "title": "椎名真白 · 暴雨夜画室的静默被褥",
@@ -12,10 +12,10 @@
     "characterId": "shiina_mashiro",
     "description": "雨点敲窗的樱花庄榻榻米室内，她安静侧卧在雪白软被与素描本间，指尖轻握一只未削尖的炭笔，目光澄澈而安静地望向挂满雨痕的玻璃窗。",
     "location": "樱花庄榻榻米被单·暴雨夜",
-    "action": "安静侧躺在整洁素净的白色榻榻米被褥边缘，一手轻搭柔软被角，一手捏着细长铅笔，侧目静听窗外骤雨打在玻璃上的声响。",
+    "action": "安静侧躺在整洁素净的白色榻榻米被褥边缘，一手轻搭柔软被角，一手捏着细长铅笔，侧目静听窗外骤雨打在玻璃上的声响",
     "timeOfDay": "night",
     "lighting": "窗外偶发冷灰雨夜天光与室内昏暖桌面台灯相映，勾勒被单褶皱与散落画纸。",
-    "camera": "略高斜侧广角构图，突出被单留白、散落素描纸与雨窗纵深。，宽画幅",
+    "camera": "略高斜侧竖屏抓拍，突出被单留白、散落素描纸与雨窗纵深",
     "mood": "静谧、纯粹、诗意",
     "sceneTags": [
       "self_control",
@@ -30,41 +30,41 @@
       "pink_nipples",
       "spread_legs"
     ],
-    "promptProse": "She lies peacefully on her side across crisp white bedding spread over tatami mats on a rainy night, looking away toward a rain-streaked glass window while resting one hand lightly around a wooden sketching pencil. An open spiral sketchbook, a ceramic saucer of pastel chalks, and a glowing warm table lamp sit neatly near the edge of the folded quilt. Crumpled draft sheets, faint graphite smudges, and a small glass water cup add quiet artistic clutter along the woven mat. Dark rain-beaded windows dominate the left wall, an upright wooden easel holds a covered canvas on the right, and soft shadow fills the quiet rear hallway. Cool silver storm light clashes gently with warm golden lamplight across soft bedding folds in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She lies serenely on her side along the edge of crisp white tatami bedding, one hand resting softly on the folded quilt corner while her fingers loosely hold a slender pencil as she listens toward the storm off-camera. Above her glow dark rain-streaked glass windowpanes pierced faintly by chilly silver stormlight outside. In the lower left scatter loose cream sketch sheets bearing faint graphite contours across woven straw mats. Across the lower right ripple thick minimal white cotton quilt folds lit gently by a hushed warm bedside bulb. Cold stormy indigo rainlight contrasts with soft amber indoor warmth in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "lying on side",
-      "reclining",
-      "looking away",
-      "off-camera gaze",
-      "sketching pencil",
-      "white bedding",
-      "soft blanket",
-      "tatami mats",
-      "spiral sketchbook",
-      "pastel chalks",
-      "warm table lamp",
-      "draft papers",
-      "water cup",
+      "holding pencil",
+      "listening",
+      "looking sideways",
+      "calm expression",
+      "tatami bedroom",
+      "rainy night",
+      "heavy storm",
       "rain-streaked window",
-      "rain droplets",
-      "wooden easel",
-      "covered canvas",
-      "stormy night",
-      "cool storm light",
-      "warm amber lamp",
-      "soft folds",
-      "artistic clutter",
-      "quiet atmosphere",
+      "white cotton bedding",
+      "folded quilt",
+      "sketch sheets",
+      "graphite drawing",
+      "woven straw mat",
+      "dim bedside bulb",
+      "cool storm blue",
+      "soft amber warmth",
+      "quiet solitude",
+      "minimalist mood",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
       "photo background",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "poetic night",
-      "minimalist palette"
+      "blurred background",
+      "natural grain",
+      "wet window light",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,39 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her side across white bedding on tatami mats during a rainy night, she looks away at the rain-streaked window while holding a wooden pencil. An open sketchbook, pastel chalks, and a warm table lamp sit beside the quilt edge. Loose draft papers and a small water cup dot the woven mats. A dark rain-beaded window spans the left, a wooden easel rests right, and shadow fills the rear. Cool storm light meets warm lamplight in a calm elevated candid wide shot.",
+    "animaCaption": "Resting peacefully on her side across neat white tatami bedding during a heavy night storm, she holds a slim pencil quietly while listening to raindrops hitting the glass. Rain-streaked dark windowpanes shimmer faintly with cold stormlight high overhead. Loose cream sketch sheets rest across woven straw on the lower left beside crisp white quilt folds. Chilly stormy indigo contrasts softly with muted warm lamp glow inside a calm vertical candid view using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.28,
-      0.27,
-      0.85,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open spiral sketchbook and pastel chalk dish beside warm table lamp",
+        "caption": "dark rain-streaked windowpanes shimmering dimly with cool silver stormlight",
         "bbox": [
-          0.54,
-          0.69,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "rain-streaked glass window glowing dimly with cool stormy night light",
-        "bbox": [
-          0.04,
           0.01,
-          0.56,
-          0.25
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden artist easel resting quietly against the right wall",
+        "caption": "loose cream sketch sheets resting quietly across woven straw mats",
         "bbox": [
-          0.12,
-          0.72,
-          0.54,
-          0.95
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "crisp minimal white cotton quilt folds warmed by soft lamp light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

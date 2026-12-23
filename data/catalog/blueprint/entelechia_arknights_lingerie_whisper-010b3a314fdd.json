@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3150,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "entelechia_arknights_lingerie_whisper",
     "characterId": "entelechia_arknights",
@@ -14,7 +14,7 @@
     "location": "罗德岛私人典藏音乐室红木矮几旁",
     "timeOfDay": "深夜",
     "lighting": "复古落地暖灯斜照黄铜大喇叭，在深棕木墙与唱片封套间铺开柔和暗影",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，古典电影感景深",
+    "camera": "竖幅微俯近景构图，沿红木矮几向下捕捉人物蹲坐调试黑胶唱片的安静姿态，虚化上方黄铜喇叭与前景唱片纸套，呈现复古深夜",
     "mood": "幽邃怀旧、静谧优雅、余音未歇",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深夜典藏音乐室木地板上流淌暗金灯影，她蹲坐在红木矮几与复古大喇叭留声机旁，指尖轻扶黑胶唱针。",
     "outfitId": "abyssal_jacquard_chemise",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,36 +39,38 @@
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "crouching",
-      "looking down",
+      "touching vinyl record",
+      "focused expression",
+      "downcast gaze",
+      "off-camera gaze",
+      "mahogany table",
       "vintage gramophone",
       "brass horn",
       "vinyl record",
-      "tonearm needle",
-      "record sleeves",
-      "velvet brush",
-      "mahogany table",
-      "porcelain cup",
-      "walnut shelves",
-      "stacked albums",
+      "record sleeve",
+      "warm lamplight",
+      "wood paneling",
       "music room",
-      "midnight interior",
-      "floor lamp",
-      "warm amber light",
-      "burgundy shadows",
-      "dust motes",
-      "antique aesthetic",
-      "polished brass",
+      "midnight",
+      "nostalgic mood",
+      "warm amber glow",
+      "cool dark shadows",
+      "indoors",
       "quiet atmosphere",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "polished wood",
+      "vintage aesthetic",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "intimate scene"
     ],
     "negativeTokens": [],
-    "promptProse": "She crouches comfortably beside a low mahogany side table in a hushed midnight music room, looking down attentively as her fingertips rest lightly against the brass tonearm needle poised over a dark vinyl record. Scattered next to the gleaming gramophone lie two open paper record sleeves and a tiny velvet cleaning brush catching amber highlights. Stacked antique albums leaning gently against a chair leg, faint dust shimmering along brass grooves, and a cooling porcelain cup give the sanctuary deep character. Tall walnut shelves crammed with vinyl spines recede into warm shadow to the left, while the flaring brass horn of the vintage gramophone rises gracefully on the right. Rich golden floor-lamp glow contrasts softly against velvety burgundy shadows as dust motes drift slowly across the brass rim in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She crouches beside a mahogany table in a hushed midnight music room, looking down while resting her fingertips on the brass needle above a vinyl record. Open paper record sleeves and a velvet brush sit beside the vintage gramophone. Leaning album stacks, faint dust along curved grooves, and a porcelain cup add authentic depth. Walnut shelves packed with records fill the shadow to the left, while the flaring brass gramophone horn curves up on the right. Golden lamp light contrasts against deep burgundy shadows with floating dust motes in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She crouches quietly beside a low mahogany table, steadying one fingertip lightly against the outer rim of a resting black vinyl record while her focused eyes lower calmly toward the poised brass needle off-center. Overhead curves the flared brass horn of a vintage gramophone gleaming dimly beneath warm recessed lamplight. At the lower left rests a worn cardboard record sleeve leaning gently against the wooden leg. Down at the lower right gleams dark polished wood paneling reflecting soft amber highlights. Warm golden lamp tones contrast sharply against cool deep midnight shadows around the shelf corners, shot from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She crouches softly beside a low mahogany stand, fingertips poised carefully along the smooth rim of a vinyl disc as her absorbed eyes examine the resting needle arm below. Above her arcs the gleaming brass horn of a vintage gramophone glowing softly under warm lamplight. Below on the left leans a matte cardboard record sleeve, and on the right polished dark wood reflects amber glare. Warm nostalgic gold balances cool midnight shadows in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [
       "black slip dress",
       "charcoal silk chemise",
@@ -81,36 +83,36 @@
     "nsfwProse": "She wears an asymmetric charcoal-grey and black silk jacquard chemise with brass ring clasps and a flowing handkerchief hem.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.58
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "vintage gramophone with flaring brass horn on mahogany table",
+        "caption": "flared brass gramophone horn gleaming under warm lamplight",
         "bbox": [
-          0.18,
-          0.6,
-          0.84,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "walnut bookshelves packed with stacked vinyl album spines",
+        "caption": "matte cardboard record sleeve leaning against table leg",
         "bbox": [
-          0.05,
+          0.83,
           0.03,
-          0.86,
-          0.26
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open paper record sleeves and porcelain cup on floor edge",
+        "caption": "polished mahogany tabletop reflecting warm amber glare",
         "bbox": [
-          0.68,
+          0.83,
           0.52,
-          0.9,
-          0.78
+          0.99,
+          0.97
         ]
       }
     ]

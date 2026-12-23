@@ -1,48 +1,59 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_bunny_casino_roulette_table",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2725,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "viper_nikke_bunny_casino_roulette_table",
     "characterId": "viper_nikke",
     "outfitId": "toxic_rabbit_velvet_bunny",
-    "title": "毒蛇 · 黄金赌场轮盘桌的丝绒兔女郎",
+    "title": "毒蛇 · 黄金VIP厅轮盘桌的夜色",
     "category": "私享时刻",
     "description": "金碧辉煌的地下贵宾赌场内，绿呢轮盘桌旁。毒蛇身穿华丽的深黑丝绒兔女郎紧身衣，黑丝长腿侧并坐在高脚吧椅上。黑色长兔耳随着动作微晃，胸前深V领口勾勒出傲人身段。她指尖夹着一枚金色筹码在唇边轻吻，绿眸狡黠流转，带着必胜的从容将筹码抛向你，眼神充满了野性与占有的狂热。",
-    "action": "身穿兔女郎装侧坐在高脚椅上，黑丝长腿并拢，修长指尖轻转筹码",
-    "recommendedSize": "832x1216",
-    "location": "extravagant underground casino VIP salon with roulette wheels and gold pillars",
+    "action": "侧坐在红丝绒高脚吧凳上，一手轻托腮畔肘撑光滑绿呢桌沿，一手指尖轻转彩色筹码置于桌面，斜眸浅笑",
+    "recommendedSize": "1536x960",
+    "location": "夜晚奢华金碧辉煌的地下VIP厅轮盘桌旁",
     "timeOfDay": "night",
     "lighting": "luxurious warm golden chandelier lighting casting high-contrast specular reflections",
-    "camera": "three-quarter side angle, slightly low angle, cowboy shot",
+    "camera": "低机位宽幅横构图，金属柱体反光纵深，暖金顶灯与冷紫暗角对比",
     "mood": "危险魅惑",
-    "promptProse": "Captured from a sleek slightly low three-quarter side angle next to a golden casino roulette table, Viper perches on a tall velvet stool in her form-fitting black velvet bunny suit and dark stockings. Pressing a gleaming gold chip lightly against her lips beneath warm chandelier light, she winks with irresistible allure.",
+    "promptProse": "She sits angled gracefully on a cushioned velvet high stool beside the roulette table, resting her elbow firmly on the padded leather rail while cradling her chin in one palm and spinning a glossy clay chip lightly atop the felt with her other fingers, smiling softly sideways. Warm spotlight cones gleam over polished mahogany wheel bowls, gleaming brass spinners, and neat stacks of pastel chips. Fluted gold-leaf columns rise softly behind red velvet rope stanchions lining the hushed dim lounge perimeter. Cool violet ambient reflections linger along mirrored bar shelves filled with softly backlit crystal glassware. Warm golden chandelier pools contrast against cool plum lounge shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "wavy pink hair",
-      "bunny suit",
-      "rabbit ears",
-      "black pantyhose",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "casino",
-      "roulette",
-      "poker chip",
-      "chandelier",
-      "winking",
-      "seductive smile",
-      "three-quarter side view",
-      "slightly low angle",
-      "cowboy shot"
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "high stool",
+      "roulette table",
+      "casino chip",
+      "resting chin",
+      "playful smile",
+      "looking away",
+      "vip lounge",
+      "luxury",
+      "gold pillar",
+      "velvet",
+      "brass",
+      "mahogany",
+      "night",
+      "dim lighting",
+      "warm and cool contrast",
+      "indoor",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "elegant",
+      "mysterious",
+      "side view",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a glossy slightly low three-quarter side angle beside a gilded roulette wheel, Viper perches on a high velvet stool in her black bunny suit and pantyhose, pressing a gold poker chip to her lips with a sly wink.",
+    "animaCaption": "She sits sideways on a plush velvet high stool next to a polished roulette wheel, chin resting casually on one hand while her opposite fingers spin a smooth chip across the green felt table. Warm amber overhead spots glisten across brass trim and tidy chip stacks along the rail. Ornate golden columns and glowing mirrored bar glass soften dimly behind the velvet rope. Warm gold highlights balance cool violet lounge shadows in candid wide framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +69,41 @@
       "three_quarter_view",
       "slightly_low_angle",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished mahogany brass roulette wheel",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "fluted golden decorative interior pillar",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "stacked pastel clay tabletop chips",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

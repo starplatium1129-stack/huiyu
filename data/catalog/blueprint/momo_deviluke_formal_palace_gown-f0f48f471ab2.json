@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_deviluke_formal_palace_gown",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1246,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜倚星舰全景大厅酒桌轻晃香槟杯仰望星云",
     "camera": "略低仰角广角抓拍，突出宏大透明穹顶与星海纵深，横图构图",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "crystal decanter and silver macaron tray on obsidian table",
+        "caption": "crystal decanter",
         "bbox": [
           0.54,
           0.06,

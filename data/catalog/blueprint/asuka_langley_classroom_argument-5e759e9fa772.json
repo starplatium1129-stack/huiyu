@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_classroom_argument",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1022,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "坐在课桌边缘斜倚桌面，侧头望向过道另一端微微挑眉",
-    "camera": "略高角度四分之三宽幅构图，展现整排课桌与窗外绿荫",
+    "action": "斜坐在木质课桌旁的座椅边缘，双手轻松搭在合拢的硬壳笔记本封面，侧头望向过道另一端微微挑眉，神情生动率真",
+    "camera": "横构图平视微侧取景，走廊窗光斜射在整洁浅色课桌排列间",
     "category": "校园日常",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -16,40 +16,42 @@
     "description": "午后阳光斜射的学校教室里，她坐在木质课桌边斜倚着桌面，侧头望向过道另一侧微微挑眉。",
     "id": "asuka_langley_classroom_argument",
     "lighting": "明亮金色午后阳光透过成排高窗，在木地板与黑板槽上拉出长影",
-    "location": "午后明亮的高中学校教室课桌过道",
+    "location": "午后阳光明亮的高中学校教室课桌过道旁",
     "mood": "鲜明、倔强且富有青春活力",
     "negativeTokens": [],
     "outfitId": "tokyo3_school_uniform",
-    "promptProse": "She perches confidently on the front edge of a wooden classroom desk, leaning one hand on the smooth surface while looking to the side across the sunlit aisle with a slight raised brow. Open textbooks, a clear pencil case, and a neatly stacked spiral notebook rest on the desk beside a slightly skewed metal chair. Everyday school clutter includes chalk dust trailing along the blackboard ledge, stray paper clips, and a canvas bookbag resting upright near her feet. To the left, tall sliding classroom windows let golden afternoon light spill over white curtains billowing gently; to the right, empty rows of desks recede cleanly toward the green chalkboard and bulletin board. Crisp warm sunlight contrasts sharply with cool blue aisle shadows as dust motes float steadily past the curtains, framed in a slightly elevated three-quarter wide shot with lively depth of field.",
+    "promptProse": "She sits angled on a classroom chair beside the sunlit aisle, resting both hands confidently atop a closed hardcover notebook lying flat on the pale wooden desk surface while turning her slightly raised brow off-camera down the row. Neat lines of brushed-metal tubular desk frames and crisp empty chairs stretch back toward the quiet chalkboard wall. Tall sliding glass windows along the side wall fill the room with broad slanted afternoon daylight. Soft chalk dust glints faintly near the clean tray beneath uncluttered green slate panels. Warm sunlit wood highlights contrast crisply with cool slate-blue aisle shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "perching on desk",
-      "looking to the side",
+      "sitting",
+      "classroom chair",
+      "school desk",
+      "notebook",
+      "raised brow",
+      "lively expression",
+      "looking away",
       "off-camera gaze",
-      "school classroom",
-      "wooden desk",
-      "metal chair",
-      "open textbooks",
-      "pencil case",
-      "spiral notebook",
-      "canvas bookbag",
-      "chalk dust",
-      "green chalkboard",
-      "bulletin board",
-      "tall sliding windows",
-      "white curtains",
-      "sunlit aisle",
-      "wooden floorboards",
-      "afternoon sunlight",
-      "cool blue shadow",
-      "dust motes",
-      "billowing curtains",
-      "youthful energy",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "classroom",
+      "aisle",
+      "chalkboard",
+      "sliding window",
+      "afternoon",
+      "daytime",
+      "sunlight",
+      "indoor",
+      "warm wood",
+      "cool pale blue",
+      "lighting contrast",
+      "clean interior",
+      "orderly",
+      "candid",
+      "nostalgic",
+      "natural light",
+      "quiet room",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "bright atmosphere"
+      "1girl",
+      "solo"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,6 +68,41 @@
     "timeOfDay": "午后",
     "title": "惣流·明日香 · 教室午后的课桌过道",
     "compositionIntent": "group",
-    "animaCaption": "She perches on the edge of a wooden classroom desk, leaning one hand down while looking to the side across the sunlit aisle. Open textbooks, a clear pencil case, and a spiral notebook rest beside a metal chair. Chalk dust, paper clips, and a canvas bookbag clutter the floor near her feet. Tall windows with billowing white curtains glow left, while desk rows lead toward a green chalkboard right. Warm afternoon light contrasts with cool aisle shadows in a slightly elevated three-quarter wide shot."
+    "animaCaption": "Seated angled on a classroom chair along the bright aisle, she rests both hands on a closed hardcover notebook on the pale wooden desk while glancing spiritedly off-camera. Neat rows of desks and chairs lead smoothly toward a clean green chalkboard framed by smooth plaster walls. Broad afternoon rays stream effortlessly through tall sliding glass windows. Warm golden wood tones balance cool pale-blue shadows across the floor, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall sunlit sliding classroom glass window",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a clean dark-green chalkboard with a wooden chalk rail",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a neat wooden student desk resting empty in the aisle",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

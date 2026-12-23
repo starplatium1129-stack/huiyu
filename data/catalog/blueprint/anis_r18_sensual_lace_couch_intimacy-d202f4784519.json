@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_sensual_lace_couch_intimacy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1901,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "anis_r18_sensual_lace_couch_intimacy",
     "characterId": "anis_nikke",
-    "title": "阿尼斯 · 休息室沙发透视黑蕾丝的慵懒纠缠",
+    "title": "阿尼斯 · 休息室沙发的慵懒微光",
     "description": "深夜的指挥官私人休息室，阿尼斯深陷在柔软的皮质大沙发上。黑色半透明蕾丝连体衣紧贴丰腴曼妙的身体曲线，她一手扶着沙发靠背，另一手轻撩耳畔碎发，眼神里带着微醺般的浓郁爱意与邀请。",
     "category": "成人",
-    "location": "指挥官私人套房休息沙发",
-    "action": "倚坐沙发扶手，轻抚锁骨露出慵懒撩人神情",
+    "location": "安静温暖的私人套房休息沙发角",
+    "action": "慵懒倚坐在柔软沙发扶手上，一手轻撑厚实坐垫借力，另一手轻抚下巴侧望温暖壁灯浅笑",
     "mood": "浓烈情挑",
     "lighting": "昏暗房间角落的一盏落地复古台灯暖光",
     "timeOfDay": "深夜",
-    "camera": "high angle, three-quarter view, cowboy shot",
+    "camera": "竖幅低角度斜构图，浅景深虚化暖黄灯罩与暗纹墙纸，暖琥珀光与深褐阴影柔和交叠",
     "outfitId": "midnight_lace_bodysuit",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "couch",
       "black_lace",
@@ -33,26 +33,39 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "living room",
-      "leather couch",
-      "sheer black lace bodysuit",
-      "sitting leaning back",
-      "hand on collarbone",
-      "deep cleavage",
-      "bare thighs",
-      "heavy blush",
-      "half-lidded eyes",
-      "smirk",
-      "parted lips",
-      "looking up",
-      "dim floor lamp lighting",
-      "warm shadows",
-      "high angle",
-      "three-quarter view",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "lounging",
+      "velvet sofa",
+      "hand on chin",
+      "relaxed smile",
+      "looking away",
+      "oak paneling",
+      "frosted sconce",
+      "coffee table",
+      "ceramic vase",
+      "dried stems",
+      "warm amber light",
+      "charcoal shadows",
+      "cozy lounge",
+      "evening mood",
+      "intimate warmth",
+      "calm poise",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "plush textures",
+      "gentle contrast",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet night",
+      "refined rest"
     ],
-    "promptProse": "Captured from an alluring high three-quarter angle in the lamp-lit private quarters, Anis reclines deeply into the dark leather sofa wearing a translucent black lace bodysuit. Warm floor-lamp shadows sculpt her flushed cleavage and bare thighs as she touches her collarbone and looks up with a lingering, parted-lip invitation.",
-    "animaCaption": "Viewed from a sultry high three-quarter angle over a dim leather couch lit by an amber floor lamp, Anis leans back in a sheer black lace bodysuit tracing her curves and bare thighs, resting one hand on her collarbone with half-lidded eyes and parted lips.",
+    "promptProse": "She leans comfortably sideways against the plush armrest of a deep velvet sofa, bracing one palm securely on the tufted cushion while resting her fingertips thoughtfully along her chin and smiling warmly off toward the dim lamp glow. Overhead, smooth dark oak wall paneling frames a subtle frosted glass sconce radiating gentle golden evening light. At the bottom-left corner, a low round walnut coffee table holds calm reflections of faint lamplight. At the bottom-right corner, a tall ceramic vase holding dried pampas stems waits quietly along the dark baseboard. Warm amber lamp hues blend smoothly against cool charcoal room shadows in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She lounges comfortably against the padded armrest of a deep sofa, planting one hand firmly on the plush seat and resting her other fingertips near her chin while offering a relaxed smile off-frame. Overhead, rich oak paneling borders a soft frosted wall sconce. A smooth walnut coffee table corners the bottom-left edge opposite a ceramic vase of dried stems on the bottom-right. Golden evening light softens against deep charcoal shadows in vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -60,6 +73,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted glass wall sconce",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "low round walnut table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tall ceramic pampas vase",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

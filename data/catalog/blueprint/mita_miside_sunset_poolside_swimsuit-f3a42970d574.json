@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_sunset_poolside_swimsuit",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19137,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mita_miside_sunset_poolside_swimsuit",
     "characterId": "mita_miside",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "potted tropical grasses and glass railing along the terrace",
+        "caption": "potted tropical grasses along the terrace",
         "bbox": [
           0.12,
           0.02,

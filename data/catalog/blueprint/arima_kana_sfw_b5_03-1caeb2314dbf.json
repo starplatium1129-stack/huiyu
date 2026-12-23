@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 970,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在会议长桌旁的办公椅上微微低头，一手食指轻抵下巴陷入思索，另一手轻搭翻开剧本边缘，目光专注扫过台词行间。",
     "adult": false,
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open annotated script book and pastel highlighter on the table",
+        "caption": "open annotated script book on the table",
         "bbox": [
-          0.58,
-          0.44,
-          0.86,
-          0.78
+          0.57,
+          0.67,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glass of chilled water beside stacked sticky notes",
         "bbox": [
-          0.54,
-          0.76,
-          0.82,
-          0.94
+          0.16,
+          0.67,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "wide venetian blinds diffusing daylight along the left wall",
         "bbox": [
-          0.08,
-          0.03,
-          0.64,
-          0.26
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       }
     ]

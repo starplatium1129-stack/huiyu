@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_living_room",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 397,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "盘腿坐在客厅厚地毯上微微前倾，双手紧握无线游戏手柄飞快按键，目光紧紧盯着侧前方电视屏幕。",
-    "camera": "略低斜侧中近景，以散落抱枕与零食盘营造放松氛围",
+    "camera": "竖屏略低斜拍抓拍，散落抱枕与微亮屏幕营造轻松夜感",
     "category": "温馨日常",
     "characterId": "misaka_mikoto",
     "coverageTags": [
@@ -20,38 +20,41 @@
     "mood": "活跃、自在、沉浸在游戏世界里的痛快日常",
     "negativeTokens": [],
     "outfitId": "casual",
-    "promptProse": "She sits cross-legged on a thick plush living-room rug, leaning forward energetically with both hands gripping a wireless game controller while her intensely focused gaze locks onto the glowing television screen off-camera. A low timber coffee table beside her holds a chilled canned soda, a small ceramic bowl of crunchy snacks, and a spare tangled controller cord. Tumbled sofa cushions, a half-open game manual, a stray coaster, and a resting TV remote add playful lived-in clutter across the cozy floor. On the left dark patterned curtains cover a quiet apartment window, on the right a soft upholstered sofa anchors warm residual lamp light, and in the background a simple doorway opens softly into a dim hallway. Vibrant cool cyan screen glow contrasts vividly with warm amber background lamplight as her thumbs shift rapidly across the controller buttons, shot from a candid angled perspective.",
+    "promptProse": "She sits cross-legged upon the plush living room rug leaning eagerly forward, gripping a wireless game controller tightly between both hands while locking her focused gaze off toward the glowing television screen. Overhead, soft indirect ceiling fixtures dim gently above quiet cream shelving and framed wall posters. Along the right edge, pale blue screen luminance spills clearly across a low wooden console beside a bright red ceramic mug. Beneath her folded knees, dense beige carpet tufts surround a scattered velvet throw pillow catching cozy evening shadows. Cool television cyan meets soft warm lamp glow in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged",
-      "holding game controller",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "living room",
+      "night",
+      "sitting",
+      "cross-legged",
       "leaning forward",
+      "game controller",
+      "wireless gamepad",
+      "playing video games",
       "focused expression",
-      "off-camera gaze",
-      "looking at tv",
-      "cozy living room",
-      "plush area rug",
-      "wireless game controller",
-      "low coffee table",
-      "chilled soda can",
-      "ceramic snack bowl",
-      "spare charging cable",
-      "tumbled cushions",
-      "open game manual",
-      "tv remote control",
-      "patterned curtains",
-      "upholstered sofa",
-      "dim hallway background",
-      "nighttime gaming",
-      "cool cyan screen glow",
-      "warm amber lamplight",
-      "vivid light contrast",
-      "lively casual mood",
-      "candid angled framing",
+      "looking away",
+      "tv glow",
+      "blue light",
+      "plush rug",
+      "beige carpet",
+      "throw pillow",
+      "wooden console",
+      "ceramic mug",
+      "cream wall",
+      "shelving",
+      "warm ambient light",
+      "cozy",
+      "casual",
+      "relaxed",
+      "candid",
       "shallow depth of field",
-      "slice of life",
+      "homey",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "living_room",
       "rug",
@@ -65,39 +68,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "御坂美琴 · 客厅地毯的夜间通关",
-    "animaCaption": "She sits cross-legged on a thick living-room rug, leaning forward with a wireless controller while staring intently toward the off-camera TV screen. A low coffee table holds a chilled soda can, snack bowl, and spare cable. Tumbled cushions, an open manual, coaster, and TV remote clutter the cozy floor. Patterned curtains cover the left window, an upholstered sofa rests under warm lamplight right, and a dim hallway recedes behind. Cool cyan screen light contrasts sharply with amber room glow from a candid angle.",
+    "animaCaption": "She leans forward eagerly on a soft living room carpet, thumbs pressing a wireless gamepad briskly while focusing intently toward the bright television off to the right. Dim ceiling lighting softens cream walls and tidy shelves above. Cool blue screen glow lights up a wooden stand and tossed cushion beside her. Relaxed indoor colors anchor this candid vertical night scene with soft bokeh. Cool television screen glow meets soft warm indoor ambient light across the thick carpet in a vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.9,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "low wooden coffee table holding a chilled soda can and snack bowl on the left",
+        "caption": "dimly lit cream shelving beneath soft ceiling cove glow",
         "bbox": [
-          0.56,
-          0.04,
-          0.92,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "plush upholstered sofa illuminated by warm background lamplight on the right",
+        "caption": "low wooden media console washed in cool blue glow",
         "bbox": [
-          0.22,
-          0.68,
-          0.78,
-          0.96
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "soft cool cyan screen light spilling across the dark floor rug edge",
+        "caption": "bright ceramic mug resting near tangled soft cables",
         "bbox": [
-          0.08,
-          0.04,
-          0.44,
-          0.26
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "dense beige carpet beside a tossed velvet throw pillow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

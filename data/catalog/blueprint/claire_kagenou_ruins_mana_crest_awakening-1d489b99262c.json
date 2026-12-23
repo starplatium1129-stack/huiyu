@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_ruins_mana_crest_awakening",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2557,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "claire_kagenou_ruins_mana_crest_awakening",
     "title": "克莱尔 · 学园长椅的午后红茶时光",
@@ -74,7 +74,7 @@
         ]
       },
       {
-        "caption": "wicker snack tin and leather textbook on stone bench",
+        "caption": "wicker snack tin on stone bench",
         "bbox": [
           0.64,
           0.68,

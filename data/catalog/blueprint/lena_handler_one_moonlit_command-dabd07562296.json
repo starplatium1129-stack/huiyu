@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_handler_one_moonlit_command",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1351,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "倾身倚在全息沙盘控制台边缘，一手稳住金属台沿，另一手指尖轻划悬浮战线光点，目光专注落向光屏",
     "adult": false,
@@ -81,28 +81,28 @@
       {
         "caption": "glowing blue holographic map over glass table",
         "bbox": [
-          0.46,
-          0.24,
-          0.68,
-          0.76
+          0.51,
+          0.01,
+          0.97,
+          0.34
         ]
       },
       {
         "caption": "coiled communication headset resting on desk",
         "bbox": [
-          0.68,
-          0.14,
-          0.84,
-          0.3
+          0.03,
+          0.01,
+          0.49,
+          0.34
         ]
       },
       {
         "caption": "tall curved radar monitors along left wall",
         "bbox": [
-          0.16,
-          0.04,
-          0.64,
-          0.26
+          0.03,
+          0.67,
+          0.49,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_sengoku_museum_date",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1847,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_miku_sengoku_museum_date",
     "characterId": "nakano_miku",
@@ -76,28 +76,28 @@
       {
         "caption": "illuminated glass museum display case",
         "bbox": [
-          0.08,
-          0.04,
-          0.86,
-          0.42
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
         "caption": "low wooden gallery barrier rail",
         "bbox": [
-          0.58,
-          0.04,
-          0.92,
-          0.56
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "receding dim display alcoves",
         "bbox": [
-          0.12,
+          0.16,
           0.74,
-          0.78,
-          0.97
+          0.55,
+          0.99
         ]
       }
     ]

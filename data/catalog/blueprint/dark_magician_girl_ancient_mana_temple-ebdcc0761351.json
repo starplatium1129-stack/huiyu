@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_ancient_mana_temple",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19104,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dark_magician_girl_ancient_mana_temple",
     "characterId": "dark_magician_girl",
@@ -86,28 +86,28 @@
       {
         "caption": "floating luminous golden arcane orb hovering with drifting sparks",
         "bbox": [
-          0.34,
-          0.42,
-          0.52,
-          0.6
+          0.24,
+          0.6,
+          0.6,
+          0.99
         ]
       },
       {
         "caption": "carved sandstone pillar covered in ancient hieroglyphic reliefs",
         "bbox": [
-          0.04,
-          0.04,
-          0.9,
-          0.26
+          0.24,
+          0.01,
+          0.6,
+          0.28
         ]
       },
       {
         "caption": "flickering bronze temple oil brazier beside clay vessels",
         "bbox": [
-          0.54,
-          0.7,
-          0.88,
-          0.92
+          0.62,
+          0.6,
+          0.97,
+          0.99
         ]
       }
     ]

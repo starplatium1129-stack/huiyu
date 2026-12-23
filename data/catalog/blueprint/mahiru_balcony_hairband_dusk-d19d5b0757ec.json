@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mahiru_balcony_hairband_dusk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1472,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "mahiru_balcony_hairband_dusk",
-    "title": "椎名真昼 · 阳台晚风与发绳整理",
+    "title": "椎名真昼 · 阳台晚风与长发整理",
     "category": "都市日常",
     "characterId": "shiina_mahiru",
     "outfitId": "sfw_refined_daily",
     "description": "暮色入夜的高层公寓相通阳台，橘紫余晖与室内暖灯温柔交融，她侧身倚在栏杆旁双手轻抬整理发绳，目光微偏含笑望向身侧。",
     "location": "高层公寓相通阳台栏杆旁",
-    "action": "侧身轻倚在阳台金属栏杆边，双手抬至脑后细致整理发绳，微风拂动发梢，目光柔和地偏望身侧",
+    "action": "侧坐阳台藤椅靠近金属栏杆，抬手轻拢耳畔长发，目光柔和偏望暮色",
     "timeOfDay": "暮色入夜",
     "lighting": "暮色紫红天空渐暗，阳台壁灯与室内窗光洒出暖黄余晖，映亮栏杆与盆栽",
-    "camera": "略微抬高的四分之三侧面广角抓拍，背景城市灯海柔和散景",
+    "camera": "横向广角暮景，人物居右微侧，左侧天边晚霞与远方公寓灯火渐起",
     "mood": "温柔、松弛、充满生活暖意",
     "sceneTags": [
       "balcony",
@@ -28,36 +28,40 @@
       "amber_eyes",
       "city_lights"
     ],
-    "promptProse": "She leans softly beside the dark metal balcony railing at dusk, lifting both hands behind her head to adjust a small hairband while looking to the side with a calm gentle expression. Two potted lavender herbs and a low ceramic side table holding twin warm mugs rest near the partition wall between the adjoining balconies. Clipped laundry pegs in a small basket, a folded linen cloth, and neat floor mats sit on the damp concrete tiles. On the left, warm indoor apartment lights glow softly through sheer living-room curtains; on the right, twinkling city lights spread below a twilight horizon streaked with violet and amber. Evening breeze lifts stray hair strands across soft lamplight in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
+    "promptProse": "She sits lightly on the slatted wooden terrace bench near the balcony railing, lifting both hands gently to smooth loose strands of long hair behind her ear while gazing serenely sideways into the evening breeze. Brushed metal railing bars divide the compact balcony from a wide sweep of cooling twilight air. Small potted greenery along the tiled ledge casts delicate long shadows across smooth concrete flooring. Distant apartment windows begin flickering softly amber beneath bands of pale rose and violet cloud. Warm peach sunset light balances cool lavender dusk shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "leaning against railing",
-      "adjusting hairband",
-      "looking to the side",
-      "apartment balcony",
+      "balcony",
+      "wooden bench",
+      "seated",
+      "brushing hair",
+      "long hair",
       "metal railing",
-      "partition wall",
-      "potted lavender",
-      "ceramic side table",
-      "warm mugs",
-      "laundry peg basket",
-      "folded linen cloth",
-      "concrete tiles",
-      "glass terrace door",
-      "sheer curtains",
-      "warm window glow",
-      "twilight horizon",
-      "violet amber sky",
-      "city lights bokeh",
+      "potted plant",
+      "dusk sky",
       "evening breeze",
-      "soft lamplight",
-      "gentle shadows",
-      "dusk atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
+      "city lights",
+      "sunset glow",
+      "serene smile",
+      "side glance",
+      "concrete tiles",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
       "candid wide shot",
-      "depth of field",
-      "warm tones",
-      "photo background"
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -70,6 +74,41 @@
       "city"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She leans beside the dark balcony railing at dusk, lifting both hands to adjust a small hairband while looking to the side. Potted lavender plants and a ceramic table with two warm mugs sit near the partition wall. A basket of pegs, a folded linen cloth, and neat floor mats rest on the tiles. Warm apartment windows glow behind sheer curtains on the left, while city lights spread under a violet-amber sky on the right. Evening breeze stirs fine strands in soft lamplight in a slightly elevated three-quarter candid wide shot with depth of field."
+    "animaCaption": "A gentle woman sits near the railing on a quiet high-rise apartment balcony at dusk, raising her hands softly to tidy her windblown hair while looking away into the cooling evening air. Potted foliage and smooth metal rails border the wide horizontal frame against a glowing sky. Far across the town, apartment lights sparkle gently beneath layered peach and pale lavender clouds. Warm fading sunset glow meets cool twilight shadow with natural bokeh and shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "potted terracotta balcony fern swaying softly in the cool dusk breeze",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "powder-coated balcony metal railing catching warm sunset edge reflections",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "layered dusk sky fading smoothly from soft peach into twilight lavender",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

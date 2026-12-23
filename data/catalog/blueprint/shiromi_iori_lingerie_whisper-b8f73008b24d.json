@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shiromi_iori_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3287,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "shiromi_iori_lingerie_whisper",
     "characterId": "shiromi_iori",
-    "title": "银镜伊织 · 审判长靴褪下的羞耻烙印",
+    "title": "银镜伊织 · 深夜值班室的傲气小憩",
     "category": "私密内衣",
-    "action": "端坐在金属折叠椅上，一手死死拽着睡裙领口，赤裸的修长深色双足踩在冰冷瓷砖上，银发双马尾低垂，紫红眼眸水汽氤氲地瞪着老师。",
-    "location": "格黑娜风纪委员会值班休息室，脱下的黑色战术长靴整齐立在墙角",
+    "action": "端坐在金属折叠椅上微微偏头，一手搭着椅背边缘，眼神略带倔强地望向一旁。",
+    "location": "深夜明亮却冷清的委员会值班休息室",
     "timeOfDay": "深夜校园巡逻归来的私密处分",
     "lighting": "值班室清冷的日光灯管从头顶投下，将银色发丝与小麦色肌肤的光泽表现得淋漓尽致",
-    "camera": "low angle, close-up",
+    "camera": "竖幅居中构图，上方冷白灯带与下方瓷砖地板呼应，浅景深虚化背景。",
     "mood": "严格风纪委员长被撞见私服的极致羞耻与反差萌，傲娇到极点的诱惑",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "格黑娜风纪委员会值班休息室，脱下的黑色战术长靴整齐立在墙角。端坐在金属折叠椅上，一手死死拽着睡裙领口，赤裸的修长深色双足踩在冰冷瓷砖上，银发双马尾低垂，紫红眼眸水汽氤氲地瞪着老师。 她微微抬眸轻语——“老师……！你、你往哪里看呢！不准看我的脚……！再敢提出奇怪的舔靴子要求，我现在就开枪击毙你！”",
     "outfitId": "obsidian_snap_bralette_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,25 +41,40 @@
       "low_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
       "folding chair",
-      "grabbing own clothes",
-      "boots removed",
-      "glare",
-      "angry",
-      "heavy blush",
-      "looking down",
-      "office",
-      "tile floor",
+      "hand on chair",
+      "looking away",
+      "looking to the side",
+      "off-camera gaze",
+      "slightly flushed",
+      "guard room",
+      "late night",
       "fluorescent light",
-      "indoors",
-      "night",
-      "low angle",
-      "close-up"
+      "white ceiling",
+      "clipboard",
+      "storage crate",
+      "ceramic tile floor",
+      "minimal interior",
+      "duty room",
+      "quiet night",
+      "cool light",
+      "warm rim light",
+      "warm cool contrast",
+      "crisp shadows",
+      "tense calm",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Caught off-duty in the Gehenna Prefect Team break room late at night with her heavy black tactical boots set neatly by the wall, Iori sits upright on a metal folding chair in her black ribbed three-snap bralette and snug boyleg shorts. Clutching defensively at her neckline with bare feet pressed against the cool tile floor, she glares down with a furious, mortified blush and watery eyes. Crisp overhead fluorescent light gleams over her taut dark skin and silver hair.",
-    "animaCaption": "Seated barefoot on a duty-room folding chair with her combat boots set aside, Iori wears a black ribbed three-snap bralette and boyleg shorts while glaring down with a furious crimson blush. Cool overhead office light illuminates her taut stance.",
+    "promptProse": "She sits upright on a dark metal folding chair, resting one hand lightly along the tubular backrest edge while looking stubbornly off to the left with flushed cheeks and a guarded expression. High above, a slim recessed ceiling light strip throws crisp cool-white reflection across painted concrete walls. At the lower left, a wooden clipboard rests quietly atop a small storage box near the chair leg. Lower right features pale square ceramic floor tiles catching soft muted glints from the hallway doorway. Cool office fluorescents contrast against warm hallway rim light in vertical candid framing with a shallow depth of field.",
+    "animaCaption": "She sits poised on a simple metal folding chair inside a late-night duty room, gripping the side frame gently while turning a slightly flustered gaze off to the side. A long fluorescent light strip brightens the ceiling above plain plaster walls. Below on the left sits a clipboard on a low crate, while cool ceramic floor tiles reflect soft light on the right. Crisp fluorescent brightness balances warm doorway shadows. Vertical candid framing with shallow depth of field and softly blurred background.",
     "nsfwTokens": [
       "lingerie",
       "black bralette",
@@ -71,6 +86,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a fitted matte-black ribbed tactical bralette with three silver front snaps and snug black boyleg shorts, her tall combat boots removed and set aside.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleek overhead fluorescent light fixture across white ceiling",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "clipboard with neat schedule sheets resting on a crate",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "cool ceramic tile floor reflecting soft ceiling glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

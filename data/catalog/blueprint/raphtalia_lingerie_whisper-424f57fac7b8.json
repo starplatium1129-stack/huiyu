@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3331,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "raphtalia_lingerie_whisper",
     "characterId": "raphtalia",
-    "title": "拉芙塔莉雅 · 旅馆阁楼上的浣熊耳动",
+    "title": "拉芙塔莉雅 · 旅馆阁楼的星夜守望",
     "category": "私密内衣",
-    "action": "跪在铺着厚毯的木床上，毛茸茸的浣熊耳朵羞涩地压低贴在发丝间，大尾巴在身后不安地晃动，双手攥着被角轻声呼唤。",
-    "location": "边境小镇乡间旅馆阁楼，斜顶木天窗外满天繁星与银河流转",
+    "action": "宁静深夜，她跪坐在铺着厚毯的木床上，双手轻攥柔和棉被边缘微微倾身，眼眸温顺羞涩地望向斜顶天窗星光",
+    "location": "斜顶天窗外繁星流转的边境旅馆木质阁楼",
     "timeOfDay": "冒险途中的宁静深夜",
     "lighting": "天窗倾泻而下的银亮星光，照亮了少女饱含倾慕的琥珀色双瞳与温润肌肤",
-    "camera": "high angle, medium close-up",
+    "camera": "竖构图微俯侧拍，天窗冷冽银蓝星辉与床角暖黄灯火交错，浅景深",
     "mood": "忠诚亚人少女的无尽信赖与从幼小成长为成熟女性的动人情愫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "边境小镇乡间旅馆阁楼，斜顶木天窗外满天繁星与银河流转。跪在铺着厚毯的木床上，毛茸茸的浣熊耳朵羞涩地压低贴在发丝间，大尾巴在身后不安地晃动，双手攥着被角轻声呼唤。 她微微抬眸轻语——“尚文大人……现在的我，已经不是当初那个弱小无助的小女孩了。我想作为您的依靠……留在您身边。”",
     "outfitId": "pink_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,24 +39,41 @@
       "high_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "on bed",
-      "holding blanket",
-      "ears down",
+      "hand on blanket",
+      "looking away",
+      "shy",
+      "gentle expression",
       "blush",
-      "looking up",
+      "night",
+      "starry sky",
+      "stars",
+      "indoors",
       "attic",
       "wooden bed",
       "skylight",
-      "starry sky",
-      "fireplace glow",
-      "night",
-      "high angle",
-      "medium close-up"
+      "slanted roof",
+      "wool blanket",
+      "iron lamp",
+      "wooden crate",
+      "warm lamp light",
+      "cool starlight",
+      "cozy",
+      "quiet night",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "intimate mood",
+      "natural grain",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Kneeling on a thick-blanketed wooden bed inside a quiet frontier inn attic at night, Raphtalia wears a russet-brown linen criss-cross slip nightdress over an ivory cotton underlay laced with leather ties. Flattening her ears shyly while clutching the duvet edge and gazing up with devoted pink eyes, she rests where starry skylight meets warm hearth glow.",
-    "animaCaption": "Kneeling barefoot on the rustic attic bed clutching the blanket hem in her russet-and-ivory lace-up linen nightdress, she lowers her ears shyly and looks up with heartfelt devotion. Silver starlight through the sloped skylight meets warm hearth firelight across the wooden loft.",
+    "promptProse": "She kneels gently on the thick quilted mattress gathering the soft folded edge of the blanket neatly in both hands, tilting her shy earnest face sideways upward toward the clear starlit opening. Overhead, an angled timber roof skylight reveals crisp indigo night speckled with bright silver pinpoints of distant stars. At the lower left, a thick woven wool blanket falls heavily across smooth dark oak floorboards beside rustic frame joints. At the lower right, a tiny forged iron lamp glows softly atop a low wooden corner crate casting amber warmth. Cool silver skylight starlight contrasts cozy amber room tones in an intimate candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman kneels gently on a cozy attic wooden bed late at night, resting both hands along the folded quilt edge while gazing shyly up toward the starry skylight. Overhead, a slanted wooden window frames clear indigo sky filled with twinkling stars. Below, a thick woven wool blanket drapes across the left bed corner opposite a warm glowing iron lamp on a low crate. Cool starlight contrasts soft golden lamp warmth in an intimate candid vertical photograph with shallow depth of field.",
     "nsfwTokens": [
       "brown linen slip dress",
       "ivory cotton underlay",
@@ -66,6 +83,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a rustic russet-brown and ivory linen criss-cross slip nightdress laced across the front with soft leather cords.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "slanted timber skylight pane revealing clear sparkling starry sky",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "thick woven wool blanket draped warmly over rustic oak bed",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small iron candle holder glowing faintly atop wooden crate",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

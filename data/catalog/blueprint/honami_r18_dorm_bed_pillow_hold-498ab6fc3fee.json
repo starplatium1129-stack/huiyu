@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_dorm_bed_pillow_hold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1891,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "honami_r18_dorm_bed_pillow_hold",
     "characterId": "ichinose_honami",
@@ -21,35 +21,38 @@
     "timeOfDay": "深夜",
     "mood": "温润顺从",
     "lighting": "床头台灯洒在丰润肌肤上的柔和暖黄色调",
-    "camera": "Gentle close-angle diagonal three-quarter framing skimming softly across rumpled cream linens and warm golden night-light glow.，宽画幅",
+    "camera": "竖构图平视贴近床沿，营造安静松弛的纵向层次，柔焦虚化背景夜光。",
     "promptTokens": [
-      "cozy dormitory bed",
-      "late night",
-      "reclining on side",
-      "hugging plump pillow",
-      "cream bedsheets",
-      "strawberry-blonde hair",
-      "gentle gaze",
-      "side gaze",
-      "off-camera gaze",
-      "warm expression",
-      "small amber nightlight",
-      "soft golden glow",
-      "sheer curtains",
-      "pale blue moonlight",
-      "wooden shelf",
-      "ceramic mug",
-      "ruffled linens",
-      "warm shadows",
-      "comforting stillness",
-      "intimate warmth",
-      "close-angle diagonal",
-      "three-quarter framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "warm cool contrast",
-      "soft pastel tones",
+      "candid framing",
+      "eye level",
+      "lying on side",
+      "looking away",
+      "hugging pillow",
+      "large pillow",
+      "tender gaze",
+      "calm smile",
+      "dorm bedroom",
+      "plush bed",
+      "plaster wall",
+      "cotton pillowcase",
+      "ivory comforter",
+      "bedside stand",
+      "warm nightlamp",
+      "amber glow",
+      "cool night blue",
+      "quiet room",
+      "soft shadows",
       "peaceful rest",
-      "anime illustration"
+      "gentle warmth",
+      "late night",
+      "interior light",
+      "delicate focus"
     ],
     "sceneTags": [
       "bedroom",
@@ -62,45 +65,45 @@
       "spread_legs",
       "heavy_blush"
     ],
-    "promptProse": "Reclining serenely on her side across plush cream-colored sheets inside a cozy dormitory room late at night, she cradles a plump white sleeping pillow fondly against her chest with both slender arms. Soft flowing strawberry-blonde hair drapes warmly across the ruffled pillowcase as faint amber glow from a compact bedside nightlight warms the soft curve of her cheek. Her deep gentle eyes gaze calmly sideways toward sheer fluttering curtains glowing faintly with silver moonlight outside. A small plush mascot, closed notebook, and warm glass mug rest tidily along the wooden shelf in the softly blurred background. Quiet tender affection lingers smoothly through every shadowed fold.",
+    "promptProse": "Lying softly on her side atop the plush bed, she wraps both arms affectionately around a large puffy pillow while gazing tenderly across the mattress toward the dim window. Above the bed frame, a clean pastel plaster wall holds a softly diffused glow from the warm nightlight below. Long strands of hair fan lightly over the crisp cotton pillowcase beside her cheek. Along the lower left, folded ivory comforter edges soften the foreground, while the lower right shows a small bedside nightlamp glowing amber on a pale wooden stand. Honey-toned nightlight warmth balances cool blue night air outside in a vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Reclining gently on her side across soft cream bedding in a quiet dormitory late at night, she hugs a plump white pillow snugly with both arms. Cascading strawberry-blonde hair softens neatly over ruffled linens as a small amber nightlight glows warmly across her cheek. Her gentle eyes drift peacefully sideways toward sheer curtains washed dimly in pale blue moonlight outside. A small bedside mug and tidy shelf ornaments blur softly into warm nocturnal bokeh. Close-angle diagonal framing captures tender, comforting late-night warmth.",
+    "animaCaption": "She lies gently on her side atop soft light bedding, embracing a large fluffy pillow with both arms while looking peacefully sideways toward the darkened window. Above her, the smooth plaster wall catches faint amber gradients from the bedside light. Soft hair spreads naturally across the pillow surface. Folded ivory comforter layers anchor the lower left, opposite a tiny glowing nightlamp resting on a pale wooden stand at the lower right. Warm honey light contrasts softly with cool midnight tones in a vertical candid shot.",
     "mossCharacterBox": [
-      0.2,
-      0.26,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plump white pillow",
+        "caption": "Smooth pale bedroom wall lit by diffused warm glow",
         "bbox": [
-          0.38,
-          0.34,
-          0.82,
-          0.66
-        ]
-      },
-      {
-        "caption": "bedside nightlight",
-        "bbox": [
-          0.36,
-          0.76,
-          0.62,
-          0.9
-        ]
-      },
-      {
-        "caption": "sheer window curtains",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.62,
-          0.28
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "Softly folded ivory comforter draped along the bed edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Tiny amber nightlamp glowing on a pale wooden stand",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

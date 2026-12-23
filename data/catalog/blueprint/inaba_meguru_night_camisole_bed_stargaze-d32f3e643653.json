@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_night_camisole_bed_stargaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2639,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "inaba_meguru_night_camisole_bed_stargaze",
     "characterId": "inaba_meguru",
@@ -12,83 +12,85 @@
     "title": "因幡巡 · 星夜窗前的静谧凝望",
     "category": "私密温存",
     "description": "静谧的夜晚卧室紧邻大窗，她坐在松软被单上单手轻托下巴，透过玻璃安静凝望璀璨星斗。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "紧邻敞开大窗的安静星夜卧室",
     "action": "坐在柔软被单上单手轻托下巴，微风拂动纱帘，双眸静静望向窗外灿烂深蓝的星夜",
     "timeOfDay": "night",
     "lighting": "清冷星月微光自大窗斜洒床沿，与室内暖黄小夜灯形成温柔细腻的冷暖交融",
-    "camera": "略低斜侧广角抓拍，将大窗星空、轻拂纱帘与室内床角层次收入画中",
+    "camera": "竖构图侧面平视柔和取景，上方带出飘动纱帘与深蓝夜空，下方铺陈柔软被单与木质床沿",
     "mood": "浪漫、宁静、微风星夜",
-    "promptProse": "She sits comfortably near the edge of a soft bed beside a wide open bedroom window, resting her chin delicately in one palm while looking outward into the deep starry night sky. Lightweight pale sheets, a plush folded blanket, and gently billowing translucent window curtains frame the peaceful sleeping nook. A small glowing nightlight, an open sketchbook with a resting pencil, and a ceramic teacup clutter the low wooden side table nearby. The broad dark sky full of faint constellations fills the left side, a compact bookshelf stands quietly on the right, and simple cream plaster walls recede into darkness behind. Cool silver starlight contrasts gently with warm amber lamp glow across the sheets as night breeze lifts the sheer curtain edge, framed in a slightly low three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Sitting peacefully on soft bedsheets with one elbow braced on a pillow to prop her chin gently in her palm, she gazes serenely off-camera through an open breeze-swept window toward deep midnight stars. Above her, gossamer white sheer curtains billow softly across the open upper frame against rich starry indigo sky. Along the side edges, quiet bedroom shadows and fluttering curtain edges blend smoothly into gentle nocturnal blur. Beneath her, softly creased cotton sheets cover a wide mattress beside a small matte bedside clock showing a dim glow. Cool starlight blue breeze meets faint warm amber indoor night-light in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "on bed",
       "chin in hand",
-      "looking out window",
-      "stargazing",
-      "quiet posture",
-      "wide open window",
-      "starry night sky",
-      "sheer billowing curtains",
-      "pale sheets",
-      "soft blanket",
-      "small glowing lamp",
-      "open sketchbook",
-      "resting pencil",
-      "ceramic teacup",
-      "wooden side table",
-      "compact bookshelf",
-      "cream plaster wall",
-      "peaceful bedroom",
-      "silver starlight",
-      "warm amber glow",
-      "warm and cool contrast",
+      "elbow on pillow",
+      "calm gaze",
+      "off-camera gaze",
+      "serene mood",
+      "open window",
+      "sheer curtain",
       "night breeze",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "dreamy tranquil mood",
-      "photo background"
+      "starry sky",
+      "deep indigo",
+      "cotton bedsheets",
+      "bedside clock",
+      "cool starlight",
+      "warm ambient lamp",
+      "warm-cool contrast",
+      "late night",
+      "quiet bedroom",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "peaceful moment",
+      "delicate fabric"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on soft bedding near a wide open window, propping her chin on one hand while gazing quietly toward the starry night sky. Pale sheets, a folded blanket, and billowing translucent curtains border the cozy corner. A warm small lamp, an open sketchbook, and a ceramic teacup clutter the low wooden table. Deep star-filled sky opens on the left, a tidy bookshelf sits right, and calm cream walls vanish behind. Cool silver starlight contrasts softly against amber glow as breeze sways the curtain, captured in a low three-quarter candid wide shot.",
+    "animaCaption": "In a dreamy vertical night frame, she sits on soft sheets resting her chin lightly on one hand, peacefully watching the deep starry sky off-camera as sheer curtains drift nearby. Overhead, breezy white sheer drapes billow before a deep indigo starlit sky. Below her, soft cotton sheets lie beside a quiet bedside clock on the dark frame. Cool silvery night tones contrast gently with faint warm interior light under shallow depth of field. Delicate curtain movement and soft nocturnal grain deepen the tranquil dreamy bedroom stillness.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.32,
-      0.87,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wide open window revealing starry sky and billowing curtain",
+        "caption": "billowing sheer white curtain framing deep starry indigo sky",
         "bbox": [
-          0.05,
-          0.02,
-          0.8,
-          0.28
-        ]
-      },
-      {
-        "caption": "low side table with warm lamp and open sketchbook",
-        "bbox": [
-          0.46,
-          0.72,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "folded soft blanket gathered at edge of bed",
+        "caption": "softly creased pale cotton bedsheet draping over mattress",
         "bbox": [
-          0.66,
-          0.22,
-          0.94,
-          0.44
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small matte dark bedside table clock resting flat",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

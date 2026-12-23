@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kuroka_bikini_beach_rock_sunbath",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2748,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kuroka_bikini_beach_rock_sunbath",
     "characterId": "kuroka",
     "outfitId": "summer_black_cat_bikini",
-    "title": "黑歌 · 海礁石上的猫耳比基尼日光浴",
+    "title": "黑歌 · 晴空海礁的日光小憩",
     "category": "High School DxD",
     "description": "碧海蓝天之下，黑歌斜卧在海边微温的平滑礁石上，黑色系带比基尼勾勒丰腴曲线，双尾在海风中惬意摆动。",
-    "recommendedSize": "832x1216",
-    "location": "阳光澄澈的海岸礁石",
-    "action": "斜倚在微热礁石上，单手支颌，双腿微曲交叠，修长黑尾轻扫水花",
+    "recommendedSize": "1536x960",
+    "location": "阳光澄澈波光闪烁的海岸礁石群",
+    "action": "慵懒斜倚在晒得微热的平坦海岸礁石上，单手轻支颌侧双腿优雅微曲交叠，目光眯成弯月安静望向碧蓝海平线。",
     "timeOfDay": "正午盛夏",
     "lighting": "耀眼纯净的夏日阳光，海面折射的晶莹水光反衬肌肤",
-    "camera": "低角度仰视全身，展现修长比例与海天一色",
+    "camera": "宽幅海景侧构图，正午暖金日光镀亮湿润礁面与冷青浪花，浅景深虚化辽阔远海。",
     "mood": "明朗慵懒，野性诱惑",
-    "promptProse": "Kuroka sunbathes languidly atop a smooth, sun-warmed volcanic rock surrounded by crystalline ocean tides. Her strappy black bikini accentuates her sun-kissed, curvaceous frame, with droplets of seawater sparkling along her skin. Propping her chin lazily in one palm with her twin feline tails dipping into the warm foam below, she casts a sultry, feline gaze toward the viewer beneath the radiant sun.",
+    "promptProse": "She reclines gracefully across a broad flat boulder warmed by summer sunlight, propping her chin casually against one palm with relaxed legs bent loosely as she gazes contentedly toward the sparkling horizon. Dark rugged basalt surfaces glisten lightly with evaporating sea spray where gentle turquoise tide pools lap nearby stone crevices. Foamy white surf crests roll steadily across translucent azure shallows stretching toward crisp distant coastal headlands. Expansive bright blue skies hold wispy high clouds shining overhead above fresh salt-scented breezes. Warm golden stone highlights contrast cool turquoise ocean shadows in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "black strappy bikini",
-      "cat ears",
-      "two cat tails",
-      "reclining on sea rock",
-      "propping chin on hand",
+      "coastal rocks",
+      "ocean horizon",
+      "summer sunlight",
+      "reclining pose",
+      "chin on hand",
       "crossed legs",
-      "tropical sea",
-      "waves crashing",
-      "wet glistening skin",
-      "summer sun",
-      "languid smirk",
-      "sunlight",
-      "warm lighting"
+      "off-camera gaze",
+      "looking sideways",
+      "relaxed smile",
+      "basalt boulder",
+      "turquoise water",
+      "tide pool",
+      "white surf",
+      "distant headland",
+      "clear blue sky",
+      "sea breeze",
+      "warm cool contrast",
+      "golden rock",
+      "cool ocean shade",
+      "sparkling waves",
+      "sunny shore",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "lazy afternoon",
+      "wet stone",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reclining against sun-warmed coastal rocks, Kuroka sunbathes in her strappy black bikini with twin tails dipping into the sea.",
+    "animaCaption": "She lounges comfortably upon a smooth sun-heated coastal rock, resting her chin loosely on one braced hand while watching shimmering waves travel across clear blue sea. Salted basalt textures catch crisp sunlit sparkles beside calm turquoise tide pools below her. White foaming surf lines and bright distant cliff silhouettes fade gently beneath clear wide sunny summer skies. Warm midday sunshine balances cool deep-sea shadows inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a speckled pale spiral seashell resting calmly inside a shallow tide crevice",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a small smooth piece of bleached coastal driftwood lodged against the boulder",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a wispy trail of bright white sea foam curling across turquoise waves",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_throne_hall_meditation",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 181,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "jalter_throne_hall_meditation",
     "title": "贞德[Alter] · 王座厅沉思",
@@ -75,28 +75,28 @@
       {
         "caption": "a blazing iron brazier throwing warm orange sparks",
         "bbox": [
-          0.36,
-          0.08,
-          0.84,
-          0.28
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "a tall gothic arched window leaking pale silver moonlight",
         "bbox": [
-          0.06,
-          0.74,
-          0.54,
-          0.94
+          0.18,
+          0.67,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "the towering carved black throne behind her",
         "bbox": [
-          0.1,
-          0.42,
-          0.76,
-          0.72
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

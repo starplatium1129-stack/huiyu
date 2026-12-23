@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_flower_stall",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2981,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fiammetta_arknights_flower_stall",
     "characterId": "fiammetta_arknights",
@@ -16,7 +16,7 @@
     "action": "半蹲在木质阶梯花架旁，指尖轻拨一束新鲜浅色花枝，低头对比花瓣色泽",
     "timeOfDay": "白日",
     "lighting": "帆布遮棚滤出斑驳柔和日光，照亮水珠与花瓣纹理",
-    "camera": "微高斜角广角构图，突出缤纷花桶层次，宽画幅",
+    "camera": "竖构图微俯斜拍，人物半蹲中景花架旁，上方条纹遮棚与阳光留白，左右花桶收边",
     "mood": "鲜活、细致又带着明朗日光气息的街头日常",
     "sceneTags": [
       "standing",
@@ -25,39 +25,42 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "She crouches beside a tiered wooden street flower stall, selecting a fresh bundle of pale blooms from a galvanized bucket while looking down at the crisp petals. Nearby sit brown wrapping paper rolls, steel floral shears, and a spool of natural jute twine resting on a narrow plank. Snipped green stems, damp puddle rings, and fallen petals speckle the pale cobblestone pavement near her feet. A striped canvas awning shades the left upper edge, sunlit terracotta storefronts line the right street, and distant pedestrians drift softly down the cobbled lane. Filtered daylight glints off water droplets while a gentle breeze sways overhead fronds in a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She crouches beside a tiered wooden flower stall, lifting a pale bouquet from a metal bucket while looking down at the fresh petals. Brown wrapping paper, steel shears, and jute twine rest on a narrow plank nearby. Trimmed stems, damp rings, and fallen petals scatter across sunlit cobblestones. A striped awning shades the left, terracotta shops line the right, and a soft street recedes behind. Filtered daylight sparkles on water beads in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She crouches lightly beside a stepped wooden flower rack, brushing her fingertips gently over pale fresh petals inside a bucket bouquet while gazing downward to compare their delicate tones. Overhead, a striped canvas street awning softens midday sun into golden filtered warmth beneath faint drifting street shadows. Flanking both sides, galvanized tin pails packed thickly with cream daisies and soft eucalyptus stems rise cleanly in tidy rows. Below her, worn cobblestone pavement sparkles faintly around spilled dark leaf clippings beside a coiled twine spool. Warm sunlit awning glow balances cool shaded foliage green in a candid vertical slightly high angle with shallow depth of field.",
+    "animaCaption": "A thoughtful young woman crouches beside a wooden tiered flower stall under a street awning, brushing her fingertips lightly over pale blossoms while comparing petal hues. A sun-warmed striped canvas market canopy filters bright crisp midday daylight overhead. Galvanized tin buckets packed with fresh daisies and eucalyptus frame both sides above weathered gray cobblestones and fallen leaf clippings below. Warm sunlit canvas tones balance cool green leafy shade in a candid vertical slightly high angle with shallow bokeh.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "crouching",
+      "touching flowers",
       "looking down",
       "off-camera gaze",
+      "calm expression",
       "flower stall",
-      "galvanized bucket",
-      "pale blooms",
-      "wrapping paper",
-      "floral shears",
-      "jute twine",
-      "trimmed stems",
-      "fallen petals",
-      "cobblestone street",
+      "wooden rack",
       "striped awning",
-      "terracotta facade",
-      "water droplets",
-      "tiered wooden rack",
-      "fresh greenery",
-      "street market",
-      "filtered daylight",
-      "soft shadows",
-      "gentle breeze",
-      "vibrant botanicals",
-      "slightly elevated view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "natural light"
+      "canvas canopy",
+      "tin bucket",
+      "white daisies",
+      "eucalyptus leaves",
+      "fresh petals",
+      "cobblestone",
+      "leaf clippings",
+      "twine spool",
+      "daylight",
+      "sunny street",
+      "warm sunlight",
+      "cool shade",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -65,37 +68,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.34,
-      0.87,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "galvanized buckets filled with fresh flowers",
+        "caption": "sun-warmed striped canvas market awning glowing with filtered daylight",
         "bbox": [
-          0.46,
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "galvanized tin flower bucket filled densely with fresh pale daisies",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "stepped pine wood shelf supporting damp green eucalyptus branches",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn gray cobblestone pavement dotted lightly with fallen green leaves",
+        "bbox": [
+          0.93,
           0.05,
-          0.86,
-          0.34
-        ]
-      },
-      {
-        "caption": "striped canvas market awning overhead",
-        "bbox": [
-          0.04,
-          0.04,
-          0.24,
-          0.62
-        ]
-      },
-      {
-        "caption": "sunlit cobbled street and shopfront",
-        "bbox": [
-          0.16,
-          0.7,
-          0.74,
-          0.96
+          0.99,
+          0.95
         ]
       }
     ]

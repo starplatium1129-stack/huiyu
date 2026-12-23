@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_r18_kaine_lingerie_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1121,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yorha_2b_r18_kaine_lingerie_cowgirl_straddle",
     "title": "2B · 营地行军榻的静夜休憩",
@@ -19,7 +19,7 @@
     "action": "独自斜坐于行军榻软垫上，一手撑住榻沿，另一手轻抚额前微垂，目光落向帐外摇曳篝火",
     "timeOfDay": "夜间",
     "lighting": "营火透过帐篷帆布透射的暖橙光晕照亮玉体",
-    "camera": "wide moody camp interior shot looking past canvas tent flaps toward distant flickering firelight and cool forest shadows",
+    "camera": "竖屏居中营火暗调抓拍，帐外暖橙火光映衬安静疲惫侧颜",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,40 +30,42 @@
       "mole_under_mouth",
       "heavy_blush"
     ],
-    "promptProse": "She sits quietly perched along the edge of a weathered canvas camp cot inside a shadowed resistance tent during the stillness of night. One palm presses solidly into the quilted mattress for steady balance while her other hand rests gently near her brow in quiet fatigue. Her head angles sideways toward the parted canvas doorway, watching warm campfire sparks drift past dark forest trunks outside. Inside the dim shelter, stacked supply crates, a folded map table, and a hanging brass lantern wash everything in muted sepia shadows. The expansive wide shot juxtaposes rugged military utility with rare fragile quietude, illuminated softly by split amber and moonlight tones.",
+    "promptProse": "She sits slanted quietly upon a firm canvas camp cot bracing one palm against the wooden frame while her other hand brushes softly near her forehead, tired calm eyes lowered gently toward flickering campfire glow beyond the open flap. High above, draped olive canvas ceiling panels catch warm undulating orange shadows shifting silently across tight support poles. Dim rugged shelter depth encloses both edges peacefully without distraction. Along the lower foreground, folded coarse wool blankets pool cleanly beside glowing golden light seeping from outside embers. Warm crackling firelight offsets cool midnight canvas shadows in an intimate vertical perspective with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
+      "indoors",
       "camp tent",
-      "field cot",
-      "seated",
-      "hand on mattress",
-      "resting hand on brow",
-      "tired calm",
-      "looking sideways",
-      "canvas flaps",
+      "night",
+      "camp cot",
+      "canvas roof",
+      "wool blanket",
+      "wooden frame",
+      "tent flap",
       "campfire glow",
-      "drifting sparks",
-      "forest night",
-      "brass lantern",
-      "supply crates",
-      "field desk",
-      "muted sepia",
-      "amber highlights",
-      "cool moonlight",
-      "shadows",
-      "wide interior",
-      "cinematic lighting",
-      "post-apocalyptic",
-      "sci-fi camp",
-      "quiet respite",
-      "woven canvas texture",
-      "atmospheric depth",
-      "solitary night",
-      "calm mood"
+      "amber flicker",
+      "shadowed pole",
+      "sitting sideways",
+      "touching brow",
+      "looking away",
+      "tired calm",
+      "warm firelight",
+      "cool night shadow",
+      "shallow depth of field",
+      "quiet shelter",
+      "intimate rest",
+      "candid view",
+      "coarse fabric",
+      "camp evening",
+      "soft glow",
+      "peaceful pause",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -79,40 +81,40 @@
       "masturbation"
     ],
     "nsfwProse": "Her ice-blue floral lace combat leotard is pulled open off her bare chest and shifted aside at the crotch above sheer black thigh-high stockings as her free hand touches herself.",
-    "animaCaption": "She sits resting diagonally along a canvas field cot inside a quiet resistance camp tent, bracing one hand calmly against the quilted pad. Her other hand pauses lightly against her temple as she gazes sideways toward the flickering orange light beyond the open tent flap. A small hanging brass lantern bathes nearby wooden supply crates and a cluttered field desk in soft golden gloom. Outside the canvas doorway, cool misty forest shadows frame rising sparks from a dying nocturnal campfire. The wide horizontal composition pairs atmospheric sci-fi ruin stillness with tender, understated evening rest.",
+    "animaCaption": "She rests calmly sideways atop a simple camp cot inside a quiet resistance tent late at night, bracing one palm while lightly touching her brow as her gaze drifts toward warm firelight outside the canvas flap. Dim overhead shelter fabric ripples softly with amber shadows cast by distant embers. Folded wool blankets and timber rails ground the bottom margin cleanly. Cozy campfire warmth balances cool dark night stillness in a serene vertical portrait with blurred background.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "weathered canvas field cot with quilted pad inside the dim shelter",
+        "caption": "canvas resistance tent roof glowing dimly with warm campfire flicker",
         "bbox": [
-          0.58,
-          0.14,
-          0.94,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "hanging brass camp lantern radiating warm amber light on wooden poles",
+        "caption": "wooden camp cot edge lined neatly with folded wool blanket",
         "bbox": [
-          0.06,
-          0.18,
-          0.34,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "parted canvas tent doorway framing distant forest firelight and sparks",
+        "caption": "glowing embers casting amber shimmer past parted tent flap",
         "bbox": [
-          0.14,
-          0.68,
-          0.72,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_winter_market",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19085,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "typhoeus_arknights_winter_market",
     "characterId": "typhoeus_arknights",
@@ -69,36 +69,36 @@
     "nsfwProse": "",
     "mossCharacterBox": [
       0.09,
-      0.5,
+      0.46,
       0.98,
-      0.92
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Hammered copper kettle, glass jars of cinnamon sticks and ginger slices, and stacked paper cups on a timber counter.",
+        "caption": "Hammered copper kettle.",
         "bbox": [
-          0.5,
-          0.1,
-          0.92,
-          0.5
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Steaming paper cup of spiced ginger tea beside a brown paper bag of roasted chestnuts and a small coin tray.",
+        "caption": "Steaming paper cup of spiced ginger tea beside a brown paper bag of roasted chestnuts.",
         "bbox": [
-          0.68,
-          0.34,
-          0.98,
-          0.62
+          0.51,
+          0.8,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "Strings of glowing warm amber Edison bulbs draped across snow-dusted wooden market eaves.",
         "bbox": [
-          0.04,
-          0.06,
-          0.34,
-          0.62
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_vermilion_kimono_crimson_glance",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2590,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "renge_vermilion_kimono_crimson_glance",
     "title": "莲华 · 绯红浮世万华的烛火静坐",
@@ -67,28 +67,28 @@
       {
         "caption": "tall brass candlestick with flickering warm flame",
         "bbox": [
-          0.38,
-          0.14,
-          0.82,
-          0.28
+          0.57,
+          0.01,
+          0.97,
+          0.33
         ]
       },
       {
         "caption": "dark gold-accented folding screen behind her",
         "bbox": [
-          0.06,
-          0.04,
-          0.72,
-          0.56
+          0.15,
+          0.01,
+          0.55,
+          0.33
         ]
       },
       {
         "caption": "low wooden tray with porcelain teacup on tatami",
         "bbox": [
-          0.69,
+          0.57,
           0.67,
-          0.92,
-          0.91
+          0.97,
+          0.99
         ]
       }
     ]

@@ -1,92 +1,104 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_living_room_drunk_pout",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2227,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rossweisse_living_room_drunk_pout",
     "characterId": "rossweisse",
     "outfitId": "sheer_indigo_silk_nightgown",
-    "title": "客厅矮桌旁的微醺夜晚",
+    "title": "罗丝薇瑟 · 客厅矮桌旁的微醺夜晚",
     "category": "现代日常",
     "description": "夜晚温馨的日式客厅里，她双颊微红地跪坐在松软地毯上，轻靠着低矮木桌边缘，低头鼓腮望着桌上的半空酒杯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "暖灯亮起的居家客厅矮桌旁",
-    "action": "跪坐在矮桌旁的地毯上，一手轻撑桌沿，偏头望着空了一半的玻璃杯撅嘴",
+    "action": "跪坐在矮桌旁的地毯上，一手轻撑桌沿，偏头望着空了一半的玻璃杯撅嘴。",
     "timeOfDay": "night",
     "lighting": "暖黄顶灯洒满榻榻米与木桌，窗外深蓝夜色安静衬托",
-    "camera": "略高的斜侧三分之四广角抓拍，生活感柔焦景深",
+    "camera": "略高的斜侧四分之三竖屏抓拍，生活感柔焦景深。",
     "mood": "俏皮、微醺、温暖放松的居家深夜",
-    "promptProse": "She kneels softly beside a low walnut living-room table on a plush woven rug, leaning one cheek lightly on her palm while pouting down at a half-empty glass tumbler. Chilled ceramic snack bowls, a frosted soda bottle, and a folded linen cloth sit scattered warmly across the polished tabletop. Small paper coasters, a wooden chopstick rest, and a slightly tilted cushion add honest late-night clutter near her knee. Along the left stands a soft fabric sofa draped with a throw blanket, while sliding glass balcony doors show dark night rooftops and faint city bokeh to the right. Cozy amber overhead light blends smoothly against cool indigo evening tones outside as gentle ice clinks inside the glass, captured from a slightly elevated three-quarter wide shot with soft depth of field.",
+    "promptProse": "She kneels casually on the plush living room rug resting one palm along the low table edge, tilting her pouting face sideways toward a half-empty glass tumbler. High above the cozy apartment room, a frosted hanging globe light radiates soft honey warmth across painted ceiling corners. Along the middle right side, the dark wooden tabletop displays the clear glass tumbler catching soft golden rim glints in shadow. Lower down near the right edge, a beige cushion leans beside thick cream rug fibers warming gently under low lamplight. Warm golden indoor lighting contrasts softly against cool shadowed walls in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
     "promptTokens": [
-      "kneeling on rug",
-      "resting cheek on palm",
-      "looking down",
-      "pouting expression",
-      "blushing cheeks",
-      "cozy living room",
-      "low walnut table",
-      "glass tumbler",
-      "ceramic snack bowls",
-      "frosted bottle",
-      "folded linen cloth",
-      "paper coasters",
-      "chopstick rest",
-      "plush woven rug",
-      "tilted floor cushion",
-      "fabric sofa",
-      "throw blanket",
-      "sliding balcony doors",
-      "night city bokeh",
-      "warm amber lighting",
-      "cool indigo night",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "soft depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "relaxed evening"
+      "living room",
+      "night",
+      "kneeling",
+      "low table",
+      "glass tumbler",
+      "pout",
+      "tipsy",
+      "looking away",
+      "hand on table",
+      "casual",
+      "globe lamp",
+      "warm light",
+      "beige cushion",
+      "woven rug",
+      "cream rug",
+      "dark wood",
+      "cozy",
+      "cool shadows",
+      "home",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "evening",
+      "relaxed"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels on a plush rug beside a low wooden table, resting her cheek on one palm while pouting down at a glass tumbler. Ceramic snack bowls, a frosted bottle, and a folded linen cloth anchor the tabletop foreground. Paper coasters, a chopstick rest, and a tilted floor cushion add lived-in clutter. A soft sofa with a blanket rests left while dark balcony glass and city bokeh appear on the right. Warm amber room light contrasts with cool night glass in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She kneels on a plush rug beside a low living room table, propping one palm on the rim while glancing sideways at a half-empty glass with a slight pout. Overhead, a warm globe lamp softens the quiet apartment ceiling. To the right, the dark wooden tabletop sits beside a beige cushion above thick cream rug fibers below. Golden domestic lamplight offsets cool wall shadows in a vertical candid angle with shallow depth of field. Soft domestic details blur warmly behind her, preserving a relaxed and candid late-evening mood.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
       0.19,
-      0.34,
-      0.86,
-      0.64
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "low wooden table with glass tumbler and snack bowls",
+        "caption": "warm hanging living room globe light shining gently overhead",
         "bbox": [
-          0.54,
-          0.14,
-          0.88,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "plush floor cushion tilted near the rug edge",
+        "caption": "small dark wood low table holding clear half-empty glass",
         "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.66,
-          0.9,
-          0.88
+          0.99
         ]
       },
       {
-        "caption": "dark balcony glass showing faint city bokeh",
+        "caption": "soft beige throw cushion propped along wall edge",
         "bbox": [
-          0.08,
-          0.68,
-          0.58,
-          0.98
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush cream woven rug beneath warm lamp glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

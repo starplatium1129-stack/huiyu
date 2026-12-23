@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "michiru_beach_summer_splash_double_peace",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1791,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "michiru_beach_summer_splash_double_peace",
-    "title": "松岛满 · 盛夏碧海浪花飞溅的双V跃动",
+    "title": "松岛满 · 盛夏碧海浪花飞溅",
     "characterId": "matsushima_michiru",
     "outfitId": "beach_lemon_bikini",
     "adult": false,
     "category": "夏日狂欢",
     "description": "烈日当空的夏日美滨海滨，湛蓝清澈的海浪翻滚拍打着洁白的沙滩。满身穿耀眼的柠檬黄细带比基尼，踩着飞溅的晶莹浪花欢跃而起。金色双马尾在阳光下如同流金般散开，健康平坦的小腹与白皙双腿满是水珠。她面对镜头开怀大笑，双手比出标志性的双剪刀手（Double Peace），毫无防备的元气活力瞬间驱散了所有夏日的酷暑与阴霾。",
-    "location": "碧空万里、蔚蓝波涛翻卷的盛夏金沙海滩",
-    "action": "赤足在浅滩浪花中高高跃起，双手在面颊旁比出双剪刀手V字，开怀灿笑，金发与水花四溅",
+    "location": "碧空万里的盛夏金沙海滩浅浪",
+    "action": "半蹲轻踏清凉浅滩金沙之上，双手在脸侧活泼轻摆，开怀灿笑侧望浪花",
     "timeOfDay": "中午",
     "lighting": "盛夏强烈通透的直射艳阳与蔚蓝海面折射的晶莹璀璨高光",
-    "camera": "wide action freeze-frame, low-angle three-quarter shot from below catching mid-air water spray",
+    "camera": "横向广角海滩景，人物居左活泼侧笑，右侧蔚蓝碧波与金沙白浪开阔",
     "mood": "灿烂元气",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "character_featured"
@@ -50,27 +50,78 @@
       "wide_angle"
     ],
     "promptTokens": [
-      "jumping",
-      "mid-air",
-      "double peace sign",
-      "laughing",
-      "open mouth",
-      "beach",
-      "ocean",
-      "crashing waves",
-      "water splash",
-      "wet skin",
-      "barefoot",
-      "sunlight",
-      "noon",
-      "wide shot",
-      "low angle",
-      "three-quarter view"
+      "sunny beach",
+      "crouching",
+      "golden sand",
+      "hand on knee",
+      "cheerful gesture",
+      "white sea foam",
+      "turquoise waves",
+      "summer sky",
+      "cumulus clouds",
+      "bright smile",
+      "driftwood",
+      "tidal ripples",
+      "sparkling water",
+      "midday sun",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "promptProse": "Captured from an energetic low three-quarter wide action freeze-frame just above the breaking surf, Michiru springs high into the summer air flashing double V signs with a huge beaming grin as glittering turquoise water splashes beneath her airborne feet.",
+    "promptProse": "She crouches playfully with her balance steadied on the firm wet sand of the sunlit shallows, resting one palm lightly upon her bent knee while lifting her other hand in a cheerful gesture beside her bright laughing face. Lacy white foam rushes smoothly over glittering grains of golden sand along the gently curving shoreline. Bright turquoise waves roll rhythmically in from the vast open horizon under clear summer air. Soft shimmering reflections sparkle across every tiny ripple left behind by the receding tide. Warm golden sunlight meets crisp azure ocean blues in candid wide framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Leaping barefoot above the breaking turquoise surf in her yellow string bikini, Michiru flashes double peace signs beside her laughing cheeks as long blonde twintails whip through the spray. Bright noon sunlight turns every flying droplet into crisp sparkle."
+    "animaCaption": "A cheerful woman crouches playfully in the shallow foaming surf along a bright golden beach, steadying one hand lightly on her knee while raising the other hand in a joyful gesture and laughing sideways toward the waves. Rolling turquoise ocean swells and frothy white crests stretch broadly across the right half of the wide horizontal seascape. Tall bright cumulus clouds drift across deep azure sky above sun-drenched wet sand textures. Warm summer sunlight balances cool clear ocean blues with crisp shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "foaming white ocean wave crest curling cleanly against golden wet sand",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "vivid azure summer sky filled with towering sunlit white cumulus clouds",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered driftwood branch resting peacefully on dry upper beach sand",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

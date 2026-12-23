@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_snow_garden",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 194,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "negativeTokens": [
       "extra people"
@@ -15,10 +15,10 @@
     "characterId": "morgan_le_fay_fate",
     "description": "静谧白雪覆盖的冬宫庭院内，她独自轻坐在冰冷的雕花大理石长椅边缘，双手轻叠置于膝前，侧头安静凝望漫天纷飞的雪花。",
     "location": "冬宫覆雪石砌庭院",
-    "action": "端坐在覆盖薄雪的雕花石椅上，双手轻合在身前，侧脸仰望落雪飘拂的苍白庭院",
+    "action": "端坐在覆盖薄雪的雕花石椅上，双手轻合在身前，侧脸仰望落雪飘拂的苍白庭院。",
     "timeOfDay": "白天",
     "lighting": "冷白冬日天光与庭院深邃冷蓝阴影交织，呈现极致清冷高贵的氛围",
-    "camera": "微低角度四分之三宽幅构图，强调哥特廊柱与雪地留白",
+    "camera": "竖构图微低角度斜拍，突出高耸哥特廊柱与雪地留白",
     "mood": "清冷、孤高、典雅寂静",
     "sceneTags": [
       "snowy_palace_garden",
@@ -32,63 +32,86 @@
       "reflected_snowlight",
       "full_body"
     ],
-    "promptProse": "She sits composed upon a carved white marble bench inside a hushed snow-covered royal courtyard, looking away thoughtfully toward slow snowflakes drifting past dark iron gates. Frosted stone urns, neat boxwood hedges topped with thick snow pillows, and slender icy twigs frame her immediate space. Scattered crisp ice crystals, tiny wind-carved snow drifts, and dry fallen leaves clutter the quiet gravel ground near her feet. On the left, towering pale castle arches fade gracefully into wintry mist, while on the right, sculpted cypress trees cast soft blue shadows over the untouched garden. Cool overcast silver light contrasts subtly with faint amber glow from distant palace windows as flurries drift sideways in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits composedly upon a carved pale stone bench lightly dusted with fresh frost, holding both hands gently clasped before her while tilting her face softly upward toward silent falling snow drifting across the pale courtyard. High above, tall gothic stone colonnades fade gracefully into an overcast pearl-white winter sky alive with delicate drifting snowflakes. Along the left side, sculpted buttresses crusted lightly with windblown rime frame deep arched walkways hushed in cool silver shade. To the right flank, slender leafless birch branches reach cleanly across muted winter mist bordering distant frosted garden hedges. Below, untouched powdery snow blankets smooth flagstone pathways with quiet pale blue shadows, framed vertically from a low candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "looking away",
-      "marble bench",
-      "snowy courtyard",
+      "1girl",
+      "solo",
+      "seated",
+      "carved stone bench",
+      "hands clasped",
+      "looking up",
+      "calm regal gaze",
+      "snowy palace courtyard",
       "falling snowflakes",
-      "iron gates",
-      "frosted urns",
-      "snow-capped hedges",
-      "icy twigs",
-      "ice crystals",
-      "snow drifts",
-      "fallen leaves",
-      "gravel ground",
-      "castle arches",
-      "winter mist",
-      "cypress trees",
-      "blue snow shadows",
-      "overcast silver light",
-      "distant window glow",
-      "regal solitude",
-      "gothic winter",
-      "calm majesty",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field"
+      "gothic stone colonnade",
+      "pearl white sky",
+      "frost crusted pillar",
+      "arched stone walkway",
+      "leafless birch branches",
+      "frosted garden hedge",
+      "powdery untouched snow",
+      "stone flagstones",
+      "pale blue shadows",
+      "cool winter stillness",
+      "overcast soft light",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft snowfall bokeh",
+      "solemn beauty",
+      "quiet solitude",
+      "minimal winter palette",
+      "serene mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "frost_velvet_cloak",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits gracefully on a carved marble bench inside a snowy palace courtyard, looking away toward drifting snowflakes past tall iron gates. Ice-dusted urns, snow-capped hedges, and icy twigs surround her. Sparkling ice crystals, small snow drifts, and dry leaves clutter the gravel. Pale castle arches fade leftward into winter mist, while cypress trees cast blue shadows rightward. Cool silver daylight balances faint distant window glow amid falling snow in a low-angle three-quarter wide shot.",
+    "animaCaption": "Sitting serenely upon a frost-dusted stone bench inside a quiet palace courtyard, she folds both hands gently before her while gazing upward at delicate drifting snowflakes. Soaring gothic stone arches rise cleanly into the pearl-white overcast winter sky overhead. Frost-rimmed pillars anchor the left flank opposite leafless birch branches and snowy hedges on the right. Cool silver winter light softens untouched snowy flagstones below in a low vertical candid shot with calm atmospheric depth and shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Pale gothic castle arches vanishing into soft winter mist",
+        "caption": "tall gothic stone colonnade fading into pearl white sky",
         "bbox": [
-          0.1,
-          0.04,
-          0.62,
-          0.3
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Frosted stone urns and snow-capped hedges in courtyard",
+        "caption": "sculpted frost rimmed stone buttress bordering quiet arcade",
         "bbox": [
-          0.46,
-          0.68,
-          0.86,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "leafless winter birch branch reaching past distant snowy hedge",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "untouched powdery snow blanketing pale courtyard flagstones",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

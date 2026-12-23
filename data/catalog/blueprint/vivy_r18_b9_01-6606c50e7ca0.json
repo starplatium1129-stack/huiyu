@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1705,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "vivy_r18_b9_01",
     "title": "Vivy · 闭馆大剧院钢琴台的夜色余音",
@@ -12,10 +12,10 @@
     "characterId": "vivy",
     "description": "AI歌姬的情感回路上线。Vivy解开华丽白青拼接舞台礼服的前襟，跨坐在你的腰间。水蓝色的极长秀发如流光披散，冷艳动人的AI面庞上头一次染上了名为恋慕的绯红高热，双手按在你的胸口，机械骨骼带动完美的人体曲线精准而执着地下沉起伏——「将心意注入歌声中的使命……此刻正在通过身体传递给你。」",
     "location": "闭馆深夜、星光聚光灯垂落的大剧院钢琴台",
-    "action": "坐靠在漆黑三角钢琴台边缘与同伴静静相依，水蓝长发流光垂落琴盖，侧眸凝望微亮舞台灯影",
+    "action": "安静坐在漆黑三角钢琴台边缘，双手轻搭琴盖，侧眸凝望微亮舞台灯影与空气尘埃",
     "timeOfDay": "night",
     "lighting": "theater spotlights on the piano with dim stage fill",
-    "camera": "wide grand auditorium shot bathed in a lone sapphire spotlight falling across the glossy black grand piano",
+    "camera": "横向宽幅仰俯适中侧拍，浅景深虚化远处空旷剧场坐席，冷蓝星光光束对比舞台暖金脚灯",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,36 +30,41 @@
       "dress",
       "white_dress"
     ],
-    "promptProse": "She rests seated gracefully along the polished black rim of a concert grand piano beside a quiet companion inside a vast closed theater after midnight. A solitary column of pale sapphire spotlight pierces downward through faint floating dust, scattering luminous ripples across dark lacquered wood and shining ivory keys. Long luminous aqua strands cascade smoothly beside her shoulder as her relaxed fingertips press gently near the quiet brass music desk. Her glowing eyes soften sideways toward the dim warm shadow of the companion nearby rather than outward. Endless tiers of empty crimson theater seats fade into hushed midnight awe beneath ornate golden balconies.",
+    "promptProse": "She perches gracefully near the polished edge of the grand piano bench with her torso angled toward the dark hall, resting her fingertips lightly along the glossy lid edge while her distant gaze follows faint drifting light beams. Glossy ebony lacquer reflects tiny pinpricks of stage light across the open piano body, revealing brass pedals and delicate ivory keys nearby. Wide wooden floorboards stretch outward into the cavernous theater, bordered by low amber footlights humming softly in the silence. Rows of dark red auditorium seats fade gently into deep shadow beneath tiered balconies glowing with faint blue emergency accents. Cool silver spotlight beams pierce warm golden stage reflections across the empty venue, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "closed grand theater",
-      "late night",
-      "concert grand piano",
-      "glossy black lid",
-      "ivory piano keys",
-      "seated on rim",
-      "resting together",
-      "solitary sapphire spotlight",
-      "floating dust motes",
-      "aqua flowing hair",
-      "brass music desk",
-      "empty crimson seats",
-      "ornate golden balconies",
-      "soft sideways gaze",
-      "poignant poise",
-      "luminous rim light",
-      "cavernous auditorium",
-      "wide cinematic shot",
+      "grand piano",
+      "empty theater",
+      "stage footlights",
+      "spotlight beam",
+      "ebony lacquer",
+      "wooden stage",
+      "auditorium seats",
+      "quiet night",
+      "perched gracefully",
+      "contemplative mood",
+      "side gaze",
+      "floating dust",
+      "curved balcony",
+      "music hall",
+      "silver light",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "midnight silence",
-      "sci-fi elegance",
-      "blue white beam",
-      "deep velvet shadows",
-      "polished wood reflection",
-      "dramatic lighting",
-      "quiet resonance",
-      "serene intimacy",
-      "ethereal glow"
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -83,7 +88,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "Seated gracefully beside a companion along the gleaming curved rim of a grand piano late at night, she pauses inside an empty theater hall. A single dramatic blue-white spotlight cascades down through swirling dust motes, lighting the glossy ebony lid and ivory keyboard. Glowing aqua hair spills elegantly near her shoulder while one hand lingers delicately against the polished wood. Turning her flushed face calmly sideways toward the quiet figure beside her, she holds poignant serene poise. The wide cinematic framing contrasts cavernous velvet darkness with crystalline starlight glow.",
-    "compositionIntent": "group"
+    "animaCaption": "A woman sits gracefully beside a glossy black grand piano on an empty theater stage, resting one hand gently against the lacquered edge while gazing softly off into the darkened hall. Low warm footlights trace the polished wooden planks and catch faint brass details near the piano frame. Curved rows of dimly lit seating recede beneath towering balconies bathed in quiet midnight shadow. Cool silver spotlight rays cut through soft stage dust against subtle amber reflections in candid wide framing.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a shadowed tier of curved theater balconies",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a row of glowing amber stage footlights along the floor",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a steel lighting truss bathed in faint blue mist overhead",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

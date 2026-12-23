@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "texas_rhodes_island_courier_break",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 662,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "斜倚在休息室深灰布艺沙发角落，叼着巧克力棒侧目望向窗外",
-    "camera": "low-angle diagonal wide shot, candid relaxed framing, shallow depth of field",
+    "camera": "竖屏略低斜拍抓拍，工业风金属框架与沙发凸显惬意休息感",
     "category": "基地日常",
     "characterId": "texas_arknights",
     "coverageTags": [
@@ -16,46 +16,47 @@
     "description": "午后阳光斜射进罗德岛舰船休息室，厚实的深灰布艺沙发安静舒适。她斜倚在沙发角落短暂小憩，嘴里叼着一根巧克力棒，侧目望向舷窗外的流云。",
     "id": "texas_rhodes_island_courier_break",
     "lighting": "crisp afternoon light slanting through reinforced windows against cool slate shadows",
-    "location": "modern industrial lounge inside Rhodes Island landship",
+    "location": "罗德岛本舰现代工业风休息室",
     "mood": "laid-back, cool, quiet",
     "negativeTokens": [
       "pocky in mouth",
       "food in mouth"
     ],
     "outfitId": "penguin_logistics",
-    "promptProse": "She reclines lazily sideways in the corner of a deep charcoal fabric sofa, holding a slender chocolate biscuit stick lightly between her lips while gazing sideways out the reinforced lounge window. A brushed aluminum coffee table nearby carries an open red snack box, a half-empty tin mug, and a matte black handheld tablet displaying shipping routes. Lived-in breakroom clutter includes stray biscuit crumbs on a napkin, a scratched steel thermos, a tangled charging cable, and stacked cardboard parcel tubes resting near her feet. Industrial grey steel beams and pinned dispatch clipboards organize the left wall, while tall slanted ship windows on the right reveal sunlit drifting clouds above arid plains. Cool slate lounge shadows contrast with crisp golden window shafts as dust motes float lazily in a low-angle diagonal candid wide shot.",
+    "promptProse": "She leans comfortably into the corner of the charcoal fabric lounge sofa, holding a thin chocolate stick effortlessly between her lips while glancing sideways toward the bright exterior observation glass. Overhead, exposed matte steel ventilation ducts run neatly across industrial concrete ceilings lit warmly by linear pendant bars. To the left, tall reinforced glass frames bright cool cloud layers far above brushed aluminum tabletops holding neat ceramic mugs. Below her resting legs, smooth dark poured concrete flooring catches soft warm reflections around sturdy black steel sofa legs. Cool daylight glass balances muted warm industrial fixtures in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "reclining on sofa",
-      "chocolate biscuit stick",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "industrial lounge",
+      "modern room",
+      "daytime",
+      "sofa",
+      "leaning",
+      "resting",
+      "chocolate stick",
+      "pocky",
       "looking out window",
-      "off-camera gaze",
-      "charcoal fabric sofa",
-      "industrial ship lounge",
-      "aluminum coffee table",
-      "open snack box",
-      "tin mug",
-      "handheld tablet",
-      "steel thermos",
-      "charging cable",
-      "cardboard parcel tubes",
-      "biscuit crumbs",
-      "steel beams",
-      "dispatch clipboards",
-      "slanted ship windows",
-      "drifting sunlit clouds",
-      "arid plains view",
-      "crisp afternoon sunlight",
-      "cool slate shadows",
-      "dust motes",
-      "warm cool contrast",
-      "low-angle perspective",
-      "diagonal wide shot",
-      "candid framing",
+      "looking away",
+      "calm expression",
+      "steel ducts",
+      "concrete ceiling",
+      "pendant light",
+      "reinforced window",
+      "aluminum table",
+      "ceramic mug",
+      "dark concrete floor",
+      "cool daylight",
+      "warm fixture",
+      "casual",
+      "relaxed",
+      "modern",
+      "candid",
       "shallow depth of field",
-      "sci-fi breakroom",
-      "laid-back mood"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "couch",
       "holding pocky",
@@ -66,39 +67,48 @@
     ],
     "timeOfDay": "午后",
     "title": "德克萨斯 · 罗德岛休息室的巧克力棒",
-    "animaCaption": "She leans sideways deep into a charcoal fabric sofa corner, resting a chocolate biscuit stick between her lips while looking sideways out the window. An aluminum coffee table holds an open snack box, tin mug, and handheld route tablet. Crushed crumbs, a steel thermos, tangled cable, and stacked parcel tubes near her feet add grounded clutter. Steel structural beams and clipboards border the left wall, while slanted observation windows reveal bright clouds outside on the right. Crisp afternoon shafts cut across cool slate shadows in a low-angle diagonal candid wide shot.",
+    "animaCaption": "She rests calmly inside a sleek charcoal sofa corner inside a modern ship lounge, nibbling a chocolate stick casually while gazing out toward pale sky glass. Exposed steel ceiling beams and warm pendant strips run evenly overhead. Along the left edge, reinforced window glass lights brushed metal tables holding tidy mugs. Smooth dark concrete floors anchor this relaxed vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.55
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "aluminum coffee table with snack box, mug, and tablet",
+        "caption": "exposed matte steel ceiling ducts beside warm linear pendants",
         "bbox": [
-          0.6,
-          0.54,
-          0.96,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "industrial steel beams and pinned clipboards on left wall",
+        "caption": "tall reinforced glass framing bright cool overcast sky",
         "bbox": [
-          0.04,
-          0,
-          0.72,
-          0.22
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "slanted observation windows showing clouds over arid plains",
+        "caption": "brushed aluminum side table holding tidy white ceramic mugs",
         "bbox": [
-          0.06,
-          0.62,
-          0.56,
-          0.99
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth dark concrete floor catching subtle window glare",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

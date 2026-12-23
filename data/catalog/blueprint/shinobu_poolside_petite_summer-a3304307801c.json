@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_poolside_petite_summer",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1452,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "池边晃脚仰头瞪你，递防晒霜，紫瞳鼓脸",
+    "action": "坐在暖热瓷砖池沿轻晃脚尖，双手稳稳托起白色防晒小瓶，嘴角含着俏皮笑意望向水面反光",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "full body, seated figure and feet in water visible",
+    "camera": "横向宽幅平视构图，人物居右留白左侧碧蓝泳池与盛夏树影，浅景深虚化",
     "category": "海滨度假",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -21,25 +21,44 @@
     "id": "shinobu_poolside_petite_summer",
     "kreaStyleHint": "anime_slice_of_life",
     "lighting": "池水波光与炽白阳光",
-    "location": "蝶屋敷泳池边",
+    "location": "盛夏阳光澄澈的庭院泳池边",
     "mood": "毒舌鼓脸、小巧可爱",
     "negativeTokens": [],
     "outfitId": "summer_swimsuit",
-    "promptProse": "Shinobu offers the sunscreen bottle toward the viewer with a slight pout, her feet stirring the pool from her seat at its edge. Reflected sunlight ripples over her outstretched hand and the water beside her.",
+    "promptProse": "She sits comfortably along the warm ceramic pool coping edge, cradling a small white lotion bottle upright between both hands over her lap while looking sideways with a playful grin toward dazzling water ripples. Bright turquoise reflections dance vividly across pale mosaic wall tiles lining the sunlit courtyard basin. A wide striped sun umbrella shades smooth deck stone nearby beside potted ferns and gleaming brass shower fixtures. Tall dark cypress hedges and bright summer clouds rise beyond traditional white plaster garden walls. Bright warm afternoon sunshine contrasts cleanly against cool sparkling blue pool water in this candid wide shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
       "poolside",
-      "feet in water",
-      "sunscreen",
-      "offering",
-      "full body",
-      "holding sunscreen",
-      "pout",
-      "water ripples",
-      "sunlight",
-      "water reflection"
+      "holding bottle",
+      "looking away",
+      "playful smile",
+      "summer afternoon",
+      "outdoor pool",
+      "turquoise water",
+      "sun umbrella",
+      "ceramic tiles",
+      "potted ferns",
+      "plaster wall",
+      "cypress hedge",
+      "cumulus clouds",
+      "sparkling water",
+      "warm sunshine",
+      "cool blue",
+      "warm-cool contrast",
+      "refreshing mood",
+      "bright daylight",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "pool",
@@ -52,7 +71,42 @@
       "summer"
     ],
     "timeOfDay": "盛夏午后",
-    "title": "蝴蝶忍 · 泳池边的毒舌防晒",
-    "animaCaption": "She offers the sunscreen toward the viewer while her feet stir ripples from the pool edge."
+    "title": "蝴蝶忍 · 泳池边的盛夏防晒",
+    "animaCaption": "She sits happily along the sunlit poolside coping, cradling a small white lotion bottle between both hands while turning a playful smile sideways toward shimmering turquoise reflections. Bright sunlight sparkles cleanly over pale ceramic deck tiles beneath a wide shaded patio umbrella. Lush potted ferns and white plaster garden walls frame tall fluffy summer clouds in the crisp blue sky. Warm afternoon sun highlights balance refreshingly against cool azure pool tones, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "white plastic sunscreen lotion bottle",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "bright turquoise sparkling pool water",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "striped canvas patio sun umbrella",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

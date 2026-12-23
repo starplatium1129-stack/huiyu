@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_futaba_rio_stage_mark_adjustment",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3921,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_futaba_rio_stage_mark_adjustment",
     "characterId": "futaba_rio",
@@ -80,28 +80,28 @@
       {
         "caption": "yellow measuring tape aligned near white floor tape",
         "bbox": [
-          0.66,
-          0.32,
-          0.82,
-          0.56
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "spiral notebook and roll of tape on the stage",
+        "caption": "spiral notebook",
         "bbox": [
-          0.6,
-          0.64,
-          0.82,
-          0.86
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "heavy pleated velvet curtain along the left wing",
         "bbox": [
-          0.06,
-          0.02,
-          0.84,
-          0.24
+          0.18,
+          0.01,
+          0.56,
+          0.32
         ]
       }
     ]

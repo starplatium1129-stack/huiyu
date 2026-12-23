@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 59,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_02",
     "title": "双叶理央 · 图书馆最深处的物理书",
@@ -80,29 +80,29 @@
     ],
     "mossObjects": [
       {
-        "caption": "open physics textbook with equations and sticky tabs",
+        "caption": "open physics textbook with equations",
         "bbox": [
-          0.6,
-          0.4,
-          0.86,
-          0.7
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glowing brass reading lamp beside stacked thick hardcovers",
         "bbox": [
-          0.34,
+          0.16,
           0.68,
-          0.8,
-          0.92
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "tall dark wooden bookshelves filled with numbered journals",
         "bbox": [
-          0.09,
-          0.04,
-          0.68,
+          0.16,
+          0.01,
+          0.55,
           0.26
         ]
       }

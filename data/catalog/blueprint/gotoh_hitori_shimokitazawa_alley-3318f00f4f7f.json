@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_shimokitazawa_alley",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1002,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "抱着软质吉他琴包坐在街巷矮石阶上，微微缩起肩膀偏头望向巷口光影，神态略显腼腆局促",
-    "camera": "candid three-quarter street framing down the narrow tiled alley past vending machines and utility poles",
+    "camera": "竖构图巷道侧前方平视中近景，浅景深虚化红砖墙面与高挂电线，保留纵深街巷层次",
     "category": "现代日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,38 +20,39 @@
     "mood": "羞怯小心",
     "negativeTokens": [],
     "outfitId": "pink_tracksuit",
-    "promptProse": "She sits tucked neatly on a low concrete step inside a narrow back alley during a breezy afternoon. Both arms hug a padded black guitar gig bag resting vertically against her side as her shoulders draw slightly inward in shy comfort. With a faint pink blush and hesitant expression, she turns her head sideways toward the sunlit street corner opening at the far end of the lane. Weathered brick walls, tangled overhead utility wires, stacked plastic crates, a glowing beverage vending machine, and faded concert posters line the quiet passage. Warm late-afternoon sun cuts diagonally across the asphalt, separating the bright opening from cool blue alley shadows.",
+    "promptProse": "She sits slightly hunched on the low weathered stone step, hugging a padded soft instrument bag upright against herself with both arms while peering shyly sideways toward bright alley light. Above her, tangled overhead utility cables slice across a strip of clear blue sky between aging brick rooftops. Along the mid-left edge, weathered red brick masonry wears patches of pale mortar, while the lower left reveals a tiny potted fern resting outside a timber doorframe. Across the bottom margin, the cracked concrete alley step anchors her seated posture over dappled afternoon shadows. Warm late-afternoon sun on brick contrasts with cool shaded lane corners from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated on step",
-      "hugging guitar case",
+      "sitting",
+      "stone step",
+      "hugging bag",
+      "guitar bag",
       "shy expression",
-      "looking away",
       "side glance",
-      "slight blush",
+      "looking away",
       "afternoon",
-      "narrow back alley",
-      "concrete step",
+      "back alley",
+      "utility cables",
+      "blue sky",
       "brick wall",
-      "vending machine",
-      "concert posters",
-      "utility poles",
-      "overhead wires",
-      "plastic crates",
-      "potted plants",
-      "parked bicycle",
-      "diagonal sunlight",
-      "deep shade",
-      "warm highlights",
-      "cool shadows",
-      "urban texture",
-      "candid framing",
+      "weathered masonry",
+      "potted fern",
+      "cracked concrete",
+      "dappled sunlight",
+      "warm brick tone",
+      "cool alley shade",
+      "quiet street",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "peaceful mood",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "urban calm",
+      "natural light",
+      "soft bokeh"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "shimokitazawa",
       "city_street",
@@ -70,39 +71,48 @@
     "title": "后藤一里 · 下北泽街巷石阶上的休憩",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a quiet afternoon back alley, she sits perched on a low concrete step hugging a padded guitar case beside her. Her shoulders curve shyly inward as she glances sideways toward the bright sunlit street opening beyond the lane. Diagonal sunlight slices between brick storefronts, illuminating potted shrubs and weathered wooden crates. A softly humming vending machine, bicycle handlebars, and tangled utility wires fill the dense neighborhood corridor. Warm golden highlights contrast with cool shade across the narrow paved walkway.",
+    "animaCaption": "A candid vertical composition captures her seated shyly on a low stone step, hugging a soft padded guitar bag against herself while glancing toward bright sunlight at the alley mouth. Overhead cables cross pale blue sky between brick eaves along the upper edge. Textured red brick descends the left side toward a tiny potted fern, while weathered concrete steps ground the lower margin. Warm golden afternoon sun balances cool shaded lane tones, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.28,
-      0.34,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "padded black guitar gig bag",
+        "caption": "overhead utility cables crossing blue sky",
         "bbox": [
-          0.36,
-          0.3,
-          0.86,
-          0.46
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "beverage vending machine against brick wall",
+        "caption": "weathered red brick alley wall section",
         "bbox": [
-          0.1,
-          0.72,
-          0.74,
-          0.94
-        ]
-      },
-      {
-        "caption": "stacked crates and potted plants along the alley",
-        "bbox": [
-          0.58,
-          0.04,
-          0.94,
+          0.21,
+          0.01,
+          0.64,
           0.28
+        ]
+      },
+      {
+        "caption": "tiny potted fern beside timber doorframe",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "cracked concrete alley step in shade",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

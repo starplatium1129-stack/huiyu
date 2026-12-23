@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_high_heels_bondage",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 890,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "安静坐在黑色皮质扶手椅中，双手轻搭在扶手边缘，视线垂向侧方桌面微亮的金属台灯",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "略高角度四分之三广角取景，克制浅景深",
+    "camera": "竖屏略高斜拍抓拍，哑光灰墙与金属台灯营造冷峻层次",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
@@ -29,36 +29,40 @@
       "pussy"
     ],
     "outfitId": "black_red_sole_heels",
-    "promptProse": "She sits upright in a sleek black leather armchair with her hands resting calmly along the smooth padded armrests, looking off to the side toward a faint shaft of light across the matte floor. A minimalist smoked-glass side table beside her holds a geometric chrome desk lamp, a half-full crystal water tumbler, and a folded linen cloth. A dark leather portfolio slightly unzipped, a silver stylus, and a neat stack of printed charts clutter the lower shelf near her feet. Matte charcoal acoustic wall panels stretch along the left wall behind the chair, while half-open vertical blinds reveal distant glowing city towers in the right background. Stark directional warm-white lighting carves crisp shadows across cool slate tones as dust floats faintly inside the beam in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits composedly centered inside the sleek black leather armchair, resting both hands lightly along the curved matte armrests while lowering her calm gaze toward a softly gleaming metallic desk lamp. Overhead, deep matte charcoal walls rise seamlessly beneath recessed linear ceiling slots glowing subtly cool gray. Pale silver hints filter sharply behind barely parted dark vertical blinds hidden inside shadowed corners. Beneath the chrome chair legs, smooth dark slate flooring mirrors crisp slender halos of pale tungsten light spilling quietly off the low desk edge. Cool slate minimalism contrasts hushed muted metallic amber in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting upright",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "minimalist room",
+      "private room",
+      "night",
+      "sitting",
       "leather armchair",
       "hands on armrests",
-      "looking to the side",
-      "minimalist room",
-      "smoked-glass table",
-      "chrome lamp",
-      "crystal tumbler",
-      "folded linen cloth",
-      "leather portfolio",
-      "silver stylus",
-      "printed charts",
-      "acoustic wall panels",
+      "looking down",
+      "looking away",
+      "composed",
+      "calm expression",
       "charcoal wall",
       "vertical blinds",
-      "city towers",
-      "night view",
-      "directional lighting",
-      "crisp shadows",
-      "cool slate tones",
-      "dust motes",
-      "minimalist interior",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "metal desk lamp",
+      "chrome legs",
+      "slate floor",
+      "recessed light",
+      "cool gray tint",
+      "amber accent",
+      "sleek",
+      "restrained",
+      "modern",
+      "moody",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "room",
@@ -69,39 +73,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "调月莉音 · 密室皮椅的冷寂沉思",
-    "animaCaption": "She sits upright in a black leather armchair with hands resting on the armrests, looking aside toward floor shadows. A smoked-glass side table holds a chrome lamp, a crystal water glass, and a folded linen cloth. A leather portfolio, a silver stylus, and stacked charts rest on the lower shelf near her feet. Charcoal acoustic panels line the left wall, while vertical blinds show distant night towers in the right background. Crisp directional light meets cool slate shadow as dust drifts in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "She sits upright inside a sleek dark leather armchair, fingers poised calmly along the smooth armrests while directing her steady gaze downward toward a dim metallic lamp. Matte charcoal architectural walls ascend cleanly behind subtle silver blinds overhead. Smooth slate floor slabs reflect crisp pale shadows framing chrome chair legs cleanly below. Cool restrained lighting defines this minimalist moody vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.25,
-      0.87,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Smoked-glass table with chrome lamp and water glass",
+        "caption": "matte charcoal wall meeting subtle recessed linear ceiling glow",
         "bbox": [
-          0.48,
-          0.05,
-          0.84,
-          0.24
-        ]
-      },
-      {
-        "caption": "Matte charcoal acoustic panels along left wall",
-        "bbox": [
-          0.05,
-          0.02,
-          0.44,
-          0.2
-        ]
-      },
-      {
-        "caption": "Vertical blinds revealing distant lit night towers",
-        "bbox": [
-          0.08,
-          0.75,
-          0.68,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "chrome armchair base anchored cleanly over smooth slate tiles",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low metallic desk edge catching soft pale amber reflections",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

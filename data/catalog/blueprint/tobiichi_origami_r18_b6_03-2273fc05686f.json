@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_03",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 102,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_03",
     "title": "鸢一折纸 · 深夜月光床畔静谧",
@@ -15,7 +15,7 @@
     "action": "安静斜靠在床畔软垫上，侧头望向月光洒落的百叶窗帘",
     "timeOfDay": "night",
     "lighting": "清冷银白月光透过窗帘洒满床面，床头小夜灯泛出柔和暖意",
-    "camera": "略高斜侧广角，层次静谧克制",
+    "camera": "竖屏略高斜拍抓拍，月光百叶与柔暗床畔构成静谧层次",
     "mood": "冷清幽静",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,38 +30,39 @@
       "hands_behind_back",
       "harness"
     ],
-    "promptProse": "She reclines calmly against stacked soft pillows on a neatly made bed late at night, looking away toward the tall window where pale silver moonlight drifts across sheer curtains. On the crisp linen mattress nearby rest a folded soft blanket, a ceramic teacup on a round wooden saucer, and a slender brass reading lamp casting gentle amber glow. Quiet bedroom clutter includes a small glass vase holding one white lily, a closed small notebook on the nightstand, and subtle wind-stirred folds along the translucent drape. A smooth pale wall with a minimalist clock marks the left, while silver-lit rooftops and dark evening clouds fade into the right background window. Cool moonlight contrasts delicately against warm bedside lamplight as curtains sway gently, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She reclines calmly against the soft bedside cushions, tilting her quiet head sideways toward gentle lunar stripes cast across the room by slatted window blinds. Overhead, neat horizontal blinds slice deep indigo midnight sky into crisp ribbons of pale silver moonlight drifting down smooth walls. Soft quiet shadows hush the sparse room corner beside an empty pale shelf bathed faintly in lunar tint. Below her resting elbow, sleek white cotton sheets catch alternating bands of cool silver light and calm slate shadow near the bed frame edge. Pure silver moonlight balances hushed neutral room shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "bedroom",
+      "night",
+      "moonlight",
       "reclining",
-      "leaning against pillows",
-      "looking away",
+      "cushions",
+      "tilted head",
       "looking out window",
-      "tidy bed",
-      "soft pillows",
-      "folded soft blanket",
-      "ceramic teacup",
-      "wooden saucer",
-      "brass reading lamp",
-      "nightstand",
-      "glass vase",
-      "white lily",
-      "small notebook",
-      "minimalist wall clock",
-      "sheer curtains",
+      "looking away",
+      "calm expression",
+      "window blinds",
+      "light stripes",
       "silver moonlight",
-      "moonlit rooftops",
-      "night clouds",
-      "swaying drapes",
-      "cool and warm contrast",
-      "soft shadows",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "tranquil night mood",
+      "indigo night",
+      "white sheets",
+      "minimalist wall",
+      "slate shadow",
+      "quiet mood",
+      "serene",
+      "tranquil",
+      "soft contrast",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -74,39 +75,39 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines calmly against soft pillows on a tidy bed at night, looking away toward the moonlit window. A folded soft blanket, a ceramic teacup on a wooden saucer, and a brass reading lamp anchor the foreground. A glass vase holding a single white lily and a closed notebook rest on the quiet nightstand. A minimalist clock hangs on the left wall, while moonlit rooftops show through swaying curtains in the right background. Silver moonlight meets warm bedside glow in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She rests peacefully propped against plump cushions by the bed, turning quietly sideways toward pale silver moonlight glowing through neat horizontal blinds. Crisp lunar stripes slice cleanly down smooth walls from dark night glass overhead. Neat white cotton sheets gather gentle ribbons of silver light and shadow down below. Serene cool tones define this quiet minimalist vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a brass bedside reading lamp beside a small glass flower vase",
+        "caption": "neat horizontal window blinds slicing pale silver moonlight",
         "bbox": [
-          0.36,
-          0.06,
-          0.72,
-          0.26
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a folded soft blanket neatly resting on the bed corner",
+        "caption": "crisp white bedding striped softly with cool lunar light",
         "bbox": [
-          0.64,
-          0.56,
-          0.9,
-          0.86
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "moonlit sheer curtains swaying beside the tall right window",
+        "caption": "sparse pale wooden bed frame fading into slate shadow",
         "bbox": [
-          0.06,
-          0.68,
-          0.6,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

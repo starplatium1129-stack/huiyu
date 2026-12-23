@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_white_thighhighs",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 451,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "emilia_rezero_r18_white_thighhighs",
     "title": "爱蜜莉雅 · 冰晶摇曳的王城寝宫",
@@ -15,7 +15,7 @@
     "action": "静坐在松软的床榻边缘，微微收起双腿，一手轻托窗台飞落的微凉冰晶，另一手撑在绣纹床垫上，垂眸露出温柔浅笑",
     "timeOfDay": "夜晚",
     "lighting": "pale moonlight and soft magical glow",
-    "camera": "gentle side-three-quarter framing bathed in cool moonlight and subtle ice sparkles",
+    "camera": "竖幅斜侧近景构图，沿月光床沿拍向人物垂眸托晶的柔和姿态，虚化上方高挑月窗与下方花纹床褥，突出清澈银蓝氛围",
     "mood": "圣洁羞赧",
     "sceneTags": [
       "royal_bedroom",
@@ -31,40 +31,41 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Sitting quietly on the soft edge of a regal canopy bed inside a serene castle bedchamber, she rests one hand lightly on the embroidered cream duvet to steady her relaxed posture. Her other palm rises gracefully to cradle a tiny translucent frost crystal drifting lazily across the silver beam entering the arched window. She inclines her head delicately downward, a gentle shy smile softening her expression as cool diamond reflections shimmer delicately near her fingertips. Pale silk bed curtains, carved marble bedside sconces, and glistening frost ferns creeping subtly along the windowpane frame the tranquil midnight sanctuary. Ethereal lavender-blue moonlight merges harmoniously with warm distant sconce glow, wrapping the quiet royal chamber in tasteful, tender wonder.",
+    "promptProse": "She sits poised along the soft edge of a tall bed, tucking her knees close while bracing one palm flat on the embroidered mattress and cradling a tiny glowing ice crystal safely above her other open hand with a tender downward smile. Overhead stretches a tall arched window flooding crisp silver moonbeams across pale paneled stone. At the lower left rests a frosted crystal candle dish resting firmly on the wooden side table. Down at the lower right gathers smooth quilted bedding edged with cool silver moonlight. Cool icy moonbeams balance faint warm candle shimmer across the headboard, photographed from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "solo",
       "1girl",
-      "seated",
-      "bed edge",
-      "relaxed pose",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on bed",
       "holding ice crystal",
-      "looking down",
+      "hand on mattress",
       "gentle smile",
-      "soft blush",
-      "graceful",
-      "royal bedroom",
-      "canopy bed",
-      "embroidered duvet",
-      "silk curtains",
+      "downcast gaze",
+      "off-camera gaze",
+      "embroidered mattress",
       "arched window",
-      "frost patterns",
-      "floating sparkles",
-      "wall sconce",
-      "carved marble",
+      "silver moonlight",
+      "stone paneling",
+      "crystal candle dish",
+      "side table",
+      "quilted bedding",
+      "royal bedroom",
       "night",
-      "moonlight",
-      "silver blue",
-      "lavender glow",
-      "cool palette",
-      "warm accent",
-      "intimate atmosphere",
-      "fantasy palace",
-      "quiet mood",
-      "depth of field"
+      "cool lunar blue",
+      "faint warm shimmer",
+      "magical atmosphere",
+      "indoors",
+      "quiet night",
+      "pure mood",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "delicate light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -79,39 +80,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits softly along the edge of a spacious royal canopy bed illuminated by silver moonlight. Resting one palm lightly against the embroidered mattress, she cradles a delicate floating frost crystal in her other hand. Her gentle shy smile turns downward toward the sparkling ice prism rather than toward the chamber doorway. Sheer lavender drapes, glowing carved sconces, and lacy frost edging the arched window enrich the quiet room. Cool lunar rays balance subtle warm ambient highlights across the serene, intimate castle bedroom.",
+    "animaCaption": "She sits delicately at the edge of an ornate bed, supporting herself with one hand on the mattress while gently cradling a floating crystal flake above her opposite palm with a soft downward smile. Above her rises a tall window streaming crisp silver moonlight across stone moldings. Below on the left sits a crystal candle dish on a side table, and on the right soft quilted bedding catches pale blue glare. Silvery lunar blue contrasts with faint warm amber in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a tiny shimmering frost crystal cradled delicately in her palm",
+        "caption": "tall arched window streaming silver moonbeams across pale stone",
         "bbox": [
-          0.38,
-          0.44,
-          0.56,
-          0.62
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "an arched castle window rimmed with silver frost and glowing moonlight",
+        "caption": "crystal candle dish resting firmly on dark side table",
         "bbox": [
-          0.04,
-          0.6,
-          0.62,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "billowing pale bed curtains beside a softly glowing carved wall sconce",
+        "caption": "smooth quilted bedding rimmed softly with silver moonlight",
         "bbox": [
-          0.06,
-          0.04,
-          0.68,
-          0.3
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

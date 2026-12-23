@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "cecilia_living_room_lazy_scone",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 836,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "蜷坐在布艺沙发一角，怀抱厚实抱枕，侧过头望向通往厨房的木门方向",
     "adult": false,
-    "camera": "略低角度的斜侧方广角抓拍，前景茶几边缘自然入画",
+    "camera": "竖构图平视略俯，展现舒适沙发角落与午后茶点层次",
     "category": "日常羁绊",
     "characterId": "saint_cecilia",
     "coverageTags": [
@@ -21,39 +21,40 @@
     "mood": "慵懒、安心且带着烘焙暖香的午后",
     "negativeTokens": [],
     "outfitId": "cozy_church_homewear",
-    "promptProse": "Curled up comfortably among plump fabric cushions on a worn sofa, she rests her chin against a soft pillow while looking sideways toward an open kitchen doorway. A low oak coffee table before her holds a ceramic teapot, two mismatched teacups, and a small glass jar of pale honey. Around the room sit stacked recipe booklets, a knitted coaster left crookedly on the wood, and a small woven basket holding dried herbs. On the left, a mullioned window draped in sheer curtains filters bright afternoon daylight, while on the right a warm archway reveals steam drifting from a baking tray inside the kitchen. Soft sunbeams illuminate floating dust motes and warm timber grain across the floor, framed in a candid low-angle three-quarter wide shot with gentle depth of field.",
+    "promptProse": "Curled comfortably into the corner of a soft linen sofa, she wraps both arms snugly around a plump woven cushion and turns her head expectantly sideways, her warm gaze watching the wooden kitchen doorway off-frame. Upper framing shows soft cream beaded wall paneling lit cleanly by warm dappled afternoon light slipping past lace curtains. Below at the lower left, a white porcelain tiered plate holds golden baked scones securely atop the oak side table. Below at the lower right, a ceramic teapot resting on a woven coaster anchors the lower sofa table edge. Warm golden afternoon sunshine balances cool cream interior shadows in a restful vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "cozy living room",
-      "worn sofa",
+      "1girl",
+      "solo",
       "curled up",
-      "looking to the side",
-      "fabric cushions",
-      "soft pillow",
-      "oak coffee table",
+      "on sofa",
+      "hugging pillow",
+      "cushion",
+      "head tilt",
+      "looking away",
+      "living room",
+      "afternoon",
+      "cottage parlor",
+      "scones",
+      "porcelain plate",
       "ceramic teapot",
-      "teacups",
-      "honey jar",
-      "recipe booklets",
-      "knitted coaster",
-      "woven basket",
-      "dried herbs",
-      "mullioned window",
-      "sheer curtains",
-      "kitchen doorway",
-      "rising steam",
-      "hardwood floor",
-      "afternoon light",
-      "sunbeams",
-      "dust motes",
-      "warm tones",
-      "candid wide shot",
-      "low-angle view",
-      "three-quarter view",
-      "depth of field",
-      "cozy atmosphere"
+      "oak table",
+      "cream wall",
+      "warm sunlight",
+      "cool shadows",
+      "cozy",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "slice of life",
+      "peaceful"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "living_room",
       "couch",
@@ -66,39 +67,39 @@
     ],
     "timeOfDay": "午后",
     "title": "塞西莉亚 · 起居室沙发·抱枕与午后司康饼",
-    "animaCaption": "Curled up among plump cushions on a worn sofa, she rests her chin on a soft pillow while looking sideways toward the open kitchen doorway. A low oak coffee table holds a ceramic teapot, mismatched teacups, and a small honey jar. Stacked recipe booklets, a knitted coaster, and a woven basket of dried herbs sit nearby. A curtained mullioned window brightens the left side, while the kitchen archway on the right releases faint baking steam. Warm afternoon light highlights drifting dust motes and rich wood grain, captured in a candid low-angle three-quarter wide shot.",
+    "animaCaption": "Curled happily inside the corner of a cozy linen sofa, she hugs a plump patterned cushion comfortably against her chest. Her cheerful head turns sideways toward the wooden kitchen doorway waiting expectantly off-frame. Above her glow soft cream wall panels bathed gently in filtered golden afternoon window light. At the lower left sits a porcelain plate of golden scones beside a ceramic teapot along the lower right. Warm afternoon sunlight balances cool airy shadows in a comforting vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ceramic teapot and teacups on oak coffee table",
+        "caption": "cream beaded parlor wall lit gently by dappled afternoon window light",
         "bbox": [
-          0.64,
-          0.56,
-          0.84,
-          0.78
-        ]
-      },
-      {
-        "caption": "mullioned window with sheer curtains",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.58,
-          0.22
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "woven basket of dried herbs",
+        "caption": "white porcelain plate holding golden baked scones on oak wood",
         "bbox": [
-          0.72,
-          0.14,
-          0.9,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round ceramic teapot resting steadily on a woven linen coaster",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

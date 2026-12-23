@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1542,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_04",
     "title": "新条茜 · 怪兽模型礼堂的捧花整理",
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a bouquet of cream roses with precision tweezers and floral tape",
+        "caption": "a bouquet of cream roses with precision tweezers",
         "bbox": [
           0.58,
           0.14,
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "tall shelves crowded with miniature model boxes and figurines",
+        "caption": "tall shelves crowded with miniature model boxes",
         "bbox": [
           0.06,
           0.02,

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_r18_b7_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 313,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kama_fate_r18_b7_01",
     "title": "迦摩 · 星辉莲座的绯夜低语",
     "category": "主控骑乘",
     "characterId": "kama_fate",
     "description": "神性沉沦形态。迦摩身披飘拂的半透黑纱与精致金饰，跨坐在你的腰间。纯白色的柔顺长发在虚空中如星云般漂浮，红宝石般的双眸闪烁着极致的堕落与溺爱，双手抚摸着你的胸口，主动疯狂沉腰起伏——「把所有的理智全部烧光……融化在爱之神的怀里吧……Master……」",
-    "location": "大奥深处星光弥漫的黄金莲座神殿",
-    "action": "倚坐于悬浮黄金莲花宝座边缘，指尖轻拢飘浮的星尘微光，唇角含着妖冶柔笑，目光微斜望向身侧深邃星河。",
+    "location": "星光弥漫的黄金莲座神殿",
+    "action": "斜倚坐在悬浮黄金莲花宝座边缘，一手轻撑雕纹莲瓣，另一手拢住飘浮的金色星尘微光",
     "timeOfDay": "night",
     "lighting": "celestial_rim_light",
-    "camera": "sweeping wide fantasy composition looking slightly upward at the glowing lotus dais",
+    "camera": "微低角度宽画幅侧面取景，星云前景虚化，浅景深",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,33 +30,40 @@
       "floating_hair",
       "white_hair"
     ],
-    "promptProse": "She reclines gracefully along the curved gilded petals of a floating golden lotus dais suspended inside a vast celestial sanctuary. One hand drapes loosely along the ornate rim while the other traces faint drifting embers of rose-gold stardust hovering between the two silhouettes in the hush of the temple. Her gaze turns softly aside toward the swirling nebula beyond the arched marble pillars, framed by a knowing, hypnotic smile. Endless curtains of violet starlight, floating incense trails, and mirror-like obsidian floors double the glowing reflections beneath the seat. Deep indigo, crimson gold, and radiant cosmic haze compose a sumptuous, atmospheric night scene.",
+    "promptProse": "She reclines gracefully sideways on the sculpted rim of a wide golden lotus pedestal, steadying one palm lightly against the curved metal petal while cupping floating specks of golden stardust in her opposite hand. Mirrored obsidian temple tiles reflect sweeping indigo nebulae drifting quietly past tall carved brass columns. Delicate ribbons of pale rose light curl upward between suspended incense burners glowing dimly across the hall. Above the open vaulted ceiling, glittering distant constellations vanish into velvet midnight space. Radiant amber lotus illumination contrasts vividly with deep cosmic violet shadows in a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "cosmic temple",
-      "golden lotus dais",
-      "reclining pose",
-      "gilded petals",
-      "off-camera gaze",
-      "swirling nebula",
-      "stardust embers",
-      "violet starlight",
-      "obsidian floor",
-      "mirror reflections",
-      "marble pillars",
-      "incense smoke",
-      "rose gold glow",
-      "deep indigo",
-      "crimson haze",
-      "atmospheric light",
-      "ethereal mood",
-      "wide composition",
-      "celestial night",
-      "intimate aura",
-      "mythic architecture",
-      "floating light",
-      "warm rim light",
-      "rich contrast",
-      "serene mystery"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "low angle",
+      "sitting",
+      "sideways pose",
+      "hand on petal",
+      "cupping light",
+      "looking away",
+      "soft smile",
+      "side profile",
+      "lotus pedestal",
+      "golden lotus",
+      "mirrored floor",
+      "obsidian tile",
+      "brass column",
+      "incense burner",
+      "floating stardust",
+      "nebula clouds",
+      "vaulted arch",
+      "starry sky",
+      "constellations",
+      "rose light",
+      "amber glow",
+      "cosmic violet",
+      "warm cool contrast",
+      "ethereal",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "horns"
@@ -84,7 +91,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines gracefully along the ornate rim of a floating golden lotus seat inside a vast cosmic temple. One hand rests lightly near the glowing petal while the other drifts amid warm rose-gold stardust embers. Her calm gaze turns softly sideways toward a swirling violet nebula beyond tall carved marble pillars. Mirror-like obsidian flooring multiplies the radiance of floating incense smoke and glowing golden temple lamps. Rich indigo skies, crimson accents, and ethereal haze evoke sumptuous nocturnal intimacy.",
-    "compositionIntent": "group"
+    "animaCaption": "Seated gracefully along the rim of a glowing golden lotus pedestal, she braces one hand lightly on a carved petal while cradling delicate floating stardust in her opposite palm. Mirrored obsidian flooring reflects indigo clouds and brass incense burners scattered around the cavernous shrine. A vast star-studded night sky shines silently through open vaulted arches high overhead. Warm amber radiance contrasts sharply with cool cosmic violet hues in a wide candid composition with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved brass column",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "floating incense burner",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "indigo nebula sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

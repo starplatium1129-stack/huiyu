@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_market_apples",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2890,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nymph_arknights_market_apples",
     "characterId": "nymph_arknights",
@@ -16,7 +16,7 @@
     "action": "半蹲在果摊木箱旁，双手轻捧两颗红彤彤的新鲜苹果，低头认真比较光泽与大小",
     "timeOfDay": "白日",
     "lighting": "明朗日光穿透彩色遮阳布，在红苹果与木箱纹理上投下温暖斑影",
-    "camera": "低角度斜侧广角拍摄，纳入层叠果筐与集市纵深人影",
+    "camera": "竖屏偏左纪实抓拍，自然日光凸显苹果鲜红光泽与木箱纹理",
     "mood": "鲜活热闹、元气满满、果香四溢",
     "sceneTags": [
       "standing",
@@ -26,40 +26,43 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "She crouches lightly beside a tiered wooden fruit crate along the lively market lane, looking down happily as both hands lift two glossy red apples to compare their sheen. Overflowing baskets of citrus, hanging brass weighing scales, and neatly tied canvas tote bags crowd the sunlit stall. Scattered apple leaves, a fallen cardboard price tag, and crinkled brown wrapping paper collect beside the dusty cobblestone edge. Striped fabric awnings shade the left row of stalls, stacked empty crates lean along the right corner, and distant sunlit market archways blur behind soft background bustle. Bright midday sunlight filters through colorful cloth canopies against warm shadowed stone as breeze stirs hanging banners, captured in a low-angle three-quarter wide shot with depth of field.",
-    "animaCaption": "She crouches beside stacked wooden fruit crates at a bustling outdoor market, gazing down happily while comparing two glossy red apples in her hands. Baskets of bright citrus, hanging brass scales, and tied canvas bags crowd the timber stall. Loose leaves, a fallen cardboard price tag, and crumpled wrapping paper scatter near the cobblestone base. Colorful fabric awnings line the left stalls, empty crates sit right, and sunlit market arches fade into distant haze. Warm midday light filters through cloth canopies against cool stone shadows, framed in a candid low-angle wide shot.",
+    "promptProse": "She crouches lightly beside stacked wooden produce crates holding two glossy crimson apples gently in both palms, eyes lowered seriously as she compares their bright shine and balanced weight. High above, striped market canopy cloth filters sparkling late morning sunlight cleanly across bustling blurred stalls behind her. To the right, angled slatted crates overflow with crisp red fruit beside a tiny propped wooden placard catching warm daylight. Across the lower foreground, dusty cobblestone pavement meets wisps of packing straw beneath the crate edges. Cheerful warm sunshine contrasts nicely with cool canopy shadow in an engaging vertical perspective with shallow depth of field.",
+    "animaCaption": "She squats happily next to wooden fruit crates at a bustling open-air market, cradling two glossy red apples carefully in both hands while comparing their size and color intently. Striped canvas awnings glow warmly above in bright morning daylight, while abundant crates of crisp apples line the right frame. Sunlit cobblestone ground anchors the bottom edge cleanly. Crisp natural sunlight mixes with cool shade beneath the stall in a lively vertical portrait with blurred background.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "open market",
+      "morning",
+      "red apples",
+      "wooden crate",
+      "market canopy",
+      "cobblestone",
+      "packing straw",
+      "chalkboard placard",
+      "fruit stall",
       "crouching",
+      "holding apples",
       "looking down",
-      "glossy red apples",
-      "wooden fruit crates",
-      "outdoor market",
-      "citrus baskets",
-      "brass hanging scales",
-      "canvas tote bag",
-      "striped awnings",
-      "cardboard price tag",
-      "wrapping paper",
-      "apple leaves",
-      "cobblestone lane",
-      "market archways",
-      "colorful canopy",
-      "filtered sunlight",
-      "warm shadows",
-      "midday brightness",
-      "fluttering banners",
-      "weathered timber",
-      "lively stall",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "candid framing",
-      "cheerful mood",
-      "vibrant colors",
-      "natural light"
+      "comparing carefully",
+      "cheerful focus",
+      "bright sunlight",
+      "cool canopy shade",
+      "shallow depth of field",
+      "lively market",
+      "candid view",
+      "wood grain",
+      "glossy fruit",
+      "fresh colors",
+      "street day",
+      "soft bokeh",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wooden crate overflowing with glossy red apples",
+        "caption": "striped outdoor market canopy glowing softly in warm sunshine",
         "bbox": [
-          0.58,
-          0.14,
-          0.84,
-          0.38
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hanging brass market scale near the awning post",
+        "caption": "wooden market crate packed with glossy crimson apples",
         "bbox": [
-          0.22,
-          0.7,
-          0.56,
-          0.84
-        ]
-      },
-      {
-        "caption": "wicker basket filled with bright oranges",
-        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.62,
+          0.99
+        ]
+      },
+      {
+        "caption": "small chalkboard price placard propped beside fruit crates",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit cobblestone market ground scattered with dry straw",
+        "bbox": [
           0.88,
-          0.88
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

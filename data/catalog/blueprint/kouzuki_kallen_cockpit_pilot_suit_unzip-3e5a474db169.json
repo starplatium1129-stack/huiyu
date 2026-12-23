@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_cockpit_pilot_suit_unzip",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2684,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kouzuki_kallen_cockpit_pilot_suit_unzip",
     "characterId": "kouzuki_kallen",
@@ -65,30 +65,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a glowing amber telemetry display and holographic diagnostic screen",
+        "caption": "a glowing amber telemetry display",
         "bbox": [
-          0.14,
-          0.62,
-          0.56,
-          0.96
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "a dark ergonomic control lever lined with backlit cockpit switches",
         "bbox": [
-          0.56,
-          0.14,
-          0.92,
-          0.44
+          0.57,
+          0.01,
+          0.97,
+          0.24
         ]
       },
       {
         "caption": "curved metallic cockpit bulkheads glowing with crisp cyan reflections",
         "bbox": [
-          0.04,
-          0.04,
-          0.68,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.24
         ]
       }
     ]

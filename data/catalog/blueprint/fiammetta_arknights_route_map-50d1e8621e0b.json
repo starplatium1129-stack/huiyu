@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_route_map",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2980,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fiammetta_arknights_route_map",
     "characterId": "fiammetta_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在桌前俯身展开大张纸质地图，右手执红笔认真圈注行进路线",
     "timeOfDay": "上午",
     "lighting": "窗边日光",
-    "camera": "wide slight-overhead study angle sweeping across the unrolled topographical map, brass compass, and sunlit wood desk",
+    "camera": "竖构图微俯斜拍，人物坐于中景长木桌前，上方高窗帘幕与晨光留白，左右书架桌面收边",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -26,41 +26,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "In a crisp morning study brightened by wide diagonal sunbeams, she sits leaning intently over a large topographical paper map unrolled flat across a dark oak desk. Anchored by brass paperweights at the curling corners, the map shows delicate contour lines as her right hand draws a clean crimson route arc with a fine marker. Her sharp, composed gaze tracks the planned checkpoints closely while a subtle breeze nudges stray index cards beside a ceramic mug. Wooden shelving stacked with field journals, a brushed metal compass, and a warm wall clock anchor the orderly room behind her. Clear morning light and crisp ink markings bring purposeful momentum and quiet precision to the planning desk.",
-    "animaCaption": "Seated at a broad oak desk flooded with clean morning sunlight, she bends forward over an unrolled paper map weighted down by brass cylinders. Her right hand traces a crisp red route line between tiny topographical ridges while her focused gaze measures distances calmly. A metal compass, clipped index notes, and a sturdy ceramic mug rest orderly beside the curling paper edge. Tall timber bookshelves lined with bound journals frame the softly shadowed study wall behind her. Bright natural lighting and sharp cartographic textures establish an alert, disciplined planning scene.",
+    "promptProse": "She sits leaning forward over a long wooden study table, bracing the corner of a wide unfolded paper map with one palm while her right hand presses a red marker carefully along a plotted line. Overhead, crisp late-morning sunlight streams through pale linen window curtains lighting clean plaster wall trim above the desk. On either side, compact walnut bookends steady tidy reference binders opposite a slim brushed-metal desk lamp casting subtle fill. Below, matte table woodgrain gleams softly beside the flat folded edge of the topographical sheet and a small brass compass. Clean warm morning daylight contrasts gently against cool shaded wood undertones in a candid vertical slightly high angle with shallow depth of field.",
+    "animaCaption": "A focused young woman sits leaning over a long wooden study table in bright morning light, pinning an unfolded paper map flat with one palm while marking a route with a red pen. Linen curtains filter crisp sunlight overhead. Walnut bookends and a brushed-metal desk lamp frame both sides above a brass compass beside the map edge below. Warm daylight contrasts cleanly with cool wooden shadows in a candid vertical slightly high angle with shallow bokeh.",
     "promptTokens": [
       "1girl",
-      "seated",
+      "solo",
+      "sitting",
       "leaning forward",
+      "holding red pen",
+      "paper map",
       "looking down",
+      "off-camera gaze",
       "focused expression",
+      "study room",
+      "wooden table",
+      "linen curtains",
+      "morning light",
+      "window glow",
+      "walnut bookend",
+      "metal desk lamp",
+      "brass compass",
       "topographical map",
-      "unrolled map",
-      "drawing route",
-      "red marker",
-      "brass paperweights",
-      "metal compass",
-      "index cards",
-      "ceramic mug",
-      "dark oak desk",
-      "study interior",
-      "bookshelves",
-      "field journals",
-      "morning sunlight",
-      "diagonal rays",
-      "crisp shadows",
-      "paper texture",
-      "wide angle",
-      "slight high angle",
-      "depth of field",
-      "high detail",
-      "orderly mood",
-      "warm wood",
-      "bright natural light",
-      "precise framing"
+      "indoor lighting",
+      "daylight",
+      "warm sunlight",
+      "cool shadow",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.86,
-      0.6
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "topographical map",
+        "caption": "pale linen window curtain diffusing bright crisp morning daylight",
         "bbox": [
-          0.52,
-          0.3,
-          0.9,
-          0.84
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "metal compass",
+        "caption": "walnut wooden bookend steadying a neat row of hard binders",
         "bbox": [
-          0.44,
-          0.72,
-          0.56,
-          0.82
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "oak desk",
+        "caption": "slim brushed-metal desk lamp angled quietly over the wood desk",
         "bbox": [
-          0.5,
-          0.1,
-          0.98,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "small circular brass compass resting flat beside folded map edge",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "violet_evergarden_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3525,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "violet_evergarden_lingerie_whisper",
     "characterId": "violet_evergarden",
-    "title": "薇尔莉特·伊芙加登 · 打字机旁的静夜来信",
+    "title": "薇尔莉特 · 打字机旁的静夜来信",
     "category": "私密内衣",
-    "action": "安静坐在古董打字机前的圆凳上，指尖轻抚刚键入完毕的羊皮纸信笺，视线垂向桌面翡翠胸针与紫罗兰花束",
+    "action": "安静坐在古董打字机前的圆凳上，指尖轻抚刚键入完毕的羊皮纸信笺，视线垂向桌面与紫罗兰花束。",
     "location": "欧式复古阁楼书房寝室，古董机械打字机、斜顶木窗与花瓶",
     "timeOfDay": "深夜替人代写情书告罄后",
     "lighting": "暖黄煤油风桌灯柔和照亮纸面与木纹，斜窗外洒入幽蓝月光",
-    "camera": "略高角度四分之三广角取景，典雅浅景深",
+    "camera": "竖构图略高斜侧近景，典雅浅景深烘托复古木质阁楼书房氛围",
     "mood": "纯净、温柔、怀旧、宁静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "邮政公司阁楼寝室深夜微亮，她坐在古董打字机前，轻抚刚打印完毕的羊皮纸信笺，静望桌上翡翠胸针与紫罗兰。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,37 +40,40 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting upright",
-      "wooden stool",
+      "1girl",
+      "solo",
+      "seated",
+      "round wooden stool",
+      "touching parchment letter",
       "looking down",
-      "antique typewriter",
-      "parchment letter",
-      "attic bedroom",
-      "oak writing table",
-      "emerald brooch",
-      "folded linen cloth",
-      "purple violets",
-      "glass vase",
+      "gentle calm focus",
+      "vintage attic study",
+      "antique mechanical typewriter",
+      "glass vase of lavender",
+      "slanted timber beams",
+      "peaked dormer window",
+      "twilight slate rooftops",
       "brass desk lamp",
-      "envelopes",
-      "wax seal stamp",
-      "sealing wax",
-      "china teacup",
-      "timber rafters",
-      "dormer window",
-      "moonlight",
-      "lace curtains",
-      "wooden trunk",
-      "warm amber light",
-      "silver window light",
-      "dust motes",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "dark walnut desk",
+      "warm amber glow",
+      "aged floorboards",
+      "cool evening skylight",
+      "poetic nostalgic mood",
+      "quiet letter writing",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft warm bokeh",
+      "refined vintage room",
+      "calm solitude",
+      "natural texture"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits on a wooden stool before an antique typewriter, looking down at a freshly typed parchment letter beneath her fingertips. A scarred oak table holds an emerald brooch on a folded linen cloth, a vase of purple violets, and a brass desk lamp. Blank envelopes, a wax seal stamp with crimson wax, and a china teacup clutter the far corner. Attic rafters frame a dormer window over moonlit roofs on the left, while lace curtains and a wooden trunk sit in the right background. Warm lamplight bathes the brass against cool silver window light as dust floats in a slightly elevated three-quarter view, candid wide shot, depth of field.",
-    "animaCaption": "She sits on a wooden stool at an antique typewriter, looking down gently at a freshly typed parchment letter. An oak table holds an emerald brooch on a folded linen cloth, purple violets, and a brass desk lamp. Blank envelopes, a wax seal stamp, red sealing wax, and a teacup clutter the desk corner. Attic rafters frame a moonlit dormer window on the left, while a wooden trunk fills the right background. Warm lamplight meets cool silver moonlight as dust drifts in a slightly elevated three-quarter view, candid wide shot.",
+    "promptProse": "She sits upright upon a round wooden stool before the vintage desk inside the quiet attic study, resting her fingertips gently along a freshly typed parchment letter sheet while gazing softly downward beside a small glass vase of lavender blossoms. Overhead, slanted dark timber roof beams frame a tall peaked dormer window revealing tranquil silver twilight clouds drifting over slate rooftops. Along the flanks, an antique black mechanical typewriter gleams faintly under warm brass desk lamp rays glowing warmly over aged dark walnut wood. Across the lower corners, delicate lavender flower petals rest quietly beside the dark wood desk trim above warm aged floorboards. Warm amber lamp glow contrasts gracefully with cool evening skylight through the attic dormer, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seated gracefully before an antique desk inside a vintage attic study at dusk, she touches a freshly typed parchment letter gently while looking down beside a vase of lavender. Slanted dark timber rafters frame a peaked dormer window glowing softly twilight blue overhead. Lower corners reveal an antique typewriter edge opposite dark wooden floorboards below. Warm amber lamp light balances cool dusk shadows in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
     "nsfwTokens": [
       "white nightgown",
       "ivory dress",
@@ -82,37 +85,37 @@
     "nsfwProse": "She wears a floor-length Victorian ivory slip gown edged with delicate lace and a small forest-green velvet ribbon bow at the bust.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.25,
-      0.88,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Brass desk lamp and clear vase of fresh purple violets",
+        "caption": "slanted dark timber rafters framing twilight peaked dormer window",
         "bbox": [
-          0.36,
-          0.73,
-          0.74,
-          0.94
-        ]
-      },
-      {
-        "caption": "Sloped attic dormer window glowing with cool moonlight",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.48,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Vintage wooden trunk sitting softly in shadowed corner",
+        "caption": "antique black mechanical typewriter resting cleanly on walnut desk",
         "bbox": [
-          0.66,
-          0.76,
-          0.9,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "clear glass vase holding delicate purple lavender blossoms",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

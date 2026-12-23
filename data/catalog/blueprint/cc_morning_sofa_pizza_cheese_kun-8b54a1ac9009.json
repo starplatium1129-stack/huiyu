@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_morning_sofa_pizza_cheese_kun",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1308,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "抱着圆滚滚的奶酪君玩偶蜷坐于柔软沙发上，微微偏头望着洒满阳光的茶几披萨盒，神情慵懒满足",
-    "camera": "wide bright living room angle capturing the sunny balcony window and cozy sofa",
+    "camera": "竖构图微俯斜侧，展现阳光客厅沙发与茶几生活层次",
     "category": "晨间女友",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -22,37 +22,39 @@
     "mood": "慵懒甜美",
     "negativeTokens": [],
     "outfitId": "casual_oversized_sweater",
-    "promptProse": "Inside a sunlit apartment living room on a lazy crisp morning, bright rays stream past sheer white curtains across a soft textured fabric sofa. She curls comfortably into the plush corner cushions, hugging a round yellow plush mascot closely while resting her cheek gently against its soft top. Her sleepy relaxed eyes drift fondly toward an open cardboard pizza box resting beside a ceramic mug on the low oak coffee table. Potted trailing plants, framed minimalist prints, and warm hardwood floorboards give the airy room cheerful lived-in comfort. Bright natural daylight fills every crease with golden morning warmth and carefree domestic ease.",
+    "promptProse": "Curled lazily into the plump corner of a soft fabric sofa, she hugs a round plush mascot cushion snugly against her torso and tilts her head slightly aside, her contented drowsy gaze fixed on the sunlit table box off-frame. Upper framing blurs bright cream living-room curtains billowing lightly beside warm sunlit wall plaster. Below at the lower left, a flat kraft-paper delivery box rests squarely atop a smooth walnut low coffee table. Below at the lower right, a ceramic breakfast plate sits cleanly beside a folded pale cotton living-room napkin. Warm golden morning window light softens cool indoor fabric shadows in a relaxed vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "apartment living room",
-      "fabric corner sofa",
-      "morning sunlight",
-      "sheer curtains",
-      "curled seated pose",
-      "round yellow plush",
-      "sleepy expression",
-      "off-camera gaze",
-      "open pizza box",
-      "oak coffee table",
-      "ceramic mug",
-      "potted houseplants",
-      "hardwood floor",
-      "throw pillows",
-      "framed wall prints",
-      "wide bright framing",
-      "golden morning",
-      "lazy weekend",
-      "soft shadows",
+      "1girl",
+      "solo",
+      "curled up",
+      "on sofa",
+      "hugging plush",
+      "round cushion",
+      "head tilt",
+      "looking away",
+      "content expression",
+      "living room",
+      "morning",
+      "sunlight",
+      "sheer curtain",
+      "kraft box",
+      "coffee table",
+      "ceramic plate",
+      "warm sunlight",
+      "cool shadows",
+      "lazy morning",
+      "cozy",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
       "shallow depth of field",
-      "lived-in comfort",
+      "soft focus",
+      "blurred background",
       "photo background",
-      "detailed fabrics",
-      "warm pastel tones",
-      "natural lighting",
-      "domestic ease",
-      "cheerful mood"
+      "slice of life"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "living_room",
       "sofa",
@@ -73,39 +75,39 @@
     "timeOfDay": "清晨",
     "title": "C.C. · 晨间沙发的懒洋洋时光",
     "compositionIntent": "single",
-    "animaCaption": "Morning sunlight pours warmly through sheer curtains onto a cozy corner sofa in a cheerful apartment living room. She sits curled comfortably in the cushions hugging a round yellow plush toy tightly against her chin. Looking sleepily sideways toward an open pizza box on the wooden coffee table, she wears a softly content expression. Potted houseplants, pale wood flooring, and soft throw pillows complete the bright everyday setting. Crisp high-key morning rays, gentle shadows, and warm pastel textures create a relaxed slice-of-life mood.",
+    "animaCaption": "Curled comfortably inside a plush fabric sofa corner, she hugs a plump round plush cushion snugly with both arms. Her relaxed head tilts gently aside as her drowsy content gaze rests on the sunny coffee table off-frame. Above her glow sheer cream window curtains bathed softly inside bright morning apartment light. At the lower left rests a flat kraft box on walnut wood beside a white ceramic plate along the lower right. Warm diagonal morning sunlight contrasts with cool shaded sofa folds in a cozy vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "round yellow plush mascot hugged on the sofa corner",
+        "caption": "bright cream window curtain glowing warmly in morning apartment light",
         "bbox": [
-          0.4,
-          0.36,
-          0.68,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "open cardboard pizza box on low oak coffee table",
+        "caption": "closed kraft-paper flat delivery box resting firmly on walnut wood",
         "bbox": [
-          0.64,
-          0.54,
-          0.96,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sheer white balcony curtains glowing with morning sun",
+        "caption": "white ceramic plate sitting neatly beside a folded cotton napkin",
         "bbox": [
-          0.02,
-          0.02,
-          0.56,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

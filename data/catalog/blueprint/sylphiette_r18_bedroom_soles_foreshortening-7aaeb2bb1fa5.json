@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_bedroom_soles_foreshortening",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 467,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "安静仰卧在松软的亚麻床褥与羽毛枕间，双手轻拢抱住枕角，微偏头望向床头暖灯，脸颊染着羞怯温柔的绯红",
+    "action": "安静仰卧在松软的亚麻床褥与羽毛枕间，双手轻拢抱住枕角，微偏头望向床头暖灯。",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "lying_on_bed, bent_knees, barefoot, 5_toes, detailed_toes, elf_ears, blushing, soft lighting",
-    "camera": "soft high-angle intimate framing across sunlit-toned linen bedding and glowing bedside lamp，宽画幅",
+    "camera": "竖屏略高斜侧抓拍，突出亚麻床品与暖黄床头灯温柔层次，浅景深。",
     "category": "私密写真",
     "characterId": "sylphiette",
     "coverageTags": [
@@ -30,39 +30,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Resting across a wide canopy bed heaped with rumpled cream linen sheets and plump down pillows, she reclines sideways in the hush of a warm timber bedroom. Both hands gather lightly around the soft corner of a pillow beside her cheek, while her knees tuck comfortably into the folded layers of the quilted blanket. Her pale pointed ears flush gently pink as her shy gaze drifts sideways toward the flickering amber glow of a bedside lantern rather than the open doorway. Carved oak headboard posts, sheer white curtains drifting slightly in the night breeze, and a wooden nightstand bearing a ceramic carafe frame the peaceful alcove. Velvety candlelit warmth envelopes the quiet room, evoking tender intimacy and restful serenity.",
+    "promptProse": "She rests peacefully on her back nestled amid soft linen bedding and fluffy feather pillows, cradling the edge of one pillow lightly with both hands while turning her gentle gaze sideways toward a glowing bedside lamp. High above, warm tongue-and-groove cedar bedroom walls catch soft diffused golden light rising cleanly from the dim room corner. Along the lower left corner, plush rumpled oatmeal linen duvet folds drape smoothly across crisp white cotton sheets. At the lower right margin, a low walnut nightstand supports a glowing frosted amber table lamp casting calm soothing circles. Tender warm lamp illumination softens cool indigo night shadows in a vertical candid angle with intimate shallow depth of field.",
     "promptTokens": [
-      "solo",
-      "1girl",
-      "reclining",
-      "lying down",
-      "bedding",
-      "holding pillow",
-      "looking aside",
-      "gentle blush",
-      "shy smile",
-      "relaxed pose",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "wooden bedroom",
-      "canopy bed",
-      "linen sheets",
-      "fluffy pillows",
-      "folded quilt",
-      "oak headboard",
+      "linen bedding",
+      "feather pillows",
       "bedside lamp",
-      "wooden nightstand",
-      "ceramic carafe",
-      "sheer curtains",
-      "night",
+      "cedar walls",
+      "oatmeal duvet",
+      "walnut nightstand",
       "amber glow",
-      "candlelight",
-      "warm shadows",
-      "soft lighting",
-      "intimate atmosphere",
-      "cozy mood",
-      "fantasy home",
-      "depth of field"
+      "cotton sheets",
+      "soothing light",
+      "resting posture",
+      "holding pillow",
+      "side glance",
+      "candid framing",
+      "warm lamp",
+      "indigo shadow",
+      "quiet night",
+      "soft bokeh",
+      "cozy refuge",
+      "intimate warmth",
+      "soft folds",
+      "peaceful rest",
+      "gentle calm",
+      "wood grain",
+      "tender evening",
+      "still comfort"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -77,40 +78,40 @@
       "blushing"
     ],
     "timeOfDay": "夜晚",
-    "title": "希露菲叶特 · 新婚卧室的温柔夜色",
-    "animaCaption": "She reclines softly on a wide timber bed layered with rumpled cream linen sheets and fluffy pillows. Her fingers curl gently into the pillow edge beside her flushed cheek while her head angles peacefully toward the bedside lamp. Shy affection lingers in her softened expression, pointed ears faintly rosy in the amber candlelight. Sheer pale curtains flutter lightly near an oak headboard and a small wooden nightstand holding a ceramic pitcher. Deep warm shadows and soft glowing highlights fill the intimate bedroom with tender calm.",
+    "title": "木屋主卧的温柔夜色",
+    "animaCaption": "Resting quietly amid lofty soft cream feather pillows and soft linen, she clasps a pillow corner gently while turning toward warm bedside light. Warm wood-paneled bedroom walls overhead absorb soft golden glow in hushed evening stillness. Rumpled pale oatmeal duvet folds curve comfortably along the lower left mattress edge. A compact amber glass lamp sheds gentle radiance from the lower right wooden table. Cozy golden light balances calm twilight shadows in an intimate vertical composition.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a softly glowing bedside lantern atop a carved oak nightstand",
+        "caption": "warm slatted cedar bedroom paneling washed in dim amber glow",
         "bbox": [
-          0.14,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rumpled cream linen bedding and plush down pillows",
+        "caption": "softly rumpled oatmeal linen duvet folds resting over white sheets",
         "bbox": [
-          0.46,
-          0.14,
-          0.96,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sheer pale window curtains stirring gently against the timber wall",
+        "caption": "low walnut nightstand holding glowing frosted amber bedside lamp",
         "bbox": [
-          0.06,
-          0.72,
-          0.6,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

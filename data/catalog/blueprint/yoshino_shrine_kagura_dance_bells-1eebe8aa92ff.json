@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yoshino_shrine_kagura_dance_bells",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1141,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
-    "action": "双手执金铃神乐杖轻盈旋身起舞，巫女宽袖与银白双马尾飘飞，神态端庄肃穆",
-    "camera": "full body, three-quarter view",
+    "action": "轻盈沉步旋身起舞，双手稳执挂满金铃的神乐木杖向侧方挥洒清响，神态端庄肃穆凝望前侧灯火",
+    "camera": "横向宽幅庄重侧景，浅景深虚化前景桧木栏杆与远处鸟居，暖红篝火光晕对比深蓝夜幕，电影景深",
     "category": "神职奉纳",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
@@ -20,27 +20,43 @@
     "mood": "神圣高洁",
     "negativeTokens": [],
     "outfitId": "shrine_maiden",
-    "promptProse": "Captured in a majestic three-quarter full-body shot on the open-air cypress kagura stage of the mountain shrine at night, Yoshino spins gracefully with both hands lifting a golden kagura bell staff as her wide red-and-white sleeves and silver twintails arc through the air, her gaze solemn and pure. Blazing iron fire-cage light meets cool full-moon silver across the timber stage.",
+    "promptProse": "She turns gracefully through a low poised ceremonial step across the hinoki platform, lifting a brass-belled wooden ritual staff steadily with both hands as tiny glints trail across the chimes while her serene, dignified gaze focuses ahead past the lights. Smooth pale cypress floorboards gleam softly with flickering reflections cast by iron fire baskets positioned neatly near the balustrade corners. Vermilion shrine pillars and sweeping dark-tiled eaves frame the elevated stage against dense midnight cedar groves rising up the hillside. Suspended paper lanterns sway lightly under the wooden roof overhang, filling the crisp night air with drifting amber dust. Warm crackling brazier orange contrasts vividly with cool deep indigo forest shadows, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "open-air cypress shrine stage",
-      "iron bonfire cages",
-      "dancing",
-      "twirling motion",
-      "holding golden kagura bell staff",
-      "both hands",
-      "flowing wide miko sleeves",
-      "flying twintails",
-      "dignified solemn gaze",
-      "night",
-      "full moon",
-      "rich golden-red bonfire light",
-      "cool silver moonlight",
+      "shrine stage",
+      "ceremonial dance",
+      "bell staff",
+      "hinoki wood",
+      "iron fire basket",
+      "vermilion pillars",
+      "paper lanterns",
+      "cedar forest",
+      "dignified expression",
+      "graceful turn",
+      "looking aside",
+      "night ritual",
+      "warm firelight",
+      "sweeping eaves",
+      "floating embers",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
       "warm cool contrast",
-      "full body",
-      "three-quarter view",
-      "depth of field"
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shrine_stage",
       "kagura_dance",
@@ -56,6 +72,41 @@
     "title": "朝武芳乃 · 神乐殿前的金铃奉纳舞",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a majestic three-quarter full-body shot on a night shrine cypress stage, she twirls holding a golden kagura bell staff in both hands with flying sleeves and solemn grace between blazing bonfires and cool moonlight."
+    "animaCaption": "A woman pivots gracefully through a ceremonial step on a wide wooden shrine stage, holding a brass-belled ritual staff steadily with both hands while keeping her dignified gaze directed off to the side. Polished cypress planks reflect warm dancing light from glowing iron fire baskets bordering the railing. Tall vermilion pillars and dark cedar trees encircle the open night sanctuary beneath hanging paper lanterns. Warm amber firelight contrasts richly with cool midnight shadows in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall vermilion shrine pillar beside dark cypress eaves",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing iron fire basket radiating warm amber sparks",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a string of glowing paper lanterns hanging beneath the roof",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

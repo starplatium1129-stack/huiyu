@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 35,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_04",
     "title": "八重神子 · 神樱月下的宫司花约",
@@ -80,28 +80,28 @@
       {
         "caption": "slender scroll-like bouquet of pale blossoms held in both hands",
         "bbox": [
-          0.46,
-          0.44,
-          0.68,
-          0.66
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "weathered stone shrine lantern glowing warmly with amber flame",
         "bbox": [
-          0.26,
-          0.04,
-          0.78,
-          0.26
+          0.2,
+          0.01,
+          0.58,
+          0.28
         ]
       },
       {
         "caption": "blooming sakura branches releasing drifting pink twilight petals",
         "bbox": [
-          0.02,
-          0.14,
-          0.36,
-          0.96
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

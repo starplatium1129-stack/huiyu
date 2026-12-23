@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_choir_sheet",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2922,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "archetto_arknights_choir_sheet",
     "characterId": "archetto_arknights",
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "mechanical metronome and open violin case on bench",
+        "caption": "mechanical metronome",
         "bbox": [
           0.58,
           0.06,

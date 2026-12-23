@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_couch_cowgirl_paw_straddle",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1099,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cheshire_r18_couch_cowgirl_paw_straddle",
     "title": "柴郡 · 绒面沙发扶手上的娇憨依偎",
@@ -16,10 +16,10 @@
     ],
     "description": "成年柴郡独自跨坐沙发扶手，白蕾丝女仆比基尼松开，一手抓靠背、一手在腿间自抚。",
     "location": "暮光柔和的私密休息室天鹅绒大沙发",
-    "action": "跪靠在天鹅绒沙发扶手上轻晃猫耳与蓬松长尾，指尖轻戳软垫偏头望向窗边暖光浅笑",
+    "action": "跪靠在天鹅绒沙发扶手上轻晃蓬松长尾，指尖轻戳软垫偏头望向窗边暖光浅笑",
     "timeOfDay": "黄昏",
     "lighting": "遮光窗帘缝隙透入的一抹浓金落日余晖映照在雪肤与猫耳上",
-    "camera": "Playful angled lounge frame highlighting the plush velvet couch curves and warm amber sunset beams.",
+    "camera": "竖构图微侧近景，展现天鹅绒质感与暮光暖影纵深",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -33,37 +33,41 @@
       "smile",
       "heavy_blush"
     ],
-    "promptProse": "She kneels playfully atop the broad cushioned armrest of a plush velvet sofa inside a quiet lounge bathed in late afternoon dusk. Leaning forward with both hands pressed gently into the soft dark upholstery, she sways her fluffy tail in airy contentment as she gazes sideways toward the sunlit window. Golden sunset beams slice diagonally across polished wood paneling, illuminating drifting dust motes and warm burgundy highlights on the tufted backrest. A small round side table holds a glass carafe and a vase of pale blossoms beside the couch. The cozy private parlor radiates affectionate feline charm, rich velvety textures, and glowing twilight stillness.",
+    "promptProse": "She kneels playfully against the plush armrest of a deep velvet sofa, letting her fingertip press softly into the tufted cushion while tilting her head with a warm gentle smile toward glowing twilight filtering from the distant window. Overhead, molded ceiling plaster frames soft golden dusk light grazing the top curve of the lounge wall. Subtle velvet highlights shimmer down the tall fluted chairback shadows behind her shoulders. Along the bottom frame, deep crushed velvet upholstery meets a turned dark walnut sofa leg resting on patterned parquet flooring. Warm amber dusk rays contrast cleanly with rich cool plum shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "kneeling",
-      "velvet sofa",
-      "sofa armrest",
-      "fluffy tail",
-      "playful smile",
-      "looking at window",
-      "private lounge",
-      "tufted backrest",
-      "wood paneling",
-      "sunset rays",
-      "dust motes",
-      "side table",
-      "glass carafe",
-      "flower vase",
-      "dusk",
-      "indoor",
-      "warm amber light",
-      "burgundy palette",
-      "rim lighting",
-      "soft shadows",
-      "cozy parlor",
-      "plush texture",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "kneeling on sofa",
+      "velvet armrest",
+      "pressing cushion",
+      "head tilted",
+      "gentle smile",
+      "off-camera gaze",
+      "window light",
+      "twilight lounge",
+      "dusk atmosphere",
+      "molded ceiling",
+      "cream wall",
+      "tufted velvet",
+      "walnut sofa leg",
+      "parquet flooring",
+      "warm amber dusk",
+      "cool plum shadow",
       "shallow depth of field",
-      "affectionate mood"
+      "candid portrait",
+      "side angle",
+      "playful grace",
+      "plush texture",
+      "cozy luxury",
+      "soft glow",
+      "clean composition",
+      "warm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -79,40 +83,40 @@
       "masturbation"
     ],
     "nsfwProse": "Her white lace-trimmed maid bikini is loosened off her bare breasts and pulled aside at the hip, while her other white-gloved hand works between her parted thighs.",
-    "animaCaption": "Inside a warm velvet-furnished parlor at sunset, she perches playfully on the cushioned seat of a deep tufted sofa. Her fingers sink gently into the soft armrest while her fluffy tail curls upward in happy motion against the warm backlight. She tilts her head toward the golden window rays with a bright, affectionate smile catching amber reflections. A low side table with a glass pitcher and modest flower vase sits softly blurred in the quiet corner. Plush textures, rich dusk palette, warm rim lighting, intimate playful mood, clean diagonal framing.",
+    "animaCaption": "Kneeling comfortably against a plush velvet sofa armrest, she lightly taps the soft cushion and turns her head with a bright gentle smile toward warm window twilight. Above, molded cream ceiling edges catch soft golden evening light. Along the lower floor, deep velvet upholstery borders a dark walnut sofa leg over warm parquet planks. Warm dusk light meets cool plum lounge shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep tufted velvet sofa spanning the warm parlor",
+        "caption": "molded cream plaster ceiling border catching soft golden dusk light",
         "bbox": [
-          0.42,
+          0.01,
           0.04,
-          0.96,
-          0.94
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall sunlit window streaming amber sunset beams",
+        "caption": "turned dark walnut sofa leg anchored over patterned parquet flooring",
         "bbox": [
-          0.06,
-          0.72,
-          0.56,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "small round side table with glass carafe and flowers",
+        "caption": "plush tufted velvet cushion edge resting cleanly on the lower seat",
         "bbox": [
-          0.56,
-          0.04,
-          0.92,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

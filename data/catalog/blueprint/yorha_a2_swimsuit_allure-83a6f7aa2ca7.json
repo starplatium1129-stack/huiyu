@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3426,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yorha_a2_swimsuit_allure",
     "characterId": "yorha_a2",
     "title": "A2 · 孤峰断崖的风蚀凝望",
     "category": "夏日海滩",
-    "action": "盘腿坐在悬崖最顶端突出的岩角上，任凭狂暴海风撕扯着未加修剪的蓬松银长发，单手漫不经心地托着下巴，泛着微弱幽光的眼眸冷漠地扫过翻滚的浪潮，嘴角带着不屑的弧度",
-    "location": "俯瞰狂暴海面的风蚀悬崖孤石顶端",
+    "action": "盘腿坐在悬崖突出的平岩上，单手漫不经心托着下巴，清冷目光扫过远方翻滚的浪潮。",
+    "location": "黄昏俯瞰翻滚海面的风蚀悬崖孤石顶端",
     "timeOfDay": "黄昏",
     "lighting": "暴风雨前夕浓烈暗沉的紫红晚霞与金红裂缝",
-    "camera": "极富野性张力的侧面仰角，狂风撕扯长发，悬崖直坠怒海",
+    "camera": "竖幅抓拍构图，人物偏左，右侧暮色海面与海崖峭壁形成层次，浅景深虚化远景。",
     "mood": "狂野叛逆、孤狼独行、嘴硬心软的冷峻",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "悬崖孤绝如刃，怒涛拍岸。A2身着荒野叛逆战损碳纤挂脖分体泳衣，盘坐在突出悬崖的岩角边缘。狂风呼啸着撕扯她的银白色蓬松长发，泛着微弱荧光的眼眸俯瞰着汹涌大海。她单手托腮，冷酷而叛逆地挑起眉梢，即便面对狂暴风浪与末日荒野，亦如孤狼般傲然独立。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,30 +37,89 @@
       "lone_wolf"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
       "cross-legged",
-      "black bikini",
-      "tattered cloth",
-      "hand on chin",
-      "scowl",
-      "wind",
-      "floating hair",
-      "cliff",
-      "stormy ocean",
-      "sunset",
-      "dramatic lighting",
-      "cowboy shot",
-      "from side",
-      "low angle"
+      "cliff ledge",
+      "chin in hand",
+      "cool gaze",
+      "looking away",
+      "off-camera gaze",
+      "dusk",
+      "sea cliff",
+      "storm clouds",
+      "ocean waves",
+      "coastal grass",
+      "granite rock",
+      "windy",
+      "solitary",
+      "dramatic sky",
+      "high altitude",
+      "warm amber sunset",
+      "cool slate ocean",
+      "warm cool contrast",
+      "intense",
+      "atmospheric",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "A2 perched insolently atop a jagged, windswept sea precipice high above thrashing ocean waves before an incoming storm. She wears a battle-scarred carbon-fiber textured bikini in charcoal and weathered silver with asymmetric ragged fabric wraps. Resting her chin on her hand while the tempestuous gale whips her unkempt silver mane wildly, she scowls down at the storm with untamed, indomitable defiance.",
-    "animaCaption": "Perched cross-legged on a jagged cliff edge in a weathered charcoal bikini and ragged wraps, she props her chin on one hand with a fierce scowl in the gale. Crimson-gold storm sunset breaks over the dark ocean below.",
+    "promptProse": "She sits cross-legged calmly atop a jagged flat granite cliff ledge, resting her right elbow solidly on her knee while propping her chin lazily in her hand, looking coolly off to the right across stormy waves. High above, dramatic amber sunset streaks cut boldly across brooding indigo storm clouds sweeping over the sea. To the mid-right, sheer dark sea cliffs plunge steeply into churning white surf far below the dizzying ledge. Lower right features hardy windswept blades of dry grass rooted tightly inside cracks along rough weathered granite. Warm copper sunset highlights contrast starkly against cool dark slate ocean shadows in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits cross-legged calmly atop a windswept rocky cliff edge at dusk, propping one elbow firmly on her knee to rest her chin in her hand while staring indifferently out toward rolling ocean waves. Heavy evening clouds glow copper along the upper horizon. To the right, jagged cliff walls drop swiftly into white surf above hardy coastal grass clinging to rough granite rock. Warm sunset firelight balances cool slate sea shadows. Vertical candid framing with shallow depth of field and blurred background.",
     "nsfwTokens": [
       "midriff",
       "cleavage",
       "bare shoulders"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "dramatic amber dusk streaks across brooding storm clouds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "jagged coastal rock spire plunging toward frothy ocean",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "windswept dry coastal grass clinging to cliff cracks",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "rough weathered granite ledge surface in foreground",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

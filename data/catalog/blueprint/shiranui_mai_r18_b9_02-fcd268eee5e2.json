@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_r18_b9_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1748,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiranui_mai_r18_b9_02",
     "title": "不知火舞 · 山间秘汤的夜雾折扇",
@@ -12,10 +12,10 @@
     "characterId": "shiranui_mai",
     "description": "静谧的天然岩石温泉笼罩在袅袅夜雾里，她斜倚在光滑温热的黑岩边缘，手中红白折扇轻掩半面笑意，望向山林间飘落的红叶。",
     "location": "后山天然岩石露天温泉",
-    "action": "斜倚在天然岩石温泉光滑微湿的巨石边，一手轻摇红白漆骨折扇扇去面上热气，另一手轻抚漂浮着红叶的水面，侧首微笑望着林梢月光。",
+    "action": "斜倚在天然岩石温泉光滑微湿的巨石边，一手轻摇红白漆骨折扇扇去面上热气，另一手轻抚漂浮着红叶的水面，侧首微笑望着林梢月光",
     "timeOfDay": "night",
     "lighting": "池畔竹筒油灯散发暖橙火光映红水雾与落叶，与高大松林间的清冷青月色交织出幽深层次。",
-    "camera": "微低斜侧角度，透过前景飘升水汽与枫叶枝梢营造静谧秘境感。",
+    "camera": "微低斜侧竖屏抓拍，透过前景水汽与枫叶枝梢营造静谧秘境感",
     "mood": "幽静野趣、温润夜雾、山林秘汤、从容惬意",
     "sceneTags": [
       "wet",
@@ -30,39 +30,41 @@
       "folding_fan",
       "steam"
     ],
-    "promptProse": "She leans against a dark volcanic boulder edging a secluded mountain hot spring at night, fanning drifting steam with a vermilion folding fan while skimming warm mineral water with her other hand, her calm gaze turned toward moonlit maple branches. Nearby rest a cedar bath bucket with copper hoops, a floating bamboo tray carrying a ceramic sake flask, and two shallow earthenware cups. Forest details line the stone, including damp scarlet maple leaves, curling vapor hovering over ripples, and smooth river pebbles along the waterline. A bamboo fence screens glowing paper lanterns on the left, misty cedar woods rise on the right, and mountain ridges silhouette beneath stars behind her. Warm lantern light contrasts cool slate-blue moonlight across swirling mist, from a candid low angle.",
+    "promptProse": "She leans lazily beside a smooth damp boulder rim inside the natural mountain hot spring, waving an open red-and-white lacquered fan gently to cool steam while her other hand brushes floating maple leaves off-camera. Overhead arch graceful dark mountain maple boughs lit subtly by crisp silver moonlight above curling steam. In the lower left glow mossy river boulders catching warm amber glints from a hidden bamboo torch. Across the lower right ripple deep emerald spring waters carrying scattered bright crimson autumn maple leaves. Warm torch amber plays against crisp moonlit mountain blues in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "mountain outdoor hot spring",
-      "natural volcanic boulders",
-      "leaning on wet rock",
-      "off-camera gaze",
-      "looking at moonlit maples",
-      "vermilion folding fan",
-      "fanning warm steam",
-      "fingers skimming water",
-      "cedar bath bucket",
-      "copper bucket hoops",
-      "floating bamboo tray",
-      "ceramic sake flask",
-      "earthenware sake cups",
-      "damp scarlet maple leaves",
-      "glistening river pebbles",
-      "bamboo privacy fence",
-      "glowing paper lanterns",
-      "misty cedar forest",
-      "mountain ridge silhouette",
-      "starry night sky",
-      "swirling hot spring mist",
-      "warm flickering lantern light",
-      "cool slate-blue moonlight",
-      "warm cool contrast",
-      "serene secluded mood",
-      "candid low angle",
-      "maple branch foreground",
-      "cinematic night lighting"
+      "1girl",
+      "solo",
+      "leaning back",
+      "waving folding fan",
+      "touching water",
+      "smiling",
+      "looking sideways",
+      "mountain hot spring",
+      "natural boulder",
+      "maple branches",
+      "crimson autumn leaves",
+      "floating leaves",
+      "rising steam",
+      "mossy stones",
+      "bamboo torch glow",
+      "emerald spring water",
+      "silver moonlight",
+      "cool mountain air",
+      "secluded nature",
+      "warm amber glint",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "wet rock texture",
+      "serene night",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,38 +80,38 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She leans against a smooth dark boulder at a secluded mountain hot spring at night, gently fanning drifting steam with a vermilion folding fan while skimming warm water and gazing at moonlit maple branches. A cedar bucket, a floating bamboo tray, a sake flask, and earthenware cups rest nearby. Details include scarlet maple leaves, curling mist, and glistening pebbles. A bamboo fence with glowing lanterns stands left, misty cedar woods rise right, and mountain ridges sit beneath stars behind her. Warm lantern light contrasts cool moonlight across swirling steam in a candid low angle.",
+    "animaCaption": "Resting comfortably against smooth wet boulders inside a secluded mountain spring, she waves a lacquered fan lightly through steam while touching drifting crimson maple leaves. Graceful moonlit maple boughs arch cleanly overhead through curling mist. Mossy dark stones catch hidden amber torchlight at the lower left beside emerald water dotted with autumn leaves. Warm golden highlights offset cool mountain night air inside a tranquil vertical candid perspective using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "floating bamboo tray with sake flask and cups",
+        "caption": "moonlit dark mountain maple boughs arching cleanly above curling steam",
         "bbox": [
-          0.58,
-          0.56,
-          0.9,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "bamboo fence with glowing paper lanterns",
+        "caption": "mossy dark river boulders catching warm amber bamboo torchlight",
         "bbox": [
-          0.08,
-          0.02,
-          0.62,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "misty cedar forest under starry night sky",
+        "caption": "emerald hot spring ripples carrying scattered crimson autumn maple leaves",
         "bbox": [
-          0.06,
-          0.64,
-          0.56,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

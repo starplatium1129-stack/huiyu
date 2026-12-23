@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_shopping_street",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 153,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "tohsaka_rin_shopping_street",
-    "title": "远坂凛 · 逛街战利品",
+    "title": "远坂凛 · 傍晚商业街的得意战利品",
     "category": "现代日常",
     "characterId": "tohsaka_rin",
     "description": "傍晚的冬木商业街上，凛穿酒红色纽扣开衫、奶油白上衣与黑灰格纹百褶中裙，双手各拎一个纸购物袋，迈步回头得意地扬起下巴。近处石砖与她摆动的裙褶清楚可见，旁边橱窗的围巾展示台和鞋架接向更远的店面；一条侧巷从玻璃立面之间露出来。夕照从左后方照在发带与纸袋折边，右侧橱窗暖灯照亮脸颊和开衫纽扣，袋子在砖面留下略长的斜影，玻璃里只保留模糊反光——「今天陪我逛街的表现勉强算你及格！待会儿作为奖励，本小姐亲自请你去吃最顶级的意式冰淇淋！」",
-    "location": "冬木市商业街，围巾与鞋履橱窗沿石砖人行道通向侧巷",
-    "action": "双手各拎纸购物袋快步走，回头扬下巴露出得意浅笑。",
+    "location": "傍晚灯火初上的商业街石砖人行道",
+    "action": "在长椅边轻步回身，双手稳稳拎着纸质购物袋，扬起下巴带着得意浅笑望向侧前方。",
     "timeOfDay": "傍晚",
     "lighting": "sunset from the back left with warm shop-window light from the right",
-    "camera": "cowboy shot, eye level, landscape view with bags and storefronts visible",
+    "camera": "竖幅抓拍构图，人物偏右，左侧橱窗暖光与石砖路面形成纵深，浅景深虚化远景。",
     "mood": "满足得意",
     "sceneTags": [
       "shopping_street",
@@ -32,28 +32,91 @@
       "shop_window_light",
       "medium_shot"
     ],
-    "promptProse": "Rin walks along the stone-paved shopping street and looks back proudly, a paper bag in each hand. Golden-hour light from behind her left rims the paper folds, while the shop window on her right warms her cheek and cardigan buttons; the bags cast long slanted shadows on the paving.",
+    "promptProse": "She perches half-seated along the edge of a low stone planter beside the walkway, holding a pair of crisp paper shopping bag handles steady at her sides while tossing her head proudly off to the left. High above, vintage iron streetlamps illuminate the darkening evening sky along a tidy brick shopping promenade. To the mid-left, softly glowing storefront display glass reflects twilight blue across blurred interior mannequins. Lower left displays a tidy extra kraft bag beside smooth dusk-lit paving stones stretching along the quiet lane. Warm golden window light balances cool twilight indigo across the street in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "shopping bags",
-      "walking",
-      "looking back",
-      "street",
-      "cowboy shot",
-      "holding bags",
-      "both hands",
+      "1girl",
+      "solo",
+      "perched",
+      "stone ledge",
+      "holding shopping bag",
       "proud smile",
-      "rim light",
-      "shop light",
-      "long shadow"
+      "looking back",
+      "looking away",
+      "off-camera gaze",
+      "evening",
+      "shopping street",
+      "streetlamps",
+      "storefront",
+      "brick sidewalk",
+      "paper bag",
+      "twilight",
+      "city promenade",
+      "warm window light",
+      "cool dusk",
+      "warm cool contrast",
+      "lively",
+      "autumn evening",
+      "shallow depth of field",
+      "depth of field",
+      "candid",
+      "city lights",
+      "reflections",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "brand lettering"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "outfitId": "sfw_city_red_cardigan",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "A bag hangs from each hand as she looks back, sunlight behind her left and shop light at her right."
+    "animaCaption": "She rests lightly on a low stone ledge along an evening brick promenade, holding paper shopping bag handles neatly at her sides while turning her chin up with a proud cheerful smile toward off-camera shopfronts. Vintage streetlamps glow overhead against a fading indigo sky. To the left, warmly lit storefront glass spills golden light across damp paving bricks and a spare kraft bag resting below. Amber window glow offsets cool dusk shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing wrought-iron streetlamps lining the evening arcade",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "lit storefront glass display casting soft amber sheen",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked kraft paper shopping bag resting beside the bench",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "damp dusk brick sidewalk reflecting golden shop light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

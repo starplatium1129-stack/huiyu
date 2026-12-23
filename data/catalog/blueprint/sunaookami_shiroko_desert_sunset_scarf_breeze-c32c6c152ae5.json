@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_desert_sunset_scarf_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2677,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sunaookami_shiroko_desert_sunset_scarf_breeze",
     "characterId": "sunaookami_shiroko",
@@ -80,28 +80,28 @@
       {
         "caption": "weathered concrete rooftop parapet",
         "bbox": [
-          0.58,
-          0,
-          0.96,
-          0.98
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "endless rolling desert sand dunes at sunset",
         "bbox": [
-          0.16,
-          0,
-          0.6,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
         "caption": "rusted rooftop fence post",
         "bbox": [
-          0.06,
-          0.72,
-          0.64,
-          0.92
+          0.22,
+          0.58,
+          0.52,
+          0.99
         ]
       }
     ]

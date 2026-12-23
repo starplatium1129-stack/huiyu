@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_studio_scrolls",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 572,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "侧卧于宽大软榻上，单手轻支面颊，另一手指尖凝着淡淡墨痕悬于宣纸画卷上方，金色眼眸含笑垂望卷面山水",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "low oblique framing across the tatami floor and unrolled ink scrolls toward the softly lit jade-dark couch",
+    "camera": "竖幅偏右构图，将人物安置在右侧软榻纵轴，左侧留给立式灯笼与砚台画具，虚化上方挂轴与前景草席纹理",
     "category": "成人",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -30,38 +30,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_ink_robe",
-    "promptProse": "She reclines gracefully on her side across a wide dark jade daybed inside a quiet traditional painter's pavilion late at night. One arm props her cheek gently while her opposite hand drifts above an unrolled silk scroll, trailing faint wisps of dark ink into the air. Her golden eyes curve in a tranquil, knowing smile as she gazes down at the half-finished mountain brushstrokes instead of outward. Layered ink scrolls, porcelain brush washers, carved inkstones, and a flickering paper floor lantern cluster neatly across the woven tatami floor. Warm lantern amber mingles with cool moonlight seeping through the wooden lattice screen, lending an ethereal, timeless hush to the studio.",
+    "promptProse": "She reclines on her side along a wide low daybed, propping her cheek against one palm while her other hand hovers above a spread paper scroll with faint ink tinting her fingertips and a soft amused gaze fixed downward. Above stretches a dark timber ceiling hung with narrow vertical hanging scrolls in muted ink tones. On the middle left stands a slender wooden lantern screen radiating dim warm light across tatami mats, while lower down rests a carved stone brush holder grounded on a dark tray. Below along the bottom spans a painted landscape scroll curling gently at its wooden roller. Warm lantern light contrasts against cool indigo night shadows from a candid vertical portrait angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "reclining on side",
       "propping cheek",
       "hovering hand",
-      "floating ink wisps",
-      "golden eyes",
-      "soft smile",
-      "looking down",
-      "traditional studio",
-      "tatami floor",
-      "dark daybed",
-      "unrolled scrolls",
-      "calligraphy brushes",
-      "inkstone",
-      "porcelain dish",
-      "paper lantern",
-      "wooden lattice screen",
-      "moonlight",
+      "gentle smile",
+      "downcast gaze",
+      "off-camera gaze",
+      "low daybed",
+      "tatami mat",
+      "paper scroll",
+      "hanging scrolls",
+      "wooden rafters",
+      "lattice lamp",
+      "brush holder",
+      "wooden roller",
+      "ink studio",
+      "midnight",
       "warm amber glow",
-      "night",
-      "cool blue contrast",
-      "ethereal atmosphere",
-      "ink wash motif",
-      "low angle",
-      "oblique composition",
-      "serene mood",
-      "soft shadows"
+      "cool indigo shadows",
+      "traditional room",
+      "indoors",
+      "right-weighted frame",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "ink_dimension",
@@ -76,39 +78,48 @@
     ],
     "timeOfDay": "深夜",
     "title": "夕 · 墨夜画阁的静谧卧笔",
-    "animaCaption": "Late at night inside a serene painter's studio, she reclines on her side atop a dark jade daybed while resting her cheek on one hand. Her other fingers hover over an unrolled parchment scroll as delicate dark ink wisps curl lazily upward. She looks downward at the painted mountains with a soft, amused smile in her golden eyes. Stacked scrolls, stone inkwells, wooden brush racks, and a glowing paper lantern fill the tatami room around her. Warm amber lantern light contrasts gently with cool blue moonlight filtering through the lattice screens.",
+    "animaCaption": "She reclines gracefully on her side across a low cushioned daybed, cheek resting on one palm as her opposite fingertips hover lightly above an unfurled ink scroll with a gentle smile aimed downward. Above, dark rafters support vertical hanging scrolls in faded gray ink. Along the left side stands a tall wooden lattice lamp beside a stone brush rest. At the bottom lies a curling landscape scroll across smooth tatami mats. Amber lamp glow balances cool midnight shadows in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.78,
-      0.78
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "unrolled silk ink scroll on the daybed",
+        "caption": "dark wooden rafters supporting narrow hanging ink scrolls",
         "bbox": [
-          0.58,
-          0.28,
-          0.9,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing paper floor lantern",
+        "caption": "tall wooden lattice floor lamp emitting soft glow",
         "bbox": [
-          0.22,
-          0.78,
-          0.62,
-          0.94
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "wooden lattice screen with moonlight",
+        "caption": "carved stone brush holder resting on dark tray",
         "bbox": [
-          0.02,
-          0.04,
-          0.48,
-          0.66
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "unfurled paper scroll curling at its wooden roller",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

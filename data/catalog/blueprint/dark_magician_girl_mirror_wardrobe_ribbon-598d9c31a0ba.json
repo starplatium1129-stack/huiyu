@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_mirror_wardrobe_ribbon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19110,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "dark_magician_girl_mirror_wardrobe_ribbon",
     "characterId": "dark_magician_girl",
     "title": "黑魔导女孩 · 暖灯梳妆镜前",
     "category": "私密内衣",
-    "action": "坐于雕花梳妆台前软凳上，指尖轻理桌面蓝粉晶饰发带，垂眸凝视暖灯镜面",
+    "action": "坐于雕花梳妆台前软凳上，指尖轻抚台面精致水晶小瓶，垂眸凝视暖灯镜面",
     "location": "铺着柔绒地毯的典雅法式魔导更衣间",
     "timeOfDay": "夜晚",
     "lighting": "梳妆镜环绕暖黄灯泡柔光，与窗外深邃午夜蓝光形成温馨反差",
-    "camera": "略高三四分广角构图，借雕花镜面呈现双层空间景深，横图构图",
+    "camera": "竖构图侧面微俯近景，凸显暖灯镜面与柔绒地毯层次",
     "mood": "柔美、私密、精致梦幻",
     "adult": false,
     "sampleRating": "R15",
@@ -23,7 +23,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "夜间铺着柔绒地毯的法式魔导更衣室内，黑魔导女孩坐在雕花软凳上，轻轻抚弄梳妆台前的金属发卡与晶饰丝带，低眸注视镜中柔光。",
     "outfitId": "velvet_silk_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -40,77 +40,77 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on stool",
       "vanity stool",
-      "looking down",
-      "gilded mirror",
-      "mirror reflection",
-      "ornate vanity",
-      "satin hair tie",
-      "perfume bottles",
-      "trinket tray",
-      "star pins",
-      "jewelry box",
-      "hand mirror",
-      "powder dust",
-      "velvet rug",
-      "plush drapes",
-      "arched window",
-      "recessed shelves",
-      "apothecary jars",
-      "glowing bulbs",
-      "warm vanity light",
-      "cool moonlight",
-      "soft shadows",
-      "intimate mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "ornate dressing room"
+      "touching crystal bottle",
+      "marble tabletop",
+      "eyes lowered",
+      "off-camera gaze",
+      "dressing room",
+      "nighttime",
+      "arched gilded mirror",
+      "warm vanity bulbs",
+      "cream wall paneling",
+      "soft drapery",
+      "plush carpet",
+      "curved stool leg",
+      "warm pearly glow",
+      "cool lavender shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "classic elegance",
+      "quiet evening",
+      "gentle poise",
+      "clean textures",
+      "soft lighting",
+      "cozy charm"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Dark Magician Girl sits sideways on a tufted velvet vanity stool before the ornate gilded mirror, smoothing a curled blue-and-pink satin hair tie across her fingers while looking down into the warm glowing reflection. Cut glass perfume bottles, a brass trinket tray filled with star pins, and an open ivory jewelry box clutter the marble tabletop near her elbow. Dusted powder specks haze the edge of a ceramic saucer, a loose pearl bead rests caught on the rug fringe, and a small hand mirror lies tilted face-up beside the lamp cord. Heavy tasseled midnight drapes frame a dark arched window to the left, while carved recessed shelves display stacked wooden hatboxes and glowing apothecary jars on the right. Golden bulb glow contrasts softly against cool moonlight edging the windowpane as faint dust sparkles in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "Dark Magician Girl sits on a velvet vanity stool before a gilded mirror, smoothing a satin hair tie while looking down into the reflection. Perfume bottles, a brass trinket tray, and an open jewelry box sit across the marble vanity. Light powder dust, a stray pearl on the rug, and a tilted hand mirror clutter the edge. Heavy drapes frame a dark window to the left, while recessed shelves hold glowing glass jars on the right. Warm vanity bulbs contrast with cool moonlight in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits poised atop a cushioned carved dressing-table stool, brushing her fingertips delicately against a tiny cut-crystal perfume bottle resting cleanly on the marble vanity edge while gazing downward softly into the warm-lit mirror. Overhead, an arched gilded mirror frame reflects soft blush cream wall paneling crowned by warm glass vanity bulbs glowing gently. Subtle pale drapery folds descend cleanly along the rear dressing room corner out of focus. Below the curved cream stool legs, thick velvet-soft rose-beige carpeting rests smoothly across the bottom frame border. Warm pearly bulb glow balances cool delicate lavender shadows at a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Seated gracefully on a padded carved vanity stool, she touches a small crystal bottle resting on the marble dresser edge with her gaze lowered calmly toward the softly lit mirror. Above, a gilded arched mirror crest reflects warm glowing bulbs against pale paneled walls. Along the lower edge, curved wooden stool legs sink gently into plush rose-beige carpeting. Warm pearly lamp tones balance cool soft lavender shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.32,
-      0.89,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cut glass perfume bottles and brass trinket tray on vanity",
+        "caption": "arched gilded mirror crest glowing beneath warm frosted vanity bulbs",
         "bbox": [
-          0.5,
-          0.08,
-          0.74,
-          0.32
-        ]
-      },
-      {
-        "caption": "ornate gilded mirror frame glowing with warm vanity bulbs",
-        "bbox": [
-          0.06,
-          0.14,
-          0.48,
-          0.56
-        ]
-      },
-      {
-        "caption": "glowing apothecary glass jars on carved wall shelves",
-        "bbox": [
-          0.22,
-          0.74,
-          0.64,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "thick plush rose-beige carpet corner resting flat along the floor",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "curved cream wooden stool leg planted softly on velvet-like carpet",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

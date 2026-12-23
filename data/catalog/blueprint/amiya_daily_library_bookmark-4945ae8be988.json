@@ -1,50 +1,52 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_library_bookmark",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1997,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amiya_daily_library_bookmark",
     "title": "阿米娅 · 阅读室的午后喘息",
     "description": "休息日午后的舰上阅读室里，她坐在柔软的扶手沙发上合起夹好书签的旧书，安静偏头望向舷窗外流动的云层。",
     "promptTokens": [
-      "sitting in lounge chair",
-      "holding closed book",
-      "looking out window",
+      "1girl",
+      "solo",
+      "seated",
+      "sofa",
+      "resting",
+      "holding book",
+      "closed hardcover",
+      "looking away",
       "off-camera gaze",
-      "sci-fi reading lounge",
-      "teal armchair",
+      "peaceful expression",
+      "reading lounge",
+      "afternoon",
+      "steel ceiling",
+      "recessed lamps",
+      "oval porthole",
+      "bookshelves",
+      "bulkhead panels",
       "paper bookmark",
-      "panoramic viewport",
-      "rounded side table",
-      "white porcelain teapot",
-      "glass coaster",
-      "folded soft blanket",
-      "wooden pencil",
-      "pocket notebook",
-      "tea sachet",
-      "brushed steel panels",
-      "recessed bookshelves",
-      "drifting clouds",
-      "diffused daylight",
-      "warm wall sconces",
-      "peaceful pause",
-      "afternoon rest",
-      "soft shadows",
-      "clean modern sci-fi",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "reflective metal",
-      "quiet interior"
+      "metal side table",
+      "ceramic teacup",
+      "ship interior",
+      "warm reading light",
+      "cool daylight",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "quiet afternoon",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "She settles back into a curved teal lounge chair resting a closed hardcover book with a protruding ribbonless paper bookmark across her lap, looking sideways out the panoramic viewport. A small rounded side table holds a white porcelain teapot and a delicate glass coaster beside a folded soft blanket. A stray pencil, a tucked pocket notebook, and a slightly crumpled tea leaf sachet rest casually near the table rim. Brushed steel wall panels and recessed warm shelf alcoves line the left background, while the wide angled viewport opens onto drifting clouds on the right. Cool airy daylight balances soft recessed ceiling warmth as light glints over brushed metal in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She settles comfortably into a curved teal lounge chair holding a closed book marked with a paper slip, looking out the wide viewport. A small side table supports a white porcelain teapot and glass coaster beside a folded soft blanket. A wooden pencil, a pocket notebook, and a tiny tea sachet sit carelessly on the tabletop. Brushed steel alcoves and book shelves frame the left wall, while bright drifting clouds fill the right viewport. Cool afternoon daylight mixes with soft warm interior sconces in a slightly elevated three-quarter candid wide shot.",
-    "camera": "略高角度侧前方宽景，景深柔美，宽画幅",
-    "recommendedSize": "1536x960",
+    "promptProse": "She leans back comfortably against the cushioned backrest of a reading lounge sofa, holding a closed hardcover book steadily against her lap as her head turns toward the oval viewport outside. Overhead, curved steel ceiling ribs span the quiet shipboard lounge and shelter recessed warm reading lamps casting gentle amber pools downward. Tall dark bookshelves and brushed bulkhead panels flank the vertical composition, framing a bright oval porthole glowing softly with afternoon daylight. Lower down, a closed hardcover volume with a slender paper bookmark rests safely near the cushion edge beside a compact round metal side table holding an empty ceramic teacup. Warm interior lamp pools contrast softly against cool sky light from the porthole in a serene vertical candid view with shallow depth of field.",
+    "animaCaption": "Resting comfortably against a cushioned sofa inside a quiet shipboard reading lounge, she pauses with a closed book held firmly on her lap. Her head turns softly away from the pages to gaze off-camera through a bright oval viewport. Above curve steel ceiling ribs fitted with warm recessed lamps, flanked by orderly dark bookshelves and sleek bulkhead panels. Below, a slim paper bookmark peeks from the book edge beside a round metal side table holding a ceramic teacup. Golden overhead glow contrasts gently with cool daylight streaming through the porthole under shallow depth of field.",
+    "camera": "竖构图平视略偏俯的安静人像取景，以书架与舷窗形成纵深，浅景深烘托午后惬意感",
+    "recommendedSize": "1024x1536",
     "lighting": "宽幅舷窗透入柔和明亮的午后漫射天光，室内金属与木饰面温润",
     "location": "舰上安静的阅读休息室",
     "characterId": "amiya",
@@ -72,36 +74,36 @@
     ],
     "mossCharacterBox": [
       0.18,
-      0.27,
-      0.89,
-      0.65
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "panoramic angled viewport revealing bright drifting sky clouds",
+        "caption": "curved steel ceiling rib lined with recessed warm overhead reading lamps",
         "bbox": [
-          0.06,
-          0.67,
-          0.68,
-          0.97
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rounded side table with white porcelain teapot and notebook",
+        "caption": "closed hardcover volume with a slender paper bookmark peeking from its pages",
         "bbox": [
-          0.6,
+          0.83,
           0.03,
-          0.93,
-          0.27
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "recessed bookshelf alcove built into brushed steel wall",
+        "caption": "compact round metal side table holding an empty ceramic teacup",
         "bbox": [
-          0.08,
-          0.02,
-          0.56,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

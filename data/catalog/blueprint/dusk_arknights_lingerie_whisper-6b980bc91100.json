@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3229,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "dusk_arknights_lingerie_whisper",
     "characterId": "dusk_arknights",
@@ -14,7 +14,7 @@
     "location": "画室铺满整层地板的巨幅山水画卷上",
     "timeOfDay": "深夜",
     "lighting": "悬挂的宣纸灯笼投射下温润微暗的墨黄色烛光，在浓淡交织的真丝睡袍与泼墨山水上形成浑然天成的意境",
-    "camera": "elevated wide studio shot across the sprawling floor scroll showing bold ink mountains, brushes, and cool moonlight windows",
+    "camera": "竖幅高机位俯斜构图，自画室梁柱下方斜摄宣纸中央独坐身影，虚化上方悬垂卷轴与下方砚台墨池，强化纵深水墨意境",
     "mood": "隐逸避世、慵懒孤傲、水墨丹青中的仙家真意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛深处那间从不拉开窗帘的画室。夕穿着一件泼墨渐变斜襟真丝睡袍，毫无拘束地盘坐在铺满整座房间的百米巨幅宣纸上。长长的墨绿发丝与龙角倒映着烛影，脚趾踩在未干的浓淡水墨之中。她单手托腮，另一只手倒提着长毫毛笔，懒洋洋地斜睨着跨过门槛的博士——「吵死了……大半夜不睡跑来本真人的画里做什么？……既然进来了就别踩坏刚画好的山峦。过来坐这儿，替我研墨。」",
     "outfitId": "sumi_cloud_silk_wrap_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -44,71 +44,72 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "painting studio",
-      "giant floor scroll",
-      "cross-legged",
-      "seated",
-      "holding ink brush",
-      "wolf-hair brush",
-      "ink mountain painting",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting cross-legged",
+      "holding brush",
+      "calligraphy brush",
       "aloof expression",
-      "looking down",
-      "slate inkstone",
-      "paperweights",
-      "ceramic water bowl",
-      "rice paper",
+      "downcast gaze",
+      "off-camera gaze",
+      "giant paper scroll",
+      "ink strokes",
+      "studio rafters",
+      "paper lantern",
       "rolled scrolls",
-      "moonlit windows",
-      "silver moonlight",
-      "ink shadows",
-      "wood studio floor",
-      "elevated angle",
-      "wide shot",
-      "monochrome accents",
-      "eastern fantasy",
-      "poetic solitude",
-      "brushwork texture",
-      "quiet night",
-      "refined depth",
-      "artistic atmosphere"
+      "black inkstone",
+      "ceramic bowl",
+      "wood floor",
+      "night studio",
+      "midnight",
+      "warm lantern glow",
+      "cool slate shadows",
+      "traditional aesthetic",
+      "minimalist ink mood",
+      "indoors",
+      "candid high angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "quiet atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged in the broad center of an enormous unpainted rice-paper scroll spread completely across the wooden studio floor. One hand rests casually near her ankle while the other gently suspends a thick wolf-hair ink brush inverted above a ceramic dish, dark ink glistening at its tip. Her aloof expression tilts downward as she studies sweeping black mountain strokes unfolding across the paper around her seat. Beside her lie carved inkstones, stacked paper weights, porcelain water bowls, and half-rolled parchment scrolls catching cool nocturnal window light. Shot from a gentle elevated vantage, the expansive composition turns the artist and her monumental landscape into one tranquil monochrome painting.",
-    "animaCaption": "She sits cross-legged amid a colossal landscape scroll carpeting the studio floor, surrounded by swirling washes of charcoal ink. Holding a heavy calligraphy brush carelessly inverted between her fingertips, she gazes down idly at drying brushwork curving near her knees. Carved slate inkstones, brass paperweights, and ceramic rinse bowls cluster softly along the raw paper borders. Cool moonlight spills from tall latticed windows above, blending pale silver highlights with deep velvety ink shadows across the floorboards. The elevated wide frame evokes poetic artistic solitude, fluid brushwork motion, and quiet eastern fantasy elegance.",
+    "promptProse": "She sits cross-legged across the center of an expansive paper scroll laid flat over the floor, holding an ink-dipped brush inverted lightly between her fingers while her aloof gaze drifts down toward fresh dark brushmarks. High above hang wooden studio rafters lined with dangling paper lanterns and rolled calligraphy scrolls. Down at the lower left sits a carved black inkstone grounded solidly beside the wide scroll edge. Near the lower right edge rests a ceramic water dish gleaming softly against pale wood floorboards. Warm lantern glow contrasts sharply with cool slate ink shadows, composed in a candid vertical high-angle frame with shallow depth of field.",
+    "animaCaption": "She sits cross-legged upon a vast painted scroll spread across the studio floor, tilting an ink-stained brush gently in her hand as her sleepy, aloof eyes examine fresh dark strokes below. Overhead, dark wooden rafters suspend pale paper lanterns and bundled scrolls. Below on the left sits a carved inkstone beside the scroll margin, and on the right rests a smooth ceramic rinse bowl on wooden planks. Warm paper-lantern glow meets cool ink shadows in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.22,
-      0.28,
+      0.18,
+      0.14,
       0.82,
-      0.64
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "enormous rice-paper landscape scroll painted with bold charcoal ink washes",
+        "caption": "wooden studio rafters with hanging pale paper lantern",
         "bbox": [
-          0.44,
-          0.02,
-          0.98,
-          0.98
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "carved slate inkstone beside porcelain rinse bowl and rolled paper scrolls",
+        "caption": "carved black inkstone resting beside painted scroll edge",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "heavy wolf-hair ink brush suspended lightly above the drying paper edge",
+        "caption": "glazed ceramic water bowl sitting on wood floorboards",
         "bbox": [
-          0.42,
-          0.5,
-          0.6,
-          0.6
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

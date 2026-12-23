@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc08",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3308,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在雕花木屏风旁软凳上低头整理丝带与圣物盒",
     "adult": false,
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "caption": "side table with dried lavender jar and silver snuffer",
+        "caption": "side table with dried lavender jar",
         "bbox": [
           0.56,
           0.64,

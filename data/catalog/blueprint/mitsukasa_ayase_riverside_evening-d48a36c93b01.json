@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_riverside_evening",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2439,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mitsukasa_ayase_riverside_evening",
     "characterId": "mitsukasa_ayase",
@@ -80,28 +80,28 @@
       {
         "caption": "a low weathered concrete riverside railing lining the embankment",
         "bbox": [
-          0.56,
-          0.02,
-          0.94,
-          0.88
+          0.62,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "a glowing river surface reflecting amber dusk clouds beneath a distant bridge",
         "bbox": [
-          0.28,
-          0.56,
-          0.66,
-          0.98
+          0.24,
+          0.62,
+          0.6,
+          0.99
         ]
       },
       {
         "caption": "wild embankment grasses swaying along the edge of the paved walkway",
         "bbox": [
-          0.64,
-          0.02,
-          0.98,
-          0.3
+          0.24,
+          0.01,
+          0.6,
+          0.26
         ]
       }
     ]

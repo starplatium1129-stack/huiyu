@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_flower_press",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2962,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rosmontis_arknights_flower_press",
     "characterId": "rosmontis_arknights",
@@ -77,37 +77,37 @@
       {
         "caption": "thick open hardcover book holding pale blossom",
         "bbox": [
-          0.6,
-          0.36,
-          0.88,
-          0.68
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "weathered wooden garden table in dappled shade",
         "bbox": [
-          0.66,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "small woven basket with gathered daisies",
         "bbox": [
-          0.52,
-          0.7,
-          0.8,
-          0.92
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
-        "caption": "sunlit leafy arch and stone garden wall",
+        "caption": "sunlit leafy arch",
         "bbox": [
-          0.02,
-          0.04,
-          0.48,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_morning_braid_domestic",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 234,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "jeanne_morning_braid_domestic",
     "title": "圣女贞德 · 晨间梳辫的居家温存",
@@ -85,28 +85,28 @@
       {
         "caption": "wooden comb",
         "bbox": [
-          0.44,
-          0.56,
-          0.56,
-          0.7
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "wooden chair",
         "bbox": [
-          0.52,
-          0.24,
-          0.94,
-          0.6
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "wildflowers vase",
         "bbox": [
-          0.24,
-          0.7,
-          0.56,
-          0.88
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

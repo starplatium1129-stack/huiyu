@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_training_ground_sweat_break",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2486,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "claire_training_ground_sweat_break",
     "characterId": "claire_kagenou",
@@ -12,84 +12,93 @@
     "title": "克莱尔 · 晨曦训练场的微汗歇息",
     "category": "晨曦剑影",
     "description": "清晨薄雾未散的草地训练场中，她半跪在石拱廊旁的草坡上休息，重剑斜插在湿润泥土里，侧首望向远处的石柱长影，用折叠亚麻布轻拭颈侧细汗。",
-    "recommendedSize": "1536x960",
-    "location": "dewy morning grassy training field flanked by medieval stone arches",
+    "recommendedSize": "1024x1536",
+    "location": "晨露未干的草地训练场与中世纪石拱门旁",
     "action": "半跪在训练场草地上歇息，一手轻扶插在泥土里的重剑剑柄，另一手拿着折叠亚麻布擦拭额角与颈侧汗珠，目光投向侧面晨光中的石拱。",
     "timeOfDay": "morning",
     "lighting": "斜射的金色晨曦穿过中世纪石拱，在湿润草叶与石面留下冷暖交错的长影与轻盈逆光。",
-    "camera": "略微抬高的四分之三角度广角抓拍，前景虚化草叶，景深层次分明。",
+    "camera": "竖构图右侧主体留出左侧石拱与晨露草地纵深",
     "mood": "凛冽、自律、松弛",
-    "promptProse": "She kneels on one knee across the dewy grass beside a heavy broadsword planted upright in dark soil, looking to the side toward the sunlit stone arches while dabbing perspiration with a folded linen cloth. Near her resting hand lie a wooden water canteen, a notched training whetstone, and a coiled hemp rope. Scuffed boot tracks, scattered dandelion stems, and a slightly tilted wooden target frame mark the worn practice yard. Medieval limestone arches line the left edge, an open rolling meadow stretches across the right, and mist-draped cypress trees close the far background. Low golden sunrise slices across cool blue shade as drifting pollen floats past a slightly elevated three-quarter view, candid wide shot, shallow depth of field.",
+    "promptProse": "She kneels on one knee atop dewy morning grass to catch her breath, steadying one hand on the pommel of a heavy broadsword planted firmly in the turf while her other hand presses a folded linen cloth against her brow as her gaze turns toward the sunlit stone arch. Overhead, soft apricot morning clouds drift cleanly across tall pale blue sky rising above medieval stone walls. Down the left margin, weathered mossy stone arches frame sunlit drifting mist over distant field hedges. Along the bottom ground, dew-sparkling clover blades and packed dirt surround the sword blade entry down to the lower margin. Warm golden dawn sunlight contrasts crisply with cool mossy stone shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "one knee",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "one-knee kneel",
+      "resting break",
+      "holding sword pommel",
+      "broadsword in earth",
+      "wiping brow",
+      "linen cloth",
       "off-camera gaze",
-      "resting",
-      "broadsword in ground",
-      "folded linen cloth",
-      "wooden water canteen",
-      "whetstone",
-      "hemp rope",
-      "wooden target frame",
-      "dewy grass",
-      "dark soil",
-      "dandelion stems",
-      "scuffed turf",
-      "medieval stone arches",
-      "limestone pillars",
-      "rolling meadow",
-      "cypress trees",
-      "morning mist",
-      "golden sunrise",
-      "long shadows",
-      "backlit mist",
-      "drifting pollen",
-      "cool blue shade",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "fantasy training ground",
-      "detailed environment"
+      "looking sideways",
+      "training ground",
+      "dewy morning grass",
+      "stone arch",
+      "apricot clouds",
+      "pale blue sky",
+      "drifting mist",
+      "mossy stone",
+      "packed dirt",
+      "warm dawn light",
+      "cool stone shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "left open space",
+      "fresh air",
+      "knightly calm",
+      "medieval field",
+      "crisp dew"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kneeling on one knee beside a broadsword driven into dewy earth, she looks to the side toward morning light while holding a folded linen cloth. A wooden canteen, a rough whetstone, and a coiled rope sit near her feet on the grass. Mud scuffs, crushed clover, and a leaning wooden practice post scatter across the worn turf. Limestone arches border the left, sunlit pasture opens to the right, and hazy trees fill the rear. Warm dawn beams pierce cool shadows while mist drifts across a candid elevated three-quarter wide shot.",
+    "animaCaption": "Kneeling steadily on one knee on dewy training turf, she rests one hand on a broadsword pommel anchored in soil while wiping her brow with a folded linen cloth and looking toward distant sunlit stone arches. Above, apricot clouds float in fresh morning sky. Along the left flank, mossy medieval arches soften golden field mist above dewy grass blades. Warm sunrise rays balance cool stone shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "heavy broadsword planted vertically in dark damp soil",
+        "caption": "pale blue morning sky laced with soft glowing apricot dawn clouds",
         "bbox": [
-          0.36,
-          0.18,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "weathered medieval stone archway overgrown with subtle green moss",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "soft misty hedgerow column receding along the lower left field border",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.31
+          0.28
         ]
       },
       {
-        "caption": "wooden water canteen and whetstone resting on dewy grass",
+        "caption": "dew-sparkling green grass blades framing packed earth beneath the turf",
         "bbox": [
-          0.74,
-          0.63,
-          0.91,
-          0.79
-        ]
-      },
-      {
-        "caption": "weathered medieval limestone arch pillar on the left",
-        "bbox": [
-          0.06,
-          0.02,
-          0.82,
-          0.21
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

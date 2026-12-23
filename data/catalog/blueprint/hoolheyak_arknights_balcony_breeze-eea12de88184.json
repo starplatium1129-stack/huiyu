@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_balcony_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2904,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoolheyak_arknights_balcony_breeze",
     "characterId": "hoolheyak_arknights",
@@ -13,10 +13,10 @@
     "category": "亲密时刻",
     "description": "星辉点缀的哥伦比亚夜空下，她斜倚在音乐厅大理石露台栏杆上，偏头远眺灯火辉煌的城市天际线。",
     "location": "哥伦比亚音乐厅高层大理石露台",
-    "action": "单肘轻倚雕花大理石栏杆，指尖轻捻折扇边缘，凝望夜空灯火",
+    "action": "单肘轻倚雕花大理石栏杆，指尖轻捻折扇边缘，凝望夜空灯火。",
     "timeOfDay": "夜晚",
     "lighting": "廊灯暖琥珀色光辉与深邃靛蓝星空冷调形成华丽对比",
-    "camera": "微俯三分之二宽广斜角抓拍，背景城市灯海柔和虚化",
+    "camera": "竖构图低角度仰拍，高耸柱列与夜空星光向上延展，虚化远方城市灯海。",
     "mood": "优雅、深邃、夜色中的从容闲适",
     "sceneTags": [
       "holding shawl",
@@ -27,44 +27,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Leaning one elbow gracefully atop an ornate carved marble balustrade on an elevated concert hall terrace, she taps a folded dark wooden fan lightly against the stone ledge while looking out toward the starry night skyline. A silver champagne bucket holding a chilled glass bottle and two crystal coupes sit on a small round stone table in the foreground. Dropped eucalyptus leaves, glistening night dew beads, and a stray concert pamphlet corner scatter across the checkered terrace paving near her feet. Tall neoclassical limestone columns glow with amber wall lamps to the left, while manicured cypress trees and sparkling skyscraper windows stretch beneath clear constellations on the right. Warm terrace lantern glow contrasts against crisp indigo night shadows as faint breeze curls foliage tips, captured in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She leans one elbow on a marble terrace balustrade at night, tapping a folded wooden fan while looking out over the city skyline. A silver ice bucket and two crystal coupes rest on a round stone table in the foreground. Fallen leaves, dew beads, and a concert pamphlet edge sit near her feet on checkered tiles. Glowing limestone columns frame the concert hall to the left, while cypress trees and distant skyscrapers rise on the right. Warm lantern light meets deep indigo sky as a breeze stirs foliage in a slightly elevated wide candid shot.",
+    "promptProse": "Resting one elbow lightly on the carved marble balustrade, she holds the rim of a closed folding fan delicately with her fingertips while turning her poised gaze across the night skyline. Towering overhead, grand classical stone cornices meet a deep sapphire evening sky dotted with faint city glow. Tall fluted marble columns frame the terrace on the left, while warm brass balcony lanterns illuminate wrought scrollwork along the right edge. Along the bottom border, polished checkered marble terrace tiles catch soft specular reflections. Warm golden lantern light plays elegantly against cool twilight blue in a vertical candid upward angle with shallow depth of field.",
+    "animaCaption": "She rests one elbow poised on a carved marble balustrade, holding the edge of a folding fan gracefully in her fingers while gazing out toward distant city lights. Overhead, grand classical cornices rise against a deep sapphire night sky. Fluted marble columns anchor the left frame, paired with glowing brass terrace sconces along the right edge. Checkered marble floor tiles shimmer softly across the lower border. Warm lantern gold balances cool high-altitude breeze in a vertical candid low-angle frame with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning against rail",
-      "looking out",
-      "side view",
-      "marble balustrade",
-      "concert hall terrace",
-      "wooden fan",
-      "silver ice bucket",
-      "crystal coupes",
-      "round stone table",
-      "eucalyptus leaves",
-      "concert pamphlet",
-      "checkered tiles",
-      "dew",
-      "neoclassical columns",
-      "amber wall lamps",
-      "cypress trees",
-      "skyscrapers",
-      "starry sky",
-      "night",
-      "columbia city",
-      "warm lantern light",
-      "indigo shadows",
-      "bokeh skyline",
-      "evening breeze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "leaning on balustrade",
+      "looking away",
+      "holding folding fan",
+      "poised fingers",
+      "graceful posture",
+      "calm smile",
+      "marble terrace",
+      "concert hall balcony",
+      "classical cornice",
+      "fluted column",
+      "night sky",
+      "brass lantern",
+      "stone balustrade",
+      "checkered marble",
+      "city lights",
+      "warm amber glow",
+      "cool sapphire blue",
+      "elegant evening",
+      "night breeze",
+      "soft contrast",
+      "refined mood",
+      "architectural lines"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -72,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "round stone table with ice bucket and crystal coupes",
+        "caption": "Classical carved marble cornice against a sapphire sky",
         "bbox": [
-          0.6,
-          0.08,
-          0.92,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "neoclassical limestone columns lit by warm wall lamps",
+        "caption": "Tall fluted marble column lining the grand terrace",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "distant sparkling city skyline under starry night sky",
+        "caption": "Warm glowing brass terrace lantern beside stone scrollwork",
         "bbox": [
-          0.18,
-          0.66,
-          0.68,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "Polished checkered marble floor tiles catching night reflections",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_snow_night_confession",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1889,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "honami_snow_night_confession",
     "characterId": "ichinose_honami",
@@ -12,40 +12,43 @@
     "category": "校园日常",
     "outfitId": "cozy_winter_duffle_coat",
     "description": "深夜细雪纷飞的校园长椅上，两人并肩坐于温暖路灯洒落的光圈之中，手指轻搭木椅缝隙微微交握，共同望向前方飘落的雪幕。",
-    "action": "两人并肩坐在雪夜路灯下的木长椅上，轻握彼此微凉的手指，安静望向眼前纷飞的雪花",
+    "action": "安静坐在铺着薄雪的木长椅上，双手轻叠放在膝上感受寒夜微光，侧眸温柔注视眼前雪花",
     "location": "细雪轻飘的深夜校园路灯木长椅",
     "timeOfDay": "深夜",
     "mood": "纯粹、悸动而温柔安静的雪夜告白时刻",
     "lighting": "头顶老式路灯洒下柔和琥珀光锥，四周夜雪化作静谧深蓝",
-    "camera": "略低斜三分之二广角构图，突出飘雪光圈与人物距离感",
+    "camera": "横向宽幅雪夜构图，高杆暖黄路灯与漫天冷蓝雪幕交错，校园树林柔焦虚化",
     "promptTokens": [
-      "two people",
-      "sitting side by side",
-      "intertwined fingers",
+      "1girl",
+      "solo",
+      "sitting",
+      "hands folded on lap",
       "looking away",
-      "off-camera gaze",
-      "wooden campus bench",
-      "snow-dusted slats",
-      "iron armrests",
-      "glowing streetlamp",
-      "falling snow",
-      "paper hand warmers",
-      "pine needles",
-      "snowy walkway",
-      "cherry tree trunks",
-      "brick garden wall",
-      "distant classroom windows",
-      "amber lamplight",
-      "cobalt night sky",
-      "warm cool contrast",
-      "swirling snowflakes",
-      "quiet romance",
-      "winter night",
-      "low-angle view",
-      "three-quarter view",
+      "looking at snow",
+      "gaze away",
+      "gentle smile",
+      "serene expression",
+      "snowy night",
+      "wooden park bench",
+      "cast-iron lamppost",
+      "falling snowflakes",
+      "snow-covered path",
+      "brick walkway",
+      "bare winter trees",
+      "campus lawn",
+      "indigo night haze",
+      "late night",
+      "warm amber streetlight",
+      "cool icy shadows",
+      "warm-cool contrast",
+      "quiet winter",
+      "candid framing",
       "wide shot",
-      "depth of field",
-      "photo background"
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "creamy bokeh"
     ],
     "sceneTags": [
       "snow",
@@ -60,13 +63,48 @@
       "three_quarter_view",
       "looking_up"
     ],
-    "promptProse": "Two figures sit side by side on a snow-dusted wooden campus bench beneath a glowing streetlamp, fingers lightly intertwined on the slats between them while looking quietly forward into drifting snow. On the frosted bench edge rest two paper warmers, a thin strip of brushed-away ice crystals, and soft white drifts piled along iron armrests. Faint footprints, scattered pine needles, and glistening slush trace the quiet paved path near their feet. Snow-laden cherry trunks line the left walkway, a low brick garden wall curves along the right, and warm distant classroom windows blur behind thick falling flakes. Amber streetlamp radiance illuminates swirling snow against deep cobalt night shadows in a low-angle candid three-quarter wide shot.",
+    "promptProse": "She sits composed on the frosted timber bench beneath a glowing lamppost with her hands folded calmly together atop her lap, lifting her softened gaze quietly sideways toward drifting silver snowflakes off-frame. Delicate powdery snow coats the smooth wooden slat edges and wide brick pathway extending silently across the hushed grounds. A tall cast-iron park lamp rises closely behind the bench, casting bright warm amber halos through falling icy specks. Further beyond the quiet lawn, bare winter tree branches dissolve gradually into cool deep indigo midnight haze. Warm golden streetlight kisses her calm profile against crisp icy-blue snow shadows, framed as a candid wide shot with shallow depth of field.",
     "negativeTokens": [],
     "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Two figures sit side by side on a snow-dusted wooden bench under a glowing lamp, fingers softly intertwined while looking ahead into falling snow. Frosted iron armrests, swept bench slats, and two paper hand warmers mark the quiet edge. Fresh footprints and scattered pine needles trace the glistening paved walkway nearby. Snowy cherry trunks border the left, a brick wall curves right, and distant lit windows fade behind. Warm amber lamplight glows through swirling snow against deep blue night in a low-angle wide shot.",
-    "compositionIntent": "group"
+    "animaCaption": "She sits quietly upon a snow-dusted wooden park bench with hands clasped calmly on her lap, gazing gently sideways through drifting silver snow off-frame. Fresh white powder coats neat brick pathways stretching silently along the winter campus. A tall vintage iron lamppost shines steady warm amber light onto swirling snowflakes. Bare winter branches dissolve peacefully into cool indigo night haze beyond the lawn. Warm lamplight radiance contrasts delicately with frosty blue shadows in candid horizontal framing with soft bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing vintage cast-iron lamppost",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "snow-dusted brick campus pathway",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "bare indigo winter tree branch",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

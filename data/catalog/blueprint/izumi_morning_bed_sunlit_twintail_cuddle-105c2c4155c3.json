@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "izumi_morning_bed_sunlit_twintail_cuddle",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 2315,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "izumi_morning_bed_sunlit_twintail_cuddle",
     "characterId": "hashima_izumi",
     "outfitId": "striped_cute_cotton_camisole_loungewear",
-    "title": "波岛出海 · 晨曦微光里的软萌依恋早安",
+    "title": "波岛出海 · 晨曦微光里的慵懒早安",
     "category": "私密温存",
     "description": "清晨的暖阳洒在凌乱的白床单上。出海像只树袋熊一样双手双脚紧紧缠在你的腰上，双马尾散乱，小脸枕在你的颈窝里，带着做完美梦后的极甜笑容，含糊地嘟囔着“前辈最喜欢了”。",
-    "recommendedSize": "832x1216",
-    "location": "bright warm morning bedroom with white rumpled duvet",
-    "action": "出海像只树袋熊一样双手双脚紧紧缠在你的腰上，双马尾散乱，小脸枕在你的颈窝里",
+    "recommendedSize": "1024x1536",
+    "location": "晨光柔和且铺有蓬松被褥的卧室",
+    "action": "屈膝窝坐在蓬松的素白棉被一隅，双手轻搂一只软绵抱枕放在怀里，眯眼侧望窗边晨光",
     "timeOfDay": "morning",
     "lighting": "radiant golden morning sunbeams pouring across white bedspread",
-    "camera": "close-up, eye level",
+    "camera": "竖屏居中通透高调抓拍，柔白逆光晕染棉被蓬松绒感",
     "mood": "温存与治愈",
-    "promptProse": "Bathed in warm morning sunlight pouring across rumpled white sheets, Izumi wraps both arms and legs affectionately around her partner with her cheek nestled into his collarbone and a blissful, drowsy smile.",
+    "promptProse": "She curls softly into a corner of a fluffy white cotton bed with both arms hugging a plush ivory pillow loosely before her, squinting tenderly sideways into soft morning sunshine pouring through the window. High above, sheer translucent curtains billow faintly over pale gold sky flooding the quiet bedroom ceiling with diffused brightness. Soft sunlit dust motes float idly across bright matte walls washed clean of heavy shadow. Along the lower edge, deep puffy duvet folds wrap peacefully across crisp cotton sheets warmed by direct rays. Airy golden morning light offsets cool pale sky tones inside the creases in a cozy vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
-      "1boy",
-      "hetero",
-      "lying",
-      "hug",
-      "cuddling",
-      "closed eyes",
-      "happy",
-      "gentle smile",
+      "solo",
+      "indoors",
       "bedroom",
-      "messy bed",
       "morning",
-      "sunlight",
-      "close-up"
+      "fluffy white duvet",
+      "ivory pillow",
+      "sheer curtain",
+      "morning window",
+      "sunbeams",
+      "dust motes",
+      "matte wall",
+      "curled sitting",
+      "hugging pillow",
+      "squinting softly",
+      "looking away",
+      "sleepy calm",
+      "bright dawn light",
+      "cool soft shadow",
+      "shallow depth of field",
+      "airy mood",
+      "cozy bed",
+      "high-key light",
+      "candid view",
+      "cotton texture",
+      "peaceful morning",
+      "soft glow",
+      "no text"
     ],
     "negativeTokens": [],
-    "animaCaption": "Clinging tightly around her partner's waist like a sleepy koala across the sunlit white bedsheets, she buries her smiling face into the crook of his neck wearing her pink-and-white striped cotton camisole and boy-shorts.",
+    "animaCaption": "She nestles comfortably into a corner of a fluffy white bed during early morning, cradling a soft ivory pillow gently while squinting sideways toward bright sunlight. Billowing sheer curtains filter radiant dawn beams across the upper wall, softly illuminating floating dust motes. Deep cotton duvet folds ground the bottom margin cleanly. Bright golden sunshine balances cool pale blue creases across the quiet morning bedroom space in a peaceful high-key vertical portrait with gentle blurred background.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +69,41 @@
       "collarbone",
       "bare legs"
     ],
-    "nsfwProse": "She wears her soft pink-and-white striped ribbed cotton camisole slipped slightly at the shoulder with matching boy-shorts and bare sunlit thighs tangled in the sheets."
+    "nsfwProse": "She wears her soft pink-and-white striped ribbed cotton camisole slipped slightly at the shoulder with matching boy-shorts and bare sunlit thighs tangled in the sheets.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheer sunlit white curtain billowing gently across morning window",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "fluffy snow-white duvet folded generously around the bed",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush ivory cushion resting warmly in bright sunbeams",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

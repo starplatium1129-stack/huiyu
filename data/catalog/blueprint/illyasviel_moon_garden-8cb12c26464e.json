@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_moon_garden",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 159,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "illyasviel_moon_garden",
     "title": "伊莉雅丝菲尔 · 月夜雪庭堆雪兔",
@@ -79,28 +79,28 @@
       {
         "caption": "snow-capped weathered stone garden lantern",
         "bbox": [
-          0.36,
-          0.06,
-          0.78,
-          0.24
+          0.18,
+          0.01,
+          0.56,
+          0.28
         ]
       },
       {
         "caption": "small rounded snow rabbit with red berries",
         "bbox": [
+          0.58,
           0.64,
-          0.44,
-          0.84,
-          0.62
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "dark castle silhouette with glowing amber windows",
         "bbox": [
-          0.06,
-          0.66,
+          0.18,
+          0.64,
           0.56,
-          0.98
+          0.99
         ]
       }
     ]

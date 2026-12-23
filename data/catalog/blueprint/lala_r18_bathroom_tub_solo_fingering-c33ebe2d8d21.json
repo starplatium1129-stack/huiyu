@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lala_r18_bathroom_tub_solo_fingering",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1244,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚大理石浴缸内壁轻扶缸沿，低头凝望水面上轻荡的波纹与漂浮花瓣",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "斜侧角近景构图，前景浴缸边缘肥皂盒与雾气柔化画面",
+    "camera": "斜侧角竖屏抓拍，前景浴缸边缘肥皂盒与雾气柔化画面",
     "category": "私密探索",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -32,40 +32,40 @@
       "heavy blush"
     ],
     "outfitId": "pink_bath_camisole",
-    "promptProse": "Reclining smoothly back inside the deep marble-rimmed bathtub, she rests one hand lazily across the warm stone ledge while watching delicate rose petals drift gently across the steaming water. A small cedar bath shelf perched over the far corner holds a round ceramic dispenser bottle, a tiny lit floating candle, and a wooden bath brush. Thick pearled moisture coats the curved glass shower divider beside neatly lined shampoo bottles and a tiny glass dish of sea salts. To the left, frosted high window panes glow faintly blue against the midnight sky, while tiled cream walls reflect soft amber sconce halos along the right background. Warm vaporous lighting softens crisp marble edges as rising steam curls lazily upward in a candid angled shot.",
+    "promptProse": "She leans back peacefully against the smooth inner curve of a white marble bathtub, one palm resting softly on the polished rim as her lowered gaze watches drifting petals across ripples off-camera. Overhead spans pale veined stone wall tiling softened by delicate curling steam rising toward warm recessed downlights. In the lower left rests a tidy ceramic soap dish seated cleanly along the damp polished ledge of the tub. Across the lower right shimmer warm translucent bathwater ripples scattered sparsely with floating pale pink flower petals. Gentle amber recessed light counters cool blue-grey marble reflections in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "steamy marble bathroom",
-      "photo background",
-      "reclining in bathtub",
-      "off-camera gaze",
-      "watching floating petals",
-      "marble-rimmed bathtub",
-      "steaming bathwater",
-      "floating rose petals",
-      "cedar bath shelf",
-      "ceramic dispenser bottle",
-      "tiny lit candle",
-      "wooden bath brush",
-      "glass shower partition",
-      "condensation droplets",
-      "bath salt dish",
-      "cream tiled walls",
-      "frosted night window",
-      "warm wall sconces",
-      "indigo moonlight spill",
-      "rising thick steam",
-      "peaceful restful mood",
-      "warm evening sanctuary",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "leaning back",
+      "resting hand",
+      "looking down",
+      "serene expression",
+      "modern bathroom",
+      "marble bathtub",
+      "veined marble tile",
+      "rising steam",
+      "warm bathwater",
+      "floating flower petals",
+      "rippling water",
+      "ceramic soap dish",
+      "polished tub rim",
+      "recessed downlights",
+      "warm amber glow",
+      "cool marble shadows",
+      "quiet evening",
+      "peaceful mood",
+      "soft mist",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "wet stone reflections",
-      "soft ambient haze",
-      "tranquil bath atmosphere",
-      "subtle vapor motion",
-      "indoors",
-      "night"
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "wet stone texture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathtub",
@@ -81,39 +81,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "菈菈 · 水汽浴缸的静谧夜浴",
-    "animaCaption": "She reclines calmly in the deep marble-rimmed bathtub, resting one hand along the smooth ledge while watching floating petals drift across warm steaming water. A cedar shelf holds a ceramic dispenser bottle, tiny lit candle, and wooden bath brush. Condensed moisture streaks the nearby glass partition beside lined soap bottles and a small dish of bath salts. Cool midnight light shows through frosted glass on the left while warm sconces light cream tiles across the right background. Soft amber steam light contrasts with pale indigo shadows in a candid angled frame.",
+    "animaCaption": "Resting comfortably against the inner wall of a white marble bathtub filled with gentle steam, she steadies one hand on the smooth rim while looking down at floating flower petals. Warm recessed ceiling lights soften pale veined marble tiling high overhead. A small ceramic soap dish anchors the lower left beside shimmering bathwater lightly rippled with pale petals. Golden ambient bathroom light offsets cool stone shadows in a calm vertical candid view using shallow focus.",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.88,
-      0.68
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cedar bath shelf holding ceramic dispenser bottle, candle, and wooden brush",
+        "caption": "pale veined marble wall tiles softened by curling warm steam",
         "bbox": [
-          0.46,
-          0.68,
-          0.76,
-          0.94
-        ]
-      },
-      {
-        "caption": "frosted bathroom window glowing softly blue against midnight sky",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.5,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "condensed moisture droplets glistening along curved glass shower partition",
+        "caption": "a tidy ceramic soap dish resting along a damp marble rim",
         "bbox": [
-          0.12,
-          0.7,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "shimmering translucent bathwater ripples carrying pale pink flower petals",
+        "bbox": [
+          0.83,
           0.52,
-          0.94
+          0.99,
+          0.97
         ]
       }
     ]

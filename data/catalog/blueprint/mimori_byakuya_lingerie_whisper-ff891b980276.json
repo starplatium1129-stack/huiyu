@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mimori_byakuya_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3264,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mimori_byakuya_lingerie_whisper",
     "characterId": "mimori_byakuya",
@@ -83,37 +83,37 @@
       {
         "caption": "low hanging warm amber pendant lamp",
         "bbox": [
-          0.02,
-          0.36,
-          0.26,
-          0.62
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "compact kitchen counter with pastry plate",
         "bbox": [
-          0.58,
-          0.04,
-          0.96,
-          0.94
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "chunky ceramic mug held in both hands",
         "bbox": [
-          0.42,
-          0.44,
-          0.58,
-          0.56
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "tidy spice jars along tiled backsplash",
         "bbox": [
-          0.36,
-          0.72,
-          0.6,
-          0.94
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

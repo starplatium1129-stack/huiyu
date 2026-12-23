@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_living_room_lollipop_pout",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2250,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kotori_living_room_lollipop_pout",
     "characterId": "kotori_itsuka",
@@ -12,83 +12,93 @@
     "title": "五河琴里 · 客厅沙发的棒棒糖晃脚",
     "category": "现代日常",
     "description": "午后温馨的五河家客厅里，电视正放映着动画，她盘腿坐在宽大沙发上含着草莓棒棒糖，小脚轻晃着侧目看电视。",
-    "recommendedSize": "1536x960",
-    "location": "cozy Itsuka household living room with television playing anime",
-    "action": "盘腿坐在客厅沙发上含着草莓棒棒糖，小脚轻晃着侧目看电视",
+    "recommendedSize": "1024x1536",
+    "location": "温馨居家客厅的长沙发旁，电视屏幕亮着柔和微光",
+    "action": "盘腿坐在客厅沙发上含着草莓棒棒糖，轻晃身形侧目望向电视屏幕。",
     "timeOfDay": "afternoon",
     "lighting": "明亮午后阳光穿透纱窗斜照沙发靠垫，电视屏幕散发柔和淡彩微光",
-    "camera": "slightly elevated diagonal three-quarter view, candid wide shot, shallow depth of field，宽画幅",
+    "camera": "略微抬高的斜侧四分之三竖屏构图，浅景深自然抓拍。",
     "mood": "傲娇、自在、居家午后吃糖追番的轻松惬意",
-    "promptProse": "She sits loosely cross-legged across a plush beige living-room sofa with a strawberry lollipop between her lips, looking sideways intently toward the television while swinging her legs off the cushion edge. A plump striped throw pillow, a glass jar of wrapped hard candies, and a TV remote rest across the low coffee table. A crinkled clear wrapper, a half-full glass of juice, and a tossed soft blanket fold add homey clutter near her feet. On the left, wide windows softened by sheer curtains pour bright afternoon light over potted houseplants; on the right, a glowing television shows animated scenes above game case shelves; in the background, a doorway leads toward the kitchen. Bright clean daylight balances vivid screen tint across cushion fabric as dust drifts softly, framed from a slightly elevated diagonal three-quarter wide shot.",
+    "promptProse": "She sits cross-legged atop the soft living room sofa with a strawberry lollipop tucked by her lip, glancing casually sideways toward the glowing television screen off-frame. Across the upper backdrop, sunlit plaster walls catch gentle bluish flickers reflecting from the bright home entertainment unit. Along the middle right side, a slim wooden console holds a black remote beside neat cork coasters. Beneath the sofa edge on the lower right, a round knit ottoman rests upon warm oak planks lined with a woven rug. Cool flickering screen light blends softly with warm afternoon sun in a slightly elevated vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged on sofa",
-      "looking sideways at TV",
-      "holding strawberry lollipop",
-      "swinging legs casually",
-      "cozy household living room",
-      "plush beige sofa",
-      "striped throw pillow",
-      "glass candy jar",
-      "wrapped hard candies",
-      "television remote",
-      "crinkled candy wrapper",
-      "glass of orange juice",
-      "bunched soft blanket",
-      "near her feet",
-      "low wooden coffee table",
-      "sheer white curtains",
-      "potted houseplants",
-      "glowing television screen",
-      "shelved media cases",
-      "hallway kitchen doorway",
-      "bright afternoon sunlight",
-      "colorful screen glow",
-      "soft fabric texture",
-      "slightly elevated angle",
-      "diagonal three-quarter view",
-      "candid wide shot",
-      "shallow depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "relaxed playful afternoon"
+      "living room",
+      "sofa",
+      "cross-legged",
+      "lollipop",
+      "strawberry",
+      "looking away",
+      "pout",
+      "casual",
+      "relaxed",
+      "home",
+      "television glow",
+      "cream wall",
+      "side console",
+      "remote control",
+      "knit ottoman",
+      "oak floor",
+      "woven rug",
+      "afternoon",
+      "warm sun",
+      "cool glow",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "everyday"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits cross-legged on a cozy beige living-room sofa with a strawberry lollipop, looking sideways intently at the television while lightly kicking her feet near the edge. A striped throw pillow, a jar of wrapped candies, and a black remote sit close on the low table beside her. A crinkled candy wrapper, a juice glass, and a bunched soft blanket scatter relaxed home clutter nearby. Sheer-curtained sunny windows brighten the left, the glowing television anchors the right, and a cozy kitchen doorway sits behind. Bright afternoon daylight blends with colorful screen glow in a slightly elevated diagonal wide shot.",
+    "animaCaption": "She sits cross-legged on a cozy living room sofa enjoying a strawberry lollipop while looking sideways toward the television screen. Above her, bright cream walls catch gentle light reflections from the TV. To the right, a slim console holds a remote above a round knit ottoman resting on oak floorboards. Cool screen glow mixes with warm afternoon light in a vertical candid angle with shallow depth of field. Bright daylight blends softly across the cushions, capturing an easy, unhurried slice of quiet home life.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.16,
-      0.28,
+      0.19,
+      0.06,
       0.87,
-      0.62
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a glass jar of candies and a remote on the coffee table",
+        "caption": "sunlit living room wall with soft television glow reflection",
         "bbox": [
-          0.64,
-          0.6,
-          0.86,
-          0.8
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bright sunlit windows framed by sheer white curtains",
+        "caption": "small side console bearing television remote beside coasters",
         "bbox": [
-          0.06,
-          0.04,
-          0.62,
-          0.26
-        ]
-      },
-      {
-        "caption": "a glowing flat-screen television playing bright animation",
-        "bbox": [
-          0.22,
+          0.21,
           0.72,
-          0.62,
-          0.96
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "round knit ottoman resting beside bright woven carpet",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm oak hardwood flooring beneath soft sofa shadow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

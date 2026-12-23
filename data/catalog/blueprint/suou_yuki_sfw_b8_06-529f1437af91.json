@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 789,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "坐在玄关长凳上微微歪头望向侧边立镜，神情轻快俏皮",
+    "action": "坐在玄关长凳上微微歪头望向侧边立镜，神情轻快俏皮。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "略高斜侧广角，门廊与木凳形成纵深",
+    "camera": "竖屏略高斜侧抓拍，门廊与木凳形成清新纵深，浅景深。",
     "category": "日常生活",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -23,36 +23,40 @@
     "mood": "轻快惬意",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "She sits lightly on a low oak entryway bench in a bright home foyer on a weekend morning, tilting her head to the side to look into a tall wood-framed mirror mounted on the plaster wall. On the bench beside her sit a small ceramic catch-all tray, a brass keychain, and a folded linen cloth neatly placed near her resting hands. Authentic household clutter includes a ceramic umbrella holder holding two folded umbrellas, a stray delivery flyer peeking from the mail slot, and subtle sunlight glare on the terrazzo step. Frosted entry glass doors admit warm morning light on the left, while a clean wooden stair banister and potted indoor plant frame the right background. Crisp golden sunshine balances soft cool hallway shadows as faint breeze moves the doorway curtain, captured in a slightly elevated three-quarter candid wide shot with natural depth of field.",
+    "promptProse": "She sits brightly along a polished oak entryway bench, tilting her head playfully to one side while gazing toward her soft reflection inside a tall wooden-framed tall floor mirror nearby. High above, clean cream foyer walls surround a tall transom glass pane admitting radiant golden weekend morning sunshine. Along the mid-right side, a sleek tall walnut mirror frame catches bright glare beside a slender ceramic umbrella stand. Across the lower foreground, matte pale slate foyer tiles meet clean varnished hardwood step edging in sharp morning light. Crisp golden dawn illumination balances cool shaded hallway corners in a vertical candid angle with lively shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "looking to the side",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "home entryway",
-      "oak bench",
-      "wood-framed mirror",
-      "ceramic key tray",
-      "brass keychain",
-      "folded linen cloth",
-      "umbrella holder",
-      "folded umbrellas",
-      "mail slot",
-      "paper flyer",
-      "terrazzo step",
-      "frosted glass door",
-      "wooden stair banister",
-      "potted plant",
-      "doorway curtain",
+      "wooden bench",
+      "floor mirror",
+      "transom window",
       "morning sunlight",
-      "cool hallway shadows",
-      "warm wood tones",
-      "natural daylight contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cheerful weekend mood",
-      "photo background"
+      "cream walls",
+      "walnut frame",
+      "ceramic stand",
+      "slate tiles",
+      "hardwood step",
+      "seated pose",
+      "tilted head",
+      "playful glance",
+      "candid framing",
+      "golden dawn",
+      "cool shade",
+      "weekend morning",
+      "soft bokeh",
+      "clean foyer",
+      "airy warmth",
+      "bright mood",
+      "orderly home",
+      "polished oak",
+      "crisp daylight",
+      "cheerful calm",
+      "fresh start"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "entryway",
@@ -66,40 +70,49 @@
       "medium_shot"
     ],
     "timeOfDay": "morning",
-    "title": "周防有希 · 周末玄关晨光整束",
-    "animaCaption": "She sits on a low oak entryway bench in the morning, looking sideways toward a tall wood-framed mirror. A ceramic key tray, brass keys, and a folded linen cloth rest beside her on the foreground bench. A ceramic umbrella holder, a paper flyer near the mail slot, and sunlit terrazzo steps add homey clutter. Frosted glass entry doors glow on the left, while wooden stairs and a potted plant anchor the right background. Crisp morning sunshine meets soft hallway shadows in a slightly elevated three-quarter candid wide shot.",
+    "title": "周末玄关晨光整束",
+    "animaCaption": "Perched cheerfully on a warm wooden foyer bench, she tilts her head slightly while glancing playfully toward a tall nearby mirror. High glass transom windows overhead flood smooth white walls with bright weekend morning sun. A sleek walnut floor mirror stands crisply beside a minimalist vase along the right wall. Pale slate entrance tiles anchor the bottom edge against gleaming raised oak floorboards. Fresh golden daylight offsets cool indoor shadows in a buoyant vertical composition.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a tall wood-framed mirror mounted on the plaster wall",
+        "caption": "bright glass foyer transom window flooding cream walls with sunlight",
         "bbox": [
-          0.1,
-          0.66,
-          0.66,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a ceramic umbrella holder holding two folded umbrellas",
+        "caption": "tall sleek walnut-framed floor mirror reflecting sunlit hallway",
         "bbox": [
-          0.56,
-          0.08,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "minimalist matte cream ceramic umbrella stand resting near wall",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale matte slate entryway tiles meeting varnished oak step edge",
+        "bbox": [
           0.88,
-          0.26
-        ]
-      },
-      {
-        "caption": "frosted glass entry doors filled with bright morning light",
-        "bbox": [
-          0.06,
-          0.02,
-          0.6,
-          0.22
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

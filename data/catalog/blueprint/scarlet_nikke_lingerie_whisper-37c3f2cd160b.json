@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3443,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "scarlet_nikke_lingerie_whisper",
     "characterId": "scarlet_nikke",
     "title": "红莲 · 花树月下的拔刀酣饮",
     "category": "私密内衣",
-    "action": "盘腿坐在飘落樱瓣的木走廊上，一手搭在膝上，一手将酒盏凑至唇边，微醺双眸望向月色庭院",
+    "action": "盘腿坐在飘落樱瓣的木走廊上，一手搭在膝上，一手将酒盏凑至唇边，微醺双眸望向月色庭院。",
     "location": "荒野古风日式庭院，盛开的古樱树在月夜下落英缤纷",
     "timeOfDay": "春夜花好月圆时",
     "lighting": "皎洁满月的冷银霜光照亮古樱与白皙双肩，红木酒盏反射出温润的朱红光斑",
-    "camera": "wide nocturnal veranda framing with ancient blossoming cherry boughs curving above the timber deck and moonlit garden",
+    "camera": "夜色檐廊竖屏构图，古樱花枝自上方垂落。",
     "mood": "流浪剑客的旷达不羁与醉眼看人间的无尽风流，孤傲而浪漫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "方舟外地表荒野的古风日式庭院，盛开的古樱树在月夜下落英缤纷。盘腿坐在飘落樱瓣的木走廊上，一手搭在膝上，一手将酒盏凑在唇边，微醺的眼眸泛着迷离水光，白发在落英中随风飘扬。 她微微抬眸轻语——“哈哈……花前月下，若无美酒与佳人，岂不辜负了这良辰？长官，过来与在下干了这杯！”",
     "outfitId": "cozy_summer_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,71 +40,81 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "wooden veranda",
-      "japanese courtyard",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "veranda",
+      "engawa",
+      "japanese garden",
+      "night",
+      "cherry blossoms",
+      "blossom tree",
+      "moonlight",
       "cross-legged",
-      "seated",
-      "drinking sake",
-      "ceramic cup",
-      "sake flask",
-      "half-lidded eyes",
-      "dreamy gaze",
-      "ancient cherry tree",
-      "falling cherry petals",
-      "full moonlight",
-      "stone lantern",
-      "moss garden",
-      "scattered petals",
-      "dark timber planks",
-      "night sky",
-      "misty background",
-      "cool silver light",
-      "soft shadows",
-      "wide shot",
-      "poetic mood",
-      "tranquil night",
-      "drifting blossoms",
-      "atmospheric depth",
-      "serene solitude",
-      "gentle breeze"
+      "drinking",
+      "sake cup",
+      "looking away",
+      "tipsy",
+      "relaxed",
+      "falling petals",
+      "gnarled branch",
+      "wooden pillar",
+      "cedar deck",
+      "silver glow",
+      "indigo night",
+      "poetic",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "spring night",
+      "tranquil"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged along the edge of a weathered wooden veranda overlooking a moonlit wilderness courtyard, leaning slightly back in relaxed ease. One hand rests casually on her knee while the other lifts a shallow ceramic sake cup to her lips, her eyes slightly hazy and half-lidded as she watches petals drift across the yard. An ancient cherry tree sprawls overhead, raining pale blossoms across the dark timber floorboards, stone lantern, and quiet moss garden. Cool silvery moonlight filters through dense flowering branches, highlighting the glossy surface of a ceramic flask sitting beside her on the planks. The tranquil wide composition balances dark nocturnal wood tones with drifting luminous petals and solitary poetic calm.",
-    "animaCaption": "She sits cross-legged on an aged wooden courtyard veranda beneath towering cherry branches in bright moonlight, radiating unhurried ease. One hand rests against her knee while she raises a shallow ceramic cup slowly to her lips, gazing out into the drifting blossoms. Beside her sits a rounded sake flask resting atop scattered pale petals that dust the polished floorboards. Beyond the veranda, a carved stone lantern and mossy rocks glow faintly under silvery night light and misty wilderness skies. Framed widely along the deck, the quiet scene weaves luminous falling petals through cool shadows and serene solitude.",
+    "promptProse": "She sits cross-legged atop the weathered wooden veranda strewn with fallen blossoms, resting one hand loosely on her knee while lifting a ceramic cup toward her lips and gazing out at the garden. High overhead, ancient gnarled cherry branches stretch across the indigo night sky heavy with glowing pale blossoms swaying softly. Flanking her left side, a sturdy aged timber pillar reflects delicate silver moonlight down into soft deep eaves shadows. Opposite on the right, drifting pale petals float lazily over smooth cedar planks scattered brightly with fallen pink blooms below. Crisp pale moonlight kisses drifting blossoms against deep indigo night in a poetic vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She sits cross-legged on an aged wooden veranda beneath blooming cherry trees at night, raising a small ceramic cup toward her lips while gazing out across the moonlit garden. Overhead, gnarled dark boughs burst with glowing pale blossoms drifting gently downward. On both sides, dark veranda pillars and floating petals frame fallen pink blooms strewn along the timber deck below. Cool silver moonlight blends harmoniously with deep indigo shadows in a vertical candid angle with shallow depth of field. Soft drifting petals bring a fleeting, dreamlike grace to the solitary toast.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.28,
-      0.24,
-      0.88,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rounded ceramic sake flask resting beside scattered cherry petals on wood planks",
+        "caption": "gnarled cherry blossom boughs heavy with moonlit pale petals",
         "bbox": [
-          0.68,
-          0.56,
-          0.84,
-          0.68
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "sprawling ancient cherry tree canopy heavy with pale moonlit blossoms",
+        "caption": "weathered dark timber porch pillar catching silver sheen",
         "bbox": [
-          0.02,
-          0.02,
-          0.44,
-          0.98
-        ]
-      },
-      {
-        "caption": "carved mossy stone garden lantern glowing softly in the moonlit yard",
-        "bbox": [
-          0.42,
-          0.72,
+          0.28,
+          0.01,
           0.76,
-          0.88
+          0.17
+        ]
+      },
+      {
+        "caption": "drifting pale cherry petals floating softly across garden air",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "aged cedar deck planks strewn with fallen pink blossoms",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

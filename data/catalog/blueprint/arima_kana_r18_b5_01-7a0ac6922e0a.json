@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_01",
-  "revision": 11,
+  "revision": 13,
   "sortOrder": 978,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "演后卸下防备坐在软垫长椅上依靠伴侣肩头，红瞳泛着微润水光，轻抿嘴角望向化妆台暖灯。",
+    "action": "卸下疲惫端坐在软垫长椅上，双手轻扶身旁搁着的一束浅色鲜花牛皮纸包装，微抿嘴角安静望向化妆台柔暖灯珠",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "warm intimate horizontal framing beside the backstage lounge sofa and softly glowing dressing lights",
+    "camera": "竖屏居中偏近抓拍，化妆台球形暖灯形成柔和散景光斑",
     "category": "主控骑乘",
     "characterId": "arima_kana",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "arima_kana_r18_b5_01",
     "kreaStyleHint": "",
     "lighting": "warm_cinematic_lighting",
-    "location": "巡演散场后的安静后台休息室",
+    "location": "巡演散场后安静柔和的后台软垫休息室",
     "mood": "主动亲密与失神",
     "negativeTokens": [],
     "nsfwProse": "Her scarlet B-Komachi idol dress and white cropped bolero are pushed open with her front-tie bra undone over her bare breasts and her ruffled skirt gathered high above her black thighhighs as she rides astride her partner's lap.",
@@ -38,36 +38,41 @@
       "sex"
     ],
     "outfitId": "sfw_stage",
-    "promptProse": "She sits nestled close beside her attentive companion on a cushioned sofa inside a hush-filled backstage lounge after the final encore. Her head rests lightly near his shoulder while one hand lightly grasps his hand for quiet emotional steadiness. Bright crimson eyes shimmer softly with tender relief and faint glistening emotion as she gazes off-camera toward warm glowing mirror bulbs. Fresh congratulatory flower stands, folded stage notes, and dark metal garment racks rest silently along the carpeted perimeter. Warm tungsten lamps wash the dim room in gentle amber light, turning post-show adrenaline into deeply honest, quiet affection.",
+    "promptProse": "She sits poised yet relaxed on a cushioned backstage bench with both hands resting gently against the kraft paper wrapping of a pastel flower bouquet beside her, lips softly pressed as she looks toward the glowing vanity bulbs off axis. Above, a long row of round amber vanity lamps lines the top of the mirror wall, casting velvety highlights across acoustic foam panels. Dimly lit backstage curtains and dark wood trim soften both edges into deep quiet shadow. Below, the bouquet stems and a small matte table carrying a sealed drink bottle complete the resting space. Warm tungsten vanity glow meets cool empty corridor shadow in an intimate vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "backstage lounge room",
-      "after-show stillness",
+      "vertical composition",
       "photo background",
-      "seated close on sofa",
-      "leaning near shoulder",
-      "crimson shimmering eyes",
-      "tender emotional relief",
-      "off-camera gaze",
-      "gazing at dressing lights",
-      "two-person close composition",
-      "glowing mirror bulbs",
-      "congratulatory flower bouquets",
-      "folded lyric sheets",
-      "low wooden side table",
-      "glass water bottles",
-      "plush carpeted floor",
-      "dark muted wall panels",
-      "warm amber tungsten glow",
-      "soft intimate shadows",
-      "honest quiet affection",
-      "horizontal lounge framing",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "backstage lounge",
+      "evening",
+      "padded bench",
+      "flower bouquet",
+      "kraft paper wrap",
+      "round vanity bulbs",
+      "dark mirror frame",
+      "acoustic panel",
+      "matte side table",
+      "drink bottle",
+      "sitting",
+      "hands resting",
+      "looking away",
+      "calm expression",
+      "tired relief",
+      "warm tungsten",
+      "cool shadow",
+      "bokeh bulbs",
       "shallow depth of field",
-      "gentle bokeh lights",
-      "post-show exhaustion",
-      "comforting warm palette",
-      "heartfelt calm mood"
+      "intimate mood",
+      "quiet room",
+      "candid angle",
+      "soft glow",
+      "aftershow calm",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
@@ -83,8 +88,43 @@
       "bouncing_breasts"
     ],
     "timeOfDay": "night",
-    "title": "有马加奈 · 演出现场休息室的温存依靠",
-    "animaCaption": "She sits relaxed and close against her partner on a plush backstage lounge sofa after a tiring evening performance. Resting her head gently beside his shoulder, she keeps her fingers lightly anchored near his arm. Her vivid crimson eyes shine softly with tender glistening emotion as she gazes off-camera toward warm dressing lights. Congratulatory floral bouquets, water bottles, and folded lyric sheets sit quietly on the low side table. Soft amber room lighting wraps the hushed venue interior in comforting warmth and heartfelt intimacy.",
-    "compositionIntent": "group"
+    "title": "有马加奈 · 后台休息室的暖灯静憩",
+    "animaCaption": "She takes a quiet breath seated on a padded bench inside a calm backstage lounge after the show, her hands resting on a bouquet wrapped in brown kraft paper. Her gentle gaze drifts toward the row of warm round bulbs reflecting off the vanity mirror. Soft amber lighting spans the upper frame, enclosing dark paneled walls and hushed shadows. A bouquet and a drink bottle on a low table anchor the bottom edge. Warm tungsten light blends with cool stillness in a softly blurred vertical portrait.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing row of round warm vanity bulbs along a dark mirror",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "kraft-wrapped flower bouquet resting beside a bench cushion",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "minimal matte tabletop holding a bottled drink",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

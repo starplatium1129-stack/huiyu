@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_snow_forest",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 442,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "emilia_rezero_snow_forest",
     "title": "爱蜜莉雅 · 艾利欧尔雪林",
@@ -81,28 +81,28 @@
       {
         "caption": "slender frosted pine branches encrusted with shimmering transparent icicles",
         "bbox": [
-          0.04,
-          0.04,
-          0.56,
-          0.44
+          0.24,
+          0.01,
+          0.6,
+          0.22
         ]
       },
       {
         "caption": "gnarled snow-covered tree roots framing the quiet woodland trail",
         "bbox": [
           0.62,
-          0.06,
-          0.96,
-          0.66
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "a misty corridor of pale blue evergreens receding deep into the snowy woods",
         "bbox": [
-          0.06,
-          0.56,
-          0.68,
-          0.98
+          0.24,
+          0.62,
+          0.6,
+          0.99
         ]
       }
     ]

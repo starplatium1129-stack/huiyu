@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3280,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ayanami_rei_lingerie_whisper",
     "characterId": "ayanami_rei",
@@ -14,7 +14,7 @@
     "location": "深夜寂静简约的公寓靠窗单人床边",
     "timeOfDay": "深夜",
     "lighting": "窗外路灯穿过破损纱窗投下的苍白死寂光斑，与空旷水泥墙面的冷灰阴影融为一体",
-    "camera": "wide stark-minimalist interior view framing the narrow bed edge, pale concrete wall, and tall night window",
+    "camera": "竖幅寂静夜色人像构图，略偏侧面的平视近景，借窗外孤灯暖晕与冷夜底色打造克制浅景深。",
     "mood": "疏离空灵、脆弱神秘、直击心灵的纯粹孤独",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "第三新东京市破败公寓里死寂的深夜。绫波丽脱下浸泡过L.C.L溶液的战斗服，换上一件毫无任何多余装饰的纯白无痕棉质背心与短裤。房间里除了钢丝单人床和绷带药瓶外空无一物。她静静端坐在床沿，双手端正交叠于膝上，赤足轻触冰凉的水泥地面。窗外路灯在淡蓝短发上泛着薄光，她缓缓转过头，鲜红如血的眼眸倒映着你的身影，声音毫无起伏却令人心颤——「碇……为什么，你会在这里？……人的心，到了夜晚就会变得脆弱吗？」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,72 +42,72 @@
     ],
     "promptTokens": [
       "1girl",
-      "seated on bed",
-      "hands folded",
-      "still posture",
-      "looking outside",
-      "calm expression",
-      "metal bed frame",
-      "minimalist bedroom",
-      "apartment interior",
-      "bare concrete floor",
-      "plaster wall",
+      "solo",
+      "sitting",
+      "folded hands",
+      "looking sideways",
+      "off-camera gaze",
+      "sparse apartment",
+      "night",
+      "iron bedframe",
       "aluminum window",
       "utility wires",
-      "lone streetlamp",
-      "amber glow",
-      "cool moonlight",
-      "geometric shadows",
-      "wooden stool",
-      "empty cup",
-      "crumpled sheet",
-      "nighttime",
-      "wide angle",
-      "stark composition",
-      "depth of field",
-      "high detail",
+      "utility pole",
+      "amber streetlamp",
+      "dusty glass",
+      "concrete wall",
+      "bed rail",
       "quiet solitude",
-      "muted palette",
+      "cool slate night",
+      "lone warm glow",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "minimalist atmosphere",
+      "soft grain",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "meditative mood"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a sparse, hushed apartment bedroom deep at night, she sits quietly along the edge of a simple metal-framed bed with her hands folded softly across her lap. Her poised posture stays still against the pale plaster wall as her calm gaze turns outward toward a lone sodium streetlight humming beside overhead utility wires. Cool moonlight and faint amber spill from the narrow aluminum window sketch long geometric rectangles across the bare concrete floor. A crumpled pale sheet, an empty plastic bottle on a low wooden stool, and stark room corners emphasize the quiet solitude of the dwelling. Minimalist framing and delicate tonal gradients give the late-night scene a poignant, meditative stillness.",
-    "animaCaption": "Seated quietly on the edge of a narrow metal bed frame in a sparse nighttime apartment, she rests both hands folded softly upon her lap. Her serene, unreadable gaze drifts sideways through the uncurtained window toward a lone amber streetlamp glowing against power lines outside. Pale blue moonlight blends with faint yellow window light, casting crisp rectangular shadows across bare concrete and plaster walls. A wooden stool holding an empty cup stands nearby inside the austere room. Muted shadows and minimalist composition evoke fragile solitude and quiet evening contemplation.",
+    "promptProse": "She sits still and composed along the narrow edge of a simple iron bedframe with both hands folded serenely in her lap, gazing steadily sideways off-camera toward a lonely amber streetlamp glowing outside the window. Overhead, unadorned aluminum window frames divide the cool dark sky crossed delicately by slender silhouettes of overhead utility wires. Muted plain concrete walls and quiet shadows hold an atmosphere of stark, peaceful solitude inside the humble apartment. Near the lower corners, faint warm streetlamp light pools softly on dusty glass to the left while painted tubular iron bed rails stand firmly against pale flooring on the right. Cool midnight slate shadows contrast poignantly with the lone amber bulb outdoors, captured from a candid vertical side angle with shallow depth of field.",
+    "animaCaption": "Framed vertically inside a quiet sparse apartment at night, she sits motionless on the rim of a simple iron bed, hands folded peacefully as her steady gaze turns sideways off-camera toward a solitary glowing streetlamp. Plain aluminum window frames cut across dark sky lined with slender utility wires. Below, dusty glass catches a soft pool of warm amber lamp glow on the left opposite tubular painted bed rails resting against cool concrete. Deep midnight blue shadows balance the lone warm beacon outdoors through a candid side angle and restrained shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.56
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "metal bed frame",
+        "caption": "unadorned aluminum window frame framing dark utility pole wires",
         "bbox": [
-          0.52,
-          0.1,
-          0.94,
-          0.68
-        ]
-      },
-      {
-        "caption": "apartment window",
-        "bbox": [
-          0.08,
-          0.58,
-          0.62,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "wooden stool",
+        "caption": "lone amber streetlamp glowing faintly through dusty evening glass",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.86
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "simple painted iron bed frame meeting pale concrete wall",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_summer_yukata_fireworks_terrace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2641,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "saten_ruiko_summer_yukata_fireworks_terrace",
     "characterId": "saten_ruiko",
@@ -76,7 +76,7 @@
         ]
       },
       {
-        "caption": "round paper fan and ramune bottle on stone step",
+        "caption": "round paper fan on stone step",
         "bbox": [
           0.68,
           0.59,

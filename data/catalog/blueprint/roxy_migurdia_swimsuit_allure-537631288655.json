@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3171,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "roxy_migurdia_swimsuit_allure",
     "characterId": "roxy_migurdia",
@@ -85,28 +85,28 @@
       {
         "caption": "spinning miniature water ring on wooden staff tip",
         "bbox": [
-          0.22,
+          0.18,
+          0.66,
           0.56,
-          0.54,
-          0.86
+          0.99
         ]
       },
       {
-        "caption": "clear turquoise shallow water and submerged pebbles",
+        "caption": "clear turquoise shallow water",
         "bbox": [
-          0.64,
-          0.04,
-          0.94,
-          0.62
+          0.58,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
-        "caption": "pale coastal hills and cumulus clouds right",
+        "caption": "pale coastal hills",
         "bbox": [
-          0.06,
-          0.68,
-          0.44,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3438,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurodate_haruna_lingerie_whisper",
     "characterId": "kurodate_haruna",
@@ -99,7 +99,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a candlelit terrace table with a wine chiller, silver forks, and dessert plate",
+        "caption": "a candlelit terrace table with a wine chiller, silver forks",
         "bbox": [
           0.56,
           0.58,

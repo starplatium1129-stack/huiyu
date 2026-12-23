@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 290,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_02",
     "title": "美狄亚 · 深夜桌灯模型精修",
@@ -81,28 +81,28 @@
       {
         "caption": "an articulated metal desk lamp casting warm downward light",
         "bbox": [
-          0.06,
-          0.08,
-          0.44,
-          0.3
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
-        "caption": "a green cutting mat with paint jars and miniature ship frame",
+        "caption": "a green cutting mat with paint jars",
         "bbox": [
-          0.6,
-          0.16,
-          0.9,
-          0.6
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "a wooden multi-drawer organizer rack on the far left",
         "bbox": [
-          0.22,
-          0.02,
-          0.68,
-          0.24
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_bookbinding",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2929,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pozyomka_arknights_bookbinding",
     "characterId": "pozyomka_arknights",
@@ -12,11 +12,11 @@
     "title": "鸿雪 · 修补书脊",
     "category": "泰拉日常",
     "description": "书脊的布面裂开了一小段。她按着修复师的指点薄薄涂胶，等胶水收干后才合上书页。",
-    "location": "书籍修复工作室",
-    "action": "给旧书书脊涂上胶",
+    "location": "午后光线柔和的安静书籍修复工作室",
+    "action": "午后工作室里，她坐在宽厚木桌前，一手扶住平放在垫板上的旧书书脊，另一手细心涂刷透明修补胶，目光低垂温和",
     "timeOfDay": "午后",
     "lighting": "工作台侧光",
-    "camera": "近景，书脊与工具清晰",
+    "camera": "竖构图平视微俯，斜阳暖金与木架阴影柔和相融，浅景深虚化前景",
     "mood": "耐心",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,92 @@
       "side lighting",
       "close-up"
     ],
-    "promptProse": "At a sturdy oak bindery workbench laden with antique brass book presses and bone folders, Pozyomka meticulously glues and stitches the frayed leather spine of a rare literature tome. Warm directional lamp light illuminates curling leather trimmings, jars of paste, marble paper marbling tools, and the refined, artisan concentration in her soulful pink eyes.",
-    "animaCaption": "Over an oak bookbinding workbench, she leans forward with steady hands to brush a thin layer of glue along a split cloth book spine. Soft afternoon sidelight gleams across brass presses and restoration tools.",
+    "promptProse": "She leans gently seated over the wide timber workbench, holding an open aged volume flat with one hand while sweeping a slender bristle brush carefully along the frayed spine, her eyes fixed quietly downward. Overhead, exposed wooden workshop rafters sit beside tall multipaned windows diffusing warm golden afternoon glare. Along the left side rests a sturdy iron book press above a small glass glue pot seated neatly along the side blotter. Across the lower edge, weathered spruce workbench planks show crisp natural grain flecked with tiny paper fibers. Warm honeyed window rays contrast cool corner shadows in a tranquil candid vertical composition with shallow depth of field.",
+    "animaCaption": "A young woman sits focused at a sturdy bookbinding workbench in warm afternoon light, gently steadying an old book spine while brushing clear paste onto the binding. Overhead, wooden rafters stretch past tall sunlit workshop windows. To the left sits a heavy vintage book press beside a small glass glue jar holding a flat brush. Aged timber planks and quiet paper scraps fill the foreground under warm sun and cool shadows in a candid vertical shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "workbench",
-      "book",
-      "open book",
-      "glue",
-      "brush",
-      "bookbinding tools",
-      "focused",
+      "working",
+      "holding brush",
+      "old book",
+      "bookbinding",
       "looking down",
-      "indoors",
+      "focused",
+      "gentle expression",
       "afternoon",
-      "warm lighting",
-      "upper body",
-      "from above"
+      "indoors",
+      "workshop",
+      "workbench",
+      "wooden beam",
+      "window light",
+      "book press",
+      "glass jar",
+      "glue brush",
+      "wood grain",
+      "warm sunlight",
+      "cool shadows",
+      "craftsmanship",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "nostalgic",
+      "artisan",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "high wooden workshop beam framed beside tall dusty glass panes",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "heavy wooden book press resting solidly against the wall bench",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small glass glue jar holding a clean flat bristle brush",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn spruce workbench surface displaying fine natural wood grain",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

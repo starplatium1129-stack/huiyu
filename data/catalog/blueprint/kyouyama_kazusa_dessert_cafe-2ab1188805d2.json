@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_dessert_cafe",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 858,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐于靠窗甜品桌旁与同伴对坐，小叉子轻挑起一块奶油蛋糕递近唇边，目光微垂打量甜点",
+    "action": "安静坐在靠窗木质甜品桌旁的软椅上，单手握着银色小甜品叉轻挑盘中奶油蛋糕，目光微垂专注打量甜点。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "wide warm bakery-cafe shot framing the sunlit dessert table, display counter, and companion shoulder edge",
+    "camera": "宽幅甜品店侧景，室内暖黄串灯与窗外蓝调黄昏街景呼应，浅景深虚化柜台玻璃。",
     "category": "甜点日常",
     "characterId": "kyouyama_kazusa",
     "compositionIntent": "group",
@@ -21,42 +21,44 @@
     "id": "kyouyama_kazusa_dessert_cafe",
     "kreaStyleHint": "",
     "lighting": "甜品店暖灯",
-    "location": "傍晚暖光满溢的校外温馨甜品店",
+    "location": "傍晚暖光满溢的校外温馨甜品店窗边",
     "mood": "幸福满足",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sweets_tour_cardigan",
-    "promptProse": "She sits comfortably across a small cafe table beside a companion inside a bright neighborhood patisserie glowing in early evening warmth. Raising a delicate silver dessert fork holding a tidy bite of layered strawberry cream cake, she pauses thoughtfully as her eyes drift downward onto the plate. Porcelain saucers, iced tea tumblers, and neat napkins share the bright marble tabletop beneath soft pendant lamps casting cozy golden circles. Behind her, glowing glass pastry cases and handwritten chalkboard menus blur softly into warm bakery tones. The inviting after-school gathering radiates crisp sweetness, effortless comfort, and quiet shared delight.",
+    "promptProse": "She sits relaxed inside a cushioned cafe chair beside the sunlit corner window, lifting a delicate silver fork neatly over a plated slice of strawberry cream cake while gazing down attentively at sweet frosting layers. Soft ivory tablecloth folds rest cleanly beneath a matching porcelain teacup set neatly atop the smooth oak table. Outside spotless mullioned glass, dusky cobalt twilight settles gently over quiet neighborhood sidewalks illuminated by early streetlamps. Inside the cozy bakery parlor, gleaming glass display shelves and warm pendant globes glow warmly against brick accent walls. Warm amber cafe radiance contrasts cool dusk blue outside in a candid wide framing with shallow depth of field.",
     "promptTokens": [
       "dessert cafe",
-      "patisserie interior",
-      "late afternoon",
-      "marble cafe table",
-      "seated together",
-      "silver dessert fork",
-      "strawberry cream cake",
+      "window table",
+      "cream cake",
+      "seated pose",
+      "silver fork",
+      "off-camera gaze",
+      "looking down",
+      "gentle focus",
       "porcelain plate",
-      "iced tea glass",
-      "pendant lamps",
-      "glowing pastry case",
-      "chalkboard menu",
-      "downward gaze",
-      "quiet delight",
-      "warm golden lighting",
-      "after-school mood",
-      "wide cafe framing",
+      "oak tabletop",
+      "cushioned chair",
+      "mullioned window",
+      "blue hour dusk",
+      "streetlights",
+      "pendant globe",
+      "brick wall",
+      "warm cool contrast",
+      "amber bakery",
+      "cool dusk blue",
+      "cozy evening",
+      "sweet aroma",
+      "candid framing",
+      "wide shot",
       "shallow depth of field",
-      "cozy bakery tones",
-      "soft bokeh background",
-      "sweet atmosphere",
-      "tidy table setting",
-      "glass reflections",
-      "warm highlights",
-      "friendly gathering",
-      "natural window glow",
-      "crisp pastry texture",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "calm treat",
+      "ceramic gloss",
+      "high detail"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "All",
@@ -72,7 +74,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "傍晚",
-    "title": "杏山和纱 · 放学后甜品店巡礼",
-    "animaCaption": "Seated at a bright marble cafe table inside a cozy patisserie in the late afternoon, she shares desserts across from a quiet companion. Her hand lifts a small silver fork carrying a neat slice of strawberry shortcake while examining it closely. A porcelain plate, cold tea glass, and small menu stand sit neatly arranged between them. Glowing glass cake counters and warm pendant lights fill the softly blurred bakery background. The wide welcoming shot captures golden evening charm, crisp pastry details, and relaxed after-school cheer."
+    "title": "杏山和纱 · 傍晚甜品店的奶油时光",
+    "animaCaption": "She perches quietly beside a polished wooden cafe table, holding a small silver dessert fork lightly above a fresh cream cake slice while keeping her eyes turned thoughtfully downward toward the plate. Porcelain saucers and crisp ivory napkins rest tidily near her elbows under warm brass pendant light. Through clean window panes behind her, cool indigo twilight settles softly across quiet evening streets. Golden interior bakery warmth offsets crisp evening blues inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a delicate glazed porcelain teapot resting cleanly on a wooden saucer",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a small round glass vase holding one fresh pink tulip on the corner sill",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing frosted amber pendant globe hanging warmly above the cafe table",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

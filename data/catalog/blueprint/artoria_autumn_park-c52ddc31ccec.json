@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_autumn_park",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 143,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "artoria_autumn_park",
     "title": "阿尔托莉雅 · 银杏长椅边的热茶",
@@ -86,28 +86,28 @@
       {
         "caption": "wooden park bench covered at the edges with golden fan-shaped ginkgo leaves",
         "bbox": [
-          0.56,
-          0.06,
-          0.92,
-          0.92
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "low curved stone wall separating the gravel path from the lawn behind",
         "bbox": [
-          0.3,
-          0.03,
-          0.56,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "dense canopy of sunlit golden ginkgo branches spreading across the upper right",
         "bbox": [
-          0.04,
-          0.58,
-          0.36,
-          0.96
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       }
     ]

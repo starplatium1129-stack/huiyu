@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_stationery_corner_hamster_curled",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2602,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "komari_stationery_corner_hamster_curled",
     "title": "小鞠知花 · 旧文具店角落小憩",
@@ -61,7 +61,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "tilted wooden racks overflowing with colorful pens and markers",
+        "caption": "tilted wooden racks overflowing with colorful pens",
         "bbox": [
           0.1,
           0.02,

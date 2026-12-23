@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3340,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "mouri_ran_lingerie_whisper",
     "characterId": "mouri_ran",
-    "title": "毛利兰 · 热气蒸腾的更衣慌乱",
+    "title": "毛利兰 · 浴后客厅沙发边的擦发小憩",
     "category": "私密内衣",
-    "action": "坐在木地板沙发边，用毛巾轻轻擦拭着湿漉漉的乌黑长发，转头看到突兀进门的某人，惊呼着红脸捂住胸口。",
-    "location": "毛利侦探事务所二楼客厅，电视播放着晚间综艺，木茶几上放着热茶",
+    "action": "安稳坐在木地板软垫边背靠沙发扶手，双手握着蓬松干毛巾轻柔擦拭微湿长发，闻声微偏头略带惊喜望向玄关",
+    "location": "木地板二楼客厅电视微光与暖茶茶几旁",
     "timeOfDay": "夜间沐浴后的安闲时刻",
     "lighting": "客厅日光灯与电视荧幕交织出温暖的生活气息，水汽蒸腾使空气带着柔焦感",
-    "camera": "slightly high angle, three-quarter medium close-up",
+    "camera": "竖构图平视略偏侧，电视柔光与客厅暖灯自然融合，浅景深生活感十足",
     "mood": "健康的青梅竹马日常感与突如其来的少女羞涩",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "毛利侦探事务所二楼客厅，电视播放着晚间综艺，木茶几上放着热茶。坐在木地板沙发边，用毛巾轻轻擦拭着湿漉漉的乌黑长发，转头看到突兀进门的某人，惊呼着红脸捂住胸口。 她微微抬眸轻语——“新、新一？！你怎么不敲门就进来了！快转过去啦，真是的……！”",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,28 +39,76 @@
       "medium_close_up"
     ],
     "promptTokens": [
-      "indoors",
-      "cozy living room",
-      "sofa",
-      "night",
-      "warm ceiling lamp",
-      "sitting",
-      "cherry blossom pink striped cotton camisole",
-      "matching sleep shorts",
-      "damp black hair",
-      "white towel",
-      "covering chest with arms",
-      "heavy blush",
-      "wide eyes",
-      "athletic toned physique",
-      "slightly high angle",
-      "three-quarter view",
-      "medium close-up"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "drying hair",
+      "fluffy towel",
+      "living room",
+      "evening light",
+      "off-camera gaze",
+      "mild surprise",
+      "warm pendant glow",
+      "cool blue bounce",
+      "indoor",
+      "cozy mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a flustered slightly high three-quarter medium close-up beside the sofa in a warm retro Japanese living room at night, Ran Mouri sits wearing her cherry-blossom pink striped cotton camisole and matching sleep shorts with a white bath towel draped at her damp black hair. Startled mid-towel-dry, she wraps her arms hastily across her chest with crimson cheeks and wide eyes under the warm ceiling lamp.",
-    "animaCaption": "Caught from a candid slightly high three-quarter medium close-up on the cozy living-room sofa under warm lamplight, Ran freezes mid-drying her damp black hair in a cherry-blossom pink striped cotton camisole and sleep shorts, folding her arms frantically across her chest with wide startled eyes and bright blush.",
+    "promptProse": "She sits comfortably on a floor cushion leaning against the sofa edge, lifting both hands gripping a fluffy dry towel to gently pat her damp hair while turning her surprised gaze sideways toward the doorway. Overhead, plain off-white apartment ceiling plaster softens gently beneath a warm round hanging pendant shade. Soft muted wallpaper catches faint cool blue television bounce along the quiet cozy wall recess. Below on polished honey-oak flooring, a low wooden coffee table corner anchors a quiet steaming porcelain teacup. Warm pendant lamp glow contrasts gently with cool pale blue screen reflections in candid vertical framing with shallow depth of field.",
+    "animaCaption": "Inside a cozy second-floor living room at night, she sits relaxed on a soft cushion beside the sofa edge, using both hands with a fluffy dry cotton towel to gently dry her damp hair while turning in mild surprise toward the hallway. A warm round pendant light illuminates the calm upper wall. Below, a steaming porcelain teacup sits on the left low table edge beside a neatly folded small cotton cloth on the right. Warm living-room lighting contrasts softly with cool ambient shadows in candid vertical framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm round hanging pendant lamp against cream ceiling",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "steaming porcelain teacup resting on low wooden table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "neatly folded pale cotton hand cloth on floor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

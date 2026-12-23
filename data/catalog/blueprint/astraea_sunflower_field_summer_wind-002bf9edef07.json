@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "astraea_sunflower_field_summer_wind",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2752,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "astraea_sunflower_field_summer_wind",
     "characterId": "astraea",
     "outfitId": "summer_sunflower_sundress",
-    "title": "阿斯特蕾亚 · 向日葵花海的夏风草帽微笑",
+    "title": "阿斯特蕾亚 · 向日葵花海的夏风微笑",
     "category": "Sora no Otoshimono",
     "description": "盛夏的向日葵花田如金色海洋，阿斯特蕾亚身着碎花吊带裙，轻按被微风吹起的草帽，纯真笑容与花海共灿。",
-    "recommendedSize": "832x1216",
-    "location": "盛放的向日葵花田",
-    "action": "站在金黄向日葵丛中，双手压住草帽帽檐，金色侧单马尾随风飘拂，笑容天真灿烂",
+    "recommendedSize": "1536x960",
+    "location": "晴朗午后盛放的辽阔金黄向日葵花田小径旁",
+    "action": "坐在花田木质休息长凳上，一手轻扶身旁木板边缘，另一手轻轻护住肩侧一朵向阳绽放的向日葵花茎，笑容天真灿烂",
     "timeOfDay": "晴朗午后",
     "lighting": "金黄温暖的夏日阳光，向日葵花瓣透光如琥珀",
-    "camera": "中景平视，以向日葵为前景虚化，构图清新自然",
+    "camera": "横构图平视略宽视角，烈阳暖光映照层层叠叠的耀眼向日葵花盘",
     "mood": "明朗温暖，治愈治纯",
-    "promptProse": "Astraea stands amidst a vibrant sea of towering golden sunflowers beneath a bright summer sky. Wearing a light floral-patterned yellow sundress, she gently presses both hands down on the brim of her woven straw hat as a playful gust of wind ruffles her blonde side-ponytail. Her ruby eyes sparkle with unblemished joy, surrounded by brilliant yellow blossoms reaching toward the afternoon sun.",
+    "promptProse": "She sits joyfully on a rustic timber bench tucked beside a sunlit sunflower field, bracing one hand on the weathered wooden seat while gently steadying the sturdy green stem of a tall blooming sunflower curving near her seat, turning an innocent radiant smile off-camera. Thousands of vibrant golden petals face eagerly across the breezy rural slope under bright clear light. Narrow dirt footpaths wind softly between lush textured stalks receding toward far-off green foothills. Crisp summer sky arches wide overhead with wispy sunlit cloud trails drifting eastward. Warm golden petal tones contrast cleanly with cool green leaf shadows beneath the blooms, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "yellow sundress",
-      "straw hat",
-      "holding hat brim",
-      "blooming sunflowers",
-      "sunflower field",
-      "summer breeze",
-      "side ponytail",
-      "sunny day",
+      "sitting",
+      "wooden bench",
+      "sunflower",
+      "golden petals",
       "bright smile",
-      "golden sunlight",
-      "depth of field"
+      "innocent smile",
+      "looking away",
+      "off-camera gaze",
+      "sunflower field",
+      "dirt path",
+      "green hills",
+      "summer",
+      "afternoon",
+      "daytime",
+      "sunlight",
+      "clear sky",
+      "breeze",
+      "warm gold",
+      "cool green shadows",
+      "lighting contrast",
+      "outdoor",
+      "nature",
+      "vibrant",
+      "candid",
+      "scenic",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "animaCaption": "Surrounded by a golden ocean of blooming sunflowers, Astraea holds down her straw hat against the summer wind with an innocent laugh.",
+    "animaCaption": "Seated joyfully on a rustic wooden bench beside a blooming sunflower field, she rests one hand on the seat while steadying the stem of a tall sunflower curving near her, smiling radiantly off-camera. Layers of bright golden petals ripple gently across the breezy hillside overlooking distant green ridges. Narrow dirt trails thread calmly between sturdy green leaves beneath a crisp summer sky. Warm golden sunlight balances cool shaded foliage greens, photographed candidly with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall radiant golden sunflower blossom in full bloom",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a rustic weathered timber field-edge fence post",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a gentle green hillside ridge fading in warm haze",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

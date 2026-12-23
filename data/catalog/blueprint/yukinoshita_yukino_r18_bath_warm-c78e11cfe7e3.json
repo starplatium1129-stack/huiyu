@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_r18_bath_warm",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 345,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yukinoshita_yukino_r18_bath_warm",
-    "title": "雪之下雪乃 · 热汤浴后",
+    "title": "雪之下雪乃 · 热汤浴后的微醺红晕",
     "category": "成人",
     "characterId": "yukinoshita_yukino",
     "description": "温泉旅馆的私人风吕里弥漫着滚烫的水汽，雪乃整个人浸润在清澈的温泉中，黑亮的长发挽在脑后。被热水蒸透的白皙雪肤泛着诱人的粉色，她双手遮在胸前垂下眼帘——「温泉的温度似乎有点太高了……心跳一直快得停不下来。你、你不准靠得太近。」",
-    "location": "温泉旅馆私人风吕",
-    "action": "轻拢纯白湿浴巾护在胸口，微低螓首，湿润的黑色发丝盘起，水珠顺着白皙肩颈滑落，双颊泛起融雪般的绯红",
+    "location": "夜晚静谧温馨的温泉旅馆私人风吕旁",
+    "action": "端坐在温润木凳上微微低首，双手轻捧温热白瓷茶杯，双颊泛着淡淡暖红静望水雾。",
     "timeOfDay": "夜晚",
     "lighting": "soft warm bathroom light and steam",
-    "camera": "cowboy shot, eye level, seated in cedar bath, graceful upper body and arms visible",
+    "camera": "竖幅居中构图，上方木格灯影与底部石砖地面呼应，浅景深虚化背景。",
     "mood": "冰融的松弛",
     "sceneTags": [
       "bathroom",
@@ -25,30 +25,43 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Yukino sits upright in the warm cedar tub with her black hair swept up in an elegant bun, holding a translucent wet white towel securely against her chest. Clear droplets glisten along her pale bare shoulders and collarbone as she lowers her blue eyes through the fragrant steam in quiet shyness.",
+    "promptProse": "She sits poised atop a smooth low hinoki stool after a warm soak, cupping a small ceramic teacup neatly between both hands at her lap while lowering her soft gaze calmly off to the left. High above, pale curling wisps of steam soften dark slatted cedar ceiling boards bathed in gentle amber light. Lower left reveals a traditional smooth wooden wash basin resting neatly against the dry corner edge of stone. Lower right features damp dark slate tiles reflecting calm golden lamplight along the tranquil edge of the bath. Soft golden interior radiance contrasts cleanly against cool misty evening shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "hair bun",
-      "blush",
+      "sitting",
+      "wooden stool",
+      "holding teacup",
+      "both hands",
+      "faint blush",
       "looking down",
-      "shy",
-      "holding towel",
-      "wet towel",
-      "translucent",
-      "bare shoulders",
-      "collarbone",
-      "wooden tub",
-      "steam",
-      "water droplets",
-      "soft lighting",
+      "off-camera gaze",
       "night",
-      "cowboy shot"
+      "private bath",
+      "hinoki wood",
+      "steam",
+      "cedar ceiling",
+      "wooden basin",
+      "slate tiles",
+      "quiet inn",
+      "warm glow",
+      "relaxing",
+      "amber light",
+      "cool mist",
+      "warm cool contrast",
+      "delicate",
+      "serene",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "school uniform"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -57,6 +70,41 @@
     "adultArtistHint": "@atdan",
     "outfitId": "white_bath_towel",
     "sampleRating": "R15",
-    "animaCaption": "Yukino clutches the wet towel against her chest above the water, her bare shoulders and flushed cheeks luminous in the rising steam."
+    "animaCaption": "She sits calmly on a low cypress stool in a quiet private bathhouse after a warm soak, cradling a small ceramic teacup gently in both hands on her lap with a faint warm flush and downcast sideways gaze. Soft wisps of steam rise past cedar ceiling slats overhead. Along the lower left sits a traditional wooden wash basin beside damp dark slate tiles catching gentle golden reflections on the right. Warm amber glow contrasts cleanly with cool misty air. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted cedar bathhouse ceiling softened by rising steam",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small wooden wash basin resting neatly beside the stone curb",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "damp dark slate floor tiles gleaming in warm lamp light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

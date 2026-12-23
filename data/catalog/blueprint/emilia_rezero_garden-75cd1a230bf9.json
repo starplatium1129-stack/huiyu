@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_garden",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 444,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "emilia_rezero_garden",
     "title": "爱蜜莉雅 · 宅邸花园",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "mossy round stone garden table with silver teapot and porcelain cups",
+        "caption": "mossy round stone garden table with silver teapot",
         "bbox": [
           0.56,
           0.08,

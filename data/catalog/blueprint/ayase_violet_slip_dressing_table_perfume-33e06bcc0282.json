@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_violet_slip_dressing_table_perfume",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2786,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ayase_violet_slip_dressing_table_perfume",
     "characterId": "ayase_aragaki",
@@ -72,28 +72,28 @@
       {
         "caption": "gilded ornate vanity mirror",
         "bbox": [
-          0.08,
-          0.54,
-          0.62,
-          0.9
+          0.03,
+          0.64,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "porcelain vase with fresh white lilies",
         "bbox": [
-          0.34,
-          0.74,
-          0.78,
-          0.96
+          0.51,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "brass tray with essence vials and bowl",
+        "caption": "brass tray with essence vials",
         "bbox": [
-          0.62,
-          0.04,
-          0.9,
-          0.26
+          0.51,
+          0.01,
+          0.97,
+          0.23
         ]
       }
     ]

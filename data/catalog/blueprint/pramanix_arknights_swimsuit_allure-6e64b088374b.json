@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3116,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pramanix_arknights_swimsuit_allure",
     "characterId": "pramanix_arknights",
@@ -92,28 +92,28 @@
       {
         "caption": "green coconut",
         "bbox": [
-          0.46,
-          0.44,
-          0.62,
-          0.58
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "shoreline waves",
         "bbox": [
-          0.58,
-          0.02,
-          0.94,
-          0.98
+          0.61,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "palm fronds",
         "bbox": [
-          0.02,
-          0.66,
-          0.38,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

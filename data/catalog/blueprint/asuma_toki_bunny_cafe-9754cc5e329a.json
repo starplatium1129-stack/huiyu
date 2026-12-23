@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_bunny_cafe",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 874,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单侧斜倚在大理石吧台边，一手轻扶桌面稳住银色圆托盘，目光垂向玻璃杯里的琥珀色饮品。",
     "adult": false,
@@ -82,28 +82,28 @@
       {
         "caption": "silver serving tray holding a chilled glass on the marble counter",
         "bbox": [
-          0.56,
-          0.14,
-          0.86,
-          0.56
+          0.57,
+          0.01,
+          0.97,
+          0.33
         ]
       },
       {
         "caption": "arched porthole window showing dusk sea glow on the right",
         "bbox": [
-          0.14,
-          0.72,
-          0.62,
-          0.96
+          0.15,
+          0.69,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "warmly lit mirrored shelves behind the lounge counter",
         "bbox": [
-          0.12,
-          0.06,
-          0.48,
-          0.32
+          0.15,
+          0.01,
+          0.55,
+          0.33
         ]
       }
     ]

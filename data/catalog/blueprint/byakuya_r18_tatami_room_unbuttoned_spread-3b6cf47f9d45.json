@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_tatami_room_unbuttoned_spread",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 831,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "静坐在矮木桌旁的素色坐垫上，微低着头注视台灯光晕与杯中热气。",
+    "action": "静坐在矮木桌旁的素色坐垫上，微低着头注视台灯光晕与杯中热气",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高斜侧广角构图，自然浅景深",
+    "camera": "竖构图平视略俯，展现矮桌台灯与柔和榻榻米层次",
     "category": "私密写真",
     "characterId": "mimori_byakuya",
     "description": "深夜简朴的出租屋榻榻米房间里，她安静坐在矮桌旁的素色坐垫上，低头望着昏黄台灯投下的温暖光晕。",
@@ -28,38 +28,38 @@
       "nipples"
     ],
     "outfitId": "poor_school_uniform",
-    "promptProse": "She sits quietly curled on a thin woven cushion beside a low folding wooden table in a modest tatami apartment, looking down pensively at faint shadows dancing across the straw mat. A vintage shaded desk lamp casts warm light over an open paperback book, a chipped ceramic mug, and a tiny tin ashtray beside a neatly folded linen cloth. Along the worn baseboard sit a coiled phone charger, a small wooden tissue box, and a stray hairpin resting on a paper coaster. On the left, faded cream plaster walls frame a narrow sliding closet door, while a small frosted window reveals dark indigo night sky above distant utility wires on the right. Warm amber lamp glow balances cool blue window shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "Seated neatly upon a plain woven floor cushion beside a low timber table, she rests both palms loosely near her knees and bows her head slightly, her tranquil gaze watching wisps of warm steam curl inside the pool of lamplight. Upper framing blurs pale sand-textured plaster walls meeting a thin cedar cornice softly bathed in warm amber ceiling glow. Below at the lower left, a compact vintage pleated desk lamp stands solidly on the scratched dark wood table corner. Below at the lower right, a thick stoneware mug trails faint pale steam beside neat green woven tatami border trim. Warm golden desk-lamp halo contrasts softly with cool midnight corner shadows in a hushed vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "curled up",
+      "floor cushion",
+      "low table",
       "looking down",
-      "woven cushion",
-      "tatami mat",
-      "low wooden table",
-      "vintage desk lamp",
-      "open paperback",
-      "ceramic mug",
-      "folded linen cloth",
-      "coiled charger",
-      "tissue box",
-      "paper coaster",
-      "hairpin",
+      "tatami room",
+      "apartment",
+      "night",
+      "desk lamp",
+      "stoneware mug",
+      "steam",
       "plaster wall",
-      "sliding closet door",
-      "frosted window",
-      "utility wires",
-      "indigo night sky",
-      "warm amber glow",
-      "cool blue shadows",
-      "modest apartment",
+      "tatami mat",
+      "warm lamplight",
+      "cool shadows",
+      "quiet mood",
+      "minimalist",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
       "late night",
-      "quiet atmosphere",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "cozy"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "tatami",
@@ -75,39 +75,39 @@
     ],
     "timeOfDay": "night",
     "title": "旧榻榻米房的深夜微光",
-    "animaCaption": "She sits curled on a woven cushion beside a low wooden table, looking down at soft shadows on the tatami mat. A vintage lamp lights an open paperback, chipped mug, and folded linen cloth. A coiled charger, tissue box, and paper coaster clutter the baseboard. Faded walls and a closet door stand on the left, while a frosted window reveals dark indigo sky on the right. Warm lamp light balances cool night shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "Seated calmly on a plain floor cushion beside a low wooden table, she leans slightly forward in quiet stillness. Her serene eyes remain lowered toward the gentle steam rising inside the glowing circle of lamplight. Overhead, sand-toned plaster walls rise softly beneath a thin wooden trim strip in warm evening shadow. At the lower left rests a pleated vintage desk lamp beside a steaming stoneware mug and tatami trim at lower right. Warm amber tungsten glow offsets cool quiet midnight blues in a cozy vertical composition with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low wooden table with glowing vintage lamp",
+        "caption": "sand-textured plaster wall beneath a slim cedar ceiling trim strip",
         "bbox": [
-          0.46,
-          0.56,
-          0.8,
-          0.86
-        ]
-      },
-      {
-        "caption": "sliding closet door on plaster wall",
-        "bbox": [
-          0.12,
+          0.01,
           0.04,
-          0.78,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "frosted night window above utility wires",
+        "caption": "vintage pleated desk lamp resting solidly on dark scratched wood",
         "bbox": [
-          0.1,
-          0.68,
-          0.44,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick stoneware mug emitting faint pale steam beside tatami trim",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

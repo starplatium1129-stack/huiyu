@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_fitting",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 498,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "坐在折叠凳上身体微微前倾，双手打开桌面的收纳盒挑选发夹，目光专注落在镜角边",
     "adult": true,
     "adultArtistHint": "@tiv",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略带角度的斜侧广角抓拍，将明亮镜台与整齐的背景挂架收纳其中",
+    "camera": "略带角度的斜侧竖屏抓拍，将明亮镜台与整齐背景挂架收纳其中，浅景深",
     "category": "成人",
     "characterId": "kitagawa_marin",
     "description": "白日的展会后台更衣室光线柔和，她坐在便携折叠凳上对着明亮的化妆镜整理手边工具，桌面铺着彩妆盘与发夹收纳盒。",
@@ -23,36 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cosplay",
-    "promptProse": "She sits relaxed on a padded folding stool beside a bright backstage vanity mirror, looking sideways toward an open tray of hair clips and wooden combs. Foreground props include a glowing bulb-rimmed glass mirror, a brushed aluminum makeup case, and a small bottle of clear hair mist. Realistic dressing-room clutter fills the ledge with scattered bobby pins, folded paper tissues, and a coiled curling-iron cord resting safely off heat. Heavy slate-blue privacy curtains frame the left alcove while hanging metal rolling racks and packed canvas totes fill the blurred right background. Warm evenly diffused vanity lights glow softly over sleek mirrors as dust dances lightly near the bulbs, captured in a candid three-quarter wide shot.",
+    "promptProse": "She sits perched on a folding stool leaning gently forward to open a tabletop organizer box while focusing calmly toward the corner mirror. Overhead, bright cool daylight fluorescent strips glow above light birch wood mirror frames along smooth pale walls. At the lower left corner, an open clear acrylic storage box reveals neatly sorted tiny metallic craft pins. Across the lower right foreground, a sleek wooden vanity shelf carries small round hand mirrors beside folded soft cotton cloths. Crisp bright vanity lights balance cool backstage corridor shadows in a focused vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
-      "looking sideways",
-      "backstage dressing room",
-      "bulb-lit mirror",
-      "hair clip tray",
-      "wooden comb",
-      "aluminum case",
-      "hair mist bottle",
-      "bobby pins",
-      "paper tissues",
-      "coiled cord",
-      "blue privacy curtains",
-      "canvas totes",
+      "1girl",
+      "solo",
+      "sitting",
       "folding stool",
-      "warm vanity light",
-      "soft reflections",
-      "backstage prep",
-      "tidy clutter",
-      "light anticipation",
-      "clean shadows",
-      "candid wide shot",
-      "three-quarter view",
-      "depth of field",
-      "natural grain",
-      "warm palette",
-      "photo background"
+      "leaning forward",
+      "focused",
+      "looking away",
+      "opening box",
+      "storage box",
+      "organizer",
+      "dressing room",
+      "backstage",
+      "mirror",
+      "wooden frame",
+      "fluorescent light",
+      "hand mirror",
+      "wooden shelf",
+      "bright",
+      "neat",
+      "indoor",
+      "cool light",
+      "soft shadows",
+      "daytime",
+      "modern",
+      "preparation",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "fitting_room",
@@ -64,39 +68,39 @@
     ],
     "timeOfDay": "白天",
     "title": "喜多川海梦 · 试衣间镜前的准备",
-    "animaCaption": "She sits on a folding stool before a bulb-lit vanity mirror, looking sideways at a tray of hair clips and combs. An aluminum makeup case and a hair mist bottle occupy the foreground. Bobby pins, paper tissues, and a coiled cord clutter the counter. Blue privacy curtains line the left while canvas totes and blurred racks fill the right background. Warm bulb light diffuses cleanly across the glass, framed in a candid three-quarter wide shot.",
+    "animaCaption": "She perches attentively on the folding stool opening a neat desk box while eyeing the corner of the bright mirror. Warm natural birch framing rises beside bright linear lighting spanning the upper dressing room wall. An open clear organizer tray anchors lower left paired with a small round mirror along the pale wood shelf at lower right. Even clean studio lighting highlights soft neutral tones in a tidy vertical frame with shallow depth of field.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.9,
-      0.65
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bulb-rimmed glass vanity mirror",
+        "caption": "bright linear vanity light glowing above pale birch wood mirror frame",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.68,
-          0.32
-        ]
-      },
-      {
-        "caption": "open aluminum makeup case with hair clips",
-        "bbox": [
-          0.64,
-          0.64,
-          0.92,
-          0.94
-        ]
-      },
-      {
-        "caption": "heavy blue privacy curtain folds",
-        "bbox": [
-          0.1,
-          0.72,
-          0.62,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "open clear acrylic organizer box holding tiny metallic pins",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small round wooden hand mirror resting along the pale shelf",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_puzzle_clock",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3069,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mon3tr_arknights_puzzle_clock",
     "characterId": "mon3tr_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "她试过两个方向，终于把最后一块拼图放进去。看着完整的画面，她很认真地说：“完成。”",
     "location": "午后安静明亮的休息室圆桌畔",
-    "action": "端坐在圆桌旁略微前倾，稳稳捏起最后一块拼图准备嵌入留白的角落",
+    "action": "端坐在圆桌旁略微前倾，稳稳捏起最后一块拼图准备嵌入留白的角落。",
     "timeOfDay": "下午",
     "lighting": "窗边柔光",
-    "camera": "high diagonal tabletop framing capturing the nearly finished jigsaw puzzle, ticking wall clock, and afternoon light",
+    "camera": "竖构图略高斜侧俯拍，将快完成的拼图、墙上挂钟与午后光线纳入画幅",
     "mood": "满足",
     "sceneTags": [
       "sitting",
@@ -26,38 +26,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Gentle afternoon daylight washes evenly across a tidy modern lounge where she sits leaned attentively over a wide round table. Holding the single remaining jigsaw puzzle piece carefully between steady fingertips, she hovers it softly right above the lone open gap in a richly illustrated landscape spread. Her focused gaze stays locked straight down on the interlocking edges, absorbed completely in the satisfying final moment. Nearby sit the open cardboard box lid, a round brass clock resting on a shelf, and soft shadows cast through wide clean windows. Even afternoon light and crisp paperboard edges accentuate the quiet satisfaction of a peaceful pastime.",
-    "animaCaption": "She sits slightly leaned over a round lounge table late in the afternoon, carefully placing the final piece of a nearly finished jigsaw puzzle. Her steady fingertips align the missing corner right above the empty space while her quiet focus remains fixed downward. A cardboard puzzle box lid and neat brass desk clock sit calmly nearby in clear soft daylight. Clean cushioned chairs and pale walls frame the bright quiet room. Crisp piece textures capture a soothing, triumphant indoor pause.",
+    "promptProse": "She sits poised beside the smooth round lounge table leaning slightly forward, steadying the final jigsaw puzzle piece gently between her fingertips as she prepares to place it into the remaining gap while looking calmly downward. High overhead, a minimalist round white wall clock hangs cleanly against a sunlit beige plaster wall ticking softly into the quiet afternoon. Along the right flank, the nearly finished landscape puzzle radiates bright matte hues next to an open cardboard box lid resting on the oiled tabletop. Across the lower edge, pale birch chair rails meet quiet light ash floorboards bathed warmly in soft diagonal afternoon sunshine. Crisp golden daylight contrasts lightly with cool neutral room shadows, framed from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Sitting carefully at a sunlit round lounge table, she leans gently forward holding the very last jigsaw piece ready to complete the puzzle laid out before her. A clean round wall clock hangs high against the warm cream upper wall. On the right, colorful interlocked puzzle pieces sit near the open box lid above light ash floorboards below. Soft afternoon sunlight balances cool neutral shadows in a slightly elevated vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "bright modern lounge",
-      "seated at round table",
-      "nearly finished jigsaw puzzle",
-      "holding final puzzle piece",
-      "empty interlocking gap",
-      "open puzzle box lid",
-      "round brass shelf clock",
-      "focused downward gaze",
-      "soft afternoon daylight",
-      "wide clean lounge window",
-      "pale minimalist walls",
+      "1girl",
+      "solo",
+      "seated",
+      "leaning forward",
+      "holding puzzle piece",
+      "focused gentle gaze",
+      "looking down",
+      "afternoon lounge",
+      "round wooden table",
+      "nearly finished puzzle",
+      "jigsaw box lid",
+      "minimalist wall clock",
+      "beige plaster wall",
+      "warm afternoon light",
+      "birch wooden chair",
+      "light ash floorboards",
+      "diagonal sunbeams",
+      "quiet indoor hobby",
+      "calm serene mood",
+      "soft neutral shadows",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
       "shallow depth of field",
-      "high diagonal framing",
-      "calm indoor pastime",
-      "crisp paperboard texture",
-      "relaxed leaning posture",
-      "subtle soft shadows",
-      "quiet triumphant pause",
-      "clean neutral palette",
-      "gentle window reflections",
-      "tactile wooden table",
-      "peaceful afternoon calm",
-      "steady precise fingers",
-      "airy quiet atmosphere",
-      "tidy resting room",
-      "absorbed quiet focus"
+      "blurred background",
+      "photo background",
+      "crisp daylight",
+      "subtle bokeh",
+      "tidy composition",
+      "peaceful moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -65,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "jigsaw puzzle spread",
+        "caption": "minimalist round white wall clock mounted on sunlit plaster",
         "bbox": [
-          0.56,
-          0.24,
-          0.88,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "puzzle box lid",
+        "caption": "nearly finished colorful jigsaw puzzle flat on round table",
         "bbox": [
-          0.44,
-          0.68,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "open cardboard puzzle box lid beside chair armrest",
+        "bbox": [
           0.66,
-          0.9
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "round brass clock",
+        "caption": "light ash wooden floorboards lit diagonally by afternoon sun",
         "bbox": [
-          0.16,
-          0.1,
-          0.36,
-          0.24
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

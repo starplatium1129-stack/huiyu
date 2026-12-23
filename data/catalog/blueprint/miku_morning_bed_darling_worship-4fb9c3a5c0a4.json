@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miku_morning_bed_darling_worship",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2219,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "miku_morning_bed_darling_worship",
     "characterId": "izayoi_miku",
@@ -12,84 +12,85 @@
     "title": "晨曦寝室的浅紫床榻",
     "category": "私密温存",
     "description": "明媚晨光洒满高层顶层卧室，浅紫被褥柔和如云，她俯卧在叠层软枕上双手轻托下颌，微偏头望向落地窗边轻晃的纱帘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光充沛且铺着淡紫床品的顶层主卧",
     "action": "俯卧在松软的淡紫被褥间，双手轻托下颌，柔和目光望向窗边摇曳的薄纱与花瓶",
     "timeOfDay": "morning",
     "lighting": "通透温暖的晨光铺满浅紫被面与浅木地板，空气中浮现轻盈明亮的高调层次",
-    "camera": "略高斜角广角取景，以软枕起伏和前景玻璃花瓶烘托轻快甜美的晨间质感",
+    "camera": "竖屏略高斜拍抓拍，软枕起伏与玻璃花瓶烘托轻甜晨意",
     "mood": "明快、温柔、满溢着甜美晨光的舒展气息",
-    "promptProse": "She lounges comfortably on her front across lavender bedding and plush pillows, resting her chin lightly in her hands as she gazes sideways toward sunlit sheer curtains. A white lacquered nightstand sits beside the bed holding a crystal bud vase with fresh lilac stems, a porcelain teacup, and a delicate rose-gold desk clock. A folded linen cloth rests near the edge alongside an open sheet-music notebook and a silver bookmark gleaming softly in the sun. Floor-to-ceiling windows flood the left wall with morning sky light, on the right a sleek vanity mirror catches bright room reflections, and pale tufted headboard panels anchor the background. Airy golden daylight contrasts gently with soft lavender shadows as sheer curtains billow in a breeze, captured in a slightly elevated three-quarter wide shot with luminous depth of field.",
+    "promptProse": "She lies comfortably on her stomach across plush lavender bedding, resting her chin lightly upon folded hands while sending a tender gaze sideways toward swaying window curtains and fresh flowers. Overhead, high penthouse glass floods airy translucent drapes with luminous pale-gold morning sunshine. Soft pastel molding wraps quietly around the shadowed upper bedroom wall tinted faintly with lilac reflections. Below her elbows, wrinkled silk-soft lavender cushions tumble softly beside a clear glass vase holding dew-fresh blossoms on the sunlit nightstand. Radiant warm morning sunlight meets gentle cool lilac shade in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "lounging on bed",
-      "chin in hands",
-      "looking to the side",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "bedroom",
+      "penthouse",
+      "morning",
+      "sunlight",
+      "lying on stomach",
+      "bed",
+      "chin on hands",
+      "gentle gaze",
+      "looking away",
+      "soft smile",
       "lavender bedding",
       "plush pillows",
-      "soft blanket",
-      "white nightstand",
-      "crystal bud vase",
-      "lilac flowers",
-      "porcelain teacup",
-      "rose-gold clock",
-      "folded linen cloth",
-      "sheet-music notebook",
-      "silver bookmark",
-      "floor-to-ceiling window",
       "sheer curtains",
-      "vanity mirror",
-      "tufted headboard",
+      "tall glass window",
+      "glass vase",
+      "fresh flowers",
+      "nightstand",
+      "pastel molding",
+      "lilac reflection",
       "golden morning light",
-      "lavender shadows",
-      "billowing fabric motion",
-      "sunlit penthouse",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "airy mood",
+      "airy",
+      "dreamy",
+      "candid",
+      "shallow depth of field",
+      "soft glow",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lounges across soft lavender bedding, propping her chin on her hands while gazing sideways toward bright sunlit sheer curtains. A white lacquered nightstand carries a crystal vase of lilac stems, a porcelain teacup, and a rose-gold clock. A folded linen cloth, an open sheet-music notebook, and a silver bookmark rest neatly near the bedside corner. Tall windows fill the left wall with sky light, a bright vanity mirror sits on the right, and a tufted headboard spans the background. Luminous morning sunlight softens lavender shadows as curtains sway gently, shot from a slightly elevated wide angle.",
+    "animaCaption": "She rests on her stomach atop billowy lavender covers, cradling her chin softly with both hands while gazing toward sunlit sheer drapes across the room. Luminous morning sun pours cleanly behind airy floating curtains overhead. Soft wrinkled pillows and a clear floral glass vase sit gently along the lower bed edge. Pastel warmth and soft bokeh fill this dreamy vertical morning portrait. Radiant pale-gold morning sunshine blends delicately with cool lilac bedroom shadows in an airy vertical candid framing with soft shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.28,
-      0.28,
-      0.84,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a white nightstand with a crystal vase of lilacs and porcelain teacup",
+        "caption": "billowing sheer window drapes glowing in bright morning sun",
         "bbox": [
-          0.46,
-          0.7,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "billowing sheer morning curtains illuminated by floor-to-ceiling windows",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.56,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a sleek vanity mirror reflecting morning light along the right wall",
+        "caption": "wrinkled lavender pillows bunched cleanly across soft covers",
         "bbox": [
-          0.1,
-          0.76,
-          0.44,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "clear glass flower vase resting on a pale nightstand",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

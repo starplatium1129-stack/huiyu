@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_club_table",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2411,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiiba_tsumugi_club_table",
     "characterId": "shiiba_tsumugi",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open memo pad with bright sticky notes and felt pen",
+        "caption": "open memo pad with bright sticky notes",
         "bbox": [
-          0.58,
-          0.34,
-          0.86,
-          0.68
+          0.61,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "stacked reference books and ceramic mug on table",
+        "caption": "stacked reference books on table",
         "bbox": [
-          0.46,
-          0.04,
-          0.78,
-          0.3
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "sunlit club room window framed by fluttering curtains",
         "bbox": [
-          0.02,
-          0.64,
-          0.56,
-          0.96
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       }
     ]

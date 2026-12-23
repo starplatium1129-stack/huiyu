@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_millennium_rooftop_tactical_command",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 918,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "迎风伫立在金属露台边缘，一手扶耳侧战术耳机，一手滑动全息光屏",
-    "camera": "wide shot, low angle, epic vista",
+    "action": "迎风轻倚金属露台护栏微倾身躯，一手稳稳托持发光透明平板，一手轻划界面数据冷静凝望天际线",
+    "camera": "横向宽幅科技感侧景，浅景深虚化前景全息微光与远方摩天楼，冷蓝光屏对比金色破晓晨光",
     "category": "战术指挥",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,21 +20,43 @@
     "mood": "决断飒爽",
     "negativeTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "At the tower terrace overlooking the city below, Yuuka presses one hand to her tactical earpiece and swipes the floating resource display with the other, her shoulder-draped jacket lifting in the wind. Cool dawn light meets the blue hologram across her hands and face.",
+    "promptProse": "She leans purposefully forward against the sleek metallic terrace railing with her weight braced steadily on one forearm, cradling a glowing translucent data tablet firmly in her palm while sweeping her opposite fingertips across its surface with calm, focused eyes aimed toward the bright skyline. Brushed aluminum decking and embedded guide strips trace crisp geometric lines out toward low glass parapet corners glistening with dawn dew. Far below the elevated tower platform, pale futuristic spires and neat manicured campus avenues emerge smoothly out of silver morning haze. Clear pale amber rays crest the sharp horizon beneath cool cobalt sky layers streaked with thin metallic aircraft contrails. Cool cyan interface reflections glow gently over warm golden sunrise light, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "headset",
-      "hologram",
-      "swiping",
-      "determined",
-      "wind",
-      "tower terrace",
-      "cityscape",
-      "dawn",
-      "from below",
-      "wide shot",
-      "blue lighting"
+      "rooftop terrace",
+      "translucent tablet",
+      "steel railing",
+      "leaning forward",
+      "futuristic skyline",
+      "dawn mist",
+      "glass parapet",
+      "brushed aluminum",
+      "sunrise sky",
+      "focused expression",
+      "cyan screen glow",
+      "looking aside",
+      "morning breeze",
+      "contrails",
+      "high altitude",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "balcony",
@@ -50,6 +72,41 @@
     "title": "早濑优香 · 千年科学钟塔战术指挥",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand presses her earpiece while the other swipes the floating resource display."
+    "animaCaption": "A woman leans confidently against a sleek steel rooftop railing high above a modern campus, cradling a glowing translucent tablet steadily in one hand while swiping softly across its surface and gazing thoughtfully toward the horizon. Clean brushed aluminum decking reflects early dawn dew beside clear glass parapet corners. Tall futuristic towers rise slowly out of silver mist far below beneath a bright layered sunrise sky. Cool cyan screen light balances cleanly against warm golden morning rays in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a distant cluster of futuristic white spires in dawn mist",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sleek glass parapet reflecting crisp sunrise highlights",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cool cobalt sky ribbon crossed by thin morning contrails",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_gourmet_qipao_terrace_moonlight",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2672,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurodate_haruna_gourmet_qipao_terrace_moonlight",
     "characterId": "kurodate_haruna",
@@ -13,86 +13,93 @@
     "category": "私享时刻",
     "description": "满月高悬的古典宴会厅露台外，少女轻倚着雕花白石栏杆，指尖轻托下颌低头端详瓷盘上的精致夜宵茶点，灯影与月色相映成趣。",
     "action": "轻倚古典石栏低头端详白瓷盘中的精致茶点",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "满月下的古典宴会厅露台",
     "timeOfDay": "night",
     "lighting": "宴会厅透出的暖琥珀晶灯光与清冷银白月色交融于石栏表面",
-    "camera": "微俯斜侧宽景抓拍，将月夜庭院与灯火露台层次拉开",
+    "camera": "微俯斜侧竖屏抓拍，将月夜庭院与灯火露台纵向拉开",
     "mood": "优雅、从容、月下品鉴",
-    "promptProse": "Leaning gracefully against the carved marble balustrade, she rests her chin lightly on one palm while looking down at a delicate plate of petite pastries. A gold-trimmed porcelain teapot, a slender silver fork, and a folded napkin sit along the flat stone rail beside her. Condensation beads on a chilled glass, fallen white camellia petals cling to the damp tiles, and wax drips mark the brass lantern. Arched French doors glowing with warm chandelier light open to the left, while cypress gardens and a dark pond glimmer beneath the full moon on the right. Honeyed banquet radiance balances cool silver moonlight across shaded stone, sheer curtains sway softly in the breeze, photographed from a slightly elevated three-quarter candid wide angle with soft depth of field.",
+    "promptProse": "She leans lightly against the carved stone balustrade with her chin tilted downward, her hands steadying a small porcelain dessert plate as she examines the pastry intently off-camera. Above her rises a dark indigo night sky holding a bright full moon wrapped in pale wisps of drifting cloud. Along the left side stand tall arched banquet-hall windows glowing warmly behind sheer pale drapes and stone pilasters. Below her stretch pale marble terrace tiles softened by shadows from potted ornamental shrubs along the stone edge. Cool silver moonlight meets warm amber hall glow in a vertical candid angle captured with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "halo",
       "leaning",
       "looking down",
-      "chin rest",
-      "composed smile",
-      "stone balustrade",
-      "classical terrace",
-      "pastry plate",
-      "porcelain teapot",
-      "silver fork",
-      "folded napkin",
-      "glass flute",
-      "brass lantern",
-      "camellia petals",
-      "damp tiles",
-      "arched doors",
-      "chandelier glow",
-      "sheer curtains",
+      "porcelain plate",
+      "pastry",
+      "holding plate",
+      "moonlight terrace",
       "full moon",
-      "night sky",
-      "cypress garden",
-      "pond reflection",
-      "warm and cool contrast",
-      "moonlight",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "indigo night sky",
+      "drifting clouds",
+      "stone balustrade",
+      "arched windows",
+      "warm interior glow",
+      "marble floor tiles",
+      "ornamental shrub",
+      "classical balcony",
+      "night garden",
+      "silver moonlight",
+      "amber light",
+      "cool warm contrast",
+      "calm expression",
+      "quiet mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning against a carved stone balustrade on the terrace, she rests her chin on one hand and looks down admiringly at a porcelain pastry plate. A gold-trimmed teapot, a silver dessert fork, and a folded napkin rest beside her on the ledge. Glass condensation, fallen camellia petals, and wax drips near the brass lantern add lived-in evening charm. Warmly lit arched doors open to the left, while dark garden hedges and a pond shimmer under the full moon on the right. Amber chandelier light meets cool silver moonlight as curtains drift gently, framed in an elevated candid wide shot.",
+    "animaCaption": "A serene vertical night scene places her leaning gently beside a carved stone terrace railing, her gaze lowered toward a delicate porcelain plate held steady in her palms. A luminous full moon hangs high inside a deep indigo sky patterned with soft drifting clouds. Warm amber light spills from tall arched glass windows on the left beside classical stone columns. Cool silver moonbeams cross the pale marble floor tiles with shallow depth of field softening the distant garden.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.85,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "porcelain pastry plate, gold-trimmed teapot, and silver fork on the stone rail",
+        "caption": "a luminous full moon surrounded by dark indigo night clouds",
         "bbox": [
-          0.5,
-          0.56,
-          0.72,
-          0.82
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing arched glass doors revealing warm interior banquet light",
+        "caption": "a tall arched banquet hall window glowing with warm amber light",
         "bbox": [
-          0.06,
-          0.02,
-          0.74,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "luminous full moon hanging above dark garden hedges and reflective water",
+        "caption": "a carved classical stone balustrade lined along the terrace edge",
         "bbox": [
-          0.08,
-          0.72,
-          0.44,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "pale marble terrace tiles patterned with cool moonlight shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

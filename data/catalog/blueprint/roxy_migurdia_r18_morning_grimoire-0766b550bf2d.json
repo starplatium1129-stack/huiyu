@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_morning_grimoire",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 463,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "安静俯卧在松软的床铺间，双手轻托下颌翻看摊开的厚重魔导书，低头专注凝视泛黄书页",
+    "action": "安静俯卧在松软的床铺间，双手轻托下颌翻看摊开的厚重魔导书，低头专注凝视泛黄书页。",
     "adult": true,
     "adultArtistHint": "@kousaki rui",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高角度的四分之三俯拍斜侧广角抓拍，凸显古书细节与虚化的宿舍书架背景",
+    "camera": "略高角度的四分之三斜侧竖屏抓拍，凸显古书细节与虚化的宿舍书架背景。",
     "category": "成人",
     "characterId": "roxy_migurdia",
     "description": "柔和清晨阳光照入研修院宿舍，她安静地俯卧在松软床榻上，双肘支在摊开的厚重皮面魔导书旁，低头专注地研读泛黄书页上的符文注释。",
@@ -25,37 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "unclothed",
-    "promptProse": "She lies prone across soft neutral bedsheets with both elbows braced beside an open leather-bound grimoire, turning a yellowing parchment page carefully while looking down at intricate inked diagrams. On the mattress edge and bedside stool rest a brass inkwell, a trimmed feather quill, and a small glass vial glowing faintly amber. Scholarly clutter fills the room: stacked reference scrolls tied with twine, a half-empty tin teacup, and chalk notes scribbled across a portable wooden slate. To the left, leaded diamond windowpanes admit tall shafts of morning light across worn floorboards, while wooden bookshelves crowded with weathered tomes line the right background wall. Bright golden dawn rays contrast softly with cool stone-wall shadows as fine dust motes drift upward, framed in a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "promptProse": "She lies comfortably prone across soft sunlit bedding, propping her chin on both palms while looking down absorbed in an open antique grimoire resting before her. High above the cozy timber dorm, wooden lattice panes stream slanted morning sunlight brightly over aged plank walls and quiet shelves. Near the lower left edge, thick leather binding cradles yellowed parchment pages etched faintly with delicate faded diagrams. Beside the lower right corner, a plump white cotton pillow softens warm golden rays pooling cleanly across smooth sheets. Bright golden morning sun lifts cool wood wall shadows inside a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "lying prone on bed",
-      "looking down at book",
-      "off-camera gaze",
-      "reading open grimoire",
-      "leather-bound tome",
-      "yellowing parchment",
-      "inked magic diagrams",
-      "soft neutral bedding",
-      "brass inkwell",
-      "feather quill",
-      "amber glass vial",
-      "tied parchment scrolls",
-      "tin teacup",
-      "wooden chalk slate",
-      "leaded diamond window",
-      "golden morning light",
-      "floating dust motes",
-      "wooden bookshelves",
-      "weathered magic books",
-      "worn wooden floorboards",
-      "magic academy dorm",
-      "cool wall shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet scholarly mood"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "dorm room",
+      "morning",
+      "sunrise",
+      "sunbeams",
+      "lattice window",
+      "lying on bed",
+      "prone",
+      "resting chin",
+      "open book",
+      "grimoire",
+      "looking down",
+      "focused",
+      "reading",
+      "yellowed pages",
+      "white pillow",
+      "wooden wall",
+      "dust motes",
+      "warm sunlight",
+      "cool shadows",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "cozy",
+      "daytime"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "wooden_bedroom",
@@ -67,39 +70,39 @@
     ],
     "timeOfDay": "清晨",
     "title": "洛琪希 · 晨光魔导书与宿舍枕榻",
-    "animaCaption": "She lies prone on soft bedsheets, elbows resting beside an open leather grimoire while looking down at intricate parchment pages. A brass inkwell, feather quill, and small amber glass vial sit on the nearby wooden stool. Tied parchment scrolls, a tin teacup, and a chalk slate clutter the edge of the room. Diamond windowpanes cast angled light from the left, while crowded wooden bookshelves fill the right background. Warm golden morning beams lift swirling dust motes against cool interior shadows, seen in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She lies comfortably on her stomach across bright morning bedding, resting her chin in her palms while reading a thick open grimoire. Overhead, a wooden lattice window pours golden sunrise beams softly across the aged timber room. Below, yellowed parchment pages sit opposite a soft white cotton pillow bathed in morning warmth. Crisp golden light softens cool dorm shadows in a vertical candid angle with shallow depth of field. Faint dust motes drift slowly across the open book, preserving the calm focus of a quiet morning study.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.22,
-      0.84,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open leather-bound grimoire with parchment pages on bed",
+        "caption": "lattice wood dorm window pouring crisp morning sunbeams",
         "bbox": [
-          0.58,
-          0.44,
-          0.88,
-          0.72
-        ]
-      },
-      {
-        "caption": "brass inkwell feather quill and amber vial on wooden stool",
-        "bbox": [
-          0.48,
-          0.76,
-          0.82,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "leaded diamond window streaming golden morning light",
+        "caption": "thick open leather grimoire revealing yellowed parchment pages",
         "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.2
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft white pillow folded smoothly beneath morning rays",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

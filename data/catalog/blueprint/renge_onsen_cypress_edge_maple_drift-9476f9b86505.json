@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_onsen_cypress_edge_maple_drift",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2360,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "renge_onsen_cypress_edge_maple_drift",
     "characterId": "renge_mangekyou",
@@ -12,82 +12,84 @@
     "title": "莲华 · 桧木池畔的红叶秋泉",
     "category": "假日出行",
     "description": "红枫掩映的深夜桧木露天温泉边，她赤足坐在温润微湿的木质池沿上，轻晃着垂在水面的脚尖拨开漂浮的赤红枫叶，目光安静追随水中灯影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "秋枫环绕的深夜桧木露天温泉池畔",
-    "action": "坐在桧木池沿轻拨水中漂浮红枫叶，目光低垂注视涟漪。",
+    "action": "坐在桧木池沿轻拨水中漂浮红枫叶，目光低垂注视涟漪",
     "timeOfDay": "night",
     "lighting": "暖色和纸灯笼映红飘落的枫叶与桧木纹理，夜空微凉透出青蓝",
-    "camera": "略高斜侧广角构图，舒展呈现木质池边、漂叶水面与秋夜庭院",
+    "camera": "略高斜侧竖屏抓拍，舒展呈现木质池边、漂叶水面与秋夜庭院，浅景深",
     "mood": "雅致、悠闲、充满深秋夜泉的诗意",
-    "promptProse": "She sits calmly along the smooth wet edge of a cypress-wood open-air hot spring bath, dipping her toes lightly into the warm current to nudge drifting crimson maple leaves while looking down at their slow ripples. A wooden hinoki pouring scoop, a neatly folded cream linen cloth set on dry cedar planks, and a small black lacquer tray holding a teacup rest beside her hip. Scattered red and gold autumn leaves cling damply to wood joints, warm steam threads past smooth garden stepping stones, and tiny ripples shimmer beneath overhanging maple boughs. On the left dark bamboo screening supports glowing warm paper lanterns, while mossy garden rocks and crimson autumn foliage fade into misty blue night shadows in the right background. Amber lantern glow highlights red maple reflections against midnight shadows as vapor rises, framed in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits calmly upon the smooth cypress bath edge brushing floating crimson maple leaves gently across warm ripples while gazing thoughtfully downward. High overhead, overhanging dark autumn maple branches catch dim golden uplighting against deep indigo night skies. At the lower left corner, a mossy weathered stone lantern radiates soft amber warmth beside rising clouds of fragrant white steam. Across the lower right foreground, vivid scarlet autumn leaves drift silently across translucent glowing thermal bathwater. Golden lantern glow balances crisp cool autumn mountain air in a tranquil vertical perspective with shallow depth of field and delicate ambient textures across the surrounding scene.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "on pool edge",
       "looking down",
-      "off-camera gaze",
-      "cypress bath",
-      "open-air hot spring",
-      "warm water",
+      "touching water",
       "maple leaves",
+      "autumn leaves",
+      "hot spring",
+      "onsen",
+      "hinoki",
+      "cypress",
+      "wooden tub",
+      "steam",
+      "stone lantern",
+      "garden",
+      "night",
+      "autumn",
+      "outdoors",
       "water ripples",
-      "rising steam",
-      "wooden scoop",
-      "folded linen cloth",
-      "cedar planks",
-      "lacquer tray",
-      "teacup",
-      "stepping stones",
-      "bamboo screen",
-      "paper lantern",
-      "mossy rocks",
-      "autumn foliage",
-      "night mist",
-      "amber lantern glow",
-      "cool blue shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "autumn night"
+      "warm lantern",
+      "cool night",
+      "serene",
+      "peaceful",
+      "traditional",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits along the edge of a cypress hot spring nudging floating maple leaves, looking down at ripples. A wooden scoop, folded linen on dry planks, and a lacquer tray rest beside her hip. Crimson autumn leaves cling to wood joints while warm steam curls past mossy stepping stones. Bamboo screening and paper lanterns anchor the left, and glowing maple foliage recedes rightward. Amber lantern glow highlights red reflections in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She perches gracefully at the warm cedar bath rim stirring crimson autumn leaves slowly through gentle ripples with lowered eyes. Shadowed maple foliage glows faintly crimson overhead against dark evening clouds. A mossy stone lantern brightens misty lower left stones while floating red leaves drift over glowing ripples across lower right. Cozy amber steam warmth contrasts crisp autumn night chill in a poetic vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "folded linen cloth and lacquer tray on dry cypress",
+        "caption": "dark autumn maple branches faintly lit against starry night sky",
         "bbox": [
-          0.6,
-          0.64,
-          0.84,
-          0.9
-        ]
-      },
-      {
-        "caption": "glowing paper lantern mounted beside bamboo screen",
-        "bbox": [
-          0.12,
+          0.01,
           0.04,
-          0.56,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "crimson autumn maple leaves floating over rippling pool",
+        "caption": "mossy weathered stone lantern glowing warmly behind thin white steam",
         "bbox": [
-          0.58,
-          0.14,
-          0.88,
-          0.44
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "translucent warm spring water carrying bright crimson maple leaves",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_hoodie_pajamas_sofa_cat_nap",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2687,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "power_hoodie_pajamas_sofa_cat_nap",
     "characterId": "power",
@@ -13,83 +13,93 @@
     "category": "休闲时光",
     "description": "午后略显凌乱的公寓客厅，阳光透过半拉百叶窗洒在软垫沙发上。她大咧咧瘫坐抱紧窝在怀里的猫咪，低头专注啃着酥脆零食。",
     "action": "大咧咧瘫坐在堆满零食袋的客厅沙发上怀抱猫咪，低头啃零食",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "堆满零食袋与软垫的居家公寓客厅",
     "timeOfDay": "afternoon",
     "lighting": "斜射进百叶窗的暖金色午后日光与室内柔影",
-    "camera": "略高斜侧广角抓拍，前景自然虚化",
+    "camera": "竖屏略高斜侧抓拍，前景零食袋自然虚化营造生活感",
     "mood": "慵懒随性、生活感十足",
-    "promptProse": "She slouches lazily across a plush sagging sofa in a cluttered apartment living room, cradling a sleepy curled cat against her chest while looking down to nibble a crunchy cracker held between her fingers. A half-empty foil chip bag sits propped beside a tilted ceramic mug on the low walnut coffee table directly in front of her. Crumpled receipt slips, scattered potato crisp crumbs, a tossed TV remote, and a tangled charging cable crowd the cushioned edge and tabletop. To the left, sunlit horizontal blinds stripe dust motes across potted houseplants, while on the right a soft blanket piles near stacked cardboard storage boxes and a scuffed baseboard wall. Warm late-afternoon sunbeams carve bright golden bands against cool blue-gray corner shadows as the cat's ear twitches faintly, shot from a slightly high oblique candid wide angle.",
+    "promptProse": "She sprawls carelessly back into a deep cushioned couch, cradling a sleepy cat loosely in one arm while nibbling eagerly on a crunchy snack with eyes fixed happily downward. High above, clean cream plaster walls soften warm afternoon indoor lighting filtering lazily across the casual living space. Along the right flank, plump corduroy sofa pillows hold ruffled shadows beside colorful crinkled foil snack bags scattered nearby. Beneath her, a worn wooden coffee table edge holds casual paper clutter catching soft golden streaks across dusty surfaces. Cozy warm apartment daylight contrasts gentle cool shadow pockets in a carefree vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "slouching on sofa",
-      "cradling sleepy cat",
-      "looking down",
+      "1girl",
+      "solo",
+      "slouching",
+      "sitting",
+      "holding cat",
+      "tabby cat",
       "eating snack",
-      "off-camera gaze",
-      "plush sagging couch",
-      "striped sofa cushions",
-      "soft blanket",
-      "open foil chip bag",
-      "ceramic mug",
-      "walnut coffee table",
-      "potato crisp crumbs",
-      "tv remote",
-      "tangled charging cable",
-      "cardboard storage boxes",
-      "potted houseplants",
-      "window blinds",
-      "striped sunlight",
-      "floating dust motes",
-      "cozy cluttered apartment",
-      "warm afternoon light",
-      "cool corner shadows",
-      "lived-in interior",
-      "wood grain texture",
-      "slightly high angle",
-      "oblique wide shot",
-      "candid framing",
-      "depth of field",
+      "looking down",
+      "happy",
+      "relaxed",
+      "indoor",
+      "living room",
+      "apartment",
+      "afternoon",
+      "sofa",
+      "corduroy cushion",
+      "snack bag",
+      "coffee table",
+      "messy room",
+      "casual",
+      "cozy",
+      "warm daylight",
+      "cream wall",
+      "playful",
+      "slice of life",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She slouches back into deep sofa cushions, hugging a curled sleepy cat while looking down to bite into a crispy snack in her hand. A crinkly open snack bag and a chunky ceramic mug occupy the cluttered wooden coffee table ahead. Stray crumbs, a loose TV remote, and a folded newspaper spill across the worn upholstery and table edge. On the left, bright window blinds slice across potted greenery, while the right shows stacked boxes and a soft blanket crumpled against the wall. Golden afternoon light slashes across cool shaded corners as floating dust drifts slowly, captured in a high-angle candid wide shot.",
+    "animaCaption": "She slouches happily across a messy apartment sofa, hugging a sleepy tabby cat loosely in one arm while munching snacks with focused downward delight. Warm plain cream living room plaster walls glow softly under relaxed golden afternoon illumination high overhead. Corduroy cushions and crinkled snack bags frame the right side above a cluttered wooden table edge below. Warm homey daylight balances mild indoor corner shadows in a lively vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.13,
-      0.25,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "curled sleepy domestic cat resting calmly on plush sofa cushions",
+        "caption": "warm cream apartment plaster walls lit gently by afternoon ceiling light",
         "bbox": [
-          0.46,
-          0.34,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a plump sleeping tabby cat curled loosely along soft corduroy cushions",
+        "bbox": [
+          0.21,
           0.72,
-          0.56
-        ]
-      },
-      {
-        "caption": "crinkly open foil snack bag propped beside a ceramic mug on low wooden table",
-        "bbox": [
           0.64,
-          0.62,
-          0.9,
-          0.88
+          0.99
         ]
       },
       {
-        "caption": "half-drawn horizontal window blinds casting warm sunlit stripes across indoor greenery",
+        "caption": "crinkled colorful foil snack wrappers tumbled playfully along the sofa edge",
         "bbox": [
-          0.14,
-          0.04,
-          0.6,
-          0.24
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a scuffed low wooden coffee table strewn with casual magazines",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "momo_sainan_corridor_gentle_courtesy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1244,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "action": "轻盈侧倚在走廊明亮木窗台边，双手交叠身前优雅颔首，目光温婉地偏望走廊另一侧",
-    "camera": "沿着走廊纵深微低机位广角，两侧窗格与教室拉门营造清爽透视",
+    "camera": "平视宽幅横构图，人物偏左，右侧延伸阳光洒满的木质走廊景深",
     "category": "校园优雅",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -20,35 +20,37 @@
     "mood": "温婉、得体、充满晨间明媚书卷气",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "She leans gracefully beside the sunlit wooden windowsill of the bright school hallway, clasping her hands lightly near her waist with a subtle polite nod while looking to the side down the polished corridor. Clean wooden floor reflections stretch past potted ivy planters and a tidy wooden locker edge along the bright wall. Scattered tiny chalk flecks, a fallen leaf near the window hinge, and a wooden classroom number plaque accent the simple everyday setting. On the left, tall sliding glass windows overlook green courtyard trees glowing under crisp morning skies; on the right, warm wooden classroom doors line the softly shaded interior passage in the background. Cheerful daytime beams paint rhythmic rectangular sun patches across the floor as gentle breeze stirs distant curtains in a low-angle three-quarter candid wide shot with bright depth of field.",
+    "promptProse": "Leaning gracefully sideways against the sunny wooden windowsill, she folds both hands lightly in front of her and inclines her head slightly, gazing warmly down the hallway off-frame. Smooth varnished floorboards run the full length of the school corridor lined with sliding timber doors. Tall multi-pane windows brighten the plaster wall, casting crisp rectangular patches of morning daylight across the interior. Potted green ferns rest near the far bench while distant locker alcoves recede softly down the quiet passage. Warm golden morning sunlight meets cool corridor shade in a candid wide frame with gentle shallow depth of field.",
     "promptTokens": [
-      "leaning on windowsill",
-      "clasped hands",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "leaning",
+      "windowsill",
       "school corridor",
-      "polished wood floor",
-      "tall sliding windows",
-      "potted ivy planters",
-      "classroom doors",
-      "room number plaque",
-      "chalk flecks",
-      "fallen leaf",
-      "courtyard trees",
-      "clear morning sky",
-      "rectangular sun patches",
-      "bright daylight",
-      "soft hallway shadows",
-      "gentle breeze",
-      "distant curtains",
-      "clean perspective",
-      "wooden wainscoting",
-      "warm wood tones",
-      "cheerful school",
-      "polite mood",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "bright depth of field",
+      "hallway",
+      "wooden floor",
+      "sliding door",
+      "morning",
+      "sunlight",
+      "bright lighting",
+      "window",
+      "potted plant",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "looking away",
+      "gentle smile",
+      "head tilt",
+      "folded hands",
+      "serene",
+      "soft focus",
+      "architecture",
+      "natural light",
+      "depth of field",
+      "blurred background",
       "photo background"
     ],
     "recommendedSize": "1536x960",
@@ -64,6 +66,41 @@
     "timeOfDay": "上午",
     "title": "梦梦 · 学园走廊的优雅浅笑",
     "compositionIntent": "group",
-    "animaCaption": "She leans beside the sunlit hallway windowsill, clasping her hands politely while looking to the side down the polished corridor. Floor reflections stretch past potted ivy planters and a wooden bulletin edge. Tiny chalk flecks, a fallen leaf, and a room plaque accent the passage. Tall glass windows frame green courtyard trees on the left, while wooden classroom doors line the right wall. Crisp sunlight casts rhythmic floor patches in a low-angle three-quarter candid wide shot with depth of field."
+    "animaCaption": "Leaning gently sideways against a sunlit wooden windowsill, she folds her hands lightly in front of her with a polite slight nod, looking warmly along the hallway away from the center. Polished timber floorboards extend across the quiet academic corridor past sliding classroom doors and pale plaster walls. Bright morning daylight streams through tall windows, casting soft geometric shadows across the floor. Warm sunlit highlights contrast with cool shaded recesses in a candid horizontal wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall sliding wooden classroom door",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a potted green fern",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a wooden transom beam",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

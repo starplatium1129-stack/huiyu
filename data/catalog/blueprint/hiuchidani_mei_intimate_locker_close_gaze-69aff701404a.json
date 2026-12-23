@@ -1,48 +1,60 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_locker_close_gaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2012,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "sport_track",
     "id": "hiuchidani_mei_intimate_locker_close_gaze",
-    "title": "火打谷爱衣 · 更衣室百叶窗下的心跳",
+    "title": "火打谷爱衣 · 百叶窗下的静谧心跳",
     "category": "私密温存",
     "description": "运动结束后的空旷更衣室内，夕阳透过百叶窗在爱衣微湿的运动背心上投下光栅。两人被困在狭小的储物柜前，近到能感受到彼此胸口的起伏。向来元气直爽的爱衣此刻完全慌了神，双颊红透，双手攥紧毛巾低头不敢对视。",
-    "recommendedSize": "832x1216",
-    "location": "quiet athletic locker room",
-    "action": "向来元气直爽的爱衣此刻完全慌了神，双颊红透，双手攥紧毛巾低头不敢对视",
+    "recommendedSize": "1024x1536",
+    "location": "放学后安静的运动更衣室长凳旁",
+    "action": "微缩肩坐在光滑木质长凳上，双手紧张地攥着叠好的洁白软毛巾置在膝前，双颊通红低头不敢抬眼，心绪翻涌",
     "timeOfDay": "sunset",
     "lighting": "sunset slatted blind shadows across room",
-    "camera": "dutch angle, slightly low angle, close-up",
+    "camera": "竖幅贴近柔和视角，百叶窗漏出的橙金落日条光与室内冷蓝阴影交错，浅景深虚化",
     "mood": "娇羞动情",
-    "promptProse": "Cornered against the cool metal lockers as amber sunset streams through slatted blinds, Hiuchidani Mei is captured in a tight, slightly low dutch-angle close-up wearing her sporty tank top with a light sheen of sweat. Her tanned cheeks flush crimson beneath her short lavender bangs as her breath hitches in sudden closeness.",
+    "promptProse": "She sits nervously along the smooth wooden bench, clutching a neatly folded soft white cotton towel firmly atop her lap while lowering her deeply flushed gaze shyly downward. Above her head level, horizontal metal window blinds slice fiery orange sunset rays across quiet matte concrete walls. At the lower left, tall brushed steel locker doors absorb chilly slate-blue twilight shadows lining the peaceful hallway. At the lower right, crisp folds of plush white cotton towel brighten under slanted golden window stripes. Warm amber sunset beams slice dramatically through cool slate-grey locker shadows, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "bashful",
+      "flushed cheeks",
+      "looking down",
+      "gripping towel",
+      "white towel",
+      "wooden bench",
+      "metal blinds",
+      "steel lockers",
+      "locker room",
+      "sunset",
+      "amber stripes",
+      "slate blue shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "quiet tension",
+      "shy mood",
+      "after school",
+      "soft textures",
+      "clean light",
+      "authentic",
+      "gentle glow",
+      "stillness",
       "1girl",
       "solo",
-      "short lavender hair",
-      "green eyes",
-      "tanned skin",
-      "tank top",
-      "sports bra",
-      "sweat",
-      "collarbone",
-      "locker room",
-      "lockers",
-      "blinds shadow",
-      "sunset",
-      "heavy blush",
-      "close proximity",
-      "flustered",
-      "dutch angle",
-      "slightly low angle",
-      "close-up"
+      "portrait"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed in a tense slightly low dutch-angle close-up against the sunlit locker room wall, Mei flushes deep red in her athletic tank top with glistening sweat and wide green eyes as sunset blind shadows cross her tanned skin.",
+    "animaCaption": "She sits shyly on a wooden bench inside a quiet locker room at sunset, gripping a folded white cotton towel tightly across her lap while looking bashfully downward with flushed cheeks. Above, metal blinds cast narrow fiery amber stripes across cool walls. Below left rise tall brushed steel locker doors in slate shade; below right rests plush white towel texture glowing softly. Sunset orange cuts cool blue shadows in vertical candid framing with shallow depth of field and softly blurred background details.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -55,6 +67,41 @@
       "dutch_angle",
       "slightly_low_angle",
       "close_up"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal window blinds slicing warm orange sunset",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall brushed steel locker doors catching shade",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded soft white cotton towel gripping edges",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

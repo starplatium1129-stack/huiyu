@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_riverbank_dog_walk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1763,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "haruna_riverbank_dog_walk",
     "title": "西连寺春菜 · 黄昏河堤与爱犬马隆的悠闲时光",
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "caption": "utility poles and sunset clouds above distant town skyline",
+        "caption": "utility poles",
         "bbox": [
           0.05,
           0.66,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_library",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2444,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arihara_nanami_library",
     "characterId": "arihara_nanami",
@@ -16,44 +16,46 @@
     "action": "单肩轻靠橡木书架侧板，双手稳持一本抽出的精装书仔细端详封面与目录",
     "timeOfDay": "afternoon",
     "lighting": "高处落地窗射入柔和金黄午后斜阳，照亮书脊与飘浮微尘",
-    "camera": "斜侧角走廊纵深抓拍，前景书脊与木梯自然虚化",
+    "camera": "竖构图平视略偏仰的图书馆走廊取景，借高耸书架与高窗光束构建纵深，浅景深",
     "mood": "沉静悠然、书香淡雅",
-    "promptProse": "Leaning one shoulder comfortably against the end panel of a tall oak bookshelf, she holds an open hardcover book lightly between both hands and examines its illustrated cover with calm absorption. A small rolling wooden book cart parked nearby carries a neat stack of returned volumes, a tiny desk clock, and a yellow paper bookmark strip. Slipping index cards, slightly tilted clothbound spines, and a forgotten clear water bottle sit along the middle shelf edge. To the left, tall library windows stream warm afternoon sunshine across polished linoleum rows, while deep corridors of receding bookshelves disappear into tranquil shadow on the right background. Bright sunlit stripes contrast with muted amber shade as fine dust drifts slowly in a candid angled shot.",
+    "promptProse": "She rests one shoulder casually against the smooth end panel of a tall oak bookshelf, holding a newly selected hardcover volume firmly in both hands while her attentive gaze studies its cover carefully. High above, tall clerestory windows wash clean diagonal beams of golden afternoon sunlight softly across pale ceiling baffles. Rows of tightly shelved clothbound books line the oak frame on the left while sleek metal bookends gleam neatly along open shelves on the right. Underfoot, smooth speckled stone aisle tiles stretch quietly away catching soft pools of filtered daylight. Warm sunlit oak grain contrasts crisply against cool shadowed book stacks in a serene vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "quiet modern library",
-      "photo background",
-      "leaning on oak bookshelf",
-      "off-camera gaze",
-      "examining book cover",
-      "hardcover book",
-      "tall wooden bookshelves",
-      "rows of colorful spines",
-      "rolling book cart",
-      "stacked returned books",
-      "paper bookmark strip",
-      "tiny desk clock",
-      "shelf index dividers",
-      "clear water bottle",
-      "tall sunlit windows",
-      "polished library floor",
-      "receding aisle depth",
-      "warm afternoon sunlight",
-      "striped floor shadows",
-      "floating dust motes",
-      "calm scholarly mood",
-      "serene reading atmosphere",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "leaning",
+      "bookshelf",
+      "holding book",
+      "hardcover volume",
+      "focused gaze",
+      "looking down",
+      "inspecting cover",
+      "modern library",
+      "afternoon",
+      "clerestory window",
+      "sunbeams",
+      "ceiling baffles",
+      "oak shelves",
+      "clothbound books",
+      "metal bookend",
+      "stone tile",
+      "library aisle",
+      "quiet reading",
+      "study afternoon",
+      "warm golden light",
+      "cool stack shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly low angle",
       "shallow depth of field",
-      "warm wood tones",
-      "clean naturalistic light",
-      "quiet solitude",
-      "soft depth bokeh",
-      "academic sanctuary",
-      "afternoon"
+      "peaceful study",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She leans against the oak end panel of a tall bookshelf, cradling a hardcover book and studying its cover quietly. A small wooden rolling cart nearby holds neatly stacked volumes, a tiny clock, and a loose paper bookmark. Tilted book spines, index dividers, and a small water bottle add subtle everyday library detail. Tall windows sweep golden afternoon sun across the left aisle while endless shadowed bookshelves recede down the right background. Warm sunlit bands contrast softly with quiet amber shade in a candid angled frame.",
+    "animaCaption": "Leaning lightly with one shoulder against an oak bookshelf end panel, she inspects a freshly chosen book calmly. Both hands hold the clothbound hardcover volume steady as her focused gaze examines its front cover. High overhead stretch bright clerestory windows pouring angled golden afternoon rays across quiet ceiling lines. Rows of neat books rise on the left, metal bookends glint right, and smooth stone aisle tiles anchor below. Warm sunlit wood tones balance cool shaded stack depths under shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -71,37 +73,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.14,
       0.28,
-      0.9,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall oak bookshelf packed with rows of textured hardcover and paper volumes",
+        "caption": "tall clerestory library windows spilling angled shafts of golden afternoon light",
         "bbox": [
-          0.06,
-          0.04,
-          0.88,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden rolling book cart holding stacked volumes and a paper bookmark strip",
+        "caption": "floor-to-ceiling oak bookshelf packed neatly with muted clothbound hardcover spines",
         "bbox": [
-          0.54,
-          0.64,
-          0.9,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "tall sunlit library windows casting warm striped shadows across the aisle",
+        "caption": "sleek brushed metal bookend resting solidly along an uncluttered wooden shelf",
         "bbox": [
-          0.06,
-          0.66,
-          0.48,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth speckled stone tile aisle reflecting soft filtered window glare",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

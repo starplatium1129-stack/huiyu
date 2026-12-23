@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3456,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "himeragi_yukina_lingerie_whisper",
     "characterId": "himeragi_yukina",
-    "title": "姬柊雪菜 · 雪霞狼长枪靠墙时的监视宣言",
+    "title": "姬柊雪菜 · 榻榻米上的端庄正坐",
     "category": "私密内衣",
-    "action": "榻榻米被褥上端庄正坐，双手叠膝微红着脸昂首宣布",
-    "location": "和风公寓榻榻米和室",
+    "action": "端庄笔直地正坐在洁净淡青榻榻米上，双手优雅交叠于膝前，双颊微红神色坚定地微微侧首望向廊外夜风",
+    "location": "宁静清雅的和风公寓榻榻米和室",
     "timeOfDay": "深夜",
     "lighting": "和风月色与角落纸灯笼的清冷与温润交错光",
-    "camera": "平视牛仔景，完整展现雪霞狼长琴盒与正坐姿态",
+    "camera": "竖幅清雅平衡构图，暖黄和室落地纸灯与冷青夜色木格窗对照，浅景深虚化",
     "mood": "认真正经，反差傲娇可爱",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "弦神岛深夜微风吹拂的和室。狮子王机关的剑巫雪菜刚沐浴完毕，换上一尘不染的白亚麻高领长睡裙。灵格神枪“雪霞狼”的长琴盒端正倚在墙角。雪菜在榻榻米被褥上端正正坐，两手规整地搭在双膝上。虽然双颊浮上一抹微红，眼神却依然一本正经地宣告贴身监视第四真祖是不可推卸的职责，严禁前辈笑话睡裙保守。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,29 +37,78 @@
       "sword_shaman"
     ],
     "promptTokens": [
-      "solo",
-      "sitting",
-      "sitting seiza",
-      "on futon",
-      "tatami",
-      "white nightgown",
-      "long dress",
-      "high neck",
-      "violin case",
-      "guitar case",
-      "blush",
-      "serious expression",
-      "looking up",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "kneeling",
+      "formal posture",
+      "folded hands",
+      "faint blush",
+      "resolute gaze",
+      "off-frame gaze",
+      "tatami mat",
+      "cedar ceiling",
+      "wooden case",
+      "washi paper lantern",
       "japanese room",
-      "paper lantern",
-      "moonlight",
-      "cowboy shot"
+      "midnight",
+      "amber glow",
+      "cool slate shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "dignified mood",
+      "serene house",
+      "soft textures",
+      "clean lines",
+      "quiet evening",
+      "refined",
+      "gentle light",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a quiet tatami room at night, Yukina sits in disciplined seiza upon her futon, maintaining her solemn sword-shaman vigil. She is clothed in an immaculate high-neck white linen nightgown with subtle talismanic embroidery. Resting beside the wall is the elongated violin case holding her sacred spear Schneewalzer. Looking upward with flushed cheeks and determined amber eyes, her serious expression carries an adorable tsundere earnestness.",
-    "animaCaption": "Sitting seiza on the tatami futon in her white linen nightgown, guarding her spear case with a blushing, serious expression.",
+    "promptProse": "She kneels upright in poised formal posture across the crisp woven mat, overlapping both hands calmly near her lap while turning a faintly flushed resolute gaze off-frame toward quiet corridor air. Overhead, clean pale cedar ceiling beams glow softly inside warm hushed evening shadows. At the lower left, a tall dark wooden weapon case rests securely slanted against the recessed wall niche in cool slate shade. At the lower right, a rounded washi paper floor lantern emits serene honey-amber glow across smooth tatami borders. Golden Japanese lantern light contrasts delicately against chilly midnight window shadows, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels upright with graceful composure on a clean tatami mat late at night, resting folded hands gently at her lap while looking determinedly off-frame with faintly flushed cheeks. Pale cedar ceiling beams stay calm overhead. Below left leans a dark wooden weapon case; below right glows a warm round washi paper floor lantern. Golden amber illumination contrasts cleanly against cool slate shadows in vertical candid framing with shallow depth of field and softly blurred background details, natural candid film texture.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "clean pale cedar ceiling beam in warm light",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall dark wooden spear case leaning silently",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round glowing washi paper floor lantern softly",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

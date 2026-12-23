@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_cafe_seat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3053,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ptilopsis_arknights_cafe_seat",
     "characterId": "ptilopsis_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在木质咖啡卡座里单手托腮，低头看着陶瓷拿铁杯轻笑",
     "timeOfDay": "傍晚",
     "lighting": "傍晚低角度金色余晖与室内吊灯暖光融合",
-    "camera": "略高斜侧广角抓拍，窗边光晕柔和",
+    "camera": "竖屏略高斜侧抓拍，窗边傍晚光晕柔和虚化",
     "mood": "温和宁静、放松惬意",
     "sceneTags": [
       "sitting",
@@ -28,41 +28,42 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "She sits comfortably inside a timber cafe booth with one elbow propped on the honey-toned tabletop and her cheek resting lightly against her hand, looking down with a subtle smile at a steaming ceramic latte cup. A small silver spoon lies across a ribbed white saucer beside a glass carafe of water dotted with lemon slices and condensation. Two folded paper napkins, a tiny brass sugar dish, and a slim closed pocket notebook rest neatly near the booth corner. On the left, wide cafe glass frames amber dusk traffic and leafy sidewalk shadows, while on the right brick accent walls, hanging filament bulbs, and empty chairs stretch toward a misty espresso counter. Low golden evening light washes across warm wood grain against cool slate shadows as delicate coffee steam drifts sideways, captured from a slightly elevated candid wide angle.",
-    "animaCaption": "She sits quietly in a wooden cafe booth with her chin resting lightly on one palm, gazing down with a gentle smile at a ceramic cup of patterned latte. A glass water carafe, white saucer, and miniature brass spoon rest cleanly across the polished tabletop. Crisp paper napkins, a ceramic sugar pot, and a slim closed notebook gather along the far table corner. On the left, sunset glows through tall cafe glass onto street trees, while pendant bulbs and an espresso bar recede on the right. Warm dusk sunbeams cut through gentle shadow as fine steam rises lazily, framed in an elevated candid wide view.",
+    "promptProse": "She sits calmly inside a wooden cafe booth resting one cheek gently on her palm, gazing softly downward at a cream latte cup with a faint serene smile. Above her, glowing frosted glass globe lamps hang peacefully along dark timber ceiling beams as dusk deepens quietly. Along the left side, tall street-facing panes diffuse hazy golden sunset beams directly toward the steaming ceramic mug nearby. Beneath her elbows, smooth oak table planks catch rich amber reflections stretching lightly across quiet evening corners. Warm golden coffeehouse glow contrasts cool twilight blue glass in a peaceful vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She rests quietly inside a wooden corner cafe booth at dusk, propping her chin gently on one palm while smiling faintly downward at a warm ceramic latte mug. Warm amber glass pendant globes gently illuminate dark wooden cafe framing high overhead. Golden street windows and the steaming latte mug anchor the left flank above smooth oak table planks below. Cozy warm evening glow meets cool dusk twilight in a calm vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting in cafe booth",
-      "chin on hand",
+      "1girl",
+      "solo",
+      "sitting",
+      "resting chin",
+      "smiling",
+      "gentle",
       "looking down",
-      "gentle smile",
-      "off-camera gaze",
-      "ceramic latte cup",
-      "latte art foam",
-      "rising steam",
-      "white ribbed saucer",
-      "silver coffee spoon",
-      "glass water carafe",
-      "lemon slices",
-      "paper napkins",
-      "ceramic sugar pot",
-      "pocket notebook",
-      "wooden tabletop",
-      "pendant filament bulbs",
-      "brick wall interior",
-      "tall cafe windows",
-      "evening street trees",
-      "espresso bar background",
-      "golden dusk sunlight",
-      "warm wood tones",
-      "cool slate shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "calm",
+      "indoor",
+      "cafe",
+      "booth",
+      "evening",
+      "dusk",
+      "sunset glow",
+      "latte mug",
+      "ceramic cup",
+      "foam art",
+      "oak table",
+      "pendant lamp",
+      "globe lamp",
+      "cafe window",
+      "warm amber",
+      "cool dusk",
+      "cozy",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -70,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "ceramic cup filled with steaming latte art on a white ribbed saucer",
+        "caption": "warm amber globe pendant lamps glowing above wood-trimmed cafe windows",
         "bbox": [
-          0.58,
-          0.44,
-          0.78,
-          0.62
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "clear glass carafe holding chilled water and yellow lemon slices",
+        "caption": "frosted corner street windows filtering dusty golden sunset haze outside",
         "bbox": [
-          0.46,
-          0.68,
-          0.8,
-          0.84
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall sunlit cafe window overlooking leafy dusk trees outside",
+        "caption": "a glossy cream ceramic latte mug showing faint foam art swirls",
         "bbox": [
-          0.08,
-          0.04,
-          0.62,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth warm oak cafe tabletop lined softly with muted sunset shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

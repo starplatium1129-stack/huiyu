@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_r18_b7_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1636,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kuonji_alice_r18_b7_04",
     "title": "久远寺有珠 · 高柱四柱床畔的静夜沉思",
@@ -12,10 +12,10 @@
     "characterId": "kuonji_alice",
     "description": "深夜的欧式主卧内，她斜倚在垂落素白纱幔的高柱四柱床上，怀抱柔软抱枕，侧望窗外冷冽月色与庭院树影。",
     "location": "久远寺宅邸主卧四柱床·深夜",
-    "action": "侧倚在厚实软枕与折叠亚麻薄被之间，指尖轻搭抱枕边缘，视线投向半掩的雕花木窗",
+    "action": "侧倚在厚实软枕与折叠亚麻薄被之间，指尖轻搭抱枕边缘，视线投向半掩的雕花木窗。",
     "timeOfDay": "night",
     "lighting": "清冷月光穿过纱幔与窗棂，与床头暖黄烛台形成柔美冷暖对比",
-    "camera": "微俯侧前方三四分之三宽幅构图，柔和暗角与浅景深",
+    "camera": "微俯侧前方四分之三竖屏构图，柔和暗角与浅景深。",
     "mood": "清冷、典雅、寂静幽微",
     "sceneTags": [
       "self_control",
@@ -30,39 +30,41 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She reclines sideways among thick pillows on a tall four-poster bed framed by sheer white canopy drapes, looking away toward the ice-rimmed window. A heavy folded linen quilt, a carved bedside candleholder, and an antique teacup rest quietly within the shadowed alcove. Scattered handwritten notes, a closed silver pocket watch, and a fallen dried camellia petal lie across the dark walnut nightstand. On the left, tall gothic casement panes admit pale moonlight through swaying winter branches, while on the right, dark wainscoting and a velvet armchair fade into deep indoor shadow. Cool silver moonbeams contrast against gentle amber candlelight as the canopy shifts slightly in a draft within a slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans sideways amid thick embroidered pillows and folded linen bedding, resting her fingertips softly against a cushion seam while gazing thoughtfully toward the half-open window. High above the stately mattress, tall carved mahogany bedposts support deep indigo silk drapery falling into silent vertical shadows. Near the lower left corner, folded pale linen sheets layer softly against crisp dark wool piping in dim room glow. Along the lower right edge, a carved timber casement stands slightly ajar inviting faint midnight mist across the quiet room. Cool silver night air blends gently with deep muted amber interior warmth in a slightly elevated vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "looking away",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "master bedroom",
       "four-poster bed",
-      "sheer canopy",
-      "soft pillows",
-      "folded linen quilt",
-      "walnut nightstand",
-      "brass candleholder",
-      "porcelain teacup",
-      "pocket watch",
-      "handwritten notes",
-      "dried blossom petal",
-      "tall casement window",
-      "pale moonlight",
-      "winter branches",
-      "dark wainscoting",
-      "velvet armchair",
-      "indoor shadows",
-      "silver moonbeams",
-      "amber candlelight",
-      "swaying curtains",
-      "dust motes",
-      "night interior",
-      "gothic mansion",
-      "quiet solitude",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field"
+      "canopy bed",
+      "night",
+      "indigo drapes",
+      "leaning",
+      "pillows",
+      "folded linen",
+      "touching pillow",
+      "looking away",
+      "pensive",
+      "quiet",
+      "carved window",
+      "half open window",
+      "night mist",
+      "mahogany wood",
+      "cool moonlight",
+      "warm shadows",
+      "elegant",
+      "solitude",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "dim lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,39 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines sideways against plump pillows on a tall four-poster bed draped in sheer canopy curtains, looking away toward the window. A folded linen quilt, a brass candleholder, and a porcelain teacup sit nearby. Handwritten notes, a silver pocket watch, and a dried petal clutter the walnut nightstand. Leftward tall casements frame cold moonlight and winter branches, while shadowed wood paneling and an armchair fill the right background. Silver moonbeams meet faint candle glow across swaying curtains in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans peacefully between thick pillows and folded linen on a tall four-poster bed, looking softly toward a half-open carved wooden window. Overhead, dark mahogany posts support draped indigo silk canopy fabric fading into quiet night shadows. Below, pale folded linen sits beside faint moonlight drifting across the window sill. Cool silver midnight air balances subtle warm bedroom shadows in a vertical candid angle with shallow depth of field. Muted shadows drape softly across the tall carved posts, maintaining a calm and timeless midnight stillness.",
     "mossCharacterBox": [
-      0.26,
-      0.28,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Walnut nightstand with brass candleholder, teacup, and pocket watch",
+        "caption": "tall carved four-poster canopy draped in deep indigo silk",
         "bbox": [
-          0.54,
-          0.72,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "Tall arched casement window with silver moonlight and winter branches",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Sheer white canopy curtains hanging from carved bed post",
+        "caption": "folded pale linen quilt layered near embroidered pillow",
         "bbox": [
-          0.1,
-          0.26,
-          0.44,
-          0.76
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "half-open carved wooden window framing misty night sky",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

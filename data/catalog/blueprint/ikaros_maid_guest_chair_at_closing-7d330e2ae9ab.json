@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_maid_guest_chair_at_closing",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3942,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ikaros_maid_guest_chair_at_closing",
     "characterId": "ikaros",
@@ -16,38 +16,43 @@
     "action": "半蹲靠在木桌边缘，双手扶稳木椅的椅背与坐板，低头确认桌面空位并准备翻放",
     "timeOfDay": "傍晚",
     "lighting": "窗外渐沉的暮蓝天光与店内最后一盏琥珀壁灯交织，木地板泛出温润哑光反射",
-    "camera": "沿过道略微抬高的广角四分之三视角，前景椅子排布形成纵深引导线，宽画幅",
+    "camera": "竖屏偏左低机位抓拍，打烊后余灯映衬木椅与玻璃反光",
     "mood": "安静落幕、柔和余韵、傍晚微光",
     "promptTokens": [
-      "crouching beside table",
-      "looking down",
-      "closing cafe",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "empty cafe",
+      "closing time",
       "wooden chair",
-      "oak dining table",
-      "ceramic sugar jar",
-      "glass bud vase",
-      "chalkboard menu",
-      "folded linen cloth",
-      "stacked tables",
-      "polished wood floor",
-      "dust motes",
-      "rain-streaked window",
-      "streetlamp glow",
-      "amber sconce",
-      "twilight blue",
-      "quiet interior",
-      "evening shadows",
-      "closing time mood",
-      "leading lines",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural grain",
-      "photo background"
+      "oak table",
+      "glass storefront",
+      "evening street",
+      "pendant shades",
+      "timber ceiling",
+      "swept floorboards",
+      "crouching",
+      "lifting chair",
+      "looking down",
+      "attentive calm",
+      "warm closing light",
+      "cool twilight blue",
+      "shallow depth of field",
+      "quiet atmosphere",
+      "tidy space",
+      "soft shadow",
+      "candid angle",
+      "wood grain",
+      "glass reflection",
+      "peaceful work",
+      "minimal clutter",
+      "no text"
     ],
-    "promptProse": "She crouches slightly beside a window-side wooden table, glancing downward as both hands steady an upturned timber chair above the polished tabletop. Foreground details feature the dark oak table grain, a ceramic sugar jar pushed aside, and a small glass bud vase. Scattered across the quiet dining floor sit a propped chalkboard menu, a folded linen cloth on a counter, and dust motes floating near the baseboards. On the left stretch rows of already stacked tables while rain-streaked glass panes reveal glowing streetlamps in the right background. Amber interior sconce light meets deep evening twilight outside as a soft gleam shifts across the wood, captured in a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She crouches beside a cafe window table, looking down while carefully resting a wooden chair against the tabletop. A ceramic sugar jar and a glass bud vase sit pushed aside. A chalkboard menu, folded linen cloth, and stacked chairs fill the quiet floor. Tables recede along the left while evening streetlamps shine through glass panes on the right. Warm amber sconce glow contrasts gently with cool dusk twilight outside, framed in a slightly elevated three-quarter wide shot with soft depth of field.",
+    "promptProse": "She crouches lightly beside a cleared wooden cafe table holding both the carved backrest and seat rim of a dining chair steady, eyes lowered attentively to check open space before lifting it. Overhead, dim upturned pendant shades hang silently beneath dark timber beams after closing hours. To the right, expansive storefront glass mirrors faint warm interior glow against an empty blue evening sidewalk outside. Along the lower foreground, smooth oak tabletop grain meets freshly swept floor planks catching soft shadows beneath the chair legs. Soft closing-time amber warmth contrasts cleanly with cool twilight street tones in a quiet vertical perspective with shallow depth of field.",
+    "animaCaption": "She kneels halfway beside a spotless wooden table in an empty cafe after closing time, steadying both the back and seat of a timber dining chair while inspecting the space carefully. Dim pendant shades glow softly from the dark beamed ceiling above, and wide glass panes open toward a hushed blue evening street on the right. Clean oak grain and swept floorboards ground the lower edge. Muted amber interior light meets cool evening glass in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -58,7 +63,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cafe",
       "closing_time",
@@ -73,37 +78,46 @@
       "full_body"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "upturned wooden cafe chair on table",
+        "caption": "dark timber cafe ceiling with dim upturned pendant shades",
         "bbox": [
-          0.34,
-          0.58,
-          0.68,
-          0.88
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "chalkboard menu leaning on wall",
+        "caption": "large glass storefront window showing empty blue evening street",
         "bbox": [
-          0.6,
-          0.06,
-          0.92,
-          0.24
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "ceramic sugar jar and glass bud vase",
+        "caption": "wooden dining chair lifted gently above its seat base",
         "bbox": [
-          0.68,
-          0.68,
+          0.66,
+          0.72,
           0.86,
-          0.88
+          0.99
+        ]
+      },
+      {
+        "caption": "clean oak cafe table beside quiet polished floor planks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

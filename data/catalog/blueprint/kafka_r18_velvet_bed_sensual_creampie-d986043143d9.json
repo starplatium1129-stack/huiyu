@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_velvet_bed_sensual_creampie",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1044,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kafka_r18_velvet_bed_sensual_creampie",
     "title": "卡芙卡 · 丝绒床榻上的紫晶微光与静谧低语",
@@ -15,7 +15,7 @@
     "action": "斜倚在深色丝绒靠枕上，一手轻支脸颊，另一手放松搭在身侧软毯边缘，目光侧望床头台灯微光",
     "timeOfDay": "深夜",
     "lighting": "低垂的床头暖金台灯勾勒出暗紫丝绒与软毯褶皱，背景窗帘缝隙漏入冷色夜辉",
-    "camera": "微俯斜侧广角取景，柔焦前景床沿与远处烛台",
+    "camera": "竖屏微俯斜侧抓拍，柔焦前景床沿与远处烛台",
     "mood": "慵懒、神秘、私密而沉静",
     "sceneTags": [
       "bedroom",
@@ -27,38 +27,38 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "She lounges diagonally against dark velvet pillows on a wide low bed, propping her chin on one hand while letting her other hand rest on a soft blanket and turning her gaze sideways toward the warm bedside lamp. Across the foreground and midground lie a carved walnut nightstand holding a half-full amber teacup and an ornate brass candle holder with melted wax. Everyday details include an open hardcover book face down beside the tray, reading glasses, and a velvet pouch near the lamp. To the left rises the padded dark headboard with recessed wall moldings, to the right heavy drapes frame a narrow sliver of cool midnight sky, and the dim mirrored alcove recedes behind her. Warm golden lamplight contrasts with deep plum shadows as faint incense smoke drifts upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She reclines against deep velvet pillows, resting one cheek lightly in her palm while her other hand drapes loosely over the blanket edge as she gazes toward the bedside glow. Above her, pleated plum drapes climb high along a smooth charcoal bedroom wall receding into quiet dusk. At the lower left, a sleek obsidian nightstand holds a frosted glass lamp shedding restrained amber pools. At the lower right, thick burgundy blankets tumble softly across plush dark cushions catching subtle amethyst sheen. Warm muted lamplight balances cool velvet shadows in an unhurried vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "propping chin",
-      "looking to the side",
-      "averted gaze",
-      "velvet pillows",
-      "soft blanket",
-      "low wide bed",
-      "walnut nightstand",
-      "amber teacup",
-      "brass candle holder",
-      "melted wax",
-      "hardcover book",
-      "reading glasses",
-      "bedside lamp",
-      "dark headboard",
-      "wall moldings",
-      "heavy curtains",
-      "midnight light",
-      "incense smoke",
-      "plum shadows",
-      "warm golden light",
-      "dramatic lighting contrast",
-      "deep violet palette",
+      "resting chin",
+      "looking away",
+      "relaxed",
+      "calm",
+      "indoor",
+      "bedroom",
       "night",
-      "intimate atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic"
+      "velvet bed",
+      "plush pillows",
+      "burgundy blanket",
+      "plum curtains",
+      "charcoal wall",
+      "nightstand",
+      "frosted lamp",
+      "amethyst sheen",
+      "dim lighting",
+      "warm amber",
+      "cool shadow",
+      "intimate mood",
+      "cozy",
+      "quiet",
+      "soft texture",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
@@ -66,7 +66,7 @@
       "nude",
       "topless"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -88,40 +88,40 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She reclines against dark velvet pillows, resting her chin on one hand while gazing sideways toward a warm bedside lamp. A walnut nightstand holds an amber teacup and a brass candle holder beside her. Clutter includes an open hardcover book, reading glasses, and a small dark pouch near the lamp base. The tufted headboard anchors the left side, thick curtains frame night light on the right, and a shadowed alcove recedes behind her. Golden lamp glow cuts through violet shadows as thin incense smoke rises lazily, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She leans lazily across plush velvet cushions, cradling her cheek softly on one hand while her gaze drifts quietly toward a dim bedside lamp. Heavy pleated plum curtains span the smooth dark bedroom wall overhead in deep evening stillness. A frosted glass lamp sits on an obsidian nightstand at bottom left beside rumpled burgundy bedding on the right. Soft amber lamplight offsets cool plum shadows in an intimate vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.87,
-      0.74
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a walnut nightstand with a warm bedside lamp and brass candle holder",
+        "caption": "a shadowed charcoal bedroom wall framed by pleated plum curtains",
         "bbox": [
-          0.22,
+          0.01,
           0.04,
-          0.82,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "an open hardcover book and dark teacup resting near the bed edge",
+        "caption": "a low obsidian nightstand topped with a warm frosted lamp",
         "bbox": [
-          0.68,
-          0.68,
-          0.94,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "heavy floor-to-ceiling drapes showing a thin strip of cool night sky",
+        "caption": "heavy burgundy velvet blankets folded loosely across plush pillows",
         "bbox": [
-          0.04,
-          0.76,
-          0.7,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_park_bench_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1001,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "缩坐在长椅一侧抱膝沉思，黑色吉他包斜靠身旁，视线垂落在落叶满地的步道",
     "camera": "wide golden-hour side framing emphasizing long sunset shadows across the park bench and gravel path",
@@ -79,28 +79,28 @@
       {
         "caption": "padded guitar case",
         "bbox": [
-          0.24,
-          0.58,
-          0.88,
-          0.76
+          0.16,
+          0.6,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "wooden park bench",
         "bbox": [
-          0.52,
-          0.1,
-          0.86,
-          0.88
+          0.57,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "gravel leaf path",
         "bbox": [
-          0.76,
-          0.08,
-          0.96,
-          0.94
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_morning_knit_kitchen_toast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2700,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "modernia_morning_knit_kitchen_toast",
     "characterId": "modernia",
@@ -76,7 +76,7 @@
         ]
       },
       {
-        "caption": "breakfast plate with toast, butter dish, and jam jar",
+        "caption": "breakfast plate with toast, butter dish",
         "bbox": [
           0.54,
           0.08,
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "chrome toaster and open white shelves",
+        "caption": "chrome toaster",
         "bbox": [
           0.18,
           0.72,

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_record_store",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 322,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "hatsune_miku_record_store",
-    "title": "初音未来 · 唱片店",
+    "title": "初音未来 · 唱片店的午后旋律",
     "category": "现代日常",
     "characterId": "hatsune_miku",
     "description": "黑胶唱片店的试听台前，初音穿青蓝针织背心、奶油白短袖衬衫和靛蓝阔腿裤。她把耳机从头上取下，左手稳住头梁，右手把可转动耳罩朝右侧同行者的耳边递去，笑着分享刚听到的旋律。近处唱盘的唱臂与黑胶沟纹清楚可见，唱片套靠在台边；身后分类唱片木箱接向更远的壁架，试听台侧面露出放大器和卷好的线缆。左上店灯在唱盘与耳罩塑料上留下窄高光，前方橱窗柔光补亮两人的脸——「Master 快听！这首老黑胶唱片的音质有一种非常特别的温暖感，能激发我好多好多创作灵感呢！」",
-    "location": "午后暖光洒落的复古唱片店试听台，分类木箱与唱片壁架向后延伸",
-    "action": "两人并肩坐在试听台前高凳上，她轻扶黑色耳机转开耳罩朝身旁同行者递去分享旋律，嘴角扬起明快微笑",
+    "location": "午后暖光洒落的复古唱片店试听台",
+    "action": "坐在试听台前高凳上，单手轻扶黑色耳机转开一侧耳罩向身旁递去，嘴角扬起明快微笑",
     "timeOfDay": "午后",
     "lighting": "warm shop light from the upper left with soft storefront fill on both faces",
-    "camera": "warm retro record-store wide framing looking past crowded vinyl crates toward sunlit wooden turntable counter",
+    "camera": "横向宽幅复古室内构图，午后暖金窗光与青绿陈列架对比，黑胶唱片墙柔焦虚化",
     "mood": "专注雀跃",
     "sceneTags": [
       "record_shop",
@@ -33,36 +33,39 @@
       "warm_shop_light",
       "medium_two_shot"
     ],
-    "promptProse": "Inside a nostalgic independent record store warmed by slanted afternoon sunlight, wooden bins overflow with colorful vinyl album sleeves stretching back toward shelved walls. Seated side by side at a narrow oak listening counter beside a companion, she gently lifts one cushioned earcup off a classic black studio headphone set. Turning the sleek earcup warmly toward her companion to share the track playing quietly off the spinning turntable, she wears an inviting bright smile. Glossy vinyl grooves, hand-labeled divider tabs, and warm Edison bulb fixtures gleam harmoniously across aged timber paneling and brick corner walls. The warm retro framing celebrates analog musical discovery, unhurried afternoon warmth, and joyful shared listening.",
+    "promptProse": "She perches brightly on a tall cushioned stool beside the listening counter, lifting one ear cup of her black studio headphones gently outward by its padded frame while turning her joyful gaze sideways off-frame. Smooth wood countertops support compact matte turntables beside neatly stacked blank kraft record sleeves catching bright golden afternoon light. Across the cozy narrow aisle, deep wooden display crates overflow with neat vertical rows of colorful vinyl spines leading toward vintage brick walls. Tall storefront glass along the quiet side street bathes the far corner in crisp pale daylight reflecting softly off brass rails. Warm sunlit tones glow against cool teal wall accents, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "retro record store",
-      "wooden vinyl crates",
-      "colorful album sleeves",
-      "oak listening counter",
-      "vintage turntable",
-      "spinning vinyl record",
-      "black studio headphones",
-      "edison pendant bulbs",
-      "brick corner wall",
-      "afternoon sunlight",
-      "alphabet divider tabs",
-      "seated side by side",
-      "sharing headphones",
-      "bright inviting smile",
-      "in-scene gaze",
-      "analog music joy",
-      "nostalgic shop vibe",
-      "warm golden tones",
-      "glossy vinyl sheen",
-      "aged timber paneling",
-      "shared listening",
-      "wide candid framing",
+      "1girl",
+      "solo",
+      "sitting on stool",
+      "holding headphones",
+      "over-ear headphones",
+      "radiant smile",
+      "looking away",
+      "looking to the side",
+      "gaze away",
+      "playful posture",
+      "record store",
+      "listening counter",
+      "turntable",
+      "vinyl records",
+      "kraft record sleeves",
+      "wooden crates",
+      "brick wall",
+      "storefront window",
+      "afternoon",
+      "daylight",
+      "warm sunlight",
+      "cool teal accents",
+      "warm-cool contrast",
+      "retro vibe",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "detailed album clutter",
-      "cozy reflections",
-      "friendly warmth",
+      "blurred background",
       "photo background",
-      "calm mood"
+      "cozy nostalgia"
     ],
     "negativeTokens": [
       "readable background text"
@@ -77,6 +80,41 @@
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits beside a companion at the wooden listening counter of a sunlit retro record store packed with vinyl album crates. Steadying a pair of classic studio headphones delicately, she angles one earcup kindly toward her companion to share the spinning record's melody. Warm golden afternoon light filters across album dividers, glossy vinyl records, a vintage turntable, and glowing Edison pendant bulbs. Shelves brimming with colorful cover art stretch deeply backward into cozy nostalgic shop shadows. The wide candid framing captures analog warmth, spontaneous musical joy, and friendly intimate connection."
+    "animaCaption": "She sits brightly on a high stool at a listening counter, lifting one side of black over-ear headphones softly outward while sharing a radiant sideways smile off-frame. Compact matte turntables rest cleanly beside blank kraft record sleeves across warm wood counters. Wooden crates packed with colorful vinyl sleeves stretch down the charming aisle beside brick walls. Large storefront windows fill the room with gentle cool afternoon daylight. Warm golden rays balance vibrant cool accents in candid horizontal framing with soft vintage bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact matte vinyl turntable deck",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden crate of colorful vinyl spines",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "sunlit vintage brick storefront wall",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

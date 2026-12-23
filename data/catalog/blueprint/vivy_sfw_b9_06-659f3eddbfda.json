@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_06",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1700,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "vivy_sfw_b9_06",
     "title": "Vivy · 后台缝补与宁静巧手",
@@ -80,28 +80,28 @@
       {
         "caption": "wooden sewing box",
         "bbox": [
-          0.56,
+          0.58,
           0.64,
-          0.84,
-          0.88
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "folded crimson fabric",
         "bbox": [
-          0.54,
-          0.34,
-          0.78,
-          0.6
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "glowing vanity mirror",
         "bbox": [
-          0.1,
-          0.06,
+          0.18,
+          0.01,
           0.56,
-          0.32
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3391,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_yotsuba_lingerie_whisper",
     "characterId": "nakano_yotsuba",
@@ -82,30 +82,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden planter rack filled with spider plants and succulents",
+        "caption": "wooden planter rack filled with spider plants",
         "bbox": [
-          0.24,
-          0.68,
-          0.88,
-          0.98
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "sunlit balcony timber railing against morning sky",
         "bbox": [
-          0.54,
-          0.02,
-          0.96,
-          0.66
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "terracotta potted plants along the breezy deck corner",
         "bbox": [
-          0.64,
-          0.04,
-          0.96,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.22
         ]
       }
     ]

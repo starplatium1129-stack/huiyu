@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nana_summer_beach_bikini_spade_splash",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1266,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在退潮的细白沙滩上，单手挥动彩色小铁铲扬起水花，偏头朝着浪花方向开怀微笑",
     "camera": "略高角度的斜侧广角抓拍，将绵延海岸线与透明海浪层次收入画面",
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "orange beach bucket and plastic spade",
+        "caption": "orange beach bucket",
         "bbox": [
           0.68,
           0.14,

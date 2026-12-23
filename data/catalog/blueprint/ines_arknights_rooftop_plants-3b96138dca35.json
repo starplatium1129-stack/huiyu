@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_rooftop_plants",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2871,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ines_arknights_rooftop_plants",
     "characterId": "ines_arknights",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "burlap soil bag and hand trowel",
+        "caption": "burlap soil bag",
         "bbox": [
           0.72,
           0.68,

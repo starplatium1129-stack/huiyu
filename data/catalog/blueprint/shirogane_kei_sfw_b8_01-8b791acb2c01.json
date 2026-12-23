@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1411,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "微弯腰斜倚自行车把，双手整理前筐报纸，目光低垂注视信箱。",
     "adult": false,
@@ -83,28 +83,28 @@
       {
         "caption": "wire bicycle basket packed with rolled newspapers",
         "bbox": [
-          0.36,
-          0.44,
-          0.62,
-          0.68
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "brushed steel letterbox mounted on brick post",
         "bbox": [
-          0.34,
-          0.08,
-          0.78,
-          0.28
+          0.18,
+          0.01,
+          0.56,
+          0.32
         ]
       },
       {
         "caption": "glowing amber streetlamp over narrow dawn lane",
         "bbox": [
-          0.1,
-          0.7,
-          0.56,
-          0.88
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

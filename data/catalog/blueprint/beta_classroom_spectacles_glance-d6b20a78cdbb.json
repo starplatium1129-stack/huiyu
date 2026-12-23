@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_classroom_spectacles_glance",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2511,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "beta_classroom_spectacles_glance",
     "characterId": "beta_shadow",
@@ -12,83 +12,92 @@
     "title": "贝塔 · 拱窗书厅的笔记时刻",
     "category": "学院日常",
     "description": "阳光透过高大拱形彩窗洒满的学院图书馆里，她端坐在靠窗的厚重橡木课桌旁，一手轻扶桌面旁的圆框镜架，另一手执羽毛笔在摊开的手札上飞速书写。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "挑高哥特书架与拱形落地窗环绕的学院图书馆",
-    "action": "端坐靠窗橡木课桌旁执笔记录手札，目光低垂专注纸页。",
+    "action": "端坐靠窗橡木课桌旁执笔记录手札，目光低垂专注纸页",
     "timeOfDay": "afternoon",
     "lighting": "柔和午后金色阳光自高大拱窗斜入，照亮漂浮微尘与温润木质书架",
-    "camera": "略高斜侧广角构图，拉长高耸书架、拱窗与厚重木桌的学术纵深",
+    "camera": "竖构图微俯斜侧，凸显高挑拱窗与书架纵向空间",
     "mood": "沉静、雅致、散发着羊皮纸与旧书墨香",
-    "promptProse": "She sits poised at a heavy oak study desk beside tall arched bay windows in a sunlit academy library, touching one fingertip lightly to resting round spectacles while guiding a quill across an open leather-bound journal and looking down. A faceted glass inkwell, a brass magnifying glass, and stacked clothbound reference volumes rest neatly within easy reach along the worn tabletop. Thin paper bookmarks poke from thick pages, a wooden pen rest catches tiny ink smudges, and golden dust sparkles inside sloping sunbeams. On the left towering gothic bookshelves climb toward carved timber balconies, while arched leaded windows open onto sunlit stone courtyards and swaying cypresses in the right background. Warm amber afternoon sun contrasts richly with cool deep library shadows as loose journal pages flutter faintly, framed from a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "Seated upright at a heavy oak desk beside the tall window, she steadies an open cream journal with her left palm while guiding a slender fountain pen across lined paper, her focused gaze lowered carefully onto her writing. High overhead, soaring arched Gothic stone window mullions pour clear slanted afternoon sunlight across vaulted plaster ribs. Along the left side, towering carved walnut bookshelves climb vertically filled with neatly aligned leather-bound volumes. Along the right side, a tall leaded glass window sill gathers warm dust motes dancing inside golden light shafts. Along the bottom, a polished brass inkwell rests securely beside the worn oak desk edge; warm wood glows against cool arched shadows under shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "at desk",
-      "writing",
-      "looking down",
-      "off-camera gaze",
-      "academy library",
       "oak desk",
-      "open journal",
-      "feathered quill",
-      "round spectacles",
-      "glass inkwell",
-      "magnifying glass",
-      "reference volumes",
-      "paper bookmarks",
-      "pen rest",
-      "ink smudges",
-      "gothic bookshelves",
-      "timber balconies",
-      "arched bay window",
-      "leaded glass",
-      "cypress trees",
-      "dust sparkles",
-      "amber sunlight",
-      "deep library shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "fantasy academy"
+      "writing",
+      "fountain pen",
+      "open notebook",
+      "looking down",
+      "focused",
+      "library",
+      "gothic window",
+      "arched window",
+      "bookshelf",
+      "leather books",
+      "dust motes",
+      "brass inkwell",
+      "afternoon",
+      "sunbeam",
+      "warm wood",
+      "cool shadows",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "scholarly"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits at a heavy oak library desk writing with a quill, looking down at an open journal. A glass inkwell, a brass magnifier, and stacked reference volumes sit neatly within reach. Paper bookmarks, a wooden pen rest, and sparkling sunbeam dust add quiet scholarly detail. Gothic bookshelves rise left, while arched leaded windows frame sunlit cypresses rightward. Warm amber afternoon sun meets deep library shadows inside sloping dust beams in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated neatly at a window-side oak desk, she writes steadily inside an open journal with a slender fountain pen. Her concentrated gaze remains lowered toward the fresh ink lines on the cream paper page. Above her rise soaring Gothic stone window arches glowing with slanted afternoon sunlight. Flanking her are tall walnut bookshelves on the left and dusty leaded glass on the right above a brass inkwell below. Warm amber sunlight contrasts against cool vaulted stone shadows in a scholarly vertical frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.18,
       0.28,
-      0.88,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering gothic bookshelves rising toward timber balcony",
+        "caption": "soaring arched Gothic stone window glowing with afternoon daylight",
         "bbox": [
-          0.09,
-          0.02,
-          0.78,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall arched leaded window overlooking sunlit courtyard",
+        "caption": "towering carved walnut bookshelf packed with aged leather volumes",
         "bbox": [
-          0.1,
-          0.68,
-          0.64,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "stacked reference volumes and glass inkwell on oak",
+        "caption": "leaded glass window jamb illuminated by floating golden dust motes",
         "bbox": [
-          0.58,
-          0.54,
-          0.84,
-          0.84
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished brass inkwell resting firmly on the worn oak desk edge",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

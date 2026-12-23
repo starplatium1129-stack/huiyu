@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_cafe_crossroad_smile",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 422,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "reze_cafe_crossroad_smile",
     "characterId": "reze_chainsaw",
@@ -80,28 +80,28 @@
       {
         "caption": "white porcelain coffee cup beside slim glass vase holding a single daisy",
         "bbox": [
-          0.58,
-          0.36,
-          0.84,
-          0.62
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "gleaming chrome espresso machine and hanging ceramic mugs behind dark bar",
+        "caption": "gleaming chrome espresso machine",
         "bbox": [
-          0.14,
-          0.04,
-          0.68,
-          0.28
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       },
       {
         "caption": "sunlit corner street crossroad with zebra stripes framed through tall cafe glass",
         "bbox": [
-          0.08,
-          0.68,
-          0.68,
-          0.96
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       }
     ]

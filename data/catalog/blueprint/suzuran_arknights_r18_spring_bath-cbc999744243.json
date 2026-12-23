@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_spring_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 644,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "安稳坐在池畔温热石阶上，一手轻扶粗糙石沿，另一手轻拨水面飘荡的枫叶。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "低角度斜侧拍，借前景竹篱与水汽虚化层次，避免正面直拍",
+    "camera": "竖屏略低斜侧抓拍，借前景竹篱与水汽虚化层次，浅景深。",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
     "description": "夜晚蒸腾的露天温泉石池边，她安稳坐在温热的石阶旁，一手轻搭石壁边缘，目光静静追随水面飘过的落叶。",
@@ -23,39 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_bath_wrap",
-    "promptProse": "Seated comfortably along the smooth stone step beside the steaming thermal pool, she turns her gaze downward away from the camera to watch a crimson maple leaf drift gently across the rippling water while steadying one palm against the mossy boulder edge. Resting upon a flat rock shelf sit a wooden bath bucket, a small folded washcloth, and a smooth cedar ladle. Scattered pine needles, pebbles washed slick by droplets, and faint mineral rings mark the damp stonework around her feet. Tall bamboo fencing and warm stone lanterns anchor the left perimeter, rocky shrubs lean inward from the right, and dark cedar treetops silhouette beneath the misty night sky in the background. Glowing amber lantern reflections dance against deep indigo shadows as pale steam drifts upward across a low angled candid frame.",
+    "promptProse": "She sits securely on a warm submerged stone step along the edge of an outdoor rocky hot spring, bracing one hand on the rough granite rim while brushing floating red maple leaves softly across rippling water. High above, woven bamboo fencing supports dark overhanging maple silhouettes against deep tranquil evening blue skies. Along the lower left corner, glossy damp boulders emerge gently beside swirling ribbons of misty white bath vapor. At the lower right edge, vivid crimson autumn maple leaves float calmly atop amber-lit concentric water rings. Warm garden-lantern reflections offset cool slate evening mist in a vertical candid angle with restful shallow depth of field.",
     "promptTokens": [
-      "seated",
-      "stone step",
-      "outdoor hot spring",
-      "looking down",
-      "off-camera gaze",
-      "floating maple leaf",
-      "rippling water",
-      "wooden bucket",
-      "cedar ladle",
-      "folded washcloth",
-      "mossy boulders",
-      "bamboo fence",
-      "stone lantern",
-      "pine needles",
-      "wet pebbles",
-      "rising steam",
-      "night sky",
-      "cedar silhouettes",
-      "amber lantern glow",
-      "indigo shadows",
-      "water reflections",
-      "tranquil atmosphere",
-      "gentle mood",
-      "low angle",
-      "side framing",
-      "candid composition",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "cinematic steam",
-      "serene"
+      "outdoor hot spring",
+      "stone step",
+      "maple leaves",
+      "bamboo fence",
+      "evening sky",
+      "rising steam",
+      "wet boulders",
+      "water rings",
+      "granite rim",
+      "amber reflection",
+      "seated pose",
+      "touching water",
+      "off camera gaze",
+      "candid framing",
+      "warm glow",
+      "cool mist",
+      "autumn night",
+      "soft bokeh",
+      "serene retreat",
+      "natural stone",
+      "crimson leaf",
+      "quiet bath",
+      "humid haze",
+      "peaceful evening",
+      "rippling surface",
+      "calm mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -69,44 +70,44 @@
       "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
-    "title": "铃兰 · 夜晚露天温泉的石阶休憩",
+    "title": "夜晚露天温泉的石阶休憩",
     "coverageTags": [
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "Seated on a warm stone step beside a steaming outdoor spring, she watches a floating maple leaf while resting one hand against the mossy rock edge. A wooden bucket, folded washcloth, and cedar ladle sit on a flat ledge nearby. Scattered pine needles, wet pebbles, and damp mineral lines mark the stonework. Bamboo fencing and glowing stone lanterns line the left, rocky shrubs border the right, and dark cedar trees fade into misty sky behind. Warm lantern light dances over deep night shadows as steam rises through a low angled candid view.",
+    "animaCaption": "Seated calmly along a warm stone bath step, she steadies one palm on granite while gently nudging floating red maple leaves. Dark bamboo fencing overhead frames silhouetted maple boughs under peaceful blue evening skies. Wet rounded boulders anchor rising trails of soft white vapor along the lower left edge. Crimson autumn leaves drift delicately across glowing golden ripples at the lower right corner. Warm amber light softens cool misty shadows in a tranquil vertical view.",
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a warm glowing stone lantern beside bamboo fencing",
+        "caption": "woven dark bamboo privacy fence framed beneath night maple boughs",
         "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.72,
-          0.26
-        ]
-      },
-      {
-        "caption": "a wooden bath bucket and cedar ladle on flat rock",
-        "bbox": [
-          0.6,
-          0.68,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "misty cedar silhouettes beneath the dark night sky",
-        "bbox": [
-          0.02,
-          0.42,
-          0.28,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "wet smooth dark granite boulder emerging through thick white steam",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "floating crimson autumn maple leaf bobbing in golden rippled water",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

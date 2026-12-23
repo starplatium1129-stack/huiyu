@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3519,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kaltsit_arknights_lingerie_whisper",
     "characterId": "kaltsit_arknights",
-    "title": "凯尔希 · 脊椎透析后的深夜档案沉思",
+    "title": "凯尔希 · 深夜医疗室案头的静默沉思",
     "category": "私密内衣",
-    "action": "端坐在独立医疗室高背椅上，单手扶着脊椎接口处的散热板，神情冷峻深邃，低声向你陈述大地的真相",
-    "location": "罗德岛医疗部深层凯尔希私人办公室高背椅上",
+    "action": "端坐在宽大高背椅上挺直脊背，右手肘部支在桌面轻托下颌，神情冷静深邃凝望侧方发光屏",
+    "location": "隔音医疗室深色高背椅与简洁档案桌旁",
     "timeOfDay": "深夜",
     "lighting": "全息病历档案发出的冷绿微光与医疗无影灯柔光交融，在冷绿高领收腰真丝睡袍上切出冷峻的学者气场",
-    "camera": "严谨沉稳的经典半身中景，将长生者背负整片大地苦难的深沉宿命感刻画得淋漓尽致",
+    "camera": "竖构图略偏侧平视，桌面器物自然虚化，营造冷暖交错的深夜思索感",
     "mood": "博学冷峻、古老宿命、永恒守望者的深层孤独",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛核心医疗区寂静无声的深夜。凯尔希刚刚完成了Mon3tr脊柱生物接口的高负荷散热透析，换上一件极简风格的冷灰绿真丝高领收腰长睡袍。她腰杆笔挺地坐在高背椅上，单手按在后颈微微发烫的神经散热端口处，翡翠绿的眼眸在全息档案的冷光下如深潭般不可见底。听到博士的脚步声，那对菲林猞猁耳微微转动，她平静地转过脸，声音如千年来一样波澜不惊——「深夜来访，你的生理监测指标显示缺乏足够的深层睡眠。大地在哭泣，博士……但在这个夜晚，你有权在我的视线之内，获得暂时的安宁。」",
     "outfitId": "sage_mandarin_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,20 +37,76 @@
       "kaltsit_wisdom"
     ],
     "promptTokens": [
-      "lynx ears",
-      "sage green silk robe",
-      "high neck",
-      "sitting in chair",
-      "hand on neck",
-      "emerald eyes",
-      "medical hologram",
-      "glow",
-      "soft lighting"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "office chair",
+      "late night",
+      "quiet study",
+      "chin rest",
+      "off-camera gaze",
+      "calm expression",
+      "cool blue ambient",
+      "warm desk lamp",
+      "indoor",
+      "minimalist room",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "promptProse": "Kal'tsit reflecting on the fate of Terra late at night in her private medical office. She is dressed in an austere, elegant sage-green silk robe featuring a high mandarin neck and belted waist. Resting one hand against the thermal port on the back of her neck as her tufted lynx ears listen to the quiet hum of Rhodes Island, her ancient emerald eyes hold centuries of unspoken vigilance.",
-    "animaCaption": "Kal'tsit reflecting on the fate of Terra late at night in her private medical office. She is dressed in an austere, elegant sage-green silk robe featuring a high mandarin neck and belted waist.",
+    "promptProse": "She sits upright in a sleek high-backed ergonomic chair leaning slightly forward, her right elbow braced firmly on the smooth desk while her fingers lightly touch her chin and her calm gaze rests on an off-camera display. Above the workspace, matte charcoal acoustic ceiling panels frame a narrow recessed linear light strip. Cool slate glass partitions absorb faint ambient monitor spill along the quiet muted wall. Below along the smooth desk surface, orderly matte black folders align beside a quiet ceramic coaster. Cool clinical cyan screen glow contrasts gently against warm amber desk task light in composed vertical framing with shallow depth of field.",
+    "animaCaption": "Inside a hushed private office late at night, she sits composed in a tall dark chair, bracing one elbow on the desk surface to rest her chin lightly against her fingertips while studying something off to the side. Acoustic dark ceiling panels run smoothly across the upper frame. Below, a matte ceramic mug rests neatly on the left edge beside a closed dark notebook on the right. Cool pale ambient light mixes softly with a warm narrow desk lamp in candid vertical framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte charcoal acoustic ceiling panel with slim light strip",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plain dark ceramic mug resting on slate desk",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "closed matte black hardcover notebook lying flat",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

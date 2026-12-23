@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc10",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3310,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "侧蜷坐在洁白亚麻铺就的木床边，双手轻抱一只柔软的亚麻靠枕，低垂眼帘望向床头暖黄的烛焰",
     "adult": true,
-    "animaCaption": "She sits curled on a wooden bed draped in white linen blankets, hugging a soft pillow while looking aside at a glowing bedside candle. An oak nightstand holds a beeswax candle in clay, a steaming chamomile teacup, and a cloth-bound journal. A sprig of dried lavender, wax drips, and a folded linen cloth near her feet add simple warmth. A recessed stone window opens on the left, a wooden chair and bookshelf sit on the right, and plaster walls fill the background. Warm candlelight contrasts with slate shadows as steam rises gently in a slightly elevated wide shot.",
-    "camera": "微俯拍斜角广角构图，突出朴素纹理与温暖光影",
+    "animaCaption": "She curls peacefully sideways on a humble wooden abbey bed draped in crisp white linen, hugging a soft pillow loosely while gazing quietly downward toward a warm glowing bedside candle. Simple whitewashed stone arches catch gentle amber flickering radiance overhead. Natural linen pillow weave and a steady beeswax candle frame both lower corners calmly. Honeyed golden warmth contrasts cool muted night shadows in a serene vertical composition featuring softly blurred stone depth. Restful quiet stillness wraps tenderly around the simple candlelit room.",
+    "camera": "vertical serene abbey bedchamber angle highlighting simple white linen textures and warm glowing candle flame",
     "category": "深层欢愉",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
@@ -34,38 +34,40 @@
       "sweat"
     ],
     "outfitId": "candlelight_sanctuary_nude_r18",
-    "promptProse": "She curls comfortably on the edge of a simple timber bed draped in unbleached white linen blankets, hugging a soft square pillow lightly while looking aside toward a small candle flame on the bedside table. On the rough oak nightstand stand a stubby beeswax taper in a clay holder, a steaming porcelain mug of chamomile tea, and a cloth-bound journal closed with a thin cord. A dried sprig of lavender, faint wax drips across the saucer, and a folded linen cloth near her feet adds warmth. A stone window frames dark cypress trees left, a wooden chair and bookshelf rest right, and plaster walls glow behind. Golden candlelight wraps tightly against cool deep slate shadows as thin steam spirals off the teacup, framed from a slightly elevated oblique wide shot.",
+    "promptProse": "She sits curled gently sideways along the border of a white linen wooden abbey bed, cradling a soft plain pillow warmly in both arms while lowering her eyelids serenely toward a glowing bedside candle flame. High above, simple whitewashed arched stone walls catch calm fluttering pools of honeyed golden light. Along the bottom left, natural crisp linen pillow weave shows delicate warm creases tucked neatly inside soft twilight shadows. To the lower right, a slender beeswax candle glows peacefully atop a plain unadorned oak bedside table. Warm amber candlelight balances cool quiet stone blues in a peaceful vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "curling on bed",
+      "1girl",
+      "solo",
+      "curled sitting",
       "hugging pillow",
-      "looking aside",
-      "off-camera gaze",
-      "timber bed",
-      "white linen blanket",
-      "soft pillow",
-      "oak nightstand",
+      "looking down",
+      "calm eyelids",
+      "white linen",
+      "abbey bedroom",
       "beeswax candle",
-      "clay holder",
-      "porcelain teacup",
-      "chamomile tea",
-      "cloth-bound journal",
-      "dried lavender",
-      "folded linen cloth",
-      "stone window",
-      "cypress trees",
-      "wooden chair",
-      "bookshelf",
-      "plaster walls",
-      "warm candlelight",
-      "slate shadows",
-      "rising steam",
-      "monastery bedroom",
-      "slightly elevated wide shot",
-      "oblique angle",
-      "depth of field",
-      "peaceful calm"
+      "candlelight",
+      "whitewashed arch",
+      "oak nightstand",
+      "humble room",
+      "simple textures",
+      "warm amber glow",
+      "cool night blue",
+      "peaceful rest",
+      "quiet evening",
+      "serene mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "tender stillness",
+      "natural linen",
+      "gentle flame",
+      "cozy warmth",
+      "soft shadows"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -86,37 +88,37 @@
     "timeOfDay": "深夜",
     "title": "菲比 · 修道院烛光亚麻床榻的安眠夜",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "oak nightstand with candle and steaming teacup",
+        "caption": "simple whitewashed arched stone abbey wall lit gently by warm candlelight",
         "bbox": [
-          0.46,
-          0.68,
-          0.84,
-          0.9
-        ]
-      },
-      {
-        "caption": "recessed stone window showing dark cypress trees",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.54,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded linen cloth beside bed edge",
+        "caption": "crisp white woven linen pillow hugged lightly in soft evening shadows",
         "bbox": [
-          0.68,
-          0.24,
-          0.86,
-          0.44
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tiny glowing beeswax bedside candle resting calmly on plain oak",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

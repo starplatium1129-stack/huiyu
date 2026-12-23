@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_rain_herb_stall",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1998,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "amiya_daily_rain_herb_stall",
     "title": "阿米娅 · 雨棚下的薄荷香",
@@ -78,7 +78,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden crate filled with clay pots of rosemary and thyme",
+        "caption": "wooden crate filled with clay pots of rosemary",
         "bbox": [
           0.5,
           0.56,

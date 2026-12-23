@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_sickbed_forehead_touch",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1474,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mahiru_sickbed_forehead_touch",
     "title": "椎名真昼 · 床头换好的温热毛巾",
@@ -12,11 +12,11 @@
     "characterId": "shiina_mahiru",
     "outfitId": "sfw_care_cardigan",
     "description": "傍晚安静的卧室里只亮着柔和的暖黄床头灯，窗外暮色渐沉。她轻坐在床沿旁，用指背仔细轻试木托盘上叠好的温热软布温度，低头专注照料。",
-    "location": "quiet cozy bedroom beside bed at evening",
-    "action": "坐在卧室床边，用指背轻试木托盘上温热软布的温度，低头专注照料床头。",
+    "location": "傍晚柔和安静的居家卧房床畔",
+    "action": "坐在卧室床边，用指背轻试木托盘上温热软布的温度，低头专注照料床头",
     "timeOfDay": "evening",
     "lighting": "warm amber bedside lamp casting intimate pools of golden light across soft bedding against cool dusky twilight outside the window",
-    "camera": "slightly elevated three-quarter wide shot across the foot of the bed, gentle shallow depth of field",
+    "camera": "竖屏略高斜侧视角抓拍，柔和浅景深突出关怀氛围",
     "mood": "tender, hush, deeply caring evening",
     "sceneTags": [
       "sitting_beside_bed",
@@ -28,40 +28,41 @@
       "soft_bedside_light",
       "medium_shot"
     ],
-    "promptProse": "She sits perched along the soft edge of a tidy mattress, resting the back of her fingers gently against a folded warm linen cloth on a wooden tray while looking down with quiet care. On the walnut bedside table stand a steaming ceramic basin, a digital thermometer beside its case, and a glass tumbler of honey tea. Thoughtful details appear nearby, including a wrinkled corner of the soft blanket, a paper tissue tucked in its box, and a folded memo card propped against the lamp. To the left sheer evening curtains frame indigo twilight glass, to the right the glowing lamp bathes plaster walls in peach light, and a wooden bookshelf settles into the calm background. Warm lamp glow meets cool dusk blue as delicate steam rises in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits attentively on the edge of the tidy wooden bedframe, lightly testing the warmth of a damp folded cloth resting on a small tray with the back of her fingers, her gaze lowered gently in careful concentration. Above her, soft pale curtains filter fading amber evening rays across quiet cream plaster walls. Along the serene bedroom corner, gentle twilight shadows soften the contours of plain wooden furniture. At the lower edge of the frame sit a warm ceramic basin holding clean water and a neatly folded spare cotton towel. Warm sunset window light blends with cool indoor dusk shadows in a tender vertical candid perspective shaped by delicate shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "testing linen cloth",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "bedside",
       "looking down",
-      "off-camera gaze",
-      "warm linen cloth",
+      "warm cloth",
       "wooden tray",
-      "soft blanket",
-      "walnut nightstand",
-      "steaming water basin",
-      "thermometer case",
-      "honey tea glass",
-      "tissue box",
-      "handwritten note",
-      "bedside lamp",
-      "amber lamp glow",
-      "sheer curtains",
-      "indigo twilight window",
-      "plaster wall",
-      "wooden bookshelf",
-      "framed prints",
-      "steam wisps",
-      "intimate warm light",
-      "cool dusk shadows",
-      "warm-cool contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "caring expression",
+      "evening light",
+      "cozy bedroom",
+      "pale curtain",
+      "cream wall",
+      "ceramic basin",
+      "folded towel",
+      "sunset glow",
+      "cool twilight",
       "shallow depth of field",
-      "photo background"
+      "soft bokeh",
+      "tender mood",
+      "quiet room",
+      "domestic scene",
+      "natural light",
+      "candid framing",
+      "gentle shadows",
+      "wooden bedframe",
+      "peaceful care",
+      "warm tones"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,40 +70,40 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits perched along the edge of a soft bed, testing a folded warm linen cloth on a wooden tray with the back of her fingers while looking down attentively. A walnut nightstand holds a steaming water basin, a thermometer case, and a glass of honey tea. A wrinkled soft blanket corner, a tissue box, and a small handwritten note add tender everyday detail. Indigo twilight windows sit on the left, a glowing amber bedside lamp warms the right, and a wooden bookshelf fades softly into the background. Warm golden light contrasts with cool dusk shadows as delicate steam rises in a candid wide shot.",
+    "animaCaption": "She sits softly beside a quiet wooden bed at dusk, gently testing a warm damp cloth on a small tray with her knuckles as she looks downward in tender focus. Pale curtains diffuse fading golden twilight along clean matte bedroom walls above her. Near the lower floor edge rest a smooth ceramic water basin and a folded spare white towel. Warm evening sunlight contrasts cool bedroom dusk in a gentle vertical candid view framed with soft shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.58
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "walnut nightstand with bedside lamp, basin, and tea glass",
+        "caption": "sunlit pale bedroom curtain",
         "bbox": [
-          0.34,
-          0.62,
-          0.88,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden bedside tray holding folded warm linen cloth",
+        "caption": "smooth ceramic water basin",
         "bbox": [
-          0.6,
-          0.36,
-          0.86,
-          0.64
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "twilight window behind sheer pale bedroom curtains",
+        "caption": "folded spare white towel",
         "bbox": [
-          0.06,
-          0.02,
-          0.64,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

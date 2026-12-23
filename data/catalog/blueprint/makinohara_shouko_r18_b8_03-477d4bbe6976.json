@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 66,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_03",
     "title": "牧之原翔子 · 午后白教堂更衣间的静候",
@@ -12,10 +12,10 @@
     "characterId": "makinohara_shouko",
     "description": "午后的海边白教堂更衣室明净安宁，百叶窗滤出条纹日光落在浅色地毯上，她坐在雕花木凳上靠近椭圆形梳妆镜，微微偏头整理耳畔发夹，神情温和略带腼腆。",
     "location": "海边白色教堂更衣室椭圆形梳妆镜前",
-    "action": "轻坐于更衣室软垫矮凳上，上身微倾靠近椭圆形木框镜面，双手轻抚耳后整理发饰，目光垂落镜缘一侧",
+    "action": "轻坐于更衣室软垫矮凳上，上身微倾靠近椭圆形木框镜面，双手轻抚耳后发丝，目光垂落镜缘一侧",
     "timeOfDay": "afternoon",
     "lighting": "午后明亮阳光经白色百叶窗形成细腻斜光，映亮镜框、白瓷花瓶与柔白墙面",
-    "camera": "略微侧后的四分之三角度广角，前景座椅与背景彩窗纵深和谐",
+    "camera": "竖屏略微侧后的四分之三角度抓拍，前景座椅与背景彩窗纵深和谐",
     "mood": "洁净、安静、带着柔和心动气息",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,44 +30,45 @@
       "stuck_zipper",
       "clothes_pull"
     ],
-    "promptProse": "She sits gracefully on a cushioned cream stool angled beside the tall oval dressing mirror, raising both hands lightly near the back of her hair while looking down toward the edge of the glass frame. A polished wooden vanity counter holds a porcelain vase of white lilies, a silver hand mirror, and a ribbon-tied bouquet resting on a woven doily. Scattered pearl hairpins, a small glass perfume bottle, and a folded linen cloth clutter the tabletop near her wrist. On the left, sunlit white louvered shutters open toward bright seaside foliage; on the right, arched paneled doors rest partly ajar beside a draped soft curtain in the background. Warm afternoon light streams across pale floorboards, catching floating dust motes in a slightly elevated three-quarter candid wide shot with airy depth of field.",
+    "promptProse": "She sits poised on a small cushioned wooden stool before the vintage oval mirror, leaning subtly forward to smooth loose strands of hair gently behind her ear while her serene gaze lowers softly toward the painted frame edge. Above her, radiant afternoon daylight filters peacefully through a tall stained-glass window illuminating crisp whitewashed chapel walls. Delicate floating dust motes drift slowly across pale sunlit beams casting soft pastel patterns across the dressing nook. Along the lower vanity tabletop rest a clear faceted glass perfume bottle and a smooth carved wooden brush beside soft reflected light. Warm honeyed sunlight counters cool white interior shadows in a graceful vertical candid perspective shaped by airy shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "padded stool",
+      "oval mirror",
       "adjusting hair",
       "looking down",
-      "oval dressing mirror",
-      "white chapel room",
-      "wooden vanity counter",
-      "porcelain vase",
-      "white lilies",
-      "silver hand mirror",
-      "flower bouquet",
-      "pearl hairpins",
-      "glass perfume bottle",
-      "folded linen cloth",
-      "louvered shutters",
-      "seaside foliage",
-      "arched paneled door",
-      "soft wall curtain",
-      "pale floorboards",
-      "striped sunlight",
-      "afternoon warmth",
-      "soft bright shadows",
-      "drifting dust motes",
-      "airy atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "clean composition",
-      "photo background"
+      "chapel dressing room",
+      "whitewashed wall",
+      "stained glass",
+      "afternoon light",
+      "sunbeams",
+      "dust motes",
+      "perfume bottle",
+      "wooden brush",
+      "vanity table",
+      "calm expression",
+      "warm sunlight",
+      "cool airy shadows",
+      "shallow depth of field",
+      "soft bokeh",
+      "graceful mood",
+      "quiet waiting",
+      "vintage interior",
+      "candid framing",
+      "pastel glow",
+      "serene scene"
     ],
     "negativeTokens": [
       "extra arms",
       "extra hands",
       "twisted torso"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,40 +81,40 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on a cushioned stool beside a tall oval dressing mirror, raising both hands near her hair while looking down at the glass frame. A wooden vanity holds a porcelain vase of lilies, a hand mirror, and a bouquet. Pearl hairpins, a perfume bottle, and a folded linen cloth rest on the tabletop. White louvered shutters frame bright foliage on the left, while paneled doors and a soft curtain sit on the right. Warm afternoon rays catch drifting dust in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She perches gently on a padded stool before a classic oval mirror, leaning close to tuck soft hair gently behind her ear as her quiet eyes lower toward the wooden mirror frame. Bright afternoon light shines overhead through colorful stained glass onto calm whitewashed walls. Resting neatly below on the pale vanity table are a clear glass perfume bottle and a wooden hairbrush. Warm sunlit highlights blend with cool airy shadows in a gentle vertical candid view softened by dreamy shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.36,
-      0.9,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall oval dressing mirror with carved wood frame",
+        "caption": "sunlit chapel stained glass window",
         "bbox": [
-          0.1,
-          0.08,
-          0.78,
-          0.34
-        ]
-      },
-      {
-        "caption": "porcelain vase holding fresh white lilies",
-        "bbox": [
-          0.46,
-          0.68,
-          0.74,
-          0.86
-        ]
-      },
-      {
-        "caption": "white louvered shutters filtering afternoon light",
-        "bbox": [
-          0.08,
-          0.72,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "clear glass perfume bottle",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "carved wooden hairbrush",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

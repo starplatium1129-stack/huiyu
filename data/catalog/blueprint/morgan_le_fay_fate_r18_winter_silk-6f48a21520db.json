@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_winter_silk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 198,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
@@ -18,7 +18,7 @@
     "action": "优雅倚坐在雕花冰晶王座边沿，一手轻扶温润扶手，侧首静望高大拱窗外纷飞素雪与澄澈冬阳。",
     "timeOfDay": "白天",
     "lighting": "落地窗纯净雪光与室内明亮暖光",
-    "camera": "regal wide conservatory framing contrasting warm golden interior rays against cool snowfall",
+    "camera": "竖构图微低仰角对称斜拍，金色室内暖光映衬窗外素雪",
     "mood": "威严独占",
     "sceneTags": [
       "throne_room",
@@ -32,35 +32,40 @@
       "daylight",
       "rim_lighting"
     ],
-    "promptProse": "She sits composed and regal along the carved marble armrest of a winter throne inside a sunlit palace solarium overlooking snowfields. One poised hand rests calmly against the ornate gilt rail while her slender shoulders angle gently toward the window glare. Her serene, imperious gaze drifts off-camera across silent snowflakes drifting past towering arched glass panes. Brilliant pale winter sunlight pours across smooth alabaster floors, silver braziers, and crystalline frost tracing the leaded window edges. Crisp ice blues, luminous pearl whites, and warm royal gold create serene, majestic winter solitude.",
+    "promptProse": "She perches gracefully along the edge of a carved pale crystal throne inside the sunlit winter conservatory, resting one hand gently upon the smooth armrest while turning her face serenely toward swirling snow and clear winter sunbeams outside the arched glass. High above, sweeping gilded iron ribs arch cleanly across soaring glass conservatory domes sparkling softly with drifting white flakes. Along the left side, carved frosted stone urns hold slender white winter blooms resting calmly beneath cool blue glass reflections. To the right flank, thick snow-dusted evergreen boughs lean softly past glowing pale panes into warm golden sunlit dust. Beneath her, inlaid pale alabaster tiles shimmer gently beneath crisp diagonal rays, captured from a slightly low vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "winter palace",
-      "marble throne",
-      "solarium window",
-      "seated pose",
-      "gilt armrest",
-      "off-camera gaze",
-      "composed poise",
-      "falling snow",
-      "arched glass",
-      "frost patterns",
-      "alabaster floor",
-      "silver brazier",
-      "winter sunlight",
-      "glacial blue",
-      "pearl white",
-      "royal gold",
-      "wide framing",
-      "majestic mood",
-      "serene solitude",
-      "backlit haze",
-      "regal sanctuary",
-      "crisp reflections",
-      "silent snow",
-      "refined contrast",
-      "fantasy castle"
+      "1girl",
+      "solo",
+      "seated sideways",
+      "carved crystal throne",
+      "hand on armrest",
+      "looking out window",
+      "serene regal gaze",
+      "winter conservatory",
+      "gilded iron arches",
+      "soaring glass dome",
+      "falling white snow",
+      "winter sunbeams",
+      "frosted stone urn",
+      "white winter blooms",
+      "snow dusted pine",
+      "inlaid alabaster tiles",
+      "golden indoor rays",
+      "cool frosty blue",
+      "majestic quiet mood",
+      "sparkling atmosphere",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural winter sun",
+      "soft snowfall bokeh",
+      "refined palace",
+      "elegant calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "black_backless_gown",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,39 +74,48 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "She sits gracefully on a carved white marble throne inside a sunlit winter palace chamber overlooking falling snow. One hand rests lightly upon the gilt armrest as her composed profile turns toward the radiant arched window. Her calm gaze stays fixed off-camera across distant snowflakes sweeping peacefully over frozen gardens. Pale winter sunlight illuminates smooth alabaster flooring, delicate frost patterns, and glowing silver braziers. Crisp glacial blues and warm royal gold radiate majestic tranquil poise.",
+    "animaCaption": "Seated with quiet poise on the sculpted crystal throne inside a luminous winter conservatory, she rests one hand on the smooth armrest while gazing out toward swirling snow outside. Soaring gilded conservatory glass arches span the upper frame beneath drifting snowflakes. White winter blooms sit on the left opposite snow-dusted pine branches outside the right panes. Warm golden sunbeams contrast crisply with cool frosty blue air in a slightly low vertical candid shot with soft misty shadows and shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.32,
-      0.88,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "marble throne",
+        "caption": "soaring gilded glass conservatory arch framing falling snow",
         "bbox": [
-          0.24,
-          0.14,
-          0.9,
-          0.56
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "arched window",
+        "caption": "frosted carved stone urn holding pale white winter blooms",
         "bbox": [
-          0.08,
-          0.58,
-          0.68,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "silver brazier",
+        "caption": "snow dusted evergreen pine branch visible outside tall glass",
         "bbox": [
-          0.52,
-          0.06,
-          0.86,
-          0.22
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "inlaid pale alabaster conservatory floor reflecting warm sunbeams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

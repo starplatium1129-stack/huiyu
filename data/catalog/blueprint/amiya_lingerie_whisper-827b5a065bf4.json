@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3402,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amiya_lingerie_whisper",
     "characterId": "amiya",
@@ -14,7 +14,7 @@
     "location": "罗德岛舰桥私人休息室书桌前",
     "timeOfDay": "深夜",
     "lighting": "暖黄台灯照亮桌面木纹与琴盒铜扣，与舷窗外幽蓝夜色形成温柔反差",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和浅景深",
+    "camera": "竖构图微俯的桌前人像视角，保留上方壁灯与下方琴盒木纹层次，浅景深凸显专注动作",
     "mood": "宁静温情、夜深卸倦、专注柔和",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深夜舰内灯火柔和，她坐在私人休息室书桌木椅上，低头细致扣上深色小提琴琴盒铜扣。",
     "outfitId": "sky_linen_lace_nightdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,36 +39,40 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "wooden chair",
-      "looking down",
+      "seated",
+      "desk chair",
+      "head tilted down",
+      "focused expression",
+      "closing clasp",
       "violin case",
       "brass latch",
-      "violin bow",
-      "rosin block",
+      "looking down",
+      "private cabin",
+      "late night",
+      "wall sconce",
+      "brass fixture",
+      "matte paneling",
+      "wall shelves",
+      "oak desk",
       "sheet music",
-      "wooden desk",
-      "desk lamp",
-      "tea mug",
-      "rising steam",
-      "linen cloth",
-      "pinned memo",
-      "recessed bunk",
-      "cabin interior",
-      "round porthole",
-      "night sky",
-      "warm amber light",
-      "cool navy shadows",
-      "quiet atmosphere",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "music folio",
+      "ceramic holder",
+      "quiet rest",
+      "golden desk light",
+      "cool slate shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "peaceful night",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits comfortably on a wooden desk chair inside a quiet cabin at night, looking down carefully as her fingers latch shut a dark velvet-lined violin case on the tabletop. Beside the case lie a coiled bow, a small amber block of rosin, and slightly creased sheet music. A half-empty tea mug, a folded linen cloth near the lamp, and a pinned route memo on the bulkhead lend lived-in warmth. A compact recessed cabin bunk and folded blanket occupy the dim corner to the left, while a round porthole glowing faintly with cool blue night sky sits on the right. Warm amber desk lamp light contrasts cleanly against deep navy shadows as soft steam curls from the mug in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She sits on a wooden desk chair in a quiet night cabin, looking down while latching a dark violin case shut on the desk. A rosin block, a wooden bow, and open sheet music rest beside the case. A half-empty tea mug, a folded linen cloth, and a pinned memo give the room lived-in warmth. A dim recessed bunk anchors the left, while a round porthole showing dark blue night sky glows on the right. Warm desk lamp light balances cool cabin shadows as faint tea steam rises in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits upright on a wooden desk chair with her head angled gently downward, fingers carefully pressing shut the small brass clasp of a dark violin case resting flat upon the desk surface. Above her, a warm brass cabin wall sconce casts a focused golden halo across matte wall paneling and subtle brushed rivet lines. Neat shelves lined with slim bound folders and cool metallic trim enclose both vertical margins in quiet late-night order. Lower down, the dark lacquered violin case rests squarely across the warm oak desktop beside a folded sheet music folio tucked near a small ceramic pen holder. Intimate golden desk light contrasts softly against cool slate room shadows in a candid vertical perspective with shallow depth of field.",
+    "animaCaption": "Seated calmly at a private cabin desk late at night, she bows her head slightly over a dark violin case. Both hands rest securely on the desktop as her fingers carefully fasten a gleaming brass latch shut. Overhead hangs a warm brass wall sconce casting soft golden light across smooth matte cabin walls and slim vertical shelving. Below, the lacquered violin case lies neatly beside a folded music folio and a small ceramic pen holder. Focused warm lamplight contrasts with cool slate shadows in a quiet vertical portrait with shallow depth of field.",
     "nsfwTokens": [
       "nightgown",
       "light blue dress",
@@ -79,37 +83,37 @@
     ],
     "nsfwProse": "She wears a modest pastel sky-blue cotton-linen nightdress with a rounded lace collar, elbow-length sleeves, and soft waist drawstrings.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.87,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "dark violin case with brass latches on wooden desk",
+        "caption": "warm brass cabin wall sconce casting a focused golden halo against matte paneling",
         "bbox": [
-          0.56,
-          0.5,
-          0.86,
-          0.82
-        ]
-      },
-      {
-        "caption": "round ship porthole framing dark blue night sky",
-        "bbox": [
-          0.1,
-          0.72,
-          0.48,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "dim recessed cabin bunk with folded blanket",
+        "caption": "dark lacquered violin case with gleaming brass clasps resting flat on the desk",
         "bbox": [
-          0.18,
-          0.04,
-          0.84,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded sheet music folio tucked neatly beside a small ceramic pen holder",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

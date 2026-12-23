@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_rooftop_laundry",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 511,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kisara_engage_kiss_rooftop_laundry",
-    "title": "木更 · 屋顶晾衣",
+    "title": "木更 · 海边天台晴朗午后的晾晒",
     "category": "现代日常",
     "characterId": "kisara_engage_kiss",
     "description": "晴朗公寓天台上，木更换上浅桃短袖棉质Polo、米白宽松工装长裤与浅色帆布便鞋，踮起脚尖，左手把白床单上缘托到晾衣绳，右手夹上一枚衣夹。近处洗衣篮里还有折好的衬衫，小衣夹盒放在篮边；已经挂好的床单沿晾绳通向远侧扶栏，栏外能看见邻楼天台与蓝色海平线。右后日光穿过薄床单，照亮布边和粉发，床单影子落在地砖与裤脚旁——「阳光超级好呢！修的衣服全都被晒得香喷喷的，就像一直被修抱在怀里一样幸福。」",
-    "location": "海边公寓天台晾衣区，扶栏外可见邻楼屋顶与海平线",
-    "action": "踮脚用左手托床单上缘靠近晾绳，右手夹上一枚衣夹，笑着回头。",
+    "location": "晴空海风吹拂的海边公寓顶层晾衣天台",
+    "action": "半蹲在低矮塑料洗衣篮旁微仰起头，左手稳稳扶住垂落的白床单角，右手轻捏一枚木质夹子侧头微笑望向海面",
     "timeOfDay": "午后",
     "lighting": "back-right daylight transmitted through sheets; moving fabric shadows on rooftop tiles",
-    "camera": "full-body shot, eye level",
+    "camera": "竖构图平视略偏侧，背景高空海平线与晴蓝天空开阔明朗，浅景深虚化栏杆",
     "mood": "清爽日常",
     "sceneTags": [
       "rooftop_laundry",
@@ -32,30 +32,82 @@
       "transmitted_daylight",
       "medium_shot"
     ],
-    "promptProse": "Kisara lifts the sheet to the clothesline with her left hand and clips it with her right, smiling back. A laundry basket and peg box sit in the foreground; the hung sheets lead toward the far railing, neighboring rooftops and sea horizon. Back-right daylight passes through the thin sheets and her pink hair, casting fabric shadows over the tiles beside her trouser hems.",
+    "promptProse": "She crouches lightly beside a low woven laundry basket, holding the corner of a billowing white cotton sheet with her left hand while clipping a small wooden clothespin gently with her right as she smiles sideways toward the sea breeze. High above, pale wispy afternoon clouds drift gently across a vivid cerulean coastal sky. Distant sunlit apartment roofs step quietly downward toward the shimmering blue ocean horizon. Below along the pale concrete rooftop deck, sharp midday shadows curve neatly around the damp wicker basket. Warm crisp coastal sunlight balances cool blue sky fill in breezy vertical framing with shallow depth of field.",
     "promptTokens": [
-      "tiptoes",
-      "laundry",
-      "clothespin",
-      "bed sheet",
-      "clothesline",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "crouching",
       "rooftop",
-      "sea",
-      "daylight",
-      "full body",
-      "looking back",
-      "smile",
-      "laundry basket",
-      "fabric shadows"
+      "coastal breeze",
+      "afternoon sun",
+      "white sheet",
+      "off-camera gaze",
+      "bright smile",
+      "warm sunlight",
+      "cool blue sky",
+      "outdoor",
+      "airy atmosphere",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_laundry_peach_polo",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her left hand supports the sheet; her right clips it to the clothesline."
+    "animaCaption": "On a bright coastal apartment rooftop in the afternoon, she crouches happily beside a low laundry basket, lifting the corner of a crisp white sheet while fastening a wooden clothespin and smiling cheerfully out toward the ocean breeze. Bright wispy clouds drift across the high cerulean sky above. Below, a pale woven basket sits cleanly on the left side of the concrete deck beside a small container of wooden clips on the right. Crisp warm sunlight contrasts with cool blue sea shadows in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright cerulean coastal sky dotted with wispy clouds",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "pale woven laundry basket resting on concrete deck",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small matte tray holding spare wooden clothespins",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

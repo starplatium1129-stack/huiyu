@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yuigahama_yui_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3253,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yuigahama_yui_swimsuit_allure",
     "characterId": "yuigahama_yui",
     "title": "由比滨结衣 · 浅水嬉戏的元气挥手",
     "category": "夏日海滩",
-    "action": "站在漫过膝盖的清澈浪花中，单手高高扬起向岸边的你用力挥舞，粉色团子发髻在阳光下跃动，另一只手抱着可爱的黄色小鸭游泳圈，脸上绽放着毫无阴霾的灿烂笑容",
+    "action": "在漫过膝盖的清澈浪花中轻盈踏浪前倾，单手高高扬起朝岸边热情挥舞，另一手抱紧黄色小鸭游泳圈灿烂大笑",
     "location": "充满欢声笑语的海水浴场沙洲浅水区",
     "timeOfDay": "上午",
     "lighting": "盛夏上午饱满通透的明亮日光，波光四射",
-    "camera": "充满活力与阳光感的平视中景，浪花飞溅，背景是晴空与白云",
+    "camera": "横向宽幅明快侧拍，浅景深虚化前景飞溅水花与远处沙滩伞阵，暖金阳光对比清澈天蓝",
     "mood": "元气开朗、热情洋溢、直率真诚的青春心动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "盛夏海滨浴场澄澈热闹的上午。由比滨结衣穿着元气蜜桃珊瑚粉层叠荷叶边挂脖比基尼，抱着一只憨态可掬的小鸭游泳圈站在浪花中。团子头随她跳跃的动作欢快摇晃，她高高举起手臂朝你拼命挥舞，笑容明媚得如同毫无保留的阳光，大声催促你一起加入夏日的清凉。",
     "outfitId": "coral_frill_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,20 +37,79 @@
       "cheerful_energy"
     ],
     "promptTokens": [
-      "coral pink frill bikini",
-      "duck swim ring",
+      "sunny beach",
+      "duck swim float",
+      "splashing waves",
       "waving hand",
-      "hair bun",
-      "knee deep in water",
-      "cheerful smile",
-      "bright summer",
-      "sunlight",
-      "water reflection"
+      "bright laugh",
+      "aqua water",
+      "white foam",
+      "striped umbrellas",
+      "sandbar",
+      "summer sky",
+      "puffy clouds",
+      "looking aside",
+      "morning sun",
+      "energetic pose",
+      "coastline",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "promptProse": "Yui Yuigahama standing knee-deep in glistening coastal surf at a vibrant beach resort. She is dressed in an energetic coral-pink tiered frill halter bikini embellished with a tiny silver heart charm. Clutching a whimsical yellow duck inner tube while enthusiastically waving her other hand high above her bouncy pink hair bun, she radiates pure, affectionate summer cheer.",
-    "animaCaption": "Yui Yuigahama standing knee-deep in glistening coastal surf at a vibrant beach resort. She is dressed in an energetic coral-pink tiered frill halter bikini embellished with a tiny silver heart charm.",
+    "promptProse": "She leans playfully forward amid knee-deep sparkling surf with one arm raised high to wave cheerfully toward the distant shore, hugging a bright yellow duck swim float securely against her hip with her other hand while laughing brightly aside. Clear aqua waves toss glittering white spray across pale sand ripples and floating patches of sunny glare along the lively sandbar. Behind the waterline, colorful striped beach umbrellas and wooden lifeguard towers dot the warm bustling coastline receding softly into summer haze. Expansive bright blue skies stretch overhead with puffy white clouds glowing sharply beneath radiant late-morning sunshine. Warm sunlit highlights illuminate the cheerful splash against crisp cool ocean blues, captured in candid wide framing with shallow depth of field.",
+    "animaCaption": "A woman splashes cheerfully through clear knee-deep beach waves, raising one hand high in an energetic wave toward the distant shore while hugging a bright yellow duck swim float securely at her side and laughing warmly aside. Sparkling white foam dances over pale sand beneath vibrant sunlit aqua water. Colorful striped umbrellas and distant wooden shoreline structures soften behind bright summer haze. Warm morning sunshine contrasts cheerfully against crisp blue sky and ocean tones in candid wide framing.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a row of colorful striped beach umbrellas on bright sand",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sparkling crest of splashing white surf foam",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a cluster of puffy white clouds in radiant blue sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

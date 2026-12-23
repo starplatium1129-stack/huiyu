@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_throne_spread_legs",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 172,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "jalter_r18_throne_spread_legs",
     "characterId": "jeanne_alter",
@@ -21,37 +21,37 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She reclines diagonally across the broad obsidian throne inside a shadowy gothic cathedral, one elbow resting firmly on the carved armrest with her chin propped thoughtfully against her knuckles. Her legs are crossed casually along the stone seat edge, posture unhurried and commanding as she gazes sideways across the dim vaulted hall away from the center. Tall lancet windows behind the throne spill pale silvery moonlight across dusty stone pillars, while flickering iron braziers cast amber reflections along polished floor tiles. Thin drifts of cold incense smoke curl upward around stepped marble plinths and carved relief arches towering into the darkness. The low upward angle exaggerates the monumental height of the sanctuary, framing her cool silhouette between stark chiaroscuro shadows and glowing embers.",
+    "promptProse": "She reclines arrogantly sideways across a heavy stone armrest, propping her chin lazily on one curved palm while casting a sharp sideways glance downward toward unseen depths of the hall. Far overhead, jagged dark gothic arches dissolve into brooding smoke streaked with faint floating sparks. On the left edge, a wrought-iron brazier flares warmly with crackling orange embers, counterbalanced right by a cracked obsidian pillar steeped in hushed violet gloom. Beneath the massive seat, worn basalt steps carry quiet drifts of pale ash reflecting flickering amber highlights. Hot brazier firelight slashes fiercely across cold charcoal shadows in imposing vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "gothic cathedral",
-      "obsidian throne",
+      "sitting",
       "reclining",
-      "chin on hand",
-      "crossed legs",
-      "sideways gaze",
+      "throne",
+      "chin rest",
       "looking away",
-      "low angle",
-      "wide shot",
-      "vaulted ceiling",
-      "lancet window",
-      "moonlight beams",
+      "proud expression",
+      "dark cathedral",
+      "obsidian throne",
+      "gothic arches",
+      "ember smoke",
       "iron brazier",
-      "flickering embers",
-      "incense smoke",
-      "dust motes",
-      "marble dais",
-      "stone pillars",
-      "carved arches",
-      "slate flagstones",
-      "chiaroscuro lighting",
-      "cool shadows",
-      "amber highlights",
-      "dramatic atmosphere",
-      "dark fantasy",
-      "rich depth",
-      "quiet grandeur"
+      "orange flames",
+      "sparks",
+      "obsidian pillar",
+      "basalt dais",
+      "ash",
+      "high contrast",
+      "dramatic lighting",
+      "warm firelight",
+      "cool dark shadows",
+      "commanding mood",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "from behind",
@@ -68,7 +68,7 @@
     "action": "斜倚于黑曜石王座扶手，单手托腮，腿部放松交叠，侧目冷傲俯瞰昏暗殿堂深处",
     "timeOfDay": "深夜",
     "lighting": "两侧火盆幽红余烬与王座上方清冷月光",
-    "camera": "low-angle wide-frame shot from down the marble dais looking up at the carved obsidian throne and soaring vaulted nave",
+    "camera": "低角度竖幅仰拍，高耸暗黑哥特拱顶压迫上方，火盆橘光与冷暗石壁形成锐利对比",
     "mood": "复仇魔女的极致傲慢与致命支配欲",
     "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
@@ -77,39 +77,48 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She lounges diagonally on a massive obsidian throne inside a dark gothic cathedral, propping her chin on one hand against the carved armrest. Her legs rest crossed along the broad seat while her cool gaze drifts sideways across the shadowed nave. Pale moonlight pours through tall stained lancet windows behind her, catching swirling incense smoke and dust motes in the air. Flickering iron braziers flank the marble dais, painting warm amber highlights across cracked slate flagstones and carved arches. Composed from a low wide angle, the vertical frame contrasts her composed silhouette against soaring stone vaulting and deep cathedral gloom.",
+    "animaCaption": "She lounges lazily across the carved armrest of a massive stone throne, resting her chin against one hand while gazing coldly off toward the dimly lit hall. Soaring gothic arches overhead vanish into smoky shadow lit by drifting sparks. A burning iron brazier flares orange on the left side while a fractured obsidian pillar looms on the right, over ash-dusted basalt steps below. Warm amber firelight cuts starkly through icy charcoal shadows inside a commanding vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.34,
-      0.24,
-      0.86,
-      0.76
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall carved obsidian throne with ornate gothic spires and wide stone armrests",
+        "caption": "towering dark gothic cathedral arch veiled in faint ember smoke",
         "bbox": [
-          0.22,
-          0.14,
-          0.9,
-          0.86
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glowing iron brazier burning with warm amber embers beside the dais steps",
+        "caption": "carved iron brazier flickering with warm orange ember sparks",
         "bbox": [
-          0.58,
-          0.04,
-          0.92,
-          0.22
-        ]
-      },
-      {
-        "caption": "towering gothic lancet window letting silvery moonlight stream into the dark nave",
-        "bbox": [
-          0.02,
           0.28,
-          0.44,
-          0.72
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "cracked obsidian nave pillar bathed in dim violet shadow",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered basalt throne dais strewn with fine pale ash",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_swimsuit_pool",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 900,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在泳池边躺椅沿上，低头按住被海风吹动的夹板巡查表认真核对",
     "adult": false,
@@ -85,7 +85,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Low white poolside table holding a silver lanyard whistle, sunscreen spray bottle, and condensation-beaded iced lemonade.",
+        "caption": "Low white poolside table holding a silver lanyard whistle, sunscreen spray bottle.",
         "bbox": [
           0.56,
           0.14,
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "caption": "Folded striped beach towel, hard sunglasses case, and blue foam kickboard resting on the tiled pool deck.",
+        "caption": "Folded striped beach towel resting on the tiled pool deck.",
         "bbox": [
           0.74,
           0.68,

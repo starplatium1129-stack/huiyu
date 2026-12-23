@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_hotel_poolside_steamy_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2242,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kei_hotel_poolside_steamy_straddle",
     "characterId": "karuizawa_kei",
@@ -12,47 +12,48 @@
     "title": "轻井泽惠 · 假期泳池畔的湿发展露",
     "category": "私密温存",
     "description": "无人打扰的度假酒店室内温水泳池，水波倒映着幽蓝的顶灯光芒。惠身穿一袭鲜艳的热带印花比基尼侧坐在池畔白瓷阶梯上，修长白皙的双腿浸在温热池水中。湿漉漉的亚麻色长马尾搭在雪白香肩前，她单手撩起滴水的发丝，微红着脸颊向你眨了眨眼，辣妹特有的时尚自信与私密约会的羞涩完美融合。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "私人度假村夜色泳池凉亭畔",
     "action": "斜倚于泳池畔软垫躺椅，指尖轻撩滴水的发丝，脸颊微红含笑望向泛光池面",
     "timeOfDay": "night",
     "lighting": "cool blue underwater pool lamps combined with warm tropical perimeter lighting",
-    "camera": "wide nocturnal resort poolside shot showing glowing turquoise water ripples, stone deck reflections, and curtained cabana",
+    "camera": "斜侧低位竖屏抓拍，收纳泛光池水涟漪、石板倒影与凉亭帷幔，浅景深",
     "mood": "温存与俏皮",
-    "promptProse": "She reclines gracefully upon a cushioned lounge chair inside a quiet resort cabana beside a glowing turquoise swimming pool after hours. One hand rises gently to lift damp strands of hair away from her warm flushed cheek as tiny glistening droplets catch pool reflections. Her playful soft smile turns sideways across the shimmering water surface, watching gentle ripples drift past submerged deck lights. Fluffy pale cabana drapes sway lightly in the balmy night air beside a low teak table holding two chilled glass tumblers and tropical leaves. The expansive wide framing merges cool glowing aqua reflections with warm lantern shadows, evoking serene upscale vacation intimacy.",
+    "promptProse": "She reclines casually along the cushioned poolside lounger lifting a hand through damp hair while smiling warmly toward the glowing water. High above her, billowing white cabana drapes hang under warm wooden pergola rafters beneath a velvety midnight sky. Along the left edge, slender tropical palm fronds sway softly past glowing warm resort bollards. Across the lower left and ground, wet pale travertine deck tiles mirror shimmering turquoise ripples from the underwater pool lights. Glowing cyan water meets warm amber cabana lanterns in a relaxed vertical perspective with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
       "1girl",
       "solo",
-      "resort cabana",
-      "poolside daybed",
       "reclining",
-      "lifting damp hair",
-      "flushed cheeks",
-      "soft smile",
-      "looking sideways",
+      "lounge chair",
+      "smiling",
+      "looking away",
+      "touching hair",
+      "wet hair",
+      "poolside",
       "swimming pool",
-      "turquoise ripples",
-      "underwater lights",
-      "sheer drapes",
-      "teak side table",
-      "chilled glass",
-      "palm fronds",
+      "resort",
+      "cabana",
+      "white curtains",
+      "palm tree",
+      "water reflection",
+      "turquoise water",
+      "glowing water",
       "stone deck",
-      "balmy night",
-      "aqua reflections",
-      "amber lantern glow",
-      "indigo shadows",
-      "wide shot",
-      "upscale resort",
-      "vacation calm",
-      "intimate night",
-      "soft bokeh",
-      "dancing light",
-      "serene luxury",
-      "photo background"
+      "night",
+      "outdoors",
+      "warm lanterns",
+      "cool tones",
+      "tropical",
+      "relaxed",
+      "vacation",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lounges easily across a plush poolside daybed inside an open evening resort cabana overlooking calm illuminated water. Her fingertips lift damp hair softly near her glowing cheek while warm shy humor softens her gaze toward the rippling turquoise pool. Submerged azure lights paint dancing geometric patterns across stone deck tiles and billowing sheer ivory curtains. A small low teak table holds sparkling glass drinks beside potted palm fronds resting in crisp indigo shadow. Composed widely along the water edge, the upscale twilight scene weaves luminous aqua shimmer with quiet nocturnal warmth.",
+    "animaCaption": "She lounges comfortably on the padded deck chair brushing damp strands back with a soft smile facing the pool. Breezy white cabana curtains frame timber beams against the dark night sky overhead. Palm leaves lean inward on the left edge above wet stone tiles glistening beside turquoise pool reflections. Cool illuminated ripples counter warm golden resort lighting in a serene vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -83,37 +84,46 @@
       "looking_up"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.86,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing turquoise resort swimming pool shimmering with night ripples",
+        "caption": "white cabana drapes hanging under dark timber pergola beams",
         "bbox": [
-          0.58,
-          0.02,
-          0.98,
-          0.98
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "billowing sheer ivory cabana curtains flanking the timber pavilion",
+        "caption": "swaying tropical palm fronds silhouetted against night sky",
         "bbox": [
-          0.02,
-          0.02,
-          0.66,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "low teak side table holding two chilled glass tumblers beside palms",
+        "caption": "glowing low brass resort pathway bollard lantern",
         "bbox": [
-          0.46,
-          0.7,
-          0.78,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "turquoise lit pool water ripples reflecting off wet stone tiles",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

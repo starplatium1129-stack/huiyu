@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19157,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
     "characterId": "hiyuki_wuwa",
@@ -14,7 +14,7 @@
     "location": "窗外雪夜静谧、室内纸灯摇曳的苇原传统私密和室",
     "timeOfDay": "夜晚",
     "lighting": "低位暖黄纸灯主光柔和铺展，障子窗透入微弱雪夜青蓝冷光",
-    "camera": "slightly elevated angled side view, candid wide shot, shallow depth of field",
+    "camera": "竖屏偏右静夜近景抓拍，纸灯琥珀暖光对比窗外冷蓝雪影",
     "mood": "静谧、温暖、雪夜独处的私密柔光",
     "adult": false,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "窗外雪夜静谧无声，和室内一盏暖黄纸灯轻摇，她跪坐在榻榻米上轻理散落长发，垂眸望向地面摇曳的暖色灯影。",
     "outfitId": "sheer_shrine_yukata",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -36,32 +36,37 @@
       "r15"
     ],
     "promptTokens": [
-      "kneeling on tatami mats",
-      "looking down at shadow",
-      "combing loose hair",
-      "traditional japanese room",
-      "glowing paper lantern",
-      "woven reed tatami",
-      "lacquer hairbrush",
-      "ceramic teacup",
-      "dark wooden tray",
-      "folded linen cloth",
-      "slender flower vase",
-      "soft floor cushion",
-      "translucent shoji doors",
-      "blue snowy night light",
-      "recessed wooden alcove",
-      "hanging ink scroll",
-      "dark cedar pillar",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "tatami room",
+      "snowy night",
+      "paper floor lantern",
+      "shoji screen",
+      "cedar ceiling beams",
+      "charcoal tatami border",
+      "lacquer tray",
+      "plaster wall",
+      "kneeling",
+      "brushing hair",
+      "looking down",
+      "serene expression",
+      "quiet solitude",
       "warm amber glow",
-      "cool indigo contrast",
-      "floating dust motes",
-      "peaceful interior",
-      "slightly elevated angle",
-      "angled side view",
-      "candid wide shot",
+      "cool snowy blue",
       "shallow depth of field",
-      "intimate lantern shadows"
+      "intimate warmth",
+      "traditional interior",
+      "soft shadow",
+      "candid angle",
+      "woven straw",
+      "winter night",
+      "flickering light",
+      "peaceful moment",
+      "no text"
     ],
     "negativeTokens": [
       "katana",
@@ -72,43 +77,52 @@
       "toes",
       "bare feet"
     ],
-    "promptProse": "She kneels gently on woven tatami mats inside a quiet traditional room, combing slowly through her loose hair while her eyes drop downward toward the warm lantern shadow. A low wooden-framed paper lantern glows beside a smooth lacquer hairbrush and a small ceramic teacup on a dark tray. A folded linen cloth, a slender vase with loose blossoms, and a creased cushion sit nearby on the braided reed mats. On the left, translucent shoji sliding doors filter faint blue moonlight from falling snow outside; on the right, a recessed alcove holds a hanging ink scroll; in the background, wooden beams frame the dim corridor. Soft amber lantern light warms her face against cool indigo window shadows as dust motes float, captured from a slightly elevated angled side view with shallow depth of field.",
-    "animaCaption": "She kneels on woven tatami mats in a quiet traditional room, gently brushing her loose hair while looking down at flickering lantern shadows. A low wooden paper lantern, a dark lacquer hairbrush, and a ceramic teacup on a tray rest beside her. A folded linen cloth, a slender vase with stray blossoms, and a soft cushion clutter the floor nearby. Translucent shoji doors glowing with cool snowlight line the left, a cedar alcove with an ink scroll occupies the right, and warm beams recede behind. Amber lantern warmth contrasts cold window blue as faint dust floats, seen from a slightly elevated side angle.",
+    "promptProse": "She kneels serenely on woven tatami mats gently brushing loose dark hair past her shoulder, eyes lowered calmly toward soft golden shadows trembling from a nearby floor lantern. High overhead, dark cedar ceiling beams intersect crisply across textured cream plaster soaked in dim ambient glow. Along the left side, pale blue moonlight filters silently through translucent shoji paper screens hinting at falling snow outside. Along the bottom foreground, crisp dark charcoal tatami borders ground the wooden floor lantern beside a tiny lacquer tray. Warm amber lantern light contrasts poetically against cold snowy blue in a tranquil vertical framing with shallow depth of field.",
+    "animaCaption": "She kneels quietly inside a traditional tatami room on a snowy night, combing her fingers gently through loose hair while looking down toward a flickering lantern shadow. Dark cedar ceiling beams span cleanly overhead, while cool blue winter light glows softly through shoji screens on the left. A warm wooden floor lantern illuminates the woven tatami mats across the bottom edge. Intimate amber warmth balances crisp winter blue in a serene vertical portrait with blurred background.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.35,
+      0.19,
+      0.3,
       0.87,
-      0.67
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a low wooden-framed paper lantern casting amber light",
+        "caption": "dark cedar ceiling beams crossed cleanly over white plaster",
         "bbox": [
-          0.5,
-          0.14,
-          0.82,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a small ceramic teacup on a dark wooden tray",
+        "caption": "tall paper shoji screen filtering faint blue snowy night",
         "bbox": [
-          0.68,
-          0.68,
-          0.83,
-          0.82
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "translucent shoji sliding doors illuminated by cool snowlight",
+        "caption": "glowing wooden floor lantern emitting warm amber glow",
         "bbox": [
-          0.09,
-          0.04,
-          0.62,
-          0.25
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "woven tatami flooring bordered in deep charcoal fabric",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

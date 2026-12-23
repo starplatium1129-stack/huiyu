@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1732,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_06",
     "title": "桃乐丝 · 旧照片的指尖",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand with a glowing globe lamp and porcelain teacup",
+        "caption": "wooden nightstand with a glowing globe lamp",
         "bbox": [
-          0.36,
-          0.66,
-          0.82,
-          0.9
+          0.22,
+          0.64,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "tall shadowed bookshelf packed with neatly arranged books",
         "bbox": [
-          0.06,
-          0.02,
-          0.9,
-          0.26
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       },
       {
         "caption": "sheer evening curtains diffusing dim blue twilight light",
         "bbox": [
-          0.08,
-          0.72,
-          0.54,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_curiosity_runaway_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1494,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chitanda_nsfw_curiosity_runaway_solo",
     "title": "千反田爱瑠 · 藏书楼深夜的星图沉思",
@@ -15,7 +15,7 @@
     "action": "趴伏在拼合木桌边缘轻托下巴，手指轻点泛黄星图与笔记页，望向窗外静夜微露憧憬",
     "timeOfDay": "深夜",
     "lighting": "窗外冷色月光与书桌暖台灯交错，桌沿下保留柔和阴影",
-    "camera": "Quiet side-angle interior frame across the wide cluttered wooden table, soft moonlight washing across open maps.，宽画幅",
+    "camera": "竖构图微侧近景，凸显桌面星图与窗外深蓝夜空层次",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -25,38 +25,42 @@
       "warm_lighting",
       "cowboy_shot"
     ],
-    "promptProse": "She rests thoughtfully with both elbows on a wide wooden study table inside a hushed private archive room after the overhead lights have been dimmed. One hand gently cradles her cheek while the fingertips of her other hand trace ink markings across an unfolded celestial chart bathed in cool moonlight. Her dark violet gaze drifts up past the brass desk lamp toward the tall mullioned window, sparkling with quiet, endless curiosity. Stacked leather-bound books, rolled parchment scrolls, and a glass paperweight cast soft intersecting shadows over the worn tabletop. The tranquil midnight library feels hushed, scholarly, and faintly magical beneath silver beams.",
+    "promptProse": "She leans forward with her forearms resting gently across the smooth wooden study table, propping her chin on one palm while her other fingertip rests lightly on a faded folded star chart beside her open notebook, looking wistfully out toward the dark window sky. Overhead, quiet timber crossbeams frame a tall darkened mullion window tinged with deep cobalt moonlight. Soft blue reflections trace down the upper plaster wall above shelves of rolled parchment scrolls. Along the bottom table edge, smooth pale oak grain supports a brass magnifying lens beside the edge of the paper chart. Cool cobalt moonlight contrasts delicately with warm faded parchment tones at a candid vertical angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning",
-      "wooden desk",
-      "chin on hand",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on table",
+      "chin on palm",
       "star chart",
-      "open map",
-      "curious expression",
-      "looking at window",
-      "archive room",
-      "bookshelves",
-      "stacked books",
-      "parchment scrolls",
-      "brass desk lamp",
-      "mullioned window",
-      "silver moonlight",
-      "midnight",
-      "indoor",
-      "glass paperweight",
-      "quiet atmosphere",
-      "scholarly mood",
-      "cool blue palette",
+      "touching paper",
+      "open notebook",
+      "looking out window",
+      "off-camera gaze",
+      "wistful expression",
+      "study room",
+      "late night",
+      "mullion window",
+      "timber beams",
+      "cobalt moonlight",
+      "rolled scrolls",
+      "oak tabletop",
+      "brass magnifier",
+      "warm parchment",
+      "cool blue night",
+      "shallow depth of field",
+      "candid portrait",
+      "side angle",
+      "quiet curiosity",
+      "vintage charm",
       "soft shadows",
-      "shallow focus",
-      "tabletop details",
-      "photo background"
+      "reflective mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -67,39 +71,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "In a darkened private study room filled with tall bookshelves, she leans forward resting her chin softly on one palm beside an unrolled star chart. Her fingertips linger thoughtfully on delicate printed constellations as her expressive eyes lift toward the moonlit window panes. Pale silver rays mix with the faint warm edge of a switched-off brass lamp, illuminating stacked volumes and scattered pencils. Rich shadows cling to towering wooden shelves packed with quiet archival volumes along the walls. Reflective nocturnal atmosphere, serene scholarly tone, cool silver and warm wood contrast, crisp tabletop textures.",
+    "animaCaption": "Resting her forearms casually on a long wooden study table, she props her chin lightly and places a fingertip atop a vintage star chart while gazing wistfully off toward the night window. Overhead, dark ceiling beams meet tall mullion glass tinted deep cobalt blue. Along the lower edge, smooth oak planks support a brass magnifying glass beside the curled chart corner. Cool moonlight balances warm old paper hues in a candid vertical portrait frame with softly blurred background depth and gentle tonal balance.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wide unfolded celestial star chart spread across the desk",
+        "caption": "dark timber ceiling crossbeams above a cobalt-tinted mullion window",
         "bbox": [
-          0.62,
-          0.14,
-          0.96,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall wooden bookshelves packed with archival volumes",
+        "caption": "small antique brass magnifying lens resting flat on oak wood",
         "bbox": [
-          0.02,
-          0.02,
-          0.72,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "brass desk lamp beside stacked leather-bound books",
+        "caption": "curled corner edge of the faded parchment chart on the table",
         "bbox": [
-          0.26,
-          0.7,
-          0.66,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

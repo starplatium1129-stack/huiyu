@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_quiet_silk_robe_candlelight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2649,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "togakushi_touko_quiet_silk_robe_candlelight",
     "characterId": "togakushi_touko",
@@ -12,81 +12,84 @@
     "title": "户隐憧子 · 烛光寝室的静谧独语",
     "category": "私密温存",
     "description": "柔和烛光照亮的主卧床沿，她端着玻璃酒杯静静坐在柔软绒毯旁，神情沉稳而含蓄。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "现代精致主卧，天鹅绒靠枕、暖色烛台与深色胡桃木边柜",
     "action": "安静地坐在床榻边缘，双手轻握玻璃酒杯停留在膝前，视线垂向杯中摇曳的烛影",
     "timeOfDay": "night",
     "lighting": "暖金色多点烛光为主光源，房间角落沉入柔和深褐阴影",
-    "camera": "略高角度四分之三广角取景，柔焦浅景深",
+    "camera": "竖屏略高斜拍抓拍，烛台与胡桃木边柜营造优雅静谧",
     "mood": "沉静、温婉、优雅、微醺",
-    "promptProse": "She sits quietly on the edge of a plush bed beside layered velvet pillows, looking down into a crystal wine glass resting calmly between her hands. A cluster of pillar candles sits in a shallow brass tray on the walnut nightstand next to a folded linen cloth and a dark glass bottle. An open hardcover novel lying face down, a pair of reading glasses, and a small ceramic dish with a wax trimmer add lived-in texture near the lamp base. Sheer floor-length drapes frame a darkened balcony window along the left wall, while a framed abstract canvas and upholstered armchair anchor the right background. Rich golden candlelight casts rippling reflections across the glass as gentle wisps of candle smoke curl upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits composedly on the soft edge of the broad bed, cradling a stemmed crystal wine glass lightly before her knees while lowering her calm eyes toward tiny flickering candle reflections inside the liquid. Overhead, textured warm taupe walls rise softly beside dark walnut cabinet trim illuminated by gentle golden flame glow. Soft shadows fold smoothly across plush velvet throw pillows tucked neatly inside the quiet master suite. Beneath her resting wrists, crisp neutral bedsheets drape cleanly beside a sleek walnut credenza holding tall brass candleholders radiating warm amber pools. Warm honeyed candlelight balances deep walnut shadow in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "looking down",
-      "crystal wine glass",
+      "1girl",
+      "solo",
+      "vertical composition",
       "master bedroom",
+      "night",
+      "candlelight",
+      "sitting",
+      "bed edge",
+      "holding glass",
+      "wine glass",
+      "looking down",
+      "looking away",
+      "calm expression",
       "velvet pillows",
-      "soft blanket",
-      "pillar candles",
-      "brass tray",
-      "walnut nightstand",
-      "wine bottle",
-      "folded linen cloth",
-      "open novel",
-      "reading glasses",
-      "ceramic dish",
-      "sheer drapes",
-      "balcony window",
-      "framed abstract art",
-      "upholstered armchair",
-      "golden candlelight",
+      "walnut credenza",
+      "brass candleholder",
+      "taupe wall",
+      "neutral sheets",
+      "amber flame",
       "warm shadows",
-      "glass reflections",
-      "rising smoke",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "elegant",
+      "refined",
+      "quiet night",
+      "intimate",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits quietly on the edge of a bed near velvet pillows, looking down into a crystal wine glass held gently. Pillar candles burn in a brass tray on the walnut nightstand beside a dark bottle and a folded linen cloth. An open novel, reading glasses, and a small dish with a wax trimmer rest near the base. Sheer drapes frame a dark window on the left, while framed art and an armchair fill the right background. Golden candlelight reflects on the glass as smoke drifts upward in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "She perches quietly on the bed edge, holding a delicate crystal glass delicately before her knees while observing tiny glowing candle specks rippling inside. Warm taupe bedroom walls darken subtly behind velvet throw pillows above. Smooth neutral sheets border a rich dark walnut sideboard displaying flickering brass candleholders cleanly below. Golden flame warmth balances refined evening shadows in this tranquil vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.15,
-      0.27,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Pillar candles burning in shallow brass tray on nightstand",
+        "caption": "textured taupe bedroom wall washed warmly by upward candlelight",
         "bbox": [
-          0.46,
-          0.05,
-          0.74,
-          0.24
-        ]
-      },
-      {
-        "caption": "Open novel and reading glasses on dark wood table",
-        "bbox": [
-          0.72,
+          0.01,
           0.04,
-          0.9,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Upholstered armchair beside framed wall canvas",
+        "caption": "neutral folded bedsheets draped softly beside velvet throw pillow",
         "bbox": [
-          0.22,
-          0.75,
-          0.78,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark walnut sideboard holding glowing tall brass candleholders",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

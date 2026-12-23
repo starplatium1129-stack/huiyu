@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "byakuya_convenience_store_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 826,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "坐在便利店外长椅上低头清点掌心硬币，安静休憩。",
+    "action": "坐在便利店外长椅上低头清点掌心硬币，安静休憩",
     "adult": false,
-    "camera": "略高斜侧广角抓拍，将长椅、橱窗反光与空旷街面完整收拢",
+    "camera": "竖构图平视略偏，左置人物右留明亮玻璃窗与夜街",
     "category": "日常羁绊",
     "characterId": "mimori_byakuya",
     "coverageTags": [
@@ -21,40 +21,39 @@
     "mood": "朴实、微凉、带着深夜收工的踏实感",
     "negativeTokens": [],
     "outfitId": "tattered_oversized_jersey",
-    "promptProse": "She sits on a worn slatted bench outside a brightly lit corner convenience store late at night, cupping her hands over a neat row of silver and bronze coins while looking down at the quiet tally. A small zipped canvas pouch, a warm canned coffee sweating faintly, and a folded paper shift slip rest beside her on the wooden seat. A stray plastic straw wrapper lies near the concrete curb, faint prints mark the damp doormat, and stacked blue bread crates sit neatly by the glass entrance. On the left glowing automatic glass doors showcase snack aisles and cool fluorescent reflections, while a dark quiet crosswalk and parked bicycles fade into the right background. Cool storefront light spills over warm wood against indigo asphalt as a moth circles, framed in a slightly elevated three-quarter wide shot.",
+    "promptProse": "Seated peacefully on a slatted wooden bench outside the shop, she cradles a small scattering of silver coins inside her cupped palm and counts them lightly with one fingertip, her quiet gaze lowered downward. Upper framing blurs a glowing frosted storefront awning diffusing cool fluorescent light into the quiet indigo night air. Mid-right along the bright glass facade, warm indoor snack shelves soften into colorful blurred vertical bokeh blocks. Lower-right, a small white paper convenience bag rests securely upright beside her on the weathered bench slats. Soft bottom framing shows textured dark concrete pavement flecked with faint neon reflections; cool storefront fluorescence balances warm interior glow under shallow depth of field.",
     "promptTokens": [
-      "photo background",
+      "1girl",
+      "solo",
       "sitting",
-      "on bench",
-      "looking down",
-      "off-camera gaze",
-      "convenience store",
-      "slatted bench",
+      "wooden bench",
       "counting coins",
-      "canvas pouch",
-      "canned coffee",
-      "paper shift slip",
-      "straw wrapper",
-      "concrete curb",
-      "blue bread crates",
-      "automatic glass doors",
+      "coins in palm",
+      "looking down",
+      "quiet mood",
+      "convenience store",
+      "night",
+      "urban",
+      "storefront awning",
+      "glass window",
+      "paper bag",
+      "concrete sidewalk",
       "fluorescent light",
-      "snack aisles",
-      "crosswalk",
-      "parked bicycles",
-      "night asphalt",
-      "indigo sky",
-      "cool reflections",
-      "warm wood grain",
-      "moth silhouette",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "candid framing"
+      "neon reflection",
+      "warm cool contrast",
+      "slice of life",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "late night",
+      "street scene"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "convenience_store",
       "night",
@@ -70,39 +69,48 @@
     ],
     "timeOfDay": "night",
     "title": "深森白夜 · 深夜便利店外的硬币清点",
-    "animaCaption": "She sits on a slatted bench outside a night convenience store, looking down while counting small coins. A canvas pouch, a canned coffee, and a folded shift slip rest neatly beside her. A straw wrapper lies near the curb beside stacked blue crates and damp doormat prints. Bright glass doors anchor the left, and a quiet crosswalk with parked bicycles fades rightward. Cool fluorescent storefront light meets indigo asphalt in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated quietly on a wooden bench outside a late-night shop, she counts small silver coins carefully in her palm. Her calm downcast eyes remain focused on the coins while resting comfortably after her errand. Overhead glows a bright frosted storefront awning spilling crisp cool light into the dark night street. To her right soften blurred interior glass shelves and a crisp paper bag above dark concrete sidewalk below. Cool fluorescent street glare contrasts gently with warm indoor bokeh in a candid vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "glowing glass convenience store entrance and snack aisles",
+        "caption": "bright frosted storefront awning glowing into the indigo night sky",
         "bbox": [
-          0.09,
-          0.02,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "glass convenience store window blurred with colorful indoor shelves",
+        "bbox": [
+          0.21,
           0.72,
-          0.32
-        ]
-      },
-      {
-        "caption": "canned coffee and folded shift slip on slatted bench",
-        "bbox": [
-          0.56,
           0.64,
-          0.78,
-          0.86
+          0.99
         ]
       },
       {
-        "caption": "stacked blue bread crates resting outside glass door",
+        "caption": "crisp white paper errand bag resting upright on wooden bench slats",
         "bbox": [
-          0.62,
-          0.08,
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered dark concrete sidewalk catching faint cyan night reflections",
+        "bbox": [
           0.88,
-          0.28
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

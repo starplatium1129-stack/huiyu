@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rias_late_night_study_lap_pillow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1278,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rias_late_night_study_lap_pillow",
     "title": "莉雅丝 · 深夜书房的壁炉暖意",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a glowing marble fireplace filled with crackling amber flames and embers",
+        "caption": "a glowing marble fireplace filled with crackling amber flames",
         "bbox": [
-          0.16,
-          0.02,
-          0.72,
-          0.34
+          0.2,
+          0.01,
+          0.58,
+          0.28
         ]
       },
       {
         "caption": "a plush dark cushion resting atop an ornate crimson Persian rug",
         "bbox": [
-          0.64,
-          0.14,
-          0.96,
-          0.8
+          0.6,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
-        "caption": "tall mahogany bookshelves and brass candlesticks fading into warm shadow",
+        "caption": "tall mahogany bookshelves",
         "bbox": [
-          0.06,
-          0.66,
+          0.2,
           0.68,
-          0.98
+          0.58,
+          0.99
         ]
       }
     ]

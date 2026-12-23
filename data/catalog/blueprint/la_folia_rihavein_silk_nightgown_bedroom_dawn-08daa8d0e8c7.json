@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_silk_nightgown_bedroom_dawn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2746,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "la_folia_rihavein_silk_nightgown_bedroom_dawn",
     "characterId": "la_folia_rihavein",
@@ -13,83 +13,84 @@
     "category": "私密温存",
     "description": "破晓柔光穿透轻盈白纱窗帘，她侧卧在叠满软枕的宫廷大床上，视线望向飘动的窗纱与晨光里浮动的微尘。",
     "action": "侧卧在堆叠丝绒与亚麻软枕的床榻中央，偏头望向被微风吹起的落地窗纱",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "晨光轻透薄纱窗帘的华丽王宫寝殿",
     "timeOfDay": "morning",
     "lighting": "金色晨曦自高窗斜洒床面与木地板，背光处保留清雅柔和的淡蓝阴影",
-    "camera": "平视微斜广角取景，以软枕褶皱与床头花瓶作前景，呈现舒展空气感",
+    "camera": "平视微斜竖屏抓拍，以软枕褶皱与床头花瓶作前景",
     "mood": "慵懒、纯净、宛如油画般的破晓宁静",
-    "promptProse": "She reclines on her side among plump pillows and a soft blanket on the grand bed, gazing softly across the room toward the sunlit window curtains. In the foreground, a low inlaid side table holds a cut-glass vase of pale white roses beside a silver hairbrush and a delicate ceramic dish. A folded linen cloth rests near the footboard, accompanied by an unlatched jewelry box lid and a stray satin bookmark slipped halfway from a closed book. Tall arched windows lined with sheer drapes dominate the left wall, an ornate fireplace stands opposite on the right, and frescoed plaster arches recede across the quiet background. Golden morning rays illuminate drifting dust motes against cool ivory shadows as sheer curtains billow gently, photographed from a slightly angled candid wide shot with soft depth of field.",
+    "promptProse": "She lies gracefully on her side across stacked velvet and linen bed pillows, resting her arm comfortably while turning her head gently toward swaying sheer curtains catching dawn light off-camera. Overhead rises pale ivory wall molding softened by pearly morning rays filtering across the upper chamber. In the lower left rests a delicate crystal vase holding fresh pale garden blooms atop a carved white nightstand. Across the lower right ripple lush cream linen sheets glowing faintly with cool early dawn blue shadows. Gentle golden sunrise rays contrast softly with cool morning shades in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "reclining on side",
-      "looking to the side",
-      "off-camera gaze",
-      "royal bedchamber",
+      "1girl",
+      "solo",
+      "lying on side",
+      "resting arm",
+      "looking away",
+      "peaceful expression",
+      "palace bedroom",
       "stacked pillows",
-      "soft blanket",
-      "inlaid side table",
-      "glass vase",
-      "white roses",
-      "silver hairbrush",
-      "ceramic dish",
-      "folded linen cloth",
-      "jewelry box",
-      "closed book",
-      "arched windows",
+      "linen bedding",
       "sheer curtains",
-      "marble fireplace",
-      "frescoed wall",
-      "morning sunbeams",
-      "dust motes",
-      "golden dawn light",
-      "cool ivory shadows",
-      "billowing fabric motion",
-      "palace interior",
-      "candid wide shot",
-      "angled framing",
-      "depth of field",
-      "airy atmosphere",
-      "painterly lighting"
+      "morning breeze",
+      "crystal flower vase",
+      "pale garden blooms",
+      "white carved nightstand",
+      "wall molding",
+      "dawn light",
+      "golden sunrise rays",
+      "cool morning shadow",
+      "airy room",
+      "quiet morning",
+      "soft texture",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "natural lighting",
+      "serene mood",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines on her side amidst stacked pillows and a soft blanket, gazing toward the bright sunlit curtains across the bedchamber. An inlaid side table in the foreground carries a glass vase of white roses, a silver hairbrush, and a small ceramic dish. A folded linen cloth, a slightly open jewelry box, and a bookmark protruding from a closed book add quiet morning detail. Tall arched windows frame the left side, a marble fireplace sits on the right, and painted arches fill the sunlit background. Golden dawn rays catch floating dust motes against soft cool shadows as curtains sway, captured in a candid wide shot.",
+    "animaCaption": "Resting gracefully on her side among plush layered pillows inside a sunlit palace chamber, she turns toward pale translucent sheer curtains lifting softly into sunlit air in the early breeze. Pearly dawn light washes across ivory carved wall molding overhead. A clear crystal flower vase anchors the lower left beside softly folded cream linen bedding. Airy golden morning rays balance delicate cool shadows in a tranquil vertical candid frame with shallow focus across the natural vertical scene.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.26,
-      0.28,
-      0.84,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a cut-glass vase of white roses and silver hairbrush on an inlaid table",
+        "caption": "ivory carved palace molding illuminated by soft pearly morning light",
         "bbox": [
-          0.5,
+          0.01,
           0.04,
-          0.88,
-          0.26
-        ]
-      },
-      {
-        "caption": "tall arched windows draped with billowing sheer morning curtains",
-        "bbox": [
-          0.06,
-          0.04,
-          0.48,
-          0.34
-        ]
-      },
-      {
-        "caption": "an ornate marble fireplace recessed into the right chamber wall",
-        "bbox": [
-          0.22,
-          0.76,
-          0.68,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "a clear crystal vase holding pale blooms on a white nightstand",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "layered cream linen bedding creased smoothly in cool dawn shadows",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

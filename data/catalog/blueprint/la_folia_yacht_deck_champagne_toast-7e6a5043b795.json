@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_yacht_deck_champagne_toast",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2196,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "la_folia_yacht_deck_champagne_toast",
     "characterId": "la_folia_rihavein",
@@ -12,33 +12,86 @@
     "title": "拉·芙利亚 · 游艇甲板的海风香槟",
     "category": "浪漫约会",
     "description": "破浪前行的私人游艇甲板上，银发如瀑在烈烈海风中起舞。身着金纹比基尼的拉·芙利亚单手托起香槟杯，祖母绿眼眸充满王者的戏谑与挑逗，邀你共饮胜利的美酒。",
-    "recommendedSize": "832x1216",
-    "location": "luxury yacht teak deck cruising open ocean",
-    "action": "单手托起香槟杯，祖母绿眼眸充满王者的戏谑与挑逗，邀你共饮胜利的美酒",
+    "recommendedSize": "1536x960",
+    "location": "碧海晴空巡航中的豪华游艇柚木甲板",
+    "action": "从容倚坐在阳光明媚的柚木甲板软垫长椅上，单手优雅轻托细长香槟杯搁于扶手上方，眼眸微眯含笑遥望蔚蓝海面。",
     "timeOfDay": "day",
     "lighting": "brilliant Mediterranean sun reflecting off deep blue ocean waves",
-    "camera": "cowboy_shot",
+    "camera": "宽幅海景侧构图，暖金海阳映照柚木光泽与冷蓝浪沫对比鲜明，浅景深虚化天际。",
     "mood": "典雅端庄",
-    "promptProse": "Standing on a luxury yacht deck in a gold bikini, La Folia raises a champagne glass, her long silver hair flying in the ocean wind with a teasing smile. Golden hour sunset light radiates across the open yacht deck, reflecting brilliant amber and crimson hues off the champagne flute and calm sea surface.",
+    "promptProse": "She rests gracefully upon a plush white deck sofa along the breezy teak yacht terrace, cradling a tall slender champagne flute lightly above the padded armrest while smiling amusedly sideways toward glittering sunlit waves. Golden afternoon light polishes crisp brass guardrails and dark oiled plank seams sweeping neatly along the clean stern. Frothy white wake trails ripple far behind across sparkling sapphire ocean waters fading smoothly toward hazy horizons. Expansive bright cerulean skies cradle soft breezy clouds drifting lazily above fresh sea air. Warm teak sunlight balances cool deep sapphire marine hues in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "yacht",
-      "deck",
-      "holding wine glass",
-      "champagne",
-      "ocean",
-      "windblown hair",
-      "confident smile",
-      "sunny day",
-      "cowboy shot",
-      "sunset light",
-      "golden hour",
-      "water reflection"
+      "luxury yacht",
+      "teak deck",
+      "ocean cruise",
+      "seated pose",
+      "champagne flute",
+      "armrest support",
+      "off-camera gaze",
+      "looking sideways",
+      "amused smile",
+      "white cushions",
+      "brass guardrail",
+      "foamy wake",
+      "sapphire sea",
+      "afternoon sun",
+      "clear sky",
+      "sea breeze",
+      "warm cool contrast",
+      "golden teak",
+      "cool blue water",
+      "refined leisure",
+      "open horizon",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "breezy luxury",
+      "polished wood",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia raising a champagne glass in the ocean breeze on a luxury yacht. Golden hour sunset light radiates across the open yacht deck, reflecting brilliant amber and crimson hues off the champagne flute and calm sea surface.",
+    "animaCaption": "She lounges poised on a sleek cushioned yacht bench, holding a slender glass champagne flute delicately near the curved wooden armrest while turning a playfully amused smile out over shimmering azure ocean waves. Polished teak decking and shiny brass rail fittings sparkle crisply beneath warm afternoon sunshine. Snowy boat wakes fade softly back across endless blue water under clear breezy skies. Warm golden deck light contrasts cool sapphire seas inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a gleaming stainless steel ice bucket resting steadily on the teak table",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a tightly coiled white braided mooring rope settled cleanly beside the rail",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a crisp polished brass awning stanchion framing bright cerulean horizon skies",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

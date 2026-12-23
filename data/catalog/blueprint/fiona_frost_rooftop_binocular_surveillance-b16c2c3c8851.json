@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_rooftop_binocular_surveillance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 817,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fiona_frost_rooftop_binocular_surveillance",
     "characterId": "fiona_frost",
@@ -16,7 +16,7 @@
     "action": "屈膝靠在天台石质女儿墙边，双手架起双筒望远镜贴近眼侧，目光锁定下方灯火通明的夜市街区与对面楼宇。",
     "timeOfDay": "深夜",
     "lighting": "清冷银白月光勾勒天台铁艺与石沿，远方城市霓虹与路灯洒出零星暖橙底光。",
-    "camera": "略低斜侧广角构图，透过石墙缺口纵览深夜都市天际线。",
+    "camera": "竖构图低位斜拍，人物屈膝倚靠中景女儿墙，上方钟楼石拱与寒夜星空留白，底部石沿虚化",
     "mood": "冷峻、警惕、克制",
     "sceneTags": [
       "rooftop",
@@ -28,77 +28,76 @@
       "surveillance",
       "snowflakes"
     ],
-    "promptProse": "She crouches behind a weathered concrete parapet on a high clocktower rooftop at night, looking away through a pair of matte black binoculars braced steadily on the ledge. A small steel thermos, a folded street map, and an open equipment case sit flush beside her knee on the damp gravel roof. Coiled antenna wire, scattered windblown leaves, and a half-filled coffee lid cling to the base of the stone wall. The towering iron clockface rises on the left, a glittering night market stretches far below to the right, and dense apartment blocks glow across the misty background. Cold silver moonlight clashes against warm amber streetglow as wispy night mist blows past a low-angle three-quarter candid wide shot.",
+    "promptProse": "She braces one knee down behind a cold carved stone parapet, holding matte black binoculars steadily up against both eyes with braced elbows while silently observing distant glowing avenues below the rim. High above, weathered gothic clocktower stone arches silhouette cleanly against a crisp slate-blue winter night sky strewn with faint haze. Chill wind brushes quiet stone ledges overlooking warm golden points of faraway streetlamps blurred deep below. Below her, frosted limestone ledge tiles meet sharp dark shadow lines beside a closed weathered metal equipment case resting securely flat. Cool icy-blue midnight stone contrasts sharply with distant warm city amber in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [
-      "crouching",
-      "looking away",
+      "1girl",
+      "solo",
+      "kneeling",
+      "using binoculars",
+      "holding binoculars",
+      "focused expression",
       "off-camera gaze",
-      "binoculars",
-      "concrete parapet",
       "clocktower rooftop",
-      "steel thermos",
-      "folded street map",
-      "equipment case",
-      "damp gravel",
-      "antenna wire",
-      "windblown leaves",
-      "rainwater puddle",
-      "iron clockface",
-      "city skyline",
-      "night market glow",
-      "apartment blocks",
-      "misty atmosphere",
-      "silver moonlight",
-      "amber streetglow",
-      "cool night contrast",
-      "urban night",
-      "windy rooftop",
+      "stone parapet",
+      "gothic arch",
+      "winter night",
+      "slate-blue sky",
+      "distant city lights",
+      "frosted limestone",
+      "metal case",
+      "cold breeze",
+      "midnight",
+      "cool blue stone",
+      "distant amber glow",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
+      "vertical composition",
       "realistic texture",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "cinematic suspense"
+      "quiet tension",
+      "stealthy mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Crouching beside a concrete parapet on a night rooftop, she looks away through black binoculars steadied along the stone ledge. A steel thermos, a folded city map, and an open equipment case rest on the gravel near her feet. Antenna wire, dry leaves, and faint rainwater puddles gather against the wall base. A dark clocktower frame climbs the left, glowing city streets span below right, and apartment towers fill the misty background. Cool moonlight contrasts distant amber glow as wind stirs mist in a low-angle candid wide shot.",
+    "animaCaption": "A disciplined young woman kneels behind a carved stone clocktower parapet on a cold night, holding black binoculars steadily against her eyes as she watches distant lit avenues below. Weathered gothic stone arches rise darkly against a crisp slate-blue winter night sky overhead. Frosted pale limestone ledges meet a closed matte black metal equipment case along the lower edge. Cool midnight blue stone contrasts with distant warm city amber in a candid vertical low angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.24,
-      0.29,
-      0.89,
-      0.6
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open equipment case with folded map and steel thermos on gravel",
+        "caption": "weathered gothic clocktower stone arch silhouetted against night sky",
         "bbox": [
-          0.64,
-          0.62,
-          0.9,
-          0.88
-        ]
-      },
-      {
-        "caption": "weathered iron clocktower frame rising on the left edge",
-        "bbox": [
-          0.02,
           0.01,
-          0.68,
-          0.24
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing urban skyline and street lights far below right",
+        "caption": "frosted pale limestone parapet slab catching faint icy moonlight",
         "bbox": [
-          0.28,
-          0.68,
-          0.62,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "closed matte black metal equipment case resting flat on stone",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

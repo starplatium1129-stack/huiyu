@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_canteen_big",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 589,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在食堂长桌边低头专注地享用大碗烤肉饭，身旁几位同伴交谈夹菜，桌面摆满不锈钢餐盘与冷饮杯。",
-    "camera": "略高斜侧广角抓拍，横跨整张食堂长桌与后方热闹取餐区。",
+    "action": "坐在食堂长桌边低头专注夹起餐食，一手稳托厚实的陶瓷饭碗边缘，神情满足放松",
+    "camera": "横向宽幅纪实感构图，顶灯白光与午后窗光交融，远景餐桌与取餐窗口柔焦虚化",
     "category": "泰拉日常",
     "characterId": "eunectes_arknights",
     "coverageTags": [
@@ -16,42 +16,43 @@
     "description": "正午喧闹的罗德岛食堂内，她与同桌的几名干员并排坐在长桌前，正低头夹起热气腾腾的大碗烤肉饭，周围餐盘错落、蒸汽氤氲。",
     "id": "eunectes_arknights_canteen_big",
     "lighting": "明亮清透的顶部荧光灯与高窗自然日光混合，在不锈钢餐具与浅色桌面形成清爽反光。",
-    "location": "罗德岛食堂",
+    "location": "明亮繁忙的罗德岛综合食堂",
     "mood": "热闹、踏实、欢快",
     "negativeTokens": [],
     "outfitId": "thin_undershirt",
-    "promptProse": "She sits hunched forward at a busy canteen table among several seated companions, looking down into an oversized ceramic bowl of steaming grilled meat and rice while holding wooden chopsticks. Stainless steel serving trays, frosted water pitchers, and mismatched condiment bottles crowd the laminate tabletop. Crumpled paper napkins, empty sauce packets, and half-finished soup bowls create lively midday clutter between elbows. Large industrial windows illuminate the left wall, rows of metal stools and diners stretch to the right, and a glowing serving counter runs across the background. Bright overhead fixtures blend with cool daylight as wisps of hot steam rise across a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits leaned slightly over the broad laminated canteen table, cradling the rim of a heavy ceramic bowl in one hand while guiding chopsticks cleanly toward steaming roasted rice with her gaze lowered calmly off-frame. Across the speckled bench surface, brushed stainless trays sit stacked beside chilled condensation-beaded beverage cups and folded paper napkins. Further back along the bustling hall, neat rows of metal-framed tables stretch toward tiled serving counters softly illuminated by recessed strip fixtures. Tall industrial clerestory windows along the high perimeter pour crisp midday daylight into the airy interior, gently softening distant blurred diners. Warm golden tones rising from the savory meal contrast gently with cool daylight across brushed steel, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "group dining",
-      "sitting at table",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning over table",
+      "holding bowl",
+      "using chopsticks",
       "looking down",
-      "off-camera gaze",
-      "chopsticks",
-      "oversized rice bowl",
-      "grilled meat",
-      "steaming food",
-      "stainless steel trays",
-      "water pitchers",
-      "condiment bottles",
-      "soup bowls",
-      "paper napkins",
-      "laminate table",
-      "metal stools",
-      "canteen interior",
-      "industrial windows",
-      "serving counter",
-      "menu boards",
-      "overhead lighting",
-      "daylight mix",
-      "specular metal",
-      "rising steam",
-      "midday atmosphere",
-      "sci-fi base",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "lively background"
+      "gaze away",
+      "relaxed expression",
+      "canteen",
+      "long cafeteria table",
+      "ceramic bowl",
+      "steaming rice",
+      "stainless tray",
+      "cold drink cup",
+      "tiled serving counter",
+      "high windows",
+      "midday",
+      "daylight",
+      "interior strip lights",
+      "warm meal glow",
+      "cool steel reflections",
+      "warm-cool contrast",
+      "everyday life",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "bright atmosphere"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -64,6 +65,41 @@
     "timeOfDay": "中午",
     "title": "森蚺 · 罗德岛食堂的午餐高峰",
     "compositionIntent": "group",
-    "animaCaption": "Sitting at a lively canteen table with several companions, she looks down at a large bowl of steaming grilled meat over rice with chopsticks raised. Metal trays, clear water pitchers, and condiment bottles crowd the laminate table surface. Paper napkins, open sauce packets, and soup bowls scatter between the diners. Wide windows border the left, more tables extend to the right, and a bright food counter fills the rear. Clean overhead lighting meets daylight as food steam drifts across a candid elevated wide shot."
+    "animaCaption": "She sits comfortably at a long canteen table, cradling a hefty ceramic bowl with one palm and lifting chopsticks gently over steaming rice while gazing down off-frame. Stainless trays, chilled drinking cups, and neat napkin stacks clutter the smooth laminated table surface. Across the spacious room, tidy rows of benches lead toward tiled serving counters lit by clean ceiling strips. High industrial windows wash the far interior with cool bright midday sunlight. Warm food highlights contrast against cool metallic tones in candid horizontal framing with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed stainless meal tray",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "tiled cafeteria serving counter",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "high industrial clerestory window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

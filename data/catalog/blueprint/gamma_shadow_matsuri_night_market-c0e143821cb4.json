@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_matsuri_night_market",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2798,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "gamma_shadow_matsuri_night_market",
     "characterId": "gamma_shadow",
@@ -12,36 +12,87 @@
     "title": "伽玛 · 祭典夜市的巡店",
     "category": "盛典巡店",
     "description": "夏日祭的夜市里，伽玛穿着牡丹浴衣慢慢巡视四越商会的连排摊位。灯笼的光映在她脸上，摊主们纷纷挺直腰板——会长来查账了。",
-    "recommendedSize": "832x1216",
-    "location": "summer festival night market street lined with lantern-lit stalls of a trading company",
-    "action": "穿着牡丹浴衣慢慢巡视四越商会的连排摊位，灯笼的光映在她脸上",
+    "recommendedSize": "1536x960",
+    "location": "夜间灯笼高悬、摊位林立的夏日祭典夜市街道",
+    "action": "在热络的石板夜市小径上缓步穿行，一手轻持折叠纸扇垂于身侧，目光柔和审视两侧暖光摊位",
     "timeOfDay": "night",
     "lighting": "夜市灯笼的暖橙光与远处烟火的闪光",
-    "camera": "three quarter view, full body",
+    "camera": "横向宽幅祭典夜景构图，暖橙纸灯笼串与深蓝夏夜天空强烈对撞，人群与屋檐柔焦虚化",
     "mood": "宁静与端庄",
-    "promptProse": "Strolling unhurriedly down a lively summer festival street lined with Mitsugoshi trading stalls, Gamma wears her deep indigo peony yukata and gold obi with serene aristocratic grace. Holding a slim ledger lightly in one hand, she inspects each bustling booth with a warm yet discerning smile while distant fireworks blossom across the night sky. Rows of glowing orange paper lanterns bathe her composed face and the colorful wooden stalls in rich festival light.",
+    "promptProse": "She strolls unhurriedly down the stone-paved festival lane with one hand steadying the bamboo ribs of a folded paper fan gently at her waist, turning her composed observant gaze sideways toward warm lantern-lit stalls off-frame. Smooth dark flagstones gleam with reflections from wooden market booths draped with fluttering patterned curtains and neatly stacked wooden crates. Overhead along the bustling avenue, diagonal strings of glowing round paper lanterns bob lightly beneath painted timber eaves. Above the crowded rooflines, a vast indigo summer sky recedes cleanly into cool quiet night punctuated by faint distant haze. Warm amber lantern glow illuminates her pleased profile against crisp midnight shadows, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "walking",
-      "holding book",
-      "gentle smile",
-      "festival",
+      "holding folded fan",
+      "looking away",
+      "looking to the side",
+      "gaze away",
+      "composed smile",
+      "observant gaze",
+      "summer festival",
       "night market",
-      "stall",
-      "paper lantern",
-      "fireworks",
-      "crowd",
-      "warm lighting",
-      "night",
-      "outdoors",
-      "three quarter view",
-      "full body"
+      "stone-paved lane",
+      "wooden market stall",
+      "stacked crates",
+      "paper lanterns",
+      "lantern strings",
+      "timber eaves",
+      "indigo night sky",
+      "evening",
+      "warm lantern glow",
+      "cool night shadows",
+      "warm-cool contrast",
+      "festive ambiance",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "creamy bokeh"
     ],
     "negativeTokens": [],
-    "animaCaption": "Strolling along the lantern-lit summer festival street in her indigo peony yukata, Gamma holds a slim ledger and inspects the busy Mitsugoshi stalls with a composed smile. Warm orange lanterns and distant night fireworks glow across the lively market.",
+    "animaCaption": "She walks calmly along a stone-paved night market path, gripping the bamboo handle of a folded paper fan gently while observing glowing wooden stalls sideways off-frame. Rows of timber market booths line the vibrant lane beneath neatly stacked display crates. Overhead cables hold warm round paper lanterns glowing vividly against dark roof eaves. Deep indigo summer sky stretches quietly above the softly blurred festive street. Warm orange lantern radiance balances cool night shadows in candid horizontal framing with rich bokeh.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing round paper lantern string",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden night market stall booth",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "painted dark timber roof eave",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

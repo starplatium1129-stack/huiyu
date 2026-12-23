@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_chamber",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 3,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "raiden_shogun_r18_chamber",
-    "title": "雷电将军 · 天守深闺的紫影静夜",
+    "title": "雷电将军 · 天守深处的紫影静夜",
     "category": "成人",
     "characterId": "raiden_shogun",
     "description": "深夜静谧的天守阁寝殿内烛火摇曳。影身着一袭轻柔半透的深紫色雪纺薄纱睡裙，优雅地斜倚在织锦软枕堆上，一侧肩带自然滑落露出纤细雪白的锁骨与成熟圆润的肩线。长发如瀑散落于紫绸被褥，紫眸泛着微醺的水汽，带着仅在独处时展露的温存与依赖看向眼前之人——「唯独在此刻，卸下鸣神之责。靠近些，让我听听你的心音。」",
@@ -15,7 +15,7 @@
     "action": "斜倚于锦榻深紫软枕间，单手轻触肩头，紫眸静谧温柔地望向纸屏摇曳的烛光",
     "timeOfDay": "夜晚",
     "lighting": "寝殿内摇曳暖烛与紫色边缘光",
-    "camera": "wide noble chamber composition framing the raised tatami dais, painted folding screens, and soft glowing floor lanterns",
+    "camera": "竖屏优雅斜侧构图，映衬高挑榻榻米台与彩绘屏风灯影",
     "mood": "深宫独处时的卸防与深情",
     "sceneTags": [
       "tenshukaku",
@@ -29,44 +29,45 @@
       "three_quarter_view",
       "looking_up"
     ],
-    "promptProse": "She reclines with poised grace across thick plum-colored cushions arranged atop a raised tatami bedstead inside a secluded high-tower sanctuary. One hand rests softly near her collarbone while her opposite elbow anchors comfortably against an embroidered silk bolster pillow. Her serene expression softens as her calm gaze drifts gently sideways toward warm candlelight flickering across gold-leaf folding screens. Carved wooden latticework, porcelain incense burners sending slender ribbons of violet smoke upward, and dark cedar beams frame the regal gloom. The expansive horizontal framing pairs aristocratic stillness with rich plum, indigo, and burnished gold nocturnal ambiance.",
+    "promptProse": "She lounges gracefully against deep plum pillows atop a raised bedding dais, touching her shoulder lightly with one hand while turning calm violet eyes toward flickering shadows across paper screens. High above, tall painted gold folding screens shimmer gently inside hushed darkness across the noble sanctuary chamber. At the lower left, a traditional low paper lantern emits warm golden pools across finely woven tatami borders. At the lower right, lush deep purple cushions gather soft velvety folds catching delicate shimmering amber highlights. Warm trembling lantern gold balances cool regal violet shadows in a noble vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "castle bedchamber",
-      "tatami dais",
       "reclining",
-      "violet cushions",
-      "bolster pillow",
-      "hand near shoulder",
-      "serene gaze",
-      "looking sideways",
+      "lounging",
+      "touching shoulder",
+      "looking away",
+      "serene",
+      "regal",
+      "indoor",
+      "inner chamber",
+      "japanese room",
+      "night",
+      "tatami dais",
       "gold folding screen",
-      "floor lanterns",
-      "incense burner",
-      "rising smoke",
-      "lacquered table",
-      "lattice doors",
-      "moonlight",
-      "plum palette",
-      "amber candlelight",
-      "cedar beams",
-      "wide shot",
-      "noble sanctuary",
-      "east asian fantasy",
-      "regal stillness",
-      "rich shadows",
-      "soft bokeh",
-      "intimate warmth",
-      "night atmosphere",
-      "refined elegance"
+      "painted screen",
+      "paper lantern",
+      "floor lantern",
+      "purple cushions",
+      "plum bedding",
+      "candlelight",
+      "warm amber",
+      "violet shadow",
+      "noble",
+      "quiet",
+      "traditional",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,42 +76,42 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "sheer_babydoll",
     "sampleRating": "R15",
-    "animaCaption": "She lounges calmly across deep violet bolsters inside a hushed upper castle bedchamber illuminated by low glowing floor lanterns. Resting one graceful palm near her shoulder, she turns her poised gaze softly toward warm shadows dancing across painted folding screens. Slender wisps of fragrant incense rise quietly from a bronze burner resting atop a low black lacquered table nearby. Beyond open lattice doors, pale moonlight catches dark purple tree silhouettes swaying under a clear nocturnal sky. Shot widely across the tatami dais, the intimate noble chamber blends regal serenity with rich plum and amber warmth.",
+    "animaCaption": "She leans serenely back among plush deep purple cushions inside a noble inner chamber, touching her shoulder gently while watching warm candlelight dance across distant paper screens. Tall painted gold-leaf folding screens shimmer dimly across the high shadowed noble chamber wall. A soft paper floor lantern glows warmly at bottom left beside plum bedding on the right. Rich golden lantern light contrasts regal violet shadows in a calm vertical candid framing with shallow depth of field.",
     "coverageTags": [
       "iconic"
     ],
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep plum-colored bolster pillows piled across the raised tatami bedstead",
+        "caption": "tall painted gold leaf folding screens shimmering faintly in dim candlelight",
         "bbox": [
-          0.46,
-          0.08,
-          0.94,
-          0.8
-        ]
-      },
-      {
-        "caption": "low black lacquered table holding a smoking bronze incense burner",
-        "bbox": [
-          0.58,
-          0.72,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "gold-leaf painted folding screen glowing under warm floor lantern light",
+        "caption": "a softly glowing traditional paper floor lantern radiating warm amber light",
         "bbox": [
-          0.04,
-          0.04,
-          0.54,
-          0.42
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "deep plum silk cushions stacked neatly across raised woven tatami bedding",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

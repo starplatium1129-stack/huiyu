@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_rain_window",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2052,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ram_rain_window",
     "title": "拉姆 · 小镇茶室的听雨午后",
@@ -15,67 +15,90 @@
     "action": "端坐在临窗木质圆桌旁，双手捧着热气微升的红茶杯，视线静静停在窗玻璃滑落的雨珠上",
     "timeOfDay": "雨天午后",
     "lighting": "阴雨天清澈的冷灰窗光与茶室内柔和暖黄吊灯形成沉静舒适的冷暖反差",
-    "camera": "微俯四分之三宽幅构图，拉出雨街虚影与茶室吧台层次",
+    "camera": "竖屏微俯斜侧视角，拉出雨街虚影与茶室温馨层次",
     "mood": "宁静、舒缓、淡淡惬意",
-    "promptProse": "She sits quietly beside a rain-streaked wooden cafe window, looking away outside while gently cradling a steaming porcelain teacup between both hands. A matching saucer, a small glass sugar jar, and an open folded newspaper rest neatly across the dark round tabletop. Scattered dry sugar crystals, a tiny brass teaspoon, and water beads condensing along the wooden sill clutter the window ledge. On the left, blurred glistening cobblestones and passing umbrellas fade behind vertical raindrops, while on the right, warm timber shelves and glowing amber pendant lamps fill the cozy interior background. Cool slate-blue rainy light contrasts against gentle honey lamp warmth as steam rises slowly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits calmly at a round windowside table cradling a steaming ceramic teacup steadily in both hands, watching quiet rain beads trickle smoothly down the cool glass panes. Above her, dark wooden mullions frame pale overcast afternoon sky hanging softly above quiet town rooftops. Along the left side, shimmering rain droplets distort distant blurred street silhouettes behind fragile curls of rising tea steam. Beneath her elbows, smooth oak tabletop grain captures pale pearl reflections stretching softly beside warm interior corners. Cool overcast rainy daylight offsets cozy indoor amber shadows in a hushed vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "looking out window",
-      "rain-streaked window",
-      "porcelain teacup",
-      "steam wisps",
-      "saucer",
-      "glass sugar jar",
-      "folded newspaper",
-      "brass teaspoon",
-      "condensation beads",
-      "wooden sill",
-      "wet cobblestones",
-      "umbrellas",
-      "timber shelves",
-      "pendant lamps",
-      "slate-blue rainlight",
-      "honey lamp warmth",
+      "holding teacup",
+      "warm cup",
+      "steam",
+      "looking away",
+      "calm",
+      "serene",
+      "indoor",
+      "tearoom",
+      "cafe",
       "rainy afternoon",
-      "cozy tea shop",
-      "tranquil mood",
-      "soft reflections",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
+      "rain on window",
+      "window mullions",
+      "overcast sky",
+      "village street",
+      "oak table",
+      "ceramic cup",
+      "black tea",
+      "cool gray",
+      "warm shadow",
+      "cozy",
+      "quiet",
+      "peaceful",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "animaCaption": "She sits by a rain-streaked tea shop window, looking outside while holding a steaming porcelain teacup. A saucer, glass sugar jar, and folded newspaper sit on the dark table. Sugar crystals, a brass spoon, and condensation beads mark the wooden sill. Blurred wet streets and umbrellas pass leftward beyond raindrops, while warm timber shelves and amber lamps fill the right room. Cool blue rainlight contrasts with cozy amber glow in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits peacefully beside a rainy town tearoom window, warming both hands gently around a steaming ceramic cup while watching raindrops trail quietly down glass panes. Pale overcast rainy afternoon sky glows softly behind dark timber cafe window frames high overhead. Rain-beaded panes and rising tea steam anchor the left edge above a round weathered oak table below. Cool rainy gray tones soften cozy tearoom warmth in a calm vertical candid angle with shallow depth of field.",
     "characterId": "ram",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.24,
+      0.19,
       0.3,
-      0.84,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "Rain-streaked cafe window showing blurred wet street outside",
+        "caption": "wooden café window mullions framing overcast gray rainy town sky",
         "bbox": [
-          0.1,
-          0.04,
-          0.68,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rain-beaded clear glass panes blurring quiet village rooftops outside",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "Warm timber shelves and glowing amber pendant lamps",
+        "caption": "a warm ceramic black tea cup releasing delicate wisps of rising steam",
         "bbox": [
-          0.12,
-          0.7,
-          0.78,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a round weathered oak cafe tabletop catching soft cool window reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

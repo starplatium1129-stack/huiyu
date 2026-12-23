@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_r18_b5_01",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 1523,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiina_mashiro_r18_b5_01",
     "title": "椎名真白 · 深夜画室油画架旁的静谧陪伴",
     "category": "主控骑乘",
     "characterId": "shiina_mashiro",
     "description": "深夜微凉的画室内，她与同伴一同坐在画架前的旧木凳与地板软垫旁，手里轻握一支沾染颜料的细画笔，偏头望向未完成的油画布与窗外夜色。",
-    "location": "樱花庄杂乱而温暖的深夜画室，中央立着大型木制油画架",
-    "action": "安静坐在画架前的木凳边缘，指尖轻拈画笔望向画布边缘微干的色彩笔触，与身旁的同伴共享静谧深夜",
+    "location": "樱花庄杂乱而温暖的深夜画室",
+    "action": "安静坐在画架前的木凳边缘，指尖轻拈细木画笔，神情安静望向画布边缘微干的色彩笔触",
     "timeOfDay": "night",
     "lighting": "工业风夹灯集中照亮中央画布，四周堆积的画框与颜料管沉入温和而略带青灰的深夜阴影",
-    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景颜料盘与画框制造真实杂乱的艺术空间感",
+    "camera": "平视斜侧竖屏抓拍，左侧人物呼应右侧大型油画架与颜料静物",
     "mood": "安静、纯粹、充满油彩松节油香气与深夜陪伴感",
     "sceneTags": [
       "cowgirl",
@@ -29,38 +29,41 @@
       "paint_splatter",
       "bare_breasts"
     ],
-    "promptProse": "She sits perched on a paint-splattered wooden stool in front of a tall easel, resting one hand lightly on her knee while holding a narrow wooden brush and gazing off to the side at wet canvas textures. Nearby in the foreground stand a broad wooden palette crusted with oil pigments, a cloudy glass jar of turpentine, and crumpled rags scattered across the floor mat. Studio clutter includes squeezed paint tubes, stacked canvases, and a ceramic mug beside biscuits. To the left, a second seated companion silhouette shares the quiet space near a low mattress edge, while high factory-style windows on the right reveal deep blue night foliage in the background. Focused warm clamp-lamp light highlights glossy wet paint against cool room shadows as dust settles slowly, captured in a slightly elevated three-quarter candid wide shot with cinematic depth of field.",
+    "promptProse": "She sits perched calmly on a paint-flecked wooden studio stool, holding a slender wooden brush lightly between her fingertips while gazing serenely toward drying oil strokes off-camera. High above hang dimmed ceiling rafters warmed subtly by a soft swinging industrial work lamp glowing amber. Along the right flank stands a tall wooden easel supporting a broad canvas streaked with rich textured cerulean and ochre paint. Beneath her spread stained pine studio floorboards cluttered neatly with capped oil paint tubes and ceramic rinsing jars. Warm amber work-lamp glow balances cool midnight window shadows in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden stool",
-      "looking at canvas",
-      "off-camera gaze",
-      "holding wooden brush",
-      "tall wooden easel",
-      "unfinished oil painting",
-      "paint-splattered floor",
-      "wooden pigment palette",
-      "glass solvent jar",
-      "metal paint tubes",
-      "crumpled studio rags",
-      "stacked canvas frames",
-      "ceramic mug",
-      "quiet companion nearby",
-      "tall industrial windows",
-      "dark night foliage",
-      "clamp lamp lighting",
-      "warm focused spotlight",
-      "cool midnight shadows",
-      "wet oil texture",
-      "art studio clutter",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "intimate creative mood",
-      "photo background"
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden stool",
+      "holding paintbrush",
+      "looking away",
+      "serene expression",
+      "art studio",
+      "late night",
+      "wooden easel",
+      "oil canvas",
+      "cerulean paint",
+      "ochre brushstrokes",
+      "paint tubes",
+      "glass rinsing jars",
+      "pine floorboards",
+      "industrial lamp",
+      "ceiling rafters",
+      "warm amber light",
+      "cool midnight shadow",
+      "creative clutter",
+      "quiet atmosphere",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -83,7 +86,51 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on a paint-splattered stool beside a tall wooden easel, holding a slender brush while looking sideways at the unfinished canvas. A pigment-crusted palette, cloudy glass solvent jar, and crumpled rags crowd the foreground floor. Metal paint tubes, stacked canvases, and a ceramic mug clutter the studio corners. A companion sits quietly beside her near the left edge, while tall windows frame dark night foliage in the right background. Warm clamp-lamp glow accentuates glossy oil textures against cool midnight shadow, seen in a slightly elevated three-quarter candid wide shot.",
-    "compositionIntent": "group"
+    "animaCaption": "Seated serenely on a paint-stained wooden stool inside a quiet late-night studio, she balances a slim brush delicately while observing fresh oil textures off-camera. An industrial work lamp casts a soft amber dome beneath dimmed ceiling rafters overhead. A tall wooden easel holding a textured canvas anchors the right side above stained pine floorboards dotted with glass jars. Warm tungsten studio warmth offsets cool midnight blues inside a calm vertical candid view rendered with shallow focus.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "a swinging industrial studio lamp casting warm amber light overhead",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a tall wooden art easel holding a richly textured oil canvas",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "capped metal oil paint tubes resting beside a cloudy rinsing jar",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "paint-flecked pine studio floorboards washed in warm amber glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

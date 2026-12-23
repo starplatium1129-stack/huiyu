@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1658,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_04",
     "title": "听涛别院的红烛夜栖",
@@ -12,10 +12,10 @@
     "characterId": "changli_wuthering",
     "description": "深夜安静的古风别院卧房中，她斜倚在铺着软绸被褥的雕花木榻边，目光低垂望向案头摇曳的红烛微光。",
     "location": "古风私邸主卧雕花木榻",
-    "action": "斜倚在铺着深红软毯的雕花木榻上，一手轻托下颌，低眸凝望烛火。",
+    "action": "斜倚在铺着深红软毯的雕花木榻上，一手轻托下颌，低眸凝望烛火",
     "timeOfDay": "night",
     "lighting": "雕花窗前暖红烛影映照屏风金纹，与窗外深蓝月夜形成温润而幽静的反差。",
-    "camera": "略高斜侧广角取景，柔焦浅景深",
+    "camera": "竖构图微俯斜侧，红烛暖光映衬深色雕花木榻层次",
     "mood": "典雅、幽静、温暖",
     "sceneTags": [
       "self_control",
@@ -30,38 +30,39 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines gracefully against stacked embroidered bolsters atop a carved dark wood canopy bed, looking down calmly at flickering warm reflections across the crimson bedspread. On a low carved side stand sit a slender celadon incense burner trailing pale smoke, a painted folding fan, and a small white porcelain teacup. Scattered dry tea leaves, a brass candle snuffer, and two fallen red maple petals rest near the lacquer tray edge. On the left, delicate wooden lattice screens glow warmly beside hanging paper lanterns, while dark pine silhouettes frame a silver moonlit courtyard beyond open shutters on the right. Rich amber candlelight contrasts with deep sapphire night as incense drifts slowly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "Reclining gracefully sideways against a carved rosewood day-bed layered with a deep crimson woven throw, she props her chin serenely on one delicate palm and lowers her poised gaze toward flickering red candlelight off-frame. Upper framing blurs dark intricately carved wooden bed canopy beams warmed faintly by rising golden candle haze. Below at the lower left, a tall crimson pillar candle burns cleanly inside a sculpted bronze lotus dish. Below at the lower right, thick deep-red woven wool blanket folds drape softly along the rounded timber frame edge. Warm crimson candle shimmer contrasts deeply against cool ebony chamber shadows in a serene vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
+      "sideways",
+      "carved daybed",
+      "chin rest",
       "looking down",
-      "carved canopy bed",
-      "crimson bedspread",
-      "embroidered bolsters",
-      "celadon burner",
-      "incense smoke",
-      "painted fan",
-      "porcelain teacup",
-      "lacquer tray",
-      "brass snuffer",
-      "maple petals",
-      "lattice screen",
-      "paper lanterns",
-      "pine silhouettes",
-      "moonlit courtyard",
-      "wooden shutters",
-      "amber candlelight",
-      "sapphire night",
-      "warm glow",
-      "deep shadows",
-      "eastern pavilion",
-      "late night",
-      "serene mood",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "serene",
+      "classical bedroom",
+      "night",
+      "crimson candle",
+      "bronze dish",
+      "red blanket",
+      "canopy beam",
+      "warm candlelight",
+      "cool shadows",
+      "refined",
+      "quiet mood",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "east asian interior",
+      "detailed"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -87,39 +88,39 @@
       "orange_eyes"
     ],
     "identityProseOverride": "Changli from Wuthering Waves, with long pink hair worn loose, an ahoge and orange eyes.",
-    "animaCaption": "She reclines against embroidered bolsters on a carved dark wood bed, looking down at warm candlelight across a crimson bedspread. A celadon incense burner trails smoke beside a painted fan and porcelain teacup. A brass snuffer and maple petals rest near the lacquer tray. Lattice screens and paper lanterns glow on the left, while moonlit pines frame the right courtyard. Warm amber candlelight meets deep night shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "Reclining serenely on her side across a carved wooden daybed, she supports her chin gently in one poised hand. Her calm downcast eyes gaze quietly toward warm crimson candlelight glowing steadily off-frame. Above her fade ornate dark carved canopy beams bathed lightly in soft amber candle haze. At the lower left burns a crimson candle in bronze beside deep red wool blanket folds at the lower right. Warm red-gold candlelight balances cool shadowy timber depth in a calm vertical composition with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "celadon incense burner and painted fan on stand",
+        "caption": "ornate dark carved wooden canopy beam warmed by soft candle haze",
         "bbox": [
-          0.46,
-          0.68,
-          0.78,
-          0.92
-        ]
-      },
-      {
-        "caption": "glowing wooden lattice screen and lantern",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.72,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "moonlit pine branches beyond open shutters",
+        "caption": "tall crimson pillar candle burning steadily in a bronze lotus dish",
         "bbox": [
-          0.12,
-          0.68,
-          0.46,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "deep red woven wool throw corner draped over carved dark wood",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

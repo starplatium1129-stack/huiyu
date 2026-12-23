@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yoshino_ancestral_curse_dog_ears_flustered",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1143,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "跪坐在软垫上微低着头，双手轻捂头顶白色耳尖，神情窘迫羞怯。",
-    "camera": "略高斜侧广角取景，柔焦浅景深",
+    "camera": "竖屏偏右柔光抓拍，金色屏风映照羞怯捂耳的安静姿态",
     "category": "反差萌动",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
@@ -20,37 +20,40 @@
     "mood": "慌乱、羞怯、可爱",
     "negativeTokens": [],
     "outfitId": "ceremonial_dance",
-    "promptProse": "She kneels tightly on a thick woven floor cushion before a painted folding screen, looking down shyly while raising both hands near the white fluffy ears atop her head. A low lacquered tea table nearby holds a speckled ceramic teapot, two small teacups, and a wooden tray with half-eaten sweet dumplings. A neatly folded paper charm, a stray wooden comb, and a pale porcelain dish rest beside the tatami seam. On the left, a sliding paper door glows softly with warm sunset hues, while dark cedar pillars and a hanging scroll frame the quiet alcove on the right. Rich amber dusk light meets soft indigo shadows as tiny dust motes float past in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She kneels politely upon a thick square floor cushion bowing her head shyly downward while pressing both palms lightly toward fluffy white tips atop her head in flustered embarrassment. High overhead, antique painted gold-leaf folding screens gleam softly with gentle amber interior glow across hushed sanctuary walls. Along the left edge, smooth dark timber shrine pillars anchor classic Japanese joinery fading quietly into soft shadow. Across the lower foreground, indigo brocade trim frames woven tatami mats gleaming serenely in warm diffused light. Rich golden shrine warmth offsets cool deep timber shadows in a charming vertical framing with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "looking down",
-      "woven cushion",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "shrine chamber",
+      "afternoon",
       "folding screen",
-      "white ears",
-      "lacquered low table",
-      "ceramic teapot",
-      "two teacups",
-      "sweet dumplings",
-      "wooden tray",
-      "paper charm",
-      "wooden comb",
-      "porcelain dish",
+      "gold leaf",
+      "floor cushion",
+      "indigo trim",
+      "wooden pillar",
       "tatami mat",
-      "sliding paper door",
-      "cedar pillars",
-      "hanging scroll",
-      "shrine interior",
-      "gold leaf screen",
-      "dust motes",
-      "amber dusk light",
-      "indigo shadows",
-      "quiet alcove",
-      "traditional wood",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "diffused glow",
+      "kneeling",
+      "covering ears",
+      "flustered blush",
+      "looking down",
+      "shy expression",
+      "warm golden light",
+      "cool wood shadow",
+      "shallow depth of field",
+      "traditional room",
+      "soft charm",
+      "candid view",
+      "woven straw",
+      "quiet sanctuary",
+      "peaceful interior",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "dog_ears",
       "animal_ears",
@@ -65,39 +68,48 @@
     "title": "神社内室的突然悸动",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She kneels on a woven cushion before a painted folding screen, looking down shyly with both hands raised beside her fluffy white ears. A lacquered low table holds a ceramic teapot, two teacups, and sweet dumplings. A paper charm, wooden comb, and small dish rest along the tatami seam. A sunlit paper door glows on the left, while cedar pillars and a scroll frame the right alcove. Warm amber dusk meets cool shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She kneels shyly atop a thick cushion inside a quiet traditional shrine room, lowering her face awkwardly while resting both hands lightly near her head in flustered embarrassment. Ornate painted gold-leaf screens glow softly behind her overhead, bordered neatly by dark cedar pillars along the left edge. Woven tatami mats trimmed in indigo brocade anchor the bottom margin cleanly. Warm interior amber balances quiet wooden shadows inside this quiet shrine chamber in an endearing vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "lacquered tea table with teapot and sweets",
+        "caption": "painted gold-leaf shrine folding screen glowing softly in warm light",
         "bbox": [
-          0.58,
-          0.62,
-          0.84,
-          0.88
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "painted gold folding screen",
+        "caption": "carved dark wooden sanctuary pillar bordering traditional tatami",
         "bbox": [
-          0.1,
-          0.22,
-          0.56,
-          0.78
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "sunlit sliding paper door",
+        "caption": "low square floor cushion trimmed neatly with indigo brocade",
         "bbox": [
-          0.12,
-          0.04,
-          0.72,
-          0.22
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "woven pale tatami flooring lined cleanly with muted border",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

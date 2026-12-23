@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_lungmen_patrol",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 536,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:12:34.754508900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "单手按剑，缓步而行",
-    "camera": "three quarter view, cowboy shot",
+    "action": "单膝微屈蹲坐在街角石阶上，一手稳稳按住横置膝前的古朴剑鞘，侧首冷冽望向巷口远处闪烁的街灯倒影",
+    "camera": "竖幅偏侧低角视角，冷青雨夜反光与暖红灯笼霓虹对比强烈，浅景深虚化",
     "category": "泰拉都市",
     "characterId": "chen_arknights",
     "coverageTags": [
@@ -16,32 +16,48 @@
     "description": "霓虹闪烁的龙门近卫局管辖街区内，身着干练近卫局高级督察制服的陈单手按在腰间的赤霄佩剑上，步伐沉稳而警惕。她目光如炬地扫视着繁华街巷——「龙门的秩序由近卫局来捍卫。博士，跟紧我的步伐，今晚这片街区的巡逻可容不得半点差池。」",
     "id": "chen_arknights_lungmen_patrol",
     "lighting": "摊位红灯和蓝色街灯在湿路面上分成冷暖两道，制服金徽吃到红灯余光",
-    "location": "龙门街道",
+    "location": "霓虹映照的雨后街巷石阶旁",
     "mood": "利落威严",
     "negativeTokens": [
       "unsheathed",
       "multiple swords"
     ],
     "outfitId": "standard",
-    "promptProse": "On a busy Lungmen street after rain, Ch’en passes the last open market stall in her navy-and-black LGD jacket with its gold badge and sharp pleated skirt. One hand rests across the wrapped hilt of Chi Xiao, which sits fully inside the scabbard at her hip. She looks past the stalls as she walks, her free arm loose at her side. A red awning and the puddle beneath it frame the foreground. Across the street, the cool light of a distant traffic signal separates the shopfronts from a lane receding behind her.",
+    "promptProse": "She rests poised in a low crouch on the damp stone step, steadying a dark lacquered scabbard across her knees with one firm hand while gazing keenly off-frame down the quiet alley. High overhead, a warm crimson lantern hangs against dark eaves, casting glowing red warmth into damp midnight mist. Along the right wall, a rain-slicked tiled brick pillar glints with teal neon sheen directly above a glistening dark steel street bollard. Across the lower edge, wet dark stone pavement mirrors blurred amber streaks alongside icy cyan reflections from distant streetlights. Vivid crimson lantern glow collides dramatically with cool sapphire rain-soaked shadows, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "walking",
-      "hand on hilt",
-      "scabbard",
-      "sheathed",
-      "looking to the side",
-      "street",
-      "neon lights",
-      "market stall",
-      "awning",
-      "traffic light",
-      "wet floor",
-      "puddle",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "crouching",
+      "stone step",
+      "hand on scabbard",
+      "lacquered scabbard",
+      "sharp gaze",
+      "off-frame gaze",
+      "crimson lantern",
+      "rain-slicked brick",
+      "steel bollard",
+      "wet pavement",
+      "night street",
+      "neon reflections",
+      "midnight mist",
+      "red glow",
+      "sapphire shadows",
+      "warm-cool contrast",
+      "urban alley",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "cinematic light",
+      "determined mood",
+      "damp textures",
+      "city night",
+      "vertical framing",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "street",
       "neon lights",
@@ -52,7 +68,51 @@
       "night"
     ],
     "timeOfDay": "夜晚",
-    "title": "陈 · 龙门巡街",
-    "animaCaption": "She walks past the red awning with her palm resting on the hilt of a single sheathed sword. Her free arm hangs at her side as she checks the storefronts ahead."
+    "title": "陈 · 龙门夜巡驻足",
+    "animaCaption": "She crouches steadily on a damp stone step during night patrol, resting one firm hand atop a dark lacquered scabbard balanced across her knees while gazing sharply off-frame toward the alley entrance. Overhead, a warm crimson lantern cuts softly through the mist. To the right, rain-slicked brick catches teal reflections above a wet steel bollard. Dark wet pavement shimmers beneath her with blurred neon reflections, contrasting warm red glow against cool sapphire shadows in vertical candid framing and softly blurred background details.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm crimson glowing alley lantern hanging overhead",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rain-slicked tiled brick pillar catching neon sheen",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small steel street bollard glistening with water",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "wet dark stone pavement reflecting blurred lights",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

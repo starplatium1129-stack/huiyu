@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_amusement_park_fireworks_view",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1110,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yorha_2b_amusement_park_fireworks_view",
     "title": "2B · 废弃游乐园城堡的机械烟火",
@@ -19,7 +19,7 @@
     "action": "侧坐在古堡观景台的石栏矮墙上，单手轻扶冰冷铁栏，微微仰头望向漫天绽放的金色机械烟火",
     "timeOfDay": "夜晚",
     "lighting": "绚烂金橙与幽蓝烟火光芒照亮荒废古堡轮廓，与脚下沉寂暗影交织出梦幻又寂寥的废土夜景",
-    "camera": "略低视角的辽阔斜侧广角，突出古堡尖塔、石栏前景与满天烟火",
+    "camera": "竖屏高空烟火抓拍，金色火花与破败石堡构成冷暖戏剧反差",
     "mood": "空灵、寂寥、在机械余烬中静静绽放的梦幻废土夜",
     "sceneTags": [
       "amusement_park",
@@ -31,72 +31,84 @@
       "blindfold",
       "wind"
     ],
-    "promptProse": "She perches on the weathered ledge of a castle observation terrace inside an abandoned amusement park, resting one hand along the rusted iron rail while looking up and away toward glowing mechanical fireworks blooming overhead. Beside her rest a chipped plaster cherub base, faint moss spreading across cracked flagstones, and a small rusted music gear half-buried in drifting ash. Details include faded bunting lines drooping between spires, tiny fallen confetti flecks glittering damply near her feet, and pale ivy tendrils climbing stone balusters. To the left, silhouette carnival towers glow dimly beneath flickering bulbs; to the right, crumbling archway stairs descend into misty courtyard darkness; behind, ornate castle spires pierce deep indigo night filled with cascading amber sparks. Brilliant golden firework bursts contrast with cool midnight shadows as sparks drift across the terrace, in a low-angle three-quarter wide shot.",
+    "promptProse": "She perches gracefully sideways atop a low stone terrace parapet resting one calm hand against a cold iron railing, tilting her face slightly upward in quiet awe toward golden mechanical fireworks blooming across midnight sky. Towering overhead, radiant amber spark trails radiate brilliantly against deep indigo night illuminating drifting smoke clouds. To the left, mossy castle stone turrets catch flickering golden reflections, balanced on the right by ornate wrought iron balustrades gleaming sharply. Along the bottom foreground, weathered terrace flagstones absorb warm scattered glow cleanly. Vivid golden firework radiance offsets cold abandoned stone shadows in a dramatic vertical framing with shallow depth of field.",
     "promptTokens": [
-      "perching on terrace ledge",
-      "hand on iron rail",
-      "looking up away",
-      "mechanical fireworks",
-      "abandoned amusement park",
-      "castle observation terrace",
-      "rusted iron railing",
-      "cracked flagstones",
-      "green stone moss",
-      "chipped plaster ornament",
-      "rusted metal gear",
-      "faded drooping bunting",
-      "confetti flecks",
-      "climbing pale ivy",
-      "carnival tower silhouettes",
-      "crumbling arch stairs",
-      "ornate castle spires",
-      "deep indigo night",
-      "golden falling sparks",
-      "amber firework glow",
-      "cool midnight shadows",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "abandoned castle",
+      "night",
+      "fireworks",
+      "golden sparks",
+      "stone parapet",
+      "iron railing",
+      "castle turret",
+      "indigo sky",
+      "smoke wisps",
+      "cracked flagstone",
+      "perched sitting",
+      "holding rail",
+      "looking up",
+      "quiet wonder",
+      "warm golden burst",
+      "cool stone shadow",
       "shallow depth of field",
-      "dreamy ruin mood",
-      "sci-fi fantasy atmosphere"
+      "melancholic beauty",
+      "soft bokeh",
+      "candid angle",
+      "ruined stone",
+      "night breeze",
+      "dramatic light",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She perches on a weathered castle terrace ledge, hand resting on rusted iron while gazing up at mechanical fireworks bursting overhead. A chipped plaster ornament, mossy cracked stone, and a rusted gear rest nearby. Drooping bunting, stray confetti flecks, and pale ivy line the balusters. Dark carnival towers sit left, misty arch stairs descend right, and castle spires pierce sparkling night sky behind. Golden bursts clash with midnight shadows as sparks drift past in a low-angle wide shot.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "She sits composed along the cracked stone ledge of an abandoned castle terrace at night, steadying one hand on an iron rail while tilting her face toward golden fireworks erupting overhead. Brilliant amber sparks scatter high across deep indigo midnight sky above mossy silhouettes. Ornate wrought iron frames the right margin cleanly, while weathered stone grounds the lower edge. Dramatic golden sky light contrasts starkly against cool shadowed ruins in a poetic vertical portrait with blurred background.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.58
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rusted iron terrace railing",
+        "caption": "golden mechanical fireworks bursting vibrantly across midnight sky",
         "bbox": [
-          0.46,
-          0.54,
-          0.78,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "chipped plaster corner ornament",
+        "caption": "weathered gothic castle turret silhouetted warmly against sparks",
         "bbox": [
-          0.58,
-          0.08,
-          0.88,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "ornate castle spire silhouette",
+        "caption": "ornate wrought iron railing glowing faintly with amber burst",
         "bbox": [
-          0.09,
-          0.64,
-          0.48,
-          0.92
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "cracked stone terrace parapet overlooking dark abandoned grounds",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

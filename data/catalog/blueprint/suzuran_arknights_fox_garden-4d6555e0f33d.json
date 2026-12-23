@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_fox_garden",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 636,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "安坐于庭院石径旁的青苔石阶上，俯身轻接飘落的淡粉花瓣，九尾在身旁柔软舒展",
-    "camera": "微低斜侧角抓拍，前景青草与飘落花瓣营造通透层次",
+    "action": "安坐于庭院石径旁的青苔石阶上，俯身轻接飘落的淡粉花瓣。",
+    "camera": "竖屏略低斜侧抓拍，前景青草与飘落花瓣营造通透层次，浅景深。",
     "category": "泰拉古风",
     "characterId": "suzuran_arknights",
     "description": "晨雾渐散的和风庭院石径旁，她安静坐在青苔石灯笼底座上，伸手轻触飘落的淡粉花瓣，毛茸茸的尾梢在晨光中轻摆。",
@@ -19,40 +19,40 @@
       "winter snow"
     ],
     "outfitId": "white_garden_dress",
-    "promptProse": "Sitting lightly atop a weathered mossy stepping stone along the winding garden path, she tilts her head gently downward while catching drifting pale pink petals in her outstretched palm. Her fluffy fox tails sweep softly across the damp stone surface beside a tiny carved ceramic charm dish and a dew-covered stone lantern. Scattered blossoms, rounded river pebbles, and curling fern fronds edge the shallow koi pond beside her seat. To the left, shimmering golden sunlight filters through arching maple branches, while a dark timber garden gate and quiet mist-veiled pavilion frame the right background. Luminous dawn beams contrast with cool emerald garden shadows as petals swirl gently in a candid angled frame.",
+    "promptProse": "She sits neatly upon a cool moss-rimmed stone step along a misty garden path, leaning forward gently with open palms lifted slightly to catch drifting pale pink petals floating through morning air. High above, sunlit weeping blossom branches veil pale golden dawn skies glowing softly through drifting garden mist. To the left side, smooth river stepping stones wind calmly past slender maple trunks rising into bright haze. Along the right margin and bottom edge, lush dewy green garden moss covers rough stone borders beside calm pond reflections. Soft pearly dawn light blends smoothly with warm sunlit blossom hues in a vertical candid angle with ethereal shallow depth of field.",
     "promptTokens": [
-      "quiet traditional garden",
-      "sitting on mossy stone",
-      "off-camera gaze",
-      "catching falling petals",
-      "fluffy fox tails",
-      "weathered stone lantern",
-      "winding stone path",
-      "shallow koi pond",
-      "pale pink petals",
-      "curling fern fronds",
-      "river pebbles",
-      "arching maple branches",
-      "dark timber gate",
-      "mist-veiled pavilion",
-      "morning mist",
-      "golden dawn sunlight",
-      "dappled tree shadows",
-      "cool emerald greens",
-      "luminous rim lighting",
-      "drifting blossom motion",
-      "candid angled framing",
-      "low garden angle",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "pure serene mood",
-      "gentle fantasy atmosphere",
-      "dewy stone textures",
-      "tranquil morning air",
-      "soft bokeh highlights",
-      "naturalistic composition",
-      "morning"
+      "japanese garden",
+      "mossy stone step",
+      "morning mist",
+      "falling petals",
+      "blossom branches",
+      "dawn sky",
+      "stepping stones",
+      "maple trunks",
+      "green moss",
+      "pond edge",
+      "seated pose",
+      "catching petals",
+      "gentle smile",
+      "candid framing",
+      "pearly daylight",
+      "warm dawn",
+      "serene garden",
+      "soft bokeh",
+      "dewy grass",
+      "quiet morning",
+      "ethereal mood",
+      "floral drift",
+      "soft haze",
+      "peaceful charm",
+      "fresh nature",
+      "tender calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "garden",
       "morning",
@@ -64,40 +64,49 @@
       "depth_of_field"
     ],
     "timeOfDay": "清晨",
-    "title": "铃兰 · 庭院晨曦下的九尾",
-    "animaCaption": "She sits gracefully on a mossy garden stone along the path, looking softly down as drifting pale pink petals settle onto her open palm. Soft fluffy tails curve across damp stones beside a weathered lantern and small carved charm dish. Fallen blossoms, smooth pebbles, and fern fronds border the calm pond edge nearby. Golden dawn sunlight filters through maple branches on the left while a timber gate and misty pavilion sit quietly on the right background. Bright morning rays contrast with cool green shadows as petals float lazily through a candid angled shot.",
+    "title": "庭院晨曦下的九尾",
+    "animaCaption": "Seated gently on a mossy garden step, she leans forward with open hands ready to catch floating pale pink petals. Luminous blossom branches above soften pale golden dawn light shining through quiet morning mist. Smooth stepping stones curve calmly past young green garden trees along the left border. Dewy green moss cushions the lower rocky margin beside bright quiet pond edges. Pearly morning rays mix gracefully with delicate pink highlights in a dreamy vertical frame.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.9,
-      0.67
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "weathered mossy stone lantern resting beside the shallow pond edge",
+        "caption": "sunlit pale pink blossom branches veiling misty golden dawn sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "winding flat river stepping stones bordered by slender garden maples",
         "bbox": [
           0.28,
-          0.72,
-          0.8,
-          0.92
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "smooth river pebbles, fern fronds, and scattered pale pink petals on path",
+        "caption": "soft pearly morning mist hovering above calm garden pond",
         "bbox": [
-          0.72,
-          0.14,
-          0.94,
-          0.5
+          0.28,
+          0.85,
+          0.76,
+          0.99
         ]
       },
       {
-        "caption": "mist-veiled wooden garden pavilion partially framed by arching maple branches",
+        "caption": "dewy emerald green moss covering weathered garden stone border",
         "bbox": [
-          0.06,
-          0.56,
-          0.42,
-          0.94
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

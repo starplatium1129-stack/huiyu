@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_bath_moon",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 82,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_bath_moon",
     "title": "时崎狂三 · 血月石阶的古罗马浴池",
@@ -15,7 +15,7 @@
     "action": "侧倚在浸没于温热清泉的石砌阶梯边缘，指尖轻触缓缓荡开的水波，视线低垂望向倒映月影的池面",
     "timeOfDay": "夜晚",
     "lighting": "绯红与银紫月光斜穿过高窗水雾，与铁艺烛台的暖黄微光交映",
-    "camera": "略高角度四分之三广角取景，深邃电影浅景深",
+    "camera": "竖屏略高斜拍抓拍，雕花拱柱与铁艺烛架拉出深邃景深",
     "mood": "神秘、诡丽、静谧、幽邃",
     "sceneTags": [
       "bathroom",
@@ -25,37 +25,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She leans sideways against wet carved stone steps descending into a warm subterranean Roman bath, looking down calmly at concentric ripples shimmering across the dark reflective water. A tall wrought-iron candelabrum dripping pale wax stands beside a stone basin filled with floating crimson rose petals and a folded linen cloth. A small antique pocket watch resting safely on a dry stone ledge, a fluted glass perfume vial, and fallen flower petals clutter the rim near her fingers. Soaring gothic stone arches wrap around the left perimeter into shadowy colonnades, while a towering stained lancet window frames a hazy crimson moon across the right background. Moody crimson moonlight pierces rising steam against golden candle points as droplets trace down damp masonry in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She reclines sideways along submerged smooth carved stone steps, dragging slender fingertips calmly across slow widening ripples while casting a quiet downward gaze toward silver-red moonlight mirrored on the pool. Overhead, soaring Romanesque stone arches frame high vaulted windows veiled softly by rising wisps of warm bath vapor. Wrought-iron candle stands flicker warmly along shadowy mossy column bases inside the hushed stone sanctuary. Beneath her wrist, crystal thermal ripples glow delicately with mirrored scarlet moonlight lapping softly against submerged marble stairs. Mysterious ruby-silver moonlight contrasts warm flickering candle amber in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning",
-      "stone steps",
-      "warm water",
-      "looking down",
-      "gothic bathhouse",
+      "1girl",
+      "solo",
+      "vertical composition",
       "roman bath",
+      "stone pool",
+      "night",
+      "red moon",
+      "steam",
+      "mist",
+      "reclining",
+      "stone steps",
+      "touching water",
+      "looking down",
+      "looking away",
+      "calm expression",
+      "stone arches",
+      "vaulted window",
+      "iron candle stand",
+      "candlelight",
       "water ripples",
-      "wrought-iron candelabrum",
-      "wax candles",
-      "stone basin",
-      "red rose petals",
-      "folded linen cloth",
-      "antique pocket watch",
-      "perfume vial",
-      "gothic stone arches",
-      "colonnade",
-      "lancet window",
-      "crimson moon",
-      "rising steam",
-      "damp masonry",
-      "crimson moonlight",
-      "warm candlelight",
-      "dramatic shadows",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "moon reflection",
+      "scarlet sheen",
+      "amber flame",
+      "gothic",
+      "dramatic",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -70,39 +74,39 @@
     "adultArtistHint": "@xinzoruo",
     "outfitId": "black_lace",
     "sampleRating": "R15",
-    "animaCaption": "She leans sideways on wet stone steps inside a warm Roman bath, looking down at ripples across dark water. A wrought-iron candelabrum stands beside a stone basin holding red rose petals and a folded linen cloth. An antique pocket watch, a glass perfume vial, and fallen petals rest along the dry ledge. Gothic stone arches curve along the left wall, while a tall window frames a crimson moon in the right background. Crimson moonlight cuts through steam and warm candle glow in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "She rests calmly sideways along submerged stone steps inside a grand classical bathhouse, touching delicate widening ripples gently while gazing down at glowing moon reflections. Tall carved stone arches rise beneath vaulted misty windows far overhead. Flickering wrought-iron candle racks warm mossy stone edges above dark mirrored water below. Eerie ruby-silver lunar glow balances warm amber candlefire in a theatrical vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Wrought-iron candelabrum with dripping burning candles",
+        "caption": "soaring carved stone arches beneath misty vaulted night windows",
         "bbox": [
-          0.14,
+          0.01,
           0.04,
-          0.72,
-          0.22
-        ]
-      },
-      {
-        "caption": "Tall gothic lancet window framing hazy crimson moon",
-        "bbox": [
-          0.04,
-          0.73,
-          0.48,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "Antique pocket watch and perfume vial on dry stone ledge",
+        "caption": "dark thermal pool water mirroring faint ruby-silver moonlight",
         "bbox": [
-          0.68,
-          0.76,
-          0.88,
-          0.95
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "flickering wrought-iron candle rack perched beside mossy stone edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

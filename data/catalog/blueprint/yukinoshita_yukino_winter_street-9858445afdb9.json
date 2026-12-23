@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_winter_street",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 339,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yukinoshita_yukino_winter_street",
     "title": "雪之下雪乃 · 冬日飘雪街角热饮贩卖机旁",
@@ -78,19 +78,19 @@
       {
         "caption": "Brightly lit roadside beverage vending machine dusted with fresh snow along its top edge.",
         "bbox": [
-          0.06,
-          0.04,
-          0.94,
-          0.42
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
-        "caption": "Brown bookstore paper bag and furled clear vinyl umbrella leaning beside a snow-frosted street guardrail.",
+        "caption": "Brown bookstore paper bag.",
         "bbox": [
-          0.58,
-          0.72,
-          0.98,
-          0.96
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       }
     ]

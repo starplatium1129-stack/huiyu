@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_hotel_balcony_night_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2176,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "d_wife_hotel_balcony_night_whisper",
     "characterId": "d_killer_wife",
@@ -12,46 +12,48 @@
     "title": "D · 蜜月露台的午夜海风",
     "category": "私密温存",
     "description": "午夜的高层海景露台静谧浪漫，她轻倚在玻璃栏杆旁一手轻托细长高脚杯，侧脸望向倒映着星辉与碎浪的漆黑海面。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "午夜高层海景酒店私人露台",
     "action": "斜倚在无框玻璃露台栏杆边，单手轻持水晶高脚杯，视线静静落向远海星辉",
     "timeOfDay": "night",
     "lighting": "室内柔和暖灯透过落地窗洒在露台边缘，与清冷深蓝海夜形成优雅光影对比",
-    "camera": "略高的侧面四分之三广角构图，舒展无边海景与露台空间",
+    "camera": "竖幅微侧近景构图，沿玻璃栏杆斜拍人物持杯远眺的静谧身影，虚化上方夜空云影与下方露台藤椅桌面",
     "mood": "优雅、深沉、微醺静谧",
-    "promptProse": "She leans gracefully against a sleek frameless glass balcony railing high above the midnight sea, delicately holding a slender crystal flute while looking away toward starlight shimmering across distant black waves. A low marble café table, a glowing glass votive candle, and dark woven lounge chairs define the foreground and midground. Quiet evening details include a chilled silver ice bucket, a tiny folded linen napkin, and faint sea condensation sparkling along the glass edge. Warm recessed terrace lights illuminate the left sliding glass door, sweeping coastline city lights twinkle far along the right, and a vast starry indigo sky stretches quietly behind. Amber candle highlights contrast richly with cool oceanic darkness as night wind brushes across water, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She leans calmly against a frameless glass balcony railing, balancing a slender crystal wine glass carefully in one hand braced against the metal rail cap while her serene gaze looks out toward distant dark water. Overhead stretches a vast deep-blue midnight sky streaked with faint cloud wisps above the terrace awning. At the lower left rests a small round terrace table gleaming faintly in ambient suite light. Down at the lower right corner sits a low woven outdoor chair with a neatly folded throw pillow. Cool oceanic night tones contrast with warm golden light spilling from the glass doors behind her, shot from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "leaning on railing",
       "holding glass",
+      "crystal wine glass",
+      "calm expression",
       "looking away",
-      "hotel balcony",
+      "off-camera gaze",
       "glass railing",
-      "crystal flute",
-      "marble table",
-      "votive candle",
-      "lounge chair",
-      "ice bucket",
-      "folded linen napkin",
-      "sea condensation",
-      "sliding glass door",
-      "coastal city lights",
-      "starry night",
-      "dark ocean",
+      "hotel balcony",
       "midnight sky",
-      "warm interior glow",
-      "indigo shadows",
-      "elegant contrast",
-      "gentle night wind",
+      "drifting clouds",
+      "distant ocean",
+      "terrace table",
+      "woven chair",
+      "night",
+      "cool blue tones",
+      "warm suite glow",
+      "ocean breeze mood",
+      "outdoors",
       "luxury terrace",
-      "calm mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "high-rise view",
+      "quiet atmosphere",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "cinematic light"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against a frameless glass balcony rail high above the midnight sea, looking out over shimmering waves while holding a crystal flute. A marble table, votive candle, and lounge chairs anchor the midground. Small details include a silver ice bucket, linen napkin, and dewdrops on glass. A glowing glass door sits left, distant city lights sparkle right, and starry sky spans behind. Warm candlelight meets deep indigo ocean night, in a candid wide shot.",
+    "animaCaption": "She leans relaxed against a clear glass terrace railing, fingers steadying a tall crystal glass supported lightly on the brushed rail edge as her calm eyes follow distant horizon lights. Above her opens a midnight blue sky brushed with drifting clouds under the balcony overhang. Below on the left sits a round metallic balcony table catching warm indoor glare, and on the right waits a woven patio chair. Cool night sea air contrasts with warm amber suite light in a vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +71,37 @@
     ],
     "nsfwProse": "She wears a sleek backless black satin evening gown with a deep side slit and a slender gold diamond pendant necklace.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.88,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low marble terrace table holding silver ice bucket and glowing candle",
+        "caption": "deep midnight sky streaked with faint clouds above overhang",
         "bbox": [
-          0.56,
-          0.08,
-          0.88,
-          0.3
-        ]
-      },
-      {
-        "caption": "warmly lit floor-to-ceiling sliding glass hotel door",
-        "bbox": [
-          0.1,
-          0.72,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "twinkling coastal city shoreline curving far below dark ocean",
+        "caption": "round dark metal balcony table catching amber reflections",
         "bbox": [
-          0.36,
-          0.04,
-          0.56,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "woven outdoor lounge chair tucked against terrace corner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

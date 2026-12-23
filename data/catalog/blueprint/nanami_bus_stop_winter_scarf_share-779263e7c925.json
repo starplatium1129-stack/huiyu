@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_bus_stop_winter_scarf_share",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2288,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "nanami_bus_stop_winter_scarf_share",
     "characterId": "aoyama_nanami",
@@ -14,48 +14,85 @@
     "description": "落雪冬夜的公交站牌下，她与身旁同伴并排坐在木质候车凳上，略带惊喜地侧头望向递到近前的温热纸杯与飘雪路灯。",
     "recommendedSize": "1536x960",
     "location": "飘雪冬夜的街角公交站暖灯下",
-    "action": "与同伴并肩坐在候车长椅上，接过温热纸杯微微一愣，随后眉眼弯弯地看向身侧飘雪与暖灯",
+    "action": "坐在候车长椅上，双手捧着温热纸杯轻轻呵气，眉眼弯弯地看向身侧飘雪与暖灯",
     "timeOfDay": "night",
     "lighting": "头顶暖黄路灯穿透夜雪洒下柔和光锥，与远处冷蓝街景形成鲜明对比",
-    "camera": "斜侧广角街头拍摄，将站牌、长椅与飘雪光锥完整纳入画面",
+    "camera": "平视宽幅横构图，人物偏左，右侧延伸飘雪夜街与温暖街灯散景",
     "mood": "寒夜温情、意外惊喜、柔和安静",
-    "promptProse": "She sits close beside a companion on the narrow wooden bench beneath the bus stop shelter, glancing sideways with a gentle smile away from the viewer toward a steaming paper cup held between their hands. A tall frosted metal bus sign, a lit glass timetable case, and a shared folded wool blanket sit neatly across the bench corner. Fresh snowflakes dust dark planks near resting footprints, a tiny convenience store receipt, and beaded condensation on the cold glass divider. A warm streetlamp pool illuminates the left sidewalk curb, an empty snow-dusted road curves away on the right, and distant blurred apartment windows glow faintly in the background. Golden lamp light slices through deep cobalt winter shadows as swirling snow catches the glare, captured in a slightly low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "Seated neatly on the wooden bus stop bench, she cradles a steaming paper cup securely between both hands, smiling softly sideways toward the falling snowflakes under the warm shelter light. Fine flakes of winter snow accumulate lightly along the dark asphalt edge and roadside curb. A glowing overhead shelter lamp casts soft honeyed pools across the wet frosted glass panel. Blurred streetlamp halos recede gently down the quiet snowy avenue flanked by dark shop shutters. Warm shelter bulb glow contrasts with crisp icy blue winter night tones in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "two people",
-      "looking to the side",
-      "steaming paper cup",
-      "bus stop shelter",
-      "wooden bench",
-      "frosted metal sign",
-      "glass timetable case",
-      "folded wool blanket",
-      "falling snow",
-      "warm streetlamp",
-      "snowy sidewalk",
-      "wet footprints",
-      "glass divider",
-      "condensation droplets",
-      "distant apartment lights",
-      "winter night",
-      "cobalt blue shadows",
-      "amber light cone",
-      "warm and cool contrast",
-      "swirling snowflakes",
-      "low-angle wide shot",
-      "three-quarter view",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "bench",
+      "bus stop",
+      "paper cup",
+      "hot drink",
+      "steam",
+      "snow",
+      "snowflakes",
+      "winter",
+      "night",
+      "streetlamp",
+      "shelter",
+      "glass panel",
+      "wet road",
+      "outdoor",
+      "warm light",
+      "cool blue",
+      "looking away",
+      "gentle smile",
+      "cozy",
+      "bokeh",
+      "night street",
       "depth of field",
-      "candid framing",
-      "photo background",
-      "quiet evening",
-      "gentle warmth"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits beside a companion on a snowy bus stop bench, turning her gaze sideways with a soft smile toward a steaming paper cup held near her hands. A frosted metal bus sign, a glowing timetable panel, and a folded wool blanket occupy the wooden shelter. Snowflakes settle on wet planks beside faint footprints, a stray receipt, and misted droplets on the glass panel. A warm streetlamp brightens the left curb, a snowy avenue stretches right, and blurred apartment lights shimmer behind. Amber overhead light meets icy blue winter dusk as drifting snow swirls across the beam, framed in a candid wide shot.",
+    "animaCaption": "Seated quietly on a wooden bus stop bench beneath a lit shelter, she warms both hands around a steaming paper cup while smiling gently toward the drifting snow off to the side. Crisp white snowflakes settle across the dark asphalt curb and frosted glass windbreak. Warm amber lamp light glows overhead against soft glowing halos receding down the quiet winter street. Cozy golden light balances cold blue night air in a candid wide horizontal frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a frosted glass shelter panel",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a snow-dusted roadside curb",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a glowing warm shelter lamp",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

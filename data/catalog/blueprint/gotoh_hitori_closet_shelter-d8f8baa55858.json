@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_closet_shelter",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 999,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "蜷坐在壁橱软垫上，低头专注地翻阅面前的手写吉他乐谱",
-    "camera": "intimate low-angle framing peering past the ajar wooden closet sliding door, warm desk lamp glow contrasting against the dim bedroom behind",
+    "camera": "竖构图低角度斜拍中近景，浅景深虚化壁橱木壁与挂灯微光，突出紧凑安静的秘密空间",
     "category": "现代日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,40 +20,40 @@
     "mood": "静谧安详",
     "negativeTokens": [],
     "outfitId": "closet_pajamas_casual",
-    "promptProse": "Inside the snug interior of a wooden bedroom closet, she curls up cross-legged on a soft folded cushion surrounded by cozy clutter. Her shoulders hunch gently forward as both hands hold open a weathered notebook covered in handwritten guitar tablature. A small battery-powered reading lamp clips onto a shelf overhead, throwing a tight amber pool over the sheet music and her focused downward gaze. An electric guitar rests diagonally against the paneled side wall beside tangled audio cables, cardboard boxes, and a small portable amplifier. The sliding door stays mostly closed, turning the cramped alcove into a quiet, sheltered midnight practice sanctuary.",
+    "promptProse": "She sits curled quietly on the padded closet floor mat, holding a hand-drawn music notebook open on her lap with both hands while turning a corner page under a focused downward gaze. Above her, pale wooden shelf planks span across the snug alcove illuminated by a tiny warm clip-on lantern. Along the mid-right, a dark acoustic panel absorbs stray echoes beside a coiled cable hook, while the lower right shows a sturdy plastic storage crate holding tidy coiled audio cords. Across the bottom margin, the quilted floor cushion anchors her corner shelter against textured cedar paneling. Warm amber lantern glow contrasts against cool shadowed alcove corners from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "bedroom closet",
-      "curled seated",
-      "floor cushion",
-      "guitar tablature",
-      "handwritten sheet music",
-      "electric guitar",
-      "practice amplifier",
-      "audio cables",
-      "cardboard boxes",
-      "wooden shelves",
-      "sliding door",
-      "clip-on lamp",
+      "1girl",
+      "solo",
+      "sitting",
+      "curled up",
+      "closet alcove",
+      "open notebook",
+      "holding notebook",
+      "looking down",
+      "focused",
+      "night",
+      "secret base",
+      "wooden shelf",
+      "clip lamp",
+      "acoustic foam",
+      "cable crate",
+      "coiled cords",
+      "quilted mat",
+      "cedar wall",
       "warm amber glow",
-      "dim interior",
-      "nighttime",
-      "cozy hideaway",
-      "downward gaze",
-      "focused mood",
-      "hunched posture",
-      "intimate framing",
-      "low-angle",
-      "shallow depth",
-      "cramped alcove",
-      "quiet solitude",
-      "soft shadows",
-      "realistic textures",
-      "wood grain",
-      "indoor lighting",
+      "cool shadows",
+      "snug interior",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "cozy mood",
+      "soft grain",
+      "quiet focus",
+      "intimate space"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "closet",
       "bedroom",
@@ -69,39 +69,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "后藤一里 · 壁橱秘密基地",
-    "animaCaption": "She sits curled on a plush floor cushion tucked deep inside a cramped Japanese bedroom closet, leaning intently over a handwritten guitar score. Her eyes trace the chord diagrams carefully beneath the warm cone of a tiny clip-on shelf lamp. Beside her knees sit a compact practice amp, coiled instrument cables, and stacked cardboard storage boxes lining the wooden panels. Cool ambient darkness from the ajar sliding door frames the warm glowing alcove, amplifying the cozy sense of shy solitude. Every corner of the tiny hideaway feels lived-in, quiet, and deeply personal.",
+    "animaCaption": "A snug vertical composition finds her curled up inside a wooden closet alcove, focused downward while flipping through an open handwritten music notebook cradled steadily on her lap. A wooden shelf lit by a small warm clip-on lamp spans the upper edge. Along the right wall, dark acoustic foam descends toward a plastic crate of coiled cables, while a soft quilted floor mat grounds the bottom border. Warm golden lamplight balances cool deep wooden shadows, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.26,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "electric guitar",
+        "caption": "wooden closet shelf lit by clip lamp",
         "bbox": [
-          0.2,
-          0.62,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark acoustic foam panel on wall",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "plastic storage crate holding coiled cables",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.82
+          0.99
         ]
       },
       {
-        "caption": "practice amplifier",
+        "caption": "quilted padded floor mat resting flat",
         "bbox": [
-          0.6,
-          0.1,
           0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "sheet music notebook",
-        "bbox": [
-          0.56,
-          0.36,
-          0.78,
-          0.56
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

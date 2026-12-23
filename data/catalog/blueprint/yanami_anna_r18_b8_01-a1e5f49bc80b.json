@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_r18_b8_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1674,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yanami_anna_r18_b8_01",
     "title": "八奈见杏菜 · 周末榻榻米上的曲奇茶歇",
     "category": "主控骑乘",
     "characterId": "yanami_anna",
     "description": "败犬大胃王吃完三大碗牛丼后懒散地跨坐在你腰间。短裙松开挂在膝盖上，浅蓝色宽松卫衣里真空无物。她一手还拿着半块没吃完的黄油曲奇，鼓着腮帮子一边咀嚼一边有些耍赖地晃动身段——「温水……吃得好撑……但是不知道为什么，肚子饱了之后……下面反而变得好饿哦……」",
-    "location": "午后阳光洒满的日式榻榻米起居室，矮木桌上摆着点心罐与热茶",
-    "action": "两人盘腿围坐在榻榻米矮桌旁，她腮帮鼓鼓捧着黄油曲奇满足咀嚼，朝身旁同伴弯起明亮笑眼",
+    "location": "午后阳光洒满的日式榻榻米起居室",
+    "action": "盘腿舒适坐在榻榻米矮桌旁，双手捧着黄油曲奇满足轻嚼，腮帮微鼓弯起明亮笑眼望向一侧",
     "timeOfDay": "afternoon",
     "lighting": "soft afternoon window light",
-    "camera": "cozy low-angle wide framing across the tatami floor, capturing warm afternoon sunbeams over the snack table",
+    "camera": "横向宽幅温馨平拍，浅景深虚化前景茶壶与点心盘，暖金午后光辉对比室内清凉阴影",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -29,36 +29,41 @@
       "no_pants",
       "bottomless"
     ],
-    "promptProse": "Warm weekend afternoon light spills across golden woven tatami mats inside a cozy home room where a low wooden table anchors the quiet floor space. Seated comfortably cross-legged near a companion, she cradles a crisp butter cookie in both hands while her cheeks puff slightly in delighted contentment. A small ceramic plate stacked with golden biscuits sits beside two steaming mugs of roasted tea and a woven coaster. Open sliding doors reveal soft garden greenery shimmering beyond the narrow wooden veranda in lazy golden breeze. The low cozy framing celebrates simple domestic warmth, playful shared snacking, and unhurried sunlit comfort.",
+    "promptProse": "She sits cross-legged on a flat woven cushion beside the low wooden table, holding a crisp golden butter cookie securely between her fingertips as she chews happily with lightly puffed cheeks and bright curved eyes looking warmly aside. Pale straw tatami mats catch wide blocks of afternoon sun alongside a glazed ceramic teapot, open tin jar, and neat linen coasters. Sliding paper shoji doors run along the left wall, glowing softly with diffused sunlight and faint garden branch silhouettes outside. In the quiet alcove beyond, a simple porcelain vase holds a single leafy stem beside neatly folded floor cushions. Warm honey afternoon sunlight meets cool subtle tatami shadows across the room, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
       "tatami room",
-      "low wooden table",
-      "butter cookies",
-      "ceramic snack plate",
-      "steaming tea mugs",
-      "sliding shoji doors",
-      "garden view",
-      "wooden veranda",
-      "weekend afternoon",
-      "golden sunlight",
-      "cross-legged seated",
-      "cheeks puffed eating",
-      "playful bright smile",
-      "in-scene gaze",
-      "cozy domestic mood",
-      "floor cushions",
-      "woven coasters",
-      "warm wood tones",
-      "dust motes",
-      "lazy breeze",
-      "relaxed atmosphere",
-      "low angle framing",
-      "soft natural light",
-      "shallow depth of field",
-      "detailed interior",
-      "intimate warmth",
+      "low tea table",
+      "butter cookie",
+      "ceramic teapot",
+      "cookie tin",
+      "shoji screen",
+      "afternoon sunlight",
+      "cross-legged",
+      "bright smile",
+      "happy chewing",
+      "looking aside",
+      "woven cushion",
+      "branch shadows",
+      "cozy tea time",
+      "warm daylight",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
       "photo background",
-      "candid feel"
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -84,7 +89,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits cross-legged beside a companion around a low wooden table in a sunlit tatami room on a lazy weekend afternoon. Puffing her cheeks happily while munching a butter cookie, she flashes a bright cheerful glance toward the companion seated opposite. A porcelain cookie plate, tin jar, and steaming teacups catch warm slanted sunbeams pouring through open sliding shoji doors. Soft green garden shadows shimmer lightly beyond the wooden edge while dust motes drift across the quiet room. The cozy low-angle framing highlights relaxed companionship and warm everyday charm.",
-    "compositionIntent": "group"
+    "animaCaption": "A woman sits cross-legged on a soft cushion beside a low wooden tea table, cradling a golden butter cookie in both hands while smiling brightly off to the side with happily puffed cheeks. A ceramic teapot, open cookie tin, and pale linen coasters rest neatly across warm woven tatami mats. Glowing paper shoji doors diffuse bright afternoon sunlight along with delicate shadows of garden branches outside. Warm honey highlights blend calmly with cool interior shade in candid wide framing.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing paper shoji screen traced with branch shadows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glazed ceramic teapot beside an open biscuit tin",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a clean cedar ceiling beam rimmed with warm afternoon glow",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

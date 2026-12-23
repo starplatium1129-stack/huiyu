@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_poolside_cowgirl_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1066,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "独自坐在微暖的池边石阶上，一手轻撑池沿，低眸注视水面荡开的涟漪",
     "adult": true,
@@ -90,28 +90,28 @@
       {
         "caption": "tiled pool edge",
         "bbox": [
-          0.52,
-          0.04,
-          0.92,
-          0.96
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glowing water surface",
         "bbox": [
-          0.6,
-          0.12,
-          0.98,
-          0.95
+          0.58,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "wall sconces",
         "bbox": [
-          0.12,
-          0.72,
-          0.32,
-          0.86
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       }
     ]

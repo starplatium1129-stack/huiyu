@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miyabi_bamboo_forest_snow_standing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1069,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在木质长椅上身体微僵，双手轻柔托住怀里撒娇的小猫，垂眼盯着猫耳，脸颊微微泛红。",
     "camera": "斜侧平视微低机位，柔和虚化背景街景与行人道",
@@ -79,28 +79,28 @@
       {
         "caption": "weathered slatted wooden park bench stretching horizontally beneath the tree",
         "bbox": [
-          0.56,
-          0.06,
-          0.94,
-          0.94
+          0.51,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "low stone planter with trimmed green shrubs beside the bench",
         "bbox": [
-          0.22,
           0.03,
-          0.64,
+          0.01,
+          0.49,
           0.26
         ]
       },
       {
         "caption": "dark iron lamppost rising along the pavement edge on the right",
         "bbox": [
-          0.04,
-          0.78,
-          0.72,
-          0.96
+          0.03,
+          0.7,
+          0.49,
+          0.99
         ]
       }
     ]

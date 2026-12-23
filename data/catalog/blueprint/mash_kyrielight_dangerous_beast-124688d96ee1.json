@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_dangerous_beast",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 202,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "negativeTokens": [],
     "id": "mash_kyrielight_dangerous_beast",
-    "title": "玛修 · 黄昏休息廊的天鹅绒时光",
+    "title": "黄昏休息廊的天鹅绒时光",
     "category": "成人",
     "characterId": "mash_kyrielight",
     "description": "玛修独自在迦勒底庭院休息廊试穿狼系灵衣。毛绒耳朵与尾饰仍保留可爱轮廓，开襟紧身衣却滑到乳下，开档蕾丝完整露出腿间；她蜷腿坐在天鹅绒长椅上，一手紧张地摸着狼耳，另一手在高叉边缘内自抚。夕光照亮眼镜后的湿润紫眸与从锁骨蔓延的深红羞意。",
     "location": "晚霞映照的私人庭院休息廊",
-    "action": "屈膝蜷坐于深紫色天鹅绒长椅上，一手轻托腮边，目光羞赧安静地望向廊外逐渐沉落的琥珀色夕阳",
+    "action": "屈膝蜷坐于深紫色天鹅绒长椅上，一手轻托腮边，目光安静望向廊外沉落的琥珀色夕阳。",
     "timeOfDay": "黄昏",
     "lighting": "庭院夕照与室内暖灯交织",
-    "camera": "wide warm lounge arcade framing the velvet settee, stone arches, and glowing dusk courtyard",
+    "camera": "竖屏略低斜侧抓拍，石拱廊道框出晚霞庭院与天鹅绒长椅层次，浅景深。",
     "mood": "成年后辈试穿大胆灵衣的羞涩信赖",
     "sceneTags": [
       "chaldea",
@@ -27,37 +27,40 @@
       "warm_lighting",
       "wolf_ears"
     ],
-    "promptProse": "Along a sheltered private garden gallery at sunset, deep amber and violet twilight rays slant gracefully between carved stone archways. She rests curled shyly atop a plush deep-plum velvet settee, drawing her knees comfortably aside while propping her chin softly against one resting hand. A gentle bashful warmth colors her cheeks as her gaze drifts quietly outward across glowing courtyard lanterns and manicured twilight hedges. Trailing ivy curtains, polished stone tiles, and warm brass sconces enrich the secluded arcade behind her. Rich burgundy shadows meld seamlessly with golden sunset glare, creating intimate playful evening charm.",
+    "promptProse": "She curls gracefully onto a deep plum velvet settee, tucking her knees lightly while resting one cheek against her palm as her quiet gaze drifts toward amber sunset light beyond the stone arches. Overhead, carved sandstone archways curve symmetrically across a vaulted gallery open to rich crimson twilight clouds. To the left side, sturdy fluted stone columns catch warm glowing edges against deep cool courtyard shadows. Along the right edge and bottom floor, dark mosaic stone paving glistens softly with reflected golden sky hues. Lush warm sunset light balances cool violet dusk shadows in a vertical candid angle with cinematic shallow depth of field.",
     "promptTokens": [
-      "courtyard gallery",
-      "stone archways",
-      "amber sunset",
-      "velvet settee",
-      "curled seated pose",
-      "hand under chin",
-      "shy blush",
-      "off-camera gaze",
-      "garden lanterns",
-      "twilight hedges",
-      "trailing ivy",
-      "polished stone floor",
-      "brass wall sconce",
-      "plum velvet texture",
-      "violet dusk",
-      "wide arcade framing",
-      "golden rim light",
-      "intimate warmth",
-      "soft shadows",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "secluded sanctuary",
-      "detailed stonework",
-      "elegant mood",
-      "fantasy lounge",
-      "rich palette",
-      "peaceful evening",
-      "gentle glow"
+      "courtyard arcade",
+      "stone arches",
+      "velvet settee",
+      "plum velvet",
+      "sunset clouds",
+      "amber dusk",
+      "fluted columns",
+      "mosaic floor",
+      "vaulted gallery",
+      "curled posture",
+      "hand on cheek",
+      "off camera gaze",
+      "candid framing",
+      "warm sunset",
+      "violet shadows",
+      "quiet evening",
+      "courtyard view",
+      "carved sandstone",
+      "soft bokeh",
+      "reflective paving",
+      "twilight glow",
+      "noble lounge",
+      "peaceful moment",
+      "crimson sky",
+      "cool stone",
+      "atmospheric depth"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "dangerous_beast",
     "coverageTags": [],
     "adult": true,
@@ -66,39 +69,48 @@
     "nsfwProse": "",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
-    "animaCaption": "Deep amber sunset pours through arched stone openings along a quiet private courtyard gallery. She sits curled comfortably on a plush plum velvet bench, resting her chin lightly in one hand with soft shy warmth. Her gaze drifts calmly outward toward glowing garden lanterns and neatly trimmed dusk hedges beyond the arcade. Creeping ivy tendrils, polished stone floors, and warm brass wall sconces frame the serene secluded corridor. Rich velvet textures, violet twilight tones, and golden rim lighting deliver cozy atmospheric elegance.",
+    "animaCaption": "Curled comfortably on a plush deep plum velvet bench, she props her cheek on one palm while looking softly toward the dusk garden. High carved sandstone arches above frame brilliant amber and crimson sunset clouds drifting past. Thick fluted stone columns line the left edge while deep purple shadows gather inside the courtyard. Polished mosaic flagstones reflect warm twilight colors across the lower floor edge. Rich golden rays soften cool evening tones in a serene vertical composition.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "plush deep-plum velvet settee catching sunset glow",
+        "caption": "carved sandstone gallery archway framing glowing amber dusk clouds",
         "bbox": [
-          0.46,
-          0.12,
-          0.94,
-          0.84
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "carved stone archway opening to amber dusk garden",
+        "caption": "fluted limestone column edged with warm golden sunset light",
         "bbox": [
-          0.02,
-          0.56,
-          0.58,
-          0.98
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "warm brass wall sconce glowing beside trailing ivy",
+        "caption": "trimmed courtyard hedge catching fading crimson evening rays",
         "bbox": [
-          0.16,
-          0.08,
-          0.48,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark mosaic stone paving gleaming with soft twilight reflections",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

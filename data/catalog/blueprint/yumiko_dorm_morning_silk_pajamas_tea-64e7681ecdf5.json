@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_dorm_morning_silk_pajamas_tea",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1922,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yumiko_dorm_morning_silk_pajamas_tea",
     "characterId": "sakaki_yumiko",
@@ -16,9 +16,9 @@
     "mood": "宁静优雅",
     "lighting": "透过白纱帘的柔和清晨逆光与发丝金边",
     "timeOfDay": "清晨",
-    "camera": "soft backlit profile framing across the sunlit morning tea table",
+    "camera": "竖屏柔美逆光侧影构图，映衬晨光红茶圆桌层次",
     "outfitId": "cozy_silk_pajamas",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "pajamas",
@@ -32,74 +32,84 @@
       "peaceful"
     ],
     "promptTokens": [
-      "solo",
       "1girl",
-      "seated",
-      "wooden chair",
+      "solo",
+      "sitting",
+      "upright",
       "pouring tea",
-      "holding teapot",
-      "profile",
-      "looking down",
-      "serene expression",
-      "elegant pose",
-      "classical room",
-      "arched window",
-      "sheer curtains",
-      "round table",
-      "porcelain teapot",
-      "teacup",
-      "saucer",
+      "teapot",
+      "porcelain",
       "black tea",
-      "rising steam",
-      "crystal vase",
-      "pale roses",
-      "open book",
-      "morning sunlight",
-      "backlighting",
-      "bright highlights",
-      "soft shadows",
-      "quiet mood",
-      "depth of field",
+      "steam",
+      "looking down",
+      "graceful",
+      "indoor",
+      "classical dorm",
+      "morning",
+      "sunlight",
+      "arched window",
+      "ivory curtains",
+      "round table",
+      "carved chair",
+      "amber tea",
+      "golden light",
+      "cool shadow",
+      "elegant",
+      "calm",
+      "backlit",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "promptProse": "Inside a classical European-style dormitory bathed in pale morning sunlight, she sits composed at a small round window table draped with crisp white lace. Holding a delicate porcelain teapot gracefully with both hands, she pours a slender stream of steaming amber black tea into a matching gilded teacup resting on its saucer. Her profile remains serene and quietly focused as her lowered gaze follows the shimmering liquid swirling cleanly inside the cup. Tall arched windows lined with sheer ivory curtains filter bright sunrise rays across carved wooden paneling, a small crystal vase of pale roses, and an open hardcover novel. Fine rising steam glows luminously against the bright windowpane, sealing the refined morning ritual in calm, unhurried elegance.",
-    "animaCaption": "She sits gracefully beside an arched dormitory window washed in crisp golden morning light. Tilting a fine white porcelain teapot smoothly, she pours steaming amber black tea into a delicate teacup on the small table. Her lowered eyes stay calmly fixed on the glowing stream of tea and rising wisps of delicate steam. Sheer ivory curtains, pale roses in a small vase, and a resting open book frame the quiet European corner. Bright backlighting softens her composed profile and fills the peaceful room with refined warmth.",
+    "promptProse": "She sits gracefully upright in a carved wooden chair beside tall morning windows, tipping a delicate white porcelain teapot cleanly in both hands to pour amber tea while gazing serenely downward at rising curls of steam. Far overhead, arched classical window frames flood the airy room with luminous golden sunrise beams. Along the right flank, translucent ivory drapes catch bright rim lighting beside shimmering streams of fragrant amber liquid. Beneath her, the polished round timber tabletop reflects delicate porcelain curves traced softly by early morning shadows. Bright warm sunrise light softens cool classical room shadows in an elegant vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits poised on a carved wooden chair near tall sunlit dormitory windows, holding a white porcelain teapot gracefully to pour glowing amber black tea while watching rising steam calmly. Tall arched casement panes glow brilliantly with golden sunrise overhead. Soft sheer curtains and the pouring porcelain pot frame the right flank above a sunlit round table below. Luminous morning warmth balances crisp cool shadows in a refined vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a porcelain teapot pouring steaming amber tea into a gilded teacup",
+        "caption": "tall arched classical dorm windows glowing richly with golden morning light",
         "bbox": [
-          0.48,
-          0.44,
-          0.78,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a tall arched window framed by softly glowing sheer ivory curtains",
+        "caption": "delicate sheer ivory lace-trimmed curtains floating cleanly beside sunlit mullions",
         "bbox": [
-          0.02,
-          0.6,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a white porcelain teapot pouring glistening amber black tea into cups",
+        "bbox": [
           0.66,
-          0.98
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "a crystal vase holding pale roses beside an open hardcover book",
+        "caption": "a round carved wooden tea table illuminated warmly by morning sunbeams",
         "bbox": [
-          0.58,
-          0.08,
-          0.92,
-          0.34
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

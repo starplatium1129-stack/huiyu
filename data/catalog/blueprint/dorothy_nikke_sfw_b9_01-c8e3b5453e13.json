@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1727,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_01",
     "title": "桃乐丝 · 拱廊前的清晨致意",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_guide",
     "description": "晨光初透的白色石质拱廊下，她轻倚在雕花石栏边，双手安静交叠身前微微颔首，目光温柔望向洒满薄雾的花园小径。",
     "location": "伊甸园入口高耸的白色石质拱廊前",
-    "action": "轻倚雕花石栏双手交叠身前，微微颔首望向花园晨雾。",
+    "action": "轻倚雕花石栏双手交叠身前，微微颔首望向花园晨雾",
     "timeOfDay": "morning",
     "lighting": "清透珍珠白晨光自高拱洒入，石砖边缘泛着柔暖金色高光",
-    "camera": "略低仰角竖幅广角构图，凸显高耸拱廊与花园纵深",
+    "camera": "竖幅偏左人物构图，右侧白色拱廊柱列与花园晨雾层层延展，逆光浅景深",
     "mood": "高洁、宁静、宛若晨露中的圣境",
     "sceneTags": [
       "stone_colonnade",
@@ -30,36 +30,37 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "She leans softly against a carved alabaster balustrade beneath a soaring white stone arcade, folding both hands gracefully at her waist while looking away toward mist-softened garden hedges. A porcelain watering pitcher, a small woven basket holding clipped white roses, and an iron gate key rest neatly along the sunlit marble ledge. Fine morning dew beads across polished floor inlays, a single pale feather drifts near the column plinth, and damp moss curls inside narrow paving joints. On the left repeating fluted arches frame radiant morning sky, while climbing jasmine vines trail down tall stone pilasters toward a distant fountain in the right background. Luminous pearl-white dawn light contrasts with cool slate arcade shadows as blossom petals float gently through the breeze, framed in a low-angle three-quarter wide shot with depth of field.",
+    "promptProse": "She leans lightly against a carved ivory balustrade, folding both hands gracefully before her while bowing her head slightly toward distant mist drifting beyond the terrace. High overhead, towering white stone arches trace delicate curves against a pale pastel morning sky washed in pearlescent light. Along the right flank, blooming blush roses climb quietly across dew-beaded stone pillars receding into soft hazy garden depth. Beneath her feet, pale sun-dappled cobblestones catch faint morning dew scattered with delicate pink petals. Soft peach dawn sunlight blends smoothly with cool mist-blue shadows in poised vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning against rail",
+      "1girl",
+      "solo",
+      "leaning",
+      "resting on railing",
+      "folded hands",
       "looking away",
-      "off-camera gaze",
-      "stone arcade",
-      "alabaster balustrade",
-      "porcelain pitcher",
-      "woven basket",
-      "white roses",
-      "iron key",
-      "marble ledge",
-      "morning dew",
-      "floor inlays",
-      "pale feather",
-      "damp moss",
-      "fluted arches",
-      "jasmine vines",
-      "stone pilasters",
-      "distant fountain",
-      "floating petals",
-      "pearl-white light",
-      "slate shadows",
+      "gentle nod",
+      "serene expression",
+      "white arcade",
+      "stone arches",
+      "balustrade",
+      "morning",
+      "pastel sky",
       "morning mist",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "vertical composition",
-      "serene garden"
+      "blush roses",
+      "dew",
+      "garden terrace",
+      "cobblestones",
+      "fallen petals",
+      "soft sunlight",
+      "warm peach light",
+      "cool mist shadows",
+      "airy mood",
+      "elegant architecture",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "arcade machine",
@@ -74,39 +75,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans against a carved alabaster balustrade under a tall arcade, looking away toward misty hedges. A porcelain pitcher, a basket of white roses, and an iron key sit on the marble ledge. Morning dew coats floor inlays beside a pale feather and damp moss in stone joints. Repeating stone arches anchor the left, and jasmine vines descend toward a distant fountain rightward. Luminous pearl-white light meets cool slate shadows in a low-angle three-quarter wide shot.",
+    "animaCaption": "She rests lightly against a sculpted white balustrade, hands crossed calmly in front while tilting her head serenely toward quiet morning gardens off to the side. Tall arched white colonnades curve gently overhead beneath a pale luminous morning sky. Soft blush roses climb beside a misty stone column along the right edge, over sun-speckled cobblestones sprinkled with petals below. Warm apricot dawn glow meets cool misty blue shadows in an airy vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.34,
-      0.28,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "porcelain pitcher and basket of white roses on marble",
+        "caption": "carved white stone arcade arches framed against pale morning sky",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "climbing blush garden rose bush blooming softly in morning dew",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.62,
-          0.84,
-          0.9
+          0.99
         ]
       },
       {
-        "caption": "tall white fluted arch framing bright morning sky",
+        "caption": "ornate stone balustrade pillar veiled in drifting garden mist",
         "bbox": [
-          0.09,
-          0.04,
-          0.56,
-          0.34
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "climbing jasmine vines beside distant garden fountain",
+        "caption": "sun-dappled pale cobblestone terrace scattered with damp fallen petals",
         "bbox": [
-          0.18,
-          0.68,
-          0.6,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

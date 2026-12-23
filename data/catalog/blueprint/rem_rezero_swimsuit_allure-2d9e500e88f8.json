@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3220,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rem_rezero_swimsuit_allure",
     "characterId": "rem_rezero",
@@ -92,28 +92,28 @@
       {
         "caption": "foaming whitewave crest washing over pale seashells",
         "bbox": [
-          0.68,
-          0.12,
-          0.94,
-          0.56
+          0.61,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "distant tropical shoreline lined with sunlit palm trees",
         "bbox": [
-          0.18,
-          0.04,
-          0.44,
+          0.22,
+          0.01,
+          0.59,
           0.28
         ]
       },
       {
         "caption": "bright cumulus clouds floating above azure ocean horizon",
         "bbox": [
-          0.06,
-          0.68,
-          0.34,
-          0.96
+          0.22,
+          0.72,
+          0.59,
+          0.99
         ]
       }
     ]

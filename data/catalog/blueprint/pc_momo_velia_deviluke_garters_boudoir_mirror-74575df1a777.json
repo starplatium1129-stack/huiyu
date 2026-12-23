@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_momo_velia_deviluke_garters_boudoir_mirror",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19054,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_momo_velia_deviluke_garters_boudoir_mirror",
     "characterId": "momo_velia_deviluke",
@@ -15,13 +15,13 @@
     "action": "安静坐在床沿，一手轻撑柔软床垫，另一手轻拨妆盒银扣，目光斜向侧方镜面烛火",
     "timeOfDay": "深夜",
     "lighting": "多支暖金蜡烛投下柔和摇曳的阴影，镜面反射出层叠暖光",
-    "camera": "略高斜侧广角构图，透过前景烛台与玫瑰花瓣虚化取景",
+    "camera": "竖屏居中古典低光抓拍，金色暖光折射镜面与丝绒质感",
     "mood": "暧昧、优雅、柔和、私密",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R18",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "sitting_on_bed",
@@ -33,37 +33,40 @@
       "night"
     ],
     "promptTokens": [
-      "sitting on bed edge",
-      "looking sideways",
-      "off-camera gaze",
-      "canopy bed",
-      "gilded mirror",
-      "wax pillar candles",
-      "wooden vanity",
-      "silver jewelry box",
-      "perfume bottle",
-      "folded soft blanket",
-      "rose petals",
-      "brass hairpin",
-      "shadowed drapes",
-      "carved bedpost",
-      "amber reflections",
-      "candlelight",
-      "warm glow",
-      "violet shadows",
-      "wax smoke",
-      "intimate bedroom",
-      "romantic mood",
-      "velvety shadows",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "cinematic lighting",
-      "photo background"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "classic bedroom",
+      "night",
+      "bed edge",
+      "plum velvet",
+      "wooden jewelry box",
+      "silver clasp",
+      "gilded wall sconce",
+      "vanity mirror",
+      "flickering glow",
+      "wall molding",
+      "sitting",
+      "braced hand",
+      "touching clasp",
+      "side glance",
+      "looking away",
+      "poised calm",
+      "warm amber light",
+      "deep plum shadow",
+      "shallow depth of field",
+      "intimate elegance",
+      "soft reflection",
+      "candid framing",
+      "velvet texture",
+      "quiet night",
+      "no text"
     ],
-    "promptProse": "She sits gracefully along the edge of a plush canopy bed in a candlelit chamber, looking sideways toward dancing amber reflections inside a tall gilded dressing mirror. On the foreground wooden vanity sit a tarnished silver jewelry box, a cluster of glowing wax pillar candles, and a delicate glass perfume bottle catching warm highlights. Intimate evening clutter gathers nearby with a folded soft blanket resting near her feet, two fallen crimson rose petals, and a slender brass hairpin lying on the tabletop. To the left stands the ornate oval mirror glowing softly with bounced firelight, while deep shadowed drapes and a carved bedpost frame the quiet right background. Warm amber candlelight carves soft contours against velvety dark violet shadows as thin wisps of wax smoke curl upward from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She sits on the edge of a plush canopy bed, looking sideways toward amber candle reflections in a gilded mirror. A silver jewelry box, glowing wax pillar candles, and a glass perfume bottle sit on the foreground vanity. A folded soft blanket near her feet, fallen rose petals, and a brass hairpin add intimate clutter. The ornate oval mirror anchors the left side while shadowed drapes and a carved bedpost frame the right background. Golden candlelight meets velvety dark shadows with curling wax smoke in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits poised along the soft edge of a bed bracing one palm lightly against the mattress while delicate fingers flip the cool silver clasp of a wooden box, eyes glancing sideways toward shimmering golden reflections across the nearby vanity mirror. High overhead, ornate gilded sconces diffuse soft flickering amber warmth across antique cream wall molding. Dark shadowed curtains soften the edges into intimate boudoir depth. Along the lower foreground, smooth plum velvet stitching frames the ornate box resting quietly beside soft sheets. Rich golden taper radiance contrasts against deep cool plum shadows in an elegant vertical perspective with shallow depth of field.",
+    "animaCaption": "She sits calmly upon a plush bed edge inside a quiet antique-styled bedroom, bracing one hand while her fingers gently toy with the silver clasp of a wooden box. Her eyes drift playfully sideways toward flickering warm light echoed inside a classic vanity mirror. Ornate gilded sconces glow softly overhead across textured plaster molding. Rich velvet bedding and the gleaming box anchor the bottom edge cleanly. Warm golden glow balances deep evening shadows in an intimate vertical portrait with blurred background.",
     "negativeTokens": [
       "extra tail",
       "two tails",
@@ -82,36 +85,36 @@
     ],
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.86,
-      0.7
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ornate gilded mirror reflecting candlelight",
+        "caption": "ornate gilded wall sconce casting soft golden flame reflections",
         "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "pillar candles and glass perfume bottle on vanity",
+        "caption": "wooden jewelry box fastened with a gleaming silver clasp",
         "bbox": [
-          0.56,
-          0.72,
-          0.88,
-          0.95
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "silver jewelry box and fallen rose petals",
+        "caption": "soft dark plum velvet mattress edge lined with neat stitching",
         "bbox": [
-          0.66,
-          0.06,
-          0.88,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

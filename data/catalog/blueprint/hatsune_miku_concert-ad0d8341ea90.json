@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_concert",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 318,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hatsune_miku_concert",
     "title": "初音未来 · 璀璨巨蛋的星海舞台",
@@ -80,28 +80,28 @@
       {
         "caption": "sleek illuminated black stage monitor speaker edge",
         "bbox": [
-          0.68,
-          0.08,
-          0.98,
-          0.62
+          0.58,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "wireless glowing microphone lifted brightly in one hand",
         "bbox": [
-          0.28,
+          0.18,
+          0.66,
           0.56,
-          0.46,
-          0.7
+          0.99
         ]
       },
       {
-        "caption": "dramatic cyan and magenta volumetric spotlights cutting concert haze",
+        "caption": "dramatic cyan",
         "bbox": [
-          0.02,
-          0.04,
-          0.46,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

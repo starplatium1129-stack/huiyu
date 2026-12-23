@@ -1,45 +1,50 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_tea_strainer",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chen_qianyu_daily_tea_strainer",
     "title": "陈千语 · 茶叶沉下去的时候",
     "description": "茶台边，千语一手扶住壶盖，一手缓缓倾斜茶壶。热茶穿过小滤网落进杯子，她这次特意放慢了动作。",
     "promptTokens": [
-      "tea room",
-      "wooden stool",
-      "seated pose",
-      "clay teapot",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on stool",
+      "low wooden stool",
       "pouring tea",
-      "amber tea stream",
+      "clay teapot",
       "tea strainer",
-      "porcelain cup",
-      "rising steam",
-      "lowered gaze",
-      "steady hands",
-      "walnut tray",
-      "bamboo tongs",
-      "paper screens",
+      "ceramic teacup",
+      "amber tea",
+      "focused gaze",
+      "off-camera gaze",
+      "quiet tearoom",
       "afternoon sunlight",
-      "calm focus",
-      "meditative mood",
-      "side view",
-      "shallow depth",
-      "warm amber",
-      "hushed shadows",
-      "traditional calm",
-      "clean wood grain",
-      "quiet ritual",
-      "fantasy lounge"
+      "bamboo blinds",
+      "plaster wall",
+      "ceramic bud vase",
+      "green branch",
+      "rising steam",
+      "cedar table",
+      "woven floor mat",
+      "warm daylight",
+      "cool corner shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "serene ritual",
+      "natural texture"
     ],
-    "promptProse": "She sits composed on a low cedar stool inside a quiet timber tea corner, torso leaning thoughtfully over a smooth dark walnut tray. One hand steadies the clay teapot lid with careful poise while her other pours a delicate arc of luminous amber tea through a fine mesh strainer into a porcelain cup. Her serene gaze remains glued steadily to the rising wisps of fragrant steam and settling leaves. Filtered late-afternoon sunlight pours through pale sliding paper screens behind her, highlighting delicate ceramic glaze, bamboo tea tongs, and a faint curling shadow along the wooden wall. Warm amber tea tones and hushed neutral shadows evoke meditative precision.",
-    "animaCaption": "She sits calmly at a low wooden tea tray, steadying a clay teapot lid while pouring amber tea smoothly through a small strainer. Gentle wisps of steam curl upward into bright porcelain cups as her eyes watch the falling stream attentively. Warm afternoon sunlight glows softly through translucent sliding paper screens behind her. Bamboo utensils and folded cloth napkins rest neatly along the dark walnut tray edge. Rich amber liquid and hushed wood tones inspire serene afternoon focus.",
-    "camera": "calm tabletop side view centered on the amber tea stream, ceramic strainer, and steam",
-    "recommendedSize": "1536x960",
+    "promptProse": "She sits poised on a low raw-wood stool and leans slightly forward, one hand steadying the clay teapot lid while her other hand tilts the handle so amber tea pours smoothly through a fine strainer supported over a ceramic cup. Overhead, slim bamboo blind slats soften warm afternoon sunbeams crossing the pale plastered wall. Along the right edge, a slender ceramic bud vase holds a single leafy green branch beside rising wisps of fragrant steam. Below, warm cedar table planks edge down toward woven tatami-style floor matting bathed in golden light patches. Warm honeyed tea tones balance cool shaded cedar corners at a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Seated gracefully on a low timber stool, she steadies the clay teapot lid with one hand while pouring clear amber tea through a small strainer set over a cup. Overhead, pale slatted blinds filter bright afternoon light against the soft wall. Along the right margin, a narrow ceramic vase holds a single green twig above cedar planks and woven floor matting. Warm golden daylight meets cool quiet shadows in a crisp vertical composition with softly blurred vertical background depth and crisp natural textures.",
+    "camera": "竖构图右侧留白近景，聚焦茶桌手部动作与窗棂日光层次",
+    "recommendedSize": "1024x1536",
     "lighting": "gentle window light",
     "location": "基地休息区阳光安静的小茶室",
     "characterId": "chen_qianyu",
@@ -67,37 +72,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "clay teapot",
+        "caption": "slatted bamboo window blind filtering golden afternoon sunlight",
         "bbox": [
-          0.46,
-          0.42,
-          0.68,
-          0.6
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "porcelain cup",
+        "caption": "slender matte ceramic bud vase holding a single green twig",
         "bbox": [
-          0.62,
-          0.54,
-          0.78,
-          0.68
-        ]
-      },
-      {
-        "caption": "paper screens",
-        "bbox": [
-          0.1,
-          0.06,
+          0.21,
+          0.72,
           0.64,
-          0.36
+          0.99
+        ]
+      },
+      {
+        "caption": "folded linen tea cloth resting on the right corner of the table",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm cedar wood table edge bordering woven floor matting",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

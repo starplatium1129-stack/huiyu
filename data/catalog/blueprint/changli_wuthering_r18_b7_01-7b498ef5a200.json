@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1655,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_01",
     "title": "长离 · 听涛水阁棋盘旁的深夜对弈",
     "category": "主控骑乘",
     "characterId": "changli_wuthering",
     "description": "离火赤焰的绝对掌控。长离将华贵的红白羽衣长袍解开，跨坐在你的腰间。粉色极长秀发在炽热的气流中轻舞，那双含笑带挑衅的凤眸如秋水般动人，饱满雪白的大白兔在羽衣掩映下剧烈晃动。双手按在棋盘上，主动沉腰研磨，离火真气从肌肤缝隙中丝丝升腾——「棋差一着……便要任人宰割……不知漂泊者大人，打算如何惩罚输棋的老师呢？」",
-    "location": "临水观景阁·深夜",
-    "action": "斜倚在棋盘旁漆木榻上轻捏白玉棋子悬停于空，眼含笑意望向水阁外映月的波动莲池",
+    "location": "深夜月影映照的临水古风观景阁",
+    "action": "她斜倚在漆木矮榻旁的雕花木棋盘边，一手稳稳轻扶光滑榻沿，另一手轻捏一枚温润白玉棋子悬停于棋盘上方，眼含笑意望向水阁外映月的波动莲池。",
     "timeOfDay": "night",
     "lighting": "离火余烬提供暖色主光，水阁外池面映出微弱反光",
-    "camera": "cinematic wide three-quarter framing inside the open waterside pavilion, crimson lantern glow meeting serene moonlit ripples",
+    "camera": "宽幅横向古风夜景，人物居于画面右侧，左侧延展精致木格窗棂、微光纸灯笼与浮着荷叶的月下池水，浅景深诗意优雅。",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,35 +30,39 @@
       "open_clothes",
       "feathers"
     ],
-    "promptProse": "Cool midnight breezes glide gently through carved timber latticework framing an open waterside pavilion overlooking a misty lotus pond. Reclining gracefully sideways beside a low inlaid weiqi board resting on glossy dark cedar floorboards, she poises a smooth jade game stone lightly between two fingers above the crisp grid lines. Her refined, softly amused gaze lingers thoughtfully outward across rippling moonlit water rather than toward the lens. Glowing crimson paper lanterns, a bronze incense burner trailing thin curls of pearl smoke, and a half-filled celadon teapot anchor the serene interior. Deep indigo sky glimmers quietly over sweeping tiled eaves, blending intimate stillness with poised eastern elegance.",
+    "promptProse": "She reclines gracefully beside a low lacquered wooden game board, bracing one palm smoothly on the carved couch rail while her other fingers suspend a pale jade stone cleanly above the grid as she glances away toward the moonlit pond with a knowing smile. Polished wooden bowls holding neatly piled jade and slate stones sit steady on either corner of the dark timber board. Beyond the open lattice balcony, quiet ripples glide softly past broad lotus pads floating across mirror-dark water. Hanging oiled-paper lanterns shed delicate amber rings onto wet cedar posts along the outer veranda. Warm lantern gold balances frigid silver moonlight drifting off the pond surface, rendered in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "waterside pavilion",
-      "eastern fantasy architecture",
-      "midnight lotus pond",
-      "weiqi board game",
-      "jade game stone",
-      "reclining sideways",
-      "off-camera gaze",
-      "knowing serene smile",
-      "crimson paper lanterns",
-      "bronze incense burner",
-      "curling smoke wisps",
-      "celadon teapot",
-      "carved lattice screens",
-      "moonlit water ripples",
-      "tiled curved eaves",
-      "dark cedar floor",
-      "warm cool contrast",
-      "wide three-quarter angle",
-      "intimate stillness",
-      "misty background",
-      "soft amber glow",
-      "refined elegance",
-      "deep indigo night",
-      "painterly anime",
-      "delicate shading",
-      "crisp architectural detail",
-      "tranquil mood"
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on couch",
+      "holding game stone",
+      "looking sideways",
+      "knowing smile",
+      "composed poise",
+      "lacquered board",
+      "wooden pavilion",
+      "carved railing",
+      "lotus pond",
+      "moonlit water",
+      "paper lantern",
+      "cedar post",
+      "stone bowl",
+      "night",
+      "traditional interior",
+      "warm lantern gold",
+      "cool silver moonlight",
+      "serene contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "polished wood grain",
+      "water ripples",
+      "delicate grain",
+      "poetic stillness"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -83,7 +87,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines elegantly beside a dark wooden weiqi board inside an open waterside pavilion bathed in midnight calm. Holding a glossy white stone poised effortlessly between slender fingertips, she tilts her face subtly outward toward moonlit lotus ripples. Warm amber reflections from hanging crimson paper lanterns softly illuminate curled incense smoke and sculpted timber beams. A celadon teapot and shallow porcelain dish sit peacefully beside the smooth carved chessboard grid. Mist curls lazily along distant curved bridges beyond the railing, immersing the nocturnal game in poised, intimate tranquility.",
-    "compositionIntent": "group"
+    "animaCaption": "A candid wide horizontal night photograph shows her leaning poised beside a lacquered game board inside an open waterside pavilion, holding a smooth pale stone just above the wood grid while glancing thoughtfully toward a moonlit lotus pond. Two carved stone bowls sit steadily on opposite corners of the board near folded dark silk cushions. Beyond the cedar railing, dark water mirrors pale moonbeams and softly glowing paper lanterns hung beneath timber eaves. Warm golden lantern light contrasts delicately against cool midnight pond reflections, leaving a softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing oiled-paper lantern hanging steadily beneath dark cedar eaves",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "small lacquered bowl holding smooth pale jade stones on timber edge",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "calm patch of dark lotus leaves glistening under silver moonlight",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

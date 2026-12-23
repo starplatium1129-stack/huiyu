@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_rainy_bed_snuggle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2133,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "modernia_rainy_bed_snuggle",
     "characterId": "modernia",
@@ -12,46 +12,48 @@
     "title": "细雨午后的慵懒被窝",
     "category": "私密温存",
     "description": "绵密细雨敲打着昏暗温馨的卧室玻璃，她蜷缩在柔软厚被中，偏头安静看着窗玻璃上缓缓滑落的晶莹雨珠。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "窗外飘着细雨的昏暗温馨卧室",
-    "action": "安静蜷坐在松软的被窝里，下颌轻靠软枕，凝神望向玻璃上滑落的雨痕",
+    "action": "安静蜷坐在松软的被窝里，下颌轻靠软枕，凝神望向玻璃上滑落的雨痕。",
     "timeOfDay": "afternoon",
     "lighting": "阴雨天微冷的灰蓝自然光透过玻璃，与床头暖黄小夜灯形成极度惬意的冷暖对比",
-    "camera": "平视微俯斜角广角取景，借助前景雨窗反光与厚实被褥褶皱营造慵懒雨日氛围",
+    "camera": "竖构图平视微俯斜角，前景雨窗反光与厚实被褥褶皱营造慵懒雨日氛围",
     "mood": "慵懒、治愈、充满包裹感与安心静的阴雨午后",
-    "promptProse": "She curls comfortably beneath a thick soft blanket against stacked pillows, resting her chin lightly on the plush edge while gazing out toward raindrops sliding down the windowpane. A warm wooden bedside table sits nearby holding a glowing ceramic nightlight, a steaming mug of hot cocoa, and a small glass bowl of butter cookies. A folded linen cloth rests beside the lamp base alongside an open paperback novel and a pair of reading glasses laid down gently. To the left wide casement windows showcase overcast trees blurred behind rain streaks, on the right a framed botanical print hangs above a low chest, and warm cream walls soften the background corner. Cool overcast daylight contrasts cozily with golden nightlight warmth as rain droplets trace quiet lines across the glass, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
+    "promptProse": "She curls peacefully into the plush cloud-like bedding, resting her chin lightly atop a fluffy feather pillow while gazing dreamily across the dim room toward rain droplets sliding down the windowpane. Overhead, soft gray overcast daylight filters past sheer ivory curtains hung across a tall recessed bedroom window. Along the flanks, muted slate plaster walls catch quiet matte reflections beside a softly glowing ceramic bedside lamp. At the lower corners, deep rumpled folds of thick woven cotton duvet drape softly beside a small oak nightstand corner holding an open teacup. Cool rainy window light contrasts gently with warm bedside amber glow, framed vertically from a slightly elevated candid angle with shallow depth of field.",
     "promptTokens": [
-      "curled in bed",
-      "looking out window",
-      "off-camera gaze",
-      "soft blanket",
-      "stacked pillows",
-      "rainy windowpane",
-      "sliding raindrops",
-      "wooden bedside table",
-      "ceramic nightlight",
-      "hot cocoa mug",
-      "steam wisps",
-      "cookie bowl",
-      "folded linen cloth",
-      "open paperback book",
-      "reading glasses",
-      "casement window",
-      "blurred green trees",
-      "botanical print",
-      "cream bedroom wall",
-      "cool overcast light",
-      "warm nightlight glow",
-      "cozy rainy afternoon",
+      "1girl",
+      "solo",
+      "curled on bed",
+      "chin on pillow",
+      "looking at window",
+      "dreamy calm gaze",
+      "rainy afternoon bedroom",
+      "raindrops on glass",
+      "tall recessed window",
+      "sheer ivory curtains",
+      "overcast gray daylight",
+      "plush bedding",
+      "fluffy feather pillow",
+      "rumpled cotton duvet",
+      "slate plaster wall",
+      "ceramic bedside lamp",
+      "oak nightstand corner",
+      "ceramic teacup",
+      "cool rainy light",
+      "warm amber glow",
+      "vertical composition",
       "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "healing mood",
-      "photo background"
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cozy lazy mood",
+      "soft diffused light",
+      "quiet interior",
+      "restful rain day"
     ],
     "negativeTokens": [],
-    "animaCaption": "She curls under a thick soft blanket amidst stacked pillows, gazing gently out toward raindrops tracing paths down the windowpane. A wooden bedside table holds a glowing ceramic nightlight, a steaming cocoa mug, and a small bowl of cookies. A folded linen cloth, an open paperback book, and resting reading glasses add quiet afternoon clutter beside the lamp. Rain-streaked casement windows show blurred trees on the left, a botanical print hangs on the right, and cream walls frame the background. Cool gray rainlight offsets warm amber nightlight as water droplets slide slowly, shot from a slightly elevated wide angle.",
+    "animaCaption": "Curled cozily inside soft rumpled bedding on a rainy afternoon, she rests her chin gently on a fluffy pillow while watching raindrops trace slowly down the window glass. Sheer ivory curtains hang across the tall gray-lit window filling the upper frame. Lower corners hold thick cotton duvet folds opposite a warm bedside wooden table edge. Cool overcast rain light balances gentle amber lamplight in a vertical candid perspective with soft natural depth and shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +71,37 @@
     ],
     "nsfwProse": "She wears a soft pale-grey ribbed knit off-shoulder sweater dress with relaxed long sleeves exposing her bare collarbone and shoulders.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a steaming cocoa mug and glowing ceramic nightlight on a wooden table",
+        "caption": "tall rain-streaked bedroom window framed by sheer ivory curtains",
         "bbox": [
-          0.5,
-          0.7,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "rain-streaked casement windows revealing blurred overcast trees",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.54,
-          0.3
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a framed botanical print hanging gently above a low wooden chest",
+        "caption": "thick rumpled cotton duvet folds gathered softly across bed",
         "bbox": [
-          0.12,
-          0.72,
-          0.44,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small oak nightstand corner holding warm ceramic lamp",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

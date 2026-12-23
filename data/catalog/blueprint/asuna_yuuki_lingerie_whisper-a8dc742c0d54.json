@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_yuuki_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3308,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asuna_yuuki_lingerie_whisper",
     "characterId": "asuna_yuuki",
@@ -14,7 +14,7 @@
     "location": "湖畔小木屋温暖的原木阳台",
     "timeOfDay": "黄昏入夜",
     "lighting": "屋内透过格窗溢出的暖橙色炉火光映亮摇椅与杯沿，湖面笼罩在静谧靛蓝暮色中",
-    "camera": "斜侧微低机位，拉出木质栏杆与远方湖光山色层次",
+    "camera": "竖幅露台人像构图，略偏侧面的平视近景，借夕湖暮色与原木暖光打造治愈浅景深。",
     "mood": "温馨、安心、归家般的松弛与眷恋",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄昏入夜的湖畔小木屋阳台上，她安然坐在木质摇椅里双手轻捧冒热气的热可可，侧首望向湖面波光柔和微笑。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -44,38 +44,39 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting in rocking chair",
-      "holding warm mug",
-      "hot cocoa",
-      "looking at lake",
+      "1girl",
+      "solo",
+      "sitting",
+      "rocking chair",
+      "holding mug",
       "off-camera gaze",
-      "serene gentle smile",
-      "lakeside cabin veranda",
-      "wooden rocking chair",
-      "cedar side table",
-      "glass oil lantern",
-      "wooden coasters",
-      "woven throw",
-      "dried pine needles",
-      "brass matchbox",
-      "timber railing",
-      "hearth-lit windows",
-      "spruce tree branches",
-      "mist-veiled mountains",
-      "glassy indigo lake",
-      "dusk twilight",
-      "warm amber firelight",
-      "cool dusk blue",
-      "rising steam wisps",
-      "cozy comforting mood",
-      "candid angled framing",
+      "ceramic mug",
+      "lakeside balcony",
+      "log cabin",
+      "twilight",
+      "cedar eaves",
+      "lavender sky",
+      "iron lantern",
+      "golden flicker",
+      "pine railing",
+      "calm lake",
+      "gentle smile",
+      "evening breeze",
+      "warm lantern glow",
+      "cool twilight blue",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "cozy stillness",
       "shallow depth of field",
-      "fantasy cabin",
-      "peaceful evening"
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She settles peacefully into a curved wooden rocking chair on a lakeside cabin veranda, cupping a warm ceramic cocoa mug while directing her serene gaze across the twilight lake. A small round cedar side table holding a glowing glass oil lantern, stacked coasters, and a folded woven throw over the armrest frame her spot. Dried pine needles, a brass matchbox, and weathered deck grain lend rustic detail. On the left frosted paned windows glow amber from a hearth inside, on the right dark spruce branches overhang the quiet timber railing, and in the background mist-veiled mountains reflect cleanly across glassy indigo water. Warm fireplace spill contrasts tenderly with cool dusk lake blues as delicate cocoa steam rises into the crisp evening air, captured from a candid angled viewpoint.",
-    "animaCaption": "She relaxes in a wooden rocking chair on a cabin veranda, holding a warm cocoa mug while looking calmly across the twilight lake. A cedar side table holds an oil lantern, coasters, and a folded throw hangs on the chair arm. Dried pine needles, a brass matchbox, and weathered deck grain add rustic charm. Warm hearth-lit windows glow on the left, spruce boughs hang over the right railing, and misty mountains reflect in dark lake water behind. Amber firelight contrasts with cool dusk blues and rising steam from a candid angle.",
+    "promptProse": "She settles gently into a carved wooden rocking chair along the cabin balcony, both hands cradling a steaming glazed ceramic mug of cocoa while her warm smiling gaze turns sideways off-camera toward the tranquil twilight lake. Overhead, rough-hewn cedar roof eaves frame soft ribbons of cooling indigo and faint lavender spreading smoothly across the dusk sky. Calm evening air drifts quietly over timber cabin siding as distant pine shorelines dissolve softly into misty twilight horizons. Near the lower corners, a wrought-iron balcony lantern radiates warm golden flicker on the left beside weathered pine deck railings overlooking glassy evening water on the right. Cozy golden lantern warmth contrasts tenderly with cool twilight lake blues, shot from a candid vertical side angle with shallow depth of field.",
+    "animaCaption": "In a tender vertical dusk portrait, she rests comfortably in a timber rocking chair on a lakeside balcony, cradling a warm ceramic cocoa mug with both hands while smiling sideways off-camera across the quiet water. Rough cedar eaves span the upper frame beneath calm twilight blues fading gently into soft lavender clouds. Below, a glowing wrought-iron lantern illuminates the left corner opposite weathered pine railings facing glassy dusk ripples. Warm amber lantern light balances cool lakeside shadows through a candid side angle and silky shallow depth of field.",
     "nsfwTokens": [
       "white silk slip dress",
       "red ribbon trim",
@@ -87,37 +88,37 @@
     "nsfwProse": "She wears an ivory mulberry-silk slip dress accented with scarlet satin ribbon trim beneath a soft knit shawl draped across her shoulders.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "round cedar side table holding a glowing glass oil lantern and brass matchbox",
+        "caption": "warm timber cabin eaves silhouetted cleanly against twilight sky",
         "bbox": [
-          0.54,
-          0.66,
-          0.9,
-          0.94
-        ]
-      },
-      {
-        "caption": "warm hearth-lit paned cabin windows glowing amber along the left timber wall",
-        "bbox": [
-          0.06,
-          0.02,
-          0.62,
-          0.28
-        ]
-      },
-      {
-        "caption": "dark spruce branches overlooking the quiet twilight lake and misty mountains behind",
-        "bbox": [
-          0.08,
-          0.64,
-          0.42,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "wrought-iron balcony lantern casting gentle golden flame flicker",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "weathered pine balcony railing overlooking calm dusk lake water",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

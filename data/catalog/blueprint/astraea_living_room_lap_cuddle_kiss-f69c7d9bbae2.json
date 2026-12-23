@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_living_room_lap_cuddle_kiss",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2211,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "astraea_living_room_lap_cuddle_kiss",
     "characterId": "astraea",
@@ -12,82 +12,84 @@
     "title": "阿斯特蕾亚 · 客厅毛毯间的暖夜小憩",
     "category": "私密温存",
     "description": "温馨起居室里台灯昏黄，她安静地侧靠在沙发旁的厚绒地毯上，纯白双翼柔顺地铺在软毯边缘，目光停留在暖光下的热可可杯上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "舒适沙发旁的温暖毛绒客厅地毯",
     "action": "坐靠在厚实绒毯与沙发边缘，指尖轻触温热抱枕，目光安静地落向茶几上的陶杯",
     "timeOfDay": "night",
     "lighting": "落地暖灯散发琥珀柔晕，客厅窗外夜色深沉宁静",
-    "camera": "略低视角的斜侧广角构图，带出地毯绒面与双翼舒展线条",
+    "camera": "竖幅居家暖光人像构图，低机位柔和侧拍，以浅景深温柔虚化绒毯毛流与暖黄背景。",
     "mood": "温暖、安心、柔和治愈的居家夜晚氛围",
-    "promptProse": "She rests seated on the plush living-room rug leaning against the edge of the cushioned sofa, gazing softly sideways toward a steaming ceramic mug on the low coffee table. A soft knit blanket drapes loosely across the sofa arm beside a brass floor lamp and a stack of cozy throw pillows. A forgotten TV remote, a small bowl of mixed nuts, and an open sketchbook add warm everyday living clutter. On the left, a low bookshelf supports framed snapshots, while on the right sheer curtains cover a darkened balcony window glowing faintly in the background. Warm amber floor-lamp light contrasts against cool indigo evening shadows as delicate steam curls upward from the mug, photographed from a slightly low three-quarter wide view.",
+    "promptProse": "She settles warmly against the cushioned base of the sofa wrapped beside thick plush throws, her fingertips resting delicately atop a soft accent pillow as her serene gaze drifts off-camera toward the ceramic cup on the low table. Overhead, a pleated fabric floor-lamp shade washes warm honey light smoothly across muted beige wall textures during the quiet evening. Soft curved sofa shadows cradle the restful living room corner with an inviting sense of stillness and warmth. Across the lower foreground, a hand-thrown stoneware mug rests safely atop a wooden coaster to the left beside thick cream wool rug fibers pooling on the right. Rich golden lamp warmth balances cool dusk slate shadows, framed from a candid low vertical angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on rug",
-      "leaning on sofa",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning against sofa",
+      "looking away",
       "off-camera gaze",
-      "plush rug",
-      "cushioned sofa",
-      "soft knit blanket",
-      "brass floor lamp",
-      "throw pillows",
-      "ceramic mug",
-      "rising steam",
-      "coffee table",
-      "tv remote",
-      "nut bowl",
-      "open sketchbook",
-      "low bookshelf",
-      "framed snapshots",
-      "sheer curtains",
-      "balcony window",
-      "amber lamplight",
-      "indigo shadows",
-      "lighting contrast",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "cozy living room"
+      "living room",
+      "night",
+      "soft pillow",
+      "woven throw",
+      "floor lamp",
+      "pleated shade",
+      "beige wall",
+      "stoneware mug",
+      "oak coaster",
+      "cream wool rug",
+      "hardwood floor",
+      "cozy stillness",
+      "warm honey light",
+      "cool dusk shadows",
+      "low side angle",
+      "candid realism",
+      "portrait framing",
+      "plush textures",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on the plush rug leaning against the sofa, looking sideways at a steaming ceramic mug. A soft knit blanket drapes over the sofa arm beside a brass floor lamp and throw pillows. A TV remote, a nut bowl, and an open sketchbook scatter naturally on the low coffee table. A bookshelf holds framed snapshots on the left, while darkened balcony curtains glow faintly on the right background. Amber floor-lamp light meets cool evening shadows as mug steam curls in a slightly low three-quarter wide shot.",
+    "animaCaption": "In a cozy vertical portrait, she sits nestled against the lower sofa cushions beside thick woven throws, fingertips touching a plush pillow while gazing quietly off-camera toward a warm cup on the table. A pleated lamp shade high overhead bathes muted evening walls in mellow amber light. Below, a textured stoneware mug rests solidly on an oak coaster opposite thick folds of cream wool rug along the hardwood floor. Soft golden lamplight contrasts gently against cool dusk shadows through a candid low side angle and creamy shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.24,
-      0.88,
-      0.66
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low coffee table with steaming ceramic mug",
+        "caption": "warm pleated floor lamp shade glowing softly against dusk wall",
         "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "low bookshelf with framed snapshots on left",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.02,
-          0.86,
-          0.22
+          0.96
         ]
       },
       {
-        "caption": "darkened balcony window behind sheer curtains",
+        "caption": "hand-thrown stoneware mug resting firmly on oak coaster",
         "bbox": [
-          0.06,
-          0.68,
-          0.46,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush cream wool rug piling thickly beside sofa base",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_mating_press_thermal_heat_squirt",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1810,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alice_r18_mating_press_thermal_heat_squirt",
     "title": "爱丽丝 · 粉色微光静室夜憩",
@@ -17,9 +17,9 @@
     "action": "蜷坐在松软靠垫旁轻倚床畔，低头凝望暖色夜灯与茶杯热气",
     "timeOfDay": "深夜",
     "lighting": "温润粉橘氛围灯晕染白墙，与窗外深邃午夜蓝形成梦幻对比",
-    "camera": "略高斜侧广角，前景纱帘与枕面柔和虚化",
+    "camera": "竖构图低角度侧拍，串连柔粉夜光壁面、蓬松靠垫与床畔温茶热雾",
     "mood": "梦幻温馨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -43,34 +43,40 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "curling up",
-      "leaning against cushions",
-      "looking down",
-      "cozy bedroom",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "quiet bedroom",
+      "late night",
+      "curled seated",
+      "leaning on bed",
       "plush cushions",
-      "rose-tinted glass lamp",
-      "porcelain mug",
-      "rising steam",
-      "folded soft blanket",
-      "ceramic saucer",
-      "open storybook",
-      "crystal coaster",
-      "linen creases",
-      "sheer drapes",
-      "arched night window",
-      "indigo night sky",
-      "dust motes",
-      "warm rose-amber glow",
-      "cool twilight shadows",
-      "dreamy bokeh",
-      "soft atmospheric contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "gentle dreamlike mood",
-      "photo background"
+      "downcast gaze",
+      "off-camera gaze",
+      "ambient pink glow",
+      "ceiling molding",
+      "ceramic teacup",
+      "warm steam",
+      "nightstand",
+      "cool lavender shadows",
+      "drawn curtains",
+      "serene rest",
+      "soft atmosphere",
+      "blush nightlight",
+      "intimate calm",
+      "cozy textures",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "muted night",
+      "warm-cool contrast",
+      "peaceful silence",
+      "soft highlights",
+      "warm tea",
+      "nocturnal mood",
+      "cinematic indoor"
     ],
-    "promptProse": "She curls comfortably against plush velvet cushions beside a cozy wooden bed late at night, looking down quietly at a warm rose-tinted glass lamp glowing softly on her nightstand. In the foreground sit a delicate porcelain mug emitting gentle steam, a folded soft blanket layered across the mattress edge, and a small folded silk cord resting neatly beside a ceramic saucer. Lived-in calm details include an open fairy-tale storybook with turned pages, faint light sparkles bouncing off a crystal coaster, and soft creases gathered across crisp bed linens. Sheer pink-washed drapes frame the left wall, while a tall arched window reveals deep indigo night skies across the right background. Warm rose-amber glow blends softly against cool twilight shadows as delicate dust motes drift upward, framed in a slightly elevated three-quarter candid wide shot with dreamy bokeh.",
+    "promptProse": "She sits curled comfortably beside plush cushions leaning gently against the side of the bed, her lowered gaze resting serenely on a glowing night lamp and curling ribbons of warm tea steam. Overhead, soft rose-tinted ambient glow washes peacefully across smooth matte ceiling molding inside the hushed nighttime room. Subtle lavender shadows and softly drawn curtains enclose both sides without disturbing the quiet midnight stillness. Along the bottom margin, thick cream cushion folds sit neatly opposite a small ceramic teacup steaming gently atop a low nightstand. Warm blush nightlight balances cool lavender shadows in a candid vertical perspective rendered with shallow depth of field.",
     "negativeTokens": [
       "1boy",
       "lower body",
@@ -84,40 +90,40 @@
       "collarbone"
     ],
     "nsfwProse": "Framed cleanly from the chest up on soft pink-lit bedding, bare shoulders and collarbone glow under warm lamplight.",
-    "animaCaption": "She curls against plush cushions beside a cozy bed at night, looking down at a glowing rose-tinted glass lamp. A steaming porcelain mug, a folded soft blanket, and a ceramic saucer rest cleanly across the foreground. An open storybook, a crystal coaster, and soft linen creases add tender lived-in atmosphere. Pink-washed sheer drapes frame the left wall, while an arched window shows indigo night skies on the right. Warm rose-amber light meets cool twilight shadows in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "animaCaption": "A serene late-night vertical portrait shows her curled softly against plump cushions beside a quiet bed, gazing thoughtfully downward. Soft rose ambient light glows peacefully across the room while faint steam rises from a warm ceramic teacup nearby. Cool lavender nocturnal shadows soften both quiet edges along neatly drawn curtains beside the silent bed. Overstuffed cream cushions and delicate curling tea steam atop the low nightstand anchor the lower plane in soft blush lighting and creamy shallow focus.",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.86,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a glowing rose-tinted glass lamp on the bedside table",
+        "caption": "soft blush ambient glow diffusing cleanly across matte ceiling molding",
         "bbox": [
-          0.34,
-          0.08,
-          0.68,
-          0.28
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a folded soft blanket and open storybook on the bed",
+        "caption": "overstuffed cream cushion resting firmly against padded bed framing",
         "bbox": [
-          0.64,
-          0.44,
-          0.92,
-          0.84
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "an arched night window framing deep indigo twilight sky",
+        "caption": "round ceramic teacup radiating faint wisps of warm steam",
         "bbox": [
-          0.06,
-          0.7,
-          0.6,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_haruno_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3319,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yukinoshita_haruno_swimsuit_allure",
     "characterId": "yukinoshita_haruno",
@@ -81,7 +81,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "teak table with frosted drink and cordless lantern",
+        "caption": "teak table with frosted drink",
         "bbox": [
           0.54,
           0.67,

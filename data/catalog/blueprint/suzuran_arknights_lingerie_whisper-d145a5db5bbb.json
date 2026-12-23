@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3248,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "suzuran_arknights_lingerie_whisper",
     "characterId": "suzuran_arknights",
-    "title": "铃兰 · 破晓阳光疗养房的向日葵晨光",
+    "title": "阳光疗养房的向日葵晨光",
     "category": "私密内衣",
-    "action": "乖巧端坐在柔软毛垫单人沙发里，双手轻拢膝前，双眼温柔地望向窗台上被晨光照亮的金色花瓣。",
+    "action": "乖巧端坐在柔软毛垫单人沙发里，双手轻拢膝前，双眼温柔望向窗台上被晨光照亮的金色花瓣。",
     "location": "窗台摆满向日葵与金盏花的阳光疗养房",
     "timeOfDay": "晨光如蜜的破晓时分",
     "lighting": "破晓金暖阳光斜照进花窗，把花瓣与柔软靠垫染出温柔蜜糖色泽",
-    "camera": "沙发斜侧前方平视微低取景，借前景虚化的向日葵叶片烘托纯真暖意",
+    "camera": "竖屏略低斜侧抓拍，借前景虚化的向日葵叶片烘托纯真暖意，浅景深。",
     "mood": "纯真、温柔、充满治愈感与破晓希望",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "晨光如蜜的破晓阳光疗养房里，她安稳端坐在铺着软垫的单人沙发里，双手轻轻合放在膝前，侧首望向窗台盛开的向日葵。",
     "outfitId": "sunflower_cotton_nightgown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,40 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "seated",
-      "cushioned armchair",
-      "sunlit conservatory",
-      "looking away",
-      "off-camera gaze",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "sunroom",
+      "cream armchair",
       "sunflowers",
       "marigolds",
-      "glass pitcher",
-      "porcelain mug",
-      "dried petals",
-      "round side table",
-      "folded blanket",
-      "flowerpots",
-      "botanical charts",
-      "arched glass panes",
-      "misty sunrise",
-      "honeyed dawn light",
-      "cool corners",
-      "floating pollen",
-      "gentle smile",
-      "pure warmth",
-      "healing mood",
-      "low angle",
-      "diagonal framing",
-      "candid composition",
-      "shallow depth of field",
-      "cinematic softness",
-      "serene"
+      "sunny window",
+      "whitewashed wall",
+      "terracotta pot",
+      "ceramic planter",
+      "green leaves",
+      "golden petals",
+      "seated pose",
+      "folded hands",
+      "side glance",
+      "candid framing",
+      "cheerful light",
+      "airy warmth",
+      "morning sun",
+      "soft bokeh",
+      "innocent mood",
+      "floral sill",
+      "clean interior",
+      "bright calm",
+      "warm gold",
+      "peaceful morning",
+      "natural glow",
+      "fresh charm"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated neatly upon a thick pale cushioned armchair inside the sunlit conservatory room, she turns her serene gentle gaze off-camera toward bright yellow sunflowers blooming along the wide sill while resting both hands quietly together near her lap. Positioned across the small round side table beside her sit a clear glass pitcher of lemon water, a warm porcelain mug, and a tiny painted ceramic dish holding dried petals. Fallen sunflower seeds, faint watering droplets across painted wood, and a softly creased folded blanket lend quiet comfort. Lush flowerpots crowded with marigolds line the sunlit left window, cream plaster walls hold framed botanical charts on the right, and arched glass panes reveal misty golden dawn outside in the background. Soft honeyed sunrise light washes cool indoor corners as fine pollen dust drifts gently inside a low diagonal candid frame.",
-    "animaCaption": "Seated peacefully on a thick cushioned armchair inside a bright conservatory, she gazes gently off-camera toward blooming sunflowers on the sill with her hands resting softly together. A glass pitcher, warm porcelain mug, and small dish of petals sit on the round side table. Scattered seeds, damp wood droplets, and a folded blanket add cozy charm. Potted marigolds crowd the left window, framed charts hang right, and misty sunrise glows beyond arched glass behind. Honeyed morning light floats tiny pollen dust across a low diagonal candid shot.",
+    "promptProse": "She sits tidily atop a cushioned cream armchair, gathering both hands softly together near her lap while looking warmly sideways toward bright golden sunflowers glowing along the sunlit windowsill. High above, tall pale-framed glass windows invite clear cheerful morning light flooding across clean whitewashed plaster walls. Along the lower left corner, broad green sunflower leaves catch soft golden edge light beside a terracotta flower pot rim. At the lower right margin, bright marigold blossoms peek cheerfully from a small glazed ceramic planter bathed in sunlight. Radiant golden morning sunshine balances fresh airy pale interior tones in a vertical candid angle with gentle shallow depth of field.",
+    "animaCaption": "Seated neatly in a plush cream armchair, she folds her hands calmly while gazing warmly toward sunlit golden sunflowers by the window. Tall airy glass panes overhead flood pale plaster walls with bright cheerful morning light. Broad green sunflower leaves glow warmly at the lower left beside a clay pot edge. Vibrant orange marigolds rest tidily inside a small glazed planter along the lower right. Bright natural sunbeams fill the gentle room in a cheerful vertical shallow-focus frame.",
     "nsfwTokens": [
       "yellow nightgown",
       "cotton dress",
@@ -83,37 +85,37 @@
     "nsfwProse": "She wears a modest pale-yellow double-layer cotton nightgown trimmed with crocheted white daisies along the neckline and wide ruffled hem, tailored open at the back for her nine tails.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "potted sunflowers and marigolds glowing on a wide sill",
+        "caption": "tall pale-framed sunroom window glowing with cheerful morning daylight",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.28
-        ]
-      },
-      {
-        "caption": "a round side table with a glass pitcher and warm mug",
-        "bbox": [
-          0.58,
-          0.62,
-          0.88,
-          0.88
-        ]
-      },
-      {
-        "caption": "arched glass panes glowing softly with misty sunrise",
-        "bbox": [
+          0.01,
           0.04,
-          0.68,
-          0.56,
-          0.98
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "broad sunlit green sunflower leaf emerging beside terracotta pot",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "bright golden marigold blossoms inside small glazed ceramic planter",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

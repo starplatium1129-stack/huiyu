@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_dorm_cozy_budget_glasses",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 916,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "蜷坐在布艺沙发柔软角落里怀抱绒面抱枕，微微偏头望向暖橘落地灯散开的柔光，一脸放松惬意。",
-    "camera": "微低斜侧近景，借前方矮茶几与手账本营造温暖包裹感",
+    "action": "蜷坐在布艺沙发柔软角落里怀抱绒面抱枕，微微偏头望向暖橘落地灯散开的柔光，一脸放松惬意",
+    "camera": "竖屏微低斜侧抓拍，借前方矮茶几与手账本营造温暖包裹感",
     "category": "居家生活",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,39 +20,40 @@
     "mood": "慵懒、安心、结束忙碌日程后的彻底放松",
     "negativeTokens": [],
     "outfitId": "budget_cozy_no_mug",
-    "promptProse": "She curls comfortably into the plush corner of an upholstered dormitory sofa, hugging a soft throw pillow loosely while turning her relaxed drowsy gaze toward the warm floor lamp glowing gently off-camera. A low wooden side table beside her holds a steaming ceramic mug of hot cocoa, a closed leather-bound budget planner, and a compact desk calculator. A tiny knitted coaster, stray clipped receipt slips, a capped ballpoint pen, and an extra folded blanket corner add cozy lived-in warmth. On the left sheer dark curtains frame faint blue distant city lights, on the right simple floating shelves display neat binders and tiny plants, and in the background a softly lit bedroom corner rests calmly in shadow. Warm amber lamplight contrasts gently with cool midnight window blue as faint cocoa steam drifts lazily upward, captured from a candid angled view.",
+    "promptProse": "She curls contentedly inside a soft fabric sofa corner, hugging a plush velvet cushion tightly against her chest while tilting her head peacefully toward mellow orange light radiating from a nearby floor lamp. Above her, smooth cream plaster walls absorb broad golden arcs drifting gently across calm evening shadows. At the lower left, a neat open budget planner rests undisturbed atop a low wooden coffee table edge. At the lower right, textured beige upholstery folds softly beside bundled fleece blankets radiating quiet comfort. Warm glowing amber light softens mild twilight room tones in a cozy vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "curled up on sofa",
-      "hugging throw pillow",
-      "relaxed drowsy smile",
-      "looking sideways",
-      "off-camera gaze",
-      "cozy student dorm",
-      "plush upholstered sofa",
-      "wooden side table",
-      "steaming cocoa mug",
-      "closed budget planner",
-      "desk calculator",
-      "knitted coaster",
-      "clipped receipt slips",
-      "ballpoint pen",
-      "folded blanket",
-      "sheer window curtains",
-      "distant city lights",
-      "floating wall shelves",
-      "neat binders",
-      "warm floor lamp",
-      "late night break",
-      "warm amber lighting",
-      "cool midnight blue",
-      "rising steam wisps",
-      "comforting restful mood",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "curled up",
+      "sitting",
+      "hugging pillow",
+      "looking away",
+      "relaxed",
+      "content",
+      "indoor",
+      "dorm room",
+      "living corner",
+      "night",
+      "sofa",
+      "floor lamp",
+      "amber glow",
+      "open planner",
+      "budget book",
+      "low table",
+      "beige cushion",
+      "fleece throw",
+      "cozy",
+      "warm light",
+      "quiet",
+      "peaceful",
+      "homey",
       "shallow depth of field",
-      "slice of life",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "dormitory",
       "bedroom",
@@ -69,39 +70,39 @@
     "title": "早濑优香 · 沙发夜灯下的账簿与可可",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She curls into a plush upholstered dorm sofa hugging a throw pillow, gazing sleepily toward the glowing floor lamp. A wooden side table holds a steaming cocoa mug, closed budget planner, and desk calculator. A knitted coaster, clipped receipts, pen, and folded blanket corner add cozy realism. Sheer curtains reveal distant city lights left, tidy shelves hold binders right, and a dim corner recedes behind. Warm amber light meets cool midnight window blue and rising steam from a candid angle.",
+    "animaCaption": "She tucks happily into a cozy dorm sofa corner late at night, hugging a soft velvet pillow while turning peacefully toward golden light glowing softly from a tall floor lamp. Warm luminous fabric lampshade rays wash gently down smooth cream walls high overhead. An open budget planner sits calmly at bottom left beside beige fabric cushions on the right. Rich honeyed lamplight offsets gentle night shadows in a comforting vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.9,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden side table holding a steaming cocoa mug, closed planner, and calculator",
+        "caption": "warm glowing fabric floor lamp shade radiating honeyed light across ceiling",
         "bbox": [
-          0.56,
-          0.62,
-          0.9,
-          0.94
-        ]
-      },
-      {
-        "caption": "glowing warm floor lamp beside sheer curtains showing city lights on the left",
-        "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.28
-        ]
-      },
-      {
-        "caption": "floating wall shelves holding tidy binders and small potted plants on the right",
-        "bbox": [
-          0.1,
-          0.7,
-          0.48,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "an open neatly written budget planner resting cleanly on a low table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush beige fabric sofa cushions wrapped warmly with soft fleece throw",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

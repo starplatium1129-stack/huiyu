@@ -1,36 +1,56 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_sword_rest",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 725,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在横放的巨剑上晃腿",
-    "camera": "full body",
+    "action": "轻松坐在横置于荒原碎石间的巨型古剑剑身平刃上，双腿轻垂微微轻晃，单手轻撑剑脊仰望灼热落日余晖。",
+    "camera": "宽幅荒原侧景，熔金夕阳染红铁锈断剑与冷青晚云，浅景深虚化辽阔遗迹。",
     "category": "塔罗斯科幻",
     "characterId": "laevatain_arknights",
     "description": "插满断裂武器的试炼场巨石之上，莱万汀大咧咧地坐在横放的宽刃巨剑上晃动着修长的双腿，尾巴在身后欢快地摆动。看到你走过来，她拍了拍身旁的剑身——「喂！管理员！站着不累吗？过来坐在这把大剑上，结实得很，绝对塌不了！」",
     "id": "laevatain_arknights_sword_rest",
     "lighting": "embers and dusk",
-    "location": "塔罗斯旧战场",
+    "location": "晚霞满天的塔罗斯旧战场剑冢岩地",
     "mood": "战后宁静",
     "negativeTokens": [],
     "outfitId": "obsidian_formal_gown",
-    "promptProse": "Laevatain swings her legs from the broad sword resting across a boulder, patting the space beside her for the approaching viewer. Ember light flickers among the broken weapons in the dusk.",
+    "promptProse": "She sits effortlessly astride the broad flat blade of a colossal resting greatsword laid horizontally across gravelly earth, swinging her legs gently above dry dust with one palm braced on cool iron while gazing calmly toward glowing dusk skies. Scattered ancient sword silhouettes jut diagonally across hushed amber hills softened by gentle drifting evening wind. Burnt umber earth and weathered sandstone fragments catch thick crimson streaks radiating beneath low horizon clouds. Distant rocky mesas dissolve slowly into cool muted violet haze stretching beyond the quiet memorial ground. Warm fiery twilight glow contrasts cool slate-violet ridge shadows in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "sword",
-      "broken weapons",
-      "training ground",
-      "dusk",
-      "full body",
-      "swinging legs",
-      "patting seat",
-      "boulder",
-      "ember glow"
+      "ancient battlefield",
+      "sword graveyard",
+      "massive blade",
+      "seated pose",
+      "legs dangling",
+      "hand on steel",
+      "off-camera gaze",
+      "looking sideways",
+      "serene rest",
+      "rusted swords",
+      "gravelly earth",
+      "sandstone shards",
+      "crimson dusk",
+      "violet horizon",
+      "rocky mesas",
+      "evening wind",
+      "warm cool contrast",
+      "golden sunset",
+      "cool slate cloud",
+      "vast solitude",
+      "melancholic beauty",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "quiet twilight",
+      "weathered iron",
+      "high detail"
     ],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "battlefield",
       "dusk",
@@ -39,7 +59,42 @@
       "endfield"
     ],
     "timeOfDay": "黄昏",
-    "title": "莱万汀 · 剑冢小憩",
-    "animaCaption": "She sits on the sword across the boulder and pats the space beside her for the approaching viewer."
+    "title": "莱瓦汀 · 剑冢黄昏的片刻休憩",
+    "animaCaption": "She rests relaxed atop the broad flat steel spine of a massive sword resting across dusty earth, legs dangling lightly while one braced hand steadies her posture as she watches radiant dusk skies unfold. Dozens of weathered monumental blades punctuate tranquil barren hills bathed in burnt gold sunset light. Far rock spires and sweeping cloud strata drift quietly into cool lavender evening shadow. Warm crimson dusk contrasts muted violet stone inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a cracked weathered basalt boulder resting quietly among dry scrub grass",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a tilted rusted ancient sword hilt embedded deeply inside gravelly dirt",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a dramatic stratum of burnt-amber dusk clouds drifting across high twilight skies",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_r18_b6_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 98,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yatogami_tohka_r18_b6_03",
-    "title": "夜刀神十香 · 来禅毕业后制服拉链撑崩的更衣事故",
+    "title": "夜刀神十香 · 晨光镜前的鼓腮小憩",
     "category": "更衣事故",
     "characterId": "yatogami_tohka",
     "description": "因为吃了太多面包导致身材过于丰腴，穿制服时侧边拉链啪的一声整条崩开。十香双手撑在穿衣镜上，制服衬衫和百褶裙彻底裂开，雪白宏伟的巨乳完全弹跳出来，裙摆卡在大腿上露出被勒紧的小熊胖次。她委屈万分地回头——「士道！十香真的没有吃胖！……快用灵力帮我把衣服修好啦！」",
-    "location": "十香房间更衣镜前·早晨",
-    "action": "撑穿衣镜塌腰回眸制服崩裂双乳弹出，裙卡大腿露小熊胖次，委屈嘟嘴跺脚",
+    "location": "早晨阳光明亮的卧室穿衣镜旁",
+    "action": "轻轻靠在穿衣镜旁的木柜边缘，双手轻扶台面，微鼓着脸颊带着些许委屈望向窗外。",
     "timeOfDay": "morning",
     "lighting": "早晨窗光照亮穿衣镜前，镜子反射较柔和的房间光",
-    "camera": "cowboy shot, three-quarter rear view",
+    "camera": "竖幅居中构图，上方百叶晨曦与下方地毯木地板呼应，浅景深虚化背景。",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,27 +30,40 @@
       "clothes_pull",
       "breast_squeeze"
     ],
-    "promptProse": "Adult Tohka braces both hands against the full-length mirror after her uniform zipper breaks, looking back in dismay with the torn blouse open and skirt caught at her thighs.",
+    "promptProse": "She leans playfully sideways against the sturdy frame beside a tall full-length mirror, resting both hands lightly against the smooth wood trim while pouting softly off to the left toward bright morning air. High above, pale golden morning light beams directly across slatted blinds casting clean crisp stripes along plaster walls. Lower left reveals a plump round floor cushion resting quietly near the lower wooden cabinet corner. Lower right features warm polished oak floorboards glowing softly under clear brisk morning sunbeams. Bright honey sunrise rays contrast cleanly with cool fresh indoor shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "adult",
-      "white blouse",
-      "navy pleated skirt",
-      "broken zipper",
-      "torn blouse",
-      "topless",
-      "skirt lift",
-      "bear print panties",
-      "leaning forward",
-      "looking back",
-      "mirror",
+      "1girl",
+      "solo",
+      "leaning",
+      "mirror frame",
+      "hands on wood",
+      "pouting",
+      "cute expression",
+      "looking away",
+      "off-camera gaze",
+      "morning",
       "bedroom",
-      "cowboy shot",
-      "hands on mirror",
-      "pout",
-      "morning light"
+      "sunlight",
+      "wooden blinds",
+      "floor cushion",
+      "oak floor",
+      "bright interior",
+      "fresh morning",
+      "clean room",
+      "cozy",
+      "warm sunrise",
+      "cool shadows",
+      "warm cool contrast",
+      "lively",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -63,6 +76,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands brace against the mirror, the broken zipper leaving her skirt caught at her thighs."
+    "animaCaption": "She leans casually against the wooden frame beside a tall bedroom mirror in bright morning sunshine, resting both hands steadily on the trim while pouting lightly off to the side toward the window. Golden sunrise light pours across slatted blinds overhead. Below on the left sits a round soft cushion beside warm gleaming oak floorboards stretching across the right. Bright cheerful morning sun offsets cool interior wall shadows. Vertical candid framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright morning sunlight streaming above slatted wooden blinds",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small plush cushion resting neatly on the floor corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth warm oak floor planks glowing in morning sun",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

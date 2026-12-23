@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3230,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "eunectes_arknights_swimsuit_allure",
     "characterId": "eunectes_arknights",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "industrial diesel water pump with copper pipes and valves",
+        "caption": "industrial diesel water pump with copper pipes",
         "bbox": [
-          0.34,
-          0.56,
-          0.88,
-          0.95
+          0.61,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "heavy forged steel wrench gripped on bronze pipe flange",
         "bbox": [
-          0.53,
-          0.45,
-          0.68,
-          0.61
+          0.23,
+          0.7,
+          0.59,
+          0.99
         ]
       },
       {
-        "caption": "coastal rainforest palms and corrugated metal awning",
+        "caption": "coastal rainforest palms",
         "bbox": [
-          0.04,
-          0.04,
-          0.54,
-          0.38
+          0.23,
+          0.01,
+          0.59,
+          0.28
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_snowfield_ruins_anachiro_abyss_resonance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1813,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cinderella_snowfield_ruins_anachiro_abyss_resonance",
     "title": "灰姑娘 · 极夜暴雪侵蚀共鸣",
@@ -17,9 +17,9 @@
     "action": "半跪于猩红雪原碎石上，单手轻抚暗黑水晶表面，侧首冷峻眺望血月风雪",
     "timeOfDay": "极夜",
     "lighting": "血月暗红冷光与暗黑侵蚀水晶的紫红脉动辉光猛烈对撞",
-    "camera": "低角度三四分广角构图，仰视风雪中崩坏的大教堂尖拱，横图构图",
+    "camera": "竖构图低角度仰拍，拉升血月风雪与破损哥特石柱",
     "mood": "凛冽、宿命、压迫",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "dramatic",
       "lore",
@@ -44,72 +44,81 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "kneeling",
-      "one knee down",
-      "looking to the side",
-      "dark crystals",
-      "glowing shards",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "one-knee kneel",
+      "dark obsidian crystal",
+      "touching crystal",
+      "cold gaze",
+      "off-camera gaze",
+      "looking sideways",
+      "crimson moon",
+      "snowstorm",
       "gothic ruins",
-      "shattered cathedral",
-      "snowfield",
-      "blizzard",
-      "blood moon",
-      "obsidian spikes",
-      "iron tracery",
-      "broken stone relief",
-      "crimson snow",
-      "scorched frost",
-      "drifting ash",
-      "skeletal arches",
-      "floating monoliths",
-      "violet glow",
-      "red moonlight",
-      "high contrast",
-      "swirling snow",
-      "apocalyptic mood",
+      "shattered spire",
+      "polar night",
+      "blowing snow",
+      "jagged stone pillar",
+      "snow drifts",
+      "dark rubble",
+      "cool midnight slate",
+      "crimson moonlight",
+      "shallow depth of field",
+      "candid portrait",
       "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "dark fantasy"
+      "dramatic tension",
+      "stark atmosphere",
+      "epic stillness",
+      "crisp snow",
+      "raw stone"
     ],
-    "promptProse": "Cinderella kneels on one knee atop a snow-scoured slab of shattered cathedral masonry, steadying one palm against a pulsing dark crystal shard while looking sideways across the howling blizzard toward the crimson moon. Sharp obsidian crystal spikes jut jaggedly near her feet beside twisted rusted iron tracery and half-buried broken stone saints. Wind-driven crimson snow clings inside carved reliefs, blackened scorch frost stains the ruptured ground seams, and drifting ash flecks mix with stinging ice crystals. Towering skeletal gothic arches claw skyward through blinding sleet to the left, while floating abyssal crystal monoliths pulse faintly above the frozen battlefield on the right. Blood-red moonlight clashes violently with violet-black crystal radiance as swirling snow streaks tear across a dramatic low-angle three-quarter wide shot.",
+    "promptProse": "She kneels steadily on one knee amid jagged dark stones on the windswept snowfield, pressing her gloved-free bare palm calmly against the smooth face of a dark obsidian crystal jutting from the earth while turning her cold resolute gaze toward the distant crimson moon. High overhead, a colossal pale-crimson polar moon cuts faintly through swirling snow squalls above shattered gothic cathedral spires. Flanking both narrow edges, jagged black stone ruins rise starkly through whipping horizontal streaks of wind-driven snow. Below her kneeling frame, pale snow drifts tinted with crimson reflections pack tightly against jagged dark rubble down to the bottom margin. Cool icy midnight slate contrasts dramatically with stark crimson moonlight at a candid vertical angle with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Cinderella kneels on one knee on shattered cathedral masonry, resting one palm against a dark crystal while looking sideways across the blizzard. Jagged obsidian spikes jut near twisted iron tracery and broken stone reliefs at her feet. Crimson snow fills carvings beside scorched frost and drifting ash flecks. Skeletal gothic arches loom in blinding sleet to the left, while floating crystal monoliths pulse above the snowfield on the right. Blood-red moonlight clashes with dark violet glow as snow streaks across a low-angle wide shot.",
+    "animaCaption": "Kneeling firmly on windswept snowy stones, she rests one bare hand gently upon an emerging dark obsidian crystal while gazing sharply off toward the distant crimson moon. High above, a glowing red moon shines through swirling blizzards past ruined cathedral spires. Narrow sides hold jagged gothic stone pillars vanishing into blowing snow above drifted rubble. Cool midnight slate clashes fiercely with deep crimson highlights in a candid vertical portrait composition with softly blurred background depth and crisp natural contrast.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.9,
-      0.66
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "pulsing obsidian crystal monolith hovering above snowfield",
+        "caption": "luminous crimson polar moon framed by shattered gothic cathedral spires",
         "bbox": [
-          0.18,
-          0.7,
-          0.68,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "twisted rusted iron tracery half-buried in crimson snow",
+        "caption": "jagged weathered black stone pillar disappearing into swirling snow",
         "bbox": [
-          0.68,
-          0.06,
-          0.94,
-          0.3
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "crimson blood moon shining through shattered gothic arch",
+        "caption": "broken gothic stone arch fragment rising sharply on the right flank",
         "bbox": [
-          0.06,
-          0.14,
-          0.32,
-          0.38
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "drifted snowpack tinted faint crimson resting over jagged dark rubble",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

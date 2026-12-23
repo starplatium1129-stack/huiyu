@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_villa_balcony_sunset_wind",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2644,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_villa_balcony_sunset_wind",
     "characterId": "sawamura_spencer_eriri",
@@ -12,37 +12,48 @@
     "title": "英梨梨 · 高原别墅露台的夕照侧颜",
     "category": "私享时刻",
     "description": "那须高原别墅木质露台，微风吹拂着四周苍翠的松林。身穿浅色无袖针织裙的英梨梨倚在木栏杆旁，金色的双马尾在晚霞余晖中闪闪发光。她转过头傲娇地轻哼一声，泛红的小巧耳尖与轻颤的睫毛却出卖了她内心的羞涩与雀跃。",
-    "recommendedSize": "832x1216",
-    "location": "wooden mountain villa balcony surrounded by pine forest in autumn",
-    "action": "倚在木栏杆旁，金色的双马尾在晚霞余晖中闪闪发光，转过头傲娇地轻哼一声",
+    "recommendedSize": "1024x1536",
+    "location": "秋日松林环绕的木质高原别墅露台",
+    "action": "斜倚在温润木栏杆旁，一手轻搭扶手，侧过脸带着骄傲神情望向远山晚霞。",
     "timeOfDay": "sunset",
     "lighting": "breathtaking mountain sunset with crisp golden rays filtering through pine needles",
-    "camera": "from behind, three-quarter view, looking back, cowboy shot",
+    "camera": "竖幅抓拍构图，人物偏右，左侧松林与晚霞形成纵深，浅景深虚化远景。",
     "mood": "傲娇与温存",
-    "promptProse": "Captured from a sunlit three-quarter rear angle along the cedar railing of a highland villa balcony, Eriri wears her rolled-sleeve pale blue cotton shirt, blue jeans, and cream apron as golden sunset wind sweeps her long blonde twintails. Turning back over her shoulder with flushed red ears, she wears an endearing, reluctant pout.",
+    "promptProse": "She leans sideways against a wide cedar balcony railing, her left palm planted steadily along the smooth timber rail while she glances proudly off to the left into the breeze. Above the roofline, layered autumn sunset clouds burn soft amber against a fading indigo highland sky. To the mid-left, a rugged pine bough frames distant misty slopes turning cool violet in dusk shadow. Below, a weathered cedar planter rests beside oiled timber deck planks glowing warmly under low golden rays. Fiery sunset rim light meets cool forest-blue shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "twintails",
-      "pale blue shirt",
-      "rolled sleeves",
-      "cream cotton apron",
-      "blue jeans",
-      "balcony",
-      "railing",
-      "forest",
+      "leaning",
+      "balcony railing",
+      "hand on railing",
+      "looking away",
+      "profile",
+      "off-camera gaze",
+      "proud expression",
       "sunset",
+      "autumn",
+      "mountain villa",
+      "balcony",
+      "pine trees",
+      "sunset clouds",
+      "cedar planter",
+      "wooden deck",
+      "wind",
+      "evening sky",
+      "amber light",
+      "cool shadows",
+      "warm cool contrast",
       "golden hour",
-      "sunbeam",
-      "pouting",
-      "heavy blush",
-      "from behind",
-      "three-quarter view",
-      "looking back",
-      "cowboy shot"
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a golden-hour three-quarter rear angle on a mountain villa balcony overlooking pines, Eriri leans on the cedar railing in her pale blue shirt and cream apron, glancing back with bright red ears and a shy pout.",
+    "animaCaption": "She leans sideways against a weathered timber railing on a mountain villa balcony, resting one hand firmly on the wood while turning her face away with a confident expression. Glowing autumn sunset clouds stretch across the upper sky above a dark ridge of pines. Along the left side, a pine branch frames the valley beside a cedar planter box sitting on warm wooden deck planks. Amber dusk light contrasts cleanly with cool slate shadows. Vertical candid framing with shallow depth of field and blurred background.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +70,50 @@
       "three_quarter_view",
       "looking_back",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep amber autumn sunset clouds above pine ridges",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall mountain pine branch extending across the balcony edge",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered cedar planter holding dried autumn grass",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm oiled cedar deck planks running forward",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

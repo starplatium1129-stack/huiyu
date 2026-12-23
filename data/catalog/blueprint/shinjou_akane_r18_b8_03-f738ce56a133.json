@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1551,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_03",
     "title": "新条茜 · 深夜粘土工作台的雕刻瞬间",
@@ -15,7 +15,7 @@
     "action": "俯身倚靠在粘土工作台边，指尖稳持雕刻工具，低头专注端详模型轮廓",
     "timeOfDay": "night",
     "lighting": "暖黄机械台灯形成聚焦亮区，房间其余角落浸在清冷蓝夜暗调中",
-    "camera": "略高的四分之三广角取景，凸显散落桌面工具与聚焦光影层次",
+    "camera": "略高四分之三竖屏抓拍，凸显散落桌面工具与聚焦光影层次",
     "mood": "专注、神秘、略带顽皮与安静沉浸感的深夜",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,37 +30,41 @@
       "torn_sweater",
       "open_clothes"
     ],
-    "promptProse": "She leans her forearms lightly across a cluttered late-night sculpting table, rotating a small clay miniature carefully while looking down at crisp carved ridges under a bright desk lamp. A green self-healing cutting mat, steel sculpting knives, and small jars of matte primer crowd the illuminated wooden center. Stray clay curls, a folded linen cloth, and fine sanding strips scatter across the edges near a half-empty glass mug. Stacked plastic storage bins and reference sketchbooks line the dark left shelving, while a dim window reflecting city nightlights and soft curtains recedes into the right background. Sharp warm lamp illumination cuts dramatically against cool midnight blue shadows as fine clay dust drifts in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
+    "promptProse": "She leans intently over a scarred hobby workbench, steadying a slim steel sculpting spatula delicately in her fingers while her focused gaze examines raw clay contours off-camera. High above arches an articulated matte-black desk lamp projecting a sharp cone of golden tungsten light into dark room corners. Along the right flank wait messy rows of tiny acrylic paint pots beside damp clay blocks wrapped loosely in plastic. Beneath her spreads a scuffed green cutting mat scattered neatly with fine metal rasps and pale clay shavings. Intense warm desk-lamp amber cuts dramatically through cool midnight blue shadow in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "leaning on desk",
+      "1girl",
+      "solo",
+      "leaning forward",
+      "holding sculpting tool",
       "looking down",
-      "off-camera gaze",
-      "sculpting workbench",
-      "clay miniature",
+      "focused expression",
+      "clay workbench",
+      "late night",
+      "articulated desk lamp",
+      "warm tungsten cone",
+      "sculpted clay model",
+      "acrylic paint pots",
       "green cutting mat",
-      "metal sculpting knives",
-      "desk lamp",
-      "primer jars",
+      "metal rasps",
       "clay shavings",
-      "sanding strips",
-      "folded linen cloth",
-      "ceramic mug",
-      "storage bins",
-      "reference sketchbooks",
-      "night window",
-      "dim curtains",
-      "warm amber spotlight",
-      "cool blue shadows",
-      "late night studio",
-      "fine dust particles",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "hobby clutter",
+      "dark bedroom",
+      "amber spotlight",
+      "cool midnight shadow",
+      "intense focus",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "crafted texture",
+      "high detail",
+      "ambient mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -73,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans across a late-night sculpting table, holding a small clay miniature while looking down under a focused desk lamp. A green cutting mat, metal sculpting tools, and primer jars cover the bright center surface. Tiny clay shavings, sanding strips, and a folded linen cloth scatter beside a ceramic mug. Stacked storage drawers and sketchbooks anchor the shadowy left wall while a dim night window glows softly on the right. Warm amber task lighting contrasts with cool blue night shadows as dust drifts softly in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Hunched with intense focus over a late-night modeling workbench, she guides a slim steel sculpting tool carefully along the contours of a rough clay figure. An articulated black desk lamp concentrates warm golden light overhead against dark bedroom shadows. Messy acrylic paint pots line the right flank beside a green cutting mat speckled with pale clay shavings. Focused warm amber glow contrasts sharply against cool room darkness inside a crisp vertical candid view using shallow focus.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "adjustable desk lamp casting bright amber cone",
+        "caption": "an articulated black desk lamp focusing bright golden light overhead",
         "bbox": [
-          0.1,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "crowded rows of tiny acrylic paint pots beside damp clay blocks",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.44,
-          0.9
+          0.99
         ]
       },
       {
-        "caption": "green cutting mat with sculpting knives and jars",
+        "caption": "a metal file holder leaning quietly inside deep desk shadows",
         "bbox": [
-          0.6,
-          0.28,
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a scuffed green cutting mat speckled with pale sculpted clay shavings",
+        "bbox": [
           0.88,
-          0.66
-        ]
-      },
-      {
-        "caption": "stacked storage bins and sketchbooks on shelf",
-        "bbox": [
-          0.14,
-          0.04,
-          0.62,
-          0.26
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

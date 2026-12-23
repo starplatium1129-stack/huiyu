@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "murasame_shrine_rooftop_cloud_watching",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1124,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
-    "action": "侧卧在青黑屋脊瓦片上望天，手伸向云朵，草绿长发披散在瓦片间，赤足微翘",
-    "camera": "wide cinematic shot, side-lying on curved roof tiles with one hand reaching toward the clouds",
+    "action": "午后晴空下，她惬意侧卧在温热青瓦屋脊上，一只手轻抬伸向高空流云，目光悠然望向远方天际",
+    "camera": "竖构图低角度仰视侧拍，蔚蓝高空与深青瓦色对比鲜明，浅景深，电影景深",
     "category": "闲适午后",
     "characterId": "murasame",
     "coverageTags": [
@@ -16,31 +16,45 @@
     "description": "朝武神社主殿飞檐雕梁的最高瓦顶上，白云如棉絮般在纯净蓝天缓缓游动。丛雨惬意地侧躺在温热的青黑瓦片上，单手枕在脑后，另一只小手伸向天空仿佛在虚握飘荡的白云。她修长的素足在屋脊边晃荡，身侧两团小鬼火像宠物一样静静悬浮，展现出刀灵不受俗世拘束的悠然自得。",
     "id": "murasame_shrine_rooftop_cloud_watching",
     "lighting": "万里晴空的纯净天光与屋瓦反射的暖灰漫光",
-    "location": "神社大殿古旧青瓦高处飞檐",
+    "location": "神社大殿古旧青瓦高处的弧形飞檐",
     "mood": "悠远宁静",
     "negativeTokens": [],
     "outfitId": "spirit_kimono",
-    "promptProse": "Framed horizontally in an airy wide full-body shot high atop the curved blue-gray tiles of the shrine main roof, Murasame reclines lazily on her side barefoot with one hand tucked behind her head and the other reaching playfully toward drifting white clouds, two small spirit wisps floating beside her. Clear afternoon skylight and warm tile reflections brighten the tranquil scene.",
+    "promptProse": "She reclines comfortably on her side across the sloped tiles, lifting one relaxed hand upward toward the open air while gazing lazily off toward the distant sky. Overhead, a plump white cumulus cloud drifts slowly across a crisp blue afternoon expanse bathed in bright high-altitude sun. Along the right edge, an ornate curved ridge tile crest catches silvery glare above a weathered bronze chime hanging motionless beneath the eaves. Across the lower foreground, overlapping blue-grey clay roof tiles show dusty mineral texture warmed by steady direct light. Warm afternoon sun highlights cool slate-blue tiles in a breezy candid vertical composition with shallow depth of field.",
     "promptTokens": [
-      "shrine roof",
-      "curved blue-gray roof tiles",
-      "reclining on side",
-      "barefoot",
-      "one hand behind head",
-      "reaching hand toward sky",
-      "looking up",
-      "carefree peaceful smile",
-      "floating spirit flames",
-      "blue sky",
-      "fluffy white clouds",
+      "1girl",
+      "solo",
+      "lying",
+      "on side",
+      "reaching up",
+      "looking away",
+      "relaxed",
+      "serene smile",
       "afternoon",
-      "clear bright skylight",
-      "warm roof tile reflections",
-      "wide shot",
-      "full body",
-      "depth of field"
+      "blue sky",
+      "clouds",
+      "outdoors",
+      "rooftop",
+      "roof tiles",
+      "clay tiles",
+      "shrine",
+      "breeze",
+      "sunlight",
+      "warm highlights",
+      "cool shadows",
+      "ridge tile",
+      "bronze chime",
+      "open air",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "peaceful mood",
+      "high sky",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rooftop",
       "shrine_roof",
@@ -69,6 +83,50 @@
       "red hair ribbon",
       "senren banka"
     ],
-    "animaCaption": "In a wide horizontal full-body shot atop curved shrine roof tiles, she reclines barefoot on her side with one hand behind her head and the other reaching toward drifting clouds beside two floating spirit flames."
+    "animaCaption": "A young woman lies casually on her side across warm temple roof tiles, reaching one hand playfully toward the open sky while looking off into the clouds. High above, bright white cumulus clouds float through a wide crisp blue afternoon sky. Along the right border, a curved ridge crest meets a weathered bronze ornament under the gable edge. Overlapping blue-grey clay tiles fill the foreground with sunlit warmth contrasting cool tile shadows in a candid vertical frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "drifting cumulus cloud floating across vibrant afternoon sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "curved ridge tile crest silhouetted against bright sunlight",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered bronze wind chime suspended beneath the gable edge",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "overlapping blue-grey clay roof tiles warmed by afternoon sun",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

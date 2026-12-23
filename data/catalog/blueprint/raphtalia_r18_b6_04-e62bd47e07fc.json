@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_r18_b6_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1576,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "raphtalia_r18_b6_04",
     "title": "边境旅馆草席上的夜灯微光",
@@ -15,7 +15,7 @@
     "action": "斜倚在草席床褥上，轻揽抱枕一角，视线静望窗缝漏入的微凉月色",
     "timeOfDay": "night",
     "lighting": "床头矮桌油灯泛出暖琥珀光晕，与木窗外青灰夜雾交织",
-    "camera": "略高的斜侧三分之四广角抓拍，柔焦景深，宽画幅",
+    "camera": "略高的斜侧三分之四竖屏抓拍，柔焦浅景深",
     "mood": "朴素、安详、略带依恋的深夜旅舍",
     "sceneTags": [
       "self_control",
@@ -30,38 +30,41 @@
       "raccoon_tail",
       "slave_crest"
     ],
-    "promptProse": "She reclines softly across a woven straw mat and thick soft blanket on a low wooden inn bed, resting her cheek against a folded pillow while looking out to the side toward the misty night window. A weathered timber stool beside her holds a flickering brass oil lamp casting gentle ripples across the plank wall. A clay water pitcher, a wooden drinking cup, and a folded linen cloth sit neatly on the rough wooden floor nearby. To the left stands a heavy oak chest stamped with travel straps, while ajar wooden shutters frame quiet rooftops under a pale silver moon to the right. Warm golden lamplight contrasts gently against cool blue midnight shadows as tiny dust motes float upward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She reclines softly upon the woven straw mattress clutching the edge of a cotton bolster pillow while gazing calmly toward moonlight slipping through the shutter gap. Above her, rough-hewn timber cabin walls rise beneath a quiet dark ceiling brushed by faint silver beams. At the lower left corner, a petite wooden stool holds a brass oil lantern radiating gentle amber warmth across woven floorboards. Across the lower right foreground, soft layered linen blankets fold neatly along the rustic straw bed edge. Warm golden lantern glow offsets cool silver night drafts in a serene vertical portrait with shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
-      "resting on pillow",
-      "looking out window",
-      "gentle expression",
-      "frontier fantasy inn",
-      "woven straw mat",
-      "soft wool blanket",
-      "low wooden bed",
-      "timber stool",
-      "brass oil lamp",
-      "clay water pitcher",
-      "wooden cup",
-      "folded linen cloth",
-      "oak travel chest",
-      "plank wood wall",
-      "open wooden shutters",
-      "moonlit rooftops",
-      "silver moonlight",
-      "warm amber lamplight",
-      "cool blue shadows",
-      "floating dust",
-      "quiet midnight",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "1girl",
+      "solo",
+      "reclining",
+      "on bed",
+      "holding pillow",
+      "looking away",
+      "inn",
+      "frontier cabin",
+      "wooden room",
+      "straw mat",
+      "bedding",
+      "linen blanket",
+      "brass lantern",
+      "moonlight",
+      "window gap",
+      "night",
+      "late night",
+      "quiet",
+      "rustic",
+      "warm lantern",
+      "cool moonlight",
+      "indoor",
+      "cozy",
+      "soft light",
       "shallow depth of field",
-      "rustic calm"
+      "candid",
+      "peaceful",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,39 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines on a woven straw mat and soft blanket in a frontier inn, looking out to the side toward a misty window. A flickering brass oil lamp on a timber stool anchors the foreground edge. A clay pitcher, wooden cup, and folded linen cloth rest quietly beside the bed. A heavy oak travel chest sits left while open shutters reveal moonlit rooftops to the right. Warm amber lamplight balances cool night blue in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests sideways on the straw bedding hugging a soft pillow corner as her gaze lingers on cool lunar light outside. Aged wooden wall planks climb steeply above the humble frontier inn room. A glowing brass lantern warms the lower left corner while folded linen blankets drape softly across lower right. Amber flame warmth counters cool slate moonlight in a quiet vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.8,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "flickering brass oil lamp on wooden stool",
+        "caption": "rough-hewn dark timber cabin wall streaked with pale moonlight",
         "bbox": [
-          0.28,
-          0.08,
-          0.62,
-          0.24
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "clay water pitcher and folded linen cloth",
+        "caption": "small brass oil lantern glowing softly on a wooden stool",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open wooden shutters framing moonlit sky",
+        "caption": "folded woven linen blanket resting atop straw bed edge",
         "bbox": [
-          0.06,
-          0.68,
-          0.56,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

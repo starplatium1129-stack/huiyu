@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_r18_b6_01",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 133,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "ubel_frieren_r18_b6_01",
-    "title": "尤贝尔 · 露营篝火旁黑色大开衩裙主控跨坐",
+    "title": "尤贝尔 · 篝火营地的深夜侧影",
     "category": "主控骑乘",
     "characterId": "ubel_frieren",
     "description": "只有篝火噼啪作响的林间。尤贝尔扯开深V黑色法袍的领口，跨坐在兰托的腰间。绿色马尾在夜风中轻晃，那双如蛇类般深沉的紫色眼眸带着狂气与玩味的微笑，双手按在你的胸口，指尖摩挲着你的心脏位置，腰肢主动狠辣地下沉——「只要能完全理解你……我就能使用你的魔法……来，把灵魂都交给我吧♪」",
-    "location": "一级别考试野营营地·深夜",
-    "action": "跨坐腰间深V黑袍大开露半乳，绿色马尾轻扬，紫眸微眯狂气微笑主动沉腰",
+    "location": "深夜林间微风轻拂的野外露营篝火旁",
+    "action": "屈膝坐在平滑的倒木营地坐垫上，单手轻支膝头托着下颌，另一手轻搭木面，微眯眼眸带着神秘笑意望向火光旁",
     "timeOfDay": "night",
     "lighting": "warm_firelight",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "低机位宽幅横构图，跳动火光映亮侧颜，暖橙篝火与冷青林夜反差",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,26 +30,41 @@
       "cleavage",
       "open_clothes"
     ],
-    "promptProse": "Beside a crackling campfire in a midnight forest clearing, Ubel rides astride her partner in cowgirl position with her deep-V black dress pulled open to bare her breasts. Pressing both hands onto his chest and leaning slightly forward with a crooked, sly grin through narrowed eyes, she glows in flickering warm firelight from below in first-person view.",
+    "promptProse": "She sits comfortably atop a weathered fallen cedar log beside the campfire ring, propping her chin lightly on one palm braced on her knee while her opposite hand rests casually on the bark, glancing sideways with a mysterious subtle smile. Crackling orange embers drift lazily upward from stacked birch firewood ringed neatly with smooth river stones. Low canvas camping tents and aluminum travel kettles linger softly in the dim clearing surrounded by mossy forest boulders. Dense dark evergreen trunks tower seamlessly into cool teal moonlight beyond the bright perimeter of the flickering fire. Warm roaring campfire glow contrasts against cool indigo forest shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "hands on another's chest",
-      "crooked smile",
-      "narrowed eyes",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on log",
+      "resting chin",
+      "mysterious smile",
+      "looking away",
       "campfire",
+      "bonfire",
+      "embers",
       "forest",
-      "warm firelight",
       "night",
-      "from below",
-      "pov",
-      "cowboy shot"
+      "camping",
+      "tent",
+      "pine trees",
+      "stone ring",
+      "firelight",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "atmospheric",
+      "quiet",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,6 +86,41 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Riding astride the viewer beside a crackling forest campfire with her deep-V black dress pulled open to bare her chest, she props both palms on their chest and grins down through narrowed eyes. Warm orange firelight flickers across her flushed skin in the dark woods."
+    "animaCaption": "She sits relaxed on a fallen mossy log near a crackling campfire, chin propped lightly in one palm while her other hand steadies on the rough bark as she smiles subtly sideways toward the embers. Orange sparks rise gently from burning birch logs tucked neatly inside a stone fire ring. Tall dark forest pines and a quiet canvas tent fade smoothly into cool night air behind her. Warm amber firelight balances cool deep blue woodland shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone-ringed glowing campfire ember pile",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "pitched cream canvas outdoor camping tent",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "towering shadowed evergreen forest pine",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

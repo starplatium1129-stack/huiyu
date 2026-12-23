@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_shopping_hairband_mirror",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 362,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iroha_shopping_hairband_mirror",
     "title": "一色彩羽 · 精品店镜前的午后小憩",
@@ -12,11 +12,11 @@
     "characterId": "isshiki_iroha",
     "outfitId": "casual_shopping_date",
     "description": "周末午后的商场精品饰品店内，她坐在高脚圆凳上轻托下巴，望着镜中微亮的陈列架与光斑。",
-    "location": "商场精品饰品店镜前木台",
+    "location": "商场精品小店镜前木台",
     "action": "斜坐在镜前高脚圆凳上，单手托腮望向镜侧陈列盒，另一手轻拨镜台上的小绒布托盘",
     "timeOfDay": "周末午后",
     "lighting": "暖色射灯从上方斜洒，镜面折射出柔亮高光与浅淡倒影",
-    "camera": "越肩斜角构图，焦点落在镜面侧影与台面陈列物",
+    "camera": "竖构图侧面平视抓拍，上方囊括暖光射灯与陈列架，下方带出木台绒布托盘与高脚凳面",
     "mood": "轻松俏皮、午后慵懒",
     "sceneTags": [
       "shopping",
@@ -31,37 +31,38 @@
       "off_shoulder",
       "cute"
     ],
-    "promptProse": "She perches sideways on a cushioned round stool at a boutique vanity counter, resting her chin in one palm while turning her gaze off-camera toward a velvet display tray on the mirror ledge. A tall brass-framed mirror, a ceramic trinket dish, and a small glass perfume tester sit in the foreground along the glossy countertop. Beside them lie folded paper price tags, a curled shopping receipt, and a stray pastel gift bag handle peeking from under the tray. On the left rise tiered acrylic jewelry shelves, on the right hangs a soft display curtain, and behind her stretches the blurred sunlit mall corridor. Warm overhead spotlights cast crisp rim highlights across her hair as tiny dust motes drift in the reflection, framed from a candid over-the-shoulder diagonal angle.",
+    "promptProse": "Sitting lightly angled on a sleek high round stool, she rests her chin gently on one palm while glancing playfully off-camera toward display boxes, her other fingertips gliding softly across a small velvet counter tray. Above her, warm track spotlights gleam from a sleek matte ceiling rail over pale pastel display wall shelving. Along the flanking margins, soft glowing shop glass shelves and delicate gift boxes blur into sparkling afternoon bokeh. Beneath her, light oak display tabletop grain borders a blush-pink velvet tray resting flat beside a small glass bottle. Warm boutique spotlight illumination meets cool daylight filtering from the mall atrium behind in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "perching on stool",
-      "resting chin on hand",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "perched",
+      "high round stool",
+      "chin in hand",
+      "fingertips on tray",
+      "playful glance",
       "off-camera gaze",
-      "looking aside",
-      "boutique interior",
-      "vanity counter",
-      "brass-framed mirror",
-      "velvet display tray",
-      "ceramic trinket dish",
-      "perfume bottle",
-      "price tags",
-      "shopping receipt",
-      "acrylic shelves",
-      "display curtain",
-      "sunlit mall corridor",
-      "depth of field",
-      "warm overhead spotlights",
-      "mirror reflection",
-      "soft rim light",
-      "dust motes",
-      "candid angle",
-      "over-the-shoulder angle",
-      "diagonal composition",
-      "afternoon atmosphere",
-      "playful mood",
-      "calm indoor lighting",
-      "wooden countertop",
-      "cinematic framing",
-      "photo background"
+      "weekend afternoon",
+      "boutique shop",
+      "track spotlights",
+      "display shelving",
+      "oak counter",
+      "velvet tray",
+      "glass bottle",
+      "pastel tones",
+      "warm spotlight",
+      "cool mall daylight",
+      "warm-cool contrast",
+      "shopping break",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "polished wood",
+      "airy mood",
+      "realistic texture"
     ],
     "negativeTokens": [
       "mirror",
@@ -69,7 +70,7 @@
       "2girls",
       "clone"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -79,40 +80,40 @@
       "date"
     ],
     "allowRepeatedSubject": true,
-    "animaCaption": "She perches sideways on a cushioned stool before a boutique vanity counter, resting her chin in one palm and glancing off-camera at a velvet tray. A brass-framed mirror, ceramic trinket dish, and glass tester bottle anchor the foreground surface. Scattered price tags, a curled receipt, and a small shopping bag edge add everyday clutter. Tiered display shelves line the left, a soft curtain frames the right, and a sunlit mall corridor blurs behind. Warm spotlights shimmer across the mirror glass as dust motes drift, captured from an over-the-shoulder diagonal angle.",
+    "animaCaption": "In a bright vertical boutique view, she perches sideways on a high round stool with one hand propping her chin, glancing off-camera while her other hand lightly touches a small velvet tray. Overhead gleam warm track spotlights along a sleek ceiling rail. Below rest pale oak counter grain, a plush pink velvet tray, and a tiny glass perfume bottle. Warm retail lighting balances cool afternoon atrium glow under shallow depth of field. Bright display reflections and smooth pastel bokeh frame the lighthearted weekend afternoon break.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall brass-framed boutique mirror on the vanity",
+        "caption": "warm track spotlights mounted along sleek matte boutique ceiling",
         "bbox": [
-          0.1,
-          0.56,
-          0.68,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "velvet display tray with trinket dish",
+        "caption": "blush-pink velvet organizer tray resting flat on oak counter",
         "bbox": [
-          0.64,
-          0.48,
-          0.9,
-          0.88
-        ]
-      },
-      {
-        "caption": "tiered acrylic display shelves on the left",
-        "bbox": [
-          0.14,
+          0.83,
           0.03,
-          0.72,
-          0.24
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small clear faceted glass bottle sitting upright near edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

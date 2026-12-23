@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "nana_yuuki_kitchen_snack_quarrel",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1268,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "跪坐在地毯上护着零食袋露出小虎牙瞪眼，与对面同伴斗嘴",
-    "camera": "low playful carpet-level view across snack table and sofa",
+    "action": "跪坐在柔软地毯上，双手护住放在茶几旁的零食袋，鼓起脸颊傲娇地偏望对面同伴方向",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展矮木茶几与落日余晖洒入的客厅",
     "category": "家庭搞笑",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -16,40 +16,41 @@
     "description": "结城家热闹温馨的客厅茶几旁，电视里正放着搞笑综艺。娜娜跪坐在地毯上，双手死死护着一包刚刚开封的特辣薯片。看着伸手想拿一片的梨斗，她立刻像护食的小猫一样把袋子抱在怀里，露出两颗尖尖的小虎牙凶巴巴地瞪过去——「才不给你吃呢！这可是我好不容易找到的限量款！想要的话……就好好求我啊笨蛋梨斗！」",
     "id": "nana_yuuki_kitchen_snack_quarrel",
     "lighting": "客厅温暖的漫射吊灯与电视屏幕跳跃的彩光光斑",
-    "location": "客厅矮茶几与电视机前地毯",
+    "location": "傍晚温暖明亮的客厅矮茶几与地毯",
     "mood": "欢快护食",
     "negativeTokens": [],
     "outfitId": "casual_denim_no_pet",
-    "promptProse": "On a plush woven rug inside a warm family living room at dusk, she kneels defensively hugging a crinkled bag of potato chips against her chest while glaring playfully across the low coffee table at a teasing companion. Her cheeks puff lightly and a tiny fang peeks out as her raised expressive tail stays alert and upright behind her. An open bowl of scattered crisps, half-finished juice cups, and a TV remote rest unevenly on the varnished wooden tabletop. Warm evening lamp glow softens the beige sofa cushions and carpeted floor while cool twilight glows outside the balcony slider. Breezy household humor and dynamic leaning postures make the lighthearted snack standoff feel instantly alive.",
+    "promptProse": "Kneeling briskly on the plush living room rug, she hugs a crinkled snack bag securely against herself with both hands while leaning sideways with a feisty puff-cheeked glance off to the left. A low rectangular wooden table rests on the left holding two small glass tumblers on coasters. Warm late afternoon sunlight filters across the cream sofa fabric from the wide balcony window. A compact television stand and small potted succulent sit quietly against the soft pastel wall. Warm golden sunset room tones contrast with cool shaded hallway depth in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "family living room",
-      "plush woven rug",
-      "kneeling defensive pose",
-      "hugging snack bag",
-      "two people",
-      "playful glare",
-      "puffed cheeks",
-      "tiny fang",
-      "upright expressive tail",
-      "off-camera focus",
-      "low wooden coffee table",
-      "bowl of chips",
-      "juice cups",
-      "tv remote",
-      "beige cushioned sofa",
-      "warm evening lamp",
-      "twilight balcony window",
-      "cool blue window tint",
-      "low carpet angle",
-      "comical household humor",
-      "dynamic leaning posture",
-      "cozy cluttered warmth",
-      "soft fabric folds",
-      "amber glow",
-      "candid lighthearted banter",
-      "lived-in home interior",
-      "balanced contrast",
-      "crisp prop detail",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "kneeling",
+      "snack bag",
+      "living room",
+      "carpet",
+      "rug",
+      "coffee table",
+      "glass tumbler",
+      "sofa",
+      "evening",
+      "late afternoon",
+      "sunlight",
+      "curtains",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "looking away",
+      "pout",
+      "playful",
+      "feisty",
+      "cozy home",
+      "potted plant",
+      "natural light",
+      "depth of field",
+      "blurred background",
       "photo background"
     ],
     "recommendedSize": "1536x960",
@@ -74,6 +75,41 @@
     "characterTokens": [
       "yuuki rito"
     ],
-    "animaCaption": "Kneeling on a soft living room rug at dusk, she hugs a crinkled snack bag tightly and glares playfully across a low table at a teasing companion. Her tiny fang flashes in a stubborn pout while her expressive tail lifts upright with comical alarm. A small bowl of chips, resting juice cups, and a remote litter the wooden coffee table nearby. Amber living room lamplight warms the cushioned sofa against cool evening light past the glass balcony door. The brisk, lighthearted composition captures lively sibling-style home banter."
+    "animaCaption": "Kneeling defensively on a soft woven living room carpet, she protects an open snack bag firmly in both hands while shooting a playful feisty glance off to the left. Beside her, a low wooden coffee table holds clear water tumblers catching warm late-afternoon light. Golden sunset beams slant through balcony curtains over the tidy comfortable sofa and television console. Warm indoor tones contrast with cool shaded edges in a candid wide horizontal view with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low wooden coffee table",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a small glass water tumbler",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a soft cream ceiling fixture",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

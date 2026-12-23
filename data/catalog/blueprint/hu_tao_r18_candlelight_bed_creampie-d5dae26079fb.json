@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_candlelight_bed_creampie",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 31,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hu_tao_r18_candlelight_bed_creampie",
     "title": "胡桃 · 暖烛房中的幽蝶清梦",
@@ -12,10 +12,10 @@
     "characterId": "hu_tao",
     "description": "古色古香的卧房内红烛轻摇，她侧蜷在暖色木榻间手捧幽灵木雕，侧眸微笑着凝望跳动的烛焰。",
     "location": "暖红烛光下的古风卧室木榻",
-    "action": "侧蜷在铺着暗红锦被的雕花木榻上，双手轻捧一只小巧的幽灵木雕，微笑着望向跃动的红烛火苗",
+    "action": "侧蜷在铺着暗红锦被的雕花木榻上，双手轻捧一只小巧的幽灵木雕，微笑着望向跃动的红烛火苗。",
     "timeOfDay": "深夜",
     "lighting": "成排红烛散发出暖橘摇曳火光，透过雕花木窗与窗外清冷青蓝夜雾形成鲜明反差",
-    "camera": "略高斜侧广角抓拍，利用床帷木柱与前台烛台营造古风纵深",
+    "camera": "竖构图微俯拍，暖红烛火与暗红织锦层次柔和，浅景深虚化雕花床柱。",
     "mood": "灵动、温婉、古雅奇幻",
     "sceneTags": [
       "bedroom",
@@ -29,43 +29,45 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "She curls comfortably on her side atop a carved wooden canopy bed draped in deep crimson quilts, cradling a tiny carved wooden spirit figurine while gazing softly sideways toward a flickering red candle. Dark lacquered bedposts, folded brocade cushions, and brass candle stands with pooling warm wax frame the traditional sleeping alcove. A porcelain teacup, a small paper lantern charm, and several dried plum blossoms rest casually on the low rosewood table beside her. Round latticed paper windows glow faintly with cool moonlight on the left, a painted folding screen anchors the right side, and hanging silk bed curtains recede gently into the background. Rich amber candlelight dances against quiet indigo shadows as thin incense smoke curls lazily upward, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Curled playfully on her side over rich crimson brocade bedding, she cradles a small carved pale wooden ghost charm lightly in both hands while smiling softly sideways toward the flickering candle flame. Above her, dark carved wooden canopy beams support muted crimson silk valances steeped in warm candlelight. Gentle shadows dance over the antique lattice backdrop, wrapping the bedroom in quiet warmth. Along the lower left drapes a soft folded corner of embroidered silk bedding, while the lower right displays a brass saucer holding a tall flickering red candle. Warm golden candle glow contrasts richly against deep indigo night shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "curling on bed",
-      "holding wooden figurine",
-      "looking sideways",
-      "gentle smile",
-      "carved canopy bed",
-      "crimson quilt",
-      "lacquered bedpost",
-      "brocade cushions",
-      "red candles",
-      "brass candle holder",
-      "melted wax",
-      "porcelain teacup",
-      "paper charm",
-      "dried plum blossoms",
-      "rosewood table",
-      "latticed paper window",
-      "painted folding screen",
-      "dark bed curtains",
-      "traditional bedroom",
-      "warm candlelight",
-      "indigo moonlight",
-      "rising incense smoke",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "whimsical ancient mood",
-      "warm and cool contrast"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
+      "curled on side",
+      "looking away",
+      "holding wooden charm",
+      "two hands",
+      "playful smile",
+      "quiet warmth",
+      "classical bedroom",
+      "wooden canopy",
+      "silk valance",
+      "crimson bedding",
+      "lattice wall",
+      "red candle",
+      "brass holder",
+      "flickering flame",
+      "warm amber glow",
+      "cool night shadows",
+      "late night",
+      "cozy stillness",
+      "soft contrast",
+      "antique wood",
+      "gentle light",
+      "intimate mood"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -85,40 +87,40 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She curls sideways on a carved wooden bed under crimson quilts, holding a tiny wooden figurine while looking toward a flickering red candle. Lacquered bedposts, brocade pillows, and brass candle holders surround the warm ancient alcove. A porcelain teacup, a small paper charm, and dried blossoms clutter the low rosewood table nearby. Latticed paper windows show pale moonlight on the left, a painted folding screen stands right, and dark curtains frame the rear. Amber flame glow contrasts with cool blue shadows as curling incense drifts upward, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She curls comfortably on her side across dark crimson brocade bedding, cradling a tiny carved wooden ghost figure gently with both hands while smiling fondly sideways at the dancing candlelight. Overhead, ornate carved wooden canopy rafters hold deep silk valances bathed in warm amber glow. Soft flickering shadows grace the classical lattice background. Folded embroidered bedding anchors the lower left, opposite a tall glowing red candle resting in a brass holder at the lower right. Warm candle fire contrasts cool midnight shadows in a vertical candid frame.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass candle stands and teacup on low rosewood table",
+        "caption": "Ornate dark carved wooden canopy beam with silk valance",
         "bbox": [
-          0.48,
-          0.72,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "latticed paper window glowing softly with cool moonlight",
+        "caption": "Folded corner of dark crimson embroidered brocade bedding",
         "bbox": [
-          0.08,
+          0.83,
           0.03,
-          0.7,
-          0.26
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "painted folding screen edge near carved bedpost",
+        "caption": "Brass saucer supporting a tall flickering red candle",
         "bbox": [
-          0.1,
-          0.74,
-          0.56,
-          0.96
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_photo_frame",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3014,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "blemishine_arknights_photo_frame",
     "characterId": "blemishine_arknights",
@@ -12,11 +12,11 @@
     "title": "瑕光 · 合照的相框",
     "category": "泰拉日常",
     "description": "相框的背板不太好扣，她试了两次才合上。照片摆到桌面后，她满意地笑了。",
-    "location": "起居室",
-    "action": "把合照放进相框",
+    "location": "温暖的起居室窗边矮桌旁",
+    "action": "斜坐在布艺软椅上，双手轻扶着木质相框边缘，低头将一张温暖合影稳稳卡入背板，嘴角含着柔和笑意",
     "timeOfDay": "傍晚",
     "lighting": "暖色台灯",
-    "camera": "中近景，相框与双手清晰",
+    "camera": "竖幅偏侧抓拍，傍晚金辉与室内淡蓝阴影交织，背景柔和虚化",
     "mood": "温暖",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,92 @@
       "warm lamplight",
       "medium close-up"
     ],
-    "promptProse": "Seated at a polished side table in a warm family living room, Blemishine smiles tenderly as she fastens the backing of an engraved wooden picture frame holding a cherished family portrait. Soft ambient lamp glow reflects off framed photographs on the wall behind her, illuminating cozy knit blankets, a sleeping house cat on the sofa, and homey evening tranquility.",
-    "animaCaption": "Seated beside a wooden side table, she smiles warmly while fitting a cherished family photograph into a carved frame. Soft evening lamp light bathes the knit blankets and the cat curled asleep on the sofa behind her.",
+    "promptProse": "She sits angled in a soft upholstered chair, cradling a wooden picture frame steadily between both hands while carefully sliding a small photograph into its backing with a gentle downward gaze. Above her, cream sheer curtains drift softly near the upper window frame in the fading twilight glow. Along the right wall, a ceramic vase holds dried golden wheat stems above a small round wooden side table catching warm reflections. Below the chair, warm oak floor planks stretch across the lower frame bathed in slanted amber streaks and quiet cool corners. Golden sunset warmth meets cool twilight blue shadows across the cozy living room, framed in vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits comfortably in a soft chair during late evening, steadying a wooden picture frame with both hands while tucking a small photo inside with a fond downward smile. Cream sheer curtains float softly overhead near the tall window. To the right, a ceramic vase with dried wheat rests on a small round wooden table. Slanted amber light crosses warm oak floorboards beneath her seat, contrasted by gentle twilight shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "living room",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "sitting",
-      "side table",
-      "holding picture frame",
-      "wooden frame",
-      "photograph",
-      "gentle smile",
       "looking down",
-      "sofa",
-      "sleeping cat",
-      "knit blanket",
+      "gentle smile",
+      "wooden picture frame",
+      "holding photograph",
+      "sheer curtains",
+      "ceramic vase",
+      "dried wheat",
+      "wooden side table",
+      "oak floorboards",
       "evening",
-      "warm lamp light",
-      "three-quarter view",
-      "upper body"
+      "sunset light",
+      "twilight shadows",
+      "warm-cool contrast",
+      "cozy living room",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "soft light",
+      "quiet mood",
+      "nostalgic",
+      "wood texture",
+      "golden hour",
+      "domestic scene",
+      "natural pose",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream sheer window curtains swaying in evening light",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "ceramic vase holding dried golden wheat stems",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small round wooden side table with soft sheen",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm oak floor planks catching slanted sunset rays",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

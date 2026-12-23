@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_bath_bubbles",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 633,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "放松伏在装满丰盈泡沫的白色陶瓷浴缸边沿，一手垫在缸沿下巴旁，另一手伸出指尖轻轻戳破一颗闪烁彩光的肥皂泡泡，笑眯眯望着四散飘浮的彩虹水膜。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高斜侧角度，突出蓬松泡泡层次、彩虹反光与轻松俏皮的居家氛围。",
+    "camera": "竖构图微俯斜拍，人物伏靠中景浴缸边缘，上方雾面瓷砖与暖灯留白，前景泡沫虚化",
     "category": "成人",
     "characterId": "exusiai_arknights",
     "description": "热闹温馨的安全屋浴室夜晚，浴缸堆满软绵绵的洁白泡沫，她趴在温热缸沿兴致勃勃地戳着飘浮泡泡，脸上满是轻松满足。",
@@ -25,38 +25,41 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests her forearms happily along the rim of a white porcelain bathtub brimming with towering fluffy soap bubbles inside a cozy safehouse bathroom at night, propping her cheek on one hand while poking a floating iridescent bubble, her cheerful gaze sparkling at the froth. Along the wide tiled ledge sit a yellow rubber duck, a waterproof portable speaker, and a frosted cup of sparkling apple cider. Clutter fills the damp corner, including torn bath bomb wrappers near a soap dish, condensation running down frosted tiles, and a wooden brush beside a sponge. Fogged glass walls reflect warm string bulbs on the left, chrome shelves hold amber bottles on the right, and misty steam drifts beneath the ceiling. Golden sconce light reflects rainbow highlights on bubbles against cool tile shadows, from a candid elevated angle.",
+    "promptProse": "She rests her chin on one forearm draped along a glossy white ceramic tub rim, reaching her other fingertip outward to pop a floating iridescent bubble with an amused smile fixed on the drifting shimmer. Above her, pale cream ceramic tiles glisten with fine steam beads beneath a frosted warm ceiling globe casting cozy glow. Around the corners, delicate floating soap bubbles catch soft peach highlights against cool tiled shadow. Below, thick mounds of snowy bath foam crest cleanly over smooth porcelain edges beside a folded dry towel resting securely on a low stool. Warm golden globe light contrasts against cool pastel-blue steam reflections in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
-      "cozy safehouse bathroom",
-      "deep white bathtub",
-      "towering fluffy soap bubbles",
-      "resting arms on rim",
+      "1girl",
+      "solo",
+      "leaning on rim",
+      "chin on arm",
+      "reaching out",
+      "popping bubble",
+      "smile",
+      "looking away",
       "off-camera gaze",
-      "poking iridescent bubble",
-      "yellow rubber duck",
-      "waterproof portable speaker",
-      "sparkling apple cider",
-      "bath bomb wrappers",
-      "wooden bath brush",
-      "natural bath sponge",
-      "soap dish",
-      "tiled bath ledge",
-      "beaded wall condensation",
-      "fogged glass wall",
-      "glowing string bulbs",
-      "chrome bottle shelf",
-      "amber shampoo bottles",
-      "drifting misty steam",
-      "warm golden sconce light",
-      "rainbow bubble highlights",
-      "cool pale tile shadows",
-      "playful relaxing mood",
-      "candid elevated angle",
+      "playful expression",
+      "bathroom",
+      "ceramic bathtub",
+      "bath foam",
+      "soap bubbles",
+      "iridescent shimmer",
+      "white tile",
+      "steam",
+      "ceiling globe",
+      "wooden stool",
+      "folded towel",
+      "night",
+      "indoor lighting",
+      "warm golden light",
+      "cool pastel blue",
+      "warm-cool contrast",
+      "slightly high angle",
       "shallow depth of field",
+      "blurred background",
       "photo background",
-      "warm home lighting"
+      "vertical composition",
+      "realistic texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -67,39 +70,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "能天使 · 企鹅安全屋的泡泡浴时光",
-    "animaCaption": "She rests her forearms on the rim of a white bathtub brimming with fluffy bubbles in a cozy safehouse bathroom at night, poking a floating iridescent bubble with a cheerful smile. The tiled ledge holds a yellow rubber duck, a waterproof speaker, and sparkling apple cider. Clutter includes bath bomb wrappers, condensation beads, and a wooden brush. Fogged glass reflects string bulbs left, chrome shelves hold bottles right, and misty steam floats overhead. Warm golden light reflects rainbow highlights on bubbles against cool tile shadows in a candid elevated shot.",
+    "animaCaption": "A cheerful young woman rests her chin on one arm along a glossy white ceramic bathtub rim at night, reaching her fingertip to tap a floating iridescent soap bubble while smiling brightly. Steamy cream tiles and a frosted ceiling globe glow warmly overhead. Mounds of snowy bath foam fill the lower tub beside a wooden stool holding a folded towel. Warm golden light contrasts with cool pastel steam in a candid vertical slightly high angle with shallow bokeh.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fluffy soap bubbles filling white bathtub",
+        "caption": "frosted glass ceiling lamp diffusing warm glow over steamy tiles",
         "bbox": [
-          0.58,
-          0.14,
-          0.96,
-          0.82
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rubber duck speaker and cider on tiled ledge",
+        "caption": "thick mound of white soap foam cresting glossy ceramic edge",
         "bbox": [
-          0.34,
-          0.66,
-          0.72,
-          0.95
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "fogged glass reflecting warm hanging bulbs",
+        "caption": "low wooden bath stool holding a neatly folded cotton towel",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

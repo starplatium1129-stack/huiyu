@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_shinjuku_night_street",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 170,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "jalter_shinjuku_night_street",
     "characterId": "jeanne_alter",
@@ -24,32 +24,37 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She leans lazily sideways against the damp tiled corner wall of a rain-slicked Shinjuku alley at night, looking away toward colorful neon reflections rippling smoothly across dark asphalt puddles. In the foreground, glowing red crosswalk reflections, wet concrete curb stones, and a small black folded umbrella leaning near a metal bollard ground the slick urban street. Authentic midnight details include scattered neon-lit cigarette wrappers beside a gutter, steam drifting out from a steel vent grate, and raindrops sparkling along tangled storefront signage wires. Tall vertical kanji neon signs blaze warmly along the left building edge, while blurred headlights and dense crowded street mist recede into the right background. Vivid crimson and electric cyan neon clash boldly against deep charcoal shadows as light rain drizzles downward, captured in a slightly low three-quarter candid wide shot with lush bokeh.",
+    "promptProse": "She leans lazily sideways against a damp concrete corner wall, turning her face away with a cool detached gaze toward neon reflections shimmering across the street. Far above the wet street, towering vertical neon signs glow brilliantly beneath heavy drifting midnight rainclouds. Along the right flank, rainwater streaks down textured gray masonry beside a softly humming steel vending machine. At her feet, slick black asphalt mirrors broken shimmering ribbons of crimson, magenta, and electric cyan light. Cold rain-washed blues clash with saturated warm signage in a cinematic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against wall",
+      "1girl",
+      "solo",
+      "leaning",
+      "outdoor",
+      "night",
+      "rainy night",
+      "urban",
+      "shinjuku",
+      "alleyway",
+      "concrete wall",
       "looking away",
-      "rainy night alley",
-      "wet tiled wall",
-      "asphalt puddles",
-      "neon reflections",
-      "folded black umbrella",
-      "metal bollard",
-      "vent grate steam",
-      "raindrops",
-      "tangled wires",
-      "vertical neon signs",
-      "crosswalk glare",
-      "blurred headlights",
-      "urban mist",
-      "crimson neon glow",
-      "electric cyan light",
-      "deep charcoal shadows",
-      "cinematic wet textures",
-      "bokeh streetlights",
-      "slightly low three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "moody urban atmosphere",
+      "cool expression",
+      "detached",
+      "neon signs",
+      "vertical signs",
+      "wet pavement",
+      "puddle reflection",
+      "vending machine",
+      "asphalt",
+      "storm clouds",
+      "crimson glow",
+      "cyan light",
+      "magenta reflection",
+      "cinematic",
+      "rain",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
@@ -62,45 +67,54 @@
     "action": "懒散侧倚湿润街角墙面，偏头冷峻望向雨后地面折射的霓虹倒影",
     "timeOfDay": "night",
     "lighting": "鲜红与电蓝霓虹招牌照亮雨后湿墙，地面反光丰富迷离",
-    "camera": "略低斜侧广角，突显都市雨夜电影感",
+    "camera": "竖屏略低斜侧视角，突显都市雨夜电影感纵深",
     "mood": "桀骜迷离",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans lazily against a damp tiled street corner at night, looking away toward glowing puddle reflections. Wet concrete curbs, red crosswalk glare, and a folded black umbrella anchor the sleek foreground. Steam rising from a vent grate, sparkling rain droplets, and tangled signage wires add realistic city detail. Bright vertical neon signs illuminate the left, while blurred traffic lights dissolve into the misty right background. Crimson and cyan neon clash with charcoal shadows in a slightly low three-quarter candid wide shot.",
+    "animaCaption": "She rests her shoulder lazily against a wet urban wall corner, gazing off coolly toward bright signage reflected down the rain-soaked alley. Stacked vertical glowing neon billboards brightly illuminate the dark stormy night sky high overhead. Down the right side, damp masonry leads toward a softly lit vending machine beside the dark curb above glistening asphalt puddles below. Vivid warm magenta glows balance icy blue street tones in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.58
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall glowing vertical neon signs along the left building wall",
+        "caption": "a cluster of glowing vertical neon signs beneath dark clouds",
         "bbox": [
-          0.04,
-          0.02,
-          0.62,
-          0.24
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a folded black umbrella leaning beside a wet metal bollard",
+        "caption": "a glistening concrete alleyway wall streaked with rainwater",
         "bbox": [
-          0.62,
-          0.14,
-          0.9,
-          0.3
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "vivid crimson and cyan reflections rippling on wet asphalt",
+        "caption": "a silver steel vending machine humming beside a narrow curb",
         "bbox": [
           0.66,
-          0.56,
-          0.96,
-          0.98
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-slick asphalt pavement rippling with crimson cyan reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

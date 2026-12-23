@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_moonlit_forest_scout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2813,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "zeta_shadow_moonlit_forest_scout",
     "characterId": "zeta_shadow",
@@ -65,7 +65,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "extinguished stone fire ring with dead gray ash and charred logs",
+        "caption": "extinguished stone fire ring with dead gray ash",
         "bbox": [
           0.68,
           0.52,

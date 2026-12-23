@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_moon_garden",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 433,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rem_rezero_moon_garden",
     "title": "雷姆 · 月光庭院",
@@ -76,28 +76,28 @@
       {
         "caption": "weathered metal watering can pouring sparkling water",
         "bbox": [
-          0.52,
-          0.19,
-          0.81,
-          0.37
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "blooming dark red rose bushes with dewdrops",
         "bbox": [
-          0.46,
-          0.03,
-          0.96,
+          0.18,
+          0.01,
+          0.56,
           0.32
         ]
       },
       {
-        "caption": "woven gardening basket and pruning shears on stone step",
+        "caption": "woven gardening basket on stone step",
         "bbox": [
-          0.68,
+          0.58,
           0.66,
-          0.95,
-          0.91
+          0.97,
+          0.99
         ]
       }
     ]

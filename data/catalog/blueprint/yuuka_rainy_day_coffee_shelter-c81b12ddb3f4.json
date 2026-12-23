@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_rainy_day_coffee_shelter",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 914,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "端坐在温暖的靠窗木椅上，双手小心捧着冒着白气的陶瓷热咖啡杯，微微缩起双肩，羞怯地抬眼望向窗外雨帘",
-    "camera": "intimate warm interior framing beside rain-streaked streetfront cafe glass",
+    "camera": "竖屏温暖室内抓拍，紧邻雨痕咖啡馆玻璃窗",
     "category": "约会日常",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,39 +20,40 @@
     "mood": "羞怯甜蜜",
     "negativeTokens": [],
     "outfitId": "rainy_cafe_sweater",
-    "promptProse": "Inside a cozy corner cafe sheltered from a steady afternoon downpour, she sits neatly on a bentwood chair facing a small circular table beside the rain-streaked glass. Both hands cup a warm ceramic mug of freshly poured coffee, her shoulders drawing lightly inward as soft curls of steam drift gently upward across her cheek. Her gaze lifts shyly toward the blurred gray street outside where amber cafe reflections merge smoothly with passing raindrops tracing down the pane. A small folded napkin, potted trailing ivy along the sill, and glowing Edison bulbs suspended from timber beams enrich the soft interior. Rich warm tungsten lighting contrasts gently against the cool slate-blue storm beyond the window, creating an inviting shelter from the rain.",
+    "promptProse": "She sits neatly upright inside a cozy windowside wooden chair, cradling a steaming ceramic coffee cup carefully with slightly raised shoulders while glancing shyly outward through drifting curtains of afternoon rain. Above her, muted dark rafters gleam gently beneath soft amber pendant bulbs illuminating warm cafe shelter. Along the right flank, shimmering rain streaks blur passing street silhouettes softly past steaming white porcelain rim highlights. Beneath her hands, smooth warm walnut table grain captures soft diffused pearl reflections beside quiet rainy stillness. Cool stormy street grays offset cozy honeyed interior tones in a tender vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "solo",
       "1girl",
-      "seated",
-      "wooden chair",
-      "holding mug",
-      "cupping coffee",
+      "solo",
+      "sitting",
+      "holding cup",
+      "coffee cup",
       "steam",
+      "shy",
       "looking away",
-      "shy smile",
-      "gentle blush",
-      "cozy cafe",
-      "round table",
-      "ceramic mug",
-      "coffee",
-      "window pane",
-      "raindrops",
+      "indoor",
+      "cafe",
       "rainy day",
-      "street reflection",
-      "potted ivy",
-      "edison bulb",
-      "afternoon rain",
-      "warm indoor light",
-      "cool blue exterior",
-      "contrast lighting",
-      "soft bokeh",
-      "sheltered mood",
-      "tranquil atmosphere",
-      "depth of field",
+      "afternoon",
+      "rain on window",
+      "window seat",
+      "walnut table",
+      "wooden chair",
+      "brass bulb",
+      "warm amber",
+      "cool gray",
+      "overcast",
+      "cozy",
+      "shelter",
+      "gentle",
+      "peaceful",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cafe",
       "coffee_shop",
@@ -75,39 +76,48 @@
     "title": "早濑优香 · 雨幕咖啡馆的温热午后",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits comfortably at a small round wooden table beside a rain-streaked window inside a warm neighborhood cafe. Holding a steaming ceramic coffee mug gently with both hands, she draws warmth quietly against her palms. Her shy, thoughtful gaze drifts outward to watch shimmering raindrops slide down the cool gray streetfront glass. Trailing potted ivy, a tiny saucer, and glowing warm pendant bulbs frame the tranquil sheltered corner. Soft amber indoor glow contrasts delicately with misty slate-blue afternoon rain outside.",
+    "animaCaption": "She perches gently in a warm wooden chair next to a rain-streaked cafe window, holding a steaming ceramic coffee cup closely with slightly tucked shoulders while glancing shyly toward overcast rain outside. Warm amber cafe bulbs glow peacefully across dark ceiling beams overhead. Rain-beaded glass and steaming porcelain frame the right flank above walnut tabletop grain below. Cozy interior warmth counters cool rainy afternoon gray in a gentle vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a steaming ceramic coffee mug held gently over a small wooden cafe table",
+        "caption": "warm recessed brass cafe bulbs glowing peacefully along dark ceiling rafters",
         "bbox": [
-          0.54,
-          0.36,
-          0.84,
-          0.64
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a large cafe window streaked with raindrops overlooking a misty street",
+        "caption": "rain-streaked streetfront cafe window glass blurring misty afternoon sidewalks outside",
         "bbox": [
-          0.04,
-          0.62,
+          0.21,
           0.72,
-          0.98
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "glowing warm Edison pendant bulbs hanging above potted trailing ivy",
+        "caption": "a steaming glossy ceramic coffee cup held safely above wooden saucers",
         "bbox": [
-          0.06,
-          0.04,
-          0.48,
-          0.34
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm amber walnut cafe tabletop reflecting delicate overcast window sheen",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

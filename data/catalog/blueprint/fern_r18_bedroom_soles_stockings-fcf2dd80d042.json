@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_bedroom_soles_stockings",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 121,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "fern_r18_bedroom_soles_stockings",
     "characterId": "fern_frieren",
-    "title": "菲伦 · 旅店壁炉边的赌气",
+    "title": "菲伦 · 旅店壁炉边的暖火小憩",
     "description": "风雪交加的夜里，成年菲伦独坐在旅店壁炉前的厚地毯上。松开的睡袍盖住腰际，她把一条黑色长袜缓慢卷到脚踝，另一条腿仍被薄纱紧紧包裹；裸足伸向火光，脚趾因冷热交替蜷起，褪袜的双手在大腿留下清晰勒痕。紫色长发垂过丰满胸线，她气鼓鼓地别脸——「既然一直盯着，就把哪一边更暖看清楚……真是不知羞耻。」",
     "outfitId": "plum_silk_robe",
     "sceneTags": [
@@ -20,26 +20,39 @@
       "night",
       "purple_hair"
     ],
-    "promptProse": "She rolls one stocking toward her ankle with both hands, extending the bare sole through the foreground toward the hearth while the other leg remains covered. Warm amber firelight meets the soft snowlight reflected from the window.",
+    "promptProse": "She sits sideways on a thick woven hearth rug with one knee folded loosely and her supporting palm pressed against a plush linen floor cushion, pouting faintly as her quiet gaze rests on dancing flames off-frame. Stacked split firewood logs sit cleanly inside a rustic iron cradle beside the rough cobblestone fireplace surround. Across the cozy timber-panelled floor, faint amber firelight flickers steadily over a low wooden side table holding a warm ceramic teapot. Beyond a small frosted casement window across the room, pale snowdrifts swirl softly through chilly slate-blue winter darkness. Warm hearth glow bathes her soft profile against cool frosty window shadows, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult",
-      "plum silk robe",
-      "open robe",
-      "topless",
-      "black thighhighs",
-      "removing stockings",
       "sitting",
-      "rug",
-      "soles",
-      "pout",
-      "fireplace",
-      "snow",
-      "both hands",
-      "extended sole",
-      "firelight",
-      "snowlight"
+      "sideways pose",
+      "hand on cushion",
+      "folded knee",
+      "looking away",
+      "subtle pout",
+      "quiet expression",
+      "cozy inn",
+      "woven hearth rug",
+      "floor cushion",
+      "stone fireplace",
+      "crackling fire",
+      "split firewood",
+      "iron log rack",
+      "ceramic teapot",
+      "timber wall",
+      "frosted window",
+      "snowy night",
+      "warm firelight",
+      "cool blue snow light",
+      "warm-cool contrast",
+      "cozy atmosphere",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "winter warmth"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -48,19 +61,54 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "雪夜旅店壁炉前地毯",
-    "action": "坐在壁炉地毯上，一腿黑丝褪至脚踝、一腿仍完整包裹，双手卷袜并让裸足伸向前景火光",
+    "location": "风雪夜温暖的木屋旅店壁炉前编织地毯",
+    "action": "屈腿斜坐在厚实的编织地毯上，一手轻撑身侧软垫，微微鼓起脸颊侧眸望向跳动暖火",
     "timeOfDay": "风雪夜",
     "lighting": "warm crackling fireplace glow, flickering amber light, soft snow reflection from window",
-    "camera": "horizontal medium portrait, bare sole in gentle foreground foreshortening",
+    "camera": "横向宽幅暖暗室内构图，壁炉橙红火光与窗外风雪冷蓝交织，背景木墙柔焦虚化",
     "mood": "赌气娇嗔",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One bare sole extends toward the hearth while the other leg remains covered."
+    "animaCaption": "She rests sideways atop a thick woven rug before the hearth, bracing one hand on a soft floor cushion while looking thoughtfully toward the warm flames off-frame. A rough stone fireplace glows smoothly beside stacked split logs tucked in an iron rack. Low timber paneling frames a quiet wooden table holding a steaming ceramic teapot. Cold blue winter snow swirls dimly outside a frosted cabin window across the room. Warm amber firelight balances crisply against chilly blue shadows in candid horizontal framing with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling cobblestone fireplace hearth",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "stacked firewood in iron rack",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "frosted winter cabin window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

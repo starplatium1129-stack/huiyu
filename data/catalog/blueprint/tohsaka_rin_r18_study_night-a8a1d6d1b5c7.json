@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_study_night",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 157,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tohsaka_rin_r18_study_night",
     "title": "远坂凛 · 深夜书斋的桌案小憩",
@@ -15,7 +15,7 @@
     "action": "反向跨坐在雕花木椅上，双手自然交叠在椅背顶端，视线偏向一旁摊开的星图卷轴与台灯",
     "timeOfDay": "深夜",
     "lighting": "绿色玻璃罩台灯洒下温暖聚焦光束，书架与角落隐入幽深暗影",
-    "camera": "略高角度四分之三广角取景，自然浅景深",
+    "camera": "竖屏略高斜拍抓拍，铜制台灯与星图卷轴烘托古典深夜",
     "mood": "专注、幽静、古典、沉稳",
     "sceneTags": [
       "workshop",
@@ -28,41 +28,44 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She sits astride a carved wooden workshop chair facing backward with both arms folded loosely along the curved top rail, looking off to the side toward an unfurled star chart across the desk. A heavy oak workbench holds a brass desk lamp with a green glass shade, an open leather notebook, and a velvet pouch spilling cut rubies. Scattered quill pens beside a chipped inkwell, brass calipers, and stacked reference volumes with cloth bookmarks clutter the edge of the tabletop. High timber bookshelves vanish into shadow along the left wall, while a tall leaded-glass window reveals dark pine silhouettes under a starry sky in the right background. Warm pool of desk lamp light contrasts against cool indigo moonlight as fine dust sparkles mid-air in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits playfully backward atop the carved wooden chair, folding both hands comfortably across the sculpted backrest while glancing sideways toward a spread parchment star chart glowing beneath a green-shaded brass lamp. Overhead, shadowed towering bookshelves crowd deeply beneath heavy wood coffered ceilings hushed in midnight silence. On the right, an antique heavy oak desk holds stacked leather grimoires beside glistening glass vials catching pools of focused amber light. Below her wooden chair feet, worn dark hardwood planks reflect soft golden circles drifting off the shaded brass fixture. Warm honeyed study lamplight balances deep cool indigo shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting backward",
-      "wooden chair",
-      "arms on backrest",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "study room",
+      "antique library",
+      "night",
+      "sitting",
+      "carved chair",
+      "hands folded",
+      "looking away",
+      "curious expression",
       "star chart",
-      "classical study",
-      "oak workbench",
+      "scroll",
       "brass desk lamp",
-      "green glass shade",
-      "leather notebook",
-      "velvet pouch",
-      "cut rubies",
-      "quill pens",
-      "inkwell",
-      "brass calipers",
-      "stacked books",
+      "oak desk",
+      "old books",
+      "glass vials",
       "bookshelves",
-      "leaded-glass window",
-      "pine trees",
-      "starry sky",
-      "warm lamplight",
-      "cool moonlight",
-      "dust motes",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "coffered ceiling",
+      "hardwood floor",
+      "amber light",
+      "indigo shadows",
+      "classical",
+      "mystical",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,43 +83,52 @@
     "adultArtistHint": "@tiv",
     "outfitId": "bunny_suit",
     "sampleRating": "R15",
-    "animaCaption": "She sits backward on a carved wooden chair with arms resting on the rail, looking aside at a star chart. An oak workbench holds a green-shaded brass lamp, an open leather notebook, and a pouch of red gemstones. Quill pens, a glass inkwell, brass calipers, and stacked books clutter the desk edge. Tall bookshelves recede along the left wall, while a leaded window shows dark pines and stars on the right. Warm lamplight contrasts with cool moonlight as dust floats in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "She leans comfortably forward across the curved top rail of a carved timber chair, glancing curiously sideways toward an unrolled celestial chart lit vividly inside a quiet study. Towering shadowy bookshelves line dark wood walls cleanly overhead. Along the right edge, an ornate oak table supports leather-bound volumes next to a glowing brass desk lamp. Dark polished flooring grounds this classic midnight portrait creating a cozy vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "coverageTags": [
       "iconic"
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.25,
+      0.19,
+      0.06,
       0.87,
-      0.72
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Green-shaded brass desk lamp illuminating open notebook",
+        "caption": "shadowed towering wooden bookshelves beneath heavy coffered ceiling",
         "bbox": [
-          0.42,
-          0.05,
-          0.78,
-          0.26
-        ]
-      },
-      {
-        "caption": "Tall leaded-glass window with night pine trees",
-        "bbox": [
-          0.06,
-          0.75,
-          0.56,
+          0.01,
+          0.03,
+          0.17,
           0.97
         ]
       },
       {
-        "caption": "Stacked antique books and brass calipers on oak edge",
+        "caption": "green-shaded antique brass lamp lighting an unrolled star chart",
         "bbox": [
-          0.68,
-          0.74,
-          0.9,
-          0.95
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "stacked leather-bound books resting beside small glass vials",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn dark hardwood floorboards catching soft golden lamp glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

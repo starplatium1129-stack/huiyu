@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_swimsuit_sunset",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 910,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "坐在无边泳池大理石池沿旁微侧身体望向染红的晚霞天际线，水面泛起安静涟漪",
+    "action": "优雅坐在无边泳池平滑的大理石池沿上，双手轻轻后撑池面，微侧身体安静望向染红的晚霞天际线。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "wide cinematic sunset framing across the rooftop infinity pool, warm tangerine sky reflected in rippling turquoise tiles",
+    "camera": "竖构图侧面斜拍近景，池面倒映绯云，暖红晚霞与冷蓝池水强对比",
     "category": "泳装夏日",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
@@ -20,43 +20,46 @@
     "id": "tsukatsuki_rio_swimsuit_sunset",
     "kreaStyleHint": "",
     "lighting": "夕阳与池水反光",
-    "location": "高空私人泳池露台黄昏",
+    "location": "黄昏高空私人无边泳池大理石露台",
     "mood": "冷艳沉思",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "A vast rooftop infinity pool catches the final molten glow of a coastal sunset beneath sweeping apricot and violet clouds. Seated gracefully along the smooth pale travertine coping at the water's edge, she leans slightly sideways on one relaxed arm while her gaze drifts outward across the glowing skyline. Gentle evening breezes send shimmering amber bands rippling across the crystal-blue surface toward sleek glass balustrades and low lounge decks behind her. Recessed poolside step lights begin to flicker warmly as distant tower windows twinkle into dusk. The tranquil open air feels expansive yet quietly secluded, bathed in rich golden-hour warmth and cool lengthening shadows.",
+    "promptProse": "She sits poised along the smooth white marble rim of the high-rise infinity pool, bracing both hands gently behind her on the cool stone while angling her shoulders calmly to watch crimson sunset clouds drift across the distant skyline. High above, sweeping twilight clouds burn warm coral and apricot fading smoothly upward into deep cobalt dusk overhead. Along the left side, glassy infinity water reflects fiery crimson sky streaks above slender distant tower silhouettes along the misty horizon. Down across the bottom edge, veined white marble terrace slabs absorb glowing rose reflections beside a faint sunken perimeter drain line. Rich coral sunset warmth balances cool indigo pool depths, shot vertically from a candid side perspective with shallow depth of field.",
     "promptTokens": [
-      "rooftop infinity pool",
-      "sunset sky",
-      "apricot violet clouds",
-      "travertine pool edge",
-      "seated poolside",
-      "leaning on palm",
-      "off-camera gaze",
-      "serene expression",
-      "turquoise rippling water",
-      "city skyline silhouette",
-      "glass balustrade",
-      "recessed deck lights",
-      "golden hour reflections",
-      "twilight shadows",
-      "gentle breeze",
-      "open terrace",
-      "minimalist architecture",
-      "wide cinematic angle",
-      "warm cool contrast",
-      "peaceful atmosphere",
-      "long horizon",
-      "soft bloom",
-      "contemporary resort",
-      "anime illustration",
-      "refined linework",
-      "water caustics",
-      "photo background"
+      "1girl",
+      "solo",
+      "seated",
+      "leaning back on hands",
+      "infinity pool edge",
+      "looking at horizon",
+      "serene calm gaze",
+      "sunset twilight",
+      "rooftop marble terrace",
+      "crimson sunset clouds",
+      "cobalt dusk sky",
+      "glassy pool reflections",
+      "distant city skyline",
+      "veined white marble",
+      "perimeter pool rim",
+      "rose sunset glow",
+      "cool indigo water",
+      "warm coral highlights",
+      "dramatic twilight",
+      "quiet luxury solitude",
+      "vertical composition",
+      "candid side angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft water bokeh",
+      "crisp horizon",
+      "peaceful dusk",
+      "natural realism",
+      "serene evening"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -68,6 +71,50 @@
     "timeOfDay": "黄昏",
     "title": "调月莉音 · 晚霞泳池边的独处时刻",
     "compositionIntent": "group",
-    "animaCaption": "She sits casually along the warm stone ledge of a quiet rooftop infinity pool at sunset. Resting one palm back against the smooth pale tile, she tilts her head outward toward distant towers glowing under violet-orange clouds. Ripples spread lightly across clear turquoise water that mirrors ribbons of scarlet and gold sky. Minimalist glass railings, brushed metal deck lamps, and recessed wooden planters shape the clean upper terrace behind her. Dusk settles softly over the horizon, balancing fiery sunset reflections with cool twilight shadows along the quiet poolside."
+    "animaCaption": "Perched calmly on the white marble ledge of a rooftop infinity pool at dusk, she rests both palms behind her while gazing serenely toward glowing crimson sunset clouds. Fiery coral skies fade smoothly into deep cobalt overhead. To the left, mirror-like infinity water reflects distant dusk silhouettes over veined marble terrace slabs below. Warm sunset hues contrast starkly against cool twilight blues in a vertical candid frame with soft bokeh and shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "sweeping crimson sunset clouds fading into cobalt dusk sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "glassy infinity pool surface reflecting fiery twilight clouds",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth white marble pool coping along dark infinity edge",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "veined white marble terrace slabs glowing with rose reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

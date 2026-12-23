@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_r18_kitchen_apron_tease",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19139,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mita_miside_r18_kitchen_apron_tease",
     "characterId": "mita_miside",
@@ -14,7 +14,7 @@
     "location": "橱柜暖光低照的安静午夜公寓开放式厨房",
     "timeOfDay": "深夜",
     "lighting": "橱柜下方暖黄灯带映亮石材台面与玻璃器皿，后景餐厅区域沉浸在安静冷灰暗影里",
-    "camera": "略高斜角广角取景，以料理台上的厨具与暖灯反光构筑真实居家夜景",
+    "camera": "竖屏略高斜拍抓拍，台面暖灯反光勾勒真实居家夜景",
     "mood": "柔和、亲切、带有一丝静谧悬念感的深夜厨房独处氛围",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "橱柜底灯温暖低照的午夜公寓开放式厨房里，她斜倚在光滑石材料理台旁，偏头低眸望向刚煮沸冒泡的玻璃茶壶与瓷杯。",
     "outfitId": "kitchen_naked_apron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,34 +37,36 @@
       "r18"
     ],
     "promptTokens": [
-      "leaning against counter",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "kitchen",
+      "apartment",
+      "midnight",
+      "night",
+      "leaning on counter",
+      "stone countertop",
+      "hand on counter",
       "looking down",
-      "off-camera gaze",
-      "stone kitchen counter",
-      "glass kettle",
-      "steam wisps",
-      "under-cabinet light",
-      "wooden cutting board",
-      "ceramic mugs",
-      "sugar cube jar",
-      "folded linen cloth",
-      "stainless teaspoon",
-      "sticky note",
-      "toaster",
+      "looking away",
+      "calm expression",
+      "ceramic teapot",
+      "rising steam",
+      "pendant lamp",
       "dark cabinets",
-      "tiled backsplash",
-      "induction stove",
-      "wooden chairs",
-      "dim doorway",
-      "warm amber lighting",
-      "cool blue shadows",
-      "midnight apartment",
-      "open kitchen",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic realism",
+      "under-cabinet light",
+      "spice jars",
+      "matte drawers",
+      "tiled floor",
+      "amber glow",
+      "cool stone",
+      "quiet midnight",
+      "cozy",
+      "modern home",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
@@ -75,8 +77,8 @@
       "skirt",
       "shirt"
     ],
-    "promptProse": "She leans softly against the rounded edge of a smooth stone kitchen counter, resting one hand on the surface while looking down toward a gently steaming glass kettle. In the foreground, warm under-cabinet lights illuminate a wooden cutting board, two ceramic mugs side by side, and a small glass jar filled with sugar cubes. A folded linen cloth sits neatly beside a stainless teaspoon and a slightly curled sticky note tucked beneath the toaster corner. To the left sleek dark cupboards line the tiled backsplash above the induction stove, on the right a shadowed dining table holds two wooden chairs, and a quiet apartment doorway opens dimly in the background. Warm amber cabinet lighting contrasts with cool blue hallway shadows as soft wisps of steam curl upward, captured in a slightly elevated three-quarter wide shot with crisp depth of field.",
-    "animaCaption": "She leans against the edge of a smooth stone kitchen counter, resting one hand nearby while gazing down at a steaming glass kettle. Under-cabinet lights glow warmly over a wooden cutting board, two ceramic mugs, and a small sugar cube jar. A folded linen cloth, a stainless teaspoon, and a curled sticky note clutter the edge near the toaster. Dark cabinets and tiled backsplash span the left above the stove, wooden chairs sit on the right, and a dim doorway leads to the background. Warm amber kitchen glow contrasts with cool hallway shadows as steam drifts up, framed in a slightly elevated wide shot.",
+    "promptProse": "She leans easily against the cool stone countertop edge, bracing one palm lightly on the polished surface while lowering her calm eyes toward faint wisps of steam curling from a warm kettle. Overhead, minimal matte hanging pendants glow softly amber beneath clean dark upper cabinetry shadowed in quiet midnight stillness. To the left, a ceramic teapot sits beside neatly aligned spice jars bathed gently in warm under-cabinet strip light. Below the overhanging marble slab, smooth matte lower drawers meet dark tiled flooring reflecting subtle pools of gold. Warm amber pendant glow balances cool slate stone reflections in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests calmly sideways along a sleek stone kitchen island, steadying one hand gently on the smooth counter while gazing downward at steam rising from a ceramic teapot. Warm low pendant lamps light matte cabinets softly overhead. Spice jars and mugs gather tidily along the glowing left counter space. Cool slate tiles lie quietly underneath in a cozy vertical midnight scene. Warm amber pendant glow balances cool dark stone reflections along the quiet midnight counter in a vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "naked apron",
       "apron pulled aside",
@@ -91,37 +93,46 @@
     "nsfwProse": "Wearing nothing underneath her frilled crimson apron except her red choker and crimson thigh-high stockings, she tugs the side ribbon loose so the apron slips aside, exposing her bare breasts, bare waist, and bare hips in the warm amber kitchen glow.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
+      0.19,
       0.3,
-      0.88,
-      0.64
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a steaming glass kettle and two ceramic mugs on a stone counter",
+        "caption": "minimal matte pendant lamps glowing softly beneath dark cabinets",
         "bbox": [
-          0.52,
-          0.04,
-          0.88,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "warm under-cabinet lights glowing beneath dark kitchen cupboards",
+        "caption": "steaming ceramic teapot resting neatly under warm counter light",
         "bbox": [
-          0.08,
-          0.06,
-          0.38,
-          0.36
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "a shadowed wooden dining table and chairs in the right background",
+        "caption": "aligned glass spice jars glowing along polished slate backsplash",
         "bbox": [
-          0.46,
-          0.72,
+          0.66,
+          0.01,
           0.86,
-          0.96
+          0.28
+        ]
+      },
+      {
+        "caption": "cool tiled kitchen floor catching faint pools of amber light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

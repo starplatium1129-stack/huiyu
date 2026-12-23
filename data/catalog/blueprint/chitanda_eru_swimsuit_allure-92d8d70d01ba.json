@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_eru_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3315,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "chitanda_eru_swimsuit_allure",
     "characterId": "chitanda_eru",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -29,12 +29,12 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a modest white and wisteria-purple eyelet-lace pleated swimdress topped with a wide-brim straw hat tied in lavender ribbon.",
-    "title": "千反田爱瑠 · 潮池深处的好奇心大发现",
-    "action": "双手提着半湿的白色遮阳裙摆蹲在天然潮水池旁，圆睁双眸紧贴水面，眼眸里闪烁着无尽星光",
-    "location": "退潮后露出的大片平整青苔潮石与透亮浅水坑",
+    "title": "千反田爱瑠 · 潮池深处的好奇发现",
+    "action": "她安静蹲坐在平整微湿的浅色礁石边缘，一手稳稳按在粗糙干燥石面保持平衡，微微俯低身躯好奇凝视着清澈见底的天然潮池水面。",
+    "location": "退潮后露出的平整青苔潮石与透亮浅水坑",
     "timeOfDay": "盛夏上午",
     "lighting": "明净透亮的盛夏海天阳光照进潮水池底，细致照亮斑斓小虾与透明海葵的细微触须",
-    "camera": "high angle, medium close-up",
+    "camera": "宽幅横向盛夏抓拍，人物居于画面左侧，右侧铺展起伏的礁石潮间带、清透浪花与湛蓝海平面，浅景深透亮清爽。",
     "mood": "纯真无邪、求知欲爆棚与令人无法拒绝的专注",
     "description": "退潮后的礁石滩像一个巨大的天然水族箱。爱丽丝提着裙角蹲在石坑边，乌黑长发顺着肩膀垂落，差点浸到水面。她完全忘了炎热，紫宝石般的眼眸睁得大大的，瞳孔里映着水底摇曳的彩色海葵。她猛地转过头，双手合十紧盯向你——「折木同学，请看这里！这只透明的小螃蟹到底是怎么在退潮前把贝壳背在身上的？我……我很好奇！」",
     "sceneTags": [
@@ -49,22 +49,75 @@
       "sunny_day"
     ],
     "promptTokens": [
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
       "crouching",
-      "holding skirt",
-      "curious",
-      "sparkling eyes",
-      "looking up",
+      "hand on rock",
+      "looking down",
+      "curious expression",
+      "fascinated gaze",
       "tide pool",
-      "mossy rocks",
+      "coastal rock",
       "clear water",
-      "beach",
-      "morning sunlight",
-      "summer",
-      "high angle",
-      "medium close-up"
+      "sea moss",
+      "tiny shells",
+      "wet boulder",
+      "white surf",
+      "turquoise sea",
+      "headland cliff",
+      "summer morning",
+      "outdoor",
+      "warm sunshine",
+      "cool slate shadow",
+      "fresh contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "water ripples",
+      "natural pebble texture",
+      "clean clarity"
     ],
-    "promptProse": "Crouching low beside a crystal-clear coastal tide pool at low tide, Eru Chitanda wears a modest white and wisteria-purple eyelet-lace pleated swimdress and a wide-brim straw hat with lavender ribbon. Gathering her damp hem lightly above the mossy stones, she looks up with huge, sparkling eyes brimming with summer morning curiosity.",
-    "animaCaption": "Crouching beside a clear mossy tide pool in her white-and-lavender eyelet pleated swimdress and ribboned straw hat, she lifts her damp skirt hem and looks up with wide, sparkling curiosity. Crisp summer morning sunlight glints across the shallow water and rocks.",
-    "compositionIntent": "single"
+    "promptProse": "She crouches neatly on the flat lip of a sun-warmed coastal rock, bracing one palm firmly against dry stone while tilting her head closely over a crystal-clear tide pool with bright, fascinated eyes fixed downward on the water. Tiny spiral shells, smooth slate pebbles, and trembling ribbons of green sea moss rest clearly beneath the glassy ripples. To the right, glistening wet boulders step smoothly down toward gentle white surf curling off a turquoise sea. Distant headland cliffs rise faintly through bright marine haze under a clean summer sky. Warm midday sunshine dances across submerged pebbles against cool cerulean shadows tucked beneath rocky ledges, captured in candid wide framing with a shallow depth of field.",
+    "animaCaption": "In a wide horizontal coastal scene, she crouches carefully on a flat sunlit rock edge, steadying one hand on rough stone while peering intently down into a clear natural tide pool filled with tiny shells. Submerged pebbles and delicate mossy fronds shimmer clearly inside the calm shallow basin. Wet stepping boulders descend across the right half of the frame toward turquoise surf and a bright summer horizon. Warm bright daylight contrasts with cool slate stone shadows, delivering crisp coastal clarity and a softly blurred background.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear shallow tide pool basin lined with smooth slate pebbles",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "rounded wet boulder coated in bright olive-green coastal sea moss",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant misty headland cliff rising cleanly above turquoise ocean surf",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3138,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rosmontis_arknights_lingerie_whisper",
     "characterId": "rosmontis_arknights",
@@ -92,28 +92,28 @@
       {
         "caption": "floating monolith panel",
         "bbox": [
-          0.14,
-          0.68,
-          0.54,
-          0.9
+          0.24,
+          0.66,
+          0.6,
+          0.99
         ]
       },
       {
         "caption": "plush pillow mound",
         "bbox": [
-          0.44,
-          0.14,
-          0.94,
-          0.78
+          0.62,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "small worn notebook",
         "bbox": [
-          0.5,
-          0.38,
-          0.68,
-          0.54
+          0.24,
+          0.01,
+          0.6,
+          0.28
         ]
       }
     ]

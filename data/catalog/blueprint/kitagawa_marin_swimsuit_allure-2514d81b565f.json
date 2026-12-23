@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3179,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kitagawa_marin_swimsuit_allure",
     "characterId": "kitagawa_marin",
@@ -86,28 +86,28 @@
       {
         "caption": "weathered timber beach cabin door pushed half open",
         "bbox": [
-          0.02,
-          0.02,
-          0.88,
-          0.36
+          0.16,
+          0.01,
+          0.55,
+          0.22
         ]
       },
       {
         "caption": "sunlit cedar doorstep lined with golden beach sand",
         "bbox": [
-          0.62,
-          0.02,
-          0.99,
-          0.94
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sparkling turquoise surf beneath bright cobalt sky",
         "bbox": [
-          0.12,
-          0.66,
-          0.54,
-          0.98
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       }
     ]

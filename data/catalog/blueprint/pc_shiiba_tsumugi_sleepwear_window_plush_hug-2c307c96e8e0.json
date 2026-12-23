@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19064,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
     "characterId": "shiiba_tsumugi",
@@ -15,13 +15,13 @@
     "action": "安静蜷坐在松软温暖的被褥角落，双手紧抱着一只毛茸茸的小兔玩偶半遮脸庞，微偏眸望向窗外静谧夜色，眼含温柔浅意",
     "timeOfDay": "深夜",
     "lighting": "床头暖光小夜灯柔和勾勒领口碎褶与发丝绒光",
-    "camera": "soft warm bedroom corner framing wrapped in cozy apricot lamplight",
+    "camera": "竖屏居中静夜暖拍，窗外冷蓝月色对比被窝暖黄微光",
     "mood": "柔软、害羞、被珍视的安心感",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bed",
       "hugging_plushie",
@@ -38,38 +38,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "solo",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
-      "curled up",
-      "seated",
-      "bedding",
+      "solo",
+      "indoors",
+      "bedroom",
+      "late night",
+      "fluffy bedding",
+      "bunny plush",
+      "comforter folds",
+      "sheer curtain",
+      "dark window",
+      "silver moonlight",
+      "matte wall",
+      "curled sitting",
       "hugging plush",
-      "rabbit plush",
-      "looking aside",
-      "shy expression",
-      "gentle eyes",
-      "cozy bedroom",
-      "soft quilt",
-      "apricot tones",
-      "plush pillows",
-      "bedside lamp",
-      "night window",
-      "streetlights",
-      "pastel wall",
-      "warm mug",
-      "night",
-      "honey glow",
-      "amber light",
-      "soft shadows",
-      "intimate mood",
-      "comforting vibe",
-      "tender atmosphere",
-      "soft textures",
-      "depth of field",
-      "photo background"
+      "peeking sideways",
+      "looking away",
+      "tender gaze",
+      "warm amber haze",
+      "cool night blue",
+      "shallow depth of field",
+      "cozy security",
+      "intimate warmth",
+      "soft shadow",
+      "candid framing",
+      "plush texture",
+      "quiet evening",
+      "sweet calm",
+      "no text"
     ],
-    "promptProse": "Curled cozily into the sheltered corner of a soft bed heaped with warm apricot-toned quilts, she draws her knees neatly inward while cradling a fluffy cream rabbit plush toy against her chest. Her cheeks nestle shyly behind the plush ears as faint gentle warmth touches her quiet eyes and relaxed lips. She peeks softly sideways toward faint silver streetlights shimmering outside the bedroom window rather than toward the dimly lit hallway door. A small round bedside lamp casting honey-apricot light across pale wallpaper, folded blankets, and a resting ceramic mug completes the tranquil sanctuary. Tender golden shadows and ultra-soft fabric textures fill the quiet night chamber with sweet, comforting intimacy.",
-    "animaCaption": "She curls peacefully in the corner of a cozy bed surrounded by warm soft apricot-toned blankets late at night. Both arms hug a fluffy cream rabbit plush gently against her chest, partially shielding her shy flushed cheeks. Her gentle eyes glance calmly sideways toward muted streetlights glowing quietly outside the bedroom window. A round honey-lit bedside lamp, plush pillows, and simple pastel wallpaper shape the tender restful interior. Soft amber shadows wrap the quiet bedtime alcove in sweet, comforting intimacy.",
+    "promptProse": "She curls snugly into a soft corner of warm bedding hugging a fluffy bunny plush gently against her chin, eyes peeking tenderly sideways toward the quiet nocturnal window with soft affection. High above, pale sheer curtains part subtly along the dark glass windowpane glowing with faint silver moonlight against calm plaster walls. Dim ambient bedroom warmth wraps softly around the cozy sheets creating hushed depth. Along the lower edge, plush cream comforter folds cushion the soft toy comfortably in warm shadows. Cozy amber bedside haze contrasts sweetly with cool midnight blue window air in a tender vertical framing with shallow depth of field.",
+    "animaCaption": "She nestles quietly into a warm corner of fluffy bedding late at night, hugging a soft bunny plush tightly half across her face while peeking sideways gently toward the calm dark window. Translucent curtains filter faint silver moonlight across the upper wall, softly outlining quiet evening shadow. Warm cream comforter folds anchor the bottom edge cleanly. Intimate amber glow balances cool nocturnal blue light across the quiet sleeping corner in a cozy vertical portrait with gentle blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "translucent apricot nightdress",
@@ -81,37 +83,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.26,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a fluffy cream rabbit plush toy hugged softly against her chest",
+        "caption": "dark bedroom window frame edged softly by sheer pale curtains",
         "bbox": [
-          0.42,
-          0.36,
-          0.72,
-          0.62
-        ]
-      },
-      {
-        "caption": "a small glowing round bedside lamp casting soft honey-apricot warmth",
-        "bbox": [
-          0.18,
+          0.01,
           0.04,
-          0.66,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "heaped soft quilted blankets beside a dark streetlight-lit bedroom window",
+        "caption": "fluffy bunny plush toy held gently against soft bedding",
         "bbox": [
-          0.06,
-          0.64,
-          0.88,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm cream comforter edge catching pale evening moonlight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

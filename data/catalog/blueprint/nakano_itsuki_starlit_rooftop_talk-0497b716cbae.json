@@ -1,41 +1,96 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_starlit_rooftop_talk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1972,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "nakano_itsuki_starlit_rooftop_talk",
     "title": "中野五月 · 星空天台的月色真美",
     "outfitId": "asahi_high_school_uniform",
     "category": "核心剧情",
     "description": "夜幕降临的校园天台仰望无垠星河，五月双手捧着温热的灌装咖啡。银白月光洒在她认真的面庞上，真诚而温柔地开导着少年心底的迷茫。",
-    "recommendedSize": "1216x832",
-    "location": "starry open-air school roof",
-    "action": "银白月光洒在她认真的面庞上，真诚而温柔地开导着少年心底的迷茫",
+    "recommendedSize": "1536x960",
+    "location": "繁星闪烁的露天学校天台",
+    "action": "侧身倚坐在天台长椅上，双手轻交叠置于身前，沐浴着银白月光温柔地偏望夜空繁星",
     "timeOfDay": "night",
     "lighting": "星空天台漫天繁星银辉与城市暖调夜光",
-    "camera": "cowboy_shot",
+    "camera": "平视宽幅横构图，人物偏左，右侧展开铁丝护栏与漫天繁星夜幕",
     "mood": "神圣纯洁",
-    "promptProse": "Beneath a breathtaking starry night sky filled with the Milky Way, Nakano Itsuki stands on the school rooftop holding a warm canned drink. Silver moonlight illuminates her long flowing reddish hair and star hairpins as she gazes sincerely at the viewer.",
+    "promptProse": "Seated calmly near the edge of the rooftop bench, she rests her folded hands gently in her lap while tilting her head upward, gazing warmly toward the starry horizon off-frame. Cool silver moonlight illuminates the smooth concrete terrace and weathered metal slats of the bench. A tall chain-link safety fence runs along the right perimeter overlooking quiet glowing city streets below. Countless tiny stars scatter across the vast deep-navy sky behind soft wispy night clouds. Soft warm stairwell doorway glow contrasts with cool silver moonlight in a candid wide frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "bench",
       "rooftop",
-      "starry night sky",
-      "bright stars",
+      "school roof",
+      "chain-link fence",
+      "concrete",
+      "night",
+      "starry sky",
+      "stars",
       "moonlight",
-      "holding drink can",
-      "sweater",
-      "blushing smile",
-      "star hair ornaments",
-      "soft ambient glow",
-      "volumetric lighting"
+      "city lights",
+      "clouds",
+      "outdoor",
+      "quiet",
+      "warm doorway light",
+      "cool silver",
+      "looking away",
+      "gentle smile",
+      "thoughtful",
+      "serene",
+      "night breeze",
+      "bokeh",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "A canopy of sparkling stars and distant rooftop lights shine down on Itsuki enjoying an intimate late-night chat.",
+    "animaCaption": "Seated calmly upon a simple metal rooftop bench, she rests both hands folded quietly in her lap while gazing upward toward the open starlit sky off to the side. Pale moonlight bathes the broad concrete terrace bordered by a tall chain-link fence. Far below, soft city lights twinkle gently beneath a clear indigo night filled with scattered stars. Faint warm light from the stairwell contrasts with cool silver night tones in a candid wide horizontal frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall chain-link rooftop fence",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a glowing distant city skyline",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a clear starry midnight sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

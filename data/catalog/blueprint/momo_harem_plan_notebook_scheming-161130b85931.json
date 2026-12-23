@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_harem_plan_notebook_scheming",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1241,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "交叠双腿端坐长椅翻阅秘密笔记本，钢笔轻抵唇畔微笑，细长尾巴在木椅边缘轻晃，目光斜掠向手帐纸页与远方花坛",
     "camera": "wide three-quarter environmental shot at bench height with ivy archway framing",
@@ -76,39 +76,39 @@
     ],
     "mossObjects": [
       {
-        "caption": "open leather-bound notebook and brass fountain pen",
+        "caption": "open leather-bound notebook",
         "bbox": [
-          0.51,
-          0.43,
-          0.65,
-          0.59
+          0.24,
+          0.69,
+          0.6,
+          0.99
         ]
       },
       {
         "caption": "weathered slatted wooden courtyard bench",
         "bbox": [
-          0.58,
-          0.14,
-          0.94,
-          0.86
+          0.62,
+          0.69,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "ivy-draped brick flowerbed planter along the walkway",
         "bbox": [
-          0.16,
-          0.04,
-          0.72,
-          0.36
+          0.24,
+          0.01,
+          0.6,
+          0.29
         ]
       },
       {
         "caption": "black iron courtyard lamppost under dusk light",
         "bbox": [
-          0.06,
-          0.76,
-          0.88,
-          0.91
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       }
     ]

@@ -1,92 +1,103 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_rainy_umbrella_share",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1963,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_yotsuba_rainy_umbrella_share",
     "title": "中野四叶 · 雨中校门旁的安心浅笑",
     "outfitId": "asahi_high_school_uniform",
     "category": "核心剧情",
     "description": "暴雨倾盆的操场边，四叶双手高高举着雨伞，大半伞面毫不犹豫地倾斜向身边的少年。即便自己的右肩已被雨水打湿，依旧绽开最安心治愈的纯真笑容。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "傍晚细雨绵绵的学园铁门与湿润柏油路面旁",
     "action": "安静坐在校门旁的避雨石阶上，单手稳稳撑着略微倾斜的透明雨伞，迎着微凉晚雨侧头展露治愈明朗的笑容",
     "timeOfDay": "dusk",
     "lighting": "soft overcast rain ambiance, reflective wet pavement",
-    "camera": "soft rainy dusk framing angled across shimmering wet pavement puddles and glowing school gate lamps",
+    "camera": "vertical rainy dusk framing angled across wet shimmering puddles and glowing school gate lamps",
     "mood": "温柔感动",
-    "promptProse": "She sits cheerfully on a sheltered low stone step beside the iron school gate during a gentle rain shower at dusk. One hand balances the curved handle of a clear plastic umbrella tilted slightly sideways as fine droplets bead densely across the transparent dome. Even with dampness glistening lightly along her shoulder, she turns sideways toward the falling rain with a warm, reassuring, radiant smile. Wrought-iron gate pillars, wet swaying hydrangea bushes, shimmering asphalt puddles, and glowing amber streetlamps fill the atmospheric background. Cool blue twilight rain contrasts tenderly against the golden streetlamp reflections rippling gently across the soaked ground.",
+    "promptProse": "She sits brightly along sheltered granite steps beside the campus entrance, tilting a clear plastic umbrella steadily overhead with one hand while turning sideways to offer a comforting cheerful smile into cool evening drizzle. High above, overcast slate rainclouds blend gently around warm glowing gate lamps illuminating slanted raindrops. To her left, tall dark wrought-iron school gates glisten crisply above smooth damp stone treads. Along the bottom edge, shiny dark asphalt puddles mirror soft rippled halos of golden streetlamp light. Cool misty slate blues counterbalance warm inviting lamp amber in a refreshing vertical candid view with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated on step",
+      "sitting",
       "holding umbrella",
       "clear umbrella",
       "bright smile",
-      "reassuring expression",
-      "side view",
-      "dusk",
-      "rainy evening",
+      "looking away",
+      "rainy dusk",
+      "evening drizzle",
       "school gate",
-      "iron pillars",
-      "wet stone step",
-      "falling rain",
-      "water droplets",
-      "asphalt puddles",
-      "hydrangea bushes",
+      "wrought iron",
+      "stone steps",
+      "wet asphalt",
+      "rain puddle",
       "streetlamp",
-      "amber reflections",
-      "cool blue twilight",
-      "soft bokeh",
-      "damp atmosphere",
-      "wide shot",
-      "three-quarter view",
-      "heartwarming mood",
-      "gentle contrast",
+      "amber reflection",
+      "overcast sky",
+      "cool slate blue",
+      "warm lamp glow",
+      "raindrops",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "comforting mood",
+      "fresh rain",
+      "evening walk",
+      "peaceful moment"
     ],
     "negativeTokens": [],
-    "animaCaption": "On a rainy dusk evening beside a school gate, she sits cheerfully on a low stone step holding an open clear umbrella tilted gently sideways. Tiny bright droplets cling across the curved plastic dome as she turns toward the rain with an effortless, radiant smile. Wet iron gateposts, glistening leafy shrubs, and rain-speckled puddles line the quiet street. Warm amber light from an overhead streetlamp reflects smoothly across the dark drenched asphalt. Soft cool blue twilight shadows emphasize the gentle, reassuring warmth of her expression.",
+    "animaCaption": "She perches brightly on low stone steps outside the school entrance, balancing a tilted clear umbrella smoothly in one hand while smiling cheerfully sideways amid soft evening rain. Warm glowing campus lamps shine dimly beneath overcast dusk clouds overhead. Wet wrought-iron gates and damp granite steps fill the left side calmly. Shimmering street puddles reflect warm amber streaks against cool blue rain in a heartwarming vertical composition with soft blurred depth. Glistening evening raindrops sparkle softly around warm glowing school lamps and rippling puddles.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "characterId": "nakano_yotsuba",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "clear plastic umbrella covered in raindrops",
+        "caption": "overcast rainy evening sky softened behind glowing school gate lamps",
         "bbox": [
-          0.06,
-          0.24,
-          0.36,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wrought-iron school gate pillar and glowing lamp",
+        "caption": "tall dark wrought-iron campus gate streaked with glistening rain",
         "bbox": [
-          0.08,
-          0.04,
-          0.78,
-          0.3
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "shimmering wet asphalt puddles at dusk",
+        "caption": "low weathered granite stone steps wet from steady evening drizzle",
         "bbox": [
-          0.68,
-          0,
-          0.98,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "glossy wet asphalt puddle reflecting soft blurred amber streetlamp ripples",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

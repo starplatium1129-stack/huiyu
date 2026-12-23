@@ -1,54 +1,102 @@
 {
   "kind": "blueprint",
   "id": "lemon_bicycle_ride_backseat_wind",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2275,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "lemon_bicycle_ride_backseat_wind",
     "characterId": "yakishio_lemon",
     "outfitId": "tsuwabuki_summer_sailor_uniform",
-    "title": "烧盐柠檬 · 单车后座的晚风轻搂",
+    "title": "烧盐柠檬 · 河堤单车的晚风小憩",
     "category": "假日出行",
     "description": "夏日傍晚的河堤斜坡上，单车迎风飞驰。坐在后座上的烧盐柠檬双手环抱在你的腰间，将脸颊贴在你的后背上，短发随风轻舞，轻快地哼着不成调的夏日歌谣。",
-    "recommendedSize": "832x1216",
-    "location": "breezy grassy riverside path at dusk",
-    "action": "双手环抱在你的腰间，将脸颊贴在你的后背上，短发随风轻舞，轻快地哼着不成调的夏日歌谣",
+    "recommendedSize": "1536x960",
+    "location": "晚风轻拂的青翠河堤草坪夕阳小径",
+    "action": "安静坐在停驻草坡小径旁的单车后座垫上，双手轻扶座椅金属后架，微侧脸颊迎着金红晚风眯眼轻哼歌谣。",
     "timeOfDay": "sunset",
     "lighting": "cool violet and orange dusk sky reflecting on river water",
-    "camera": "cowboy_shot",
+    "camera": "宽幅河堤侧景，金色落日镀亮芒草与车轮，远处河面映出冷青暮色，浅景深虚化。",
     "mood": "温存与神圣",
-    "promptProse": "Along a grassy riverside path at golden sunset, a short-haired boy in a casual shirt pedals a bicycle while Lemon Yakishio rides on the backseat behind him, arms wrapped around his waist with windblown hair and a joyful smile.",
+    "promptProse": "She perches joyfully sideways on the cushioned rear carrier of a classic bicycle parked steadily along the riverside embankment path, holding lightly onto the slender steel rack while turning her smiling face into warm golden dusk breezes. Tall pale pampas grass ripples smoothly along gentle green slopes dipping softly toward reflective calm water. Glowing sunset beams slice low across curved paved cycling tracks flanked by distant bridge silhouettes and airy poplar trees. Quiet lavender-blue evening clouds sweep slowly across expansive pastel horizon skies. Warm amber sunset light contrasts crisp cool river blues in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "hetero",
-      "bicycle",
-      "riverbank",
-      "riding",
-      "backseat",
-      "short brown hair",
-      "male cyclist",
-      "arms around waist",
-      "windblown hair",
-      "happy smile",
-      "dusk",
-      "cowboy shot",
-      "sunset",
-      "golden hour",
-      "soft lighting"
+      "riverside path",
+      "sunset levee",
+      "vintage bicycle",
+      "seated sideways",
+      "rear rack",
+      "hand on metal",
+      "off-camera gaze",
+      "looking sideways",
+      "joyful smile",
+      "evening breeze",
+      "swaying grass",
+      "paved trail",
+      "calm river",
+      "distant bridge",
+      "pastel sky",
+      "golden dusk",
+      "warm cool contrast",
+      "amber sunset",
+      "cool river blue",
+      "nostalgic summer",
+      "quiet trail",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "breezy peace",
+      "metallic spokes",
+      "high detail"
     ],
     "negativeTokens": [
       "2girls",
       "clone",
       "yuri"
     ],
-    "animaCaption": "Seated on the backseat of a bicycle pedaled by a short-haired boy along the sunset riverbank, Lemon hugs his waist with windblown hair and a bright smile.",
+    "animaCaption": "She sits brightly sideways atop the rear rack cushion of a vintage bicycle resting quietly along a grassy levee trail, fingers steadying the chrome bar as she closes one eye softly smiling into warm evening breezes. Golden sunlight ignites swaying riverside wild grass and gleaming bicycle spokes along the peaceful curve. Distant steel bridge arches and soft blue water fade quietly beneath glowing twilight skies. Warm peach sunset light offsets cool slate river shadows inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a simple woven wicker front bicycle basket holding a folded paper map",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a gleaming chrome bicycle bell bolted neatly beside the curved handlebars",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sweeping stream of pale peach clouds drifting quietly across dusk river skies",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

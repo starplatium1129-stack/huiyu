@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_onsen_sakura_steam",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19126,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_onsen_sakura_steam",
     "characterId": "tamamo_no_mae_fate",
@@ -14,7 +14,7 @@
     "location": "漂浮红叶与樱瓣、石灯笼微明的秘境露天温泉",
     "timeOfDay": "深夜",
     "lighting": "石灯笼暖金微光穿透乳白水雾，与夜月冷蓝交映",
-    "camera": "略高机位斜侧广角构图，梦幻秘境景深",
+    "camera": "竖屏略高斜拍抓拍，浮花水汽与石灯笼营造梦幻秘境景深",
     "mood": "梦幻温存、如梦似幻的古社夜泉仙境感",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "description": "漂浮红叶与樱瓣的秘境露天温泉中，她慵懒倚靠在温润青石池沿，蓬松尾尖轻搭池畔平坦石块，侧目望向暖光石灯笼下缓缓飘过的花瓣涟漪。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,43 +37,44 @@
       "r18"
     ],
     "promptTokens": [
-      "leaning against rock",
-      "reclining",
-      "looking to the side",
-      "off-camera gaze",
-      "fox ears",
-      "fluffy fox tail",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "onsen",
       "outdoor hot spring",
-      "wet rock rim",
-      "steaming water",
-      "water ripples",
+      "night",
+      "steam",
+      "mist",
+      "reclining",
+      "rock rim",
+      "fox tail",
+      "looking away",
+      "peaceful expression",
       "cherry blossoms",
-      "red maple leaves",
-      "lacquered sake flask",
-      "folded linen cloth",
-      "bamboo dipper",
-      "mossy stones",
+      "maple leaves",
+      "floating petals",
       "stone lantern",
-      "sakura branches",
-      "crimson maple boughs",
-      "starry sky",
-      "warm honey light",
-      "cool moonlit vapor",
-      "rising steam",
-      "mystic shrine pool",
-      "midnight quiet",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "mossy boulders",
+      "dark water",
+      "water ripples",
+      "amber glow",
+      "indigo night",
+      "secluded",
+      "magical",
+      "serene",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "kimono",
       "bikini",
       "towel"
     ],
-    "promptProse": "She leans serenely against the smooth wet rim of a hidden outdoor rock hot spring at night, tail tip on a mossy stone, looking sideways at blossoms and maple leaves on steaming water. On a dry boulder ledge sit a lacquered sake flask, a tiny ceramic dish holding folded linen cloth, and a bamboo dipper resting beside a glowing lantern ring. Delicate pink petals cling to damp stone grooves, misty condensation clouds the rocky rim, and concentric ripples widen softly around floating maple stems. Left, a stone lantern glows through steam; right, sakura and maple boughs arch beneath stars. Warm golden lantern glow clashes tenderly with cool moonlit vapor rising continuously upward in a slightly elevated candid wide shot with soft bokeh.",
-    "animaCaption": "She leans against the wet rim of a hidden rock hot spring at night, tail resting on a mossy stone while looking sideways at floating blossoms and maple leaves. A lacquered sake flask, a small dish with a folded linen cloth, and a bamboo dipper sit on a dry boulder ledge. Pink petals cling to damp rock cracks, mist gathers along the edge, and ripples widen around drifting leaves. A moss-draped stone lantern glows warmly on the left, while sakura and maple boughs arch beneath stars on the right. Golden lantern light meets cool moonlit steam in a slightly elevated candid wide shot.",
+    "promptProse": "She reclines calmly against the mossy boulder edge of the secluded outdoor spring, letting her fluffy tail tip rest quietly beside smooth wet stone while turning her face toward flower petals floating across the steaming ripples. Overhead, slender autumn maple twigs intertwine softly with luminous night-lit cherry blossoms floating inside wisps of rising vapor. Shadowed mossy boulders enclose the quiet mountain hollow softened gently by glowing amber stone lantern haze. Below her shoulders, dark mirror-like thermal water carries crimson maple leaves drifting peacefully beside pale cherry petals. Warm stone lantern glow contrasts cool misty night indigo in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests serenely against a mossy boulder rim inside a hidden mountain hot spring, gazing quietly sideways across warm ripples covered in floating petals. Delicate illuminated branches arch gracefully overhead through swirling curls of white steam. Floating crimson leaves and pale blossoms drift cleanly across glowing dark water beside weathered rocks below. Warm lantern amber balances cool misty evening indigo inside this dreamy vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "nsfwTokens": [
       "nude",
       "naked",
@@ -87,37 +88,37 @@
     "nsfwProse": "Completely naked in the steaming open-air hot spring wearing only her slender red hair cord beside her fox ears, her flushed bare breasts and glistening collarbones rise gracefully above the warm translucent water.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.29,
-      0.88,
-      0.7
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "moss-draped stone lantern radiating warm honey light through swirling steam",
+        "caption": "illuminated cherry blossoms drifting softly above rising steam",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.62,
-          0.25
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "lacquered sake flask, bamboo dipper, and folded linen cloth on a dry stone ledge",
+        "caption": "dark thermal water rippled by drifting red maple leaves",
         "bbox": [
-          0.56,
-          0.73,
-          0.84,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "cherry petals and red maple leaves drifting across steaming moonlit water ripples",
+        "caption": "mossy wet boulders glowing softly under warm lantern light",
         "bbox": [
-          0.68,
-          0.06,
-          0.89,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

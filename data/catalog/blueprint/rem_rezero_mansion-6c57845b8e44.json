@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_mansion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 432,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rem_rezero_mansion",
     "title": "雷姆 · 宅邸长廊的午后小憩",
@@ -77,7 +77,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "polished silver tea tray holding a porcelain teapot and two teacups on the bench",
+        "caption": "polished silver tea tray holding a porcelain teapot",
         "bbox": [
           0.56,
           0.56,

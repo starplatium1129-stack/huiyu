@@ -1,95 +1,107 @@
 {
   "kind": "blueprint",
   "id": "mayuri_stargazing_temple_steps_stardust_shake",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2328,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mayuri_stargazing_temple_steps_stardust_shake",
     "characterId": "shiina_mayuri",
     "outfitId": "pale_blue_sundress",
-    "title": "椎名真由理 · 神社石阶星空夜色",
+    "title": "神社石阶星空夜色",
     "category": "日常陪伴",
     "description": "静谧的夜间山坡神社石阶上，她安坐于微凉石级，仰头望向繁星点点的深蓝夜空，身旁摆放着旧式纸灯笼与随身饮品。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "俯瞰城市星光的静谧山坡神社石阶",
-    "action": "坐在石阶上微仰头望向夜空星群，指尖轻搭身旁石面",
+    "action": "坐在石阶上微仰头望向夜空星群，指尖轻搭身旁石面。",
     "timeOfDay": "night",
     "lighting": "暖黄纸灯笼微光与清冷星月夜色形成柔和冷暖对比",
-    "camera": "低角度斜侧广角，景深层次分明",
+    "camera": "竖屏略低斜侧抓拍，景深层次分明，突出石阶与星空纵深。",
     "mood": "治愈澄澈",
-    "promptProse": "She sits peacefully on the weathered granite steps of a quiet hillside shrine at night, tilting her head up to look away toward the star-filled sky while resting one hand on the cool stone. In the foreground sit a glowing paper lantern, a cold canned beverage with condensation droplets, and a folded linen cloth resting neatly on the next step. Realistic nighttime details include scattered cedar needles along the step edges, two fallen ginkgo leaves, and weathered moss tucked into narrow stone cracks. A wooden railing and red torii pillar anchor the left side, while twinkling Tokyo skyline lights stretch across the dark valley on the right background. Warm amber lantern glow contrasts against crisp indigo starlight as gentle evening breeze stirs nearby foliage, captured in a low-angle candid wide shot with soft bokeh depth of field.",
+    "promptProse": "She rests seated on a broad hillside stone step, bracing her fingertips lightly against the cool granite beside her while tilting her face slightly upward toward scattered constellations across the clear night sky. Above her, thick overlapping cedar treetops silhouette sharply against luminous indigo skies flecked with bright stars. Along the left side, an aged wooden shrine torii beam stretches dimly into shadow beside moss-tufted rocks. Across the right edge and bottom, smooth pale stone risers catch faint starlight overlooking soft distant valley haze. Cool midnight blue tones balance quiet warm glows from the lower valley in a vertical candid angle with crisp shallow depth of field.",
     "promptTokens": [
-      "sitting on stone steps",
-      "looking away",
-      "looking at sky",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "hillside shrine",
-      "granite stairs",
-      "paper lantern",
-      "canned beverage",
-      "folded linen cloth",
-      "cedar needles",
-      "fallen leaves",
-      "stone moss",
-      "wooden railing",
-      "torii pillar",
-      "distant city lights",
-      "starry night sky",
-      "dark valley",
-      "night breeze",
-      "moving foliage",
-      "warm lantern glow",
-      "cool indigo moonlight",
-      "color contrast",
-      "bokeh lights",
-      "low-angle wide shot",
+      "stone steps",
+      "constellations",
+      "clear night sky",
+      "cedar treetops",
+      "timber beam",
+      "mossy rocks",
+      "valley haze",
+      "granite riser",
+      "seated pose",
+      "tilted head",
+      "upward gaze",
+      "fingers on stone",
       "candid framing",
-      "depth of field",
-      "peaceful night mood",
-      "photo background"
+      "indigo sky",
+      "distant warmth",
+      "quiet hillside",
+      "soft bokeh",
+      "cool evening",
+      "peaceful solitude",
+      "starlit air",
+      "weathered granite",
+      "deep horizon",
+      "calm moment",
+      "night stillness",
+      "serene mood"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "She sits on weathered granite shrine steps at night, looking up toward the stars with one hand resting on stone. A glowing paper lantern, a chilled canned drink, and a folded linen cloth sit on the foreground steps. Scattered cedar needles, fallen leaves, and patches of damp moss line the cracked stone edges. A wooden railing rises along the left, while distant city lights glitter across the right valley below. Amber lantern light contrasts with deep blue starlight as breeze stirs the leaves in a low-angle candid wide shot.",
+    "animaCaption": "Sitting calmly on a cool granite temple step, she balances her fingertips lightly on stone while gazing upward into clear night starlight. Dark overlapping cedar silhouettes frame the deep blue sky dotted with crisp stars far above. Aged weathered timber beams edge quietly into shadow along the left hillside margin. Pale stone risers line the lower foreground overlooking misty valley lights gleaming far below. Chilly indigo starlight offsets subtle warm horizon shimmer in a peaceful vertical view.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.22,
-      0.36,
-      0.86,
-      0.63
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a glowing warm amber paper lantern sitting on stone steps",
+        "caption": "dark cedar treetops framing clear indigo sky full of constellations",
         "bbox": [
-          0.58,
-          0.14,
-          0.86,
-          0.32
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "distant twinkling city skyline lights across the valley",
+        "caption": "aged wooden shrine railing post bordered by damp green moss",
         "bbox": [
-          0.34,
-          0.68,
-          0.72,
-          0.98
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "weathered red wooden torii pillar on the left edge",
+        "caption": "soft misty hillside valley sparkling with tiny distant lights",
         "bbox": [
-          0.06,
-          0.04,
-          0.7,
-          0.24
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "broad pale granite stair tread catching faint silver starlight",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

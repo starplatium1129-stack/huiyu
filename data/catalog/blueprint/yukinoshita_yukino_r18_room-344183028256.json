@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_r18_room",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 341,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yukinoshita_yukino_r18_room",
     "title": "雪之下雪乃 · 和室深夜的茶香清冷",
@@ -15,7 +15,7 @@
     "action": "侧坐于铺设榻榻米的低矮和桌旁，指尖轻搭白瓷茶杯边缘，偏头凝望庭院夜竹与微月",
     "timeOfDay": "深夜",
     "lighting": "室内矮几纸灯散发幽微暖金光晕，与窗外青白月色形成冷雅对比",
-    "camera": "斜侧角平视抓拍，前景木质茶盘与茶筅轮廓微微虚化",
+    "camera": "竖屏斜侧角平视抓拍，前景木质茶盘轮廓微微虚化",
     "mood": "清冷雅致、静水流深",
     "sceneTags": [
       "tatami",
@@ -26,43 +26,43 @@
       "night",
       "discarded_yukata"
     ],
-    "promptProse": "Sitting poised sideways atop a thick dark floor cushion across the woven tatami mat, she rests one fingertip lightly along the rim of a pale porcelain teacup and gazes quietly toward the moonlit paper screen. The low dark-lacquered table holds a compact glowing paper lamp, a small ceramic teapot, and a tiny saucer containing one delicate seasonal sweet. Subtle traditional clutter includes a folded paper book marker, a dark wooden fan resting closed, and a faint shadow of bamboo leaves swaying outside the sliding glass. To the left, pale silver moonlight illuminates the crisp translucent lattice of the shoji panels, while recessed wall alcoves and a hanging scroll recede gently into rich cedar shadows on the right background. Cool nocturnal blue meets subtle golden lamp warmth as delicate steam rises cleanly in a candid angled shot.",
+    "promptProse": "She sits poised sideways beside a low table on quiet tatami flooring, touching the crisp rim of a white porcelain teacup lightly while turning her calm gaze toward swaying bamboo silhouettes beyond moonlit screens. Above her, tall paper shoji doors filter silver twilight cleanly across serene minimalist bedroom walls. At the lower left, a slender porcelain cup rests gently beside a smooth dark cedar tea tray catching subtle highlights. At the lower right, crisp woven tatami borders absorb cool indigo shadows stretching peacefully across undisturbed silence. Cool silver moonlight softens delicate warm interior undertones in a refined vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "quiet traditional tatami room",
-      "sitting sideways on cushion",
-      "off-camera gaze",
-      "looking at moonlit screen",
-      "dark floor cushion",
-      "woven tatami flooring",
-      "low dark-lacquered table",
-      "pale porcelain teacup",
-      "glowing paper floor lamp",
-      "small ceramic teapot",
-      "delicate seasonal sweet",
-      "closed wooden fan",
-      "folded paper bookmark",
-      "translucent shoji panels",
-      "swaying bamboo shadows",
-      "recessed wall alcove",
-      "hanging ink scroll",
-      "pale silver moonlight",
-      "subtle golden lamp warmth",
-      "rising delicate steam",
-      "cool refined mood",
-      "serene classical elegance",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways",
+      "touching teacup",
+      "porcelain cup",
+      "looking away",
+      "serene",
+      "composed",
+      "indoor",
+      "japanese room",
+      "night",
+      "moonlight",
+      "shoji screen",
+      "bamboo",
+      "cedar tray",
+      "low table",
+      "tatami",
+      "minimalist",
+      "silver glow",
+      "cool blue",
+      "quiet",
+      "traditional",
+      "poised",
+      "calm",
       "shallow depth of field",
-      "crisp geometric lattice",
-      "rich cedar shadows",
-      "peaceful night stillness",
-      "minimalist poetic beauty",
-      "indoors",
-      "night"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "school uniform"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,39 +71,39 @@
     "adultArtistHint": "@tiv",
     "outfitId": "relax_yukata",
     "sampleRating": "R15",
-    "animaCaption": "She sits poised sideways on a dark floor cushion over woven tatami, touching the rim of a pale porcelain cup while gazing quietly at the moonlit paper screen. A low lacquered table supports a small glowing paper lamp, ceramic teapot, and single seasonal sweet. A folded paper bookmark and closed dark wooden fan rest calmly along the tabletop edge. Pale moonlight brightens the translucent shoji lattice on the left while a shadowed alcove and hanging scroll line the right background. Cool blue moonlight balances soft golden lamp glow as tea steam lifts gently in a candid angled frame.",
+    "animaCaption": "She perches calmly sideways next to a low wooden table in a traditional Japanese room late at night, resting her fingertips lightly against a white porcelain teacup while gazing toward moonlit bamboo outside. Tall shoji screens silhouette swaying night bamboo high overhead. The delicate teacup anchors bottom left beside quiet pale tatami mats on the right. Cool moonlit silver offsets soft dim indoor tones in a serene vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low dark-lacquered table with paper lamp, ceramic teapot, and porcelain teacup",
+        "caption": "tall translucent shoji paper screens revealing shadowed bamboo swaying in moonlight",
         "bbox": [
-          0.54,
-          0.44,
-          0.86,
-          0.8
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "translucent shoji paper screen etched with swaying moonlit bamboo shadows",
+        "caption": "a delicate white porcelain teacup resting quietly beside a dark cedar tray",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.72,
-          0.28
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "hanging ink scroll resting inside shadowed recessed wooden wall alcove",
+        "caption": "finely woven tatami mats glistening dimly beneath pale blue midnight glow",
         "bbox": [
-          0.08,
-          0.7,
-          0.56,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

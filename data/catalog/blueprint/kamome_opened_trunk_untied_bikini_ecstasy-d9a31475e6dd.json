@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_opened_trunk_untied_bikini_ecstasy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2350,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kamome_opened_trunk_untied_bikini_ecstasy",
     "characterId": "kushima_kamome",
@@ -12,45 +12,48 @@
     "title": "久岛鸥 · 航海秘密基地的旧皮箱之约",
     "category": "私密温存",
     "description": "在铺着厚绒毯的秘密基地内，巨大的复古皮箱被当成了临时桌榻。比基尼的系带被一根根解开，鸥双手支撑在箱体两角，仰起脖颈在接连不断的亲吻中娇声喘息。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "挂满粗麻船绳、彩旗与厚织地毯的木质秘密小屋",
     "action": "安静斜倚在敞开的复古木质皮箱边沿，双手向后轻撑箱角，微仰脖颈望向屋顶斜射的午后阳光",
     "timeOfDay": "afternoon",
     "lighting": "warm dust-mote beams streaming through secret knotholes highlighting bare curves",
-    "camera": "warm wide side angle emphasizing the open vintage steamer trunk, coiled hemp ropes, and sunbeams cutting through timber slats",
+    "camera": "竖屏斜侧温暖视角，展现木质小屋高耸梁架与斜射日光",
     "mood": "温存与柔媚",
-    "promptProse": "She perches lightly against the brass-cornered edge of an open vintage travel trunk inside a cozy secret wooden hideout. Both hands brace softly backward on the sturdy leather lid rims as she leans back slightly, tilting her chin upward toward golden shafts of afternoon sunlight filtering between timber beams. Her gaze drifts dreamily off-camera across the hanging nautical flags and sunlit dust motes, framed by a warm breathless smile. Thick coiled hemp ropes, old brass lanterns, and patterned woven rugs clutter the sunlit cabin floorboards with nostalgic charm. Warm amber rays illuminate every grain of weathered wood and floating speck in the hushed afternoon air.",
+    "promptProse": "She leans back calmly against the open rim of a vintage steamer trunk, bracing both hands behind her along the corners while lifting her chin toward bright afternoon sunbeams slicing through the ceiling. High above, slatted timber roof boards carry faded triangular pennants swaying faintly inside the bright attic hush. Along the right flank, thick coils of hemp nautical rope hang neatly against weathered planks above gleaming brass trunk corners. Beneath her, a richly woven patterned rug anchors warm geometric light bars stretched lazily across the cozy hideout floor. Sun-drenched honeyed timber contrasts soft cool corner shadows in a breezy vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "wooden secret hideout",
-      "open vintage trunk",
-      "brass-cornered luggage",
-      "perched on trunk edge",
-      "hands bracing backward",
-      "chin tilted upward",
-      "dreamy off-camera gaze",
-      "warm expectant smile",
-      "coiled hemp ropes",
-      "nautical pennant flags",
-      "patterned woven rugs",
-      "old brass lantern",
-      "afternoon sunbeams",
-      "timber wall slats",
-      "floating dust motes",
-      "nostalgic adventure mood",
-      "wide side angle",
-      "warm amber lighting",
-      "weathered wood grain",
-      "cozy cabin clutter",
+      "1girl",
+      "solo",
+      "leaning back",
+      "sitting",
+      "looking up",
+      "relaxed",
+      "peaceful",
+      "indoor",
+      "wooden cabin",
+      "secret base",
+      "afternoon",
+      "sunbeams",
+      "timber slats",
+      "bunting",
+      "hemp rope",
+      "nautical",
+      "vintage trunk",
+      "steamer trunk",
+      "brass studs",
+      "patterned rug",
+      "cozy",
+      "nostalgic",
+      "warm sunlight",
+      "cool shadow",
+      "rustic",
       "shallow depth of field",
-      "golden rim highlights",
-      "quiet afternoon warmth",
-      "rustic maritime props",
-      "sunlit floorboards",
-      "relaxed carefree pose"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Inside a sunlit wooden hideout packed with nautical keepsakes, she sits angled on the corner of a sturdy open vintage steamer trunk. Both hands press lightly against the leather trunk edges behind her as she tilts her head upward into warm streaming sunbeams. Her dreamy gaze follows floating dust motes near the rafters off-frame, softened by a joyful, expectant smile. Coiled hemp ship ropes, faded triangular pennants, and plush patterned rugs decorate the cozy timber interior. Rich golden afternoon light cuts diagonally across the cabin planks, highlighting nostalgic warmth and quiet adventure.",
+    "animaCaption": "She rests leaning lightly back along an open vintage steamer trunk inside a sunlit wooden hideout, supporting herself with both hands while turning her face upward toward warm diagonal rays. Faded bunting hangs gently beneath slatted ceiling beams high overhead. Coiled hemp ropes line the right wall beside brass-trimmed trunk edges above a thick patterned rug below. Warm afternoon sun contrasts cool cabin shadows in a playful vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -67,37 +70,46 @@
     ],
     "nsfwProse": "The halter strings of her sky-blue and white striped nautical bikini have been untied, letting the top slip free off her bare breasts while the matching side-tie bottoms rest low on her hips.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.9,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open brass-cornered vintage steamer trunk resting on a rug",
+        "caption": "angled timber roof slats draped softly with faded triangular bunting",
         "bbox": [
-          0.54,
-          0.2,
-          0.98,
-          0.8
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "coiled thick hemp ship ropes beside weathered wooden crates",
+        "caption": "heavy coiled hemp ship ropes hung cleanly against planked walls",
         "bbox": [
-          0.46,
-          0.02,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "an open vintage leather steamer trunk lined with brass corner studs",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.24
+          0.99
         ]
       },
       {
-        "caption": "strung nautical pennant flags hanging beneath sunlit rafters",
+        "caption": "a thickly woven patterned cabin rug glowing with dappled afternoon light",
         "bbox": [
-          0.02,
-          0.08,
-          0.28,
-          0.92
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

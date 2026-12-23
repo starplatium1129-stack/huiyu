@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_guitar_practice_riverside",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1835,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kita_ikuyo_guitar_practice_riverside",
     "characterId": "kita_ikuyo",
@@ -79,28 +79,28 @@
       {
         "caption": "glossy electric guitar held diagonally across seated lap",
         "bbox": [
-          0.46,
-          0.24,
-          0.78,
-          0.68
+          0.62,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "open sheet music pages beside small metronome on grass",
         "bbox": [
-          0.72,
-          0.42,
-          0.96,
-          0.78
+          0.62,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "distant steel truss bridge spanning sunlit orange river",
         "bbox": [
-          0.16,
-          0.04,
-          0.44,
-          0.96
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       }
     ]

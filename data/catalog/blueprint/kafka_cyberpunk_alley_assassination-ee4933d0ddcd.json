@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_cyberpunk_alley_assassination",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1032,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kafka_cyberpunk_alley_assassination",
     "title": "卡芙卡 · 赛博雨巷的伞下交锋",
@@ -77,28 +77,28 @@
       {
         "caption": "clear dome umbrella glistening with beaded falling raindrops",
         "bbox": [
-          0.1,
-          0.16,
-          0.34,
-          0.56
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "scattered brass metallic casings submerged in a neon curb puddle",
         "bbox": [
-          0.76,
-          0.64,
-          0.92,
-          0.9
+          0.57,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "vertical glowing magenta and cyan holographic sign on masonry",
+        "caption": "vertical glowing magenta",
         "bbox": [
-          0.12,
-          0.02,
-          0.66,
-          0.22
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

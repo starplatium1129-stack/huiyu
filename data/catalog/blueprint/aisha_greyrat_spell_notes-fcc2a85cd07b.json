@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_spell_notes",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 485,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "aisha_greyrat_spell_notes",
     "title": "爱夏 · 页边的术式修订",
@@ -73,27 +73,27 @@
         "caption": "open reference grimoire",
         "bbox": [
           0.58,
-          0.32,
-          0.86,
-          0.58
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "personal ink notebook",
         "bbox": [
-          0.6,
-          0.56,
-          0.88,
-          0.8
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "glass inkwell and quill",
+        "caption": "glass inkwell",
         "bbox": [
-          0.44,
-          0.72,
-          0.62,
-          0.86
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       }
     ]

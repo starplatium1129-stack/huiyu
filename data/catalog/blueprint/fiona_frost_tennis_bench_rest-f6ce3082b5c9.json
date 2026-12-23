@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_tennis_bench_rest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 819,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "fiona_frost_tennis_bench_rest",
     "characterId": "fiona_frost",
@@ -12,11 +12,11 @@
     "description": "激烈战局的中场换边时刻，菲奥娜斜倚在球场边缘的木质长椅上。白毛巾搭在微热的香肩上，网球拍斜倚膝旁。无袖球衣下的胸脯随着微促的呼吸轻微起伏，洁白的百褶超短裙下展露出因运动而泛着健康淡粉色的紧致双腿。她单手拧开水壶仰头小饮，侧颜冷艳动人，汗水在聚光灯下闪烁如钻石。",
     "outfitId": "tennis_sportswear",
     "category": "运动休闲",
-    "location": "网球场边休息长椅",
-    "action": "侧坐在长椅上披着毛巾小口饮水，双腿微伸",
+    "location": "夜间灯光照亮的室外网球场边休息长椅",
+    "action": "侧坐在木质休息长椅上双腿微伸，单手握紧透明运动水壶瓶身小口饮水，目光沉静望向场内",
     "timeOfDay": "夜晚",
     "lighting": "球场侧后方的柔和泛光灯",
-    "camera": "wide shot",
+    "camera": "横向宽幅运动夜拍构图，球场高杆冷白灯光与看台暖色微光对比，铁网与场线柔焦虚化",
     "mood": "从容休憩",
     "sceneTags": [
       "tennis_court",
@@ -28,26 +28,80 @@
       "spotlight",
       "rest_break"
     ],
-    "promptProse": "Seated sideways on the bench with a towel across her shoulders, she drinks from the open bottle while her racket leans against her knee. Soft court floodlights reach her from behind and to the side.",
+    "promptProse": "She sits slightly angled on the slatted timber courtside bench with her legs extended comfortably, lifting a translucent sports bottle cleanly by its contoured grip to sip calmly while her focused gaze drifts across the court off-frame. Beside her resting palm lies a dark graphite tennis racket with neat white grip tape resting flat against the wooden planks. Beyond the low bench border, crisp matte green court flooring marked by sharp white lines stretches smoothly toward the sagging mesh center net. Tall dark chain-link perimeter fencing vanishes gradually into cool midnight haze illuminated by towering overhead stadium floodlights. Cool crisp arena illumination contrasts gently against warm amber bench glow, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "towel",
-      "racket",
-      "drinking",
-      "water bottle",
-      "bench",
-      "tennis court",
-      "wide shot",
+      "1girl",
+      "solo",
       "sitting",
-      "sweat",
-      "floodlight",
-      "rim light"
+      "resting on bench",
+      "holding water bottle",
+      "drinking water",
+      "extended legs",
+      "looking away",
+      "calm expression",
+      "tennis court",
+      "wooden bench",
+      "graphite tennis racket",
+      "green court",
+      "white boundary lines",
+      "tennis net",
+      "chain-link fence",
+      "stadium floodlights",
+      "nighttime",
+      "outdoor arena",
+      "cool floodlight",
+      "warm bench tone",
+      "warm-cool contrast",
+      "athletic mood",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "quiet break"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The racket leans against her knee as she drinks, a towel resting across her shoulders."
+    "animaCaption": "She sits resting sideways on a slatted courtside bench, lifting a clear sports water bottle cleanly to take a sip while gazing calmly out across the court off-frame. A graphite tennis racket rests flat beside her hand across the smooth timber slats. Matte green playing surface stretches brightly beneath crisp white boundary lines toward the stretched mesh net. Tall chain-link fencing dissolves into cool evening darkness lit by high stadium floodlights. Cool floodlight reflections balance soft warm courtside tones in candid horizontal framing with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "graphite tennis racket on slats",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "stretched matte mesh tennis net",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "towering night stadium floodlight",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

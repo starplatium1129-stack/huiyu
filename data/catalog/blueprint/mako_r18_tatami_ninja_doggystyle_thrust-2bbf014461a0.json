@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "mako_r18_tatami_ninja_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1141,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "侧坐缘侧无袖忍者服侧扣解开露大胸，黑色短发与耳侧长发束随风摇曳，单手护胸另一手深层自抚，猫嘴含泪娇喘",
+    "action": "侧坐在温润旧木缘侧边缘微微俯身，左手稳扶身侧木柱稳住重心，黑发微扬侧眸望向静谧月下石阶",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "three quarter view, cowboy shot",
+    "camera": "竖构图偏右微低平视，左侧预留柔和纸门灯影与庭前绿植，浅景深虚化",
     "category": "深层欢愉",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "mako_r18_tatami_ninja_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "庭院池塘倒映的清冷月光与木质走廊柔和灯笼光芒交织的幽静氛围",
-    "location": "庭院木质回廊缘侧地板边缘",
+    "location": "夜风吹拂竹叶的庭院木质回廊缘侧边",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her tight sleeveless black ninja top is unclasped at the side to spill out heavy bare cleavage and midriff, while her hand slips inside her black bike shorts beneath the wrap skirt to masturbate.",
@@ -34,23 +34,40 @@
       "masturbation"
     ],
     "outfitId": "ninja_suit",
-    "promptProse": "Seated on the wooden veranda edge with her back propped against a timber pillar, Mako has unclasped the side of her tight sleeveless ninja top so her full bare cleavage spills free. Biting her lip with a deep flush, she presses one hand against her heaving chest while slipping her other hand inside the gap of her black bike shorts to masturbate. Silver moonlight shimmering off the garden pond meets warm lantern light along the corridor.",
+    "promptProse": "She sits relaxed along the edge of the smooth wooden veranda leaning gently aside, bracing her left palm firmly against a weathered cedar pillar while her calm gaze follows cool moonlight across the garden stepping stones. High above, dark sweeping roof rafters frame soft silver twilight filtering through slim bamboo leaves. To the left, glowing translucent shoji screens emit calm amber warmth down onto smooth polished cypress planks. Below along the courtyard margin, flat mossy stepping stones rest quietly amidst damp evening pebbles. Warm amber interior screen light contrasts gently with cool silver moonlit foliage in serene vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "leaning",
-      "pillar",
-      "hand on own chest",
-      "heavy blush",
-      "biting lip",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
       "veranda",
-      "pond",
+      "shoji screen",
       "moonlight",
-      "lantern",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "japanese garden",
+      "off-camera gaze",
+      "quiet expression",
+      "warm amber glow",
+      "cool silver night",
+      "outdoor",
+      "serene mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "veranda",
@@ -67,8 +84,52 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "常陆茉子 · 缘侧夜风无袖忍者紧身装侧扣解开露饱满酥胸自抚",
-    "animaCaption": "Leaning back against the veranda pillar with her unclasped black ninja top spilling bare cleavage, Mako presses one hand to her chest while slipping the other inside her bike shorts to masturbate. Pond-reflected moonlight and warm lantern glow trace her heavily flushed expression.",
-    "compositionIntent": "single"
+    "title": "常陆茉子 · 庭院木廊夜色中的轻倚",
+    "animaCaption": "Along a tranquil Japanese garden veranda late at night, she sits comfortably on the smooth wooden edge, bracing one hand calmly against a tall cedar column while looking quietly out toward moonlit stones. Sweeping dark roof rafters run across the upper night sky. To the left, warm paper sliding screens glow gently down toward mossy stepping stones arranged along the bottom edge. Soft amber light balances cool silver moonlight in candid vertical framing with shallow depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark sweeping timber roof rafters against silver sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "glowing translucent shoji sliding screen panel in frame",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "aged square cedar pillar base resting on plank",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "flat mossy garden stepping stones amidst damp pebbles",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

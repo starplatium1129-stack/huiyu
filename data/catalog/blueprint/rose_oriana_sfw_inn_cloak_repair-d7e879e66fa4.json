@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_sfw_inn_cloak_repair",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3511,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "rose_oriana_sfw_inn_cloak_repair",
     "characterId": "rose_oriana",
@@ -13,10 +13,10 @@
     "category": "旅途中途",
     "description": "山路旅舍的长椅晒得发暖。萝丝把破损斗篷的两片布掖在膝上，裹着绷带的手拽过最后一道线，接缝在阳光中收紧。旧皮胸甲上还有尘土，亚麻衫的袖口被风吹得轻轻动。",
     "location": "山路旅舍门廊木长椅",
-    "action": "坐着用针线合拢斗篷裂口",
+    "action": "安静坐在阳光洒落的木长椅上，双手稳稳托着木质针线匣与线轴，垂眸专注整理细线",
     "timeOfDay": "午后",
     "lighting": "门廊柱影斜落到膝上，露出被阳光照亮的细线",
-    "camera": "侧面，全身含长椅",
+    "camera": "横向宽幅平视构图，人物居右展开左侧旅舍木栏与山谷远景，浅景深虚化",
     "mood": "暂得安稳",
     "sceneTags": [
       "cloak",
@@ -34,35 +34,84 @@
       "from_side",
       "full_body"
     ],
-    "promptProse": "On an inn porch, Rose gathers the torn edge of her charcoal cloak against her knee and draws a final stitch tight. Cloth wraps cover her hands, and trail dust lingers on the leather cuirass over her linen tunic. Afternoon light crosses the bench and picks out the loose end of the thread.",
-    "animaCaption": "Her wrapped fingers pull the thread taut against the worn cloth before she knots it.",
+    "promptProse": "She sits calmly on the weathered wooden porch bench with both hands cradling an open wooden thread spool beside her knee, keeping her eyes lowered intently toward the delicate fiber loop. Beside her, a woven wicker sewing basket rests squarely on the scarred cedar planks next to brass shears and folded linen strips. Rough timber railings frame a sun-washed mountain trail sloping gently downward through terraced pine groves and dry grass. Overhead, darkened roof eaves cast crisp geometric shadows across stone porch pillars and hanging clay planter pots. Warm afternoon sunlight plays cleanly against cool shaded porch wood in this candid wide shot featuring shallow depth of field.",
+    "animaCaption": "She sits quietly upon a weathered wooden porch bench, carefully holding a wooden thread spool between both hands as she looks downward in focused concentration. A small wicker sewing basket rests nearby on the worn cedar seat beneath sturdy timber railing posts. Sunlit pine slopes and winding mountain footpaths stretch softly beyond the shaded veranda pillars. Warm afternoon sunlight contrasts gently with cool eave shadows, captured in candid wide horizontal framing with shallow depth of field and blurred natural background.",
     "promptTokens": [
       "1girl",
       "solo",
-      "cloak",
-      "torn clothes",
-      "leather armor",
-      "bandages",
-      "leather boots",
       "sitting",
-      "sewing",
-      "needle",
-      "thread",
-      "bench",
+      "wooden bench",
+      "looking down",
+      "focused expression",
+      "holding spool",
       "afternoon",
-      "sunlight",
-      "from side",
-      "full body"
+      "mountain inn",
+      "wooden porch",
+      "wicker basket",
+      "cedar planks",
+      "timber railing",
+      "pine valley",
+      "mountain trail",
+      "stone pillar",
+      "roof eaves",
+      "warm sunlight",
+      "cool shade",
+      "warm-cool contrast",
+      "rustic texture",
+      "peaceful mood",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "rustic wooden porch handrail overlooking valley",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "small wicker sewing basket on bench",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "weathered cedar roof beam overhead",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

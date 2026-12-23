@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc09",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3509,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "侧坐在黑色三角钢琴前的琴凳上，一只手轻触象牙琴键，微仰下颌望向洒满月光的高耸彩绘玻璃窗",
     "adult": true,
-    "animaCaption": "She sits sideways on a black bench beside a grand piano, brushing her fingers along the ivory keys while looking up and away at the tall window. Handwritten score sheets, a brass metronome, and a crimson spider lily rest on the lacquered piano ledge. Loose sheet music on the floor, a rosin block, and a folded linen cloth near the bench add rehearsal detail. The glossy piano curve extends left, leaning cello cases line the right, and dark acoustic walls fill the background. Silver moonlight slices diagonally across deep shadows as dust motes drift above the keys in a low-angle wide shot.",
-    "camera": "微低角度斜侧面广角构图，拉长钢琴线条与光影纵深",
+    "animaCaption": "She perches gently sideways on a piano bench inside a quiet moonlit rehearsal hall, letting fingertips brush lightly across ivory keys while lifting her chin toward a towering stained-glass window. Brilliant silver moonlight beams overhead through muted arched panes into deep hall shadows. Carved stone pillars anchor the left side cleanly, mirrored by dark mahogany wood on the right. Glossy piano keys finish the lower margin. Cool lunar brilliance balances deep evening quiet in a poetic vertical portrait with blurred background.",
+    "camera": "竖屏高彩窗对称低光抓拍，冷银月光洒向黑漆钢琴与白键",
     "category": "深层欢愉",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
@@ -33,37 +33,41 @@
       "pussy"
     ],
     "outfitId": "unbuttoned_conductor_shirt_r18",
-    "promptProse": "She perches sideways on a tufted black piano bench beside a grand piano, resting her fingertips softly over the ivory keys while looking upward and away toward the towering arched glass window. On the lacquered music stand lie open handwritten score sheets dotted with pencil marks, a brass metronome sitting upright, and a single crimson spider lily placed delicately on the closed key cover edge. A wooden rosin block, stray loose sheet music slipped onto the parquet floor, and a folded linen cloth near the piano leg add lived-in rehearsal texture. The glossy piano curves left, upright cello cases lean right, and acoustic walls recede into shadow. Dramatic silver moonlight cuts diagonally against dark velvet-black corners as faint dust floats above the soundboard, framed from a low-angle three-quarter wide shot.",
+    "promptProse": "She sits sideways along a cushioned piano bench resting slender fingertips gently atop smooth ivory keys, chin lifted delicately upward as her quiet gaze drifts toward shimmering moonlight pouring through stained glass. Towering overhead, a tall arched hall window filled with muted painted glass casts luminous silver-blue radiance across high stone vaults. To the left, carved pale columns catch cool moonlight cleanly, balanced on the right by deep dark mahogany acoustic panels fading into shadow. Along the bottom foreground, glossy ebony piano lacquer mirrors crisp silver highlights along the keyboard edge. Cool radiant moonlight offsets hushed shadowy concert wood in a lyrical vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on piano bench",
-      "touching piano keys",
-      "looking upward",
-      "looking away",
-      "off-camera gaze",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "rehearsal hall",
+      "moonlit night",
+      "stained glass",
+      "arched window",
       "grand piano",
       "ivory keys",
-      "tufted piano bench",
-      "handwritten sheet music",
-      "brass metronome",
-      "crimson spider lily",
-      "rosin block",
-      "folded linen cloth",
-      "parquet floor",
-      "cello cases",
-      "folding chairs",
-      "arched glass window",
-      "acoustic wall panels",
+      "piano bench",
+      "stone pillar",
+      "mahogany panel",
       "silver moonlight",
-      "deep shadows",
-      "floating dust motes",
-      "glossy reflections",
-      "rehearsal hall",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "melancholic mood"
+      "sitting sideways",
+      "touching keys",
+      "looking up",
+      "poised longing",
+      "cool lunar blue",
+      "deep dark shadow",
+      "shallow depth of field",
+      "lyrical night",
+      "architectural height",
+      "soft shimmer",
+      "candid view",
+      "glossy lacquer",
+      "peaceful hall",
+      "ethereal glow",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -85,37 +89,46 @@
     "timeOfDay": "深夜",
     "title": "弗洛洛 · 月光排练厅琴凳上的低吟乐章",
     "mossCharacterBox": [
-      0.15,
       0.28,
-      0.87,
-      0.65
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open handwritten score and brass metronome",
+        "caption": "tall arched stained-glass window glowing brightly with silver moonlight",
         "bbox": [
-          0.4,
-          0.08,
-          0.68,
-          0.34
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "upright cello cases leaning against wall",
+        "caption": "carved stone rehearsal hall pillar catching pale blue gleam",
         "bbox": [
           0.28,
-          0.72,
-          0.84,
-          0.94
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "single crimson spider lily on piano rim",
+        "caption": "arched mahogany panel frame receding softly into dark corner",
         "bbox": [
-          0.56,
-          0.38,
-          0.72,
-          0.52
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "glossy black piano edge lined with glowing ivory keys",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

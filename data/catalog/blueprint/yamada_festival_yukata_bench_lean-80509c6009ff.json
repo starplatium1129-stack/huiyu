@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yamada_festival_yukata_bench_lean",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1496,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yamada_festival_yukata_bench_lean",
-    "title": "山田杏奈 · 夏日祭典木屐磨脚的长椅依靠",
+    "title": "山田杏奈 · 夏日祭典石阶长椅的晚风",
     "category": "街头约会",
     "characterId": "yamada_anna",
     "outfitId": "summer_festival_yukata",
     "description": "夏夜祭典穿浴衣的难耐时刻。山田穿着藏青色金鱼花纹浴衣，因为不习惯木屐脚跟被磨红，只得脱下一只木屐坐在树下石凳上。她有些难为情地把头轻轻靠在市川肩膀上，手里还拿着苹果糖，烟花在夜空中炸开，照亮她动情的侧颜。",
     "location": "神社古树下石阶长椅",
-    "action": "脱木屐揉脚踝，歪头依靠在身侧肩膀，烟花夜空下低语",
+    "action": "坐在古树下石阶长椅边缘放松歇息，单手轻捏纸扇轻摇纳凉，歪头望向远处夜空绽放的烟花",
     "timeOfDay": "夏夜烟花盛开时",
     "lighting": "夜空烟花多重绚烂彩光与古树下纸灯笼",
-    "camera": "full body, slightly low-angle three-quarter view beneath the glowing festival fireworks",
+    "camera": "横向宽幅夜色侧拍，浅景深虚化前景石栏与树干，绚烂暖金烟花对比清凉深蓝夏夜",
     "mood": "夏夜唯美、心跳依靠",
     "sceneTags": [
       "festival",
@@ -33,26 +33,43 @@
       "three_quarter_view",
       "full_body"
     ],
-    "promptProse": "Seen from a tender slightly low three-quarter full-body perspective at the stone festival bench, Yamada in a navy goldfish-patterned yukata rests her head against shorter Ichikawa's plain charcoal yukata shoulder, holding a candy apple while rubbing her ankle above a slipped-off sandal as fireworks light their profiles.",
+    "promptProse": "She relaxes seated along the weathered wooden bench with her knees angled comfortably to one side, cradling a folded festival paper fan lightly near her chin as she tilts her head sideways to admire glowing bursts in the night sky. Mossy stone steps curve down from the quiet terrace beside smooth tree roots and a discarded paper drink cup resting flat on the plank. Far beyond the shrine perimeter, distant rooftops and dark hillside trees shimmer softly beneath expanding rings of golden sparklers. Dense summer foliage spreads across the upper night sky, filtering faint lantern flickers from festival stalls hidden down the slope. Warm amber firework glints wash gently over cool indigo evening shadows, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "Ichikawa",
-      "candy apple",
-      "bench",
+      "summer festival",
       "fireworks",
-      "full body",
-      "sitting",
-      "head on shoulder",
-      "holding candy apple",
-      "rubbing ankle",
-      "removed sandal",
-      "lantern light",
-      "slightly low angle",
-      "three-quarter view"
+      "wooden bench",
+      "stone steps",
+      "paper fan",
+      "shrine tree",
+      "night sky",
+      "distant rooftops",
+      "relaxed posture",
+      "tilted head",
+      "warm glow",
+      "side gaze",
+      "summer foliage",
+      "festival night",
+      "soft bokeh",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -65,6 +82,41 @@
     "characterTokens": [
       "Ichikawa"
     ],
-    "animaCaption": "Framed from a romantic slightly low three-quarter full-body angle beside the festival stone bench as fireworks bloom across the night sky, Yamada in her navy goldfish yukata leans her head on shorter, dark-haired Ichikawa's shoulder. She holds a candy apple in one hand while rubbing her sore ankle above her discarded geta sandal."
+    "animaCaption": "A woman rests comfortably on a wooden bench beneath an old shrine tree during a summer night festival, resting a folded paper fan gently near her chin while tilting her head sideways toward distant fireworks. Weathered stone steps descend into quiet darkness beside sturdy roots and glowing festival stalls far below. Expanding gold and rose firework trails bloom softly against the misty night horizon above dark treetops. Warm shimmering sparks contrast beautifully with cool indigo summer air in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a golden firework burst blooming above distant treetops",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a weathered mossy stone staircase descending into shadow",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a cluster of dark summer leaves rimmed with night light",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

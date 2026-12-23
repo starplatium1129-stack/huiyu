@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3343,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medea_caster_lingerie_whisper",
     "characterId": "medea_caster",
     "title": "紫罗兰工坊的魔力蝶影",
     "category": "私密内衣",
-    "action": "斜倚在铺着暗紫软垫的低矮长榻上，指尖微抬，低头注视浮游的幽紫光蝶",
-    "location": "一侧案台摆放未拼装城堡模型的柳洞寺后山秘密魔术工坊",
+    "action": "斜倚在铺着暗紫软垫的低矮长榻上，指尖微抬，低头注视浮游的幽紫光蝶。",
+    "location": "案台摆放未拼装城堡模型的后山秘密魔术工坊",
     "timeOfDay": "午夜魔术研习之时",
     "lighting": "幽紫魔力微光映亮木质长榻与四周古籍书卷，墙边纸灯笼散出柔和温黄底光",
-    "camera": "略低斜角广角构图，借木格障子门与案台模型营造神秘而典雅的奇幻纵深",
+    "camera": "竖屏略低斜侧抓拍，借木格障子门与案台模型营造神秘典雅的奇幻纵深，浅景深。",
     "mood": "神秘、温婉、带着夜间私密工坊专注与优雅的微光氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "午夜秘密魔术工坊静谧深邃，案台上整齐摆着未拼装的木质城堡模型，她斜倚在低矮木榻上，凝神望向指尖浮起的幽紫微光蝶影。",
     "outfitId": "royal_purple_velvet_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,41 +40,43 @@
       "side_view"
     ],
     "promptTokens": [
-      "reclining on daybed",
-      "looking down",
-      "off-camera gaze",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "magic workshop",
-      "violet cushions",
-      "glowing butterfly",
-      "purple magic light",
-      "miniature castle model",
+      "plum daybed",
+      "violet butterfly",
+      "glowing wisps",
+      "dark rafters",
+      "lattice panels",
+      "castle model",
+      "wooden workbench",
       "brass tweezers",
-      "glass vials",
-      "parchment scrolls",
-      "incense burner",
-      "rising smoke wisps",
-      "carved wooden box",
-      "tatami mat",
-      "shoji sliding doors",
-      "bamboo shadows",
-      "potion shelves",
-      "paper lanterns",
-      "warm amber glow",
-      "moonlit interior",
-      "wooden beams",
-      "fantasy craft room",
-      "low-angle wide shot",
-      "three-quarter view",
+      "open spellbook",
+      "parchment pages",
+      "reclining posture",
+      "raised hand",
+      "focused gaze",
       "candid framing",
-      "depth of field",
-      "mystical atmosphere"
+      "mystical light",
+      "timber shadow",
+      "secret chamber",
+      "soft bokeh",
+      "lilac glow",
+      "enchanted mood",
+      "quiet focus",
+      "rich plum",
+      "ancient craft",
+      "fantasy study",
+      "elegant night"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She reclines gracefully on a low wooden daybed lined with deep violet cushions, raising one hand gently as she gazes down at a luminous purple butterfly hovering above her fingertips. A polished low workbench occupies the midground right, displaying an unfinished miniature castle model kit, brass tweezers, and small glass glue bottles. Rolled parchment scrolls, a ceramic incense burner releasing pale smoke, and a carved wooden box rest casually near the tatami border. To the left traditional shoji sliding doors glow faintly with moonlit bamboo shadows, on the right dark shelves hold tall rows of potion vials, and hanging paper lanterns illuminate the timber background. Cool violet magical light contrasts gracefully with warm amber paper lanterns as incense smoke curls slowly upward, captured in a low-angle three-quarter wide shot with soft depth of field.",
-    "animaCaption": "She reclines on a low wooden daybed with violet cushions, gazing softly down at a glowing purple magical butterfly hovering near her fingertips. A side workbench displays an unfinished miniature castle model, fine brass tweezers, and tiny glass bottles. Rolled parchment scrolls, a smoking ceramic incense burner, and a carved wooden box clutter the tatami border. Shoji sliding doors reveal moonlit bamboo shadows on the left, potion shelves stand on the right, and warm paper lanterns line the background. Violet magical glow contrasts against warm lantern light as thin smoke rises, framed from a low-angle wide perspective.",
+    "promptProse": "She reclines gracefully upon a low daybed piled with plum velvet cushions, raising one delicate hand gently upward while keeping her fascinated eyes fixed on a glowing violet butterfly hovering above her palm. High overhead, dark timber rafters cross beside translucent paper lattice panels brushed with cool night shadow. Along the lower left corner, an unfinished miniature castle model sits neatly beside fine brass tweezers on a wooden workbench. At the lower right edge, glowing lilac energy wisps curl silently upward from an open leather-bound spellbook. Mystical violet illumination cuts cleanly through warm lantern shadows in a vertical candid angle with enchanting shallow depth of field.",
+    "animaCaption": "Lounging back on deep plum velvet cushions, she lifts her fingertips delicately toward a luminous glowing violet butterfly floating silently nearby. Heavy dark timber rafters span overhead above pale lattice paper doors filled with cool evening stillness. An unassembled miniature wooden castle sits neatly across the desk corner at the lower left. Open parchment spellbook pages glimmer with delicate purple light wisps along the lower right. Ethereal violet magic contrasts elegantly with warm timber shadows in a vertical frame.",
     "nsfwTokens": [
       "purple dress",
       "velvet",
@@ -88,37 +90,37 @@
     "nsfwProse": "She wears a deep royal-purple velvet sweetheart slip dress paneled with sheer black spiderweb lace across the chest and edged in gold runic embroidery, baring her shoulders and cleavage.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a low workbench holding an unfinished miniature castle model and tools",
+        "caption": "dark wooden rafters arching over shadowed paper lattice screens",
         "bbox": [
-          0.5,
-          0.66,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "shoji sliding doors etched with moonlit bamboo shadows",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a ceramic incense burner emitting thin wisps of smoke near the edge",
+        "caption": "unfinished miniature wooden castle model standing on desk corner",
         "bbox": [
-          0.68,
-          0.14,
-          0.88,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "open leather-bound grimoire radiating faint glowing violet wisps",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_lava_glow",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 525,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "倚靠在光滑黑石壁上，侧脸安静望向石隙间流动的暖红熔光",
+    "action": "倚靠在光滑黑石壁上，侧脸安静望向石隙间流动的暖红熔光。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "微低机位斜侧广角构图，强烈戏剧景深",
+    "camera": "竖屏略低斜侧抓拍，强烈戏剧景深突出黑曜石壁与暖红熔岩缝隙。",
     "category": "成人",
     "characterId": "surtr_arknights",
     "coverageTags": [
@@ -29,39 +29,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She leans serenely against a smooth obsidian rock wall inside an ancient volcanic stone chamber at night, resting one hand lightly along the warmed ledge while looking away toward the glowing magma fissures winding across the far cavern floor. On a flat basalt block nearby sit a weathered bronze lantern, a dark clay canteen, and a neatly folded linen cloth clear of soot. Glowing orange embers drift slowly above cracked flagstones, fine volcanic ash settles in shallow crevices, and dried moss clings faintly to the cooler upper pillar edge. Left, carved ruin columns vanish into shadow; right, a canyon gap spills molten amber light. Intense under-lit crimson-orange radiance cuts against cool smoky slate darkness as drifting sparks float upward in a slightly low-angle candid wide shot with deep focus.",
+    "promptProse": "She leans calmly against a smooth glossy pillar of fractured black obsidian, turning her composed profile sideways toward glowing crimson magma veins pulsing slowly deep inside narrow volcanic rock fissures. High above, jagged vaulted cavern ceilings reflect undulating orange heat waves drifting through hazy charcoal mineral smoke. Along the lower left corner, cracked volcanic basalt slabs shimmer with sharp ember-red highlights along chipped dark edges. At the lower right edge, glowing orange fissures thread brightly beneath curling pale ash wisps resting on dark stone. Intense vermilion magma glow contrasts dramatically against obsidian-black shadows in a vertical candid angle with striking shallow depth of field.",
     "promptTokens": [
-      "leaning against wall",
-      "reclining",
-      "looking away",
-      "off-camera gaze",
-      "obsidian rock wall",
-      "volcanic ruins",
-      "basalt block",
-      "magma fissures",
-      "molten lava glow",
-      "bronze lantern",
-      "clay canteen",
-      "folded linen cloth",
-      "cracked flagstones",
-      "volcanic ash",
-      "drifting embers",
-      "carved ruin pillars",
-      "cavern gap",
-      "jagged rock",
-      "rising sparks",
-      "charcoal shadows",
-      "crimson-orange light",
-      "under-lighting",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "volcanic chamber",
+      "black obsidian",
+      "magma glow",
+      "rock fissures",
+      "vaulted cavern",
+      "mineral smoke",
+      "basalt slabs",
+      "crimson highlights",
+      "ash wisps",
+      "ember light",
+      "leaning posture",
+      "calm profile",
+      "side glance",
+      "candid framing",
+      "vermilion glow",
+      "obsidian shadow",
       "dramatic contrast",
-      "ancient stone texture",
-      "smoky air",
-      "slightly low-angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "soft bokeh",
+      "ancient ruins",
+      "intense warmth",
+      "glossy stone",
+      "heat haze",
+      "powerful mood",
+      "dark rock",
+      "still focus",
+      "deep cavern"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "ruins",
@@ -71,40 +72,40 @@
       "red_glow"
     ],
     "timeOfDay": "夜晚",
-    "title": "熔光石室 · 黑曜岩壁旁的灼热微影",
-    "animaCaption": "She leans against a smooth obsidian wall in a volcanic ruin chamber at night, looking away toward glowing magma fissures on the far cavern floor. A bronze lantern, a clay canteen, and a folded linen cloth rest neatly on a flat basalt block nearby. Drifting embers rise above cracked flagstones, fine ash lines the crevices, and dry moss specks an upper stone ridge. Carved ruin pillars vanish into dark shadow on the left, while molten amber glows through jagged stone on the right. Hot orange under-lighting clashes with cool slate shadows in a low-angle three-quarter candid wide shot.",
+    "title": "熔光石室的灼热微影",
+    "animaCaption": "Leaning steadily against glossy black obsidian stone, she turns her serene face toward glowing red magma veins inside narrow fissures. Jagged cavern arches overhead absorb drifting waves of orange heat light through hazy smoke. Chipped basalt floor slabs catch sharp crimson highlights along the lower left edge. Thin glowing lava threads shimmer brightly through dark stone cracks on the lower right. Fiery vermilion light slices cleanly across deep obsidian darkness in a dramatic vertical shot.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.29,
-      0.88,
-      0.69
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "flat basalt block holding a bronze lantern, clay canteen, and folded linen cloth",
+        "caption": "jagged vaulted volcanic rock ceiling reflecting undulating orange glow",
         "bbox": [
-          0.56,
-          0.72,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "tall ancient carved ruin columns vanishing into deep charcoal shadows",
-        "bbox": [
-          0.05,
+          0.01,
           0.04,
-          0.82,
-          0.25
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing molten magma fissure illuminating jagged stone near the lower wall",
+        "caption": "cracked black basalt floor slab edged with crimson highlights",
         "bbox": [
-          0.62,
-          0.06,
-          0.9,
-          0.27
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "narrow stone fissure pulsing brightly with glowing molten red magma",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

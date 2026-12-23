@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_throne_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 408,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "优雅端坐在高背天鹅绒扶手椅中，双腿轻叠靠向椅背，指尖轻拈金色小巧遥控器抵在胸前，星瞳含笑微睨侧方。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "Low-angle symmetric three-quarter framing emphasizing her commanding seated silhouette inside the plush armchair bathed in warm amber lamp light.",
+    "camera": "竖屏略低斜拍抓拍，高背丝绒椅与暖色落地灯凸显层次",
     "category": "主控骑乘",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -26,37 +26,41 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "black_gold_wrap_skirt",
-    "promptProse": "Seated deeply within a tall tufted velvet armchair tucked into a quiet dormitory corner late at night, she leans casually back against cushioned armrests with legs folded neatly at an angle. One slender hand cradles a sleek golden miniature remote lightly near her collar while her opposite fingers toy thoughtfully with a long golden curl. Warm honey-colored light spills downward from a pleated floor lamp behind her shoulder, igniting starry reflections inside her half-lidded golden gaze aimed knowingly off to the side. Tall velvet drapes partially screen shimmering city lights far below the quiet balcony window. Deep mahogany shadows frame the composed, regal intimacy of the late-night lounge.",
+    "promptProse": "She sits poised inside the high-backed velvet armchair, legs lightly crossed against the plush cushion while holding a tiny golden remote gently near her chest and glancing playfully toward the shadowed side. Overhead, half-drawn heavy drapes rise along quiet midnight windowpanes pierced by faint silver city twilight. A tall brass floor lamp casts a focused amber halo softly warming tufted velvet upholstery and carved wood trim. Beneath the dark curved chair legs, patterned woven rug edges rest neatly across shadowed floorboards gleaming softly in dim gold. Warm amber halo contrasts cool midnight curtain shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "dormitory lounge",
-      "late night",
-      "velvet armchair",
-      "seated pose",
-      "leaning back",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "dorm room",
+      "night",
+      "armchair",
+      "velvet chair",
+      "tufted upholstery",
+      "sitting",
+      "legs crossed",
+      "holding remote",
       "golden remote",
-      "blonde hair",
-      "starry eyes",
-      "half-lidded gaze",
-      "off-camera gaze",
-      "knowing smile",
-      "pleated floor lamp",
-      "warm amber glow",
-      "velvet drapes",
-      "city lights outside",
-      "mahogany shadows",
-      "commanding poise",
-      "low-angle framing",
-      "three-quarter shot",
+      "playful smile",
+      "looking away",
+      "floor lamp",
+      "amber halo",
+      "heavy drapes",
+      "midnight window",
+      "silver twilight",
+      "carved wood",
+      "patterned rug",
+      "wood floor",
+      "dramatic light",
+      "poised",
+      "elegant",
+      "cozy darkness",
+      "candid",
       "shallow depth of field",
-      "soft cushion folds",
-      "rich golden palette",
-      "intimate stillness",
-      "warm rim lighting",
-      "quiet room",
-      "refined mood",
-      "anime illustration"
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -79,39 +83,39 @@
       "heavy blush"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Seated deeply inside a tall tufted velvet armchair late at night, she leans calmly against curved armrests with her posture poised and relaxed. Holding a delicate golden remote lightly between her fingers, she twists a strand of shimmering blonde hair with her other hand. Warm floor-lamp glow highlights delicate star reflections inside her knowing half-lidded gaze directed sideways into the shadowed room. Half-drawn velvet curtains reveal faint twinkling city lights beyond the dark glass pane. Low-angle framing emphasizes poised nocturnal elegance and regal calm.",
+    "animaCaption": "She settles gracefully inside a tall tufted velvet armchair, holding a small golden remote delicately near her front while sending a playful side glance toward the dim room. Heavy midnight drapes frame cool glass panes above her seat. Warm golden glow from a tall lamp lights the patterned rug and carved chair legs below. Rich evening shadows sculpt this poised vertical portrait. Focused golden lamp light balances deep midnight curtain shadows across the quiet room in a poised vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "velvet armchair",
+        "caption": "half-drawn heavy drapes shadowing tall midnight windowpanes",
         "bbox": [
-          0.18,
+          0.01,
+          0.04,
           0.16,
-          0.94,
-          0.84
+          0.96
         ]
       },
       {
-        "caption": "pleated floor lamp",
+        "caption": "tall floor lamp pole casting soft golden circles",
         "bbox": [
-          0.08,
-          0.76,
-          0.56,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "golden remote",
+        "caption": "patterned woven rug resting beneath carved chair legs",
         "bbox": [
-          0.44,
-          0.42,
-          0.58,
-          0.54
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

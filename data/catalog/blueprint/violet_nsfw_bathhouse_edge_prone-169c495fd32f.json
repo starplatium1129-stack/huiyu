@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_nsfw_bathhouse_edge_prone",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1396,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "斜倚大理石池沿单腿出水，机械双手水下自抚私密处，金发湿透水珠滑落，迷离轻喘",
+    "action": "温柔斜倚在光滑大理石池沿，手指轻触温热水面，双眸宁静地望向池面摇曳烛影。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "horizontal wide angle POV, reclining on marble bath rim, glistening wet nude anatomy, steam atmosphere",
+    "camera": "竖幅居中构图，上方穹顶雾光与下方大理石纹路呼应，浅景深虚化背景。",
     "category": "成人私密",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -21,31 +21,45 @@
     "id": "violet_nsfw_bathhouse_edge_prone",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "池底幽蓝景观水灯与四周石壁壁灯折射的水波暖光",
-    "location": "隐秘奢华的私人大理石温泉浴池",
+    "location": "深夜静谧奢华的大理石温泉浴池边",
     "mood": "湿身水光、人偶温存",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "Violet braces one mechanical hand on the marble rim while touching herself beneath the bathwater with the other, reclining with the water at her waist. Blue underwater lights mingle with warm reflections from the stone-wall lamps.",
+    "promptProse": "She leans serenely against the smooth curved coping of a warm marble pool, resting one forearm steadily along the stone edge while trailing her free fingertips softly over still water, gazing gently off to the side. High above, pale vaulted bathhouse arches catch diffused golden warmth floating through delicate curtains of rising mist. Along the lower left corner floats a tiny brass dish candle casting soft shimmering amber ripples across dark water. Lower right features thick veined white marble tiles gleaming cleanly beside the edge of the steaming indoor bath. Soft golden candlelight balances cool misty aquamarine water tones in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "adult",
       "1girl",
       "solo",
-      "nude",
-      "mechanical hands",
-      "wet hair",
-      "reclining",
-      "masturbation",
-      "hot spring",
-      "marble",
+      "leaning",
+      "pool edge",
+      "hand in water",
+      "serene expression",
+      "looking away",
+      "off-camera gaze",
+      "late night",
+      "marble bathhouse",
+      "soaking pool",
       "steam",
-      "hand on rim",
-      "blue light",
-      "wall lamp",
-      "water reflection",
-      "wide shot"
+      "vaulted ceiling",
+      "floating candle",
+      "brass tray",
+      "white marble",
+      "water ripples",
+      "luxurious",
+      "quiet night",
+      "warm candlelight",
+      "cool aqua water",
+      "warm cool contrast",
+      "soft haze",
+      "elegant",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -61,10 +75,45 @@
       "mechanical_hands"
     ],
     "timeOfDay": "深夜",
-    "title": "薇尔莉特 · 私人温泉水光湿身与大理石池沿斜倚",
+    "title": "薇尔莉特 · 深夜大理石温汤的静谧侧倚",
     "nsfwTokens": [
       "nipples"
     ],
-    "animaCaption": "One mechanical hand braces on the marble rim while the other remains underwater beside her waist."
+    "animaCaption": "She rests serenely along the smooth edge of a luxurious marble soaking pool at night, leaning one forearm on the veined stone while gently touching the calm water surface and gazing peacefully off to the side. Soft steam rises toward vaulted ceiling arches dimly lit overhead. On the lower left floats a tiny brass candle tray casting warm shimmer across pale marble pool coping visible on the right. Gentle golden warmth offsets cool misty aquamarine shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale vaulted bathhouse ceiling diffused with warm steam",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small floating brass candle tray resting near the corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "veined white marble pool coping gleaming softly in light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

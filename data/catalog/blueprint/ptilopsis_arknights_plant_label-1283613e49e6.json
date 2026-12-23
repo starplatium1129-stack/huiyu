@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_plant_label",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3049,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ptilopsis_arknights_plant_label",
     "characterId": "ptilopsis_arknights",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "terracotta flower pots filled with ferns and damp soil",
+        "caption": "terracotta flower pots filled with ferns",
         "bbox": [
           0.56,
           0.04,

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_library_corner_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1505,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yamada_nsfw_library_corner_solo",
-    "title": "山田杏奈 · 图书馆死角长腿撩裙的私密自持",
+    "title": "山田杏奈 · 午休图书角书架旁的甜食小憩",
     "category": "私密自持",
     "characterId": "yamada_anna",
     "description": "在只有两个人知道的旧书架死角。山田背靠在书架上，修长的大腿高高撩起成年礼服百褶裙，黑丝袜被撕开一个缺口，露出粉嫩诱人的秘境。她一边含着市川给的棒棒糖，一边把手指探入深处，喉咙溢出甜腻湿热的喘息——「市川就站在书架对面吧？要是发出声音被管理员发现……我们可就完蛋了哦♪」",
-    "location": "学校图书室最深处·午休",
-    "action": "靠书架单腿抬起撩裙自抚，黑丝撕裂开档，口含棒棒糖失神轻喘",
+    "location": "午休安静的学校图书室最深处木书架旁",
+    "action": "安静靠坐在窗边矮木凳上，轻衔着一只棒棒糖，略微仰首出神地望向午后阳光。",
     "timeOfDay": "noon",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "full body, slightly low-angle three-quarter view peeking between quiet library shelves",
+    "camera": "竖幅居中构图，上方高排木书架与底部木地板形成纵深，浅景深虚化远景。",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "library",
@@ -30,36 +30,42 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Viewed from a secret slightly low three-quarter full-body perspective tucked into a sunlit corner behind tall library shelves at noon, adult Yamada rests one leg up on a wooden stool and lifts her pleated skirt to pleasure herself through torn black tights while peeking nervously through a shelf gap with a cherry lollipop between her lips.",
+    "promptProse": "She leans casually against the smooth oak end-panel of a tall bookshelf while resting half-seated on a low wooden stool, holding a slender lollipop stick lightly near her lips as her dreamy gaze drifts sideways. High above, towering oak library shelving frames neat muted rows of books disappearing into quiet golden midday shade. Lower left reveals a neat little stack of closed hardcover books resting calmly beside the sturdy stool leg. Lower right features warm polished beechwood floorboards catching pale drifting dust motes from high unseen windows. Soft golden midday sunlight contrasts calmly with cool deep bookshelf shadows in vertical candid framing with a shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "full body",
-      "study",
-      "books",
-      "desk",
-      "warm lighting",
-      "adult",
-      "skirt lift",
-      "torn pantyhose",
-      "black pantyhose",
-      "leg up",
-      "masturbation",
-      "lollipop",
+      "1girl",
+      "solo",
+      "leaning",
       "bookshelf",
-      "stool",
-      "library",
+      "seated on stool",
+      "holding lollipop",
+      "dreamy gaze",
+      "looking away",
+      "off-camera gaze",
       "noon",
-      "pleated skirt",
-      "leg on stool",
-      "torn tights",
-      "looking through shelf",
-      "sunlight",
-      "soft lighting",
-      "three-quarter view",
-      "slightly low angle"
+      "school library",
+      "tall shelves",
+      "hardcover books",
+      "dust motes",
+      "beechwood floor",
+      "quiet aisle",
+      "lunch break",
+      "afternoon sun",
+      "cozy",
+      "warm sunlight",
+      "cool shelf shadow",
+      "warm cool contrast",
+      "peaceful",
+      "nostalgic",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,6 +76,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Framed from a furtive slightly low three-quarter full-body angle tucked behind tall noon-lit library shelves, adult Yamada props one long leg onto a low stool and lifts her pleated skirt to touch herself through torn black pantyhose. A cherry lollipop rests between her lips as she peeks cautiously through a gap in the books."
+    "animaCaption": "She rests comfortably half-seated on a low stool against the corner of a tall oak bookshelf in a quiet school library during lunch break, holding a small lollipop near her lips while gazing dreamily off to the side. Towering wooden bookcases stretch overhead filled with blurred colorful spines. Down on the lower left rests a tidy stack of hardcover books beside sunlit beechwood floorboards glowing softly on the right. Warm window sun balances cool shaded aisles. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall oak library bookshelves filled with muted book spines",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small canvas book stack resting beside the wooden leg",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "sunlit polished beechwood floorboards glowing quietly",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

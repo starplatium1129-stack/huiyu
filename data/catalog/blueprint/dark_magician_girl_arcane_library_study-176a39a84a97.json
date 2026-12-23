@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_arcane_library_study",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19105,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "dark_magician_girl_arcane_library_study",
     "characterId": "dark_magician_girl",
@@ -14,7 +14,7 @@
     "location": "穹顶彩窗高耸的古老星象魔导书阁",
     "timeOfDay": "午后",
     "lighting": "warm amber stained-glass sunbeams meeting radiant teal arcane rune glow inside deep library shadows",
-    "camera": "slightly elevated three-quarter wide view across towering shelves, cinematic depth of field，宽画幅",
+    "camera": "竖构图低角度微仰拍，突出高耸彩窗穹顶与悬浮书页纵深",
     "mood": "whimsical, scholarly, warm magical curiosity",
     "adult": false,
     "sampleRating": "All",
@@ -22,7 +22,7 @@
     "animaStyleHint": "light_novel_cover",
     "description": "穹顶彩窗高耸的古老星象魔导书阁中，她坐在高叠古旧魔导书上单手托腮，侧目好奇地打量着身旁漂浮的发光咒文书页。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -36,73 +36,84 @@
       "grimoires"
     ],
     "promptTokens": [
-      "arcane wizard library",
-      "high domed ceiling",
-      "stained-glass sunlight",
-      "perched on book stack",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on book stack",
       "chin on palm",
-      "looking sideways",
-      "curious expression",
-      "leather-bound grimoires",
-      "floating glowing runes",
-      "hovering spell page",
-      "brass astrolabe",
-      "carved wooden lectern",
-      "crystal ink bottles",
-      "crumpled parchment notes",
-      "beeswax candle",
-      "feathered quill",
-      "ribbon bookmarks",
-      "curved spiral staircase",
-      "towering oak bookshelves",
-      "floating dust motes",
-      "warm amber sunbeams",
-      "teal arcane glow",
-      "deep library shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "cinematic depth of field",
-      "whimsical magical mood"
+      "antique grimoires",
+      "glowing floating page",
+      "playful glance",
+      "off-camera gaze",
+      "arcane library",
+      "afternoon",
+      "celestial vault",
+      "stained-glass oculus",
+      "dust motes",
+      "spiral bookshelves",
+      "inlaid marble floor",
+      "warm dome light",
+      "cool indigo shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "low angle",
+      "whimsical magic",
+      "cozy curiosity",
+      "rich leather",
+      "sparkling light",
+      "grand archive",
+      "clean framing",
+      "luminous mood"
     ],
     "negativeTokens": [],
-    "promptProse": "She perches casually atop a tall uneven stack of leather-bound grimoires, propping her chin on one palm while glancing sideways with amused curiosity at a hovering sheet of glowing spell runes. Brass astrolabes, an open mahogany reading lectern, and softly rotating crystalline ink bottles crowd the circular wooden study platform around her. Lived-in archive clutter adds crumpled parchment notes, a stubby beeswax candle stuck in dripped wax, and a feathered quill resting beside scattered ribbon bookmarks. Soaring arched stained-glass windows pour golden dust shafts from the left while curved spiral staircases and towering oak bookshelves disappear into the deep right dome. Warm afternoon sunbeams mingle with sparkling teal arcane light over rich library shadows as glowing pages drift slowly upward, captured from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She perches casually on a high stack of thick leather grimoires, resting her chin in one hand while gazing sideways at a floating page of glowing runes. A brass astrolabe, a carved reading lectern, and hovering crystal inkwells surround her polished timber perch. Crumpled parchment notes, a melted beeswax candle, and a feathered quill clutter the desk corner nearby. Tall stained-glass arches spill warm sunlight from the left while spiral stairs and towering bookshelves fade into the right dome. Golden dust beams contrast glowing teal magic against deep oak shadows as pages float upward, framed in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She perches lightly atop a sturdy stack of oversized leather-bound grimoires, propping her chin lazily in one palm while turning a playful curious glance sideways toward a glowing loose spell page hovering cleanly near her shoulder. High overhead, soaring celestial vaulted domes frame shimmering stained-glass oculi casting golden-indigo sunbeams down through sparkling dust. Flanking both narrow edges, towering carved spiral bookshelves blur richly into layered amber and violet shadow bands. Below the massive book stack, smooth inlaid marble library tiles reflect soft arcane flecks cleanly down to the bottom margin. Warm golden dome light contrasts luminously with cool mystical indigo shadows at a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Seated comfortably atop a tall pile of antique leather grimoires, she props her chin on one hand while peeking playfully sideways at a glowing spell page floating softly beside her. Above, towering celestial vaults frame stained-glass domes shining down through shimmering dust. Both narrow sides reveal blurred spiral shelves descending onto smooth inlaid marble tiles. Warm golden rays balance cool indigo arcane hues through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall stained-glass library arch casting warm sunbeams",
+        "caption": "soaring vaulted star-chart ceiling dome with glowing stained-glass oculus",
         "bbox": [
-          0.04,
-          0.02,
-          0.64,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "brass astrolabe and beeswax candle on carved wooden lectern",
+        "caption": "tall curved carved bookshelf column rising softly along the left margin",
         "bbox": [
-          0.58,
-          0.68,
-          0.92,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "curved spiral staircase rising beside towering oak bookshelves",
+        "caption": "layered leather grimoire spines climbing upward on the right shelf",
         "bbox": [
-          0.1,
-          0.72,
-          0.56,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth inlaid pale marble library tile reflecting warm golden sparkles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

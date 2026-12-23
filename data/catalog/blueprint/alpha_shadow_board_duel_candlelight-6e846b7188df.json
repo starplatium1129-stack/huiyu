@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_board_duel_candlelight",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2531,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alpha_shadow_board_duel_candlelight",
     "title": "阿尔法 · 烛光长桌的暗影对弈",
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "caption": "unrolled parchment scrolls with inkwell and wax seal on the right",
+        "caption": "unrolled parchment scrolls with inkwell on the right",
         "bbox": [
           0.58,
           0.69,

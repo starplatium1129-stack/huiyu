@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_dorm_room_study_snack",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1888,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "honami_dorm_room_study_snack",
     "characterId": "ichinose_honami",
@@ -17,36 +17,39 @@
     "timeOfDay": "夜晚",
     "mood": "体贴温暖、夜晚自习的惬意慰藉",
     "lighting": "书桌鹅颈台灯散发柔和暖黄光芒，窗外静谧夜色与室内米白墙面相映衬",
-    "camera": "斜俯近景抓拍，以摊开的参考书与文具筒作前景层次",
+    "camera": "竖屏偏左温馨抓拍，书桌暖灯柔和包裹热可可水雾",
     "promptTokens": [
-      "sitting on desk chair",
-      "leaning slightly forward",
-      "cupping cocoa mug",
-      "looking down at drink",
-      "off-camera gaze",
-      "dormitory bedroom",
-      "wooden study desk",
-      "hot cocoa steam",
-      "open textbook",
-      "colorful highlights",
-      "gooseneck desk lamp",
-      "pastel markers",
-      "ceramic pen holder",
-      "butter biscuits",
-      "sticky notes",
-      "coiled charger",
-      "window blinds",
-      "shelved binders",
-      "small desk clock",
-      "warm golden lamplight",
-      "cool night blue",
-      "warm cool contrast",
-      "candid angled shot",
-      "slight high angle",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "dorm room",
+      "night",
+      "study desk",
+      "birch wood",
+      "cream ceramic mug",
+      "warm cocoa",
+      "steam",
+      "wooden coaster",
+      "desk lamp",
+      "open notes",
+      "wall shelf",
+      "paperback books",
+      "dark curtain",
+      "leaning forward",
+      "blowing steam",
+      "looking down",
+      "tender calm",
+      "warm amber light",
+      "cool night shadow",
       "shallow depth of field",
-      "gentle cozy mood",
-      "night study comfort",
-      "photo background"
+      "cozy study",
+      "candid view",
+      "tidy desk",
+      "soft glow",
+      "no text"
     ],
     "sceneTags": [
       "dorm",
@@ -60,45 +63,54 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "She leans gently forward from a cushioned desk chair at her tidy dormitory table, cupping a steaming ceramic mug of hot cocoa in both hands while glancing down at the swirling surface. Nearby rest an open textbook layered with colorful highlighter marks, a warm gooseneck desk lamp casting a cozy pool, and a ceramic pen holder bristling with pastel markers. Small details include a small saucer of butter biscuits, sticky notes curling gently off the bookshelf edge, and a tiny coiled phone charger resting beside a notebook. To the left, a small window dressed with patterned blinds holds back the cool night; to the right, neatly shelved binders and a small desk clock recede into the bedroom background. Golden lamplight contrasts cool blue evening shadows outside as warm cocoa steam curls upward, in a candid angled side shot.",
+    "promptProse": "She leans softly forward in a quiet study chair cradling a warm cream ceramic mug in both hands, eyes lowered tenderly toward gentle ribbons of rising cocoa steam drifting beneath the desk lamp. Above her, a clean white wall shelf supports neat rows of study paperbacks washed in soft ivory shadow. To the right, an articulated brass lamp arm bends warmly beside dark curtains edging a quiet evening window. Across the lower foreground, a pale birch desktop holds tidy handwritten notes beside a wooden coaster and smooth pen. Cozy amber desk light balances cool evening window tones in a warm vertical framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans forward on a desk chair, cupping a steaming mug of hot cocoa in both hands and looking gently down at the swirl. An open highlighted textbook, a gooseneck desk lamp, and a pastel marker holder rest across the wood. A saucer of butter biscuits, curling sticky notes, and a coiled charger add quiet student clutter. A window with blinds holds back the night on the left, while binders and a small clock recede rightward. Warm golden lamplight contrasts cool blue shadows as steam rises in a candid angled view.",
+    "animaCaption": "She sits leaning gently forward at a tidy dormitory study desk at night, wrapping both hands around a warm cream mug to softly blow away rising steam. A floating white wall shelf lines neat books across the upper background, while a desk lamp curves warmly near the right window. Open handwritten notes and a wooden coaster occupy the lower birch surface. Gentle amber study lighting offsets cool night glass in a cozy vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.89,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open textbook with highlights and a warm gooseneck desk lamp",
+        "caption": "clean white wall shelf holding neatly aligned paperbacks",
         "bbox": [
-          0.34,
-          0.04,
-          0.78,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "saucer of butter biscuits beside a ceramic pen holder",
+        "caption": "desk lamp arm bending toward a cool night window",
         "bbox": [
-          0.58,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "cream ceramic mug steaming softly over a wooden coaster",
+        "bbox": [
           0.66,
-          0.82,
-          0.9
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "shelved binders and a small desk clock along the back wall",
+        "caption": "pale birch study desk spread with tidy open notes",
         "bbox": [
-          0.18,
-          0.7,
-          0.5,
-          0.94
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

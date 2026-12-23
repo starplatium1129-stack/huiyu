@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hitachi_mako_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3197,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hitachi_mako_lingerie_whisper",
     "characterId": "hitachi_mako",
-    "title": "常陆茉子 · 房梁跃下后的贴身护卫待命",
+    "title": "常陆茉子 · 榻前静默待命的护卫",
     "category": "私密内衣",
-    "action": "动作极轻地从天花板横梁无声跃下半跪在床榻前，双手交叠，尽管穿着寝室贴身衣物依然保持着护卫的忠诚",
-    "location": "朝武家大宅主卧天花板横梁下铺设的草席前",
+    "action": "轻巧无声地单膝跪落在柔软草席边沿，双手稳稳交叠于膝前，微微低首保持警觉温和的护卫姿态，目光投向门前幽微灯火",
+    "location": "古宅主卧横梁下安静的草席前",
     "timeOfDay": "午夜",
     "lighting": "障子门外庭院月光从窗格透入，在墨黑缠胸布与健美修长的腹部线条上勾勒出冷冽的银霜",
-    "camera": "low angle, 充满忍者敏捷张力的低位仰拍，突显女忍者结实优美的身段与全神贯注的护卫姿态",
+    "camera": "竖幅沉静平衡构图，暖橙廊灯与深邃冷蓝梁影交织，浅景深虚化",
     "mood": "忠诚机敏、贴身死士、内敛坚毅下的少女羞怯",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "美穗岐深夜的古风木造大宅。担任护卫忍者的常陆茉子，寝室装束依然以极速应对夜袭为准则——仅穿着一套吸汗紧实的墨黑纯棉缠胸布与高叉短衬裤。听见主公房内有异常动静，她如同一只黑色飞燕般从天花板横梁无声落地，单膝点在草席上，双手交叠胸前。月光洒在她因运动而微微起伏的紧致腹肌上，她压低声音敏锐请示——「主公！属下察觉到外围结界有微弱风声……特来护卫！……呃，主、主公，这身衣服只是为了战斗轻便，请千万不要一直盯着看……」",
     "outfitId": "kunoichi_sarashi_shorts",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,77 @@
       "low_angle"
     ],
     "promptTokens": [
-      "low angle",
-      "indoors",
-      "bedroom",
-      "bed",
-      "night",
-      "moonlight",
-      "cool lighting",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "kneeling",
-      "black sarashi wrap",
-      "ninja shorts",
-      "kneeling on one knee",
-      "toned abs",
-      "loyal bodyguard"
+      "one knee",
+      "folded hands",
+      "attentive gaze",
+      "off-frame gaze",
+      "loyal posture",
+      "rush mat",
+      "dark cedar beam",
+      "brass incense burner",
+      "traditional mansion",
+      "midnight",
+      "warm amber glint",
+      "indigo shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "stealthy calm",
+      "silent room",
+      "wood grain",
+      "poised hands",
+      "dim lighting",
+      "atmospheric",
+      "serene",
+      "disciplined",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Mako Hitachi dropping soundlessly from the timber rafters into a defensive guard stance inside the master's bedchamber. Dressed for combat readiness in a snug black cotton sarashi chest-wrap and athletic high-slit sleep shorts that reveal her chiseled ninja core, she drops to one knee. Her amber eyes stay vigilant even as a charming flush betrays her modesty under the moonlit lattice.",
-    "animaCaption": "Mako Hitachi dropping soundlessly from the timber rafters into a defensive guard stance inside the master's bedchamber. Dressed for combat readiness in a snug black cotton sarashi chest-wrap and athletic high-slit sleep shorts that reveal her chiseled ninja core, she drops to one knee.",
+    "promptProse": "She kneels swiftly on one knee across the smooth rush mat, stacking both calm hands steadily before her while keeping a composed attentive gaze directed off-frame toward quiet doorway shadows. High overhead, massive dark aged cedar ceiling beams span into hushed midnight shadows dusted faintly with silver haze. At the lower left, crisp pale rush mat fibers absorb cool blue nocturnal gloom along the wooden floor border. At the lower right, a small rounded brass incense burner rests silently on a dark saucer catching muted amber glints. Delicate golden lantern reflections balance deep indigo-slate roof shadows, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels lightly on one knee along a quiet woven rush mat at midnight, placing both steady hands respectfully together while directing an alert calm gaze off-frame toward the door. Huge dark cedar beams cross high overhead. Below left rests pale woven rush matting; below right sits a small brass incense burner glowing faintly. Warm amber glints contrast deep indigo shadows in vertical candid framing with shallow depth of field and softly blurred background details, natural candid film texture.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive dark aged cedar ceiling beam overhead",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "woven pale rush mat corner catching shadows",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small round brass floor incense burner resting",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

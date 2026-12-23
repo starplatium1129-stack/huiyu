@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3529,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "aisha_greyrat_lingerie_whisper",
     "characterId": "aisha_greyrat",
     "title": "爱夏 · 宅邸私室的账册合拢时分",
     "category": "私密内衣",
-    "action": "趴在铺着碎花软垫的厚地毯上，双手托着下巴，双脚在身后俏皮晃动，面前摊开已结算的家计账本，眨着狡黠灵动的双眼仰头看你",
-    "location": "格雷拉特宅邸爱夏的独立套间卧室",
+    "action": "俯卧在铺着软垫的厚地毯上，双肘撑地托住下巴，面前摊开已结算的皮面账本，侧首露出狡黠灵动的微笑",
+    "location": "温馨独立套间的厚地毯书案旁",
     "timeOfDay": "深夜",
     "lighting": "桌上防风铜油灯的暖橙火苗映照在木质地板上，营造出温暖慵懒的室内氛围",
-    "camera": "轻快微俯角近景，突出俏皮灵巧的姿态与少女特有的聪慧狡黠",
+    "camera": "竖幅低机位近景构图，浅景深凸显书页与木质书桌，台灯暖黄与窗外深蓝夜色交融",
     "mood": "机敏灵巧、家庭温暖与毫无防备的依赖",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "宅邸的钟摆敲过午夜。爱夏换上一件带小巧围裙荷叶边的蜜桃真丝睡裙，毫无平日女仆总管的矜持，趴在地毯软垫上舒展身体。她合上面前的账本，双手托腮，脚尖在空中轻点，琥珀色的双瞳灵动地眨了眨——「欧尼酱……下个月的预算可是超支了哦？不过要是你肯在这儿陪爱夏多说说话，我就帮你把账目做平～」",
     "outfitId": "noctoria_apron_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,30 +37,79 @@
       "playful_clever"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "lying on stomach",
-      "on rug",
       "chin on hands",
-      "feet up",
-      "barefoot",
-      "peach silk camisole",
-      "lace trim",
-      "lingerie",
-      "ledger book",
-      "teasing smile",
-      "looking up",
-      "bedroom",
-      "oil lamp",
-      "warm lighting",
-      "high angle",
-      "three-quarter view"
+      "playful smile",
+      "looking away",
+      "plush rug",
+      "open ledger",
+      "brass inkwell",
+      "cream wall",
+      "wall sconce",
+      "cozy bedroom",
+      "warm lamplight",
+      "cool shadows",
+      "evening mood",
+      "relaxed pose",
+      "wood accents",
+      "homey atmosphere",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "rich textures",
+      "gentle warmth",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet evening",
+      "inviting glow"
     ],
     "negativeTokens": [],
-    "promptProse": "Aisha Greyrat lounging on the plush rug of her private bedroom late at night. She wears an apron-inspired warm peach silk camisole trimmed with sweet ivory ruffles. Propping her chin within her palms with feet kicked up playfully behind her beside a closed household ledger, she looks up with an affectionate, cunning younger-sister smirk beneath warm oil lantern light.",
-    "animaCaption": "Stretched on the bedroom rug in a lace-trimmed peach silk slip, she props her chin in both palms and kicks her bare feet playfully beside the closed ledger. Warm oil-lamp glow lights her sly smile.",
+    "promptProse": "She reclines playfully on her stomach across a plush woven rug, propping her chin firmly upon both hands with elbows planted steadily on the cushioned floor while glancing aside toward an open ledger resting neatly beside her. Overhead, soft cream wainscoting meets a framed brass wall sconce casting gentle amber warmth across the quiet bedroom wall. On the bottom-left corner, a thick leather-bound ledger lies open flat against the textured woven wool pile. On the bottom-right corner, a brass inkwell sits upright securely beside a smooth wooden desk leg. Cozy honeyed lamplight contrasts gently with cool twilight shadows near the baseboard in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She lies comfortably on her stomach atop a thick woven rug, resting her chin playfully on both cupped palms with elbows braced firmly on the floor, smiling brightly off-frame near an open account book. Overhead, warm cream wall paneling surrounds a glowing brass wall lamp. An open leather ledger rests on the bottom-left rug edge beside a sturdy brass inkwell on the bottom-right. Warm golden lamp light offsets soft cool corner shadows in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "bare shoulders",
       "bare thighs"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass bedroom wall sconce",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "open leather account ledger",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "upright antique brass inkwell",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

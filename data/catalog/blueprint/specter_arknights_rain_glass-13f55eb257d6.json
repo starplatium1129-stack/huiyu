@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_rain_glass",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3032,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "specter_arknights_rain_glass",
     "characterId": "specter_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "雨天安静的休息室窗边，她舒适斜倚在软椅扶手上，指尖轻贴玻璃注视蜿蜒滑落的雨珠。",
     "location": "宽敞静谧的休息室大窗前",
-    "action": "侧身窝在靠近落地窗的深灰软椅中，一手轻靠在冰凉玻璃面上，侧眼安静追随蜿蜒下滑的雨线",
+    "action": "侧身窝在靠近落地窗的深灰软椅中，一手轻靠冰凉玻璃面，侧眼安静追随蜿蜒雨线",
     "timeOfDay": "雨天",
     "lighting": "阴雨天柔和青灰光透过水帘洒入室内，台灯暖黄光晕映照出安心温度",
-    "camera": "略低的斜侧三分之二宽幅构图，窗外雨幕与室内舒适形成对照",
+    "camera": "竖屏略低斜侧抓拍，窗外雨幕与室内舒适形成对照",
     "mood": "安谧、微凉、充满安心庇护感的雨天独处",
     "sceneTags": [
       "standing",
@@ -25,43 +25,42 @@
       "overcast light",
       "medium shot"
     ],
-    "promptProse": "She curls comfortably sideways inside a plush charcoal armchair beside a tall rain-streaked window, resting one fingertip gently on cool glass watching slow droplets slide downward outside. On the oak side table sit a steaming teacup, a warm brass lamp, and a vase of dried stems. Quiet indoor details include a folded linen cloth tucked beside a thick paperback novel, faint condensation fogging the bottom sash corner, and a soft woven rug resting smoothly near her feet. On the left, heavy timber window frames border blurred dark evergreen branches swaying in rain, while on the right quiet bookshelves fade softly into cozy warm interior shade. Cool blue overcast rain light contrasts inviting amber lamp glow as water trails slide endlessly down glass, captured in a slightly low three-quarter candid wide shot with soft dreamy depth of field.",
-    "animaCaption": "She curls sideways inside a plush charcoal armchair by a tall rain-streaked window, touching the glass while watching drifting water trails. A steaming porcelain teacup, warm brass lamp, and small vase with dried stems sit on a side table. A folded linen cloth, thick book, and woven rug add quiet warmth near her feet. Heavy timber frames reveal dark wet evergreens on the left while bookshelves recede into shade on the right. Cool rain daylight contrasts warm lamp glow in a slightly low candid wide shot.",
+    "promptProse": "She curls sideways comfortably inside a deep charcoal armchair beside the towering glass window, pressing one palm softly against the cool damp pane while tracing winding silver raindrops silently with her calm lowered eyes. High above, floor-to-ceiling window mullions soar cleanly beneath soft grey overcast clouds stretching smoothly across the quiet skyline. Flanking her left and right, heavy dark drapery panels soften the minimalist lounge frame brushed with faint cool reflections. Below the armchair base, muted oak floorboards catch soft diffuse puddles of pale storm daylight pooling gently across the room. Cool overcast blue rainlight contrasts subtly against warm grey upholstery in a serene vertical candid perspective refined by creamy shallow depth of field.",
+    "animaCaption": "She sits curled sideways inside a plush dark lounge armchair beside a massive rain-streaked glass window, leaning one palm lightly on the cool pane as she follows falling raindrops quietly. Tall dark mullions lift cleanly upward beneath moody overcast grey skies. Heavy draped curtains frame either side above muted pale oak floorboards catching soft storm reflections. Cool rainy window blues contrast cozy neutral fabric warmth in a contemplative vertical candid scene with gentle shallow depth of field.",
     "promptTokens": [
-      "lounge room",
-      "rainy day",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "reclining",
-      "looking out window",
-      "rain streaks",
+      "curled up",
+      "armchair",
+      "touching window",
+      "looking away",
+      "rainy day",
       "tall window",
-      "charcoal armchair",
-      "oak side table",
-      "steaming teacup",
-      "brass lamp",
-      "glass vase",
-      "dried stems",
-      "folded linen cloth",
-      "paperback book",
-      "woven rug",
-      "condensation",
-      "timber frame",
-      "evergreen branches",
-      "bookshelves",
-      "cool blue light",
-      "warm amber glow",
-      "soft shadows",
-      "cozy shelter",
-      "peaceful rain",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "raindrops",
+      "lounge",
+      "grey sky",
+      "dark mullions",
+      "heavy curtain",
+      "oak floor",
+      "overcast light",
+      "cool blue tones",
+      "warm grey fabric",
+      "shallow depth of field",
+      "soft bokeh",
+      "contemplative mood",
+      "quiet afternoon",
+      "low angle",
+      "candid framing",
+      "peaceful stillness",
+      "soft focus",
+      "interior comfort"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -69,37 +68,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall rain-streaked window looking out at dark evergreens",
+        "caption": "rain-streaked tall lounge glass",
         "bbox": [
-          0.08,
-          0.04,
-          0.66,
-          0.3
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "warm glowing brass reading lamp beside steaming teacup",
+        "caption": "heavy dark pleated lounge curtain",
         "bbox": [
-          0.46,
-          0.66,
-          0.78,
-          0.88
-        ]
-      },
-      {
-        "caption": "woven lounge rug resting beneath curved oak table",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.62,
-          0.94,
-          0.92
+          0.17
+        ]
+      },
+      {
+        "caption": "vertical dark window mullion",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "muted pale oak lounge floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

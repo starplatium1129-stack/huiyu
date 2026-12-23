@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 54,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_03",
-    "title": "借书卡里的午后海风",
+    "title": "牧之原翔子 · 借书卡里的午后海风",
     "category": "日常生活",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_refined_daily",
     "description": "午后阳光洒落安静的社区图书馆窗边，她端坐在原木阅读桌前，轻轻压平书页放入贝壳书签，侧首望向微动的窗帘。",
     "location": "安静的社区图书馆靠窗阅读桌",
-    "action": "坐在阅读桌前将贝壳书签夹入书页，随后侧首望向微动的白色窗帘。",
+    "action": "坐在阅读桌前将贝壳书签夹入书页，随后侧首望向微动的白色窗帘",
     "timeOfDay": "afternoon",
     "lighting": "明亮午后阳光穿透半透明白帘，在泛黄书页与桌面木纹上投下柔和光影。",
-    "camera": "略高斜侧广角构图，清爽浅景深",
+    "camera": "竖屏略高斜侧抓拍，清爽浅景深突出午后光影",
     "mood": "温柔、清透、静好",
     "sceneTags": [
       "library",
@@ -29,41 +29,43 @@
       "afternoon",
       "medium_shot"
     ],
-    "promptProse": "She sits gracefully at a quiet oak reading table beside tall community library windows, looking to the side softly toward gently billowing white curtains after tucking a pale seashell bookmark inside her open book. Across the warm wood tabletop rest a stamped paper checkout card, a slim brass pencil, and a closed pair of hardcover novels neatly stacked. A worn canvas tote rests beside the chair leg near a tiny glass vase holding a single dried blue flower. On the left, towering oak bookshelves stretch inward lined neatly with faded book spines, while green park trees sway brightly beyond the open sash window on the right. Soft filtered afternoon light balances cool indoor wood shadows as faint dust floats in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits comfortably at a sunlit wooden reading desk, delicately slipping a small pale seashell bookmark between open pages before turning her gentle profile toward the softly swaying window curtain. Above her, tall bright glass panes catch the crisp sea-breeze glow of a cloudless coastal afternoon sweeping across white curtains. Along the right edge, orderly wooden bookshelves stand stacked quietly in hushed soft focus beside a resting hardcover stack. Down beneath the desk edge, golden afternoon sunlight casts long clean windowpane shadows across smooth polished flooring. Warm natural window brightness blends with cool wooden library shadows in a refreshing vertical candid composition shaped by gentle shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "looking to the side",
-      "oak reading table",
+      "reading desk",
       "open book",
-      "seashell bookmark",
-      "checkout card",
-      "brass pencil",
-      "hardcover novels",
-      "canvas tote",
-      "tiny glass vase",
-      "dried flower",
-      "library bookshelves",
-      "faded spines",
-      "tall windows",
-      "billowing curtains",
-      "park trees",
-      "filtered sunlight",
-      "wood grain",
-      "dust motes",
+      "bookmark",
+      "looking away",
+      "library",
+      "afternoon light",
+      "sea breeze",
+      "white curtain",
+      "tall window",
+      "wooden bookshelf",
+      "hardcover stack",
+      "polished floor",
+      "light shadows",
+      "gentle smile",
+      "warm daylight",
       "cool shadows",
-      "quiet library",
-      "afternoon breeze",
-      "nostalgic mood",
-      "peaceful study",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "shallow depth of field",
+      "soft bokeh",
+      "refreshing mood",
+      "quiet study",
+      "coastal afternoon",
+      "candid framing",
+      "clean interior",
+      "peaceful moment"
     ],
     "negativeTokens": [
       "readable writing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +73,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits at an oak library table beside tall windows, looking to the side at gently swaying curtains beside a book with a seashell bookmark. A paper checkout card, brass pencil, and stacked hardcover novels rest nearby. A canvas tote and tiny vase holding a dried flower add quiet detail. Tall oak bookshelves stretch left, while green trees sway beyond the window on the right. Filtered afternoon light meets soft shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits quietly beside a bright library window desk, placing a tiny seashell bookmark softly into her open book while glancing sideways toward the fluttering white curtain. Tall airy windows frame clear afternoon light glowing warmly over calm interior wooden shelves. Along the right side sit neatly stacked hardcover books above crisp sunlight shadows across polished flooring. Warm coastal daylight meets cool quiet shade in a breezy vertical candid view softened by airy shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "stacked novels, checkout card, and dried flower",
+        "caption": "swaying white library curtain",
         "bbox": [
-          0.54,
-          0.54,
-          0.78,
-          0.82
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall oak bookshelves filled with books",
+        "caption": "tall wooden library bookshelf",
         "bbox": [
-          0.1,
-          0.04,
-          0.76,
-          0.26
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "billowing white curtains at open window",
+        "caption": "stacked hardcover library book",
         "bbox": [
-          0.1,
-          0.68,
-          0.58,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit polished wooden floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

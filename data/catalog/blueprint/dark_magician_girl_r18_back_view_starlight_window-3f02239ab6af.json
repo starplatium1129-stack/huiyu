@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_r18_back_view_starlight_window",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19116,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "dark_magician_girl_r18_back_view_starlight_window",
     "characterId": "dark_magician_girl",
     "title": "黑魔导女孩 · 星夜高塔窗棂的静谧回眸",
     "category": "私密温存",
-    "action": "静坐在高大拱形石窗宽阔的窗台上，双手轻抵微凉石面支撑侧身，回眸含笑望向窗外璀璨流转的深蓝星河。",
+    "action": "静坐在高大拱形石窗宽阔的窗台上，双手轻抵微凉石面支撑侧身，回眸含笑望向窗外璀璨流转的深蓝星河",
     "location": "繁星满天的高塔静谧卧房拱窗畔",
     "timeOfDay": "深夜",
     "lighting": "澄澈银蓝星月逆光勾勒柔美背脊、腰窝与发丝金边，室内残留微弱暖烛漫反射",
-    "camera": "sweeping backlit vertical composition framing the towering arched starlight window",
+    "camera": "竖幅偏低机位构图，上方高大拱形窗棂囊括深蓝星河，室内烛光形成温暖轮廓光",
     "mood": "唯美静谧、如艺术油画般纯粹动人的深夜余韵",
     "adult": true,
     "sampleRating": "R18",
@@ -37,39 +37,43 @@
       "r18"
     ],
     "promptTokens": [
-      "tower bedroom",
-      "tall arched window",
-      "stone windowsill",
-      "perched pose",
-      "back view",
-      "over shoulder glance",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "perched",
+      "hands on ledge",
+      "looking over shoulder",
       "gentle smile",
+      "looking away",
+      "tower room",
+      "arched window",
       "starry sky",
       "constellations",
-      "lunar haze",
-      "gothic tracery",
-      "sheer curtains",
-      "silver rim light",
-      "deep sapphire",
-      "stone floor",
-      "vertical framing",
-      "backlit silhouette",
-      "enchanting mood",
-      "dust motes",
-      "nocturnal wonder",
-      "majestic height",
-      "cool palette",
-      "serene stillness",
-      "fantasy tower"
+      "deep blue night",
+      "windowsill",
+      "limestone",
+      "brass lamp",
+      "warm oil light",
+      "wooden shutter",
+      "starlight",
+      "warm cool contrast",
+      "soft rim light",
+      "cozy interior",
+      "dreamy atmosphere",
+      "quiet night",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "She perches gracefully sideways atop the broad carved stone sill of a soaring arched tower window overlooking an endless starry sky. One palm braces calmly along the smooth masonry ledge while her shoulders turn gently away into the deep indigo silhouette. Her head glances softly back over one shoulder with a tranquil, delicate smile directed out toward glowing constellations rather than the lens. Radiant silver starlight and cool lunar haze pour downward around the tall gothic tracery, illuminating swirling dust motes and faint reflections along pale polished stone floors. Majestic sapphire heights, silvery rim light, and serene stillness evoke enchanting nocturnal wonder.",
-    "animaCaption": "She perches along the wide carved sill of a towering arched window opening onto a vast star-filled night sky. One hand rests lightly on the cool stone edge while her poised silhouette turns gently toward the bright constellations. Looking softly aside with a gentle smile, she glows beneath cool silver rim light. Gothic stone tracery, billowing sheer curtains, and faint moonlight stretch vertically across the tall shadowed tower room. Deep sapphire blues and shimmering starlight craft enchanting nocturnal calm.",
+    "promptProse": "She perches relaxed along a broad arched stone windowsill, resting both palms gently on the cool carved ledge while turning her smiling profile out toward the glittering night expanse. Above her, a towering gothic window arch opens onto deep sapphire skies crowded with luminous constellations and drifting cosmic mist. Along the lower left corner, textured pale limestone glows faintly under silver starlight brushing across the sill. On the lower right, a small brass oil lamp casts warm honeyed highlights over aged timber shutter grooves. Golden lamplight kisses cool midnight-blue starlight in dreamy vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits perched upon a wide arched stone sill, bracing both hands casually against the smooth stone as she smiles out toward the glowing night sky. High above, the stone window frame opens onto a brilliant deep-blue expanse filled with countless stars. Cool silver starlight brushes weathered limestone on the lower left, while a tiny brass lamp glows warmly near dark wooden shutters on the lower right. Cozy amber bounce light balances crisp indigo night shadows inside a serene vertical portrait with shallow depth of field.",
     "nsfwTokens": [
       "nude",
       "completely nude",
@@ -83,37 +87,37 @@
     "nsfwProse": "Completely naked and barefoot before the moonlit window with her long golden hair swept over one shoulder, silver starlight traces the graceful curve of her bare back, slender waist, sideboob, and bare hips.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.34,
-      0.28,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "arched window",
+        "caption": "tall arched stone window framing deep sapphire starry sky",
         "bbox": [
-          0.1,
-          0.1,
-          0.64,
-          0.9
-        ]
-      },
-      {
-        "caption": "sheer curtains",
-        "bbox": [
-          0.18,
+          0.01,
           0.04,
-          0.86,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "stone windowsill",
+        "caption": "weathered limestone windowsill catching cool pale starlight",
         "bbox": [
-          0.62,
-          0.14,
-          0.84,
-          0.86
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small brass oil lamp glowing softly beside dark wood shutter",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

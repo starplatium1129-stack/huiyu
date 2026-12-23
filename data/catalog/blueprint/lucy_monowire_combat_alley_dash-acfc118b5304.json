@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lucy_monowire_combat_alley_dash",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1103,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "极速滑铲突进甩出青蓝单分子线切裂敌机，火花在暴雨中炸裂，眼神凌厉绝杀",
-    "camera": "full body, low angle, sliding legs and monowire strike visible",
+    "action": "单膝压低滑蹲在积水柏油地面稳住重心，右手轻触地面撑起平衡，眼神凌厉锁向巷口闪烁的远方微光",
+    "camera": "竖构图偏右低机位动态斜拍，左侧预留纵深雨巷与倒影，浅景深虚化霓虹光斑",
     "category": "致命截杀",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
@@ -16,24 +16,44 @@
     "description": "倾盆大雨冲刷的昏暗潮湿小巷中，雨水在垃圾桶与废弃电缆间飞溅。露西极速向前滑铲突进，右手手腕的线轴中骤然爆射出数道极细耀眼的青蓝单分子光丝。锋利光丝撕裂雨幕将眼前的无人机瞬间切碎，火花在雨夜中剧烈四溅，清冷神情带着不可阻挡的决绝死意。",
     "id": "lucy_monowire_combat_alley_dash",
     "lighting": "单分子线青蓝电弧闪光与火花照亮潮湿积水路面",
-    "location": "大雨滂沱的狭窄赛博暗巷废墟",
+    "location": "暴雨滂沱的狭窄未来感霓虹暗巷转角",
     "mood": "凌厉决绝",
     "negativeTokens": [],
     "outfitId": "netrunner_suit",
-    "promptProse": "Lucy slides through the rainy alley, the monowire extending from her right wrist through the enemy drone ahead. Cyan wire light and bursting sparks reflect in the puddles beneath her.",
+    "promptProse": "She crouches low in a taut sliding stance across wet dark asphalt, bracing her left fingertips sharply against the slick ground for balance while her intense gaze locks sideways down the narrow neon alley. High above, tangled overhead utility conduits cut cleanly across misty indigo sky reflecting faint magenta haze. To the left, rain-slick corrugated metal walls mirror scattered cyan neon streaks in soft out-of-focus bokeh. Below across the dark flooded lane, vibrant concentric rain ripples shimmer brightly over painted lane markings. Cool cyan rainlight cuts sharply through deep magenta-lit urban mist in electric vertical framing with shallow depth of field.",
     "promptTokens": [
-      "monowire",
-      "sliding",
-      "drone",
-      "sparks",
-      "alley",
-      "rain",
-      "from below",
-      "puddles",
-      "cyan glow",
-      "full body"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "crouching",
+      "cyber alley",
+      "rainy night",
+      "dynamic crouch",
+      "wet asphalt",
+      "off-camera gaze",
+      "sharp expression",
+      "cool cyan glow",
+      "magenta shadow",
+      "outdoor",
+      "moody rain",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "alley",
       "rain",
@@ -46,7 +66,51 @@
       "wet_concrete"
     ],
     "timeOfDay": "深夜",
-    "title": "露西 · 赛博暗巷的单分子线截杀",
-    "animaCaption": "The wire extends from her right wrist through the drone ahead as she slides across the wet alley."
+    "title": "露西 · 霓虹雨巷里的低姿疾滑",
+    "animaCaption": "Deep inside a narrow rain-soaked alley late at night, she holds a sleek low crouch across slick dark pavement, steadying herself with fingertips pressed against the wet asphalt while gazing sharply off down the misty lane. Tangled overhead conduits run sharply across the upper night sky. To the left, wet corrugated walls glow softly with cyan reflections descending toward flooded asphalt ripples below. Cool cyan neon contrasts vividly with deep magenta shadows in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "tangled dark overhead utility cables in neon haze",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rain-slick corrugated metal alley wall catching cyan glow",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered concrete drainage pipe along dark base",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "flooded dark asphalt lane rippling with neon reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_rooftop_moon",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 399,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "侧身轻坐在临窗低矮软皮沙发沿，一手轻扶扶手，另一手指尖轻碰冰凉玻璃杯沿，目光偏望窗外灯火与明月",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略微侧后的四分之三广角，强调高层俯瞰夜景的通透纵深感",
+    "camera": "竖屏略侧斜拍抓拍，高层夜景与月光拉出通透纵深",
     "category": "成人",
     "characterId": "misaka_mikoto",
     "description": "深夜高层观景台私人休息间静谧开阔，落地窗外学园都市灯海璀璨，她坐在低矮真皮沙发边，单手轻触冷饮杯壁，目光投向窗外无垠夜色。",
@@ -23,38 +23,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "navy_front_zip_gown",
-    "promptProse": "She perches softly on the edge of a low dark leather sofa beside the floor-to-ceiling observation glass, resting one hand on the smooth armrest while looking away across the glittering night skyline. A low smoked-glass coffee table holds a half-filled citrus drink glass, a small coaster, and a resting silver phone. Scattered folded napkins, a tiny bowl of salted nuts, and a decorative ceramic tray sit near the table corner. On the left, heavy velvet wall drapes absorb dim warm recessed lighting; on the right, expansive steel-mullioned windows reveal glowing highways, high-rise towers, and a pale crescent moon floating over distant clouds. Cool city bokeh glows against warm interior amber as condensation beads gently down the glass in a candid three-quarter wide shot with sleek depth of field.",
+    "promptProse": "She perches lightly sideways along the low leather sofa facing the panoramic glass, bracing one hand gently on the armrest while touching the cool rim of a glass tumbler and gazing toward the moonlit skyline. Overhead, silver lunar glow shines clearly through vast floor-to-ceiling windows high above sparkling riverside districts. Soft recessed lounge lights dim delicately across shadowed concrete ceiling ribs framing the hushed viewing deck. Beneath her feet, dark polished hardwood planks mirror shimmering gold city reflections beside a compact round marble side table. Crisp silver moonlight contrasts warm amber lounge accents in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "perching on sofa",
-      "looking out window",
-      "leather sofa",
-      "observation glass",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "observation deck",
+      "lounge",
+      "night",
+      "moonlight",
       "city skyline",
-      "smoked-glass table",
-      "citrus drink glass",
-      "coaster",
-      "folded napkins",
-      "ceramic tray",
-      "velvet drapes",
-      "recessed lighting",
-      "steel mullions",
-      "glowing highways",
-      "high-rise towers",
-      "crescent moon",
-      "condensation beads",
-      "city bokeh",
-      "cool blue night",
-      "warm amber glow",
-      "soft shadows",
-      "luxury lounge",
-      "modern glass",
-      "quiet atmosphere",
-      "three-quarter view",
-      "candid wide shot",
-      "sleek depth of field",
+      "sitting",
+      "leather sofa",
+      "armrest",
+      "touching glass",
+      "glass tumbler",
+      "looking out window",
+      "looking away",
+      "calm expression",
+      "floor-to-ceiling window",
+      "full moon",
+      "dark hardwood floor",
+      "marble side table",
+      "concrete ceiling",
+      "recessed lights",
+      "silver glow",
+      "amber accents",
+      "high-rise",
+      "quiet evening",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "observation_lounge",
@@ -71,39 +74,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "御坂美琴 · 夜间观景层的微醺月影",
-    "animaCaption": "She perches on a low leather sofa beside the observation glass, resting one hand on the armrest while looking away across the night skyline. A smoked-glass table holds a citrus drink, coaster, and phone. Folded napkins, a nut bowl, and a ceramic tray sit near the corner. Velvet drapes frame dim warm lighting on the left, while steel-framed windows reveal glowing highways and a crescent moon on the right. City bokeh meets amber lamplight in a candid three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits gently angled on a low leather couch overlooking vast night glass, resting one palm on the armrest while grazing a chilled tumbler rim and gazing out toward the bright moon. Expansive twilight windows showcase glittering skyscrapers far overhead and beyond. Dark timber floors reflect warm interior specks next to a small marble table below. Serene moonlight shapes this calm vertical night portrait. Crisp silver moonlight contrasts muted amber lounge accents across the high-rise interior in a calm vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.35,
-      0.9,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "smoked-glass coffee table with citrus drink glass",
+        "caption": "panoramic high-rise glass framing a glowing silver moon",
         "bbox": [
-          0.62,
-          0.14,
-          0.88,
-          0.36
-        ]
-      },
-      {
-        "caption": "tall velvet drapes beside dim recessed wall light",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.72,
-          0.22
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "crescent moon over glittering high-rise skyline",
+        "caption": "dark polished hardwood floor reflecting distant city specks",
         "bbox": [
-          0.1,
-          0.66,
-          0.44,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "compact round marble side table in amber shadow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

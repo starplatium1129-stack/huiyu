@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ciel_nsfw_altar_table_bent_over_prone",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1341,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "一手撑在长木桌俯身弓腰翘臀，法衣半褪单手探入内裤自抚花瓣，戴着微斜的眼镜回头含泪娇喘",
+    "action": "单手扶住沉稳橡木长桌边缘俯身半靠，另一手轻托着下颌沉思，微微侧首望向高窗倾泻而下的清冷银月",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "side view, cowboy shot",
+    "camera": "竖幅庄重纵深构图，高窗冷蓝月辉与角落暖黄烛光交相辉映，背景虚化",
     "category": "私密承载",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "ciel_nsfw_altar_table_bent_over_prone",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "高耸彩窗透下的幽冷银蓝月光",
-    "location": "空旷圣堂中央沉重橡木教坛长桌旁",
+    "location": "空旷圣堂中央沉重橡木长桌旁",
     "mood": "神圣禁忌、唯美自抚",
     "negativeTokens": [
       "dutch angle",
@@ -29,27 +29,41 @@
       "protrusion"
     ],
     "outfitId": "official_burial_agency_habit",
-    "promptProse": "With her habit lowered to her waist, she leans across the oak table, gripping its edge with one hand while the other rests beneath the raised skirt. Silver-blue moonlight enters through the high stained-glass windows.",
+    "promptProse": "She leans calmly over the heavy oak table edge, supporting her weight on one steady palm while resting her chin lightly on the other hand and gazing thoughtfully sideways off-frame toward high moonlight. High above, vaulted stone rib arches stretch into hushed darkness painted softly by pale silver moonbeams. Along the left border, a tall carved oak lectern stands motionless amidst long shadowed wood panels. To the right sits a narrow leaded window glowing icy blue, while pale weathered flagstones span the bottom floor under faint reflections. Chilly sapphire moonlight clashes quietly with distant warm candle amber, framed vertically in candid perspective with shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "leaning",
+      "hand on table",
+      "hand under chin",
+      "thoughtful gaze",
+      "off-frame gaze",
+      "oak table",
+      "vaulted stone ceiling",
+      "moonlight",
+      "carved lectern",
+      "leaded window",
+      "flagstone floor",
+      "chapel",
+      "midnight",
+      "sapphire light",
+      "warm candle glow",
+      "warm-cool contrast",
+      "quiet interior",
+      "solemn mood",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "silver beams",
+      "stone textures",
+      "serene",
+      "atmospheric",
       "1girl",
       "solo",
-      "white trim",
-      "church",
-      "table",
-      "navy clergy habit",
-      "skirt lift",
-      "panties",
-      "bent over",
-      "glasses",
-      "looking back",
-      "moonlight",
-      "hands on table",
-      "heavy blush",
-      "teary eyes",
-      "side view",
-      "cowboy shot"
+      "portrait"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "church",
@@ -68,12 +82,56 @@
       "horizontal_shot"
     ],
     "timeOfDay": "深夜月明",
-    "title": "希耶尔 · 圣堂教坛前法衣半褪的自抚",
-    "animaCaption": "Seen from a clean side view under stained-glass moonlight, Ciel braces both palms firmly on the oak table edge, leaning forward in her habit and glancing back over her shoulder with flushed cheeks.",
+    "title": "希耶尔 · 圣堂月影下的静思俯案",
+    "animaCaption": "She leans calmly beside a heavy oak table inside a hushed chapel late at night, resting one steady hand flat on the timber while gazing thoughtfully off-frame toward moonlit arches. Overhead, tall stone vaults curve into pale silver light. To the left stands a carved oak lectern; to the right, a narrow leaded window glows icy blue above weathered flagstones below. Cool sapphire moonlight contrasts gently with distant warm candle glow in vertical candid framing and softly blurred background details.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "bare thighs",
       "bare legs"
+    ],
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "high vaulted stone rib arch bathed in moonlight",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall dark carved oak lectern resting silently",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "narrow leaded stone window glowing icy blue",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered pale flagstone floor catching faint shadows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
     ]
   }
 }

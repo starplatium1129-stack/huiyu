@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kuroka_steamy_onsen_fur_soak",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2206,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kuroka_steamy_onsen_fur_soak",
     "characterId": "kuroka",
     "outfitId": "summer_black_cat_bikini",
-    "title": "黑歌 · 隐秘温泉的黑猫出浴",
+    "title": "黑歌 · 隐秘山林温泉石阶的静谧夜晚",
     "category": "私密温存",
     "description": "隐秘深山的温泉私汤水汽袅袅，清澈泉水在黑夜中映出月光。黑歌坐在温泉池边的石阶上，双足轻荡池水。湿漉的黑发贴在光洁白皙的背脊上，两只猫耳因温热的水汽而微微垂下，纤细的双尾在水面拍打出涟漪。她转过身来单手遮胸，眼眸迷离泛着诱人红晕，散发着野性又娇嗔的猫妖风情。",
-    "recommendedSize": "832x1216",
-    "location": "private natural rock hot spring shrouded in steam",
-    "action": "坐在温泉池边的石阶上，双足轻荡池水，湿漉的黑发贴在光洁白皙的背脊上",
+    "recommendedSize": "1024x1536",
+    "location": "白雾轻绕的私密天然岩石露天温泉池畔",
+    "action": "安稳坐在温热平坦的天然岩阶上微微后仰，双手轻撑两侧干燥石面，侧首望向飘过竹林的清冷月色",
     "timeOfDay": "night",
     "lighting": "cool blue moonlight piercing warm rising steam vapors",
-    "camera": "three quarter view, cowboy shot",
+    "camera": "竖构图平视略偏侧，水雾柔和散射灯火，浅景深自然虚化远山竹影",
     "mood": "妖娆幽微",
-    "promptProse": "Perched on smooth wet rocks at the edge of a secluded mountain hot spring at night, Kuroka dips her bare feet into the steaming pool while damp strands of hair cling to her bare back. Turning toward the viewer with one hand drawn playfully across her chest, she flashes a teasing, misty-eyed blush as cool moonlight cuts through the rising bath steam.",
+    "promptProse": "She sits poised on a smooth flat boulder step beside warm steaming water, bracing both palms steadily against the dry rock surface while tilting her head sideways to gaze calmly toward misty bamboo silhouettes. Across the upper frame, dark feathery bamboo fronds silhouette gracefully against pale glowing moonlight and curling steam. Soft textured moss blankets the outer rock crevices, dampening stray lantern reflections into calm emerald tones. Down below, gentle ripples across translucent teal thermal water reflect pale flickering bamboo lantern light. Warm amber stone lantern glow contrasts with cool misty moonlight over emerald water in serene vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "looking back",
-      "blush",
-      "seductive smile",
-      "wet hair",
-      "onsen",
-      "rock",
-      "water",
-      "ripples",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "hot spring",
       "steam",
+      "bamboo grove",
       "moonlight",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "off-camera gaze",
+      "serene expression",
+      "warm lantern glow",
+      "cool night mist",
+      "outdoor",
+      "quiet atmosphere",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Perched nude on the wet stone steps of the secluded mountain hot spring with one hand drawn playfully over her chest, Kuroka glances back through the rising steam with a flushed, teasing smile. Cool silver moonlight shines over the rippling water and her damp skin.",
+    "animaCaption": "At a secluded outdoor rock hot spring late at night, she sits peacefully along a broad warm stone step, steadying both palms lightly on the dry rock while gazing calmly toward the mist-filled bamboo grove. Tall dark bamboo leaves arch cleanly across the upper moonlit sky. Below, a small folded pale cotton towel rests neatly on a flat left stone beside a simple wooden ladle on the right. Soft warm lantern light contrasts with cool misty moonlight in candid vertical framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +68,41 @@
       "wet skin",
       "water droplets"
     ],
-    "nsfwProse": "Completely nude on the mossy stone steps of the hot spring, she turns with one arm pressed lightly across her bare chest while glistening droplets slide down her bare back and wet skin."
+    "nsfwProse": "Completely nude on the mossy stone steps of the hot spring, she turns with one arm pressed lightly across her bare chest while glistening droplets slide down her bare back and wet skin.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark bamboo fronds silhouetted against moonlit steam",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "folded pale cotton hand towel on flat rock",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "simple bamboo water ladle resting along stone edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

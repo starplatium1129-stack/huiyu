@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_ramen_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 79,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tokisaki_kurumi_ramen_night",
     "title": "时崎狂三 · 深夜拉面",
     "category": "现代日常",
     "characterId": "tokisaki_kurumi",
     "description": "深夜温暖的街角拉面店里，热腾腾的豚骨香气弥漫在木质吧台前。她坐在高脚圆凳上双手轻轻捧起瓷碗，低头细闻热气袅袅的汤香，露出满足浅笑。",
-    "location": "intimate late-night corner ramen shop counter",
+    "location": "温暖幽静的深夜街角拉面店吧台",
     "action": "坐在街角拉面店高脚凳上双手捧起热腾腾的豚骨拉面碗，低头闻香浅笑",
     "timeOfDay": "深夜",
     "lighting": "warm amber pendant lamps glowing over steaming broth against cool blue alley outside",
-    "camera": "slightly elevated three-quarter wide shot along counter, candid framing, rich bokeh，宽画幅",
+    "camera": "竖屏略高斜拍抓拍，暖光纸灯笼与吧台呈现烟火景深",
     "mood": "cozy, appetizing, nocturnal",
     "sceneTags": [
       "ramen_counter",
@@ -31,79 +31,89 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She sits perched on a worn red vinyl barstool at a narrow wooden ramen counter, lifting a steaming ceramic bowl of tonkotsu ramen with both hands while smiling softly downward into the aromatic rising steam. A small dish of pickled ginger, a squat bottle of chili oil, and a wooden box holding bamboo chopsticks rest directly beside her elbow on the glossy counter. Authentic late-night diner clutter includes damp condensation rings under an iced water glass, crumpled paper napkins inside a metal dispenser, and hand-painted wooden menu plaques hanging overhead. Steaming stainless steel pots and a darkened kitchen curtain anchor the left side, while a misty glass storefront window on the right looks out onto wet blue neon street reflections. Warm tungsten pendant glow contrasts warmly with cool rainy night outside as steam ribbons curl upward in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits comfortably on the round counter stool inside the intimate corner noodle shop, lifting a steaming ceramic ramen bowl gracefully between both palms while smiling softly downward into fragrant rising broth vapor. Overhead, short fabric shop curtains hang cleanly below glowing amber paper lanterns illuminating worn wooden rafters. To the left, tiled kitchen partitions support neat glass condiment jars beside stacks of porcelain bowls warmed softly by steam. Underneath her forearms, smooth scrubbed cedar counter planks catch glistening golden broth reflections near wooden chopstick rests. Warm appetizing lantern amber contrasts cool dark alley shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on barstool",
-      "holding ramen bowl",
-      "looking down",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "ramen shop",
+      "noodle bar",
+      "night",
+      "sitting",
+      "barstool",
+      "holding bowl",
+      "ramen bowl",
+      "steam",
       "gentle smile",
-      "off-camera gaze",
-      "late-night ramen shop",
-      "wooden diner counter",
-      "tonkotsu ramen",
-      "rising steam ribbons",
-      "chili oil bottle",
-      "pickled ginger dish",
-      "chopstick box",
-      "iced water glass",
-      "napkin dispenser",
-      "wooden menu plaques",
-      "stainless steel pots",
-      "kitchen fabric curtain",
-      "misty storefront window",
-      "blue neon reflections",
-      "warm pendant lamps",
-      "cool night contrast",
-      "glossy worn wood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "rich bokeh",
-      "photo background",
-      "cozy nocturnal mood",
-      "red vinyl stool"
+      "looking down",
+      "looking away",
+      "paper lantern",
+      "noren curtain",
+      "wooden counter",
+      "condiment jars",
+      "porcelain bowls",
+      "chopstick rest",
+      "cedar rafters",
+      "amber glow",
+      "alley shadow",
+      "cozy",
+      "appetizing",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "chopsticks in hands"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a worn red barstool at a wooden ramen counter, cradling a steaming bowl of tonkotsu ramen while smiling down into the fragrant mist. A chili oil bottle, pickled ginger dish, and chopstick box rest beside her. Water glass condensation, crumpled paper napkins, and hanging wooden menu plaques enrich the intimate diner. Steaming steel kitchen pots line the left, while a misty glass window reveals cool blue street neon on the right. Warm pendant lamps illuminate curling steam ribbons in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests poised on a simple counter stool at a quiet midnight ramen bar, raising a steaming bowl carefully with both hands while inhaling fragrant warmth with a soft smile. Fabric doorway curtains hang below softly glowing paper lanterns overhead. Neat spice bottles and stacked bowls crowd along the glowing left counter edge. Polished cedar timber stretches calmly below bathed in appetizing amber warmth creating a cozy vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.89,
-      0.54
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden counter with ramen bowl, chili oil, and chopstick box",
+        "caption": "glowing amber paper lanterns hung cleanly along wooden rafters",
         "bbox": [
-          0.56,
-          0.52,
-          0.96,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "steaming stainless steel pots beneath kitchen menu plaques",
+        "caption": "glass condiment jars lined neatly along tiled kitchen wall",
         "bbox": [
-          0.06,
-          0,
-          0.72,
-          0.22
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "misty storefront window reflecting cool blue street neon",
+        "caption": "stacked porcelain noodle bowls steaming softly behind counter edge",
         "bbox": [
-          0.08,
           0.66,
-          0.54,
-          0.99
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "scrubbed cedar counter planks glistening under warm lantern light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

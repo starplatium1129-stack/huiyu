@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chitanda_bridal_vow_shrine",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1486,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:48:55.068887900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "chitanda_bridal_vow_shrine",
-    "title": "千反田爱瑠 · 白无垢与庭前落叶",
+    "title": "千反田爱瑠 · 神社庭前的落叶",
     "category": "圣洁花嫁",
     "characterId": "chitanda_eru",
     "outfitId": "sfw_shiromuku",
     "description": "神社庭前的婚礼准备间，爱瑠身穿纯白白无垢，双手轻轻托住层叠袖口。她发现一片小叶子落在衣摆，俯身把它拾起，随即为自己的短暂分心羞涩一笑；白色织纹在柔和日光里清楚可见。",
-    "location": "神社庭前准备间",
-    "action": "轻托婚礼衣袖，拾起落在白色衣摆上的小叶子。",
+    "location": "清晨宁静的神社木廊准备间",
+    "action": "端坐于洁净木廊边缘，双手轻捧起一片落在膝前木板上的嫩黄小落叶，微微歪头端详，眼底映出晨露微光",
     "timeOfDay": "morning",
     "lighting": "soft courtyard daylight",
-    "camera": "three quarter view, full body",
+    "camera": "竖幅清透侧前视角，晨曦暖金穿透树梢与幽凉木影对比，浅景深虚化",
     "mood": "名门誓言、执子之手",
     "sceneTags": [
       "shrine_veranda",
@@ -28,24 +28,42 @@
       "courtyard_light",
       "medium_shot"
     ],
-    "promptProse": "At the open threshold of the shrine preparation room, Chitanda kneels on the raised wooden veranda in her ivory brocade shiromuku. The closed garment pools in a crescent around her on the wood. She gathers the layered cloth of one sleeve with her left hand while her right thumb and forefinger lift a single red maple leaf from the folds of the train. She smiles at the distraction. Soft autumn light from the courtyard reaches the white crane brocade and the wood grain beside the paper doorway. Frame her hands, her face and the leaf against the white hem in one view.",
+    "promptProse": "She sits neatly along the smooth wooden veranda edge, cupping a tiny golden fallen leaf delicately between her fingertips while tilting her head downward with serene curiosity. Overhead, dark weathered cedar shrine eaves frame a quiet slice of pale blue morning sky bathed in fresh mist. Along the left side, slender green bamboo culms rise gracefully behind a small moss-covered garden stone glistening with morning dew. Across the bottom, polished cypress veranda planks reflect delicate flecks of warm golden sunlight filtering through unseen foliage. Gentle amber dawn rays contrast crisply against cool emerald garden shade, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "shrine",
-      "veranda",
-      "doorway",
-      "kneeling",
-      "maple leaf",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "holding leaf",
+      "golden leaf",
       "looking down",
-      "pinching",
-      "shy",
-      "smile",
-      "autumn",
-      "sunlight",
-      "three quarter view",
-      "full body"
+      "curious expression",
+      "calm mood",
+      "wooden veranda",
+      "cedar eaves",
+      "shrine garden",
+      "bamboo culms",
+      "mossy stone",
+      "morning dew",
+      "cypress planks",
+      "morning sunlight",
+      "cool shade",
+      "warm-cool contrast",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "dappled light",
+      "serene atmosphere",
+      "natural beauty",
+      "fresh morning",
+      "soft bokeh",
+      "traditional setting",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,50 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Kneeling with the closed white wedding kimono pooled around her, she lifts a single maple leaf from the train with her fingertips. Courtyard light picks out the leaf and ivory brocade by the open screen."
+    "animaCaption": "She sits composed on a polished cypress shrine veranda in early morning, cradling a single tiny golden leaf carefully in her hands while gazing down with calm wonder. Overhead, dark cedar eaves frame a pale morning sky. To the left, tall bamboo culms rise behind a mossy stone dusted with cool dew. Warm dappled sunlight glows softly across smooth timber planks below, balancing golden morning warmth against crisp emerald shade in vertical candid framing and softly blurred background details.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark cedar shrine eave framing bright sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall sunlit bamboo culms swaying beyond veranda",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small moss-covered garden stone glowing in shade",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished cypress veranda planks dappled with sun",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

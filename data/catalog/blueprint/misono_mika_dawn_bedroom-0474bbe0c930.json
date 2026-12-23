@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_dawn_bedroom",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 905,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "坐在床沿双手背撑微微仰首，望向透进晨光的蕾丝窗帘",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "low-angle three-quarter wide shot, soft depth of field, cinematic framing",
+    "camera": "竖屏略低斜拍抓拍，柔光晨曦浅景深勾勒轻盈寝室氛围",
     "category": "茶会私密",
     "characterId": "misono_mika",
     "coverageTags": [
@@ -27,40 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_pink",
-    "promptProse": "She perches near the edge of a carved ivory canopy bed, leaning back on both palms against the rumpled sheets while tilting her face toward the sunlit lace curtains. A crystal vase overflowing with pale white roses stands on the gilded nightstand beside a porcelain teacup and a tiny silver bell. Soft morning creases fold across the layered cotton blanket near her feet, alongside a dropped bookmark and an open leather-bound journal resting on the tufted ottoman. Tall arched French windows dominate the left wall, an ornate vanity mirror with glass perfume bottles sits on the right, and pastel ceiling frescoes recede into the bright background. Warm rosy dawn rays slice through cool pale-blue shadows while sheer curtains billow gently in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits relaxed along the soft mattress edge, bracing both palms behind her while tipping her head lightly upward to observe golden morning rays stream through delicate curtained glass. Overhead, airy sheer drapes billow softly across high ceiling molding washed gently in rose-gold sunrise warmth. Pastel wall paneling catches luminous window reflections beside quiet white roses arranged neatly along the sill. Underneath her hands, neatly rumpled white cotton covers spread gently next to a pale bedside stool lit softly by early sun. Radiant rose-gold dawn contrasts cool pale bedroom shadow in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "leaning back on hands",
-      "looking up",
-      "looking toward window",
-      "off-camera gaze",
-      "ivory canopy bed",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "bedroom",
+      "penthouse",
+      "dawn",
+      "morning",
+      "sunlight",
+      "sitting",
+      "bed edge",
+      "hands behind back",
+      "head tilted up",
+      "looking away",
+      "gentle smile",
+      "sheer curtains",
       "white roses",
-      "crystal vase",
-      "gilded nightstand",
-      "porcelain teacup",
-      "silver bell",
-      "soft cotton blanket",
-      "rumpled sheets",
-      "open leather journal",
-      "tufted ottoman",
-      "tall arched windows",
-      "sheer lace curtains",
-      "ornate vanity mirror",
-      "glass perfume bottles",
-      "ceiling frescoes",
-      "golden dawn light",
-      "pale blue shadows",
-      "warm rim lighting",
-      "billowing curtains",
-      "pastel interior",
-      "low-angle framing",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "dreamy atmosphere"
+      "ceiling molding",
+      "white bedding",
+      "pastel wall",
+      "bedside stool",
+      "rose-gold light",
+      "cool shadows",
+      "airy",
+      "peaceful",
+      "fresh morning",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -75,39 +75,39 @@
     ],
     "timeOfDay": "早晨",
     "title": "圣园未花 · 晨曦私语白蔷薇寝所",
-    "animaCaption": "She sits perched along the edge of an ivory canopy bed, leaning back on her hands while looking upward toward bright lace curtains. A crystal vase of white roses, a porcelain teacup, and a silver bell sit neatly on the gilded nightstand. Rumpled cotton blankets, a leather-bound journal, and a silk bookmark add lived-in softness near the tufted ottoman. Tall arched windows frame the left wall, an ornate vanity mirror sits on the right, and painted ceilings rise into the background. Golden dawn light pierces cool blue shadows as lace curtains sway inside a low-angle three-quarter wide shot.",
+    "animaCaption": "She rests on the edge of a bright penthouse bed, supporting herself casually with hands behind her while tilting her face toward sun-drenched curtains overhead. Delicate sheer drapes float gently beneath warm rose-tinted ceiling trim. Crisp white bedding and a small vase of pale roses soften the lower corners. Fresh pastel dawn tones illuminate this serene vertical morning portrait. Warm rose-gold sunrise glow softens cool pale bedroom shadows around the sunlit window in an airy vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.12,
-      0.3,
-      0.9,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "gilded nightstand holding a crystal vase of white roses",
+        "caption": "billowing sheer curtains washed in glowing rose-gold dawn",
         "bbox": [
-          0.4,
-          0.72,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "tall arched window framed by billowing sheer lace curtains",
+        "caption": "softly rumpled white cotton covers spilling along mattress edge",
         "bbox": [
-          0.06,
-          0.02,
-          0.74,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tufted ivory ottoman with an open leather-bound journal",
+        "caption": "pale ceramic bedside stool resting inside gentle morning shadow",
         "bbox": [
-          0.68,
-          0.06,
-          0.95,
-          0.32
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

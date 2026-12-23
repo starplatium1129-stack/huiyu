@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_morning_bed_ecstatic_blessing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2225,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "irina_morning_bed_ecstatic_blessing",
     "characterId": "irina_shidou",
@@ -12,45 +12,48 @@
     "title": "紫藤伊莉娜 · 晨光白被单的祈愿微笑",
     "category": "私密温存",
     "description": "阳光洒满的清晨卧室洁白清新，她盘坐在白色荷叶边被单间双手合十祈愿，面带明媚笑意望向窗光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光充沛的洁白清晨卧室",
     "action": "盘坐在柔软白被单间双手合十闭目祈祷片刻，随即展颜微笑着仰首望向灿烂晨曦",
     "timeOfDay": "morning",
     "lighting": "明澈金色朝阳直透纱帘洒满床面与木地板，营造圣洁明亮的晨间氛围",
-    "camera": "略高斜侧广角抓拍，借前景被褥褶皱与明亮逆光勾勒柔美光晕",
+    "camera": "竖构图微俯拍柔和取景，上方纳入晨光透照的白纱窗帘，下方铺展蓬松白被与床垫边缘",
     "mood": "明媚、圣洁、充满希望",
-    "promptProse": "She sits kneeling gracefully atop sun-drenched white ruffled bedsheets, clasping her hands together lightly near her heart while lifting her joyful smile away toward the glowing morning window. Fluffy layered pillows, sunlit sheer curtains, and a pale wooden headboard form an airy, radiant bedroom center. A delicate silver cross pendant resting on the sheet edge, a small ceramic vase with white daisies, and a tidy paperback rest casually on the nightstand. Golden beams flood through tall open panes on the left, a minimalist wardrobe sits on the right wall, and soft cream wallpaper fills the bright quiet background. Warm sparkling daylight contrasts softly with cool airy blue shadows in the sheet folds as fine dust motes drift upward, framed in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
+    "promptProse": "Sitting cross-legged across luminous white bedsheets, she presses both palms cleanly together before her heart and lifts her radiant smiling face slightly upward toward warm morning rays off-camera. Above her, tall sun-drenched linen drapes glow brilliantly across the airy upper bedroom wall. Along the flanking margins, soft white plaster corners and dappled leaf shadows dissolve into bright hazy bokeh. Beneath her, billowing soft cotton duvet folds spread gently across a light oak bedframe edge. Warm golden morning sunlight fills the air against crisp cool sky reflections on pale fabric folds in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling on bed",
-      "clasped hands",
-      "looking away",
-      "looking at window",
-      "joyful smile",
-      "white ruffled sheets",
-      "fluffy pillows",
-      "pale wooden headboard",
-      "sheer curtains",
-      "silver cross pendant",
-      "daisy flower vase",
-      "paperback book",
-      "nightstand",
-      "tall open window",
-      "minimalist wardrobe",
-      "cream wallpaper",
-      "bright bedroom",
-      "morning sunbeams",
-      "golden daylight",
-      "cool airy shadows",
-      "floating dust motes",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "radiant hopeful mood",
-      "photo background"
+      "vertical composition",
+      "1girl",
+      "solo",
+      "cross-legged",
+      "on bed",
+      "hands clasped",
+      "radiant smile",
+      "looking up",
+      "off-camera gaze",
+      "morning blessing",
+      "white bedsheets",
+      "sheer linen curtain",
+      "bright sunlight",
+      "cotton duvet",
+      "oak bedframe",
+      "airy bedroom",
+      "golden sunbeams",
+      "cool pale shadow",
+      "warm-cool contrast",
+      "morning freshness",
+      "joyful serenity",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "soft highlights",
+      "clean fabric",
+      "peaceful moment"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels happily on bright white ruffled sheets, clasping her hands gently while smiling away toward the sunlit morning window. Fluffy pillows, sheer drifting curtains, and a pale headboard shape the radiant bedroom center. A tiny silver pendant, a vase of white daisies, and a neat book rest beside her on the nightstand. Morning sunbeams stream in from the left, a simple wardrobe stands right, and bright cream walls recede behind. Golden sunlight contrasts against cool airy shadows as floating dust shimmers, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "In a radiant vertical morning scene, she sits cross-legged upon bright white sheets with hands clasped cleanly in prayer, lifting her smiling gaze upward toward warm sunlight off-camera. Overhead, sunlit sheer linen curtains glow softly across the bright wall. Below spread fluffy cotton duvet folds bordering a light oak bedframe edge. Warm golden sunbeams contrast crisply with cool pale fabric shadows under shallow depth of field. Airy bright bokeh and delicate fabric folds enhance the serene joyful morning atmosphere.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,37 +71,37 @@
     ],
     "nsfwProse": "Her pure white mulberry-silk camisole accented with delicate gold crest embroidery and a small cross pendant hangs loose off her bare shoulders and collarbones above matching tie-side sleep briefs.",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall sunlit window framed by glowing sheer curtains",
+        "caption": "tall sun-drenched white linen drapes glowing with morning light",
         "bbox": [
-          0.05,
-          0.02,
-          0.78,
-          0.25
-        ]
-      },
-      {
-        "caption": "nightstand holding daisy flower vase and neat paperback",
-        "bbox": [
-          0.46,
-          0.72,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "fluffy white pillows and folded sheet edge",
+        "caption": "billowing folded white cotton duvet resting across mattress",
         "bbox": [
-          0.6,
-          0.14,
-          0.92,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "light natural oak wooden bedframe corner under sheets",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

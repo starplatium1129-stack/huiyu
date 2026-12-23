@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3351,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yanami_anna_lingerie_whisper",
     "characterId": "yanami_anna",
@@ -14,7 +14,7 @@
     "location": "傍晚暖光洒落的温馨卧室榻榻米与矮桌前",
     "timeOfDay": "周日傍晚败犬疗伤暴饮暴食时刻",
     "lighting": "夕阳暖橘余晖透过阳台窗棂斜洒进房间，室内暖白吸顶灯增添生活感与柔和对比",
-    "camera": "略低斜侧近景抓拍，以堆叠零食袋与纸巾盒作前景层次",
+    "camera": "竖屏居中暖光生活抓拍，黄昏暖光勾勒冰淇淋桶与少女满足神情",
     "mood": "幽默生动、俏皮委屈的居家疗伤日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "周日傍晚暖光照亮温馨的小卧室，她盘腿坐在榻榻米上怀抱超大桶草莓冰淇淋，嘴里含着大勺子，眼角带着夸张的小委屈望向桌面空零食盒。",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,37 +40,41 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting cross-legged",
-      "hugging ice cream tub",
-      "holding metal spoon",
-      "looking down at table",
-      "off-camera gaze",
-      "strawberry ice cream",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom",
+      "evening",
       "low wooden table",
-      "tatami floor mat",
-      "empty pastry box",
-      "opened chip bag",
-      "tissue box",
-      "barley tea glass",
-      "melted cream drop",
-      "folded napkins",
-      "sliding balcony door",
-      "wooden bookshelf",
-      "cozy floor cushions",
-      "warm sunset rays",
-      "amber evening glow",
-      "cool interior shadows",
-      "comical pouting mood",
-      "candid angled shot",
-      "low side perspective",
+      "ice cream tub",
+      "strawberry ice cream",
+      "metal spoon",
+      "snack bags",
+      "pastry boxes",
+      "straw mat",
+      "cream wall",
+      "sitting cross-legged",
+      "holding spoon",
+      "looking down",
+      "happy mischief",
+      "warm evening light",
+      "cool soft shadow",
       "shallow depth of field",
-      "playful cozy atmosphere",
-      "weekend comfort vibe",
-      "photo background"
+      "cozy treat",
+      "playful calm",
+      "candid view",
+      "wood grain",
+      "home comfort",
+      "soft glow",
+      "cheerful mood",
+      "no text"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged on woven tatami beside a low wooden floor table, hugging an oversized tub of strawberry ice cream tightly while biting lightly on a large metal spoon and glancing down at the empty snack wrappers. Nearby rest a crumpled cream-puff bakery box, an opened foil bag of savory chips, and a pastel cardboard tissue box resting within easy reach. Small details include a half-empty glass of barley tea, a tiny stray puddle of melted pink cream, and folded paper napkins tucked beneath a saucer. To the left, low sunset light glows across a sliding balcony glass door; to the right, a small wooden bookshelf and cozy floor cushions recede into the bedroom. Warm amber evening sunbeams contrast cool room shadows across the tatami weave as faint chill mist lifts gently from the ice cream tub, in a candid angled low-side shot.",
-    "animaCaption": "She sits cross-legged on tatami beside a low wooden table, hugging a giant tub of strawberry ice cream with a big spoon tucked in her mouth while looking sadly at empty wrappers. A crumpled cream-puff box, an opened chip bag, and a tissue box crowd the foreground. A barley tea glass, a drop of melted ice cream, and folded napkins clutter the wood. Sunset light glows through the left glass door, while a bookshelf and floor cushions sit rightward. Warm amber rays contrast cool room shadows in a candid angled frame.",
+    "promptProse": "She sits cross-legged on a woven straw mat behind a low wooden table cradling a generous strawberry ice cream tub cheerfully while pausing with a shiny metal spoon, bright eyes lowered happily over colorful empty pastry boxes. High above, warm cream plaster walls soak gently in honeyed evening glow spilling peacefully from a low bedroom fixture. Cozy tidy shelves fade dimly into calm shadows around both margins. Along the lower edge, smooth wooden tabletop grain displays the frosted ice cream carton beside crumpled pastel snack bags. Cozy golden evening warmth contrasts cleanly with cool frosted dessert tones in a lively vertical perspective with shallow depth of field.",
+    "animaCaption": "She sits cross-legged at a low wooden table inside a cozy bedroom at duskline evening, hugging a big tub of strawberry ice cream closely while pausing happily with a metal spoon over scattered snack wrappers. Warm honey glow softens pale matte walls overhead across calm domestic stillness. The frosted ice cream tub and pastry boxes ground the bottom edge cleanly. Cozy amber light mixes pleasantly with playful pastel tones in a charming vertical portrait with blurred background.",
     "nsfwTokens": [
       "pink camisole",
       "ruffles",
@@ -83,37 +87,37 @@
     "nsfwProse": "She wears a cozy powder-pink double-cotton ruffled camisole accented with a pastel ribbon bow and matching gathered bubble bloomer tap shorts.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.89,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "oversized tub of strawberry ice cream hugged in her lap",
+        "caption": "warm cream bedroom wall catching soft honey evening lamp light",
         "bbox": [
-          0.5,
-          0.38,
-          0.82,
-          0.64
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "empty pastry box and opened chip bag resting on the low table",
+        "caption": "large opened strawberry ice cream tub resting on low wood table",
         "bbox": [
-          0.6,
-          0.66,
-          0.88,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "pastel tissue box and barley tea glass near the left table edge",
+        "caption": "scattered snack bags tucked beside bright metal dessert spoon",
         "bbox": [
-          0.58,
-          0.08,
-          0.84,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

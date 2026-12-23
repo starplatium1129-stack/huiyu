@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_silk_bed_supine_devotion",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1285,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rias_nsfw_silk_bed_supine_devotion",
     "title": "莉雅丝 · 深红软榻烛影间的静谧侧卧",
@@ -15,7 +15,7 @@
     "action": "优雅侧卧在深红床褥之间，单手轻支在脸侧，视线安静地落在床边摇曳的金色烛光上",
     "timeOfDay": "深夜",
     "lighting": "成排黄铜烛台散发暖金色摇曳光晕，将深红床帐与暗胡桃木立柱染出浓郁的明暗戏剧感",
-    "camera": "略高角度的四分之三俯拍斜侧广角视角，前景虚化床柱纱幔，景深柔和悠长",
+    "camera": "略高四分之三竖屏抓拍，前景虚化床柱纱幔，景深柔和悠长",
     "mood": "高贵、温存、深沉静谧的烛夜氛围",
     "sceneTags": [
       "bedroom",
@@ -26,38 +26,41 @@
       "lying_on_side",
       "candlelight"
     ],
-    "promptProse": "She reclines gracefully on her side across plush crimson bedding, propping her cheek lightly against one hand while gazing quietly toward the flickering taper candles on the bedside table. Rich burgundy pillows, a heavy folded dark blanket at the foot of the mattress, and an ornate brass candelabrum occupy the immediate foreground and midground. Subtle lived-in details include a crystal carafe half-filled with water, a leather-bound book left face down, and a single dried rose petal resting on the carved mahogany surface. On the left, thick draped bed curtains frame the tall gothic headboard, while on the right tall arched windows reveal a misty deep blue night garden in the background. Warm golden candlelight pools across deep crimson shadows as tiny flames sway in a quiet draft, captured from a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "promptProse": "She reclines elegantly on her side across plush crimson bedding propping her cheek lightly on one palm while watching golden bedside candlelight flicker quietly. High overhead, heavy draped burgundy velvet canopy fabrics hang softly from ornate carved wooden bedposts bathed in warm dim shadows. At the lower left corner, a tall antique brass floor candelabrum burns peacefully beside dark carved stone flooring. Across the lower right foreground, lustrous crimson silk sheets fold softly around plump tufted velvet pillows. Glowing golden amber flame contrasts deep cool castle shadows in a majestic vertical view with shallow depth of field.",
     "promptTokens": [
-      "reclining on side",
-      "cheek resting on hand",
-      "off-camera gaze",
-      "looking at candlelight",
+      "1girl",
+      "solo",
+      "reclining",
+      "on side",
+      "on bed",
+      "chin rest",
+      "looking away",
+      "calm",
       "crimson bedding",
-      "burgundy pillows",
-      "soft dark blanket",
-      "brass candelabrum",
-      "flickering taper candles",
-      "carved mahogany table",
-      "crystal carafe",
-      "leather-bound book",
-      "dried rose petal",
-      "gothic headboard",
-      "heavy draped curtains",
-      "arched stone window",
-      "misty night garden",
-      "warm amber glow",
-      "deep crimson shadows",
-      "intimate bedroom",
-      "candlelit atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "silk sheets",
+      "velvet pillow",
+      "canopy bed",
+      "castle",
+      "bedroom",
+      "candelabrum",
+      "candlelight",
+      "brass",
+      "burgundy drapes",
+      "night",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "luxury",
+      "aristocratic",
+      "quiet",
+      "shallow depth of field",
       "cinematic lighting",
-      "ancient castle interior"
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -71,40 +74,40 @@
       "cleavage",
       "bare legs"
     ],
-    "animaCaption": "She reclines on her side across plush crimson bedding, resting her cheek on one hand while looking toward flickering bedside candles. Deep burgundy pillows, a folded dark blanket, and an ornate brass candelabrum anchor the foreground. A crystal water carafe, an open leather book, and a fallen rose petal rest on the carved table. Heavy draped curtains rise on the left beside a gothic headboard, while arched windows show a misty night garden in the right background. Warm amber candlelight contrasts with rich shadows as flames sway softly, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She rests gracefully sideways across rich crimson sheets cupping her cheek thoughtfully while watching swaying golden candle flames. Heavy burgundy canopy curtains hang gracefully overhead inside the hushed castle chamber. An antique brass candelabrum warms the lower left corner balanced by glossy folded silk bedding across lower right. Deep ruby fabric glows tenderly against dark stone shadows in a calm vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.12,
-      0.25,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ornate brass candelabrum with glowing taper candles",
+        "caption": "heavy draped burgundy velvet canopy curtains beneath dark rafters",
         "bbox": [
-          0.34,
-          0.74,
-          0.78,
-          0.94
-        ]
-      },
-      {
-        "caption": "crystal water carafe and leather-bound book on bedside table",
-        "bbox": [
-          0.64,
-          0.75,
-          0.9,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "heavy draped crimson bed curtain on the left side",
+        "caption": "tall antique brass candelabrum burning with golden taper flames",
         "bbox": [
-          0.04,
-          0.02,
-          0.88,
-          0.23
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "lustrous crimson silk bedsheet folds beside tufted velvet pillow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

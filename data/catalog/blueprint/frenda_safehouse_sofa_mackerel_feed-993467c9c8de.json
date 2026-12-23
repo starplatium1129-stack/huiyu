@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_safehouse_sofa_mackerel_feed",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2304,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "frenda_safehouse_sofa_mackerel_feed",
     "characterId": "frenda_seivelun",
@@ -12,80 +12,85 @@
     "title": "芙兰达 · 安全屋沙发的鲭鱼罐头时光",
     "category": "现代日常",
     "description": "午后安静的安全屋客厅软皮沙发上，她慵懒缩坐一角，一手拿着小银叉低头开心挑起鲭鱼罐头。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "隐秘温馨的安全屋客厅，深棕柔软皮沙发与木质茶几",
     "action": "懒洋洋盘腿靠在柔软皮沙发上，一手轻握小银叉，低头得意看着打开的鲭鱼罐头",
     "timeOfDay": "afternoon",
     "lighting": "百叶窗筛入柔和午后金光，在皮质沙发与茶几金属罐上留下条状光影",
-    "camera": "略高的四分之三广角取景，凸显温馨凌乱的居家角落细节",
+    "camera": "竖构图微俯斜拍，人物盘坐中景深棕皮沙发，上方暖壁灯与墙饰留白，前景木茶几虚化",
     "mood": "惬意、得意、充满松弛日常感的午后",
-    "promptProse": "She tucks herself comfortably onto the cushioned corner of a worn brown leather sofa inside a quiet hidden apartment, holding a tiny silver fork while looking down happily at an open tin of mackerel. A low scarred wooden coffee table holds a ceramic mug of pale tea, a small porcelain dipping plate, and a crumpled paper napkin. Scattered snack wrappers, a coiled charging cable, and a soft knitted blanket edge drape casually across the warm sofa cushion. Tall shuttered blinds and framed corkboard notes anchor the left wall, while stacked cardboard boxes and a dim hallway doorway soften into shadow on the right background. Warm slatted afternoon sunbeams slice across cool indoor corners as tiny dust motes float gently in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She lounges lazily cross-legged on a worn deep-brown leather sofa, holding a small silver fork lightly in one hand while grinning proudly downward at an opened tin of mackerel resting firmly on the table beside her. Overhead, painted matte-cream apartment plaster absorbs gentle golden light from a minimalist brushed-brass wall sconce casting cozy warmth. Soft late-afternoon shadows stretch lazily across the quiet uncluttered corner framing an easy restful pause. Below, low walnut coffee-table grain gleams softly beside the rolled-back tin lid and a neatly folded paper napkin. Warm amber afternoon light balances cool deep-espresso leather shadows in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on sofa",
-      "tucked comfortably",
+      "1girl",
+      "solo",
+      "lounging",
+      "cross-legged",
+      "holding fork",
+      "smug smile",
       "looking down",
       "off-camera gaze",
-      "brown leather sofa",
-      "open mackerel tin",
+      "safehouse",
+      "living room",
+      "leather sofa",
+      "deep brown leather",
+      "walnut table",
+      "opened tin",
+      "mackerel can",
+      "paper napkin",
       "silver fork",
-      "wooden coffee table",
-      "ceramic tea mug",
-      "porcelain dish",
-      "crumpled napkin",
-      "soft blanket",
-      "charging cable",
-      "snack wrappers",
-      "slatted window blinds",
-      "corkboard notes",
-      "cardboard boxes",
-      "dim doorway",
-      "striped afternoon light",
-      "dust motes",
-      "cozy safehouse",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "brass sconce",
+      "cream wall",
+      "afternoon",
+      "indoor lighting",
+      "warm amber glow",
+      "cool dark shadow",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits tucked comfortably on a soft brown leather sofa, guiding a small silver fork while looking down at an open mackerel tin. A low wooden coffee table holds a tea mug, porcelain dish, and crumpled napkin. A soft blanket corner, charging cord, and snack wrappers add cozy lived-in clutter along the cushions. Slatted window blinds and a corkboard line the left wall while stacked boxes recede into a dim right doorway. Warm striped afternoon sunlight cuts across cool interior shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "A cheerful young woman lounges cross-legged on a deep-brown leather sofa inside a cozy safehouse living room, gripping a small silver fork while smiling proudly down at an opened tin of mackerel. A brushed-brass sconce glows softly against cream plaster overhead. The opened tin and folded napkin rest cleanly on a walnut coffee table below. Warm amber interior light contrasts with cool espresso leather shadows in a candid vertical slightly high angle with shallow bokeh.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open mackerel tin and tea mug on wood table",
+        "caption": "minimalist brushed-brass wall sconce glowing softly over cream plaster",
         "bbox": [
-          0.6,
-          0.62,
-          0.86,
-          0.88
-        ]
-      },
-      {
-        "caption": "slatted window blinds casting striped sunbeams",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.56,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "stacked cardboard boxes near dim hallway door",
+        "caption": "opened tin mackerel can resting neatly on glossy walnut table edge",
         "bbox": [
-          0.18,
-          0.7,
-          0.54,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded pale paper napkin placed cleanly beside wooden coaster",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

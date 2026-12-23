@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arcueid_nsfw_dressing_camisole_slip_solo",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1332,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在地毯旁的软垫上轻倚扶手椅，侧头静看落地镜映出的烛光",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高角度四分之三宽幅构图，镜面柔和反射营造空间层次",
+    "camera": "竖构图平视略偏侧的复古室内视角，利用镜面反光与地毯层次建立纵深，浅景深",
     "category": "更衣事故",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -25,38 +25,42 @@
     "mood": "静谧、典雅且略带慵懒夜意",
     "negativeTokens": [],
     "outfitId": "black_lace_sensual_camisole",
-    "promptProse": "She sits relaxed on a plush patterned rug leaning back against the side of a tufted velvet armchair beside a tall gilded mirror, looking away toward soft candlelight reflected inside the antique glass. A small round mahogany side table holds a cut-glass carafe, a brass candlestick, and a porcelain dish stacked with two dried rosebuds. Lived-in evening clutter includes a draped soft blanket over the chair arm, an open hardcover novel face-down, and a vintage glass perfume bottle near her feet. To the left, arched velvet curtains frame pale silver moonlight across dark parquet flooring; to the right, ornate wainscot paneling anchors a carved vanity stool and flickering wall sconces. Warm amber lamplight contrasts gently with cool moonlit floorboards as faint candlelight flickers across the mirror glass, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She settles quietly upon a round plush floor cushion beside an antique armchair, leaning her shoulder gently back against the upholstered edge while turning her calm gaze softly toward warm candlelight reflected inside the tall mirror. Above her, a grand carved gilded floor mirror rises cleanly along the wall, reflecting trembling golden flame highlights against dim vintage plaster. Muted paneled wainscoting and softly pleated side drapery enclose both vertical flanks in hushed antique serenity. Below, a plush patterned vintage carpet anchors the soft cushion beside a curved walnut chair leg and a delicate brass candlestick. Warm amber candlelight plays intimately against cool nocturnal room shadows in a poetic vertical candid view with shallow depth of field.",
     "promptTokens": [
-      "sitting on rug",
-      "leaning against chair",
+      "1girl",
+      "solo",
+      "seated on cushion",
+      "leaning on chair",
+      "antique armchair",
+      "calm gaze",
       "looking away",
       "off-camera gaze",
-      "tall gilded mirror",
-      "patterned rug",
-      "velvet armchair",
-      "mahogany side table",
-      "glass carafe",
+      "candlelight reflection",
+      "vintage room",
+      "private parlor",
+      "late night",
+      "gilded mirror",
+      "floor mirror",
+      "carved frame",
+      "pleated drapery",
+      "vintage carpet",
+      "walnut leg",
       "brass candlestick",
-      "porcelain dish",
-      "dried rosebuds",
-      "soft blanket",
-      "open novel",
-      "perfume bottle",
-      "velvet curtains",
-      "parquet floor",
-      "wainscot paneling",
-      "vanity stool",
-      "wall sconces",
-      "silver moonlight",
-      "warm amber lamplight",
-      "mirror reflection",
-      "candle flicker",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "flickering flame",
+      "antique stillness",
+      "warm candlelight",
+      "cool shadowed corner",
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "poetic night",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -72,39 +76,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "爱尔奎特 · 复古闺房的镜前夜色",
-    "animaCaption": "She sits on a plush patterned rug leaning against a velvet armchair beside a tall gilded mirror, looking away at candle reflections. A mahogany side table holds a glass carafe, brass candlestick, and porcelain dish. A soft blanket, open novel, and vintage perfume bottle add cozy evening clutter. Heavy curtains frame silver moonlight on the left, while wainscot paneling and a vanity stool sit on the right. Warm amber glow contrasts with cool moonlit wood in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated calmly on a plush cushion beside an antique armchair, she leans one shoulder lazily against its padded edge. Her relaxed gaze turns softly off-camera to observe flickering candle flames reflected brightly in a tall mirror. Overhead gleams a carved gilded floor mirror glowing quietly against muted vintage wallpaper. Below stretch a patterned carpet, curved walnut chair legs, and a slim brass candlestick resting squarely on the floor. Golden flickering candlelight balances cool shadowed corners under soft shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall gilded antique mirror reflecting warm candlelight",
+        "caption": "tall carved gilded floor mirror reflecting soft flickering candlelight upward",
         "bbox": [
-          0.1,
-          0.06,
-          0.78,
-          0.28
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "mahogany side table with glass carafe and brass candlestick",
+        "caption": "plush patterned vintage carpet stretching softly beneath the floor cushion",
         "bbox": [
-          0.46,
-          0.68,
-          0.84,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open hardcover novel and perfume bottle resting on rug",
+        "caption": "curved walnut armchair leg resting squarely beside a small brass candlestick",
         "bbox": [
-          0.72,
-          0.56,
-          0.9,
-          0.8
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

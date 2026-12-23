@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_canopy_bed_royal_devotion",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2201,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "la_folia_canopy_bed_royal_devotion",
     "characterId": "la_folia_rihavein",
@@ -12,85 +12,85 @@
     "title": "王家寝宫的纱幔夜灯",
     "category": "私密温存",
     "description": "深夜古堡雕花木床一隅，薄纱帷幔垂落如雾，她斜倚在深色丝绒靠枕间低垂视线，指尖轻触床沿的鎏金烛台底座。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "垂挂半透纱幔的古老王家城堡雕花寝宫",
     "action": "侧倚在雕花大床的叠层软枕间，垂眸望向身旁摇曳的烛火与桌面茶盏",
     "timeOfDay": "night",
     "lighting": "床头枝形烛台的暖金微光与高窗透入的清冷月色交织，在纱幔褶皱间拉出柔和明暗层次",
-    "camera": "微俯角四分之三广角构图，透过前侧垂落的纱幔边缘取景，景深轻柔虚化背景石拱",
+    "camera": "微俯角四分之三竖屏抓拍，透过前侧垂落纱幔边缘取景",
     "mood": "静谧、典雅、微带私密暖意的古典夜色氛围",
-    "promptProse": "She reclines against layered velvet cushions on the carved wooden bed, her gaze turned downward toward the warm flicker of a brass candleholder beside her. A tall gilded canopy frame draped with sheer flowing curtains anchors the foreground, paired with a carved mahogany bedside table and a porcelain teacup on a silver saucer. A folded linen cloth rests near the edge of the mattress, alongside an open leather-bound journal and a pair of small wax drippings hardened on the wood. To the left a heavy arched window reveals distant moonlit battlements, on the right a tall floor candelabrum casts amber glows, and across the background stone tapestries line the shadowed chamber wall. Warm candlelight contrasts sharply with cool silver moonlight as the sheer canopy drifts gently in a night breeze, captured from a slightly elevated three-quarter wide angle with shallow depth of field.",
+    "promptProse": "She reclines sideways among stacked plush bed pillows inside a carved bed frame, resting her cheek gently as her lowered gaze watches flickering candlelight off-camera. High above hang sheer ivory canopy drapes gathered around dark carved mahogany posts framed by pale stone arches. In the lower left glows a tall brass candelabra holding warm beeswax tapers above an inlaid side table. Across the lower right ripple thick champagne linen sheets softly tinted by cool moonlight drifting past stone casements. Warm golden candle flicker balances cool nocturnal stone blue in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
+      "resting cheek",
       "looking down",
-      "off-camera gaze",
+      "calm expression",
+      "castle bedchamber",
       "canopy bed",
-      "carved wood frame",
-      "sheer curtains",
-      "velvet cushions",
-      "soft blanket",
-      "folded linen cloth",
-      "brass candleholder",
-      "porcelain teacup",
-      "silver saucer",
-      "mahogany nightstand",
-      "open leather journal",
-      "wax droplets",
-      "stone arch window",
-      "moonlit battlements",
-      "wall tapestry",
-      "tall candelabrum",
-      "candlelight",
+      "carved wood posts",
+      "sheer ivory drapes",
+      "stacked pillows",
+      "stone arch",
+      "brass candelabra",
+      "beeswax candles",
+      "inlaid side table",
+      "champagne linen sheets",
       "cool moonlight",
-      "warm amber glow",
-      "chiaroscuro lighting",
-      "drifting fabric motion",
-      "dark castle bedchamber",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic atmosphere"
+      "warm candlelight",
+      "royal interior",
+      "quiet night",
+      "soft shadows",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient glow",
+      "classic texture",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines against dark velvet cushions inside a carved wooden canopy bed, looking downward toward a glowing brass candleholder. Sheer curtains drape around the gilded bedframe beside a mahogany nightstand holding a porcelain teacup and silver saucer. A folded linen cloth, an open leather journal, and hardened wax droplets rest near the bedside edge. On the left a stone arch window shows moonlit battlements, on the right a tall candelabrum glows warmly, and tapestries fill the dark background. Warm amber firelight meets cool silver moonlight as curtains drift softly, framed in a slightly elevated three-quarter wide angle.",
+    "animaCaption": "Resting quietly sideways against stacked pillows beneath a grand carved canopy, she looks gently downward toward warm flickering candlelight beside the bed. Sheer ivory bed drapes hang softly from carved dark wood posts overhead. A tall brass candelabra anchors the lower left next to soft champagne sheets touched by cool silver moonlight drifting through tall stone windows. Warm golden candle glow offsets cool castle shadows in a refined vertical candid frame with shallow focus across the natural vertical scene.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a brass candleholder and porcelain teacup on a carved mahogany nightstand",
+        "caption": "sheer ivory canopy drapes gathered softly around carved mahogany posts",
         "bbox": [
-          0.48,
-          0.68,
-          0.82,
-          0.92
-        ]
-      },
-      {
-        "caption": "sheer flowing canopy curtains hanging along the left foreground post",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.92,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "an arched stone window revealing a moonlit castle exterior",
+        "caption": "a tall brass candelabra holding flickering warm beeswax tapers",
         "bbox": [
-          0.1,
-          0.14,
-          0.5,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded champagne linen sheets brushed by cool stone moonlight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

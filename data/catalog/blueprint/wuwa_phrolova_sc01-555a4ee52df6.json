@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc01",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3501,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身倚靠废墟舞台铸铁乐谱架，低头以指挥棒轻点泛黄交响乐总谱",
     "adult": false,
@@ -76,36 +76,36 @@
     "title": "弗洛洛 · 废墟歌剧院月光乐谱架试拍",
     "mossCharacterBox": [
       0.08,
-      0.48,
+      0.46,
       0.97,
-      0.88
+      0.78
     ],
     "mossObjects": [
       {
         "caption": "Tarnished cast-iron conductor music stand holding a curling yellowed orchestral score on dusty wooden planks.",
         "bbox": [
-          0.36,
-          0.14,
-          0.96,
-          0.48
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Scuffed open vintage violin case surrounded by scattered loose music sheets and crimson spider-lily petals.",
+        "caption": "Scuffed open vintage violin case surrounded by scattered loose music sheets.",
         "bbox": [
-          0.7,
-          0.02,
-          0.99,
-          0.34
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
         "caption": "Decayed rows of crimson velvet theater seats bathed in pale blue moonlight to the left.",
         "bbox": [
-          0.14,
-          0.02,
-          0.62,
-          0.36
+          0.03,
+          0.8,
+          0.49,
+          0.99
         ]
       }
     ]

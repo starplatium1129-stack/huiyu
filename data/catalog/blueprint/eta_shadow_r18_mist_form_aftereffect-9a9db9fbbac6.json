@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_mist_form_aftereffect",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2834,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eta_shadow_r18_mist_form_aftereffect",
     "characterId": "eta_shadow",
@@ -12,12 +12,12 @@
     "title": "埃塔 · 雾化实验后的安静记录",
     "category": "研究秘辛",
     "description": "阴影庭园地下实验室深夜灯影里，她歪坐在矮石凳上伏案低头，一手捏着记录板，一手端详玻璃瓶中缓慢沉降的半透明薄雾。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阴影庭园地下石砌实验室与雾化反应台",
     "action": "坐在石凳上微微前倾，低头对照玻璃瓶里的薄雾记录实验数据，神情困倦而专注",
     "timeOfDay": "深夜",
     "lighting": "反应台冷蓝荧光映亮玻璃壁，后方壁灯投下暖琥珀暗影",
-    "camera": "微俯斜三分之二视角，广角构图，景深柔和",
+    "camera": "竖幅居中偏下构图，人物安坐石凳微微前倾，上方留出拱顶薄雾灯影，两侧虚化石壁管道与反应台架，底部延展潮湿石砖",
     "mood": "静谧、怪诞又克制的深夜研究氛围",
     "sceneTags": [
       "laboratory",
@@ -29,36 +29,38 @@
       "low_angle",
       "looking_down"
     ],
-    "promptProse": "She sits hunched forward on a low stone stool beside a dark slate bench, looking down at a glass flask swirling with pale translucent mist. On the bench rest a wooden clipboard with scribbled diagrams, brass calipers, and a coiled copper condensing tube. Dried wax drips, chalk equations, and stray quill feathers scatter around ceramic reagent jars near her elbow. Shelves of stoppered vials rise along the left stone wall, iron piping frames the right arch, and misty containment rings glow across the shadowed rear chamber. Cold cerulean luminescence clashes with dim amber wall sconces as curling vapor drifts upward in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits perched lightly on a low carved stone stool, leaning forward gently while holding a wooden clipboard braced firmly against her forearm and lowering sleepy focused eyes toward drifting vapor nearby. Overhead rises a damp vaulted ceiling diffused by faint cyan mist glowing softly around old brass pipes. To the left stands a tall glass condenser cylinder mounted vertically on dark stone brackets. On the right rests a dark reagent shelf lined neatly with frosted vials. Across the bottom stretch cool flagstone tiles brushed faintly by golden lamp glow, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting on stool",
-      "hunched forward",
-      "looking down",
+      "leaning forward",
+      "holding clipboard",
+      "sleepy focus",
+      "downcast gaze",
       "off-camera gaze",
-      "glass flask",
-      "swirling mist",
-      "slate workbench",
-      "wooden clipboard",
-      "brass calipers",
-      "copper tubing",
-      "chalk equations",
-      "wax drips",
-      "quill feathers",
-      "ceramic jars",
-      "stoppered vials",
-      "stone wall",
-      "iron pipes",
-      "archway",
-      "containment rings",
-      "underground laboratory",
-      "cerulean glow",
-      "amber sconces",
-      "warm cool contrast",
-      "drifting vapor",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot"
+      "stone stool",
+      "vaulted ceiling",
+      "glowing mist",
+      "brass pipes",
+      "glass cylinder",
+      "reagent shelf",
+      "frosted vials",
+      "flagstone floor",
+      "underground lab",
+      "midnight",
+      "cool cyan mist",
+      "warm lamp glow",
+      "indoors",
+      "centered vertical frame",
+      "quiet study",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "atmospheric scene"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -77,40 +79,49 @@
       "black thighhighs"
     ],
     "nsfwProse": "Her black slime bodysuit and pleated skirt have reformed half-translucent and misaligned over her torso, paired with slim garter straps and black thighhighs.",
-    "animaCaption": "She sits hunched on a low stone stool beside a slate workbench, looking down at a flask of swirling pale mist. A wooden clipboard, brass calipers, and a copper condensing tube crowd the midground surface. Wax drips, chalk notes, and spare quill feathers litter the edges around ceramic jars. Vial shelves line the left stone wall, iron pipes frame the right arch, and glowing rings fill the dark background. Cool blue light meets warm amber sconces as vapor curls in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits angled slightly forward upon a smooth stone stool, steadying a wooden clipboard cleanly across one arm as her drowsy focused gaze lowers onto delicate swirling mist nearby. High above arches a misty stone cellar ceiling wrapped faintly in cool glowing vapor. Flanking the left stands a tall glass reaction cylinder, and on the right rises a shelf holding frosted bottles. Damp dark flagstones span the lower frame under soft amber reflection. Cool cyan mist contrasts with warm lamp glow in a vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.85,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "glass flask with pale mist on slate bench",
+        "caption": "vaulted damp cellar ceiling wrapped in softly glowing cyan mist",
         "bbox": [
-          0.46,
-          0.54,
-          0.67,
-          0.72
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden shelf lined with stoppered vials",
+        "caption": "tall glass condenser cylinder mounted cleanly on stone bracket",
         "bbox": [
-          0.12,
-          0.04,
+          0.28,
+          0.01,
           0.76,
-          0.29
+          0.17
         ]
       },
       {
-        "caption": "glowing circular containment rings",
+        "caption": "dark wooden reagent shelf holding neatly lined frosted vials",
         "bbox": [
-          0.18,
-          0.7,
-          0.64,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp dark flagstone tiles reflecting faint warm amber glow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3223,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "emilia_rezero_lingerie_whisper",
     "characterId": "emilia_rezero",
@@ -14,7 +14,7 @@
     "location": "罗兹瓦尔宅邸豪华客房天鹅绒大床前",
     "timeOfDay": "睡前",
     "lighting": "客房壁灯暖黄的柔和光圈，洒在银发与雪白薄纱睡裙上，烘托出纯白无瑕的梦幻氛围",
-    "camera": "wide serene royal bedroom framing the canopy bed, soft glowing fireplace hearth, and moonlit arched garden windows",
+    "camera": "竖幅微俯近景构图，沿松软床沿斜拍人物轻叠双手的羞涩笑颜，虚化上方高挑月窗与下方花瓶床头柜，凸显纯净夜色",
     "mood": "纯洁无瑕、温柔治愈、宛如天使般的纯真爱意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "罗兹瓦尔宅邸祥和的夜晚。半精灵少女爱蜜莉雅换上一袭雪白与紫丁香双色薄纱双层睡裙，大精灵帕克刚刚化作光芒归于魔晶石中。她坐在铺着丝绒垫的大床边，双手轻轻交叠护在胸口，长长的银色发丝搭在白皙的锁骨上。看见走廊外站着的斯巴鲁，她眼眸亮起，带着一丝初次留宿异性的腼腆微笑——「斯巴鲁，今天一天也辛苦你了。帕克刚才说，好孩子到了时间就要乖乖睡觉……那，晚安哦，明天早上也要一起加油呢！」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,71 +43,72 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "mansion bedroom",
-      "velvet canopy bed",
-      "seated on edge",
-      "hands over chest",
-      "shy gentle smile",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on bed",
+      "folded hands",
+      "shy smile",
       "looking sideways",
-      "arched windows",
-      "silver moonlight",
+      "off-camera gaze",
+      "plush bed",
+      "leaded window",
+      "moonlight",
       "bedside table",
-      "beeswax candles",
-      "crystal carafe",
-      "white wildflowers",
-      "lavender drapes",
-      "misty garden",
-      "fairytale luxury",
-      "warm candle glow",
-      "cool moonlight",
-      "wide shot",
-      "bedtime serenity",
-      "tender innocence",
-      "fantasy manor",
-      "soft shadows",
-      "poetic night",
-      "ornate wood",
-      "intimate warmth",
-      "clean depth",
-      "gentle atmosphere"
+      "porcelain vase",
+      "white lilies",
+      "folded quilt",
+      "carved bed rail",
+      "luxury bedroom",
+      "night",
+      "cool silver light",
+      "warm amber glow",
+      "pure mood",
+      "gentle atmosphere",
+      "indoors",
+      "quiet night",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "soft shadows"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits gracefully along the plush edge of a grand velvet canopy bed inside a tranquil mansion guest chamber late before sleep. Both hands fold tenderly near her heart, shoulders relaxed into quiet evening comfort while her head tilts slightly with gentle warmth. An innocent soft smile brightens her delicate profile as her gaze drifts calmly toward tall arched windows glowing with silver moonlight. Nearby, a carved bedside table holds a brass candlestick, a crystal water carafe, and fresh white wildflowers catching delicate golden reflections. The expansive wide framing marries fairytale manor elegance with cozy candlelight serenity and tender bedtime stillness.",
-    "animaCaption": "She perches softly on the edge of a lush lavender velvet bed beneath flowing canopy drapes inside a serene fantasy mansion suite. Clasping both hands delicately near her chest, she offers a shy heartfelt smile while gazing sideways toward pale silver moonlight outside. Warm flickering beeswax candles on the carved nightstand highlight a porcelain teacup and a small vase of white garden blossoms. Tall gothic arched windows reveal misty midnight lawns twinkling softly beyond pale fluttering drapes. Framed widely in gentle side light, the poetic bedtime scene breathes tender innocence, fairytale luxury, and hushed nocturnal peace.",
+    "promptProse": "She sits neatly upright along the plush edge of a grand upholstered bed, folding both hands gently near her collarbone with a shy innocent smile while her soft gaze drifts toward cool moonlight across the room. Overhead rises a tall leaded window draped with soft pale valances glowing beneath bright night sky. Down at the lower left sits a porcelain vase holding white lilies resting solidly on a dark side table. At the lower right corner gathers a folded pale quilt layered atop the carved wooden rail. Cool silvery moonlight contrasts gently against warm golden bedside lamp glow, photographed from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She sits poised along the cushioned edge of a mansion bed, fingers folded softly over her chest while wearing a shy gentle smile turned sideways toward pale moonlight. Above her glows a tall leaded glass window framed by soft bedroom drapes. Below on the left sits a porcelain vase with white lilies on a nightstand, and on the right folds a neat quilt corner along the bed rail. Cool silver moonlight balances warm amber shadows in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plush lavender velvet canopy bed draped softly inside the royal suite",
+        "caption": "tall leaded window glowing softly under silver night moonlight",
         "bbox": [
-          0.36,
+          0.01,
           0.04,
-          0.96,
-          0.72
-        ]
-      },
-      {
-        "caption": "carved bedside table holding glowing beeswax candle and white blossoms",
-        "bbox": [
-          0.44,
-          0.72,
-          0.84,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "tall gothic arched bedroom window bathed in pale silver moonlight",
+        "caption": "porcelain vase holding white lilies on dark nightstand",
         "bbox": [
-          0.02,
-          0.58,
-          0.56,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded pale quilt layered neatly along carved bed rail",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

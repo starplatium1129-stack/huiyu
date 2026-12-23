@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_cafe_contract_negotiation",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2109,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rikuhachima_aru_cafe_contract_negotiation",
     "characterId": "rikuhachima_aru",
@@ -76,30 +76,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a marble bistro table bearing a cream envelope and resting fountain pen",
+        "caption": "a marble bistro table bearing a cream envelope",
         "bbox": [
-          0.62,
-          0.14,
-          0.96,
-          0.78
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "a frothy ceramic latte cup lifted earnestly between both hands",
         "bbox": [
-          0.42,
-          0.4,
-          0.62,
-          0.58
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "striped cafe awnings shading potted shrubs along a sunny street",
         "bbox": [
-          0.04,
-          0.6,
-          0.52,
-          0.98
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

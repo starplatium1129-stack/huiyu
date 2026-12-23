@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "artoria_r18_castle_bath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 144,
   "createdAt": null,
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "artoria_r18_castle_bath",
-    "title": "阿尔托莉雅 · 城堡浴殿",
+    "title": "阿尔托莉雅 · 城堡浴殿的氤氲夜光",
     "category": "成人",
     "characterId": "artoria_pendragon",
     "description": "古堡深处宽敞的石砌温泉池中热气腾腾，阿尔托莉雅将整个人浸泡在清澈的温水中，金发盘在脑后露出优美天鹅颈与光滑细腻的后背。她回过头羞涩地垂下眼帘——「水温刚刚好……能够在这温水中洗去征战的疲惫，全都是多亏了有你陪伴在身旁。」",
-    "location": "王城浴室",
-    "action": "泡在石砌浴池中",
+    "location": "石砌穹顶的古老王城室内温泉浴殿",
+    "action": "半倚在温润石砌浴池边缘，双臂轻搭光滑石沿托住微湿面颊，静静望向浮满热气的清澈池面",
     "timeOfDay": "夜晚",
     "lighting": "warm torchlight and rising steam",
-    "camera": "cowboy shot, from the side",
+    "camera": "竖幅低机位构图，浅景深凸显水波倒影与氤氲雾气，暖黄火把光与幽蓝水光柔和交融",
     "mood": "卸甲后的柔和",
     "sceneTags": [
       "castle_bath",
@@ -25,30 +25,43 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She reclines on a submerged step with wet linen below her chest, one knee raised and both hands gathering her hair. Excalibur and a gauntlet rest on the rim. Warm flickering torchlight bounces off the ancient stone masonry and rising bath steam, casting dancing golden reflections along her damp skin.",
+    "promptProse": "She rests calmly sideways along the smooth damp rim of a carved stone bath basin, cradling both elbows securely on the flat limestone coping while gazing serenely off across softly steaming dark water. Overhead, heavy vaulted granite ceiling arches absorb rising wispy steam tinted dimly by soft sapphire skylight. Along the bottom-left edge, a smooth carved granite water spout trickles gently beside wet stone ripples. At the bottom-right edge, a weathered brass lantern rests safely on a raised damp stone plinth. Warm flickering amber lantern tones balance cool misty slate water reflections in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "castle",
+      "1girl",
+      "solo",
+      "resting",
       "stone bath",
-      "steam",
-      "wet white linen towel",
-      "topless",
-      "reclining",
-      "knees up",
-      "hair up",
-      "torchlight",
-      "cowboy shot",
-      "night",
-      "side view",
-      "sword",
-      "gauntlets",
-      "torch",
-      "firelight",
-      "warm lighting"
+      "steaming water",
+      "looking away",
+      "calm expression",
+      "castle chamber",
+      "vaulted granite",
+      "rising mist",
+      "stone spout",
+      "brass lantern",
+      "wet reflections",
+      "warm amber flame",
+      "cool blue water",
+      "serene night",
+      "ancient stone",
+      "tranquil rest",
+      "atmospheric haze",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "rippling surface",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful silence",
+      "balanced glow"
     ],
     "negativeTokens": [
       "modern bathroom"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -57,6 +70,41 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "linen_bath_wrap",
     "sampleRating": "R15",
-    "animaCaption": "Both hands gather her hair; the sword and gauntlet rest on the rim. Warm flickering torchlight bounces off the ancient stone masonry and rising bath steam, casting dancing golden reflections along her damp skin."
+    "animaCaption": "She leans peacefully against the damp granite coping of a carved castle bath pool, resting both forearms steadily along the smooth stone ledge while watching drifting ripples across steaming water off-frame. High overhead, thick vaulted stone arches soften rising clouds of pale mist. A carved stone water spout anchors the bottom-left corner beside a glowing brass lantern on the bottom-right plinth. Warm golden torchlight balances cool blue misty shadows in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "vaulted stone castle bath arch",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved wet granite water spout",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glowing weathered brass lantern",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

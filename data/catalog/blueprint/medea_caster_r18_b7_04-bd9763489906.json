@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 312,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medea_caster_r18_b7_04",
-    "title": "美狄亚 · 柳洞寺内室的静夜灯火",
+    "title": "柳洞寺内室的静夜灯火",
     "category": "私密自持",
     "characterId": "medea_caster",
     "description": "深夜的柳洞寺安静内室内，她侧倚在厚实的榻榻米软枕与叠好的亚麻被褥上，指尖轻抚膝旁茶碗边缘，目光温柔投向昏暗纸灯。",
     "location": "柳洞寺内室榻榻米·深夜",
-    "action": "斜靠在折叠软垫与亚麻薄被间，单手轻触温润瓷杯，侧头安静看着室内摇曳的烛影",
+    "action": "斜靠在折叠软垫与亚麻薄被间，单手轻触温润瓷杯，侧头安静看着室内摇曳的烛影。",
     "timeOfDay": "night",
     "lighting": "暖橘色行灯微光铺洒在陈旧木柱与榻榻米上，与门外深沉山林夜色形成安稳对比",
-    "camera": "微俯四分之三宽幅构图，留出宽广和室与回廊空间感，宽画幅",
+    "camera": "竖屏微俯斜侧抓拍，留出宽裕和室与回廊空间感，浅景深。",
     "mood": "温婉、静谧、柔情绵长",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,41 @@
       "bare_breasts",
       "large_breasts"
     ],
-    "promptProse": "She reclines softly against stacked cotton cushions across clean tatami mats inside a quiet temple chamber, looking away toward a warm glowing paper floor lamp. A folded soft linen blanket, a dark lacquered tray, and a simple ceramic teapot rest within arm's reach beside her. Scattered brass incense coils, a small wooden tea scoop, and dried plum blossoms clutter the corner table edge. On the left, dark sliding wooden panels frame glimpses of shadowed cedar trees under pale stars, while on the right, plain plaster walls and a neatly stacked scroll shelf fade into soft night gloom. Rich amber lamp light contrasts with cool indigo temple shadows as faint dust drifts slowly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans softly back against folded linen cushions and a light woven throw, resting one hand gently against a smooth ceramic cup while turning her quiet gaze toward flickering candlelight across the room. High above, dark aged temple ceiling beams stretch over soft paper sliding screens bathed in pale midnight haze. Along the lower left corner, woven straw tatami edges glow faintly beneath the warm swaying pool of a tall candle. At the lower right margin, a low brass candlestick holder casts wavering amber reflections over pale folded linen cloth. Warm trembling candle flame balances deep cool temple shadows in a vertical candid angle with serene shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "looking away",
-      "tatami room",
-      "cotton cushions",
-      "folded linen blanket",
-      "lacquered tray",
-      "ceramic teapot",
-      "incense coils",
-      "wooden tea scoop",
-      "dried blossoms",
-      "paper floor lamp",
-      "sliding wooden panels",
-      "cedar trees",
-      "starry night",
-      "plaster walls",
-      "scroll shelf",
-      "amber lamp light",
-      "indigo shadows",
-      "dust motes",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "temple chamber",
-      "traditional japanese interior",
-      "serene night",
-      "warm intimacy",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field"
+      "tatami mats",
+      "linen blanket",
+      "folded cushions",
+      "ceramic cup",
+      "candlelight",
+      "brass candlestick",
+      "ceiling beams",
+      "paper screens",
+      "warm flame",
+      "midnight haze",
+      "reclining posture",
+      "touching cup",
+      "side glance",
+      "candid framing",
+      "amber light",
+      "cool shadows",
+      "quiet sanctuary",
+      "soft bokeh",
+      "woven straw",
+      "flickering glow",
+      "still night",
+      "serene mood",
+      "aged timber",
+      "traditional calm",
+      "gentle warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,30 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines softly on stacked cotton cushions across tatami matting inside a quiet temple room, looking away toward a glowing paper floor lamp. A folded linen blanket, dark lacquered tray, and ceramic teapot rest nearby. Incense coils, a wooden tea scoop, and dried blossoms clutter the table edge. Wooden panels open leftward to starry cedar trees, while plaster walls and scrolls recede rightward. Warm amber light balances cool indigo shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Resting among folded linen cushions and a light woven blanket, she touches a warm porcelain cup while watching swaying candlelight across the room. Aged dark timber beams span dimly above translucent paper doors bathed in deep night stillness. Soft golden light pools warmly over pale woven tatami mats across the lower left corner. A tall slim brass candlestick flickers calmly along the lower right edge of the floor. Rich amber flames balance cool temple shadows in a tranquil vertical composition.",
     "mossCharacterBox": [
-      0.32,
-      0.28,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Warm glowing paper floor lamp and lacquered tea tray",
+        "caption": "aged dark timber temple rafters running above quiet paper doors",
         "bbox": [
-          0.46,
-          0.7,
-          0.84,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Sliding dark wood panels framing starry night cedars",
+        "caption": "pale woven tatami mat glowing softly under swaying candle pool",
         "bbox": [
-          0.1,
-          0.04,
-          0.64,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tall slim brass candlestick holding a warm flickering flame",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

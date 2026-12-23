@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kamome_storm_cabin_candlelight_trembling_clasp",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 2349,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kamome_storm_cabin_candlelight_trembling_clasp",
     "characterId": "kushima_kamome",
     "outfitId": "vintage_ruffle_nightdress",
-    "title": "久岛鸥 · 烛光木屋里的真情流露",
+    "title": "久岛鸥 · 烛光木屋里的雨夜听风",
     "category": "私密温存",
     "description": "暴风雨夜的废弃山中小屋里，烛火在潮湿的风中摇曳。白色的长睡裙薄如蝉翼，鸥紧紧依偎在怀中，褪去了白天的古灵精怪，像一只容易受惊的小鹿般微微发抖。",
-    "recommendedSize": "832x1216",
-    "location": "rustic weathered mountain cabin with rain drumming fiercely against windowpanes",
-    "action": "白色的长睡裙薄如蝉翼，鸥紧紧依偎在怀中，褪去了白天的古灵精怪",
+    "recommendedSize": "1024x1536",
+    "location": "雨点敲窗的质朴山间木屋",
+    "action": "屈膝窝坐在壁炉旁厚实的羊毛地毯上，双手抱紧温暖的厚棉抱枕，偏首安静凝望窗上滑落的雨痕",
     "timeOfDay": "night",
     "lighting": "fragile amber glow of a single tallow candle dancing across damp wooden walls",
-    "camera": "close-up, eye level",
+    "camera": "竖屏平视偏低视角抓拍，窗面雨珠虚化呈现浅景深",
     "mood": "温存与动情",
-    "promptProse": "Inside a storm-swept mountain cabin where a single flickering candle pushes back the dark, Kamome huddles close in her partner's embrace, trembling softly and looking up with unguarded, tearful warmth.",
+    "promptProse": "She curls her knees snugly against her chest on a thick wool rug beside the hearth, hugging a soft cotton pillow tightly while turning her head quietly toward raindrops racing down the window. Above her, heavy rustic log rafters absorb gentle flickering warmth rising along rough-hewn cedar walls. At the lower left, smooth river-stone fireplace masonry radiates cozy amber heat across braided rug fibers. At the lower right, a rain-streaked timber window lets muted stormy indigo light slip faintly inside the hushed cabin. Warm hearthside gold clashes soothingly against icy blue rain outside in a snug vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "hug",
-      "clinging",
-      "teary eyes",
-      "heavy blush",
-      "looking up",
-      "wooden cabin",
-      "rain",
-      "window",
-      "candlelight",
-      "close-up"
+      "solo",
+      "curled up",
+      "sitting",
+      "hugging pillow",
+      "looking away",
+      "quiet",
+      "cozy",
+      "indoor",
+      "mountain cabin",
+      "rainy night",
+      "storm",
+      "log beams",
+      "cedar wall",
+      "fireplace",
+      "hearth light",
+      "wool rug",
+      "rain on window",
+      "windowpanes",
+      "stormy indigo",
+      "warm amber",
+      "flickering light",
+      "rustic",
+      "serene",
+      "shelter",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Clinging tightly in her partner's arms inside the candlelit mountain cabin while rain lashes the windowpane, she shivers and looks up with tearful flushed eyes in a whisper-thin white ruffled cotton nightgown slipping off one shoulder.",
+    "animaCaption": "She sits curled on a plush wool rug beside a glowing hearth during a stormy evening, clutching a thick soft pillow while gazing quietly toward rain streaks across the windowpane. Heavy dark log beams span the high cabin ceiling overhead. Warm firelight warms hearth stones at bottom left opposite a misty indigo rain window on the right. Golden amber cabin tones soften cool stormy night blues in a cozy vertical candid framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +68,41 @@
       "off shoulder",
       "bare shoulders"
     ],
-    "nsfwProse": "Her delicate white heirloom cotton nightgown with ruffled sleeves and scalloped lace trim hangs sheer and loose off one bare shoulder in the warm candlelight."
+    "nsfwProse": "Her delicate white heirloom cotton nightgown with ruffled sleeves and scalloped lace trim hangs sheer and loose off one bare shoulder in the warm candlelight.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy rustic log ceiling beams shadowed softly above glowing timber walls",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "a flickering hearth stone edge warming a plush braided wool rug",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a multi-pane rain-beaded wooden window glowing faint stormy indigo",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

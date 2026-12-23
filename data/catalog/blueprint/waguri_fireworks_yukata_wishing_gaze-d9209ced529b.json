@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_fireworks_yukata_wishing_gaze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1506,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "waguri_fireworks_yukata_wishing_gaze",
     "title": "和栗薰子 · 烟花下收好的金鱼袋",
@@ -81,28 +81,28 @@
       {
         "caption": "clear goldfish water bag",
         "bbox": [
-          0.46,
-          0.36,
-          0.7,
-          0.56
+          0.58,
+          0.01,
+          0.97,
+          0.24
         ]
       },
       {
         "caption": "folding paper fan on stone step",
         "bbox": [
-          0.72,
-          0.14,
-          0.88,
-          0.34
+          0.18,
+          0.01,
+          0.56,
+          0.24
         ]
       },
       {
         "caption": "glowing festival paper lantern",
         "bbox": [
-          0.22,
-          0.1,
-          0.52,
-          0.24
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

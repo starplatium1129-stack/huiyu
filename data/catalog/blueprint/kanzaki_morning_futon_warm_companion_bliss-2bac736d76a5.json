@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_morning_futon_warm_companion_bliss",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 2303,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kanzaki_morning_futon_warm_companion_bliss",
     "characterId": "kanzaki_kaori",
     "outfitId": "sheer_indigo_silk_nightrobe",
-    "title": "神裂火织 · 晨光微曦的圣洁人妻依偎",
+    "title": "神裂火织 · 晨光微曦的和室早安",
     "category": "私密温存",
     "description": "清晨的金色阳光透过窗纱洒在被褥上。马尾解开后的黑发如瀑铺散，高挑曼妙的神裂火织像考拉一样紧紧拥着你的腰身，将脸颊埋在你的胸口，嘴角漾着满足安心的甜美笑颜。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched morning bedroom with soft white futon",
-    "action": "像考拉一样紧紧拥着你的腰身，将脸颊埋在你的胸口，嘴角漾着满足安心的甜美笑颜",
+    "recommendedSize": "1024x1536",
+    "location": "晨光洒满的安静日式卧房",
+    "action": "屈膝坐在蓬松的素白被褥一侧，双手轻捧温热陶瓷水杯靠在膝前，微笑侧望透出晨光的纸窗",
     "timeOfDay": "morning",
     "lighting": "bright heavenly morning sunlight warming white sheets and smooth skin",
-    "camera": "close-up, eye level",
+    "camera": "平视侧面竖屏抓拍，晨光光柱柔和洒满和室，浅景深",
     "mood": "温存与宁静",
-    "promptProse": "Bathed in warm morning rays filtering through sheer window curtains onto a rumpled futon, Kaori clings affectionately around her partner's torso with her hair loose and her cheek resting happily against his chest.",
+    "promptProse": "She sits with knees bent beside a thick white futon, cradling a warm ceramic mug against her lap while smiling sideways toward the morning light. Overhead, pale cedar ceiling planks run above glowing paper shoji screens diffusing the pale dawn sky. Down the lower left, neatly folded cotton cushions rest atop the pale green tatami border near a low wooden tray. Along the lower right, crisp folds of the sunlit white futon quilt gather warmly around a plush cream pillow. Soft golden sunrise beams balance cool blue morning shadows in a serene vertical view with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "lying",
-      "hug",
-      "cuddling",
-      "hair down",
-      "closed eyes",
-      "gentle smile",
+      "solo",
+      "sitting",
+      "hugging knees",
+      "smiling",
+      "looking away",
+      "holding mug",
+      "ceramic mug",
+      "bedroom",
       "futon",
-      "messy bed",
+      "bedding",
+      "shoji",
+      "paper screen",
+      "japanese room",
+      "tatami",
+      "pillow",
+      "cushion",
       "morning",
-      "sunlight",
-      "close-up"
+      "sunrise",
+      "morning light",
+      "warm sunlight",
+      "cool shadows",
+      "indoor",
+      "peaceful",
+      "cozy",
+      "shallow depth of field",
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Tangled under golden morning window light with her unbound hair spilling across the futon, she wraps herself closely around her partner's waist and presses her peacefully smiling cheek against his chest in her slipping midnight-indigo silk nightgown.",
+    "animaCaption": "She rests on a sunlit futon hugging a warm ceramic mug while turning a gentle smile toward glowing paper screens. Slender cedar beams stretch along the quiet bedroom ceiling above the soft morning glow. The lower corners reveal folded cotton floor cushions beside crumpled white bedding and a soft pillow. Cool dawn shadows weave softly through golden rays in an airy vertical capture shaped by shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": true,
     "rating": "R18",
     "mature": true,
@@ -52,6 +69,41 @@
       "collarbone",
       "bed sheet"
     ],
-    "nsfwProse": "Her loose midnight-indigo silk slip nightgown with delicate white lace trim hangs relaxed off her bare shoulders beneath the tangled morning sheets."
+    "nsfwProse": "Her loose midnight-indigo silk slip nightgown with delicate white lace trim hangs relaxed off her bare shoulders beneath the tangled morning sheets.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "luminous white paper shoji screens glowing with early morning sun",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked flat cotton floor cushions resting on tatami",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded white futon edge beside a soft cream pillow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_futon_overhead_devotion",
-  "revision": 2,
+  "revision": 4,
   "sortOrder": 19128,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_futon_overhead_devotion",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 锦缎被褥间狐尾环绕的仰卧献身",
+    "title": "玉藻前 · 月夜和室锦缎软垫的静卧",
     "category": "成人",
-    "action": "全裸仰卧于绯白锦缎和式被褥中央，樱粉大狐尾轻绕修长腿侧，屈膝微展并泛红仰望",
-    "location": "月色柔和、铺展绯白丝绸锦缎的和室寝具",
+    "action": "侧身安卧于厚实绯白丝绸软垫中央，一手轻垫颊侧枕面，一手放松搭在柔软织物上，柔眸轻抬望向窗外月华",
+    "location": "月色柔和铺展绯白锦缎的和室寝具",
     "timeOfDay": "深夜",
     "lighting": "清柔银月与床头暖烛交融洒在丝绸被褥与潮红肌肤上，质感细腻温润",
-    "camera": "from above, full body",
+    "camera": "竖屏斜俯抓拍，屏风与暖烛冷月营造柔美层次",
     "mood": "完全交付、温柔融化且满怀眷恋的深夜私密献身",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "description": "铺展在和室中央的绯白织锦被褥被夜色染上一层柔美银光。彻底卸下衣物与防备的玉藻前仰卧在柔软枕间，蜜桃樱粉长发如瀑铺开，毛茸茸的大狐尾温顺地贴着修长玉腿卷曲轻颤，只余耳侧一抹绯红发绳相伴。她微微屈起双膝、泛起淡淡桃红的娇躯呼吸急促而温热，仰眸望向俯身而来的你，眼中写满毫无保留的爱恋与沉溺。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,22 +39,34 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "from above",
-      "full body",
-      "Japanese bedroom",
-      "silk futon",
-      "lying on back",
-      "knees bent",
-      "single fox tail",
-      "tail beside hip",
-      "pink fox tail",
-      "fox ears",
-      "long pink hair",
-      "blush",
-      "parted lips",
-      "looking up at viewer",
+      "vertical composition",
+      "japanese room",
+      "tatami room",
+      "night",
       "moonlight",
-      "candlelight"
+      "futon",
+      "lying on side",
+      "silk bedding",
+      "crimson pillow",
+      "hand under cheek",
+      "gentle gaze",
+      "looking away",
+      "folding screen",
+      "gilded panel",
+      "cedar ceiling",
+      "paper lantern",
+      "brass candlestick",
+      "candlelight",
+      "silver moonlight",
+      "warm amber glow",
+      "traditional",
+      "dreamy",
+      "serene",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "kimono",
@@ -63,8 +75,8 @@
       "tail between legs",
       "extra tail"
     ],
-    "promptProse": "Viewed from directly above on plush crimson-and-ivory silk futon bedding bathed in soft moonlight and warm candlelight, Tamamo-no-Mae reclines on her back with her knees loosely bent, long peach-pink hair fanning across the pillow and her fluffy fox tail curled beside her thigh as she gazes up in breathless devotion.",
-    "animaCaption": "Seen from above lying on her back on crimson-and-ivory silk futon bedding, nude Tamamo keeps her single fluffy pink fox tail curled neatly to the side beside her outer hip while looking up softly.",
+    "promptProse": "She rests gracefully on her side at the center of the plush crimson-white silk bedding, tucking one palm gently beneath her cheek against the cushion while lifting her soft gaze toward the pale moonlit window. Overhead, painted gilded folding screens curve softly behind warm cedar ceiling panels touched by cool lunar reflections. Soft shadows settle quietly along paper lantern corners flanking the peaceful sleeping room. Below her outstretched arm, folded scarlet silk bedding ripples smoothly across pale tatami mats beside a flickering brass candlestick resting on dark wood. Cool silver moonlight balances warm golden candlelight in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She lies comfortably on her side across plush scarlet and ivory silk bedding, cradling her cheek gently while looking softly upward toward quiet moonlight beyond the screen. Gilded painted folding panels rise subtly behind cedar beams overhead. Flickering candle flame warms folded silk quilts spreading neatly over pale tatami mats below. Cool silver moonlight meets gentle warm amber candlelight across this serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "nsfwTokens": [
       "nude",
       "completely nude",
@@ -74,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "Completely naked upon the rumpled silk futon wearing only a slender crimson hair ribbon beside her fox ears, her bare breasts, flushed collarbones, and slender torso are illuminated by soft lunar and candle light.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilded painted folding screen shadowed beneath warm cedar ceiling",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "rippling crimson silk bedding spread neatly over pale tatami",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "flickering brass candlestick resting on dark wooden tray",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

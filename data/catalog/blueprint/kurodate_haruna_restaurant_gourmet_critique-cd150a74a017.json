@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_restaurant_gourmet_critique",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2118,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurodate_haruna_restaurant_gourmet_critique",
     "characterId": "kurodate_haruna",
@@ -62,30 +62,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a brass taper candle and crystal goblet on crisp white linen",
+        "caption": "a brass taper candle",
         "bbox": [
-          0.46,
-          0.14,
-          0.82,
-          0.36
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "an artfully plated gourmet dish with polished silver flatware",
         "bbox": [
-          0.64,
-          0.42,
-          0.9,
-          0.72
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall windows glowing with glittering night city lights",
         "bbox": [
-          0.06,
-          0.68,
-          0.6,
-          0.98
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       }
     ]

@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kuroka_cheongsam_bamboo_night_whisper",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2747,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kuroka_cheongsam_bamboo_night_whisper",
     "characterId": "kuroka",
     "outfitId": "sensual_modern_cheongsam",
-    "title": "黑歌 · 竹林月影下的改良旗袍回眸",
+    "title": "黑歌 · 月夜竹林的幽径回眸",
     "category": "High School DxD",
     "description": "月光穿透修竹林海，黑歌身着高开叉墨色改良旗袍独立于石板小径，猫耳微动，金眸含笑回首。",
-    "recommendedSize": "832x1216",
-    "location": "月夜青翠竹林小径",
-    "action": "高开叉改良旗袍轻拂修长双腿，单手扶竹侧身回首，猫尾优雅弯曲",
+    "recommendedSize": "1536x960",
+    "location": "清幽静谧的月夜青翠竹林石板小径",
+    "action": "在清凉月色洒落的青石小径旁优雅倚靠微曲膝，单手轻扶挺拔竹干稳住重心，轻巧侧首望向幽深竹影微露浅笑。",
     "timeOfDay": "月夜",
     "lighting": "清冷皎洁月光穿透竹叶，形成斑驳银白光影",
-    "camera": "中景侧后身四分之三机位，景深虚化幽静竹林",
+    "camera": "宽幅幽静侧景，清冷满月银辉穿透层叠竹叶，远端石灯笼透出一点暖琥珀，浅景深虚化。",
     "mood": "神秘妖娆，清幽雅致",
-    "promptProse": "Kuroka pauses along a secluded flagstone pathway winding through a towering bamboo grove under the midnight moon. She wears an alluring black modern cheongsam dress featuring a high side slit outlined in golden thread, highlighting her long legs and curvaceous poise. Resting one hand against a tall bamboo culm, she glances back with twin tails curved gracefully, her golden eyes twinkling with enigmatic allure.",
+    "promptProse": "She rests playfully leaning against a sleek smooth bamboo culm along the quiet stepping-stone path, steadying one graceful palm against cool emerald bark while glancing softly back toward shadowed groves with a knowing smile. Slender overlapping stalks climb rhythmically toward airy night canopies dusted cleanly in silvery moonlight. Pale flagstone slabs trace a gentle winding lane cushioned with fallen mossy leaves and quiet dew drops. Far deeper down the misty corridor, a single stone lantern emits warm honeyed radiance contrasting cold forest air. Warm amber distant lantern glow meets crisp silver lunar light in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "black modern cheongsam",
-      "high leg slit",
-      "gold embroidery",
-      "cat ears",
-      "two cat tails",
-      "standing on stone path",
-      "hand on bamboo stalk",
       "bamboo forest",
-      "moonlight filtering",
-      "looking over shoulder",
-      "mysterious smile"
+      "stone pathway",
+      "moonlit night",
+      "leaning pose",
+      "hand on bamboo",
+      "off-camera gaze",
+      "looking sideways",
+      "gentle smile",
+      "emerald stalks",
+      "silver moonlight",
+      "mossy stones",
+      "fallen leaves",
+      "stone lantern",
+      "amber glow",
+      "misty grove",
+      "cool night air",
+      "warm cool contrast",
+      "jade shadows",
+      "quiet forest",
+      "winding lane",
+      "dappled light",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "serene mystery",
+      "organic texture",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing beneath the moonlit bamboo canopy in her high-slit black cheongsam, Kuroka turns with an alluring, enigmatic glance.",
+    "animaCaption": "She leans lightly beside a smooth tall bamboo stalk along a tranquil mossy path, pressing one calm palm onto cool green bark as she casts a soft amused glance sideways through dappled leaf shadows. Towering slender bamboo pillars sway faintly beneath luminous beams of midnight moonlight. Curved damp stone steps retreat toward a faint warm stone lantern twinkling quietly far down the grove. Subtle golden lantern light contrasts icy jade shadows inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a mossy weathered stone lantern glowing softly deep beside the path bend",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cluster of damp fallen bamboo leaves settled across smooth pale stepping stones",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cluster of slender swaying emerald bamboo fronds silhouetted against moonlit haze",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

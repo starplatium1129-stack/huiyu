@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_sunset_street_lingering_handhold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2258,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ayase_sunset_street_lingering_handhold",
     "characterId": "ayase_aragaki",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Small convenience-store paper snack bag and folded compact umbrella resting on a sun-warmed brick wall ledge.",
+        "caption": "Small convenience-store paper snack bag resting on a sun-warmed brick wall ledge.",
         "bbox": [
           0.54,
           0.14,
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "caption": "Glowing sunset sky behind neighborhood rooftops, wooden utility poles, and silhouetted power lines on the left.",
+        "caption": "Glowing sunset sky behind neighborhood rooftops on the left.",
         "bbox": [
           0.04,
           0.02,

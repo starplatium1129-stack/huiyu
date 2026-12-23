@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_morning_shirt_couch_side",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 427,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reze_r18_morning_shirt_couch_side",
     "characterId": "reze_chainsaw",
@@ -20,38 +20,38 @@
       "window",
       "barefoot"
     ],
-    "promptProse": "Sitting relaxed along the creaking wooden edge of the unmade bed, she rests her elbow lightly against her knee and turns her head with a soft wistful smile toward the sunlit balcony door. A chipped enamel nightstand holds a mismatched ceramic coffee mug, a small brass ashtray, and a battered pocket paperback resting face up. Authentic apartment clutter includes a potted ivy vine trailing from the windowsill, two folded newspapers, and a half-full glass carafe gleaming in morning light. To the left, bright golden dawn filters past thin worn curtains onto scuffed floorboards, while muted plaster walls and a vintage wooden wardrobe sit calmly in the right background. Warm sunlit haze blends seamlessly with cool morning shadow as dust motes twinkle gently in a candid angled shot.",
+    "promptProse": "She sits casually along the wooden bed edge beside the window resting her cheek lightly on one palm while offering a relaxed morning smile toward bright balcony glass. High overhead, glowing sunlight filters boldly through sheer vintage curtains illuminating faint ceiling plaster textures. At the lower left corner, a scratched painted wooden bedside cabinet holds a chipped ceramic coffee mug still steaming faintly. Across the lower right foreground, tousled pale linen bedsheets gather softly across weathered mattress springs bathed in crisp dawn warmth. Crisp golden morning beams soften cool shaded apartment corners in a breezy vertical view with shallow depth of field.",
     "promptTokens": [
-      "vintage modest apartment",
-      "photo background",
-      "sitting on bed edge",
-      "off-camera gaze",
-      "smiling toward balcony door",
-      "unmade wooden bed",
-      "chipped enamel nightstand",
-      "ceramic coffee mug",
-      "small brass ashtray",
-      "battered paperback book",
-      "potted trailing ivy",
-      "folded newspapers",
-      "glass water carafe",
-      "thin worn curtains",
-      "scuffed wood floorboards",
-      "faded plaster walls",
-      "vintage wooden wardrobe",
-      "bright golden dawn light",
-      "cool muted shadows",
-      "floating dust motes",
-      "lazy nostalgic mood",
-      "tender quiet morning",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "chin rest",
+      "smiling",
+      "looking away",
+      "morning",
+      "sunlight",
+      "balcony door",
+      "sheer curtains",
+      "apartment",
+      "vintage",
+      "nightstand",
+      "coffee mug",
+      "steam",
+      "linen sheets",
+      "daytime",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "relaxed",
+      "cozy",
+      "nostalgic",
       "shallow depth of field",
-      "authentic shabby charm",
-      "soft morning glow",
-      "cinematic realism",
-      "lived-in bedroom clutter",
-      "indoors",
-      "morning"
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -64,45 +64,45 @@
     "action": "慵懒坐于靠窗木床沿，单手轻支脸颊偏头微笑，望向晨光透亮的阳台玻璃门",
     "timeOfDay": "清晨",
     "lighting": "柔和金黄清晨阳光斜穿过褪色窗帘，在斑驳墙面与旧地板洒下温润光影",
-    "camera": "斜侧角近景抓拍，前景掉漆床头柜与咖啡杯自然虚化",
+    "camera": "斜侧角近景竖屏抓拍，前景掉漆床头柜与咖啡杯自然虚化，浅景深",
     "mood": "慵懒温柔、淡淡怀旧",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "She sits lazily on the wooden edge of the unmade apartment bed, leaning toward her knee while smiling softly toward the sunlit balcony glass door. A chipped nightstand holds a ceramic coffee mug, brass ashtray, and worn paperback book. Trailing potted ivy, stacked newspapers, and a half-full glass carafe add quiet lived-in detail. Golden morning sun pours through thin curtains on the left while faded plaster walls and a vintage wardrobe rest inside soft right shadows. Warm dawn rays contrast with cool muted apartment shade in a candid angled frame.",
+    "animaCaption": "She perches lazily at the sunlit bed edge propping her cheek playfully while smiling gently toward glowing balcony glass. Bright morning rays flood thin vintage curtains hanging high above the humble bedroom wall. A warm ceramic mug rests on the scratched nightstand at lower left while rumpled cotton sheets drape across lower right. Radiant dawn gold offsets calm pale blue room shade in a fresh vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.9,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "chipped enamel nightstand holding ceramic mug, paperback book, and carafe",
+        "caption": "glowing sheer vintage curtains flooding bright crisp morning light",
         "bbox": [
-          0.54,
-          0.66,
-          0.86,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "potted trailing ivy hanging beside sunlit worn balcony curtains",
+        "caption": "scratched painted bedside cabinet holding a steaming coffee mug",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.62,
-          0.24
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "vintage wooden wardrobe resting quietly against faded plaster bedroom wall",
+        "caption": "tousled sunlit pale linen bedsheets gathered on wooden frame",
         "bbox": [
-          0.08,
-          0.68,
-          0.56,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

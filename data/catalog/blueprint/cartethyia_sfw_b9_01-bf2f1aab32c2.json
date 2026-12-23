@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1645,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_01",
     "title": "卡提希娅 · 埃格拉小镇的归还",
@@ -16,7 +16,7 @@
     "action": "坐在街角磨光的矮石墩上，双手轻交叠于膝侧，抬头望向远处熟悉的钟楼街景",
     "timeOfDay": "清晨",
     "lighting": "清澈金色晨光穿透微薄晨雾，把石板路面与白墙屋顶映照得柔和温暖",
-    "camera": "微低角度广角构图，舒展弯曲石板街与远方钟楼天际，宽画幅",
+    "camera": "竖构图平视略低，凸显晨雾古街与远方钟楼高耸线条",
     "mood": "怀旧、温柔、近乡情怯",
     "sceneTags": [
       "old_town",
@@ -30,39 +30,40 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "She sits thoughtfully on a weathered stone bollard beside a quiet cobblestone corner, resting one hand lightly on the cool ledge while looking away toward a distant bell tower above tiled roofs. A carved wooden street lantern, terracotta window boxes overflowing with daisies, and a low stone wall anchor the foreground. Small morning details include damp moss tucked between flagstones, a wooden delivery crate, and scattered fallen petals near her feet. Timber-framed cottages lean along the left curve, arched stone doorways open on the right, and rolling green hills rise gently in the misty background. Soft golden sunrise washes across cool blue morning shadows as swallows skim past rooftops, seen from a slightly low three-quarter candid wide shot with airy depth of field.",
+    "promptProse": "Seated peacefully atop a worn polished stone bollard at the quiet intersection, she folds both hands gently beside her knees and tilts her serene face upward toward the familiar distant belltower off-frame. High above her, a delicate limestone clocktower silhouette rises through pale rosy-gold morning mist against a clear pastel sky. Along the left side, rustic ivy-draped plaster town walls recede warmly beneath overhanging clay roof tiles. Along the right side, an antique wrought-iron street lantern hangs gently blurred over pale cobblestone eaves. Along the bottom, dew-dampened rounded cobblestones glisten faintly along the curb; warm golden sunrise pierces cool misty shadows under shallow depth of field.",
     "promptTokens": [
-      "sitting on bollard",
-      "looking away",
-      "cobblestone street",
-      "old European town",
-      "bell tower",
-      "tiled rooftops",
-      "wooden street lantern",
-      "flower box",
-      "daisies",
-      "stone wall",
-      "damp moss",
-      "wooden crate",
-      "fallen petals",
-      "timber cottage",
-      "arched doorway",
-      "misty hills",
-      "golden sunrise",
-      "cool morning shadows",
-      "soft haze",
-      "quiet town",
-      "nostalgic mood",
-      "airy sky",
-      "fantasy village",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "architectural backdrop"
+      "1girl",
+      "solo",
+      "sitting",
+      "stone bollard",
+      "clasped hands",
+      "looking up",
+      "nostalgic",
+      "old town",
+      "morning",
+      "mist",
+      "clocktower",
+      "ivy wall",
+      "plaster house",
+      "clay tiles",
+      "iron lantern",
+      "cobblestone",
+      "morning dew",
+      "warm sunrise",
+      "cool fog",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "homecoming",
+      "peaceful"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +72,48 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She sits thoughtfully on a worn stone bollard at a quiet cobblestone corner, looking away toward a distant bell tower above tiled roofs. A carved wooden lantern, terracotta flower boxes, and low stone wall frame the midground. Small details include damp moss, a wooden delivery crate, and scattered fallen petals. Timber-framed cottages border the left, arched stone doorways line the right, and misty green hills rise behind. Warm sunrise spills softly over cool morning shadows with gentle haze, in a low-angle candid wide shot.",
+    "animaCaption": "Seated calmly atop a smooth corner stone bollard, she clasps her hands gently near her knee in quiet relief. Her nostalgic gaze tilts upward along the misty lane toward the familiar belltower silhouetted above the rooftops. Overhead rises a graceful stone clocktower softened inside pale rose-gold early morning fog. Ivy-covered plaster walls and an iron lantern frame both sides above dewy cobblestones along the bottom edge. Warm dawn sunshine warms cool blue street mist in a gentle vertical composition with shallow depth of field.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.3,
-      0.88,
-      0.56
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "terracotta flower box filled with blooming white daisies along stone wall",
+        "caption": "tall limestone village clocktower rising cleanly through pale morning mist",
         "bbox": [
-          0.54,
-          0.62,
-          0.88,
-          0.9
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden corner lantern post silhouetted against pale dawn sky",
+        "caption": "rustic ivy-draped cream plaster house wall under clay roof tiles",
         "bbox": [
-          0.08,
-          0.08,
-          0.56,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "wooden delivery crate resting on mossy cobblestone curb",
+        "caption": "antique black wrought-iron street lantern suspended from a stone wall",
         "bbox": [
-          0.68,
-          0.08,
-          0.92,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dew-dampened rounded cobblestone road edge catching faint morning light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

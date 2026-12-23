@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_daily_herb_beetle",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2025,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "faln_touden_daily_herb_beetle",
     "title": "法琳 · 叶背上有个小客人",
     "description": "采药的小路边，法琳托起一片宽叶，发现叶背停着一只小甲虫。她没有把叶子摘下，只蹲在那里看它慢慢爬过叶脉。",
     "promptTokens": [
-      "safe",
       "1girl",
       "solo",
       "crouching",
-      "forest path",
-      "leaf",
-      "beetle",
-      "observing",
-      "hand under leaf",
-      "gentle smile",
-      "dappled sunlight",
-      "herbs",
-      "high angle",
+      "kneeling",
+      "cradling leaf",
+      "observing insect",
+      "tiny beetle",
+      "head tilt",
       "looking down",
-      "close-up"
+      "gaze away",
+      "gentle smile",
+      "curious expression",
+      "forest trail",
+      "mossy soil",
+      "bracken fronds",
+      "pine needles",
+      "birch trunks",
+      "woodland undergrowth",
+      "wild clover",
+      "morning",
+      "dappled sunlight",
+      "sunbeams",
+      "warm golden light",
+      "cool emerald shadows",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "nature calm"
     ],
-    "promptProse": "Captured from a gentle high-angle close-up beside a woodland herb path, Falin crouches in her moss-green cloak and brown wool trousers, lightly supporting an attached broad leaf beneath her fingers as she observes a small beetle moving across its veins. Dappled forest sunlight filters across her hands and the living foliage.",
-    "animaCaption": "Framed from an intimate high-angle close-up beside a sunlit woodland path, Falin crouches in her moss-green cloak and cradles an attached broad leaf on her palm, smiling softly at a tiny beetle crawling along its veins.",
-    "camera": "high angle, looking down, close-up",
-    "recommendedSize": "1216x832",
+    "promptProse": "She crouches lightly beside the mossy forest trail with both cupped palms cradling a broad sunlit leaf still anchored to its supple green stem, tilting her head gently as her serene gaze studies a tiny glossy beetle off-frame. Rich damp woodland soil speckled with fallen pine needles and delicate bracken fronds spreads neatly beneath her steady knees. Across the quiet clearing behind her, slender birch trunks rise unevenly through lush layered undergrowth dappled with bright morning light. Soft patches of wild clover and mossy boulders recede gently into cool emerald shade beneath the high leafy canopy. Warm golden sunbeams highlight the translucent leaf veins against deep forest greens, framed as a candid wide shot with shallow depth of field.",
+    "animaCaption": "She kneels gently beside a woodland path, cradling an attached broad green leaf across her open palms while smiling curiously down toward a tiny beetle off-frame. Damp mossy soil covered in slender bracken fronds spreads smoothly around the quiet forest trail. Slender tree trunks weave cleanly through layered woodland bushes dappled by morning sunbeams. Soft emerald shadow fills the distant clearing behind lush clover patches. Warm filtered daylight highlights delicate leaf textures against cool forest shade in candid horizontal framing with soft bokeh.",
+    "camera": "横向宽幅自然特写构图，林隙暖阳与树荫冷绿交错，后方林木与野草柔焦虚化",
+    "recommendedSize": "1536x960",
     "lighting": "dappled forest sunlight",
-    "location": "林间采药小路",
+    "location": "上午林间斑驳阳光洒落的采药小路",
     "characterId": "faln_touden",
     "outfitId": "herb_cloak",
-    "action": "托住仍连着枝茎的叶子观察小甲虫",
+    "action": "半蹲在泥土小路旁，双手掌心轻托着仍连在枝茎上的宽大绿叶，歪头眯眼微笑观察叶背小甲虫",
     "timeOfDay": "上午",
     "mood": "安静的好奇",
     "category": "日常相处",
@@ -55,6 +72,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "delicate forest bracken frond cluster",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "mossy weathered woodland boulder",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "sunlit birch canopy trunk",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

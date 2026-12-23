@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_bath_lingerie_solo",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1408,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚在柔软床榻边沿，手指轻轻摩挲温热瓷杯的杯壁，垂眸望向被月色照亮的桌面一角",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "四分之三低斜角远景构图，保留大面积夜色留白",
+    "camera": "竖屏四分之三低斜角抓拍，保留大面积夜色静谧留白",
     "category": "单人成人",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -26,39 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "sensual_lace_lingerie",
-    "promptProse": "She reclines lightly against stacked pillows along the edge of a wide wooden bed, her gaze lowered off-camera toward the rim of a warm porcelain teacup cradled between her hands. A low lacquer nightstand, a shaded crimson bedside lamp, and a folded linen throw anchor the immediate foreground. Scattered nearby rest a bookmark tucked inside a closed hardcover volume, a faint condensation ring on a wood coaster, and an unlit scented candle jar. To the left stand tall shoji screens washed in pale moonlight, to the right stretches a dark lacquered headboard, and in the background a quiet corridor fades into shadow. Deep crimson lamp glow contrasts against cool blue window light while faint steam curls upward from the cup, framed from a candid low three-quarter angle.",
+    "promptProse": "She leans softly along a quiet bed edge, trailing her fingertips slowly around a warm porcelain teacup while lowering her eyes toward moonlit timber along the nearby table. High above, tall dark sliding lattice screens filter cool silver moonlight across hushed bedroom shadows. At the lower left, a delicate white ceramic cup holds faint wisps of steam catching gentle blue sheen. At the lower right, crisp cream bedding creases naturally down the carved mattress flank in undisturbed calm. Cool moonlit silver merges with soft blush interior warmth in an understated vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "reclining against pillows",
-      "seated on bed edge",
-      "off-camera gaze",
-      "downcast eyes",
-      "holding porcelain teacup",
-      "quiet bedroom",
+      "1girl",
+      "solo",
+      "leaning",
+      "sitting",
+      "bed edge",
+      "indoor",
+      "bedroom",
+      "night",
       "late night",
-      "lacquer nightstand",
-      "crimson bedside lamp",
-      "linen throw",
-      "hardcover book",
-      "scented candle",
-      "wooden coaster",
+      "porcelain teacup",
+      "warm cup",
+      "looking down",
+      "calm",
+      "quiet",
       "shoji screen",
-      "moonlight through window",
-      "dark wooden headboard",
-      "deep shadows",
-      "warm and cool contrast",
-      "rising steam",
-      "soft bokeh",
-      "low angle",
-      "three-quarter candid framing",
-      "intimate atmosphere",
-      "serene mood",
-      "restrained elegance",
-      "minimalist interior",
-      "wooden floor",
-      "ambient night lighting",
+      "moonlight",
+      "silver glow",
+      "cream sheets",
+      "linen bedding",
+      "wooden table",
+      "minimalist",
+      "japanese room",
+      "serene",
+      "soft shadow",
+      "blush tint",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -73,39 +74,39 @@
     "timeOfDay": "深夜",
     "title": "四宫辉夜 · 深夜静谧卧室的微红余韵",
     "nsfwTokens": [],
-    "animaCaption": "She reclines against stacked pillows on a wide wooden bed edge, lowering her gaze off-camera toward a warm porcelain teacup in her hands. A lacquer nightstand, crimson bedside lamp, and folded linen throw anchor the foreground. A book with a bookmark, a damp wood coaster, and a scented candle jar clutter the surface. Moonlit shoji screens rise on the left, a dark headboard sits right, and a shadowed room deepens behind. Warm crimson light contrasts with cool moonlight as delicate steam rises, shot from a low three-quarter angle.",
+    "animaCaption": "She rests quietly against the edge of a tidy bed late at night, lightly warming her fingers against a porcelain teacup as her gaze dips toward pale moonlit wood. Shadowed lattice sliding doors span the upper backdrop beneath soft silver light. A delicate ceramic cup anchors bottom left beside smoothly draped cream sheets along the right edge. Muted cool moonlight meets subtle warm room tones in a calm vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.91,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "crimson bedside lamp on lacquer nightstand",
+        "caption": "tall dark sliding paper shoji screens filtered by pale moonlight",
         "bbox": [
-          0.36,
-          0.68,
-          0.84,
-          0.95
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "moonlit shoji screen sliding doors",
+        "caption": "a warm white porcelain teacup resting softly near her fingertips",
         "bbox": [
-          0.1,
+          0.83,
           0.03,
-          0.78,
-          0.26
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "steaming porcelain teacup on folded linen",
+        "caption": "smooth cream linen sheets cascading gently across the mattress edge",
         "bbox": [
-          0.58,
-          0.36,
-          0.76,
-          0.56
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

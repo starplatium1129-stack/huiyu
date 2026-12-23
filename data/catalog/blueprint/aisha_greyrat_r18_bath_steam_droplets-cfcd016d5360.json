@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_bath_steam_droplets",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 492,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aisha_greyrat_r18_bath_steam_droplets",
     "title": "雾气私汤的石阶夜色",
@@ -14,9 +14,9 @@
     "timeOfDay": "深夜",
     "lighting": "壁挂铜灯透出暖金光芒，水汽折射出柔美朦胧的高光",
     "mood": "温热、静谧、略带私密诗意的深夜",
-    "camera": "略高的斜侧三分之四广角抓拍，柔雾浅景深",
+    "camera": "竖构图微俯近侧拍，串联上方暖雾木梁、湿润石阶与荡漾汤面",
     "category": "成人",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "adult_only",
       "bathhouse",
@@ -30,34 +30,40 @@
       "lantern"
     ],
     "description": "深夜幽静的宅邸石砌温汤里，她坐在微暖的石阶边缘，双手轻撩湿润发尾，侧头静望飘散在空气里的柔白水雾。",
-    "promptProse": "She sits calmly along a submerged carved stone step inside a private masonry bathhouse, gathering a strand of damp hair gently over her shoulder while looking to the side toward the swirling vapor. Warm shimmering water laps softly against the mossy granite ledge beside a cedar rinsing bucket and a folded pale linen cloth. Smooth river pebbles, a small ceramic soap dish, and a wooden dipper rest quietly along the wet border. Tall arched limestone niches holding warm brass oil lamps line the left wall, while high frosted glass panes glow softly with cool midnight blue to the right. Rich golden lamplight pierces rising steam against gentle slate shadows as concentric ripples drift outward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits gracefully on a submerged stone bath step with one hand lifting damp strands of hair away from her cheek, turning her head calmly toward glowing mist and water ripples. Above her, warm cypress ceiling beams soften behind dense curling plumes of rising vapor tinted pale gold by high recessed wall sconces. Textured dark slate stonework encloses both sides of the private chamber, softened by tiny gleaming beads of condensation along carved stone ledges. Along the lower margin, wet slate steps merge into tranquil rippling bath water reflecting diffused amber arcs across the surface. Warm amber sconce radiance softens cool misty shadows in a quiet vertical candid perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "sitting on stone step",
-      "gathering damp hair",
-      "looking to the side",
-      "serene expression",
-      "private stone bathhouse",
-      "warm rippling water",
-      "rising steam",
-      "carved granite steps",
-      "cedar rinsing bucket",
-      "folded linen cloth",
-      "smooth river pebbles",
-      "ceramic soap dish",
-      "wooden dipper",
-      "arched limestone niche",
-      "brass oil lamp",
-      "frosted glass window",
-      "wet stone surface",
-      "warm golden lamplight",
-      "cool blue shadows",
-      "concentric ripples",
-      "fantasy mansion bath",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "private bath",
+      "nighttime",
+      "masonry walls",
+      "stone step",
+      "seated",
+      "touching damp hair",
+      "side gaze",
+      "off-camera gaze",
+      "dense steam",
+      "rising vapor",
+      "cedar ceiling",
+      "wet slate",
+      "condensation droplets",
+      "rippling water",
+      "amber sconce light",
+      "warm mist",
+      "cool shadows",
+      "water reflection",
+      "tranquil solitude",
+      "tactile stone",
       "shallow depth of field",
-      "misty night"
+      "candid vertical",
+      "soft bokeh",
+      "atmospheric haze",
+      "warm-cool contrast",
+      "late night",
+      "quiet chamber",
+      "serene mood",
+      "cinematic steam"
     ],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -72,39 +78,39 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "She sits on a wet carved stone step in a private masonry bathhouse, lightly holding a strand of damp hair while looking to the side through the mist. Warm rippling water, mossy granite blocks, and a cedar bucket frame the foreground ledge. Smooth pebbles, a ceramic dish, and a wooden dipper sit near the rim. Arched stone niches with warm brass lamps line the left wall while frosted high windows glow cool blue on the right. Warm golden light filters through swirling steam in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A serene vertical night portrait frames her seated on a smooth stone step inside a private masonry bath chamber, veiled by warm drifting steam. One hand gently gathers damp strands of hair near her shoulder as her gaze turns off-camera toward shimmering water ripples. Overhead cypress beams disappear softly into pale golden vapor lit by quiet wall sconces. Glistening dark slate and rippling warm water fill the lower edge under shallow depth of field and soft contrast.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cedar rinsing bucket and wooden dipper on ledge",
+        "caption": "warm cedar bathhouse ceiling beam shrouded in curling vapor",
         "bbox": [
-          0.6,
-          0.68,
-          0.88,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing brass oil lamp inside arched stone niche",
+        "caption": "smooth wet slate bath step sparkling with warm condensation",
         "bbox": [
-          0.14,
-          0.06,
-          0.48,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "high frosted window glowing with cool night blue",
+        "caption": "rippling thermal bath water reflecting amber wall sconces",
         "bbox": [
-          0.06,
-          0.68,
-          0.48,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

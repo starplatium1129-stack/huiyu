@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_home_ramen_cooling",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 834,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "characterId": "mimori_byakuya",
     "outfitId": "tattered_oversized_jersey",
@@ -16,41 +16,43 @@
     "mood": "烟火治愈、深夜暖意、简单满足、居家日常",
     "description": "深夜温暖的小公寓里，热气顺着拉面碗口缓缓升腾，她坐在餐桌旁一手稳住碗沿，一手挑起面条轻轻吹凉。",
     "action": "坐在温馨小餐桌旁的木椅上微微前倾，左手轻扶厚实的陶土拉面碗沿，右手用竹筷挑起沾着汤汁的面条，低头轻吹散去热气。",
-    "promptProse": "She leans forward at a dining table in a cozy apartment, steadying a thick earthenware bowl with one hand while lifting steaming noodles with bamboo chopsticks in the other, her eyes focused on the rising wisps of broth as she blows them cool. The table displays a soup spoon resting on a blue paper napkin, a small glass dish of chopped scallions, and a chilled barley tea tumbler. Clutter sits at the edges, including a shaker of chili oil, a folded mail envelope pinned beneath a keychain, and a coiled desk timer. On the left a kitchenette counter holds a gleaming kettle beneath tiled walls, while on the right a curtained apartment window reflects warm interior light against the city, and shelving anchors the background. Golden pendant light glows through delicate curling steam against cool indigo window shadows, from a candid elevated angle.",
+    "promptProse": "She leans slightly forward on a wooden dining chair steadying a thick earthenware ramen bowl with her left hand while her right hand lifts steaming noodles on bamboo chopsticks, eyes lowered as she blows gently to cool them. Above her, a circular pendant shade drops soft ivory light across the cozy apartment ceiling. To the right, clean ceramic backsplash tiles frame a neat row of glass spice jars and warm kitchen cabinetry. Along the lower edge, a cork trivet and pine table grain support the bowl beside a small porcelain spoon. Inviting warm kitchen light contrasts with cooler shadowy hallway tones in a candid vertical framing with shallow depth of field.",
     "promptTokens": [
-      "cozy apartment dining table",
-      "sitting on wooden chair",
-      "leaning forward",
-      "off-camera gaze",
-      "blowing noodles cool",
-      "earthenware ramen bowl",
-      "bamboo chopsticks",
-      "rising broth steam",
-      "ceramic soup spoon",
-      "chopped scallions dish",
-      "barley tea tumbler",
-      "chili oil bottle",
-      "folded envelope",
-      "metal keychain",
-      "kitchenette counter",
-      "gleaming kettle",
-      "tiled backsplash",
-      "curtained night window",
-      "wooden shelving background",
-      "warm pendant lamp",
-      "cool indigo night shadows",
-      "warm cool contrast",
-      "late night comfort",
-      "homely healing mood",
-      "candid angled framing",
-      "slightly elevated view",
-      "shallow depth of field",
+      "vertical composition",
       "photo background",
-      "cinematic warm lighting"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "apartment dining",
+      "evening",
+      "ramen bowl",
+      "clay bowl",
+      "bamboo chopsticks",
+      "steaming noodles",
+      "pine table",
+      "cork trivet",
+      "pendant light",
+      "kitchen backsplash",
+      "spice jar",
+      "porcelain spoon",
+      "leaning forward",
+      "blowing steam",
+      "looking down",
+      "focused calm",
+      "warm kitchen light",
+      "cool shadow",
+      "shallow depth of field",
+      "cozy mood",
+      "candid angle",
+      "wood grain",
+      "home dinner",
+      "soft steam",
+      "no text"
     ],
-    "camera": "略高斜侧角度，聚焦腾腾热气、碗盏细节与她专注放松的神情。",
+    "camera": "竖屏偏左近距离抓拍，吊灯暖光聚焦拉面热气与桌面质感",
     "lighting": "头顶低垂的暖黄布罩吊灯将桌面与上升的白雾照得柔和温暖，厨房角落隐入安静暗影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -71,38 +73,47 @@
       "medium_shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans over a compact wooden dining table in a cozy night apartment, steadying a ceramic bowl and lifting steaming noodles with bamboo chopsticks while gently blowing them cool. Beside the bowl sit a soup spoon, chopped scallions, and chilled barley tea. Clutter includes chili oil, a folded envelope under a keychain, and a small timer. A kitchenette counter with a kettle stands left, a curtained dark window sits right, and shelving anchors the background. Warm pendant light illuminates curling steam against cool shadows in a candid angled shot.",
+    "animaCaption": "She leans over a small wooden dining table in a cozy apartment, steadying a thick clay ramen bowl while raising steaming noodles with bamboo chopsticks. Her lowered gaze stays fixed on the broth as she softly blows away rising steam. A circular pendant fixture glows warmly overhead, and tiled kitchen shelves frame the right side wall. The light pine tabletop and cork trivet anchor the bottom edge. Warm domestic light meets quiet apartment shadows in a gently blurred vertical shot.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "steaming ceramic ramen bowl and chopsticks",
+        "caption": "warm matte apartment ceiling with low circular pendant shade",
         "bbox": [
-          0.54,
-          0.34,
-          0.9,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "kitchenette counter with kettle and tiles",
+        "caption": "tiled kitchen backsplash holding a ceramic spice jar",
         "bbox": [
-          0.14,
-          0.02,
-          0.66,
-          0.3
-        ]
-      },
-      {
-        "caption": "curtained apartment window at night",
-        "bbox": [
-          0.08,
+          0.21,
           0.72,
-          0.62,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "steaming clay ramen bowl resting on a cork trivet",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "light pine dining table surface with wooden chopsticks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

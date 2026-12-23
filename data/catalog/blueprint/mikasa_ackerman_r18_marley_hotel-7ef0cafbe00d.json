@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_marley_hotel",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 990,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚在窗边单人软椅上，双手轻搭扶手，侧脸静望窗外晨光",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高的侧前方三分之四广角抓拍，柔润景深",
+    "camera": "竖屏略高斜角抓拍，高挑落地窗与晨光形成通透纵深",
     "category": "成人",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
@@ -23,38 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "hotel_white_shirt",
-    "promptProse": "She reclines quietly in an upholstered armchair beside tall floor-to-ceiling windows, resting one forearm along the velvet armrest while looking out through the sheer curtains toward the waking city. A round marble side table stands beside her knee holding a clear glass carafe, a ceramic coffee cup, and a folded linen cloth. Small everyday details including an opened city map, a brass room key, and a tiny saucer of sugar cubes rest on the marble surface. Along the left lies the neat edge of a pale sunlit bed, while pale stucco buildings and drifting morning haze glow beyond the right glass panes. Crisp golden morning sunlight cuts through cool interior shadows as sheer fabric sways gently in the draft, framed from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She reclines composedly inside the cushioned armchair beside the tall suite window, resting both hands lightly along the curved armrests while turning her profile quietly toward the bright morning sky. Towering high above her, crisp pleated hotel drapes frame expansive sunlit glass overlooking distant pale rooftops and drifting clouds. Along the narrow left and right flanks, muted cream plaster panels catch cool sky reflection beside slender brass window mullions. Beneath the wooden chair legs, plush geometric carpet softens bright rectangular sunbeams pouring cleanly across the quiet suite floor. Crisp cool morning sun balances soft indoor cream shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "reclining in armchair",
-      "resting on armrest",
-      "looking out window",
-      "quiet expression",
-      "hotel suite",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "hotel room",
+      "suite",
+      "morning",
+      "daylight",
+      "tall window",
       "floor-to-ceiling window",
-      "sheer curtains",
-      "velvet armchair",
-      "marble side table",
-      "glass carafe",
-      "ceramic coffee cup",
-      "folded linen cloth",
-      "open city map",
-      "brass room key",
-      "sugar saucer",
-      "sunlit bed corner",
-      "wooden floorboards",
+      "armchair",
+      "reclining",
+      "hands on armrests",
+      "profile",
+      "looking away",
+      "calm expression",
+      "pleated curtains",
       "distant rooftops",
-      "morning haze",
-      "golden sunrise light",
-      "cool interior shadows",
-      "swaying fabric",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "morning clouds",
+      "brass mullions",
+      "cream wall",
+      "plush carpet",
+      "sunbeams",
+      "airy",
+      "crisp daylight",
+      "cool shadows",
+      "minimalist",
+      "candid",
       "shallow depth of field",
-      "photo background",
-      "calm morning"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "hotel",
@@ -71,39 +73,48 @@
     ],
     "timeOfDay": "清晨",
     "title": "马莱旅店落地窗前的晨光",
-    "animaCaption": "She reclines in a velvet armchair near tall hotel windows, looking out to the side toward the morning skyline. A round marble table with a carafe, ceramic cup, and folded linen cloth sits beside her. An open city map, brass key, and sugar saucer clutter the tabletop lightly. The bright corner of a hotel bed sits left while sunlit rooftops appear beyond the right glass. Soft morning rays contrast with cool room shadows as sheer curtains sway in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She relaxes quietly inside a plush armchair positioned near tall hotel windows, fingers resting lightly on the arms while gazing sideways toward bright dawn skies. Full-height pleated curtains rise smoothly along the upper glass revealing distant coastal clouds. Slender brass frames border pale cream walls along each narrow edge. Soft suite carpet catches wide glowing sunbeams below in an airy vertical portrait. Crisp cool morning daylight softens pale cream suite shadows around the window alcove in an airy vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.85,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall sunlit hotel window with sheer curtains",
+        "caption": "full-height pleated drapes framing expansive sunlit sky",
         "bbox": [
-          0.06,
-          0.64,
-          0.84,
-          0.98
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "marble side table with coffee cup and carafe",
+        "caption": "cream plaster wall column reflecting cool dawn light",
         "bbox": [
-          0.54,
-          0.14,
-          0.86,
-          0.34
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "corner of sunlit bed in left foreground",
+        "caption": "slender brass window mullion overlooking distant rooftops",
         "bbox": [
-          0.56,
-          0.02,
-          0.92,
-          0.18
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush patterned hotel carpet glowing under morning sunbeams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

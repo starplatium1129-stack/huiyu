@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_tokyo_blade_stage",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 958,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "舞台光束下屈膝俯身，半拔武士刀凝聚目光望向侧方",
     "camera": "略低角度斜侧宽景抓拍，放大舞台纵深与光束戏剧张力，横图构图",
@@ -81,28 +81,28 @@
       {
         "caption": "gleaming steel katana blade half-drawn from a dark lacquered scabbard",
         "bbox": [
-          0.42,
-          0.56,
-          0.64,
-          0.84
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "painted theatrical folding screens lit warmly by low stage footlights",
         "bbox": [
-          0.14,
-          0.68,
-          0.68,
-          0.98
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "heavy black stage curtains and overhead metal lighting rig cables",
+        "caption": "heavy black stage curtains",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.24
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       }
     ]

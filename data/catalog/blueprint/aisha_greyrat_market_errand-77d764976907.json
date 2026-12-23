@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_market_errand",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 487,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "aisha_greyrat_market_errand",
-    "title": "爱夏·香料摊前的比较",
+    "title": "爱夏 · 香料摊前的比较",
     "outfitId": "travel_cloak",
-    "action": "左手托起一只香料罐，右手把清单压在摊位边缘",
-    "location": "阿斯拉王国城镇市集",
+    "action": "坐在摊前矮木凳上，左手稳稳托起一只小玻璃香料罐借光端详，右手将牛皮纸清单平压在木质摊沿上，眼神专注落在罐身",
+    "location": "白昼阳光通透的城镇集市木质香料摊前",
     "timeOfDay": "白天",
     "lighting": "晴朗日光",
     "mood": "灵活干练",
-    "camera": "cowboy shot",
+    "camera": "横构图平视偏侧取景，遮阳帆布筛落柔和斑驳日光",
     "category": "奇幻",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "market",
       "shopping",
@@ -25,24 +25,79 @@
       "town"
     ],
     "description": "爱夏停在市集香料摊前，左手将一只小陶罐托到视线下方，右手把采购单压在木柜台边缘。旅行斗篷的兜帽垂在肩后，马尾和发带完整露出，挎包闭合。棚布投下柔和阴影，罐口与手背接住摊位外的日光；横幅背景以空置摊架、布幌和石墙交代市集。",
-    "promptProse": "She compares the spice jar in her left palm with the shopping slip held on the counter by her right hand. Sunlight catches the jar rim and her knuckles beneath the shaded awning.",
+    "promptProse": "She sits comfortably on a low timber stool at the market stall, cradling a small glass spice jar in one hand while pinning a folded kraft paper list flat against the rough wooden counter edge with her other hand, her focused gaze angled off-camera. Rows of open burlap sacks brimming with saffron, cinnamon bark, and dried herbs line the weathered timber shelves behind the stall. Overhead stretches a faded canvas awning whose woven weave casts dappled daylight across the busy lane. Farther back, stone town facades and cobble paving recede gently in bright midday haze. Warm sunlit ochre tones balance cool shaded eaves, framed candidly with shallow depth of field.",
     "promptTokens": [
-      "market",
-      "jar",
-      "awning",
-      "daytime",
-      "hood down",
+      "sitting",
+      "wooden stool",
       "spice jar",
-      "shopping list",
-      "hand on counter",
+      "paper list",
+      "wooden counter",
+      "looking away",
+      "focused expression",
+      "market stall",
+      "burlap sack",
+      "canvas awning",
+      "cobblestone",
+      "stone building",
+      "daytime",
       "sunlight",
-      "shade"
+      "dappled light",
+      "warm ochre",
+      "cool shade",
+      "lighting contrast",
+      "outdoor",
+      "rustic texture",
+      "market",
+      "busy lane",
+      "candid",
+      "peaceful",
+      "natural light",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [
       "readable shopping list"
     ],
-    "animaCaption": "Her left palm supports the jar beside the shopping slip under her right hand."
+    "animaCaption": "Seated on a low stool beside a wooden market stall, she examines a glass spice jar in one hand while pressing a paper list flat on the counter edge with the other. Open burlap sacks filled with aromatic spices and dried herbs sit neatly along weathered shelves under a canvas awning. Cobblestone paving and sunlit stone facades drift softly into the background. Warm golden daylight balances cool shadow beneath the awning, photographed candidly with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a draped cream canvas market awning",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a plump burlap sack filled with dried spices",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a weathered wooden crate stacked beside the counter",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

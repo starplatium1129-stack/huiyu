@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc03",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3203,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于靶场皮质长椅上低头细致擦拭并检视晶簇燧发枪枪膛",
     "adult": false,
-    "animaCaption": "She sits composed on a leather bench at a private shooting range, looking downward attentively while polishing a crystalline flintlock pistol with a folded linen cloth. An open velvet gun case, small brass oil vials, and a crystal powder horn rest along the oak counter. Neatly arranged glass cartridges, a slender bore brush, and oiled cleaning paper line the mat. Bright arched target lanes extend into the left background, while walnut cabinetry and brass plaques anchor the right. Crisp afternoon daylight gleams over engraved brass and faceted crimson crystal in a slightly elevated three-quarter wide view.",
-    "camera": "slightly elevated three-quarter wide shot, precise tactile depth of field",
+    "animaCaption": "She sits focused upon a sturdy leather bench inside a private indoor shooting gallery, cleaning an ornate crystal-inlaid flintlock carefully downward with smooth cloth strokes. Paneled dark wood ceilings glow cleanly under directional brass downlights high above. Receding gallery walls and a compact timber cleaning box occupy the right side neatly. Crisp amber lamp highlights contrast cool stone shadows in a refined vertical composition featuring softly blurred corridor depth. Polished dark leather catches subtle warm sheen along the quiet practice bench.",
+    "camera": "vertical refined shooting range angle peeking across dark leather bench and crisp metallic gleam",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
@@ -28,37 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "velvet_riding_habit",
-    "promptProse": "She sits neatly on a tufted leather range bench inside a private manor gallery, angling her head downward with poised concentration as she polishes the engraved barrel of a crystalline flintlock pistol using a clean linen cloth. Beside her on the long oak counter rest a velvet-lined wooden gun case, two tiny brass oil flasks, and a crystalline powder measure. Everyday maintenance clutter dots the blotter mat, including neat rows of glass crystal rounds, a small bristle cleaning brush, and faint oil smudges across folded paper. On the left, sunlit stone arches illuminate wooden target lanes disappearing toward paper silhouettes, while the right shows dark walnut racks, brass trophies, and tall shuttered windows receding into shade. Cool afternoon skylight sparks off the faceted crimson crystal mechanism and gleaming brass fittings from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits composed upon a dark stitched leather bench inside a private manor shooting gallery, leaning calmly downward to wipe and inspect an ornate crystalline flintlock with disciplined care. High above, dark paneled timber ceilings hold bright focused brass downlights shining cleanly down the quiet lanes. To her right, distant stone partitions fade smoothly into dim gallery depth behind a small neat oiled cleaning kit. Along the bottom edge, rich dark leather bench cushions gleam faintly with satin highlights under crisp directional glare. Warm brass spotlight tones balance cool slate gallery shadows in a sharp vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on leather bench",
+      "1girl",
+      "solo",
+      "sitting",
       "looking down",
-      "polishing flintlock pistol",
       "focused expression",
-      "crystalline flintlock pistol",
-      "crimson crystal barrel",
-      "engraved brass fittings",
-      "folded linen cloth",
-      "velvet gun case",
-      "brass oil flask",
-      "crystal cartridges",
-      "slender cleaning brush",
-      "oak workbench counter",
-      "tufted leather bench",
-      "private manor shooting range",
-      "paper target lanes",
-      "walnut cabinetry",
-      "brass plaques",
-      "arched stone skylight",
-      "shuttered windows",
-      "crisp afternoon daylight",
-      "dark walnut shadows",
-      "metallic specular highlights",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field"
+      "cleaning",
+      "crystal flintlock",
+      "polishing cloth",
+      "leather bench",
+      "private range",
+      "shooting gallery",
+      "brass spotlight",
+      "wood ceiling",
+      "stone lane",
+      "cleaning case",
+      "warm directional light",
+      "cool slate shadow",
+      "refined manor",
+      "tactile focus",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "quiet precision",
+      "satin sheen",
+      "dark leather",
+      "calm mastery",
+      "crisp details"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -74,37 +77,46 @@
     "timeOfDay": "下午",
     "title": "珂莱塔 · 私人射击靶场擦拭晶簇燧发枪",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.9,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "an ornate crystalline flintlock pistol with engraved brass fittings and linen cloth",
+        "caption": "high paneled wood firing range ceiling lined with focused brass spotlights",
         "bbox": [
-          0.46,
-          0.36,
-          0.64,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "an open velvet-lined wooden gun case with glass crystal rounds and oil vials",
+        "caption": "distant lane partitions fading neatly down clean stone shooting gallery",
         "bbox": [
-          0.54,
+          0.21,
+          0.72,
           0.64,
-          0.78,
-          0.88
+          0.99
         ]
       },
       {
-        "caption": "private sunlit indoor shooting range lanes receding toward paper silhouettes",
+        "caption": "polished wooden cleaning case displaying soft oiled maintenance cloths",
         "bbox": [
-          0.08,
-          0.02,
-          0.68,
-          0.28
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark stitched leather bench surface glowing softly under crisp warm lamps",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

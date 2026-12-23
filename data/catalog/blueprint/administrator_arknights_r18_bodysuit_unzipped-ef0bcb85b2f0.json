@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_bodysuit_unzipped",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 770,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "administrator_arknights_r18_bodysuit_unzipped",
     "characterId": "administrator_arknights",
@@ -81,28 +81,28 @@
       {
         "caption": "ribbed brushed steel bulkhead wall with status strip",
         "bbox": [
-          0.02,
-          0.04,
-          0.72,
-          0.38
+          0.22,
+          0.01,
+          0.59,
+          0.32
         ]
       },
       {
         "caption": "translucent glowing telemetry console panel on right",
         "bbox": [
-          0.18,
+          0.22,
           0.66,
-          0.62,
-          0.96
+          0.59,
+          0.99
         ]
       },
       {
-        "caption": "heavy sealed airlock hatch and coiled floor cables",
+        "caption": "heavy sealed airlock hatch",
         "bbox": [
-          0.54,
-          0.06,
-          0.96,
-          0.42
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       }
     ]

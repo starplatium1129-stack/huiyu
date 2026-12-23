@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_bridal_shrine_vow",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19120,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_bridal_shrine_vow",
     "characterId": "tamamo_no_mae_fate",
@@ -14,7 +14,7 @@
     "location": "春樱盛放、晨光清透的古朴木造神社婚礼庭院",
     "timeOfDay": "清晨",
     "lighting": "柔和清亮的清晨日光穿过樱花树冠洒在深色木廊与朱红油纸伞上",
-    "camera": "略高机位四分之三广角抓拍，将缘侧木廊、庭院白砂与满树春樱尽收眼底，横图构图",
+    "camera": "竖屏略低仰拍抓拍，朱伞与满树春樱勾勒典雅纵向景深",
     "mood": "庄严柔美、清净浪漫",
     "adult": false,
     "sampleRating": "All",
@@ -22,7 +22,7 @@
     "animaStyleHint": "shoujo_manga",
     "description": "春樱盛开的清晨古木神社缘侧走廊边，她端坐木廊边缘轻扶朱红和伞仰望漫天飘落的樱花瓣。",
     "outfitId": "bridal_shiromuku",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "iconic",
       "daily"
@@ -37,74 +37,88 @@
       "morning_light"
     ],
     "promptTokens": [
-      "shinto shrine veranda",
-      "engawa",
-      "sitting on veranda",
-      "looking up",
-      "fox ears",
-      "animal ears",
-      "japanese paper parasol",
-      "crimson and white parasol",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "shrine",
+      "japanese temple",
+      "spring",
+      "morning",
       "cherry blossoms",
+      "sakura",
+      "sitting",
+      "engawa",
+      "wooden veranda",
+      "holding umbrella",
+      "red umbrella",
+      "looking up",
+      "looking away",
+      "serene expression",
       "falling petals",
-      "cedar tray",
-      "porcelain sake vessel",
-      "ceremonial cups",
-      "polished dark wood",
-      "raked gravel courtyard",
-      "wooden lattice doors",
-      "stone water basin",
-      "morning dew",
-      "early spring dawn",
-      "luminous sunlight",
-      "cool timber shadows",
-      "tranquil sacred mood",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "fantasy japan"
+      "curved eaves",
+      "vermilion pillar",
+      "hanging lantern",
+      "white gravel",
+      "raked gravel",
+      "bright daylight",
+      "clear sky",
+      "traditional",
+      "elegant",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "blue kimono",
       "modern clothes"
     ],
-    "promptProse": "She sits neatly on the polished dark wood edge of an elevated Shinto shrine veranda, holding the slender bamboo handle of a crimson-and-white Japanese paper parasol while looking upward toward drifting spring cherry blossoms. A small low cedar tray bearing a porcelain sake vessel and two flat ceremonial cups sits beside her on the smooth floorboards. Delicate pink petals scatter across the wood grain, tiny raked pebbles ripple across the courtyard below, and faint morning dew glistens along the edge of the veranda step near her feet. Aged sliding wooden lattice doors and hanging paper talismans line the shaded shrine hall to the left, while gnarled cherry boughs arch above the bright gravel courtyard and stone basin on the right. Luminous dawn light contrasts gently with deep interior timber shadows as petals spiral past in an elevated three-quarter candid wide shot.",
-    "animaCaption": "She sits neatly along the polished wood edge of a shrine veranda, holding a crimson-and-white paper parasol as she looks up at falling blossoms. A low cedar tray holding a porcelain sake vessel and two ceremonial cups rests beside her on the floorboards. Scattered pink petals, neatly raked courtyard gravel, and faint morning dew near her feet soften the timber lines. Shaded wooden lattice doors anchor the left wall, while blossoming cherry trees and a stone water basin brighten the right courtyard. Clear dawn sunlight meets cool hall shadow as petals drift through an elevated three-quarter candid wide shot.",
+    "promptProse": "She sits gracefully along the polished wooden shrine veranda, steadying the long bamboo handle of a vermilion paper umbrella with both hands while gazing serenely upward at drifting cherry blossom petals. Towering overhead, thick gnarled cherry branches burst with luminous pink blooms beneath bright clear morning sky and curved temple eaves. Along both slim flanks, weathered vermilion shrine pillars frame delicate hanging lanterns beside pale courtyard shadows. Below her folded position, smooth pale wooden porch steps meet raked white courtyard gravel dusted lightly with fallen pink petals. Bright cool spring daylight balances warm vermilion wood tones in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests calmly upon an aged shrine veranda, balancing a crimson paper umbrella carefully with both palms while gazing upward through gently falling spring blossoms. Overhanging cherry boughs bloom vividly beneath curved cedar eaves and clear dawn sky overhead. Weathered vermilion pillars border hanging courtyard lanterns smoothly along each edge. Pale raked gravel dusted with petals stretches quietly below under bright morning sun creating a serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.87,
-      0.63
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "crimson-and-white Japanese paper parasol held diagonally above wooden veranda",
+        "caption": "luminous cherry blossom canopy beneath curved temple eaves",
         "bbox": [
-          0.1,
-          0.24,
-          0.48,
-          0.56
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "low cedar tray holding porcelain sake vessel and two ceremonial cups",
+        "caption": "weathered vermilion wooden shrine pillar catching morning sun",
         "bbox": [
-          0.6,
-          0.66,
-          0.84,
-          0.86
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "mossy stone water basin nestled beneath blooming cherry branches in courtyard",
+        "caption": "hanging shrine lantern swaying quietly beside pale mist",
         "bbox": [
-          0.44,
-          0.72,
-          0.86,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "raked white courtyard gravel speckled with pink sakura petals",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

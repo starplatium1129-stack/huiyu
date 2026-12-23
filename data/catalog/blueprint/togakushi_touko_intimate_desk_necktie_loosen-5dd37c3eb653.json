@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_desk_necktie_loosen",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "town_blouse",
@@ -12,82 +12,90 @@
     "title": "户隐憧子 · 黄昏办公桌的卸防小憩",
     "category": "私密温存",
     "description": "黄昏斜阳染红的学生会办公室里，她疲惫而放松地斜倚在宽大办公桌前，双手交叠托住下巴静望桌角茶盏。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "门扉反锁、静谧无人的学生会办公室",
     "action": "坐在皮质办公椅上微微前倾伏向桌面，单手轻揉眉心，另一手搭在摊开的文件边缘，望向斜照夕阳。",
     "timeOfDay": "dusk",
     "lighting": "浓稠的金橘色夕阳斜穿过百叶窗，在深色木桌上投下温暖明暗条纹",
-    "camera": "略高斜侧视角，借助成摞文件与茶具营造私密沉静氛围",
+    "camera": "竖屏略高斜拍抓拍，成摞文件与夕阳斜光营造静谧氛围",
     "mood": "疲惫中的松弛、温柔、夕阳下安静的喘息",
-    "promptProse": "She leans forward gently across a broad mahogany office desk while seated in a cushioned swivel chair, resting near her folded hands as her tired gaze settles toward the glowing blinds. A steaming porcelain teacup on a wooden saucer, stacked student council binders tied with twine, and a heavy brass desk lamp occupy the foreground and midground. Uncapped fountain pens, curling sticky notes, a wooden ink stamp, and scattered proposal sheets bring lived-in density to the glossy blotter. On the left floor-to-ceiling bookshelves lean neatly behind potted ferns, on the right tall vertical blinds cast amber stripes across the floor, and in the background a locked wooden door waits in quiet dusk shadow. Rich golden sunset light cuts sharply across cool mahogany darkness as fine dust drifts softly through the slanted beams, shot from a candid angled three-quarter perspective.",
+    "promptProse": "She sits slightly hunched forward inside the tall leather office chair, pressing one palm softly against her brow while resting the other hand along open document pages and glancing wearily toward the amber sunset. Overhead, high cream acoustic paneling meets dark window trim illuminated deeply by horizontal orange dusk rays. Along the left side, towering stacks of paper folders sit neatly next to a steaming ceramic teacup glowing softly in late sun. Below her leaning forearm, polished mahogany desk grain reflects long diagonal window shadows beside brass pens resting cleanly in a tray. Rich fiery dusk gold balances cool office shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning on desk",
-      "sitting in swivel chair",
-      "resting chin",
-      "looking at window",
-      "off-camera gaze",
-      "soft tired smile",
-      "student council office",
-      "mahogany office desk",
-      "steaming porcelain teacup",
-      "stacked binders",
-      "brass desk lamp",
-      "fountain pens",
-      "sticky notes",
-      "wooden ink stamp",
-      "scattered papers",
-      "tall bookshelves",
-      "potted ferns",
-      "vertical window blinds",
-      "locked wooden door",
-      "golden dusk",
-      "amber light stripes",
-      "deep shadow contrast",
-      "drifting dust motes",
-      "intimate quiet mood",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "office",
+      "student council room",
+      "sunset",
+      "dusk",
+      "sitting",
+      "leather chair",
+      "leaning forward",
+      "rubbing brow",
+      "open documents",
+      "tired expression",
+      "looking away",
+      "paper stacks",
+      "ceramic teacup",
+      "mahogany desk",
+      "brass pen",
+      "amber rays",
+      "cool shadow",
+      "diagonal light",
+      "quiet room",
+      "intimate",
+      "candid",
       "shallow depth of field",
-      "cinematic indoor",
-      "slice of life",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans forward over a mahogany desk from a cushioned chair, resting near folded hands with a tired, soft gaze directed toward the sunlit blinds. A steaming teacup, twine-tied binders, and a brass desk lamp anchor the desktop. Fountain pens, curling sticky notes, a wooden stamp, and scattered sheets clutter the blotter. Tall bookshelves frame the left, vertical blinds stripe the right floor with light, and a closed door sits in dusk shadow behind. Golden sunset rays slice through dark wood shadows and drifting dust from a candid angled view.",
+    "animaCaption": "She rests forward inside a plush office chair, massaging her brow gently with one hand while steadying her other palm on open paperwork and looking sideways toward the golden sunset. Cream office walls darken softly beneath warm horizontal dusk light overhead. Tall paper stacks and a warm ceramic cup gather neatly along the left side. Polished wood desk grain gleams beneath long amber window shadows in this quiet vertical candid framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall vertical window blinds casting golden dusk light stripes on the right",
+        "caption": "warm cream office wall sliced by glowing horizontal dusk light",
         "bbox": [
-          0.06,
-          0.7,
-          0.74,
-          0.96
-        ]
-      },
-      {
-        "caption": "steaming porcelain teacup and brass desk lamp on the mahogany desk corner",
-        "bbox": [
-          0.54,
-          0.04,
-          0.88,
-          0.3
-        ]
-      },
-      {
-        "caption": "twine-tied binders and tall wooden bookshelves framing the left background",
-        "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.5,
-          0.26
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall neat stacks of paper folders catching amber sunbeams",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "steaming ceramic teacup gleaming softly near scattered stationery",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished mahogany desk surface reflecting long diagonal shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

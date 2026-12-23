@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_night_map",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2498,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rena_liechtenauer_after_night_map",
     "characterId": "rena_liechtenauer",
@@ -16,80 +16,90 @@
     "action": "坐在温暖木桌前俯身摊开手绘地图，执笔在空白处画下小圈路线",
     "timeOfDay": "evening",
     "lighting": "暖黄吊灯局部聚焦与室内柔和暗影",
-    "camera": "略高斜俯桌面三分之二广角，前景茶杯微虚",
+    "camera": "略高斜俯桌面三分之二竖屏抓拍，前景茶杯微虚，浅景深",
     "mood": "亲昵期待、温馨烟火气",
-    "promptProse": "She sits bent softly over a scarred pine dining table, steadying the curling corner of a hand-drawn travel map with one palm while looking down intently to sketch small inked route circles along its blank margin. A wooden tray holding two ceramic mugs of warm cocoa and a brass pencil sharpener sits cleanly to the right of the open chart. Short colored pencil stubs, crumbled white eraser dust, tiny folded paper markers, and a vintage brass compass crowd the worn tabletop. On the left, dark dusk settles past lace-trimmed window glass overlooking quiet garden shrubs, while on the right pale kitchen shelves stacked with stoneware bowls glow dimly in the background. Intimate amber pendant lighting shapes rich wooden warmth against cool twilight blue shadows as her pen tip glides gently across textured grain, shot from a slightly elevated candid wide angle.",
+    "promptProse": "She leans warmly over the cozy wooden dining table sketching neat little circle routes onto an open hand-drawn map while gazing intently downward. High above her, warm cream plastered walls frame soft pendant ceiling lights glowing softly over evening home interiors. Along the right edge, a small ceramic teacup steams gently beside a neat wooden coaster and woven placement mat. Across the lower foreground, crisp penciled notebook pages spread neatly next to fine brass drafting pens on warm oak grain. Cozy golden pendant light offsets cool dusk window shadows in a heartfelt vertical capture with shallow depth of field.",
     "promptTokens": [
-      "sitting at dining table",
+      "1girl",
+      "solo",
+      "sitting",
       "leaning forward",
-      "drawing on map",
+      "drawing",
+      "holding pen",
       "looking down",
-      "off-camera gaze",
-      "hand-drawn travel map",
-      "curled paper corner",
-      "ink pen",
-      "colored pencil stubs",
-      "brass compass",
-      "eraser shavings",
-      "ceramic cocoa mugs",
-      "wooden serving tray",
-      "brass pencil sharpener",
-      "scarred pine table",
-      "lace window curtains",
-      "dusk garden shrubs",
-      "stoneware bowls",
-      "warm kitchen shelves",
-      "cozy home interior",
-      "amber pendant light",
-      "cool twilight shadows",
-      "textured paper grain",
-      "intimate warmth",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "map",
+      "sketch",
+      "wooden table",
+      "dining room",
+      "teacup",
+      "steam",
+      "pendant light",
+      "evening",
+      "night",
+      "home",
+      "cozy",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "focused",
+      "peaceful",
+      "domestic",
+      "soft light",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She sits leaning over a cozy wooden dining table holding down a large hand-drawn map, looking downward closely while sketching tiny pencil route loops across an open corner. Two steaming ceramic cocoa mugs and a tiny brass compass rest nearby along the table edge. Colored pencil stubs, curled eraser shavings, and folded paper scraps lie scattered beside the chart. On the left, twilight darkens past soft lace curtains framing quiet bushes, while warm ceramic kitchen shelves fade into soft glow on the right. Golden overhead light creates gentle contrast against cool evening shadows as warm vapor lifts faintly, framed from an elevated candid wide view.",
+    "animaCaption": "She bends calmly across the home wooden table drawing little looped route marks onto a hand-sketched map. Warm hanging pendant bulbs brighten muted cream dining walls overhead in cozy dusk tones. A steaming ceramic cup rests peacefully on the right side while crisp map edges anchor the bottom oak grain. Friendly golden illumination warms quiet evening shadows in an intimate vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
+      0.19,
+      0.06,
       0.87,
-      0.64
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open hand-drawn travel map marked with small inked route circles and compass",
+        "caption": "warm glowing fabric pendant lamp hanging against soft cream wall",
         "bbox": [
-          0.56,
-          0.26,
-          0.88,
-          0.64
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden tray holding two steaming ceramic cocoa mugs along tabletop edge",
+        "caption": "steaming white ceramic teacup resting on a woven coaster",
         "bbox": [
-          0.54,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small round brass pencil holder beside wooden tabletop corner",
+        "bbox": [
           0.66,
-          0.84,
-          0.92
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "soft lace-trimmed window glass overlooking quiet twilight garden foliage",
+        "caption": "hand-drawn paper map spread flat across warm oak table edge",
         "bbox": [
-          0.08,
-          0.04,
-          0.56,
-          0.24
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

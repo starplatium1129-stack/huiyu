@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_late_night_library_shared_study",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1333,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "与同伴并肩坐于书桌旁轻托下巴微红着脸，指尖在书页边缘轻触",
-    "camera": "warm intimate tabletop perspective framed by soaring bookshelves",
+    "action": "她与身旁同伴并肩坐在厚重橡木书桌前，一手轻托下巴，另一手轻按摊开厚重典籍的泛黄书页边缘，眼含浅笑低头安静研读。",
+    "camera": "宽幅横向深夜室内，人物居于画面右侧，左侧延展高耸入顶的胡桃木书架、绿色灯罩台灯与安静皮椅，浅景深温暖厚重。",
     "category": "温柔陪伴",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -18,40 +18,43 @@
     "description": "静谧古老的私人图书室内，只有复古绿罩台灯散发着温暖的光芒。希耶尔与你并肩坐在厚重的木质书桌旁查阅典籍，微风翻动着泛黄的书页。当你们同时伸手去拿同一本词典时，冰凉与温暖的指尖在桌面上轻轻触碰。希耶尔推了推眼镜，侧脸泛着一层浅浅的红晕，嘴角扬起温柔又深情的弧度——「不用急……长夜漫漫，我们还有很多时间，慢慢看吧。」",
     "id": "ciel_late_night_library_shared_study",
     "lighting": "古朴图书馆实木书桌暖黄台灯与高耸书架阴影",
-    "location": "四周高耸书架包围的私人图书室",
+    "location": "四周高耸木质书架包围的私人图书室",
     "mood": "知性温存",
     "negativeTokens": [],
     "outfitId": "casual_knit_sweater_jeans",
-    "promptProse": "Inside a soaring antique private library late at night, she sits close beside a companion at a broad mahogany reading desk glowing under a shaded green banker lamp. Her chin rests softly upon one palm while her cheeks color faintly, watching sideways as her other hand's fingertips gently meet her companion's hand beside an open notebook. Stacks of thick leather-bound volumes, brass bookmarks, fountain pens, and a pair of cooling ceramic teacups arrange symmetrically across the scarred wood blotter. Towering bookcases climb into vaulted dark shadows overhead, punctuated only by distant moonlight tracing a tall mullioned window. Intimate amber light pools softly over aged paper edges, uniting scholarly hush with delicate unspoken affection.",
+    "promptProse": "She sits comfortably beside a companion at a heavy oak study table, cupping her chin lightly in one palm while her other fingertip rests quietly along the open margin of a thick antique book as she reads downward with a soft, warm smile. Worn leather spines, a brass inkwell, and a neat stack of slim notebooks crowd the polished wood near the center of the desk. Across the left half of the chamber, floor-to-ceiling walnut bookshelves climb toward a shadowed balcony reached by a rolling wooden ladder. A glowing green-shaded banker's lamp spreads a tight cozy cone of gold across the textured parchment pages. Warm amber lamp illumination contrasts gently against cool midnight slate shadows lurking in the upper stacks, captured in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "antique private library",
-      "late night study",
-      "broad mahogany desk",
-      "two people",
-      "seated side by side",
-      "chin resting on palm",
-      "fingertips lightly touching",
-      "faint shy blush",
-      "gentle side smile",
-      "off-camera gaze",
-      "shaded green banker lamp",
-      "open study notebook",
-      "leather-bound books",
-      "fountain pen",
-      "cooling ceramic teacups",
-      "towering wooden shelves",
-      "vaulted dark ceiling",
-      "tall mullioned window",
-      "cool midnight moonlight",
-      "amber warm light pool",
-      "intimate tabletop angle",
-      "scholarly hush",
-      "delicate unspoken affection",
-      "aged paper edges",
-      "rich shadow depth",
-      "wood grain texture",
-      "quiet romantic calm",
-      "detailed interior"
+      "1girl",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated together",
+      "chin on hand",
+      "touching book page",
+      "looking down",
+      "warm smile",
+      "library table",
+      "open antique book",
+      "brass reading lamp",
+      "tall bookshelves",
+      "wooden ladder",
+      "leather spines",
+      "inkwell",
+      "stacked notebooks",
+      "night",
+      "private study",
+      "indoor",
+      "warm golden lamp",
+      "cool dark shadows",
+      "cozy contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "parchment texture",
+      "quiet scholarship",
+      "film grain"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -69,8 +72,43 @@
       "angled_composition"
     ],
     "timeOfDay": "深夜",
-    "title": "希耶尔 · 深夜图书馆的指尖相触",
+    "title": "希耶尔 · 深夜图书馆的静谧共读",
     "compositionIntent": "group",
-    "animaCaption": "Late at night in a towering private library, she sits side by side with a companion at a broad mahogany desk bathed in soft desk lamplight. Resting her chin thoughtfully on one hand, she smiles with a faint blush while her fingertips softly brush her companion's across an open notebook. Heavy leather books, fountain pens, and cooling teacups crowd the warm wooden blotter calmly. Endless shelves rise into shadowy vaulted ceilings illuminated faintly by cool moonlight past tall glass panes. Rich amber warmth and quiet silence frame the tender midnight study session."
+    "animaCaption": "A candid wide horizontal night photo shows her seated beside a companion at an expansive oak library table, lightly resting her chin on one hand while her other fingertip traces the edge of an open antique volume. Stacked hardcovers and a classic brass reading lamp share the worn wooden tabletop bathed in golden glow. Towering dark wood bookshelves and a rolling wooden ladder vanish smoothly into quiet darkness along the left wall. Warm honey desk light contrasts cleanly with cool deep shadows among the upper shelves, leaving a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "classic green-shaded brass desk lamp casting warm amber pools",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "stack of aged leather-bound hardcovers resting neatly flat on oak",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall rolling wooden library ladder leaned steadily along upper shelf rail",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

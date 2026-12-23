@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_crimson_bikini_beach_rock",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2736,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "stella_vermillion_crimson_bikini_beach_rock",
     "characterId": "stella_vermillion",
@@ -69,7 +69,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "sparkling tide pool with driftwood and dark mussels on rock",
+        "caption": "sparkling tide pool with driftwood",
         "bbox": [
           0.64,
           0.06,
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "crashing turquoise waves and white ocean foam on the right",
+        "caption": "crashing turquoise waves on the right",
         "bbox": [
           0.24,
           0.65,

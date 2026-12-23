@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_deviluke_palace_princess_throne",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1232,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端坐悬浮水晶王座单手托腮，侧目凝望周围缓缓旋转的全息星图与星海微光。",
     "camera": "elevated three-quarter panoramic wide shot highlighting suspended holographic rings and cosmic depth，宽画幅",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "hovering glass pedestal with glowing carafe and small tools",
+        "caption": "hovering glass pedestal with glowing carafe",
         "bbox": [
           0.58,
           0.62,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "cosmic violet nebula and ringed planet outside glass ribs",
+        "caption": "cosmic violet nebula",
         "bbox": [
           0.04,
           0.02,

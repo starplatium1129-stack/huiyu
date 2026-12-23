@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_wuhwang_hill_spirits",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 21,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hu_tao_wuhwang_hill_spirits",
     "title": "胡桃 · 无妄坡幽火幻舞",
@@ -81,27 +81,27 @@
       {
         "caption": "glowing pale-blue spectral spirit flames orbiting in mist",
         "bbox": [
-          0.24,
-          0.64,
-          0.56,
-          0.86
+          0.21,
+          0.68,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "thick gnarled ancient tree branch draped with moss",
         "bbox": [
-          0.58,
-          0.04,
-          0.96,
-          0.94
+          0.6,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "weathered stone lantern marker beneath crescent moonlight",
         "bbox": [
-          0.12,
-          0.06,
-          0.54,
+          0.21,
+          0.01,
+          0.58,
           0.28
         ]
       }

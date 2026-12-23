@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 92,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_03",
     "title": "鸢一折纸 · 体育馆外长椅的整齐午餐",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open bento box and tea flask on linen mat",
+        "caption": "open bento box",
         "bbox": [
           0.6,
           0.62,
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "brick gymnasium wall and metal bicycle racks",
+        "caption": "brick gymnasium wall",
         "bbox": [
           0.12,
           0.04,

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "murasame_r18_shrine_room_solitary_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1133,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜靠在内殿木质刀架旁，垂眸静听殿外夜风与铜铃微响",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略低的斜侧三分之四广角抓拍，柔焦景深",
+    "camera": "vertical quiet shrine interior framing angled along dark timber pillars and warm altar lanterns",
     "category": "私密探索",
     "characterId": "murasame",
     "coverageTags": [
@@ -25,37 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "spirit_kimono",
-    "promptProse": "She leans softly against a polished cedar column beside a carved wooden sword rack inside a quiet shrine hall, lowering her chin slightly while looking down at the gleaming floor grain. Ceremonial braided ropes and paper zigzags drape across the dark timber altar beside an ornate brass incense burner releasing thin smoke. Small offerings of white rice cakes, a ceramic sake pitcher, and a folded linen cloth rest on a low lacquered stand near the steps. To the left stands a row of dark lacquered display racks holding sheathed blades, while open wooden shutters reveal deep cedar pines and faint drifting fireflies to the right. Warm crimson lantern light contrasts softly against cool indigo night shadows as fragrant smoke curls upward, captured from a low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She leans softly against a carved timber dais in the quiet sanctuary, lowering her gaze thoughtfully while listening to night breezes stir outside the wooden eaves. High overhead, aged shrine rafters hold crisp white folded paper streamers gently swaying through dim lantern smoke. To her left, a dark lacquered wooden sword stand sits calmly atop an elevated altar platform beside a hanging bronze bell. Below her feet, polished cypress floorboards catch faint pools of amber radiance fading into quiet corners. Warm candlelight tones mingle with deep cool night indigo in a reverent vertical candid view softened by shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
-      "resting near rack",
+      "1girl",
+      "solo",
+      "leaning",
       "looking down",
-      "quiet shy expression",
-      "shrine inner chamber",
-      "wooden sword rack",
-      "polished cedar column",
-      "braided shrine rope",
-      "paper zigzags",
-      "brass incense burner",
-      "curling smoke",
-      "lacquered offering stand",
-      "ceramic pitcher",
-      "folded linen cloth",
-      "dark timber floor",
-      "open wooden shutters",
-      "cedar trees outside",
-      "drifting fireflies",
-      "crimson paper lanterns",
-      "warm amber glow",
-      "cool indigo shadows",
-      "ancient shrine",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
+      "serene face",
+      "quiet listening",
+      "shrine interior",
+      "wooden dais",
+      "lacquered stand",
+      "bronze bell",
+      "paper streamers",
+      "cypress floor",
+      "cedar pillars",
+      "dark rafters",
+      "paper lantern",
+      "warm candlelight",
+      "cool night blue",
+      "traditional shrine",
+      "shadows",
+      "calm mood",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "mystic midnight"
+      "blurred background",
+      "photo background",
+      "atmospheric lighting",
+      "nocturnal quiet",
+      "soft focus",
+      "reverent stillness",
+      "wooden texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -69,39 +72,48 @@
     ],
     "timeOfDay": "深夜",
     "title": "神刀陈列室的幽夜低语",
-    "animaCaption": "She leans against a polished cedar pillar beside a wooden sword rack, looking down quietly at the glossy timber floor. Braided shrine ropes, paper talismans, and a smoking brass incense burner occupy the altar foreground. Lacquered offering stands hold rice cakes, a ceramic pitcher, and folded linen cloth. Dark display racks line the left wall while open shutters overlook shadowed cedar trees to the right. Warm crimson lantern glow contrasts with cool blue darkness in a low-angle three-quarter wide shot.",
+    "animaCaption": "She rests lightly beside a raised wooden shrine platform, eyes cast peacefully downward while taking in the quiet night wind echoing past the sanctuary eaves. Carved timber beams rise high beneath hanging paper charms. A dark lacquered display stand and an aged bronze bell occupy the left side of the hushed hall. Glossy cypress planks ground the lower edge under soft amber lantern glow, forming a tranquil vertical composition with deep blurred shadows. Silent lantern embers cast gentle golden rims along dark timber grain throughout the peaceful sanctuary.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "carved wooden sword rack holding sheathed blades",
+        "caption": "carved dark shrine rafters draped with white folded paper streamers",
         "bbox": [
-          0.34,
-          0.06,
-          0.8,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass incense burner with curling smoke",
+        "caption": "lacquered wooden sword stand resting quietly upon a raised dais",
         "bbox": [
-          0.56,
-          0.68,
-          0.84,
-          0.88
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "open wooden shutters overlooking dark pines",
+        "caption": "aged bronze hanging bell suspended silently beside dark cedar posts",
         "bbox": [
-          0.08,
-          0.68,
-          0.56,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished cypress sanctuary floor reflecting faint warm lantern pools",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

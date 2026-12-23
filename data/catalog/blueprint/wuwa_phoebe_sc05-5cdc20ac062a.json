@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3305,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "蹲在野花草坡伸手轻抚可爱小声骸，开心大笑",
+    "action": "轻盈蹲在开满白黄野花的草坡上，伸手温柔轻抚一只乖巧小生灵的头顶，露齿开心大笑",
     "adult": false,
-    "animaCaption": "Crouching in a breezy wildflower meadow overlooking the sparkling blue sea, she gently pets a small fluffy creature with a radiant, happy smile.",
-    "camera": "全身镜头，广角海岸花海构图",
+    "animaCaption": "A woman crouches joyfully on a windswept coastal meadow, reaching out gently to pet a tiny round creature nestled among wild daisies while laughing warmly downward. Thick patches of white and yellow wildflowers ripple across the grassy slope near pale weathered stones. Far beyond the bluff, sparkling turquoise water stretches out toward soft hazy headlands under a bright blue sky. Golden afternoon sunlight contrasts vividly with crisp ocean blues in candid wide framing with shallow depth of field.",
+    "camera": "横向宽幅自然平视偏低，浅景深虚化远处碧海与白帆，暖金午后阳光对比清透天蓝",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
@@ -29,25 +29,43 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "meadow_pilgrim_sundress",
-    "promptProse": "On a sun-kissed coastal meadow carpeted with blue and white wildflowers, Phoebe wears an embroidered linen pilgrim dress and straw bonnet, kneeling to gently pet a friendly little Echo creature.",
+    "promptProse": "She crouches playfully amid swaying meadow grasses with one palm bracing her knee, reaching her other hand gently to pet the rounded head of a small fluffy creature resting happily beside her, her bright laughing gaze turned downward toward it. Clusters of white daisies and pale buttercups ripple across the rolling coastal slope, dotted with weathered limestone pebbles and curved turf ridges. Beyond the cliff edge, sparkling turquoise ocean waves stretch outward toward distant rocky headlands softened by sunlit sea haze. High above the sunlit hillside, feathery white clouds drift lazily across a brilliant cerulean sky touched by a crisp salt breeze. Warm golden afternoon sun glows over the vibrant meadow against cool crisp coastal blues, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "long hair",
-      "white dress",
-      "floral embroidery",
-      "straw hat",
-      "leather bag",
-      "crouching",
-      "petting small white creature",
-      "happy smile",
-      "wildflower meadow",
-      "coastal cliff",
-      "blue ocean",
-      "white clouds",
-      "afternoon",
-      "bright sunlight",
-      "full body"
+      "coastal meadow",
+      "wildflowers",
+      "crouching playfully",
+      "petting creature",
+      "white daisies",
+      "buttercups",
+      "turquoise ocean",
+      "cliff slope",
+      "bright laugh",
+      "happy expression",
+      "sea breeze",
+      "sunny afternoon",
+      "rocky headland",
+      "blue sky",
+      "fluffy clouds",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "crouching",
@@ -62,6 +80,41 @@
       "full body"
     ],
     "timeOfDay": "下午",
-    "title": "菲比 · 海岬野花草坡抚摸小声骸"
+    "title": "菲比 · 海岬野花草坡抚摸小声骸",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sparkling turquoise ocean bay framed by distant cliffs",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dense patch of white daisies beside pale limestone pebbles",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a streak of feathery white clouds across a cerulean sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

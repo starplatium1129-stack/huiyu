@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_battle_dress_stream_crossing",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3945,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
     "id": "ikaros_battle_dress_stream_crossing",
     "characterId": "ikaros",
@@ -12,32 +12,48 @@
     "title": "伊卡洛斯 · 溪水刚漫过第二块石头",
     "category": "郊外踏查",
     "description": "溪水没过第二块踏石，只露出浅浅的轮廓。伊卡洛斯把重心留在第一块石头上，张开双臂，伸脚去碰水里的下一块。那一点涟漪还没散开，白粉裙的下摆和胸甲都映在脚边。",
-    "location": "林缘的浅溪",
-    "action": "张开双臂保持平衡，伸脚试探前面的踏石",
+    "location": "林缘日光透落的浅溪",
+    "action": "屈膝蹲低在溪畔扁石上，伸出右手轻探清凉溪面，目光专注落在漫过石缘的涟漪上",
     "timeOfDay": "上午",
     "lighting": "树间散光与水面反亮",
-    "camera": "breezy back-side slightly high three-quarter full-body stream angle clearly showing dry and submerged stepping stones",
+    "camera": "平视偏低宽画幅取景，溪面碎光虚化，浅景深，电影景深",
     "mood": "专注",
     "promptTokens": [
+      "1girl",
       "solo",
-      "shallow forest stream",
-      "stepping stones",
-      "standing on stone",
-      "arms outstretched balancing",
-      "testing submerged stone",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "kneeling",
+      "crouching",
+      "leaning forward",
       "looking down",
-      "calm focused expression",
-      "morning",
-      "dappled sunlight",
-      "sparkling water ripples",
-      "from behind",
-      "slightly high angle",
-      "three-quarter back view",
-      "full body",
-      "depth of field"
+      "looking away",
+      "touching water",
+      "hand on rock",
+      "calm expression",
+      "gentle pose",
+      "shallow stream",
+      "clear water",
+      "stepping stones",
+      "river pebbles",
+      "water ripples",
+      "mossy boulder",
+      "lush ferns",
+      "forest edge",
+      "cedar trees",
+      "morning sunlight",
+      "dappled light",
+      "woodland mist",
+      "warm cool contrast",
+      "natural lighting",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Captured from a clear back-side slightly elevated three-quarter full-body perspective above a shallow forest stream, Ikaros pauses on a dry stepping stone in her white-and-pink combat dress with arms out for balance as one foot tests the submerged rock ahead.",
-    "animaCaption": "Captured from a clear back-side slightly elevated full-body angle above the sunlit brook, she steadies her weight on a dry stepping stone extending both arms while testing the submerged next stone with her toe.",
+    "promptProse": "She kneels carefully on a flat mossy boulder along the creek bank, balancing with one palm braced on dry granite while dipping her other fingertips toward the clear flowing current. Smooth river pebbles shimmer beneath shallow ripples that curl around rounded stepping stones across the channel. Lush ferns, drooping willow fronds, and damp bark roots frame the sunlit gravel shore on the opposite side. Beyond the clearing, layered cedar trunks filter bright morning mist into soft golden shafts. Warm dappled sunlight contrasts with cool turquoise water reflections in a candid wide horizontal view with shallow depth of field.",
+    "animaCaption": "Kneeling gently on a flat riverside stone, she braces one hand on warm rock and reaches her fingertips toward clear shallow water while watching expanding ripples. Pale smooth pebbles glisten brightly beneath cool stream currents weaving between rounded stepping boulders. Dense green ferns and damp roots line the quiet shaded opposite bank beneath tall cedar trees. Crisp morning sunlight breaks softly through woodland leaves against cool shaded water in a wide candid frame with soft bokeh.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -48,7 +64,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x1024",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shallow_stream",
       "stepping_stones",
@@ -61,6 +77,41 @@
       "three_quarter_view",
       "looking_down",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "smooth stepping boulder",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "green woodland fern",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sunlit cedar canopy",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

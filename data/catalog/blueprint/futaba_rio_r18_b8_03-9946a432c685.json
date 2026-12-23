@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_r18_b8_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 70,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "futaba_rio_r18_b8_03",
-    "title": "双叶理央 · 准备室百褶裙挂钩脱落的整理事故",
+    "title": "双叶理央 · 准备室柜旁的慌乱回眸",
     "category": "更衣事故",
     "characterId": "futaba_rio",
     "description": "在整理高处器材时，裙钩被铁架挂住直接撕裂。理央一手撑在仪器柜上，百褶裙直接崩开垂落在一侧，黑色连裤袜被刮出一条长长的破洞，露出雪白饱满的臀肉与内裤侧边。她惊慌失措地回头，另一手护住胸前——「梓川！把手机收起来！……要是敢传到网络上……我绝对会杀了你！」",
-    "location": "物理准备室·放学后",
-    "action": "一手撑仪器柜前倾回眸，另一手护住胸前，裙钩被铁架勾裂，惊慌羞赧",
+    "location": "放学后的安静物理准备室仪器柜旁",
+    "action": "单手扶稳冰凉金属仪器柜侧沿略微前倾，另一手轻按散落的实验记录夹，慌张羞赧地侧首望向半掩门缝透入的夕照",
     "timeOfDay": "afternoon",
     "lighting": "late-afternoon window light across the equipment cabinet and shelf bracket",
-    "camera": "cowboy shot, eye level",
+    "camera": "竖幅贴近紧张构图，窗外琥珀夕辉与室内仪器冷青阴影对照，浅景深虚化",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,25 +30,42 @@
       "torn_clothes",
       "torn_pantyhose"
     ],
-    "promptProse": "She steadies one hand on the equipment cabinet and holds the other against her chest after the skirt hook snags on a shelf bracket. Looking back through her glasses, she blushes under the late-afternoon room light.",
+    "promptProse": "She leans awkwardly forward beside the tall storage rack, steadying one hand firmly on the cool metal edge while clutching a plain closed folder gently against herself with a flustered side glance off-frame. Overhead, a high frosted transom window burns softly amber with slanted late afternoon rays pouring down across tiled ceilings. At the lower left, a dark brushed metal cabinet door catches faint chilly slate-blue reflections along its sharp trim. At the lower right, a clear glass laboratory beaker rests undisturbed upon a dark slate bench corner glowing faintly. Intense golden after-school sunlight clashes cleanly against cool teal-grey lab shadows, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "white blouse",
-      "adult",
-      "glasses",
-      "torn navy pleated skirt",
-      "torn black pantyhose",
-      "lace panties",
-      "bent over",
-      "looking back",
-      "blush",
-      "equipment cabinet",
-      "storage room",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "leaning forward",
+      "flustered expression",
+      "side glance",
+      "off-frame gaze",
       "hand on cabinet",
-      "hand on chest",
-      "afternoon light"
+      "closed folder",
+      "metal cabinet",
+      "frosted transom",
+      "glass beaker",
+      "slate bench",
+      "prep room",
+      "after school",
+      "amber sunset",
+      "cool teal shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "tense mood",
+      "clean geometry",
+      "glass reflection",
+      "quiet hallway",
+      "soft glow",
+      "school lab",
+      "afternoon",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -61,6 +78,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "The skirt hook catches on a shelf bracket as she looks back."
+    "animaCaption": "She leans slightly forward beside a metal storage cabinet in a quiet physics prep room after school, gripping the cool shelf rim with one hand while pressing a plain closed folder close with a flustered sideward glance off-frame. Above, a frosted transom glows warm orange from fading sun. Below left sits dark brushed metal trim; below right, a clear glass beaker rests on a slate bench. Amber twilight meets cool teal shadows in vertical candid framing and softly blurred background details.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "high frosted classroom transom glowing warm orange",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark brushed metal cabinet door edge cleanly",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glass lab beaker resting neatly on tabletop",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_granary_seed_sorting",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 707,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shu_arknights_granary_seed_sorting",
     "characterId": "shu_arknights",
@@ -75,35 +75,35 @@
     "animaCaption": "Leaning gently over slanted wooden crates at a weekend fruit stall, she looks down smiling calmly while inspecting a ripe blushing peach in her hands. Neighboring crates overflow with fresh peaches, green grapes, and cherry tomatoes beside handwritten cardboard price signs, a digital scale, a canvas tote bag, and rolled produce bags. Sunlit market stalls stretch down the morning lane to the left while stacked plastic crates and cardboard boxes sit in the shaded interior on the right. Filtered morning daylight illuminates the fresh produce against soft canopy shade, framed from a slightly elevated three-quarter candid angle.",
     "mossCharacterBox": [
       0.09,
-      0.5,
+      0.46,
       0.98,
-      0.92
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Slanted wooden market crates brimming with ripe pink peaches, green grapes, and handwritten cardboard price signs.",
+        "caption": "Slanted wooden market crates brimming with ripe pink peaches, green grapes.",
         "bbox": [
-          0.5,
-          0.06,
-          0.96,
-          0.52
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Full canvas shopping tote beside a compact digital produce scale and a roll of thin plastic bags on the stall edge.",
+        "caption": "Full canvas shopping tote beside a compact digital produce scale.",
         "bbox": [
-          0.64,
-          0.34,
-          0.98,
-          0.62
+          0.51,
+          0.8,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "Stacked collapsible plastic fruit crates and folded cardboard boxes in the shaded stall recess.",
+        "caption": "Stacked collapsible plastic fruit crates.",
         "bbox": [
-          0.22,
-          0.78,
-          0.78,
+          0.03,
+          0.8,
+          0.49,
           0.99
         ]
       }

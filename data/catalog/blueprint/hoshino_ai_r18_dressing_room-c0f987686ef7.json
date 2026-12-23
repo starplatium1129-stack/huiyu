@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_r18_dressing_room",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 960,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "斜倚在玻璃门框旁手持冰镇柑橘玻璃杯，侧头望向湛蓝天际与轻风吹拂的绿植",
+    "action": "斜倚在玻璃门框旁手持冰镇柑橘玻璃杯，侧头望向湛蓝天际与轻风吹拂的绿植。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "微低斜三分之二广角构图，明亮清爽通透景深",
+    "camera": "竖构图侧面平拍，高远晴空与玻璃反光向上延伸，浅景深虚化阳台绿植。",
     "category": "成人",
     "characterId": "hoshino_ai",
     "coverageTags": [],
@@ -23,37 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_balcony_blouse",
-    "promptProse": "She leans lazily against a sunlit sliding glass balcony door frame high above the city, holding a chilled glass of pale citrus water while looking sideways toward drifting bright clouds. On a small white iron bistro table rest a folded glossy magazine, ceramic coasters, and a potted lavender bush swaying softly in the breeze. Tiny condensation droplets, dappled leaf patterns, and crisp warm sunlight bands cross the pale terrace tiles near her feet. Sheer indoor curtains billow softly on the left side, sleek steel terrace railings frame the right, and an endless cerulean sky stretches far across the bright distant skyline. Brilliant midday sunlight sparkles through clear glass against cool indoor shadows in a low-angle candid three-quarter wide shot.",
+    "promptProse": "Leaning relaxedly against the sleek sliding glass door frame, she holds a tall frosted glass of chilled citrus drink in one hand while turning her cheerful head sideways toward the breezy blue sky. High above her, a vast cloudless cerulean sky crowns the airy upper balcony edge bathed in pure daylight. Clear indoor glass reflections run along the left frame, mirrored on the right by swaying green terrace foliage catching crisp sunlight. Along the bottom edge, warm sunlit composite wood decking radiates bright afternoon tone. Warm golden sunlight plays vividly against crisp cool sky blue in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
       "leaning on doorframe",
-      "looking to the side",
-      "off-camera gaze",
-      "sliding glass door",
-      "citrus water glass",
-      "condensation beads",
-      "white bistro table",
-      "folded magazine",
-      "ceramic coasters",
-      "potted lavender",
-      "terrace tiles",
-      "sheer curtains",
-      "steel railing",
+      "looking away",
+      "holding citrus glass",
+      "iced drink",
+      "cheerful smile",
+      "relaxed poise",
+      "sunny terrace",
+      "glass sliding door",
       "cerulean sky",
-      "bright clouds",
-      "distant skyline",
-      "sunlit balcony",
-      "midday sunlight",
-      "cool indoor shade",
-      "gentle breeze",
-      "sparkling glass",
-      "airy atmosphere",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "balcony foliage",
+      "potted plant",
+      "wood decking",
+      "afternoon breeze",
+      "warm sunshine",
+      "cool blue sky",
+      "crisp daylight",
+      "airy mood",
+      "soft contrast",
+      "clear glass",
+      "refreshing energy",
+      "natural light",
+      "candid moment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "balcony",
@@ -68,39 +71,48 @@
     ],
     "timeOfDay": "白天",
     "title": "星野爱 · 晴空露台的午后微风",
-    "animaCaption": "She leans against a sunlit sliding glass terrace door frame, holding chilled citrus water while looking sideways at bright drifting clouds. A folded magazine, ceramic coasters, and potted lavender sit on a white iron bistro table. Condensation beads and sunlit bands scatter across the pale balcony tiles. Billowing sheer curtains soften the left, steel railings frame the right, and cerulean sky fills the rear. Bright midday sun sparkles through glass in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans casually against a tall glass terrace door frame, holding a chilled citrus glass lightly in one hand while looking happily sideways toward the clear blue sky. Overhead, bright cloudless cerulean fills the open balcony expanse. Crisp glass reflections line the left edge, balanced by sunlit green potted foliage swaying along the right rail. Warm composite wood decking spans the bottom border. Radiant golden sunshine contrasts cool sky blue in a vertical candid frame with gentle blur.",
     "mossCharacterBox": [
-      0.19,
-      0.34,
-      0.85,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "sheer white curtains billowing indoors",
+        "caption": "Vast cloudless cerulean afternoon sky above the terrace",
         "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.78,
-          0.27
-        ]
-      },
-      {
-        "caption": "white iron bistro table with lavender pot",
-        "bbox": [
-          0.56,
-          0.62,
-          0.86,
-          0.88
-        ]
-      },
-      {
-        "caption": "cerulean sky over bright city skyline",
-        "bbox": [
-          0.08,
-          0.66,
-          0.48,
+          0.26,
           0.97
+        ]
+      },
+      {
+        "caption": "Sleek sliding glass terrace door reflecting bright sky light",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "Breezy green potted foliage glistening in warm sunlight",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "Warm sunlit composite wood terrace decking planks",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

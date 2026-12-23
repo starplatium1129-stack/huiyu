@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3267,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sorasaki_hina_lingerie_whisper",
     "characterId": "sorasaki_hina",
-    "title": "空崎日奈 · 公文重压后的羽翼卸防",
+    "title": "空崎日奈 · 公文重压后的深夜小憩",
     "category": "私密内衣",
-    "action": "疲惫地坐在宽大办公椅里，双手枕在桌沿轻伏脸颊，巨大漆黑羽翼放松垂落在地板旁，柔和微光映亮疲惫却依恋的眼眸。",
-    "location": "行政办公桌后，桌面上整齐码放着成堆文件",
+    "action": "疲惫地坐在宽大办公椅里，双手枕在桌沿轻伏脸颊，柔和微光映亮疲惫眼眸",
+    "location": "行政办公桌后，整齐码放成堆文件",
     "timeOfDay": "凌晨四点全校熄灯时分",
     "lighting": "台灯散发出昏暗柔和的暖黄光芒，将小巧面颊与巨大黑翼的边缘镀上一圈金边",
-    "camera": "quiet horizontal framing across neatly stacked paper piles toward the shadowed office desk at pre-dawn",
+    "camera": "竖屏黎明前斜侧抓拍，人物居右伏案休憩，左侧高叠公文与暗影层次分明",
     "mood": "背负一校安危的幼小统领的极致疲惫，唯独在老师面前展现的柔弱依赖",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "格黑娜风纪委员会最高行政办公室，桌面上堆积如山的处分文件被整齐码放。坐在办公桌后的大皮椅里，巨大漆黑的恶魔羽翼疲惫地垂拖在地板上，双手枕在桌沿埋着小脸，看到老师走近，头顶的紫色光环微微亮起，委屈又依恋地抬眸。 她微微抬眸轻语——“老师……好累啊。今晚……文件已经全部批完了。能让我……在你的怀里睡一会儿吗？”",
     "outfitId": "violet_chiffon_babydoll",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,36 +41,40 @@
       "high_angle"
     ],
     "promptTokens": [
-      "silent administrative office",
-      "pre-dawn blue hour",
-      "seated in leather swivel chair",
-      "arms crossed on desk",
-      "cheek resting on arms",
-      "large dark feathered wings",
-      "faint glowing violet halo",
-      "sleepy tender gaze",
-      "off-camera gaze",
-      "gazing toward office doorway",
-      "tall neat document stacks",
-      "heavy mahogany office desk",
-      "green-shaded banker lamp",
-      "ceramic lukewarm teacup",
-      "tall window blinds",
-      "cool pre-dawn streaks",
-      "warm dim desk glow",
-      "deep quiet fatigue",
-      "fragile serene rest",
-      "horizontal desk framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "office chair",
+      "resting head",
+      "folded arms",
+      "looking away",
+      "tired expression",
+      "office desk",
+      "pre-dawn",
+      "document stacks",
+      "brass lamp",
+      "fountain pen",
+      "open logbook",
+      "dark window",
+      "cool blue dawn",
+      "warm amber glow",
       "shallow depth of field",
-      "tactile feather texture",
-      "rich polished wood",
-      "peaceful after-hours hush",
-      "soft amber cool contrast",
-      "grounded relaxed weight"
+      "soft bokeh",
+      "quiet exhaustion",
+      "late night",
+      "candid framing",
+      "hushed room",
+      "polished wood",
+      "soft shadows",
+      "gentle mood",
+      "peaceful rest"
     ],
     "negativeTokens": [],
-    "promptProse": "She slumps wearily yet peacefully inside a spacious leather swivel chair behind a heavy mahogany office desk at four in the morning. Folding both arms along the desk blotter to cushion her tired cheek, she lets her expansive dark feathered wings droop heavily toward the floor. A soft pale-violet halo glimmers faintly above her head as her gentle, slightly vulnerable eyes look off-camera toward the quiet office doorway. Tall neat towers of stamped documents, a dim green banker lamp, and a lukewarm teacup crowd the polished desktop foreground. Deep pre-dawn silence washes through tall shuttered blinds behind her, honoring a fragile moment of rest after endless duty.",
-    "animaCaption": "She sits exhausted inside a wide dark leather desk chair behind towering stacks of paperwork in a silent pre-dawn office. Cushioning her cheek gently on crossed arms across the mahogany edge, she relaxes her vast dark wings downward to rest. Her glowing violet halo pulses subtly as sleepy tender eyes glance off-camera toward the shadowed room entrance. A warm green-shaded desk lamp, brass inkstand, and neatly bundled files frame the dimly lit workspace. Cool blue early morning light slips faintly between window blinds, soothing heavy fatigue with hushed serenity.",
+    "promptProse": "She rests wearily inside a large padded office chair behind the expansive wooden desk, folding both arms softly along the cool surface to cushion her cheek while her tired gaze settles calmly sideways across the quiet room. High above, tall dark windows reveal the faint cobalt blue tint of pre-dawn creeping quietly over shadowed office molding. To the left, towering neat stacks of paperwork folders stand sentinel beside a dimmed brass desk lamp radiating subtle golden warmth. Down along the foreground desk edge sit a worn fountain pen resting atop an open logbook and a half-finished cool teacup. Warm amber lamp glow offsets cold slate-blue dawn window light in an empathetic vertical candid composition softened by gentle shallow depth of field.",
+    "animaCaption": "She leans tiredly in a wide office chair after long hours of work, resting her cheek gently over folded arms along the desk rim while looking softly aside in quiet exhaustion. Pre-dawn indigo sky shows through tall windows overhead across hushed dark office walls. At left rise tall neat stacks of document folders beside a resting fountain pen and open logbook on polished timber. Warm dim lamp light balances cool early morning blues in a tender vertical candid scene with soft shallow depth of field.",
     "nsfwTokens": [
       "purple nightgown",
       "babydoll",
@@ -84,37 +88,46 @@
     "nsfwProse": "She wears a deep violet sheer double-layer chiffon babydoll slip tailored with an open back for her wings, a tiny black satin chest bow, and a ruffled hem.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.72
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall neat document stacks",
+        "caption": "dark pre-dawn office window",
         "bbox": [
-          0.34,
-          0.04,
-          0.88,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall stacked paperwork folder",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "green banker desk lamp",
+        "caption": "resting metal fountain pen",
         "bbox": [
-          0.24,
-          0.74,
-          0.62,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "mahogany desk surface",
+        "caption": "polished dark wood desk edge",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

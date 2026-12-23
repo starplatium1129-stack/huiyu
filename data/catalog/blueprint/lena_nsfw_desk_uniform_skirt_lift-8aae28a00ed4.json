@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_desk_uniform_skirt_lift",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 1362,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "俯身倚桌，一手够背后卡住的拉链，另一手留在裙内",
+    "action": "安静坐在宽大原木办公桌前微微前倾，一手轻撑桌沿另一手轻抚摊开的纸质地图，垂眸专注审阅",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, side three-quarter view",
+    "camera": "竖屏办公室侧角抓拍，暖绿台灯与冷蓝夜幕对比鲜明",
     "category": "成人私密",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -20,28 +20,45 @@
     "id": "lena_nsfw_desk_uniform_skirt_lift",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "桌面台灯暖光在军装布料与白皙肌肤上勾勒油亮水光",
-    "location": "指挥办公室原木长桌前",
+    "location": "窗外夜色沉沉的指挥办公室原木长桌前",
     "mood": "更衣事故、羞耻悸动",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "official_republic_military_uniform",
-    "promptProse": "Adult Lena leans over the map desk with one hand reaching for the jammed back zipper and the other beneath her skirt; her uniform collar has loosened around her chest. The warm desk lamp lights the map and her loose silver hair.",
+    "promptProse": "She sits intently before a broad polished timber desk, leaning forward slightly with one palm braced on the edge while her other fingertips trace across an unfurled paper map, her gaze lowered in quiet focus. Above her, tall vertical windowpanes open onto a deep slate-blue midnight skyline framed by dark wooden casing. To the left, a classic brass banker lamp with a deep green glass shade casts warm focused pools over neat folder stacks. Beneath the desk panel, dark hardwood planks recede in soft shadow beside the turned legs of her chair. Warm amber desk illumination contrasts sharply with cool night glass in a crisp vertical candid angle shaped by shallow depth of field.",
     "promptTokens": [
-      "blue military uniform",
-      "stuck zipper",
-      "breast slip",
-      "white thighhighs",
-      "skirt lift",
-      "hand under clothes",
-      "bent over",
-      "map",
-      "desk",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "office desk",
       "leaning forward",
-      "desk lamp",
-      "warm lighting",
-      "cowboy shot"
+      "looking down",
+      "paper map",
+      "command office",
+      "late night",
+      "banker lamp",
+      "green shade",
+      "warm light",
+      "cool blue night",
+      "tall window",
+      "wood paneling",
+      "document folder",
+      "hardwood floor",
+      "focused expression",
+      "shallow depth of field",
+      "soft bokeh",
+      "color contrast",
+      "quiet study",
+      "amber glow",
+      "vintage interior",
+      "candid framing",
+      "serious mood",
+      "night work"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -56,8 +73,52 @@
       "white_thighhighs"
     ],
     "timeOfDay": "深夜",
-    "title": "芙拉蒂蕾娜 · 军官桌前的拉链卡壳事故",
+    "title": "芙拉蒂蕾娜 · 深夜办公桌的卷宗微光",
     "nsfwTokens": [],
-    "animaCaption": "One hand reaches for the jammed back zipper above the map desk."
+    "animaCaption": "She sits focused at a wide wooden desk during the quiet night, leaning gently forward with one hand resting on the rim and the other tracing a spread paper map, eyes lowered to her work. Tall glass panes rise overhead into deep cobalt night skies framed by dark timber molding. At left, a vintage green-shaded desk lamp illuminates neatly stacked document folders above shadowed hardwood floorboards. Warm focused pools balance cool blue city twilight in a poised vertical candid scene with gentle background blur.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark office window",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "vintage green-shaded banker lamp",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked manila document folder",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "shadowed hardwood office floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

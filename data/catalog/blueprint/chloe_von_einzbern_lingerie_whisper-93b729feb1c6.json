@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3342,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chloe_von_einzbern_lingerie_whisper",
     "characterId": "chloe_von_einzbern",
@@ -14,7 +14,7 @@
     "location": "铺着软绒地毯的温馨卧室大床床尾",
     "timeOfDay": "午夜",
     "lighting": "月光从阳台飘窗射入，在深粉镂空蕾丝吊带与诱惑古铜肌肤上勾勒出惹火的银亮高光",
-    "camera": "playful low horizontal framing right above the soft carpet edge showing cascading hair and cozy midnight bed",
+    "camera": "竖构图低角度微侧近景，捕捉床尾垂发与软绒地毯层次",
     "mood": "魅惑挑逗、小恶魔玩味、令人心惊肉跳的索求",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "伊莉雅房间午夜的突袭。小黑（克洛伊）换上一套深粉色镂空绑带透视蕾丝吊带睡衣，毫无顾忌地倒挂在床尾。深红色的长发如瀑布般垂落在地板上，古铜色的肌肤在月光下泛着光泽。她坏笑着伸出舌尖轻舔干渴的唇角，抬起小手轻轻拽住你的睡衣领带，琥珀色的双瞳闪烁着狡黠而热烈的魔力光芒——「哈啊……御主，真是让我好等呢。今天一整天都没有好好补充魔力，身体都开始发烫了哦？现在……准备好接受小黑的‘特别补给’了吗♡」",
     "outfitId": "fuchsia_harness_babydoll",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,36 +37,40 @@
       "succubus_playful"
     ],
     "promptTokens": [
-      "cozy warm bedroom",
-      "midnight playful mood",
-      "reclining on bed foot",
-      "head resting over edge",
-      "cascading reddish-brown hair",
-      "mischievous gentle smirk",
-      "bright golden eyes",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "lounging on bed",
+      "foot of bed",
+      "cascading hair",
+      "head tilted back",
+      "playful smile",
       "off-camera gaze",
-      "gazing at moonlit window",
-      "plush wide mattress",
-      "scattered soft throw pillows",
-      "folded checkered quilt",
-      "thick cream floor rug",
-      "drawn pale window curtains",
+      "night window",
+      "cozy bedroom",
+      "midnight",
+      "ceiling molding",
+      "moonlit wall",
+      "padded footboard",
+      "cream shag rug",
+      "hardwood planks",
       "cool silver moonlight",
-      "warm low nightlight glow",
-      "spirited relaxed pose",
-      "dreamy nocturnal comfort",
-      "low horizontal framing",
+      "warm amber shadow",
       "shallow depth of field",
-      "silky hair drape",
-      "tactile plush bedding",
-      "warm cool light balance",
-      "playful quiet energy",
-      "soft bedroom shadows",
-      "natural upside-down lounge"
+      "candid portrait",
+      "low angle",
+      "mischievous charm",
+      "soft texture",
+      "relaxed lounge",
+      "quiet night",
+      "clean framing",
+      "airy hair flow"
     ],
     "negativeTokens": [],
-    "promptProse": "She lounges playfully on her back across the plush foot of a broad cushioned bed inside a warm cozy bedroom deep at night. Letting her head dip softly over the mattress edge, her long reddish-brown hair spills downward like a silken curtain hovering above the rug. One hand rests cheekily behind her head as a mischievous grin curves her lips while her golden eyes glance sideways off-camera toward the moonlit window. Scattered throw pillows, a soft checkered quilt, and plush cream carpeting border the lively relaxed composition. Cool midnight moonlight crosses softly with warm low nightlight glow, turning a playful upside-down lounge into a spirited nocturnal portrait.",
-    "animaCaption": "She reclines playfully upside down across the foot of a soft wide bed in a quiet dimly lit bedroom at night. Long reddish-brown hair cascades smoothly over the mattress border nearly touching the thick plush floor rug below. With a cheeky playful smirk, her bright eyes glint sideways off-camera toward pale blue moonlight slipping through curtains. Fluffy scattered cushions, a cozy folded quilt, and warm wooden floorboards frame the relaxed room corner. Soft amber nightlight meets cool silver lunar rays, balancing spirited teasing energy with dreamy midnight comfort.",
+    "promptProse": "She lounges playfully across the cushioned foot of the bed with her head tilted slightly back so her long reddish-brown hair cascades down toward the plush floor rug, curving her lips into a mischievous smile as her gaze drifts calmly toward the night window. Overhead, quiet pastel ceiling moldings reflect faint silver moonbeams coming from high window glass. Soft bedroom wall shadows stretch gently downward behind the padded footboard curve. Below her cascading locks, deep shag cream rug fibers rest smoothly across warm hardwood floorboards near the lower frame edge. Cool silver moonlight offsets warm dusty amber bedroom shadows at a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Lounging lazily across the foot of the bed, she tilts her head slightly back so her long hair drapes above the plush floor rug, wearing a playful smile while looking toward the quiet night window. Overhead, delicate ceiling molding catches pale moonlit reflections. Along the bottom floor, deep cream rug fibers soften warm hardwood planks beneath the footboard. Cool midnight light balances warm interior shadows in a candid vertical portrait frame with softly blurred background depth and gentle tonal balance.",
     "nsfwTokens": [
       "pink babydoll",
       "sheer lace",
@@ -75,28 +79,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plush foot of wide bed",
+        "caption": "pale pastel bedroom ceiling molding touched by faint silver moonlight",
         "bbox": [
-          0.28,
-          0.06,
-          0.74,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "thick cream floor carpet",
+        "caption": "thick cream shag floor rug resting softly on warm hardwood planks",
         "bbox": [
-          0.76,
-          0.04,
-          0.98,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "curved padded bed footboard corner framed above the rug",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

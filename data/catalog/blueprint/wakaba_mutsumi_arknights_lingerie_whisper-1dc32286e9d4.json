@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3140,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_lingerie_whisper",
     "characterId": "wakaba_mutsumi_arknights",
     "title": "若叶睦 · 青瓜藤蔓后的无言凝望",
     "category": "私密内衣",
-    "action": "蜷坐在阳台小折叠椅上，双臂轻抱着一只新鲜小青瓜，墨绿短发被微风轻拂，金黄眼眸平静而深邃地望向窗外夜色。",
+    "action": "蜷坐在阳台小折叠椅上，双臂轻抱着一只新鲜小青瓜，绿发被微风轻拂，平静而深邃地望向窗外夜色。",
     "location": "高层公寓阳台温室角落，花盆里攀爬着绿意葱茏的黄瓜藤架",
     "timeOfDay": "深夜独处无言时分",
     "lighting": "城市远景的冷白高楼光线与阳台暗处形成静止的剪影，绿叶反光透出淡淡生机",
-    "camera": "wide horizontal framing from slightly inside the glass sliding door, soft shallow focus through trailing leaves",
+    "camera": "vertical balcony conservatory framing peeking softly past lush green trailing cucumber vines",
     "mood": "沉默寡言吉他手的内向孤寂与笨拙真挚的心意，带着独特的植物系忧郁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "高级公寓阳台温室角落，花盆里整齐攀爬着绿意葱茏的黄瓜藤架。蜷坐在阳台小折叠椅上，怀里抱着一只新鲜的小青瓜，墨绿短发被微风吹动，金黄眼眸空洞而深邃地注视着窗外，在看到你的那一瞬泛起微不可察的涟漪。 她微微抬眸轻语——“……给。这个……很好吃。今晚……能陪我坐一会儿吗。”",
     "outfitId": "raw_linen_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,37 +39,40 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "high-rise balcony conservatory",
-      "late night atmosphere",
-      "curled on folding chair",
-      "cradling fresh cucumber",
-      "dark green short hair",
-      "golden eyes",
-      "gazing out window",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "curled sitting",
+      "holding cucumber",
+      "looking away",
+      "calm expression",
+      "balcony greenhouse",
+      "cucumber vines",
       "bamboo trellis",
-      "climbing cucumber vines",
-      "broad green leaves",
-      "terracotta planters",
-      "ceramic watering can",
-      "slate balcony tiles",
-      "sliding glass door",
-      "condensation on glass",
-      "distant blurred skyline",
-      "cool moonlight",
-      "warm interior spill light",
-      "soft leaf shadows",
-      "gentle night breeze",
-      "shallow depth of field",
+      "terracotta pot",
+      "damp soil",
+      "folding chair",
+      "balcony tiles",
+      "evening breeze",
+      "city night",
+      "leaf green",
+      "cool midnight blue",
       "quiet solitude",
-      "botanical shadows",
-      "serene melancholic mood",
-      "natural contact pose",
-      "crisp nocturnal air"
+      "gentle light",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "peaceful mood",
+      "botanical corner",
+      "stillness",
+      "soft shadows",
+      "night air"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits curled quietly on a slim wooden folding chair tucked into the sheltered corner of a high-rise balcony conservatory late at night. Her arms cradle a fresh crisp cucumber against herself while dark green short hair stirs faintly in the cool evening draft slipping through the louver vents. Her golden eyes stay fixed off-camera toward the distant blue glass and hazy city glow beyond the railing. Terracotta planters, bamboo trellises, and lush climbing cucumber vines frame the foreground with soft dew catching the warm interior spill light. Pale moonlight filters across the tiled balcony floor and glass panes, emphasizing an introspective, hushed nocturnal stillness.",
-    "animaCaption": "She is curled quietly on a narrow wooden folding chair inside a glassed balcony conservatory at midnight. Both arms gently cradle a small green cucumber while dark green short hair lifts slightly in the breeze. Her golden eyes gaze thoughtfully out past the balcony railing toward the quiet dark skyline. Bamboo trellises heavy with broad cucumber leaves and terracotta pots surround her in layered botanical depth. Soft amber room light meets cool blue moonlight across condensation-kissed glass panes and slate floor tiles.",
+    "promptProse": "She sits curled quietly on a low wooden folding balcony chair, cradling a fresh slender green cucumber loosely against her chest while looking serenely out toward quiet evening city haze. High above, vibrant green cucumber vines weave across slender bamboo trellises brushed softly by cool nocturnal breezes. Along the bottom left, earthy terracotta pots hold rich damp soil reflecting soft indoor room glow. To the lower right, crisp wooden chair slats rest evenly above dark matte balcony tiles. Cool midnight city blues offset fresh muted leaf greens in a hushed vertical candid framing with soft shallow depth of field.",
+    "animaCaption": "She rests curled calmly on a small wooden balcony chair, holding one fresh green cucumber gently against her arms while gazing peacefully outward into dark evening stillness. Thick green vines climb neatly over bamboo trellises silhouetted quietly overhead. Earthy clay pots and slatted wooden chair edges ground the lower corners evenly. Fresh botanical greens balance cool midnight blue shadows in a serene vertical composition featuring softly blurred leaf depth. Gentle evening breezes stir trailing balcony foliage above quiet dark tiles.",
     "nsfwTokens": [
       "sage green slip dress",
       "linen nightgown",
@@ -81,37 +84,37 @@
     ],
     "nsfwProse": "She wears a minimalist pale sage-green raw linen short slip dress with ultra-thin straps and a clean square neckline.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bamboo trellis with cucumber vines",
+        "caption": "lush trailing green cucumber vines climbing neatly over bamboo trellis",
         "bbox": [
-          0.05,
-          0.05,
-          0.92,
-          0.38
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "terracotta planter pots",
+        "caption": "compact terracotta planter filled with damp dark garden soil",
         "bbox": [
-          0.48,
-          0.66,
-          0.94,
-          0.95
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden folding chair",
+        "caption": "light wooden folding chair slatted neatly against dark balcony tiles",
         "bbox": [
-          0.44,
-          0.31,
-          0.95,
-          0.71
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

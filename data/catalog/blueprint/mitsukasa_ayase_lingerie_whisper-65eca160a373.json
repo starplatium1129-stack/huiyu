@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3501,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mitsukasa_ayase_lingerie_whisper",
     "characterId": "mitsukasa_ayase",
     "title": "三司绫濑 · 梳妆衣橱前的急促红潮",
     "category": "私密内衣",
-    "action": "慌促侧坐在衣帽间软垫圆凳上，双肩微收双手轻搭身前，偏头略带羞恼地望向微敞的推拉门方向",
+    "action": "慌促侧坐在衣帽间软垫圆凳上，双肩微收双手轻搭身前，偏头略带羞恼地望向微敞的推拉门方向。",
     "location": "学生宿舍衣帽间木质梳妆台镜前",
     "timeOfDay": "秘密潜入归来的更衣时刻",
     "lighting": "暖橘梳妆台灯形成集中柔光，推拉门外透出微凉走廊暗影，反差鲜明",
-    "camera": "略微斜侧的四分之三角度广角，借助敞开推拉门形成自然画框",
+    "camera": "竖构图略微斜侧角度，借助微敞推拉门框营造私密生活空间",
     "mood": "紧张、慌乱、充满青春喜剧感的私密瞬间",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "学生宿舍衣帽间推拉门微敞，暖色梳妆台灯映照柔和木壁，她侧身坐在软垫矮凳上，双手微收轻护身前，转头羞恼望向门缝一侧。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,72 +36,74 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting on bench",
+      "1girl",
+      "solo",
+      "seated sideways",
+      "padded round stool",
+      "shoulders drawn in",
+      "hands folded",
+      "flustered expression",
       "looking to the side",
-      "sliding closet door",
-      "padded bench",
-      "wooden vanity table",
-      "brass desk lamp",
-      "oval tabletop mirror",
-      "brush jars",
-      "hair ties",
-      "folded linen cloth",
-      "velvet trays",
-      "slatted closet doors",
-      "storage boxes",
-      "cream wallpaper",
-      "patterned floor cushion",
-      "dim hallway gap",
-      "warm amber lamplight",
-      "cool doorway shade",
+      "dormitory dressing nook",
+      "ajar sliding door",
+      "oak vanity mirror",
+      "recessed downlight",
+      "pale plaster wall",
+      "cedar wardrobe panel",
+      "open wooden cubby",
+      "folded cotton towels",
+      "light oak floorboards",
+      "woven hamper corner",
+      "warm interior light",
+      "cool hallway twilight",
+      "vertical composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "intimate domestic scene",
       "soft shadows",
-      "dormitory room",
-      "intimate interior",
-      "drifting dust",
-      "natural clutter",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "lively mood",
-      "photo background"
+      "natural wood grain",
+      "quiet privacy",
+      "subtle blush"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits hastily on a soft padded bench beside the sliding closet doorway, drawing her shoulders inward slightly while turning her head to the side toward the dim hallway gap. A warm wooden vanity table glows with a small brass desk lamp beside an oval tabletop mirror and organized brush jars. Scattered hair ties, a folded linen cloth, and a pair of small velvet trays rest along the polished wood ledge. On the left, open slatted closet doors reveal shadowed shelves and stacked storage boxes; on the right, warm cream wallpaper frames a patterned fabric cushion tucked under the desk corner. Cozy amber lamplight mixes gently with cooler doorway shade as slight dust lingers in the air in a candid three-quarter wide shot with soft depth of field.",
-    "animaCaption": "She sits hastily on a padded bench beside the sliding closet door, drawing her shoulders in while looking to the side toward the hallway gap. A wooden vanity glows with a brass lamp beside an oval mirror and brush jars. Hair ties, a folded linen cloth, and velvet trays rest on the ledge. Slatted closet doors reveal storage boxes on the left, while cream wallpaper and a floor cushion sit on the right. Warm amber light meets cool doorway shade in a candid three-quarter wide shot with depth of field.",
+    "promptProse": "She sits hastily angled on a small cushioned stool inside the dressing nook, drawing her shoulders slightly inward with both hands folded lightly before her while glancing flustered toward the ajar sliding door. Overhead, warm recessed downlights illuminate the smooth oak frame of a tall wooden vanity mirror mounted against pale matte plaster. Along the flanks, sliding cedar wardrobe panels stand slightly parted beside tidy open cubbies holding stacked folded cotton towels. Down across the bottom edge, smooth light oak floorboards sit cleanly next to the turned legs of the padded stool and a woven laundry hamper corner. Warm amber closet light meets cooler hallway twilight slipping through the narrow door gap, framed from a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Caught in a hurried quiet moment inside a dormitory dressing nook, she sits sideways on a padded stool looking flustered toward the slightly open sliding door. A tall oak-framed vanity mirror fills the upper wall under soft warm closet lighting. Lower edges show pale oak floorboards between the turned stool base and a woven hamper corner. Warm indoor light contrasts gently against cooler hallway twilight in a vertical candid perspective with soft natural depth and shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.35,
-      0.9,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden vanity with glowing brass lamp and mirror",
+        "caption": "tall oak-framed vanity mirror mounted on pale plaster",
         "bbox": [
-          0.4,
-          0.66,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "slatted sliding closet door revealing storage boxes",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.82,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded linen cloth and velvet jewelry trays",
+        "caption": "woven wicker hamper corner on light oak floorboards",
         "bbox": [
-          0.64,
-          0.14,
-          0.86,
-          0.32
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "turned wooden stool base beside sliding door track",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

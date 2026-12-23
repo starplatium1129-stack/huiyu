@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3367,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rossy_arknights_swimsuit_allure",
     "characterId": "rossy_arknights",
@@ -104,7 +104,7 @@
         ]
       },
       {
-        "caption": "open canvas gear bag and scratched aluminum water flask",
+        "caption": "open canvas gear bag",
         "bbox": [
           0.64,
           0.06,
@@ -113,7 +113,7 @@
         ]
       },
       {
-        "caption": "towering turquoise ocean breakers and white sea foam",
+        "caption": "towering turquoise ocean breakers",
         "bbox": [
           0.14,
           0.73,

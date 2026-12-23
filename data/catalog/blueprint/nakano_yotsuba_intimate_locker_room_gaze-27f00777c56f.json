@@ -1,93 +1,103 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_intimate_locker_room_gaze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1967,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_yotsuba_intimate_locker_room_gaze",
     "title": "中野四叶 · 器材室黄昏的微红小憩",
     "outfitId": "track_athletic_hoodie",
     "category": "私密温存",
     "description": "黄昏斜阳透过百叶窗映入安静的体育器材室，她坐在堆叠的软体操垫旁抱膝低头，微红脸颊沾染着温暖橘光。",
-    "recommendedSize": "1536x960",
-    "location": "dim sports equipment storage room",
+    "recommendedSize": "1024x1536",
+    "location": "幽暗寂静的学校体育器材室",
     "action": "坐在堆叠的软体操垫旁抱膝低头，夕阳透过百叶窗映红脸颊",
     "timeOfDay": "sunset",
     "lighting": "狭窄高窗百叶漏下的浓烈橘红夕阳切入昏暗室内，形成温柔而私密的条纹光影",
-    "camera": "slightly elevated three-quarter wide shot, dramatic window stripes, depth of field",
+    "camera": "vertical dramatic dusk storage room angle sliced by striped window blind sunset light",
     "mood": "微羞、安静、带着黄昏独处时难得沉淀下来的温柔心跳",
-    "promptProse": "She sits tucked beside a tall stack of cushioned blue gym mats in a quiet sports storage room, hugging her knees softly while bowing her head downward with a shy faint blush in the warm dusk glow. A wire ball cage brimming with scuffed volleyballs rests nearby beside a wooden vaulting box and a coiled white jump rope. Chalk dust smears the worn gym floorboards near a stray clipboard, scuffed basketballs, and loose tennis balls resting in a shadowed corner. High slatted ventilation blinds stripe warm light across the left wall, stacked metal folding chairs line the right, and deep dusty rafters recede into tranquil amber shadow across the background. Rich orange sunset bands slice through cool slate-gray room shadows as drifting chalk dust shimmers in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits quietly beside thick stacked canvas gymnastics mats, wrapping both arms snugly around bent knees while dipping her flushed face downward amid warm slanted sunset stripes. High above, narrow metal window blinds slice fiery golden dusk rays cleanly through drifting indoor dust. To her right, sturdy timber storage racks hold neatly resting leather basketballs directly above thick padded mats. Down along the bottom, worn pale hardwood floorboards display sharp repeating shadows stretching calmly across quiet corners. Warm burnt-orange sunbeams offset deep cool storage shadows in an atmospheric vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting hugging knees",
+      "1girl",
+      "solo",
+      "sitting",
+      "hugging knees",
       "looking down",
-      "shy blush",
-      "off-camera gaze",
-      "sports storage room",
-      "stacked blue gym mats",
-      "wire ball cage",
-      "scuffed volleyballs",
-      "wooden vaulting box",
-      "coiled jump rope",
-      "stray tennis balls",
-      "wooden clipboard",
-      "chalk-dusted floorboards",
-      "high slatted blinds",
-      "striped sunset light",
-      "folding metal chairs",
-      "tall storage shelves",
-      "floating chalk dust",
-      "orange dusk glow",
-      "cool slate-gray shadows",
-      "intimate quiet space",
-      "worn gym texture",
-      "nostalgic afternoon",
-      "dramatic light bands",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "soft blush",
+      "gym storage room",
+      "stacked mats",
+      "canvas mats",
+      "window blinds",
+      "sunset stripes",
+      "orange light",
+      "dust motes",
+      "wooden rack",
+      "basketballs",
+      "hardwood floor",
+      "long shadows",
+      "after school",
+      "quiet rest",
+      "cool deep shadows",
+      "warm dusk glow",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "dramatic light",
+      "peaceful moment",
+      "gymnasium"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits tucked beside stacked cushioned gym mats in a dim sports equipment room, hugging her knees quietly while looking downward in warm evening light. A metal ball cage holding scuffed volleyballs, a wooden vaulting box, and coiled jump ropes sit neatly nearby. Dusty chalk marks, stray tennis balls, and a forgotten clipboard add natural school-storage authenticity. High slatted blinds stripe golden dusk rays down the left wall, folded steel chairs line the right, and tall timber shelves fade into warm shadows behind her. Intense orange sunset stripes contrast sharply with cool gray shadows as fine dust drifts in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests seated on the floor against stacked canvas gym mats, hugging her knees gently while lowering her sun-warmed face into striped evening daylight. Metal blinds cast dramatic orange dusk bands across dusty air high above. Wooden equipment racks stacked with sports balls rise steadily along the right wall. Rich golden stripes contrast cool deep shadows in a tranquil vertical composition featuring softly blurred storage room depth. Sharp golden bands slice softly across dusty hardwood boards throughout the silent evening storage room.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "characterId": "nakano_yotsuba",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wire ball cage filled with scuffed volleyballs",
+        "caption": "high horizontal metal window blinds casting crisp orange sunset stripes",
         "bbox": [
-          0.46,
-          0.68,
-          0.92,
-          0.95
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden vaulting box lit by striped sunset light",
+        "caption": "tall wooden storage rack holding neat deflated leather basketballs",
         "bbox": [
-          0.36,
-          0.04,
-          0.84,
-          0.26
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "high slatted ventilation blinds casting golden light bands",
+        "caption": "stacked thick canvas gymnastics mats lining the quiet wall",
         "bbox": [
-          0.06,
-          0.06,
-          0.3,
-          0.34
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "dusty pale hardwood gymnasium floor patterned with long blind shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,62 +1,98 @@
 {
   "kind": "blueprint",
   "id": "scarlet_meadow_sunnap_handholding",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2138,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "scarlet_meadow_sunnap_handholding",
     "characterId": "scarlet_nikke",
     "outfitId": "pioneer_meadow_linen",
-    "title": "红莲 · 晴空草甸的十指相扣",
+    "title": "红莲 · 晴空草甸的微风小憩",
     "category": "日常小酌",
     "description": "微风吹拂的青草坡上，草帽放在一旁充当遮阳。两人并肩躺在盛开野花的绿茵中看白云流转，十指紧密相扣，雪白马尾在微风中轻抚你的手臂，岁月安好。",
     "recommendedSize": "1536x960",
     "location": "盛开野花的阳光草甸",
-    "action": "两人并肩躺在盛开野花的绿茵中仰望白云流转，十指在草叶间轻柔相扣",
+    "action": "侧卧在盛开野花的翠绿草甸上，一手轻枕在折叠手臂下方，悠然仰望高远天际流转的白云",
     "timeOfDay": "day",
     "lighting": "bright cheerful sunlit day with gentle flower dappled light",
-    "camera": "overhead bird's-eye wide framing floating softly above the flower-dotted meadow, dappled cloud shadows drifting slowly across the grass",
+    "camera": "横向宽幅平视微低构图，人物居左展开右侧无垠花海与晴朗流云，浅景深虚化",
     "mood": "温存与宁静",
-    "promptProse": "Sprawled peacefully side by side across a sunlit meadow carpeted with blooming white and yellow wildflowers, she rests on her back gazing skyward. Her fingers interlock warmly and securely with a companion resting beside her in the tall swaying grass. A soft, carefree breeze brushes blades of green grass and drifting petals across their shoulders while her quiet smile softens toward the open sky. Scattered dandelions, tiny clover blossoms, and a resting bamboo canteen lie tucked nearby along the soft grassy slope. Bright midday sunlight filters through slow drifting clouds, painting the expansive green field in serene, timeless warmth.",
+    "promptProse": "She rests comfortably on her side amid lush meadow grass with one cheek cushioned against her bent forearm, turning her serene gaze upward toward drifting clouds in the bright open sky. Clusters of small white daisies and golden buttercups sway softly around her shoulder over cool damp loam and clover blades. Rolling green hillside contours sweep gently eastward past a weathered wooden pasture fence disappearing into tall cypress windbreaks. High above, billowing cumulus clouds cast broad migrating shadows across sunlit stretches of fragrant summer pasture. Warm bright noon sunlight balances cleanly against cool emerald grass shade in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "wildflower meadow",
+      "1girl",
+      "solo",
+      "lying on side",
+      "resting",
+      "meadow grass",
+      "looking up",
+      "serene expression",
       "daytime",
-      "lying on back",
-      "side by side",
-      "interlocked hands",
-      "two people",
-      "tall grass",
+      "open meadow",
+      "wildflowers",
       "white daisies",
-      "yellow buttercups",
-      "clover blossoms",
-      "drifting petals",
-      "overhead view",
-      "bird's-eye",
+      "clover stems",
+      "rolling hills",
+      "wooden fence",
+      "cumulus clouds",
+      "blue sky",
+      "cypress trees",
+      "warm sunlight",
+      "cool shade",
+      "warm-cool contrast",
+      "breezy afternoon",
+      "peaceful atmosphere",
       "wide shot",
-      "sunlit field",
-      "cloud shadows",
-      "bamboo canteen",
-      "soft breeze",
-      "upward gaze",
-      "serene smile",
-      "peaceful nap",
-      "warm daylight",
-      "natural colors",
-      "lush greenery",
-      "tender mood",
-      "expansive meadow",
-      "soft depth",
-      "afternoon calm",
-      "anime illustration"
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from directly overhead in a lush sunlit meadow, she lies relaxed on her back amid thick grass and tiny blooming wildflowers. Her hand reaches across the green stems to clasp tightly with a companion resting right next to her shoulder. Looking straight up toward the drifting clouds with peaceful contentment, she lets a soft breeze stir the meadow petals around her. Bright sunshine warms the rolling green hill dotted with white daisies and pale buttercups stretching across the entire frame. The tranquil outdoor afternoon feels deeply tender, spacious, and unhurried.",
+    "animaCaption": "She rests peacefully sideways within soft meadow grass, cradling her head gently on a bent forearm while looking calmly up toward drifting clouds overhead. Delicate white wildflowers and clover stems surround her shoulder across gently rolling sunlit pastureland. A weathered wooden fence retreats far across green hills beneath towering summer cumulus clouds. Warm golden sunshine blends naturally with cool shaded grass textures, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of white meadow wildflowers",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "billowing cumulus summer cloud bank",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered wooden pasture fence rail",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

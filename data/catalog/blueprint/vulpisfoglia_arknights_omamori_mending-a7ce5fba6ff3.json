@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_omamori_mending",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2859,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_omamori_mending",
     "characterId": "vulpisfoglia_arknights",
@@ -12,11 +12,11 @@
     "title": "忍冬 · 御守的针脚",
     "category": "泰拉日常",
     "description": "御守的边角有一道旧裂口。忍冬把线头藏进布里，缝完又检查了一遍，才把小小的护身符重新系好。",
-    "location": "手作室",
-    "action": "仔细缝补旧御守的边缘",
+    "location": "采光柔和的手作木桌室",
+    "action": "端坐矮木凳上俯身专注，双手稳稳捏住细小针线细心缝补旧护身符边缘，眼神沉静温柔",
     "timeOfDay": "上午",
     "lighting": "柔和室内日光",
-    "camera": "近景，针线与御守在画面中央",
+    "camera": "横向宽幅柔和近侧景，浅景深虚化前景线轴篮与窗外绿植，暖阳木色对比微凉阴翳",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -27,32 +27,85 @@
       "soft daylight",
       "close-up"
     ],
-    "promptProse": "Sitting near a quiet window at a small antique side table, Vulpisfoglia delicately stitches the frayed silk corner of an ornate woven protection amulet with needle and gold thread. Soft late-afternoon sunbeams highlight the focused precision in her sharp eyes, while scattered thread spools, silver shears, and her calm posture show a deeply grounded, unexpected domestic care.",
-    "animaCaption": "Seated at a quiet side table by the window, she guides a fine needle and gold thread along the frayed silk edge of an omamori. Soft morning window light glints across scattered spools and embroidery shears.",
+    "promptProse": "She bends slightly over her lap while seated on a low wooden stool, guiding a fine steel needle carefully along the frayed edge of a small woven charm supported firmly between her fingertips, her serene gaze fixed on the stitching. Beside her, a cluttered cedar worktable displays wooden thread spools, brass scissors, and folded scraps arranged neatly inside a shallow bamboo tray. Pale sunlight slants through frosted glass panes, catching fine drifting lint particles and casting soft diagonal window lattice shadows across the tatami-bordered floor. A wooden shelf in the corner holds ceramic jars, dried botanical bundles, and stacked storage boxes bathed in quiet muted tones. Warm amber sunbeams balance gently against cool jade-gray room shadows throughout the workshop, captured in candid wide framing with shallow depth of field.",
+    "animaCaption": "A woman sits hunched gently in focused quiet inside a sunlit craft room, carefully stitching the edge of a small traditional charm held securely between her fingers as she looks downward. A cedar table nearby holds neat wooden thread spools, small brass scissors, and a shallow bamboo tray. Frosted windowpanes cast soft lattice shadows over the timber floor while delicate dust motes float in the air. Warm late-morning sunlight contrasts calmly with cool muted shadows in the blurred background.",
     "promptTokens": [
-      "sitting",
-      "sewing",
-      "needle",
-      "thread",
-      "omamori",
-      "side table",
-      "scissors",
+      "craft room",
+      "sewing needle",
+      "woven charm",
+      "bamboo tray",
+      "thread spools",
+      "brass scissors",
+      "cedar table",
+      "frosted glass window",
+      "lattice shadows",
+      "focused gaze",
+      "gentle concentration",
       "looking down",
-      "focused",
-      "indoors",
-      "morning",
-      "window light",
-      "soft sunlight",
-      "close-up",
-      "high angle"
+      "wooden stool",
+      "quiet workshop",
+      "dust motes",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a bamboo craft tray filled with wooden thread spools",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a pair of small brass scissors resting on cedar wood",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a frosted sliding window header bathed in pale daylight",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

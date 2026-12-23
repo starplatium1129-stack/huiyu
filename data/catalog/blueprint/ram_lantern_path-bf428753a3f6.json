@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_lantern_path",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2053,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ram_lantern_path",
     "title": "拉姆 · 提灯回廊",
@@ -15,42 +15,44 @@
     "action": "侧身轻倚在回廊雕花木柱旁，一手提起温亮铜灯，仰眸仔细查看门侧金属铭牌",
     "timeOfDay": "夜晚",
     "lighting": "手提灯暖橙烛光近距离映亮木纹与铭牌，远处窗外透入冷银月色",
-    "camera": "沿回廊纵深斜拍的略低广角，营造古典悬疑又安静的层次",
+    "camera": "竖屏沿回廊纵深斜拍略低视角，营造古典安静悬疑层次",
     "mood": "优雅、谨慎、静谧的夜间巡查感",
-    "promptProse": "She leans calmly against a fluted dark oak pillar along the silent manor corridor, looking slightly up and to the side as she lifts a warm glowing brass lantern toward an engraved door plaque. Near her feet rests a small wicker basket stacked with folded letters, while a tall ceramic umbrella holder sits tucked into the paneled corner. Realistic hallway details appear along the runner: subtle dust specks shimmering in the lantern halo, a framed landscape oil painting slightly shadowed above the wainscot, and polished floorboards reflecting golden light strips. On the left, heavy oak double doors with brass knockers line the wall, while the right opens through tall arched windows onto moonlit garden hedges outside. Warm golden lantern glow collides softly with cool silver moonlight pouring across the floor, captured in a low-angle three-quarter wide shot with deep atmospheric perspective.",
+    "promptProse": "She leans softly beside a carved wooden hallway pillar, lifting a glowing brass hand lantern high while tilting her chin upward to inspect a small metal plaque beside the door. Far overhead, tall arched corridor windows reveal muted indigo midnight sky framing quiet estate silhouettes beyond. To her left, dark sculpted walnut columns hold crisp warm amber edge highlights radiating outward from the glowing flame. To her right, stately paneled oak doors display a subtle gleaming nameplate above long polished timber floorboards below. Warm amber lantern light slices richly into cool moonlit corridor shadows in a poised vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
+      "1girl",
+      "solo",
+      "leaning",
+      "holding lantern",
+      "brass lantern",
       "looking up",
-      "looking to the side",
-      "off-camera gaze",
-      "brass handheld lantern",
-      "engraved door plaque",
-      "fluted oak pillar",
-      "manor wooden corridor",
-      "wicker basket",
-      "folded letters",
-      "near her feet",
-      "ceramic holder",
-      "polished floorboards",
-      "oil painting",
-      "oak double doors",
-      "brass knockers",
-      "tall arched windows",
-      "moonlit garden hedges",
-      "warm lantern glow",
-      "cool silver moonlight",
-      "cold warm contrast",
-      "drifting dust specks",
-      "classical mansion interior",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "quiet night patrol"
+      "calm",
+      "inspecting",
+      "indoor",
+      "mansion corridor",
+      "hallway",
+      "night",
+      "arched window",
+      "indigo sky",
+      "carved pillar",
+      "walnut wood",
+      "oak door",
+      "brass plaque",
+      "wooden floor",
+      "warm amber",
+      "cool shadow",
+      "classical",
+      "mysterious",
+      "quiet",
+      "refined",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "animaCaption": "She leans against a fluted oak pillar in the manor corridor, looking up sideways while raising a brass lantern toward an engraved door plaque. A wicker letter basket sits near her feet beside a corner ceramic holder. Shimmering dust specks, shadowed oil paintings, and glossy floorboards fill the hall. Heavy oak doors line the left while tall arched windows reveal moonlit hedges on the right. Warm lantern light meets silver moonlight in a low-angle three-quarter wide shot.",
+    "animaCaption": "She pauses leaning lightly against a carved wooden corridor column late at night, lifting a warm brass lantern upward while inspecting a small metal door plaque closely. Tall arched windows show deep indigo sky high overhead along the mansion hall. Dark walnut pillars line the left flank opposite paneled oak doors on the right above gleaming wooden floors below. Golden lantern glow offsets cool nocturnal corridor shadows in a mysterious vertical candid angle with shallow depth of field.",
     "characterId": "ram",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -58,37 +60,46 @@
     "mature": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.88,
-      0.56
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "engraved brass plaque beside oak double doors",
+        "caption": "tall arched mansion corridor windows revealing deep midnight indigo sky",
         "bbox": [
-          0.22,
-          0.04,
-          0.62,
-          0.24
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall arched windows glowing with silver moonlight",
+        "caption": "dark carved walnut hallway pillars catching soft golden lantern rims",
         "bbox": [
-          0.1,
-          0.64,
-          0.72,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "wicker basket with folded letters on floorboard",
+        "caption": "paneled dark oak double doors bearing a gleaming small brass plaque",
         "bbox": [
-          0.68,
-          0.58,
-          0.9,
-          0.82
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "long polished timber hallway flooring reflecting quiet receding shadows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

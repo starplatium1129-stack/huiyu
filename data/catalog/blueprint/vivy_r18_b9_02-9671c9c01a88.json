@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1706,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vivy_r18_b9_02",
     "title": "Vivy · 维护水舱的排热蒸汽",
@@ -12,10 +12,10 @@
     "characterId": "vivy",
     "description": "深夜地下维护中心内，幽蓝冷却液微微波动，白汽自排热阀轻溢，她安静倚在玻璃水舱内壁闭目或垂眸小憩。",
     "location": "近未来地下AI维护中心，圆筒形发光玻璃修整舱、金属管线与蒸汽阀",
-    "action": "放松倚靠在注满幽蓝透明液体的修整水舱内，双臂轻垂在水面下方，视线低垂望向舱壁缓缓上升的气泡",
+    "action": "放松倚靠在注满幽蓝透明液体的修整水舱内，双臂轻垂在水面下方，视线低垂望向舱壁缓缓上升的气泡。",
     "timeOfDay": "night",
     "lighting": "舱体幽蓝冷光穿透白色排热蒸汽，周围金属架上闪烁少量琥珀状态灯",
-    "camera": "略低角度斜侧广角取景，深邃科幻浅景深",
+    "camera": "竖构图略低角度斜侧近景，深邃科幻浅景深突出玻璃水舱与气泡层次",
     "mood": "静谧、未来感、空灵、清冷",
     "sceneTags": [
       "wet",
@@ -30,36 +30,41 @@
       "liquid",
       "steam"
     ],
-    "promptProse": "She reclines effortlessly inside a cylindrical glass maintenance pod filled with luminescent cyan warm water and drifting tiny bubbles, looking down calmly as delicate streams float upward past her cheek. A heavy steel diagnostic terminal beside the base displays clean biometric waveforms next to a folded linen cloth resting neatly atop a dry bench. Braided coolant hoses curving across damp floor grating, a dropped metal caliper, and faint water droplets bead along the outer aluminum rail. Thick insulated pressure pipes and steam vents puffing white vapor frame the left bay, while rows of dimmed recessed standby bays fade smoothly into the right background. Brilliant cyan underwater glow cuts through swirling white exhaust steam against warm amber status LEDs in a low-angle wide shot, candid three-quarter framing, depth of field.",
+    "promptProse": "She leans serenely back inside the tall cylindrical glass maintenance tank filled with luminous cerulean liquid, letting her arms rest weightlessly beneath the calm surface while gazing quietly downward at delicate silver bubbles ascending steadily along the curved wall. High above, heavy bundled matte-steel conduits converge cleanly across the dark mechanical hatch glowing softly with faint cyan status strips. Along the left side, sleek pressurized metal piping releases thin translucent wisps of cool white exhaust steam into dark ambient shadows. To the right flank, thick curved acrylic tank rims refract luminous aqua underwater caustics evenly along vertical calibration markings. Below, heavy bolted steel grate decking absorbs faint icy blue spill beneath cool shadows, framed vertically from a low oblique candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "glass maintenance pod",
-      "cyan liquid",
-      "warm water",
-      "rising bubbles",
+      "1girl",
+      "solo",
+      "submerged in tank",
+      "leaning back weightless",
+      "rising silver bubbles",
       "looking down",
-      "underground sci-fi lab",
-      "diagnostic terminal",
-      "waveforms",
-      "folded linen cloth",
-      "coolant hoses",
-      "metal grating",
-      "water droplets",
-      "steam vents",
-      "exhaust steam",
-      "pressure pipes",
-      "standby bays",
-      "cyan glow",
-      "amber LEDs",
-      "atmospheric haze",
-      "metallic reflections",
-      "low-angle wide shot",
-      "three-quarter framing",
-      "depth of field",
-      "high detail"
+      "serene tranquil gaze",
+      "sci fi maintenance center",
+      "cylindrical glass tank",
+      "luminous cerulean liquid",
+      "bundled metal conduits",
+      "cyan status strip",
+      "pressurized steel pipes",
+      "exhaust white steam",
+      "curved acrylic rim",
+      "underwater aqua caustics",
+      "calibration markings",
+      "bolted steel grating",
+      "icy blue spill",
+      "dark mechanical shadows",
+      "vertical composition",
+      "low oblique angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bubble bokeh",
+      "deep sci fi mood",
+      "sleek industrial",
+      "quiet stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,39 +82,48 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines inside a glass maintenance pod filled with cyan warm water and bubbles, looking down peacefully. A steel diagnostic terminal displays waveforms next to a folded linen cloth resting on a dry bench. Coolant hoses, a metal caliper, and beaded droplets clutter the damp grating around the base. Steam vents releasing white vapor line the left bay, while dimmed standby pods fade into the right background. Cyan underwater glow pierces swirling steam against amber LEDs in a low-angle wide shot, candid framing.",
+    "animaCaption": "Resting peacefully submerged inside a tall cylindrical glass maintenance tank filled with clear cerulean liquid, she gazes calmly downward as delicate bubbles float softly past her. Bundled overhead conduits crown the glowing glass cylinder in cool steel shadow. Pressurized pipes venting pale mist anchor the left opposite curved tank rims to the right. Luminous aqua underwater glow contrasts deeply with dark mechanical steel in a low vertical candid shot with soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.15,
-      0.27,
-      0.87,
-      0.72
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Steel diagnostic terminal glowing with blue biometric waveforms",
+        "caption": "heavy matte steel conduits capping glowing maintenance tank top",
         "bbox": [
-          0.54,
-          0.74,
-          0.88,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Insulated metal steam vents puffing white vapor",
+        "caption": "pressurized metal piping venting thin wisps of cool steam",
         "bbox": [
-          0.08,
-          0.02,
-          0.56,
-          0.24
-        ]
-      },
-      {
-        "caption": "Dimmed rows of cylindrical standby pods in deep bay",
-        "bbox": [
-          0.14,
+          0.28,
+          0.01,
           0.76,
-          0.48,
-          0.96
+          0.17
+        ]
+      },
+      {
+        "caption": "thick curved acrylic tank wall marked with vertical calibration lines",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "bolted dark steel floor grating glowing faintly icy blue",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

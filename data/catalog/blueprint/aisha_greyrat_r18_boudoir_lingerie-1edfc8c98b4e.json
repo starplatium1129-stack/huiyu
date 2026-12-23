@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_boudoir_lingerie",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 491,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aisha_greyrat_r18_boudoir_lingerie",
     "title": "爱夏 · 闺房贵妃榻的酒红夜光",
@@ -14,9 +14,9 @@
     "timeOfDay": "夜晚",
     "lighting": "床头暖金烛火与高窗透入的微凉月光交织，木雕纹理层次深邃。",
     "mood": "柔美、静谧、充满古典宅邸夜深时的松弛氛围。",
-    "camera": "略低斜侧的电影感构图，突出暗红与深木色调的温暖质感。",
+    "camera": "竖构图低角度微侧拍，将深色贵妃榻曲线、墙面暗纹与暖黄烛台分层收纳",
     "category": "成人",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "adult_only",
       "boudoir",
@@ -29,37 +29,40 @@
       "candlelight"
     ],
     "description": "夜间静谧的宅邸卧房贵妃榻上，她舒展身姿侧倚在深色软垫间，微侧脸庞望向摇曳的床头烛影与雕花木窗。",
-    "promptProse": "She reclines gracefully on her side across a carved dark-timber chaise lounge inside a quiet manor bedroom at night, resting one hand lightly along the padded armrest while turning her serene gaze off-camera toward flickering candlelight. On the small round side table beside her rest a brass candlestick, a porcelain teacup saucer, and a slender leather-bound journal. Authentic domestic details soften the chamber, including warm wax drips near the holder base, a few dried rose petals on the wood, slightly rumpled cushions, and a faint breeze stirring the heavy drape corner. Along the left leaded windowpanes frame deep indigo moonlight, on the right dark paneled cabinetry holds ceramic vases, and in the background a woven tapestry retreats into velvet shadow. Warm golden candlelight contrasts richly with cool midnight blue edges as thin smoke curls upward, framed from a candid angled side perspective.",
+    "promptProse": "She reclines gracefully on her side along a deep cushioned chaise lounge, one hand lightly cradling her cheek while her other fingers rest on the polished wooden armrest as she gazes toward warm candlelight. Above her, textured antique wallpaper rises smoothly into warm shadowed plaster molding catching faint drifting amber light. Rich burgundy upholstery tones and heavy pleated room drapery flank both sides with soft nocturnal depth. At the bottom edge, the sweeping walnut chaise armrest meets a tall silver candleholder glowing steadily atop a small carved side table. Warm golden candle glow contrasts delicately against cool plum-tinted shadows in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "manor bedroom",
-      "night",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "private bedroom",
       "chaise lounge",
-      "side-lying pose",
+      "nighttime",
+      "side reclining",
+      "hand on cheek",
+      "hand on armrest",
       "off-camera gaze",
-      "looking at candle",
-      "carved wood",
-      "dark cushions",
-      "brass candlestick",
-      "flickering candlelight",
-      "porcelain saucer",
-      "leather journal",
-      "dried rose petals",
-      "wax drips",
-      "leaded window",
-      "indigo moonlight",
-      "paneled cabinetry",
-      "ceramic vase",
-      "woven tapestry",
-      "heavy drapes",
-      "warm amber light",
-      "cool midnight shadows",
-      "gentle smoke",
-      "serene expression",
-      "candid angled framing",
-      "low angle view",
-      "classic luxury",
-      "quiet solitude",
-      "soft textures"
+      "serene smile",
+      "dark wallpaper",
+      "walnut armrest",
+      "silver candleholder",
+      "warm candlelight",
+      "burgundy cushion",
+      "carved side table",
+      "plaster molding",
+      "heavy drapery",
+      "cool plum shadows",
+      "golden flicker",
+      "quiet elegance",
+      "manor corner",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "rich textures",
+      "warm-cool contrast",
+      "intimate mood",
+      "soft highlights",
+      "classic interior",
+      "atmospheric night"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
@@ -72,39 +75,39 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "She reclines gracefully on a carved chaise lounge in a quiet manor bedroom at night, resting one hand on the armrest while gazing off-camera toward flickering candlelight. A brass candlestick, porcelain saucer, and leather journal sit on the side table. Wax drips, dried rose petals, and soft cushion creases add realistic warmth. Leaded windows glow indigo on the left, paneled cabinetry sits on the right, and a tapestry fades into shadow behind her. Golden candlelight meets midnight blue shadows in a candid angled frame.",
+    "animaCaption": "In a hushed vertical night portrait, she lies comfortably on her side along a deeply cushioned dark chaise lounge, resting her cheek against one palm. Her other hand touches the smooth curved walnut armrest while her serene gaze drifts off-camera toward flickering candlelight. Subtly patterned dark wallpaper rises calmly overhead behind soft amber highlights. A tall silver candleholder beside the carved walnut armrest grounds the lower composition in balanced warm-cool lighting and shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "flickering brass candlestick and journal on round side table",
+        "caption": "patterned dark floral wallpaper softly illuminated by warm wall bounce",
         "bbox": [
-          0.46,
-          0.72,
-          0.78,
-          0.92
-        ]
-      },
-      {
-        "caption": "leaded windowpanes filtering cool indigo moonlight",
-        "bbox": [
-          0.09,
+          0.01,
           0.04,
-          0.56,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "ceramic vase resting on dark paneled wood cabinetry",
+        "caption": "curved dark walnut chaise lounge armrest polished with soft sheen",
         "bbox": [
-          0.14,
-          0.74,
-          0.42,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tall silver taper candleholder glowing gently on a side table",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 289,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_01",
-    "title": "美狄亚 · 柳洞寺厨房的晨间料理",
+    "title": "柳洞寺厨房的晨间料理",
     "category": "日常生活",
     "characterId": "medea_caster",
     "outfitId": "sfw_kitchen",
     "description": "清晨微光透入的柳洞寺老厨房里，她坐在灶台旁的矮木凳上专注照看砂锅热汤，轻抬木勺舀起清汤细看火候，蒸汽氤氲升腾。",
     "location": "柳洞寺古雅厨房灶台旁",
-    "action": "坐在木质矮凳上微微前倾，双手稳握木勺轻轻搅动陶锅热汤，目光温柔落在热气上",
+    "action": "坐在木质矮凳上微微前倾，双手稳握木勺轻轻搅动陶锅热汤，目光温柔落在热气上。",
     "timeOfDay": "清晨",
     "lighting": "柔和清晨阳光穿透木格窗洒过袅袅白汽，为古老灶台镀上一层温润金光",
-    "camera": "微俯四分之三宽幅构图，展现炊具、案板与木窗纵深",
+    "camera": "竖屏微俯斜侧抓拍，展现炊具、案板与木窗纵深，浅景深。",
     "mood": "温煦、踏实、充满烟火气",
     "sceneTags": [
       "temple_kitchen",
@@ -31,37 +31,41 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "She sits comfortably on a low wooden stool beside a traditional temple hearth, looking down attentively while gently stirring simmering broth inside a dark clay pot with a carved wooden ladle. A thick cedar cutting board, neatly sliced green scallions, and stoneware spice jars sit ready across the adjacent counter. Stray damp vegetable peels, scattered salt grains, and a folded linen kitchen cloth clutter the rustic tabletop edge. On the left, slatted timber windows catch crisp morning sunbeams glowing through rising steam, while on the right, iron hanging pans and stacked ceramic bowls fill the shadowy alcove. Warm hearth embers contrast with cool dawn shadows across swirling vapor in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits on a smooth low wooden stool leaning gently forward beside a traditional hearth, steadying a worn wooden ladle with both hands while gazing fondly at curling steam rising from a clay cooking pot. Above her, open timber lattice windows admit bright pale morning air filtering through drifting curls of fragrant cooking vapor. Along the mid-right side, clean cypress cutting boards rest upright beside ceramic spice jars lined against dark smoked plaster. Across the lower foreground, swept earthen floor tiles support stacked split firewood near the warm stone stove base. Crisp morning window light blends peacefully with golden hearth warmth in a vertical candid angle with tender shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "looking down",
-      "wooden stool",
-      "temple kitchen",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "rustic kitchen",
       "clay pot",
       "wooden ladle",
-      "simmering broth",
       "rising steam",
+      "stone stove",
+      "wooden stool",
+      "lattice window",
+      "morning daylight",
       "cutting board",
-      "sliced scallions",
-      "stoneware jars",
-      "vegetable peels",
-      "salt grains",
-      "folded linen cloth",
-      "timber windows",
-      "iron hanging pans",
-      "ceramic bowls",
-      "morning sunbeams",
-      "hearth embers",
-      "cool dawn shadow",
-      "swirling vapor",
-      "traditional japan",
+      "spice jars",
+      "split firewood",
+      "earthen tiles",
+      "seated pose",
+      "stirring soup",
+      "downward gaze",
+      "candid framing",
+      "warm hearth",
+      "cool dawn",
       "cozy morning",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field"
+      "soft bokeh",
+      "traditional home",
+      "gentle steam",
+      "smoked plaster",
+      "peaceful routine",
+      "home cooking",
+      "tender warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,30 +74,48 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She sits on a low wooden stool beside a clay hearth, looking down carefully while stirring steaming broth with a wooden ladle. A cedar cutting board, sliced scallions, and spice jars sit neatly nearby. Vegetable peels, salt grains, and a folded linen cloth clutter the counter. Timber windows admit bright morning rays through steam on the left, while iron pans and ceramic bowls line the right alcove. Warm hearth light meets cool dawn shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated on a low wooden stool, she stirs gently inside a clay soup pot while watching warm morning steam curl upward smoothly. Open slatted timber windows above let pale golden dawn light wash through the rustic temple kitchen. Clean cypress cutting boards and matte spice jars rest tidily along the right timber wall. Stacked split firewood waits calmly beside swept earth tiles along the bottom edge. Warm stone stove embers soften crisp morning daylight in a comforting vertical frame.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Cedar cutting board, sliced scallions, and stoneware spice jars",
+        "caption": "open wooden lattice window pouring pale golden morning daylight",
         "bbox": [
-          0.56,
-          0.68,
-          0.86,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Slatted timber window glowing with morning beams and steam",
+        "caption": "upright cypress cutting board leaning beside ceramic spice jars",
         "bbox": [
-          0.1,
-          0.04,
-          0.56,
-          0.28
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "neat bundle of split firewood stacked beside stone hearth",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "swept cool earthen floor tiles bordering warm stove base",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

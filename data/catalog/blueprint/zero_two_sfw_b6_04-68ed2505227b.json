@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_sfw_b6_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1576,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zero_two_sfw_b6_04",
     "title": "02 · 废墟温室穹顶下的黄昏捧花",
@@ -16,7 +16,7 @@
     "action": "坐在残破温室石沿上低头轻嗅怀中洁白捧花",
     "timeOfDay": "黄昏",
     "lighting": "浓烈橘红夕照穿破残缺玻璃洒满地面，与冷青阴影形成戏剧对比",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，浪漫浅景深",
+    "camera": "竖屏略高斜侧构图，衬托高耸玻璃穹顶与浪漫黄昏浅景深",
     "mood": "炽烈浪漫、苍凉唯美、余晖渐沉",
     "sceneTags": [
       "wedding_dress",
@@ -30,39 +30,41 @@
       "soft_smile",
       "sunset"
     ],
-    "promptProse": "She sits poised on the low stone planter ledge beneath a shattered greenhouse dome, looking down softly as she raises a white flower bouquet close to inhale its faint scent. Beside her rest a weathered iron lantern with cracked panes and two loose white petals drifting across the dusty stone. Overgrown wild grasses pushing through cracked tiles, rusted iron lattice arches, and scattered glass shards give the ruin untamed poetry. Tangled ivy curtains spill down the crumbling glass wall to the left, while the blazing orange sunset breaks through the fractured dome on the right. Fierce golden-orange sunset light contrasts sharply against cool twilight shadows as stray petals float lazily on the breeze in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits calmly upon a weathered stone ledge beneath the ruined conservatory dome, cradling a lush bouquet of crisp white blossoms gently against her chest while lowering her face to inhale their soft scent. Far overhead, fractured wrought-iron glass ribs arch majestically against glowing peach and amber dusk clouds drifting freely above. To her left, trailing dark green ivy spills smoothly down crumbling limestone pillars opposite shattered golden windowpanes on her right. Below her, mossy cracked stone benches scatter loose fallen petals caught peacefully in waning golden light. Warm sunset gold softens cool overgrown botanical shadows in a romantic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "stone ledge",
+      "holding bouquet",
+      "white flowers",
+      "smelling flowers",
       "looking down",
-      "white bouquet",
-      "flower petals",
-      "abandoned greenhouse",
-      "shattered dome",
-      "iron arches",
-      "rusted metal",
-      "iron lantern",
-      "overgrown grass",
+      "serene",
+      "romantic",
+      "outdoor",
+      "ruined greenhouse",
+      "conservatory",
+      "glass dome",
+      "sunset",
+      "dusk",
+      "peach clouds",
+      "wrought iron",
       "wild ivy",
-      "cracked tiles",
-      "glass shards",
-      "orange sunset",
-      "dramatic sky",
-      "twilight shadows",
-      "warm amber rays",
-      "drifting petals",
-      "evening breeze",
-      "ruin atmosphere",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "limestone arch",
+      "moss",
+      "stone ledge",
+      "scattered petals",
+      "warm gold",
+      "overgrown",
+      "poetic",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -74,39 +76,48 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits on a low stone ledge beneath a shattered greenhouse dome, looking down while holding a white flower bouquet close to her face. A weathered iron lantern and fallen white petals rest on the dusty ledge. Overgrown grasses, rusted iron arches, and scattered glass shards enrich the ruined chapel. Tangled ivy curtains climb the cracked wall to the left, while an orange sunset blazes through the broken dome on the right. Warm amber rays clash against cool dusk shadows as petals drift lazily in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She perches serenely on a crumbling stone bench inside a ruined glass conservatory at sunset, gently lifting a pure white bouquet close to inhale its quiet scent with lowered calm eyes. Soaring fractured glass dome arches glow vividly against peach twilight clouds overhead. Wild ivy vines line the left flank opposite golden cracked panes on the right above mossy stone ledges below. Luminous dusk warmth balances overgrown cool shadows in a poetic vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.15,
-      0.35,
-      0.86,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tangled ivy curtain climbing cracked greenhouse iron wall",
+        "caption": "shattered soaring wrought-iron glass conservatory dome bathed in golden sunset",
         "bbox": [
-          0.04,
+          0.01,
           0.03,
-          0.84,
-          0.28
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "weathered iron lantern resting on dusty stone ledge",
+        "caption": "climbing wild ivy vines draping gracefully over weathered limestone arches",
         "bbox": [
-          0.6,
-          0.65,
-          0.88,
-          0.84
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "fractured glass dome framing blazing orange sunset sky",
+        "caption": "cracked tall arched panes glowing richly with dusty peach twilight clouds",
         "bbox": [
-          0.04,
-          0.64,
-          0.42,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered stone bench ledges holding scattered petals beside overgrown moss",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_surface_combat_rear_shooting_stance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1800,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rapi_surface_combat_rear_shooting_stance",
     "title": "拉毗 · 硝烟废墟的背影射击战姿",
@@ -93,30 +93,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a blazing amber muzzle flash erupting with sparks and brass casings",
+        "caption": "a blazing amber muzzle flash erupting with sparks",
         "bbox": [
-          0.3,
-          0.56,
-          0.56,
-          0.88
+          0.22,
+          0.66,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "a jagged shattered concrete barrier reinforced with bent rebar",
         "bbox": [
-          0.54,
-          0.04,
-          0.98,
-          0.58
+          0.61,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "smoke-shrouded collapsed city ruins silhouetted against an orange sky",
         "bbox": [
-          0.04,
-          0.52,
-          0.5,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

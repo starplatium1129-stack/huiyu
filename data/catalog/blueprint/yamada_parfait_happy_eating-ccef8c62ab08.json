@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_parfait_happy_eating",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1494,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yamada_parfait_happy_eating",
     "title": "山田杏奈 · 甜品店的草莓芭菲时光",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "laminated menu stand and napkin dispenser near the right corner",
+        "caption": "laminated menu stand near the right corner",
         "bbox": [
           0.54,
           0.78,

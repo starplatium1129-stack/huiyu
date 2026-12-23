@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_pony_sticker",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3012,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "blemishine_arknights_pony_sticker",
     "characterId": "blemishine_arknights",
@@ -12,11 +12,11 @@
     "title": "瑕光 · 贴纸和明信片",
     "category": "泰拉日常",
     "description": "她挑了一枚小马贴纸放到明信片角落，左右挪了几次才贴下。写完问候，她准备把它寄给家人。",
-    "location": "书桌旁",
-    "action": "给明信片贴小马贴纸",
+    "location": "阳光斜照的木质书桌前",
+    "action": "俯身坐在书桌木椅上，一手按稳桌面空白明信片，另一手拈着一枚彩色小贴纸轻贴角边，眉眼弯起看向桌面",
     "timeOfDay": "下午",
     "lighting": "窗边日光",
-    "camera": "中近景，明信片与贴纸清晰",
+    "camera": "竖幅近景构图，午后暖阳与清透蓝影对比，浅景深虚化杂物",
     "mood": "愉快",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,92 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "At a sunny wooden writing desk covered in colored pencils and stamps, Blemishine carefully peels a cute stylized pony sticker, pressing it onto the corner of a handwritten postcard to her sister. Daylight filters through fluttering lace curtains, catching the grain of the wooden desk, an inkwell, and envelopes stacked neatly for mailing.",
-    "animaCaption": "At a sunlit wooden desk strewn with colored pencils and stamps, she carefully presses a pony sticker onto a handwritten postcard. Warm afternoon light drifts through fluttering lace curtains onto her smile.",
+    "promptProse": "She sits forward at a wooden desk, anchoring a blank postcard with her left fingertips while pressing a small colorful sticker onto its corner with a bright downward gaze. Above the desk, a mounted wooden shelf holds tidy pastel storage boxes beneath diffuse afternoon daylight. Along the left edge, a ceramic mug packed with pale wooden pencils stands directly above a neat stack of blank postcards bound with twine. Across the bottom, sunlit honey oak desktop grain reflects soft highlights from the open window just outside the frame. Warm afternoon sunlight contrasts gently with cool sky-blue interior shadows, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits leaning forward at a sunlit wooden desk, pressing a tiny colorful sticker onto the corner of a blank postcard held firmly beneath her fingers while looking down cheerfully. Above, a tidy wooden shelf supports pastel storage boxes. To the left, a ceramic mug full of pencils rests beside a twine-tied stack of blank postcards. Golden afternoon rays sweep across honey oak grain against cool room shadows, framed vertically with shallow depth of field and soft background blur.",
     "promptTokens": [
-      "wooden desk",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "sitting",
       "leaning forward",
-      "postcard",
-      "sticker",
-      "colored pencils",
-      "envelopes",
-      "lace curtains",
-      "gentle smile",
       "looking down",
+      "cheerful expression",
+      "postcard",
+      "colorful sticker",
+      "wooden desk",
+      "wall shelf",
+      "ceramic mug",
+      "wooden pencils",
+      "twine stack",
+      "oak grain",
       "afternoon sunlight",
-      "window light",
-      "slightly high angle",
-      "upper body"
+      "cool interior shadows",
+      "warm-cool contrast",
+      "candid",
+      "indoor",
+      "study nook",
+      "shallow depth of field",
+      "bright natural light",
+      "craft time",
+      "detailed hands",
+      "soft textures",
+      "peaceful",
+      "daily life",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden wall shelf holding pastel storage boxes",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "ceramic mug filled with pale wooden pencils",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked blank postcards tied neatly with twine",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit honey oak desktop edge with soft grain",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

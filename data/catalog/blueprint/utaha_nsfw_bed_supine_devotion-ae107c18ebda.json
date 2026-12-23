@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_bed_supine_devotion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1438,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "utaha_nsfw_bed_supine_devotion",
     "title": "霞之丘诗羽 · 深夜卧榻的静谧沉思",
@@ -12,10 +12,10 @@
     "characterId": "kasumigaoka_utaha",
     "description": "深夜安静的公寓卧室内，她仰卧在深色床褥与软毯之间，乌黑长发铺散在枕面，侧眸望向床头暖黄微光。",
     "location": "现代简洁公寓卧室，深色木质床头板、浅灰棉麻床品与暖黄台灯",
-    "action": "安静仰卧在铺着软毯的宽大床榻上，指尖轻搭在身旁合上的文库本封皮，视线偏往右侧昏黄床头灯",
+    "action": "安静仰卧在铺着软毯的宽大床榻上，指尖轻搭在身旁合上的文库本封皮，视线偏往右侧昏黄床头灯。",
     "timeOfDay": "深夜",
     "lighting": "低照度暖黄床头灯洒出柔和光圈，四周墙壁渐暗成静谧靛灰阴影",
-    "camera": "略高角度四分之三广角取景，柔焦浅景深，宽画幅",
+    "camera": "竖构图略高斜侧近景，柔焦浅景深烘托静谧夜色书香",
     "mood": "静谧、温润、文艺、深邃",
     "sceneTags": [
       "nsfw",
@@ -27,38 +27,42 @@
       "bare_breasts",
       "tears"
     ],
-    "promptProse": "She reclines calmly on her back across rumpled dark cotton bedding beside a soft blanket, turning her gaze quietly to the side toward a low glowing bedside lamp. A narrow wooden nightstand holds a warm linen-shaded table lamp, a ceramic teacup on a saucer, and a neatly folded linen cloth. Two stacked paperback novels, a slim brass pen resting atop a manuscript page, and a half-empty glass water bottle clutter the corner edge of the table. Half-drawn curtains cover a tall window overlooking faint amber streetlights along the left wall, while a tall wooden bookshelf stuffed with paperbacks fills the right background. Warm tungsten lamp light blends softly into deep cool night shadows as sheer fabric barely shifts in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She rests serenely on her back across the spacious linen bed layered with soft throws, laying her fingertips lightly against the matte cover of a closed paperback resting beside her while gazing sideways toward the warm dim bedside lamp. Overhead, a minimalist dark walnut wood headboard rises smoothly across pale matte plaster bathed gently in amber indirect wall glow. Along the flanks, a soft fabric-shaded lamp glows quietly beside neatly parted dark blackout curtains hiding the hushed midnight city. Across the lower corners, rumpled light gray cotton linen drapes softly next to dark wooden bedside flooring washed in dim evening light. Warm amber bedside shadows balance cool slate midnight tones across the peaceful room, framed from a slightly elevated vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "reclining",
-      "on back",
+      "1girl",
+      "solo",
+      "lying on back",
+      "touching closed book",
       "looking to the side",
-      "bedroom",
-      "dark bedding",
-      "soft blanket",
-      "pillow",
-      "wooden nightstand",
-      "linen-shaded lamp",
-      "ceramic teacup",
-      "folded linen cloth",
-      "paperback novels",
-      "brass pen",
-      "manuscript pages",
-      "water bottle",
-      "curtains",
-      "night window",
-      "streetlights",
-      "crowded bookshelf",
-      "warm tungsten light",
-      "cool night shadows",
-      "literary atmosphere",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "calm reflective gaze",
+      "modern apartment bedroom",
+      "late night",
+      "dark walnut headboard",
+      "gray linen bedsheets",
+      "soft woven throw",
+      "warm bedside lamp",
+      "pale matte plaster",
+      "dark blackout curtains",
+      "paperback novel",
+      "dark wooden floor",
+      "indirect amber glow",
+      "cool slate midnight",
+      "quiet literary mood",
+      "peaceful solitude",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft night bokeh",
+      "restful evening",
+      "minimalist cozy room",
+      "gentle light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -75,39 +79,39 @@
       "nipples",
       "pussy"
     ],
-    "animaCaption": "She reclines on her back across dark bedding and a soft blanket, looking sideways toward a low bedside lamp. A wooden nightstand holds a linen-shaded lamp, a ceramic teacup, and a folded linen cloth. Two stacked paperbacks, a brass pen on manuscript pages, and a water bottle clutter the tabletop corner. Half-drawn curtains frame streetlights on the left, while a crowded wooden bookshelf fills the right background. Warm lamp light eases into cool shadows as sheer fabric shifts in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "Lying peacefully on a spacious linen-covered bed late at night, she rests her fingertips gently atop a closed paperback while gazing sideways toward a warm dim bedside lamp. A sleek dark walnut headboard spans the quiet upper plaster wall. Lower corners frame soft gray rumpled cotton sheets beside dark wooden floorboards below. Warm amber lamp glow balances cool midnight tones in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.86,
-      0.78
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Wooden nightstand with glowing linen-shaded lamp and teacup",
+        "caption": "minimalist dark walnut headboard mounted smoothly on plaster wall",
         "bbox": [
-          0.36,
-          0.78,
-          0.76,
-          0.96
-        ]
-      },
-      {
-        "caption": "Half-drawn curtains framing distant amber streetlamps",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.48,
-          0.2
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Tall bookshelf crowded with paperback novels",
+        "caption": "soft rumpled light gray cotton linen draped over bed",
         "bbox": [
-          0.06,
-          0.76,
-          0.34,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark wooden bedroom floor strip glowing softly under lamp",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

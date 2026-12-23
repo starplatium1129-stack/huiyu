@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_trench_terrace_stargaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2653,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ushio_noa_trench_terrace_stargaze",
     "characterId": "ushio_noa",
@@ -64,30 +64,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "small round metal terrace table with insulated tumbler and fountain pen",
+        "caption": "small round metal terrace table with insulated tumbler",
         "bbox": [
-          0.56,
-          0.66,
-          0.84,
-          0.86
+          0.51,
+          0.63,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "folded canvas tote bag resting on composite deck boards beside railing",
         "bbox": [
-          0.68,
-          0.14,
-          0.9,
-          0.3
+          0.51,
+          0.01,
+          0.97,
+          0.31
         ]
       },
       {
         "caption": "glass terrace balustrade reflecting glittering high-rise city skyline lights",
         "bbox": [
-          0.28,
-          0.62,
-          0.72,
-          0.98
+          0.03,
+          0.63,
+          0.49,
+          0.99
         ]
       }
     ]

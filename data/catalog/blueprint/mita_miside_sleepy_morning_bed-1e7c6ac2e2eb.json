@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_sleepy_morning_bed",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19136,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mita_miside_sleepy_morning_bed",
     "characterId": "mita_miside",
@@ -14,7 +14,7 @@
     "location": "晨光轻透薄纱窗帘的私密卧室大床",
     "timeOfDay": "清晨",
     "lighting": "清透温暖的清晨阳光穿过薄纱窗帘，柔和勾勒出凌乱枕被的蓬松质感与阴影层次",
-    "camera": "slightly elevated three-quarter wide shot, soft airy depth of field",
+    "camera": "竖屏略高斜拍抓拍，柔和晨光浅景深呈现惬意居家苏醒",
     "mood": "慵懒、软糯、充满刚刚苏醒的安心与温柔",
     "adult": false,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "animaStyleHint": "soft_daily_illustration",
     "description": "晨光轻透薄纱窗帘的私密卧室大床上，她陷在柔软凌乱的晨光被窝里轻揉睡眼，懒洋洋地望向窗边暖白曦光。",
     "outfitId": "sleepy_oversized_pajamas",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -36,34 +36,36 @@
       "r15"
     ],
     "promptTokens": [
-      "reclining in bed",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "bedroom",
+      "morning",
+      "sunlight",
+      "waking up",
+      "bed",
       "rubbing eye",
       "sleepy expression",
-      "looking toward window",
-      "off-camera gaze",
-      "wide sunlit bed",
-      "crumpled ivory pillows",
-      "soft quilted blanket",
-      "plush throw cushion",
-      "wooden bedside table",
-      "digital alarm clock",
-      "water tumbler",
-      "charging cable",
-      "paperback novel",
-      "sheer white curtains",
-      "wooden cabinet",
-      "framed wall print",
-      "plaster bedroom wall",
-      "morning sunlight",
-      "soft cream shadows",
-      "floating dust motes",
-      "airy highlights",
-      "cozy bedroom",
-      "warm wood tones",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "drowsy",
+      "looking away",
+      "rumpled covers",
+      "messy bed",
+      "comforter",
+      "pillows",
+      "sheer curtains",
+      "cream wall",
+      "dust motes",
+      "wooden nightstand",
+      "alarm clock",
+      "golden rays",
+      "cool sheet shadow",
+      "cozy",
+      "airy",
+      "relaxed",
+      "candid",
       "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
@@ -73,43 +75,43 @@
       "twintails",
       "hairband"
     ],
-    "promptProse": "She reclines sleepily among crumpled ivory pillows on a wide sunlit bed, lifting one hand to rub her eye lazily while glancing sideways toward the bright morning window. A soft quilted blanket drapes loosely across the mattress beside a plush throw cushion and a wooden bedside table holding a glowing alarm clock. A charging phone cord trails off the edge near a half-empty water tumbler and a dog-eared paperback novel resting face-down. Sheer white curtains brighten the left wall, a warm oak cabinet and framed print fill the right side, and pale plaster walls fade softly into the calm bedroom background. Crisp morning sunbeams wash over soft cream shadows while dust drifts lazily across a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She reclines half-awake amid crumpled white pillows on a wide mattress, rubbing one eye while glancing toward bright morning light at the window. A soft quilted blanket spills across the bed beside a plush cushion and a bedside table with an alarm clock. A charging cable, a half-full water glass, and an open paperback novel bring natural everyday clutter to the nightstand. Sheer white curtains glow brightly on the left, a wooden cabinet anchors the right, and calm plaster walls shape the background. Warm morning sunlight softens cool pale shadows while floating dust drifts in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She nestles deeply amid messy sunlit bed covers, raising one hand sleepily to rub her eye while casting a drowsy sideways glance toward crisp early sunshine brightening the window. Overhead, breezy sheer white curtains float smoothly across soft cream bedroom walls washed gently in radiant golden rays. Warm shadows taper lazily along the quiet alcove behind folded pillow corners and soft morning dust motes. Beneath her tucked elbow, billowy crumpled comforter folds drape warmly beside a compact wooden nightstand holding an analog alarm clock. Bright sunlit gold balances soft cool sheet shadows in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She curls cozily inside rumpled white morning covers, gently rubbing one drowsy eye while squinting peacefully off toward bright sunlight pouring through sheer curtains. Soft floating drapes frame a cream bedroom wall above. Messy quilted folds spill lazily across the mattress toward a wooden table holding a small clock below. Airy warm daylight illuminates this candid vertical wake-up portrait. Bright golden morning sunbeams blend gently with cool sheet shadows across the cozy mattress in an airy vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden bedside table holding an alarm clock and water glass",
+        "caption": "airy sheer curtains glowing brightly in crisp morning rays",
         "bbox": [
-          0.42,
-          0.72,
-          0.84,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "sheer white curtains glowing with morning sunlight",
+        "caption": "billowy rumpled comforter folds piled warmly across soft mattress",
         "bbox": [
-          0.06,
-          0.02,
-          0.7,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "crumpled quilted blanket spilled across the mattress edge",
+        "caption": "compact wooden nightstand supporting a round analog alarm clock",
         "bbox": [
-          0.68,
-          0.08,
-          0.96,
-          0.42
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

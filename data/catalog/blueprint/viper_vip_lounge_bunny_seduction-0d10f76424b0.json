@@ -1,48 +1,59 @@
 {
   "kind": "blueprint",
   "id": "viper_vip_lounge_bunny_seduction",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2170,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "viper_vip_lounge_bunny_seduction",
     "characterId": "viper_nikke",
     "outfitId": "toxic_rabbit_velvet_bunny",
-    "title": "毒蛇 · 专属包厢的丝绒兔女郎",
+    "title": "毒蛇 · 私人包厢的绯红微光小憩",
     "category": "私密温存",
     "description": "门扉紧闭的私密绯红贵宾包厢内，璀璨的水晶吊灯倾泻出迷蒙碎光。毒蛇身着性感的黑色丝绒兔女郎连体衣，修长黑丝长腿侧并坐在深红丝绒沙发上。兔耳发饰随着她歪头的动作微微颤动，她修长纤细的玉指轻抵唇角，绿宝石般的眼眸中波光荡漾，满是摄人心魄的占有欲与独家眷恋。",
-    "recommendedSize": "832x1216",
-    "location": "locked VIP casino backroom with dim scarlet lighting",
-    "action": "身着性感的黑色丝绒兔女郎连体衣",
+    "recommendedSize": "1024x1536",
+    "location": "夜间灯光幽暗的私人复古休息包厢",
+    "action": "慵懒斜靠在深色丝绒沙发角，一手轻搭扶手边缘，带着淡淡笑意望向一旁酒杯微光。",
     "timeOfDay": "night",
     "lighting": "dramatic dim scarlet and gold lounge ambient lighting",
-    "camera": "low angle, slightly tilted, cowboy shot",
+    "camera": "竖幅居中构图，上方暗色吊灯与下方大理石茶几呼应，浅景深虚化背景。",
     "mood": "俏皮灵动",
-    "promptProse": "Shot from a seductive low, slightly tilted angle inside a dim VIP lounge bathed in rich crimson light, Viper reclines elegantly across a plush velvet booth in her black velvet bunny suit and sheer pantyhose. Touching her lips with a playful fingertip, she locks eyes with a teasing emerald smile.",
+    "promptProse": "She lounges comfortably sideways against the curved backrest of a plush velvet booth, resting one elbow easily along the smooth rim while turning a knowing relaxed smile off to the right toward dim light. High overhead, recessed crimson-tinted cove lighting wraps softly along dark acoustic ceiling panels in quiet lounge shadow. Lower left reveals a delicate crystal coupe glass resting steadily upon a dark veined marble cocktail table. Lower right features the tufted edge of a dark leather ottoman sitting over sleek patterned lounge carpeting. Warm ruby lounge glow contrasts cleanly against cool deep charcoal shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "wavy pink hair",
-      "bunny suit",
-      "rabbit ears",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "black pantyhose",
-      "sitting",
-      "booth",
-      "lounge",
+      "lounging",
+      "velvet sofa",
+      "arm on armrest",
+      "confident smile",
+      "looking away",
+      "off-camera gaze",
+      "night",
+      "private lounge",
       "dim lighting",
-      "crimson lighting",
-      "seductive smile",
-      "low angle",
-      "slightly tilted",
-      "cowboy shot"
+      "cove light",
+      "crimson glow",
+      "crystal glass",
+      "marble table",
+      "leather ottoman",
+      "dark carpet",
+      "vintage booth",
+      "moody",
+      "warm ruby light",
+      "cool charcoal shadow",
+      "warm cool contrast",
+      "sophisticated",
+      "quiet",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a sultry low tilted angle inside a crimson-lit VIP lounge booth, Viper poses across the velvet seat in her black bunny suit and pantyhose, touching a fingertip to her lips with an intoxicating emerald gaze.",
+    "animaCaption": "She lounges lazily in the corner of a plush velvet sofa inside a quiet dimly lit private lounge, draping one arm across the smooth armrest while offering a relaxed sideways smile. Soft recessed crimson lighting traces the dark ceiling overhead. Down on the lower left sits a crystal coupe glass on a marble side table beside a tufted leather ottoman resting on dark carpet to the right. Warm ruby accents balance cool charcoal shadows. Vertical candid framing with shallow depth of field and softly blurred background.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -57,6 +68,41 @@
       "low_angle",
       "dutch_angle",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "recessed crimson cove light tracing the dark lounge ceiling",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "crystal coupe glass resting on a round marble table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tufted dark leather ottoman edge beside the low carpet",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

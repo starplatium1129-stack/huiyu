@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_tatami_kneeling_spread",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 178,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakura_r18_tatami_kneeling_spread",
     "characterId": "matou_sakura",
@@ -21,35 +21,38 @@
       "teary_eyes",
       "paper_lantern"
     ],
-    "promptProse": "She kneels neatly with quiet gentle poise directly upon woven pale-green tatami mats inside a hushed traditional Japanese room as golden twilight settles softly outdoors. Both hands rest calmly folded together across her lap, radiating serene stillness and tender quiet composure within the uncluttered wooden interior. Turning her soft delicate face gently upward toward warm amber rays filtering smoothly through translucent paper shoji doors, she offers a faint wistful smile full of calm affection. A low dark cedar tea table, ceramic teapot, and delicate scroll hanging inside an alcove anchor clean geometric tranquility around deep evening shadow bands. Generous serene negative space allows crisp architectural shadow lines and mellow sunset glow to carry subtle intimate warmth.",
+    "promptProse": "She kneels serenely upon the fine pale green tatami mat with her hands neatly folded together, tilting her gentle smiling face upward toward warm sunset light diffusing through paper doors. High across the minimalist Japanese room, translucent shoji lattice screens glow smoothly in soft apricot and warm gold twilight haze. Near the lower left edge, crisp woven rush fibers meet neat dark fabric trim running straight across the serene floor. Beside the lower right corner, slender cedar door tracks frame subtle amber light pools stretching softly toward cool indoor shadows. Soft golden dusk radiance meets calm sage tatami tones inside a tranquil vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "traditional tatami room",
-      "woven pale-green mats",
-      "kneeling neatly",
-      "folded hands on lap",
-      "paper shoji screens",
-      "warm evening glow",
-      "low cedar tea table",
-      "ceramic teapot",
-      "hanging wall scroll",
-      "plaster alcove wall",
-      "calm wistful smile",
-      "upward side gaze",
-      "soft amber diffusion",
-      "clean geometric shadows",
-      "uncluttered minimalism",
-      "dark wooden trim",
-      "quiet intimate warmth",
-      "serene stillness",
-      "twilight atmosphere",
-      "low room angle",
-      "delicate rim light",
-      "gentle dust haze",
-      "peaceful interior",
-      "natural reed texture",
-      "graceful composure",
-      "muted warm palette",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "tatami room",
+      "japanese room",
+      "dusk",
+      "sunset",
+      "shoji doors",
+      "kneeling",
+      "seiza",
+      "folded hands",
+      "gentle smile",
+      "looking up",
+      "serene",
+      "minimal",
+      "woven straw",
+      "green tatami",
+      "cedar frame",
+      "translucent paper",
+      "warm apricot",
+      "cool shadows",
+      "tranquil",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "evening",
+      "peaceful"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -61,48 +64,48 @@
     "nsfwProse": "",
     "category": "私密写真",
     "location": "铺着清新草席榻榻米的静谧传统和室",
-    "action": "安静跪坐在微凉细腻的淡绿榻榻米草席上，双手交叠轻放膝前，微仰面容迎着透过障子纸窗洒入的柔和晚霞浅笑",
+    "action": "安静跪坐在微凉细腻的淡绿榻榻米草席上，双手交叠轻放膝前，微仰面容迎着透过障子纸窗洒入的柔和晚霞浅笑。",
     "timeOfDay": "night",
     "lighting": "paper_lantern_light",
-    "camera": "serene minimalist low tatami room shot framed by glowing paper shoji doors",
+    "camera": "极简静谧的竖屏低位和室构图，发光障子纸门形成柔和背景。",
     "mood": "柔媚诱人",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "In a quiet traditional room bathed in gentle evening glow, she kneels serenely on smooth woven tatami mats framed by soft geometric shadow lines. Her hands rest neatly clasped across her lap as she tilts her face slightly upward toward warm light diffused through pale paper shoji panels. Soft glistening eyes hold quiet gentle warmth and serene vulnerability within the spotless peaceful space. A low wooden tea table with ceramic cups sits softly off-center beside warm plaster walls and dark cedar trim. Minimalist low framing captures understated grace, calm atmospheric hush, and delicate twilight harmony.",
+    "animaCaption": "She kneels calmly on fresh green tatami mats with folded hands, smiling softly toward warm sunset light glowing through translucent paper doors. Overhead, delicate shoji lattice screens diffuse soft amber dusk warmth across the minimalist room. Below, smooth woven straw fibers align beside dark cedar door framing in quiet symmetry. Warm sunset apricot softens cool interior shadows in a low vertical candid angle with shallow depth of field. Clean architectural simplicity keeps the entire evening room hushed, serene, and timeless.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.89,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "translucent paper shoji sliding screens glowing in twilight",
+        "caption": "glowing translucent shoji paper doors tinted soft amber dusk",
         "bbox": [
-          0.05,
+          0.01,
           0.04,
-          0.68,
-          0.36
-        ]
-      },
-      {
-        "caption": "low dark cedar tea table with small ceramic teapot",
-        "bbox": [
-          0.58,
-          0.68,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "woven pale-green tatami mats across quiet room floor",
-        "bbox": [
-          0.68,
-          0.04,
-          0.98,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "cool pale green woven tatami mat border trim",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "slim dark cedar sliding door frame in soft shadow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

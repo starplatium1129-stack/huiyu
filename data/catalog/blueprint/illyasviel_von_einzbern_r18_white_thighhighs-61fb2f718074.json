@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_white_thighhighs",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 167,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_white_thighhighs",
     "title": "伊莉雅丝菲尔 · 冬夜暖炉与微光",
@@ -15,7 +15,7 @@
     "action": "抱膝侧坐在炉前厚绒地毯上，微微伸手烤暖指尖，目光被暖炉跃动的火焰吸引",
     "timeOfDay": "冬夜",
     "lighting": "铸铁暖炉散发出浓郁琥珀色暖光，与窗外深蓝雪夜冷光形成鲜明冷暖对比",
-    "camera": "略低角度的斜侧广角，清晰呈现前景炉具、地毯与远方霜窗",
+    "camera": "竖构图侧面低角度抓拍，上方呈现雕花石壁炉台与烛台微光，下方铺开厚绒炉前地毯",
     "mood": "温暖、私密且充满冬日炉火气息的静夜",
     "sceneTags": [
       "castle_bedroom",
@@ -26,37 +26,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Sitting comfortably on a thick woven rug beside a glowing cast-iron hearth stove, she leans slightly forward with her feet tucked near the warm stone lip while watching the dancing embers. A small copper kettle and a neatly stacked basket of split birch logs sit within arm's reach beside the iron grate. Cozy winter clutter includes a folded wool blanket draped over a footstool, a steaming ceramic mug resting on a cork coaster, and scattered pinecones near the hearth edge. To the left, frost-rimmed leaded glass windows frame silently falling snow in the blue winter night, while to the right dark oak wainscoting and a brass fender catch flickering amber highlights. Rich firelight contrasts softly with icy twilight from outside as tiny sparks drift upward behind the mesh screen, shot in a low-angle candid wide view with gentle depth of field.",
+    "promptProse": "Sitting sideways on a thick hearth rug with her knees hugged gently against her chest, she extends her fingertips lightly toward dancing firelight while gazing softly off-camera into the glowing hearth. Above her, a heavy carved limestone fireplace mantel holds flickering shadows stretching across dark oak paneling. Along the sides, warm orange reflections play over stacked firewood logs and wrought-iron screen mesh out of focus. Beneath her, a lush shaggy ivory carpet spreads across smooth dark slate hearthstones catching gentle ember shine. Rich warm orange firelight contrasts softly with cool indigo winter shadows trailing from the dark room behind in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "castle room",
-      "cast-iron stove",
-      "sitting on rug",
-      "looking to the side",
-      "dancing embers",
-      "woven rug",
-      "copper kettle",
-      "birch logs",
-      "soft blanket",
-      "footstool",
-      "steaming mug",
-      "pinecones",
-      "leaded glass window",
-      "falling snow",
-      "oak wainscoting",
-      "brass fender",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "sitting sideways",
+      "hugging knees",
+      "warming hands",
+      "hearthside",
+      "off-camera gaze",
+      "gentle expression",
+      "fireplace glow",
+      "dancing flames",
+      "stone mantel",
+      "oak paneling",
+      "ivory shag rug",
+      "slate hearthstone",
       "winter night",
       "warm firelight",
-      "amber glow",
-      "cool blue contrast",
-      "sparks",
-      "cozy shadows",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field",
-      "intimate mood"
+      "cool dark shadows",
+      "warm-cool contrast",
+      "cozy atmosphere",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "amber reflections",
+      "peaceful moment",
+      "realistic texture",
+      "soft grain",
+      "intimate warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,39 +75,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Sitting on a thick woven rug beside a glowing cast-iron hearth stove, she leans forward watching the dancing embers. A copper kettle and a basket of split birch logs sit beside the iron grate. A folded wool blanket on a footstool, a steaming ceramic mug, and scattered pinecones rest nearby. Frost-rimmed leaded windows show falling snow on the left, while dark oak wainscoting glows amber on the right. Warm firelight contrasts with icy blue night outside as sparks drift behind the mesh screen, framed in a low-angle candid wide shot.",
+    "animaCaption": "In a cozy vertical frame, she sits sideways upon a fluffy rug hugging her knees, reaching her fingertips softly toward warm fireplace embers while looking off-camera at the flames. Overhead rises a carved stone fireplace mantel cast in dancing amber glow. Beneath her, an ivory shag rug borders dark slate hearthstones reflecting faint orange light. Warm flickering firelight balances cool winter shadows behind her with shallow depth of field. Soft natural grain and warm glowing ember reflections enrich the cozy winter hearthside stillness.",
     "mossCharacterBox": [
-      0.24,
-      0.34,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing cast-iron hearth stove with mesh screen",
+        "caption": "carved limestone fireplace mantel illuminated by dancing shadows",
         "bbox": [
-          0.28,
-          0.08,
-          0.82,
-          0.32
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "basket of split birch logs",
+        "caption": "thick shaggy ivory hearth rug spread flat over floor",
         "bbox": [
-          0.66,
-          0.68,
-          0.88,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "frost-rimmed window showing winter snow",
+        "caption": "dark polished slate hearthstone reflecting faint orange embers",
         "bbox": [
-          0.06,
-          0.64,
-          0.48,
-          0.9
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

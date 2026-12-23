@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_maid_cafe",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 436,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rem_rezero_maid_cafe",
     "title": "雷姆 · 午后咖啡厅吧台旁的温热手冲",
@@ -80,28 +80,28 @@
       {
         "caption": "a chilled glass pastry display case with soft lighting",
         "bbox": [
-          0.36,
-          0.02,
-          0.88,
-          0.3
+          0.51,
+          0.01,
+          0.97,
+          0.34
         ]
       },
       {
-        "caption": "a porcelain latte cup and milk jug on a round tray",
+        "caption": "a porcelain latte cup",
         "bbox": [
-          0.54,
-          0.44,
-          0.82,
-          0.68
+          0.51,
+          0.72,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wooden shelves stocked with glass coffee bean jars",
         "bbox": [
-          0.08,
+          0.03,
           0.72,
-          0.62,
-          0.98
+          0.49,
+          0.99
         ]
       }
     ]

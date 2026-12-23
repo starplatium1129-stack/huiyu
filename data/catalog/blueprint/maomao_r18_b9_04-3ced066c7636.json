@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1718,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "maomao_r18_b9_04",
     "title": "猫猫 · 深夜草席间的药香静卧",
@@ -15,7 +15,7 @@
     "action": "侧倚在铺满晒干药草的竹席边闭目轻嗅瓷钵草药，发丝散落枕畔，四周笼罩着昏黄烛影",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "Low atmospheric tatami-level angle framing lantern light and herbs",
+    "camera": "竖屏低矮草席平视视角抓拍，昏黄灯影与晒干草药层层烘托",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,38 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "Deep at night inside an old wooden apothecary bedroom, she reclines calmly across a woven rush mat bordered by neat bundles of dried medicinal herbs. Resting one cheek lightly near her raised hand, she lifts a small dark ceramic pestle bowl to catch the sharp herbal scent with half-closed, thoughtful eyes. Tied stalks of mugwort, parchment scrolls, and stoppered clay jars line the weathered timber shelves rising behind her sleeping mat. A single flickering oil lamp seated on a low stool throws warm amber highlights over the coarse woven straw and carved wooden lattice screens. Cool midnight shadows linger in the rafters above, filling the quiet historical chamber with subtle fragrance, dust, and solitary contemplation.",
+    "promptProse": "She reclines sideways atop a smooth woven bamboo mat surrounded by neatly spread dried herbs, cradling a small ceramic bowl near her nose with closed eyes to inhale its quiet earthy fragrance. Above her, dark low wooden rafters soften under wavering golden warmth from a simple flickering oil dish resting on a high shelf. Soft aged plaster walls frame the hushed nostalgic chamber drenched in calm midnight quietude. Along the foreground mat border sit a neat bundle of twine-tied dried herbs and a tiny clay dish overflowing with loose pale blossoms. Warm amber candlelight balances deep cool indigo corner shadows in an intimate vertical candid composition rendered with creamy shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "lying on side",
-      "half-closed eyes",
-      "thoughtful expression",
-      "holding ceramic bowl",
-      "mortar and pestle",
-      "woven rush mat",
+      "bamboo mat",
+      "closed eyes",
+      "ceramic bowl",
       "dried herbs",
-      "herb bundles",
-      "apothecary room",
-      "clay jars",
-      "parchment scrolls",
-      "wooden shelves",
-      "lattice screen",
-      "oil lamp",
-      "candlelight",
-      "warm amber glow",
-      "deep shadows",
+      "smelling herbs",
       "night",
-      "historical interior",
-      "dust motes",
-      "tranquil mood",
+      "old wooden room",
+      "candlelight",
+      "oil lamp",
+      "warm amber glow",
+      "cool shadows",
+      "herb bundle",
+      "clay dish",
+      "aged plaster",
       "low angle",
-      "soft focus background",
-      "earthy palette",
-      "intimate atmosphere",
-      "quiet solitude"
+      "shallow depth of field",
+      "soft bokeh",
+      "peaceful mood",
+      "serene expression",
+      "candid framing",
+      "nostalgic interior",
+      "quiet evening",
+      "soft light",
+      "earthy tones"
     ],
     "negativeTokens": [
       "herbs on body",
@@ -68,7 +69,7 @@
       "red monochrome",
       "flat shading"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -86,49 +87,40 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines sideways across a woven rush mat late at night inside a quiet traditional apothecary room. With her eyes half-closed in calm concentration, she rests one hand beside a dark ceramic mortar filled with fragrant dried leaves. Hanging bundles of cured herbs, rolled parchment notes, and small clay jars cover the rustic wooden shelves behind her. A lone oil lamp on a low stool casts warm golden light over the coarse straw mat and wooden latticework. Deep nocturnal shadows soften the upper ceiling beams, creating an evocative historical mood steeped in quiet curiosity.",
+    "animaCaption": "She lies gently on her side across a cool woven bamboo mat, cradling a ceramic herb bowl calmly beneath her closed eyes to enjoy the soothing evening aroma. Dim amber oil-lamp glow washes softly overhead across aged timber rafters and quiet plaster walls. Down beside the woven mat border rest a twine-tied herb bundle and a shallow clay dish holding loose dried petals. Warm golden candle hues contrast cool midnight shadows in a restful vertical candid scene with lush shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "flickering oil lamp on low wooden stool",
+        "caption": "aged dark timber ceiling rafter",
         "bbox": [
-          0.4,
-          0.74,
-          0.78,
-          0.92
-        ]
-      },
-      {
-        "caption": "woven rush mat lined with dried herb bundles",
-        "bbox": [
-          0.56,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "dark ceramic mortar bowl holding crushed leaves",
+        "caption": "twine-tied dried herb bundle",
         "bbox": [
-          0.52,
-          0.42,
-          0.68,
-          0.56
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "rustic timber shelf with clay jars and scrolls",
+        "caption": "shallow clay petal dish",
         "bbox": [
-          0.06,
-          0.06,
-          0.48,
-          0.46
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

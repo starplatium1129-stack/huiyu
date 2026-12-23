@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_r18_study_desk_surrender",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19149,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "remielle_dan_r18_study_desk_surrender",
     "characterId": "remielle_dan",
@@ -14,7 +14,7 @@
     "location": "烛光与淡紫微光交映的私密书房",
     "timeOfDay": "深夜",
     "lighting": "暖金蜡烛与幽微淡紫水晶光晕交织，古书脊与木纹笼罩在神秘柔和的暗影里",
-    "camera": "微低斜侧广角构图，透过前景黄铜星象仪与书堆虚化取景",
+    "camera": "微低斜侧竖屏抓拍，透过前景黄铜星象仪与书堆虚化取景，浅景深",
     "mood": "神秘、幽雅、私密、静谧张力",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "烛光与淡紫微光映照的私密书房内，她半坐于厚重橡木长桌边缘，指尖轻抚桌畔泛黄羊皮卷，目光垂向桌角微晃的紫罗兰光晕。",
     "outfitId": "disheveled_ribbon_corset",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,42 +36,44 @@
       "r18"
     ],
     "promptTokens": [
-      "perching on desk",
+      "1girl",
+      "solo",
+      "sitting",
+      "oak desk",
       "looking down",
-      "off-camera gaze",
-      "oak study desk",
-      "violet runes",
-      "crystal paperweight",
-      "parchment map",
-      "brass candelabra",
-      "dripping wax",
-      "leather grimoire",
-      "glass inkwell",
-      "brass seals",
-      "hourglass",
-      "antique ledgers",
-      "shadowed bookcases",
-      "arched window",
-      "hanging tapestries",
-      "golden candlelight",
+      "ancient scroll",
+      "parchment",
+      "glowing crystal",
       "lavender glow",
-      "dust motes",
-      "secret study",
-      "arcane atmosphere",
-      "rich wood grain",
-      "depth of field",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "cinematic lighting"
+      "study",
+      "library",
+      "bookshelf",
+      "armillary sphere",
+      "brass",
+      "candles",
+      "candlelight",
+      "night",
+      "indoor",
+      "mystical",
+      "warm light",
+      "cool lavender",
+      "quiet",
+      "scholarly",
+      "elegant",
+      "soft light",
+      "shallow depth of field",
+      "cinematic",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "swords",
       "crowd",
       "daylight"
     ],
-    "promptProse": "She perches gracefully along the polished edge of a heavy oak study desk illuminated by faint violet runes, resting one hand gently beside a rolled parchment map while looking quietly down toward a glowing crystal paperweight. On the foreground dark timber surface sit a tarnished brass candelabra dripping warm wax, an open leather-bound grimoire filled with fine ink diagrams, and a delicate glass inkwell. Grounded arcane clutter gathers near her feet and desk corner with scattered brass seals, a crumpled velvet scrap resting beside a small hourglass, and stacked antique ledgers. To the left loom towering shadowed bookcases tucked behind faint violet mist, while a narrow arched window and dark hanging tapestries recede deep into the quiet right background. Rich golden candlelight weaves elegantly through cool lavender shadow glow as fine dust hovers inside the beam from a low-angle three-quarter wide shot.",
-    "animaCaption": "She perches along a heavy oak study desk lit by faint violet runes, looking down quietly at a glowing crystal paperweight beside a parchment map. A brass candelabra dripping wax, an open leather grimoire, and a glass inkwell sit on the foreground desk. Brass seals, a small hourglass, and stacked antique ledgers add scholarly clutter. Towering shadowed bookcases stand on the left while an arched window and tapestries recede into the right background. Golden candlelight blends with lavender shadow glow in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits gracefully upon the solid oak long desk rim bracing one palm lightly while lowering her serene gaze toward an open antique scroll and glowing crystal. High above her, tall shadowed timber bookshelves recede beside hanging brass lantern brackets washed with soft lavender dusk glow. Along the left side, an intricate brass armillary sphere stands gleaming next to tall melting beeswax taper candles. Across the lower foreground, unrolled yellowed parchment maps rest beside softly luminescent pale violet mineral clusters. Warm amber candlelight pairs harmoniously with cool lavender highlights in a mystical vertical capture with shallow depth of field.",
+    "animaCaption": "She perches softly along the oak study table studying an ancient unrolled scroll gleaming beside a pale crystal downward. Dark towering bookshelves climb steeply into dim candlelit rafters high overhead. A polished brass armillary sphere frames the left side next to glowing stacked candles, while parchment sheets anchor the lower desk surface. Soft violet crystal hues mingle with golden warmth in an enchanting vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "disheveled clothes",
       "dress pulled down",
@@ -86,37 +88,46 @@
     "nsfwProse": "Her white-and-violet Void Hunter halter bodice is completely unlaced and slipped down around her waist, fully baring her breasts and smooth midriff in warm candlelight while she wears only her detached sleeves and white thigh-high stockings.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.7
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "brass candelabra dripping wax and open grimoire",
+        "caption": "tall shadowed oak library bookshelves framed by antique brass sconces",
         "bbox": [
-          0.46,
-          0.04,
-          0.84,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "gleaming brass armillary sphere gleaming gently beside burning tapers",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "glowing lavender crystal paperweight and hourglass",
+        "caption": "stacked weathered leather-bound grimoires resting on corner shelf",
         "bbox": [
-          0.58,
-          0.72,
-          0.88,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "towering shadowed bookcases",
+        "caption": "unrolled yellowed parchment scroll resting beside pale lavender crystal",
         "bbox": [
-          0.04,
-          0.76,
-          0.48,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1421,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "安静坐在阳光铺满的公寓床沿，双手轻轻撑在身侧床单上，微微偏头望向清晨微风吹起的浅色窗帘，耳尖泛起柔和微红。",
+    "action": "安静坐在阳光铺满的公寓床沿，双手轻轻撑在身侧床单上，微微偏头望向清晨微风吹起的窗帘",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "斜侧微俯近景抓拍，以书桌角与闹钟作为前景层次",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧明亮落地窗与轻扬白纱，浅景深虚化",
     "category": "主控骑乘",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -33,36 +33,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "grey_hoodie",
-    "promptProse": "She sits comfortably on the sunlit edge of a neatly made apartment bed, bracing both palms gently against the crisp white sheet while glancing toward pale window curtains stirring in the morning breeze. Nearby rest a plump folded quilt bunched behind her knees, a compact light-wood bedside table supporting a small analog alarm clock, and a ceramic water glass catching bright dawn reflections. Everyday clutter feels airy and honest with a stacked pair of notebooks, a delicate hair clip set near the lamp base, and a coiled phone cable resting along the table lip. To the left, tall balcony glass softens morning city light through sheer drapes; to the right, a tidy minimalist desk and wall corkboard fade into the room. Cool pale morning sky contrasts warm golden sunbeams slicing across the floorboards as sheer curtains sway faintly, in a candid angled side shot.",
+    "promptProse": "She sits quietly along the sunlit edge of the bed with both palms braced lightly on the crisp woven mattress beside her, tilting her head gently toward sheer white curtains billowing slowly in the morning breeze. Soft pale gold sunlight washes diagonally across smooth oak floorboards and neatly pressed off-white pillow edges. On the narrow bedside cabinet, a tiny glazed ceramic vase cradles a single fresh daisy beside a silent round desk clock. Beyond the balcony glass, cool morning sky tones frame soft distant apartment rooftops waking peacefully. Warm fresh sunrise highlights balance cleanly against cool airy room shadows in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "palms braced on sheet",
-      "looking toward window",
-      "off-camera gaze",
-      "subtle blush",
-      "modern apartment bedroom",
-      "crisp white sheet",
-      "folded quilt",
-      "light-wood nightstand",
-      "analog alarm clock",
-      "glass of water",
-      "stacked notebooks",
-      "small hair clip",
-      "coiled phone cable",
-      "balcony glass door",
-      "sheer swaying curtains",
-      "minimalist study desk",
-      "wall corkboard",
-      "early morning sunlight",
-      "warm golden sunbeams",
-      "cool pale dawn hues",
-      "gentle breeze motion",
-      "candid angled shot",
-      "slight high angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "bed edge",
+      "braced palms",
+      "looking away",
+      "soft blush",
+      "morning",
+      "minimalist bedroom",
+      "sheer curtain",
+      "billowing curtain",
+      "sunlight",
+      "oak floorboards",
+      "nightstand",
+      "ceramic vase",
+      "single daisy",
+      "balcony glass",
+      "blue morning sky",
+      "warm sunlight",
+      "cool shadows",
+      "warm-cool contrast",
+      "airy mood",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
       "shallow depth of field",
-      "fresh calm mood",
-      "holiday morning vibe",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "R15",
@@ -80,7 +82,42 @@
     ],
     "timeOfDay": "dawn",
     "title": "白银圭 · 假日晨光的安静窗边",
-    "animaCaption": "She sits on the sunlit edge of an apartment bed, bracing her palms on the crisp sheet while glancing toward pale curtains shifting in the dawn breeze. A folded quilt, a light-wood nightstand with an analog alarm clock, and a glass of water rest in the foreground. Stacked notebooks, a small hair clip, and a coiled cable scatter softly across the bedside table. Sheer drapes frame balcony glass on the left, while a minimalist desk and corkboard recede rightward. Cool dawn hues contrast warm golden sunlight as curtains sway in a candid angled frame.",
-    "compositionIntent": "group"
+    "animaCaption": "She sits gently on the sunlit edge of the neat bed, bracing both palms lightly beside her on the smooth sheet while turning softly toward airy white curtains lifting in the morning breeze. Fresh golden daylight glides across light oak floorboards past a tiny ceramic vase holding a single daisy on the nightstand. Crisp cool sky tones glimmer softly beyond the clean balcony glass overlooking quiet morning rooftops. Warm sunrise brightness contrasts delicately with cool pastel shadows, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing sheer white window curtain",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "pale oak wooden nightstand drawer",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "small ceramic vase fresh daisy",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

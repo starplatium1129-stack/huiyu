@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_r18_shark_hoodie_solo_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1200,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sachi_r18_shark_hoodie_solo_fingering",
     "title": "小岭幸 · 深夜卧房被褥间的静谧呢喃",
@@ -16,10 +16,10 @@
     ],
     "description": "深夜反锁的成年女性卧房内，幸身上穿着可爱的灰色鲨鱼连帽上衣与短裤睡衣，正面拉链被完全拉开至腹底，露出白皙光洁的饱满双乳与平坦小腹。她坐在被褥上，一只小手轻托着自己的胸脯，另一只手的手指轻柔探入湿润花径深处慢慢自我抚弄。两颊泛起羞耻可爱的红晕，低声呢喃——「哈啊……即使不在主人身边……身体也已经完全变成主人的形状了……」",
     "location": "昏暖灯影下的私密卧房被褥边缘",
-    "action": "坐靠在柔软被褥与靠枕之间，指尖轻触床单褶皱，微垂眼帘陷入静谧思绪",
+    "action": "坐靠在柔软被褥与靠枕之间，指尖轻触床单褶皱，微垂眼帘陷入静谧思绪。",
     "timeOfDay": "深夜",
     "lighting": "床头暖橙小夜灯照射在泛红脸颊与雪白身段上的静谧光芒",
-    "camera": "intimate wide three-quarter seated framing at bed height, soft shallow depth of field",
+    "camera": "亲密柔和的竖屏斜侧坐姿构图，浅景深自然虚化。",
     "mood": "极乐沉沦",
     "sceneTags": [
       "masturbation",
@@ -30,80 +30,80 @@
       "heavy_blush",
       "teary_eyes"
     ],
-    "promptProse": "She rests seated against stacked plush pillows along the edge of a tousled bed in a quiet modern bedroom deep at night. Warm amber light from a small bedside lamp pools across crinkled linen sheets, casting gentle shadows into the soft folds of the comforter. Her fingertips trace the textured seam of the blanket beside her knee while her head tilts down toward the quiet pool of lamplight. A dark window beyond the wooden headboard holds faint reflections of the warm interior against the cool midnight glass. The air feels hushed and intimate, with slow shadows lingering across the timber nightstand, ceramic mug, and layered bedding.",
+    "promptProse": "She sits resting calmly against stacked soft pillows and crinkled bedding, brushing her fingertips gently along smooth cotton folds while lowering her eyelids in quiet midnight thought. High above the cozy bed, quiet shadowed plaster walls catch faint amber bounce light diffusing softly from the floor lamp. Near the lower left edge, soft rumpled cotton duvet creases gather naturally in pale warm highlights across the mattress rim. Beside the lower right corner, the smooth corner of a wooden bedside table fades quietly into soft evening shadow. Warm muted amber glow melts smoothly against cool night room corners in an intimate vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "modern bedroom",
-      "night interior",
-      "bed edge",
-      "seated pose",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bedroom",
+      "night",
+      "dim lighting",
+      "on bed",
       "leaning back",
-      "stacked pillows",
-      "rumpled linen",
-      "folded comforter",
-      "warm bedside lamp",
-      "amber lighting",
-      "soft shadows",
-      "downward gaze",
-      "relaxed posture",
-      "fingertips on sheet",
-      "wooden headboard",
-      "nightstand",
-      "ceramic mug",
-      "dark window pane",
-      "window reflection",
+      "touching sheet",
+      "looking down",
+      "eyes half closed",
+      "thoughtful",
+      "quiet",
+      "cotton duvet",
+      "soft pillows",
+      "bedside table",
+      "wooden edge",
+      "warm amber",
+      "cool shadows",
+      "cozy",
+      "intimate mood",
+      "solitude",
+      "peaceful",
+      "candid",
       "shallow depth of field",
-      "intimate atmosphere",
-      "quiet stillness",
-      "cozy interior",
-      "low-angle framing",
-      "three-quarter view",
-      "textured fabric",
-      "dim ambient light",
-      "warm cool contrast",
-      "soft focus background",
-      "photo background"
+      "indoors",
+      "bedtime",
+      "relaxed"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Seated on the edge of a softly rumpled bed late at night, she leans lightly back against stacked pillows in a quiet bedroom. A bedside lamp casts warm amber illumination across textured sheets, folded blankets, and a low wooden nightstand. She looks downward toward her fingertips resting on the soft cotton folds, keeping a composed and reflective expression. Behind her, dark window panes reflect the muted room glow under faint evening haze. The wide low-angle composition emphasizes tactile bedding, deep cozy shadows, and intimate midnight stillness.",
+    "animaCaption": "She leans comfortably against fluffy pillows inside a dimly lit bedroom, brushing her fingertips lightly over soft cotton sheet folds while looking down thoughtfully. Overhead, muted amber light brushes gently across the quiet shadowed wall. Below, crinkled white bedding folds beside the shadowed rim of a small wooden bedside table. Warm dim lamplight balances cool evening shadows in a vertical candid angle with shallow depth of field. Soft fabric creases and hushed light preserve a deeply calm, restful bedtime stillness.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bedside lamp",
+        "caption": "quiet shadowed bedroom ceiling lit faintly by amber lamp",
         "bbox": [
-          0.32,
-          0.08,
-          0.62,
-          0.25
-        ]
-      },
-      {
-        "caption": "stacked pillows",
-        "bbox": [
-          0.28,
-          0.22,
-          0.64,
-          0.76
-        ]
-      },
-      {
-        "caption": "rumpled bedding",
-        "bbox": [
-          0.56,
+          0.01,
+          0.04,
           0.16,
-          0.96,
-          0.9
+          0.96
+        ]
+      },
+      {
+        "caption": "soft crinkled white cotton duvet gathered beside pillow",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm dim wooden bedside table corner in shadow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

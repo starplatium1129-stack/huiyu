@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_music_sheet",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2970,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_music_sheet",
     "characterId": "wakaba_mutsumi_arknights",
@@ -80,28 +80,28 @@
       {
         "caption": "tall black adjustable music stand holding open annotated sheet music",
         "bbox": [
-          0.34,
-          0.54,
-          0.9,
-          0.84
+          0.6,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wooden rehearsal chair angled beside coiled dark studio cables",
         "bbox": [
-          0.54,
-          0.16,
-          0.92,
-          0.52
+          0.6,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "textured acoustic wall panels catching warm slanted afternoon sunbeams",
         "bbox": [
-          0.06,
-          0.04,
-          0.58,
-          0.96
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

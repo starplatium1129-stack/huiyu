@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_velvet_midnight_whisper",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3087,
   "createdAt": "2026-11-04T15:22:22.723187200+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoolheyak_arknights_velvet_midnight_whisper",
     "characterId": "hoolheyak_arknights",
     "title": "霍尔海雅 · 丝绒暮夜的窗畔呢喃",
     "category": "亲密时刻",
-    "action": "斜倚在深红丝绒金边贵妃榻上，单手轻持高脚玻璃杯靠于扶手，侧首悠闲远眺高空夜景",
+    "action": "斜倚在深红丝绒金边贵妃榻上，单手轻持高脚玻璃杯靠于扶手，侧首悠闲远眺高空夜景。",
     "location": "暮色高空奢华套房的深红丝绒贵妃榻",
     "timeOfDay": "暮夜",
     "lighting": "暖金壁灯光泽与落地窗外紫蓝暮夜天际线交汇，在丝绒褶皱与金边上勾勒出细腻轮廓",
-    "camera": "略低角度斜侧宽景抓拍，将落地窗城市天际与室内奢华层次自然拉开",
+    "camera": "竖构图侧面微仰拍，左侧人物与右侧落地夜景窗格遥相呼应，浅景深虚化城市光晕。",
     "mood": "高贵、神秘、暮夜微醺",
     "adult": true,
     "sampleRating": "R15",
     "description": "高空奢华套房暮色低沉，她斜倚在深红丝绒贵妃榻上，指尖轻晃高脚杯凝望落地窗外璀璨灯火。",
     "outfitId": "sheer_black_lace_babydoll",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [],
     "sceneTags": [
       "twilight",
@@ -35,40 +35,43 @@
       "side_view"
     ],
     "promptTokens": [
-      "reclining on chaise",
-      "holding stemmed glass",
-      "looking sideways",
-      "looking out window",
-      "crimson velvet chaise",
-      "gold trim molding",
-      "dark cushions",
-      "brass side table",
-      "marble tabletop",
-      "gilded decanter",
-      "folded coasters",
-      "feather quill",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "lounging on chaise",
+      "looking away",
+      "holding glass",
+      "stemmed glass",
+      "relaxed poise",
+      "calm smile",
+      "luxury suite",
+      "velvet chaise",
+      "coffered ceiling",
       "panoramic window",
-      "twilight cityscape",
-      "amber skyline lights",
-      "mahogany bookshelf",
-      "dark wallpaper",
-      "luxury high-rise suite",
-      "warm sconce light",
-      "violet dusk glow",
-      "warm and cool contrast",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "sophisticated mood",
-      "cinematic lighting"
+      "city skyline",
+      "brass floor lamp",
+      "charcoal carpet",
+      "crimson tones",
+      "warm amber glow",
+      "cool sapphire night",
+      "high-rise view",
+      "midnight stillness",
+      "soft bokeh",
+      "elegant contrast",
+      "interior light",
+      "refined mood"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She reclines diagonally along a deep crimson velvet chaise trimmed with muted gold molding, resting a stemmed glass gently near the armrest while looking sideways out over a sprawling twilight cityscape. Plush dark cushions, a polished brass side table, and a tall floor-to-ceiling window anchor the opulent high-rise lounge. An open gilded decanter, two folded parchment coasters, and a slender feather quill sit casually on the marble tabletop. Floor-to-ceiling panes reveal glowing amber skyline towers on the left, shadowed mahogany bookshelves line the right wall, and patterned dark wallpaper fades softly into the rear. Warm amber sconce glow contrasts against rich violet-blue dusk outside the glass as distant city lights twinkle subtly, framed in a slightly low three-quarter candid wide shot with cinematic depth of field.",
-    "animaCaption": "She lounges across a crimson velvet chaise with gold trim, resting a stemmed glass near her hand while gazing away toward the glowing twilight skyline. Dark velvet cushions, a sleek brass table, and towering panoramic windows define the upscale suite. A gilded decanter, paper coasters, and a decorative feather quill clutter the small marble surface. City lights sparkle outside the left panes, mahogany bookshelves line the right, and patterned dark walls recede behind. Warm sconce light contrasts with deep violet dusk across the soft velvet folds, captured in a low three-quarter candid wide shot.",
+    "promptProse": "Lounging gracefully against the deep crimson velvet chaise cushion, she rests her hand holding a tall stemmed glass lightly on the carved armrest while turning her head leisurely toward the high-rise night view. High above, coffered dark plaster ceilings glow faintly with hidden recessed strip lighting. Floor-to-ceiling glass panels on the mid-right reveal twinkling distant skyline lights, while a slender brass floor lamp casts soft amber highlights from the lower right. Along the lower edge, plush charcoal wool carpeting absorbs the quiet midnight sheen. Rich crimson and warm amber contrast effortlessly against cool sapphire skyline air in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She lounges gracefully on a deep crimson velvet chaise, resting a tall stemmed glass gently against the gilded armrest while turning her gaze calmly toward the city night. Overhead, a coffered dark ceiling catches soft hidden amber light. Tall panoramic windows on the mid-right reveal sparkling skyline bokeh, accompanied by a sleek brass floor lamp in the lower right. Soft charcoal carpeting spans the bottom border. Warm suite luxury contrasts smoothly with cool midnight blue in a vertical candid view.",
     "nsfwTokens": [
       "black lingerie",
       "babydoll",
@@ -82,36 +85,45 @@
     "nsfwProse": "She wears a sheer black lace babydoll negligee with a plunging neckline revealing deep cleavage and bare shoulders, paired with garter straps and sheer black thighhighs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.86,
-      0.72
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "panoramic window revealing glowing twilight city skyline",
+        "caption": "Dark coffered ceiling edged with warm recessed lighting",
         "bbox": [
-          0.06,
-          0.02,
-          0.8,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass marble side table with gilded decanter and coasters",
+        "caption": "Tall panoramic window overlooking sparkling night skyline",
         "bbox": [
-          0.48,
+          0.21,
           0.72,
-          0.88,
-          0.96
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "shadowed mahogany bookshelf along right interior wall",
+        "caption": "Slender brushed brass floor lamp emitting soft amber light",
         "bbox": [
-          0.1,
-          0.78,
-          0.56,
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "Plush charcoal wool carpet along the quiet suite floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

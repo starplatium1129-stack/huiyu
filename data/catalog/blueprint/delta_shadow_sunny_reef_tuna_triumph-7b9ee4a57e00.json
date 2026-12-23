@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_sunny_reef_tuna_triumph",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2545,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "delta_shadow_sunny_reef_tuna_triumph",
     "title": "德尔塔 · 艳阳礁石上的巨鱼欢呼",
@@ -65,28 +65,28 @@
       {
         "caption": "massive glistening silver tuna lifted high with dripping seawater",
         "bbox": [
-          0.09,
-          0.32,
-          0.34,
-          0.68
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       },
       {
         "caption": "woven straw catch basket wedged inside a mossy rock ledge",
         "bbox": [
-          0.66,
+          0.58,
           0.68,
-          0.88,
-          0.9
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "small reflective tidal pool holding wet seashells and seaweed",
+        "caption": "small reflective tidal pool holding wet seashells",
         "bbox": [
-          0.74,
-          0.12,
-          0.92,
-          0.38
+          0.58,
+          0.01,
+          0.97,
+          0.28
         ]
       }
     ]

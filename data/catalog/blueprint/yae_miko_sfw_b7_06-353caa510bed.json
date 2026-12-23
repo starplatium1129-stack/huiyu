@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 37,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_06",
     "title": "八重神子 · 冬日神社的绘马心愿",
@@ -85,30 +85,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "cedar desk with inkwell and prayer plaque",
+        "caption": "cedar desk with inkwell",
         "bbox": [
-          0.54,
-          0.14,
-          0.9,
-          0.56
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "crowded wooden rack of swaying ema plaques",
         "bbox": [
-          0.08,
+          0.16,
           0.68,
-          0.72,
-          0.97
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "vermilion torii pillars among evergreen pines",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

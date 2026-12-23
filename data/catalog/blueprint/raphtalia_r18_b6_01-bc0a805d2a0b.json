@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_r18_b6_01",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 1573,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "raphtalia_r18_b6_01",
-    "title": "拉芙塔莉雅 · 旅行马车营地主控跨坐",
+    "title": "拉芙塔莉雅 · 营地马车旁的静谧夜守",
     "category": "主控骑乘",
     "characterId": "raphtalia",
     "description": "篝火余烬温暖的马车内。忠诚的浣熊亚人成年女性解开皮甲束胸，跨坐在你的腰间。棕色蓬松的浣熊耳朵因为害羞而紧紧贴在发间，毛茸茸的尾巴轻轻缠绕在你的手腕上。清澈的粉色双眸闪烁着动情的泪光，主动晃动结实修长的细腰——「只要是尚文大人的愿望……拉芙塔莉雅的一切都可以献给您……」",
-    "location": "旅行马车车厢·野营深夜",
-    "action": "跨坐腰间皮甲半解露雪乳，兽耳后折尾巴缠腕，忠诚含泪动情起伏",
+    "location": "深夜星光下的旅行马车木质车厢",
+    "action": "屈膝跪坐在马车车厢柔软毯子上，双手轻叠在身前木灯提柄旁，侧首温柔望向车帘外星夜",
     "timeOfDay": "night",
     "lighting": "warm_firelight",
-    "camera": "medium two-shot, side view",
+    "camera": "竖屏低机位斜侧构图，展开掀开的车帘与篝火余晖映亮的野营夜色",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -29,26 +29,41 @@
       "open_clothes",
       "animal_ears"
     ],
-    "promptProse": "Adult Raphtalia leans over adult Naofumi in the covered carriage, her loosened brown cuirass lowered and her striped raccoon tail curled around his wrist. He lies back beneath her with short, tousled black hair and a dark green cloak fallen open behind his shoulders. Their foreheads meet in profile, safely inside the pool of dying firelight.",
+    "promptProse": "She kneels gently upon thick travel blankets inside a quiet wooden wagon, resting both hands lightly near a rustic lantern handle while gazing tenderly past parted curtains into the starry camp night. High above, arched canvas wagon ribs shelter the cozy interior against sweeping deep indigo sky speckled with quiet stars. Along the right flank, pushed-aside coarse linen curtains open cleanly onto faint glowing embers from a dying outdoor campfire. Beneath her, layered woven wool blankets pad smooth rough-hewn carriage boards absorbing soft trembling golden lamplight. Warm amber lantern radiance balances crisp cool starlight outside in a peaceful vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "brown leather armor",
-      "open clothes",
-      "topless",
-      "cowgirl position",
-      "forehead touching",
-      "carriage",
+      "solo",
+      "kneeling",
+      "resting hands",
+      "wooden lantern",
+      "looking away",
+      "gentle",
+      "tender",
+      "wagon interior",
+      "travel wagon",
+      "camp",
       "night",
-      "red brown skirt",
-      "straddling",
-      "tears",
-      "firelight",
-      "medium two-shot",
-      "side view"
+      "starry sky",
+      "canvas canopy",
+      "linen curtains",
+      "campfire glow",
+      "amber embers",
+      "travel blanket",
+      "wooden planks",
+      "indigo night",
+      "warm gold",
+      "cool starlight",
+      "cozy",
+      "peaceful",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -62,6 +77,50 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Long brown-haired Raphtalia, her cuirass lowered and striped tail curled around his wrist, meets Naofumi's forehead. His short tousled black hair and open dark green cloak frame his face beneath hers."
+    "animaCaption": "She kneels serenely across thick woven blankets inside a wooden travel wagon late at night, resting her hands calmly near a warm wooden lantern while gazing gently toward the starry camp outside. Curved canvas wagon hoops arch quietly under dark starry sky high overhead. Parted linen curtains and flickering amber lantern light frame the right edge above layered travel rugs below. Cozy warm campfire glow balances cool nocturnal blue air in a tender vertical candid angle with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved canvas wagon canopy ribs arching beneath quiet star-studded midnight sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "parted coarse linen wagon curtains framing glowing distant amber campfire embers",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a rustic wooden hand lantern radiating warm golden light beside blankets",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "thick layered woven travel blankets cushioned snugly across timber wagon planks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

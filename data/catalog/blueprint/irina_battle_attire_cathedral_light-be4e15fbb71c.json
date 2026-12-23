@@ -1,44 +1,106 @@
 {
   "kind": "blueprint",
   "id": "irina_battle_attire_cathedral_light",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2759,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "irina_battle_attire_cathedral_light",
     "characterId": "irina_shidou",
     "outfitId": "church_angel_battle_attire",
-    "title": "紫藤伊莉娜 · 大教堂圣光下的拟态之剑誓约",
+    "title": "紫藤伊莉娜 · 圣光大教堂的虔诚祈愿",
     "category": "High School DxD",
     "description": "高耸入云的哥特大教堂内，伊莉娜身着教会圣天使战衣，手中拟态之剑散发灿烂光芒，阳光透过彩绘花窗在她身上织就斑斓圣衣。",
-    "recommendedSize": "832x1216",
-    "location": "宏伟哥特式大教堂圣坛前",
-    "action": "双手握紧光芒长剑竖于胸前，神情庄严虔诚，双马尾在上升气流中轻扬",
+    "recommendedSize": "1024x1536",
+    "location": "哥特式大教堂彩色玻璃窗前的石阶圣坛",
+    "action": "双膝跪伏在铺着红毯的石质祈祷阶前，双手交叠稳稳握住斜抵地面的装饰长柄剑柄端，仰望高处光束",
     "timeOfDay": "白昼",
     "lighting": "彩绘玻璃透下的多色丁达尔圣光光束，神圣光芒流转于剑刃",
-    "camera": "正面仰视中景，构图庄严对称，极具仪式感",
+    "camera": "竖构图对称偏中微仰，顶部高挑彩窗洒下圣光柱，左右石柱对称虚化",
     "mood": "圣洁庄严，坚定不移",
-    "promptProse": "Irina Shidou stands valiantly before the altar of a colossal Gothic cathedral, bathed in brilliant polychromatic light streaming through stained glass windows. Clad in her form-fitting white-and-gold Church combat bodysuit, she holds her glowing sacred light blade upright before her chest in solemn prayer. Her chestnut twin-tails stir gently in the sanctified updraft, her amber eyes shining with resolute faith.",
+    "promptProse": "She kneels solemnly on a low velvet-covered stone step, clasping both hands steadily around the hilt of a ceremonial longsword whose tip rests firmly on the floor while her gaze lifts upward toward the light shaft. Soaring high above, pointed Gothic arches frame a tall stained-glass rosette glowing softly with pale azure and gold. Slender fluted limestone columns rise steadily along both outer margins, receding gently into cool vaulted gloom. Beneath her knees, worn pale marble floor tiles catch soft prismatic pools of filtered midday light. Warm golden sunbeams pierce cool slate cathedral air in reverent vertical framing with shallow depth of field.",
     "promptTokens": [
-      "church combat suit",
-      "white bodysuit",
-      "blue and gold trim",
-      "holding glowing sword",
-      "sacred light blade",
-      "twin tails",
-      "standing before altar",
-      "gothic cathedral",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
+      "cathedral",
       "stained glass",
-      "god rays",
-      "heroic expression",
-      "sacred particles"
+      "light shaft",
+      "ceremonial sword",
+      "off-camera gaze",
+      "solemn expression",
+      "warm golden rays",
+      "cool stone shadow",
+      "indoor",
+      "symmetrical feel",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Holding her radiant holy blade aloft in front of the cathedral altar, Irina stands resolute beneath beams of stained glass light.",
+    "animaCaption": "Inside a grand Gothic cathedral bathed in daylight, she kneels quietly upon a cushioned stone step, both hands clasped respectfully around a ceremonial sword resting firmly upright on the floor while gazing upward toward the stained glass. Tall arched stone vaults frame the glowing window high overhead. Massive carved limestone pillars stand symmetrically along the left and right edges above smooth marble tiles below. Warm golden light shafts cut gently through cool shaded stone in candid vertical framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glowing Gothic stained-glass rose window arch",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "fluted pale limestone cathedral column in soft shadow",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "carved gothic stone pillar catching gentle ambient light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth veined marble floor tiles reflecting soft daylight",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

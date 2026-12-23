@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_music_box",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2892,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nymph_arknights_music_box",
     "characterId": "nymph_arknights",
@@ -76,27 +76,27 @@
       {
         "caption": "wooden music box",
         "bbox": [
-          0.62,
-          0.42,
           0.86,
-          0.66
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "sheer curtains",
         "bbox": [
-          0.08,
-          0.72,
+          0.03,
           0.68,
-          0.96
+          0.43,
+          0.99
         ]
       },
       {
         "caption": "potted plant",
         "bbox": [
-          0.34,
-          0.06,
-          0.68,
+          0.45,
+          0.01,
+          0.84,
           0.24
         ]
       }

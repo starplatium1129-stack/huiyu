@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_trenchcoat_malfunction",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 378,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "haruno_nsfw_trenchcoat_malfunction",
     "title": "雪之下阳乃 · 雨夜玄关的微醺驻足",
@@ -12,10 +12,10 @@
     "characterId": "yukinoshita_haruno",
     "description": "雨夜微寒的公寓玄关处，她单手撑靠在浅木鞋柜边缘微微前倾，另一手轻拨滴水的雨伞手柄，目光戏谑地望向门缝外昏暗的走廊。",
     "location": "雨夜昏黄灯光下的公寓玄关鞋柜旁",
-    "action": "单手撑靠浅木鞋柜前倾驻足，目光侧望微湿的门廊。",
+    "action": "单手撑靠浅木鞋柜前倾驻足，微偏首安静望向微湿的玄关门廊",
     "timeOfDay": "深夜",
     "lighting": "玄关顶灯柔和暖黄，与门外雨夜走廊透入的清冷灰光形成对照",
-    "camera": "略低斜侧广角抓拍，利用玄关门框与鞋柜线条制造空间张力",
+    "camera": "竖构图玄关侧前方平视中近景，柔焦浅景深虚化门廊雨意与顶灯柔晕，营造克制都市夜感",
     "mood": "微醺、慵懒、带着雨夜的都市松弛感",
     "sceneTags": [
       "apartment",
@@ -24,40 +24,42 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "She leans one palm onto the smooth oak top of a low entryway cabinet in a quiet rain-lit apartment foyer, shifting her weight slightly while looking to the side toward a frosted glass door panel. A dripping dark folding umbrella in a ceramic stand, a brass key dish holding apartment keys, and a folded linen cloth rest neatly beside her wrist. Wet footprints faintly track across cool slate tiles, a stray mail flyer curls near the doormat corner, and rain droplets bead along the outer aluminum threshold. On the left stacked storage boxes sit beneath a wall-mounted intercom screen, while the narrow hallway extends past warm paneled doors toward a dim kitchen lamp in the right background. Warm amber foyer light balances cool rain reflection off glossy tiles, framed in a low-angle three-quarter wide shot with depth of field.",
+    "promptProse": "She leans forward slightly with one palm braced steadily on the smooth light-wood entryway console, pausing calmly while turning her gaze sideways toward the damp quiet foyer doorway. Above her, a recessed warm hallway downlight casts gentle amber gradients across minimalist off-white plaster ceilings. On the bottom left, an umbrella stand holds a neatly closed dark umbrella leaning steadily beside faint water drops. On the bottom right, polished slate entryway tiles gleam subtly under soft overhead reflections. Warm amber foyer lighting contrasts sharply with cool damp rain tones near the threshold from a vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "photo background",
-      "leaning on cabinet",
-      "looking to the side",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "leaning",
+      "hand on cabinet",
+      "side glance",
+      "looking away",
+      "calm pause",
+      "rainy night",
+      "late night",
       "apartment foyer",
-      "oak cabinet",
-      "frosted glass door",
-      "folding umbrella",
-      "ceramic stand",
-      "brass key dish",
-      "keys",
-      "folded linen cloth",
+      "entryway",
+      "recessed light",
+      "plaster ceiling",
+      "wood console",
+      "umbrella stand",
+      "closed umbrella",
       "slate tiles",
-      "wet footprints",
-      "mail flyer",
-      "doormat",
-      "rain droplets",
-      "aluminum threshold",
-      "intercom screen",
-      "hallway",
-      "kitchen lamp",
-      "amber foyer light",
-      "cool rain reflection",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "candid framing"
+      "damp sheen",
+      "warm amber glow",
+      "cool rain shadow",
+      "minimalist",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "cinematic mood",
+      "fine grain",
+      "refined"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -68,39 +70,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She leans one palm onto a low oak entryway cabinet, looking to the side at a frosted door. A dripping umbrella in a ceramic stand, a brass key dish, and folded linen rest nearby. Wet prints mark slate tiles beside a curled mail flyer and droplets on the threshold. An intercom screen anchors the left, while the hallway leads toward a dim kitchen lamp rightward. Warm amber light meets cool rain reflections in a low-angle three-quarter wide shot.",
+    "animaCaption": "In a composed vertical composition, she pauses leaning gently against a light-wood entryway cabinet, bracing one palm flat while glancing sideways toward the damp foyer threshold. Warm recessed ceiling lighting bathes the upper plaster wall in soft golden gradients. At the bottom edge, a ceramic stand holding a closed dark umbrella sits on the left while gleaming slate foyer tiles span the right. Warm amber hall light contrasts against cool rainy shadow tones, rendered from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "dripping folding umbrella inside ceramic entryway stand",
+        "caption": "warm recessed downlight on plaster ceiling",
         "bbox": [
-          0.56,
-          0.08,
-          0.88,
-          0.26
-        ]
-      },
-      {
-        "caption": "brass key dish and folded linen cloth on oak cabinet",
-        "bbox": [
-          0.46,
-          0.6,
-          0.66,
-          0.84
-        ]
-      },
-      {
-        "caption": "frosted glass door glowing with cool rain light",
-        "bbox": [
-          0.1,
-          0.72,
-          0.78,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "ceramic stand holding closed dark umbrella",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "gleaming dark slate entryway floor tiles",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_morning_sunlight_stretch",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3106,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "platinum_morning_sunlight_stretch",
     "characterId": "platinum_arknights",
@@ -87,30 +87,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open book and ceramic teacup on oak sill",
+        "caption": "open book",
         "bbox": [
-          0.64,
-          0.64,
-          0.86,
-          0.9
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "billowing sheer white curtains in sunlight",
         "bbox": [
-          0.1,
-          0.68,
-          0.84,
-          0.96
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "framed botanical print on plaster wall",
         "bbox": [
-          0.18,
-          0.05,
-          0.56,
-          0.28
+          0.03,
+          0.01,
+          0.49,
+          0.32
         ]
       }
     ]

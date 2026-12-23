@@ -1,45 +1,62 @@
 {
   "kind": "blueprint",
   "id": "lemon_dorm_bed_tanned_skin_embrace",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 2277,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "lemon_dorm_bed_tanned_skin_embrace",
     "characterId": "yakishio_lemon",
     "outfitId": "cozy_tank_top_lounge_shorts",
-    "title": "烧盐柠檬 · 卧室软床上的小麦肤色深情相拥",
+    "title": "烧盐柠檬 · 暖灯寝室的枕边浅眠",
     "category": "私密温存",
     "description": "私密单人卧室暖光下，白色背心被轻轻掀起。紧致的小麦色娇躯泛着温热的体温，烧盐柠檬双臂紧紧环抱在你的颈后，满脸通红、气喘吁吁地将额头抵在你的额前，献上纯真而热烈的深吻。",
-    "recommendedSize": "832x1216",
-    "location": "warm cozy private bedroom with rumpled sheets",
-    "action": "双臂紧紧环抱在你的颈后，满脸通红、气喘吁吁地将额头抵在你的额前，献上纯真而热烈的深吻",
+    "recommendedSize": "1024x1536",
+    "location": "灯光柔和温馨的私密宿舍软床",
+    "action": "安静侧卧在微皱暖白的棉被软床上，双臂舒展轻抱蓬松方枕贴近颊边，唇角微弯满脸惬意凝望床头暖光",
     "timeOfDay": "night",
     "lighting": "dim warm bedside lamp highlighting tanned skin and toned curves",
-    "camera": "eye level, close-up",
+    "camera": "暖调寝室斜侧竖屏抓拍，床头琥珀暖晕与窗外微青夜色对比",
     "mood": "温存与柔媚",
-    "promptProse": "Amid the rumpled sheets of a dimly lit bedroom at night, Lemon loops both bare tanned arms tightly around her partner's neck as her ribbed white cotton tank top rides slightly up over her warm midriff and grey lounge shorts. Pressing her forehead breathlessly against his with deeply flushed cheeks and parted lips, she draws him into an earnest, ardent kiss under the soft golden pool of a bedside lamp.",
+    "promptProse": "She lies peacefully on her side across gently rumpled warm-white cotton bedding, hugging a fluffy square pillow snugly against her cheek with a contented gentle smile aimed toward soft light off-camera. Overhead spans a smooth pale dorm wall painted with a gentle amber fan of warmth rising from below. In the lower left glows a compact ceramic bedside lamp projecting cozy golden circles across the wooden frame. Across the lower right ripple thick white cotton duvet folds brushed subtly by cool slate-blue window air outside. Warm amber lamp glow balances soothing midnight blue shadows in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "lying",
-      "on bed",
-      "arms around neck",
-      "forehead touch",
-      "heavy blush",
-      "parted lips",
-      "bedroom",
-      "lamp",
-      "warm lighting",
-      "close-up"
+      "solo",
+      "lying on side",
+      "hugging pillow",
+      "gentle smile",
+      "looking away",
+      "dorm bedroom",
+      "soft mattress",
+      "white cotton bedding",
+      "fluffy square pillow",
+      "ceramic bedside lamp",
+      "pale wall",
+      "amber lamp halo",
+      "slate-blue night air",
+      "cozy duvet folds",
+      "wooden bed frame",
+      "quiet evening",
+      "peaceful sleepiness",
+      "warm amber glow",
+      "cool night shadows",
+      "comfort mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "cotton texture",
+      "high detail"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "animaCaption": "Wrapping both bare arms tightly around her partner's neck on the rumpled bed with her white cotton tank top riding slightly up, Lemon presses her forehead to his in a flushed, breathless embrace. Warm bedside lamplight glows across her tanned shoulders.",
+    "animaCaption": "Resting soundly on her side across cozy rumpled dorm bedding, she hugs a plump square pillow near her cheek while smiling softly toward the gentle bedside light. Soft amber glow rises across the smooth pale wall high overhead. A small ceramic lamp anchors the lower left next to billowing white duvet folds tinted faintly by cool night air. Soothing golden warmth balances calm evening blues inside a gentle vertical candid perspective with soft shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -55,6 +72,41 @@
       "grey shorts",
       "embrace"
     ],
-    "nsfwProse": "Her ribbed white cotton tank top is hiked slightly above her warm tanned midriff and grey lounge shorts as she wraps her bare arms tightly around her partner's neck."
+    "nsfwProse": "Her ribbed white cotton tank top is hiked slightly above her warm tanned midriff and grey lounge shorts as she wraps her bare arms tightly around her partner's neck.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "a smooth pale bedroom wall lit by a rising fan of soft amber light",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "a compact ceramic bedside lamp glowing warmly on a wooden corner shelf",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "rumpled warm-white cotton duvet folds brushed by cool night blue air",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

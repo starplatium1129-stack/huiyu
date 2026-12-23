@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1648,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_04",
     "title": "卡提希娅 · 埃格拉归途的晨光礼拜堂",
@@ -16,7 +16,7 @@
     "action": "坐在古老石阶门廊旁双手捧着蓝色花环轻轻深呼吸，望向晨光洒满的石路露出终于归家的温柔笑意",
     "timeOfDay": "清晨",
     "lighting": "clear morning light through stained glass",
-    "camera": "elevated wide archway framing, golden dawn sunlight",
+    "camera": "竖构图平视略偏，右置人物左留晨光石径与教堂拱门",
     "mood": "归乡骑士的花嫁誓约",
     "sceneTags": [
       "wedding_dress",
@@ -29,37 +29,40 @@
       "relieved_smile",
       "morning_light"
     ],
-    "promptProse": "Seated softly on the worn limestone threshold step of a weathered hillside chapel, she cradles a freshly woven wreath of delicate blue wildflowers in both hands. Closing her eyes briefly with a faint smile, she tilts her face toward crisp dawn sunlight streaming across the stone archway. Golden morning mist curls lightly over mossy cobblestone paths, climbing ivy vines, and iron lantern brackets mounted beside heavy oak doors. Beyond the open threshold, rolling green hills and distant terracotta roofs glow softly beneath a pale sunlit sky. The serene framing wraps her homecoming pause in sacred quiet and gentle warmth.",
+    "promptProse": "Seated peacefully on the broad ancient chapel porch step, she cups a fresh wreath of pale blue blossoms gently in both hands while breathing in deeply, offering a tender relieved smile out toward the sunlit stone road off-frame. Upper framing shows a weathered Gothic sandstone chapel gable framed softly beneath soaring golden morning clouds. Mid-left along the gentle winding hillside path, dappled sunbeams spill brightly across wildflower-lined stone walls. Lower-left, a carved stone pilgrim bench rests quietly beneath overhanging silver olive branches. Along the bottom, warm morning sun stretches cleanly across worn pale limestone entrance steps; golden light balances cool porch shadows under shallow depth of field.",
     "promptTokens": [
-      "old stone chapel",
-      "limestone threshold step",
-      "stone archway",
-      "blue wildflower wreath",
-      "seated pose",
-      "cradling hands",
-      "peaceful smile",
-      "dawn sunlight",
-      "golden morning mist",
-      "mossy cobblestones",
-      "climbing ivy vines",
-      "heavy oak doors",
-      "wrought iron lantern",
-      "rolling green hills",
-      "terracotta roofs",
-      "pale morning sky",
-      "rustic masonry",
-      "homecoming mood",
-      "serene quiet",
-      "wide archway framing",
-      "warm highlights",
-      "cool stone shadows",
-      "sacred atmosphere",
-      "soft breeze",
-      "elevated angle",
-      "shallow depth"
+      "1girl",
+      "solo",
+      "sitting",
+      "stone steps",
+      "holding wreath",
+      "blue flowers",
+      "gentle smile",
+      "looking away",
+      "chapel porch",
+      "old town",
+      "morning",
+      "sunrise",
+      "sandstone gable",
+      "stone path",
+      "olive branch",
+      "limestone step",
+      "sunbeam",
+      "warm gold",
+      "cool shade",
+      "homecoming",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "serene",
+      "detailed"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,39 +72,48 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She sits gently on the sunlit stone step before an old weathered chapel archway at dawn. Cradling a woven wreath of pale blue wildflowers with both hands, she tilts her face sideways toward warm morning sunlight with a relieved, homecoming smile. Ivy tendrils climb ancient limestone walls beside heavy oak doors and an aged wrought-iron lantern. Soft morning mist drifts over mossy cobblestones leading away toward rolling green hills in the distance. The wide archway framing highlights crisp golden light, rustic masonry, and peaceful relief.",
+    "animaCaption": "Seated calmly along the ancient chapel steps, she cradles a delicate wreath of pale blue blossoms with both hands. She inhales softly with a gentle relieved smile directed outward toward the bright sunlit stone road. Above her rises a weathered sandstone chapel gable illuminated warmly beneath soft golden dawn clouds. To her left wind a sunlit stone path and olive-shaded bench above pale worn limestone steps below. Warm golden sunrise highlights contrast cleanly against cool porch shadows in a joyful vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "woven wreath of delicate blue wildflowers",
+        "caption": "weathered sandstone chapel gable rising into golden morning clouds",
         "bbox": [
-          0.46,
-          0.36,
-          0.62,
-          0.54
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "weathered stone chapel archway and heavy oak doors",
+        "caption": "sunlit winding stone village lane bordered by low garden walls",
         "bbox": [
-          0.02,
-          0.06,
-          0.78,
-          0.94
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "worn limestone threshold steps dotted with moss",
+        "caption": "carved stone bench sheltered beneath silver-green olive branches",
         "bbox": [
-          0.7,
-          0.04,
-          1,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn pale limestone chapel step warmed by slanted morning sunlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,43 +1,107 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_lavender_balcony_midnight_aria",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2758,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:25:44.124Z",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "izayoi_miku_lavender_balcony_midnight_aria",
     "characterId": "izayoi_miku",
     "outfitId": "sheer_lavender_nightgown",
-    "title": "诱宵美九 · 午夜露台薰衣草薄纱的独享私语",
+    "title": "诱宵美九 · 午夜露台晚风里的清唱",
     "category": "Date A Live",
     "description": "顶层豪宅的星空露台，美九仅披一件半透明薰衣草色真丝睡袍，微风卷起轻纱，她依在雕花栏杆旁，眼神迷离如醉。",
-    "recommendedSize": "832x1216",
-    "location": "摩天大厦顶层星空露台",
-    "action": "单手轻挽被夜风吹散的发丝，丝质睡袍半掩胴体，回眸凝望，尽显顶级歌姬的致命魅力",
+    "recommendedSize": "1024x1536",
+    "location": "高层公寓俯瞰城市星空的宽敞夜风露台",
+    "action": "侧身轻倚在石质宽栏杆边微倾上半身，右手轻拢耳畔被夜风吹散的发丝，微垂眼眸望向远方霓虹",
     "timeOfDay": "午夜",
     "lighting": "城市繁星霓虹与银白月光交织，薄纱边缘泛起若隐若现的淡紫光晕",
-    "camera": "中景斜侧面机位，兼顾曼妙身段与都市璀璨夜景",
+    "camera": "竖构图偏右微侧拍，左侧预留柔和夜空与玻璃门微光，浅景深虚化栏杆",
     "mood": "极尽奢靡，魅惑心魂",
-    "promptProse": "Miku Izayoi leans languidly against the wrought-iron railing of a penthouse sky terrace high above a sprawling neon metropolis. Draped in an ethereal, translucent lavender silk nightgown that swirls gently in the cool midnight wind, she looks back over her shoulder with seductive poise. The distant city bokeh and silver moonlight wash across her exposed shoulders and cascading violet tresses.",
+    "promptProse": "She leans comfortably against a broad carved stone balcony parapet, raising her right hand lightly to tuck windblown hair behind her ear while her calm gaze drifts downward toward the distant city glow. Above the terrace railing, deep midnight sky stretches behind wisps of cool silver-tinted cloud. To the left, a sleek floor-to-ceiling sliding glass door glows softly from muted amber indoor lighting. Along the slate terrace floor below, subtle frost-cooled tiles meet a low rectangular ceramic planter box. Warm interior glass reflections balance cool sapphire midnight breezes in dreamy vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sheer lavender nightgown",
-      "translucent silk robe",
-      "leaning on balcony railing",
-      "penthouse terrace",
-      "city skyline bokeh",
-      "full moon",
-      "night breeze",
-      "flowing violet hair",
-      "sensual gaze",
-      "cool moonlight"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "leaning",
+      "balcony",
+      "midnight",
+      "city lights",
+      "brushing hair",
+      "off-camera gaze",
+      "calm expression",
+      "warm interior glow",
+      "cool night sky",
+      "outdoor",
+      "gentle breeze",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Overlooking the glowing midnight skyline, Miku leans against the balcony railing in her sheer lavender gown with a lingering gaze.",
+    "animaCaption": "High on a tranquil rooftop terrace at midnight, she leans gently against the broad stone railing, brushing windswept hair back with one hand while looking thoughtfully out over the sleeping horizon. A vast midnight sky spans calmly across the upper frame. To the left, warm indoor light spills softly across a sliding glass door above smooth dark slate tiles below. Warm amber doorway bounce meets cool midnight blue air in candid vertical framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep midnight sky crossed by faint silver clouds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall sliding glass balcony door glowing warm amber",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "rectangular ceramic planter holding dark lavender stems",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth dark slate terrace tiles catching soft light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

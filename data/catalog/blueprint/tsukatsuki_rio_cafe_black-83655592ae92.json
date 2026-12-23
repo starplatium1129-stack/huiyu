@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_cafe_black",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 880,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐在咖啡店木桌前轻举黑咖啡杯，低头看着桌上的糖包与甜甜圈浅笑",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly elevated three-quarter wide shot, candid composition, shallow depth of field",
+    "camera": "竖屏略高斜拍抓拍，极简木桌与咖啡呈现安静午后层次",
     "category": "研讨会日常",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
@@ -20,45 +20,47 @@
     "id": "tsukatsuki_rio_cafe_black",
     "kreaStyleHint": "",
     "lighting": "clean soft afternoon sunlight streaming through floor-to-ceiling panes against matte grey walls",
-    "location": "minimalist modern neighborhood cafe in the afternoon",
+    "location": "午后极简现代风格街角咖啡店",
     "mood": "calm, understated, sweet",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "charcoal_offshoulder_knit",
-    "promptProse": "She sits composed on a minimalist bentwood chair beside a bright oak cafe table, raising a matte black ceramic mug of coffee lightly while looking downward with a subtle smile at a glazed donut on a white plate. Several kraft paper sugar packets, a slender brass stirrer, and a thin notebook opened beside an uncapped gel pen rest neatly near the saucer. Understated cafe clutter includes faint dry espresso stains on a wooden coaster, a stray crumb dusting the porcelain rim, and a small potted olive tree tucked beside the table leg. Matte concrete walls and minimalist oak shelving line the left interior, while tall sunlit storefront glass on the right reveals blurred urban trees and passing daylight. Clean cool afternoon daylight warms naturally across pale wood grain as faint steam drifts off the mug in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits poised at the minimalist timber café table, raising a sleek black ceramic coffee cup lightly while lowering her serene gaze with a faint warm smile toward a glazed donut and neat sugar packets. Overhead, clean matte white ceilings support suspended cylindrical pendant lamps glowing warmly across pale plaster walls. To the left, tall clear shopfront windows brighten clean concrete counters beside minimalist espresso equipment gleaming smoothly in afternoon light. Below her resting elbows, smooth light oak tabletop surfaces display tidy ceramic saucers casting soft pale daylight shadows. Crisp cool window daylight balances warm minimalist wood tones in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bentwood chair",
-      "holding black mug",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "modern cafe",
+      "minimalist cafe",
+      "afternoon",
+      "daylight",
+      "sitting",
+      "wooden table",
+      "holding cup",
+      "black coffee",
+      "donut",
+      "sugar packets",
+      "subtle smile",
       "looking down",
-      "subtle gentle smile",
-      "off-camera gaze",
-      "minimalist modern cafe",
-      "pale oak table",
-      "matte black coffee mug",
-      "glazed donut plate",
-      "kraft sugar packets",
-      "brass coffee stirrer",
-      "open notebook",
-      "gel pen",
-      "wooden coaster",
-      "pastry crumbs",
-      "rising coffee steam",
-      "potted olive tree",
-      "matte concrete wall",
-      "minimalist oak shelves",
-      "floor-to-ceiling windows",
-      "urban street trees",
-      "soft afternoon daylight",
-      "warm cool balance",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "looking away",
+      "pendant lamp",
+      "white ceiling",
+      "concrete counter",
+      "espresso machine",
+      "glass window",
+      "oak tabletop",
+      "ceramic saucer",
+      "crisp daylight",
+      "warm wood",
+      "clean",
+      "calm",
+      "candid",
       "shallow depth of field",
-      "photo background",
-      "calm understated mood"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "cafe",
@@ -68,39 +70,48 @@
     ],
     "timeOfDay": "下午",
     "title": "调月莉音 · 黑咖啡与甜甜圈",
-    "animaCaption": "She sits on a bentwood chair at a pale oak cafe table, holding a matte black mug of coffee while smiling softly down at a glazed donut. Kraft sugar packets, a brass stirrer, and an open notebook with a gel pen rest beside her plate. A wooden coaster, stray donut crumbs, and a potted olive plant add understated realism. Matte concrete walls and shelving border the left, while sunlit glass windows reveal leafy street trees on the right. Soft natural afternoon light glides across warm oak and rising coffee steam in a wide shot.",
+    "animaCaption": "She rests calmly beside a streamlined wooden café table, holding a matte dark coffee mug delicately while glancing softly downward at a sweet donut and sugar packets. Matte cylindrical lamps hang evenly beneath pale modern ceilings overhead. Along the left side, bright glass shop windows illuminate sleek concrete espresso counters cleanly. Smooth light oak grain anchors the lower foreground bathed in calm daylight creating a crisp vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.15,
-      0.24,
-      0.89,
-      0.54
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "oak table holding matte black mug, donut plate, and notebook",
+        "caption": "matte cylindrical pendant lamps hung cleanly below white ceiling",
         "bbox": [
-          0.56,
-          0.52,
-          0.94,
-          0.88
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "matte concrete wall with minimalist oak shelves on left",
+        "caption": "tall clear cafe window brightening pale sleek concrete counter",
         "bbox": [
-          0.06,
-          0,
-          0.74,
-          0.22
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall sunlit storefront window revealing leafy urban trees",
+        "caption": "minimalist polished espresso machine gleaming under natural sun",
         "bbox": [
-          0.04,
-          0.62,
-          0.54,
-          0.99
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth light oak tabletop holding glazed donut on a ceramic saucer",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

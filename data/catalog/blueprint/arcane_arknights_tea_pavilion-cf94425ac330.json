@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_tea_pavilion",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19094,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "arcane_arknights_tea_pavilion",
     "characterId": "arcane_arknights",
@@ -82,7 +82,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open timber window revealing misty mountain ridges and pines",
+        "caption": "open timber window revealing misty mountain ridges",
         "bbox": [
           0.05,
           0.69,
@@ -100,7 +100,7 @@
         ]
       },
       {
-        "caption": "brass tea kettle and clay teapot on low lacquer tray",
+        "caption": "brass tea kettle",
         "bbox": [
           0.64,
           0.04,

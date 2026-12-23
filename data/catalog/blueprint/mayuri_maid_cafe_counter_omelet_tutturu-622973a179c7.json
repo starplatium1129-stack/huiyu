@@ -1,91 +1,104 @@
 {
   "kind": "blueprint",
   "id": "mayuri_maid_cafe_counter_omelet_tutturu",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2569,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mayuri_maid_cafe_counter_omelet_tutturu",
-    "title": "椎名真由理 · 咖啡厅木吧台的爱心蛋包",
+    "title": "咖啡厅木吧台的爱心蛋包",
     "category": "校园日常",
     "outfitId": "maid_mayqueen_uniform",
     "description": "温馨复古的咖啡厅木质吧台后，她轻倚在柜台边双手捧着画有爱心番茄酱的蛋包饭白瓷盘，低头微笑打量盘缘精致刺绣餐垫。",
     "location": "刺绣餐垫与花纹茶杯点缀的复古温馨咖啡厅吧台",
-    "action": "略微前倾轻倚木质吧台，双手稳稳托着热腾腾的蛋包饭白盘，低眸露出柔和满足的笑容",
+    "action": "略微前倾轻倚木质吧台，双手稳稳托着热腾腾的蛋包饭白盘，低眸露出柔和满足的笑容。",
     "timeOfDay": "下午",
     "lighting": "暖黄吊灯直照木纹吧台与金黄蛋皮，后排玻璃柜与窗边流露清亮午后光",
-    "camera": "略高侧斜宽幅取景，沿吧台纵深收入花杯与咖啡机",
+    "camera": "竖屏略高斜侧抓拍，沿吧台纵深收入花纹茶杯与咖啡机，浅景深。",
     "mood": "明亮、甜暖、午后咖啡厅的治愈日常",
-    "promptProse": "She leans cheerfully against the polished edge of a cozy wooden cafe counter decorated with delicate floral teacups, looking downward smiling gently as she sets down a warm white plate of omelet rice topped with a ketchup heart. A shiny chrome espresso machine steams softly nearby beside stacked porcelain saucers and a small glass syrup dispenser. Folded paper napkins, wooden condiment caddies, and tiny sugar packets clutter the warm varnished bar surface. Tall sunlit storefront windows frame the left cafe corner, while chalkboard drink menus and warm hanging pendant lights stretch along the right wall. Golden pendant light blends softly with cool afternoon window bounce as delicate steam rises from the dish, captured in a slightly elevated candid wide shot.",
+    "promptProse": "She leans slightly forward along a smooth varnished wooden cafe counter, holding both edges of a warm white ceramic plate holding golden omelet rice while smiling gently down at her dish. Above her, dark oak wall shelves display rows of patterned porcelain teacups illuminated by warm amber glass pendant shades. Along the mid-right side, a polished brass espresso machine catches soft golden reflections beside stacked cream saucers. Across the lower foreground, an embroidered lace placemat anchors the white porcelain dish along the glossy counter edge. Cozy golden cafe lighting balances dark espresso-toned timber shadows in a vertical candid angle with inviting shallow depth of field.",
     "promptTokens": [
-      "leaning on counter",
-      "looking down",
-      "smiling",
-      "off-camera gaze",
-      "wooden cafe counter",
-      "omelet rice plate",
-      "ketchup heart",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "retro cafe",
+      "wooden counter",
+      "omelet rice",
+      "white ceramic plate",
+      "embroidered placemat",
       "floral teacups",
-      "chrome espresso machine",
-      "porcelain saucers",
-      "glass syrup jar",
-      "paper napkins",
-      "condiment caddy",
-      "sugar packets",
-      "sunlit storefront window",
-      "chalkboard menu",
-      "hanging pendant lights",
-      "rising food steam",
-      "golden warm light",
-      "cool window bounce",
-      "cozy vintage interior",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "cheerful mood",
-      "photo background"
+      "pendant lamps",
+      "brass espresso machine",
+      "cream saucers",
+      "oak shelves",
+      "warm steam",
+      "leaning posture",
+      "holding plate",
+      "gentle smile",
+      "downward gaze",
+      "candid framing",
+      "amber lighting",
+      "dark timber",
+      "cozy eatery",
+      "soft bokeh",
+      "golden glow",
+      "inviting mood",
+      "vintage charm",
+      "calm break",
+      "warm hospitality",
+      "glossy wood"
     ],
-    "animaCaption": "She leans cheerfully against a cozy wooden cafe counter lined with floral teacups, looking down smiling gently while setting down a plate of ketchup-heart omelet rice. A chrome espresso machine steams beside stacked saucers and a glass syrup jar. Paper napkins, condiment caddies, and sugar packets clutter the varnished bar edge. Sunlit windows brighten the left corner while chalkboard menus and pendants line the right. Warm pendant light meets soft afternoon window glow through faint dish steam, framed in an elevated candid wide shot.",
+    "animaCaption": "Leaning softly against a gleaming wooden cafe bar, she holds a warm ceramic plate of omelet rice with a delighted downward smile. Warm amber glass pendant lamps hang overhead past dark shelves lined with floral porcelain teacups. A polished brass espresso machine gleams calmly along the right side of the tidy counter. Delicate embroidered lace placemat fabric rests beneath the warm plate across the lower edge. Rich golden indoor light softens dark wood shadows in a cheerful vertical view.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "warm white plate of omelet rice topped with ketchup heart",
+        "caption": "warm amber glass pendant lamp glowing near dark oak cup shelves",
         "bbox": [
-          0.54,
-          0.44,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "polished brass espresso machine gleaming beside stacked saucers",
+        "bbox": [
+          0.21,
           0.72,
-          0.64
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "shiny chrome espresso machine steaming beside stacked white saucers",
+        "caption": "patterned porcelain teacup resting on neat cream saucer",
         "bbox": [
-          0.3,
-          0.68,
-          0.68,
-          0.94
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "wooden chalkboard menu hanging beneath warm glowing pendant lights",
+        "caption": "varnished wooden bar counter topped with embroidered lace placemat",
         "bbox": [
-          0.09,
-          0.7,
-          0.34,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

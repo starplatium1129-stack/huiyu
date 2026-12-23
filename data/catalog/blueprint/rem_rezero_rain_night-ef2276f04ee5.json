@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_rain_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 434,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rem_rezero_rain_night",
     "title": "雷姆 · 王都钟楼下的雨夜石阶",
@@ -12,10 +12,10 @@
     "characterId": "rem_rezero",
     "description": "雨夜灯火晕染的王都钟楼下，她安静斜坐在避雨的石阶檐角，收拢的雨伞轻倚身侧，目光静静望向雨帘深处的温暖街灯。",
     "location": "高耸钟楼耸立、细雨纷飞的王都雨夜街口",
-    "action": "斜坐在钟楼石阶干燥处，一手轻扶收拢的伞柄，微侧头静望广场上被雨打湿的石板反光。",
+    "action": "斜坐在钟楼石阶干燥处，一手轻扶收拢的伞柄，微侧头静望广场上被雨打湿的石板反光",
     "timeOfDay": "夜晚",
     "lighting": "琥珀色老式街灯穿透雨幕，在湿滑石板与钟楼石壁上拉出迷离暖金倒影",
-    "camera": "低角度纵向仰拍，完整收入高耸钟楼与雨夜街景的垂直纵深，烘托宿命感",
+    "camera": "低角度竖幅仰拍，高耸钟楼轮廓隐入雨夜蓝雾，街灯暖光在湿润石板形成柔美散景",
     "mood": "温柔、克制、雨夜独白般的深情静谧",
     "sceneTags": [
       "rain",
@@ -29,76 +29,85 @@
       "low_angle",
       "looking_back"
     ],
-    "promptProse": "Seated quietly along the sheltered corner of a broad stone step beneath the looming clock tower, she directs her misty off-camera gaze out across rain-slicked cobblestones toward distant glowing streetlamps while resting one hand softly upon a furled dark umbrella. Perched beside her along the damp ledge sit a small folded cloth parcel, a brass lantern glowing gently behind clouded glass, and a narrow stone pillar splashed with raindrops. Fallen dark leaves stuck to wet masonry, shallow rippling puddles, and faint moss lines trace the ancient street edge. Ornate wrought-iron railings slope up along the left side, luminous amber storefront windows shine dimly across the right, and the soaring gothic clock tower climbs into cloud-draped midnight blue sky above. Warm golden streetlight reflections cut sharply through cool rainy shadows as fine rain streaks slant through a low vertical diagonal candid frame.",
+    "promptProse": "She sits sideways sheltered neatly along dry stone stairs, resting one hand gently atop a folded umbrella shaft propped firmly against the step beside her while gazing calmly out toward shimmering plaza puddles. High overhead, the soaring stone silhouette of a medieval clocktower fades gently into drifting slate-blue rain mist. Along the left side, an ornate iron streetlamp radiates cozy amber haze through delicate falling drizzle, echoed right by shadowed stone railing posts. Beneath the dry step, slick cobblestones catch trembling golden streaks fragmented neatly across wet midnight seams. Warm amber lamplight softens chilly blue night rainfall in tender vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "seated",
-      "stone step",
-      "clock tower",
-      "rainy night",
+      "1girl",
+      "solo",
+      "sitting",
+      "side pose",
+      "hand on umbrella",
+      "folded umbrella",
       "looking away",
-      "off-camera gaze",
-      "furled umbrella",
-      "cloth parcel",
-      "brass lantern",
-      "wet cobblestones",
-      "fallen leaves",
-      "puddles",
-      "moss seams",
-      "wrought-iron railing",
-      "storefront glow",
-      "gothic architecture",
-      "vertical composition",
-      "midnight blue sky",
-      "amber streetlamp",
-      "cool rainy shadows",
-      "falling rain",
-      "water reflections",
-      "melancholic beauty",
-      "tender stillness",
-      "low angle",
+      "calm expression",
+      "rainy night",
+      "clocktower",
+      "stone steps",
+      "cobblestone square",
+      "iron streetlamp",
+      "amber halo",
+      "drizzle",
+      "rain mist",
+      "puddle reflections",
+      "wet stone",
+      "medieval town",
+      "sheltered ledge",
+      "warm lamplight",
+      "cool blue rain",
+      "moody atmosphere",
+      "quiet night",
       "candid framing",
       "shallow depth of field",
-      "cinematic rain",
-      "fantasy town"
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
     "outfitId": "casual",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Seated calmly on a sheltered stone step below a towering clock tower, she gazes off-camera across glistening cobblestones toward amber streetlamps while resting one hand on a furled umbrella. A small cloth parcel, glowing brass lantern, and damp stone pillar sit close by. Fallen leaves, puddles, and mossy seams mark the wet masonry. Wrought-iron rails rise left, dimly glowing storefronts line the right, and the tall gothic tower ascends into rainy clouds above. Golden reflections cut cool midnight shadows as rain slants across a low vertical candid shot.",
+    "animaCaption": "She sits gently tucked onto a dry stone step, keeping one hand resting atop a folded umbrella leaning securely beside her while glancing peacefully across rain-slick cobblestones off-axis. Overhead, a towering ancient stone clocktower rises quietly into misty rainy night darkness. A glowing amber iron lamp illuminates the drifting left mist beside wet stone railings and glistening golden plaza reflections spread below. Cozy golden streetlight balances cool blue rainfall inside a serene vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.44,
       0.28,
-      0.9,
-      0.66
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a soaring gothic clock tower rising into rainy clouds",
+        "caption": "tall stone clocktower silhouette emerging softly through rainy night mist",
         "bbox": [
-          0.02,
-          0.16,
-          0.42,
-          0.84
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "a glowing brass street lantern on the wet ledge",
+        "caption": "warm glowing iron streetlamp diffusing amber halo in drizzle",
         "bbox": [
-          0.56,
-          0.06,
-          0.82,
-          0.26
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "wet cobblestone reflections and ornate iron railings",
+        "caption": "folded wooden-handle umbrella leaning steadily against carved pillar",
         "bbox": [
-          0.64,
-          0.7,
-          0.94,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-slick cobblestone square reflecting rippled golden streetlight",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

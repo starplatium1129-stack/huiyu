@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_balcony_laundry_sun",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2027,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "record_store",
@@ -12,79 +12,83 @@
     "title": "伊地知虹夏 · 晨光阳台的被单捉迷藏",
     "category": "私密温存",
     "description": "明朗的清晨阳光穿透晾晒的白色床单，她安静坐在阳台矮凳上，仰面微笑着感受暖金晨光与清新微风。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光洒满的清晨公寓露天阳台",
     "action": "安静坐在铺满阳光的公寓阳台矮凳上，一手轻触身旁随风轻晃的洁白棉布被单，侧头享受温暖透亮的晨光。",
     "timeOfDay": "morning",
     "lighting": "通透金色的清晨阳光穿透半透明白色棉单，在她的轮廓周围镀上一圈明亮而温柔的逆光金边。",
-    "camera": "低机位斜侧逆光抓拍，飞扬白单与光斑营造极具生命力的透明感。",
+    "camera": "竖构图侧面平拍，上方洁白被单与晴空交映，浅景深营造通透温暖的清晨感。",
     "mood": "明朗、纯粹、温暖、清晨微风",
-    "promptProse": "She sits cheerfully on a low plastic balcony stool beside crisp white sheets hanging in the breeze, lightly brushing the glowing sunlit fabric with one hand while turning her bright face sideways toward the morning sun. A woven laundry basket, wooden clothespins clipped along a silver rail, and a small terracotta herb pot fill the foreground ledge. Lively home details include sunlit water beads drying near the drain, gentle ripples across the translucent cotton, and faint tiled shadows dancing along the balcony floor. To the left wide billowing white sheets glow like soft sails, to the right clear railings look out over bright neighborhood rooftops, and pale blue morning clouds drift peacefully in the background. Radiant golden backlight rims the airy fabric while brisk morning breeze sends the corners fluttering softly, captured from a candid low balcony angle.",
+    "promptProse": "Seated peacefully on a low wooden balcony stool, she raises one hand lightly to brush against a billowing white cotton sheet while tilting her head warmly sideways into the radiant morning sunlight. High overhead, a crisp pale blue morning sky shines vibrantly through swaying white laundry lines hung across the balcony. Translucent sunlight filters softly through drifting linen folds, wrapping the corner in breezy brightness. Along the lower left sits a terracotta potted herb plant catching bright highlights, while the lower right displays warm sunlit concrete balcony tiles. Warm golden sunrise light contrasts delicately against cool pale sky-blue shadows across the fabric in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on balcony stool",
-      "touching hanging sheet",
-      "off-camera gaze",
-      "smiling at sun",
-      "sunny apartment balcony",
-      "hanging white sheets",
-      "billowing cotton fabric",
-      "wooden clothespins",
-      "woven laundry basket",
-      "terracotta herb pot",
-      "balcony tiled floor",
-      "clear metal railing",
-      "neighborhood rooftops",
-      "pale blue clouds",
-      "bright morning sky",
-      "radiant golden backlight",
-      "translucent glowing cloth",
-      "brisk morning breeze",
-      "fluttering sheet corners",
-      "airy bright colors",
-      "cheerful pure mood",
-      "domestic warmth",
-      "candid low angle",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "fresh sunlit morning",
-      "photo background"
+      "candid framing",
+      "eye level",
+      "sitting on stool",
+      "looking away",
+      "touching white sheet",
+      "gentle smile",
+      "calm warmth",
+      "sunny morning",
+      "apartment balcony",
+      "white cotton sheet",
+      "laundry pole",
+      "blue morning sky",
+      "breezy fabric",
+      "terracotta pot",
+      "herb plant",
+      "concrete tile",
+      "warm golden sun",
+      "cool blue shadows",
+      "translucent glow",
+      "fresh breeze",
+      "soft contrast",
+      "airy openness",
+      "natural daylight",
+      "slice of life"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits cheerfully on a low balcony stool beside crisp white hanging sheets, brushing the glowing fabric while smiling toward the morning sun. A woven laundry basket, wooden clothespins, and a terracotta herb pot sit in the foreground. Drying water beads, translucent ripples, and soft tile shadows add everyday warmth. Billowing white sheets glow left, clear metal railings show rooftops right, and blue clouds drift behind. Radiant golden backlight rims fluttering cotton in a candid low angle.",
+    "animaCaption": "She sits calmly on a low wooden stool on a sunlit morning balcony, lifting one hand gently to touch a fluttering white cotton bedsheet while turning her smiling face sideways toward radiant sunlight. Overhead, crisp blue sky gleams behind breezy white sheets swaying along a laundry pole. Soft translucent glow illuminates the bright open balcony. A small terracotta herb pot rests on the lower left, paired with sunlit concrete floor tiles on the lower right. Warm morning gold meets cool blue shadows in a vertical candid frame.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
       0.18,
-      0.36,
-      0.89,
-      0.67
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "billowing white cotton sheets glowing in golden morning backlight left",
+        "caption": "Crisp blue morning sky gleaming behind swaying white laundry",
         "bbox": [
-          0.06,
-          0.03,
-          0.84,
-          0.34
-        ]
-      },
-      {
-        "caption": "woven laundry basket and terracotta herb pot on tiled floor",
-        "bbox": [
-          0.62,
-          0.62,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "sunlit neighborhood rooftops and blue sky beyond railing right",
-        "bbox": [
-          0.1,
-          0.7,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "Small terracotta potted herb plant soaking in morning sun",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Warm sunlit concrete balcony floor tiles along the edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

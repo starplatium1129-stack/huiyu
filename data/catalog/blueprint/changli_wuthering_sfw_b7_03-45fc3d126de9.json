@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1635,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_03",
     "title": "夜市茶馆的棋局妙着",
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden go board and stone bowls on table",
+        "caption": "wooden go board on table",
         "bbox": [
-          0.56,
-          0.28,
-          0.86,
-          0.64
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "steaming celadon teapot and porcelain cups",
+        "caption": "steaming celadon teapot",
         "bbox": [
-          0.46,
-          0.08,
-          0.78,
-          0.28
+          0.18,
+          0.01,
+          0.56,
+          0.32
         ]
       },
       {
         "caption": "open window showing warm night market lanterns",
         "bbox": [
-          0.06,
-          0.66,
-          0.58,
-          0.98
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       }
     ]

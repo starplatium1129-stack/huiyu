@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1606,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_04",
     "title": "吹雪 · 深夜主卧天鹅绒床畔的静谧",
@@ -15,7 +15,7 @@
     "action": "慵懒仰靠在柔软天鹅绒枕边，指尖轻搭薄被边缘，侧眸望向落地窗外璀璨夜色",
     "timeOfDay": "night",
     "lighting": "都市霓虹冷蓝微光透过巨幅落地窗，与床头暖琥珀台灯交融出高级层次",
-    "camera": "略高的四分之三广角取景，凸显奢华床榻质感与无限延展的都市夜幕，宽画幅",
+    "camera": "竖构图微俯斜拍，人物仰靠中景天鹅绒枕边，上方全景落地窗夜景留白，底部薄被边缘虚化",
     "mood": "高贵、沉静、慵懒而充满都会电影感的深夜",
     "sceneTags": [
       "self_control",
@@ -30,36 +30,40 @@
       "bare_breasts",
       "huge_breasts"
     ],
-    "promptProse": "She reclines gracefully across plush pillows atop a broad dark velvet bed inside a soaring penthouse bedroom, resting one relaxed hand against a soft blanket while looking out sideways across the glittering midnight skyline. A slim marble nightstand holds a crystal water decanter, a delicate glass tumbler, and a small glowing amber table lamp. Soft rumpled sheet folds, a neatly folded linen cloth, and a closed hardcover novel rest calmly across the spacious mattress edge. Heavy floor-to-ceiling curtains frame the left perimeter, while sweeping panoramic glass windows expose distant shimmering city lights and drifting clouds on the right background. Warm intimate amber lamplight contrasts smoothly with cool silver-blue city reflections as gentle sheen sweeps across velvet in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
+    "promptProse": "She rests lazily back against plush dark velvet pillows with her fingertips resting effortlessly along the folded edge of a sleek duvet, casting a tranquil sideways glance toward glittering skyline towers outside. High above, sweeping panoramic black-mullioned windows frame vast charcoal-indigo sky glowing low with crisp golden urban luminescence. Subtle architectural ceiling coves cast smooth faint amber gradients along clean acoustic charcoal wall paneling. Below, rumpled silk-matte sheet folds settle softly against deep velvet upholstery near a slender dark nightstand lamp. Warm subdued cove amber contrasts starkly against cool indigo city skyline in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "resting on pillows",
-      "looking out window",
+      "resting fingers",
       "looking away",
       "off-camera gaze",
-      "dark velvet bed",
-      "soft blanket",
-      "marble nightstand",
-      "crystal decanter",
-      "glass tumbler",
-      "amber table lamp",
-      "hardcover book",
-      "folded linen cloth",
-      "floor-to-ceiling curtains",
-      "panoramic glass windows",
-      "midnight city skyline",
-      "shimmering lights",
-      "warm amber lamplight",
-      "cool blue skyline glow",
-      "luxury penthouse",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "calm expression",
+      "luxury bedroom",
+      "penthouse",
+      "velvet pillow",
+      "dark velvet",
+      "sleek duvet",
+      "panoramic window",
+      "city skyline",
+      "night sky",
+      "cove lighting",
+      "nightstand lamp",
+      "charcoal wall",
+      "late night",
+      "warm amber glow",
+      "cool indigo night",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -75,39 +79,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines across plush dark velvet pillows inside a high-rise penthouse bedroom, resting one hand on a soft blanket while looking away at night city lights. A marble nightstand holds a crystal decanter, water glass, and glowing amber table lamp beside the bed. Gentle sheet folds, a folded linen cloth, and a closed hardcover book rest calmly near the edge. Floor-to-ceiling drapes line the left wall while panoramic windows display shimmering towers and clouds on the right. Warm amber lamplight blends smoothly against cool blue skyline reflections in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "A relaxed young woman reclines lazily against dark velvet pillows in a luxury high-rise bedroom at night, fingertips resting lightly on the duvet edge while gazing sideways toward sparkling city lights. Sweeping panoramic black-framed windows showcase vast charcoal-indigo sky glowing with urban lights overhead. Rumpled silk-matte sheet folds settle softly beside a slender dark nightstand lamp along the lower edge. Warm cove amber balances cool indigo skyline light in a candid vertical slightly high angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.86,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "marble nightstand holding decanter and amber lamp",
+        "caption": "panoramic black-mullioned window overlooking glowing distant night skyline",
         "bbox": [
-          0.46,
-          0.06,
-          0.84,
-          0.28
-        ]
-      },
-      {
-        "caption": "panoramic glass windows showing midnight skyline",
-        "bbox": [
-          0.09,
-          0.62,
-          0.6,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "floor-to-ceiling heavy curtains along left wall",
+        "caption": "sleek matte sheet corner draped softly over deep velvet upholstery",
         "bbox": [
-          0.09,
-          0.02,
-          0.44,
-          0.18
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "slender dark matte bedside lamp radiating subtle warm ambient glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

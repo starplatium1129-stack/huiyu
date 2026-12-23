@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_seaside_dusk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 448,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "emilia_rezero_seaside_dusk",
-    "title": "爱蜜莉雅 · 海边漫步",
+    "title": "爱蜜莉雅 · 海边暮色漫步",
     "category": "现代日常",
     "characterId": "emilia_rezero",
     "description": "夕阳将平静的海面镀上一层绚丽的碎金，爱蜜莉雅脱下鞋袜赤脚踩在潮湿的浅滩浪花间，任由清凉的海水漫过足踝。她提着裙摆回过头笑靥如花——「海水凉凉的真舒服！昴，快脱掉鞋子一起踩水！这片海真的太美了！」",
-    "location": "海边步道",
-    "action": "赤脚走在海浪边缘",
+    "location": "黄昏微潮的细沙海边步道",
+    "action": "赤足轻缓踏行于浅浪湿沙边缘，一手轻扶身旁木桩护栏保持平衡，目光温柔望向远海落日",
     "timeOfDay": "黄昏",
     "lighting": "橙粉暮色",
-    "camera": "romantic slightly low three-quarter full-body shoreline angle capturing orange-pink twilight surf around bare ankles and affectionate backward turn",
+    "camera": "横向宽幅自然光构图，金橙晚霞倒映微蓝海面，远处海岸线柔和虚化",
     "mood": "自由明亮",
     "sceneTags": [
       "beach",
@@ -29,30 +29,81 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a glowing slightly low three-quarter full-body perspective along the twilight beach edge, barefoot Emilia gathers her skirt hem clear of gentle orange-pink waves turning back toward the viewer with a tender smile.",
+    "promptProse": "She walks unhurriedly along the wet shoreline sand with one palm resting lightly atop a weathered timber boundary post for balance, turning her serene gaze sideways toward the glowing horizon off-frame. Thin translucent ripples of cool seawater glide smoothly across smooth glistening grains of damp sand littered with tiny pale shell fragments. Beside the sandy curve, rustic wooden boardwalk planks border tufts of windswept coastal dune grass swaying in the evening breeze. Out across the open bay, slow low waves reflect streaked ribbons of apricot light beneath scattered dusk clouds drifting eastward. Warm amber sunset hues softly illuminate her profile against cool slate-blue sea shadows, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "barefoot",
       "walking",
-      "looking back",
-      "smile",
-      "beach",
-      "waves",
-      "sunset",
-      "full body",
-      "skirt lift",
-      "affectionate smile",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "resting hand on post",
+      "looking away",
+      "looking at horizon",
+      "gentle smile",
+      "serene expression",
+      "seaside",
+      "wet sand",
+      "shallow waves",
+      "sea foam",
+      "wooden boardwalk",
+      "weathered post",
+      "dune grass",
+      "tiny seashells",
+      "open ocean",
+      "sunset sky",
+      "dusk clouds",
+      "evening breeze",
+      "golden hour",
+      "warm sunset light",
+      "cool ocean shadows",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "coastal serenity"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a glowing slightly low three-quarter full-body angle along the dusk shoreline, barefoot Emilia lifts her skirt hem clear of glittering twilight ripples looking back with an affectionate smile."
+    "animaCaption": "She steps unhurriedly along the damp tide line, steadying one hand on a sun-bleached wooden post while her calm gaze follows the distant sunset off-frame. Glistening wet sand stretches across the shoreline beneath thin foaming ribbons of gentle evening surf. A rustic timber boardwalk curves beside swaying dune grass along the quiet coastal edge. Soft peach and amber dusk clouds reflect across cool slate-blue water reaching into the distance. Natural warm-cool twilight lighting shapes the candid horizontal composition with soft background bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered coastal wooden boardwalk",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "foaming gentle evening wave crest",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "pastel peach dusk cloud layer",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_futon_pajamas_bed_confession",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1780,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "mikan_r18_futon_pajamas_bed_confession",
-    "title": "结城美柑 · 深夜被窝里的睡衣轻解与私密心事",
+    "title": "结城美柑 · 深夜被窝里的抱枕低语",
     "characterId": "yuuki_mikan",
     "outfitId": "tender_pajamas",
     "adult": true,
     "category": "闺房倾心",
-    "action": "蜷坐在松软被窝中央，睡衣领口单侧滑落露出圆润锁骨，抱着抱枕侧头凝视，紫褐双眸泛起羞涩水汽",
-    "camera": "intimate medium close-up, eye-level, warm bedroom bokeh",
+    "action": "屈膝安坐在松软蓬松的棉被中央，双臂抱住柔软素色抱枕轻抵肩前，微偏头柔和凝望微暗床头灯",
+    "camera": "竖构图略俯侧拍，暖橙台灯光晕温柔包裹柔和织物，浅景深营造温馨感",
     "lighting": "床头台灯散发的橙黄暖光在被单上拉出柔和斜影",
-    "location": "暖意融融的深夜卧房榻榻米松软棉被中",
+    "location": "暖意融融的深夜日式卧房榻榻米棉被中",
     "mood": "依恋娇羞",
     "timeOfDay": "深夜",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "futon",
@@ -38,30 +38,77 @@
     ],
     "description": "万籁俱寂的深夜，只有床头一盏昏黄温暖的台灯静静亮着。美柑抱着心爱的小抱枕蜷坐在棉被中央，宽松睡衣领口悄悄滑至一侧肩头。褪去了平日小恶魔般的调侃伪装，她眼眸微垂泛着动人的水润光泽，悄悄低语倾诉着平日绝不会说出口的依恋情愫。",
     "promptTokens": [
-      "bedroom",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
       "futon",
-      "sitting",
-      "knees up",
-      "hugging pillow",
-      "off shoulder",
-      "bare shoulders",
-      "barefoot",
-      "short hair",
-      "single side bun",
-      "soft blush",
-      "tender look",
-      "bedside lamp",
-      "warm light",
-      "medium close up",
-      "desk lamp",
-      "warm lighting",
-      "soft lighting"
+      "hugging cushion",
+      "tatami room",
+      "late night",
+      "off-camera gaze",
+      "gentle expression",
+      "warm paper lamp",
+      "cool evening shadow",
+      "indoor",
+      "cozy mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "promptProse": "Curled up comfortably in the center of the soft futon bed with her knees bent, Mikan hugs a plush pillow against her lap as her loose pajama collar rests off one shoulder. The amber glow of the bedside lamp casts soft shadows across the sheets as she looks across with vulnerable, affectionate brown eyes.",
+    "promptProse": "She sits curled comfortably in the center of a plush quilted futon, wrapping both arms snugly around a soft pale fabric cushion while tilting her head slightly with a gentle shy gaze toward the dim bedside lamp. Overhead, neat cedar ceiling slats fade quietly into muted dusk tones across the peaceful tatami room. Softly diffused paper lamp warmth washes gently across plain cream plaster wall textures. Below along the crisp tucked cotton quilt edge, woven green tatami trim anchors the warm dim foreground. Warm amber nightlight glow offsets cool midnight blue shadows near the window in cozy vertical framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The pillow rests against her bent knees beneath the slipped pajama collar.",
-    "sampleRating": "R15"
+    "animaCaption": "Inside a quiet tatami bedroom late at night, she sits comfortably atop a thick quilted futon, hugging a soft pale cushion warmly against herself while glancing shyly toward the dim paper lamp off-axis. Pale cedar ceiling boards span cleanly along the upper wall. Below, a low round paper lamp sits softly on the left corner beside a folded pastel linen corner on the right. Warm cozy nightlight glow contrasts with cool evening shadows in candid vertical framing with shallow depth of field.",
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale cedar ceiling planks inside quiet tatami room",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small round glowing Japanese paper bedside lamp",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "neatly folded edge of a soft cotton blanket",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

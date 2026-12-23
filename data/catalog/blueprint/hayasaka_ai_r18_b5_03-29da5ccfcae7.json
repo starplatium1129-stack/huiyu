@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1427,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "安静跪坐在更衣室软垫矮凳上，一手轻搭身旁木质梳妆台边沿，略带困意地侧望透过窗帘缝隙洒入的清晨微光。",
+    "action": "安静跪坐在更衣室软垫矮凳上，一手轻搭身旁木质梳妆台边沿，略带困意地侧望透过窗帘缝隙洒入的清晨微光",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "斜侧低位抓拍，利用梳妆台一角与微晃纱帘营造静谧层次。",
+    "camera": "竖构图窗侧斜拍中近景，柔焦浅景深虚化厚重窗帘缝光与古典木雕，突出安静破晓层次",
     "category": "更衣事故",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -27,36 +27,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sfw_maid",
-    "promptProse": "She kneels gently on a plush cushioned dressing bench inside a quiet manor chamber at dawn, resting one hand lightly along the wooden edge while glancing sideways toward pale morning rays slipping past heavy curtains. A framed floor mirror, a small porcelain ring dish, and a folded linen cloth sit close in the foreground. Subtle morning details include faint dew mist clinging to outer windowpanes, a glass atomizer catching amber light, and soft shadows stretching over herringbone wood flooring. To the left tall arched windows open onto hazy pale dawn sky, to the right paneled mahogany cabinets line the calm wall, and dim hallway doorways fade gently into the background. Cool silver dawn light mingles softly with warm wall-sconce highlights as sheer curtain edges sway lightly, framed from a candid low side angle.",
+    "promptProse": "She kneels calmly on the low cushioned dressing stool, anchoring one hand lightly along the carved wooden vanity edge while turning a mildly drowsy gaze sideways toward a glowing slit of early morning sky. Above her, heavy cream velvet drapes part slightly to admit pale cool dawn light across ornate crown molding. On the bottom left, smooth inlaid walnut parquet flooring reflects faint pale blue light streaming from the gap. On the bottom right, an antique brass tray rests flat holding a tiny porcelain lidded box on the vanity corner. Cool silver-blue dawn light contrasts softly against lingering warm timber shadows from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling on bench",
-      "hand on wood edge",
-      "off-camera gaze",
-      "looking at dawn window",
-      "manor dressing room",
-      "cushioned dressing bench",
-      "framed floor mirror",
-      "porcelain dish",
-      "folded linen cloth",
-      "glass perfume atomizer",
-      "herringbone wood floor",
-      "heavy curtains",
-      "sheer dawn light",
-      "misty windowpane",
-      "arched tall windows",
-      "mahogany wall cabinets",
-      "dim hallway doorway",
-      "cool silver dawn",
-      "warm wall sconce",
-      "swaying curtain edge",
-      "quiet sleepy mood",
-      "refined stillness",
-      "candid low angle",
+      "1girl",
+      "solo",
+      "kneeling",
+      "padded stool",
+      "hand on vanity",
+      "drowsy gaze",
+      "side glance",
+      "looking away",
+      "dawn",
+      "early morning",
+      "classic villa",
+      "velvet drapes",
+      "curtain slit",
+      "crown molding",
+      "walnut parquet",
+      "brass tray",
+      "porcelain box",
+      "cool dawn blue",
+      "warm wood shadow",
+      "quiet stillness",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "soft morning shadows",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "refined space",
+      "fine grain",
+      "calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -73,39 +76,39 @@
     ],
     "timeOfDay": "dawn",
     "title": "早坂爱 · 别邸更衣间的破晓微光",
-    "animaCaption": "She kneels on a cushioned dressing bench at dawn, one hand resting on the wood edge while glancing toward pale rays through heavy curtains. A framed floor mirror, porcelain dish, and folded linen cloth sit nearby. Misty glass, a glass atomizer, and long shadows mark the herringbone floor. Tall dawn windows glow left, mahogany cabinets line the right, and a dim doorway fades behind. Cool silver dawn meets warm sconce light in a candid low angle.",
+    "animaCaption": "In a tranquil vertical composition, she kneels gently on a padded dressing stool with one palm resting against a carved vanity edge, glancing drowsily sideways toward a slit of pale dawn. Heavy parted velvet curtains reveal soft morning sky beneath ornate upper molding. Along the bottom edge, inlaid walnut flooring gleams on the left while a brass tray with a tiny porcelain box rests neatly on the right. Cool silver dawn rays meet warm muted wood shadows, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.89,
-      0.65
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall arched window glowing with hazy dawn light on the left",
+        "caption": "heavy velvet drapes parted for dawn",
         "bbox": [
-          0.06,
-          0.03,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "porcelain dish and glass atomizer resting on wooden bench edge",
-        "bbox": [
-          0.6,
+          0.01,
+          0.04,
           0.16,
-          0.9,
-          0.44
+          0.96
         ]
       },
       {
-        "caption": "framed floor mirror and mahogany cabinet along the right wall",
+        "caption": "inlaid walnut parquet flooring catching light",
         "bbox": [
-          0.12,
-          0.7,
-          0.82,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "antique brass tray holding porcelain box",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

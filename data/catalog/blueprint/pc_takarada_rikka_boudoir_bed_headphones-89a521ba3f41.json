@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_takarada_rikka_boudoir_bed_headphones",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19058,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_takarada_rikka_boudoir_bed_headphones",
     "characterId": "takarada_rikka",
@@ -15,13 +15,13 @@
     "action": "半靠床边软枕屈膝而坐，单手轻握手机放于身侧，视线懒洋洋望向帘缝渗入的午后蓝光",
     "timeOfDay": "盛夏午后",
     "lighting": "酷暑午后的强烈日光被灰蓝遮光帘柔化，留下一条明亮光缝照亮尘埃",
-    "camera": "略高斜侧广角构图，透过前景耳机线与饮料罐虚化取景",
+    "camera": "竖屏居中冷调午后抓拍，遮光帘蓝光营造清爽慵懒氛围",
     "mood": "慵懒、清凉、日常、松弛",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -33,37 +33,40 @@
       "afternoon"
     ],
     "promptTokens": [
-      "leaning on pillows",
-      "looking away",
-      "off-camera gaze",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom",
       "summer afternoon",
       "blackout curtains",
-      "sunlight sliver",
+      "blue light gap",
       "smartphone",
-      "over-ear headphones",
-      "soda bottle",
-      "condensation",
-      "crumpled soft blanket",
-      "open notebook",
-      "charging cable",
-      "wooden desk",
-      "wall calendar",
-      "slate blue shadows",
-      "warm sun stripe",
-      "dust sparkles",
-      "cool indoor air",
-      "modern bedroom",
-      "casual atmosphere",
-      "realistic clutter",
-      "high contrast",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "cool sheets",
+      "gray pillow",
+      "matte wall",
+      "air-conditioned room",
+      "reclined sitting",
+      "lazy gaze",
+      "looking away",
+      "holding phone",
+      "relaxed boredom",
+      "cool blue-gray tone",
+      "soft shadow",
+      "shallow depth of field",
+      "quiet afternoon",
+      "effortless mood",
+      "candid view",
+      "cotton texture",
+      "summer refuge",
+      "calm indoor",
+      "muted color",
+      "no text"
     ],
-    "promptProse": "She leans lazily sideways against plush pillows piled along a sunlit bedframe, looking away toward a bright sliver of summer afternoon light slipping through half-drawn blackout curtains. On the foreground mattress rest a sleek smartphone in her loose grip, a pair of over-ear headphones resting coiled beside her, and a chilled glass soda bottle beading with condensation. Authentic teenage clutter surrounds the bedside with a crumpled soft blanket near her feet, an open school notebook, and a tangled charging cable drooping over the table edge. To the left hang dark slate curtains backlit by blazing July heat, while a compact wooden desk and wall calendar sit quietly in the cool shadowed right background. Cool shaded blue-gray tones collide sharply with the hot white window stripe as dust sparkles gently in the air from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She leans sideways against plush pillows on a bedframe, looking away toward summer light slipping through half-drawn blackout curtains. A smartphone, coiled over-ear headphones, and a chilled condensation-covered soda bottle rest in the foreground. A crumpled soft blanket near her feet, an open notebook, and a drooping charging cable add natural clutter. Slate curtains backlit by bright sun line the left while a wooden desk and wall calendar fill the right background. Cool blue-gray shadows meet the sharp sunlit stripe with sparkling dust in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She lounges lazily leaning back against plush pillows with knees drawn loosely upward, holding a quiet smartphone near her side while letting her unfocused gaze drift toward cool afternoon sky slipping past blackout curtains. High overhead, heavy slate-colored drapes block summer heat leaving a crisp luminous blue band across matte plaster walls. Cool air-conditioned stillness softens shadowy room corners calmly. Along the lower edge, crumpled cool cotton sheets pool smoothly beside a plush gray cushion absorbing crisp blue sky bounce. Cool desaturated blue-gray afternoon light contrasts gently against soft pale skin tones in an effortless vertical framing with shallow depth of field.",
+    "animaCaption": "She sits lazily reclined among soft pillows in a cool air-conditioned bedroom during a bright summer afternoon, holding a smartphone casually nearby while gazing idly toward light slipping past blackout curtains. Dark slate drapes span the upper wall, trapping quiet cool shade broken only by bright sky blue along the seam. Cool cotton sheets and a gray cushion ground the lower margin cleanly. Crisp blue-gray tones soften muted interior shadows in a relaxed vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "slate-blue lace lingerie",
@@ -76,37 +79,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "blackout curtains with bright afternoon light sliver",
+        "caption": "half-closed blackout curtains framing a sliver of bright summer sky",
         "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.72,
-          0.24
-        ]
-      },
-      {
-        "caption": "coiled headphones and condensation soda bottle",
-        "bbox": [
-          0.58,
-          0.72,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "wooden desk and wall calendar",
-        "bbox": [
-          0.12,
-          0.76,
-          0.5,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "smartphone screen resting face up beside crumpled cool sheet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush gray throw pillow sinking lightly near headboard",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

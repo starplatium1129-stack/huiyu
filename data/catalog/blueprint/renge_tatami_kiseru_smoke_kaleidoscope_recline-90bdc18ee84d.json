@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_tatami_kiseru_smoke_kaleidoscope_recline",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2358,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "renge_tatami_kiseru_smoke_kaleidoscope_recline",
     "characterId": "renge_mangekyou",
@@ -12,84 +12,84 @@
     "title": "莲华 · 幽暗榻榻米的万华镜烟雾",
     "category": "日常陪伴",
     "description": "幽静微暗的古老旅馆和室内，她斜倚在朱红漆木矮几旁，指尖轻拈一支古铜长烟管，侧首静观淡青薄雾袅袅缭绕过黄铜万华镜表面。",
-    "recommendedSize": "1536x960",
-    "location": "dim shadowy ryokan tatami chamber with antique brass kaleidoscope on lacquer table",
-    "action": "斜靠在朱红漆木矮几旁，一手轻搭案几边缘，一手拈着青铜烟管，眼神慵懒而深邃地望着桌上的黄铜万华镜与浮动青烟。",
+    "recommendedSize": "1024x1536",
+    "location": "昏暗幽谧的传统旅馆榻榻米茶室，漆木矮几上摆着古旧黄铜万华镜",
+    "action": "斜靠在朱红漆木矮几旁，一手轻搭案几边缘，一手拈着青铜烟管，眼神慵懒而深邃地望着桌上的黄铜万华镜与浮动青烟",
     "timeOfDay": "night",
     "lighting": "一盏昏黄地灯与纸拉门透出的清冷月光交织，淡青烟缕在明暗之间柔和散开。",
-    "camera": "略低斜侧广角构图，透过案几万华镜与烟雾构建纵深幽谧感。",
+    "camera": "微低斜侧竖屏抓拍，透过案几万华镜与烟雾构出幽谧纵深，浅景深",
     "mood": "迷离、典雅、幽寂",
-    "promptProse": "She reclines languidly on woven tatami mats beside a low vermilion lacquer table in a shadowed ryokan room, looking to the side toward an antique brass kaleidoscope while resting a slender bronze kiseru pipe between her fingers. A small ceramic incense dish, a glazed teapot, and a folded linen cloth sit gracefully across the polished red lacquer surface. Faint drifting ribbons of pale blue smoke, stray ash flecks, and aged mat grain enrich the quiet interior. Translucent shoji screens glow dimly with moonlight on the left, a dark wooden alcove pillar anchors the right, and a hanging ink scroll recedes into the shadowy background. Warm amber floor lantern glow collides with cool silver moonlight as curling smoke floats past a low-angle three-quarter candid wide shot.",
+    "promptProse": "She reclines languidly beside the vermilion lacquer low table holding a slender bronze pipe delicately while gazing deeply toward a brass kaleidoscope amid drifting pale smoke. High overhead, deep shadowed timber ceiling beams hang quiet above muted paper screens glowing faintly amber from hallway lamps. At the lower left corner, thin spiraling plumes of silvery incense smoke curl lazily upward beside a small dark ceramic tray. Across the lower right foreground, an ornate vintage brass kaleidoscope rests gleaming warmly atop smooth glossy red lacquer. Warm amber shadows pair richly with cool blue smoke wisps in a moody vertical shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "leaning on table",
-      "looking to the side",
-      "off-camera gaze",
-      "brass kaleidoscope",
-      "bronze kiseru pipe",
-      "vermilion lacquer table",
-      "tatami mats",
-      "incense dish",
-      "glazed teapot",
-      "folded linen cloth",
-      "drifting smoke",
-      "blue smoke ribbons",
-      "shoji screens",
-      "moonlight glow",
-      "wooden alcove pillar",
-      "ink scroll",
-      "ryokan chamber",
-      "floor lantern",
-      "amber glow",
-      "silver moonlight",
-      "warm and cool contrast",
-      "shadowy interior",
-      "mystic atmosphere",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "historic japanese",
-      "serene mood"
+      "looking down",
+      "pipe",
+      "kiseru",
+      "kaleidoscope",
+      "brass",
+      "smoke",
+      "incense",
+      "lacquer table",
+      "vermilion",
+      "tatami",
+      "japanese room",
+      "ryokan",
+      "shoji",
+      "dim lighting",
+      "night",
+      "indoor",
+      "moody",
+      "mysterious",
+      "warm shadows",
+      "cool smoke",
+      "traditional",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reclining on tatami mats beside a vermilion lacquer table, she looks to the side at a brass kaleidoscope while holding a slender bronze pipe. An incense dish, a glazed teapot, and a folded cloth sit on the polished red surface. Wisps of blue-gray smoke and faint ash detail the quiet room. Moonlit shoji screens line the left, a dark timber pillar anchors the right, and an ink scroll fades behind. Warm lantern light meets cool moonlight in a serene low-angle candid wide shot.",
+    "animaCaption": "She leans lazily against the dark lacquer table balancing a delicate bronze pipe while watching pale smoke drift beside the brass kaleidoscope. Dark traditional timber beams stretch silently above hushed paper panels overhead. Silvery wisps curl gently at lower left while the ornate kaleidoscope gleams across polished vermilion wood at lower right. Moody amber darkness highlights drifting cool blue smoke in an atmospheric vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.61
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "antique brass kaleidoscope resting on polished vermilion lacquer table",
+        "caption": "shadowed dark timber ryokan ceiling beams above dim paper screen",
         "bbox": [
-          0.58,
-          0.62,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "moonlit translucent shoji screen framing the left ryokan wall",
-        "bbox": [
-          0.06,
           0.01,
-          0.68,
-          0.24
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing low floor paper lantern casting amber light near table edge",
+        "caption": "thin spiraling wisps of pale smoke drifting above ceramic tray",
         "bbox": [
-          0.64,
-          0.1,
-          0.89,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "ornate antique brass kaleidoscope resting on red lacquer edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

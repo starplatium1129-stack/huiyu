@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "nymph_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3470,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "nymph_lingerie_whisper",
     "characterId": "nymph",
-    "title": "妮姆芙 · 铁塔暮云端的苹果糖恋歌",
+    "title": "妮姆芙 · 铁塔暮云端的晚霞心事",
     "category": "私密内衣",
-    "action": "坐在水塔边缘，双手捏着薯片袋，双马尾在晚风中扬起，透明电子羽翼微颤，泪眼汪汪地别过头娇嗔。",
-    "location": "小镇最高处生锈水塔圆顶，晚霞如火烧云般铺满整片地平线",
+    "action": "落日余晖中，她安坐在水塔生锈铁沿，双手捧着开封的零食纸袋轻靠膝前，耳根微红别过头望向远方火烧云",
+    "location": "晚霞铺满天际的旧水塔圆顶边缘",
     "timeOfDay": "落日余晖落尽时",
     "lighting": "浓烈的夕阳橙紫反光照亮电子翅膀，在半透明翅膜上折射出虹彩数码光效",
-    "camera": "low angle, wide shot",
+    "camera": "竖构图低角度仰视侧拍，炽热橘红晚霞与深褐铁锈剪影对比，浅景深",
     "mood": "傲娇电子天使的纯情与执拗，暮色下让人怦然心动的脆弱",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "小镇最高处生锈水塔圆顶，晚霞如火烧云般铺满整片地平线。坐在水塔边缘，双手捏着薯片袋，双马尾在晚风中扬起，透明电子羽翼微颤，泪眼汪汪地别过头娇嗔。 她微微抬眸轻语——“笨蛋……低等下仆！才没有特意打扮成这样给你看呢……把那边的苹果糖递给我啦！”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -35,23 +35,41 @@
       "low_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "water tower",
-      "holding snack bag",
+      "holding snack",
       "looking away",
-      "pout",
-      "teary eyes",
-      "wind",
-      "outdoors",
+      "blush",
+      "shy",
       "sunset",
-      "orange and purple sky",
-      "iridescent glow",
+      "evening",
+      "dusk",
+      "outdoors",
+      "water tower",
+      "rooftop",
+      "rusted metal",
+      "iron railing",
+      "dramatic sky",
+      "crimson clouds",
+      "horizon",
+      "wind",
+      "hair blowing",
+      "warm sunset",
+      "cool twilight",
+      "nostalgic",
       "low angle",
-      "wide shot"
+      "candid",
+      "shallow depth of field",
+      "high contrast",
+      "solitude",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated along the rusted dome of the town's highest water tower at sunset, Nymph wears a sky-blue translucent chiffon frilled playsuit with an open back and golden bell choker. Clutching a bag of potato chips while turning away with a teary pout, she glows against fiery orange-and-purple dusk clouds shimmering across her translucent wings.",
-    "animaCaption": "Seated atop the curved dome of a rusted water tower clutching a snack bag in her translucent sky-blue chiffon frilled playsuit and gold bell choker, she turns away with a teary, pouting blush as evening wind lifts her hair. Fiery sunset light turns her electronic wings iridescent.",
+    "promptProse": "She sits perched securely along the curved steel rim, both hands resting around a crinkled snack foil pouch in her lap while turning her flushed face shyly away toward the horizon. High overhead, dramatic crimson sunset clouds sweep across a cooling twilight sky glowing with deep amber streaks. At the lower left, a weathered iron safety bar bolts solidly onto the rounded tank edge with rough flaking paint. At the lower right, a riveted metal hatch plate catches bright horizontal orange glare along dusty rusted seams. Warm fiery sunset rays contrast cool violet dusk shadows in a nostalgic candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits carefully on the curved rim of an old steel water tower at sunset, cradling a snack pouch in her lap while glancing shyly away toward the glowing horizon. Overhead, sweeping crimson clouds stretch brightly through the evening sky. At the bottom corners, weathered iron safety bars sit opposite a riveted rusted metal plate catching warm orange sunlight. Fiery dusk light contrasts cool violet shadows in an emotional candid vertical photograph with shallow depth of field.",
     "nsfwTokens": [
       "light blue playsuit",
       "sheer chiffon",
@@ -63,6 +81,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a sky-blue translucent chiffon frilled playsuit with an open back for her wings, ruffled boyleg shorts, and a golden bell choker.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "dramatic crimson sunset cloud bank glowing across deep dusk sky",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "weathered steel safety railing bolted along the curved tank rim",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "peeling red painted rivet plate catching low orange sunlight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

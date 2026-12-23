@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3522,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "gotoh_hitori_lingerie_whisper",
     "characterId": "gotoh_hitori",
-    "title": "后藤一里 · 纸箱壁橱深处的阴暗爬行与自言自语",
+    "title": "后藤一里 · 纸箱基地里的缩角静谧",
     "category": "私密内衣",
-    "action": "整个人钻在壁橱深处的纸箱里，拉链拉到下巴，双手死死抱膝发抖，嘴里碎碎念着害怕社交的胡言乱语",
-    "location": "后藤家二楼壁橱深处改装的“波奇秘密基地”",
+    "action": "小小一团蜷缩在厚实棕色瓦楞纸箱内，双手紧紧环抱着弯曲的双膝缩成一团，带着怯生生又可爱的眼神偷瞄纸箱边缝外微弱灯光",
+    "location": "壁橱深处改装的温馨纸箱小窝内",
     "timeOfDay": "深夜",
     "lighting": "壁橱拉门缝隙漏进的一线微弱房间吸顶灯光，与手机屏幕的荧光将纸箱照得宛如地下掩体",
-    "camera": "high angle, close-up",
+    "camera": "竖幅贴近私密视角，纸箱内暗青蓝阴影与箱口渗入暖黄灯影形成鲜明对照，浅景深虚化",
     "mood": "社交恐惧、极度自闭、阴暗爬行但又可爱到极致的喜剧反差",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "下北泽Livehouse演出结束后的后藤宅。社恐等级MAX的‘波奇酱’后藤一里，一回到家立刻换上那套洗得褪色的粉红色旧运动服。她直接钻进了壁橱深处的一个印着蜜柑的瓦楞纸箱里，把运动服拉链紧紧拉到嘴巴上方，整个人蜷缩成一个发抖的粉红球球。手机屏幕上是社交媒体的点赞通知，她两只小手死死抱着膝盖，像虫子一样在纸箱底蠕动发抖——「咿、咿咿咿……今天的Live好可怕！台下的观众全部都像长着獠牙的怪兽！……我要一辈子生活在纸箱里……当一个没有名字的阴暗蘑菇……啊，不要打开壁橱门啊啊啊！」",
     "outfitId": "closet_faded_tracksuit_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,41 @@
       "high_angle"
     ],
     "promptTokens": [
-      "hugging own legs",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "curled up",
+      "hugging knees",
+      "shy peek",
+      "off-frame gaze",
       "cardboard box",
-      "closet",
-      "blanket",
-      "guitar case",
-      "trembling",
-      "panicked",
-      "blush",
-      "phone glow",
-      "dim room",
+      "corrugated texture",
+      "coiled cable",
+      "blue mat",
+      "closet nook",
+      "secret hideout",
       "night",
-      "high angle",
-      "close-up"
+      "warm seam light",
+      "cool interior shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "timid mood",
+      "snug space",
+      "humorous cozy",
+      "quiet corner",
+      "soft shadows",
+      "vulnerable pose",
+      "authentic",
+      "dim light",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Curled tightly inside a cardboard box tucked in the back corner of her closet at night, Hitori Gotoh wears her faded baggy rose-pink tracksuit zipped up to her chin with slouchy sleeves and a blanket wrapped around her shoulders. Hugging her knees beside her guitar case in comedic social panic, she trembles under faint doorway light and smartphone glow.",
-    "animaCaption": "Huddled inside a cardboard box deep in her closet zipped up to the chin in her faded baggy pink tracksuit and wrapped in a blanket, she hugs her knees beside her guitar case with a trembling, panicked blush. A thin crack of ceiling light and phone glow illuminate her hideout.",
+    "promptProse": "She curls tightly into a small ball inside the spacious cardboard nook, wrapping both arms snugly around her bent knees while peeking shyly sideways off-frame toward soft outside light. Directly overhead, thick folded flaps of corrugated brown cardboard form a cozy dim shelter tinted cool shadow-blue. At the lower left, a neatly coiled dark audio cable rests quietly along the textured bottom crease of the box. At the lower right, a soft dark blue mat cushions the corner beneath a thin wedge of inviting warm amber light. Chilly enclosed shadow tones contrast charmingly with golden hallway light creeping through the seam, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She curls nervously into a compact ball inside a cozy brown cardboard hideout, hugging both knees close against her frame while peeking timidly sideways off-frame toward faint room light. Overhead, folded corrugated cardboard flaps cast snug dim shadows. Below left lies a coiled dark audio cable; below right rests a soft blue floor mat catching amber seam light. Cool shelter shadows balance warm golden highlights in vertical candid framing with shallow depth of field and softly blurred background details.",
     "nsfwTokens": [
       "pink tracksuit",
       "baggy jersey",
@@ -68,6 +85,41 @@
       "loungewear"
     ],
     "nsfwProse": "She wears her heavily washed, baggy rose-pink zip-up tracksuit with slouchy sleeves and its high collar zipped all the way up to her chin.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded corrugated brown cardboard lid rim overhead",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small coiled dark audio cable resting neatly",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft dark blue fleece mat lining box",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

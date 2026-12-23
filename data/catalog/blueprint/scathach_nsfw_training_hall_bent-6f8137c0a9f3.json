@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_training_hall_bent",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 249,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "scathach_nsfw_training_hall_bent",
     "title": "斯卡哈 · 幽暗地下道场的战后休憩",
@@ -15,7 +15,7 @@
     "action": "安静斜倚在粗大木柱旁坐憩，一手轻扶靠置身侧的枪杆，目光沉静地望向道场远方渐弱的火把光影",
     "timeOfDay": "课后深夜",
     "lighting": "墙壁高处的铁制火盆散发浓烈橘红火光，在满地木屑与幽暗石柱间拉开极富张力的光影纵深",
-    "camera": "略低角度的四分之三斜侧广角视角，前景散落的训练木靶与远端石柱凸显宏大空间感",
+    "camera": "略低角度三分之二斜侧竖屏抓拍，前景训练木靶与远端石柱凸显纵向空间",
     "mood": "肃穆、孤寂、经历严酷修炼后的沉静余韵",
     "sceneTags": [
       "dojo",
@@ -27,43 +27,46 @@
       "sweat",
       "facing_viewer"
     ],
-    "promptProse": "She sits resting back against the broad base of a scarred timber pillar inside a cavernous underground training hall, keeping one hand casually near the shaft of a dark crimson spear while gazing away toward flickering wall braziers. Across the scuffed plank floor sit a splintered wooden practice post, a coiled rope resting beside stone weights, and a faint scattering of pale sawdust. Grounded training clutter includes a small clay water jug, a folded linen cloth draped over a low bench, and chalk markings dusted along the floor edge. Carved stone arches recede left into shadow, while iron braziers blaze right near a distant archway. Fiery amber torchlight cuts deeply across cool slate darkness as faint ash motes drift slowly upward, captured in a low-angle three-quarter candid wide shot with cinematic depth of field.",
+    "promptProse": "She leans seated against a thick weathered wooden pillar resting calmly after practice, one hand steadying a long spear shaft beside her while her tranquil gaze watches fading torchlight off-camera. High above span cavernous subterranean stone vaults dimmed by rising wisps of cooling hearth smoke. Along the left side stand ancient carved stone columns bathed faintly in flickering amber flames from wall braziers. Beneath her extend dark dust-worn timber floorboards accented by splintered wooden practice targets resting quietly in shadow. Warm dying ember light balances cold underground stone shadows in a vertical candid angle using shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting against pillar",
+      "1girl",
+      "solo",
+      "leaning",
+      "resting",
+      "holding spear shaft",
       "looking away",
-      "off-camera gaze",
-      "hand near spear shaft",
-      "scarred timber pillar",
-      "crimson spear",
-      "underground training hall",
-      "scuffed wooden planks",
-      "splintered practice post",
-      "coiled hemp rope",
-      "stone weights",
-      "scattered sawdust",
-      "clay water jug",
-      "folded linen cloth",
-      "low wooden bench",
-      "chalk floor markings",
-      "carved stone arches",
-      "iron wall braziers",
-      "flickering amber torchlight",
-      "cool slate shadows",
-      "floating ash motes",
-      "cavernous space",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "solemn atmosphere"
+      "calm expression",
+      "underground hall",
+      "stone vaults",
+      "timber pillar",
+      "carved stone columns",
+      "wall braziers",
+      "flickering amber light",
+      "torch smoke",
+      "wooden practice target",
+      "worn timber floor",
+      "dusty hall",
+      "dim lighting",
+      "ancient dojo",
+      "cool stone shadow",
+      "warm ember glow",
+      "quiet atmosphere",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -73,39 +76,48 @@
       "iconic"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She rests seated against a thick scarred timber pillar, hand near a dark crimson spear while looking away toward flickering braziers. A splintered practice post, coiled rope, and scattered sawdust cross the scuffed floor. A clay water jug, folded linen cloth on a bench, and chalk marks clutter the corner. Carved stone arches recede left into cool shadow, while blazing iron braziers line the right background wall. Warm amber torchlight clashes against slate darkness as faint ash drifts upward, seen in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "Resting quietly against a massive timber pillar inside an ancient underground hall, she steadies the shaft of a resting spear while gazing toward dying amber torchlight off-camera. Cavernous stone vaults loom overhead through thin trailing smoke. Carved stone columns catch faint flickering wall braziers along the left side above worn dark timber flooring. Warm ember light offsets cold underground stone shadows inside a solemn vertical candid view using shallow depth of field across the natural vertical frame.",
     "mossCharacterBox": [
-      0.1,
-      0.22,
-      0.88,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "splintered wooden practice post with scattered sawdust",
+        "caption": "cavernous subterranean stone vaults dimmed by thin trailing smoke",
         "bbox": [
-          0.34,
-          0.68,
-          0.88,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "clay water jug and folded linen cloth on low wooden bench",
+        "caption": "ancient carved stone columns illuminated by flickering wall braziers",
         "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.04,
-          0.9,
-          0.22
+          0.28
         ]
       },
       {
-        "caption": "blazing iron brazier mounted against carved stone wall",
+        "caption": "a scarred wooden practice target resting against dark stone shadows",
         "bbox": [
-          0.1,
-          0.74,
-          0.44,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "dust-worn dark timber floorboards lit faintly by dying amber embers",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 103,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_04",
     "title": "鸢一折纸 · 深夜监控台前的静谧聆听",
@@ -87,28 +87,28 @@
       {
         "caption": "wide bank of glowing cyan telemetry monitors on the desk",
         "bbox": [
-          0.2,
-          0.04,
-          0.68,
-          0.42
+          0.22,
+          0.01,
+          0.59,
+          0.34
         ]
       },
       {
         "caption": "dark padded swivel chair supporting her seated posture",
         "bbox": [
-          0.42,
-          0.38,
-          0.94,
-          0.72
+          0.61,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "window blinds filtering thin stripes of moonlight",
         "bbox": [
-          0.06,
+          0.22,
           0.7,
-          0.56,
-          0.96
+          0.59,
+          0.99
         ]
       }
     ]

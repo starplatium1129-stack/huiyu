@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kushima_kamome_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3484,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kushima_kamome_lingerie_whisper",
     "characterId": "kushima_kamome",
-    "title": "久岛鸥 · 航海皮箱上的晨风海誓",
+    "title": "久岛鸥 · 灯塔皮箱上的晨风眺海",
     "category": "私密内衣",
-    "action": "坐在复古旅行皮箱上，赤脚踩在光滑木地板上，手拉着吊带边缘微仰头，海风吹拂着淡金短发，眼眸澄澈如碧波，满载冒险的轻快。",
-    "location": "老旧灯塔顶层守塔人卧室，圆拱木窗外是碧海蓝天与掠过海面的海鸥",
+    "action": "安稳坐在复古旅行皮箱顶盖上微仰起头，双手轻扶身侧粗糙箱沿，淡金短发被海风拂动望向碧海远方",
+    "location": "老旧灯塔顶层守塔人卧房的圆拱木窗前",
     "timeOfDay": "夏日清晨海风拂面",
     "lighting": "金白色的清晨海面反光跃进室内，在天花板与木墙上泛起流动的水波光纹",
-    "camera": "three quarter view, full body",
+    "camera": "竖构图平视略偏侧，拱窗框住湛蓝海平线与海鸥微影，浅景深轻柔自然",
     "mood": "海岛假日的浪漫与冒险气息，清凉通透充满活力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "老旧灯塔顶层守塔人卧室，圆拱木窗外是碧海蓝天与掠过海面的海鸥。坐在复古旅行皮箱上，赤脚踩在光滑木地板上，手拉着吊带边缘微仰头，海风吹拂着淡金短发，眼眸澄澈如碧波，满载冒险的轻快。 她微微抬眸轻语——“我的藏宝图里，其实藏着一个关于夏夜的小秘密哦。要一起去寻找终点的秘宝吗？”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,27 +41,43 @@
       "full_body"
     ],
     "promptTokens": [
-      "sitting",
-      "suitcase",
-      "barefoot",
-      "looking up",
-      "smile",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "vintage trunk",
+      "lighthouse room",
+      "morning sea breeze",
       "arched window",
-      "lighthouse",
-      "ocean",
-      "seagull",
-      "blue sky",
-      "morning",
-      "sunlight",
-      "three quarter view",
-      "full body"
+      "off-camera gaze",
+      "bright smile",
+      "warm sunlight",
+      "cool ocean blue",
+      "indoor",
+      "airy mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Perched barefoot atop her oversized vintage leather suitcase inside the top room of a sunlit coastal lighthouse, Kamome wears a breezy navy-and-white striped nautical bralette and matching cotton briefs. Tugging lightly at one shoulder strap as she tilts her head up with a bright adventurous smile, she is framed against the tall arched wooden window overlooking sparkling blue waves and soaring seagulls in clear morning sea light.",
-    "animaCaption": "Perched barefoot atop her large vintage suitcase inside the lighthouse room in her navy-and-white striped cotton bralette and briefs, Kamome tugs one strap lightly with a bright smile. Morning sea light streams through the arched wooden window overlooking blue waves and seagulls.",
+    "promptProse": "She sits perched comfortably atop a sturdy vintage leather travel trunk, bracing both palms gently along the worn side rim while lifting her bright gaze outward toward the sparkling sea beyond the arched window. High above, pale weathered timber ceiling boards curve gently around the sunlit arch of the lighthouse window. Clear coastal salt breeze gently stirs muted plaster walls bathed in radiant ocean reflection. Below on the scrubbed pine floorboards, soft morning sunlight highlights the brass clasp shadow of the heavy trunk. Warm crisp morning sunlight contrasts cleanly with cool vibrant sea-blue horizon fill in breezy vertical framing with shallow depth of field.",
+    "animaCaption": "Inside the sunlit upper room of an old coastal lighthouse, she sits joyfully atop a sturdy vintage travel trunk, resting both hands lightly on its smooth worn edge while gazing brightly out toward the sparkling ocean. Curved weathered ceiling boards arch cleanly along the top edge. Below, a coiled pale hemp rope rests quietly on the left pine floor beside a compact brass compass case on the right. Crisp warm morning sun blends with cool blue sea breeze in candid vertical framing with shallow depth of field.",
     "nsfwTokens": [
       "striped bra",
       "blue and white",
@@ -72,6 +88,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a breezy navy-and-white pinstriped cotton bralette with tiny rope-knot ties and brass anchor charm paired with matching striped cotton briefs, baring her midriff and slender legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered arched wooden ceiling above sunlit lighthouse window",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly coiled pale hemp rope resting on pine",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small closed brass compass box resting flat",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

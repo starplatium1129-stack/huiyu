@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_forest_cabin_hearth_warmth",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1168,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kazuki_forest_cabin_hearth_warmth",
     "title": "深山木屋的炉火温存",
@@ -19,7 +19,7 @@
     "action": "抱膝蜷坐在壁炉旁的厚毛毯上，轻靠木箱边缘，静望跃动的橘红柴火",
     "timeOfDay": "深夜",
     "lighting": "壁炉柴火散发浓烈暖橙光晕，窗外深山夜雪泛着冷蓝暗影",
-    "camera": "略高的斜侧三分之四广角抓拍，电影感暖调景深",
+    "camera": "略高的斜侧三分之四竖屏抓拍，暖调电影感浅景深",
     "mood": "沉静、坚韧、令人安心的深山避难夜",
     "sceneTags": [
       "cabin",
@@ -31,71 +31,84 @@
       "white_dress",
       "red_eyes"
     ],
-    "promptProse": "She sits curled up hugging her knees upon a thick folded wool blanket before a crackling stone hearth inside a rustic timber cabin, resting her chin lightly on her arms while looking to the side toward the dancing orange flames. Glowing split logs hiss warmly inside the soot-darkened fireplace beside a cast-iron poker stand and a stack of dry firewood. A tin camping mug, a small metal lantern, and a weathered leather notebook rest quietly along the timber plank floor nearby. Rough-hewn pine walls and hanging coiled ropes frame the left corner, while a small frosted cabin window reveals dark snowy spruce silhouettes under midnight blue to the right. Intense amber firelight contrasts richly against deep indigo forest shadows as tiny glowing embers drift slowly up the chimney, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She curls quietly on a thick woolen floor blanket with knees pulled close against a wooden crate, gazing steadily toward dancing orange flames. High above her, rough-hewn pine log walls climb steeply beneath heavy darkened cabin roof beams. Along the right edge, a rugged stone chimney stack anchors stacked birch firewood beside cast-iron fireplace tools. Across the lower foreground, glowing embers cast dancing highlights across broad rustic floorboards and fringed woven rug edges. Fiery tangerine hearth light offsets cool indigo forest dusk in a cozy vertical view with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
-      "sitting hugging knees",
-      "curled on blanket",
-      "looking to the side",
-      "calm determined gaze",
-      "rustic log cabin",
-      "stone fireplace",
-      "crackling firewood",
-      "warm orange flames",
-      "folded wool blanket",
-      "stacked dry logs",
-      "iron poker stand",
-      "tin camping mug",
-      "metal lantern",
-      "leather notebook",
-      "timber plank floor",
-      "coiled rope",
-      "frosted cabin window",
-      "snowy pine silhouettes",
-      "deep midnight blue",
-      "amber firelight",
-      "drifting embers",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "1girl",
+      "solo",
+      "sitting",
+      "hugging knees",
+      "looking away",
+      "fireplace",
+      "hearth",
+      "fire",
+      "cabin",
+      "log cabin",
+      "wooden wall",
+      "wool blanket",
+      "wooden crate",
+      "firewood",
+      "stone chimney",
+      "embers",
+      "rug",
+      "wooden floor",
+      "forest",
+      "night",
+      "winter",
+      "cozy",
+      "warm lighting",
+      "cool shadows",
+      "indoor",
       "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
       "photo background",
-      "refuge warmth"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She sits hugging her knees on a thick blanket before a stone fireplace, looking to the side into the dancing flames. Crackling logs, an iron poker stand, and stacked firewood anchor the warm cabin foreground. A tin mug, small metal lantern, and leather notebook sit nearby on the plank floor. Timber walls and coiled rope stand left while a frosted window reveals dark snowy pines on the right. Rich amber firelight balances deep indigo night shadows in a slightly elevated three-quarter wide shot.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "She huddles warmly on a heavy blanket beside the rustic wooden crate watching the crackling hearth. Weathered pine logs rise beneath sturdy overhead beams inside the remote mountain shelter. Stone masonry stacks upward on the right beside piled split logs and a crackling fire grate. Glowing amber sparks warm the broad timber floor along the bottom frame against cool evening darkness in a soothing vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "crackling stone fireplace with glowing orange logs",
+        "caption": "rough-hewn horizontal pine log cabin walls beneath heavy timber rafters",
         "bbox": [
-          0.16,
-          0.04,
-          0.78,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tin mug and metal lantern on wooden floor",
+        "caption": "stacked stone fireplace chimney wall blackened slightly near the flue",
         "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "neat pile of split birch firewood resting beside the glowing hearth",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "fringed dark wool rug across wide rustic cabin floorboards",
+        "bbox": [
           0.88,
-          0.86
-        ]
-      },
-      {
-        "caption": "frosted cabin window showing snowy pines",
-        "bbox": [
-          0.06,
-          0.68,
-          0.5,
-          0.98
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

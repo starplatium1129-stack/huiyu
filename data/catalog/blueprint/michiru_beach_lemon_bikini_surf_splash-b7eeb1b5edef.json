@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_beach_lemon_bikini_surf_splash",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1911,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "michiru_beach_lemon_bikini_surf_splash",
     "characterId": "matsushima_michiru",
@@ -76,28 +76,28 @@
       {
         "caption": "sparkling arcs of splashing ocean water droplets",
         "bbox": [
-          0.22,
-          0.5,
-          0.58,
-          0.86
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "clear shallow surf foaming across golden beach sand",
         "bbox": [
-          0.6,
-          0,
-          1,
-          1
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "brilliant blue summer sky with puffy white clouds",
         "bbox": [
-          0,
-          0,
-          0.32,
-          1
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

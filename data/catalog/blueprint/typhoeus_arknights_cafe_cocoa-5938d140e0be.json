@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_cafe_cocoa",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19084,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "typhoeus_arknights_cafe_cocoa",
     "characterId": "typhoeus_arknights",
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "a tall frosted mullioned window overlooking falling snow and pine branches",
+        "caption": "a tall frosted mullioned window overlooking falling snow",
         "bbox": [
           0.06,
           0.02,
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "a stoneware sugar pot and folded linen cloth on the pine table",
+        "caption": "a stoneware sugar pot",
         "bbox": [
           0.6,
           0.62,

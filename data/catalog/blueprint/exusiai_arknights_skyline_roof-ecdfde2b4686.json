@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_skyline_roof",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 628,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "单膝蹲在天台边缘矮墙上，一手轻搭额前作凉棚远眺，另一手扶住天台栏杆，迎着暮风露出爽朗自信的笑容",
-    "camera": "dynamic low rooftop angle looking past angled satellite dishes toward towering neon-lit urban skyscrapers at dusk",
+    "camera": "竖构图低位微仰拍，人物蹲坐中景天台矮墙，上方晚霞高楼纵深延伸，左右护栏与天线收边",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "description": "狂风呼啸的龙门摩天大楼天台边缘，能天使单膝蹲在护栏顶端，单手搭成凉棚极目远眺下方穿梭如织的车流，身后的八支高阶铳械与金色光翼在夕阳下熠熠生辉——「目标坐标已锁定！准备好来一场突破重力极限的屋顶空中大漂移了吗？抓紧我的腰，我们出发！」",
@@ -17,38 +17,41 @@
     "mood": "自由洒脱",
     "negativeTokens": [],
     "outfitId": "city_rider",
-    "promptProse": "She crouches agilely on one knee atop the concrete parapet of a tall city rooftop overlooking dense urban skyscrapers at dusk. One hand lifts to shade her eyes casually beneath her brow while her opposite hand grips the edge of a painted guardrail for relaxed balance. Turning her head outward toward the sprawling twilight skyline, she flashes a bright, fearless grin as evening wind ruffles her short hair. Slanted ventilation ducts, rooftop antenna masts, tangled cables, and glowing distant billboards populate the elevated city scene. Deep violet dusk meets fiery orange sunset clouds, igniting early neon accents across the stacked skyscrapers far below.",
+    "promptProse": "She crouches on one knee atop a low concrete parapet, shading her brow with one hand while her other palm grips the steel railing firmly, smiling brightly toward the open horizon beyond the rooftops. Overhead, sweeping coral-and-violet dusk clouds drift past distant steel broadcast spires rising high into dimming sky. Flanking both sides, weathered chain-link fencing and pale ventilator ducts anchor the breezy rooftop edge against glowing distant city blocks. Below her, coarse gray concrete slab holds faint rain-streaked texture beside a bolted steel baseplate. Warm sunset orange illuminates the horizon against cool slate-blue twilight shadow in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
+      "kneeling",
       "crouching",
-      "one knee up",
-      "hand shading eyes",
-      "hand on railing",
-      "wind-blown hair",
-      "confident grin",
-      "looking at skyline",
+      "shading eyes",
+      "holding railing",
+      "confident smile",
+      "looking away",
+      "off-camera gaze",
+      "rooftop",
+      "concrete parapet",
+      "steel railing",
+      "chain-link fence",
+      "ventilator duct",
+      "city skyline",
+      "broadcast spire",
       "dusk",
       "sunset",
-      "city rooftop",
-      "concrete parapet",
-      "towering skyscrapers",
-      "neon signs",
-      "antenna masts",
-      "ventilation ducts",
-      "rooftop cables",
-      "violet twilight",
-      "orange clouds",
-      "rim light",
-      "urban panorama",
-      "dynamic pose",
+      "coral clouds",
+      "violet sky",
+      "evening breeze",
+      "warm orange glow",
+      "cool blue shadow",
+      "warm-cool contrast",
       "low angle",
-      "wide shot",
-      "energetic mood",
-      "high altitude",
-      "dramatic sky"
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rooftop",
       "cityscape",
@@ -63,39 +66,48 @@
     ],
     "timeOfDay": "黄昏",
     "title": "能天使 · 龙门天台边缘的黄昏远眺",
-    "animaCaption": "At dusk on a high city rooftop, she crouches briskly on one knee along the concrete edge with one hand shielding her eyes to scan the skyline. Her free hand balances lightly on the nearby railing as warm evening wind blows through her short hair. She gazes far out across the towering neon-lit buildings with an energetic, confident smile. Ventilation vents, angled radio antennas, and industrial roof piping frame the dramatic height. Fiery amber sunset light fades into cool violet twilight sparkling with city lights below.",
+    "animaCaption": "An energetic young woman crouches on one knee along a concrete rooftop parapet at dusk, shading her eyes with one hand and gripping the steel railing with the other as she smiles toward the distant city horizon. Coral twilight clouds and high spires fill the upper sky. Chain-link fencing and ventilator ducts frame both sides above weathered rooftop concrete below. Warm sunset orange meets cool slate-blue dusk in a candid vertical low angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.22,
       0.28,
-      0.88,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "concrete rooftop parapet and metal guardrail",
+        "caption": "distant steel broadcast spire silhouetted against coral dusk clouds",
         "bbox": [
-          0.64,
-          0.02,
-          0.96,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "rooftop antenna mast and ventilation duct",
+        "caption": "weathered metal ventilator duct bolted beside rooftop edge",
         "bbox": [
-          0.06,
-          0.7,
-          0.72,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "neon-lit skyscraper skyline at dusk",
+        "caption": "dark iron railing corner overlooking blurred glowing city towers",
         "bbox": [
-          0.1,
-          0,
-          0.6,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "coarse weathered concrete slab streaked with faint old rainwater",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ikaros_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3300,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ikaros_lingerie_whisper",
     "characterId": "ikaros",
     "title": "伊卡洛斯 · 紧抱大西瓜的无口凝望",
     "category": "私密内衣",
-    "action": "坐在走廊角落凉席上，双手紧紧抱着圆滚滚的大绿西瓜，安静望向庭院方向",
-    "location": "樱井宅临近后院的走廊凉席上",
+    "action": "坐在走廊角落凉席上，双臂稳稳抱住圆滚滚的大绿西瓜，神情安静地望向庭院方向",
+    "location": "临近后院的木质走廊凉席角落",
     "timeOfDay": "深夜",
     "lighting": "后院月光穿透纸拉门，在纯白羽翼轻纱无缝抹胸衬裙与粉红羽翼上晕开神圣超脱的银光",
-    "camera": "low-angle wide shot along the traditional wooden veranda, open garden sliding doors framing deep summer twilight foliage",
+    "camera": "竖构图平视偏侧抓拍，保留上方深色廊檐与下方编织凉席纹路，柔和浅景深突出安静氛围",
     "mood": "无口呆萌、忠贞不二、西瓜至上的天真执念",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "空美町夏夜蝉鸣渐歇的民宅回廊。人造天使Alpha代‘空之女王’伊卡洛斯，换上一件如同白云织成的纯白羽翼轻纱抹胸衬裙。可动力炉强大的她此刻唯一的执念，就是怀里那颗圆滚滚的特大条纹西瓜。她端坐在木地板凉席上，双手死死圈住冰凉的西瓜，粉色光翼温柔地在身后收拢微颤，脖颈上的断链项圈闪烁着微光。那双纯净的粉红眼眸一瞬不瞬地凝视着樱井智树，小巧的呆毛随呼吸微晃——「主人……这个西瓜圆润、饱满，且重达七点二公斤。伊卡洛斯……今晚想要抱着它一起入眠。可以吗，主人？」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,74 +42,74 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "japanese veranda",
-      "summer night",
-      "seated on mat",
-      "woven reed mat",
-      "large watermelon",
-      "hugging watermelon",
-      "wooden corridor",
-      "open sliding doors",
-      "backyard garden",
-      "indigo night",
-      "warm indoor light",
-      "mosquito coil",
-      "wisps of smoke",
-      "glass wind chime",
-      "wooden eaves",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "holding watermelon",
+      "whole watermelon",
+      "hugging fruit",
       "calm expression",
+      "quiet mood",
       "off-camera gaze",
-      "serene mood",
-      "corner seating",
-      "low-angle",
-      "wide shot",
-      "nostalgic atmosphere",
-      "soft shadows",
-      "lantern light",
-      "polished wood",
-      "quiet solitude",
-      "natural depth",
-      "evening breeze",
+      "wooden veranda",
+      "woven rush mat",
+      "traditional corridor",
+      "cedar eaves",
+      "night sky",
+      "garden shadow",
+      "timber floorboards",
+      "ceramic holder",
+      "cool moonlight",
+      "warm indoor glow",
+      "warm-cool contrast",
+      "late night",
+      "serene atmosphere",
+      "shallow depth of field",
+      "candid framing",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "soft grain",
+      "peaceful scene",
+      "detailed texture"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated quietly in the corner of a traditional Japanese wooden veranda overlooking a dark summer garden, she curls slightly against a pale wall panel. Both arms wrap carefully and protectively around a large round striped green watermelon resting right in her lap. Her serene, expressionless gaze drifts calmly out past the open sliding doors toward the lantern-lit backyard foliage. Cool woven reed matting lines the veranda floor beneath a small porcelain mosquito coil holder sending up a single thin curl of smoke. Soft interior amber light meets the deep indigo night air outside, creating a tranquil, tender late-evening stillness.",
-    "animaCaption": "She sits peacefully on a woven reed mat along the wooden corridor of a quiet Japanese house late at night. Holding a huge round striped watermelon snugly in both arms, she rests her cheek gently near its cool green rind. Her calm eyes look past the open glass veranda doors toward swaying garden shrubs and glowing distant lantern light. Warm indoor illumination spills gently across the polished floorboards beside a tiny ceramic wind chime hanging from the eaves. The tranquil summer evening feels nostalgic, gentle, and hushed.",
+    "promptProse": "Seated quietly in the corner of a woven rush mat, she wraps both arms securely around a large striped green watermelon resting in her lap while gazing serenely off-camera toward the shadowed garden. Above her, dark cedar veranda eaves overhang the corridor beneath a narrow strip of deep indigo night sky. Along the sides, weathered wooden sliding door tracks and subtle foliage silhouettes fade gently into blurred darkness. Below her, the tightly braided tatami-style mat meets polished timber veranda floorboards next to a ceramic mosquito coil holder. Cool silvery moonlight from the garden contrasts against faint warm shoji lantern glow inside the hallway in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "In a calm vertical frame, she sits on a woven rush mat holding a large round striped green watermelon against her lap while quietly looking off-camera toward the garden. Overhead, dark timber veranda eaves silhouette faintly against a deep night sky. Below her, polished wooden veranda boards border a ceramic mosquito coil holder. Cool moonlight balances soft warm indoor lantern light, rendered with gentle bokeh and shallow depth of field. Soft natural grain and deep shadow gradients enhance the calm quiet stillness across the garden corridor.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.9,
-      0.6
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "large watermelon",
+        "caption": "dark cedar wooden veranda eaves silhouetted under night sky",
         "bbox": [
-          0.5,
-          0.3,
-          0.78,
-          0.54
-        ]
-      },
-      {
-        "caption": "woven reed mat",
-        "bbox": [
-          0.68,
-          0.06,
-          0.96,
-          0.92
-        ]
-      },
-      {
-        "caption": "open sliding doors",
-        "bbox": [
-          0.08,
-          0.58,
-          0.8,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "polished dark timber veranda floorboards along garden edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "ceramic mosquito coil holder resting near woven mat",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

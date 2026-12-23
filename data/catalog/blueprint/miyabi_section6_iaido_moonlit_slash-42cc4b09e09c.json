@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "miyabi_section6_iaido_moonlit_slash",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1064,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "微微压低身形拇指推刀出鞘，红瞳凝视前方，刀刃寒芒迸射",
-    "camera": "cowboy shot, low-angle front three-quarter view",
+    "action": "压低身形单膝稳跪于青石台阶上，拇指轻抵刀镡冷静凝视前方林间",
+    "camera": "横向广角月夜竹林景，人物居右低姿蓄势，左侧修竹月影与石灯笼纵深清冷",
     "category": "刀术居合",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -16,24 +16,46 @@
     "description": "新艾利都幽邃竹林空洞深处，一轮苍白银月高悬。雅身着蓝灰宽袖外套与黑色长袴，深色狐耳机警竖起，红瞳如炬。伴随着太刀出鞘半寸的一道极寒白光，斩断落叶的居合气刃瞬间横扫十方。清丽绝伦的面容不带丝毫人间杂念——「星见流拔刀术……虚空俱灭。」",
     "id": "miyabi_section6_iaido_moonlit_slash",
     "lighting": "皎洁清冷圆月天光与太刀出鞘的青白电光",
-    "location": "银月当空竹林以骸废墟",
+    "location": "银月当空的幽深竹林石阶旁",
     "mood": "冷峻肃穆",
     "negativeTokens": [],
     "outfitId": "section6_uniform",
-    "promptProse": "Miyabi lowers her stance with her left hand on the sheath, its thumb pushing against the guard as her right hand closes around the hilt. A blue-white edge of steel catches the moonlight between the bamboo trunks.",
+    "promptProse": "She crouches balanced on one knee atop the cool mossy flagstone path inside the silent bamboo grove, resting her left hand solidly along the lacquered scabbard while nudging the metal hilt guard subtly with her thumb and staring keenly off into the trees. Towering straight bamboo culms rise rhythmically along both edges catching crisp silver moonlight streaks. Fine pale forest mist coils silently across worn dark stones flecked with tiny fallen emerald leaves. Subtle distant stone lantern glow flickers faintly deep behind shadowed layered bamboo screens. Warm faint lantern amber contrasts sharply with cool silver moonbeams in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "katana",
-      "unsheathing",
-      "crouching",
-      "bamboo",
-      "moonlight",
-      "holding sheath",
-      "hand on hilt",
-      "focused",
-      "cowboy shot",
-      "from below"
+      "bamboo forest",
+      "moonlit night",
+      "kneeling",
+      "scabbard",
+      "thumb on guard",
+      "stone steps",
+      "mossy rocks",
+      "full moon",
+      "forest mist",
+      "focused eyes",
+      "poised readiness",
+      "looking aside",
+      "silver moonlight",
+      "calm tension",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "moonlight",
       "bamboo_forest",
@@ -44,7 +66,42 @@
       "drawing_sword"
     ],
     "timeOfDay": "夜晚",
-    "title": "星见雅 · 对空六课月夜居合斩决",
-    "animaCaption": "Her left thumb presses against the guard from the sheath while her right hand closes around the hilt."
+    "title": "星见雅 · 月夜竹林的居合蓄势",
+    "animaCaption": "A resolute woman kneels low in poised readiness atop a mossy stone step inside a moonlit bamboo forest, steadying a lacquered scabbard calmly while pressing her thumb lightly against the hilt guard and gazing keenly away into the mist. Towering slender bamboo stalks and faint glowing mist stretch cleanly across the left side of the wide horizontal grove. Cool silver moonlight glistens crisply along dark damp leaves above subtle distant lantern warmth. Warm pinpoint amber light contrasts vividly against cool nocturnal blue tones and shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall slender dark bamboo stalks glowing softly along crisp moonlit edges",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "mossy weathered stone pathway steps winding cleanly through quiet forest mist",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "luminous pale full moon peering delicately between shifting dark bamboo leaves",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

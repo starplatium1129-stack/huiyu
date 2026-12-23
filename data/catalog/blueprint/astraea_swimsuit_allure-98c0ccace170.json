@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3458,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "astraea_swimsuit_allure",
     "characterId": "astraea",
@@ -80,28 +80,28 @@
       {
         "caption": "giant bright crimson starfish lifted overhead",
         "bbox": [
-          0.06,
-          0.39,
-          0.25,
-          0.61
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
         "caption": "translucent mechanical wings fanning sparkling water spray",
         "bbox": [
-          0.24,
-          0.14,
-          0.62,
-          0.86
+          0.22,
+          0.01,
+          0.59,
+          0.29
         ]
       },
       {
         "caption": "crystal turquoise reef shallows with sunlight caustics",
         "bbox": [
-          0.7,
-          0.03,
-          0.98,
-          0.97
+          0.61,
+          0.01,
+          0.97,
+          0.29
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_suitcase_morning",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 390,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "elaina_r18_suitcase_morning",
     "title": "伊雷娜 · 晨光与敞开的旅行箱",
@@ -15,7 +15,7 @@
     "action": "安静坐于复古旅行箱旁的软垫上，双手轻搭膝侧仰望微开的晨窗。",
     "timeOfDay": "清晨",
     "lighting": "柔和金黄色晨光斜铺木地板，映亮黄铜箱扣与空气中浮游的微尘。",
-    "camera": "略高四分之三广角抓拍，行李箱与木床形成惬意旅途构图。",
+    "camera": "竖屏偏右清亮抓拍，晨曦斜照地板与皮箱带出旅行质感",
     "mood": "轻松、惬意、充满旅途清晨的明朗期待。",
     "sceneTags": [
       "inn_room",
@@ -25,39 +25,42 @@
       "travel",
       "intimate"
     ],
-    "promptProse": "She sits comfortably beside an open vintage leather suitcase resting on a honey-toned inn floor, stretching her arms overhead while looking sideways toward morning sunlight spilling across the sill. Tucked inside and beside the brass-latched trunk sit a folded linen cloth, a aged travel journal, and a brass compass balanced on a rolled parchment map. Charming traveler clutter gathers nearby, including scattered city stamps, a ceramic mug of warm coffee on a coaster, and tiny dust motes drifting across the warm sunbeam. To the left open tall wooden-shuttered windows framing pastel terracotta rooftops outside, while an unmade wooden bed and a hanging brass lantern occupy the background right. Warm golden morning beams slice sharply across blue hallway shadows as gentle air stirs the sheer window curtain, captured in a slightly elevated three-quarter view, candid wide shot with depth of field.",
+    "promptProse": "She sits quietly on a soft floor cushion beside her open luggage with both hands resting lightly near her lap, face lifted calmly toward a slightly ajar morning window spilling crisp breeze into the room. Above, sloped timber attic rafters meet pale morning sky glimpsed through the open wooden casement. To the left, an aged brown leather suitcase rests propped open against textured cream plaster beside a neatly tied travel blanket. Across the lower floor, golden sunlit stripes stretch across scuffed pine boards beneath scattered maps and a small brass compass. Crisp cool morning air contrasts with warm amber sunbeams in an airy vertical framing with shallow depth of field.",
     "promptTokens": [
-      "inn bedroom",
-      "vintage leather suitcase",
-      "brass trunk latches",
-      "sitting beside suitcase",
-      "stretching lightly",
-      "looking to the side",
-      "folded linen cloth",
-      "travel journal",
-      "brass compass",
-      "parchment map",
-      "coffee mug",
-      "wooden shutters",
-      "pastel rooftops",
-      "honey wood floor",
-      "wooden bed",
-      "brass hanging lantern",
-      "sheer curtain",
-      "morning sunbeams",
-      "floating dust motes",
-      "cool shadows",
-      "wanderlust mood",
-      "fantasy inn",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "warm morning light",
-      "travel clutter",
-      "crisp wood grain"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "inn room",
+      "morning",
+      "vintage suitcase",
+      "leather luggage",
+      "floor cushion",
+      "pine floorboards",
+      "attic ceiling",
+      "open casement window",
+      "cream plaster wall",
+      "rolled blanket",
+      "sunlight stripes",
+      "sitting",
+      "looking up",
+      "calm expression",
+      "fresh breeze",
+      "warm morning sun",
+      "cool dawn air",
+      "shallow depth of field",
+      "airy atmosphere",
+      "travel mood",
+      "candid view",
+      "wood grain",
+      "peaceful start",
+      "soft glow",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,39 +69,48 @@
     "adultArtistHint": "@hiten (hitenkei)",
     "outfitId": "ivory_travel_shirt",
     "sampleRating": "R15",
-    "animaCaption": "She sits beside an open vintage leather suitcase on an inn floor, stretching lightly while looking toward sunny windows. A folded linen cloth, a aged travel journal, and a brass compass atop a map sit inside the trunk. City stamps, a coffee mug on a coaster, and floating dust motes enrich the quiet traveler corner. Wooden shutters frame pastel rooftops left, while a cozy bed and brass lantern fill the background right. Golden morning rays cut through cool shadows calmly, shot as a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "She rests calmly on a floor cushion in a bright inn room filled with morning sunlight, hands relaxed beside her as she gazes upward toward a slightly open window. Sloped timber ceiling beams anchor the upper frame, admitting fresh sky light through wooden casements. An open vintage leather suitcase and a rolled blanket occupy the left side wall. Sun-striped pine floorboards run clearly across the lower edge. Bright golden beams meet cool dawn air in a peaceful vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.18,
-      0.27,
-      0.88,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open vintage leather suitcase holding compass and folded linen",
+        "caption": "angled wooden attic ceiling framing a cracked morning window",
         "bbox": [
-          0.6,
-          0.56,
-          0.84,
-          0.82
-        ]
-      },
-      {
-        "caption": "wooden-shuttered window overlooking sunlit pastel terracotta roofs",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.54,
-          0.22
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic coffee mug resting on cork coaster on wood floor",
+        "caption": "open vintage leather suitcase resting against white plaster",
         "bbox": [
-          0.68,
-          0.14,
-          0.82,
-          0.25
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "rolled wool travel blanket tied neatly with hemp twine",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-dappled pine floorboards striped with bright window slats",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

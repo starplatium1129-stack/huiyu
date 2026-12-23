@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_dorm_morning_casual_domestic",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1354,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "轻倚着宽厚木质窗台坐在高脚凳上，双手稳稳捧住热茶杯，目光放松地望向窗外晨光。",
+    "action": "轻倚着宽厚木质窗台坐在高脚凳上，双手稳稳捧住热茶杯，目光放松地望向窗外晨光",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "窗侧斜前方中景外拉，借前景微晃的窗帘边缘虚化构图，呈现清新晨起感",
+    "camera": "竖屏窗侧斜前方抓拍，借前景微晃帘边虚化营造清新晨起感",
     "category": "居家日常",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -25,38 +25,40 @@
     "mood": "柔暖、放松、刚苏醒时的清澈宁静",
     "negativeTokens": [],
     "outfitId": "sfw_morning_white_shirt",
-    "promptProse": "Leaning comfortably back against the sun-warmed sill of a tall dormitory window while seated lightly on a low wooden stool, she turns her drowsy smiling gaze off-camera toward pale morning clouds drifting past outside while cupping a steaming porcelain teacup between both hands. Resting beside her elbow on the painted ledge sit a tiny tin tea caddy, a folded newspaper corner, and a small glass jar holding fresh spring buds. Faint damp mug rings, a stray sugar cube wrapper, and a slightly tilted pencil round out casual domestic clutter. Pale sheer curtains drift inward along the left frame, a tidy wooden writing desk sits dimly on the right, and low courtyard treetops glow gold across the bright outside background. Warm golden dawn light cuts through cool slate indoor shadows as fine tea steam curls upward inside a diagonal candid shot.",
+    "promptProse": "She sits perched on a simple wooden stool beside the broad windowsill, cradling a steaming ceramic teacup between both hands while her relaxed gaze turns outward toward the bright morning courtyard. Above her, a crisp white sheer curtain gathers loosely along a slender metal rod washed in golden sunrise. Along the right edge, a slender glass bud vase holds a fresh morning sprig beside a neatly stacked paperback. Down below, worn sunlit floorboards stretch beneath the wooden stool legs in crisp diagonal light bands. Cool morning air tones mingle with honeyed sunlight in a candid vertical frame accented by luminous shallow depth of field.",
     "promptTokens": [
-      "seated",
-      "leaning on windowsill",
-      "dorm room",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
+      "sitting",
+      "wooden stool",
+      "holding teacup",
+      "steam",
       "looking away",
-      "off-camera gaze",
-      "steaming teacup",
-      "porcelain cup",
-      "tea caddy",
-      "folded newspaper",
-      "glass bud jar",
-      "mug rings",
-      "sugar wrapper",
-      "sheer curtains",
-      "wooden desk",
-      "courtyard treetops",
-      "morning sunlight",
-      "cool indoor shadows",
-      "rising steam",
-      "drowsy smile",
-      "peaceful morning",
-      "relaxed mood",
-      "diagonal framing",
-      "candid composition",
+      "dormitory",
+      "morning light",
+      "sunrise",
+      "windowsill",
+      "sheer curtain",
+      "bud vase",
+      "paperback book",
+      "wooden floor",
+      "golden hour",
+      "cool shadows",
       "shallow depth of field",
-      "cinematic daylight",
-      "fresh air",
-      "serene"
+      "soft bokeh",
+      "relaxed mood",
+      "domestic scene",
+      "bright interior",
+      "natural light",
+      "candid framing",
+      "quiet morning",
+      "warm tones",
+      "simple room"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "bedroom",
@@ -70,39 +72,48 @@
     ],
     "timeOfDay": "清晨",
     "title": "芙拉蒂蕾娜 · 清晨宿舍窗台的红茶微光",
-    "animaCaption": "Seated lightly on a stool leaning against a sunlit dorm window sill, she looks drowsily out toward bright morning sky while cradling a steaming porcelain teacup. A small tea caddy, folded newspaper, and tiny bud jar sit on the painted ledge. Faint mug rings, a wrapper corner, and a pencil add cozy morning clutter. Sheer curtains sway left, a wooden desk stands right, and sunlit treetops gleam outside behind. Warm morning sun contrasts cool room shadows as steam curls upward in a diagonal candid frame.",
+    "animaCaption": "She sits on a plain wooden stool next to a sunlit dormitory windowsill, cupping a warm ceramic teacup in both hands as she looks calmly outside toward the morning light. A thin white curtain hangs softly overhead along the bright glass frame. To the right, a clear bud vase and a small resting notebook sit neatly along the broad timber ledge above simple pale floorboards. Warm sunrise rays balance cool dawn shadows in a fresh vertical candid view with softly blurred background details.",
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "translucent sheer curtains fluttering beside a tall window",
+        "caption": "bright white sheer curtain",
         "bbox": [
-          0.02,
-          0.02,
-          0.82,
-          0.24
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a steaming porcelain teacup and small tin caddy on sill",
+        "caption": "clear glass bud vase",
         "bbox": [
-          0.54,
-          0.44,
-          0.82,
-          0.68
-        ]
-      },
-      {
-        "caption": "a tidy wooden writing desk in soft indoor shadow",
-        "bbox": [
-          0.46,
+          0.21,
           0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "stacked paperback book",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit wooden floorboards",
+        "bbox": [
           0.88,
-          0.98
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

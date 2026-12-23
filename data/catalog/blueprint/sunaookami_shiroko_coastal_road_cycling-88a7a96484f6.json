@@ -1,44 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_coastal_road_cycling",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2124,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sunaookami_shiroko_coastal_road_cycling",
     "characterId": "sunaookami_shiroko",
     "outfitId": "road_bike_cycling_suit",
-    "title": "砂狼白子 · 沿海公路的破风并肩骑行",
+    "title": "砂狼白子 · 沿海公路的晨风骑行",
     "category": "骑行青春",
     "description": "夏日拂晓的沿海环岛公路，碧蓝的海浪拍打着礁石溅起洁白浪花。白子脚踩专业公路自行车与老师并驾齐驱，贴身骑行服勾勒出没有一丝赘肉的矫健修长身段。晨风拂动她银灰色的短发与灵动狼耳，她侧身望来，冰蓝色的眼眸中闪烁着清澈见底的纯粹喜悦。",
-    "recommendedSize": "1216x832",
-    "location": "sunlit coastal highway beside sparkling blue ocean",
-    "action": "晨风拂动她银灰色的短发与灵动狼耳，她侧身望来，冰蓝色的眼眸中闪烁着清澈见底的纯粹喜悦",
+    "recommendedSize": "1536x960",
+    "location": "晨光清澈的蔚蓝海滨公路车道旁",
+    "action": "坐在公路自行车车座上微微前倾，双手稳握弯把刹车位置，侧首迎着晨风望向辽阔海面",
     "timeOfDay": "morning",
     "lighting": "brilliant morning sunshine reflecting off open ocean waters",
-    "camera": "dynamic low tilted three-quarter tracking angle along coastal road, ocean horizon behind, cowboy shot",
+    "camera": "跟拍宽幅横构图，路面微虚体现动感，晨曦金与海蓝交错",
     "mood": "青春飞扬",
-    "promptProse": "Captured from a dynamic, slightly low tilted three-quarter tracking perspective along the sun-drenched coastal highway, Sunaookami Shiroko pedals briskly beside the sparkling ocean as morning wind ruffles her wolf ears and brightens her smile.",
+    "promptProse": "She rides balanced atop the narrow saddle of a lightweight road bicycle, gripping both sides of the curved drop handlebars firmly with forward-leaning poise while turning her head toward the sparkling sea. Crisp morning light skims across painted white road stripes, smooth dark asphalt, and the sleek carbon frame rolling parallel to the shore. Low concrete seawall blocks separate the cycling shoulder from swaying coastal grass and white foam curling over pale sand. A vast cerulean bay stretches toward faint misty headlands under high wispy cirrus clouds drifting in clean morning air. Warm early sunbeams contrast against cool marine blue shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "riding road bicycle",
-      "coastal highway",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "riding bicycle",
+      "road bike",
+      "handlebars",
+      "leaning forward",
+      "looking away",
+      "coastal road",
       "ocean",
-      "morning sunlight",
-      "water reflection",
-      "blue sky",
+      "morning",
+      "morning light",
       "sea breeze",
-      "refreshing smile",
-      "dutch angle",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "seawall",
+      "asphalt",
+      "blue sky",
+      "clouds",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "fresh",
+      "calm",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a dynamic, slightly low tilted tracking angle along the sparkling coastal highway, Shiroko pedals swiftly into the morning sea breeze with a refreshing smile.",
+    "animaCaption": "She leans gently forward seated on a sleek road bicycle, both hands firmly gripping the wrapped drop handlebars while she turns her face calmly sideways toward the sunlit sea. Fresh morning breeze brushes across smooth coastal asphalt and pale white lane markings beside a low seawall. Sparkling blue waves and quiet sandy flats extend seamlessly toward hazy distant headlands. Warm sunrise gold balances crisp cerulean sea tones in candid wide framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -54,6 +69,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "low weathered concrete seawall block",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "tuft of sunlit coastal beach grass",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "high wispy morning cirrus cloud",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

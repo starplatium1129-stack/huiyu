@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_clock_tower_memory_desk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2529,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aurora_clock_tower_memory_desk",
     "characterId": "aurora_shadow",
@@ -12,81 +12,92 @@
     "title": "遗忘钟楼的凭窗初雪",
     "category": "残响旧忆",
     "description": "暮色降临的古老石造钟楼阁楼里，她轻坐在布满灰尘的旧木桌沿，侧首静看无框拱窗外缓缓落下的第一片初雪。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "古老石造钟楼阁楼无窗拱门旁",
     "action": "坐在旧木桌边缘，侧首静看拱窗外飘落的细雪，神情安静怀念。",
     "timeOfDay": "dusk",
     "lighting": "清冷暮蓝雪光透过拱形窗口照亮室内灰尘与木桌纹理，角落沉入幽深暗影。",
-    "camera": "略高俯拍斜侧广角，层次景深",
+    "camera": "竖幅钟楼人像构图，略偏侧面的平视近景，借石拱冷雪与室内微暖光影烘托怀旧浅景深。",
     "mood": "孤寂、怀旧、清冷",
-    "promptProse": "She perches gently on the edge of a dusty antique wooden desk inside a decayed stone clock tower loft, looking out sideways as the first snowflakes drift past a tall arched glassless window. A rusted brass pendulum wheel rests against the nearby pillar beside an open leather-bound journal and a tarnished pocket lantern. Fine snow dust, curling dried paper scraps, and old clockwork gears scatter along the uneven stone floor near her feet. On the left, towering wooden beams vanish into dim rafters draped with cobwebs, while dusky slate clouds and distant rooftops glimmer softly through the open arch on the right. Cool twilight snow glow contrasts with deep sepia shadows as flakes swirl inward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits quietly along the sturdy edge of an antique wooden desk with hands resting calmly near her lap, turning her head sideways off-camera to watch delicate evening snowflakes drifting past the open stone arch. High overhead, weathered gothic masonry frames pale wintry twilight fading softly into cool slate-blue sky dotted with falling snow. To the left, a silent aged bronze clockwork gear leans cleanly beside rough limestone pillars while dusty leather ledgers line narrow wooden shelves to the right. Across the lower foreground, scarred oak desk planks hold an unlit brass lantern anchored solidly beneath quiet drifting dusk shadows. Cool snowy twilight contrasts gently with faint amber dust motes indoors, shot from a candid vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "perching",
+      "1girl",
+      "solo",
       "sitting",
-      "looking out window",
-      "wooden desk",
-      "stone clock tower",
-      "arched window",
+      "looking sideways",
+      "off-camera gaze",
+      "clock tower",
+      "stone attic",
+      "dusk",
       "falling snow",
-      "brass gear",
-      "leather journal",
-      "pocket lantern",
-      "snow dust",
-      "paper scraps",
-      "clockwork gears",
-      "stone floor",
-      "timber beams",
-      "cobwebs",
-      "dusky clouds",
-      "distant rooftops",
-      "twilight glow",
-      "sepia shadows",
-      "ancient loft",
-      "weathered stone",
-      "quiet winter",
-      "drifting flakes",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "gothic arch",
+      "winter sky",
+      "bronze gear",
+      "limestone pillar",
+      "wooden shelf",
+      "leather ledgers",
+      "oak desk",
+      "brass lantern",
+      "nostalgic stillness",
+      "cool snowlight",
+      "warm muted glow",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "weathered textures",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She perches on a dusty wooden desk in a decaying stone clock tower, looking out at falling snowflakes beyond a tall arched opening. A rusted brass gear, open journal, and pocket lantern rest nearby. Snow dust, paper scraps, and small gears litter the stone floor. Heavy timber beams recede into dim rafters on the left, while pale rooftops shimmer through dusk snow on the right. Cool snow light meets deep shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "Framed vertically inside an ancient stone clock tower attic, she sits calmly on the edge of a scarred wooden desk, glancing sideways off-camera at soft evening snow drifting through the open arch. Weathered gothic masonry rises high across the top frame against pale wintry twilight skies. An aged bronze gear rests silently on the left beside stone pillars opposite narrow dusty bookshelves on the right. Below, weathered oak planks support an unlit brass lantern, balancing chilly blue snowlight against soft warm indoor dust with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.2,
       0.28,
-      0.86,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rusted brass gear and pocket lantern",
+        "caption": "weathered gothic stone arch framing softly falling evening snow",
         "bbox": [
-          0.58,
-          0.14,
-          0.84,
-          0.34
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall arched opening with falling snow",
+        "caption": "aged bronze clockwork gear resting quietly beside stone pillar",
         "bbox": [
-          0.1,
-          0.64,
-          0.64,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "heavy weathered wooden rafters and beams",
+        "caption": "narrow timber bookshelf packed sparsely with dusty leather ledgers",
         "bbox": [
-          0.1,
-          0.04,
-          0.42,
-          0.3
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "scarred antique oak desk holding unlit brass pocket lantern",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

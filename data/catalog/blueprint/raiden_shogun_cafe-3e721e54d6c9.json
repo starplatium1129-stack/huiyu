@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_cafe",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 6,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "raiden_shogun_cafe",
     "title": "雷电将军 · 午后咖啡馆抹茶拿铁",
@@ -90,30 +90,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "layered matcha latte and small cake plate on wooden table",
+        "caption": "layered matcha latte on wooden table",
         "bbox": [
-          0.6,
-          0.14,
-          0.9,
-          0.56
+          0.58,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "warm timber shelving behind tidy espresso bar counter",
         "bbox": [
-          0.1,
-          0.04,
-          0.62,
+          0.18,
+          0.01,
+          0.56,
           0.28
         ]
       },
       {
         "caption": "tall cafe window overlooking leafy sunlit city sidewalk",
         "bbox": [
-          0.08,
+          0.18,
           0.72,
-          0.74,
-          0.96
+          0.56,
+          0.99
         ]
       }
     ]

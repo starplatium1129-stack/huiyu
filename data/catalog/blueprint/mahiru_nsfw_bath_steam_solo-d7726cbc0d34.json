@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_nsfw_bath_steam_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1481,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mahiru_nsfw_bath_steam_solo",
     "title": "椎名真昼 · 温泉白汽下的深夜水光",
@@ -12,10 +12,10 @@
     "characterId": "shiina_mahiru",
     "description": "深夜无人的木质露天私汤里，她静倚在温润石沿旁凝视水面晃动的灯影，白汽如薄纱般在水面缓缓聚散。",
     "location": "温泉旅馆深夜静谧的露天私汤",
-    "action": "安静地斜倚在热气氤氲的温泉石沿边缘，一手轻触温热的水面激起微澜，视线安静地落在水中摇曳的纸灯笼倒影上。",
+    "action": "安静地斜倚在热气氤氲的温泉石沿边缘，一手轻触温热水面激起微澜，视线安静地落在水中摇曳的纸灯笼倒影上",
     "timeOfDay": "深夜",
     "lighting": "角落竹灯笼洒出琥珀微光，与清冷蓝白月色和升腾白汽融合成柔雾。",
-    "camera": "微斜侧景水面对称构图，前景竹叶与薄雾带来静谧呼吸感。",
+    "camera": "竖屏微斜侧水面倒影视角，前景竹叶与薄雾带来静谧呼吸感",
     "mood": "澄澈、温柔、如同深夜独享山间宁静的治愈时刻。",
     "sceneTags": [
       "indoors",
@@ -25,41 +25,42 @@
       "reclining",
       "medium_shot"
     ],
-    "promptProse": "She leans against the smooth basalt rim of a private outdoor hot spring bath late at night, trailing the fingertips of one hand across the rippling surface while gazing down at floating lantern reflections. Along the damp stone coping rest a small wooden cedar bucket, a folded bamboo ladle, and a ceramic sake flask beside a tiny porcelain cup. bathhouse details fill the edges, including wet mossy pebbles, two fallen maple leaves clinging to the stone, condensation beads on dark timber, and drifting curls of pale vapor. Left, a weathered bamboo fence shields the garden in cool shadow, on the right a stone lantern casts honeyed light across wet cedar planks, and in the background dark hillside pines dissolve into mist. Warm lantern amber meets silver-blue moonlight through swirling steam, in a candid angled lakeside perspective.",
+    "promptProse": "She leans softly against the rounded volcanic boulder edge of the outdoor hot spring, dipping one palm into the steaming mineral water to stir faint concentric ripples as her quiet gaze follows a wavering lantern reflection. Overhead, dark layered pine boughs and swaying bamboo tips rise into a crisp indigo midnight sky dusted with wispy clouds. Billowing translucent ribbons of white steam drift across rugged wet garden stones framing the secluded pool. Along the foreground edge below rest a glowing wooden paper lantern and a smooth Hinoki wood scoop perched on flat river rock. Warm golden lantern rays glow warmly against cool night steam in a tranquil vertical candid perspective shaped by soft shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "hot spring bath",
-      "night",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "private onsen",
-      "basalt stone rim",
-      "leaning pose",
-      "off-camera gaze",
-      "looking at water",
-      "trailing fingertips",
+      "reclining",
+      "hot spring",
+      "onsen",
+      "touching water",
+      "looking down",
+      "steam",
+      "night",
+      "outdoor bath",
+      "volcanic rock",
+      "bamboo leaves",
+      "pine branch",
+      "indigo sky",
+      "paper lantern",
+      "wooden ladle",
       "water ripples",
-      "rising steam",
-      "lantern reflections",
-      "cedar bucket",
-      "bamboo ladle",
-      "ceramic flask",
-      "stone lantern",
-      "bamboo fence",
-      "fallen maple leaves",
-      "mossy pebbles",
-      "misty pines",
-      "moonlight",
-      "amber glow",
-      "cool silver shadows",
-      "tranquil mood",
-      "candid angled framing",
-      "foreground foliage",
-      "wet stone texture",
-      "peaceful solitude",
-      "soft mist"
+      "lantern reflection",
+      "warm glow",
+      "cool night air",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "quiet evening",
+      "candid framing",
+      "misty atmosphere",
+      "natural stone"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,39 +71,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She leans quietly against the basalt rim of a private hot spring bath at night, trailing fingertips in the water while gazing at lantern reflections. A cedar bucket, bamboo ladle, and ceramic flask rest on the damp stone coping. Wet pebbles, fallen maple leaves, and drifting vapor add gentle detail. A bamboo fence shadows the left, a stone lantern glows on the right, and misty pines fade into the background. Warm amber light contrasts with silver moonlight through rising steam in a candid angled view.",
+    "animaCaption": "She rests serenely against the smooth dark stone rim of a secluded outdoor hot spring, brushing her fingertips gently over the steaming water as she watches a flickering paper lantern reflection. Dark bamboo leaves and pine branches stretch upward beneath the cool quiet midnight sky. Along the lower wet stone ledge sit a softly glowing wooden lantern and a traditional cedar water ladle. Warm amber firelight balances cool blue steam in a restorative vertical candid view with delicate background blur.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden cedar bucket and bamboo ladle on wet basalt coping",
+        "caption": "swaying dark bamboo foliage",
         "bbox": [
-          0.58,
-          0.68,
-          0.84,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing stone lantern beside dark wet bamboo fence",
+        "caption": "glowing wooden paper lantern",
         "bbox": [
-          0.12,
-          0.06,
-          0.56,
-          0.25
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "ceramic flask and porcelain cup resting on flat stone",
+        "caption": "smooth hinoki wood ladle",
         "bbox": [
-          0.76,
-          0.14,
-          0.92,
-          0.3
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

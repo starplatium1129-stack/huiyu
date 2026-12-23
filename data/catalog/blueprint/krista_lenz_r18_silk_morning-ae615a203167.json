@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_silk_morning",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1001,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝侧坐在松软金黄干草垛旁，一手轻搭草束边缘，一手捻起一根饱满麦穗细细端详，侧颜宁静柔和",
     "adult": true,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "wicker basket and ceramic pitcher on hay",
+        "caption": "wicker basket",
         "bbox": [
           0.6,
           0.64,

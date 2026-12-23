@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "taihou_r18_nurse_exam_table_cowgirl_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1088,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "taihou_r18_nurse_exam_table_cowgirl_straddle",
-    "title": "大凤 · 黄昏诊疗室的安静独坐",
+    "title": "黄昏诊疗室的安静独坐",
     "category": "深层欢愉",
     "characterId": "taihou_azur",
     "outfitId": "school_nurse",
@@ -16,10 +16,10 @@
     ],
     "description": "成年大凤独自跨坐诊疗软凳，护士裙敞开至腰际，一手抓凳沿、一手在白色长袜覆着的双腿间自抚。",
     "location": "夕阳斜照的医务室皮质诊疗床与圆凳旁",
-    "action": "独自坐在诊疗软凳上微微前倾，双手轻扶凳沿，目光落在窗边暖橘色暮光上",
+    "action": "独自坐在诊疗软凳上微微前倾，双手轻扶凳沿，目光落在窗边暖橘色暮光上。",
     "timeOfDay": "黄昏",
     "lighting": "拉帘缝隙投射下的暖橙色斜阳打在起伏的雪肤与黑长双马尾上",
-    "camera": "wide side-angle environmental framing with shallow depth of field across the clinic room",
+    "camera": "竖屏略低斜侧抓拍，以夕阳暮光与整洁诊疗室打造安静层次，浅景深。",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,41 +30,41 @@
       "twintails",
       "heavy_blush"
     ],
-    "promptProse": "Inside a quiet clinic room at dusk, warm amber sunlight slices through dusty Venetian blinds and settles across a cushioned leather examination bench. She rests seated on a low padded rolling stool beside the bench, leaning slightly forward with both palms pressed gently along the curved vinyl rim. Her gaze drifts sideways toward the glowing window slats, her expression hushed and absorbed in the stillness of the late afternoon. Metal instrument trays, amber glass bottles, and a neatly rolled paper dispenser sit in soft focus along the cream-tiled wall behind her. Long copper shadows stretch over the linoleum floor, giving the intimate interior a calm, moody cinematic atmosphere.",
+    "promptProse": "She sits calmly upon a round padded rolling stool beside a crisp examination bed, leaning slightly forward with hands braced softly on the rim while directing her quiet eyes sideways toward warm orange twilight at the window. High above, smooth pale medical-office walls meet clean horizontal blinds slicing late sunset beams into soft amber bands. Along the mid-right side, a sleek stainless rolling instrument cart holds neatly capped glass bottles reflecting orange glare. Across the lower foreground, matte pale linoleum flooring stretches beneath gleaming chrome stool casters in long warm shadows. Warm tangerine sunset rays balance cool sterile steel neutrals in a vertical candid angle with cinematic shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "clinic room",
-      "dusk light",
-      "venetian blinds",
-      "amber sunlight",
-      "leather exam bench",
       "padded stool",
+      "examination bed",
+      "horizontal blinds",
+      "orange sunset",
+      "amber bands",
+      "steel cart",
+      "glass bottles",
+      "linoleum floor",
+      "chrome casters",
       "seated pose",
       "leaning forward",
-      "hands on rim",
-      "off-camera gaze",
-      "quiet expression",
-      "warm rim light",
-      "ceramic wall tiles",
-      "steel tray",
-      "glass bottles",
-      "paper roll dispenser",
-      "linoleum floor",
+      "side glance",
+      "candid framing",
+      "tangerine dusk",
+      "cool steel",
+      "quiet evening",
+      "soft bokeh",
+      "clean interior",
+      "calm solitude",
+      "late afternoon",
       "long shadows",
-      "soft focus background",
-      "intimate mood",
-      "side angle",
-      "wide composition",
-      "cinematic lighting",
-      "shallow depth of field",
-      "warm palette",
-      "copper tones",
-      "still atmosphere",
-      "photo background",
-      "detailed interior",
-      "late afternoon"
+      "minimalist room",
+      "reflective metal",
+      "peaceful pause",
+      "warm contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
@@ -81,40 +81,49 @@
       "masturbation"
     ],
     "nsfwProse": "Her pink nurse dress is unbuttoned and lifted around her waist to bare her chest above white thigh-high stockings and garter straps, her free hand slipping beneath the gathered hem.",
-    "animaCaption": "A tranquil clinic interior glows with late dusk light filtered through angled Venetian blinds. She sits on a low cushioned stool near the leather examination bench, leaning forward while resting her hands along the stool edge. Looking gently away toward the bright window slats, her face catches a soft rim of warm orange light. Background shelves hold steel trays, small glass vials, and folded chart folders against pale ceramic tiles. Soft film grain, deep warm shadows, and clean environmental framing create an intimate atmospheric mood.",
+    "animaCaption": "Seated quietly on a round padded stool, she leans slightly forward holding the rim while gazing toward warm orange sunset light. Clean pale clinic walls overhead catch slatted amber bands filtering through horizontal blinds. A polished steel instrument cart sits neatly along the right side gleaming in dusk rays. Smooth matte pale flooring anchors shiny chrome casters across the bottom foreground edge. Rich golden sunset warmth softens cool sterile clinic tones in a tranquil vertical shot.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "cushioned leather examination bench under warm dusk light",
+        "caption": "horizontal window blinds slicing orange sunset into warm amber bands",
         "bbox": [
-          0.46,
-          0.08,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "brushed stainless medical rolling cart catching soft orange glare",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "neat capped clear glass bottles lined on sleek metal tray",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.56
+          0.99
         ]
       },
       {
-        "caption": "venetian blinds casting amber stripes on the wall",
+        "caption": "smooth matte pale linoleum floor stretching beneath chrome casters",
         "bbox": [
-          0.06,
-          0.62,
-          0.54,
-          0.96
-        ]
-      },
-      {
-        "caption": "metal instrument tray with amber glass bottles",
-        "bbox": [
-          0.32,
-          0.05,
-          0.52,
-          0.28
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

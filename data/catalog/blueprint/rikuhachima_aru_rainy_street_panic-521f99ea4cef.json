@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_rainy_street_panic",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2107,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rikuhachima_aru_rainy_street_panic",
     "characterId": "rikuhachima_aru",
@@ -12,45 +12,48 @@
     "title": "陆八魔阿露 · 雨夜街巷的慌乱瞬间",
     "category": "反差时刻",
     "description": "大雨滂沱的后街暗巷，积水倒映着昏黄路灯。任务彻底搞砸的阿露怀抱着浸湿的委托文件箱，双手手忙脚乱地护住账单。看到迎面打伞赶来的老师，这位硬派社长当场破防，眼眶泛着泪花、双颊滚烫通红，露出了灵魂出窍般的招牌绝望颜艺。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "夜间霓虹倒映、细雨绵绵的湿漉城市小巷",
     "action": "略显狼狈地蹲避在窄小店招屋檐下躲雨，双手抱住膝头瑟缩抬头，眼眶泛起晶莹泪花、双颊滚烫通红望向巷口灯影",
     "timeOfDay": "night",
     "lighting": "rain-slicked amber streetlight reflection through downpour",
-    "camera": "expressive slightly elevated side angle along the rain-soaked neon alley with sparkling puddles and blurred falling rain",
+    "camera": "略高斜侧竖屏抓拍，雨水霓虹小巷光影斑驳，浅景深",
     "mood": "手忙脚乱",
-    "promptProse": "She crouches anxiously beneath a narrow glowing awning overhang along a slick rain-drenched city back alley late at night. Hugging both arms nervously around her tucked knees to dodge splashing puddles, she looks abruptly off-camera toward the glistening alley entrance where bright reflections pool. A hilariously flustered crimson flush paints her cheeks beneath glistening teary eyes, shattering every ounce of cool composure into endearing panic. Vibrant magenta and cyan neon signage mirrors cleanly across textured wet asphalt and rippling rain puddles. Diagonal silver streaks of pouring rain catch glowing alley bulbs, emphasizing lively night drama and comedic warmth.",
+    "promptProse": "She crouches hastily under the narrow glowing shop awning hugging her knees closely while glancing upward nervously with glistening eyes and flushed cheeks. High overhead, dripping corrugated metal awnings hang beneath glowing vertical neon shop signs piercing misty night rain. Along the left edge, wet brick alley masonry runs past dripping galvanized rain downspouts glistening softly under streetlamps. To the right, misty rain curtains blur vivid magenta and cyan neon reflections dancing along the empty narrow street. Cool electric rainlight meets warm overhead awning glow in an expressive vertical capture with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "rain-soaked city alley",
-      "night neon reflections",
-      "crouching under awning",
-      "arms hugging knees",
-      "flustered scarlet blush",
-      "glistening teary eyes",
-      "off-camera startled gaze",
-      "narrow storefront overhang",
-      "rippling rain puddles",
-      "pouring diagonal rain",
-      "wet asphalt mirror",
-      "cyan magenta signage",
-      "vertical glowing signs",
-      "elevated side angle",
-      "expressive comedic mood",
-      "saturated urban bokeh",
+      "1girl",
+      "solo",
+      "crouching",
+      "hugging knees",
+      "looking up",
+      "flustered",
+      "blush",
+      "teary eyes",
+      "rain",
+      "rainy night",
+      "alley",
+      "awning",
+      "neon signs",
+      "city street",
+      "puddle",
+      "wet asphalt",
+      "reflections",
+      "brick wall",
+      "night",
+      "outdoors",
+      "warm awning",
+      "cool rain",
+      "magenta",
+      "cyan",
+      "expressive",
       "shallow depth of field",
-      "dramatic night contrast",
-      "endearing clumsy panic",
-      "shimmering rain streaks",
-      "cozy glowing alley",
-      "crisp water splashes",
-      "vivid city reflections",
-      "lively midnight atmosphere",
-      "dark alley shadows",
-      "intense neon glow"
+      "cinematic lighting",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Huddled tightly beneath a cramped corrugated awning in a rain-soaked neon back alley at night, she crouches anxiously above glistening wet paving. Wrapping both arms protectively across her drawn knees, she snaps her eyes wide off-frame toward the dark shimmering street corner. Her cheeks burn bright scarlet while comical glistening tears brim softly along her lower lashes in total embarrassed meltdown. Glowing red and blue vertical street signs melt smoothly across dark puddles rippled by falling midnight droplets. Crisp rain streaks and saturated urban bokeh frame the unforgettable comedic rainy-night scene.",
+    "animaCaption": "She huddles nervously beneath a dripping storefront awning hugging her knees tight while peering anxiously toward neon alley lights. Glowing vertical signage towers high above misty night rainfall overhead. Wet damp alley bricks flank the left downspout while sparkling cyan bokeh blurs the right street edge. Shimmering puddles fill the asphalt floor below in a vivid vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges highlighting tactile surfaces throughout the soft framing.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -67,37 +70,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.24,
       0.28,
-      0.9,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "narrow glowing storefront awning sheltering her from night rain",
+        "caption": "glowing vertical neon shop sign above dripping corrugated awning",
         "bbox": [
-          0.02,
-          0.04,
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "damp brick alley wall beside glistening galvanized rain downspout",
+        "bbox": [
           0.28,
-          0.72
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "wet asphalt rain puddles mirroring vivid neon street signs",
+        "caption": "blurred falling rain streaks across glowing magenta alley corner",
         "bbox": [
-          0.7,
-          0.04,
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-slicked dark asphalt alley floor reflecting vivid neon puddles",
+        "bbox": [
+          0.93,
+          0.05,
           0.99,
-          0.96
-        ]
-      },
-      {
-        "caption": "vertical glowing cyan and magenta neon signs along brick wall",
-        "bbox": [
-          0.08,
-          0.72,
-          0.62,
-          0.96
+          0.95
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc09",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3409,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "跪坐在铺满海蓝与浅紫软毯的圆榻边缘，指尖轻拨矮几上垂落的天然珍珠串链，低眉凝视珠面反射的微光",
     "adult": true,
-    "animaCaption": "She kneels at the edge of a round bed layered with sea-blue and lavender blankets, touching a strand of pearls while looking down at their soft shine. A silver nightstand holds a crystal carafe, a mother-of-pearl jewelry box, and a scalloped shell dish. Stray glass beads, a folded linen cloth near her knees, and a pale coral ornament rest nearby. Iridescent curtains hang on the left, a tall arched window casts aquatic light on the right, and dark marble arches fill the background. Cool violet-blue glow meets warm lamplight as dust motes float in a slightly elevated three-quarter wide shot.",
-    "camera": "微俯拍斜角广角构图，捕捉层叠帷幔与珍珠光泽",
+    "animaCaption": "She kneels calmly beside the rounded rim of a serene sea-blue draped bed, brushing fingertips softly along gleaming pearl strands arranged on a low wooden tray while looking peacefully downward. Sheer layered ocean-blue canopies hang lightly across quiet shadows overhead. Soft lavender folds and lustrous white pearls frame both bottom corners cleanly. Cool deep marine blues balance delicate warm pearl reflections in a dreamy vertical composition featuring softly blurred canopy depth. Muted ambient sheen ripples gently across smooth layered bedroom fabrics.",
+    "camera": "vertical dreamy oceanic chamber angle framing layered blue-violet drapes and lustrous pearl strands",
     "category": "深层欢愉",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
@@ -34,37 +34,40 @@
       "spread legs"
     ],
     "outfitId": "open_jellyfish_veil_r18",
-    "promptProse": "She kneels upright beside the edge of a plush circular bed covered in sea-blue and lavender blankets, delicately touching a strand of luminous pearls resting on an ornate shell tray while looking down at their luster. Set near the bed stand a curved silver nightstand, a ribbed crystal carafe filled with pale water, and a mother-of-pearl box holding neatly coiled jewelry chains. A few stray glass beads, a folded linen cloth near her knees, and a pale coral piece add texture. Iridescent curtains hang left, a tall arched window casts aquatic light right, and marble arches frame the back. Cool violet-blue ambient glow meets warm pearlescent lamplight as suspended dust motes drift slowly downward, framed from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels serenely along the soft edge of a circular bed draped in ocean-blue and pale lavender blankets, lightly brushing fingertips over gleaming natural pearl strands resting on a low side tray while looking peacefully downward. High above, sheer translucent blue canopy curtains sway lightly across dim oceanic shadows. Along the bottom left, smooth folded lavender blankets catch delicate cool indigo reflections across soft creases. To the lower right, clustered lustrous white pearls shimmer gently against dark lacquered wood grain. Cool deep sea blues offset subtle iridescent ivory pearl sheen in a tranquil vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "kneeling on bed",
+      "1girl",
+      "solo",
+      "kneeling",
       "looking down",
-      "off-camera gaze",
-      "touching pearl strand",
-      "circular bed",
-      "lavender blanket",
-      "sea-blue blanket",
+      "touching pearls",
       "pearl strand",
-      "shell tray",
-      "silver nightstand",
-      "crystal carafe",
-      "mother-of-pearl box",
-      "coral ornament",
-      "glass beads",
-      "folded linen cloth",
-      "iridescent curtains",
-      "arched window",
-      "marble arches",
-      "violet-blue ambient light",
-      "warm lamplight",
-      "caustic light ripples",
-      "floating dust motes",
-      "fantasy chamber",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "luminous atmosphere"
+      "circular bed",
+      "sea blue drapes",
+      "sheer canopy",
+      "lavender blanket",
+      "lacquered tray",
+      "iridescent sheen",
+      "deep marine blue",
+      "cool indigo light",
+      "soft ivory highlight",
+      "quiet chamber",
+      "oceanic theme",
+      "dreamy mood",
+      "peaceful stillness",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm expression",
+      "layered fabrics",
+      "refined elegance",
+      "serene night",
+      "soft shadows"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -84,37 +87,37 @@
     "timeOfDay": "深夜",
     "title": "坎特蕾拉 · 深海丝寝的珍珠与紫影",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.86,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "silver nightstand with crystal carafe",
+        "caption": "layered sheer sea-blue canopy drapes drifting lightly above dark rafters",
         "bbox": [
-          0.46,
-          0.69,
-          0.82,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "scalloped shell tray with pearl strands",
+        "caption": "soft lavender woven throw blanket layered cleanly across circular bed",
         "bbox": [
-          0.56,
-          0.44,
-          0.72,
-          0.64
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "iridescent cascading curtains",
+        "caption": "low dark bedside tray holding lustrous white natural pearl strands",
         "bbox": [
-          0.02,
-          0.02,
-          0.86,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_morning_kitchen_curry_tasting",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1330,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "微倚灶台边双手端着微冒热气的咖喱勺轻轻吹凉，嘴角扬起俏皮浅笑望向餐桌方向",
     "camera": "Bright lively morning kitchen framing across simmering pot and countertop",
@@ -82,37 +82,37 @@
       {
         "caption": "dark enamel pot simmering with rising white steam",
         "bbox": [
-          0.6,
-          0.42,
-          0.88,
-          0.72
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "wooden chopping board and spice jars on counter",
+        "caption": "wooden chopping board on counter",
         "bbox": [
-          0.62,
-          0.7,
-          0.9,
-          0.94
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "white tiled kitchen splashback lit by morning sun",
         "bbox": [
-          0.04,
-          0.04,
-          0.62,
-          0.94
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "metal tasting spoon lifted near smiling lips",
         "bbox": [
-          0.38,
-          0.44,
-          0.52,
-          0.56
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

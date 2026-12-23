@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_headpat_horn_sensitive_melting",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1299,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "albedo_headpat_horn_sensitive_melting",
     "title": "雅儿贝德 · 幽静回廊的害羞微颤",
@@ -15,7 +15,7 @@
     "action": "害羞地蜷坐在走廊软垫长凳上，双手轻拢在胸前，双颊泛红如醉，水润眼眸微垂望向地面光影",
     "timeOfDay": "黄昏",
     "lighting": "回廊墙壁上水晶壁灯的浪漫暖调光晕",
-    "camera": "warm intimate three-quarter perspective beneath glowing crystal sconces along the quiet vaulted corridor",
+    "camera": "竖构图偏左坐姿拍摄，右侧展开大理石柱廊、水晶吊灯柔光与地面倒影",
     "mood": "极致融化",
     "sceneTags": [
       "corridor",
@@ -30,37 +30,43 @@
       "parted_lips",
       "melting_expression"
     ],
-    "promptProse": "She curls shyly sideways onto a plush velvet banquette tucked inside a quiet vaulted marble gallery bathed in soft golden chandelier light. With both hands tucked bashfully near her collarbone and shoulders lifted lightly, she lowers her glistening eyes off-camera across the glossy patterned floor tiles. A deep rose flush warms both cheeks while her delicate expression melts into breathless, flustered sweetness beneath her arched curved horns. Tall ornate marble columns and gilded wall sconces recede softly into shadowed arches along the peaceful corridor. Warm amber reflections glimmer softly off polished brass trims and dark velvet cushions, highlighting quiet tender contrast.",
+    "promptProse": "She sits shyly tucked on a cushioned corridor bench with both hands gathered softly near her chest, cheeks flushed warmly as her glistening eyes drop toward light patterns across the floor. Above her, an ornate crystal chandelier diffuses radiant golden shimmer across gilded plaster vaults inside the secluded grand hall. To the right, tall fluted marble pillars march smoothly into depth, catching soft ivory reflections along their curved polished shafts. Along the bottom foreground, mirror-gloss checkered marble tiles mirror delicate amber streaks and pale blue shadows beside the tufted bench frame. Warm chandelier gold contrasts richly against cool marble shade in a candid vertical perspective rendered with shallow depth of field.",
     "promptTokens": [
-      "classic marble corridor",
-      "crystal chandelier glow",
-      "curled on velvet bench",
-      "hands near collarbone",
-      "deep rosy blush",
-      "flustered sweet expression",
-      "downward off-camera gaze",
-      "arched dark horns",
-      "tall marble columns",
-      "gilded wall sconces",
-      "polished patterned tiles",
-      "velvet alcove cushion",
-      "warm amber lighting",
-      "shadowed vaulted arches",
-      "three-quarter perspective",
-      "intimate tender mood",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "grand corridor",
+      "marble hall",
+      "dusk",
+      "cushioned bench",
+      "shy posture",
+      "hands near chest",
+      "blushing",
+      "downcast eyes",
+      "off-camera gaze",
+      "crystal chandelier",
+      "gilded ceiling",
+      "marble pillar",
+      "checkered floor",
+      "glossy reflection",
+      "warm golden light",
+      "cool marble shade",
+      "tufted upholstery",
+      "quiet corner",
+      "classical interior",
+      "delicate mood",
       "shallow depth of field",
-      "soft golden highlights",
-      "glossy brass trim",
-      "glistening shy eyes",
-      "quiet grand hallway",
-      "warm burgundy shadows",
-      "delicate gentle pose",
-      "opulent classic interior",
-      "endearing contrast charm",
-      "calm glowing bokeh"
+      "candid vertical",
+      "soft bokeh",
+      "rich textures",
+      "warm-cool contrast",
+      "palatial hall",
+      "soft glow",
+      "flushed cheeks",
+      "intimate portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "official_white_dress",
     "coverageTags": [
       "gap_moe",
@@ -68,39 +74,48 @@
       "sweet"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Inside a quiet candlelit marble corridor adorned with crystal sconces, she sits curled shyly on a plush velvet-cushioned alcove bench. Both hands gather nervously close near her collarbone while her shoulders curve delicately inward in sweet flustered embarrassment. Warm rosy color fills her cheeks as her glistening eyes dip softly downward and away into muted golden shadows. Polished limestone pillars, arched gilded moldings, and glowing chandelier light recede down the tranquil hall behind her. Soft amber warmth and rich shadowed burgundy tones shape an intimate, endearing mood.",
+    "animaCaption": "In a tender vertical portrait, she sits bashfully curled on a cushioned bench inside a quiet marble gallery corner, hands folded delicately together. A soft blush warms her cheeks as her shining eyes glance shyly down toward glistening floor patterns. Overhead, a grand crystal chandelier showers gentle amber light across gilded ceiling arches and towering right-side marble columns. Glossy checkered marble floor tiles below reflect delicate warm-cool amber and ivory glow beneath shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.9,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "plush dark velvet-cushioned bench tucked in a marble alcove",
+        "caption": "ornate crystal chandelier glowing warmly against gilded vaulted ceilings",
         "bbox": [
-          0.58,
-          0.14,
-          0.96,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing gilded wall sconce with warm crystal light drops",
+        "caption": "polished cream marble colonnade pillar reflecting golden light",
         "bbox": [
-          0.06,
-          0.08,
-          0.36,
-          0.28
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "tall carved marble columns receding down the vaulted hallway",
+        "caption": "cushioned gilded corridor bench tufted with dark upholstery",
         "bbox": [
-          0.02,
           0.66,
-          0.82,
-          0.98
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "glossy checkered marble hallway floor catching soft light pools",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

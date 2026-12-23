@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "shizuka_resort_black_bikini_cabana_wine",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2777,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shizuka_resort_black_bikini_cabana_wine",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "summer_resort_black_bikini",
-    "title": "平冢静 · 遮阳凉亭黑金比基尼品酒的成熟韵致",
+    "title": "平冢静 · 遮阳凉亭品酒的暮色韵致",
     "category": "Oregairu",
     "description": "高档海滨度假村的私人木质凉亭内，平冢静身穿沉稳奢华的黑金系带比基尼，手持冰镇白葡萄酒高脚杯，饱满健美的高挑身段散发出无与伦比的成熟女性香气。",
-    "recommendedSize": "832x1216",
-    "location": "私人海滩豪华木质卡巴纳凉亭",
-    "action": "坐在厚实白色软垫长椅上，单腿微屈，摇晃手中透明酒杯，唇角挂着半调侃半认真的诱人笑意",
+    "recommendedSize": "1536x960",
+    "location": "私人海滩木质卡巴纳凉亭",
+    "action": "惬意坐在厚实白色软垫长椅上，单手稳稳晃动透明高脚酒杯，唇角挂着半调侃的从容笑意远眺海面",
     "timeOfDay": "黄昏前夕",
     "lighting": "斜阳将白色纱幔染上金晖，酒杯与水润肌肤反射耀眼金芒",
-    "camera": "低角度平视全景，展现结实平坦小腹与迷人身材曲线",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧飘扬白纱帘与金色夕阳海面，浅景深虚化",
     "mood": "成熟性感，奢华诱惑",
-    "promptProse": "Shizuka Hiratsuka lounges with sophisticated ease upon a plush daybed inside a private wooden beach cabana during a breathtaking coastal sunset. Her tailored black halterneck bikini with metallic gold accents showcases her toned midriff and statuesque mature physique. Swirling a chilled glass of white wine as golden hour rays filter through billowing linen drapes, she greets the viewer with a sultry, knowing smirk.",
+    "promptProse": "She lounges comfortably upon the thick cushioned teak cabana bench, cradling the slender stem of a clear wine glass delicately between her fingers while casting a relaxed amused smile sideways toward the glowing horizon. Sheer white linen drapes billow softly from heavy dark pergola beams framing smooth polished resort decking. Calm golden ripples shimmer vividly across the open bay beyond clean wooden steps descending toward powdery evening sand. Far along the sunset coastline, layered cloud bands shift gracefully from molten amber into soft blush pink. Warm low sunset illumination contrasts smoothly against cool deep teal ocean shadows in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "black and gold bikini",
-      "halterneck bikini",
-      "sitting on cabana daybed",
-      "legs crossed",
+      "1girl",
+      "solo",
+      "sitting",
+      "lounging",
+      "wooden cabana",
       "holding wine glass",
-      "white wine",
-      "private beach cabana",
-      "sheer white curtains",
-      "golden sunset",
-      "mature athletic physique",
-      "alluring smirk"
+      "looking away",
+      "amused smile",
+      "sunset",
+      "beach resort",
+      "white cushions",
+      "linen curtains",
+      "pergola beams",
+      "amber sunset",
+      "ocean horizon",
+      "water ripples",
+      "dusky clouds",
+      "teak deck",
+      "warm sunset",
+      "cool sea shadows",
+      "warm-cool contrast",
+      "relaxed elegance",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Lounging in the beach cabana as sunset paints the linen drapes in gold, Shizuka swirls her wine glass with an alluring, confident smirk.",
+    "animaCaption": "She lounges comfortably against plush white cushions inside the wooden beach cabana, holding the slender stem of a clear glass containing amber wine while smiling easily sideways toward the ocean horizon. Billowing sheer linen curtains frame rich golden reflections shimmering across gentle evening surf. Layered sunset clouds fade smoothly from bright amber into tranquil twilight violet over the distant bay. Warm sunset radiance contrasts delicately with cool deep sea tones, rendered in candid wide framing with shallow depth of field and softly blurred background.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear stemmed glass holding amber wine",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "flowing white linen cabana curtain",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "golden sunset ocean water horizon",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

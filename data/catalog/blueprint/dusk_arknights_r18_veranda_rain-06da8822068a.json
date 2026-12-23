@@ -1,50 +1,63 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_veranda_rain",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 574,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "独坐雨夜回廊，一手持墨碟、一手沿湿袍探向腿间，水墨游鱼环绕",
+    "action": "独坐于微凉回廊木栏边，一手稳稳托着小巧墨碟靠在膝侧，另一手轻抚木柱边缘听雨，神情恬静凝望檐外斜落雨丝",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "moody slightly high three-quarter rainy-veranda angle looking down at soaked open black robe, ink dish, and painted black koi gliding across wet boards, cowboy shot",
+    "camera": "竖幅清冷诗意构图，廊内暖琥珀灯火与廊外青灰雨幕形成柔和对比，浅景深虚化",
     "category": "成人",
     "characterId": "dusk_arknights",
     "description": "成年夕独自坐在雨夜红木回廊的竹席上，湿透黑袍敞开并聚在腰际。她一手端着浅墨碟，另一手沿雨水探入腿间，黑色游鱼随呼吸在地板水光中显形。",
     "id": "dusk_arknights_r18_veranda_rain",
     "kreaStyleHint": "",
     "lighting": "dim lantern and rain glow",
-    "location": "岁家回廊",
+    "location": "细雨绵绵的古宅木质回廊",
     "mood": "雨湿衣香",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_ink_robe",
-    "promptProse": "Captured from a moody slightly high three-quarter perspective along the rain-slick night veranda, Dusk sits on a bamboo mat leaning against a wooden pillar with her wet black robe opened topless, holding an ink dish while her other hand slips beneath the robe as inked koi ripple across wet boards.",
+    "promptProse": "She sits peacefully against the worn timber railing, cradling a small ceramic ink dish securely against her knee while resting her free fingertips along the wood and gazing calmly off-frame into the rain. Overhead, dark wet wooden eaves drip glistening silver beads along the glowing edge of distant amber corridor lanterns. Along the left margin, slender streaks of evening rain descend steadily past garden shrubs toward a dark stone water basin brimming softly. Beneath her seat, smooth aged corridor planks absorb cool blue mist reflections balanced by muted warm interior light. Cozy golden lantern radiance contrasts softly with chilly slate-grey rainlight outside, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "veranda",
-      "wet black robe",
-      "wide sleeves",
-      "open clothes",
-      "topless",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "sitting",
+      "wooden railing",
       "ink dish",
-      "hand between legs",
-      "rain",
-      "bamboo mat",
-      "wooden pillar",
-      "night",
-      "lantern",
-      "cowboy shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "calm expression",
+      "off-frame gaze",
+      "watching rain",
+      "wet eaves",
+      "raindrops",
+      "falling rain",
+      "garden shrubs",
+      "stone water basin",
+      "corridor planks",
+      "rainy night",
+      "amber lantern glow",
+      "slate blue mist",
+      "warm-cool contrast",
+      "outdoor veranda",
+      "candid",
+      "shallow depth of field",
+      "poetic mood",
+      "damp wood",
+      "tranquil",
+      "solitude",
+      "soft reflections",
+      "atmospheric",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "veranda",
@@ -58,7 +71,51 @@
       "depth_of_field"
     ],
     "timeOfDay": "雨夜",
-    "title": "夕 · 雨夜廊下",
-    "animaCaption": "Captured from a moody slightly high three-quarter angle along the dim lantern-lit rainy veranda, topless Dusk sits against the wooden pillar with her soaked black robe gathered at her waist, holding an ink dish in one hand while slipping the other beneath the hem as painted black koi swim across wet floorboards."
+    "title": "夕 · 雨夜回廊下的执墨独坐",
+    "animaCaption": "She sits quietly along a wooden corridor railing on a rainy night, holding a small dark ink dish steady by her knee while resting her free hand on the post and watching off-frame rainfall serenely. Wet cedar eaves drip overhead in soft light. To the left, silver rain streaks fall toward an overflowing dark stone basin. Aged wooden planks gleam below, contrasting warm amber lantern glow with cool blue rainlight in vertical candid framing and softly blurred background details.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark wet wooden eave dripping shimmering rain beads",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "slender silver rain streaks falling past garden shrubs",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small round dark stone water basin overflowing softly",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth aged corridor planks gleaming with cool mist",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

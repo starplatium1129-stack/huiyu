@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_vulnerable_bed_solo",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 379,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "haruno_nsfw_vulnerable_bed_solo",
     "title": "雪之下阳乃 · 黎明床褥间的卸防时刻",
@@ -12,10 +12,10 @@
     "characterId": "yukinoshita_haruno",
     "description": "酒意未散的空虚黎明。阳乃完全卸下了平日里那副无懈可击的笑容，浑身赤裸躺在凌乱的丝绸被褥上。双腿大开，手指在湿热的爱液中疯狂抽插，嘴唇颤抖着流出真心的眼泪——「大家都怕我、大家都讨厌我……只有在你面前……我才觉得自己还活着……哈啊……」",
     "location": "晨光微透的静谧公寓主卧床铺",
-    "action": "静卧于柔软微凉的丝质床褥上微微侧首，一手轻按心口位置，闭眼迎接着破晓穿透纱帘的第一缕凉蓝晨光",
+    "action": "静卧于柔软微凉的床褥上微微侧首，一手轻按心口位置，闭眼迎接破晓穿透纱帘的第一缕凉蓝晨光",
     "timeOfDay": "dawn",
     "lighting": "卧室暗色调暖黄床头台灯与落地窗外冷冽夜色",
-    "camera": "wide quiet overhead-angled bedroom framing across soft rumpled sheets and morning window",
+    "camera": "竖构图床畔侧俯拍中近景，柔焦浅景深虚化破晓纱帘与浅蓝晨光，凸显静谧治愈氛围",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "apartment",
@@ -25,39 +25,41 @@
       "cowboy_shot",
       "dawn"
     ],
-    "promptProse": "Inside a quiet high-rise apartment bedroom at first dawn, pale silver-blue daylight slips gently through fluttering sheer balcony curtains. She reclines sideways across softly rumpled cream sheets, resting one open palm lightly over her heart while her other hand curls softly against a plush pillow. Her eyes stay peacefully closed, stripped of everyday tension as cool dawn light brushes cleanly along her relaxed profile. A minimalist glass carafe, dim alarm clock, and smooth headboard recede softly into tranquil twilight shadows beside the bed. Cool slate blues mingle delicately with pale ivory tones, evoking fragile, hushed morning stillness.",
+    "promptProse": "She lies peacefully across the cool crisp mattress with her head turned lightly to one side, resting one open hand calmly over her upper chest while closing her eyes to welcome pale dawn light. Above her, tall sheer linen curtains filter crisp first rays of pre-sunrise blue across smooth bedroom plaster. On the bottom left, softly rumpled cream sheets carry delicate shadow creases shaped by early light. On the bottom right, a minimalist wooden bedside edge holds a clear half-filled glass water carafe gleaming softly. Cool silver-blue dawn rays contrast delicately against faint warm bedside shadows from a vertical candid angle with shallow depth of field.",
     "nsfwProse": "Completely unclothed on the tumbled silk sheets with her legs spread wide, her bare breasts heave while her fingers work intimately between her thighs.",
     "promptTokens": [
-      "modern bedroom",
-      "dawn light",
-      "rumpled cream sheets",
-      "sheer balcony curtains",
-      "reclining pose",
-      "closed eyes",
-      "relaxed profile",
-      "unguarded expression",
-      "plush pillows",
-      "minimalist nightstand",
-      "glass water carafe",
-      "digital alarm clock",
-      "silver-blue light",
-      "ivory tones",
-      "soft twilight shadow",
-      "wide bedroom angle",
-      "fragile stillness",
-      "soft fabric folds",
+      "1girl",
+      "solo",
+      "lying down",
+      "on bed",
+      "eyes closed",
+      "hand on chest",
+      "peaceful rest",
+      "dawn",
+      "early morning",
+      "master bedroom",
+      "sheer curtains",
+      "linen drapes",
+      "pale blue light",
+      "rumpled sheets",
+      "cream bedding",
+      "glass carafe",
+      "wooden edge",
+      "cool morning blue",
+      "faint warm shadow",
+      "quiet solace",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "quiet morning",
+      "blurred background",
       "photo background",
-      "natural lighting",
-      "delicate highlights",
-      "peaceful atmosphere",
-      "high-rise calm",
-      "subtle grain",
-      "serene mood"
+      "soft grain",
+      "ethereal light",
+      "calm mood",
+      "minimalist"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -75,40 +77,40 @@
       "hand between legs",
       "masturbation"
     ],
-    "animaCaption": "Soft pale dawn filters quietly through sheer curtains onto a serene, rumpled cream bed inside a modern bedroom. She lies peacefully relaxed across plush pillows, one hand resting gently nearby while her eyes remain softly shut. A quiet unguarded vulnerability settles across her face as cool morning light grazes her cheek and shoulders. A minimalist nightstand with a clear water carafe and quiet digital clock softly grounds the background. Muted silver-blue twilight tones and creamy soft folds compose a tender, atmospheric dawn portrait.",
+    "animaCaption": "A serene vertical composition catches her resting peacefully across smooth bed sheets, eyes gently closed and one palm resting softly over her upper chest as pale dawn breaks. Translucent linen curtains across the upper wall diffuse cool pre-sunrise blue across the quiet room. Along the bottom margin, soft cream sheet folds span the left while a clear glass water carafe sits quietly on the right wooden edge. Cool misty morning blue balances faint warm shadows, captured from a candid vertical angle with a softly blurred background.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.84,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "softly rumpled cream bedsheets and plush white pillows",
+        "caption": "sheer linen curtains filtering pale dawn",
         "bbox": [
-          0.42,
+          0.01,
           0.04,
-          0.96,
-          0.88
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sheer balcony curtains glowing with cool dawn light",
+        "caption": "softly rumpled cream mattress sheet folds",
         "bbox": [
-          0.02,
-          0.62,
-          0.56,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "minimalist nightstand holding clear glass water carafe",
+        "caption": "clear glass water carafe resting flat",
         "bbox": [
-          0.26,
-          0.04,
-          0.58,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_morning_sunlit_bed",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1985,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aozaki_aoko_morning_sunlit_bed",
     "characterId": "aozaki_aoko",
@@ -12,47 +12,49 @@
     "outfitId": "cozy_knit_loungewear",
     "category": "私密温存",
     "description": "阳光明媚的纯白现代卧室内，她慵懒地靠坐在松软床头大枕头上双臂高举舒展懒腰，微眯双眼望向洒满金色光柱的窗台。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "纯白通透、晨光倾泻的现代简约卧室",
     "action": "靠坐于纯白松软床褥间双臂高举伸展身姿，面带初醒的慵懒微笑望向耀眼晨光窗台",
     "timeOfDay": "day",
     "lighting": "明亮清冽的金色晨光穿透宽大窗纱，洒满整张床单与浮尘",
-    "camera": "斜侧角低景深抓拍，前景木质床头柜闹钟与咖啡杯虚化",
+    "camera": "竖构图平视略偏仰的通透晨间人像视角，保留上方光晕与下方白床留白，浅景深",
     "mood": "明朗舒展、信赖从容",
-    "promptProse": "Sitting comfortably relaxed amid rumpled white pillows against the wooden headboard, she lifts both arms upward in a slow morning stretch while squinting playfully toward the sunlit bedroom window. A sleek white bedside table nearby holds an analog silver alarm clock, a half-full glass of cool water, and a small blue ceramic dish. Everyday morning clutter includes a folded paperback book, loose sheet notes peeking from a drawer edge, and a tiny potted cactus soaking up warm sun rays. To the left, bright golden morning beams blaze through billowing sheer white curtains onto pale oak flooring, while minimalist framed art and a quiet dresser rest inside soft right shadows. Pure airy sunlight balances crisp pale blue pillow shadows as dust motes shimmer slowly in a candid angled shot.",
+    "promptProse": "She leans back comfortably among soft pure white pillows, stretching both arms skyward with a refreshed drowsy smile as her gaze lifts warmly toward the luminous sunlit window sill. Above her, a tall minimalist window wrapped in airy sheer drapery glows brightly with crisp white morning sky radiance. Smooth alabaster walls and pale oak architectural lines bracket both sides of the crisp uncluttered modern bedroom. Below, an airy white down comforter billows across the mattress corner beside a smooth matte birch bedside table supporting a simple ceramic alarm clock. Bright warm sunbeams wash cleanly over cool pale blue morning shadows in a radiant vertical candid view with shallow depth of field.",
     "promptTokens": [
-      "sunlit white bedroom",
-      "photo background",
-      "sitting stretching on bed",
+      "1girl",
+      "solo",
+      "seated on bed",
+      "arms raised",
+      "stretching",
+      "drowsy smile",
+      "looking away",
       "off-camera gaze",
-      "looking at sunlit window",
-      "arms lifted stretching",
-      "rumpled white pillows",
-      "wooden headboard",
-      "white bedside table",
-      "silver analog alarm clock",
-      "clear water glass",
-      "blue ceramic dish",
-      "folded paperback book",
-      "tiny potted cactus",
-      "billowing sheer curtains",
-      "pale oak flooring",
-      "minimalist framed art",
-      "quiet wooden dresser",
-      "bright golden morning beams",
-      "pale blue pillow shadows",
-      "floating dust motes",
-      "airy refreshed mood",
-      "confident relaxed morning",
-      "candid angled framing",
+      "white pillows",
+      "modern bedroom",
+      "morning",
+      "tall window",
+      "sheer drapery",
+      "bright daylight",
+      "alabaster wall",
+      "minimalist decor",
+      "down comforter",
+      "white bedding",
+      "birch nightstand",
+      "alarm clock",
+      "clean interior",
+      "warm morning glow",
+      "cool pale shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly low angle",
       "shallow depth of field",
-      "crisp natural sunlight",
-      "clean bright aesthetic",
-      "gentle breeze motion",
-      "indoors",
-      "morning"
+      "radiant mood",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She sits comfortably amid rumpled white bed pillows, stretching both arms upward lazily while gazing brightly toward the sunlit window. A white nightstand supports a silver analog clock, glass of cool water, and small blue ceramic dish. A folded paperback, stray paper note, and tiny potted cactus add natural everyday warmth. Golden morning sun pours past billowing sheer curtains on the left while framed prints and a dresser soften into pale shadows on the right. Bright daylight highlights dusty air motes against cool crisp pillow folds in a candid angled frame.",
+    "animaCaption": "Propped lazily among fluffy white pillows in a sunlit modern bedroom, she raises both arms high in a cheerful morning stretch. A soft drowsy smile brightens her face as she looks off-camera toward glowing daylight at the window. Overhead spans a bright floor-to-ceiling window diffused through airy sheer white drapery along pale minimalist walls. Below billow soft white down blankets next to a smooth birch bedside table holding a neat ceramic clock. Pure warm sunbeams balance cool crisp morning shadows in an airy vertical portrait with shallow focus.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -70,37 +72,37 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "white nightstand holding silver alarm clock, water glass, and blue dish",
+        "caption": "minimalist floor-to-ceiling sheer window flooded with bright pale morning radiance",
         "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "billowing sheer white curtains glowing brightly in golden morning sunlight",
+        "caption": "airy white down comforter puffed loosely across the clean corner mattress",
         "bbox": [
-          0.05,
+          0.83,
           0.03,
-          0.72,
-          0.26
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tiny potted cactus soaking sun rays beside folded paperback book",
+        "caption": "smooth matte birch bedside table holding a simple ceramic alarm clock",
         "bbox": [
-          0.38,
-          0.74,
-          0.56,
-          0.9
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

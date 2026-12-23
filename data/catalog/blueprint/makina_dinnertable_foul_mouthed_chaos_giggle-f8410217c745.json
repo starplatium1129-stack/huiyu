@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makina_dinnertable_foul_mouthed_chaos_giggle",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1797,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "makina_dinnertable_foul_mouthed_chaos_giggle",
-    "title": "入巢莳菜 · 餐厅长桌双手抓肉的捣蛋欢笑",
+    "title": "入巢莳菜 · 餐厅长桌的欢快午餐",
     "characterId": "irisu_makina",
     "outfitId": "pastel_bear_kigurumi",
     "adult": false,
     "category": "活宝日常",
     "description": "美滨学园灯火通明的餐厅长桌旁，全员聚齐的晚餐时光。莳菜穿着毛茸茸的粉色小熊连体睡衣，帽子上支棱着两只圆圆的小熊耳朵。她毫无吃相地两只小爪子死死抓着一整根硕大的多汁烤肉骨猛啃，两颊塞得圆滚滚像仓鼠一样，嘴角和鼻尖沾满了浓郁的烧烤酱。嘴里一边嚼着肉一边含糊不清地爆出从雄二那里学来的大叔粗俗黑话，把一旁的由美子气得拍桌，而莳菜自己则没心没肺地晃着双马尾咯咯大笑。",
-    "location": "美浜学园宽敞明亮、欢声笑语的宿舍用餐长木桌",
-    "action": "两只手抓着一根烤肉骨大咬特咬，两腮鼓鼓，脸颊带着酱汁开怀大笑，双马尾欢快晃动",
+    "location": "宽敞明亮的学园宿舍用餐长木桌",
+    "action": "坐在餐桌木椅上微微前倾，双手稳稳扶住陶瓷大碗边缘开怀大笑",
     "timeOfDay": "夜晚",
     "lighting": "长木桌上方暖色吊灯洒下的明快温暖餐桌光与丰富的菜肴反光",
-    "camera": "slightly high angle, three-quarter medium close-up",
+    "camera": "横向广角抓拍，人物居右欢笑侧望，左侧阳光长桌与木椅整齐延展",
     "mood": "欢脱温馨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "character_featured"
     ],
@@ -41,30 +41,77 @@
     ],
     "promptTokens": [
       "dining room",
-      "wooden dining table",
-      "food plates",
-      "roasted meat",
-      "holding meat bone",
-      "both hands",
-      "eating greedily",
-      "puffed cheeks",
-      "barbecue sauce on face",
-      "laughing joyfully",
-      "open mouth",
-      "mischievous red-violet eyes",
-      "light brown twintails",
-      "blue ribbons",
-      "warm dining lighting",
-      "pendant lighting",
-      "sitting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium close-up"
+      "long wooden table",
+      "seated",
+      "ceramic bowl",
+      "hands on bowl",
+      "laughing",
+      "bright smile",
+      "sunny window",
+      "cream curtains",
+      "glass pitcher",
+      "pendant lamp",
+      "oak wood",
+      "cheerful mood",
+      "afternoon light",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "promptProse": "Framed from an upbeat slightly high three-quarter medium close-up at the academy dining table under warm pendant lamps, Makina wears her fluffy pink fleece bear kigurumi onesie with hood ears. Gripping a huge roasted meat bone in both hands with puffed cheeks and barbecue sauce smudged on her nose, her red-violet eyes gleam with mischievous laughter.",
+    "promptProse": "She leans joyfully forward while seated on the sturdy oak dining chair, steadying a wide ceramic soup bowl firmly on the polished wood tabletop with both hands as she laughs openly toward the sunny window side. Warm grain textures run down the long communal table past neat placemats and small condiment jars. Tall bright windows line the opposite wall, washing pale plaster panels with cheerful golden afternoon bounce. Simple spherical pendant lamps hang softly out of focus high against the timber-beamed ceiling. Warm sunlit oak contrasts against cool pale wall shadows in candid wide framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a lively slightly high three-quarter medium close-up at a warmly lit dining table, Makina wears her pink bear kigurumi and grips a giant roasted meat bone with both hands, laughing with puffed cheeks, sauce on her nose, and sparkling red-violet eyes."
+    "animaCaption": "A cheerful woman sits leaning slightly forward at a long oak dining table, holding the rim of a large ceramic bowl steadily against the tabletop while laughing brightly toward the side window. Bright cream curtains and a clear glass pitcher rest cleanly along the left half of the wide horizontal room. Warm sunlight spreads smoothly across the polished wooden table surface below glowing pendant fixtures. Golden sunlit highlights balance cool pale plaster shadows with natural shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunny dining room window draped with soft light cream curtains",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "warm polished oak dining table gleaming beneath clear overhead pendant lamps",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "clean glass water pitcher sitting quietly near the sunlit table edge",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

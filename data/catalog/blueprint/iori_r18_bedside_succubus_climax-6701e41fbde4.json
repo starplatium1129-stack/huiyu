@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "iori_r18_bedside_succubus_climax",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 936,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "安静仰卧在柔软褶皱的床褥间，一手轻攥身侧被角，微侧过脸庞闭目轻舒气息，感受静谧夜色",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "soft overhead diagonal angle across the draped linen bedding and glowing bedside lamp pool，宽画幅",
+    "camera": "竖构图微俯拍柔和构图，上方融入昏暗窗帘顶部阴影，下方带出温润棉被褶皱与床沿",
     "category": "卧室缠绵",
     "characterId": "shiromi_iori",
     "coverageTags": [
@@ -29,37 +29,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests reclined across rumpled soft linen bedding inside a quiet private bedroom bathed in dim golden lamplight at late night. One hand rests lightly over the gathered folds of the quilt beside her while the other curls near her pillow in unguarded relaxation. Her head turns slightly toward the shadowed wall off-camera, eyes half-closed with a breathless, flushed calm under the gentle warmth of the room. Heavy floor-length curtains block the dark night street outside, trapping pools of amber glow across wooden bedside furniture and plush cushions. Crisp shadow folds ripple gently across the soft sheets, creating a hushed, deeply intimate nocturnal atmosphere.",
+    "promptProse": "Resting serenely on her back across softly rumpled pillows, she lightly curls one hand around the folded corner of her side blanket while turning her face aside with eyes closed in calm nocturnal relief. Above her, heavy draped curtains soften shadowed wall molding under the muted spill of dim late-night gloom. Along the side edges, dark quiet wallpaper frames a faint warm halo glowing from an unseen bedside lamp. Beneath her, smooth creased cotton bedding drapes cleanly toward a low oak bedframe beside a plain ceramic mug. Warm amber bedside light contrasts peacefully with cool midnight slate shadows pooling softly across the room in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "cozy private bedroom",
-      "late night atmosphere",
-      "reclining on bed",
-      "rumpled linen bedding",
-      "plush stacked pillows",
-      "hand gripping quilt",
-      "relaxed arm pose",
-      "off-camera turned face",
-      "half-closed eyes",
-      "warm amber lamplight",
-      "shaded bedside lamp",
-      "wooden headboard",
-      "heavy drawn curtains",
-      "deep indigo shadows",
-      "soft sheet folds",
-      "overhead diagonal angle",
-      "intimate hushed mood",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "lying on back",
+      "soft pillows",
+      "eyes closed",
+      "head turned",
+      "peaceful sigh",
+      "hand on blanket",
+      "resting calmly",
+      "rumpled bedding",
+      "cotton sheet",
+      "heavy curtains",
+      "oak bedframe",
+      "ceramic mug",
+      "late night",
+      "quiet bedroom",
+      "warm amber lamp",
+      "cool slate shadow",
+      "warm-cool contrast",
+      "soft mood",
       "shallow depth of field",
-      "warm rim glow",
-      "peaceful night rest",
-      "nightstand silhouette",
-      "gentle texture detail",
-      "quiet interior sanctuary",
-      "soft bokeh falloff",
-      "tender evening warmth",
-      "calm breathing stillness"
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "intimate serenity",
+      "fine fabric",
+      "gentle light"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -75,39 +78,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "银镜伊织 · 深夜卧室床畔的微光静卧",
-    "animaCaption": "Late at night inside a dimly lit bedroom, she reclines comfortably among softly creased pillows and pale layered bedding. One hand rests gently against the gathered bedsheet fold while her opposite arm relaxes gracefully beside her head. Turning slightly away toward the quiet bedside lamp, she keeps her eyes softly shut with a serene, faintly flushed expression. A small shaded table lamp casts warm amber light over the nightstand, wooden headboard, and plush cushions. Deep indigo night shadows gather along the heavy drawn curtains, framing the peaceful intimate sanctuary.",
+    "animaCaption": "In a quiet vertical bedroom view, she lies comfortably back against soft pillows with eyes closed and face gently turned aside, fingers lightly resting on the curled edge of the blanket. Overhead, heavy pleated curtains blend softly into dim night shadows. Along the bottom layer creased cotton sheets beside a warm oak bedframe rail. Warm amber lamplight balances cool slate evening tones under shallow depth of field. Soft diffused shadows and gentle grain capture the hushed restful late-night stillness.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "warm shaded bedside table lamp casting golden light",
+        "caption": "heavy pleated bedroom curtains receding into muted midnight shadow",
         "bbox": [
-          0.1,
-          0.72,
-          0.5,
-          0.94
-        ]
-      },
-      {
-        "caption": "rumpled pale linen quilt and stacked plush pillows",
-        "bbox": [
-          0.36,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "heavy floor-length drawn curtains shadowing the wall",
+        "caption": "softly creased pale cotton bedding draping along mattress",
         "bbox": [
-          0.02,
-          0.02,
-          0.66,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low smooth oak bedframe corner resting against dark floor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

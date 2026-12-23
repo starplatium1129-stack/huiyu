@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_private_resort_balcony_moonlight_kiss",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2260,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ayase_private_resort_balcony_moonlight_kiss",
     "characterId": "ayase_aragaki",
@@ -12,83 +12,83 @@
     "title": "新垣绫濑 · 滨海套房阳台的月光独倚",
     "category": "私密温存",
     "description": "银色月光洒满高层滨海套房阳台，她侧身坐在软垫藤椅上轻扶玻璃杯，静望海面波光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "高层滨海度假酒店私人阳台",
-    "action": "侧身坐在阳台软椅上轻扶玻璃杯望向月光海面",
+    "action": "侧身坐在阳台软椅上轻扶玻璃杯，望向月光海面",
     "timeOfDay": "night",
     "lighting": "清冽银白月光与套房玻璃门透出的暖金室内光交融，勾勒玻璃杯反光",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，浪漫浅景深",
+    "camera": "竖构图微侧平视，纳入夜空海平线与阳台石栏",
     "mood": "微凉浪漫、宁静放松、月海相映",
-    "promptProse": "She sits sideways in a cushioned rattan lounge chair on a high-rise oceanfront balcony at night, looking out over the shimmering waves as one hand rests gently around a chilled crystal glass on the small glass side table. Beside her drink sit a folded white linen cloth, a tiny ceramic dish with lime wedges, and a softly glowing cordless table lamp. Damp sea-breeze condensation glistening on the glass, a light wicker footrest angled slightly askew, and faint reflections across the tiled balcony deck ground the evening retreat. Tall sliding glass doors revealing the softly lit warm suite interior anchor the left, while the sleek glass balcony railing opens onto silver-lit ocean waves on the right. Cool moonlight shimmers against warm amber interior spill as faint sea mist drifts past in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Seated sideways in a cushioned rattan lounge chair, she rests one hand lightly around the stem of a chilled glass balanced on the side table while turning her profile toward the moonlit ocean horizon off-frame. High overhead, a deep indigo night sky illuminates silver cloud wisps and a distant glowing moon above the coastal horizon. Below at the lower left, a frosted glass tumbler of sparkling water sits firmly upon a brushed bronze tray. Below at the lower right, textured pale travertine balcony tiles catch faint warm reflections from an inset wall sconce. Warm amber balcony sconce light contrasts vividly against cool silver moonlight in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
       "sideways",
-      "rattan lounge chair",
+      "rattan chair",
+      "balcony",
+      "resort",
+      "night",
+      "moonlight",
       "looking away",
-      "looking at sea",
-      "crystal glass",
-      "condensation",
-      "side table",
-      "linen cloth",
-      "lime wedges",
-      "table lamp",
-      "sliding glass door",
-      "hotel balcony",
-      "glass railing",
-      "moonlit ocean",
-      "shimmering waves",
-      "tiled deck",
-      "warm indoor glow",
-      "cool silver moonlight",
-      "night breeze",
-      "relaxing atmosphere",
-      "photo background",
-      "slightly elevated view",
-      "three-quarter view",
+      "profile",
+      "glass tumbler",
+      "bronze tray",
+      "travertine tiles",
+      "night sky",
+      "clouds",
+      "ocean breeze",
+      "warm sconce light",
+      "cool moonlight",
+      "high balcony",
       "candid",
-      "wide shot",
-      "depth of field"
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "coastal night",
+      "serene"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits sideways in a cushioned rattan chair on a high-rise oceanfront balcony, looking out at the moonlit sea while holding a crystal glass on the side table. A folded linen cloth, lime wedges on a dish, and a glowing cordless lamp sit nearby. Condensation beads on the glass, an angled footrest, and shimmering floor reflections add relaxed realism. Warmly lit sliding glass doors anchor the left, while the clear balcony railing overlooks moonlit waves on the right. Cool silver moonlight meets soft indoor warmth in a slightly elevated three-quarter candid wide shot with shallow depth of field.",
+    "animaCaption": "Seated sideways in a cushioned balcony chair, she steadies a glass on the side table while gazing out toward the moonlit sea. Her calm profile stays turned away toward the coastal night breeze and shimmering water off-frame. Above her stretches a deep indigo night sky laced with faint silver clouds near the horizon. At the bottom left rests a chilled glass on a bronze tray, while pale travertine floor tiles anchor the lower right. Warm amber balcony sconces play against cool moonlight in a crisp vertical frame with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.87,
-      0.6
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall sliding glass doors glowing with warm suite light",
+        "caption": "deep indigo night sky laced with moonlit silver clouds",
         "bbox": [
-          0.06,
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "chilled glass tumbler resting firmly on a brushed bronze tray",
+        "bbox": [
+          0.83,
           0.03,
-          0.88,
-          0.25
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "glass side table with crystal glass and glowing table lamp",
+        "caption": "pale travertine balcony floor tile reflecting warm wall light",
         "bbox": [
-          0.56,
-          0.54,
-          0.86,
-          0.76
-        ]
-      },
-      {
-        "caption": "silver moonlit ocean waves beyond the glass balcony railing",
-        "bbox": [
-          0.1,
-          0.68,
-          0.58,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

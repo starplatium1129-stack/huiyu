@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_sakurai_backyard_watermelon_garden",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1209,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝蹲在泥土菜畦边缘，双手小心捧触掩映在宽大瓜叶间的西瓜，眼神专注而温柔。",
     "camera": "贴近菜畦高度的低机位斜侧抓拍，带出前景藤蔓与远处的田园木栅栏。",
@@ -86,7 +86,7 @@
         ]
       },
       {
-        "caption": "weathered cedar fence and blooming sunflowers along the left edge",
+        "caption": "weathered cedar fence along the left edge",
         "bbox": [
           0.1,
           0.03,
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "caption": "wooden watering bucket and metal trowel on the right garden path",
+        "caption": "wooden watering bucket on the right garden path",
         "bbox": [
           0.58,
           0.72,

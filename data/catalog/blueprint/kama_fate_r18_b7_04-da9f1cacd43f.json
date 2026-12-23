@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_r18_b7_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 316,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kama_fate_r18_b7_04",
     "title": "虚空星海床榻的幽梦",
@@ -87,7 +87,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "glowing crystal lotus lamp and glass chalice",
+        "caption": "glowing crystal lotus lamp",
         "bbox": [
           0.48,
           0.68,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "swirling indigo and magenta nebula cloud",
+        "caption": "swirling indigo",
         "bbox": [
           0.1,
           0.04,

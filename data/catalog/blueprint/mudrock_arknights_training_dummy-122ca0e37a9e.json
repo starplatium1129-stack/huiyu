@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_training_dummy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 581,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "沉稳坐在场边的灰色物资箱上，重型战锤稳靠石箱一侧，双手轻放膝上，目光平静地投向前方的训练木桩",
-    "camera": "略低机位广角斜拍，前景沙地锤痕与后方训练设施层次分明",
+    "action": "沉稳坐在场边的灰色物资箱上，重型战锤稳靠石箱一侧，双手轻放膝上，目光平静望向前方训练木桩",
+    "camera": "平视宽幅横构图，人物偏右，左侧展开薄雾中的训练木桩与空旷操场",
     "category": "泰拉日常",
     "characterId": "mudrock_arknights",
     "coverageTags": [
@@ -20,36 +20,38 @@
     "mood": "沉稳、可靠、带着战后或晨练间隙的宁静",
     "negativeTokens": [],
     "outfitId": "elite2",
-    "promptProse": "She sits steadily upon a heavy grey transport crate at the edge of the morning training yard, resting both hands calmly beside the upright handle of her massive weathered warhammer leaning against the box while looking away toward the battered training dummy. Scuffed timber target posts, sandbags stacked tightly in rows, and painted distance lines mark the wide compacted dirt ground. Loose gravel stones, a dented aluminum water canteen, and dry dust streaks scatter around the base of the crate. On the left, open steel shelter arches cast crisp diagonal shadows across equipment racks; on the right, misty concrete blast walls rise under pale sunrise clouds in the background. Soft golden morning rays cut cleanly through lingering haze as faint dust drifts across the ground in a low-angle three-quarter candid wide shot with sharp depth of field.",
+    "promptProse": "Seated steadily atop a heavy gray supply crate, she rests both hands loosely on her knees while her massive warhammer leans securely against the crate side, gazing calmly off to the left. Scuffed concrete training tiles stretch across the misty yard dotted with weathered rubber mats. A sturdy timber training dummy rests across the left distance marked with faint practice scuffs. Pale early morning mist drifts between low concrete retaining walls and cool steel lighting poles. Soft golden dawn sun breaks over cool slate-gray fog across a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "sitting on crate",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "supply crate",
+      "warhammer",
+      "training ground",
+      "wooden dummy",
+      "concrete",
+      "mist",
+      "fog",
+      "early morning",
+      "dawn",
+      "outdoor",
+      "quiet",
+      "cool gray",
+      "warm sunrise",
       "looking away",
-      "training yard",
-      "grey transport crate",
-      "weathered warhammer",
-      "training dummy",
-      "timber target posts",
-      "stacked sandbags",
-      "painted distance lines",
-      "compacted dirt",
-      "gravel stones",
-      "aluminum canteen",
-      "dust streaks",
-      "steel shelter arches",
-      "equipment racks",
-      "concrete blast wall",
-      "morning mist",
-      "pale sunrise clouds",
-      "golden morning rays",
-      "diagonal shadows",
-      "drifting dust",
-      "industrial facility",
-      "calm readiness",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "sharp depth of field",
-      "cinematic mood"
+      "calm expression",
+      "relaxed",
+      "resting",
+      "industrial",
+      "soft light",
+      "atmosphere",
+      "open yard",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -64,6 +66,41 @@
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits calmly on a grey transport crate at the training yard edge beside her leaning warhammer, looking away toward the battered dummy. Scuffed target posts, sandbags, and painted lines cross the dirt ground. Gravel stones, a dented canteen, and dust streaks scatter near the crate. Steel shelter arches shade equipment racks on the left, while misty blast walls rise on the right. Soft morning sun cuts through haze in a low-angle three-quarter candid wide shot with depth of field."
+    "animaCaption": "Seated solidly on a weathered gray supply crate, she rests both hands quietly on her knees with a heavy warhammer braced securely beside the box, gazing steadily off to the side. Damp concrete ground extends across the quiet training yard toward a weathered wooden practice dummy. Thin early mist hangs softly between low perimeter walls and tall steel poles. Warm pale sunrise rays contrast with cool gray morning fog in a candid horizontal wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered wooden training dummy",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a low concrete barrier block",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a pale misty morning sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

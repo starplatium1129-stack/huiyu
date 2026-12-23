@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_wine_tasting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2857,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_wine_tasting",
     "characterId": "vulpisfoglia_arknights",
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "an uncorked dark vintage wine bottle next to a brass corkscrew and cork",
+        "caption": "an uncorked dark vintage wine bottle next to a brass corkscrew",
         "bbox": [
           0.36,
           0.66,
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "backlit amber liquor bottles and hanging stemware along dark wood shelves",
+        "caption": "backlit amber liquor bottles",
         "bbox": [
           0.06,
           0.02,

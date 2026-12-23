@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_01",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 1715,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "maomao_r18_b9_01",
-    "title": "猫猫 · 翡翠宫后宫药室长桌汉服主控跨坐",
+    "title": "猫猫 · 翡翠宫药室的深夜研药",
     "category": "主控骑乘",
     "characterId": "maomao",
     "description": "试毒药师的科学求知欲与发情反差。猫猫将青绿色的宫廷襦裙系带彻底解开，跨坐在你的腰间。雀斑小脸上染着浓烈的媚药潮红，原本古井无波的死鱼眼在春药催发下泛起罕见的湿润水光，手指沾着研磨好的药膏，主动摇晃着纤细青涩的腰肢——「既然是稀世春药……不亲自记录粘膜反应和心率峰值……可不能算完成药理实验呢。」",
-    "location": "后宫翡翠宫配药偏殿·深夜",
-    "action": "跨坐药桌汉服襦裙大开露小乳，雀斑脸颊染春药红晕，死鱼眼含春主动起伏",
+    "location": "古雅安静的后宫翡翠宫配药偏殿",
+    "action": "端坐于药案木凳前微微倾身，稳持玉杵轻研药钵，目光专注垂落",
     "timeOfDay": "night",
     "lighting": "warm pharmacy lamp light across the desk and medicine jars",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "竖屏古风夜景斜侧抓拍，人物居左倚案研药，右侧药柜与灯火层次深远",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,26 +30,41 @@
       "open_clothes",
       "freckles"
     ],
-    "promptProse": "Atop a wooden pharmacy table crowded with ceramic medicine jars in the Jade Pavilion at night, Maomao rides astride her partner in cowgirl position with her green hanfu jacket parted wide to bare her small breasts and her cream skirt bunched at her hips. Warm oil lamplight catches the heavy flush across her freckled cheeks and languid half-lidded gaze, seen from below in first-person view.",
+    "promptProse": "She sits squarely on a simple wooden stool before a cluttered apothecary table, leaning gently forward while guiding a cool jade pestle smoothly inside a dark stone mortar, eyes fixed downward in deep concentration. High above, tall hanging paper lanterns cast soft golden pools across dark lacquered rafters veiled in faint aromatic herbal haze. Along the right flank, soaring floor-to-ceiling wooden medicine cabinets show rows of neat brass-ringed drawers vanishing into dim candlelight. Down across the floor edge rest a low glazed ceramic jar and woven bamboo drying baskets holding crushed dried botanicals. Warm oil-lamp amber illuminates cool jade surfaces against deep night shadows in an atmospheric vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "freckles",
-      "heavy blush",
-      "half-closed eyes",
-      "wooden desk",
-      "medicine jars",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "wooden stool",
+      "mortar and pestle",
+      "jade pestle",
+      "looking down",
       "apothecary",
-      "warm oil lamp",
-      "from below",
-      "pov",
-      "cowboy shot"
+      "late night",
+      "palace interior",
+      "medicine cabinet",
+      "brass pulls",
+      "paper lantern",
+      "warm candlelight",
+      "deep shadows",
+      "ceramic jar",
+      "bamboo basket",
+      "dried herbs",
+      "focused expression",
+      "shallow depth of field",
+      "soft bokeh",
+      "classical china",
+      "amber glow",
+      "candid framing",
+      "quiet study",
+      "wooden desk",
+      "moody lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -72,6 +87,50 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Sitting astride the viewer atop the cluttered pharmacy desk with her green hanfu jacket pulled wide open and cream skirt lifted, she rocks slowly with heavy rosy flush spreading across her freckled cheeks and half-lidded eyes. A warm oil lamp illuminates glass medicine jars beside her."
+    "animaCaption": "She sits focused on a wooden stool at an old apothecary desk, steadying a jade pestle inside a stone mortar with a quiet lowered gaze. High overhead, glowing paper lanterns light dark timber beams beneath soft curls of herbal dust. To the right climb towering wooden drawer cabinets above ceramic storage jars and woven bamboo trays resting along the floor. Warm amber candlelight balances cool shadowed wood in a richly textured vertical candid view refined with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing hanging paper lantern",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall wooden apothecary cabinet",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "glazed ceramic herb jar",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "woven bamboo herb drying tray",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

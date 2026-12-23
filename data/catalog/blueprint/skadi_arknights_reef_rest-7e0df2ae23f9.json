@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_reef_rest",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 609,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:44:28.428547400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "赤足盘腿坐于平整礁石上，双手轻按膝头横放大剑",
-    "camera": "three quarter view, full body",
+    "action": "安静盘腿坐在平整黑礁石上，双手轻按在横放于身前石面的重剑剑柄上，远眺苍茫海天",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧广袤涌浪与阴云海岸线，浅景深虚化",
     "category": "泰拉自然",
     "characterId": "skadi_arknights",
     "description": "退潮时分浮出水面的平整黑礁石上，斯卡蒂赤足盘腿而坐，巨剑平稳横放在膝上，任由清凉的浅水漫过脚边。午后日光洒在平静的海面与银白长发上，她微微低眸，享受着远离喧嚣的片刻宁静。",
@@ -17,25 +17,40 @@
     "mood": "宁静从容",
     "negativeTokens": [],
     "outfitId": "reef_rest_barefoot",
-    "promptProse": "From the height of the nearest tide pool, Skadi sits cross-legged and barefoot on a broad shelf of black rock exposed by the ebb tide. Her giant sword lies flat across both knees, its hilt projecting to one side and its point to the other. Her palms rest on the blade as she looks down at the water beside the shelf. The red zip and narrow edging of her sleeveless hunter suit catch the reflected sun. A dark fringe of seaweed separates the still pools from the broad inlet, where the last ripples of the tide run between low reefs.",
+    "promptProse": "She sits cross-legged and composed atop the broad flat shelf of dark coastal rock, resting both palms calmly along the wrapped hilt of a heavy greatsword laid horizontally across the stone before her while gazing toward the distant sea. Fine sea spray flecks the pitted volcanic basalt beside glistening tide pools trapped in shallow rock hollows. Steady white-capped waves roll smoothly against jagged outer reefs under wide windswept expanses of cool silver-gray overcast clouds. Far down the rocky headland, faint mist shrouds towering sea stacks fading serenely into pale oceanic haze. Cool diffused marine daylight highlights dark mineral textures against faint warm breaks near the horizon in this candid wide shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "indian style",
-      "barefoot",
-      "greatsword",
-      "hands on lap",
-      "looking down",
-      "rock",
-      "shore",
-      "shallow water",
-      "seaweed",
-      "ocean",
-      "reflection",
-      "sunlight",
-      "three quarter view",
-      "full body"
+      "cross-legged",
+      "coastal reef",
+      "hand on greatsword",
+      "resting weapon",
+      "looking away",
+      "calm expression",
+      "afternoon",
+      "rocky coastline",
+      "heavy greatsword",
+      "black basalt",
+      "ocean waves",
+      "sea foam",
+      "tide pools",
+      "overcast sky",
+      "sea stacks",
+      "coastal mist",
+      "cool daylight",
+      "horizon glow",
+      "warm-cool contrast",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "sitting",
       "indian style",
@@ -47,7 +62,42 @@
       "full body"
     ],
     "timeOfDay": "午后",
-    "title": "斯卡蒂 · 近海平礁的赤足小憩",
-    "animaCaption": "Both of her knees support the same greatsword, laid flat across her lap as her open hands rest on it. She sits cross-legged on a broad dry shelf of black rock between sunlit tidal pools."
+    "title": "斯卡蒂 · 近海平礁的静谧小憩",
+    "animaCaption": "She sits cross-legged calmly upon a flat dark reef shelf, resting both hands lightly over the hilt of a heavy greatsword placed flat across the stone as she looks peacefully out over the waves. Sea spray mists the dark volcanic rock beside tiny tide pools reflecting cool sweeping overcast skies. Rolling slate blue ocean swells break cleanly across distant coastal sea stacks fading into pale mist. Cool oceanic daylight balances subtly against a faint pale glow near the far horizon, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy dark greatsword resting flat",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "flat wet black coastal reef",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "foaming slate blue ocean wave",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

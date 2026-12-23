@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_inn_bed_spread_pout",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 120,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fern_r18_inn_bed_spread_pout",
     "characterId": "fern_frieren",
@@ -21,38 +21,38 @@
       "blushing",
       "morning_light"
     ],
-    "promptProse": "Leaning comfortably back against plump white headboard pillows, she folds her arms loosely and turns her face sideways with a subtle pout directed toward the sunlit timber window frame. A small carved nightstand beside the mattress supports a ceramic mug of lukewarm herbal tea, a pocket watch resting open, and a neatly folded linen handkerchief. Nearby clutter includes a small leather travel satchel, a dried lavender sprig in a plain glass bottle, and a tin of mint lozenges. To the left, morning sun pours cleanly past parted beige curtains onto wide plank flooring, while dark wood wall paneling and a framed landscape painting recede gently on the right background. Cool dawn freshness softens into warm bed highlights as dust drifts softly in a candid angled shot.",
+    "promptProse": "She leans half-reclined against plush white headboard cushions with both arms folded loosely across her midsection, turning her head away with a tiny furrowed brow toward bright sunlight crossing the timber windowpanes. High above, tall antique casement wood frames filter crisp pale morning sky beside warm plaster moldings bathed in golden bounce. Cool morning air rests softly inside quiet shadowed corners framing classic dark oak bedpost carvings. Below, crisp creased cotton sheets gather smoothly beside a wooden nightstand holding an empty porcelain morning mug. Warm crisp sunrise gold contrasts gently against cool pale-slate room shade in a candid vertical eye-level angle with shallow depth of field.",
     "promptTokens": [
-      "rustic morning inn room",
-      "leaning on bed pillows",
+      "1girl",
+      "solo",
+      "leaning back",
+      "arms crossed",
+      "slight frown",
+      "pout",
+      "looking away",
       "off-camera gaze",
-      "subtle pout sideways",
-      "arms folded loosely",
-      "plump white cushions",
-      "carved wooden nightstand",
-      "ceramic herbal tea mug",
-      "open pocket watch",
-      "folded linen handkerchief",
-      "leather travel satchel",
-      "glass bottle lavender",
-      "mint lozenge tin",
-      "wide timber floorboards",
-      "parted beige curtains",
-      "wooden window frame",
-      "dark wood paneling",
-      "framed landscape painting",
-      "crisp morning sunlight",
-      "soft cool shadows",
-      "warm sheet highlights",
-      "floating dust motes",
-      "candid angled framing",
+      "morning",
+      "classic inn",
+      "white pillows",
+      "cotton sheets",
+      "oak bedpost",
+      "wooden window",
+      "casement panes",
+      "plaster molding",
+      "nightstand",
+      "porcelain mug",
+      "indoor lighting",
+      "warm sunrise gold",
+      "cool slate shade",
+      "warm-cool contrast",
+      "eye-level angle",
+      "candid angle",
       "shallow depth of field",
-      "quaint travelers mood",
-      "charming annoyed calm",
-      "cozy rustic textures",
-      "airy morning atmosphere",
-      "naturalistic detail",
-      "morning"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet mood"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -65,45 +65,45 @@
     "action": "半靠床头白色软垫双手抱胸，偏头微蹙眉梢望向洒进晨光的木质窗棂",
     "timeOfDay": "清晨",
     "lighting": "清爽明亮的清晨日光穿过薄纱窗帘，柔和铺满白色床单与木壁",
-    "camera": "斜侧角平视抓拍，前景木质床头柜茶杯与花瓶微微虚化",
+    "camera": "竖构图平视斜拍，人物半靠中景床头软垫，上方木质窗棂与晨光留白，底部白褥虚化",
     "mood": "娇憨微愠、清新静谧",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "bed, nightgown, cleavage, voluptuous, pouting, blushing, soft lighting",
     "sampleRating": "R15",
-    "animaCaption": "She leans against plump white bed pillows, crossing her arms lightly while turning away with a faint pout toward the sunlit wooden window. On the carved nightstand sit a ceramic tea mug, an open pocket watch, and a folded linen handkerchief. A leather travel satchel, small glass vase of lavender, and tin of lozenges add quiet inn detail. Crisp morning sun streams between beige curtains on the left while timber paneling and a small painting line the right wall. Fresh dawn light blends gently with warm mattress shadows in a candid angled frame.",
+    "animaCaption": "A mildly pouting young woman leans against plush white pillows on a classic inn bed in the morning, arms folded loosely while turning her furrowed gaze toward sunlit wooden windowpanes. Tall antique wooden casement panes filter cool pale dawn sky softly above warm plaster moldings. Crisp white bedding creases neatly beside an oak nightstand with a porcelain mug below. Warm morning sunlight balances cool pale room shade in a candid vertical eye-level angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "carved wooden nightstand holding ceramic mug, open pocket watch, and handkerchief",
+        "caption": "tall antique wooden window frame letting bright crisp dawn sunlight enter",
         "bbox": [
-          0.5,
-          0.68,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "leather travel satchel and plain glass bottle with dried lavender sprigs",
-        "bbox": [
-          0.64,
-          0.06,
-          0.92,
-          0.28
-        ]
-      },
-      {
-        "caption": "parted beige curtains framing bright morning sunlight through wooden window",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "smooth crisp white cotton bedsheet creased softly near mattress corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark oak nightstand corner holding a simple white porcelain mug",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

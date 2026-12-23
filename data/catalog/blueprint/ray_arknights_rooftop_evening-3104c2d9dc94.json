@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_rooftop_evening",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2914,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ray_arknights_rooftop_evening",
     "characterId": "ray_arknights",
@@ -16,7 +16,7 @@
     "action": "斜倚在露台边缘的矮石墙上，一手轻抚被风吹乱的发丝，侧眸望向闪烁灯火的夜空",
     "timeOfDay": "夜晚",
     "lighting": "露台暖黄小串灯与远处蓝紫城市天际线形成通透冷暖对比",
-    "camera": "低角度略微倾斜的广角夜景，突出晚风动态与辽阔城市光晕",
+    "camera": "低角度略微倾斜的竖屏夜景抓拍，突出晚风动态与辽阔城市光晕，浅景深",
     "mood": "清爽、自由、带着温柔夜风气息",
     "sceneTags": [
       "leaning on railing",
@@ -28,40 +28,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "She sits sideways leaning against the low concrete parapet beside the iron rooftop railing, looking out across the city lights while lifting one hand to press back windblown hair strands. Resting on the wide ledge next to her sit a pair of canned sparkling drinks with faint condensation, a folded woven blanket, and a small portable lantern casting amber circles. Authentic rooftop details dot the paved tiles: string lights swaying softly overhead, a terracotta planter filled with trailing ivy, and a stray bottle cap near the drain grate. On the left, a brick stairwell bulkhead glows softly beneath an old round wall lamp, while the right and background plunge into glittering high-rise skylines under deep indigo clouds. Warm string bulbs shimmer cleanly against cool urban twilight haze, captured in a low-angle three-quarter wide shot with soft bokeh depth of field.",
-    "animaCaption": "She sits sideways leaning against the low rooftop parapet by the iron rail, looking across city lights while holding back windblown hair. Canned drinks, a folded blanket, and a portable lantern sit beside her. Swaying string lights, an ivy planter, and a stray cap mark the tiles. A brick stairwell glows beneath a round lamp on the left while high-rise skylines glitter on the right. Warm bulbs contrast indigo twilight in a low-angle three-quarter wide shot.",
+    "promptProse": "She leans easily against the low stone rooftop parapet brushing windblown hair lightly aside while gazing across glowing evening city lights. High overhead, deep twilight blue clouds stretch wide beneath crisscrossing warm glowing patio string lights. Along the right edge, black wrought-iron terrace railings frame distant shimmering urban skyscraper bokeh across dark horizons. Down on the lower floor, weathered concrete terrace paving catches soft golden reflections falling from the overhead bulbs. Warm tungsten string bulbs balance cool breezy dusk skies in a lively vertical perspective with shallow depth of field and delicate ambient textures across the surrounding scene.",
+    "animaCaption": "She rests relaxed against the stone roof ledge smoothing wind-tousled hair as her gaze drifts toward twinkling skyline lights. Glowing warm festoon bulbs string brightly beneath deep indigo clouds overhead. Dark wrought-iron railings frame glittering urban towers on the right flank while textured concrete tiles anchor the bottom foreground. Crisp cool evening wind offsets cozy amber string glow in a cinematic vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "promptTokens": [
-      "sitting sideways",
-      "leaning against wall",
-      "holding hair",
+      "1girl",
+      "solo",
+      "leaning",
+      "touching hair",
+      "wind",
       "looking away",
-      "off-camera gaze",
-      "rooftop terrace",
-      "iron safety railing",
-      "concrete parapet",
-      "canned drinks",
-      "folded blanket",
-      "portable lantern",
-      "swaying string lights",
-      "terracotta ivy planter",
-      "bottle cap",
-      "brick stairwell",
-      "round wall lamp",
-      "city skyline bokeh",
-      "indigo night clouds",
-      "warm amber bulbs",
-      "cool twilight haze",
-      "windswept hair motion",
+      "rooftop",
+      "terrace",
+      "stone wall",
+      "iron railing",
+      "string lights",
+      "cityscape",
+      "skyline",
+      "night",
+      "evening",
+      "twilight",
+      "bokeh",
+      "clouds",
+      "outdoors",
+      "warm bulbs",
+      "cool dusk",
+      "breezy",
+      "urban",
+      "relaxed",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
       "photo background",
-      "modern urban rooftop",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "peaceful night breeze"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -69,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "portable lantern and canned drinks on parapet",
+        "caption": "warm glowing rooftop string lights strung beneath deep twilight clouds",
         "bbox": [
-          0.6,
-          0.56,
-          0.86,
-          0.86
-        ]
-      },
-      {
-        "caption": "glittering city skyline under indigo night clouds",
-        "bbox": [
-          0.1,
-          0.58,
-          0.56,
-          0.96
-        ]
-      },
-      {
-        "caption": "brick stairwell bulkhead with warm round wall lamp",
-        "bbox": [
-          0.14,
+          0.01,
           0.03,
-          0.8,
-          0.24
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "distant shimmering city skyscraper bokeh beyond black iron rail",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered corner pillar capped by low wrought iron balustrade",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "textured gray concrete rooftop terrace paving reflecting warm bulbs",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "megumi_shopping_weekend_dress",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1439,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "megumi_shopping_weekend_dress",
-    "title": "加藤惠 · 周末商场橱窗前的认真挑选",
+    "title": "周末商场橱窗前的认真挑选",
     "category": "街头约会",
     "characterId": "katou_megumi",
     "outfitId": "casual_ponytail_summer",
     "description": "周末午后灯光明亮的精品女装店通道里，她轻倚在原木展示桌旁低头查看手中的价格标签与面料说明卡，神情沉静专注。",
     "location": "周末午后明亮整洁的现代商场精品陈列店",
-    "action": "轻靠原木展示台侧边，低头仔细翻看挂牌上的尺寸说明卡片与搭配手册",
+    "action": "轻靠原木展示台侧边，低头仔细翻看挂牌上的尺寸说明卡片与搭配手册。",
     "timeOfDay": "周末午后",
     "lighting": "顶部暖白轨道射灯与宽大临街落地窗日光交织出柔和通透氛围",
-    "camera": "斜侧角走廊纵深抓拍，前景展示花瓶与手提纸袋虚化",
+    "camera": "竖屏斜侧走廊纵深抓拍，前景展示花瓶与手提纸袋虚化，浅景深。",
     "mood": "淡然细腻、日常闲适",
     "sceneTags": [
       "shopping",
@@ -28,41 +28,41 @@
       "serious",
       "cute"
     ],
-    "promptProse": "Leaning one palm gently against the smooth pale oak display table, she tilts her head slightly downward and reads a small printed care card held delicately between her fingers. A sleek brass tabletop sign, a folded paper shopping bag, and a neat wooden tray displaying minimal ceramic jewelry dishes sit nearby on the bright counter. Subtle boutique details include small potted eucalyptus stems, neat stacks of folded lookbooks, and clear acrylic price stands along the shelf edge. To the left, tall storefront glass reveals soft sunlit pedestrian arcades outside, while warm minimalist wall racks and a framed oval wall mirror anchor the right background. Even gallery-like daylight blends smoothly with warm overhead track spots in a candid angled shot.",
+    "promptProse": "She leans casually beside the pale oak corner of a minimalist display table, holding an open printed lookbook card gently in both hands while directing her attentive eyes downward across the neatly printed sizing details. Overhead, clean bright recessed track lights wash crisp neutral daylight across tall arched boutique plaster walls. Along the mid-left side, a tall frosted glass vase holds minimalist dried eucalyptus branches beside folded display pamphlets. Across the lower left and bottom edge, pale terrazzo stone flooring reflects bright soft store glare beside upright paper shopping totes. Bright neutral showroom lighting balances soft warm oak accents in a vertical candid angle with crisp shallow depth of field.",
     "promptTokens": [
-      "bright modern boutique",
+      "vertical composition",
       "photo background",
-      "leaning on oak display table",
-      "off-camera gaze",
-      "reading small printed card",
-      "pale oak display counter",
-      "brass tabletop sign",
-      "folded paper shopping bag",
-      "ceramic display dishes",
-      "potted eucalyptus stems",
-      "stacked lookbooks",
-      "clear acrylic stands",
-      "wide storefront glass",
-      "sunlit mall corridor",
-      "minimalist wall racks",
-      "framed oval mirror",
-      "warm overhead track lights",
-      "soft natural daylight",
-      "clean airy palette",
-      "subtle glass reflections",
-      "calm thoughtful mood",
-      "relaxed weekend shopping",
-      "candid angled framing",
+      "blurred background",
       "shallow depth of field",
-      "refined modern interior",
-      "neutral wood and plaster",
-      "crisp retail lighting",
-      "effortless serenity",
-      "indoors",
-      "afternoon"
+      "modern boutique",
+      "oak display table",
+      "printed card",
+      "lookbook",
+      "track lights",
+      "plaster walls",
+      "dried eucalyptus",
+      "glass vase",
+      "terrazzo floor",
+      "paper shopping bag",
+      "bright interior",
+      "leaning posture",
+      "reading card",
+      "downward gaze",
+      "candid framing",
+      "neutral light",
+      "warm wood",
+      "weekend outing",
+      "soft bokeh",
+      "chic aesthetic",
+      "clean showroom",
+      "calm focus",
+      "airy space",
+      "minimalist decor",
+      "soft glare",
+      "orderly mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +71,48 @@
       "daily",
       "date"
     ],
-    "animaCaption": "She leans casually against a pale oak display table inside the bright boutique, looking down calmly at a small printed card held in her fingers. A brass sign holder, folded paper shopping bag, and ceramic dish tray rest smoothly across the counter. Potted eucalyptus stems, lookbook stacks, and clear acrylic stands add crisp retail clutter. Wide storefront glass opens onto a sunlit mall corridor on the left while warm minimalist wall shelves and an oval mirror frame the right background. Soft natural daylight mixes cleanly with warm track lighting in a candid angled frame.",
+    "animaCaption": "Resting calmly near the edge of a pale oak display table, she examines a neat printed sizing card quietly with lowered attentive eyes. Bright modern recessed track lights illuminate smooth arched white gallery walls overhead inside the airy boutique. Tall dried eucalyptus stems rise delicately from a pale frosted glass vase along the left corner. Smooth speckled terrazzo stone flooring gleams softly beneath crisp upright paper shopping bags below. Clean daylight tones harmonize with warm pale wood in a chic vertical shot.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "pale oak display table with brass sign, paper bag, and ceramic dishes",
+        "caption": "bright recessed track lights spanning clean arched white gallery ceiling",
         "bbox": [
-          0.56,
-          0.56,
-          0.88,
-          0.9
-        ]
-      },
-      {
-        "caption": "potted eucalyptus stems and stacked lookbooks on minimalist shelf",
-        "bbox": [
-          0.08,
-          0.68,
-          0.44,
-          0.94
-        ]
-      },
-      {
-        "caption": "tall glass storefront window looking out onto sunlit mall walkway",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.72,
-          0.26
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall frosted glass vase holding minimalist dried eucalyptus stems",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "pale oak corner display table topped with folded pamphlets",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "speckled pale terrazzo floor reflecting bright soft showroom glare",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

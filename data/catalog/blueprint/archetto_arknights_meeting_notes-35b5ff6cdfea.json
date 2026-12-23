@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_meeting_notes",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2919,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "archetto_arknights_meeting_notes",
     "characterId": "archetto_arknights",
@@ -12,11 +12,11 @@
     "title": "空弦 · 合作提案的空白处",
     "category": "泰拉日常",
     "description": "她在提案边缘写下两条修改意见，又给修道院的联络方式加了下划线，免得对方找不到。",
-    "location": "会议室",
-    "action": "在提案上写下修改意见",
+    "location": "午后安静明亮的现代会议室长桌旁",
+    "action": "端坐在灰色软垫会议椅上微倾身，右手执黑色签字笔在桌面铺开的提案白纸页边写下标注，左手轻压纸角保持平整",
     "timeOfDay": "下午",
     "lighting": "会议室自然光",
-    "camera": "中近景，提案和笔可见",
+    "camera": "横构图平视略偏侧取景，落地百叶窗洒下规整柔和的午后光带",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,82 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "In a well-lit, professional meeting room, Archetto sits at a long polished table, focused on jotting down precise modifications on an open proposal document. Soft natural daylight floods the room, glinting off the metal pen in her hand and illuminating the crisp, stacked documents, tablet, and water pitcher on the table, creating a serene, highly professional work atmosphere.",
-    "animaCaption": "Over the long polished meeting table, she leans in to jot neat revisions along the margin of an open proposal with her metal pen. Clear window daylight illuminates her focused gaze beside stacked papers and a tablet.",
+    "promptProse": "She sits attentively on a cushioned swivel chair beside a clean pale-oak conference table, writing tidy marginal notes with a slender black pen while her other hand steadies the corner of a thick blank-edged proposal packet lying flat on the surface, her gaze focused off-camera. A minimalist ceramic water pitcher and two plain glass tumblers sit neatly toward the center of the polished table. Smooth light-gray acoustic panels line the quiet rear wall without distracting wall signage. Tall frosted glass partitions and pale window blinds diffuse crisp afternoon daylight across the tidy workspace. Warm oak tabletop reflections contrast cleanly with cool daylight gray shadows, captured in candid framing with shallow depth of field.",
+    "animaCaption": "Seated attentively at a pale-oak conference table, she writes quiet marginal notes with a slender pen while holding a paper proposal flat with her other hand, focused gently off-camera. A plain ceramic pitcher and glass tumblers sit neatly down the clean tabletop. Matte acoustic wall panels and frosted glass partitions soften the bright afternoon daylight entering through pale blinds. Warm wood tones balance cool daylight gray shadows, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "promptTokens": [
       "sitting",
-      "conference room",
-      "meeting table",
+      "office chair",
+      "conference table",
+      "pen",
+      "proposal paper",
       "writing",
-      "holding pen",
-      "open document",
-      "papers",
-      "tablet",
+      "focused expression",
+      "looking away",
+      "off-camera gaze",
+      "meeting room",
+      "pale oak",
       "water pitcher",
-      "focused",
-      "looking down",
-      "window light",
-      "daylight",
-      "medium close-up",
-      "three-quarter view"
+      "acoustic panel",
+      "frosted glass",
+      "window blinds",
+      "afternoon",
+      "daytime",
+      "indoor",
+      "warm wood",
+      "cool gray",
+      "lighting contrast",
+      "clean workspace",
+      "minimalist",
+      "candid",
+      "calm",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a minimalist white ceramic water pitcher on a tray",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a stack of pale aluminum-slatted window blinds",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a quiet matte gray acoustic wall panel",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

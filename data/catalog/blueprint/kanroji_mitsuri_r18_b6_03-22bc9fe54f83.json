@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1470,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "坐在打磨温润的木质长凳上，一手轻扶凳面稳住重心，另一手微掩颊边，偏头循声望向凳脚旁的木地板。",
+    "action": "坐在打磨温润的木质长凳上，一手轻扶凳面稳住重心，另一手微掩颊边，偏头循声望向凳脚旁的木地板",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "微低斜侧视角，前景木凳边缘与纸窗格栅营造安静的纵深感。",
+    "camera": "竖屏微低斜侧视角，前景木凳边缘与纸窗格栅营造安静纵深",
     "category": "更衣事故",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -27,38 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "demon_slayer_uniform",
-    "promptProse": "She sits perched on a polished wooden bench inside a quiet sunlit timber room, bracing one palm against the warm plank while lifting the other hand near her cheek and looking downward off-camera toward the floor beside the bench leg. Resting along the bench and low side chest are a rolled brass fastener, a lacquered comb box, and a folded bundle of pale dried herbs. room details add warmth, including stray blossom petals near the sliding track, a bamboo floor cushion pushed askew, a porcelain dish, and faint grain scuffs along the cedar floorboards. Left, translucent paper shoji screens filter bright daylight, right, dark wooden pillars support a hanging scroll, and behind, a garden edge shows swaying green foliage. Honey-toned afternoon light contrasts with cool shaded wood as dust drifts lazily, in a candid angled perspective.",
+    "promptProse": "She sits comfortably on a smoothly polished wooden bench, steadying one palm lightly against the seat while resting her free hand near her cheek as she glances downward toward quiet floor sounds. Above her, crisp white lattice shoji panes soften glowing afternoon sunlight streaming gently across the calm hallway. Along the right side, an open wooden casement frames green maple leaves trembling lightly above a neatly folded bamboo towel. Beneath her, glossy hinoki floor planks gleam warmly beneath elongated grid shadows stretched softly across the corner. Warm honeyed timber tones contrast cool breezy garden greens in a peaceful vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "traditional wooden room",
-      "afternoon",
+      "1girl",
+      "solo",
+      "sitting",
       "wooden bench",
-      "seated pose",
-      "off-camera gaze",
-      "looking down",
       "hand near cheek",
-      "bracing palm",
-      "shoji screens",
-      "cedar floorboards",
-      "lacquered comb box",
-      "brass fastener",
-      "dried herbs",
-      "bamboo cushion",
-      "porcelain dish",
-      "hanging scroll",
-      "wooden pillars",
-      "stray petals",
-      "garden foliage",
-      "honey sunlight",
-      "cool wood shadows",
-      "dust motes",
-      "warm atmosphere",
-      "shy expression",
-      "candid angled framing",
-      "low angle view",
-      "natural clutter",
-      "serene mood"
+      "looking down",
+      "gentle",
+      "calm",
+      "indoor",
+      "japanese room",
+      "corridor",
+      "afternoon",
+      "shoji screen",
+      "lattice window",
+      "open window",
+      "maple leaves",
+      "emerald green",
+      "bamboo towel",
+      "hinoki floor",
+      "wooden planks",
+      "diagonal shadows",
+      "warm sunlight",
+      "breezy",
+      "quiet",
+      "minimalist",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -75,39 +77,48 @@
     ],
     "timeOfDay": "afternoon",
     "title": "甘露寺蜜璃 · 蝶屋敷长凳旁的午后微风",
-    "animaCaption": "She sits on a polished wooden bench inside a sunlit timber room, bracing one hand on the plank and touching her cheek while looking off-camera toward the floor. A small brass fastener, a lacquered comb box, and dried herbs rest nearby. Stray petals, an askew floor cushion, and a porcelain dish dot the cedar boards. Paper shoji screens glow on the left, wooden pillars frame a hanging scroll on the right, and garden foliage softens behind her. Honey sunlight meets cool wood shadows in a candid angled shot.",
+    "animaCaption": "She sits gracefully on a warm wooden bench in a sunlit Japanese changing corridor, bracing one hand on the smooth surface while touching her cheek lightly and glancing down toward the floor. Soft light filters gently through upper shoji grid screens. An open window showing fresh maple foliage frames the right edge above sunlit hinoki planks below. Golden afternoon warmth balances crisp garden greens in a gentle vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.9,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "lacquered comb box and small porcelain dish on low chest",
+        "caption": "bright afternoon light diffusing gently across white paper shoji lattices",
         "bbox": [
-          0.58,
-          0.7,
-          0.8,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "translucent shoji paper screens filtering soft afternoon sun",
+        "caption": "an open wooden garden window framing swaying emerald maple leaves",
         "bbox": [
-          0.09,
-          0.04,
-          0.68,
-          0.26
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "polished wooden bench end with stray blossom petals",
+        "caption": "a folded pale bamboo towel resting cleanly along the bench corner",
         "bbox": [
-          0.68,
-          0.14,
-          0.92,
-          0.36
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth sunlit hinoki floorboards streaked with soft diagonal shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

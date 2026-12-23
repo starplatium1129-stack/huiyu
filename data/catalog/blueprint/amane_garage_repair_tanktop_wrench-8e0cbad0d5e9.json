@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_garage_repair_tanktop_wrench",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1179,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amane_garage_repair_tanktop_wrench",
     "title": "周防天音 · 铁工车库的机油与微光",
@@ -19,7 +19,7 @@
     "action": "单膝跪在水泥地垫上，手持钢制扳手专注调试重型机车引擎侧盖，额角带着细腻汗珠",
     "timeOfDay": "下午",
     "lighting": "高照度暖白工作射灯与金属扳手、发动机的高光反光",
-    "camera": "low-angle three-quarter framing, warm industrial workshop light",
+    "camera": "竖构图偏左低角度侧拍，右侧展开重型机车油箱、工具墙与工业吊灯暖光",
     "mood": "性感专注",
     "sceneTags": [
       "garage",
@@ -32,70 +32,85 @@
       "hair_rings",
       "large_breasts"
     ],
-    "promptProse": "Kneeling on one knee over a rubber service mat beside a hoisted custom motorcycle, she leans forward intently toward the exposed chrome engine block. One steady hand turns a heavy steel wrench against a hex bolt while her other fingers brace lightly against the cool steel frame. Her gaze stays completely fixed on the gleaming gears and copper hoses, brow slightly furrowed with absorbed mechanical concentration and a faint sheen of sweat at her temple. Warm hanging cage lamps cast directional golden pools across brick walls, pegboard tool racks, oil cans, and dusty floorboards. Cool late-afternoon light slips through a high shuttered garage window, cutting sharp rims along metallic surfaces and tire treads.",
+    "promptProse": "She kneels squarely on one knee atop a rubberized garage mat, gripping a steel wrench carefully with both hands to adjust a heavy motorcycle engine cover while a faint sheen of perspiration dusts her temple. Above her, a dark enamel industrial pendant lamp throws focused golden beams downward across exposed steel roof trusses. To the right, gleaming chrome engine fins and a sturdy red steel tool cabinet fill the workshop flank with authentic mechanical depth. Along the bottom foreground, textured concrete flooring and the durable repair mat anchor her focused hands-on stance. Warm tungsten garage light contrasts sharply against cool slate workshop shadows in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "vintage repair garage",
-      "industrial brick wall",
-      "custom motorcycle",
-      "exposed engine block",
+      "private garage",
+      "afternoon",
+      "industrial workshop",
+      "kneeling",
+      "holding wrench",
       "steel wrench",
-      "one knee kneeling",
-      "rubber service mat",
-      "focused downward gaze",
-      "sweat sheen",
-      "pegboard tool rack",
-      "hanging cage lamp",
-      "amber workshop light",
-      "metal oil cans",
-      "tire treads",
-      "shuttered high window",
-      "cool rim light",
-      "copper hoses",
-      "chrome bolts",
-      "authentic clutter",
-      "low angle framing",
-      "three quarter composition",
-      "tactile metal",
-      "determined mood",
-      "deep shadows",
-      "warm industrial tone"
+      "motorcycle engine",
+      "focused expression",
+      "off-camera gaze",
+      "light sweat",
+      "enamel pendant lamp",
+      "exposed trusses",
+      "chrome highlights",
+      "red tool cabinet",
+      "concrete floor",
+      "rubber mat",
+      "warm tungsten light",
+      "cool slate shadows",
+      "hands-on work",
+      "mechanical texture",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "vintage garage",
+      "warm-cool contrast",
+      "gritty realism",
+      "authentic mood",
+      "grease smudges",
+      "cinematic workshop"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She kneels on one knee beside a custom motorcycle inside a vintage industrial repair garage, working carefully on the exposed engine block. Holding a sturdy steel wrench against a bolt, she focuses downward with calm determination and a faint glistening sheen on her brow. Hanging cage lamps cast warm amber highlights over red brick walls, organized pegboard tools, rubber oil mats, and thick tire treads. Pale daylight filters through a high slatted window in the upper corner, balancing the deep oil-stained shadows. The low three-quarter framing emphasizes authentic workshop grit and focused craftsmanship.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "An authentic vertical workshop portrait frames her kneeling on one knee on a garage mat, gripping a steel wrench intently as she tunes a heavy motorcycle engine. Her focused eyes stay locked off-camera on the chrome side cover, faint perspiration glistening delicately near her brow. Overhead enamel pendant light washes warm gold down across exposed beams and a right-side steel tool cabinet. Weathered concrete flooring grounds the lower composition under rich warm-cool contrast and shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.22,
-      0.9,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "custom motorcycle with exposed chrome engine block",
+        "caption": "industrial enamel pendant lamp casting warm golden beams across rafters",
         "bbox": [
-          0.28,
-          0.42,
-          0.92,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "heavy steel wrench tightened against engine bolt",
+        "caption": "heavy vintage motorcycle engine casing gleaming with chrome highlights",
         "bbox": [
-          0.44,
-          0.44,
-          0.58,
-          0.62
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "pegboard wall rack lined with workshop tools",
+        "caption": "rolling red steel tool cabinet lined cleanly with metal drawers",
         "bbox": [
-          0.06,
-          0.04,
-          0.52,
-          0.36
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "textured concrete garage floor mat marked with faint grease smudges",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

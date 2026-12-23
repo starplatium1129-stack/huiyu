@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3173,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tokisaki_kurumi_swimsuit_allure",
     "characterId": "tokisaki_kurumi",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "Rusted iron lantern above wooden stool and ledger",
+        "caption": "Rusted iron lantern above wooden stool",
         "bbox": [
           0.54,
           0.04,

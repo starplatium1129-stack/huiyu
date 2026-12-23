@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_bed_pov_surrender",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 493,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aisha_greyrat_r18_bed_pov_surrender",
     "title": "爱夏 · 锦衾夜半的静谧倚靠",
@@ -14,9 +14,9 @@
     "timeOfDay": "深夜",
     "lighting": "低照度暖黄烛光自床头柜漫开，深木色床帷阴影深沉温和",
     "mood": "温存、恬静、微醺柔和的深夜氛围",
-    "camera": "低角度侧前方广角取景，浅景深凸显被褥纹理与远端纱帘，宽画幅",
+    "camera": "竖构图微低侧拍，收拢高耸木柱帷帐、蓬松枕被与床畔烛光暖影",
     "category": "成人",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "adult_only",
       "pov",
@@ -32,34 +32,40 @@
       "lamp"
     ],
     "description": "深夜的主卧安静柔和，她侧身倚靠在蓬松的白色羽绒枕间，视线偏转望向床边晃动的烛影，指尖轻拢被角。",
-    "promptProse": "She lounges sideways among rumpled white pillows on the wide canopy bed, looking off to the side toward a flickering brass candlestick on the nightstand. A soft quilted blanket pools across the mattress beside a carved wooden headboard and a draped sheer canopy. An open leather-bound journal, a half-filled glass of water, and scattered dried flower petals rest near the bedside corner. On the left, heavy timber bedposts frame an arched stone hearth, while on the right tall leaded windows reveal a quiet garden in the dark background. Warm candlelight contrasts against cool midnight shadows as the sheer curtain sways gently, shot from a low-angle three-quarter wide view with shallow depth of field.",
+    "promptProse": "She reclines half-propped among plush bed pillows with one hand resting softly along the folded edge of a light quilt, turning her face peacefully toward flickering candlelight beside the bed. High above, carved mahogany canopy posts and sweeping sheer bed drapery frame the nocturnal chamber in graceful vertical height. Dark wood wainscoting and quiet shadowed corners envelop both sides, softened by delicate golden halos drifting outward from the bedside flame. Along the bottom foreground, embroidered cream pillow folds meet a gleaming brass candlestick perched securely on a dark walnut nightstand. Warm dancing candlelight balances cool midnight indigo shadows in a candid vertical perspective rendered with shallow depth of field.",
     "promptTokens": [
-      "lounging on bed",
-      "looking to the side",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "classic bedroom",
+      "four-poster bed",
+      "late night",
+      "reclining",
+      "plush pillows",
+      "hand on quilt",
       "off-camera gaze",
-      "canopy bed",
-      "white pillows",
-      "soft quilted blanket",
-      "carved wooden headboard",
-      "sheer canopy",
+      "side profile",
+      "mahogany canopy",
+      "draped linen",
       "brass candlestick",
       "flickering candle",
-      "leather-bound journal",
-      "glass of water",
-      "dried flower petals",
-      "timber bedposts",
-      "arched stone hearth",
-      "leaded windows",
-      "night garden",
-      "candlelight",
-      "midnight shadows",
-      "lighting contrast",
-      "swaying curtain",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "intimate bedroom"
+      "embroidered pillow",
+      "walnut nightstand",
+      "dark wainscoting",
+      "warm candlelight",
+      "cool indigo shadows",
+      "quiet rest",
+      "serene expression",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "intimate warmth",
+      "classic manor",
+      "rich wood grain",
+      "gentle glow",
+      "peaceful night",
+      "warm-cool contrast",
+      "cinematic interior"
     ],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -75,38 +81,38 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She lounges sideways among white pillows on the canopy bed, looking to the side at a flickering brass candlestick. A soft quilted blanket pools beside the carved wooden headboard and a draped sheer canopy. An open leather journal, a glass of water, and dried flower petals add everyday evening clutter. Timber bedposts frame an arched hearth on the left, while tall leaded windows face a dark garden on the right background. Warm candlelight contrasts with cool midnight shadows as curtains sway slightly in a low-angle three-quarter wide shot.",
+    "animaCaption": "A peaceful vertical portrait captures her reclining softly against plush pillows inside a classic four-poster bed, one hand resting along the edge of a light quilt. Her head turns calmly off-camera toward the gentle warmth of a bedside candlestick. Above, carved mahogany canopy rails and airy draped linen rise into shadowed ceiling height. Soft embroidered cream pillows and glowing brass candlelight anchor the lower plane under rich warm-cool nocturnal contrast and shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.85,
-      0.72
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "flickering brass candlestick and glass of water",
+        "caption": "carved dark mahogany canopy bed frame draped with airy linen",
         "bbox": [
-          0.46,
-          0.74,
-          0.82,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "arched stone hearth on the far left wall",
+        "caption": "fluffed embroidered cream pillow indented beneath warm candlelight",
         "bbox": [
-          0.18,
-          0.02,
-          0.78,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall leaded window facing dark garden",
+        "caption": "brass bedside candlestick casting gentle flickering amber glow",
         "bbox": [
-          0.06,
-          0.74,
-          0.44,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

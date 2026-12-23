@@ -1,95 +1,105 @@
 {
   "kind": "blueprint",
   "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2584,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
     "title": "神尾观铃 · 蝉鸣缘侧的恐龙与午后",
     "category": "日常陪伴",
     "outfitId": "dinosaur_home_tshirt",
     "description": "蝉声起伏的夏日木质缘侧上，她盘腿坐在阴凉檐廊边，怀里紧紧抱着一只胖乎乎的恐龙毛绒玩偶，侧头眯起双眼望向洒满阳光的庭院风铃。",
-    "location": "traditional wooden Japanese engawa porch overlooking sunlit yard with fluttering wind chime",
+    "location": "沐浴夏日蝉鸣的日式木质缘侧廊板",
     "action": "盘坐在阴凉的木质缘侧廊板上，双臂环抱着柔软的恐龙玩偶打了个小哈欠，偏头望向阳光下轻轻摇曳的玻璃风铃。",
     "timeOfDay": "下午",
     "lighting": "灼亮清透的夏日下午日光洒满庭院草坪，缘侧檐下保留凉爽的深木色阴影。",
-    "camera": "略低斜侧广角构图，透过风铃与垂帘自然望向明亮庭院。",
+    "camera": "竖屏略低斜拍抓拍，借风铃与垂帘自然望向明亮庭院",
     "mood": "慵懒、盛夏、怀旧",
-    "promptProse": "She sits cross-legged on the cool wooden planks of a traditional engawa porch, hugging a large plump green dinosaur plush while looking out to the side toward a sunlit garden yard and fluttering glass wind chime. A frosted pitcher of barley tea, two clear drinking glasses, and a hand-held paper fan rest on a small slatted tray beside her. Faint water rings, a stray wooden clothespin, and drifting dandelion fluff speckle the sun-baked edge of the veranda. Open sliding glass doors line the left edge, lush summer bamboo borders the right garden fence, and bright white cumulus clouds tower over the distant neighborhood background. Blazing afternoon sunlight contrasts crisp porch shade as summer breeze lifts the chime ribbon in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits cross-legged along the cool shaded veranda planks, hugging a plump soft dinosaur plushie close between her arms while stifling a sleepy yawn and glancing sideways toward a swaying glass wind chime. Overhead, rolled bamboo blinds hang beneath dark wooden eaves bordering a dazzling expanse of midsummer sunlight. To the left, sunlit green maple leaves dance vibrantly beside a dangling painted wind bell catching crisp sky reflections. Below her folded legs, polished cedar floorboards align neatly over smooth gray stepping stones embedded in bright warm gravel. Cool shaded wood contrasts radiant green summer glare in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged",
-      "hugging plush",
-      "looking out",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "engawa",
+      "japanese porch",
+      "summer",
+      "daylight",
+      "sitting",
+      "cross-legged",
       "dinosaur plush",
-      "wooden engawa",
-      "glass wind chime",
-      "barley tea pitcher",
-      "clear glasses",
-      "paper fan",
-      "wooden tray",
-      "water rings",
-      "sliding glass doors",
-      "sunlit garden",
-      "bamboo fence",
-      "cumulus clouds",
-      "summer sky",
-      "blazing sunlight",
-      "cool eaves shade",
-      "high contrast",
-      "gentle breeze",
-      "nostalgic summer",
-      "traditional house",
-      "photo background",
-      "realistic wood",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "peaceful afternoon"
+      "hugging plush",
+      "yawning",
+      "sleepy",
+      "looking away",
+      "wind chime",
+      "glass bell",
+      "bamboo blinds",
+      "wooden eaves",
+      "maple leaves",
+      "bright garden",
+      "cedar floorboards",
+      "stepping stones",
+      "warm gravel",
+      "cool porch shade",
+      "summer glare",
+      "nostalgic",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "animaCaption": "Sitting cross-legged on a shaded wooden engawa porch, she hugs a large green dinosaur plush while looking out toward a sunlit yard and glass wind chime. A pitcher of barley tea, two glasses, and a paper fan sit on a small wooden tray. Faint glass rings and sun-warmed wood grain detail the quiet porch ledge. Sliding doors frame the left, green bamboo lines the right, and summer clouds tower across the rear sky. Bright sunlight meets cool eaves shade as wind stirs the chime in a low-angle candid wide shot.",
+    "animaCaption": "She rests cross-legged upon cool timber porch boards, cuddling a soft plush dinosaur close while giving a gentle yawn and turning sideways toward a sunlit chime. Rolled bamboo blinds hang softly beneath wooden eaves overhead. Bright swaying leaves and a painted glass bell glow cheerfully down the left edge. Warm gravel and stepping stones anchor this breezy vertical summer afternoon portrait. Cool porch shadow balances radiant green sunlit foliage beyond the wooden eaves in a peaceful vertical candid framing with shallow depth of field.",
     "characterId": "kamio_misuzu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
+      0.19,
       0.3,
-      0.89,
-      0.63
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "clear pitcher of iced barley tea with glasses on wooden tray",
+        "caption": "rolled bamboo blinds suspended softly beneath dark cedar eaves",
         "bbox": [
-          0.64,
-          0.64,
-          0.88,
-          0.86
-        ]
-      },
-      {
-        "caption": "glass summer wind chime with paper strip hanging from eaves",
-        "bbox": [
-          0.1,
-          0.72,
-          0.36,
-          0.86
-        ]
-      },
-      {
-        "caption": "open wooden sliding door frame along the shaded left edge",
-        "bbox": [
-          0.02,
           0.01,
-          0.78,
-          0.21
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "painted glass wind chime shimmering beside bright maple leaves",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit garden foliage glowing strongly behind crisp porch rail",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth gray stepping stones laid cleanly across sunlit gravel",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

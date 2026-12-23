@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_r18_stage_room_alone",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 959,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "天窗日光下俯身扶台回眸",
+    "action": "屈身俯扶着舞台前缘低矮木台边沿，轻盈偏首回眸露出温柔浅笑，目光柔和望向天窗侧光",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot",
+    "camera": "横向宽幅自然光舞台构图，天窗暖金光柱穿透静谧剧场与深蓝暗部对比，空排椅柔焦虚化",
     "category": "成人",
     "characterId": "hoshino_ai",
     "coverageTags": [],
@@ -17,33 +17,45 @@
     "id": "hoshino_ai_r18_stage_room_alone",
     "kreaStyleHint": "",
     "lighting": "天窗日光从舞台侧上方落下，在紫色衣料和白袜上留下柔和明暗",
-    "location": "独占剧场舞台",
+    "location": "白昼天窗阳光洒满的独占剧场空舞台",
     "mood": "俏皮反差",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "purple_stage_leotard",
-    "promptProse": "Ai, in a purple bunny costume with a pink heart clasp and sheer white stockings, braces both hands on the stage edge and winks back. Daylight from the theater skylight falls from the upper side, leaving soft light and shade across the purple fabric, white stockings and stage floor.",
+    "promptProse": "She leans lightly forward resting both open palms calmly along the polished wooden edge of a low stage platform, turning her head smoothly sideways over her shoulder with a soft radiant smile aimed off-frame. Smooth scuffed floorboards gleam brightly inside a dramatic circular shaft of golden sunlight piercing steadily down from high overhead skylights. Thick matte crimson velvet stage curtains hang softly in deep vertical folds flanking the hushed sunlit timber wings. Out beyond the illuminated stage edge, stepped rows of empty shadowed theater seats vanish gradually into serene slate-blue darkness. Warm golden skylight beams sculpt her quiet charm against cool theater shadows, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "cowboy shot",
-      "slightly high angle",
-      "purple leotard",
-      "bunny costume",
-      "rabbit ears",
-      "bunny tail",
-      "front zipper",
-      "pink heart clasp",
-      "sheer white stockings",
+      "1girl",
+      "solo",
       "leaning forward",
-      "hands on stage edge",
+      "hands on wooden edge",
       "looking back",
-      "wink",
-      "theater stage",
-      "skylight",
-      "daylight",
-      "side lighting"
+      "looking over shoulder",
+      "looking away",
+      "gaze away",
+      "gentle smile",
+      "empty theater",
+      "wooden stage",
+      "skylight sunbeam",
+      "dust motes",
+      "crimson velvet curtain",
+      "empty theater seats",
+      "quiet wings",
+      "daytime",
+      "dramatic sunlight",
+      "warm golden beam",
+      "cool slate shadows",
+      "warm-cool contrast",
+      "serene solitude",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "stage",
@@ -59,7 +71,42 @@
       "daylight"
     ],
     "timeOfDay": "白天",
-    "title": "星野爱 · 剧场阳光舞台兔女郎",
-    "animaCaption": "Bracing both hands on the stage edge, she leans forward in her purple bunny leotard and sheer white stockings, looking back with a playful wink. Daylight from the theater skylight falls softly across her silhouette."
+    "title": "星野爱 · 剧场天窗下的舞台回眸",
+    "animaCaption": "She leans forward gently across the timber edge of a quiet empty stage, bracing both palms smoothly while turning sideways with a serene luminous smile off-frame. Golden dust motes drift slowly inside a wide sunbeam pouring down from overhead skylights. Heavy crimson velvet drapes fall gracefully along the dark side wings of the hall. Stepped rows of empty theater seats recede peacefully into cool slate-blue gloom. Warm sunlit brilliance balances deep cool shadows in candid horizontal framing with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy crimson velvet stage curtain",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "diagonal golden skylight sunbeam shaft",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "stepped shadowed empty theater seats",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

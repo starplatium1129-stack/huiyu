@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3334,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ubel_frieren_lingerie_whisper",
     "characterId": "ubel_frieren",
@@ -14,7 +14,7 @@
     "location": "夜雾升腾、菌光点点的古代魔法遗迹断桥",
     "timeOfDay": "一等魔法使考试过后的午夜",
     "lighting": "深渊底部浮起清冷青绿荧光，与高处清冽月光交织，在旧石砖上刻出锐利轮廓",
-    "camera": "桥侧低角度对角线仰拍，将断桥裂口与雾气深渊纳入景深，强化危险又冷静的美感",
+    "camera": "竖构图桥侧低角度对角线仰拍，将断桥裂口与雾气深渊纳入景深",
     "mood": "神秘、从容、暗藏锋芒的午夜气息",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午夜薄雾笼罩的古老遗迹断桥上，她悠然侧坐在残破石墙边沿，垂眼轻抚膝旁长杖的冷冽锋缘，目光斜望向桥下莹莹微光。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,40 @@
       "side_view"
     ],
     "promptTokens": [
-      "perched",
-      "stone parapet",
-      "ancient stone bridge",
-      "looking away",
-      "off-camera gaze",
-      "long staff",
-      "rune shard",
-      "leather pouch",
-      "cracked masonry",
-      "moss tufts",
-      "lichen patterns",
-      "ivy arches",
-      "misty abyss",
-      "bioluminescent fungi",
-      "ruined towers",
-      "midnight sky",
-      "moonlight",
-      "cyan luminescence",
-      "drifting fog",
-      "high contrast",
-      "mysterious mood",
-      "fantasy ruins",
-      "low angle",
-      "diagonal framing",
-      "candid shot",
+      "1girl",
+      "solo",
+      "perched sideways",
+      "crumbling stone wall",
+      "touching wooden staff",
+      "dangling legs",
+      "looking into mist",
+      "cool detached gaze",
+      "ancient ruined bridge",
+      "broken stone arches",
+      "midnight starry sky",
+      "pale drifting fog",
+      "ivy draped pillar",
+      "bioluminescent teal glow",
+      "mossy bridge pier",
+      "cracked stone flagstones",
+      "glowing night spores",
+      "cool silver moonlight",
+      "mysterious chasm",
+      "eerie serene mood",
+      "vertical composition",
+      "low oblique angle",
+      "candid framing",
       "shallow depth of field",
-      "cinematic atmosphere",
-      "quiet tension"
+      "blurred background",
+      "photo background",
+      "soft mist bokeh",
+      "weathered limestone",
+      "calm danger vibe",
+      "fantasy night"
     ],
     "negativeTokens": [],
-    "promptProse": "Perched casually atop a weathered parapet wall of the ancient stone bridge, she turns her gaze downward away from the camera toward faint glowing mist rising from the chasm while lightly brushing her fingertips along the flat edge of a long staff resting across her lap. Beside her on the cracked masonry sit a chipped stone lantern housing, a leather-bound field pouch, and a weathered stone shard etched with faded runes. Drifting moss tufts, crumbling pebble debris, and damp lichen patterns texture the uneven ledge beneath her hands. Broken arches draped in ivy dominate the left side, a vast misty abyss flecked with bioluminescent fungi drops away on the right, and ruined tower silhouettes pierce a cloud-streaked midnight sky in the background. Pale moonlight collides with cyan chasm luminescence as fine night fog curls past a low diagonal candid angle.",
-    "animaCaption": "Perched along a weathered parapet of an ancient ruined bridge, she gazes off-camera down into luminous fog while lightly tracing the edge of a long staff across her lap. A chipped lantern housing, field pouch, and rune-etched stone shard sit on the cracked ledge. Moss tufts, crumbled pebbles, and lichen texture the damp stone. Ivy-draped arches stand left, a glowing abyss drops right, and ruined towers pierce the cloudy sky behind. Cool moonlight collides with cyan chasm glow as mist drifts across a low diagonal candid frame.",
+    "promptProse": "She perches casually sideways along the crumbling parapet of an ancient ruined stone bridge, dangling her feet gently over the mossy drop while brushing one hand carelessly against her resting wooden staff and gazing thoughtfully into the misty night chasm. High above, broken weathered stone arches climb upward against drifting pale moonlit fog beneath a deep midnight sky speckled with stars. Along the left side, fractured limestone pillars draped in thick ivy catch faint eerie bioluminescent teal glow rising softly from damp crevices. To the right flank, swirling canyon mist conceals distant mossy bridge piers gleaming faintly in cool silver moonlight. Below, cracked mossy flagstones crumble softly toward pale glowing night spores, captured vertically from a low oblique candid angle with shallow depth of field.",
+    "animaCaption": "Perched calmly on the low crumbling wall of an ancient ruined bridge at midnight, she carelessly brushes her wooden staff while gazing thoughtfully into rising misty depths below. Broken stone arches silhouette dramatically against starry night clouds high overhead. Ivy-draped limestone pillars frame the left flank opposite distant glowing chasm fog to the right. Cool silver moonlight blends subtly with pale teal spore glow in a low vertical candid shot with soft bokeh and shallow depth of field.",
     "nsfwTokens": [
       "black dress",
       "halterneck",
@@ -84,37 +86,46 @@
     "nsfwProse": "She wears a body-hugging sheer inky-black halter mini slip with a deep plunging neckline, jagged raw hemline, and daring asymmetrical side cutouts.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.88,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "ivy-draped ancient broken stone arches",
+        "caption": "broken ancient stone bridge arch against starry moonlit sky",
         "bbox": [
-          0.04,
-          0.02,
-          0.72,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "a misty chasm glowing with tiny bioluminescent fungi",
+        "caption": "fractured ivy draped limestone pillar glowing faintly pale teal",
         "bbox": [
-          0.36,
-          0.68,
-          0.94,
-          0.98
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "a chipped stone lantern and rune shard on the wall",
+        "caption": "swirling pale chasm mist hiding distant mossy bridge pier",
         "bbox": [
-          0.58,
-          0.08,
-          0.86,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "cracked mossy stone bridge flagstones dotted with glowing spores",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

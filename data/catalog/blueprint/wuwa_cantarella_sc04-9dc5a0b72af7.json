@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3404,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜倚在海底长廊大理石长凳上，抬手轻贴弧形玻璃幕墙凝望发光水母",
     "adult": false,
@@ -80,7 +80,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Luminous translucent jellyfish and swaying kelp drifting just behind the thick curved underwater glass wall on the left.",
+        "caption": "Luminous translucent jellyfish on the left.",
         "bbox": [
           0.06,
           0.02,
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "Open illustrated marine book, folded hand fan, and faceted crystal vial resting on the dark marble bench.",
+        "caption": "Open illustrated marine book resting on the dark marble bench.",
         "bbox": [
           0.64,
           0.68,

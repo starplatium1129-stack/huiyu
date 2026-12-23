@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_silver_armor_cloud_gap",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3941,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "ikaros_silver_armor_cloud_gap",
     "characterId": "ikaros",
@@ -12,29 +12,48 @@
     "title": "伊卡洛斯 · 云层打开的片刻",
     "category": "天空巡行",
     "description": "伊卡洛斯在云层断口上空停住，双翼展开，把身体稳在风里。她低头辨认云下露出的水面，晨光沿着银色胸甲和翼尖滑过。画面从她身后略侧拍，翼下能看见远处一小块蓝。",
-    "location": "高空云层的断口",
-    "action": "悬停后张开双翼，低头确认云缝下的水面",
+    "location": "高空云海边缘的浮石观景台",
+    "action": "屈腿坐在高处石栏内侧边缘，一手轻扶石柱保持平衡，低头凝望云缝下方微亮的海面",
     "timeOfDay": "清晨",
     "lighting": "云边逆光与银甲反射",
-    "camera": "majestic back-side high-altitude full-body aerial angle framing outstretched feathered wings against sunlit cloud opening",
+    "camera": "平视偏高宽画幅取景，云雾前景柔化，浅景深",
     "mood": "空旷",
     "promptTokens": [
+      "1girl",
       "solo",
-      "hovering high above clouds",
-      "outstretched feathered wings",
-      "silver armor",
-      "left-eye visor edge",
-      "looking down through cloud gap at distant water",
-      "bright morning sunlight",
-      "from behind",
-      "three-quarter back view",
-      "aerial view",
+      "horizontal composition",
+      "wide shot",
+      "high angle",
+      "sitting",
+      "perched",
+      "hand on stone",
       "looking down",
-      "full body",
-      "depth of field"
+      "looking away",
+      "quiet expression",
+      "side profile",
+      "stone parapet",
+      "limestone ledge",
+      "cloud sea",
+      "cumulus clouds",
+      "cirrus wisps",
+      "cloud gap",
+      "ocean glimmer",
+      "high altitude",
+      "morning mist",
+      "dawn light",
+      "peach highlights",
+      "cerulean sky",
+      "expansive view",
+      "airy atmosphere",
+      "warm cool contrast",
+      "cinematic",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Seen from a soaring back-side aerial full-body perspective high above breaking morning clouds, Ikaros hovers steadily on outstretched feathered wings in sunlit silver armor looking down toward a bright glimpse of water below.",
-    "animaCaption": "Seen from a soaring back-side aerial full-body angle high above sunlit morning clouds, she hovers steadily on wide outstretched wings gazing down at a bright patch of sea through the cloud break.",
+    "promptProse": "She perches carefully on a broad limestone parapet overlooking a sweeping sea of clouds, steadying her palm against the weathered stone ledge while looking down through a bright gap. Thick silver cumulus banks curl softly beside pale cirrus wisps drifting below the high vantage point. Far beneath the opening, sunlit ocean currents gleam like faint blue glass between shadowed cloud valleys. Crisp dawn light brushes the upper ridges of the rolling cloud deck under an expansive pale cerulean sky. Cool high-altitude blue tones meet warm peach sunrise highlights in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Perched calmly on a wide stone parapet high above the clouds, she steadies one hand against the ledge and gazes downward through an open break in the mist. Billowing silver clouds drift slowly across the glowing horizon while a sliver of blue sea glimmers far below. Soft peach dawn radiance warms the upper cloud crests beneath a clear pale morning sky. Warm sunrise highlights contrast with cool atmospheric blues in a wide horizontal shot with blurred distance.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -45,7 +64,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x1024",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "flying",
       "above_clouds",
@@ -57,6 +76,41 @@
       "three_quarter_view",
       "looking_down",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing cumulus bank",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "pale sea gap",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "peach dawn sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

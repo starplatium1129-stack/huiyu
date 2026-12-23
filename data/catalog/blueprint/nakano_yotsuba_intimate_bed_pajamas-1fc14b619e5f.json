@@ -1,92 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_intimate_bed_pajamas",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1966,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_yotsuba_intimate_bed_pajamas",
     "title": "中野四叶 · 毛毯裹紧的雨夜依偎",
     "outfitId": "cozy_cotton_loungewear",
     "category": "私密温存",
     "description": "雨声轻叩窗棂的夜晚，温馨的和室榻榻米房间里，她蜷坐在厚实被褥一角轻轻拽紧毛毯，神色害羞而依恋。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "温暖静谧的和室榻榻米卧室",
     "action": "蜷坐在铺开的柔软毛毯里双手攥住毯角，微微侧首望向落着雨珠的木框纸窗。",
     "timeOfDay": "night",
     "lighting": "低矮和纸落地灯散发出昏黄暖光，窗外夜雨映射冷青色微光",
-    "camera": "略低角度斜侧近景，以被褥与矮几前景营造包裹感",
+    "camera": "vertical cozy rainy night tatami framing using blurred low table and warm quilted blanket",
     "mood": "安心、害羞、雨夜独处的温存",
-    "promptProse": "She curls up on a thick woven futon spread across tatami mats, pulling a soft folded blanket tightly around her shoulders while turning her gaze toward the rain-streaked window off-camera. A plump cotton pillow, a low wooden floor lamp glowing through textured paper, and a small lacquered tray holding a lidded teacup sit within easy reach. An open paperback novel turned face down, a wooden tissue box, headphones, and stray cushions clutter the woven mat. To the left sliding shoji panels catch faint silhouettes of wet garden foliage, to the right a low wooden bookshelf leans against plaster walls, and in the background a folded wooden screen softens the room corner. Soft amber lamplight contrasts with cool slate-blue rainlight gliding down the glass panes as raindrops shimmer outside, captured from a candid low-angled perspective with gentle depth blur.",
+    "promptProse": "She sits tucked comfortably inside a thick plush blanket spread across woven mats, gripping both soft corners loosely near her chin while tilting her head curiously toward rain-streaked glass panes. High overhead, slim wooden window mullions frame tiny glistening raindrops glowing dimly against cool midnight sky. Along the bottom left, soft fleece folds mound warmly beside woven pale straw matting. To the lower right, a compact low wooden table holds an amber ceramic mug catching faint evening reflections. Warm amber interior comfort balances crisp rainy twilight blues in a snug vertical candid view with soft shallow depth of field.",
     "promptTokens": [
-      "curled up sitting",
-      "hugging blanket",
-      "looking at window",
-      "off-camera gaze",
-      "shy gentle expression",
-      "tatami bedroom",
-      "thick floor futon",
-      "plump cotton pillow",
-      "paper floor lamp",
-      "lacquered tea tray",
-      "lidded teacup",
-      "open paperback book",
-      "wooden tissue box",
-      "headphones",
-      "floor cushions",
-      "shoji sliding door",
-      "rain-streaked window",
-      "low wooden bookshelf",
-      "folding screen",
+      "1girl",
+      "solo",
+      "curled sitting",
+      "holding blanket",
+      "looking away",
+      "curious expression",
       "rainy night",
-      "warm amber glow",
-      "cool blue rainlight",
-      "soft shadows",
-      "cozy intimate mood",
-      "candid angled framing",
+      "raindrops on window",
+      "tatami bedroom",
+      "fleece blanket",
+      "wooden window",
+      "low table",
+      "ceramic mug",
+      "warm amber lamp",
+      "cool rainy blue",
+      "cozy shelter",
+      "quiet evening",
+      "soft folds",
+      "woven straw mat",
+      "peaceful comfort",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "quiet atmosphere",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "gentle mood",
+      "warm interior",
+      "night rain",
+      "snug stillness"
     ],
     "negativeTokens": [],
-    "animaCaption": "She curls onto a thick tatami futon, gripping the edge of a soft blanket while glancing sideways toward the rain-streaked window. A plump pillow, a low paper floor lamp, and a lacquered tray with a teacup rest nearby. A face-down paperback book, a wooden tissue box, headphones, and extra cushions scatter across the mat. Sliding shoji panels mark the left wall, a low bookshelf sits on the right, and a folding screen frames the dim background corner. Warm amber lamplight contrasts with cool blue rainlight and glistening raindrops from a candid low-angled shot.",
+    "animaCaption": "She curls warmly inside a soft fleece blanket on quiet tatami flooring, clutching rounded blanket corners gently while turning to watch raindrops trail down dark wooden windows. Beads of water shimmer softly across night glass high above her. Plush folded fleece and a low wooden table holding a ceramic mug frame the bottom corners cleanly. Golden lamp comfort contrasts cool wet indigo hues in a peaceful vertical composition featuring softly blurred room depth. Steady raindrops trace fine silver streaks down wooden glass frames beyond the cozy indoor warmth.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "characterId": "nakano_yotsuba",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.9,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing low wooden paper floor lamp casting warm amber light on the left",
+        "caption": "wooden lattice paper window dotted brightly by glistening night raindrops",
         "bbox": [
-          0.34,
+          0.01,
           0.04,
-          0.8,
-          0.24
-        ]
-      },
-      {
-        "caption": "lacquered tray with a lidded ceramic teacup resting on the tatami mat",
-        "bbox": [
-          0.68,
-          0.68,
-          0.92,
-          0.92
-        ]
-      },
-      {
-        "caption": "rain-streaked shoji window panels along the upper background wall",
-        "bbox": [
-          0.06,
           0.16,
-          0.42,
-          0.74
+          0.96
+        ]
+      },
+      {
+        "caption": "thick soft fleece blanket bunched snugly over pale tatami mats",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low round wooden floor table holding a warm amber ceramic mug",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

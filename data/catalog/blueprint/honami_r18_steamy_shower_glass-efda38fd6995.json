@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_steamy_shower_glass",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1893,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "honami_r18_steamy_shower_glass",
     "characterId": "ichinose_honami",
@@ -16,42 +16,43 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "水汽弥漫的浴室磨砂玻璃门前，湿漉漉的粉金长发贴在白嫩如玉的双肩上。全裸的帆波单手按在泛着水雾的玻璃上，丰满柔润的饱满胸部紧贴着玻璃挤压出诱人弧度，水珠从腰窝滑落，眼波迷离地回眸娇啼——「不要光在外面看……进来……抱抱我嘛……」",
-    "action": "微倚在温热瓷砖壁旁，指尖轻抚凝满水珠的半透玻璃门，低垂目光静看滑落的水痕",
+    "action": "微倚在温热瓷砖壁旁，指尖轻抚凝满水珠的半透玻璃门，低垂目光静看滑落的水痕。",
     "location": "水汽氤氲的浴室磨砂玻璃移门内",
     "timeOfDay": "夜晚",
     "mood": "湿润痴缠",
     "lighting": "浴室顶灯穿透浓厚水雾与水珠折射的光芒",
-    "camera": "Atmospheric horizontal bathroom angle framed through misty frosted glass",
+    "camera": "竖构图隔着微透水雾平拍，纵向水痕与雾光自然层次分明，柔焦虚化背景瓷砖。",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning",
-      "hand on glass",
-      "looking down",
-      "serene expression",
-      "gentle profile",
-      "frosted glass",
-      "condensation",
-      "water droplets",
-      "steamy bathroom",
-      "rising mist",
-      "chrome fixture",
-      "ceramic tiles",
-      "warm amber light",
-      "diffused glow",
-      "night",
-      "wet hair",
-      "soft focus",
-      "layered haze",
-      "intimate mood",
-      "quiet atmosphere",
-      "horizontal framing",
-      "shallow depth of field",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "poetic stillness",
-      "warm reflections",
-      "muted shadows",
-      "dreamlike"
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "leaning on wall",
+      "looking down",
+      "fingertips on glass",
+      "quiet gaze",
+      "calm mood",
+      "serene posture",
+      "steamy bathroom",
+      "frosted glass door",
+      "water droplets",
+      "condensation streaks",
+      "ceramic tile",
+      "aluminum track",
+      "rising mist",
+      "porcelain ledge",
+      "slate floor tile",
+      "warm ceiling glow",
+      "cool glass reflection",
+      "soft mist",
+      "diffused light",
+      "evening quiet",
+      "soft focus",
+      "minimal interior"
     ],
     "sceneTags": [
       "shower",
@@ -69,48 +70,48 @@
       "low_angle",
       "looking_back"
     ],
-    "promptProse": "Late at night inside a quiet steamy glass shower enclosure, she rests lightly against the warm tiled corner wall beside a fogged sliding glass door. One gentle palm touches the condensation-slick surface as beads of clear water trace slow winding paths downward past her fingertips. Her serene, softened gaze stays calmly lowered toward the bright vertical trails glowing softly through the translucent mist rather than outward. Muted amber ceiling light diffuses smoothly across blurred ceramic tiles and a faint chrome fixture curving above the drifting haze. Delicate layers of vapor soften every boundary in the hushed space, capturing a quiet, poetic pause steeped in warmth and stillness.",
+    "promptProse": "Leaning gently against the warm ceramic tile wall, she touches the condensation-beaded sliding glass door lightly with her fingertips while lowering her gaze quietly toward the trailing water droplets. Along the upper edge, brushed aluminum door tracks meet soft clouds of warm vapor under recessed ceiling lights. Frosted glass textures soften her outline, dotted with sparkling vertical streaks of condensing moisture. In the lower left gleams a smooth wet porcelain ledge, while the lower right displays pale slate bathroom tiles catching diffused warm light. Warm diffused ceiling glow meets cool misty glass reflections in a vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She leans softly near a misty frosted glass shower door late at night inside a quiet, warmly lit bathroom. Resting one delicate hand against the condensation-covered pane, she watches slow clear droplets slide quietly downward past her fingers. Damp locks frame her calm, gentle profile while soft amber light glows diffusely through thick translucent ribbons of steam. Sleek chrome fixtures and pale stone tile lines recede smoothly behind the hazy glass boundary. Muted shadows and glowing water beads build an intimate, dreamy nocturnal atmosphere rich in quiet texture.",
+    "animaCaption": "She leans softly beside a warm ceramic bathroom wall, brushing her fingertips gently over a steamed sliding glass door while looking down peacefully at rolling droplets. Overhead, brushed aluminum door tracks dissolve into billowing warm mist lit by recessed ceiling lamps. Condensation streaks trace delicate vertical patterns down the frosted pane. A damp porcelain ledge rests in the lower left, balanced by muted slate floor tiles on the lower right. Warm steam glow contrasts with cool glass reflections in a vertical candid composition.",
     "nsfwTokens": [
       "pussy"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fogged sliding glass door beaded with water droplets",
+        "caption": "Brushed aluminum sliding door track wrapped in warm mist",
         "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.98,
-          0.56
-        ]
-      },
-      {
-        "caption": "sleek chrome shower fixture inside steamy corner",
-        "bbox": [
-          0.08,
-          0.68,
-          0.44,
-          0.9
-        ]
-      },
-      {
-        "caption": "warm glowing tiled wall fading into thick mist",
-        "bbox": [
-          0.22,
-          0.56,
-          0.96,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "Smooth damp porcelain corner ledge catching soft light",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Pale slate bathroom tiles reflecting diffused warm vapor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

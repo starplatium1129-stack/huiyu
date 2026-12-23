@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_bath_white_lace_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 241,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "jeanne_nsfw_bath_white_lace_solo",
     "title": "圣女贞德 · 圣泉岩洞的静夜祈祷",
@@ -15,7 +15,7 @@
     "action": "静坐于清澈圣泉的天然岩阶上，双手合十轻按胸前，眼帘微垂侧首望向水波映出的点点烛光",
     "timeOfDay": "深夜",
     "lighting": "岩壁龛内白烛散发出暖柔圣光，与岩洞上方洒入的银蓝月辉在清澈水面交融",
-    "camera": "略高斜侧广角抓拍，借前景水波光斑与岩洞拱顶营造庄严景深",
+    "camera": "竖屏略高斜侧抓拍，借前景水波光斑与岩洞拱顶营造庄严景深",
     "mood": "圣洁、静谧、庄严温柔",
     "sceneTags": [
       "cave",
@@ -27,43 +27,46 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She sits peacefully on a smooth wet stone ledge within a secluded cavern spring behind an old stone chapel, clasping her hands serenely before her heart while looking gently downward at floating candle reflections. Crystal-clear turquoise spring water, mossy granite walls, and delicate flickering white taper candles tucked in carved alcoves frame the sacred pool. A neatly folded linen cloth, a few fallen white lilies, and smooth river pebbles rest cleanly along a dry stone shelf nearby. An arched mossy opening reveals deep starry night sky on the left, a tiny trickle cascades gently down wet stone on the right, and shadowed vaulted rock rises quietly behind. Warm golden candle glow contrasts delicately against cool silver moonlight pouring through the cave roof as faint steam curls upward, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits serene upon a submerged natural rock step, pressing both hands gently together before her heart with lowered eyelids glancing aside at candlelight across the ripples. High above her head, the curved damp limestone vault of the quiet stone grotto gleams faintly with subtle mineral sheen. Along the lower left, tiny floating candles drift slowly on clear water casting quivering golden arcs. At the lower right, mossy gray stone ledges slope smoothly beneath the tranquil spring pool. Warm trembling candle halos illuminate cool sapphire water mist in a reverent vertical candid perspective with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting on stone ledge",
-      "clasped hands",
-      "looking down",
-      "serene prayer pose",
-      "cavern spring pool",
-      "clear turquoise water",
-      "warm water",
-      "mossy granite walls",
-      "white taper candles",
-      "carved stone alcoves",
-      "folded linen cloth",
-      "white lilies",
-      "river pebbles",
-      "mossy cavern arch",
-      "night stars",
-      "cascading water trickle",
-      "vaulted stone ceiling",
-      "sacred grotto",
-      "golden candle glow",
-      "silver moonlight",
-      "warm and cool contrast",
-      "rising mist",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "solemn peaceful mood"
+      "1girl",
+      "solo",
+      "sitting",
+      "hands clasped",
+      "eyes lowered",
+      "looking away",
+      "serene",
+      "grotto",
+      "cave",
+      "sacred spring",
+      "night",
+      "limestone vault",
+      "stone steps",
+      "clear water",
+      "ripples",
+      "floating candles",
+      "moss",
+      "mist",
+      "calm atmosphere",
+      "reverent",
+      "prayer",
+      "warm candlelight",
+      "cool blue",
+      "water reflection",
+      "soft bokeh",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -72,7 +75,7 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She sits serenely on a wet stone ledge inside a quiet cavern spring, clasping her hands gently while gazing downward at candlelit ripples. Clear spring water, mossy rock walls, and glowing white candles in small alcoves surround the sacred pool. A folded linen cloth, fallen white lilies, and smooth pebbles rest on a dry ledge beside her. A mossy cavern arch shows night stars on the left, a stream trickles right, and vaulted stone recedes behind. Golden candle glow meets cool silver moonlight as light mist drifts upward, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits calmly on carved stone steps inside a peaceful spring grotto, clasping her hands lightly near her chest while glancing aside at glowing water ripples. A damp vaulted natural limestone ceiling curves quietly overhead in soft deep cavern shadow. Floating wax candles illuminate the lower left surface beside mossy submerged rock tiers along the right edge. Gentle golden candle reflections meet cool blue cavern air in a reverent vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "white lace camisole",
       "wet clothes",
@@ -84,37 +87,37 @@
     ],
     "adultArtistHint": "",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "carved rock alcove holding flickering white taper candles",
+        "caption": "a curved damp limestone grotto vault dripping softly overhead",
         "bbox": [
-          0.18,
-          0.72,
-          0.64,
-          0.95
-        ]
-      },
-      {
-        "caption": "mossy cavern arch opening to deep starry night sky",
-        "bbox": [
+          0.01,
           0.04,
-          0.03,
-          0.62,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "dry rock ledge with folded linen cloth and white lilies",
+        "caption": "a cluster of floating beeswax candles drifting across rippling water",
         "bbox": [
-          0.64,
-          0.08,
-          0.94,
-          0.32
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth mossy stone pool steps disappearing beneath clear blue water",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

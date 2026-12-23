@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_bell_repair",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2848,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pramanix_arknights_bell_repair",
     "characterId": "pramanix_arknights",
@@ -12,11 +12,11 @@
     "title": "初雪 · 铃铛的新绳",
     "category": "泰拉日常",
     "description": "铃铛的旧绳磨出了毛边。初雪把新绳缓缓穿过小孔，确认结扣不会松开，才把它轻轻放回桌面。",
-    "location": "山中工坊",
-    "action": "为小铃铛穿上一条新绳",
+    "location": "午后山风清朗的木质山中工坊窗畔",
+    "action": "午后工坊内，她安静坐在木凳上微微倾身，纤细双手仔细为一枚小银铃穿入新编细绳，神情沉静专注",
     "timeOfDay": "午后",
     "lighting": "工坊侧窗柔光",
-    "camera": "近景，双手与铃铛清晰可见",
+    "camera": "竖构图平视略俯，清冽山光与原木暖调柔和相映，浅景深",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,92 @@
       "window light",
       "close-up"
     ],
-    "promptProse": "At a wooden alpine workshop table scattered with braided silver thread and carved bone needles, Saintess Pramanix delicately threads a heavy ceremonial cord through the loop of an antique brass prayer bell. Soft morning light streams through a frosty double-glazed window, illuminating floating wool fibers, traditional Kjerag woven tapestries, and her massive fluffy snow leopard tail curled calmly beside her.",
-    "animaCaption": "Working calmly at an alpine craft table, she carefully threads a fresh braided cord through the loop of a small brass bell. Soft afternoon window light illuminates her patient fingers and the knot over the wood.",
+    "promptProse": "She sits calmly leaning over a sun-washed worktable threading a fresh braided cord carefully through the top loop of a small silver bell cradled neatly between her fingers, eyes fixed steadily downward. Above her, a weathered pine window frame opens toward pale misty mountain ridges bathed in crisp alpine daylight. Along the left side rests a tidy wooden spool of woven twine above a shallow ceramic dish holding polished metal fittings. Across the lower surface, light pine table planks show delicate natural grain softened by clear midday glare. Cool crisp mountain daylight balances warm pale timber tones in a tranquil candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits quietly at a bright mountain workshop table, carefully threading a new braided cord through a tiny silver bell with steady fingers and a peaceful downward gaze. Overhead, a weathered pine window frames pale distant mist and clear daylight. To the left sits a neat spool of natural twine above a shallow ceramic dish of tiny fittings. Cool mountain light contrasts warm pale wood grain in a serene candid vertical photograph with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "workbench",
-      "holding bell",
-      "bell",
+      "working",
+      "silver bell",
       "cord",
-      "tying",
       "looking down",
       "focused",
-      "workshop",
-      "indoors",
+      "serene",
+      "gentle expression",
       "afternoon",
-      "window light",
-      "upper body",
-      "from above"
+      "indoors",
+      "workshop",
+      "pine wood",
+      "window",
+      "mountain view",
+      "mist",
+      "twine spool",
+      "ceramic dish",
+      "daylight",
+      "cool mountain light",
+      "warm wood",
+      "peaceful",
+      "craft",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "tranquil",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered pine window lintel overlooking crisp distant mountain mist",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "coiled spool of pale woven twine resting flat on the shelf",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small ceramic dish cradling spare polished metal bell rings",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-bleached pine tabletop displaying smooth natural wood grain",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

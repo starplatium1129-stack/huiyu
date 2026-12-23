@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_r18_roulette_table_bunny_doggystyle_thrust",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 945,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在雕花木凳上轻倚红木柜门，低头端详手中打开的黄铜饰盒",
     "adult": true,
@@ -92,7 +92,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "velvet-topped side table with crystal tumbler and linen cloth",
+        "caption": "velvet-topped side table with crystal tumbler",
         "bbox": [
           0.54,
           0.6,

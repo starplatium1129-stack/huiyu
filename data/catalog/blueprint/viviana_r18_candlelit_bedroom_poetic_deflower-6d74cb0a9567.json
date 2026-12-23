@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "viviana_r18_candlelit_bedroom_poetic_deflower",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 688,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "独自斜卧天鹅绒软榻，一手托金焰、一手腿间自抚，黑金礼裙松至腰际",
+    "action": "独自斜靠在松软天鹅绒软榻上，一手轻托一簇温暖金焰，垂眸带着温柔神情凝望光辉。",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "high angle, cowboy shot",
+    "camera": "竖幅居中构图，上方丝绒帷幔与底部烛台边角呼应，浅景深虚化背景。",
     "category": "闺房温存",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "viviana_r18_candlelit_bedroom_poetic_deflower",
     "kreaStyleHint": "r18_elegant_boudoir",
     "lighting": "掌心的金焰照亮手指、鹿角和近侧帷幔，远处银烛台为暗红帷帐补光",
-    "location": "莱塔尼亚贵族华贵卧房帷幔大床",
+    "location": "深夜贵族华贵卧房的柔和帷幔软榻边",
     "mood": "诗意销魂",
     "negativeTokens": [],
     "nsfwProse": "Her strapless black-and-gold embroidered velvet gown is loosened and gathered around her waist, leaving her breasts and lower body bare as she parts her bent knees and touches herself between her thighs.",
@@ -37,24 +37,40 @@
       "female masturbation"
     ],
     "outfitId": "black_gold_gown",
-    "promptProse": "Viviana reclines at an angle on a velvet chaise at the foot of the canopied bed in a Leithanien bedroom. Her black velvet gown is loosened and gathered at her waist, baring her breasts and thighs with its gold embroidery catching the warm glow. She balances a small golden candle-like flame above one open palm while her other hand touches herself between her bent knees. Seen from a high angle above the chaise, the delicate flame lights her flushed face, fingers, and antlers while a silver candelabrum illuminates the wine-red curtains behind her.",
+    "promptProse": "She reclines calmly against plush dark velvet pillows on a grand canopy daybed, cupping her right palm slightly upward to cradle a tiny gentle golden spark while gazing thoughtfully down at its warm glow. Above her, deep midnight-blue velvet drapery folds gracefully across arched dark walnut bedposts fading softly into shadow. Lower left reveals a closed leather-bound book resting peacefully atop a low carved oak bedside pedestal. Lower right features the intricate dark border of an antique woven wool rug lying across wide timber floorboards. Soft golden spark radiance contrasts gently against deep cool midnight-blue shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "couch",
-      "open hand",
-      "flame",
-      "light particles",
-      "blush",
-      "canopy bed",
-      "curtains",
-      "candelabra",
-      "candlelight",
-      "bedroom",
-      "high angle",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "reclining",
+      "velvet daybed",
+      "magic spark",
+      "golden flame",
+      "looking down",
+      "gentle expression",
+      "off-camera gaze",
+      "late night",
+      "noble bedroom",
+      "velvet drapery",
+      "dark walnut",
+      "leather book",
+      "oak pedestal",
+      "antique rug",
+      "wood floor",
+      "intimate",
+      "poetic mood",
+      "warm golden light",
+      "cool navy shadow",
+      "warm cool contrast",
+      "soft glow",
+      "tranquil",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -67,8 +83,43 @@
       "blush"
     ],
     "timeOfDay": "深夜",
-    "title": "薇薇安娜 · 烛火摇曳中的深闺初夜",
-    "animaCaption": "Reclining on the velvet chaise at the foot of the canopy bed, Viviana gathers her loosened black-and-gold embroidered gown around her waist, baring her breasts as she touches herself between her bent knees. A small golden flame hovers above her other open palm, casting warm candlelight across her antlers, flushed face, and the wine-red drapes.",
-    "compositionIntent": "single"
+    "title": "薇薇安娜 · 烛火帷幔下的静夜沉思",
+    "animaCaption": "She reclines peacefully against soft dark velvet cushions inside a quiet aristocratic bedchamber, holding her palm softly upward to cradle a small glowing amber spark while gazing gently toward its light. Deep navy velvet drapery hangs in graceful folds overhead. Down on the lower left rests a closed book atop a carved wooden pedestal beside an antique woven rug border on the right floor. Warm golden firelight balances cool indigo shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep navy velvet bed drapery draped smoothly overhead",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved oak bedside pedestal holding a resting book",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "woven antique wool rug edging the carved bed frame",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

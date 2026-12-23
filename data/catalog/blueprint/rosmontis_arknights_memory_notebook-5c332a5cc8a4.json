@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_memory_notebook",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2956,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rosmontis_arknights_memory_notebook",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 要记住的事",
     "category": "泰拉日常",
     "description": "她把今天约好的时间写进本子，又在旁边画了一个小小的记号。写完以后，她把本子推过来请你看看。",
-    "location": "舰内书桌",
-    "action": "在小本子上写字",
+    "location": "上午清朗光线洒入的舰内小书桌前",
+    "action": "上午安静室内，她坐在书桌前微微俯身，握紧短铅笔认真在小本子上写字，神情纯真专注低看纸面",
     "timeOfDay": "上午",
     "lighting": "窗边日光",
-    "camera": "中近景，笔记本与铅笔清晰",
+    "camera": "竖构图微俯平视，柔和晨光与浅灰金属墙面相映，浅景深",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -27,32 +27,92 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "At a low wooden study desk bathed in soft afternoon window light, Rosmontis carefully writes notes in her worn leather-bound memory notebook using a pencil with a kitten eraser. Scattered sticky notes, colored pencil sketches, and telekinetically hovering paper clips surround her as she concentrates earnestly on remembering the day.",
-    "animaCaption": "Jotting the day's promise into her small notebook at the cabin desk, she concentrates intently while paper clips drift softly in the air nearby. Gentle morning window light brightens her focused gaze and notes.",
+    "promptProse": "She sits earnestly on the low cabin chair gripping a short wooden pencil carefully to write neat notes inside a tiny open spiral notebook resting flat on the desk, her calm gaze fixed intently downward. High overhead, pale brushed cabin paneling diffuses clear morning sunlight into gentle clean gradients along the ceiling. Along the left side rests a plain ceramic cup packed with wooden pencils beside a tiny white eraser set squarely on the desk edge. Across the lower surface, smooth matte tabletop grain catches soft pale shadows beside crisp white paper corners. Warm bright morning daylight balances cool calm grey interior tones in a tender candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young girl sits quietly at a bright cabin desk in the morning, gripping a short wooden pencil to write careful notes in a small open notebook with focused downward eyes. Overhead, clean pale wall panels diffuse soft morning sunlight. To the left sits a simple cup of sharpened pencils beside a small eraser resting neatly on the corner. Soft bright daylight balances cool calm grey shadows in a sweet candid vertical photograph with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "wooden desk",
       "writing",
       "holding pencil",
-      "open notebook",
-      "sticky notes",
-      "floating objects",
-      "paperclip",
+      "notebook",
       "looking down",
       "focused",
-      "indoors",
+      "calm expression",
       "morning",
+      "indoors",
+      "cabin",
+      "desk",
+      "pencil cup",
+      "eraser",
+      "stationery",
+      "pale wall",
       "window light",
-      "upper body",
-      "from above"
+      "daylight",
+      "warm sunlight",
+      "cool grey",
+      "peaceful",
+      "quiet morning",
+      "innocent",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "clean",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "clean pale cabin wall strip catching soft diffused morning sun",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "simple cylindrical cup holding sharpened wooden pencils upright",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small pale eraser resting neatly flat beside the notebook corner",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth matte white desk surface showing clean soft shadow lines",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

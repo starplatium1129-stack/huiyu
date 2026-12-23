@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3146,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "horn_arknights_lingerie_whisper",
     "characterId": "horn_arknights",
     "title": "号角 · 清晨营房水槽边的洗漱整备",
     "category": "私密内衣",
-    "action": "微微俯身营房铁皮水槽前拧干粗麻洗脸布整理水壶",
+    "action": "微微俯身营房铁皮水槽前，双手拧干粗麻洗脸布整理水壶。",
     "location": "罗德岛训练营房铁皮水槽旁",
     "timeOfDay": "清晨",
     "lighting": "清晨冷白日光穿过高侧窗，与头顶昏黄防潮灯形成硬朗克制的军事质感",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，纪实浅景深",
+    "camera": "竖构图侧面平拍，上方高窗晨光与金属水槽形成冷暖对比，浅景深虚化营房墙面。",
     "mood": "自律沉稳、清晨清冽、简洁坚毅",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "黎明初晓的清冷光影洒入简易训练营房，她微微俯身铁皮水槽前拧干粗麻洗脸布，整齐码放水壶与搪瓷杯。",
     "outfitId": "barracks_ribbed_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,36 +39,38 @@
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
       "leaning forward",
       "looking down",
       "wringing cloth",
-      "linen cloth",
-      "metal washbasin",
-      "metal canteen",
-      "enamel mug",
-      "soap dish",
-      "wooden hairbrush",
-      "concrete ledge",
-      "water droplets",
-      "splashes",
-      "cinderblock wall",
-      "supply crates",
-      "barracks interior",
-      "slatted window",
+      "coarse linen cloth",
+      "two hands",
+      "focused calm",
+      "barracks washroom",
+      "metal sink",
+      "concrete wall",
+      "clerestory window",
       "morning light",
-      "cool daylight",
-      "warm ceiling bulb",
-      "chalk notes",
-      "disciplined mood",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "running water",
+      "metal canteen",
+      "damp floor tile",
+      "cool dawn blue",
+      "warm utility glow",
+      "early morning",
+      "quiet routine",
+      "crisp atmosphere",
+      "soft contrast",
+      "minimalist utility",
+      "candid moment"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans slightly over a galvanized washbasin in a quiet barracks at dawn, looking down calmly while wringing water from a coarse linen cloth beside a scratched metal canteen. On the concrete ledge sit a chipped enamel mug, soap in a tin tray, and a wooden hairbrush. Subtle splashes glistening along the rim, damp spots near her feet, and chalk duty notes frame disciplined routine. Stacked olive supply crates line the dim cinderblock wall to the left, while a high slatted window pours crisp morning daylight from the right. Cool pale sunrise highlights steel edges against muted warm bulb glow as droplets drip steadily into the drain in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She leans over a galvanized washbasin in a quiet barracks at dawn, looking down while wringing a coarse linen cloth beside a metal canteen. An enamel mug, tin soap dish, and wooden hairbrush line the ledge. Water splashes, damp floor spots, and chalk wall notes show disciplined routine. Stacked supply crates anchor the cinderblock wall to the left, while a high slatted window admits dawn light on the right. Cool morning light contrasts with a dim ceiling bulb as droplets fall in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Bending slightly beside the utilitarian galvanized metal sink, she twists a damp coarse linen washcloth firmly with both hands while directing her steady gaze downward into the running basin. High above her, a narrow steel-framed clerestory window pours crisp pale dawn light across concrete wall panels. Clean brushed metal surfaces and faint rising mist from cool running water define the quiet early morning space. Along the lower left sits a matte metal canteen resting upright on the dry concrete ledge, while the lower right shows neatly dampened stone tiles beside the drain. Cool blue dawn daylight meets faint warm utility bulb glow in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She leans softly forward at a galvanized metal wash sink, wringing out a damp coarse linen cloth with both hands while looking calmly down into the basin. Overhead, a narrow clerestory window spills crisp pale morning light across utilitarian concrete walls. Fine droplets glint near the brushed metal rim. A matte metal canteen stands upright on the lower left ledge, balanced by damp grey floor tiles on the lower right. Cool dawn light contrasts subtly with warm utility lighting in a vertical candid frame.",
     "nsfwTokens": [
       "white tank top",
       "ribbed tank top",
@@ -79,37 +81,37 @@
     ],
     "nsfwProse": "She wears a regulation ribbed white cotton tank top and desert camouflage stretch sleep shorts.",
     "mossCharacterBox": [
-      0.15,
-      0.34,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "galvanized washbasin with metal canteen and enamel mug",
+        "caption": "Narrow steel clerestory window glowing with crisp dawn light",
         "bbox": [
-          0.54,
-          0.44,
-          0.86,
-          0.78
-        ]
-      },
-      {
-        "caption": "stacked olive supply crates beside cinderblock wall",
-        "bbox": [
-          0.22,
-          0.03,
-          0.88,
-          0.27
-        ]
-      },
-      {
-        "caption": "high slatted window pouring pale morning daylight",
-        "bbox": [
-          0.05,
-          0.72,
-          0.38,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "Matte metal field canteen resting on a concrete ledge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Damp grey concrete tiles beside the quiet floor drain",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

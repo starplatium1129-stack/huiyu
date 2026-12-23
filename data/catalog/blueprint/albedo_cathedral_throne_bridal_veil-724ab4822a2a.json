@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_cathedral_throne_bridal_veil",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1302,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "albedo_cathedral_throne_bridal_veil",
     "title": "雅儿贝德 · 纯白圣堂的圣光誓约",
@@ -15,7 +15,7 @@
     "action": "跪坐在白玫瑰花簇环绕的石阶圣坛前，双手交扣轻贴胸口，眼眶微润望向穹顶圣光微笑",
     "timeOfDay": "正午圣光",
     "lighting": "神圣彩窗投下的璀璨七彩天光",
-    "camera": "Soaring vertical cathedral composition emphasizing towering stained-glass arches and diagonal shafts of pure golden light.",
+    "camera": "低角度仰拍竖幅构图，以高耸圣堂穹顶与倾泻光柱烘托神圣氛围，玫瑰花海浅景深虚化",
     "mood": "神圣幸福",
     "sceneTags": [
       "church",
@@ -29,34 +29,38 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "She kneels with radiant devotion upon marble altar steps blanketed in thousands of freshly bloomed white roses inside a soaring Gothic sanctuary. Clasping both hands tightly over her heart, she lifts her glistening, joyful eyes upward toward monumental beams of heavenly golden noon light pouring through stained glass. Soft luminous dust motes shimmer around her serene, blissfully smiling face as pure ivory petals curl gently across her dark sweeping wings resting on the stone. Towering carved limestone pillars rise majestically into vaulted cathedral ceilings lost in ethereal mist. Solemn grandeur, radiant purity, and transcendent devotion fill the towering vertical space.",
+    "promptProse": "She kneels serenely on pale marble steps, clasping both hands gently against her chest while tilting her face upward with a soft tear-bright smile toward the high light. Far overhead, vaulted gothic arches filter diagonal shafts of warm noon sunlight through faint drifting dust motes. Flanking her left, a towering carved limestone column holds trailing ivory vines, balanced on the right by a tall brass candelabra burning steadily. Across the stone floor below, thick drifts of fresh white rose petals soften every carved edge. Radiant golden shafts counterbalance cool stone cathedral shadows in tender vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "kneeling",
-      "marble altar",
-      "white roses",
       "clasped hands",
-      "blissful smile",
-      "glistening eyes",
+      "hands on chest",
       "looking up",
-      "dark feathered wings",
+      "looking away",
+      "gentle smile",
+      "teary eyes",
       "gothic cathedral",
-      "stained glass",
-      "heavenly light",
-      "golden beams",
       "vaulted ceiling",
-      "limestone pillars",
+      "sunbeams",
+      "god rays",
+      "light shafts",
+      "white roses",
+      "rose petals",
+      "marble steps",
+      "limestone pillar",
+      "brass candelabra",
+      "candles",
       "dust motes",
-      "flower petals",
-      "noon",
-      "indoor",
-      "vertical framing",
-      "tall architecture",
-      "sacred atmosphere",
-      "ivory gold palette",
-      "ethereal glow",
-      "majestic"
+      "warm light",
+      "cool stone shadows",
+      "serene mood",
+      "reverent",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -66,39 +70,48 @@
       "romantic",
       "vow"
     ],
-    "animaCaption": "Inside a monumental white marble cathedral flooded with radiant midday light, she kneels gracefully amid overflowing banks of pristine white roses along the altar steps. Both hands clasp tightly against her chest as radiant tears of pure happiness glisten softly along her smiling face turned upward toward the soaring vault. Majestic shafts of golden sunlight pour down from towering stained-glass lancets, illuminating swirling specks of luminous dust and delicate petals resting on dark feathered wings. Grand carved stone arches ascend symmetrically into luminous atmospheric heights. Sacred cathedral majesty, glowing ivory and gold palette, vertical awe, deeply emotional radiance.",
+    "animaCaption": "She kneels softly upon pale altar steps, hands clasped lightly over her heart as she gazes upward with a tender, misty-eyed smile toward the falling sunlight. Towering gothic stone vaults overhead let bright golden beams pour through dusty cathedral air. A sculpted limestone pillar lines the left side while a tall glowing brass candelabra stands quietly on the right, and white rose petals carpet the marble floor below. Warm sunbeams play against cool alabaster shadows in a graceful vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.38,
-      0.24,
-      0.88,
-      0.76
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "soaring Gothic stained-glass arches pouring heavenly golden shafts",
+        "caption": "vaulted gothic cathedral ceiling bathed in diagonal golden light shafts",
         "bbox": [
-          0.02,
-          0.14,
-          0.44,
-          0.86
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "overflowing banks of fresh white roses lining marble steps",
+        "caption": "tall carved limestone pillar draped with cascading white ivy",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "towering carved limestone pillars rising into luminous haze",
+        "caption": "ornate tall brass candelabra holding softly burning ivory tapers",
         "bbox": [
-          0.04,
-          0.02,
-          0.74,
-          0.22
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "lush white rose petals scattered across pale marble altar steps",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

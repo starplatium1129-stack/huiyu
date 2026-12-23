@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_morning_bed_catlike_pounce_cuddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1319,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "俯卧在晨光大床上，双手撑住床垫微抬上身，侧目望向窗外晨光",
-    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "camera": "竖构图平视略俯的明亮晨间人像视角，保留阳光窗帘与床品层次，浅景深",
     "category": "晨间女友",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -22,38 +22,42 @@
     "mood": "warm, sleepy, tender morning calm",
     "negativeTokens": [],
     "outfitId": "casual_summer_sundress",
-    "promptProse": "She lounges prone across a plush mattress, propping her upper body on both palms as she turns her head sideways to gaze toward the sunlit bedroom window. Rumpled ivory cotton sheets, stacked down pillows, and a pale knit throw wrap across the wide wooden bed frame. Beside the headboard sit an analog alarm clock, a half-empty glass carafe, and a curled paperback novel with a folded corner. Sheer linen curtains billow on the left while warm oak floorboards and a low bedside dresser recede toward the back right wall. Golden morning rays slice across cool shaded folds as floating dust motes drift slowly past, captured from a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She rests playfully prone atop the sunlit mattress, bracing both open palms firmly into the plush bedding to lift her torso slightly while casting a bright sideways glance toward the glowing window. Above her, a tall apartment window diffuses crisp golden morning sunbeams smoothly through soft translucent cream curtains. Clean warm drywall and subtle pastel moldings frame both vertical sides of the bright inviting bedroom. Lower down, rumpled cream duvet waves fold gently under her palms beside a softly dented fluffy white pillow along the edge. Brilliant golden sunshine illuminates the bedding against cool crisp sky shadows in a joyful candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "modern apartment bedroom",
-      "morning sunlight",
-      "prone pose",
-      "propped on palms",
-      "looking sideways",
-      "looking out window",
-      "plush mattress",
-      "ivory cotton sheets",
-      "down pillows",
-      "soft knit throw",
-      "wooden bed frame",
-      "sheer linen curtains",
-      "oak floorboards",
-      "bedside nightstand",
-      "analog alarm clock",
-      "glass water carafe",
-      "paperback novel",
-      "billowing curtains",
-      "floating dust motes",
-      "golden rim light",
-      "warm sunlight shafts",
-      "cool sheet shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "1girl",
+      "solo",
+      "lying on stomach",
+      "palms on bed",
+      "playful pose",
+      "torso lifted",
+      "bright smile",
+      "looking away",
+      "off-camera gaze",
+      "morning bed",
+      "apartment bedroom",
+      "morning",
+      "tall window",
+      "cream curtains",
+      "golden sunbeams",
+      "pastel wall",
+      "cream duvet",
+      "rumpled bedding",
+      "white pillow",
+      "mattress edge",
+      "cozy sunlit room",
+      "radiant sunlight",
+      "cool pale shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
       "shallow depth of field",
-      "soft morning mood"
+      "joyful mood",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -74,39 +78,39 @@
     "timeOfDay": "清晨",
     "title": "爱尔奎特 · 晨曦床榻的白猫飞扑撒娇",
     "compositionIntent": "single",
-    "animaCaption": "She lounges prone on a plush mattress, bracing her palms on the bedding while glancing sideways toward the bright window. Rumpled ivory sheets, plump down pillows, and a soft knit throw span the wide bed. An analog alarm clock, a glass carafe, and a resting paperback clutter the nightstand. Billowing sheer curtains frame the left window while warm oak flooring and a dresser stretch behind her to the right. Golden dawn shafts cut across cool sheet shadows as dust motes drift upward, framed in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Playfully propped on her stomach across a sunlit apartment bed, she presses both palms cleanly into the soft mattress. With her torso lightly lifted, she flashes a bright cheerful sideways glance off-camera toward warm morning light. Above rises a tall window veiled in sheer cream curtains overflowing with radiant golden morning sunshine. Below ripple sun-warmed cream duvet folds beside a soft indented white pillow. Cheerful amber sunbeams contrast brightly against cool pale room shadows under shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.84,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand with analog alarm clock and glass carafe",
+        "caption": "tall bright apartment window spilling warm golden morning sunbeams over pale curtains",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.82,
-          0.24
-        ]
-      },
-      {
-        "caption": "sheer linen curtains billowing over a bright morning window",
-        "bbox": [
-          0.05,
-          0.02,
-          0.45,
-          0.26
-        ]
-      },
-      {
-        "caption": "stacked down pillows and soft knit throw on bed corner",
-        "bbox": [
-          0.58,
-          0.72,
-          0.92,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "sun-warmed rumpled cream duvet gathered softly beneath her leaning palms",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "fluffy white pillow slightly indented near the clean pale headboard edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

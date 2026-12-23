@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_music_sheet",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3039,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nightingale_arknights_music_sheet",
     "characterId": "nightingale_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在木质琴凳上微微俯身，指尖轻掀摊开的泛黄乐谱页角，专注低头阅读音符",
     "timeOfDay": "下午",
     "lighting": "高窗午后金光斜落在琴键与纸页上，室内木质暗部温暖沉静",
-    "camera": "斜侧微高广角拍摄，捕捉钢琴曲线、窗影与飘尘层次",
+    "camera": "竖屏偏右午后暖拍，斜阳穿过窗格映照琴键与泛黄谱纸",
     "mood": "专注优雅、静谧悠扬、午后温暖",
     "sceneTags": [
       "standing",
@@ -27,40 +27,43 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "She sits poised on a cushioned wooden bench before a polished upright piano, gazing gently downward as her fingertips turn the corner of an aged sheet music booklet. A brass metronome, a tall ceramic teacup, and a neatly placed violin case rest on the low side table beside the keyboard. Pencil markings blur across loose spare scores, a small wooden eraser, and a clipped tuning fork near the wooden rack. Tall mullioned windows flood the left wall with dusty afternoon beams, dark acoustic wood paneling lines the right corner, and tall bookshelf cabinets fade softly in the background. Golden diagonal sunbeams illuminate floating dust specks against deep walnut shadows as a breeze flutters the top page, captured in a slightly elevated three-quarter wide shot with depth of field.",
-    "animaCaption": "She sits gracefully on a wooden piano bench, looking softly downward while turning the corner of an open sheet music booklet. A brass metronome, a ceramic teacup, and a closed instrument case rest nearby beside the dark wood piano. Faint pencil notes mark loose spare pages, a small eraser, and a tuning fork along the ledge. Tall sunlit windows cast bright rays from the left, warm wood paneling borders the right, and storage cabinets sit faintly behind. Slanted golden sunlight meets deep walnut shadows as fine dust drifts, framed in an elevated three-quarter wide shot.",
+    "promptProse": "She sits gently hunched forward on a wooden piano bench lifting the delicate corner of a yellowed music sheet page with her fingertips, eyes lowered attentively over rows of inked musical notes. High overhead, pale plaster walls framed with acoustic wood molding soak quietly in warm afternoon sunbeams. Along the left edge, glossy dark mahogany piano wood gleams subtly beneath soft dust floating through bright window air. Across the lower foreground, the smooth wooden bench surface meets curved music rack edges bathed cleanly in gentle amber rays. Warm sunlit highlights balance cool dark piano reflections in a quiet vertical framing with shallow depth of field.",
+    "animaCaption": "She rests calmly on a wooden bench inside a sunlit music room during the afternoon, leaning forward softly as her fingertips turn the corner of an aged music score. Sunbeams illuminate pale acoustic wall molding overhead while a glossy upright piano gleams gently along the left side. The smooth bench surface and yellowed sheet pages anchor the lower edge cleanly. Warm afternoon gold contrasts peacefully with dark mahogany shadows in a softly blurred vertical portrait.",
     "promptTokens": [
-      "sitting on bench",
-      "looking down",
-      "sheet music",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "music room",
+      "afternoon",
+      "piano bench",
       "upright piano",
+      "mahogany wood",
+      "music sheet",
+      "yellowed paper",
+      "wooden rack",
+      "plaster wall",
+      "acoustic molding",
+      "sunbeams",
+      "sitting",
       "turning page",
-      "brass metronome",
-      "ceramic teacup",
-      "instrument case",
-      "wooden piano bench",
-      "piano keys",
-      "tuning fork",
-      "pencil markings",
-      "small eraser",
-      "loose papers",
-      "mullioned windows",
-      "acoustic wood paneling",
-      "bookshelf cabinets",
+      "looking down",
+      "focused calm",
+      "warm afternoon light",
+      "dark glossy reflection",
+      "shallow depth of field",
+      "quiet practice",
+      "soft shadow",
+      "candid angle",
+      "paper texture",
       "dust motes",
-      "golden sunbeams",
-      "walnut shadows",
-      "afternoon light",
-      "polished wood",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet music room",
-      "serene mood",
-      "natural warmth"
+      "peaceful room",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.32,
-      0.84,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open sheet music resting on the wooden rack",
+        "caption": "tall sunlit plaster music room wall with acoustic molding",
         "bbox": [
-          0.38,
-          0.56,
-          0.58,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass metronome and teacup on the side table",
+        "caption": "upright dark mahogany piano lid reflecting soft daylight",
         "bbox": [
-          0.56,
-          0.14,
-          0.76,
-          0.3
-        ]
-      },
-      {
-        "caption": "polished piano keys angled across the foreground",
-        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.44,
-          0.82,
-          0.88
+          0.28
+        ]
+      },
+      {
+        "caption": "yellowed music sheet folio opened across a wooden rack",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth wooden piano bench edge bathed in warm rays",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

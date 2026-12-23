@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_school_cultural_maid",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1000,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "双手端着托盘微躬身躯，满脸通红眼角带泪",
-    "camera": "cowboy shot, slightly low-angle three-quarter perspective from the seated festival guests",
+    "action": "微躬身躯小心翼翼端稳双手托着的圆形塑料托盘，眼角带泪面露紧张微红，目光低垂紧盯杯具",
+    "camera": "横向宽幅校园室内构图，午后暖金窗光与教室日光灯交融，纸花装饰与课桌柔焦虚化",
     "category": "校园日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -16,32 +16,45 @@
     "description": "高中文化祭热闹的教室里，波奇酱换上了黑白蕾丝花边的女仆装，双手战战兢兢地端着盛有蛋包饭的餐盘。面对客人的注视，她的脸颊泛起剧烈的红晕，头顶的呆毛剧烈颤抖——「欢、欢迎光临主人……请问要给蛋包饭施加变好吃的魔法吗……呜呜我好想钻进地缝里！」",
     "id": "gotoh_hitori_school_cultural_maid",
     "lighting": "教室午后明亮柔和窗光",
-    "location": "秀华高中文化祭班级女仆咖啡厅",
+    "location": "午后热闹的高中文化祭教室咖啡厅",
     "mood": "羞涩慌乱",
     "negativeTokens": [],
     "outfitId": "cultural_festival_maid",
-    "promptProse": "Framed from a slightly low three-quarter perspective at the seated guests' table inside the sunlit festival classroom cafe, Hitori leans forward in a shaky bow carrying an omelet-rice tray with both trembling hands, blushing furiously with teary, overwhelmed eyes.",
+    "promptProse": "She crouches nervously forward with both trembling hands gripping the raised rim of a round plastic serving tray holding a ceramic teacup, glancing anxiously downward off-frame with bright teary eyes and flushed cheeks. A row of cloth-covered student desks stretches smoothly across the scuffed wooden classroom floor littered with faint confetti specks. Above the bustling room, pastel paper garlands drape loosely across hanging fluorescent lights next to clean unlabelled chalkboard drawings. Wide corridor windows on the far wall bathe the festive interior in bright crisp afternoon sky light contrasting calmly against warm corner shadows. Warm sunlit glow illuminates her flustered expression against cool fluorescent highlights, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "tray",
-      "omurice",
-      "blush",
-      "trembling",
-      "classroom",
-      "cafe",
+      "1girl",
+      "solo",
+      "bowing slightly",
+      "holding serving tray",
+      "two-handed grip",
+      "looking down",
+      "gaze away",
+      "flustered expression",
+      "blushing",
+      "nervous smile",
       "school festival",
-      "guests",
-      "cowboy shot",
-      "holding tray",
-      "both hands",
-      "bowing",
-      "teary eyes",
-      "flustered",
-      "window light",
+      "classroom cafe",
+      "ceramic teacup",
+      "covered desks",
+      "scuffed wooden floor",
+      "paper garlands",
+      "chalkboard",
+      "classroom windows",
       "afternoon",
-      "slightly low angle",
-      "three-quarter view"
+      "bright daylight",
+      "warm window rays",
+      "cool fluorescent tone",
+      "warm-cool contrast",
+      "lively campus",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "classroom",
       "school_festival",
@@ -57,10 +70,45 @@
       "three_quarter_view"
     ],
     "timeOfDay": "午后",
-    "title": "后藤一里 · 文化祭女仆危机",
+    "title": "后藤一里 · 文化祭咖啡厅端盘记",
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a slightly low three-quarter angle from the seated classroom cafe guests, Bocchi bows stiffly in her cultural-festival maid uniform holding an omelet-rice tray in both trembling hands. Afternoon window light highlights her heavy blush, teary eyes, and hilariously flustered panic."
+    "animaCaption": "She steps cautiously with a slight lean, bracing a round serving tray with both shaking hands to steady a ceramic teacup while gazing anxiously down off-frame. Rows of neatly covered classroom desks fill the scuffed timber floor dusted with tiny confetti bits. Colorful paper garlands drape softly across ceiling tubes near smooth green chalkboards. Tall bright afternoon windows wash the cheerful interior with soft cool daylight. Warm sunlight accents balance crisp classroom lighting in candid horizontal framing with gentle bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "pastel paper ceiling garland strand",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "cloth-covered student cafe desk",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sunlit wide classroom window pane",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

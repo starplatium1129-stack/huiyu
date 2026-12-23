@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_library_close",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 602,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "安静地侧坐在图书室高窗旁的软垫长椅上，膝上放着摊开的厚重典籍，一手轻搭窗台望向夜空中稀疏的星光。",
+    "action": "安静地侧坐在图书室高窗旁的软垫长椅上，膝上放着摊开的厚重典籍，一手轻搭窗台望向夜空中稀疏的星光",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "微斜侧景纵深构图，前景高书架剪影自然烘托静谧氛围。",
+    "camera": "竖构图窗侧平视中近景，浅景深虚化高挑书架与窗外星空，营造沉静纵深阅读空间",
     "category": "成人",
     "characterId": "goldenglow_arknights",
     "description": "深夜无人的舰船图书室窗边长椅上，她抱着膝上摊开的书卷微微倚窗，微光台灯在玻璃上映出温暖的倒影。",
@@ -23,39 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "library_cardigan_skirt",
-    "promptProse": "She sits comfortably tucked onto a padded window bench inside a silent steel-framed library late at night, resting an open hardcover book lightly across her lap while leaning one elbow on the cool sill and gazing off-camera toward faint night clouds. Arranged beside her on the wooden ledge sit a small shaded reading lamp, a steaming ceramic mug of herbal tea, and a slender brass bookmark. Quiet late-hour clutter lingers nearby, including two neatly stacked volumes, faint dust motes gliding through lamp light, soft creases along the seat cushion, and tiny condensation droplets near the window seam. To the left towering illuminated bookshelves recede down an empty aisle, to the right tall reinforced glass frames deep indigo sky, and in the background dim ceiling pendants glow steadily. Warm amber sconce illumination balances crisp blue-gray night shadows, captured from a candid angled perspective.",
+    "promptProse": "She sits sideways on the cushioned window bench with an open thick volume balanced solidly across her lap, resting one hand gently on the cool sill while gazing out toward sparse distant stars. Above her, tall wooden library rafters and dark arched window mullions frame the deep indigo night sky. Along the mid-left edge, rows of leather-bound spines line recessed dark oak shelves, while the lower left reveals a tiny brass reading lamp casting a soft golden pool. Across the bottom margin, the tufted dark bench seat anchors her posture beside smooth polished timber flooring. Warm brass lamplight contrasts cleanly with cool starry night blue from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "scifi library",
-      "night",
+      "1girl",
+      "solo",
+      "sitting",
       "window bench",
-      "seated pose",
-      "off-camera gaze",
-      "looking at night sky",
-      "open hardcover",
-      "elbow on sill",
-      "reading lamp",
-      "herbal tea mug",
-      "steam rising",
-      "brass bookmark",
-      "stacked volumes",
-      "reinforced glass",
-      "indigo sky",
-      "tall bookshelves",
-      "empty aisle",
-      "ceiling pendants",
-      "dust motes",
-      "padded cushion",
-      "warm amber light",
-      "blue-gray shadows",
-      "quiet solitude",
-      "gentle calm",
-      "candid angled framing",
-      "foreground shelf blur",
-      "minimal clutter",
-      "serene night",
-      "cozy glow"
+      "sideways",
+      "open book",
+      "hand on sill",
+      "looking away",
+      "looking outside",
+      "night",
+      "library",
+      "starry sky",
+      "arched window",
+      "wooden rafters",
+      "oak shelves",
+      "leather spines",
+      "brass lamp",
+      "tufted cushion",
+      "warm lamp glow",
+      "cool indigo night",
+      "quiet breeze",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "peaceful mood",
+      "fine grain",
+      "calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "library",
@@ -66,39 +67,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "澄闪 · 图书室夜读的安静微风",
-    "animaCaption": "She sits tucked on a padded window bench in a quiet library at night, holding an open hardcover on her lap while gazing off-camera at night clouds. A small shaded reading lamp, herbal tea mug, and brass bookmark sit beside her. Stacked volumes, drifting dust, and soft cushion creases add warmth. Tall illuminated shelves recede on the left, reinforced glass shows indigo sky on the right, and dim pendants glow behind her. Amber lamp light meets blue-gray shadows in a candid angled frame.",
+    "animaCaption": "A serene vertical composition frames her seated sideways on a cushioned reading bench, balancing a thick open volume across her lap while touching the sill and gazing toward distant stars. Dark arched mullions span the top margin against deep night sky. Along the left side, recessed oak shelves filled with spines drop toward a small brass desk lamp glowing warmly, while tufted bench upholstery spans the bottom edge. Warm reading light meets cool starry indigo darkness, rendered from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "small shaded reading lamp beside steaming ceramic tea mug",
+        "caption": "dark arched window mullions framing starlight",
         "bbox": [
-          0.46,
-          0.68,
-          0.78,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall reinforced window framing quiet indigo night sky",
+        "caption": "recessed oak bookshelf lined with spines",
         "bbox": [
-          0.09,
-          0.7,
-          0.48,
-          0.96
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "towering wooden bookshelves receding into soft shadow",
+        "caption": "small brass reading lamp glowing warmly",
         "bbox": [
-          0.09,
-          0.04,
-          0.74,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "tufted dark leather window bench cushion",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_candlelit_tarot_tease",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19111,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dark_magician_girl_candlelit_tarot_tease",
     "characterId": "dark_magician_girl",
@@ -84,7 +84,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "walnut tray with fanned tarot cards and brass incense burner",
+        "caption": "walnut tray with fanned tarot cards",
         "bbox": [
           0.64,
           0.14,

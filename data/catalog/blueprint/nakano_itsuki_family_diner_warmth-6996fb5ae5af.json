@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_family_diner_warmth",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1974,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_itsuki_family_diner_warmth",
     "title": "中野五月 · 黄昏餐桌的温馨家常晚餐",
@@ -63,30 +63,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a steaming clay stew pot and porcelain side dishes",
+        "caption": "a steaming clay stew pot",
         "bbox": [
-          0.58,
-          0.14,
-          0.9,
-          0.56
+          0.51,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
-        "caption": "a glowing kitchen counter lined with jars and utensils",
+        "caption": "a glowing kitchen counter lined with jars",
         "bbox": [
-          0.16,
+          0.03,
           0.68,
-          0.72,
-          0.98
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "a warm low-hanging dining pendant lamp overhead",
         "bbox": [
-          0.02,
-          0.34,
-          0.24,
-          0.66
+          0.03,
+          0.01,
+          0.49,
+          0.28
         ]
       }
     ]

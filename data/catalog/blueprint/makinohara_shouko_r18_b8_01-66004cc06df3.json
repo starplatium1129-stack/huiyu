@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 64,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_01",
     "title": "牧之原翔子 · 七里滨海景房的海风柔情",
     "category": "主控骑乘",
     "characterId": "makinohara_shouko",
     "description": "海浪声回荡的窗边。大翔子小姐解开纯白连衣裙的肩带，跨坐在你的腰间。深蓝色的长发如瀑布般倾泻在你的肩头，姬发式的鬓发扫过锁骨，那双承载了无数平行时空的深邃蓝瞳泛起动情的涟漪——「咲太君……这一次的未来，我们终于走到一起了呢……」",
-    "location": "深夜微风轻拂的江之岛海景民宿阳台边，窗外月色铺满海面",
-    "action": "两人并肩坐在临海木窗台旁的软椅上，她温柔微倾靠近同伴肩侧，海风拂动发丝凝望远处银色海波",
+    "location": "深夜微风轻拂的海景民宿阳台边",
+    "action": "并肩安坐于临海木窗台软椅上，轻倾身姿海风拂发凝望远处银色海波",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "serene wide coastal bedroom framing looking out past fluttering white drapes toward the moonlit ocean path",
+    "camera": "横向广角夜海景，人物居右安静依坐，左侧木窗框与月色海面徐徐展开",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -29,36 +29,40 @@
       "bare_shoulders",
       "bare_breasts"
     ],
-    "promptProse": "Inside a serene coastal guesthouse perched softly above Shichirigahama at night, a breezy open glass door reveals a shimmering path of silver moonlight dancing across dark ocean waves. Seated tenderly close beside a companion near the pale wooden window sill, she inclines gracefully forward with tranquil warmth. Gentle sea wind lifts soft strands across her peaceful cheek as her eyes linger fondly over distant island silhouettes glowing faintly on the horizon. Billowing white linen curtains sweep quietly past a single warm bedside lamp casting gentle honey tones over pale floorboards and woven rugs. The tranquil wide framing radiates bittersweet tenderness, boundless ocean peace, and deeply comforting nocturnal closeness.",
+    "promptProse": "She sits peacefully near the open coastal window frame on a cushioned wooden chair, resting both hands lightly together on the smooth timber sill while gazing softly away across the moonlit bay. Sheer white curtains billow gently inward on the cool salty breeze past polished cedar floor planks. Outside the wide balcony railing, calm midnight swells roll steadily below a bright pale moon. Soft silver reflections dance continuously across dark blue water fading toward distant cape lights. Warm bedside lamp glow contrasts warmly against cool silver sea air in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "coastal guesthouse room",
-      "open balcony door",
-      "moonlit ocean bay",
-      "silver wave path",
-      "billowing linen curtains",
-      "pale wooden floor",
-      "woven floor rug",
-      "warm bedside lamp",
-      "distant island silhouette",
-      "night sea breeze",
-      "seated tenderly close",
-      "leaning inward",
-      "serene gentle smile",
-      "off-camera gaze",
-      "bittersweet warmth",
-      "tranquil intimacy",
-      "honey amber lamp",
-      "cool silver moonlight",
-      "soft fabric motion",
-      "quiet coastal night",
-      "poetic atmosphere",
-      "wide seaside framing",
-      "shallow depth of field",
-      "tactile wood linen",
-      "detailed horizon",
-      "peaceful contrast",
+      "seaside room",
+      "open window",
+      "seated",
+      "hands on sill",
+      "moonlit ocean",
+      "sheer curtains",
+      "sea breeze",
+      "table lamp",
+      "timber frame",
+      "night bay",
+      "serene smile",
+      "coastal view",
+      "silver waves",
+      "peaceful night",
+      "1girl",
+      "solo",
+      "blurred background",
       "photo background",
-      "comforting mood"
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -83,7 +87,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits gently beside a companion inside a quiet coastal room overlooking a dark moonlit ocean bay at night. Leaning softly inward near the open glass balcony door, she wears a serene affectionate smile while watching silver waves shimmer afar. Sheer white linen curtains billow gracefully in the cool sea breeze beside a dim glowing bedside lamp illuminating pale wood floors. Soft coastal moonlight blends delicately with warm interior shadows framing their quiet shared stillness. The wide seaside composition evokes poetic tenderness, soothing night air, and heartfelt tranquil intimacy.",
-    "compositionIntent": "group"
+    "animaCaption": "A serene woman sits gracefully beside a wide open coastal window at night, resting her hands calmly on the wooden sill while turning her gentle gaze out over the moonlit ocean. Billowing sheer curtains and a softly glowing ceramic lamp shape the left side of the wide horizontal room. Outside, gentle midnight waves shimmer smoothly with bright silver moonlight stretching toward the far dark horizon. Warm amber indoor light blends softly against cool nocturnal sea tones with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "silvery moonlight path shimmering softly across dark rhythmic ocean waves",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "open pale timber window frame catching gentle translucent curtain movement",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "small warm ceramic table lamp glowing softly on a wooden sill",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

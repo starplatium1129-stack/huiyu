@@ -1,57 +1,61 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_r18_rooftop_kiss",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 545,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "斜倚在落地窗冰凉玻璃边微侧脸庞望向闪烁霓虹的雨夜都市，眼神少见地柔和下来",
+    "action": "她斜倚在宽大的落地窗金属窗框旁，一手轻贴微凉玻璃表面，微侧过脸庞静静望向窗外绵延闪烁的雨夜都市霓虹，眼神难得地温和宁静。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate side-profile framing beside the towering rain-streaked glass, vibrant neon skyline glow softening interior shadows",
+    "camera": "宽幅横向雨夜室内，人物居于画面右侧，左侧延展流满雨痕的巨大玻璃、都市模糊光斑与室内低矮木桌，浅景深层次深邃。",
     "category": "成人",
     "characterId": "chen_arknights",
     "description": "落地窗外龙门都市的霓虹夜景如繁星铺展，衣衫半褪的陈被你轻轻按在冰凉的玻璃窗前。她呼吸急促，双颊滚烫地紧紧环住你的脖颈——「外面全都是灯火……要是被人看到就死定了……唔，吻我，不要让我分心……」",
     "id": "chen_arknights_r18_rooftop_kiss",
     "kreaStyleHint": "",
     "lighting": "city lights and moonlight",
-    "location": "高层宿舍落地窗畔",
+    "location": "雨夜高层宿舍的冰凉落地窗畔",
     "mood": "克制而炽热",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "standard",
-    "promptProse": "Neon reflections streak diagonally down expansive floor-to-ceiling windows high above a bustling rain-slicked metropolis at midnight. Leaning quietly sideways against the cool dark mullion frame, she rests one palm loosely near the narrow aluminum sill as tension slips quietly from her shoulders. Her composed gaze drifts thoughtfully across glowing highway ribbons and towering ruby billboards disappearing into mist rather than meeting the lens. Deep slate shadows hush the spare apartment interior, punctuated only by faint amber light glowing along a low side console and a single glass of amber tea. Soft cyan and magenta highlights brush delicate rims across her cheek and profile, sealing an intimate, unguarded nighttime pause.",
+    "promptProse": "She leans softly against the dark aluminum frame of a floor-to-ceiling window, pressing one open palm lightly on the cool glass while turning her quiet profile sideways to gaze over the sparkling rain-streaked skyline with softened eyes. Clear rain droplets trace delicate vertical ribbons across the wide pane, warping distant tower lights into trembling halos. Inside the quiet room, low wooden shelves and a simple bedside lamp sit quietly behind polished dark oak flooring. Far across the misty glass canyon, elevated transit tracks and glowing office grids dissolve into low midnight clouds. Cool cobalt cityscape light plays across the glass against warm amber bounce from the interior lamp, rendered in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "high rise apartment",
-      "floor to ceiling window",
-      "rain streaked glass",
-      "leaning on frame",
-      "off-camera gaze",
-      "soft profile",
-      "neon city skyline",
-      "cyan magenta glow",
-      "misty midnight sky",
-      "highway light trails",
-      "dark slate floor",
-      "low side console",
-      "amber tea glass",
-      "unguarded calm expression",
-      "intimate stillness",
-      "cool warm contrast",
-      "side profile framing",
-      "minimalist room",
-      "deep shadows",
-      "luminous rim light",
-      "lungmen nightscape",
-      "urban serenity",
-      "rainy atmosphere",
-      "anime illustration",
-      "crisp linework",
-      "refined lighting",
-      "cinematic mood"
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on window",
+      "hand on glass",
+      "looking sideways",
+      "gentle expression",
+      "side profile",
+      "floor-to-ceiling window",
+      "rain droplets",
+      "city skyline",
+      "high-rise lights",
+      "night rain",
+      "apartment interior",
+      "dark flooring",
+      "aluminum frame",
+      "misty clouds",
+      "midnight",
+      "indoor",
+      "cool blue citylight",
+      "warm amber bounce",
+      "moody contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "wet glass reflection",
+      "film grain",
+      "quiet solitude"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "R15",
@@ -64,8 +68,43 @@
       "moonlight"
     ],
     "timeOfDay": "深夜",
-    "title": "陈 · 深夜窗畔",
+    "title": "陈 · 深夜窗畔的雨城灯火",
     "compositionIntent": "group",
-    "animaCaption": "She leans calmly against the edge of a towering rain-speckled window overlooking a glittering neon city at night. Resting one palm quietly along the smooth cool sill, she turns her profile outward toward misty skyscrapers glowing in red and cyan light. Her normally sharp eyes soften into quiet contemplation, bathed gently by shimmering skyline reflections. Deep minimalist apartment shadows stretch smoothly behind her across dark slate floors and a quiet side table. Rain streaks drift slowly down the tall glass panes, framing a hushed, intimate moment far above the sleeping streets."
+    "animaCaption": "A candid wide horizontal night photo shows her leaning gracefully against the cool frame of a tall apartment window, resting one hand flat on the rain-speckled glass while looking calmly out across distant city lights. Vertical rain trails blur glowing skyscrapers and misty rooftops spreading cleanly across the left side of the frame. Inside, quiet wooden furnishings and polished floorboards fade softly into warm low interior shadow. Cool electric blue city glare meets faint amber indoor light, creating contemplative night atmosphere and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall rain-streaked glass pane warped with glowing bokeh reflections",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "low dark wooden side table holding a simple matte ceramic mug",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant blurred office tower silhouette rising through low midnight fog",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

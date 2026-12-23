@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_para_raid_balcony_nightcall",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1357,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身斜倚在阳台冰凉的金属栏杆上，一手轻扶栏杆边缘，另一手抬起指尖轻抵耳畔闪烁淡蓝微光的通讯装置，侧头望向星空下的寂静远山。",
     "adult": false,
@@ -81,28 +81,28 @@
       {
         "caption": "half-open glass door spilling amber room light",
         "bbox": [
-          0.08,
-          0.02,
-          0.72,
-          0.3
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
-        "caption": "tea mug and journal on balcony ledge",
+        "caption": "tea mug on balcony ledge",
         "bbox": [
-          0.58,
-          0.56,
-          0.9,
-          0.9
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "starry indigo sky over dark rolling hills",
         "bbox": [
-          0.04,
-          0.34,
-          0.44,
-          0.97
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

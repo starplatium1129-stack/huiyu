@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 101,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_02",
     "title": "鸢一折纸 · 基地水雾中的夜间歇息",
@@ -15,7 +15,7 @@
     "action": "坐在贴墙的金属长凳上静静倚靠墙面，目光低垂望向地面水纹",
     "timeOfDay": "night",
     "lighting": "天花板冷白防爆灯透过氤氲水雾洒落，不锈钢管道与湿砖泛着清冷高光",
-    "camera": "略低的四分之三角度广角抓拍，线条利落克制",
+    "camera": "竖屏略低斜拍抓拍，金属长凳与冷瓷砖营造利落克制感",
     "mood": "清冷、静谧、理性与倦意交织",
     "sceneTags": [
       "wet",
@@ -30,38 +30,41 @@
       "water_droplets",
       "wet_clothes"
     ],
-    "promptProse": "She sits motionless along a narrow brushed-steel wall bench inside a quiet facility washroom, resting her head lightly back against cool pale tiles while looking down toward ripples on the wet drain floor. Stainless shower pipes curve beside a wall-mounted dispenser bar and a small frosted waterproof clock. Thin ribbons of steam, stray condensation droplets, and a neatly folded linen cloth gather near the dry end of the bench. Ribbed metallic locker partitions fill the left side while misty tiled stalls and dim blue emergency strips extend across the right background. Crisp cold ceiling light bounces off wet ceramic glare in a low-angle three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits composedly on the wall-mounted metallic bench, resting her straight shoulders gently against cool tiled panels while casting a quiet downward gaze toward thin water ripples across the floor. Overhead, harsh cool recessed fixtures soften subtly through pale rising drifts of warm evening steam. Matte stainless piping and sharp geometric square tiles align precisely down the shadowy chamber walls. Beneath her resting legs, damp pale stone flooring holds clear reflective puddles trailing steadily toward a recessed metallic floor drain. Cool sterile cyan lighting balances delicate misty steam highlights in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "sitting on bench",
-      "leaning back",
+      "solo",
+      "vertical composition",
+      "shower room",
+      "tiled bathroom",
+      "night",
+      "steam",
+      "mist",
+      "sitting",
+      "metal bench",
+      "leaning on wall",
       "looking down",
-      "washroom interior",
-      "pale tiles",
-      "brushed steel bench",
-      "stainless pipes",
-      "waterproof clock",
-      "dispenser bar",
-      "rising steam",
-      "condensation",
-      "folded linen cloth",
+      "looking away",
+      "calm expression",
+      "square tiles",
+      "stainless piping",
+      "recessed light",
       "wet floor",
+      "puddles",
+      "water ripples",
       "floor drain",
-      "metal partition",
-      "misty stalls",
-      "blue emergency light",
-      "cold white light",
-      "wet reflection",
-      "minimalist room",
-      "quiet night",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "sci-fi facility"
+      "cool cyan light",
+      "sterile",
+      "minimalist",
+      "quiet",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -74,38 +77,38 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She sits quietly on a brushed-steel bench in a night washroom, resting against pale tiles while looking down at ripples on the floor. Stainless pipes, a dispenser bar, and a frosted clock line the wall. Steam wisps, condensation droplets, and a folded linen cloth sit nearby. Metal partitions fill the left side, while misty stalls and blue strips stretch right. Cold white ceiling light gleams starkly off wet ceramic tiles in a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She rests calmly against the cool tiled wall on a sturdy steel shower bench, watching gentle puddles ripple softly downward across the wet floor. Bright cool ceiling lamps glow softly through drifting clouds of steam overhead. Crisp square ceramic tiles and clean steel fixtures line the narrow washroom cleanly down to the recessed floor drain below. Cool metallic lighting softens pale mist across this crisp vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "stainless steel shower pipes and a frosted clock on pale tiles",
+        "caption": "cool recessed bathroom lights softened by drifting white steam",
         "bbox": [
-          0.14,
-          0.62,
-          0.56,
-          0.88
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a neatly folded linen cloth resting on the dry end of the bench",
+        "caption": "wet stone floor tiles gleaming with thin water puddles",
         "bbox": [
-          0.64,
-          0.08,
-          0.86,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "misty tiled stalls glowing with dim blue emergency strips",
+        "caption": "recessed brushed steel floor drain framed in crisp tiles",
         "bbox": [
-          0.12,
-          0.76,
-          0.78,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

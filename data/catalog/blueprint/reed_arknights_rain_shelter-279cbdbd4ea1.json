@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_rain_shelter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3093,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reed_arknights_rain_shelter",
     "characterId": "reed_arknights",
@@ -16,7 +16,7 @@
     "action": "靠在古朴商铺石拱檐下伸手轻接滴落雨水",
     "timeOfDay": "雨天",
     "lighting": "店铺暖黄橱窗灯透出湿润光泽，与阴雨青灰街景形成鲜明对比",
-    "camera": "略高斜侧广角抓拍，将雨丝、水洼倒影与檐角水流收入",
+    "camera": "略高斜侧竖屏抓拍，收纳雨丝、水洼倒影与檐角水流，浅景深",
     "mood": "湿润柔和，安静的避雨片刻",
     "sceneTags": [
       "standing",
@@ -28,42 +28,42 @@
       "soft overcast light",
       "medium close-up"
     ],
-    "promptProse": "She leans calmly against the mossy stone pillar beneath a rustic shop archway, looking out sideways toward the drizzle while extending one open hand to catch cool rainwater dripping from the awning edge. A closed dark-green umbrella leaning against the stonework, a small wooden chalkboard menu, and a hanging wrought-iron lantern frame the dry threshold beside her. Dark wet splashes, two floating soggy leaves, and gleaming puddle reflections gather tightly near her feet along the stone step. Warm amber light spills softly from the mullioned shop window to the left, while rain-slicked cobblestones and distant blurred alley roofs recede into misty slate gray on the right. Golden window radiance clashes against cool overcast rain light as silver raindrop streaks fall past the awning in a slightly elevated three-quarter wide shot with depth of field.",
-    "animaCaption": "Leaning against a stone pillar beneath a shop archway, she looks sideways catching rainwater dripping from the awning edge. A closed umbrella, a wooden chalkboard menu, and a wrought-iron lantern frame the dry threshold. Wet splashes, damp leaves, and gleaming puddles gather near her feet along the stone step. Warm amber light spills from the shop window on the left, while wet cobblestones vanish into misty rain on the right. Golden shop glow contrasts with cool overcast rain as silver droplets fall in a slightly elevated wide shot.",
+    "promptProse": "She leans lightly beneath the carved stone shop archway extending one open hand gently to catch falling rainwater droplets while watching the wet street aside. High overhead, a weathered curved limestone arch sheds sparkling silver rain threads past mossy terracotta roof tiles. Along the left edge, rough damp ashlar shop masonry borders a softly glowing amber lantern hung beside timber window shutters. To the right, glistening cobblestone lanes stretch softly outward beneath falling rain streaks and rippling puddles. Cool overcast storm gray meets warm shop lantern glow in a poetic vertical perspective with shallow depth of field.",
+    "animaCaption": "She pauses sheltered beneath the old stone arcade cupping falling raindrops gently while gazing calmly toward wet cobblestones. Weathered limestone arch stones shed steady rain drips from mossy eaves overhead. A glowing timber shop lantern warms damp masonry on the left edge while rippling puddles line the right street margin. Crisp cool rainfall softens warm lantern shimmer in a tranquil vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "promptTokens": [
       "1girl",
       "solo",
       "leaning",
-      "stone pillar",
-      "looking to the side",
-      "serene expression",
-      "dragon horns",
+      "reaching out",
       "catching rain",
+      "looking away",
+      "rain",
       "rainy day",
-      "drizzle",
-      "stone archway",
-      "shop awning",
-      "closed umbrella",
-      "chalkboard menu",
-      "iron lantern",
-      "wet cobblestones",
-      "puddle reflection",
-      "damp leaves",
-      "mullioned window",
-      "warm shop light",
-      "overcast sky",
-      "cool slate gray",
-      "rain streaks",
-      "rustic alley",
-      "quiet mood",
+      "stone arch",
+      "arcade",
+      "eaves",
+      "cobblestone",
+      "puddle",
+      "water reflection",
+      "lantern",
+      "old town",
+      "shopfront",
+      "stone wall",
+      "overcast",
+      "outdoors",
+      "warm lantern",
+      "cool rain",
+      "quiet",
+      "peaceful",
+      "nostalgic",
+      "shallow depth of field",
+      "natural light",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -71,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "hanging wrought-iron lantern and warm mullioned shop window",
+        "caption": "weathered limestone shop archway shedding sparkling silver rain threads",
         "bbox": [
-          0.06,
-          0.02,
-          0.66,
-          0.25
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "closed dark umbrella and wooden chalkboard menu",
+        "caption": "damp carved stone wall beside a warm glowing hanging lantern",
         "bbox": [
-          0.52,
-          0.08,
-          0.88,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "gleaming rain-slicked cobblestones and puddle reflections",
+        "caption": "blurred falling rain streaks across misty cobblestone street",
         "bbox": [
-          0.64,
-          0.62,
-          0.96,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "wet dark cobblestone pavement reflecting ripples inside shallow puddle",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

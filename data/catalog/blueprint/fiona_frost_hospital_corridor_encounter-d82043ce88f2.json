@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_hospital_corridor_encounter",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 815,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "fiona_frost_hospital_corridor_encounter",
     "characterId": "fiona_frost",
@@ -13,10 +13,10 @@
     "outfitId": "hospital_clerk_uniform",
     "category": "职场日常",
     "location": "清晨微凉的综合医院明亮长廊，两侧诊室门整齐延伸",
-    "action": "在长廊窗边座椅旁稍作停留，抱紧蓝色病历夹神色冷峻望向前方，身旁同伴经过走廊时两人目光微错",
+    "action": "暂坐在长廊窗边座椅旁，双臂稳稳抱紧蓝色塑料病历夹，神色冷峻平视斜前方长廊尽头",
     "timeOfDay": "早晨",
     "lighting": "高窗透射的明亮晨光与白色走廊漫射",
-    "camera": "symmetrical architectural corridor framing leading along polished terrazzo tiles past sunlit hospital windows",
+    "camera": "横向宽幅纵深构图，清晨冷白窗光与室内暖黄顶灯交错，长廊远处门扉柔焦虚化",
     "mood": "冷静压抑",
     "sceneTags": [
       "hospital_corridor",
@@ -28,36 +28,39 @@
       "sunbeam",
       "clean_aesthetic"
     ],
-    "promptProse": "Cool morning light sweeps down a pristine hospital corridor where long rows of pale green wall paneling and frosted clinic doors vanish toward distant windows. Seated briefly upright along a row of bench seating by the wall, she hugs a neat stack of medical folders tightly against herself. As a companion pauses just along the opposite side of the polished aisle, she keeps her gaze composedly forward in cool professional restraint. Crisp overhead fluorescent fixtures mix with pale natural daylight reflecting thinly across waxed terrazzo floors and brushed steel handrails. The clean architectural framing intensifies quiet unspoken tension beneath a facade of immaculate clinical order.",
+    "promptProse": "She sits composed on a contoured waiting bench beside the wide corridor glass, holding a rigid blue plastic medical folder securely against her forearm with both hands while directing her cool guarded gaze forward off-frame. Highly waxed linoleum flooring stretches cleanly down the quiet hallway, mirroring bright morning window light in long pale bands. Neatly spaced matte wooden consultation doors and unlabelled brushed steel directory plaques line the sterile cream-painted wall. Outside the expansive panes, pale misty trees sway gently beneath crisp cool early morning sky tones. Cool morning daylight contrasts gently against faint warm recessed ceiling lamps, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "hospital corridor",
-      "symmetrical hallway",
-      "waxed terrazzo floor",
-      "medical folders",
-      "corridor bench",
-      "frosted clinic doors",
-      "steel handrails",
-      "morning daylight",
-      "cool fluorescent lights",
-      "pale green paneling",
-      "seated upright",
-      "hugging folders",
+      "1girl",
+      "solo",
+      "sitting",
+      "upright posture",
+      "holding folder",
+      "two-handed grip",
+      "looking away",
+      "looking ahead",
       "composed expression",
-      "off-camera gaze",
-      "restrained tension",
-      "passing companion",
-      "clean clinical aesthetic",
-      "crisp reflections",
-      "deep one-point perspective",
-      "quiet atmosphere",
-      "muted cool palette",
-      "detailed background",
-      "sharp architectural lines",
-      "natural light mix",
-      "wide cinematic framing",
-      "soft shadows",
+      "cool demeanor",
+      "hospital corridor",
+      "waiting bench",
+      "blue clipboard",
+      "waxed floor",
+      "wooden doors",
+      "cream wall",
+      "wide hallway windows",
+      "morning mist",
+      "pale trees",
+      "early morning",
+      "cool daylight",
+      "warm ceiling lamps",
+      "warm-cool contrast",
+      "clean interior",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "calm mood"
+      "quiet mood"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -66,9 +69,44 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits rigidly upright on a sleek corridor bench inside a spotless morning hospital hallway, cradling a stack of medical folders securely. Her gaze remains fixed calmly straight ahead down the corridor as a companion walks slowly past nearby along the waxed tile floor. Pale morning daylight streams through tall end windows, intersecting clean overhead strip lights along brushed aluminum handrails. Symmetrical rows of pale clinic doors and subtle notice boards recede in crisp clinical perspective. The wide hallway framing highlights quiet poised tension and restrained emotional stillness.",
+    "animaCaption": "She sits quietly along a sleek window bench in a calm hospital corridor, cradling a rigid blue medical clipboard with both arms while directing a cool sharp gaze ahead off-frame. Polished pale flooring reflects long bands of crisp morning light down the quiet hallway. Tidy wooden doors line the uncluttered cream wall beside unlabelled metal plaques. Through wide hallway glass, pale misty foliage sits quietly beneath cool dawn air. Soft warm overhead lights balance crisp daylight in candid horizontal framing with gentle depth of field.",
     "characterTokens": [
       "twilight (spy x family)"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished pale linoleum hallway floor",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "tidy matte wooden consultation door",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall misty morning corridor window",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

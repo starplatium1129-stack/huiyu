@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_greenhouse_leaf",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2952,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rosa_arknights_greenhouse_leaf",
     "characterId": "rosa_arknights",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "brass watering can and clay markers on cedar bench",
+        "caption": "brass watering can",
         "bbox": [
           0.56,
           0.56,

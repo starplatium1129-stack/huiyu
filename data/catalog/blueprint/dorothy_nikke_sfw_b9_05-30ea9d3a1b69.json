@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1731,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_05",
     "title": "桃乐丝 · 乐土海湾的玫瑰冰茶",
@@ -81,30 +81,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "crystal vase with pink roses and iced tea pitcher",
+        "caption": "crystal vase with pink roses",
         "bbox": [
-          0.46,
-          0.56,
-          0.86,
-          0.92
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "white balustrade overflowing with climbing roses",
         "bbox": [
-          0.1,
-          0.02,
-          0.68,
-          0.3
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       },
       {
         "caption": "sparkling turquoise bay horizon",
         "bbox": [
-          0.06,
-          0.32,
-          0.42,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

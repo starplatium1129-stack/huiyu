@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_r18_apartment",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 542,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "倚坐在深色皮质沙发扶手边，手执玻璃杯，安静望向窗外霓虹夜色",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "斜后方三分之二广角，前景茶几杯盏轻虚，都市景深辽阔",
+    "camera": "竖构图侧后微低角度，拉升落地窗城市夜景与室内暖灯层次",
     "category": "成人",
     "characterId": "chen_arknights",
     "coverageTags": [
@@ -26,40 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "standard",
-    "promptProse": "She perches sideways against the wide armrest of a dark leather sofa in a high-rise apartment, loosely holding a heavy cut-glass tumbler while looking out toward the glowing city skyline. A low walnut coffee table beside her carries a half-empty glass carafe, a ceramic ashtray coaster, and a sleek black tablet screen resting face down. Subtle lived-in details include a stack of bound case folders on the shelf, a damp folded umbrella leaning near the entry wall, and a tiny succulent planter on the window ledge. On the left recessed warm wall lamps cast soft amber light over minimalist concrete panels, while to the right floor-to-ceiling rain-flecked glass frames glowing red and cyan towers. Cool neon city hues slice against muted warm interior shadows as faint rain streaks glint across the panes in a slightly elevated candid wide shot.",
+    "promptProse": "She leans back beside the dark leather sofa armrest, holding a heavy glass tumbler supported lightly against her knee while her gaze rests quietly out toward the neon city night. Overhead, a recessed matte-black ceiling track casts subtle warm downlights across the upper concrete soffit and tall window header. Expansive floor-to-ceiling glass stretches vertically along the rear wall, softening distant amber and cyan skyline lights into gentle bokeh bands. Below the sofa frame, polished slate floor tiles reflect faint amber sparks beside a low travertine coffee table corner. Warm interior tungsten contrasts with cool urban neon blues at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "perching on sofa",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "leaning on armrest",
+      "leather sofa",
       "holding glass tumbler",
       "looking out window",
-      "gazing aside",
-      "dark leather sofa",
+      "off-camera gaze",
       "high-rise apartment",
-      "walnut coffee table",
-      "glass carafe",
-      "slate coaster",
-      "dark tablet",
-      "bound folders",
-      "potted succulent",
+      "neon night view",
+      "city skyline bokeh",
       "floor-to-ceiling window",
-      "rain streaks",
-      "neon skyline",
-      "concrete wall panels",
-      "recessed amber sconce",
-      "cyan neon glow",
-      "magenta city lights",
-      "warm interior shadows",
-      "color contrast",
-      "reflective glass",
-      "calm solitary mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "night",
-      "photo background"
+      "recessed ceiling light",
+      "concrete soffit",
+      "slate floor tiles",
+      "travertine table",
+      "warm tungsten light",
+      "cool neon blue",
+      "shallow depth of field",
+      "candid portrait",
+      "low angle",
+      "calm mood",
+      "urban night",
+      "glass reflection",
+      "quiet solitude",
+      "sleek modern",
+      "clean composition",
+      "crisp texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "apartment",
@@ -70,39 +70,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "陈 · 都市公寓的夜灯独酌",
-    "animaCaption": "She sits sideways on the armrest of a dark leather sofa, holding a heavy glass tumbler while gazing out at the neon skyline. A walnut coffee table holds a glass carafe, a slate coaster, and a dark tablet face down. Everyday details include stacked bound folders, a folded umbrella near the wall, and a small potted succulent. Recessed wall sconces glow amber against concrete panels on the left, while rain-speckled glass windows reveal distant city lights on the right. Cool cyan and magenta neon meets warm interior shadow as raindrops catch light in a slightly elevated candid wide shot.",
+    "animaCaption": "Reclining lightly against a dark leather sofa armrest, she holds a glass tumbler resting near her knee as she looks peacefully out toward the city skyline. Overhead, recessed ceiling downlights trace warm lines along the upper concrete soffit and window frame. At the lower edge, dark slate flooring borders a low travertine table corner in dim reflection. Warm tungsten interior light balances cool blue neon glow with candid vertical framing and softly blurred vertical background depth with crisp natural contrast.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.24,
-      0.9,
-      0.58
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "floor-to-ceiling window with neon skyline",
+        "caption": "recessed dark ceiling soffit with warm linear downlights above the glass",
         "bbox": [
-          0.06,
-          0.62,
-          0.78,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "walnut coffee table with carafe and coaster",
+        "caption": "low travertine coffee table corner anchored on dark slate tiles",
         "bbox": [
-          0.66,
-          0.04,
-          0.92,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "recessed warm sconce on concrete wall",
+        "caption": "polished slate floor panel reflecting muted amber light",
         "bbox": [
-          0.1,
-          0.04,
-          0.42,
-          0.22
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

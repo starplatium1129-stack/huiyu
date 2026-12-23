@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_city_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 44,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakurajima_mai_city_night",
     "title": "樱岛麻衣 · 湘南街角·夜幕钟楼广场",
@@ -12,10 +12,10 @@
     "characterId": "sakurajima_mai",
     "description": "夜色下的城市钟楼广场灯光璀璨，她斜倚在铸铁栏杆旁，侧目望向车流光带与温暖橱窗。",
     "location": "城市钟楼广场街角",
-    "action": "侧身倚靠在石质护栏边缘，一手轻搭冰凉扶手，另一手轻触掌中的热饮纸杯，转头望向广场另一端",
+    "action": "侧身倚靠在石质护栏边缘，一手轻搭冰凉扶手，另一手轻触掌中的热饮纸杯，转头望向广场另一端。",
     "timeOfDay": "夜晚",
     "lighting": "复古街灯洒下暖金色光晕，与夜空中冷蓝霓虹和湿润石板反光交错",
-    "camera": "微仰角三分之二侧面宽幅构图，钟楼塔身在后方高耸",
+    "camera": "微仰角三分之二侧面竖屏构图，钟楼塔身在后方高耸。",
     "mood": "成熟、从容、流淌着都市夜色浪漫的松弛感",
     "sceneTags": [
       "clock_tower_square",
@@ -30,77 +30,86 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She leans casually against a dark iron railing bordering the quiet stone plaza, fingertips cradling a warm takeaway paper cup while she gazes off to the side toward passing headlight trails. Beside her sit a small canvas shopping bag resting on the stone curb, a folded umbrella hooked over the post, and scattered golden ginkgo leaves hugging the base. Urban details include a weathered brass plaque bolted to the wall, glowing cafe chalkboard menus across the walk, and tiny rainwater reflections glistening near her feet. On the left, a towering illuminated clock tower rises above dark evergreens, while on the right warmly lit storefront windows cast amber bands over damp cobblestones. Golden streetlamp glow balances cool slate night shadows as autumn breeze drifts leaves slowly past, captured in a slightly low three-quarter candid wide shot with soft bokeh depth of field.",
+    "promptProse": "She leans calmly sideways against the carved stone plaza rail, resting one hand on the cool ledge while lightly warming the other around a hot paper cup and gazing across the square. High overhead, an illuminated historic brick clock tower soars cleanly against deep indigo night clouds tinted by coastal breeze. Flanking her left side, a vintage iron streetlamp casts warm golden glow across faint wisps of crisp evening air. Opposite on the right, blurred storefront lights sparkle warmly above damp tiled walkways running beneath the stone rail below. Cool indigo coastal night air balances golden streetlamp amber in a slightly low vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "city plaza",
       "night",
       "clock tower",
+      "street corner",
       "leaning on railing",
-      "looking away",
-      "looking to the side",
-      "iron railing",
       "paper cup",
-      "shopping bag",
-      "folded umbrella",
-      "ginkgo leaves",
-      "stone curb",
-      "brass plaque",
-      "cafe chalkboard",
-      "damp cobblestones",
-      "puddle reflections",
-      "storefront windows",
-      "headlight trails",
-      "streetlamps",
-      "amber glow",
-      "cool night sky",
-      "blue neon",
-      "bokeh lights",
-      "autumn breeze",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
+      "hot drink",
+      "looking away",
+      "calm",
+      "poised",
+      "stone balustrade",
+      "vintage lamp",
+      "indigo sky",
+      "storefront lights",
+      "bokeh",
+      "wet walkway",
+      "warm golden",
+      "cool night",
+      "low angle",
+      "urban night",
       "candid",
-      "depth of field",
-      "photo background"
+      "shallow depth of field",
+      "outdoors",
+      "evening",
+      "coastal city"
     ],
     "negativeTokens": [
       "readable signs"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "sfw_clock_square_coat",
-    "animaCaption": "She leans against a dark iron plaza railing, cradling a warm paper cup while looking away toward passing city lights. A canvas shopping bag, folded umbrella, and fallen ginkgo leaves rest along the stone curb. A brass plaque, distant cafe board, and glistening puddles appear near her feet. An illuminated clock tower rises on the left while warm storefront windows glow across damp cobblestones on the right. Amber streetlamps contrast cool night shadows with soft bokeh in a slightly low candid wide shot.",
+    "animaCaption": "She leans gracefully against a cool stone rail in a city plaza at night, holding a warm paper drink cup while glancing off across the square. Overhead, a lit historic clock tower rises high into deep indigo sky. On both sides, vintage iron lamps and glowing shop windows frame the stone walkway below. Warm golden streetlamp light offsets crisp coastal night air in a low vertical candid angle with shallow depth of field. Soft distant bokeh keeps the busy square calm and cinematic behind her quiet pause.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "small canvas shopping bag resting on stone plaza curb",
+        "caption": "illuminated brick clock tower rising into indigo night sky",
         "bbox": [
-          0.64,
-          0.14,
-          0.84,
-          0.32
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "folded umbrella hooked over dark iron railing",
+        "caption": "vintage wrought-iron streetlamp radiating warm golden orb",
         "bbox": [
-          0.54,
-          0.68,
-          0.82,
-          0.84
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "illuminated clock tower rising against night sky",
+        "caption": "distant glowing plaza storefront windows softly blurred",
         "bbox": [
-          0.06,
-          0.04,
-          0.38,
-          0.24
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "cool carved stone plaza balustrade along wet walkway",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

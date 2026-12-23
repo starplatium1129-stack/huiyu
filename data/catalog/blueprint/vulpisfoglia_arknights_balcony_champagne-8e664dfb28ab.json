@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_balcony_champagne",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2865,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_balcony_champagne",
     "characterId": "vulpisfoglia_arknights",
@@ -13,10 +13,10 @@
     "category": "亲密时刻",
     "description": "雨夜叙拉古高层酒店露台，她侧身坐在湿润的铁艺椅上轻晃水晶高脚杯，俯瞰霓虹倒映的长街。",
     "location": "俯瞰雨后霓虹倒映街景的高层酒店夜间铁艺露台",
-    "action": "侧身坐在高层酒店露台铁艺椅上，轻晃手中起泡酒水晶杯俯瞰雨夜长街",
+    "action": "侧身坐在高层酒店露台铁艺椅上，轻晃手中水晶高脚杯俯瞰雨夜长街。",
     "timeOfDay": "夜晚",
     "lighting": "室内暖黄壁灯侧光与城市雨夜霓虹冷紫蓝反光形成电影感冷暖对撞",
-    "camera": "略高机位四分之三广角抓拍，前景高脚杯折射雨光并展开深邃街景",
+    "camera": "竖构图略高斜侧自然抓拍，前景高脚杯折射雨光并展开深邃街景",
     "mood": "成熟从容、暧昧微醺",
     "sceneTags": [
       "leaning on railing",
@@ -28,38 +28,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "She sits sideways in a dark wrought-iron chair beside the wet balcony railing of a high hotel suite, gently swirling a crystal flute of sparkling wine while gazing down over rain-slicked neon avenues below. A small marble-topped bistro table stands beside her holding a chilled green champagne bottle resting inside a beaded silver ice bucket. Raindrops cling tightly to the wrought-iron scrollwork, a folded linen napkin lies damp beside a silver coaster, and slick puddles shimmer across the dark terrace tiles near her feet. Warmly lit French suite doors draped in sheer inner curtains frame the left wall, while glittering wet boulevards and glowing amber streetlamps stretch into misty Siracusan darkness on the right. Soft interior gold contrasts sharply with cool midnight rain reflections as delicate bubbles rise inside the flute in a slightly elevated three-quarter candid wide shot with cinematic bokeh.",
-    "animaCaption": "She sits sideways in a dark wrought-iron balcony chair overlooking a rainy city, gently swirling a crystal flute of sparkling wine while gazing down at glowing streets. A small marble bistro table beside her carries a chilled bottle in a silver ice bucket. Rain droplets bead on curved iron railings, a damp linen napkin sits by a coaster, and dark wet tiles shine near her feet. Warm French suite doors anchor the left side, while rain-slicked avenues and neon reflections spread across the right night skyline. Amber interior light contrasts with cool nocturnal blues in an elevated three-quarter candid wide shot.",
+    "promptProse": "She sits angled gracefully on a dark wrought-iron chair atop the high-rise hotel balcony, gently swirling a slender crystal stem glass in one hand while gazing calmly downward toward rain-slicked city avenues glittering far below. High above, misty midnight clouds absorb faint magenta and amber urban haze rising softly behind dark decorative iron terrace scrolls. Along the right flank, shimmering golden streetlamps and blurred crimson tail-lights streak brightly down wet distant boulevards framed by dark stone corners. Across the lower edge, rain-glossy dark slate balcony pavers mirror twinkling city bokeh cleanly beside the delicate curved chair foot. Cool misty midnight blues balance warm amber glass reflections along the calm balcony, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seated casually on a wrought-iron balcony chair high above a rain-washed midnight city, she gently swirls a sparkling crystal stem glass while looking out over glowing streets below. Misty night clouds hover softly above dark iron railing scrolls overhead. To the right, glistening wet avenues blur brightly into golden bokeh above dark slate tiles below. Cool rainy night tones balance warm amber glass sparkle in a slightly elevated vertical candid shot with shallow depth of field.",
     "promptTokens": [
-      "hotel balcony",
-      "wrought-iron railing",
-      "wrought-iron chair",
-      "sitting sideways",
-      "looking down",
-      "fox ears",
-      "crystal wine flute",
-      "sparkling wine",
-      "champagne bottle",
-      "silver ice bucket",
-      "marble bistro table",
-      "raindrops on iron",
-      "damp linen napkin",
-      "wet terrace tiles",
-      "french suite doors",
-      "rain-slicked avenues",
-      "neon street reflections",
-      "night rain",
-      "warm wall sconce",
+      "1girl",
+      "solo",
+      "seated sideways",
+      "wrought iron chair",
+      "holding crystal glass",
+      "swirling sparkling drink",
+      "looking down at city",
+      "composed calm gaze",
+      "high rise hotel balcony",
+      "rainy midnight night",
+      "misty dark clouds",
+      "iron railing scrolls",
+      "rain slicked avenues",
+      "blurred golden streetlamps",
+      "crimson traffic bokeh",
+      "dark stone corner",
+      "glossy slate pavers",
+      "twinkling bokeh reflections",
       "cool midnight blue",
-      "cinematic bokeh",
-      "mature calm mood",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "warm amber sparkle",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft city light bokeh",
+      "refined night solitude",
+      "damp stone sheen",
+      "calm luxury"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -67,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.34,
+      0.19,
+      0.06,
       0.87,
-      0.62
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "marble bistro table holding chilled bottle inside silver ice bucket",
+        "caption": "misty midnight clouds glowing softly above dark iron scrolls",
         "bbox": [
-          0.54,
-          0.12,
-          0.86,
-          0.33
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "dark wrought-iron balcony railing glistening with night raindrops",
+        "caption": "rain slicked city avenue glittering brightly with amber streetlamps",
         "bbox": [
-          0.42,
-          0.62,
-          0.9,
-          0.98
-        ]
-      },
-      {
-        "caption": "warmly lit French suite door framed by soft inner sheer curtains",
-        "bbox": [
-          0.06,
-          0.02,
+          0.21,
+          0.72,
           0.64,
-          0.24
+          0.99
+        ]
+      },
+      {
+        "caption": "slender curved iron terrace railing corner glistening with rain",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "wet dark slate balcony pavers mirroring soft twinkling city bokeh",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

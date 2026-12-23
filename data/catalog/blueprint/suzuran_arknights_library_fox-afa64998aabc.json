@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_library_fox",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 637,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在宽大的软垫阅览椅上，双手捧着摊开的精装书本，耳朵随着窗外细微声响轻轻转动，目光专注落在纸页上。",
     "camera": "略带俯角的斜侧书架通道抓拍，前景书脊虚化出沉浸安静的阅读氛围。",
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "small round side table with ceramic cup and stacked books",
+        "caption": "small round side table with ceramic cup",
         "bbox": [
           0.58,
           0.68,

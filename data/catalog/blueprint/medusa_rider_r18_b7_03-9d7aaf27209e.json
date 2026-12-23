@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 303,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_03",
-    "title": "美杜莎 · 深夜藏书室的古籍与锁链",
+    "title": "深夜藏书室的古籍与锁链",
     "category": "更衣事故",
     "characterId": "medusa_rider",
     "description": "静谧的深夜藏书室里，她斜倚低矮红木书架旁低头整理一卷古书与金属细链，月光与烛火勾勒出沉静幽深的书架走廊。",
@@ -15,7 +15,7 @@
     "action": "微屈膝斜倚低矮书架，低头轻抚摊开的古籍与身旁盘绕的金属细链。",
     "timeOfDay": "night",
     "lighting": "高窗冷月光与桌角黄铜蜡烛暖光交错，尘埃在光束中缓缓浮游。",
-    "camera": "略低角度的四分之三斜侧广角抓拍，书架透视纵深强烈。",
+    "camera": "竖屏略低斜侧抓拍，书架透视纵深强烈，浅景深。",
     "mood": "神秘、沉静、幽暗中透着古典书香。",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,39 +30,41 @@
       "entangled",
       "stuck_zipper"
     ],
-    "promptProse": "She leans softly against a low mahogany bookshelf, resting one palm along the spine of an open ledger while looking down toward a coiled iron chain resting on the wooden ledge. On the nearby reading stool sit a tall brass candlestick, three thick antique hardcovers, and a small magnifying glass with a horn handle. Realistic library clutter surrounds her, including slipped parchment bookmarks, a glass inkwell with a dried nib pen, and a folded linen cloth tucked beside stacked volumes near her feet. To the left rise tall arched windows barred with delicate ironwork, while deep rows of floor-to-ceiling bookcases recede into muted darkness across the right background. Cool moonlight beams slice through warm candlelit amber as fine paper dust drifts in the still air, framed in a low-angle three-quarter view, candid wide shot with rich depth of field.",
+    "promptProse": "She rests seated sideways leaning smoothly against a low dark mahogany bookcase, brushing her fingers gently across an open leather-bound volume beside a coiled slender metal chain while looking quietly downward. High above, towering arched ceiling moldings frame dark paneled library walls lined with gilded antique book spines. Along the left side, heavy velvet drapes frame dim moonlight filtering faintly past tall leaded window glass. At the right edge and bottom, polished herringbone parquet flooring gleams softly beside brass bookends and a small oil lamp. Warm low oil-lamp radiance balances deep cool walnut library shadows in a vertical candid angle with rich shallow depth of field.",
     "promptTokens": [
-      "private library",
-      "mahogany bookshelf",
-      "leaning against shelf",
-      "looking down",
-      "open ledger",
-      "coiled iron chain",
-      "brass candlestick",
-      "antique hardcovers",
-      "magnifying glass",
-      "parchment bookmarks",
-      "glass inkwell",
-      "nib pen",
-      "folded linen cloth",
-      "stacked books",
-      "arched windows",
-      "iron window bars",
-      "deep bookshelves",
-      "moonlight beams",
-      "warm candle glow",
-      "floating dust",
-      "dark wood paneling",
-      "mysterious calm",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "gothic interior",
-      "chiaroscuro lighting",
-      "aged paper texture"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "classical library",
+      "mahogany bookcase",
+      "open ancient book",
+      "metal chain",
+      "gilded spines",
+      "arched molding",
+      "velvet drapes",
+      "leaded window",
+      "herringbone floor",
+      "oil lamp",
+      "brass bookend",
+      "seated pose",
+      "touching page",
+      "downward gaze",
+      "candid framing",
+      "amber lamplight",
+      "cool shadows",
+      "midnight study",
+      "soft bokeh",
+      "leather binding",
+      "quiet mystery",
+      "dark walnut",
+      "noble interior",
+      "still evening",
+      "reflective wood",
+      "serene depth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans against a low mahogany bookshelf, resting her hand on an open ledger while looking down at a coiled iron chain. A brass candlestick, antique hardcovers, and a horn-handled magnifying glass sit on the wooden stool beside her. Parchment bookmarks, a glass inkwell, and a folded linen cloth beside stacked books near her feet add clutter. Tall arched iron-barred windows rise on the left, while deep bookcases fade into darkness across the background right. Moonlight meets warm candle glow through drifting dust, captured as a low-angle three-quarter candid wide shot with shallow depth.",
+    "animaCaption": "Curled lightly beside a low dark mahogany bookshelf, she traces the crisp margin of an open antique book near coiled slender metal links. Towering dark wood shelving climbs smoothly toward shadowed arched ceiling molding far overhead. Heavy dark velvet curtains frame narrow blue moonbeams along the left leaded glass window. Gleaming herringbone oak planks catch soft amber lamplight across the lower floor edge. Warm golden shadows balance cool nocturnal dust in a dignified vertical frame.",
     "mossCharacterBox": [
-      0.16,
-      0.27,
-      0.89,
-      0.56
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall brass candlestick burning on wooden reading stool",
+        "caption": "shadowed arched wood ceiling molding crowning tall library shelves",
         "bbox": [
-          0.46,
-          0.62,
-          0.72,
-          0.76
-        ]
-      },
-      {
-        "caption": "stack of thick antique hardcover books on shelf",
-        "bbox": [
-          0.64,
-          0.12,
-          0.84,
-          0.28
-        ]
-      },
-      {
-        "caption": "tall arched window casting moonlight beams across wood floor",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.55,
-          0.2
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "heavy dark velvet curtain beside dim leaded window glass",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "small antique brass oil lamp casting warm amber rim light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished herringbone parquet floor beside coiled slender metal chain",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

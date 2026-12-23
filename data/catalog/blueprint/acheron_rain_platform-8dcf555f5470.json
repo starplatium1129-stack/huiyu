@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_rain_platform",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2058,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "acheron_rain_platform",
     "title": "黄泉 · 雨夜站台的静默等候",
@@ -15,77 +15,92 @@
     "action": "单肩轻靠站台铁柱微微低头，一手安静扶稳长长的刀鞘，垂眸凝视雨滴敲打水洼",
     "timeOfDay": "雨夜",
     "lighting": "站台顶灯散发出冷白与微红交错的光晕，雨丝在昏暗夜色中泛起银色反光",
-    "camera": "略低角度的斜侧广角抓拍，延伸的站台与铁轨营造强烈的孤寂纵深",
+    "camera": "竖构图偏右构图侧拍，沿左侧雨夜铁轨与顶棚垂落至潮湿水洼反光",
     "mood": "冷冽、孤寂而充满宿命电影感的雨夜",
-    "promptProse": "Leaning quietly against a riveted dark steel pillar on a deserted rain-swept station platform, she looks down thoughtfully while resting one hand lightly along the scabbard of a sheathed blade beside her. Damp yellow tactile paving tiles and shimmering mirror-like puddles line the concrete edge at her feet. Atmospheric platform clutter includes a faded metal bench slick with rain, an unlit vintage clock hanging overhead, and a lone stray ticket soaked flat against the drainage grate. To the left, parallel steel train tracks vanish into dense swirling fog illuminated by distant crimson signal lights, while to the right illuminated vending signs cast faint amber streaks across empty shelter glass. Cool blue night rain contrasts sharply with crimson reflections across wet asphalt as steady droplets bounce off the roof overhang, captured in a low-angle three-quarter candid wide shot with cinematic depth of field.",
+    "promptProse": "She leans one shoulder lightly against a painted iron station pillar, head bowed as one hand steadies a long lacquered scabbard resting vertically against the concrete floor. Overhead, the corrugated steel canopy traps pale fluorescent glare while slanted sheets of evening drizzle drift through the humid air beneath the roof. Along the left side, an empty railway track fades past glowing lamp posts and rippling dark puddles dotted with bright raindrop rings. Below her, damp gray concrete tiles and raised yellow platform edge strips mirror blurred streaks of cool white and distant amber signals. Cold nocturnal rain blues clash softly against warm sodium station reflections in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "train platform",
       "rainy night",
-      "steel pillar",
-      "leaning against pillar",
-      "looking down",
-      "sheathed blade",
-      "scabbard",
-      "tactile paving",
-      "puddles",
-      "metal bench",
-      "hanging clock",
-      "train tracks",
-      "crimson signal",
-      "swirling fog",
-      "shelter glass",
+      "leaning on pillar",
+      "iron pillar",
+      "lacquered scabbard",
+      "resting hand",
+      "head bowed",
+      "downcast gaze",
+      "off-camera gaze",
+      "steel canopy",
+      "fluorescent lights",
+      "falling rain",
+      "empty railway",
+      "lamp post",
+      "rain puddles",
       "wet concrete",
-      "rain streaks",
-      "water ripples",
-      "cool blue night",
-      "red reflections",
-      "high contrast",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "solitary mood"
+      "tactile paving",
+      "light reflections",
+      "cool blue tones",
+      "amber signal glow",
+      "shallow depth of field",
+      "candid portrait",
+      "moody atmosphere",
+      "urban night",
+      "rippling water",
+      "soft bokeh",
+      "cinematic contrast",
+      "solitude",
+      "textured concrete"
     ],
-    "animaCaption": "Leaning against a steel pillar on a deserted rainy station platform, she looks down while resting one hand on a sheathed blade scabbard. Damp yellow tactile tiles and mirror-like puddles line the concrete edge. A wet metal bench, a hanging clock, and a soaked stray ticket clutter the floor. Steel train tracks vanish into crimson-lit fog on the left, while shelter glass gleams faintly on the right. Cool night rain contrasts with red signal reflections across wet pavement, framed in a low-angle candid wide shot.",
+    "animaCaption": "A moody vertical frame captures her resting one shoulder against an iron station pillar in steady night rain, head tilted down toward her lacquered scabbard. Her hand supports the long scabbard firmly with its tip grounded on the damp concrete slab as her gaze drops quietly to nearby puddles. Overhead steel roofing casts crisp fluorescent glow while distant platform lamps smear softly through falling drizzle along the empty left side. Wet concrete reflections, cool indigo drizzle, and shallow depth of field complete the hushed atmospheric rainy platform scene.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.36,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wet metal station bench under shelter",
+        "caption": "corrugated steel station canopy overhang illuminated by cool fluorescent strips",
         "bbox": [
-          0.62,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "dimly glowing railway platform lamp post against falling rain",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "glossy dark rain puddle reflecting pale station lights",
+        "bbox": [
           0.66,
-          0.88,
-          0.9
-        ]
-      },
-      {
-        "caption": "crimson signal light glowing in distant fog",
-        "bbox": [
-          0.28,
-          0.08,
-          0.44,
-          0.22
-        ]
-      },
-      {
-        "caption": "long sheathed blade scabbard at side",
-        "bbox": [
-          0.5,
-          0.3,
+          0.01,
           0.86,
-          0.4
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered concrete platform edge bordered by wet tactile paving",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

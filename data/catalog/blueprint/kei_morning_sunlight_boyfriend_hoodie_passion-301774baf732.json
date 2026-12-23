@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_morning_sunlight_boyfriend_hoodie_passion",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2243,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kei_morning_sunlight_boyfriend_hoodie_passion",
     "characterId": "karuizawa_kei",
@@ -12,47 +12,49 @@
     "title": "轻井泽惠 · 晨光白被间的慵懒浅笑",
     "category": "私密温存",
     "description": "明媚清晨阳光洒满微乱的白色床铺，她慵懒地盘腿坐在蓬松棉被间，一手轻掩嘴角含笑望向窗边摇动的微光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "晨光澄澈、微风拂帘的温馨卧室",
-    "action": "懒洋洋地盘腿坐在柔软白被中央，微微偏首望向明亮晨窗，嘴角漾起轻松甜笑。",
+    "action": "懒洋洋地盘腿坐在柔软白被中央，微微偏首望向明亮晨窗，嘴角漾起轻松甜笑",
     "timeOfDay": "morning",
     "lighting": "明亮温暖的早晨阳光铺满白色床单，与床头木墙温和的暗部形成柔和层次",
-    "camera": "床侧略高斜拍，前景虚化蓬松枕角与薄纱帘，捕捉毫无防备的清晨笑容",
+    "camera": "床侧略高竖屏斜拍，前景虚化蓬松枕角与薄纱帘，捕捉清晨自然笑容，浅景深",
     "mood": "明朗、松弛、充满晨间甜意与安心感",
-    "promptProse": "Seated lazily cross-legged amidst mounds of rumpled pale bedding, she turns her smiling gaze off-camera toward sunlit curtains fluttering gently beside the window while lifting one hand shyly near her cheek. Resting beside her along the wooden headboard ledge sit a ceramic coffee mug, a small table clock angled slightly inward, and a small glass vase holding two pale morning blooms. A tangled charging cord, a lip balm tube, and folded sticky paper notes scatter casually across the bedside surface. Billowing translucent white curtains frame the left window, framed wooden prints line the right wall, and a bright bedroom doorway opens softly into the background. Crisp golden morning rays wash smoothly across cool linen shadows as tiny dust particles sparkle inside a slightly elevated diagonal candid frame.",
+    "promptProse": "She sits cross-legged across the plush white duvet turning her head lazily toward the bright morning window with a sweet relaxed smile. Overhead, billowing sheer white curtains glow fiercely against a crisp pale blue morning sky. At the lower left corner, a soft cream bedside pillow leans comfortably beside golden sun patches pooling across the sheet. Across the lower right foreground, rumpled sunlit white linen waves softly across the mattress edge. Crisp warm morning sunshine softens airy cool room shadows in a fresh vertical portrait with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
-      "seated",
+      "1girl",
+      "solo",
+      "sitting",
       "cross-legged",
-      "rumpled bedding",
-      "bedroom morning",
-      "photo background",
+      "on bed",
+      "smiling",
       "looking away",
-      "off-camera gaze",
-      "gentle smile",
-      "billowing curtains",
-      "ceramic mug",
-      "table clock",
-      "glass vase",
-      "morning blooms",
-      "charging cord",
-      "folded notes",
-      "wooden prints",
-      "open doorway",
-      "golden morning light",
-      "cool linen shadows",
-      "floating dust",
-      "cozy bedroom",
-      "relaxed mood",
-      "cheerful warmth",
-      "slightly elevated angle",
-      "diagonal framing",
-      "candid composition",
+      "relaxed",
+      "morning",
+      "sunlight",
+      "morning light",
+      "window",
+      "sheer curtains",
+      "breeze",
+      "bedroom",
+      "white bedding",
+      "duvet",
+      "pillow",
+      "airy",
+      "bright",
+      "cozy",
+      "warm sunlight",
+      "cool shadows",
+      "indoor",
+      "natural light",
       "shallow depth of field",
-      "cinematic brightness",
-      "sweet morning"
+      "candid",
+      "fresh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated cross-legged among soft rumpled bedding, she turns her cheerful gaze off-camera toward glowing sunlit curtains with one hand resting lightly near her cheek. A ceramic mug, tilted clock, and tiny glass vase with two blooms sit on the headboard ledge. A loose cord, small tube, and folded notes add authentic morning clutter. Bright white curtains billow left, wooden prints hang right, and an open doorway fades behind. Warm golden rays illuminate pale linen shadows as dust sparkles in a slightly elevated diagonal candid shot.",
+    "animaCaption": "She lounges cross-legged atop the sunlit bed turning an easy smile toward the glowing morning pane. Breezy translucent curtains swell brightly overhead in crisp dawn light. A plump cream pillow rests at the lower left edge countered by soft sunlit linen folds sweeping across lower right. Radiant golden sun mixes naturally with cool airy bedroom shadows in a breezy vertical shot with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -72,37 +74,37 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "billowing sunlit sheer white window curtains",
+        "caption": "billowing sheer white curtains glowing brightly in morning sun",
         "bbox": [
-          0.02,
-          0.02,
-          0.86,
-          0.24
-        ]
-      },
-      {
-        "caption": "a wooden headboard ledge with a glass vase and clock",
-        "bbox": [
-          0.46,
-          0.68,
-          0.8,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "framed minimalist wooden wall prints",
+        "caption": "plump cream cotton pillow catching soft morning light",
         "bbox": [
-          0.08,
-          0.68,
-          0.42,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "rumpled sunlit white linen duvet folds along mattress edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

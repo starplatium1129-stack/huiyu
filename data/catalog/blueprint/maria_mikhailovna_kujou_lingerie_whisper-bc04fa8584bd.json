@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3354,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "maria_mikhailovna_kujou_lingerie_whisper",
     "characterId": "maria_mikhailovna_kujou",
@@ -104,7 +104,7 @@
         ]
       },
       {
-        "caption": "a woven basket holding split birch logs and brass tools",
+        "caption": "a woven basket holding split birch logs",
         "bbox": [
           0.62,
           0.68,

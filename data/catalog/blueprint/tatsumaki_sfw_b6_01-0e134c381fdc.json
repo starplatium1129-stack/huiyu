@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1583,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_01",
-    "title": "战栗的龙卷 · 英雄协会会议室的俯瞰",
+    "title": "战栗的龙卷 · 会议室高背椅的静谧俯瞰",
     "category": "日常生活",
     "characterId": "tatsumaki",
     "outfitId": "sfw_official",
     "description": "白昼的会议室里，她抱着手臂坐在悬浮的办公椅上方靠背处，俯视长桌两侧神色凝重的与会者，目光落在摊开的战术简报上。",
-    "location": "英雄协会高层会议室",
-    "action": "盘腿坐在悬浮的座椅靠背上方，微微侧头低看长桌上的全息地图与纸质文件",
+    "location": "日间采光通透的高层现代会议室",
+    "action": "盘腿端坐在宽大真皮转椅的靠背上缘，一手轻撑椅背边框，一手轻托下巴微侧头俯视桌面文件",
     "timeOfDay": "日间",
     "lighting": "明亮冷白的顶置线性灯与百叶窗透入的斜阳在玻璃桌面交汇",
-    "camera": "略低角度的四分之三宽幅构图，展现桌面与高处人物的层级纵深",
+    "camera": "斜俯宽幅横构图，玻璃墙外云层浅虚，冷灰金属与暖日光交织",
     "mood": "威严、疏离、紧张凝重",
     "sceneTags": [
       "meeting_room",
@@ -30,36 +30,37 @@
       "office_light",
       "medium_shot"
     ],
-    "promptProse": "She perches cross-legged slightly above the backrest of a high conference chair, looking down to the side at the glowing tactical map laid across the long glass table. Aluminum document folders, several porcelain coffee cups, and a translucent tablet rest neatly beside the seated committee members below. Crumpled sticky notes, stray stylus pens, and half-empty water glasses scatter along the polished tabletop margins. On the left, tall slatted blinds filter afternoon daylight across curved wall panels, while on the right, recessed briefing screens display quiet amber charts in the background. Crisp overhead office lighting contrasts with cool blue projection glow drifting over shifting dust motes in a low-angle three-quarter wide shot with layered depth of field.",
+    "promptProse": "She sits cross-legged effortlessly atop the tall contoured backrest of an executive swivel chair, resting one elbow lightly on her knee while propping her chin in her palm as she looks sideways down toward the polished conference table. Clean daylight pours through expansive glass curtain walls, gleaming off brushed aluminum mullions and stacked paper briefing folders. Neatly arranged glass water carafes and pale translucent map projections rest along the center of the long walnut desk. Bright daytime cumulus clouds drift lazily past neighboring concrete towers visible across the serene metropolitan skyline. Warm sunlit desk reflections contrast against cool steel-blue office shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "perching",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
       "cross-legged",
+      "chair",
+      "office chair",
+      "resting chin",
       "looking down",
       "conference room",
-      "glass table",
-      "tactical map",
-      "holographic glow",
-      "group briefing",
-      "seated colleagues",
-      "conference chairs",
-      "aluminum folders",
-      "porcelain coffee cups",
-      "stylus pens",
-      "sticky notes",
-      "water glasses",
-      "slatted blinds",
-      "afternoon daylight",
-      "curved wall panels",
-      "briefing screens",
-      "amber charts",
-      "overhead linear lighting",
-      "cool blue glow",
-      "dust motes",
-      "layered depth of field",
-      "low-angle wide shot",
-      "three-quarter view",
+      "meeting table",
+      "documents",
+      "glass window",
+      "skyline",
+      "daytime",
+      "clouds",
+      "modern interior",
+      "warm and cool contrast",
+      "indoor",
+      "confident",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "calm",
+      "blurred background",
       "photo background",
-      "tense atmosphere"
+      "detailed background"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -72,6 +73,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She perches cross-legged above a conference chair backrest, looking downward to the side toward the tactical map on the long table. Seated colleagues flank the glass table with aluminum folders, coffee cups, and a glowing tablet nearby. Sticky notes, stylus pens, and water glasses clutter the polished edge. Slatted daylight blinds anchor the left wall while dim briefing monitors glow on the right background. Cool office lights balance warm chart reflections across faint drifting dust in a low-angle three-quarter wide shot."
+    "animaCaption": "She perches cross-legged atop the curved backrest of a swivel chair, chin propped lightly in one palm while looking sideways down across the wide wooden conference table. Clear glass water pitchers and tidy white paper folders spread neatly across the reflective surface beneath recessed ceiling lights. Bright sky and distant office buildings remain softly visible beyond expansive window panes. Warm natural window light balances cool metallic office tones in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "neatly stacked white paper briefing folder",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "clear glass meeting table water carafe",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "wide aluminum-framed office window wall",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

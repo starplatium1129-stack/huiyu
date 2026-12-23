@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_magic_ribbon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2414,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiiba_tsumugi_magic_ribbon",
     "characterId": "shiiba_tsumugi",
@@ -13,43 +13,47 @@
     "category": "魔女时刻",
     "description": "傍晚温暖灯光照亮安静的梳妆室，她坐在矮凳上轻轻托腮，眼神柔软地看着镜前陈列的小物件与烛光倒影。",
     "location": "傍晚温馨安静的复古更衣梳妆间",
-    "action": "安静坐在铺着软垫的梳妆台矮凳上，一手轻托下巴，另一手轻触木桌上的铜框小镜，目光沉静地停留在桌面器物上。",
+    "action": "安静坐在铺着软垫的梳妆台矮凳上，一手轻托下巴，另一手轻触木桌上的铜框小镜，目光沉静地停留在桌面器物上",
     "timeOfDay": "evening",
     "lighting": "暖色梳妆台壁灯与窗外最后一线暮蓝光线交融，在黄铜镜框与木质纹路上泛出柔和光泽。",
-    "camera": "斜侧贴近镜面边框的自然抓拍，透过前景玻璃瓶虚影带出安静私密感。",
+    "camera": "斜侧贴近镜框边缘的自然竖屏抓拍，前景玻璃瓶虚影轻柔",
     "mood": "柔美、沉思、安心、魔女黄昏",
-    "promptProse": "She sits comfortably on a round tufted stool before a vintage wooden vanity, resting her chin lightly on one palm while glancing down attentively at the antique glass jars and brass tray arranged across the tabletop. A hinged oval mirror, a small ceramic saucer, and a slender glass vial catching golden light sit closely in the foreground. Delicate everyday clutter includes tiny dried lavender sprigs, a wooden hairbrush, and a folded cream parchment note tucked under the mirror base. To the left heavy draped curtains soften a twilight window, to the right paneled wooden wardrobe doors reflect warm lamp glow, and softly blurred wall shelves fill the cozy background. Amber vanity bulbs balance against cool evening blue leaking past the glass as dust motes glimmer faintly, framed from a candid side angle.",
+    "promptProse": "She sits poised on a cushioned vintage vanity stool, resting her chin thoughtfully in one palm while her other fingertips touch the smooth frame of a brass table mirror off-camera. Above her stretches soft cream wallpaper softly washed in rosy evening hues reflected from an arched window. In the lower left glow clear amber perfume bottles arranged neatly across a polished walnut vanity ledge. Across the lower right rests a carved brass hand mirror beside a small ceramic trinket saucer in warm dusk glow. Warm golden sunset tones balance quiet indigo room corners in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on vanity stool",
-      "chin resting on hand",
-      "off-camera gaze",
-      "looking at tabletop",
-      "vintage dressing room",
-      "wooden vanity table",
-      "oval brass mirror",
-      "antique glass jars",
-      "small brass tray",
-      "ceramic saucer",
-      "glass vial",
-      "dried lavender sprigs",
-      "wooden hairbrush",
-      "folded parchment note",
-      "tufted round stool",
-      "draped curtains",
-      "twilight window",
-      "paneled wood wardrobe",
-      "wall shelves",
-      "warm amber bulb glow",
-      "cool evening blue",
-      "floating dust motes",
-      "cozy intimate mood",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "chin on palm",
+      "touching mirror",
+      "looking down",
+      "calm expression",
+      "vintage vanity room",
+      "cushioned stool",
+      "brass table mirror",
+      "amber glass bottles",
+      "ceramic trinket dish",
+      "walnut tabletop",
+      "cream wallpaper",
+      "rosy evening light",
+      "golden sunset glow",
+      "cool indigo corner",
+      "quiet moment",
+      "soft reflection",
+      "nostalgic mood",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "subtle magical warmth"
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wood texture",
+      "natural grain",
+      "high detail"
     ],
-    "animaCaption": "She sits on a tufted stool before a vintage vanity, chin resting on one hand while inspecting glass jars and a brass tray. An oval mirror, ceramic saucer, and glowing glass vial anchor the foreground. Dried lavender, a wooden brush, and a folded note scatter casually across the wood. Draped curtains soften a dusk window on the left, wood wardrobe panels glow on the right, and shelves blur behind. Warm vanity light balances cool evening blue in a candid side angle.",
+    "animaCaption": "Seated calmly on a padded vanity stool during quiet evening light, she rests her chin on one palm while touching the edge of a vintage brass table mirror. Soft cream walls glow gently with fading rosy sunset reflections overhead. Small amber glass bottles anchor the lower left beside a walnut vanity ledge holding a ceramic saucer. Warm golden dusk light balances cool quiet shadows inside a soft vertical candid framing using shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -66,37 +70,37 @@
       "mirror_reflection"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "vintage wooden vanity table with oval brass mirror and glass jars",
+        "caption": "soft cream vintage wallpaper washed in fading rosy evening reflections",
         "bbox": [
-          0.46,
-          0.14,
-          0.88,
-          0.56
-        ]
-      },
-      {
-        "caption": "draped twilight window casting soft blue light on the left",
-        "bbox": [
-          0.08,
-          0.03,
-          0.58,
-          0.26
-        ]
-      },
-      {
-        "caption": "paneled wooden wardrobe door reflecting warm lamp light on the right",
-        "bbox": [
-          0.12,
-          0.72,
-          0.84,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "clear amber glass perfume bottles arranged neatly along polished wood",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a carved brass hand mirror resting beside a ceramic saucer",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

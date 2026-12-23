@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_r18_b9_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1749,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "shiranui_mai_r18_b9_03",
-    "title": "不知火舞 · 忍装背部注连绳结卡死崩裂的更衣事故",
+    "title": "不知火舞 · 道场台前的傍晚小憩",
     "category": "更衣事故",
     "characterId": "shiranui_mai",
     "description": "剧烈训练后忍服后背特粗的注连绳系带被汗水浸湿卡死。不知火舞双手撑在木质更衣台上，身体前倾塌腰，红白忍服被绳索勒得紧绷，极度高耸丰满的胸脯完全从前胸溢出大半，超高叉下摆被高高吊起，露出令人窒息的饱满蜜桃臀与深红丁字裤细带。她回头大汗淋漓咬牙娇斥——「安迪！别光顾着擦汗……快把剪刀拿过来帮我把绳子剪断啦！」",
-    "location": "道场更衣间·傍晚",
-    "action": "双手撑更衣台俯身，背部打结的系绳拉紧忍服，回头向画外同行者求助",
+    "location": "傍晚安静的木质道场更衣间矮台旁",
+    "action": "双臂轻搭在矮木台边缘微俯身，侧首望向纸门外渐沉的夕阳暖光。",
     "timeOfDay": "afternoon",
     "lighting": "soft dusk light in the dojo dressing room",
-    "camera": "cowboy shot, three-quarter rear view",
+    "camera": "竖幅居中构图，上方纸窗格栅与底部竹席形成层次，浅景深虚化背景。",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,25 +30,41 @@
       "rope",
       "tied_up"
     ],
-    "promptProse": "Mai braces both hands on the dressing bench while knotted ropes at the back pull her tunic tight; she looks back toward the offscreen companion for help in dusk light.",
+    "promptProse": "She leans gracefully sideways with both forearms resting comfortably on a smooth wooden dressing counter, relaxing her shoulders while turning her face off to the side toward warm sliding-door sunlight. Above her, delicate wooden shoji transom squares glow soft amber against darkening evening sky tones. Lower left reveals a closed red folding fan resting neatly along the polished cedar base trim. Lower right displays clean woven tatami matting edged with dark cloth tape beneath the low wooden counter. Rich sunset amber pours across cool shadowed cedar panels in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "red ninja outfit",
-      "rope",
-      "bent over",
-      "bench",
-      "looking back",
-      "dressing room",
-      "breast slip",
-      "thong",
-      "cowboy shot",
-      "sleeveless",
-      "white trim",
-      "thick white rope",
-      "hands on bench",
-      "dusk light"
+      "1girl",
+      "solo",
+      "leaning",
+      "wooden counter",
+      "forearms on table",
+      "looking away",
+      "looking to the side",
+      "off-camera gaze",
+      "calm expression",
+      "dojo interior",
+      "evening",
+      "shoji screen",
+      "transom lattice",
+      "folding fan",
+      "tatami mat",
+      "cedar wood",
+      "soft light",
+      "quiet space",
+      "traditional interior",
+      "amber sunset",
+      "cool shadows",
+      "warm cool contrast",
+      "peaceful",
+      "detailed wood grain",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -61,6 +77,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "The knotted back ropes pull her tunic tight as she looks toward the offscreen companion for help."
+    "animaCaption": "She rests leaning comfortably against a smooth cedar counter inside a quiet dojo room, forearms supported on the wood as she glances sideways toward soft evening light filtering through paper screens. Shoji latticework glows softly overhead. On the lower left floor rests a folded red fan beside clean tatami matting extending across the right corner. Golden dusk light balances cool deep wood shadows. Vertical candid framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm sunlit shoji transom panel overhead",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "folded red paper fan resting beside the floor mat",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "woven rush tatami border along the lower right",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

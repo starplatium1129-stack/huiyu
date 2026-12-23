@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "makima_dog_park",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 416,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "makima_dog_park",
-    "title": "玛奇玛 · 遛狗",
+    "title": "玛奇玛 · 午后草坪边的温柔蹲坐",
     "category": "现代日常",
     "characterId": "makima",
     "description": "公园草坪边，玛奇玛穿浅鼠尾草绿工装外套、象牙白高领针织衫和炭灰阔腿裤，蹲下用右手轻抚身边秋田犬的头，左手只握两条牵绳的末端；哈士奇安静站在另一侧。草地近处可见犬爪压弯的小草，旁边的石砖步道越过饮水柱延伸到木长椅，再通向树荫更浓的远处。午后日光从左上树叶间落下，照亮秋田耳尖、她的手指和外套肩部，地面反光让眼睛与狗脸仍清楚；两只犬各自的足下阴影和牵绳落影贴住草坪——「狗狗真的很棒呢。忠诚、坦率、无论何时都会全心全意地听从主人的指令……」",
-    "location": "城市公园草坪边，石砖步道沿饮水柱和长椅通向树荫",
-    "action": "蹲在两只狗之间，右手轻抚秋田犬头，左手握两条松弛牵绳末端，哈士奇站在左侧。",
+    "location": "午后树荫斑驳的城市公园草坪与石砖步道",
+    "action": "安稳蹲在柔软草坪边缘双膝并拢，右手轻柔抚摸蹲坐秋田犬的毛茸茸头顶，左手稳握两条松弛牵绳末端望向犬只",
     "timeOfDay": "午后",
     "lighting": "dappled afternoon light from the upper left; grass bounce keeps faces readable",
-    "camera": "full-body shot, eye level",
+    "camera": "竖构图偏右微低平视，左侧延伸石砖步道与饮水柱树荫，浅景深温柔自然",
     "mood": "从容温柔",
     "sceneTags": [
       "park_lawn",
@@ -32,32 +32,91 @@
       "grounded_shadows",
       "medium_wide_shot"
     ],
-    "promptProse": "Crouched between the dogs, she pets the Akita to her right with her right hand and holds both slack leashes in her left; the husky stands to her left. Upper-left sunlight filters through leaves onto their heads, while grass bounce keeps their faces readable. Paw and leash shadows rest on the grass; the brick path leads past a drinking fountain toward a bench under darker trees.",
+    "promptProse": "She crouches gently on a sunlit grassy lawn edge, smoothing her right hand calmly across the plush fur atop a seated dog while her left hand gathers two slack woven leashes resting on her knee and her soft gaze stays downward on the pet. High overhead, lush green park canopy branches filter dappled golden afternoon sunshine against pale blue sky. To the left, a stone brick walkway curves peacefully beside a matte cast-iron drinking fountain in cool leaf shade. Below across trimmed green grass blades, scattered fallen dry leaves catch gentle warm patches of bright sunlight. Warm golden afternoon leaf-dappled rays contrast softly with cool emerald tree shadows in serene vertical framing with shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "1girl",
       "solo",
       "crouching",
+      "city park",
       "petting dog",
-      "akita",
-      "husky",
-      "leash",
-      "park",
-      "dappled sunlight",
-      "holding leashes",
-      "leaf shadows",
-      "grass",
-      "brick path",
-      "drinking fountain",
-      "bench"
+      "afternoon sun",
+      "tree canopy",
+      "off-camera gaze",
+      "gentle smile",
+      "warm dappled light",
+      "cool green shadow",
+      "outdoor",
+      "peaceful mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_park_field_jacket",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her right hand pets the Akita; her left holds both leashes beside the husky."
+    "animaCaption": "On a quiet grassy park lawn in the warm afternoon, she crouches patiently beside two calm dogs, stroking one gently on the head while holding slack leashes loosely with her other hand and looking fondly down at her companions. Lush green tree branches arch cleanly across the upper sunlit sky. To the left, a paved stone footpath winds past a quiet cast-iron fountain above dappled emerald turf below. Warm golden afternoon sun balances cool shaded greens in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "lush green park tree canopy against pale sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "weathered cast-iron park drinking fountain beside shade",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "slatted wooden park bench edge resting on stone",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-dappled green grass blades dotted with dry leaves",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

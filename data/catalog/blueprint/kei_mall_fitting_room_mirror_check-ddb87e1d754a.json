@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_mall_fitting_room_mirror_check",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2772,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kei_mall_fitting_room_mirror_check",
     "characterId": "karuizawa_kei",
@@ -12,44 +12,48 @@
     "title": "轻井泽惠 · 精品店镜前的轻松小憩",
     "category": "Classroom of the Elite",
     "description": "周末午后的时尚精品店明亮柔和，她坐在全身镜旁的丝绒圆凳上微微侧身，指尖轻托下巴偏头端详镜中折射的柔和光影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "暖灯明亮的时尚精品店试衣镜前",
     "action": "斜坐在丝绒圆凳上，单手轻托下巴，偏头微笑着端详全身镜一角的倒影",
     "timeOfDay": "周末午后",
     "lighting": "顶部暖白射灯与镜框侧灯均匀照亮木地板与丝绒帘幕，营造柔和明亮的商场氛围",
-    "camera": "略带角度的广角侧拍，巧妙纳入镜框反光与精品店走廊纵深",
+    "camera": "略带角度的竖屏侧拍，巧妙纳入镜框反光与精品店暖光纵深，浅景深",
     "mood": "轻松明快、午后逛街、精致柔和",
-    "promptProse": "She sits comfortably sideways on a tufted velvet ottoman in front of a tall brass-framed mirror, looking sideways toward her reflection in the polished glass. Foreground details feature a low white display bench, two glossy shopping bags with twisted cords, and a small glass tray of hair clips. Realistic boutique clutter includes coiled paper receipts, a stray wooden hanger on the floor edge, and a folded linen cloth draped across a stool. Heavy cream velvet curtains frame the left alcove while sunlit boutique shelving and warm wood paneling stretch into the right background. Warm overhead track lights gleam softly against brushed brass as dust drifts quietly near the glass, captured in a candid three-quarter wide shot.",
+    "promptProse": "She sits sideways on a plush velvet ottoman resting her chin lightly on one palm while smiling toward her reflection near the mirror corner. Overhead, sleek warm track spotlights illuminate pale fluted plaster walls beside a brass-trimmed tall mirror frame. Down the lower left, a smooth brushed gold pedestal tray sits quietly along the plush light beige carpet edge. Across the lower right foreground, a soft woven velvet floor curtain edge pools gently near pale oak floor trim. Bright golden boutique lighting pairs with soft neutral shadows in a cheerful vertical view with shallow depth of field.",
     "promptTokens": [
-      "sitting on ottoman",
-      "looking sideways",
-      "boutique fitting area",
-      "brass-framed mirror",
-      "velvet ottoman",
-      "shopping bags",
-      "hair clip tray",
-      "paper receipts",
-      "wooden hanger",
-      "folded linen cloth",
-      "cream velvet curtains",
-      "boutique shelves",
-      "wood paneling",
-      "track lighting",
-      "warm highlights",
-      "polished glass",
-      "weekend mood",
+      "1girl",
+      "solo",
+      "sitting",
+      "stool",
+      "ottoman",
+      "chin rest",
+      "smiling",
+      "looking away",
+      "mirror",
+      "reflection",
+      "boutique",
+      "fitting room",
+      "velvet",
+      "carpet",
+      "brass frame",
+      "spotlight",
+      "curtain",
+      "warm lighting",
+      "indoor",
       "soft shadows",
-      "clean interior",
-      "subtle reflection",
-      "candid wide shot",
-      "three-quarter view",
-      "depth of field",
-      "natural grain",
-      "soft warm tones",
-      "photo background"
+      "bright",
+      "relaxed",
+      "modern",
+      "elegant",
+      "pastel",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits sideways on a velvet ottoman beside a tall brass-framed mirror, looking sideways toward the glass reflection. Glossy shopping bags and a glass tray of hair clips rest nearby. Paper receipts, a wooden hanger, and a folded linen cloth add neat clutter. Cream velvet curtains anchor the left while boutique shelves recede along the right background. Warm overhead track lights glint softly on brushed brass edges and polished glass surfaces inside the alcove, framed in a candid three-quarter wide shot.",
+    "animaCaption": "She perches effortlessly on the round velvet stool propping her chin thoughtfully as she smiles toward the corner of the mirror. Slender warm spotlights crown the pale fluted wall and tall metallic mirror edge above her. A muted carpet runs beneath a brass tray corner at lower left while soft pale drapery rests near lower right. Warm retail illumination creates soft highlights in a crisp vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -67,37 +71,37 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.9,
-      0.65
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall brass-framed boutique mirror",
+        "caption": "warm track spotlights illuminating pale fluted boutique wall",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.86,
-          0.3
-        ]
-      },
-      {
-        "caption": "glossy shopping bags with twisted cords",
-        "bbox": [
-          0.68,
-          0.68,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "cream velvet curtains draped along alcove",
-        "bbox": [
-          0.1,
-          0.72,
-          0.64,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "plush beige carpet edge beside a low brass base stand",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "heavy cream velvet curtain hem pooled above oak trim",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

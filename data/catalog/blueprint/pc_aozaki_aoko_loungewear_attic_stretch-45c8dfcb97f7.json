@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_aozaki_aoko_loungewear_attic_stretch",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19017,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_aozaki_aoko_loungewear_attic_stretch",
     "characterId": "aozaki_aoko",
@@ -84,28 +84,28 @@
       {
         "caption": "wooden railing",
         "bbox": [
-          0.52,
-          0.02,
-          0.72,
-          0.98
+          0.57,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "water bottle",
         "bbox": [
-          0.46,
-          0.44,
-          0.64,
-          0.54
+          0.16,
+          0.6,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "forest canopy",
         "bbox": [
-          0.1,
-          0.54,
-          0.56,
-          0.98
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

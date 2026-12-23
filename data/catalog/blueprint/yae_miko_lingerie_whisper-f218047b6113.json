@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3347,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yae_miko_lingerie_whisper",
     "characterId": "yae_miko",
@@ -14,7 +14,7 @@
     "location": "影向山鸣神大社殿宇回廊，古老神樱树散落发光花瓣",
     "timeOfDay": "月上中天微风拂樱之刻",
     "lighting": "神樱树散发的荧光粉紫微光与满月清霜交融，在朱红回廊与白皙如雪的胴体上流淌",
-    "camera": "wide nocturnal shrine veranda shot framing vermilion timber pillars, towering luminous sakura canopy, and drifting petals",
+    "camera": "竖屏神樱高景抓拍，发光花瓣与朱红木柱营造梦幻黄昏氛围",
     "mood": "千年狐妖的极度从容与玩世不恭，兼具神圣威仪与惊心动魄的肉食系诱惑",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "影向山鸣神大社最高殿宇回廊，古老神樱树在夜空中散落万千发光花瓣。慵懒斜卧在神樱树下的朱红回廊榻榻米上，单手托腮，修长白皙的食指挑逗般绕着粉色狐耳下的垂穗耳坠，紫眸微眯，尽显宫司大人的倾城媚态。 她微微抬眸轻语——“哎呀呀……小家伙，这么晚偷偷溜进大社后院，是想要向本宫司祈求签文呢，还是……祈求本宫司自己呢？”",
     "outfitId": "shrine_sacred_silk_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,39 +41,41 @@
       "full_body"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "mountain shrine",
-      "vermilion veranda",
+      "outdoors",
+      "shrine corridor",
+      "twilight",
+      "sakura tree",
+      "glowing petals",
+      "vermilion eaves",
+      "shrine pillar",
+      "tatami mat",
+      "lavender sky",
+      "misty air",
       "reclining",
-      "tatami mats",
-      "chin on hand",
-      "knowing smile",
+      "resting chin",
       "half-lidded eyes",
-      "looking sideways",
-      "sacred cherry tree",
-      "luminous petals",
-      "falling blossoms",
-      "crimson pillars",
-      "shrine lantern",
-      "sake cup",
-      "misty valley",
-      "silver moonlight",
-      "pink glow",
-      "amber lantern light",
-      "wide shot",
-      "east asian fantasy",
-      "enchanting poise",
-      "nocturnal magic",
-      "drifting flowers",
-      "rich reflections",
-      "serene grandeur",
-      "atmospheric depth",
-      "poetic night"
+      "amused smile",
+      "looking away",
+      "pink luminescence",
+      "rich red shadow",
+      "shallow depth of field",
+      "dreamy elegance",
+      "soft bokeh",
+      "candid framing",
+      "wood lacquer",
+      "sacred shrine",
+      "evening breeze",
+      "magical calm",
+      "no text"
     ],
     "negativeTokens": [],
-    "promptProse": "She lounges languidly on her side across woven tatami mats laid beneath the vermilion eaves of a grand mountain shrine veranda at midnight. Propping her cheek effortlessly against one graceful palm, she lets her other slender fingers play idly with a fallen luminous cherry blossom resting on the floor. Her half-lidded eyes curve into a knowing amused smile as she watches glowing pink petals drift steadily through crisp lantern-lit night air. Towering sacred cherry branches arch high above lacquered red pillars, stone lanterns, and sweeping cloud-wrapped valleys bathed in pale moonlight. The expansive wide framing merges regal shrine architecture with swirling floral magic and tranquil seductive poise.",
-    "animaCaption": "She reclines leisurely along a polished vermilion temple veranda under a towering sacred cherry tree raining luminous pink blossoms. Supporting her chin calmly on one delicate hand, she gazes sideways with a knowing playful half-smile across the drifting floral breeze. Tiny glowing petals gather along the dark timber railing beside a warm paper shrine lantern and a small porcelain sake cup. Carved crimson pillars and mist-filled mountain valleys stretch softly behind her under a serene silver midnight sky. Composed widely along the shrine corridor, the enchanting eastern fantasy scene weaves glowing blossoms through opulent nocturnal calm.",
+    "promptProse": "She reclines languidly sideways across warm corridor tatami beneath blooming sacred boughs resting her cheek lazily in one palm, half-lidded eyes smiling softly away toward drifting glowing petals. Towering overhead, ancient pale pink sakura branches sweep across deep vermilion shrine eaves glowing brightly against lavender mountain twilight. To the left, tall lacquered shrine pillars rise calmly in dim amber shadow, balanced on the right by swirling luminous petals cascading through cool evening mist. Along the bottom foreground, woven straw tatami frames scattered pink blossoms gently. Magical soft sakura luminescence contrasts beautifully with rich vermilion shrine shadows in a dreamy vertical perspective with shallow depth of field.",
+    "animaCaption": "She rests indolently along a vermilion shrine corridor beneath glowing sacred cherry branches, propping her cheek comfortably on one palm while watching drifting petals with an amused soft smile. Ancient luminous blossoms crown the upper frame above tall painted eaves, flanked by rich red shrine columns on the left and drifting petals on the right. Woven tatami dotted with pink petals anchors the bottom margin cleanly. Enchanting pink glow balances cool mountain twilight shadows in a serene vertical portrait with blurred background.",
     "nsfwTokens": [
       "red robe",
       "white kimono",
@@ -87,36 +89,45 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,
-      0.24,
-      0.86,
-      0.68
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering sacred cherry canopy showering luminous pink glowing petals",
+        "caption": "ancient glowing sakura boughs arching across vermilion shrine eaves",
         "bbox": [
-          0.02,
-          0.02,
-          0.44,
-          0.98
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "polished vermilion shrine pillars lining the quiet moonlit veranda",
+        "caption": "carved vermilion shrine corridor pillar draped softly in shadow",
         "bbox": [
-          0.06,
-          0.7,
-          0.72,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "warm glowing paper shrine lantern beside a delicate ceramic cup",
+        "caption": "luminous pink cherry petals drifting across misty mountain twilight",
         "bbox": [
-          0.54,
-          0.06,
-          0.88,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "woven tatami corridor border scattered with delicate glowing blossoms",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

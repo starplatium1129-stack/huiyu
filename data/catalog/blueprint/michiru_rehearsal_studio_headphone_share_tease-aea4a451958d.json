@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_rehearsal_studio_headphone_share_tease",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2624,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "michiru_rehearsal_studio_headphone_share_tease",
     "title": "冰堂美智留 · 排练室木地板的耳机分享",
@@ -64,28 +64,28 @@
       {
         "caption": "heavy black guitar amplifier with chrome knobs",
         "bbox": [
-          0.34,
-          0.06,
-          0.82,
-          0.3
+          0.24,
+          0.01,
+          0.6,
+          0.28
         ]
       },
       {
         "caption": "electric guitar resting on angled floor stand",
         "bbox": [
-          0.22,
-          0.72,
-          0.86,
-          0.94
+          0.24,
+          0.7,
+          0.6,
+          0.99
         ]
       },
       {
-        "caption": "compact effects pedalboard and coiled cables",
+        "caption": "compact effects pedalboard",
         "bbox": [
-          0.72,
-          0.34,
-          0.92,
-          0.62
+          0.62,
+          0.01,
+          0.97,
+          0.28
         ]
       }
     ]

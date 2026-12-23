@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "honami_classroom_desk_nap_knee",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1886,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "honami_classroom_desk_nap_knee",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 放学课桌旁的温柔膝枕",
+    "title": "一之濑帆波 · 放学课桌旁的温柔午后",
     "category": "校园日常",
     "outfitId": "an_advanced_high_uniform",
     "description": "放学后洒满金红落日的空教室内，帆波并拢双腿坐在椅子上，温柔地将你的头靠在她柔软的大腿上。少女轻轻用指尖梳理着你的碎发，微笑着低头轻语——「今天很辛苦了吧？没关系的，在这里好好休息一会儿吧。」",
-    "action": "坐在教室椅子上提供膝枕，低头轻抚头发微笑低语",
+    "action": "安静坐在木质课椅上微低脑袋，一手轻搭在桌面摊开的书页边，神情温柔含笑望向身侧",
     "location": "放学后夕阳浸润的空教室内",
     "timeOfDay": "黄昏",
     "mood": "治愈温柔",
     "lighting": "透过教室窗户倾泻而下的金色落日余晖",
-    "camera": "cowboy shot, slightly high-angle three-quarter view beside the golden-hour classroom window",
+    "camera": "横向宽幅校园夕阳构图，暖橙晚霞透过长窗洒遍空课桌，黑板与走廊窗柔焦虚化",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "classroom",
-      "lap pillow",
+      "solo",
       "sitting",
-      "stroking hair",
-      "gentle smile",
-      "blush",
+      "resting arm on desk",
+      "looking down",
+      "looking away",
+      "gaze away",
+      "tender smile",
+      "gentle expression",
+      "empty classroom",
+      "wooden desk",
+      "school chair",
+      "open notebook",
+      "sliding windows",
+      "dust motes",
+      "slate chalkboard",
+      "after school",
       "sunset",
       "golden hour",
-      "cowboy shot",
-      "looking down",
-      "window light",
-      "slightly high angle",
-      "three-quarter view"
+      "warm sunset rays",
+      "cool blue shadows",
+      "warm-cool contrast",
+      "nostalgic serenity",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh"
     ],
     "sceneTags": [
       "classroom",
@@ -48,13 +63,48 @@
       "three_quarter_view",
       "looking_down"
     ],
-    "promptProse": "Seen from a serene slightly high three-quarter angle beside the sunlit classroom window, Honami sits in her crimson blazer gently stroking the short dark-brown hair of the sleeping boy resting his profile on her lap as golden-hour light warms the quiet desks.",
+    "promptProse": "She sits calmly upright on a scuffed wooden school chair with one relaxed forearm resting smoothly beside an open notebook on the desk edge, lowering her gentle smiling gaze tenderly sideways off-frame. Orderly rows of empty scarred timber desks glow brightly across the polished corridor floor dusted with floating golden motes. Tall sliding windows along the left wall allow rich amber sunset light to sweep diagonally across clean matte plaster partitions. Far across the hushed room, muted chalk dust softens dark green slate panels under cooling slate-blue shadow. Warm honeyed evening rays balance crisply against cool interior shades, framed as a candid wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a gentle slightly high three-quarter angle beside the sunset-lit classroom window, pink-haired Honami sits in her crimson blazer and blue bow combing her fingers softly through the sleeping dark-haired boy's hair as his head rests on her lap. Low golden sun draws long amber streaks across the empty desks.",
-    "compositionIntent": "group"
+    "animaCaption": "She rests serenely on a wooden classroom chair, placing one relaxed arm neatly on a sunny desk edge while smiling tenderly sideways off-frame. Rows of empty scarred timber desks gleam smoothly across dusty afternoon floorboards. Tall sliding glass windows pull rich golden sunset light diagonally over clean quiet walls. Dark green slate chalkboards soften peacefully into cool shaded depth across the room. Warm late-afternoon sunbeams balance crisp blue shadows in candid horizontal framing with soft bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit scarred timber student desk",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall sliding classroom glass window",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "shaded dark green slate chalkboard",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_whistle_repair",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2908,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ray_arknights_whistle_repair",
     "characterId": "ray_arknights",
@@ -75,39 +75,39 @@
     ],
     "mossObjects": [
       {
-        "caption": "small brass whistle and fresh cord in hands",
+        "caption": "small brass whistle",
         "bbox": [
-          0.46,
-          0.44,
-          0.62,
-          0.58
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "scarred wooden craft bench with twine spools",
         "bbox": [
-          0.62,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "small pliers and tray of metal clasps",
+        "caption": "small pliers",
         "bbox": [
-          0.62,
-          0.66,
-          0.88,
-          0.92
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "sunlit window lined with dusty glass jars",
         "bbox": [
-          0.04,
-          0.04,
-          0.56,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_ashiyu",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 9,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "raiden_shogun_r18_ashiyu",
     "title": "雷电将军 · 天守阁夜雾足汤",
@@ -12,10 +12,10 @@
     "characterId": "raiden_shogun",
     "description": "静谧的木造廊台边，热气腾腾的石砌足汤池映着廊灯微光，她端坐池沿轻拨水面，目光宁静地望向庭院夜色中飘落的紫瓣。",
     "location": "天守阁木廊石砌足汤",
-    "action": "端坐在温热的石砌足汤池边沿，一手轻扶身后光滑的漆木廊柱，另一手垂入微烫泉水边缘搅起细小涟漪，目光越过庭院石灯笼望向夜空。",
+    "action": "端坐在温热的石砌足汤池边沿，一手轻扶身后光滑的漆木廊柱，另一手垂入微烫泉水边缘搅起细小涟漪，目光越过庭院石灯笼望向夜空",
     "timeOfDay": "夜晚",
     "lighting": "纸灯笼温暖橙光浮在升腾白雾上，与夜庭深紫月色及暗影水面交融。",
-    "camera": "微低斜侧视角，透过飘散的水汽捕捉水面倒影与木廊纵深。",
+    "camera": "竖屏微低斜侧视角，透过飘散水汽捕捉水面倒影与木廊纵深",
     "mood": "静谧威严、温润水汽、深夜禅意、幽玄雅致",
     "sceneTags": [
       "japanese_bath",
@@ -26,40 +26,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She sits poised athe smooth stone coping of an elevated footbath terrace overlooking a moonlit garden, one hand resting against a lacquered wooden pillar her fingertips trailing across steaming mineral water, her serene gaze directed out toward drifting blossoms beyond the eaves. The rectangular granite basin glows with ripples, flanked by a cedar ladle resting on a bamboo bucket and a dish of bath salts. Clutter settles on the boards, including a pair of lacquered trays bearing untouched porcelain tea cups, an incense burner trailing silver smoke, and fallen violet petals clinging to wet stone. On the left carved sliding lattice screens gfrom interior lanterns, while on the right stone steps descend past a moss-covered garden lamp, and dark layered rooftops silhouette beneath the night sky behind her. Warm paper-lantern radiance cuts through cool violet moonlight and steam curls, from a candid angle.",
+    "promptProse": "She sits composed along the smooth stone ledge of a warm footbath, bracing one palm behind her on a lacquered pillar while dipping her other fingers gently into rising water ripples as she gazes skyward past the garden. High above, sweeping dark lacquered eaves frame serene midnight clouds tinted faintly with deep violet mist. At the lower left, a mossy carved stone lantern sheds soft golden radiance through drifting veils of warm steam. At the lower right, glossy slate bathwater shimmers peacefully with quiet amber reflections across submerged pebbles. Warm amber lantern glow contrasts cool nocturnal indigo air in a regal vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "elevated wooden terrace",
-      "stone footbath basin",
-      "sitting on stone coping",
-      "leaning on lacquered pillar",
-      "off-camera gaze",
-      "fingers trailing water",
-      "steaming mineral water",
-      "water ripples",
-      "cedar ladle",
-      "bamboo bucket",
-      "ceramic salt dish",
-      "lacquered tea tray",
-      "porcelain tea cups",
-      "brass incense burner",
-      "incense smoke",
-      "fallen violet petals",
-      "sliding lattice screens",
-      "mossy stone lantern",
-      "dark layered rooftops",
-      "moonlit night garden",
-      "rising steam curls",
-      "warm lantern glow",
-      "cool violet moonlight",
-      "warm cool contrast",
-      "serene zen atmosphere",
-      "candid low angle",
-      "angled three-quarter view",
-      "wet stone reflections",
-      "cinematic lighting"
+      "1girl",
+      "solo",
+      "sitting",
+      "touching water",
+      "looking away",
+      "looking up",
+      "serene",
+      "regal",
+      "outdoor",
+      "veranda",
+      "footbath",
+      "hot spring",
+      "night",
+      "steam",
+      "mist",
+      "lacquered pillar",
+      "carved eaves",
+      "stone lantern",
+      "slate pool",
+      "ripples",
+      "violet sky",
+      "amber glow",
+      "indigo night",
+      "quiet",
+      "japanese castle",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,39 +72,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits along the stone coping of a wooden terrace footbath overlooking a moonlit garden, one hand resting on a dark pillar while her fingertips ripple the steaming water and her gaze drifts toward falling blossoms. Beside the granite basin sit a cedar ladle, a bamboo bucket, and a dish of salts. Veranda clutter includes lacquered trays with tea cups, a smoking incense burner, and fallen violet petals. Glowing lattice screens stand left, a mossy stone lamp sits right, and dark rooftops rest beneath the night sky behind her. Warm lantern light contrasts cool violet moonlight and rising steam from a candid low angle.",
+    "animaCaption": "She sits serenely beside a warm stone footbath beneath a castle veranda, resting one hand on a smooth lacquered pillar while stirring soft ripples and gazing upward toward the night sky. Dark timber eaves frame peaceful violet midnight clouds high overhead. A glowing granite lantern peeks through mist at bottom left beside steaming dark slate water on the right. Soft lantern gold balances cool nocturnal indigo mist in a regal vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.15,
-      0.32,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steaming granite footbath basin with ripples",
+        "caption": "carved dark lacquered veranda eaves overlooking serene violet night sky",
         "bbox": [
-          0.62,
-          0.08,
-          0.96,
-          0.72
-        ]
-      },
-      {
-        "caption": "glowing sliding lattice screen wall",
-        "bbox": [
-          0.1,
-          0.03,
-          0.6,
-          0.3
-        ]
-      },
-      {
-        "caption": "mossy stone lantern in moonlit garden",
-        "bbox": [
-          0.22,
-          0.72,
-          0.76,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "a weathered granite garden lantern glowing softly through rising mist",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "steaming dark slate footbath water rippling gently with golden highlights",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

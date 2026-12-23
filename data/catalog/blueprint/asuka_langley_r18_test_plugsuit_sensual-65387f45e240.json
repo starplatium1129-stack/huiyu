@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_r18_test_plugsuit_sensual",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1034,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "穿着半透明紧身测试服屈膝坐在光滑地面上，单手揉胸，另一手手指插入私处自慰娇喘",
+    "action": "屈膝安静坐在光滑浅灰地面上，双臂轻环膝盖稳稳支撑身体，侧首凝望发出微光的观测窗流露坚定",
     "adult": true,
     "adultArtistHint": "@asakura maru",
     "animaStyleHint": "r18_sensual_art",
-    "camera": "high angle, from above, three-quarter cowboy shot",
+    "camera": "竖幅低角度斜构图，浅景深凸显金属舱壁与地面倒影，冷蓝仪光与微橙边灯对比鲜明",
     "category": "私密情欲",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -20,34 +20,46 @@
     "id": "asuka_langley_r18_test_plugsuit_sensual",
     "kreaStyleHint": "",
     "lighting": "测试舱幽暗科技蓝光与柔和探照灯",
-    "location": "松代基地密封隔音舱",
+    "location": "夜晚科技感冷冽的基地密封隔音观测舱",
     "mood": "自慰沉溺",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "test_plugsuit_translucent",
-    "promptProse": "Captured from an intimate high three-quarter angle beneath a cool overhead spotlight in the testing chamber, Asuka sits on the floor with bent, parted knees wearing her see-through orange-and-white test plugsuit. Glistening with sweat and deep crimson blush, she holds one hand over her chest while touching herself between her thighs.",
+    "promptProse": "She sits composedly with knees drawn lightly together across the glossy pale grey deck, resting both forearms steadily around her legs while turning her determined profile aside toward the faint pulsing telemetry glow. Overhead, curved ribbed aluminum bulkhead panels trace sleek geometric shadows washed softly in cold sapphire illumination. At the bottom-left edge, a smooth beveled floor seam reflects narrow strips of crisp cyan ambient light. At the bottom-right edge, a recessed brushed-steel access hatch locks flush against the dark lower rim. Chilly clinical sapphire illumination balances slender warm amber warning strips in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "testing chamber",
-      "orange and white plugsuit",
-      "see-through",
-      "knees up",
-      "spread legs",
-      "masturbation",
-      "fingering",
-      "sweat",
-      "sitting on floor",
-      "bent knees",
-      "hand on chest",
-      "heavy blush",
-      "blue lighting",
-      "spotlight",
-      "high angle",
-      "from above",
-      "three-quarter view",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "seated",
+      "knees drawn up",
+      "looking away",
+      "resolute expression",
+      "sci-fi cabin",
+      "curved bulkhead",
+      "aluminum ribs",
+      "glossy deck",
+      "floor seam",
+      "steel hatch",
+      "sapphire glow",
+      "cyan reflections",
+      "amber rim light",
+      "quiet solitude",
+      "sleek geometry",
+      "futuristic room",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "clean metal",
+      "cool atmosphere",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "reflective floor",
+      "sharp focus"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "isolation_chamber",
@@ -61,7 +73,42 @@
       "cowboy_shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "惣流·明日香 · 半透测试服下的极致自慰",
-    "animaCaption": "Viewed from a stark high three-quarter angle inside a blue-lit testing chamber, Asuka sits on the floor with knees bent and legs parted in her damp translucent orange-and-white test plugsuit, trembling with sweat and heavy blush as one hand cups her breast and the other reaches between her thighs."
+    "title": "惣流·明日香 · 密封舱内的静默休憩",
+    "animaCaption": "She sits composedly hugging her knees lightly on a sleek glossy cabin deck, resting both forearms securely against her legs while glancing aside toward dim blue instrument light with quiet resolve. Overhead, curving brushed-aluminum ribs line a high curved bulkhead ceiling. Narrow floor seams gleam softly in cool cyan along the bottom-left beside a flush steel hatch at the bottom-right. Clinical sapphire cabin glow balances tiny amber rim lights in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved ribbed aluminum bulkhead",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "glossy pale grey floor panel",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "recessed brushed-steel hatch",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

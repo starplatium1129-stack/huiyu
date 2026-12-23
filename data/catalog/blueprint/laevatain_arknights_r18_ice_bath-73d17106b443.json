@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_ice_bath",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 733,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "仰靠在冰水池边缘，目光垂向浮着碎冰的水面",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略微俯拍的四分之三广角构图，前景水汽轻柔虚化",
+    "camera": "略微俯拍的四分之三竖屏抓拍，前景水汽轻柔虚化",
     "category": "成人",
     "characterId": "laevatain_arknights",
     "description": "终末地冷色调冰浴室内，她仰靠在低温水池边缘静静休息，白雾与寒气在水面缓缓升腾。",
@@ -25,37 +25,40 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines against the cool stone rim of a sunken ice bath pool, resting her forearms on the wet ledge while looking down at drifting frost mist over the dark water. Translucent ice blocks bob gently near her shoulder alongside a brushed metal thermometer gauge and a ceramic bowl holding mineral salt. Condensation beads across the dark slate coping, a folded linen cloth sits neatly on a dry bench, and a spare glass vial rests by the drain channel. Recessed steel wall panels and frosted vertical slats frame the left side, while steam-softened glass partitions and an arched doorway recede into the dim background on the right. Crisp overhead strips clash with icy cyan water bounce as delicate vapor curls past a slightly elevated three-quarter candid wide shot with shallow depth of field.",
+    "promptProse": "She leans her head back calmly against the damp stone edge of the cold pool, resting her forearms along the rim while lowering her quiet gaze toward floating ice fragments off-camera. Above her stretches a stark matte concrete ceiling fitted with slim recessed cool-white linear light strips. In the lower left stands a tall frosted glass partition diffusing faint slate-blue reflections through drifting cold mist. Across the lower right ripple pale cyan waters studded with translucent floating ice shards glowing sharply in overhead light. Crisp glacial cyan light balances subtle muted stone warmth in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "reclining",
+      "1girl",
+      "solo",
       "leaning back",
+      "resting forearms",
       "looking down",
-      "off-camera gaze",
-      "stone pool rim",
-      "cold water",
-      "floating ice blocks",
-      "frost mist",
-      "rising vapor",
-      "slate tile",
-      "brushed steel gauge",
-      "ceramic salt bowl",
-      "folded linen cloth",
-      "glass vial",
-      "condensation droplets",
+      "calm expression",
+      "ice bath",
+      "stone pool",
+      "cold grey stone",
+      "floating ice shards",
+      "pale cyan water",
       "frosted glass partition",
-      "recessed wall panels",
-      "arched doorway",
-      "cool overhead strip light",
-      "cyan water reflection",
-      "high contrast lighting",
-      "dim interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet atmosphere"
+      "concrete ceiling",
+      "cool linear lighting",
+      "cold mist",
+      "rippling water",
+      "underground chamber",
+      "minimalist interior",
+      "quiet atmosphere",
+      "muted warmth",
+      "glacial cyan",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wet stone texture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bath",
@@ -66,39 +69,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "莱万汀 · 冰浴",
-    "animaCaption": "She reclines against the stone rim of a cold immersion pool, looking down at swirling mist over floating ice. Pale ice cubes drift beside a steel thermometer gauge and a small ceramic bowl of coarse salt. Beads of condensation line the wet slate ledge next to a folded linen cloth and glass vial. Dark recessed wall panels border the left side while frosted partitions and a shadowy doorway occupy the background right. Cool overhead light contrasts with cyan water reflections as pale vapor rises through a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Resting calmly against the cool grey stone rim of a sunken ice bath, she lowers her gaze quietly toward floating shards of ice drifting slowly across the still chilled water. A minimal concrete ceiling casts crisp cool-white linear illumination from above. Frosted glass partitions rise along the lower left beside pale rippling cyan water studded with translucent ice. Stark arctic blues and soft curling mist define a serene vertical candid perspective rendered with shallow focus.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "translucent ice blocks floating in dark water",
+        "caption": "a minimal matte concrete ceiling fitted with cool-white linear light strips",
         "bbox": [
-          0.56,
-          0.1,
-          0.82,
-          0.34
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded linen cloth on dry stone bench",
+        "caption": "a tall frosted glass partition diffusing soft slate-blue light",
         "bbox": [
-          0.64,
-          0.73,
-          0.84,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "frosted glass partition with steel frame",
+        "caption": "rippling pale cyan pool water carrying translucent floating ice shards",
         "bbox": [
-          0.1,
-          0.7,
-          0.56,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

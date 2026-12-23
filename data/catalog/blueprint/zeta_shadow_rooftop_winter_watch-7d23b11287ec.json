@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_rooftop_winter_watch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2805,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "zeta_shadow_rooftop_winter_watch",
     "characterId": "zeta_shadow",
@@ -61,7 +61,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Stone chimney cover and dangling icicles along roof gutter",
+        "caption": "Stone chimney cover",
         "bbox": [
           0.18,
           0.04,

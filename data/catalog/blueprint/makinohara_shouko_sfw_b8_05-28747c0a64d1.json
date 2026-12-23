@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 56,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_05",
     "title": "海堤长椅的柠檬汽水",
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "caption": "bright ocean bay and distant green headland",
+        "caption": "bright ocean bay",
         "bbox": [
           0.16,
           0.64,

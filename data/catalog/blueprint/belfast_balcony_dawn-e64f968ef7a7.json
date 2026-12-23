@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_balcony_dawn",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2077,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "belfast_balcony_dawn",
     "title": "贝尔法斯特 · 黎明的阳台",
@@ -15,42 +15,43 @@
     "action": "轻倚白色石质阳台栏杆，双手捧着冒热气的陶瓷杯，视线望向海平面晨曦",
     "timeOfDay": "黎明",
     "lighting": "天际粉橙与淡蓝交汇的晨光柔柔照亮海面，阳台室内侧仍保留静谧冷影",
-    "camera": "侧后方微低广角构图，兼顾人物姿态与辽阔港湾",
+    "camera": "竖构图平视略偏，收入海平面晨光与石质栏杆层次",
     "mood": "宁静、柔和、含蓄守望",
-    "promptProse": "She leans gently against a carved white stone balcony balustrade, cradling a warm porcelain mug in both hands while looking out toward the pale horizon over the quiet harbor. A round iron café table, a small glass bud vase, and a saucer sit in the immediate foreground. Beside the vase rest a folded wool blanket draped over a chair, an unopened envelope, and cool morning dew beaded on the railing ledge. The calm sea channel stretches wide across the left side, an open wooden balcony door glows softly on the right, and distant harbor breakwaters emerge from mist in the background. Soft peach-and-slate dawn light paints glistening streaks across water as faint mist rises from the mug, shot as a slightly low three-quarter candid wide view.",
+    "promptProse": "Leaning her forearms lightly against a carved white stone balustrade, she cups a steaming ceramic mug securely between both palms and turns her serene face toward the glowing dawn horizon across the sea off-frame. High above, pale apricot sunrise clouds streak softly across a clear lavender-blue coastal dawn sky. Below at the lower left, a weathered limestone railing base meets faint morning dew gathered along carved stone edges. Below at the lower right, crisp salt-washed marble balcony tiles shimmer dimly with soft golden horizon reflections. Warm rising sunrise warms cool slate ocean shadows in a graceful vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning on railing",
-      "holding mug",
-      "looking out",
+      "1girl",
+      "solo",
+      "leaning",
+      "balustrade",
       "balcony",
-      "stone balustrade",
-      "dawn harbor",
-      "calm sea",
-      "porcelain mug",
-      "rising steam",
-      "iron cafe table",
-      "glass bud vase",
-      "folded blanket",
-      "paper envelope",
+      "holding mug",
+      "ceramic mug",
+      "steam",
+      "looking away",
+      "dawn",
+      "sunrise",
+      "ocean horizon",
+      "morning sky",
+      "apricot clouds",
+      "stone railing",
+      "marble floor",
       "morning dew",
-      "wooden balcony door",
-      "distant breakwater",
-      "peach sunrise",
-      "slate blue sky",
-      "misty horizon",
-      "soft water reflections",
+      "warm sunrise",
       "cool shadows",
-      "warm interior glow",
-      "quiet dawn",
-      "three-quarter view",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "seaside",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "serene",
+      "detailed"
     ],
-    "animaCaption": "She leans against a carved stone balcony railing, looking out over the quiet dawn harbor while holding a warm mug. An iron café table, glass bud vase, and saucer rest nearby. Small clutter includes a folded blanket on a chair, an envelope, and morning dew on stone. The sea channel spreads left, an open wooden door sits right, and breakwaters fade into mist behind. Soft dawn hues meet cool shadows with curling steam, in a candid wide shot.",
+    "animaCaption": "Resting lightly against a carved white stone balustrade, she cradles a steaming ceramic mug carefully in both hands. Her calm gaze drifts outward toward the pale golden dawn breaking across the distant sea horizon. Overhead, delicate apricot clouds drift across a soft lavender-blue coastal sky at first light. At the bottom left stands the weathered limestone railing base beside gleaming marble balcony tiles on the lower right. Warm sunrise glow meets cool morning sea air in a poised vertical composition with shallow depth of field.",
     "characterId": "belfast_azur",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -58,37 +59,37 @@
     "mature": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.88,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "small round iron balcony table with glass bud vase and saucer",
+        "caption": "apricot sunrise clouds streaked across a lavender coastal dawn sky",
         "bbox": [
-          0.56,
-          0.08,
-          0.88,
-          0.3
-        ]
-      },
-      {
-        "caption": "open wooden balcony door showing warm dim room interior",
-        "bbox": [
-          0.12,
-          0.72,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "carved stone railing ledge dusted with beads of morning dew",
+        "caption": "weathered white limestone balustrade base beaded with morning dew",
         "bbox": [
-          0.46,
-          0.14,
-          0.66,
-          0.68
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "pale marble balcony floor tile catching faint golden dawn sheen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,53 +1,63 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_onsen_wet_elf_ears",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 469,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "娇羞地侧倚在温润的柏木汤桶边沿，单手轻挽被水汽沾湿的银白短发，修长白皙的双肩与精致锁骨浮出水面，绯红微颤的精灵尖耳在水汽中若隐若现",
+    "action": "安静靠坐在柏木汤桶边沿，一手轻挽耳边濡湿发丝，双颊微红温柔望向漂浮水汽。",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, intimate eye-level view, resting against cedar tub rim, delicate bare shoulders and collarbone visible",
+    "camera": "竖幅居中构图，上方暖灯木格与下方柏木桶沿呼应，浅景深虚化水汽远景。",
     "category": "私密写真",
     "characterId": "sylphiette",
     "description": "新婚宅邸的木质汤浴间里，希露菲把身子沉进温热的汤水，只露出一双尖尖的精灵耳——耳朵尖已经被热气熏成了绯红色。她羞得把脸埋进水里咕嘟咕嘟冒泡，半晌才探出脑袋，红着脸小声说——「……水温、水温刚刚好！不是害羞！真的不是！」",
     "id": "sylphiette_r18_onsen_wet_elf_ears",
     "kreaStyleHint": "",
     "lighting": "warm wooden bathhouse lantern glow, rising steam, soft firelight reflections",
-    "location": "格雷拉特家木质汤浴间",
+    "location": "深夜雾气氤氲的温馨木质汤浴间",
     "mood": "娇羞温软",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "Sylphiette rests delicately against the rim of a warm wooden bath, her slender bare shoulders and flushed collarbone gleaming above the steaming water. One hand gently brushes back her damp silver hair as her pointed elf ears blush crimson from the soothing heat, soft lantern light casting amber ripples across the water.",
+    "promptProse": "She rests calmly against the smooth inner rim of a warm cypress bath tub, raising one delicate hand to tuck damp hair near her cheek while glancing shyly off to the left through gentle steam. High above, pale steam curls lazily beneath slatted cedar ceiling boards glowing dimly with amber lantern warmth. Lower left displays a small cypress bath ladle resting securely across a low corner ledge of dry stone. Lower right features damp dark slate floor tiles catching soft golden shimmer along the curved tub base. Soft golden bathhouse lamplight contrasts with cool misty evening shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sylphiette",
-      "pointed ears",
-      "short white hair",
+      "resting",
+      "soaking tub",
+      "hand near hair",
       "blush",
-      "flushed ears",
-      "nude",
-      "bare shoulders",
-      "collarbone",
-      "steam",
-      "wooden tub",
-      "arms on rim",
-      "wet hair",
-      "water droplets",
-      "lantern",
+      "shy smile",
+      "looking away",
+      "off-camera gaze",
       "night",
-      "warm lighting",
-      "water ripples",
-      "cowboy shot"
+      "wooden bath",
+      "hinoki",
+      "steam",
+      "mist",
+      "cedar ceiling",
+      "wooden ladle",
+      "slate tiles",
+      "warm lantern",
+      "cozy",
+      "tranquil",
+      "amber glow",
+      "cool mist",
+      "warm cool contrast",
+      "soft focus",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -60,7 +70,42 @@
       "water_ripples"
     ],
     "timeOfDay": "夜晚",
-    "title": "希露菲叶特 · 格雷拉特家的初汤",
-    "animaCaption": "Sylphiette leans softly against the wooden tub rim, her bare shoulders and flushed elf ears glowing in the warm lantern steam."
+    "title": "希露菲叶特 · 木质汤浴间的微雾初汤",
+    "animaCaption": "She rests serenely against the curved edge of a warm cypress soaking tub, lifting one hand gently near her damp hair while gazing shyly off to the side through soft drifting steam. Slatted wooden ceiling boards glow dimly above the mist. On the lower left rests a wooden bath ladle upon dry stone beside damp slate tiles shimmering below the tub on the right. Warm amber lantern light contrasts delicately with cool hazy night shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "rising soft steam drifting beneath warm cedar ceiling slats",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden hinoki bath ladle resting on the outer bucket rim",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth wet slate bath tiles gleaming near the tub base",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

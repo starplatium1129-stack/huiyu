@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_supine_spread_legs_climax",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1055,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sparkle_nsfw_supine_spread_legs_climax",
     "title": "花火 · 丝绸卧榻的绯红微醺",
     "category": "私密温存",
     "characterId": "sparkle_hsr",
     "description": "深红丝绸被单上，花火全裸仰卧其中。两条修长娇嫩的双腿被高高曲起大大分开，娇嫩粉软的密处完全向你敞开，晶莹爱液顺着大腿根部滴落。小恶魔平日里所有的戏虐与游刃有余在此刻彻底粉碎，双手十指紧紧抓皱身侧的床单，雪白小腹随呼吸剧烈起伏，粉嫩乳头挺立泛红。她眼神涣散迷离失神，嘴角挂着晶莹的涎水不断娇吟求饶——「啊……不行了……脑子里全变成你的形状了……全都给我……」",
-    "location": "匹诺康尼奢华客房深红卧榻",
-    "action": "慵懒斜卧于深红软枕间，指尖轻捻散落的金箔纸片，眉眼含笑望向天花板垂落的暖光",
+    "location": "奢华客房深红卧榻",
+    "action": "慵懒斜卧于深红软枕间，指尖轻捻散落金箔纸片，眉眼含笑望向天花板垂落暖光",
     "timeOfDay": "深夜",
     "lighting": "匹诺康尼幻梦卧榻迷幻朱红纸灯与微醺柔光",
-    "camera": "soft elevated oblique view across the plush crimson bedstead framed by warm chandelier glow and gilded room accents",
+    "camera": "竖屏略高斜侧抓拍，深红床榻与金色吊灯微光交相辉映",
     "mood": "彻底失神",
     "sceneTags": [
       "bedroom",
@@ -30,40 +30,41 @@
       "from_above",
       "pov"
     ],
-    "promptProse": "She reclines lazily across a mountain of plush crimson cushions inside a lavish penthouse suite, letting her shoulders sink deep into the velvet pillows. One arm arcs loosely over her forehead while the other hand plays lightly with a handful of fluttering gold confetti resting along the rumpled bedding. Her cheeks carry a rosy warmth and her eyes gaze dreamily upward toward the glowing prism chandelier suspended above the carved canopy. Gilded bedside tables hold crystal stemware, curved brass lamps, and half-open theater masks catching rich amber reflections. Shot from an oblique elevated angle, the opulent palette of deep burgundy, burnished gold, and warm shadows exudes dreamy late-night decadence.",
+    "promptProse": "She reclines playfully among sumptuous crimson bolsters across the wide ornate bedstead, rolling a delicate flutter of shiny gold-foil confetti between her fingertips while gazing dreamily upward with a mischievous smile toward warm chandelier glow. High above, sweeping gilded ceiling moldings frame crystal chandelier drops twinkling richly against warm shadowed plaster. Deep ruby bed curtains frame the opulent chamber bathed in soft amber celebration ambience. Down along the foreground bed border scatter bright shimmering metallic confetti flakes beside a sleek lacquered bedside tray. Warm golden chandelier light illuminates rich crimson hues against deep nocturnal shadows in a lavish vertical candid perspective accented by creamy shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "luxury hotel suite",
-      "crimson bed",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "reclining",
-      "velvet pillows",
-      "arm overhead",
-      "dreamy expression",
-      "looking up",
-      "rosy cheeks",
+      "crimson bed",
+      "pillows",
       "gold confetti",
-      "canopy bedstead",
-      "crystal chandelier",
-      "gilded nightstand",
-      "brass table lamp",
-      "crystal stemware",
-      "burgundy palette",
-      "warm amber light",
-      "rich shadows",
-      "elevated oblique angle",
-      "wide composition",
-      "opulent interior",
+      "looking up",
+      "mischievous smile",
+      "luxury suite",
+      "chandelier",
+      "gilded ceiling",
+      "warm golden light",
+      "deep red tones",
+      "night",
+      "lacquered tray",
+      "crystal drops",
+      "shallow depth of field",
       "soft bokeh",
-      "late night mood",
-      "intimate atmosphere",
-      "paneled walls",
-      "tactile bedding",
-      "cinematic depth",
-      "warm glow"
+      "opulent mood",
+      "relaxed pose",
+      "candid framing",
+      "celebration atmosphere",
+      "rich shadows",
+      "soft focus",
+      "high angle",
+      "dramatic warmth",
+      "glamorous interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -82,39 +83,39 @@
       "nipples",
       "pussy"
     ],
-    "animaCaption": "She lounges back deeply across plush crimson pillows on a grand canopy bed, relaxed in the hushed glow of a luxury hotel suite. One arm rests gracefully behind her head while her free fingertips toy with scattered gold foil petals along the folded sheet edge. Her gaze drifts upward with a sleepy, amused smile toward warm prismatic light spilling from an ornate ceiling chandelier. A gilded nightstand nearby holds crystal glassware and a softly glowing brass table lamp against paneled walls. The elevated oblique framing surrounds her quiet silhouette in rich burgundy velvet, warm candlelight tones, and cinematic shadow.",
+    "animaCaption": "She lounges lazily across plush crimson pillows on an ornate suite bed, gently spinning a shiny scrap of gold confetti between her fingers while smiling softly upward at chandelier lights. Elaborate gilded ceiling moldings and sparkling crystal drops radiate warm honeyed light high overhead. Along the lower mattress edge rest scattered bright gold flakes beside a dark lacquered bedside tray. Warm golden reflections melt into deep crimson shadows in an opulent vertical candid view framed with smooth shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plush crimson velvet pillows piled along the ornate bed headboard",
+        "caption": "gilded crystal suite chandelier",
         "bbox": [
-          0.18,
-          0.08,
-          0.68,
-          0.56
-        ]
-      },
-      {
-        "caption": "gilded bedside table holding glowing brass lamp and crystal glass",
-        "bbox": [
-          0.3,
-          0.72,
-          0.78,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "scattered metallic gold confetti catching warm chandelier highlights",
+        "caption": "scattered shiny gold confetti",
         "bbox": [
-          0.58,
-          0.36,
-          0.86,
-          0.7
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark lacquered bedside tray",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

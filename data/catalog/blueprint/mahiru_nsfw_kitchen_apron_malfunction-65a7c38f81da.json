@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_nsfw_kitchen_apron_malfunction",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1482,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mahiru_nsfw_kitchen_apron_malfunction",
     "title": "椎名真昼 · 黄昏厨房的暖汤准备",
@@ -12,10 +12,10 @@
     "characterId": "shiina_mahiru",
     "description": "黄昏夕阳洒进的整洁厨房里，她双手轻扶木质料理台微微俯身，低头专注查看小锅里咕嘟冒泡的晚餐清汤。",
     "location": "黄昏暖光充盈的现代居家厨房料理台",
-    "action": "微倾身体双手轻撑在料理台前缘，垂眼看着砂锅里翻滚的汤汁与飘起的蒸汽，神情温柔专注。",
+    "action": "微倾身体双手轻撑在料理台前缘，垂眼看着砂锅里翻滚的汤汁与飘起的蒸汽，神情温柔专注",
     "timeOfDay": "sunset",
     "lighting": "金色夕照从侧窗倾泻在瓷砖与厨具上，料理台灯带投下柔和暖黄高光",
-    "camera": "斜侧平视近景，借前景砧板与调料罐展现居家生活气息",
+    "camera": "竖屏斜侧平视抓拍，借前景砧板与调料罐展现居家生活气息",
     "mood": "温柔、治愈、黄昏烟火气里的安稳陪伴",
     "sceneTags": [
       "kitchen",
@@ -25,40 +25,42 @@
       "medium_shot",
       "sunset"
     ],
-    "promptProse": "She leans forward gently against the polished edge of a tidy wooden kitchen counter, resting both palms near a cutting board while gazing down at a simmering clay pot. A sleek wooden ladle balanced on a resting saucer, two small glass spice jars, and a folded checkered dishcloth anchor the neat preparation space. Sliced green scallions, faucet droplets, a timer dial, and stacked soup bowls lend warmth. On the left tall dusk-lit windows paint warm golden reflections across white wall tiles, on the right dark cabinetry frames a spotless gas range, and in the background a softly lit dining table waits near an open doorway. Rich sunset amber contrasts cleanly with cool slate counter shadows as fragrant wisps of steam curl upward steadily, framed from a candid angled perspective.",
+    "promptProse": "She leans slightly forward over the clean light-wood kitchen counter, bracing both hands gently along the front edge while looking down affectionately at simmering broth rising in soft steam from a clay pot. Above her, matte white upper cabinets and sleek tiled backsplash reflect warm amber sunlight entering through a side window. To the left, neatly arranged glass spice jars sit beside a slender ceramic ladle holder bathed in late-afternoon glow. Along the lower counter edge rest a smooth maple cutting board and a small folded kitchen towel awaiting dinner preparation. Warm sunset honey tones contrast crisp cool tile shadows in a comforting vertical candid angle softened by gentle shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "leaning on counter",
-      "palms on table",
-      "looking downward",
-      "off-camera gaze",
-      "gentle focused expression",
-      "modern home kitchen",
-      "wooden countertop",
-      "ceramic cutting board",
-      "simmering clay pot",
-      "wooden ladle",
-      "glass spice jars",
-      "checkered dishcloth",
-      "sliced green scallions",
-      "kitchen timer",
-      "stacked soup bowls",
-      "white ceramic tiles",
-      "dusk-lit window",
-      "dark kitchen cabinets",
-      "gas range stove",
-      "dining table background",
-      "sunset golden light",
-      "cool slate shadows",
-      "rising steam wisps",
-      "cozy homey mood",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning forward",
+      "kitchen counter",
+      "looking down",
+      "steam",
+      "clay pot",
+      "domestic kitchen",
+      "sunset light",
+      "golden hour",
+      "gentle expression",
+      "spice jars",
+      "cutting board",
+      "folded towel",
+      "white cabinets",
+      "tiled backsplash",
+      "warm light",
+      "cool shadows",
       "shallow depth of field",
-      "slice of life",
-      "photo background"
+      "soft bokeh",
+      "cozy atmosphere",
+      "home cooking",
+      "natural light",
+      "candid framing",
+      "neat interior",
+      "evening warmth",
+      "peaceful moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -69,39 +71,48 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She leans gently over a tidy wooden kitchen counter, resting both palms near a cutting board while gazing down at a simmering clay pot. A wooden ladle on a saucer, glass spice jars, and folded dishcloth sit along the workspace. Sliced scallions, faucet droplets, a kitchen timer, and stacked soup bowls add natural detail. Dusk windows cast gold across white tiles on the left, cabinets frame the range right, and a dining table waits behind. Sunset amber contrasts with cool shadows and rising steam from a candid angled view.",
+    "animaCaption": "She bends gently over a tidy kitchen countertop, resting both palms softly on the pale edge as she gazes tenderly down at wisps of steam curling from a warm clay pot. Clean matte cabinets and sunlit tile backsplash rise overhead under golden afternoon light. At left, clear spice jars and a wooden cutting board organize the neat domestic workspace above a folded hand towel. Warm evening sunlight balances cool kitchen shadows in a cozy vertical candid view with delicate shallow depth of field.",
     "mossCharacterBox": [
-      0.15,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "simmering clay soup pot with a wooden ladle along the right side of the range",
+        "caption": "matte white kitchen cabinet",
         "bbox": [
-          0.54,
-          0.64,
-          0.88,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall dusk-lit window reflecting warm sunset light across white wall tiles on the left",
+        "caption": "clear glass spice jar",
         "bbox": [
-          0.08,
-          0.02,
-          0.56,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "ceramic cutting board with sliced scallions and stacked soup bowls in the left foreground",
+        "caption": "smooth maple cutting board",
         "bbox": [
-          0.64,
-          0.06,
-          0.92,
-          0.34
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "clean light-wood countertop edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

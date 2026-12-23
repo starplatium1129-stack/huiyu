@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_river_lantern_evening",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 711,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shu_arknights_river_lantern_evening",
     "characterId": "shu_arknights",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "a berry shortcake slice and latte glass on the round wooden table",
+        "caption": "a berry shortcake slice",
         "bbox": [
           0.58,
           0.16,
@@ -100,7 +100,7 @@
         ]
       },
       {
-        "caption": "chalkboard menus and hanging pendant lamps inside the quiet cafe",
+        "caption": "chalkboard menus",
         "bbox": [
           0.08,
           0.72,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_market_basket",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2988,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "hoshiguma_arknights_market_basket",
     "characterId": "hoshiguma_arknights",
@@ -16,7 +16,7 @@
     "action": "斜倚在灯笼摊旁的木柱边，一手提着散发微热的牛皮纸点心袋，侧头望向热闹摊位",
     "timeOfDay": "夜晚",
     "lighting": "头顶红金纸灯笼暖光洒满街道，与远端霓虹青蓝夜空形成撞色",
-    "camera": "略低斜三分之二广角构图，带夜市灯串景深虚化",
+    "camera": "竖屏夜市高景深抓拍，红灯笼串与潮湿石板路形成纵深反光",
     "mood": "鲜活、温暖而充满市井烟火气的夏夜",
     "sceneTags": [
       "standing",
@@ -26,37 +26,43 @@
       "warm lantern light",
       "medium shot"
     ],
-    "promptProse": "She leans her back against a painted wooden market pillar beneath glowing crimson paper lanterns, holding a braided-handle kraft paper bag of warm pastries while looking sideways down the lively lane. On a nearby folding stool rest a stacked bamboo steamer, a plastic cup of iced citrus tea, and neatly folded paper napkins. Damp street puddles, fallen paper skewers, and warm reflection streaks trace the bustling flagstones near her feet. A steamy pastry stall glows brightly on the left, colorful hanging cloth banners sway on the right, and distant neon-lit balconies vanish into deep blue night behind her. Warm red-gold lantern glow clashes vividly with cool cyan neon haze as cooking steam rises in a low-angle three-quarter wide shot.",
-    "animaCaption": "She leans against a painted market pillar beneath red paper lanterns, holding a paper bag of warm pastries while looking sideways down the lane. A bamboo steamer, iced citrus tea, and folded napkins rest on a low stool nearby. Damp puddles and glowing streaks reflect across the busy flagstones. A steaming stall glows left, hanging cloth banners sway right, and neon balconies fade behind. Warm lantern light meets cool cyan haze as steam drifts in a low-angle wide shot.",
+    "promptProse": "She leans casually against a weathered wooden market pillar holding a warm kraft paper snack bag gently in one hand, turning her head sideways toward lively illuminated stalls off axis. Towering overhead, curved market eaves carry dense rows of glowing crimson lanterns stretching softly upward into humid midnight air. On the left, rough dark timber grain absorbs vibrant golden spill light, contrasted on the right by hazy glowing vendor canopies dissolving into warm bokeh. Along the bottom foreground, damp stone alley pavers reflect scattered ribbons of red and gold light. Rich scarlet lantern warmth contrasts with cool shadowed alley depth in a candid vertical framing with shallow depth of field.",
+    "animaCaption": "She rests casually beside a sturdy wooden pillar along a bustling night market street, holding a warm kraft paper bag of freshly bought snacks. Turning her head sideways, she watches the lively glowing booths passing by outside the frame. Overhead wooden eaves drape glowing crimson lanterns across the top margin, while warm bokeh vendor lights brighten the right side. Damp stone pavement shimmers below with golden reflections. Vivid lantern glow offsets dark humid alley shadows in a lively vertical portrait with blurred background.",
     "promptTokens": [
-      "leaning on pillar",
-      "looking to the side",
-      "off-camera gaze",
-      "paper pastry bag",
-      "red paper lanterns",
-      "wooden pillar",
-      "bamboo steamer",
-      "iced citrus tea",
-      "folded napkins",
-      "folding stool",
-      "damp flagstones",
-      "puddle reflections",
-      "pastry stall",
-      "hanging banners",
-      "neon balconies",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
       "night market",
-      "rising steam",
-      "red-gold glow",
-      "cyan neon haze",
-      "warm cool contrast",
+      "night",
+      "wooden pillar",
+      "crimson lanterns",
+      "kraft paper bag",
+      "warm snacks",
+      "stall eaves",
+      "damp stone pavement",
+      "golden reflections",
+      "bokeh stalls",
+      "humid air",
+      "leaning",
+      "looking away",
+      "side glance",
+      "relaxed poise",
+      "warm scarlet glow",
+      "cool alley shadow",
+      "shallow depth of field",
       "lively atmosphere",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "candid angle",
+      "wood texture",
+      "street evening",
+      "soft haze",
+      "urban night",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -64,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.34,
-      0.85,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "glowing red paper lanterns overhead",
+        "caption": "wooden stall eaves festooned with glowing crimson street lanterns",
         "bbox": [
-          0.04,
-          0.04,
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved dark timber market pillar gleaming in humid haze",
+        "bbox": [
           0.28,
-          0.56
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "steaming bamboo pastry stall counter",
+        "caption": "blurred bokeh street stalls fading warmly into midnight",
         "bbox": [
-          0.46,
-          0.06,
-          0.86,
-          0.32
+          0.28,
+          0.85,
+          0.76,
+          0.99
         ]
       },
       {
-        "caption": "distant cyan neon balconies in haze",
+        "caption": "damp stone alley pavement catching bright golden reflections",
         "bbox": [
-          0.14,
-          0.7,
-          0.6,
-          0.96
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

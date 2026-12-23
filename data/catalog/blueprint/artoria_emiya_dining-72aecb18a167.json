@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_emiya_dining",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 138,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "artoria_emiya_dining",
     "title": "阿尔托莉雅 · 卫宫家晨间暖桌",
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "low wooden dining table with steaming ceramic rice bowls and teapot",
+        "caption": "low wooden dining table with steaming ceramic rice bowls",
         "bbox": [
-          0.58,
-          0.14,
-          0.94,
-          0.84
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "sunlit sliding paper screen along the left wall",
         "bbox": [
-          0.12,
-          0.04,
-          0.68,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
         "caption": "low wooden cabinet holding stacked dishes on the right",
         "bbox": [
-          0.22,
-          0.72,
-          0.62,
-          0.95
+          0.16,
+          0.7,
+          0.55,
+          0.99
         ]
       }
     ]

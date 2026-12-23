@@ -1,46 +1,97 @@
 {
   "kind": "blueprint",
   "id": "astraea_battle_armor_cloud_patrol",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2751,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "astraea_battle_armor_cloud_patrol",
     "characterId": "astraea",
     "outfitId": "synapse_battle_cloth",
-    "title": "阿斯特蕾亚 · 云海巡航的光剑战装展颜",
+    "title": "阿斯特蕾亚 · 云海高台的晨光展颜",
     "category": "Sora no Otoshimono",
     "description": "蔚蓝高空云海翻滚，阿斯特蕾亚身着西纳普斯近战战斗服，晶莹光之剑 Chrysaor 在手中流转光辉，纯白机械光翼尽展。",
-    "recommendedSize": "832x1216",
-    "location": "万里晴空云海之上",
-    "action": "悬停空中手握超振动光子剑，纯白羽翼完全展开，回头露出元气灿烂的纯真笑容",
+    "recommendedSize": "1536x960",
+    "location": "清晨万里晴空云海之上的开阔白石高台边缘",
+    "action": "放松坐在高台光滑的白石矮柱台座上，一手轻撑身旁石面，另一手轻松抬起朝远方晴空挥动，绽开元气灿烂的笑容",
     "timeOfDay": "清晨上午",
     "lighting": "高空刺目的纯净阳光照耀羽翼，光之剑刃散发金色等离子光晕",
-    "camera": "动态俯仰仰拍，突出宏大云海空间与战斗服机械质感",
+    "camera": "横构图平视略宽构图，高空清澄日光铺满翻涌洁白云海",
     "mood": "飒爽纯真，神圣英勇",
-    "promptProse": "Astraea soars with exhilarating freedom high above a boundless white sea of clouds under a blazing azure sky. She wears her sleek white Synapse battle bodysuit trimmed in gold, with her massive mechanical angel wings spread wide catching high-altitude sunlight. Gripping the glowing hilt of her golden photon sword Chrysaor, she turns back over her shoulder with an uninhibited, radiant grin full of heroic innocence.",
+    "promptProse": "She sits exuberantly on a broad white marble pedestal high above a rolling sea of clouds, bracing one palm firmly on the warm stone ledge while her bright, radiant smile turns off-camera toward the gleaming morning horizon. Endless sculpted billows of crisp white cumulus stretch seamlessly across the sunlit expanse far below the terrace edge. Clean pale stone balustrades carve sharp sunlit geometry along the serene lookout corner. Vibrant cerulean sky arches cleanly overhead with wispy high-altitude streaks catching dawn's warmth. Warm golden morning sunlight contrasts vividly with cool crisp azure shadows across the marble, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "white battle cloth",
-      "mechanical armor",
-      "large angel wings",
-      "holding energy sword",
-      "golden photon blade",
-      "floating above clouds",
-      "sea of clouds",
-      "blue sky",
-      "windblown blonde hair",
-      "energetic smile",
-      "sun glare",
-      "dynamic angle",
+      "sitting",
+      "marble ledge",
+      "bright smile",
+      "cheerful",
+      "looking away",
+      "off-camera gaze",
+      "cloud sea",
+      "cumulus clouds",
+      "balustrade",
+      "white stone",
+      "terrace",
+      "high altitude",
+      "morning",
+      "daytime",
+      "cerulean sky",
       "sunlight",
-      "glow"
+      "warm gold",
+      "cool azure",
+      "lighting contrast",
+      "outdoor",
+      "expansive",
+      "clear air",
+      "candid",
+      "energetic",
+      "scenic",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaring above the endless cloud canopy, Astraea brandishes her glowing photon blade with a bright, triumphant smile.",
+    "animaCaption": "Seated cheerfully on a sunlit white marble ledge above endless rolling clouds, she braces one hand on the stone while turning a radiant smile off-camera toward the open sky. Clean carved stone balustrades edge the lofty overlook terrace floating above billowing cumulus seas. Crisp cerulean sky stretches effortlessly above glowing high-altitude wisps. Warm morning gold balances cool azure marble shadows, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a clean carved white marble lookout balustrade rail",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a rolling sunlit ridge of crisp white cumulus clouds",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a delicate drifting streak of high-altitude morning cloud",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

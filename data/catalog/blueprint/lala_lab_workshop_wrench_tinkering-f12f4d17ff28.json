@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lala_lab_workshop_wrench_tinkering",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1235,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "半跪在装置前手持激光扳手维修组装，鼻尖带汗，眼神专注聪明，尾巴在身后稳定重心",
-    "camera": "cowboy shot, eye-level",
+    "action": "半跪在宽阔金属装配台前倾身专注作业，单手握紧发光激光扳手轻触零件，另一手稳扶金属底座，眼神聪明亮泽。",
+    "camera": "宽幅科技侧景，工具暖光与蓝色全息微光交映，浅景深虚化满墙线缆与机械臂。",
     "category": "天才机修",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -16,26 +16,44 @@
     "description": "堆满高精密外星零件与电路板的秘密实验室工作台旁，各种机械臂在半空灵活辅助。菈菈将战服袖套挽起，单膝半跪在一台半人高的复杂量子传送装置前。她一手握着高科技激光扳手，额头带着细细汗珠，正专注地拧紧能量核心导管。虽然发明总是带来麻烦，但此刻全神贯注的她闪烁着真正的天才科学家神采。",
     "id": "lala_lab_workshop_wrench_tinkering",
     "lighting": "高科技蓝色全息光幕与工作台聚光灯的高对比度科幻光感",
-    "location": "结城家地下秘密外星实验室机械台前",
+    "location": "满布精密仪器的地下秘密外星实验室机械台前",
     "mood": "专注聪明",
     "negativeTokens": [],
     "outfitId": "deviluke_dress",
-    "promptProse": "Lala steadies the device’s core tube with one hand and adjusts it with the laser wrench in the other. Blue holographic plans float beside the focused work light while her tail balances her half-kneeling pose.",
+    "promptProse": "She kneels energetically beside the spacious brushed-steel assembly deck, gripping a compact glowing tuning wrench steadily against an intricate brass core while bracing her opposite palm on the smooth metal chassis with focused bright eyes. Neat rows of glass component jars, coiled flat cables, and tiny precision calipers crowd warmly lit bench edges. Behind her active workspace, articulated alloy gantry arms rise silently toward vaulted concrete ceilings washed in cool cyan projection glow. Subtle blue diagnostic waves shimmer softly across transparent monitors tucked deep inside shadowed racks. Warm golden task lamp beams contrast crisp electric cyan accents in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "wrench",
-      "teleportation device",
-      "hologram",
+      "sci-fi workshop",
+      "assembly bench",
+      "kneeling pose",
+      "laser wrench",
+      "focused expression",
+      "hand on chassis",
+      "off-camera gaze",
+      "looking down",
+      "brass machine",
+      "component jars",
+      "flat cables",
       "robotic arms",
-      "laboratory",
-      "holding wrench",
-      "sweat",
-      "focused",
-      "blue lighting",
-      "spotlight",
-      "cowboy shot"
+      "cyan hologram",
+      "task lamp",
+      "concrete ceiling",
+      "warm cool contrast",
+      "amber worklight",
+      "cool electric blue",
+      "inventor studio",
+      "busy bench",
+      "crisp reflections",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "energetic mood",
+      "alloy texture",
+      "high detail"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "laboratory",
       "workshop",
@@ -52,7 +70,42 @@
       "kneeling"
     ],
     "timeOfDay": "下午",
-    "title": "菈菈 · 实验室工坊的机修天才",
-    "animaCaption": "One hand steadies the core tube while the other adjusts it with the laser wrench."
+    "title": "菈菈 · 地下工坊的机修时光",
+    "animaCaption": "She kneels curiously beside a heavy futuristic assembly table, working carefully with a sleek glowing hand wrench braced firmly against a brass machine module while supporting her weight with her opposite hand on the bench. Tiny glass vials, coiled wiring, and precision drivers populate the tidy sunlit metallic surface. Tall dark robotic arms and cool cyan hologram panels soften smoothly behind her across the spacious workshop. Warm desk illumination offsets cool electric blue tech hues inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a coiled bundle of neon-blue insulated power cables resting on the rack",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a gleaming stainless steel multi-drawer toolbox parked calmly beneath the corner",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "an articulated matte-gray mechanical crane arm suspended beneath steel ceiling girders",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

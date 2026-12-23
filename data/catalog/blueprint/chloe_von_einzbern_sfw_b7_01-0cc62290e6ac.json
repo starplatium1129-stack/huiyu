@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 283,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_01",
     "title": "克洛伊 · 早餐桌上的煎蛋争夺战",
@@ -80,30 +80,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "breakfast table with toast juice and fried egg",
+        "caption": "breakfast table with toast juice",
         "bbox": [
-          0.54,
-          0.14,
-          0.92,
-          0.82
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "tall sunlit leaded glass windows",
         "bbox": [
-          0.06,
-          0.02,
-          0.64,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "classic wood sideboard with silver tea service",
         "bbox": [
-          0.12,
-          0.72,
+          0.16,
           0.68,
-          0.97
+          0.55,
+          0.99
         ]
       }
     ]

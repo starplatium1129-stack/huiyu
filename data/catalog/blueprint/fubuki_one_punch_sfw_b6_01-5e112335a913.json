@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1589,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_01",
     "title": "吹雪 · 吹雪组的晨会",
@@ -12,11 +12,11 @@
     "characterId": "fubuki_one_punch",
     "outfitId": "sfw_formal",
     "description": "清晨的吹雪组总部会议室窗明几净，她端坐于长桌主位平静翻阅报告，指尖轻叩桌面，神情干练从容。",
-    "location": "吹雪组总部会议长桌主位",
-    "action": "坐在会议长桌主位微倾上身，一手轻叩光滑桌面，目光低垂审视面前的简报文件。",
+    "location": "吹雪组总部宽敞的会议长桌主位",
+    "action": "坐在会议长桌主位微倾上身，单手轻叩光滑桌面，目光低垂专注审视面前摊开的简报文件",
     "timeOfDay": "清晨",
     "lighting": "清透的晨光穿过整面落地百叶窗，在深色桌面与白纸报告间投下斜长亮带",
-    "camera": "沿长桌斜向取景的低角度侧拍，前景虚化几本文件夹增加纵深",
+    "camera": "横向宽幅职场晨光构图，百叶窗斜射暖阳与室内冷白顶灯交织，会议室远端柔焦虚化",
     "mood": "冷峻干练、清晨秩序、从容不迫",
     "sceneTags": [
       "meeting_table",
@@ -30,35 +30,39 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "She sits composed at the head of a long polished conference table, resting one curved fingertip gently on the glass blotter while her focused gaze scans a bound morning operations report laid open before her. A sleek matte thermos sits next to a porcelain cup of black coffee and two neatly aligned brass pens beside a slim digital tablet. Colored tab markers jut from the report spine, an empty ceramic saucer holds a single sugar packet, and faint reflection streaks cross the wiped tabletop. Frameless office partitions and a large city grid map occupy the left background, while floor-to-ceiling venetian blinds on the right cast crisp morning bars of light across empty cushioned chairs. Cool crisp sunrise radiance slices through muted corporate shadows as dust motes drift slowly across sunbeams, framed from a candid low oblique angle.",
+    "promptProse": "She sits poised at the head of the long polished conference table leaning subtly forward, tapping one fingertip calmly against the smooth lacquer beside spread unlabelled briefing sheets while her sharp gaze studies the documents downward off-frame. Minimalist ceramic espresso cups and brushed aluminum pens rest neatly along the dark wooden grain reflecting crisp overhead strip fixtures. Neat rows of empty leather swivel chairs curve symmetrically down the spacious meeting room toward clean glass partition walls. Beyond the wide vertical window blinds, cool pale morning light bathes distant urban towers rising cleanly against bright sky haze. Warm angled sunbeams cut crisply across cool slate interior surfaces, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "sitting at conference table",
-      "off-camera gaze",
-      "looking at briefing report",
-      "long polished table",
-      "bound operations report",
-      "colored tab markers",
-      "matte coffee thermos",
-      "porcelain black coffee",
-      "brass rollerball pens",
-      "slim digital tablet",
-      "sugar packet saucer",
-      "glass office partitions",
-      "large wall city map",
-      "venetian window blinds",
-      "morning light stripes",
-      "empty cushioned chairs",
-      "cool crisp sunlight",
-      "muted slate shadows",
-      "floating dust motes",
-      "executive calm mood",
-      "morning order",
-      "low oblique angle",
-      "leading table perspective",
-      "candid side framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "hand on table",
+      "looking down",
+      "gaze away",
+      "focused expression",
+      "composed posture",
+      "conference room",
+      "long wooden table",
+      "briefing papers",
+      "ceramic cup",
+      "metal pen",
+      "leather swivel chairs",
+      "glass partition",
+      "vertical blinds",
+      "city view",
+      "morning",
+      "diagonal sunlight",
+      "warm sunbeams",
+      "cool modern shadows",
+      "warm-cool contrast",
+      "executive atmosphere",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
+      "blurred background",
       "photo background",
-      "sharp architectural lines"
+      "clean interior"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -71,6 +75,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits composed at the head of a long conference table, gazing down intently at an open morning briefing report. A matte thermos, a porcelain coffee cup, aligned brass pens, and a slim tablet rest smoothly on the blotter. Colored tabs protrude from the pages, a saucer holds a sugar packet, and subtle glare skims the clean table. Glass partitions and a wall map frame the left while right-side blinds project morning stripes over empty chairs. Sharp daylight bars contrast against cool office shadows as dust floats lazily, shot from a candid angled view."
+    "animaCaption": "She leans composed over the head of a sleek conference table, resting one hand on smooth dark lacquer beside tidy unlabelled papers while focusing sharply downward off-frame. A minimalist ceramic cup and slender metal pen sit cleanly along the reflective tabletop. Orderly rows of dark swivel chairs line the airy meeting space beside glass partitions. Cool morning daylight filters cleanly through tall vertical blinds overlooking distant buildings. Warm diagonal sunbeams balance crisp modern shadows in candid horizontal framing with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic espresso cup on table",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "neat glass office partition wall",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "sunlit vertical blind window",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

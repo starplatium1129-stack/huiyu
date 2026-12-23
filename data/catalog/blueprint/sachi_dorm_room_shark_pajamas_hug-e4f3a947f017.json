@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_dorm_room_shark_pajamas_hug",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1188,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sachi_dorm_room_shark_pajamas_hug",
     "title": "小岭幸 · 睡前卧房的抱枕依恋",
@@ -16,10 +16,10 @@
     ],
     "description": "暖色台灯照耀下的少女温馨寝室木地板上，幸换上了宽松可爱的天蓝色鲨鱼连体睡衣。她整个人坐在柔软的羊毛坐垫上，双手紧紧抱着一只比她身体还大的灰色毛绒鲨鱼抱枕。脱下女仆身份的她，粉色短发蓬松微翘，蓝宝石般的双眸流露出少女独有的娇憨与毫无防备的纯真。",
     "location": "女生宿舍卧房地毯与矮茶几旁",
-    "action": "席地而坐怀抱巨型软萌毛绒鲨鱼玩偶，下巴轻搁在玩偶背脊上偏头望向暖黄台灯神情安心依赖",
+    "action": "席地而坐怀抱巨型软萌毛绒鲨鱼玩偶，下巴轻搁在玩偶背脊上偏头望向暖黄台灯神情安心依赖。",
     "timeOfDay": "夜晚",
     "lighting": "床头暖黄色蘑菇台灯柔和的微光与地毯暖色光晕",
-    "camera": "cozy low eye-level framing, soft warm dorm bedside lamp",
+    "camera": "低平视柔和竖屏构图，暖黄床头台灯营造安心居家氛围。",
     "mood": "可爱治愈",
     "sceneTags": [
       "bedroom",
@@ -31,70 +31,74 @@
       "sitting",
       "pink_hair"
     ],
-    "promptProse": "Seated comfortably on a fluffy cream floor rug beside a low wooden tea table in a snug dormitory bedroom, she hugs a giant plush blue-gray shark pillow tightly against her chest. Resting her chin gently atop the soft stuffed dorsal fin, she relaxes with curled toes tucked beneath her. Her sleepy, affectionate eyes drift sideways toward the soft amber halo of a fabric-shaded bedside lamp resting on a neat bookshelf. Pastel notebooks, a round glass mug of warm milk, and small potted succulents crowd the tidy tabletop beside her. Dim twilight silhouettes linger gently beyond drawn window blinds, keeping the evening alcove endlessly gentle and safe.",
+    "promptProse": "She sits comfortably on the bedroom carpet hugging an oversized plush shark toy tightly against her arms, resting her chin atop its soft back while gazing warmly toward the glowing lamp. High across the quiet dormitory wall, smooth cream plaster glows gently beneath soft amber halos rising from the bedside shade. Near the lower left edge, soft stitched fins of the plush blue shark cushion gently over thick beige carpet loops. Beside the lower right corner, a frosted glass bedside lamp shines steadily across a low wooden corner table in peaceful calm. Warm honey lamplight softens cool twilight wall corners inside a cozy vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "cozy dorm bedroom",
-      "fluffy cream rug",
-      "giant shark plush",
-      "seated floor pose",
-      "hugging plush pillow",
-      "chin resting",
-      "sleepy affectionate gaze",
-      "sideways smile",
-      "low wooden table",
-      "bedside fabric lamp",
-      "warm amber glow",
-      "mug of milk",
-      "pastel notebooks",
-      "potted succulents",
-      "tidy bookshelf",
-      "drawn window blinds",
-      "bedtime comfort",
-      "gentle evening mood",
-      "low eye level framing",
-      "soft shadows",
-      "tactile plush texture",
-      "safe alcove",
-      "domestic warmth",
-      "shallow depth",
-      "relaxed innocence"
+      "dorm room",
+      "bedroom",
+      "night",
+      "sitting on floor",
+      "hugging plushie",
+      "plush shark",
+      "chin rest",
+      "looking away",
+      "content",
+      "safe",
+      "cozy",
+      "bedside lamp",
+      "frosted lamp",
+      "cream wall",
+      "beige carpet",
+      "wooden table",
+      "warm light",
+      "amber glow",
+      "cool shadows",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "bedtime",
+      "quiet"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She sits comfortably on a fluffy rug inside a cozy dorm room, hugging a giant plush shark pillow closely against her chest. Resting her chin warmly atop the soft stuffed back, she looks sideways toward a glowing bedside lamp with a gentle, sleepy smile. Warm amber light washes over a low wooden tea table holding notebooks, a mug of milk, and small succulents. Neat bookshelves and drawn evening window blinds anchor the peaceful shadowed room behind her. The low eye-level framing celebrates bedtime comfort and innocent warmth.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "She sits happily on a soft bedroom rug hugging a giant plush shark, resting her chin along its back while looking gently toward a glowing bedside lamp. Overhead, the cream dorm wall warms softly under muted amber light. Below, soft plush fabric meets a glowing frosted glass table lamp resting on a low wooden corner table. Cozy golden lamplight balances gentle evening shadows in a low vertical candid angle with shallow depth of field. Soft textures around the carpet and plush pillow reinforce the peaceful comfort of bedtime.",
     "mossCharacterBox": [
       0.18,
-      0.22,
-      0.9,
-      0.62
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "giant plush blue-gray shark pillow hugged tightly",
+        "caption": "pastel cream dorm wall warmed softly by bedside lamp",
         "bbox": [
-          0.42,
-          0.22,
-          0.86,
-          0.62
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "low wooden tea table with notebooks and warm mug",
+        "caption": "oversized soft plush blue shark resting on carpet",
         "bbox": [
-          0.6,
-          0.62,
-          0.94,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "warm fabric-shaded bedside lamp glowing on bookshelf",
+        "caption": "glowing frosted glass bedside lamp on low table",
         "bbox": [
-          0.12,
-          0.68,
-          0.44,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

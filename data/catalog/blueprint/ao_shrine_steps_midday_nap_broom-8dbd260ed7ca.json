@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_shrine_steps_midday_nap_broom",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2340,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ao_shrine_steps_midday_nap_broom",
     "characterId": "sorakado_ao",
@@ -12,84 +12,98 @@
     "title": "神社木阶上的午后小憩",
     "category": "日常陪伴",
     "description": "午后阳光透过高大杉树洒在山间神社木阶上，她蜷坐在石栏旁静静打盹，身旁倚着一把竹扫帚。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "朱红鸟居与杉树下的神社木阶",
     "action": "蜷坐在木阶梯边缘微低着头安静打盹，身旁倚放着竹扫帚。",
     "timeOfDay": "afternoon",
     "lighting": "林间斑驳日影与温和午后光束交错落在朱红鸟居与青苔石阶上。",
-    "camera": "略高俯拍斜侧广角，柔焦浅景深",
+    "camera": "竖构图微俯的林荫台阶取景，保留鸟居杉树与石阶纵深，浅景深烘托蝉鸣午后",
     "mood": "闲适、安宁、温暖",
-    "promptProse": "She curls comfortably on a weathered wooden step beneath a mountain shrine porch, eyes closed and head lowered sideways in a peaceful midday nap. Leaning upright against the adjacent vermilion pillar is a long bamboo broom beside a wooden dustpan filled with dry cedar needles. Scattered crimson leaves, a small chipped stone lantern base, and a coiled garden cord rest along the mossy lower step near her feet. On the left, dark cedar trunks frame dappled patches of sunlit gravel, while the grand vermilion torii gate rises brightly down the slope on the right. Warm golden sunbeams pierce cool emerald tree shade as tiny dust specks drift in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits curled comfortably along the warm wooden shrine step edge, head bowed lightly against her bent knee in a quiet afternoon nap while calm sunlight dapples her peaceful stillness. Above her, a vermilion wooden torii crossbar peeks cleanly beneath towering lush cedar boughs filtering bright midday sun into soft lacework. On the left rises a rough moss-touched cedar trunk while a slender bamboo broom leans steadily upright against the step railing on the right. Below, weathered timber staircase treads gleam softly with scattered fallen pine needles and crisp leaf shadows. Warm dappled sunbeams contrast gently against deep cool forest shade in a tranquil vertical candid view with shallow depth of field.",
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "solo",
       "curled up",
-      "eyes closed",
-      "looking down",
-      "wooden steps",
-      "mountain shrine",
-      "bamboo broom",
-      "wooden dustpan",
-      "cedar needles",
-      "vermilion pillar",
-      "crimson leaves",
-      "stone lantern",
-      "mossy stone",
-      "sunlit gravel",
-      "cedar trees",
+      "sleeping",
+      "seated on stairs",
+      "head bowed",
+      "peaceful nap",
+      "shrine steps",
+      "wooden staircase",
+      "midday",
       "vermilion torii",
+      "cedar boughs",
+      "cedar trunk",
+      "mossy bark",
+      "bamboo broom",
       "dappled sunlight",
-      "emerald shade",
-      "midday nap",
-      "dust motes",
-      "weathered wood",
-      "peaceful atmosphere",
+      "pine needles",
+      "timber treads",
       "summer afternoon",
-      "quiet slope",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "quiet shrine",
+      "forest shade",
+      "warm sunbeams",
+      "cool green shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "tranquil summer",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "She curls on a weathered wooden shrine step, head resting sideways in a quiet midday nap. A bamboo broom leans against a vermilion pillar beside a wooden dustpan holding cedar needles. Scattered crimson leaves, a stone lantern base, and coiled cord rest near the lower steps. Dark cedar trees frame sunlit gravel on the left, while a red torii gate shines on the right. Warm dappled sunlight meets cool shade in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "Curled gently on the edge of sun-warmed shrine stairs, she dozes peacefully with her head bowed toward her knee. Her calm sleeping posture blends quietly into the hushed midday stillness beneath rustling cedar branches. Overhead rises a vermilion wooden torii crossbar partially hidden by tall shadowed cedar boughs filtering golden light. On the left stands a mossy tree trunk, on the right leans a bamboo broom, and fallen needles dust weathered steps below. Dappled warm sunshine offsets cool green forest shade under gentle shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.24,
       0.28,
-      0.86,
-      0.66
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "bamboo broom leaning against vermilion pillar",
+        "caption": "vermilion wooden torii crossbar partially shaded beneath towering cedar boughs",
         "bbox": [
-          0.18,
-          0.12,
-          0.8,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden dustpan with fallen cedar needles",
+        "caption": "moss-touched ancient cedar trunk rising rough against dappled midday sunbeams",
         "bbox": [
-          0.68,
-          0.64,
-          0.88,
-          0.84
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "distant vermilion torii gate in trees",
+        "caption": "slender bamboo broom leaning cleanly upright beside the weathered timber step",
         "bbox": [
-          0.12,
-          0.68,
-          0.54,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sun-warmed weathered cedar staircase tread dusted with scattered pine needles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

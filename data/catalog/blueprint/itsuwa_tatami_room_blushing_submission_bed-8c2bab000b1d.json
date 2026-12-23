@@ -1,47 +1,61 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_tatami_room_blushing_submission_bed",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2295,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "itsuwa_tatami_room_blushing_submission_bed",
     "characterId": "itsuwa",
     "outfitId": "pure_white_cotton_nightdress",
-    "title": "五和 · 榻榻米被褥间的纯白羞涩献身",
+    "title": "五和 · 榻榻米和室的静夜灯火",
     "category": "私密温存",
     "description": "静谧的日式卧室内暖光微昏。纯白棉质吊带睡裙从雪白香肩彻底滑落，双手按在胸前轻颤的五和满面绯红，眼泛泪光地依偎在你的胸膛上，软软低语“请让我……成为上条先生真正的人吧”。",
-    "recommendedSize": "832x1216",
-    "location": "traditional Japanese bedroom with soft white futon",
-    "action": "满面绯红，眼泛泪光地依偎在你的胸膛上，软软低语",
+    "recommendedSize": "1536x960",
+    "location": "铺有纯白棉被的传统日式卧房",
+    "action": "屈膝侧坐在软厚的素白铺垫边沿，双手轻搭膝前安静交叠，羞怯偏首望向柔和的纸罩地灯",
     "timeOfDay": "night",
     "lighting": "soft warm amber floor lamp illuminating pale curves and flushed cheeks",
-    "camera": "intimate high-angle three-quarter close-up looking down over warm lamplit futon, looking up",
+    "camera": "平视偏低宽画幅取景，地灯暖晕柔化，浅景深",
     "mood": "神圣纯洁",
-    "promptProse": "Captured from an intimate high-angle three-quarter perspective over the warm lamplit tatami futon, Itsuwa leans tenderly into her partner’s chest looking up through happy tear-misted eyes and a deep crimson blush as her soft white cotton nightdress slips off both shoulders.",
+    "promptProse": "She sits demurely with her legs folded neatly beside a thick white cotton futon on golden tatami mats, clasping her fingers gently in her lap while turning her shy gaze toward a low paper lamp. Softly creased linen blankets rest across the woven reed flooring alongside a lacquered wooden tray holding ceramic cups. Plaster walls textured with fine straw flecks frame a recessed alcove displaying a simple bamboo flower vase. Outside the dark cedar window lattice, cool slate night clouds drift quietly past shadowy garden maples. Glowing amber floor-lamp light softens against calm evening indigo in a candid wide horizontal shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "hug",
-      "leaning against chest",
-      "teary eyes",
-      "heavy blush",
-      "parted lips",
-      "futon",
-      "tatami",
-      "floor lamp",
-      "warm lighting",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "close-up",
-      "depth of field"
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "folded legs",
+      "hands clasped",
+      "looking away",
+      "shy smile",
+      "side profile",
+      "tatami room",
+      "white futon",
+      "cotton bedding",
+      "reed flooring",
+      "paper lantern",
+      "lacquered tray",
+      "ceramic cup",
+      "plaster wall",
+      "bamboo vase",
+      "window lattice",
+      "maple branch",
+      "quiet night",
+      "amber light",
+      "slate shadow",
+      "warm cool contrast",
+      "cozy atmosphere",
+      "interior",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from an intimate high-angle three-quarter view over the lamplit tatami futon, she presses against her partner’s chest looking up through tear-misted eyes as her white cotton nightdress slips off her bare shoulders.",
+    "animaCaption": "Seated neatly with folded legs beside soft white bedding on woven tatami, she clasps her fingers lightly on her lap and turns her quiet gaze toward a glowing paper lantern. A lacquered wooden tray rests nearby beneath calm textured plaster walls and a slender ceramic flower vase. Deep indigo night air presses softly against dark window lattices framing quiet maple branches outside. Warm golden lamplight blends against cool slate shadows in a wide candid composition with gentle blur.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,6 +83,41 @@
       "high_angle",
       "looking_up",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "paper floor lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "bamboo flower vase",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dark window lattice",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

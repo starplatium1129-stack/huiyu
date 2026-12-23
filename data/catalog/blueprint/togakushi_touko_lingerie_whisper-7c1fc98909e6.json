@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3396,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "togakushi_touko_lingerie_whisper",
     "characterId": "togakushi_touko",
@@ -91,7 +91,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Corked wine bottle and dimmed brass lamp on walnut table",
+        "caption": "Corked wine bottle",
         "bbox": [
           0.52,
           0.06,
@@ -109,7 +109,7 @@
         ]
       },
       {
-        "caption": "Mahogany filing cabinets and noticeboard on dark wall",
+        "caption": "Mahogany filing cabinets",
         "bbox": [
           0.18,
           0.76,

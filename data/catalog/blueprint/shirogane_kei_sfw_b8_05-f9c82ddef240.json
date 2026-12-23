@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1415,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在海滨混凝土防波堤上将冰镇饮料罐贴在脸颊降温，侧望海面",
     "adult": false,
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "a canvas bag and unopened soda can resting on the concrete ledge",
+        "caption": "a canvas bag resting on the concrete ledge",
         "bbox": [
           0.58,
           0.14,
@@ -101,7 +101,7 @@
         ]
       },
       {
-        "caption": "sparkling turquoise bay water with floating buoys and summer clouds",
+        "caption": "sparkling turquoise bay water with floating buoys",
         "bbox": [
           0.22,
           0.7,

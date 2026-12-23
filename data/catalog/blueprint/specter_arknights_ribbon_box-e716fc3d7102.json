@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_ribbon_box",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3031,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "specter_arknights_ribbon_box",
     "characterId": "specter_arknights",
@@ -12,11 +12,11 @@
     "title": "幽灵鲨 · 旧收藏盒",
     "category": "泰拉日常",
     "description": "她从盒子里找出一条旧丝带，理平褶皱后又卷了回去，动作比说话时慢得多。",
-    "location": "木质书桌前",
-    "action": "坐在书桌前双手轻柔整理旧织带并收入木质收藏盒中，目光安静垂落于桌面物件",
+    "location": "夕阳暖光洒入的木质书桌前",
+    "action": "坐在书桌前双手轻柔整理旧书签卡片并收入木质收藏盒中，目光安静垂落",
     "timeOfDay": "傍晚",
     "lighting": "台灯暖光",
-    "camera": "intimate side-three-quarter framing beside the wooden desk, warm sunset glow pooling across antique keepsake grain",
+    "camera": "竖屏斜侧抓拍，人物居左俯身整理，右侧夕阳木纹与收藏盒层次温柔",
     "mood": "怀念",
     "sceneTags": [
       "sitting",
@@ -26,39 +26,42 @@
       "warm lamplight",
       "medium shot"
     ],
-    "promptProse": "Amber evening sunlight slips sideways through narrow wooden shutters into a hushed stone-walled quarters room. Seated upright on a cushioned timber chair, she leans slightly over a well-worn oak desk, her fingertips carefully coiling a faded satin strip into a small hinged walnut keepsake box. Her gaze rests gently on the folded lining inside the box, her expression calm and faintly nostalgic. A pewter candlestick, a dried sea-lavender sprig, and a neatly closed ledger sit pushed aside along the sunlit edge of the wood. Soft dust motes hang motionless in the warm bronze shaft of light contrasting against deep slate shadows behind her.",
-    "animaCaption": "She sits quietly before an oak writing desk as low sunset rays filter through slatted wooden shutters. With delicate unhurried motions, her fingers coil a worn pale strip into an open hinged wooden keepsake box. Her eyes remain lowered toward the interior lining, softened by a calm, reflective expression. An antique brass key, a dried botanical sprig, and a closed leather journal rest cleanly along the textured wood surface. Warm golden light grazes her hands and cheekbones while deep evening shadows soften the quiet stone wall beyond.",
+    "promptProse": "She sits calmly at a smooth aged wooden desk, gently gathering pressed paper keepsake cards with both hands to nestle them neatly inside an open carved wooden box while her serene eyes remain lowered over the tabletop. Above her, soft warm sunset beams stream diagonally across textured cream walls illuminating floating specks of golden dust. Along the right flank, stacked antique hardcover journals rest quietly beside a delicate ceramic tray bathed in amber afternoon light. Down along the foreground desk edge, glowing walnut wood grain reflects faint golden warmth across neatly tucked stationery corners. Warm late-afternoon sunset gold softens cool deep interior shadows in a nostalgic vertical candid composition accented by gentle shallow depth of field.",
+    "animaCaption": "She sits peacefully beside an aged wooden desk at sunset, gently sorting old paper keepsake cards into an open carved wooden box with a soft lowered gaze. Golden evening sunbeams sweep warmly overhead across quiet cream walls sprinkled with warm drifting dust motes. To the right sit stacked hardcover journals above smooth gleaming walnut tabletop grain. Warm sunset amber counters cool quiet desk shadows in a tender vertical candid scene with delicate shallow depth of field.",
     "promptTokens": [
-      "oak writing desk",
-      "seated at desk",
-      "wooden keepsake box",
-      "hinged lid",
-      "folded satin strip",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "wooden desk",
+      "sorting cards",
+      "keepsake box",
+      "looking down",
       "sunset light",
-      "slatted shutters",
-      "stone wall interior",
-      "downward gaze",
-      "calm expression",
-      "dried botanical sprig",
-      "antique brass key",
-      "leather journal",
-      "pewter candlestick",
-      "warm bronze glow",
+      "golden hour",
       "dust motes",
-      "slate shadows",
-      "side three-quarter angle",
-      "tactile wood grain",
+      "hardcover journals",
+      "ceramic tray",
+      "walnut wood",
+      "warm amber light",
+      "cool shadows",
+      "shallow depth of field",
+      "soft bokeh",
       "nostalgic mood",
-      "quiet room",
-      "soft depth of field",
-      "fantasy living quarters",
-      "refined anime",
-      "painterly shading",
-      "intimate framing",
-      "muted palette"
+      "quiet afternoon",
+      "gentle expression",
+      "candid framing",
+      "antique texture",
+      "domestic stillness",
+      "soft focus",
+      "warm tones",
+      "peaceful moment",
+      "intimate view"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wooden keepsake box",
+        "caption": "sunlit cream plaster study wall",
         "bbox": [
-          0.56,
-          0.44,
-          0.76,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "oak writing desk",
+        "caption": "stacked antique hardcover journal",
         "bbox": [
-          0.52,
-          0.18,
-          0.94,
-          0.9
-        ]
-      },
-      {
-        "caption": "slatted shutters",
-        "bbox": [
-          0.06,
-          0.04,
+          0.21,
+          0.72,
           0.64,
-          0.24
+          0.99
+        ]
+      },
+      {
+        "caption": "open carved wooden keepsake box",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "glowing aged walnut desk edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

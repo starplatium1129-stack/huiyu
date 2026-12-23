@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_futon_morning",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 645,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安稳坐在叠起的软被褥中央，一手轻揉眼角，另一手拉稳被褥边缘，侧脸迎向温暖窗光。",
     "adult": false,
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "a low wooden box holding an alarm clock and book",
+        "caption": "a low wooden box holding an alarm clock",
         "bbox": [
           0.56,
           0.64,

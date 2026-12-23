@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_snowy_bamboo_shiromuku_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1346,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "端正跪坐在冰凉的深色木廊缘侧上，双手轻叠于身前，垂眸静望积雪覆满的白砂与青竹",
-    "camera": "略低的斜侧三分之二宽幅构图，拉长木廊透视与雪庭留白",
+    "camera": "略低斜侧三分之二竖屏抓拍，拉长木廊透视与雪庭留白",
     "category": "纯白誓约",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,40 +22,40 @@
     "mood": "孤寂、圣洁、凝结在冬晨飞雪中的幽微温柔",
     "negativeTokens": [],
     "outfitId": "sfw_white_shiromuku",
-    "promptProse": "She kneels serenely along the smooth dark veranda edge of an old courtyard mansion, hands resting folded near her lap gazing softly at fresh snow over the garden. Nearby rest a wooden tray with a steaming teacup, a brass wind chime, and a folded linen cloth. Quiet winter details include frost crystals sparkling along cedar edges, a bamboo broom leaning against the rear pillar, and stray pine needles scattered near her feet. On the left, heavy timber sliding doors glow softly with pale morning reflection, while on the right tall green bamboo stalks bend lightly under white snow beside a mossy stone lantern. Crisp overcast snow light contrasts deep charcoal timber shadows as fine flakes drift silently downward, captured in a slightly low three-quarter candid wide shot with hushed depth of field.",
+    "promptProse": "She kneels upright with serene poise along the edge of a chilly dark wooden veranda, folding both hands calmly in front of her while her lowered gaze rests upon snow-dusted white gravel off-camera. Overhead arch deep cedar roof eaves sheltering delicate winter mist drifting softly above pale snow-laden bamboo groves. Along the left side rises a peaceful traditional dry garden blanketed deeply in crisp untouched white powder. Beneath her run long weathered dark hinoki veranda floorboards reflecting pale frosty sky light along polished wood grain. Crisp icy winter white contrasts starkly against deep dark timber warmth in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "snowy garden",
-      "japanese veranda",
-      "morning",
+      "1girl",
+      "solo",
       "kneeling",
-      "looking away",
-      "looking out",
-      "fresh snow",
-      "zen garden",
-      "wooden tray",
-      "steaming teacup",
-      "brass wind chime",
-      "folded linen cloth",
-      "low cushion",
-      "frost crystals",
-      "bamboo broom",
-      "pine needles",
-      "dark timber",
-      "sliding doors",
-      "snowy bamboo",
-      "stone lantern",
-      "mossy rocks",
-      "falling snowflakes",
-      "overcast winter light",
-      "charcoal shadows",
-      "serene mood",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "folded hands",
+      "looking down",
+      "serene expression",
+      "wooden veranda",
+      "engawa",
+      "snowy garden",
+      "dry gravel garden",
+      "white gravel",
+      "snow-laden bamboo",
+      "cedar roof eaves",
+      "winter mist",
+      "dark hinoki wood",
+      "polished wood grain",
+      "untouched snow",
+      "frosty sky light",
+      "icy winter white",
+      "quiet courtyard",
+      "traditional estate",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural daylight",
+      "high detail",
+      "minimalist mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "japanese_garden",
       "snow_ground",
@@ -73,39 +73,48 @@
     ],
     "timeOfDay": "morning",
     "title": "两仪式 · 幽雪古庭的纯白誓约",
-    "animaCaption": "She kneels quietly along a dark wooden veranda edge, hands folded calmly while gazing out at snow blanketing a zen garden. A wooden tray with steaming teacup, silent brass chime, and folded linen cloth rest nearby. Frost crystals, a leaning bamboo broom, and fallen needles appear near her feet. Sliding doors reflect soft light on the left while snow-laden bamboo bends beside a stone lantern on the right. Crisp winter snow light contrasts deep timber shadows as flakes fall in a slightly low candid wide shot.",
+    "animaCaption": "Kneeling with composed grace along a dark wooden garden veranda, she folds her hands serenely while gazing quietly over fresh winter snow covering the courtyard. Deep cedar roof eaves frame soft frosty mist above snow-laden green bamboo high overhead. An untouched white dry garden fills the left side beside long weathered dark hinoki floorboards gleaming softly. Pure icy snowfall balances rich dark wood grain inside a solemn vertical candid view using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden tray holding steaming ceramic teacup beside folded linen cloth",
+        "caption": "deep cedar roof eaves sheltering snow-laden green bamboo groves",
         "bbox": [
-          0.58,
-          0.66,
-          0.8,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "mossy stone garden lantern capped with thick white snow",
+        "caption": "a serene dry courtyard garden blanketed deeply in crisp white snow",
         "bbox": [
-          0.34,
-          0.72,
-          0.66,
-          0.94
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "bamboo garden broom leaning against dark veranda pillar",
+        "caption": "a snow-capped grey granite lantern resting quietly in winter powder",
         "bbox": [
-          0.24,
-          0.08,
-          0.72,
-          0.24
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "long dark hinoki veranda floorboards reflecting pale frosty sky light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

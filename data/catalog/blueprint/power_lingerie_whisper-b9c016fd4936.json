@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3421,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "power_lingerie_whisper",
     "characterId": "power",
@@ -94,28 +94,28 @@
       {
         "caption": "sleeping cat",
         "bbox": [
-          0.36,
-          0.44,
-          0.62,
-          0.68
+          0.16,
+          0.8,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "scattered comics",
         "bbox": [
-          0.64,
-          0.06,
-          0.92,
-          0.3
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "pet food bowl",
         "bbox": [
-          0.66,
-          0.76,
-          0.86,
-          0.92
+          0.57,
+          0.8,
+          0.97,
+          0.99
         ]
       }
     ]

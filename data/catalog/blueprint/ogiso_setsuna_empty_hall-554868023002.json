@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_empty_hall",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2373,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ogiso_setsuna_empty_hall",
     "characterId": "ogiso_setsuna",
@@ -12,36 +12,96 @@
     "title": "小木曾雪菜 · 散场后的座位",
     "category": "演出之后",
     "description": "观众席已经空了，雪菜坐在前排，把刚收好的节目单放在膝上。",
-    "location": "empty concert hall",
-    "action": "观众席已经空了，雪菜坐在前排，把刚收好的节目单放在膝上",
+    "location": "演出散场后空荡安静的音乐厅前排座席",
+    "action": "夜晚散场后，她独坐于前排深红软椅上，双手轻压平整放在膝头的折叠节目单，目光安静望向空旷舞台侧方",
     "timeOfDay": "night",
     "lighting": "学园祭散场礼堂顶灯柔和余辉与舞台微光",
-    "camera": "wide shot",
+    "camera": "竖构图低角度侧拍，幽暗空旷座席冷影与残余舞台暖灯交错，浅景深",
     "mood": "余韵",
-    "promptProse": "Sitting alone in the first row of an empty, shadowed auditorium after the crowd has dispersed, Setsuna hugs a folded school festival program against her chest, looking up at the darkened stage with a tender, bittersweet smile. Faint blue work lights illuminate floating dust motes and rows of empty red theater seats, capturing her nostalgic warmth.",
+    "promptProse": "She sits quietly in a front-row theater chair resting both folded hands neatly atop a paper pamphlet across her lap, gazing pensively sideways toward the darkened wing of the room. High overhead, small recessed ceiling lights glow softly across deep shadowed rafters above empty upper seating. To the left, rows of unoccupied cushioned chairs fade gradually into dim blue shadow beside polished dark wooden armrests. Across the bottom edge, deep burgundy aisle carpet catches a thin pool of warm amber guide light from low floor fixtures. Warm residual stage light contrasts cool quiet shadows in a reflective candid vertical frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
+      "hands on lap",
       "holding pamphlet",
-      "bittersweet smile",
-      "looking up",
-      "empty auditorium",
-      "theater seats",
-      "stage",
-      "dust motes",
+      "looking away",
+      "pensive",
+      "gentle expression",
       "night",
+      "indoors",
+      "concert hall",
+      "empty seats",
+      "theater chair",
+      "wooden armrest",
+      "carpet",
+      "spotlight",
       "dim lighting",
-      "warm lighting",
-      "stage lights",
-      "slightly high angle",
-      "three-quarter view",
-      "wide shot"
+      "warm glow",
+      "cool shadows",
+      "quiet atmosphere",
+      "after hours",
+      "melancholic",
+      "candid",
+      "low angle",
+      "shallow depth of field",
+      "natural grain",
+      "soft focus",
+      "solitude",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "Alone in the front row of the empty concert hall, she rests the folded program on her lap and gazes at the quiet stage with a bittersweet smile. Soft lingering lights catch dust motes above the empty velvet seats.",
+    "animaCaption": "A young woman sits alone in the front row of an empty concert hall at night, gently resting both hands over a folded program on her lap while looking quietly off to the side. Overhead, recessed ceiling bulbs emit faint warmth across high dark beams. Empty cushioned seats trail into shadow along the left beside smooth dark wood armrests. Deep carpet along the bottom catches warm amber light contrasting cool dark hall shadows in a poignant vertical candid frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm recessed ceiling spotlight glowing dimly over high balcony",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "row of empty cushioned theater seats receding into soft shadow",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished dark wooden armrest angled gently beside the aisle",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "plush burgundy carpet aisle illuminated by tiny amber guide glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

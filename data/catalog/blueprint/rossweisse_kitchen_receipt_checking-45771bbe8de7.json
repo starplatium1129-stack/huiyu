@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_kitchen_receipt_checking",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2226,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rossweisse_kitchen_receipt_checking",
     "characterId": "rossweisse",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "compact calculator and long grocery receipt next to budget notebook",
+        "caption": "compact calculator",
         "bbox": [
           0.6,
           0.62,

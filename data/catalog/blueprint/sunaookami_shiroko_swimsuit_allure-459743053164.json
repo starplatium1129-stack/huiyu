@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3439,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sunaookami_shiroko_swimsuit_allure",
     "characterId": "sunaookami_shiroko",
-    "title": "砂狼白子 · 环海公路休止符",
+    "title": "砂狼白子 · 环海公路的堤坝小憩",
     "category": "夏日海滩",
-    "action": "将公路自行车靠在堤坝栏杆旁，单手拉下拉链透气，另一手递过水壶，狼耳因海风微微抖动，异色瞳眸平静而认真地注视对方",
-    "location": "阿拜多斯沿海沙漠公路旁的海防堤坝",
+    "action": "安坐在海防堤坝水泥台阶上，将公路自行车斜靠身侧栏杆，双手托着运动水壶置于膝上，侧望远海",
+    "location": "晨光微暖的沿海公路旁海防混凝土堤坝",
     "timeOfDay": "早晨",
     "lighting": "干燥晨光，清透空气与海平线无垠蓝天",
-    "camera": "slightly low three-quarter side angle along coastal embankment rail, road bike and blue horizon stretching back, cowboy shot",
+    "camera": "侧面宽幅横构图，海岸线纵深舒展，清朗晨光冷暖均衡",
     "mood": "沉着冷静、运动活力、纯粹专注",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "沙漠沿海公路晨风猎猎。砂狼白子身穿阿拜多斯骑行风连体防晒拉链泳衣，额头上推着防风镜。四十公里骑行结束后，她靠着公路护栏微微拉下拉链散热，狼耳在海风中警觉微动，面容沉着却认真地递来水壶，眼神透着信赖与坚毅。",
     "outfitId": "abydos_rashguard_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -42,25 +42,74 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "wolf ears",
-      "halo",
-      "blue eyes",
-      "cycling goggles on head",
-      "slate-grey cyan rashguard one-piece",
-      "front zipper slightly down",
-      "offering water bottle",
-      "road bicycle",
-      "coastal embankment",
-      "morning sunlight",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "resting",
+      "water bottle",
+      "holding bottle",
+      "looking away",
+      "looking at ocean",
+      "seawall",
+      "concrete wall",
+      "coastal road",
+      "bicycle",
+      "breakwater",
+      "ocean",
+      "morning light",
+      "blue sky",
+      "desert hills",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "peaceful",
+      "calm expression",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a clean, slightly low three-quarter side angle along a sunlit coastal highway embankment with the sea stretching to the horizon, Sunaookami Shiroko pauses beside her road bike in a slate-grey and cyan rashguard one-piece with its zipper slightly lowered, offering a hydration flask with calm cyan-blue eyes.",
-    "animaCaption": "Framed from a clean slightly low three-quarter side angle along the seaside highway rail, Shiroko lowers her aerodynamic rashguard zipper slightly and calmly offers a water bottle beside her bike.",
+    "promptProse": "She sits comfortably on the sunlit concrete seawall step, holding a frosted sports water bottle steadied against her knee with both hands while gazing calmly off toward the quiet blue bay. Her matte road bicycle rests leaned securely against the painted steel barrier several paces away on the gritty shoulder. Salt-crusted tetrapod breakwaters huddle along the shallow waterline where clear turquoise ripples lap against pale coastal pebbles. Dry desert hills rise softly in the hazy distance behind the curving asphalt shore road under crisp morning brightness. Warm golden sunlight contrasts against cool azure sea shadows in candid wide horizontal framing with shallow depth of field.",
+    "animaCaption": "She sits resting along a flat concrete seawall ledge, cradling a translucent water bottle steadily on her knee while her quiet gaze drifts sideways across the sparkling water. Her matte road bicycle leans safely against a weathered metal railing nearby beside faint dusty coastal tire tracks. Pale stone breakwaters and gentle turquoise surf stretch out beneath distant sun-baked coastal hills. Warm morning sunlight balances cool coastal blue shadows in candid wide framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte road bicycle leaned on railing",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "weathered concrete breakwater tetrapod",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant hazy sunlit coastal ridge",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

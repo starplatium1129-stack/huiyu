@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_rainy_day_shared_umbrella",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 407,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "微倾靠在透明雨伞的遮蔽空间里，手指轻扶细长伞柄，肩线自然内收，目光微偏望向身侧雨幕与倒影",
+    "action": "静坐于微湿街道木质长椅边，指尖轻扶细长透明雨伞柄，目光微偏望向雨幕",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "略低机位的四分之三广角抓拍，将共伞前景与雨中街道纵深温柔定格",
+    "camera": "横向广角雨景，人物居左倚坐伞下，右侧林荫道水洼与街灯虚化光斑迷人",
     "category": "都市日常",
     "characterId": "shokuhou_misaki",
     "compositionIntent": "group",
@@ -22,40 +22,44 @@
     "id": "misaki_rainy_day_shared_umbrella",
     "kreaStyleHint": "anime_slice_of_life",
     "lighting": "阴雨天清澈柔光照亮积水路面与斑斓霓虹倒影，透明伞面挂满晶莹水珠",
-    "location": "雨天湿润的学园都市林荫街道伞下",
+    "location": "雨天湿润的林荫街道透明伞下",
     "mood": "微妙、甜蜜、带着雨天独有的亲近感",
     "negativeTokens": [],
     "outfitId": "official_tokiwadai_uniform",
-    "promptProse": "She leans gently inward beneath the arched canopy of a clear plastic umbrella along the rainy city sidewalk, steadying one hand along the curved handle while looking to the side through misted rain streaks. Wet asphalt puddles mirror bright convenience store signage and passing car headlights beside a glossy metal bollard. Drifted damp ginkgo leaves, rainwater ripples, and scattered tiny bubbles collect near the concrete curb. On the left, sheltered shop awnings glow warmly above damp bicycle racks; on the right, misty avenue trees and blurred pedestrian umbrellas recede toward glowing crosswalk signals in the background. Soft overcast twilight blends with golden storefront reflections as steady rain patters across the beaded umbrella dome in a low-angle three-quarter candid wide shot with dreamy depth of field.",
+    "promptProse": "She sits composed along the sheltered wooden bench under the open clear dome umbrella, guiding the curved slim handle steadily near her shoulder with relaxed fingertips while glancing softly sideways into the misty downpour. Rounded crystalline droplets cling brightly along transparent vinyl ribs catching diffused grey sky light. Across the rain-darkened boulevard, damp leaves border glossy paving glowing with smeared amber lamp reflections. Fine silvery curtains of rain fade smoothly down the quiet avenue lined with dark tree trunks. Warm soft streetlight glow contrasts pleasantly against cool wet slate rainlight in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "leaning inward",
+      "rainy street",
+      "clear umbrella",
+      "seated",
       "holding umbrella",
-      "looking to the side",
-      "clear plastic umbrella",
-      "rain streaks",
-      "beaded water drops",
+      "raindrops",
       "wet asphalt",
-      "street puddles",
-      "neon reflections",
-      "metal bollard",
-      "damp ginkgo leaves",
-      "rainwater ripples",
-      "concrete curb",
-      "shop awnings",
-      "bicycle racks",
-      "misty avenue trees",
-      "crosswalk signals",
-      "blurred umbrellas",
-      "overcast twilight",
-      "warm storefront glow",
-      "cool wet shadows",
-      "steady rain",
-      "city street",
-      "low-angle view",
-      "three-quarter view",
+      "amber reflections",
+      "street trees",
+      "gentle smile",
+      "looking aside",
+      "silver rain",
+      "misty boulevard",
+      "glossy pavement",
+      "calm mood",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
       "candid wide shot",
-      "dreamy depth of field",
-      "photo background"
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "SFW",
@@ -70,6 +74,41 @@
     ],
     "timeOfDay": "雨天",
     "title": "食蜂操祈 · 雨日共伞的小秘密",
-    "animaCaption": "She leans inward beneath a clear plastic umbrella on the rainy sidewalk, steadying the curved handle while looking to the side through rain streaks. Wet puddles mirror storefront signs and headlights beside a metal bollard. Damp ginkgo leaves and rainwater ripples gather along the curb. Glowing shop awnings shelter bicycle racks on the left, while misty trees and blurred umbrellas recede toward crosswalk signals on the right. Soft twilight meets storefront reflections across beaded rain in a low-angle three-quarter candid wide shot with depth of field."
+    "animaCaption": "A poised woman sits quietly beneath a clear dome umbrella along a rain-dampened tree-lined street, holding the slim handle calmly near her shoulder while turning her gentle gaze sideways into the falling mist. Glistening rain-soaked asphalt and lush dark avenue trees stretch softly across the right half of the wide frame. Countless bright raindrops bead across the translucent canopy above blurred pools of warm amber lamp reflections. Warm streetlamp highlights balance cool silvery rain tones with smooth shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear vinyl umbrella dome glistening cleanly with clustered round raindrops",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "wet asphalt boulevard reflecting soft blurred amber streetlamp circles",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "lush rain-darkened street trees arching gently over pale wet curbs",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

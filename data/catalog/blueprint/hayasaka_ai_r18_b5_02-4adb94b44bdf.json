@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1426,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单臂搭在浮标绳索上倚靠于池边浅水区，微垂眼帘望向荡漾的池水",
     "adult": true,
@@ -101,7 +101,7 @@
         ]
       },
       {
-        "caption": "water bottle and goggles on marble ledge",
+        "caption": "water bottle",
         "bbox": [
           0.68,
           0.72,

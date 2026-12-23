@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 65,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_02",
     "title": "牧之原翔子 · 海风露天汤池的黄昏涟漪",
@@ -12,10 +12,10 @@
     "characterId": "makinohara_shouko",
     "description": "落日余晖映照的海边露天石砌温泉中，她斜倚在温热的天然石沿旁，指尖轻抚过微微起伏的水面，目光温柔望向远处海面与暮色相连的水平线。",
     "location": "黄昏余晖洒满的海边露天石砌温泉池边",
-    "action": "斜倚温泉石沿轻抚温热水面，目光远望黄昏海平线。",
+    "action": "斜倚温泉石沿轻抚温热水面，目光远望黄昏海平线",
     "timeOfDay": "黄昏",
     "lighting": "夕阳金粉与暮紫晚霞洒满热腾腾的水面，与深灰海岸岩石形成层次",
-    "camera": "略高斜侧广角构图，兼顾露天石池、上升热雾与辽阔海天",
+    "camera": "竖屏略高斜侧抓拍，兼顾露天石池、上升热雾与辽阔海天",
     "mood": "辽阔、温柔、带着释怀与宁静的暮色余韵",
     "sceneTags": [
       "wet",
@@ -30,40 +30,41 @@
       "hot_spring",
       "ocean_view"
     ],
-    "promptProse": "She reclines gently against the smooth warm boulder rim of a seaside open-air hot spring, resting her forearm on damp dark stone while looking out across the glowing dusk horizon. A small wooden hinoki bucket, a folded cream linen cloth set on a flat slate rock, and a ceramic teacup sit right beside the pool edge. Wispy steam curls above gentle surface ripples, white sea salt dusts the outer basalt lip, and a solitary dark pebble gleams on the dry wooden boardwalk. On the left weathered bamboo privacy fencing lines coastal pine boughs, while expansive twilight ocean waves and coral-gold sunset clouds stretch endlessly into the right background. Warm peach-gold sunset glow blends with cool violet dusk shadows over shimmering water as steam drifts across the breeze, framed from a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She leans gently against the warm rough-hewn stone wall of the seaside hot spring, trailing her open palm softly across shimmering bathwater while gazing wistfully toward the glowing sunset horizon beyond the cliff edge. Far above, sweeping dusk clouds burn in muted apricot and violet across the expansive coastal sky fading quietly into twilight. Curling tendrils of translucent white steam rise calmly from the heated mineral pool framed by weathered grey granite. Down along the foreground rock ledge rest a neat wooden bucket and a soft folded cotton towel perched above smooth damp stones. Warm sunset reflection melts into cool rising ocean breeze in a peaceful vertical candid perspective accented by dreamy shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
       "reclining",
-      "leaning on stone",
-      "looking out",
-      "off-camera gaze",
-      "open-air hot spring",
-      "boulder rim",
-      "warm water",
-      "rising steam",
+      "hot spring",
+      "touching water",
+      "looking away",
+      "seaside",
+      "outdoor bath",
+      "stone rim",
+      "steam",
+      "sunset",
+      "ocean horizon",
+      "dusk clouds",
+      "apricot sky",
+      "violet light",
       "wooden bucket",
-      "folded linen cloth",
-      "flat slate",
-      "ceramic teacup",
-      "sea salt",
-      "basalt rock",
-      "wooden boardwalk",
-      "bamboo fence",
-      "coastal pines",
-      "ocean waves",
-      "dusk horizon",
-      "sunset clouds",
-      "peach-gold glow",
-      "violet shadows",
+      "folded towel",
+      "wet granite",
       "water ripples",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "tranquil dusk"
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "nostalgic evening",
+      "candid framing",
+      "warm afterglow",
+      "cool sea breeze",
+      "peaceful view"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,39 +77,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines against the warm boulder rim of a seaside hot spring, looking out over the dusk horizon. A wooden bucket, a folded linen cloth on slate, and a teacup sit beside the rim. Steam curls above gentle ripples beside salt-dusted basalt and a pebble on the boardwalk. Bamboo fencing and coastal pines anchor the left, and twilight waves stretch beneath coral clouds rightward. Peach-gold sunset meets violet dusk shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests serenely against the stone rim of a seaside outdoor hot spring, lightly skimming gentle ripples across warm water while looking wistfully toward the fading dusk ocean horizon. Soft apricot and lavender sunset clouds stretch overhead across the calm open sky. On the foreground rock ledge rest a small cedar wooden bucket and a neatly folded pale towel. Warm golden afterglow blends with cool evening sea steam in a quiet vertical candid view with gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden bucket and folded linen cloth on flat slate",
+        "caption": "apricot sunset ocean horizon",
         "bbox": [
-          0.62,
-          0.62,
-          0.86,
-          0.88
-        ]
-      },
-      {
-        "caption": "bamboo privacy fence beside coastal pine boughs",
-        "bbox": [
-          0.09,
-          0.02,
-          0.66,
-          0.26
-        ]
-      },
-      {
-        "caption": "twilight ocean horizon beneath glowing coral clouds",
-        "bbox": [
-          0.1,
-          0.64,
-          0.44,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "small cedar wooden bucket",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded pale cotton towel",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

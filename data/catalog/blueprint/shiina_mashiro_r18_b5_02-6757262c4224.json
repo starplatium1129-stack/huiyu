@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_r18_b5_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1524,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiina_mashiro_r18_b5_02",
     "title": "椎名真白 · 樱花庄木浴桶的静夜水汽",
@@ -12,10 +12,10 @@
     "characterId": "shiina_mashiro",
     "description": "木香氤氲的樱花庄大浴场夜间，她静静斜靠在温热桧木浴桶内壁边缘，指尖轻点泛起柔和涟漪的热水，目光安静出神地望着漂浮水汽与木格窗。",
     "location": "樱花庄大浴场·夜",
-    "action": "安静斜倚在冒着暖雾的圆形桧木浴桶边缘，指尖轻轻拨动水面波纹，侧首静望高处磨砂木窗外淡淡的夜樱暗影。",
+    "action": "安静斜倚在冒着暖雾的圆形桧木浴桶边缘，指尖轻轻拨动水面波纹，侧首静望高处磨砂木窗外淡淡的夜樱暗影",
     "timeOfDay": "night",
     "lighting": "暖黄壁灯穿透浓郁乳白水汽，在温润桧木纹理与波光水面映出柔美光晕，窗外带微冷夜蓝。",
-    "camera": "略高斜侧广角构图，透过前景木桶与水雾呈现温静治愈感。",
+    "camera": "略高斜侧竖屏抓拍，透过前景木桶与水雾呈现温静治愈感",
     "mood": "氤氲、纯净、宁静",
     "sceneTags": [
       "wet",
@@ -30,41 +30,41 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "She reclines calmly against the smooth rim of a steaming round hinoki wood soaking tub at night, looking to the side toward a frosted lattice window while gently tapping ripples across the warm water. A small cedar bath bucket, a folded white linen cloth, and a floating wooden dipper rest cleanly across the tiled bench beside the tub. Glistening water droplets, pale steam curls, and damp cedar seams enrich the peaceful bathhouse interior. A misty high window glows softly blue on the left, tiled shower walls line the right, and warm wooden wall slats recede into dense quiet steam behind. Amber sconce light diffuses warmly through rising mist against cool night window glow in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She leans serenely against the smooth damp rim of a round cypress bath tub, trailing her fingertips lazily across warm ripples while turning her head toward faint blossom shadows outside off-camera. Above her rises a high wooden-framed frosted bathroom window silhouetted delicately by cool moonlit sakura branches. In the lower left rests a small slatted cedar bucket filled softly with clear steaming mineral bathwater. Across the lower right shimmer gentle translucent pool ripples wrapped closely in thick rising veils of warm white mist. Warm pale paper-sconce amber offsets cool nocturnal window blue in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "soaking tub",
-      "looking to the side",
-      "off-camera gaze",
-      "warm water",
-      "hinoki wood tub",
-      "cedar bath bucket",
-      "wooden dipper",
-      "folded linen cloth",
-      "tiled bench",
-      "water ripples",
-      "water droplets",
+      "1girl",
+      "solo",
+      "leaning back",
+      "stirring water",
+      "looking sideways",
+      "serene expression",
+      "cypress bath tub",
+      "traditional bath",
+      "wooden tub rim",
       "rising steam",
-      "frosted lattice window",
-      "wooden wall slats",
-      "japanese bathhouse",
-      "amber wall sconce",
-      "cool night blue",
-      "soft diffusion",
-      "misty atmosphere",
-      "quiet night",
-      "serene mood",
+      "frosted window",
+      "night sakura shadow",
+      "slatted cedar bucket",
+      "rippling bathwater",
+      "warm amber sconce",
+      "cool moonlight blue",
+      "quiet evening",
+      "peaceful mood",
+      "soft mist",
+      "wood grain",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "foreground blur",
       "photo background",
-      "realistic wood",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "tranquil bath",
-      "warm lighting"
+      "blurred background",
+      "ambient light",
+      "wet wood texture",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -77,39 +77,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Reclining inside a steaming round wooden soaking tub at night, she looks to the side at a frosted window while tracing ripples in warm water. A cedar bucket, a folded linen cloth, and a wooden dipper rest on the nearby tiled bench. Water droplets and thick rising steam soften the quiet wood grain. A blue-lit frosted window sits left, pale tiles line the right, and cedar slats fade behind. Warm sconce light glows through mist against cool night air in a candid elevated wide shot.",
+    "animaCaption": "Resting peacefully beside the smooth curved rim of a cypress wood tub, she stirs gentle ripples with her fingertips while glancing up at faint night blossom shadows. A frosted wood-framed window glows softly with cool moonlight high overhead. A small slatted wooden bucket sits in the lower left beside shimmering steaming water shrouded in gentle mist. Warm indoor amber tones balance cool night blues inside a serene vertical candid perspective using shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.63
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "small cedar bath bucket and wooden dipper on wet tiled bench",
+        "caption": "a frosted wood-framed window silhouetted by cool moonlit sakura branches",
         "bbox": [
-          0.58,
-          0.66,
-          0.88,
-          0.9
-        ]
-      },
-      {
-        "caption": "frosted lattice bathhouse window glowing with cool night blue",
-        "bbox": [
-          0.06,
-          0.02,
-          0.44,
-          0.25
-        ]
-      },
-      {
-        "caption": "amber glass wall sconce glowing warmly through bath steam",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.72,
-          0.38,
-          0.88
+          0.96
+        ]
+      },
+      {
+        "caption": "a small slatted cedar bath bucket steaming lightly in shadow",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm translucent bathwater ripples softened by drifting white mist",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

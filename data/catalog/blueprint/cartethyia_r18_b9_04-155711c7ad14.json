@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_04",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1666,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cartethyia_r18_b9_04",
     "title": "卡提希娅 · 圣殿寝宫的月光高台",
@@ -12,10 +12,10 @@
     "characterId": "cartethyia",
     "description": "深夜幽静的圣殿高台上，她安然斜倚在铺满柔软白毯的宽大石床上，侧目望向高窗洒下的清冽月柱与微尘。",
     "location": "圣殿高台宽大白石床榻与月光窗棂旁",
-    "action": "安静斜倚在蓬松软枕与白毯上，指尖轻搭毯边，侧头望向月光光束。",
+    "action": "安静斜倚在蓬松软枕与白毯上，指尖轻搭毯边，侧头望向月光光束",
     "timeOfDay": "night",
     "lighting": "清冽银白月光穿过穹顶高窗垂直洒下，与远角圣台烛火温暖映照。",
-    "camera": "略低角度四分之三广角抓拍，突出高耸石柱与圣洁纵深。",
+    "camera": "竖构图微仰平视，收入高耸白石穹窗与月光银辉",
     "mood": "空灵、静谧、圣洁而略带清冷诗意。",
     "sceneTags": [
       "self_control",
@@ -30,43 +30,44 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She reclines gracefully upon stacked pale cushions and a soft blanket atop a raised stone sanctuary dais, resting one palm near the edge while looking sideways toward bright beams of silver moonlight. On a fluted marble side plinth rest a tall gilt candlestick, a crystal water carafe, and a folded linen cloth stacked neatly beside a brass censer. Delicate sanctuary details soften the grand stone, including fallen white jasmine petals, cool dust motes floating inside vertical light shafts, and faint melted wax beading on the plinth rim. To the left soar carved limestone arches framing a star-studded midnight sky, while towering vaulted colonnades glowing dimly with distant golden tapers recede into the background right. Crisp silver moonlight contrasts warm distant taper glow as sheer hanging banners sway almost imperceptibly, captured in a low-angle three-quarter view, candid wide shot with ethereal depth of field.",
+    "promptProse": "Reclining gracefully sideways against plump white pillows atop a raised marble bed platform, she lets her fingertips rest softly along the folded cream blanket edge while turning her serene gaze toward a silvery shaft of moonlight off-frame. High overhead, soaring fluted alabaster sanctuary arches frame tall lattice windows pouring liquid pale-silver midnight radiance downward. Below at the lower left, smooth carved travertine steps catch luminous cool moonlight reflections across pale stone veins. Below at the lower right, a silver alabaster incense burner rests firmly atop a low octagonal stone plinth. Soft warm candle shimmer far inside balances expansive cool silver moonlight in a majestic vertical candid frame with shallow depth of field.",
     "promptTokens": [
-      "grand sanctuary dais",
-      "soft blanket",
-      "reclining gracefully",
-      "looking to the side",
-      "pale cushions",
-      "marble side plinth",
-      "gilt candlestick",
-      "crystal water carafe",
-      "folded linen cloth",
-      "brass censer",
-      "white jasmine petals",
-      "floating dust motes",
-      "melted wax",
-      "limestone arches",
-      "starry midnight sky",
-      "vaulted colonnades",
-      "golden tapers",
-      "hanging banners",
-      "silver moonlight shafts",
-      "warm candle contrast",
-      "ethereal solemnity",
-      "fantasy temple",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "majestic scale",
-      "cool night atmosphere",
-      "carved stone texture"
+      "1girl",
+      "solo",
+      "reclining",
+      "on bed",
+      "white pillows",
+      "cream blanket",
+      "looking away",
+      "profile",
+      "sanctuary",
+      "marble platform",
+      "night",
+      "moonlight",
+      "alabaster arch",
+      "lattice window",
+      "travertine step",
+      "incense vessel",
+      "silver light",
+      "soft warm accent",
+      "regal",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "serene",
+      "detailed"
     ],
     "negativeTokens": [
       "sword between legs",
       "sword on bed",
       "floating sword"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -94,40 +95,40 @@
       "pointy_ears",
       "halo"
     ],
-    "animaCaption": "She reclines upon pale cushions and a soft blanket on a raised sanctuary dais, looking sideways into silver moonlight beams. A marble plinth holds a tall gilt candlestick, a crystal carafe, and a folded linen cloth nearby. White jasmine petals, floating dust motes, and wax beads delicately accent the cold stone edges. Limestone arches open left to starry midnight skies, while colonnades and golden tapers fade into background right. Silver moonlight balances distant candle warmth as banners stir gently, framed in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "Reclining lightly against fluffy white pillows on a raised bed, she rests her fingertips gently along the soft blanket edge. Her calm side profile turns softly toward a bright beam of silver moonlight entering through the high window. Overhead soar tall carved alabaster sanctuary arches illuminated peacefully beneath the midnight sky. At the lower left gleam pale travertine steps beside a small stone incense plinth at the lower right. Subtle distant warm light offsets cool radiant moonlight in a regal vertical composition with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.27,
-      0.87,
-      0.58
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fluted marble plinth holding gilt candlestick and crystal carafe",
+        "caption": "tall alabaster sanctuary arch streaming pale silver midnight moonlight",
         "bbox": [
-          0.42,
-          0.64,
-          0.78,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "carved limestone arch opening onto starry midnight sky",
+        "caption": "carved white travertine platform step gleaming beneath soft moonlight",
         "bbox": [
-          0.08,
+          0.83,
           0.03,
-          0.54,
-          0.22
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sheer ceremonial banner swaying softly beside stone column",
+        "caption": "silver alabaster incense vessel resting steadily on a stone plinth",
         "bbox": [
-          0.14,
-          0.74,
+          0.83,
           0.52,
-          0.9
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_rooftop_overview",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 878,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜倚楼顶玻璃护栏远眺，视线落在暮色笼罩的城市天际线上",
     "adult": false,
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "clean concrete planters and a brushed-metal weather sensor on deck",
+        "caption": "clean concrete planters",
         "bbox": [
           0.64,
           0.62,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "layered glowing skyscrapers and skybridges under indigo twilight",
+        "caption": "layered glowing skyscrapers",
         "bbox": [
           0.14,
           0.7,

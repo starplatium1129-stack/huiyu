@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_r18_bath_mirror_name",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2839,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "gamma_shadow_r18_bath_mirror_name",
     "characterId": "gamma_shadow",
@@ -12,12 +12,12 @@
     "title": "伽玛 · 雾镜上的字迹",
     "category": "水光湿身",
     "description": "会长私汤的水汽漫过镜面。伽玛赤裸着站在镜前，湿漉漉的靛蓝长发贴在背上，一只手在雾面上慢慢写下“暗影”两个字，另一只手探进水汽弥漫的腿间。镜中精灵的耳尖红得滴血——这世上最赚钱的女人，最见不得人的账目，从不记在纸上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "深夜蒸汽氤氲的奢华套房大理石浴室",
-    "action": "安静坐在镜台前的大理石边沿，指尖在起雾的暖光镜面上缓缓写下一行细巧字迹",
+    "action": "安静坐在镜台前的大理石边沿，指尖在起雾的暖光镜面上缓缓画下细巧弧线",
     "timeOfDay": "深夜",
     "lighting": "steam-diffused warm bathroom light",
-    "camera": "wide moody marble-bath angle capturing steamy mirror reflections, gilded brass faucets, and warm diffused wall sconces",
+    "camera": "竖构图镜侧微斜中近景，柔焦浅景深虚化暖光雾镜与水汽高墙，营造私密柔和质感",
     "mood": "雾气私密",
     "sceneTags": [
       "bathroom",
@@ -26,37 +26,38 @@
       "nude",
       "night"
     ],
-    "promptProse": "Inside a dimly lit luxury marble bathroom veiled in soft swirling steam, she perches gracefully sideways upon the broad warm ledge beside the expansive fogged vanity mirror. One slender fingertip glides slowly across the dewy glass, tracing a delicate cursive word through misty condensation that subtly reveals dark amber tile reflections underneath. Her quiet, pensive gaze watches the fading letters intently while warm diffused light from gilded wall sconces shimmers cleanly across wet stone surfaces. Glistening brass fixtures, a crystal perfume bottle, and pale ceramic basins rest peacefully along the shadowed counter edge. Soft atmospheric mist and velvety gold-on-slate reflections craft a hushed, tasteful midnight mood of intimate reflection.",
+    "promptProse": "She sits calmly along the polished stone vanity edge, extending one delicate fingertip to trace a slow curved mark across the misted mirror surface while watching her own hand movement quietly. Above her, thick drifting steam blurs the tall backlit mirror glass and dark slate architectural ceiling trim. On the bottom left, a polished brass faucet gleams beside fine condensation beads glistening on dark veined marble. On the bottom right, a shallow ceramic tray rests flat with rolled damp white washcloths tucked cleanly inside. Warm amber mirror backlighting contrasts softly with cool midnight slate shadows from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "perched",
-      "seated on ledge",
-      "tracing on mirror",
-      "fogged mirror",
+      "solo",
+      "sitting",
+      "marble vanity",
+      "touching mirror",
+      "tracing fog",
+      "side glance",
+      "looking away",
+      "late night",
+      "luxury bathroom",
+      "steamy mirror",
       "condensation",
-      "pensive expression",
-      "looking at mirror",
-      "marble bathroom",
-      "swirling steam",
-      "wall sconces",
-      "amber glow",
-      "brass fixtures",
-      "glass decanter",
-      "ceramic basin",
-      "dark marble tiles",
-      "wet reflections",
-      "luxury suite",
-      "midnight",
-      "diffused light",
-      "wide angle",
-      "depth of field",
-      "high detail",
-      "tasteful mood",
+      "backlit glass",
+      "slate ceiling",
+      "brass faucet",
+      "veined marble",
+      "ceramic tray",
+      "rolled washcloth",
+      "warm amber glow",
+      "cool slate shadows",
+      "quiet intimacy",
       "misty atmosphere",
-      "warm gold shadows",
-      "refined texture",
-      "quiet solitude",
-      "soft bokeh"
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "fine grain",
+      "elegant space"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -70,39 +71,39 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Perched delicately along the wide marble edge beside a steam-fogged vanity mirror, she pauses inside a hushed luxury bathroom deep at night. Her fingertip traces a graceful word slowly across the misty glass pane, revealing warm shadowed reflections through the damp condensation. Soft golden glow from diffused brass wall sconces shimmers gently over polished dark marble tiles and drifting ribbons of warm vapor. A faceted glass decanter and glowing ceramic basin settle calmly along the counter foreground. Hushed steam textures and serene warm contrast evoke quiet, refined late-night solitude.",
+    "animaCaption": "In a moody vertical composition, she sits poised on a dark marble vanity edge, reaching out with one fingertip to trace faint curved strokes across a steamy mirror while watching quietly. Backlit mist softens the upper glass and dark slate ceiling trim. At the bottom edge, a gleaming brass faucet sits on the left counter while a ceramic tray with rolled washcloths rests cleanly on the right. Warm golden backlighting meets cool damp slate shadows, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fogged mirror",
+        "caption": "tall backlit mirror veiled in steam",
         "bbox": [
-          0.06,
-          0.36,
-          0.66,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "marble ledge",
+        "caption": "polished brass faucet gleaming on marble",
         "bbox": [
-          0.58,
-          0.08,
-          0.94,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wall sconce",
+        "caption": "ceramic tray holding rolled white washcloths",
         "bbox": [
-          0.14,
-          0.12,
-          0.36,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "viviana_candlelight_shadow_moth_arts",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 682,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "优雅侧身摆出古典细剑击剑架势，身后巨大影蛾金翼展开，剑尖凝聚星烛",
-    "camera": "three quarter view, full body",
+    "action": "侧身沉腰摆出古典细剑击剑架势，双手稳握剑柄引出微弱星烛光晕，侧目凝望远方夜幕",
+    "camera": "横向宽幅低机位侧拍，浅景深烘托前景荒草与远处夜空微光，暖烛金芒对比冷蓝暗夜",
     "category": "战场决胜",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -20,24 +20,43 @@
     "mood": "决然高洁",
     "negativeTokens": [],
     "outfitId": "candle_knight_armor",
-    "promptProse": "On a ruined field at night, Viviana turns sideways into a fencer's stance and levels her slender rapier, right arm extended and back foot planted among scattered stones. A concentrated golden flame glints at the tip and reflects back along the guard and the engraved trim of her breastplate. Farther back, a giant moth made of light opens its wings above the ruined field. Keep a gap between the moth and her shoulders and leave space in front of the rapier tip so the two sources of light can be read independently.",
+    "promptProse": "She settles low into an elegant side-angled fencing stance, bracing the silver rapier hilt steadily with her lead hand while guiding a floating candle-like ember near the tip, her focused gaze fixed past the blade into the darkness. Cracked basalt flagstones and wind-flattened wild grass spread across the open moor, littered with splintered wooden markers and shallow rainwater puddles. Distant jagged rock ridges frame the horizon beneath drifting soot clouds, where faint cold moonlight outlines uneven stone contours. Scattered glowing sparks drift upward from smoldering iron braziers planted along the barren ground, softening the stark night landscape. Warm amber candlelight flickers against deep indigo twilight shadows across the windswept plain, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "fencing",
-      "fighting stance",
-      "holding sword",
+      "night battlefield",
       "rapier",
-      "glowing sword",
-      "moth",
-      "light particles",
-      "battlefield",
-      "ruins",
-      "rubble",
-      "night",
-      "wind",
-      "three quarter view",
-      "full body"
+      "fencing stance",
+      "candlelight glow",
+      "floating embers",
+      "basalt ground",
+      "wild grass",
+      "iron brazier",
+      "rocky ridges",
+      "cloudy night sky",
+      "focused expression",
+      "side profile",
+      "moonlight",
+      "windswept plain",
+      "sparks",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "battlefield",
       "night",
@@ -52,7 +71,42 @@
     ],
     "timeOfDay": "深夜",
     "title": "薇薇安娜 · 微光照彻长夜的剑芒",
-    "animaCaption": "Turning into a poised fencing stance among the ruined stones, Viviana levels her slender rapier as a concentrated golden flame gathers at its tip. Behind her in the dark sky, a giant luminous moth spreads golden wings of light above the battlefield.",
-    "compositionIntent": "single"
+    "animaCaption": "A woman holds a poised side-angled fencing stance on a dark open moor, gripping the hilt of a slender rapier firmly as a tiny candle-bright flame glows near the blade tip while she gazes off to the side. Fractured dark stone tiles and bent wild grass cover the ground beside faint rainwater pools. Flickering iron braziers dot the misty expanse beneath distant rocky ridges and a cloudy night sky. Warm golden flame contrasts sharply with cool slate-blue moonlight across the blurred horizon in candid wide framing.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a rugged dark basalt boulder on the windswept moor",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a smoldering iron brazier casting amber sparks",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a drifting bank of moonlit indigo night clouds",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

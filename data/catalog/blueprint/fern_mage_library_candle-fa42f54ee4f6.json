@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_mage_library_candle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 123,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "fern_mage_library_candle",
     "title": "菲伦 · 烛光书阁的符文抄写",
@@ -17,7 +17,7 @@
     "action": "坐在堆满典籍的橡木书桌前，一手压住摊开的书页，另一手执羽毛笔停在半空，微微侧目望向桌角冒着热气的茶杯。",
     "timeOfDay": "evening",
     "lighting": "摇曳的黄铜烛台在泛黄书页上洒下暖橙光晕，四周高耸书架隐入深沉的蓝褐色阴影中。",
-    "camera": "斜侧低位抓拍，透过前景蜡烛微光与书堆边框营造古典景深。",
+    "camera": "竖屏高书架对称抓拍，烛光暖晕与书阁深暗阴影拉开层次",
     "mood": "沉静、专注、古典、烛火温存",
     "sceneTags": [
       "private_study",
@@ -33,69 +33,83 @@
       "candlelight",
       "medium_shot"
     ],
-    "promptProse": "She sits straight at a heavy carved oak desk inside a vaulted archive, pressing one palm flat against an open parchment tome while pausing her quill to glance sideways at a steaming ceramic teacup. A melting brass candlestick, a dark glass inkwell, and leather-bound grimoires cluster neatly across the foreground table. Quiet study clutter includes crumpled parchment notes, a wax seal stamp, and tiny flakes of dried candle wax on the wood. To the left rises a slender wooden staff leaning against towering bookshelves, to the right arched leaded windows reveal deep evening sky, and rolling library ladders vanish into the dim background. Warm flickering candlelight battles cool twilight shadows as tea steam curls softly upward, framed from a candid side angle.",
+    "promptProse": "She sits composed at a crowded oak reading table pressing one palm flat to anchor an open tome while holding a white feather quill paused mid-air, glancing quietly sideways toward a steaming teacup resting at the table edge. High above, vaulted dark library galleries lined with towering bookshelves fade gently into amber shadowed height. To the left, thick leather-bound volumes stack beside a polished brass astrolabe catching warm reflections, while the steaming porcelain cup sits neatly at the right edge. Across the lower desk, yellowed parchment pages reveal delicate ink lines beneath glowing wax reflections. Rich golden taper light offsets cool aged stone shadows in a scholarly vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting at desk",
-      "paused quill",
-      "off-camera gaze",
-      "glancing at teacup",
-      "arcane library",
-      "carved oak desk",
-      "parchment tome",
-      "brass candlestick",
-      "flickering candlelight",
-      "glass inkwell",
-      "leather grimoires",
-      "wooden staff",
-      "steaming teacup",
-      "wax seal stamp",
-      "scrap notes",
-      "candle wax drips",
-      "towering bookshelves",
-      "arched leaded windows",
-      "rolling ladder",
-      "evening twilight",
-      "warm amber glow",
-      "deep cool shadows",
-      "scholarly calm mood",
-      "candid side angle",
-      "cinematic fantasy lighting",
-      "rich wood textures"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "library",
+      "night",
+      "oak desk",
+      "vaulted bookshelves",
+      "open grimoire",
+      "parchment folio",
+      "feather quill",
+      "brass astrolabe",
+      "porcelain teacup",
+      "steam",
+      "leather books",
+      "sitting",
+      "paused writing",
+      "side glance",
+      "looking away",
+      "composed calm",
+      "warm taper glow",
+      "cool stone shadow",
+      "shallow depth of field",
+      "scholarly mood",
+      "candid angle",
+      "aged paper",
+      "tall architecture",
+      "quiet study",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She sits at a carved oak desk, pressing an open parchment book while pausing her quill to glance at a steaming teacup. A brass candlestick, inkwell, and leather grimoires crowd the foreground. Scrap parchment notes, a wax stamp, and wax droplets scatter across the dark wood. A wooden staff leans against left bookshelves, arched windows frame dusk on the right, and high ladders recede behind. Warm candlelight contrasts with evening shadows in a candid side angle.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "She sits at a massive oak desk inside a towering classical library, keeping one hand pressed over an open tome while pausing her feather quill mid-stroke. Her calm glance drifts sideways to a steaming teacup resting nearby. Vaulted wooden bookshelves soar into warm shadow overhead, bordered by stacked grimoires and a brass astrolabe on the left. Open parchment pages and faint ink marks ground the lower edge. Warm golden desk illumination balances cool antique shadows in a refined vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.87,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open parchment tome, inkwell, and flickering brass candlestick on the oak desk",
+        "caption": "vaulted dark oak library shelves rising into warm shadow",
         "bbox": [
-          0.54,
-          0.16,
-          0.9,
-          0.72
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden staff leaning against towering bookshelves on the left",
+        "caption": "tall leather-bound grimoire stack beside a brass astrolabe",
         "bbox": [
-          0.14,
-          0.06,
+          0.28,
+          0.01,
           0.76,
-          0.26
+          0.17
         ]
       },
       {
-        "caption": "arched leaded evening window on the right wall",
+        "caption": "porcelain teacup exhaling faint curls of warm steam",
         "bbox": [
-          0.08,
-          0.72,
-          0.56,
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "open parchment folio resting beneath a white feather quill",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
           0.95
         ]
       }

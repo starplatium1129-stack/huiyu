@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_tactical_stealth_monocular_mission",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1199,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yuria_tactical_stealth_monocular_mission",
     "title": "春寺由梨亚 · 私寓清晨的暖光早餐",
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "wooden breadboard with toast and speckled coffee mug",
+        "caption": "wooden breadboard with toast",
         "bbox": [
           0.64,
           0.12,

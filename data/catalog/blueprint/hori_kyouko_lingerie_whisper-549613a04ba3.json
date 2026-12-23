@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3330,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hori_kyouko_lingerie_whisper",
     "characterId": "hori_kyouko",
-    "title": "堀京子 · 熨烫衬衫旁的家务片刻",
+    "title": "堀京子 · 熨衣板旁的温柔午后",
     "category": "私密内衣",
-    "action": "跪在熨衣板前给宫村的衬衫熨烫褶皱，头发用大鲨鱼夹随意盘起，回眸露出居家温柔大姐姐的纯真笑容",
-    "location": "堀家客厅熨衣板旁与收纳整齐的衣物框边",
+    "action": "轻盈跪坐在折叠熨衣板前，一手稳稳握住散发淡汽的温热小熨斗压平白色布料褶皱，回眸露出温柔居家大姐姐般的纯真笑容",
+    "location": "明亮整洁的客厅熨衣板与收纳框边",
     "timeOfDay": "晚间",
     "lighting": "客厅吊灯温馨明亮的暖黄家常光晕，映照在洗旧墨绿棉质大版T恤与白皙修长的双腿上",
-    "camera": "充满烟火气与极致人妻感的生活化微俯中景，展现平日辣妹在私下里操持家务的极致贤惠",
+    "camera": "竖幅温馨明亮构图，窗外暖金晚照与客厅淡蓝阴影对照，浅景深虚化",
     "mood": "居家贤惠、温柔人妻感、自然温馨的恋人日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "堀家客厅充满生活气息的晚间。照顾完弟弟创太入睡后，堀京子套上一件洗得发软的宽松大号墨绿棉质T恤，头发随性地用一只大鲨鱼夹挽在脑后。她跪在蒸汽升腾的熨衣板前，手法熟练地熨平宫村伊澄明天要穿的白衬衫领口。听到宫村（或你）走进客厅，她转过脸用手背擦了擦额头，露出了毫无平日学校里傲娇架子的温柔笑容——「宫村，衣服马上就熨好了哦……宵夜煮了关东煮在厨房里温着呢。去洗手，我们一起吃点吧。」",
     "outfitId": "nsfw_boudoir",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,19 +37,77 @@
       "domestic_romance"
     ],
     "promptTokens": [
-      "oversized olive tshirt",
-      "hair claw clip",
-      "ironing shirt",
-      "domestic living room",
-      "warm smile",
-      "cozy",
-      "chandelier",
-      "warm lighting"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "kneeling",
+      "ironing board",
+      "steam iron",
+      "gentle smile",
+      "side glance",
+      "off-frame gaze",
+      "wicker basket",
+      "rising steam",
+      "living room",
+      "evening",
+      "warm twilight light",
+      "pastel blue shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "domestic warmth",
+      "cozy house",
+      "soft textures",
+      "helpful mood",
+      "peaceful moment",
+      "natural grace",
+      "clean room",
+      "golden glow",
+      "daily life",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Kyouko Hori tending to domestic chores in her family living room late into the evening. Dressed down in a soft, washed olive-green oversized t-shirt with her long chestnut hair secured loosely in a tortoiseshell claw clip, she kneels over an ironing board. Turning around with a steaming iron in hand, her face lights up with an unpretentious, deeply affectionate smile.",
-    "animaCaption": "Kyouko Hori tending to domestic chores in her family living room late into the evening. Dressed down in a soft, washed olive-green oversized t-shirt with her long chestnut hair secured loosely in a tortoiseshell claw clip, she kneels over an ironing board.",
+    "promptProse": "She kneels comfortably before the padded ironing board, gliding a compact white steam iron steadily with her right hand across smooth flat fabric while offering a warm gentle sideward smile off-frame. Overhead, a warm cream living room ceiling glows softly beneath golden late-evening rays sweeping past sheer window edges. At the lower left, a woven wicker basket rests quietly flat against the hardwood corner shadowed softly slate-blue. At the lower right, a delicate wisp of steam curls smoothly away from the polished soleplate of the warm white iron. Cozy amber twilight radiance balances crisp pastel blue indoor shade cleanly, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels happily at a padded ironing board inside a tidy living room in early evening, gliding a compact white steam iron carefully over smooth flat cotton while smiling gently sideways off-frame. Warm twilight glow softens the cream ceiling above. Below left sits a neat woven wicker basket; below right trails a gentle wisp of steam from the warm iron. Golden light balances cool slate shadows in vertical candid framing with shallow depth of field and softly blurred background details.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm cream living room ceiling bathed in twilight",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "woven wicker laundry basket resting neatly flat",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "compact white steam iron releasing faint mist",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

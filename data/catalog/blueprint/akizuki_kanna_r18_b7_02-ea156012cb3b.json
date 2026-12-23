@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1163,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "斜坐在温泉池边平整青石上，单手轻划泛起涟漪的温热泉面，偏头望向岩壁间摇曳的石灯微光",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略低贴近水面的斜角远景，突出氤氲水汽与空灵倒影",
+    "camera": "竖构图微俯侧拍，收拢岩壁石灯微光、青石池沿与涟漪水雾",
     "category": "水光湿身",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -27,38 +27,42 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_maid_apron",
-    "promptProse": "She perches sideways atop a smooth dark slate boulder edging a quiet thermal spring, trailing one fingertip lightly through rippling warm water while gazing off-camera across glowing mist drifting over the pool. The wet basalt rim, a carved mossy lantern casting amber reflections, and a floating wooden dipper define the foreground. Small natural details include wet dark pebbles gathered between stones, delicate droplets clinging to hanging fern fronds, and a curled crimson maple leaf floating near her hand. To the left tower jagged wet rock walls veiled in steam, to the right stretches the dark mirror-like basin, and behind her silhouette twisted pine boughs against the deep night sky. Warm lantern glow pierces cool blue mineral mist as faint concentric ripples expand silently, framed from a candid low wide diagonal angle.",
+    "promptProse": "She sits angled along a flat wet bluestone edge tracing faint ripples across the steaming water surface with one hand, turning her head calmly toward a flickering stone lantern. High above, dark craggy rock walls loom peacefully through swirling ribbons of warm translucent mist under the starless night sky. Shadowed mossy ferns and damp mineral seams soften both rocky edges, isolating the hidden bath in quiet nocturnal hush. Along the bottom plane, glistening bluestone slabs meet glowing reflections spreading outward from a small carved stone lantern near the pool. Warm amber lantern glow cuts gently through cool slate vapor in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "perching on boulder",
-      "trailing finger in water",
-      "off-camera gaze",
-      "looking across mist",
-      "secluded hot spring",
-      "open-air thermal pool",
-      "wet slate rock",
-      "mossy stone lantern",
-      "floating wooden dipper",
-      "crimson maple leaf",
-      "hanging fern fronds",
-      "jagged rock wall",
-      "twisted pine boughs",
-      "dense rising steam",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "hidden hot spring",
+      "open-air bath",
+      "nighttime",
+      "bluestone ledge",
+      "seated obliquely",
+      "tracing water",
       "water ripples",
-      "mirror reflections",
-      "amber lantern light",
-      "cool blue mist",
-      "night sky",
-      "ethereal atmosphere",
-      "tranquil solitude",
-      "mystical serenity",
-      "low water-level angle",
-      "wide environmental framing",
-      "candid diagonal angle",
-      "depth of field",
-      "cinematic mood",
-      "soft glow"
+      "off-camera gaze",
+      "rock wall",
+      "rising mist",
+      "stone lantern",
+      "amber glow",
+      "mossy ferns",
+      "wet slate texture",
+      "cool vapor tones",
+      "secluded canyon",
+      "quiet reflection",
+      "steaming water",
+      "tranquil night",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "atmospheric steam",
+      "warm-cool contrast",
+      "minimal lighting",
+      "dark stone",
+      "peaceful silence",
+      "contemplative",
+      "cinematic night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "wet",
@@ -75,39 +79,39 @@
     ],
     "timeOfDay": "night",
     "title": "明月栞那 · 幽境温泉石沿的水雾沉思",
-    "animaCaption": "She perches on a smooth slate boulder by a quiet thermal spring, trailing one finger through warm rippling water while gazing off-camera across glowing mist. The wet basalt rim, mossy stone lantern, and wooden dipper anchor the foreground. Wet pebbles, fern droplets, and a crimson maple leaf enrich the edge. Jagged rock walls rise left, the dark spring spreads right, and pine boughs silhouette behind. Amber lantern glow pierces cool blue mist as ripples expand, shot from a low wide angle.",
+    "animaCaption": "A serene vertical night portrait finds her seated obliquely on a flat wet bluestone slab along a hidden open-air thermal pool. One hand lightly grazes the steaming water surface, creating quiet ripples while her head turns toward faint rock-wall lantern light. Dark jagged stone cliffs rise smoothly above her behind curling layers of translucent steam. Wet bluestone slabs and shimmering warm amber lantern reflections anchor the lower frame against cool vapor with creamy shallow focus.",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.9,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "mossy carved stone lantern with warm glow",
+        "caption": "dark craggy canyon rock wall veiled in rising white vapor",
         "bbox": [
-          0.28,
-          0.68,
-          0.78,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "jagged wet rock wall veiled in steam",
+        "caption": "flat wet bluestone ledge sparkling beneath faint amber glow",
         "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "floating wooden dipper and crimson leaf",
+        "caption": "warm stone lantern nestled silently beside shimmering spring water",
         "bbox": [
-          0.68,
-          0.56,
-          0.94,
-          0.88
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

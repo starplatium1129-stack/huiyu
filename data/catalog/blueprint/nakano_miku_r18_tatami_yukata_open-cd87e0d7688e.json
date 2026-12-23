@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_tatami_yukata_open",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1853,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_miku_r18_tatami_yukata_open",
     "characterId": "nakano_miku",
@@ -21,37 +21,38 @@
     "timeOfDay": "夜晚",
     "mood": "极度绝顶",
     "lighting": "障子纸门透入的庭院幽蓝月光与和室纸灯暖芒",
-    "camera": "soft intimate low-angle three-quarter shot across the glowing ryokan tatami",
+    "camera": "vertical gentle ryokan tatami angle framed low across soft floor pillows and glowing paper floor lamp",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning on cushion",
-      "knees drawn up",
-      "warm blush",
-      "off-camera gaze",
-      "gentle shyness",
-      "ryokan room",
-      "tatami mats",
-      "paper lantern",
-      "amber glow",
-      "low cedar table",
-      "ceramic tea flask",
-      "rising steam",
+      "leaning",
+      "knees bent",
+      "looking away",
+      "soft blush",
+      "peaceful smile",
+      "japanese inn",
+      "ryokan",
+      "tatami room",
+      "floor bolster",
+      "paper floor lamp",
+      "hanging scroll",
+      "cedar alcove",
+      "lacquered tray",
       "shoji screen",
-      "bamboo shadows",
-      "folded blanket",
-      "evening breeze",
-      "soft contours",
-      "cozy stillness",
-      "low-angle three-quarter shot",
+      "honeyed glow",
+      "warm amber light",
+      "cool dusk shadows",
+      "wood scent",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "warm palette",
-      "intimate calm",
-      "restful night",
-      "traditional japan",
-      "soft highlights",
-      "peaceful atmosphere",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm rest",
+      "cozy stillness",
+      "evening quiet",
+      "traditional decor"
     ],
     "sceneTags": [
       "japanese_room",
@@ -72,45 +73,45 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Nestled back against a plump floor cushion atop warm tatami mats after an evening soak, she sits sideways with her knees drawn relaxedly toward the low cedar table. A soft rosy flush lingers over her cheeks as her quiet gaze turns dreamily off-camera toward the flickering amber paper lantern nearby. Steam curls lazily upward from a small ceramic tea flask while faint evening breeze stirs the dark bamboo shadows projected across the shoji screen. Warm honey light paints gentle contours along her relaxed posture and softly folded indigo blanket draped across the corner. The unhurried stillness breathes warmth, gentle shyness, and deeply restful evening calm.",
+    "promptProse": "She rests casually leaning against a plush floor bolster with knees bent gently over woven straw matting, softly flushed cheeks turning peacefully toward warm lantern radiance. High above, smooth cedar alcove woodwork frames a simple ink hanging scroll resting peacefully beside sliding paper screens. Along the bottom left, a traditional lattice paper floor lamp casts honeyed golden light quietly across dark timber baseboards. To the lower right, a low dark lacquered snack tray rests steadily upon smooth pale green tatami weave. Warm amber lantern glow balances cool twilight shadows in a soothing vertical candid framing with velvety shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She leans softly sideways against plush floor cushions atop woven tatami mats inside a quiet Japanese hot spring inn at night. With cheeks faintly flushed from the warm bath, she rests her knees gently beside a low timber table holding a small tea flask. Her calm, shy eyes linger off-camera toward a glowing amber paper lantern casting mellow golden light over the room. Bamboo silhouettes sway softly outside the frosted shoji screen in tranquil evening breeze. A gentle low-angle three-quarter shot wraps quiet restfulness in cozy amber intimacy.",
+    "animaCaption": "She settles softly against a padded bolster on quiet inn tatami mats, knees relaxed lightly as she gazes gently with rosy cheeks toward warm floor lamp radiance. An aged hanging scroll rests calmly inside a timber alcove overhead. A paper lattice lantern and a small lacquered wooden tray anchor the lower edges peacefully. Golden lamp tones balance subtle cool evening shadows in a serene vertical composition featuring blurred background depth. Calm lantern warmth illuminates delicate straw weave and quiet timber shadows across the restful room.",
     "mossCharacterBox": [
       0.18,
-      0.26,
-      0.9,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing amber paper floor lantern casting mellow light",
+        "caption": "warm cedar alcove scroll hanging peacefully above sliding paper walls",
         "bbox": [
-          0.36,
-          0.06,
-          0.78,
-          0.26
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "low cedar table with steaming ceramic tea flask",
+        "caption": "traditional paper floor lamp glowing softly in muted honey light",
         "bbox": [
-          0.6,
-          0.56,
-          0.94,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "frosted shoji screen showing swaying bamboo shadows",
+        "caption": "low lacquered wooden snack tray resting over woven straw tatami",
         "bbox": [
-          0.02,
-          0.66,
-          0.56,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

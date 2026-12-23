@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1556,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_04",
-    "title": "宝多六花 · 深夜床褥的耳机微光",
+    "title": "深夜床褥的耳机微光",
     "category": "私密自持",
     "characterId": "takarada_rikka",
     "description": "深夜幽暗的少女卧室内，她慵懒侧卧在松软大床与杂乱耳机线之间，闭目轻晃身旁微亮手机屏幕，享受不被打扰的午夜歌单。",
     "location": "深夜微光柔和、摆放着大床的温馨少女卧室",
-    "action": "安静仰靠在柔软大床与靠枕之间，双眼轻阖微微侧头，手边摊开着发光的智能手机与耳机线",
+    "action": "安静仰靠在柔软大床与靠枕之间，双眼轻阖微微侧头，手边摊开着发光的智能手机与耳机线。",
     "timeOfDay": "night",
     "lighting": "智能手机屏幕散发柔和冷白微光映亮侧脸，窗帘缝隙隐约透入微弱路灯暖辉",
-    "camera": "略高侧角宽幅取景，自然居家杂物还原真实日常氛围，宽画幅",
+    "camera": "竖屏略高斜侧抓拍，自然居家杂物还原真实日常氛围，浅景深。",
     "mood": "慵懒、自在、深夜独处听歌的松弛宁静",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,41 @@
       "thick_thighs",
       "panties_aside"
     ],
-    "promptProse": "She reclines sideways across rumpled bedsheets and piled pillows on a wide cozy bedroom bed late at night, her eyes closed peacefully and head turned away toward a dim glowing smartphone resting beside coiled wired earphones. A compact wooden nightstand holds a small table lamp turned off, a glass of water, and an open fashion magazine. Scattered hair scrunchies, soft blanket folds, and a resting plush toy edge the messy comfortable bed surface around her. Curtained street-facing windows let thin pale blue moonlight slip across the left wall, while a dark wooden closet anchors the quiet right corner. Soft cool phone screen glow contrasts dim charcoal shadows as night traffic glimmers faintly outside curtains, captured from a slightly elevated candid wide shot.",
+    "promptProse": "She rests softly back amid fluffy mismatched bed pillows, eyelids closed calmly with her head tilted gently sideways while a glowing smartphone and tangled wired earbuds lie open beside her relaxed hand. High above, pale cream bedroom walls hold taped postcards and quiet shadows fading softly into dark midnight stillness. Along the lower left corner, softly crumpled pale cotton comforter folds glow faintly with cool blue light from the phone screen. At the lower right margin, tangled white earphone wires coil gently across smooth rumpled sheets beside the bright screen edge. Cool bluish smartphone glow contrasts delicately against dim warm distant hallway shadow in a vertical candid angle with intimate shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "lying sideways",
-      "eyes closed",
-      "head turned away",
-      "off-camera gaze",
-      "rumpled bedsheets",
-      "piled pillows",
-      "glowing smartphone",
-      "coiled wired earphones",
-      "wooden nightstand",
-      "glass of water",
-      "open magazine",
-      "hair scrunchies",
-      "soft blanket folds",
-      "plush toy",
-      "curtained window",
-      "wooden closet",
-      "pale blue moonlight",
-      "soft screen glow",
-      "dim charcoal shadows",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "cozy teen bedroom",
+      "vertical composition",
       "photo background",
-      "late night calm"
+      "blurred background",
+      "shallow depth of field",
+      "cozy bedroom",
+      "soft pillows",
+      "glowing smartphone",
+      "wired earbuds",
+      "cream wall",
+      "taped postcards",
+      "cotton comforter",
+      "blue screen glow",
+      "midnight stillness",
+      "rumpled sheets",
+      "resting posture",
+      "closed eyes",
+      "tilted head",
+      "candid framing",
+      "cool phone light",
+      "warm dim shadow",
+      "late evening",
+      "soft bokeh",
+      "everyday calm",
+      "music rest",
+      "lived in charm",
+      "quiet room",
+      "soft creases",
+      "relaxed mood",
+      "intimate glow",
+      "peaceful sleep"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -73,39 +77,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines sideways on rumpled bedsheets and piled pillows late at night, eyes closed and head turned away toward a glowing phone and coiled earphones. A wooden nightstand holds a dark lamp, a water glass, and an open magazine. Hair scrunchies, blanket folds, and a plush toy edge the messy bed surface. Curtained windows leak pale moonlight left while a dark closet anchors the right. Soft phone screen glow contrasts dim charcoal shadows in quiet night air, shot from an elevated candid wide view.",
+    "animaCaption": "Resting back calmly among soft pillows, she closes her eyes peacefully beside a glowing smartphone and loosely coiled white earbuds. Pale walls adorned with small paper postcards fade smoothly overhead into midnight darkness. Soft cotton blanket folds pick up faint cool screen light along the lower left edge. Thin white earphone cords curl delicately across smooth rumpled bedding at the lower right. Subtle blue screen radiance balances hushed warm night shadows in a relaxed vertical shot.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "dimly glowing smartphone resting beside coiled white wired earphones",
+        "caption": "pale bedroom wall holding small taped paper postcards in dim shadow",
         "bbox": [
-          0.58,
-          0.64,
-          0.78,
-          0.84
-        ]
-      },
-      {
-        "caption": "compact wooden nightstand holding clear water glass and open magazine",
-        "bbox": [
-          0.46,
-          0.72,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "curtained bedroom window leaking soft pale blue midnight streetlight",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "crumpled pale cotton comforter catching soft cool blue screen light",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glowing smartphone resting beside loosely coiled white wired earbuds",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

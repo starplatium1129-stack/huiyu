@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "texas_sword_rain_battlefield_awakening",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 660,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "屈膝压低重心斜身持剑斩向侧方，目光凌厉锁住前方敌群，漫天金色光剑从天倾泻",
-    "camera": "略低仰角超广角动态取景，纵深拉满史诗战场气势",
+    "action": "单膝跪压在碎石坡面压低重心，双手紧握扎入岩地的发光长剑柄端，冷眸锐利侧锁远方天际",
+    "camera": "低机位宽幅横构图，漫天金光剑影斜落，火金与暮紫强对比",
     "category": "战场决胜",
     "characterId": "texas_arknights",
     "coverageTags": [
@@ -16,39 +16,42 @@
     "description": "硝烟弥漫的黄昏荒野战场上，她屈膝低伏在碎裂黑曜石岩块间挥动长剑，无数金色光刃悬空破云齐落，与后方迎战的影群激烈对峙。",
     "id": "texas_sword_rain_battlefield_awakening",
     "lighting": "灼耀金黄剑雨撕裂深红晚霞，荒原浓烟与黑岩拉出极致冷暖撕裂光影",
-    "location": "黄昏血色云层下的荒野碎石战场",
+    "location": "黄昏血色云层下的荒野碎石丘陵",
     "mood": "凛冽、悲壮、万剑齐发下的决战肃杀",
     "negativeTokens": [],
     "outfitId": "penguin_logistics",
-    "promptProse": "She lunges low with bent knees across jagged shattered wasteland rock during a fierce dusk battlefield clash, looking sharply sideways toward approaching silhouettes as dozens of glowing golden energy swords rain down from storm clouds. Dark shadowed figures brace scattered among jagged crystal outcrops while glowing fissures crack open across the dusty ground. Flying gravel shards, swirling black ash, and drifting glowing embers streak violently across the foreground ledges. Colossal rusted ruin girders pierce the left smoke haze, while towering golden light beams tear through blood-orange sunset clouds across the right horizon. Blinding amber energy radiance slashes brutally against deep charcoal battle shadows as shockwave dust expands, captured in a low-angle candid wide shot.",
+    "promptProse": "She drops into a poised one-knee kneel atop broken scree rocks, gripping the handle of a sleek dark blade driven solidly into the dusty earth while directing a fierce sideways glance across the windswept ridge. Radiant golden blades hover vertically in scattered arcs against crimson dusk clouds, throwing shimmering vertical glints across jagged shale boulders. Dry tufts of windblown grass cling to crevices beside crumbled stone ramparts fading into rolling amber dust clouds. Deep magenta and slate-purple storm layers gather heavily along the horizon behind the glowing metallic downpour. Warm molten gold sword glow contrasts against cool violet twilight shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "lunging",
-      "bent knees",
-      "swinging sword",
-      "looking to the side",
-      "off-camera gaze",
-      "jagged wasteland rock",
-      "golden energy swords",
-      "sword rain",
-      "enemy silhouettes",
-      "crystal outcrops",
-      "cracked glowing ground",
-      "flying gravel",
-      "swirling black ash",
-      "glowing embers",
-      "rusted ruin girders",
-      "blood-orange clouds",
-      "crimson sunset",
-      "blinding amber light",
-      "charcoal battle shadows",
-      "shockwave dust",
-      "dynamic motion blur",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field",
-      "epic battlefield",
-      "dramatic fantasy clash",
-      "high contrast lighting"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "kneeling",
+      "one knee",
+      "sword",
+      "planted sword",
+      "looking away",
+      "fierce",
+      "battlefield",
+      "wasteland",
+      "floating swords",
+      "golden light",
+      "sunset",
+      "crimson clouds",
+      "dust",
+      "rocks",
+      "dramatic lighting",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "epic",
+      "windswept",
+      "dusk",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -65,6 +68,41 @@
     "timeOfDay": "黄昏日落",
     "title": "德克萨斯 · 荒野夕照的剑雨降临",
     "compositionIntent": "group",
-    "animaCaption": "She lunges low across jagged wasteland rock in a fierce dusk battlefield clash, looking sharply sideways toward enemies as glowing golden swords rain from the sky. Dark silhouettes scatter among sharp crystal outcrops above cracked glowing ground. Flying gravel, swirling black ash, and bright embers streak across rough rock edges. Rusted ruin girders rise left while blinding golden beams pierce crimson sunset clouds right. Intense amber radiance cuts deep battle shadows through expanding shockwave dust, framed in a low-angle candid wide shot."
+    "animaCaption": "She kneels firmly on one knee across rocky gravel ground, bracing both hands solidly upon the hilt of a sword planted into the dust while glancing fiercely sideways across the field. Luminous golden sword silhouettes descend softly across vast distant crimson twilight clouds above the barren ridge. Jagged shale stones and windswept dust haze stretch along the wide battlefield ridge. Warm blazing gold highlights contrast against cool indigo dusk clouds in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating luminous golden sword blade",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "jagged weathered shale boulder outcrop",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "heavy crimson dusk storm cloud wall",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

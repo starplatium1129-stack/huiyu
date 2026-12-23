@@ -1,93 +1,103 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_warehouse_rainy_warmth",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1952,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_ichika_warehouse_rainy_warmth",
     "title": "中野一花 · 雨夜林间仓库的避雨炉火",
     "outfitId": "asahi_high_school_uniform",
     "category": "核心剧情",
     "description": "雨夜微寒的林间木质仓库里，她席地靠在干燥木箱与干草垛旁，双手伸向跳动的篝火取暖并低头静思。",
-    "recommendedSize": "1536x960",
-    "location": "rustic wooden barn",
+    "recommendedSize": "1024x1536",
+    "location": "质朴木质林间谷仓内",
     "action": "席地靠在木箱与干草旁，双手伸向跳动的篝火取暖并低头静思",
     "timeOfDay": "night",
     "lighting": "跳动的橙红篝火照亮面庞与周围木纹，与高窗外冰冷的蓝灰雨夜形成强烈冷暖反差",
-    "camera": "low-angle diagonal wide shot, cozy ember bokeh, shallow depth of field",
+    "camera": "vertical cozy barn framing angled across warm hearth embers toward shadowed timber crates",
     "mood": "脆弱、温暖、带着雨夜避风港般珍贵的依偎与静思",
-    "promptProse": "She sits curled slightly against a rough timber crate and golden straw bales inside a rain-sheltered wooden barn, stretching both hands gently toward a crackling small campfire while looking down at the glowing embers in quiet thought. A dented enamel kettle warms on flat stones beside the blaze next to a folded wool blanket and a pair of tin camping mugs. Scattered twigs, damp rain footprints near the doorway, and stray wisps of hay litter the worn earthen planks. Stacked farm crates anchor the left wall, an ajar timber barn door reveals pouring night rain on the right, and dark exposed rafters fade softly into smoky warmth across the background. Vibrant amber firelight contrasts intensely against icy blue rain-soaked shadows as bright sparks drift upward in a low-angle diagonal wide shot.",
+    "promptProse": "She settles quietly onto dry straw leaning against weathered wooden crates, extending both open palms toward a crackling hearth fire while gazing thoughtfully downward into rising warmth. High above, rough-hewn timber barn rafters disappear softly into deep rainy-night shadows glowing faintly with amber soot. To her left, a ringed stone campfire dances brightly with curling sparks beside stacked shipping crates dusted with stray hay. Below her, worn wooden floorboards gleam gently under soft flickers of golden firelight stretching across quiet dust. Rich orange ember radiance contrasts cold midnight rain blues in a sheltering vertical candid view with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on floor",
-      "warming hands by fire",
+      "1girl",
+      "solo",
+      "sitting",
+      "warming hands",
       "looking down",
-      "thoughtful expression",
-      "off-camera gaze",
-      "rustic wooden barn",
-      "crackling campfire",
-      "glowing embers",
-      "enamel kettle",
-      "flat hearth stones",
-      "folded wool blanket",
-      "tin camping mugs",
-      "golden straw bales",
-      "weathered wooden crates",
-      "loose hay wisps",
-      "damp wooden planks",
-      "ajar barn door",
-      "pouring night rain",
-      "exposed dark rafters",
-      "rising smoke",
-      "floating fire sparks",
-      "amber firelight glow",
-      "cold blue rain contrast",
-      "intimate shelter mood",
-      "low-angle view",
-      "diagonal framing",
-      "candid wide shot",
+      "thoughtful face",
+      "rustic barn",
+      "wooden warehouse",
+      "campfire",
+      "hearth embers",
+      "orange sparks",
+      "wooden crates",
+      "dry hay",
+      "timber rafters",
+      "plank floor",
+      "rainy night",
+      "warm firelight",
+      "cool indigo shadow",
+      "cozy shelter",
+      "dusty air",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "gentle glow",
+      "quiet refuge",
+      "wood texture",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits close to weathered wooden crates and straw bales inside a rustic barn, warming both hands toward a small campfire while looking thoughtfully downward. An enamel kettle rests beside hot stones near a folded blanket and two tin mugs. Loose hay, fallen twigs, and damp plank stains near the doorway ground the cozy interior. Crates fill the left, pouring rain glistens through the ajar door on the right, and dark rafters vanish into smoke behind her. Warm orange firelight meets cold blue rain shadows as embers float upward in a low-angle diagonal wide shot.",
+    "animaCaption": "She sits comfortably on the floor leaning against stacked wooden crates, stretching both hands gently toward a small indoor fire while looking peacefully downward in quiet thought. Dark aged rafters hang overhead echoing soft rain outside the shelter. A crackling circle of hearth stones and rustic storage boxes fill the left edge warmly. Fiery amber glow balances cool nocturnal shadows across a cozy vertical composition with softly blurred barn depth. Tiny glowing sparks float lazily upward into shadowed rafters while steady rain patters softly outside.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "characterId": "nakano_ichika",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "crackling small campfire surrounded by flat stones and kettle",
+        "caption": "weathered timber barn rafters shadowed high above flickering firelight",
         "bbox": [
-          0.56,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "small crackling stone campfire sending glowing orange embers upward",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.94,
-          0.94
+          0.28
         ]
       },
       {
-        "caption": "weathered timber crates stacked behind golden straw bales",
+        "caption": "rough stacked wooden storage crates beside scattered dry hay",
         "bbox": [
-          0.18,
-          0.02,
-          0.72,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "ajar wooden barn door revealing glistening night rain outside",
+        "caption": "dusty plank floor lit softly by dancing warm ember pools",
         "bbox": [
-          0.08,
-          0.74,
-          0.56,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

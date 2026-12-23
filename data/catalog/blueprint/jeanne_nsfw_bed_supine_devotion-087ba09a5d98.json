@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_bed_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 239,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "jeanne_nsfw_bed_supine_devotion",
     "title": "圣女贞德 · 锦缎华盖床榻的柔光静卧",
@@ -15,7 +15,7 @@
     "action": "安静仰卧在铺满白色花瓣的锦缎枕席间，一手轻按胸前心口，微仰下巴闭目噙着温柔含泪的浅笑",
     "timeOfDay": "深夜",
     "lighting": "床头烛光暖焰勾勒香汗与泪光的高光",
-    "camera": "graceful diagonal high-angle frame showcasing the draped canopy silk, scattered white petals, and glowing candelabra，宽画幅",
+    "camera": "竖屏柔美斜俯角抓拍，突出纱幔层叠与白色花瓣散景",
     "mood": "圣洁奉献、深情沉沦",
     "sceneTags": [
       "nsfw",
@@ -29,38 +29,42 @@
       "bare_breasts",
       "hand_on_breast"
     ],
-    "promptProse": "She rests gently reclined across soft ivory damask pillows inside a hushed classic bedchamber framed by flowing canopy drapes. Scattered pale white petals rest lightly across the rippling silk sheets around her shoulders and curled fingertips. With one hand resting tenderly near her heart, she tilts her face subtly toward the warm flickering candlelight off-camera, holding a serene, glistening smile full of quiet devotion. Tall silver candelabra glow softly beside carved mahogany posts, painting rich amber highlights over textured embroidery and arched leaded windows. Cool silver moonlight drifts faintly through translucent curtains, softening the room into an intimate, timeless sanctuary.",
+    "promptProse": "She lies peacefully back among lush pillows dusted with pale blossoms, resting one open hand over her chest with eyes softly closed and a gentle smile lifting her chin. Above her, sheer ivory canopy drapes cascade downward from a gilded classical frame into muted shadow. At the lower left, crisp white rose petals lie scattered loosely across luminous satin bedding. At the lower right, a slender silver candelabra holds warm glowing tapers beside the carved post. Soft cream candlelight merges with cool twilight shadows in a tender vertical candid perspective with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "classic canopy bedchamber",
-      "carved mahogany bedposts",
-      "reclining on pillows",
-      "ivory damask bedding",
-      "scattered white petals",
-      "translucent bed drapes",
-      "hand near heart",
-      "tender tearful smile",
-      "off-camera turned gaze",
-      "silver candelabra",
-      "warm flickering candlelight",
-      "arched leaded window",
-      "cool faint moonlight",
-      "textured silk sheets",
-      "amber shadow contrast",
-      "high diagonal angle",
-      "intimate serene mood",
-      "timeless romantic sanctuary",
-      "soft diffused highlights",
-      "rippling fabric folds",
-      "quiet night stillness",
-      "ornate carved headboard",
-      "pearlescent ivory tones",
-      "peaceful devotion",
-      "dreamy soft bokeh",
-      "gentle candle glow"
+      "1girl",
+      "solo",
+      "lying",
+      "on back",
+      "eyes closed",
+      "gentle smile",
+      "hand on chest",
+      "pillow",
+      "canopy bed",
+      "sheer curtains",
+      "ivory drapes",
+      "white petals",
+      "rose petals",
+      "satin sheets",
+      "indoor",
+      "classical bedroom",
+      "night",
+      "candelabra",
+      "candlelight",
+      "gilded frame",
+      "tender mood",
+      "serene",
+      "soft glow",
+      "warm light",
+      "cool shadow",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,39 +74,39 @@
       "h_cg",
       "special_nsfw"
     ],
-    "animaCaption": "Within a serene classic canopy bedchamber illuminated by candlelight, she reclines peacefully against thick ivory damask pillows and rumpled silk bedding. Scattered white flower petals dot the pale sheets beside her relaxed hands, one resting softly near her heart. Her head turns gracefully toward the warm side glow with half-closed eyes and a tender, deeply moved smile. Flowing translucent drapes hang from tall carved wooden bedposts while arched stone windows admit faint midnight moonlight. Warm golden candelabra flames mingle gently with cool ivory shadows across the quiet devotional interior.",
+    "animaCaption": "She reclines gently upon petal-strewn pillows inside a classical canopy bed, placing one hand over her heart with closed eyes and a serene tender smile. Sheer ivory curtains hang in airy layers across the upper shadow. Below, scattered white rose petals dot glossy satin sheets on the left beside a glowing silver candelabra on the right. Warm amber candle halos soften cool dusk blues in a quiet vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall silver candelabra with warm flickering flames",
+        "caption": "billowing sheer ivory canopy curtains draped beneath a gilded ceiling",
         "bbox": [
-          0.1,
-          0.74,
-          0.48,
-          0.94
-        ]
-      },
-      {
-        "caption": "ivory damask pillows and silk sheets scattered with white petals",
-        "bbox": [
-          0.38,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "flowing translucent canopy drape tied to a carved wooden bedpost",
+        "caption": "scattered white rose petals resting across luminous satin sheets",
         "bbox": [
-          0.02,
-          0.02,
-          0.74,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a slender silver candelabra flickering softly beside the bedpost",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

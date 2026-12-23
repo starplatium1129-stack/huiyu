@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_calligraphy_doodle",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1763,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "si_arknights_calligraphy_doodle",
     "characterId": "si_arknights",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a slate inkstone, water dropper, and test sheet resting on the desk",
+        "caption": "a slate inkstone resting on the desk",
         "bbox": [
           0.58,
           0.14,

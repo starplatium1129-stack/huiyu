@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_cheongsam_candlelight_tease",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2711,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "prinz_eugen_cheongsam_candlelight_tease",
     "characterId": "prinz_eugen",
@@ -74,7 +74,7 @@
         ]
       },
       {
-        "caption": "steaming porcelain teapot and open folding fan",
+        "caption": "steaming porcelain teapot",
         "bbox": [
           0.6,
           0.7,
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "brass candlestick and incense burner",
+        "caption": "brass candlestick",
         "bbox": [
           0.24,
           0.74,

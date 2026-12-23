@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_10",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1518,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_10",
     "title": "椎名真白 · 毕业展的白色展厅",
@@ -12,11 +12,11 @@
     "characterId": "shiina_mashiro",
     "outfitId": "sfw_gallery",
     "description": "日间通透的白色画廊内，她轻靠在木质长凳旁，侧身仰望巨幅画作与静谧的光影空间。",
-    "location": "毕业展白色画廊",
-    "action": "斜坐在展厅中央的极简白漆长凳边缘，双手轻搭膝侧，微微仰首望向墙面上色彩浓烈的巨幅画作",
+    "location": "毕业展纯白极简画廊",
+    "action": "斜坐在展厅中央的极简白漆长凳边缘，双手轻搭膝侧，微微仰首望向墙面上色彩浓烈的画作",
     "timeOfDay": "日间",
     "lighting": "天窗漫射自然光均匀洒满白墙，在画框下沿与地面投出柔淡灰影",
-    "camera": "微低的斜侧三分之二宽幅构图，展现高挑展厅的空间韵律",
+    "camera": "横向宽幅平视对称留白构图，人物居右留出左侧巨幅抽象油画与光影，浅景深虚化",
     "mood": "澄净、静穆、蕴含艺术成就与淡淡离别感的白昼",
     "sceneTags": [
       "art_gallery",
@@ -29,37 +29,38 @@
       "soft_lighting",
       "medium_shot"
     ],
-    "promptProse": "She sits calmly at the edge of a minimalist pale timber gallery bench in a bright gallery hall, hands folded calmly as she looks up at a huge swirling canvas. Nearby stand a wooden guestbook podium, a steel stanchion, and a floor placard. Subtle everyday details include faint scuffs gleaming on polished concrete, a small bundle of folded pamphlets stacked on the bench corner, and soft shadows pooling beneath her feet. On the left, sunlit high skylights pour diffused beams across pale gallery arches, while on the right quiet visitors stand loosely blurred admiring smaller framed studies near the doorway. Crisp daylight illumination balances gentle architectural shadows as air moves silently across open gallery halls, framed in a slightly low three-quarter candid wide shot with clean depth of field.",
+    "promptProse": "She sits sideways along the crisp edge of a minimalist white gallery bench with both palms resting lightly beside her knees, lifting her calm gaze upward toward bold painted brushstrokes mounted along the far wall. Smooth poured concrete floors mirror soft rectangular patches of cool daylight drifting cleanly beneath tall gallery partitions. Overhead, slim black track fixtures focus crisp warm beams down across vividly layered cobalt and crimson abstract canvas textures. Beyond the open archway in the background, adjacent sunlit rooms fade quietly into pure airy alabaster depth. Warm gallery spotlights play delicately against cool diffused concrete reflections in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "art gallery",
-      "exhibition hall",
-      "white walls",
+      "1girl",
+      "solo",
       "sitting",
+      "gallery bench",
+      "side profile",
       "looking up",
-      "looking away",
-      "giant painting",
-      "wooden bench",
-      "guestbook podium",
-      "steel stanchion",
-      "floor placard",
-      "pamphlets",
-      "polished concrete",
-      "skylights",
-      "gallery arches",
-      "framed studies",
-      "distant visitors",
-      "natural daylight",
-      "diffused light",
-      "soft gray shadows",
+      "calm expression",
+      "daytime",
+      "art gallery",
+      "white interior",
+      "large painting",
+      "abstract canvas",
+      "concrete floor",
+      "track lighting",
       "minimalist space",
+      "clean architecture",
+      "warm spotlight",
+      "cool daylight",
+      "warm-cool contrast",
       "quiet atmosphere",
-      "high ceiling",
-      "slightly low angle",
-      "three-quarter view",
+      "serene mood",
+      "reflections",
       "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -71,6 +72,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits on a minimalist wooden bench in a white gallery hall, hands resting calmly as she looks upward at a towering abstract canvas. A podium with an open guestbook, steel stanchion post, and small floor placard sit nearby. Subtle scuffs, stacked exhibition pamphlets, and soft shadows appear near her feet. High skylights flood arches on the left while quiet visitors browse distant framed works on the right. Diffused daylight balances gentle hall shadows in a slightly low candid wide shot."
+    "animaCaption": "She sits quietly along the sleek edge of a minimalist white bench, resting both palms gently beside her knees while looking softly upward toward a large vibrant canvas on the gallery wall. Smooth concrete flooring catches soft reflections beneath high white partitions and slim recessed ceiling track lights. Vibrant cobalt and amber oil textures stand out cleanly against calm alabaster exhibition architecture. Warm directional spotlights contrast subtly with cool ambient daylight, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "huge framed abstract oil painting",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "minimalist white lacquered gallery bench",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "recessed track ceiling spotlight bar",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

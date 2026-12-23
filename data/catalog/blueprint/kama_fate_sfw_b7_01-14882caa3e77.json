@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_sfw_b7_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 295,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kama_fate_sfw_b7_01",
     "title": "迦摩 · 雕花沙发的慵懒午后",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_home",
     "description": "静谧奢华的午后领域一角，她慵懒地横倚在深色软垫沙发上，指尖轻轻转动一枚散发微光的花形短矢，目光垂向浮尘。",
     "location": "铺设软垫与垂幔的午后雕花沙发角落",
-    "action": "斜倚在铺满靠垫的雕花长沙发上，单手撑住脸颊，另一只手指尖悠闲地旋转一支精致的花形短矢，视线落在飘落的花瓣上。",
+    "action": "斜倚在铺满靠垫的雕花长沙发上，单手撑住脸颊，另一只手指尖悠闲地旋转一支精致的花形短矢，视线落在飘落的花瓣上",
     "timeOfDay": "日间",
     "lighting": "斜射的柔金光线穿过薄幔，在紫红靠垫与金属小件间洒下朦胧光晕。",
-    "camera": "微斜俯拍的宽幅构图，完整展现沙发弧线与四周漂浮的花影。",
+    "camera": "竖屏微斜俯拍视角，柔和呈现沙发弧线与漂浮花影",
     "mood": "慵懒、梦幻、带着一点百无聊赖的贵气。",
     "sceneTags": [
       "sofa",
@@ -31,39 +31,41 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "She reclines lazily across an ornate cushioned divan in a quiet afternoon chamber, propping her cheek on one palm while twirling a delicate blossom-tipped arrow between the fingers of her other hand and gazing dreamily toward drifting petals. Resting along the tufted armrests are embroidered throw pillows, a gilt hand tray holding dried sweets, and a slender glass vial with warm reflections. lived-in touches scatter nearby, including a tilted teacup saucer, two loose petals on the rug, a brass incense holder trailing pale smoke, and a srumpled corner drape. Left, translucent magenta drapes diffuse bright daylight, on the right low carved side tables hold small candles, and in the background arched lattice panels sink into velvety shadow. Soft golden sunbeams cut across deep plum tones as incense curls upward, in a candid angled selevated perspective.",
+    "promptProse": "She lounges carelessly across a cushion-filled carved sofa, propping her cheek against one palm while idly twirling a tiny blossom arrow between her other fingertips as her eyes follow drifting petals. Overhead, breezy rose-tinted silk drapes ripple lightly beneath warm afternoon sun filtering into the alcove. At the lower left, loose blush flower petals settle gently across soft cushioned upholstery in dappled light. At the lower right, a curved gilded armrest anchors plush embroidered pillows stacked along the cozy corner. Warm honeyed afternoon glow balances soft cool shadow folds in an airy vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "ornate divan",
-      "reclining pose",
-      "off-camera gaze",
-      "cheek on palm",
-      "blossom arrow",
+      "1girl",
+      "solo",
+      "lounging",
+      "reclining",
+      "resting chin",
+      "holding arrow",
+      "flower arrow",
+      "looking away",
+      "relaxed",
+      "playful",
+      "indoor",
+      "afternoon",
+      "carved sofa",
+      "velvet cushions",
+      "pillows",
+      "gilded armrest",
+      "sheer curtains",
+      "rose drapes",
       "drifting petals",
-      "embroidered pillows",
-      "gilt tray",
-      "incense smoke",
-      "brass holder",
-      "translucent drapes",
-      "magenta light",
-      "golden sunbeams",
-      "deep plum shadows",
-      "arched lattice",
-      "carved side table",
-      "small candles",
-      "glass vial",
-      "teacup saucer",
-      "lazy afternoon",
-      "dreamy mood",
-      "soft haze",
-      "candid angled framing",
-      "slightly elevated angle",
-      "rich textures",
-      "mystical chamber",
-      "quiet luxury",
-      "warm contrast"
+      "blush petals",
+      "sunlight",
+      "dappled light",
+      "warm glow",
+      "lilac shadow",
+      "dreamy",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,39 +74,39 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She reclines on an ornate cushioned divan, propping her cheek on one hand while twirling a blossom-tipped arrow and gazing lazily at drifting petals. Embroidered pillows, a gilt tray of sweets, and a small glass vial rest beside her. A tilted saucer, scattered petals, and a smoking brass incense holder add delicate detail. Translucent magenta drapes glow on the left, carved candle tables sit on the right, and lattice panels fade into the background. Golden sunbeams contrast with plum shadows in a candid angled frame.",
+    "animaCaption": "She reclines lazily upon a cushioned ornate sofa during a tranquil afternoon, resting her cheek in one hand while idly spinning a small floral arrow and watching floating petals. Billowing rose-hued curtains soften warm sunlight across the top margin. Soft petals dot the velvet cushions at bottom left beside gilded armrests and plump pillows on the right. Golden daylight mingles with gentle lilac shadows in a dreamy vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass incense holder releasing pale curling smoke on side table",
+        "caption": "draped sheer rose-tinted canopy curtains billowing gently in sunlight",
         "bbox": [
-          0.46,
-          0.74,
-          0.7,
-          0.92
-        ]
-      },
-      {
-        "caption": "gilt tray with delicate sweets and tilted teacup saucer",
-        "bbox": [
-          0.68,
-          0.08,
-          0.9,
-          0.34
-        ]
-      },
-      {
-        "caption": "translucent magenta drapes backlit by afternoon sunbeams",
-        "bbox": [
-          0.09,
+          0.01,
           0.04,
-          0.56,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "scattered soft blush blossom petals drifting across velvet upholstery",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "an ornate gilded wooden sofa armrest cushioned by embroidered pillows",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

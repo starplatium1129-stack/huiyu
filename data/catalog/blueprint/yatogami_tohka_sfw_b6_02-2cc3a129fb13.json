@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 85,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_02",
     "title": "夜刀神十香 · 夏祭章鱼烧初尝",
@@ -16,7 +16,7 @@
     "action": "坐在木凳上低头轻吹竹签挑起的滚烫章鱼烧，神态灿烂期待",
     "timeOfDay": "傍晚或夜间",
     "lighting": "摊位暖红灯笼光芒温暖热烈，映照夜晚人潮与热气",
-    "camera": "略低斜侧广角，前景灯笼与纸船柔和虚化",
+    "camera": "竖屏暖灯夜祭抓拍，铁板热雾与灯笼橙光烘托期待神情",
     "mood": "热闹欢快",
     "sceneTags": [
       "festival",
@@ -30,37 +30,42 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She sits eagerly on a wooden stool beside a lively summer festival stall at night, looking down carefully while gently blowing cool air onto a steaming takoyaki ball balanced on a bamboo pick. In the foreground, a curved wooden boat tray holds sizzling golden takoyaki topped with dancing bonito flakes, alongside a small bottle of savory dark sauce and paper napkins. Festive clutter includes scattered wooden toothpicks in a tin cup, stray droplets of sauce on the dark counter edge, and glowing paper fan menus pinned beneath warm bulbs. Bright crimson lanterns and a cast-iron griddle steam softly along the left, while blurred festival silhouettes and twinkling string lights dissolve into the right background. Rich golden lantern glow clashes against deep indigo night skies as wispy steam curls upward, framed in a slightly low three-quarter candid wide shot with festive bokeh.",
+    "promptProse": "She sits eagerly perched on a wooden vendor stool holding a wooden skewer carrying a steaming golden takoyaki ball delicately near her lips, radiant eyes lowered joyfully as she blows softly to cool the warm snack. High overhead, rustic stall eaves string glowing amber paper lanterns densely beneath deep night indigo sky. To the left, dark iron griddles release drifting plumes of fragrant savory steam catching golden bulb spill, balanced on the right by neat rows of ceramic sauce jars. Along the bottom foreground, worn wooden seating meets warm gravel paths glowing with scattered reflections. Vivid festival amber contrasts cheerfully with cool evening darkness in a lively vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "festival stall",
+      "night",
+      "takoyaki skewer",
+      "steam",
+      "iron griddle",
+      "wooden stool",
+      "paper lanterns",
+      "stall eaves",
+      "sauce jars",
+      "gravel path",
+      "indigo sky",
+      "sitting",
+      "blowing steam",
+      "excited smile",
       "looking down",
-      "summer festival stall",
-      "takoyaki tray",
-      "bamboo pick",
-      "rising steam",
-      "bonito flakes",
-      "sauce bottle",
-      "paper napkins",
-      "toothpick tin cup",
-      "paper menus",
-      "wooden counter",
-      "crimson paper lanterns",
-      "cast-iron griddle",
-      "festival string lights",
-      "distant blurred crowd",
       "warm amber glow",
-      "indigo night sky",
-      "festive bokeh",
-      "steam highlights",
-      "color contrast",
-      "slightly low three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "lively joyful mood",
-      "photo background"
+      "cool night blue",
+      "shallow depth of field",
+      "lively market",
+      "soft bokeh",
+      "candid angle",
+      "wood texture",
+      "summer night",
+      "joyful treat",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -68,39 +73,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a wooden stool at a summer festival stall, looking down to blow cool air onto steaming takoyaki. A wooden boat tray, dancing bonito flakes, and a dark sauce bottle rest along the foreground counter. Wooden toothpicks in a tin cup, sauce spots, and pinned paper menus add cheerful stall clutter. Crimson lanterns and a sizzling griddle shine on the left, while distant festival lights blur in the right background. Warm lantern glow contrasts with dark night skies as steam rises in a slightly low three-quarter candid wide shot.",
+    "animaCaption": "She leans eagerly on a small wooden stool outside a warm summer festival food booth, blowing gently on a steaming golden snack held proudly on a bamboo skewer with sparkling eyes full of joy. Glowing amber paper lanterns hang richly beneath wooden eaves above, flanked by sizzling iron griddles on the left and sauce jars on the right. Worn wood and gravel ground the lower edge cleanly. Warm festive glow balances cool night shadows in a cheerful vertical portrait with blurred background.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.88,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a wooden boat tray filled with steaming golden takoyaki",
+        "caption": "warm timber festival stall eaves hung richly with glowing lanterns",
         "bbox": [
-          0.58,
-          0.4,
-          0.86,
-          0.68
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glowing crimson paper lanterns above the left food stall",
+        "caption": "steaming dark iron cooking plate glowing amber under booth lights",
         "bbox": [
-          0.06,
-          0.04,
-          0.48,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "a sizzling iron griddle releasing soft wisps of steam",
+        "caption": "wooden condiment shelf holding ceramic sauce jars neatly",
         "bbox": [
-          0.52,
-          0.06,
-          0.86,
-          0.3
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "low wooden vendor stool beside bright lantern-lit gravel path",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

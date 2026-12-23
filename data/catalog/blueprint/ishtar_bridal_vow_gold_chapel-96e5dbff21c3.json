@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ishtar_bridal_vow_gold_chapel",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 258,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ishtar_bridal_vow_gold_chapel",
     "title": "伊什塔尔 · 金色圣殿长廊的盛典时刻",
     "category": "圣洁花嫁",
     "characterId": "ishtar_fate",
     "description": "辉煌的巴比伦式金色圣殿长廊里，她轻坐在温润的廊柱石阶上，一手轻托鲜花束侧首望向穿透穹顶的璀璨金光。",
-    "location": "巴比伦式圣殿长廊",
-    "action": "轻坐于金色圣殿廊柱石阶上，一手轻托鲜花束侧望璀璨金光",
+    "location": "巴比伦式宏伟金色圣殿长廊",
+    "action": "轻坐于金色圣殿廊柱石阶上，一手稳托鲜花束侧望璀璨金光",
     "timeOfDay": "婚礼日",
     "lighting": "宏大圣殿天窗倾泻神圣暖金光束，深青金石立柱与金箔浮雕反射厚重高光",
-    "camera": "low-angle grand three-quarter view, candid wide shot, depth of field",
+    "camera": "竖构图低角度庄重对称取景，上方囊括金色拱顶与天光，两侧夹带雕花巨柱与花瓣",
     "mood": "华丽、庄严、金色庆典光辉中的心动停驻",
     "sceneTags": [
       "imagined_temple_wedding",
@@ -29,37 +29,41 @@
       "warm_reflected_light",
       "full_body"
     ],
-    "promptProse": "She sits gracefully on a polished alabaster step beneath a towering gilded temple archway, cradling a lush bouquet of white lilies and cream roses while gazing sideways into a descending shaft of brilliant golden sunlight. Tall lapis-blue and gold inlaid columns frame carved bronze braziers flickering warmly along the grand colonnade. Scattered pale flower petals, curling gold incense wisps, and tiny sunlit dust specks trail across the veined marble tiles near her feet. On the left, colossal stepped temple pillars march inward toward a sunlit sanctuary floor; on the right, ornate hanging banners catch warm breeze beside sculpted stone reliefs; overhead in the background, vaulted gilded arches glow beneath radiant skylight windows. Dazzling amber light beams contrast rich ultramarine stone shadows as floating petals drift lazily downward, captured from a low-angle grand three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Sitting gracefully on a warm carved marble step along the sunlit temple colonnade, she cradles a fresh floral bouquet securely against her lap with one hand while turning her serene smiling profile off-camera toward radiant golden light. Above her, soaring gilded sanctuary vaults open toward brilliant lapis-blue daylight streaming down through tall arches. To her left and right, massive carved sandstone pillars encrusted with deep blue mosaic bands frame floating sunlit flower petals. Beneath her, smooth mirror-polished travertine temple steps scatter fallen white petals glowing brightly underfoot. Rich warm golden sunbeams contrast dramatically against cool lapis mosaic shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on stone step",
-      "looking sideways at light",
-      "cradling flower bouquet",
-      "white lilies and roses",
-      "golden temple colonnade",
-      "lapis-blue inlaid columns",
-      "flickering bronze braziers",
-      "veined marble tiles",
-      "scattered white petals",
-      "incense smoke wisps",
-      "sunlit dust motes",
-      "near her feet",
-      "carved stone reliefs",
-      "hanging ceremonial banners",
-      "vaulted gilded arches",
-      "radiant skylight shafts",
-      "amber golden beams",
-      "ultramarine stone shadows",
-      "drifting flower petals",
-      "grand architectural scale",
-      "majestic sacred mood",
-      "low-angle view",
-      "grand three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "mythic gilded sanctuary"
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "marble steps",
+      "holding bouquet",
+      "fresh flowers",
+      "profile gaze",
+      "gentle smile",
+      "off-camera gaze",
+      "golden sanctuary",
+      "gilded arches",
+      "sandstone pillars",
+      "lapis mosaic",
+      "travertine steps",
+      "scattered petals",
+      "bright daylight",
+      "warm golden rays",
+      "cool blue shadow",
+      "warm-cool contrast",
+      "grand ceremony",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "radiant atmosphere",
+      "carved stone",
+      "classic elegance"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,39 +74,48 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "She sits on a polished white stone step inside a grand gilded temple hall, cradling a bouquet of white lilies and roses while looking sideways toward bright golden sunbeams. Lapis-blue inlaid columns and flickering bronze braziers rise prominently around the archway. Scattered white petals, soft incense curls, and sunlit dust drift across veined marble near her feet. Massive golden pillars recede on the left, sculpted reliefs and banners sit right, and towering vaulted skylights illuminate the back. Brilliant amber shafts contrast deep ultramarine shadows as petals float downward in a low-angle wide shot.",
+    "animaCaption": "In a grand symmetrical vertical composition, she sits poised upon golden temple marble steps cradling a fresh flower bouquet in her hand while turning serenely toward radiant sunlight off-camera. Overhead rise soaring gilded arches beneath bright blue daylight. Massive sandstone columns with lapis bands flank both sides above polished travertine steps scattered with petals below. Warm golden sunlight gleams against cool blue mosaic shadows under shallow depth of field. Luminous drifting dust motes and crisp stone grain heighten the radiant ceremonial atmosphere.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.87,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a flickering bronze brazier mounted on a carved pillar",
+        "caption": "soaring gilded temple arch vault beneath bright blue daylight",
         "bbox": [
-          0.34,
-          0.1,
-          0.72,
-          0.25
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall lapis-blue and gold inlaid temple columns on the right",
+        "caption": "massive carved sandstone column inlaid with lapis mosaic band",
         "bbox": [
-          0.06,
+          0.28,
+          0.01,
           0.76,
-          0.84,
-          0.96
+          0.17
         ]
       },
       {
-        "caption": "scattered white petals across the veined marble step",
+        "caption": "sunlit ancient temple pillar glowing beside drifting petals",
         "bbox": [
-          0.78,
-          0.18,
-          0.92,
-          0.42
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished travertine temple step scattered with white flower petals",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

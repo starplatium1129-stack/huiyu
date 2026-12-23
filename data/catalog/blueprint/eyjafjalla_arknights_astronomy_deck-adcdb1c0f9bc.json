@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_astronomy_deck",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 551,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "仰头望着漫天星斗",
-    "camera": "wide shot",
+    "action": "轻靠在金属栏杆旁仰首望向浩瀚星空，双手轻扶栏杆横管感受晚风，神情宁静满怀好奇",
+    "camera": "横向宽幅星空构图，冷冽深蓝银河光辉与甲板暖橙地灯对比，远处云层星轨柔焦",
     "category": "泰拉日常",
     "characterId": "eyjafjalla_arknights",
     "compositionIntent": "group",
@@ -17,28 +17,45 @@
     "description": "深夜平静的罗德岛观景甲板上，艾雅法拉仰脸凝望星斗，微风轻拂肩头的羊毛披肩。她靠近身旁的同行者，握着对方的手，在安静的星光中感受掌心传来的温暖。",
     "id": "eyjafjalla_arknights_astronomy_deck",
     "lighting": "舰桥观星甲板仪器柔和辉光与璀璨银河星光",
-    "location": "罗德岛甲板",
+    "location": "夜间视野开阔的罗德岛高处观星甲板",
     "mood": "浪漫憧憬",
     "negativeTokens": [],
     "outfitId": "picnic",
-    "promptProse": "A human man with close-cut black hair, round ears and a slate-blue flight jacket stands at the left of the observation deck railing. Eyjafjalla stands at his right in her green capelet, her curled sheep horns traced by the control lights. They hold hands and watch the Milky Way above the glass deck.",
+    "promptProse": "She rests softly against the painted steel deck railing with both palms pressed calmly over the smooth horizontal bar, tilting her chin upward so her bright gaze absorbs the sprawling night sky off-frame. Wide riveted deck plates sweep across the open platform, lined along the inner edge with low recessed amber guide lights glowing gently in the dark. A compact brass tripod telescope rests silently beside an empty wooden folding bench near the terrace corner. Above the expansive dark horizon, luminous bands of silver stars shimmer clearly through thin drifting high-altitude haze. Warm amber deck beacons balance against crisp starlit cobalt shadows, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "holding hands",
+      "solo",
+      "leaning",
+      "hands on railing",
       "looking up",
+      "looking away",
+      "gaze away",
+      "serene expression",
       "gentle smile",
-      "astronomy deck",
-      "glass railing",
+      "observation deck",
+      "steel railing",
+      "riveted metal floor",
+      "amber floor light",
+      "brass telescope",
+      "folding bench",
       "starry sky",
       "milky way",
-      "telescope",
-      "soft instrument light",
-      "starlight",
-      "rim light",
-      "wide shot"
+      "night haze",
+      "deep cobalt sky",
+      "nighttime",
+      "warm deck glow",
+      "cool starlight",
+      "warm-cool contrast",
+      "peaceful atmosphere",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "open horizon"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "deck",
       "stars",
@@ -48,6 +65,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "艾雅法拉 · 观星甲板",
-    "animaCaption": "At the glass deck railing, a black-haired man in a flight jacket stands left of Eyjafjalla in her green capelet as instrument light traces her sheep horns. Holding hands, they gaze up at the Milky Way together."
+    "animaCaption": "She leans gently against a steel observation railing with both hands gripping the top bar, raising her gaze warmly toward the vast starry sky off-frame. Riveted metal decking spans outward beside low recessed amber floor lamps lighting the quiet platform. A slender brass telescope sits quietly near the far edge of the breezy deck. Billions of tiny silver stars glisten across deep cobalt haze arching over the dark horizon. Warm deck lamp accents contrast calmly with cool celestial light in candid wide framing with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender brass tripod telescope",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "low recessed amber deck lamp",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "luminous silver starry sky band",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

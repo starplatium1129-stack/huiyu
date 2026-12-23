@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ciel_nsfw_glasses_off_cowgirl_straddle",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 1342,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "全裸跨坐腰间起伏主导骑乘，双手按在胸前，俯身深吻，眼神充满深沉爱意",
+    "action": "她安静端坐在洁白柔软的棉被床沿，双手轻轻交叠搭在身前织物上，微垂长睫，嘴角漾起少见的温柔浅笑，目光柔和地望向窗边静谧夜色。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, pov, close-up",
+    "camera": "竖屏居中近距离暖光抓拍，床头夜灯勾勒柔和轮廓光",
     "category": "主控骑乘",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -21,31 +21,47 @@
     "id": "ciel_nsfw_glasses_off_cowgirl_straddle",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "床头暖橙壁灯勾勒出饱满身体的汗水光泽",
-    "location": "铺着柔软棉垫的私密卧房床榻中央",
+    "location": "深夜铺着柔软棉垫的私密卧房床榻旁",
     "mood": "热情主控",
     "negativeTokens": [
       "glasses worn"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Having set her glasses aside on the bedside table, a completely nude Ciel rides her partner on a soft bed in a deep, unhurried cowgirl rhythm with both hands braced on his chest. Bending forward to kiss him with misty affectionate eyes, she is bathed in warm orange bedside lamplight in an intimate first-person close-up from below.",
+    "promptProse": "She sits quietly upright along the edge of a soft white cotton bed with both hands folded neatly over gathered linen before her, eyelashes lowered in a rare gentle smile as her gaze drifts toward the calm nocturnal window. Overhead, the smooth matte ceiling softens into velvety midnight lit only by a dim recessed warm lamp. Sheer night curtains stir subtly across the cool dark blue windowpane framing faint distant streetlights behind her. Along the lower edge, a wooden nightstand supports a neatly folded eyewear frame resting beside a ceramic tumbler. Soft amber bedside light balances cool midnight air in an intimate vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "hands on another's chest",
-      "leaning forward",
-      "kiss",
-      "no glasses",
-      "blush",
-      "bed",
-      "warm orange lamp",
-      "from below",
-      "pov",
-      "close-up"
+      "solo",
+      "indoors",
+      "bedroom",
+      "late night",
+      "white cotton bed",
+      "folded linen",
+      "wooden nightstand",
+      "eyewear frame",
+      "ceramic tumbler",
+      "sheer curtains",
+      "dark window",
+      "warm nightlight",
+      "matte ceiling",
+      "sitting",
+      "hands folded",
+      "looking away",
+      "gentle smile",
+      "lowered lashes",
+      "warm amber light",
+      "cool night blue",
+      "shallow depth of field",
+      "intimate warmth",
+      "quiet room",
+      "soft shadow",
+      "candid angle",
+      "serene mood",
+      "no text"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -60,8 +76,8 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "希耶尔 · 摘镜动情的修女主控骑乘",
-    "animaCaption": "Without her glasses, she rides nude atop the viewer with both hands pressed on their chest and leans down into a tender kiss with misty eyes. Warm orange bedside lamplight glows across her sweat-dewed skin.",
+    "title": "希耶尔 · 深夜卧房灯影下的温柔凝望",
+    "animaCaption": "She rests calmly on the edge of a clean white bed late at night, hands folded politely atop soft cotton sheets. A quiet, tender smile graces her features while her gaze turns softly away toward the dark bedroom window. A dim warm nightlight washes the upper wall in soft gradients, and sheer curtains soften cool blue exterior glass. A wooden nightstand holding folded frames anchors the bottom edge. Warm amber glow contrasts peacefully with deep night shadows in a gently blurred vertical portrait.",
     "nsfwTokens": [
       "nude",
       "completely nude",
@@ -73,6 +89,41 @@
       "teary eyes"
     ],
     "compositionIntent": "group",
-    "nsfwProse": "She is completely nude with her glasses set aside on the nightstand, riding her partner slowly with both hands on his chest as she leans in for a deep kiss."
+    "nsfwProse": "She is completely nude with her glasses set aside on the nightstand, riding her partner slowly with both hands on his chest as she leans in for a deep kiss.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft matte bedroom ceiling with a recessed warm nightlight",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "folded pale cotton sheet layered across a soft mattress",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wooden nightstand edge holding a folded eyewear frame",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

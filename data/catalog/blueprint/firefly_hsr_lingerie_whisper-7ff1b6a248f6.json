@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_hsr_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3387,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "firefly_hsr_lingerie_whisper",
     "characterId": "firefly_hsr",
@@ -14,7 +14,7 @@
     "location": "高空星海天台护栏边缘",
     "timeOfDay": "深夜",
     "lighting": "匹诺康尼梦境天空中漫布的金粉星尘与极光色霓虹，在薄荷青白羽翼蕾丝分体睡衣上洒下璀璨星芒",
-    "camera": "expansive romantic three-quarter framing high above the glowing dreamscape skyline, cool starlight framing warm golden horizon ribbons",
+    "camera": "竖构图低位斜拍，人物坐于中景矮护栏上，上方流光星海夜空留白，底部水泥边缘虚化",
     "mood": "纯真动人、凄美梦幻、只想作为‘流萤’活着的深情约定",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "筑梦边境无人知晓的高空秘密基地。流萤褪去萨姆装甲的重压，换上一袭薄荷青与纯白拼色的羽翼蕾丝分体吊带睡衣，黑色发带挽起银灰长发。她赤着脚坐在高高的铁栏杆上，双腿在云海中晃晃悠悠，手里还捏着两万信用点买来的橡木蛋糕卷。她回过头看着走近的开拓者，海蓝色的眼眸里满是清澈如星河的依恋与温柔——「开拓者……你看，这里的风很温暖对吧？……虽然梦境终会醒来，但只要能像这样作为‘流萤’和你坐在一起……我就觉得，活着真的是一件很棒的事。」",
     "outfitId": "glamoth_mint_chiffon_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,37 +38,39 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "rooftop balcony",
-      "luminous skyline",
-      "perched on ledge",
-      "iron safety railing",
-      "rolled oak cake",
-      "paper napkin",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding cake roll",
+      "gentle smile",
+      "looking away",
       "off-camera gaze",
-      "tender gentle smile",
-      "indigo night sky",
-      "nebula starlight",
-      "golden city bokeh",
-      "recessed step lights",
-      "potted night blooms",
-      "gentle night breeze",
-      "wide three-quarter angle",
-      "floating light particles",
-      "cool warm contrast",
-      "dreamlike atmosphere",
-      "intimate serenity",
-      "high altitude overlook",
-      "soft depth of field",
-      "sci-fi fantasy city",
-      "anime illustration",
-      "painterly glow",
-      "crisp linework",
-      "delicate highlights",
-      "peaceful wonder"
+      "rooftop parapet",
+      "starry sky",
+      "night sky",
+      "lavender clouds",
+      "cyan starlight",
+      "city skyline",
+      "concrete ledge",
+      "cake box",
+      "evening breeze",
+      "night",
+      "cool celestial glow",
+      "warm city lights",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "tender mood",
+      "peaceful atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "A vast dreaming metropolis glitters far below a quiet rooftop balcony ringed by slender iron railings and potted night blooms. Perched gracefully atop the wide concrete ledge with calm balance, she cradles a small paper napkin holding the last slice of rolled oak cake near her fingertips. Her face turns lightly sideways toward the shimmering river of distant golden lanterns and drifting nebula dust above the skyline, her smile radiant and quietly tender. Warm indirect glow from recessed floor strips traces clean edges along the railing bars and painted rooftop tiles. Gentle night breezes carry soft bokeh particles across the deep indigo sky, cradling the serene rooftop hideout in hushed wonder.",
-    "animaCaption": "She perches delicately along the broad concrete edge of a quiet rooftop overlooking a luminous nocturnal skyline. Holding a half-finished slice of rolled cake gently in one hand, she tilts her head sideways toward floating streams of golden city lights. Her gentle eyes gleam softly with pure, affectionate serenity under shimmering twilight clouds. Sleek iron railings, terracotta rooftop planters, and warm step lights anchor the tranquil terrace in quiet depth. Deep indigo skies filled with drifting bokeh embers transform the secret overlook into an intimate, dreamlike sanctuary.",
+    "promptProse": "She sits lightly atop a low painted concrete parapet edge, swinging her ankles gently while holding the last half of a soft cake roll carefully in one hand and smiling tenderly sideways toward shimmering night sky. Overhead, luminous lavender-cyan starlight arcs sweep high above distant blurred skyline silhouettes dissolving softly into midnight haze. Crisp cool rooftop breeze carries quiet freedom beside subtle golden twinkle glowing deep across faraway city streets below. Below her, coarse brushed concrete coping edges cleanly beside a small open cardboard cake box resting securely flat on the ledge. Cool celestial cyan-violet sky contrasts tenderly against faint warm city amber in a candid vertical low angle with shallow depth of field.",
+    "animaCaption": "A gentle young woman sits on a low rooftop parapet beneath a radiant starry sky, holding half of a soft cake roll carefully in one hand while smiling warmly sideways toward drifting night clouds. Luminous sweeping lavender-cyan starlight stretches high above distant blurred skyline silhouettes overhead. Coarse brushed concrete coping frames a small open paper cake box along the bottom parapet ledge. Cool celestial cyan-violet balances faint warm city lights below in a candid vertical low angle with shallow bokeh.",
     "nsfwTokens": [
       "mint chiffon camisole",
       "white lace trim",
@@ -79,37 +81,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "iron safety railing",
+        "caption": "sweeping luminous lavender-cyan starlight glowing across midnight sky",
         "bbox": [
-          0.36,
+          0.01,
           0.04,
-          0.64,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "rolled oak cake",
+        "caption": "brushed gray rooftop concrete coping meeting crisp night shadows",
         "bbox": [
-          0.46,
-          0.42,
-          0.58,
-          0.54
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "potted night blooms",
+        "caption": "small opened white paper pastry box resting flat on parapet",
         "bbox": [
+          0.83,
           0.52,
-          0.72,
-          0.84,
-          0.94
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1638,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_06",
     "title": "长离 · 晨光梳妆台前的理发时刻",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_morning",
     "description": "晨光轻洒的木质梳妆台前，她端坐在软垫矮凳上，抬手轻拢长发绕指整理，目光安静凝视着雕花铜镜里微微晃动的木格窗光影。",
     "location": "晨光透入的古雅木质梳妆台铜镜前",
-    "action": "端坐软垫矮凳轻拢长发，目光侧望雕花铜镜里的晨光。",
+    "action": "端坐软垫矮凳轻拢长发，目光侧望雕花铜镜里的晨光",
     "timeOfDay": "清晨",
     "lighting": "柔和金白晨光透过雕花木格窗洒满台面，映出温润瓷光与暗木层次",
-    "camera": "略高斜侧广角构图，兼顾铜镜倒影、木格窗与精致器物",
+    "camera": "竖构图平视略偏，收入雕花铜镜晨光与木质梳妆台层次",
     "mood": "雅致、从容、充满晨间宁静韵律",
     "sceneTags": [
       "dressing_table",
@@ -30,39 +30,39 @@
       "sunrise",
       "medium_shot"
     ],
-    "promptProse": "She sits poised on a cushioned rosewood stool before a carved vanity table, lifting slender fingers to coil a smooth loop of hair while looking to the side into an antique oval bronze mirror. A painted sandalwood comb, a small celadon hairpin tray, and an open porcelain ointment jar rest neatly across the dark lacquered tabletop. A single stray wooden pin lies beside a coiled braided red cord, faint powder dust marks the lacquer corner, and a tiny dried osmanthus twig sits near the base of a tea bowl. On the left folding paper screens glow with soft translucent warmth, while lattice wood windows frame pale morning mist drifting past bamboo silhouettes in the right background. Soft golden morning rays cut across cool shaded timber as fine dust drifts beside the mirror rim, captured in a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "Seated gracefully on a cushioned low stool before the carved wooden vanity, she gathers a loose cascade of hair neatly over one shoulder with both hands while turning her calm gaze sideways toward golden morning light reflected in the bronze mirror. Upper framing shows a carved dark lattice window letting pale bright sunrise wash cleanly across light paper panes. Below at the lower left, a smooth boxwood wide-tooth comb rests neatly atop a crisp dark silk table runner. Below at the lower right, a polished bronze oval mirror base stands solidly anchored on the smooth rosewood surface. Warm golden morning sunbeams balance cool shaded rosewood tones in a poised vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "on stool",
-      "looking to the side",
-      "off-camera gaze",
-      "bronze mirror",
+      "low stool",
       "vanity table",
-      "rosewood stool",
-      "lacquered tabletop",
-      "sandalwood comb",
-      "celadon tray",
-      "porcelain jar",
-      "wooden pin",
-      "braided cord",
-      "powder dust",
-      "osmanthus twig",
-      "tea bowl",
-      "paper screen",
+      "gathering hair",
+      "looking away",
+      "morning",
+      "sunrise",
       "lattice window",
-      "morning mist",
-      "bamboo silhouettes",
-      "dust motes",
-      "golden morning light",
+      "bronze mirror",
+      "boxwood comb",
+      "rosewood",
+      "silk runner",
+      "warm sunlight",
       "cool wood shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "elegant interior"
+      "natural light",
+      "graceful",
+      "calm mood",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "east asian interior",
+      "detailed"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +71,39 @@
       "daily"
     ],
     "allowRepeatedSubject": true,
-    "animaCaption": "She sits on a rosewood stool before a carved vanity, looking to the side into a bronze mirror. A sandalwood comb, a celadon tray, and a porcelain jar rest on the dark lacquer table. A stray wooden pin, a braided cord, and a dried osmanthus twig mark the tabletop. Folding paper screens glow left, while lattice windows frame misty bamboo rightward. Soft golden morning light crosses shaded timber in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated neatly on a cushioned low stool at an antique vanity, she gathers her long hair smoothly with both hands. Her calm morning eyes glance sideways toward warm sunrise reflections glistening softly inside the bronze mirror. Overhead, carved dark lattice window frames glow cleanly with pale early golden daylight. At the lower left sits a smooth boxwood comb beside a polished bronze mirror base along the lower right. Warm sunrise rays blend cleanly with cool shadowed wood tones in a graceful vertical frame with shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "antique oval bronze mirror on carved vanity table",
+        "caption": "carved dark lattice window glowing warmly with pale morning sunrise",
         "bbox": [
-          0.22,
-          0.56,
-          0.68,
-          0.86
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sandalwood comb and celadon tray on lacquer surface",
+        "caption": "smooth carved boxwood comb resting cleanly on a dark silk runner",
         "bbox": [
-          0.64,
-          0.56,
-          0.84,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "lattice wooden window framing misty morning bamboo",
+        "caption": "polished bronze oval mirror stand anchored solidly on rosewood",
         "bbox": [
-          0.09,
-          0.02,
-          0.62,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_combat_rapier_flourish",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2484,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rose_combat_rapier_flourish",
     "characterId": "rose_oriana",
@@ -12,82 +12,93 @@
     "title": "萝丝 · 学院温室的白茶与点心",
     "category": "心海幻境",
     "description": "阳光明媚的学院植物温室中，她安坐于藤椅旁双手捧起白瓷茶杯，微偏视线望向玻璃穹顶下的绿植与点心架。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光洒满的学院植物温室藤椅旁",
-    "action": "坐于编织藤椅中双手捧着温热茶杯，侧头轻望桌面花茶与窗外阳光。",
+    "action": "坐于编织藤椅中双手捧着温热茶杯，侧头轻望桌面花茶与窗外阳光",
     "timeOfDay": "afternoon",
     "lighting": "午后通透阳光穿透玻璃穹顶，在桌面与花盆间投下斑驳叶影。",
-    "camera": "略高四分之三角度广角抓拍，利用铁艺温室拱顶拉出层次。",
+    "camera": "略高四分之三竖屏抓拍，借铁艺温室拱顶拉出通透层次，浅景深",
     "mood": "明朗、甜美、静谧优雅的午后茶叙。",
-    "promptProse": "She sits comfortably in a curved wicker chair inside a sunlit botanical greenhouse, cradling a delicate white porcelain teacup while looking sideways toward the dappled green fronds. On the wrought-iron round table sit a tiered pastry tray, a small glass teapot steeped with pale tea, and a folded linen cloth tucked neatly beside a silver teaspoon. Charming afternoon details fill the tabletop, including a few scattered biscuit crumbs, a tiny terracotta herb pot, and condensation glistening along the pitcher spout. To the left rise soaring white iron glass panes lined with blooming camellias, while stone walkways, potted citrus trees, and hanging ivy baskets recede softly across the background right. Warm afternoon sunbeams cut through leafy canopy shadows as delicate tea vapor drifts upward, captured in a slightly elevated three-quarter view, candid wide shot with airy depth of field.",
+    "promptProse": "She sits poised inside a woven rattan chair cradling a warm porcelain teacup gently while glancing calmly sideways toward floral tea pastries and glowing sunlit glass. High overhead, soaring white painted wrought-iron greenhouse arches hold sparkling sunlit panes diffusing bright cheerful morning rays. Along the left edge, lush potted botanical camellias bloom gracefully beside cascading green indoor vines. To the right, slender white garden trellises rise gently beneath sunlit climbing ivy leaves. Radiant golden sunshine softens cool green conservatory shadows in an uplifting vertical capture with shallow depth of field and delicate ambient textures across the surrounding scene.",
     "promptTokens": [
-      "botanical greenhouse",
-      "wicker chair",
-      "sitting in chair",
-      "looking to the side",
-      "white porcelain teacup",
-      "wrought-iron table",
-      "tiered pastry tray",
-      "glass teapot",
-      "folded linen cloth",
-      "silver teaspoon",
-      "terracotta herb pot",
-      "blooming camellias",
-      "potted citrus trees",
-      "hanging ivy baskets",
-      "stone walkway",
-      "glass dome panes",
-      "dappled leaf shadows",
-      "warm afternoon sunlight",
-      "delicate tea steam",
-      "airy atmosphere",
-      "academy garden",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "classical ironwork",
-      "gentle serene mood",
-      "bright natural light",
-      "floral detail"
+      "1girl",
+      "solo",
+      "sitting",
+      "rattan chair",
+      "holding teacup",
+      "porcelain",
+      "looking away",
+      "floral tea",
+      "greenhouse",
+      "conservatory",
+      "iron arch",
+      "glass roof",
+      "sunlight",
+      "morning",
+      "potted plants",
+      "camellia",
+      "vines",
+      "trellis",
+      "stone floor",
+      "bright",
+      "airy",
+      "warm light",
+      "cool green",
+      "indoor",
+      "peaceful",
+      "shallow depth of field",
+      "natural light",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits in a curved wicker chair in a bright greenhouse, holding a white porcelain teacup while looking toward greenery. A round wrought-iron table displays a tiered pastry tray, a glass teapot, and a folded linen cloth. Tiny biscuit crumbs, a terracotta herb pot, and glistening glass condensation add natural afternoon texture. White iron glass walls glow left with blooming camellias, while stone paths and citrus trees recede into background right. Sunbeams stripe leafy shadows as faint tea steam rises, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She rests gracefully in the woven rattan chair holding a steaming porcelain cup while smiling softly toward sunlit botanical glass. Tall white wrought-iron greenhouse ribs soar cleanly above flowering greenery overhead. Potted flowering shrubs flourish down the left side while climbing sunlit vines soften the right trellis edge. Pale stone conservatory tiles ground the lower edge in a bright vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.16,
-      0.27,
-      0.89,
-      0.56
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tiered porcelain pastry tray on wrought-iron garden table",
+        "caption": "soaring white wrought-iron greenhouse roof arches flooded in sunlight",
         "bbox": [
-          0.46,
-          0.6,
-          0.72,
-          0.82
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "potted blooming camellia bush beside white glass panes",
+        "caption": "lush potted botanical shrubs beside cascading green indoor vines",
         "bbox": [
-          0.36,
-          0.04,
-          0.74,
-          0.22
-        ]
-      },
-      {
-        "caption": "hanging green ivy basket suspended from iron dome",
-        "bbox": [
-          0.1,
-          0.68,
           0.28,
-          0.86
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "sunlit climbing ivy vines weaving up white garden trellis",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale smooth stone greenhouse floor tiles dappled with soft shadows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3510,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "claire_kagenou_lingerie_whisper",
     "characterId": "claire_kagenou",
@@ -14,7 +14,7 @@
     "location": "深夜烛光摇曳的木质宅邸走廊",
     "timeOfDay": "深夜",
     "lighting": "壁灯暖橘火光在深色橡木护墙板上投下修长柔影，与深夜门缝暗影形成强烈对比",
-    "camera": "略低的侧向广角构图，拉深古典木走廊的纵深层次",
+    "camera": "竖构图低角度微侧，拉升宅邸高挑木廊与壁灯阴影纵深",
     "mood": "矜持、关切、深夜静谧",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜的男爵宅邸走廊安静幽暗，她轻倚在木门框边缘一手轻搭黄铜门把，微侧着脸望向门缝里透出的微弱灯火。",
     "outfitId": "crimson_cord_silk_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,74 +37,77 @@
       "overprotective_sister"
     ],
     "promptTokens": [
-      "leaning against doorway",
-      "looking away",
-      "wooden hallway",
-      "mahogany doorframe",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on doorframe",
+      "hand on doorknob",
       "brass doorknob",
-      "wall sconces",
-      "brass candlestick",
-      "woven runner",
-      "wainscoting",
-      "framed portrait",
-      "wax saucer",
-      "oak doors",
-      "leaded glass window",
-      "staircase",
-      "midnight interior",
-      "amber candlelight",
-      "cool moonlight",
-      "warm cool contrast",
-      "flickering shadows",
-      "quiet draft",
-      "noble mansion",
-      "classic architecture",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "architectural backdrop"
+      "looking sideways",
+      "off-camera gaze",
+      "watchful gaze",
+      "mansion corridor",
+      "late night",
+      "timber ceiling beams",
+      "aged plaster",
+      "wall sconce",
+      "wood paneling",
+      "oak floorboards",
+      "woven hall runner",
+      "warm amber sconce",
+      "cool charcoal shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "low angle",
+      "quiet inspection",
+      "classic estate",
+      "flickering warmth",
+      "crisp wood grain",
+      "soft shadows",
+      "serene tension"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans casually against a carved mahogany doorway frame along a quiet midnight corridor, resting one hand atop the tarnished brass doorknob while looking away toward flickering amber sconces farther down the hall. A tall brass candlestick, woven hallway runner, and dark paneled wainscoting define the foreground and midground. Quiet household details include a small framed portrait tilted slightly, dried wax beads inside a saucer, and soft shadows pooling near the skirting board. Closed oak doors recede evenly along the left wall, moonlight filters through a leaded glass corridor window on the right, and a sweeping carpeted staircase fades into shadow behind. Warm candle-glow flickers gently against cool blue moonlight as drafts sway the flame, shot as a slightly low three-quarter candid wide view.",
-    "animaCaption": "She leans casually against a carved mahogany doorway frame along a quiet midnight corridor, looking away toward warm glowing wall sconces. A tall brass candlestick, woven hallway runner, and dark oak wainscoting frame the midground. Small household details include a slightly tilted framed portrait, dried wax saucer, and deep shadows along skirting boards. Closed oak doors recede evenly left, cool moonlight filters through a leaded glass window right, and dark stairs fade behind. Warm candlelight flicker meets cool moonlight in quiet drafts, in a low-angle candid wide shot.",
+    "promptProse": "She leans gently sideways against an antique carved wooden doorway, resting one hand lightly atop the rounded brass doorknob while turning her watchful gaze smoothly down the hall toward a glowing warm wall sconce. Overhead, tall dark timber ceiling beams frame recessed aged plaster panels bathed in dim flickering candlelight. Deep vertical wood paneling lines both sides of the corridor fading quietly into nocturnal shadow behind the door jamb. Below her resting posture, dark polished oak hallway planks catch quiet amber reflections beside a narrow woven hall runner border. Warm golden wall-sconce glow contrasts cleanly with cool charcoal hallway shadows at a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Leaning sideways against a classic wooden doorframe, she rests one hand on the rounded brass doorknob while glancing down the corridor toward a warm glowing sconce. Overhead, dark timber beams span aged ceiling plaster in soft dim glow. Along the lower frame, polished oak floorboards meet the edge of a narrow woven hallway runner. Warm sconce amber balances cool night shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "nsfwTokens": [
       "side slit",
       "bare shoulders"
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.88,
-      0.56
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing amber wall sconce mounted on dark paneled corridor wall",
+        "caption": "dark aged timber ceiling beams framing soft plaster in faint sconce glow",
         "bbox": [
-          0.14,
-          0.68,
-          0.42,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "woven patterned corridor carpet runner leading toward shadowed stairs",
+        "caption": "narrow woven fabric hallway runner lying flat along dark oak boards",
         "bbox": [
-          0.68,
-          0.08,
-          0.96,
-          0.42
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "small brass handheld candlestick resting on wooden console table",
+        "caption": "polished dark oak floorboard corner reflecting soft muted amber light",
         "bbox": [
+          0.83,
           0.52,
-          0.66,
-          0.82,
-          0.88
+          0.99,
+          0.97
         ]
       }
     ]

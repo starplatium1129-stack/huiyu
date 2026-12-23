@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_blue_hat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3024,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "entelechia_arknights_blue_hat",
     "characterId": "entelechia_arknights",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wrought-iron terrace lantern and parchment map on stone coping",
+        "caption": "wrought-iron terrace lantern on stone coping",
         "bbox": [
           0.54,
           0.68,
@@ -93,7 +93,7 @@
         ]
       },
       {
-        "caption": "distant sunset city spires and clocktowers across the valley",
+        "caption": "distant sunset city spires",
         "bbox": [
           0.14,
           0.66,

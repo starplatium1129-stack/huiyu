@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3412,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shirai_kuroko_swimsuit_allure",
     "characterId": "shirai_kuroko",
-    "title": "白井黑子 · 泳池边缘的空间突袭",
+    "title": "白井黑子 · 泳池边缘的晴空跃动",
     "category": "夏日海滩",
-    "action": "单膝跪坐在池边白色瓷砖上，身体前倾单手撑地，茶色双马尾随着跃动姿势微晃，狡黠自信地挑眉眨眼，指尖在身侧比划着空间移动的瞬移准备姿势",
-    "location": "常盘台学园宿舍后方阳光泳池台阶",
+    "action": "单膝稳稳跪坐在池边白色瓷砖上，单手撑住干爽池沿微微前倾，俏皮挑眉望向波光粼粼的水面",
+    "location": "学园庭院阳光泳池白色台阶",
     "timeOfDay": "正午",
     "lighting": "正午顶光与粼粼波光在瓷砖与白皙肌肤上反射出的碎钻光斑",
-    "camera": "动态低角度俯冲侧仰视，极具张力与青春动感",
+    "camera": "横向宽幅微低视角，人物居左呼应右侧碧蓝泳池与正午晴空倒影，浅景深虚化",
     "mood": "活泼狡黠、自信张扬",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "学园泳池正午的烈日与水花。白井黑子身着大胆系带撞色抹胸泳衣，手臂系着风纪委员袖带。她伏身在池畔白瓷砖上狡黠地挑眉，双马尾轻晃，指尖微屈随时准备发动瞬移，神采奕奕地宣示着自己的夏日存在感。",
     "outfitId": "judgement_crimson_bandeau",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,21 +36,76 @@
       "midday_sun"
     ],
     "promptTokens": [
-      "strappy bandeau bikini",
-      "twin tails",
-      "judgement armband",
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee",
       "poolside",
-      "winking",
-      "dynamic pose",
-      "water ripples",
-      "sunlight",
-      "water reflection",
-      "warm lighting"
+      "braced palm",
+      "looking away",
+      "playful expression",
+      "noon",
+      "outdoor pool",
+      "white tiles",
+      "turquoise water",
+      "lane markings",
+      "starting block",
+      "sun reflections",
+      "green hedge",
+      "school windows",
+      "bright daylight",
+      "warm sunlight",
+      "cool aqua",
+      "warm-cool contrast",
+      "energetic mood",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Kuroko Shirai dynamically positioned on the edge of a sunlit school swimming pool. She wears a bold crimson-and-white strappy bandeau bikini with playful crisscross ties and her iconic Judgement armband. Kneeling gracefully with one hand supporting herself on warm pool tiles, her twin curls bounce as she winks with audacious confidence.",
-    "animaCaption": "Kuroko Shirai dynamically positioned on the edge of a sunlit school swimming pool. She wears a bold crimson-and-white strappy bandeau bikini with playful crisscross ties and her iconic Judgement armband.",
+    "promptProse": "She kneels agilely on one knee atop the smooth white poolside tiles, bracing one palm firmly against the warm coping stone while leaning slightly sideways with a lively grin directed toward the bright pool surface. Crisp cobalt lane lines streak cleanly beneath rippling turquoise water that throws dancing highlights across pale tiled gutters. Beside the deep corner, a crisp white starting block rests firmly against textured concrete decking dotted with faint splashes. Low trimmed greenery and distant pale school windows shimmer cleanly behind fluttering breezy shadows at noon. Bright warm midday sunlight contrasts crisply with cool saturated aqua reflections in this candid wide shot with shallow depth of field.",
+    "animaCaption": "She kneels playfully on one knee along bright white poolside tiles, bracing one palm securely on the dry coping edge while looking sideways with a cheerful grin toward glittering ripples. Clear cobalt lane markings stretch beneath bright turquoise water reflecting sunlit white clouds overhead. A sleek white starting block stands beside damp concrete decking bordered by lush green garden hedges. Warm bright noon sunshine contrasts vibrantly against cool aqua water highlights, rendered in candid wide framing with shallow depth of field and softly blurred background.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "crisp blue ceramic pool lane marker",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "white painted lifeguard starting block",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "bright sunlit cumulus cloud reflection",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

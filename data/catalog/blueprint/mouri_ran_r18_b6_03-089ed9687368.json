@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_r18_b6_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1615,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mouri_ran_r18_b6_03",
     "title": "毛利兰 · 伊豆海滨木屋的午后休憩",
@@ -15,7 +15,7 @@
     "action": "侧坐在靠窗的矮木长凳上，左掌轻按温热的原木台面，右手扶着桌面上的玻璃水杯，微微侧头望向百叶窗缝隙外的海平面。",
     "timeOfDay": "afternoon",
     "lighting": "午后斜阳透过木百叶在墙面与地板切出温暖条纹光影，与室内柔和阴凉形成明暗对比。",
-    "camera": "微低角度斜侧构图，透过半敞的木门框捕捉人物与窗外海光。",
+    "camera": "竖构图微低角度斜侧近景，透过半敞木门框捕捉人物与窗外海光",
     "mood": "慵懒、潮湿海风、宁静私密、夏日午后",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,41 +30,41 @@
       "strap_slip",
       "open_clothes"
     ],
-    "promptProse": "She sits sideways on a cedar bench in a coastal cabin, one palm pressed against the vanity ledge the other steadying a beaded glass of lemon water, her gaze turned toward bright ocean light filtering through angled louver slats. Across the scarred tabletop sit a mist bottle, a woven seagrass basket holding rolled linen cloths, and a tray dotted with pebbles. Clutter gathers below, including a canvas beach tote sagging beside a wall hook, a pair of seashell hairpins, and a folded paper map tucked beneath a comb. On the left stands a timber cabinet framed by slatted shutters, while on the right a foggy wall mirror reflects drifting afternoon glare, and through the open doorway behind her lies a strip of boardwalk and horizon. Warm striped sunlight slashes across cool shadowed planks as fine sea dust floats in the draft, from a candid angle.",
+    "promptProse": "She sits sideways along a low wooden window bench in the coastal cabin, resting her left palm calmly against the sun-warmed plank while steadying a clear glass tumbler with her right hand as she gazes out through slatted blinds toward the ocean horizon. High above, whitewashed timber beams arch neatly beneath warm afternoon glare slipping softly past horizontal wooden louvers glowing golden. Along the left side, bright turquoise ocean sparkles faintly through parted blind slats beside a small potted succulent perched on the window sill. Down across the bottom edge, bleached driftwood floorboards absorb crisp slatted daylight stripes resting peacefully beneath the sturdy bench legs. Cool breezy sea blues balance warm sun-bleached pine tones, framed vertically from a slightly low candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "seated sideways",
+      "low wooden bench",
+      "hand on wood",
+      "holding glass tumbler",
+      "looking out blinds",
+      "calm gentle gaze",
       "coastal wooden cabin",
-      "sitting on cedar bench",
-      "leaning palm on table",
-      "off-camera gaze",
-      "looking out louver window",
-      "glass of lemon water",
-      "condensation droplets",
-      "weathered timber ledge",
-      "seagrass basket",
-      "mist bottle",
-      "ceramic pebble tray",
-      "seashell hairpins",
-      "canvas beach tote",
-      "wooden comb",
-      "folded paper map",
-      "foggy wall mirror",
-      "timber cabinet",
-      "sunlit boardwalk background",
-      "striped afternoon sunlight",
-      "warm cool contrast",
-      "floating dust motes",
-      "sea breeze draft",
-      "candid low angle",
-      "three-quarter perspective",
-      "doorway framing",
-      "summer afternoon",
-      "intimate quiet mood",
+      "horizontal wooden blinds",
+      "turquoise ocean horizon",
+      "whitewashed ceiling beams",
+      "slatted afternoon light",
+      "potted green succulent",
+      "window sill",
+      "bleached driftwood floor",
+      "striped daylight shadows",
+      "warm pine tones",
+      "cool sea breeze",
+      "restful afternoon",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "cinematic natural lighting",
-      "rich wood grain"
+      "breezy coastal mood",
+      "natural sunlight",
+      "soft bokeh",
+      "serene hideaway"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -77,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits sideways on a low cedar bench inside a coastal wooden cabin, one palm on the ledge and the other holding a cool glass of lemon water gazing through slatted shutters. The weathered tabletop displays a mist bottle, a seagrass basket, and a pebble tray. Nearby clutter includes a sagging canvas tote, seashell hairpins, and a folded map under a wooden comb. A timber cabinet anchors the left, a misty mirror sits on the right, and the open doorway reveals a sunlit boardwalk behind her. Striped afternoon sunlight cuts through cool shadows with drifting dust in a candid angled view.",
+    "animaCaption": "Resting inside a sunlit seaside timber cabin, she perches sideways on a low bench holding a clear glass tumbler while looking calmly through wooden louvers toward the glittering horizon. Whitewashed beams and warm slatted blinds fill the upper background. To the left, glimpses of bright turquoise sea shine above bleached driftwood floorboards below. Cool coastal light blends warmly with sun-baked pine tones in a slightly low vertical candid shot with soft misty shadows and shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden vanity ledge with lemon water glass",
+        "caption": "whitewashed cabin beams above glowing horizontal wooden louvers",
         "bbox": [
-          0.48,
-          0.56,
-          0.92,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "slatted louver shutters letting in sunlight",
+        "caption": "parted window blinds revealing sparkling turquoise sea horizon",
         "bbox": [
-          0.1,
-          0.04,
-          0.58,
-          0.3
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "foggy mirror on wooden wall",
+        "caption": "small potted succulent resting on sunlit wooden sill",
         "bbox": [
-          0.14,
           0.66,
-          0.52,
-          0.95
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "bleached driftwood cabin floorboards striped with afternoon sun",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

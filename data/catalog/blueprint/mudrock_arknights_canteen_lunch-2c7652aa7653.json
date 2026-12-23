@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_canteen_lunch",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 580,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "在熙攘的罗德岛食堂餐桌旁端着满载饭菜的餐盘落座，低头确认菜色，周围干员三两交谈",
-    "camera": "slightly elevated three-quarter candid wide shot, lively depth of field",
+    "action": "坐在食堂长桌边稳稳端持盛满饭菜的餐盘落座，微低头端详餐盘菜色，神情温和安静。",
+    "camera": "竖构图平视斜侧近景，明亮食堂长桌与远处窗光自然延展",
     "category": "泰拉日常",
     "characterId": "mudrock_arknights",
     "coverageTags": [
@@ -16,43 +16,44 @@
     "description": "热闹温馨的罗德岛食堂午间，她端着满载饭菜的金属餐盘在长桌旁缓缓落座，低头认真确认菜色，周围干员三两围坐交谈。",
     "id": "mudrock_arknights_canteen_lunch",
     "lighting": "明亮清新的室内日光灯与大片舷窗外透入的柔和午间光线交融，充满烟火气息",
-    "location": "罗德岛食堂",
+    "location": "中午明亮繁忙的食堂餐桌旁",
     "mood": "朴实、温暖、充满日常团队生活特有的热闹与安心感",
     "negativeTokens": [],
     "outfitId": "clay_artisan_apron",
-    "promptProse": "She sits gently onto a steel bench beside a long laminate canteen table, lowering a divided metal tray piled with warm rice, grilled skewers, and miso soup while looking down intently at her meal. Beside her tray rest wooden chopsticks, a small ceramic condiment dish, and a clear plastic tumbler filled with cold barley tea. Crinkled napkin dispensers, scattered stray rice grains, and stacked condiment bottles mark the well-used center seam between the neighboring seats. Lively cafeteria serving counters glow warmly along the left background, wide interior windows frame metallic walkways on the right, and groups of coworkers chat casually across surrounding tables in the busy background. Even bright ceiling lighting blends with crisp window highlights while faint soup steam rises across a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She settles quietly onto a sturdy bench beside the long cafeteria dining table, holding a neat tray filled with warm lunch dishes steadily in both hands while gazing softly down at the colorful meal with a gentle calm expression. High above, bright linear ceiling lights run parallel beside clean steel ventilation ducts crossing the airy sunlit dining hall ceiling. Along the right flank, rows of tall industrial windows flood luminous midday daylight down onto pale tiled tables lined neatly with stainless condiment caddies. Across the lower edge, smooth matte cafeteria laminate borders clean speckled gray floor tiles glowing gently beneath table shadows. Bright crisp midday daylight balances warm ambient food steam tones, captured vertically from an eye-level candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "lowering meal tray",
+      "1girl",
+      "solo",
+      "seated",
+      "holding lunch tray",
       "looking down",
-      "focused on food",
-      "off-camera gaze",
-      "divided metal tray",
-      "steamed rice",
-      "grilled skewers",
-      "miso soup bowl",
-      "wooden chopsticks",
-      "cold barley tea",
-      "laminate canteen table",
-      "napkin dispenser",
-      "condiment bottles",
-      "serving counter",
-      "bright overhead lighting",
-      "metallic corridor windows",
-      "coworkers conversing",
-      "busy cafeteria background",
-      "rising soup steam",
-      "warm food tones",
-      "clean steel surfaces",
-      "everyday bustle",
-      "industrial interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural atmosphere"
+      "gentle calm expression",
+      "bright busy canteen",
+      "long dining table",
+      "warm lunch dishes",
+      "linear ceiling lights",
+      "steel ventilation duct",
+      "airy dining hall",
+      "tall industrial windows",
+      "midday daylight",
+      "stainless condiment caddy",
+      "matte laminate table",
+      "speckled gray tiles",
+      "subtle table shadows",
+      "peaceful lunch break",
+      "bright clean palette",
+      "vertical composition",
+      "eye level angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural window glow",
+      "soft bokeh",
+      "everyday calm",
+      "clear lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cafeteria",
       "lunch",
@@ -64,10 +65,54 @@
       "hair_tie"
     ],
     "timeOfDay": "中午",
-    "title": "泥岩 · 食堂打饭",
+    "title": "泥岩 · 食堂落座享用午餐",
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She takes a seat on a steel canteen bench, setting down a metal tray heaped with warm rice, grilled skewers, and miso soup while glancing down carefully at her lunch. Wooden chopsticks, a tiny sauce dish, and a tumbler of cold barley tea rest neatly beside her elbow. Metal napkin dispensers, condiment bottles, and faint table scuffs add natural daily wear across the long surface. Serving counters line the left side, bright metallic corridor windows sit on the right, and coworkers converse happily at distant tables. Clean overhead lights mix with soft daylight as soup steam curls upward in a slightly elevated three-quarter wide shot."
+    "animaCaption": "Sitting calmly at a long cafeteria table during a busy bright lunch hour, she steadies a full meal tray gently in both hands looking softly down at her warm food. Bright ceiling fixtures and steel ducts span cleanly overhead. To the right, tall windows fill the sunlit hall with crisp daylight over speckled gray floor tiles below. Fresh midday brightness balances soft table shadows in an eye-level vertical candid shot with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright linear ceiling lights crossing airy cafeteria hall ceiling",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall industrial windows flooding crisp midday sunlight inside hall",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "stainless condiment caddy sitting neatly on pale laminate table",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "speckled gray cafeteria floor tiles shaded beneath dining bench",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

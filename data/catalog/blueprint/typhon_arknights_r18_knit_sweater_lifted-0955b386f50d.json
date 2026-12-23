@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_knit_sweater_lifted",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 703,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "typhon_arknights_r18_knit_sweater_lifted",
     "characterId": "typhon_arknights",
@@ -12,13 +12,13 @@
     "description": "夜晚的干员宿舍暖意融融，她盘腿坐在铺着柔软毛毯的床沿，怀抱一个松软靠枕，目光略带几分害羞地垂落在床头暖灯投出的光斑上。",
     "category": "成人",
     "location": "温馨私密的干员私人宿舍",
-    "action": "盘腿坐在床沿软毯上轻抱靠枕，目光微垂望向床头暖光",
+    "action": "盘腿坐在床沿软毯上轻抱靠枕，目光微垂望向床头暖光。",
     "mood": "安静、放松、带着暖意与腼腆",
     "lighting": "床头小台灯洒下柔和琥珀光晕，四周窗帘在夜风中微微轻晃",
     "timeOfDay": "夜晚",
-    "camera": "略微抬高的四分之三角度广角构图，房间陈设自然温润",
+    "camera": "竖构图略高斜侧近景，柔和浅景深呈现温润宿舍陈设",
     "outfitId": "rhodes_casual_knit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "dorm_room",
       "heater",
@@ -29,34 +29,37 @@
     ],
     "promptTokens": [
       "1girl",
-      "sitting cross-legged",
+      "solo",
+      "cross legged",
+      "holding plush cushion",
       "looking down",
-      "soft blanket",
-      "plush cushion",
-      "dorm room",
-      "wooden nightstand",
-      "amber lamp",
-      "ceramic mug",
-      "folded linen cloth",
-      "bookmark",
-      "paperback novel",
-      "wooden hairbrush",
-      "curtained window",
-      "potted vines",
-      "metal locker",
-      "corkboard",
-      "cozy bedroom",
-      "warm glow",
-      "blue night shadows",
-      "soft shadows",
-      "quiet evening",
+      "calm gentle gaze",
+      "private dormitory room",
+      "cozy bed edge",
+      "soft layered blanket",
+      "oak wall shelves",
+      "cork bulletin board",
+      "off white wall",
+      "fabric table lamp",
+      "wooden desk corner",
+      "stacked field journals",
+      "woven bedcover",
+      "flat weave rug",
+      "pale laminate floor",
+      "warm amber glow",
+      "cool evening shadows",
+      "vertical composition",
       "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "sci-fi dorm"
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "quiet domestic night",
+      "soft bokeh",
+      "restful mood",
+      "natural warmth"
     ],
-    "promptProse": "She sits cross-legged on the edge of a cozy bed draped with a soft woven blanket, looking down shyly to the side as her fingers clutch a plush neutral cushion against her lap. A small wooden nightstand holds a shaded amber lamp beside a chipped ceramic tea mug and a folded linen cloth. Stray paper bookmarks, an open paperback novel, and a tiny wooden hairbrush scatter across the bedside tray. Tall curtained windows and hanging potted vines anchor the left wall while a compact metal locker and corkboard pinned with notes recede toward the far right. Warm glowing lamplight contrasts softly with cool blue night shadows in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
+    "promptProse": "She sits cross-legged along the edge of the cozy dormitory bed wrapped loosely in soft layered blankets, hugging a plump neutral cushion gently before her while glancing quietly downward toward the warm bedside glow. Overhead, neat cork bulletin boards and minimal floating oak shelves line a calm warm off-white plaster wall bathed softly in dim evening light. Along the flanks, a small warm fabric-shaded table lamp lights a compact wooden desk corner holding neatly stacked field journals. Across the lower corners, soft woven bedcovers overhang slightly beside a simple flat-weave rug resting cleanly across pale laminate flooring. Cozy warm amber bedside lighting contrasts softly with cool dusk shadows outside the curtains, shot vertically from a slightly elevated candid angle with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -66,39 +69,39 @@
     "adultArtistHint": "@tsunako",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits cross-legged on a bed draped with a soft blanket, looking down aside while clutching a plush cushion. A wooden nightstand holds an amber lamp, a ceramic mug, and a folded linen cloth. Bookmarks, a paperback novel, and a wooden brush dot the tray. Curtained windows and vines anchor the left wall, while a locker and corkboard recede right. Warm glowing bedside lamplight meets cool blue night shadows around the room in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Relaxing quietly inside a warm private dormitory room at night, she sits cross-legged holding a plush cushion while looking peacefully toward soft bedside lamplight. Minimal oak wall shelves fill the clean off-white upper wall above her. Lower corners frame soft layered bedding opposite a woven floor rug over pale wood laminate. Warm amber lamp glow balances gentle evening shadows in a slightly elevated vertical candid shot with cozy soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a wooden nightstand holding a glowing amber lamp and ceramic tea mug",
+        "caption": "minimal floating oak wall shelves mounted on plaster wall",
         "bbox": [
-          0.36,
-          0.66,
-          0.78,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall curtained windows lined with hanging green potted vines",
+        "caption": "soft layered cotton blanket overhanging bed edge smoothly",
         "bbox": [
-          0.08,
-          0.02,
-          0.76,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "an open paperback novel and wooden hairbrush resting on a tray",
+        "caption": "woven flat weave floor rug resting over pale laminate",
         "bbox": [
-          0.68,
-          0.08,
-          0.9,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

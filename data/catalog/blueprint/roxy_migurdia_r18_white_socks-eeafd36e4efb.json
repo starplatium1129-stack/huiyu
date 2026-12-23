@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_white_socks",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 462,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静侧坐在复古木椅上，双脚轻放于地毯边缘，微低头看着桌面上摇曳油灯旁的羽毛笔与旧卷轴",
     "adult": true,
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "flickering brass oil lamp and stacked books on desk",
+        "caption": "flickering brass oil lamp on desk",
         "bbox": [
           0.36,
           0.68,

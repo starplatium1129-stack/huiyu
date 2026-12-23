@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3177,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "tohsaka_rin_swimsuit_allure",
     "characterId": "tohsaka_rin",
-    "title": "远坂凛 · 悬崖日光下的傲娇宣言",
+    "title": "远坂凛 · 悬崖日光下的自信宣告",
     "category": "夏日海滩",
-    "action": "双手抱胸立在悬崖护栏前，黑发双马尾在海风中肆意扬起，下巴微扬，虽然脸颊浮上一抹被阳光与羞赧催生的红晕，却依旧带着标志性的自信与好胜神情",
-    "location": "俯瞰深蓝海湾的高耸白垩纪海崖观景栈道",
+    "action": "斜倚在海崖木质护栏边，双手轻抱双臂，微微扬起下巴带着自信神情望向辽阔海平面。",
+    "location": "正午俯瞰深蓝海湾的白色海崖观景栈道",
     "timeOfDay": "正午",
     "lighting": "炽烈阳光穿透发梢形成金红光晕，海面折射出炫目碎金",
-    "camera": "动感仰视中景，将海崖的险峻高空感与凛的英气融合",
+    "camera": "竖幅抓拍构图，人物偏左，右侧湛蓝海湾与悬崖礁石形成层次，浅景深虚化远景。",
     "mood": "傲娇好胜、英姿飒爽、自信明艳",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "碧海之上的陡峭海崖观景台。远坂凛身穿魔术名门猩红黑缎高腰系带比基尼，双臂抱在胸前傲然迎风。双马尾在烈日强风中烈烈舞动，面对你毫不避讳的注视，她强自绷着威严的大小姐架势，红晕却一路蔓延到了耳尖，好胜与娇羞交织得恰到好处。",
     "outfitId": "crimson_satin_tie_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,19 +37,85 @@
       "dramatic_wind"
     ],
     "promptTokens": [
-      "crimson and black bikini",
-      "twin tails",
-      "arms crossed",
-      "cliff railing",
-      "sea wind",
-      "blushing tsundere",
-      "midday sun",
-      "sunlight"
+      "1girl",
+      "solo",
+      "leaning",
+      "wooden railing",
+      "crossed arms",
+      "confident smile",
+      "chin up",
+      "looking away",
+      "off-camera gaze",
+      "noon",
+      "cliff overlook",
+      "summer sky",
+      "white clouds",
+      "chalk cliffs",
+      "deep blue sea",
+      "boardwalk",
+      "ocean breeze",
+      "bright sunlight",
+      "coastal view",
+      "warm sun",
+      "cool sea blue",
+      "warm cool contrast",
+      "crisp daylight",
+      "energetic",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Rin Tohsaka standing proudly at the edge of a breezy seaside cliff overlook railing. She dons an exquisite jewel-mage crimson bikini bordered in pitch-black satin with crisscrossing waist cords. Her classic twin tails whip through the radiant sea wind as she crosses her arms and tilts her chin defiantly, trying to mask a flustered crimson blush with haughty aristocratic bravado.",
-    "animaCaption": "Rin Tohsaka standing proudly at the edge of a breezy seaside cliff overlook railing. She dons an exquisite jewel-mage crimson bikini bordered in pitch-black satin with crisscrossing waist cords.",
+    "promptProse": "She leans confidently sideways against a sturdy wooden cliffside handrail, folding her arms lightly with her chin raised slightly as she gazes boldly off to the right across bright ocean breeze. High above, bright crisp summer clouds float across a vast cerulean sky glowing with midday warmth. To the mid-right, dramatic white chalk cliff faces drop swiftly into deep sparkling turquoise coastal water. Lower right features a weathered timber guardrail post anchored cleanly along sun-bleached wooden deck planks. Radiant golden noon sunshine contrasts sharply with deep cool sapphire sea shadows in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She leans back casually against a wooden cliffside railing overlooking a sparkling bay, arms crossed lightly with a proud determined expression turned sideways toward the bright horizon. Fluffy white clouds dot a deep summer blue sky overhead. To the right, pale chalk cliffs fall sharply into rich turquoise waves above sun-bleached boardwalk planks anchored by weathered posts. Warm bright sunshine contrasts cleanly with cool ocean blues. Vertical candid framing with shallow depth of field and softly blurred background.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "crisp white summer clouds drifting across cerulean sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "pale chalk cliff ridge plunging toward deep ocean",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered rope guardrail post anchored along the path",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sun-bleached timber walkway planks gleaming brightly",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

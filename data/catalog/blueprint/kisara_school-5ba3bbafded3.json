@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kisara_school",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 508,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kisara_school",
     "title": "木更 · 阳光走廊的午后笔记",
     "category": "近未来",
     "characterId": "kisara_engage_kiss",
     "description": "洒满白昼阳光的校园走廊窗边，少女轻倚在木质窗台上低头翻阅写满标注的笔记本，远处几名同学正抱着课本穿行而过。",
-    "location": "阳光洒满的校园教学楼走廊",
-    "action": "倚靠在阳光走廊窗台上低头翻阅手写笔记本",
+    "location": "阳光洒满的明亮校园教学楼走廊",
+    "action": "斜倚在沐浴午后暖阳的宽阔窗台旁，双手稳稳托住摊开的硬壳笔记本，垂眸专注翻阅工整的手写记录",
     "timeOfDay": "白天",
     "lighting": "南向玻璃窗倾泻明净白昼日光，木质地板映出整齐窗格光影",
-    "camera": "微俯斜侧宽景抓拍，将近景窗台与纵深走廊同学自然串联",
+    "camera": "清透竖屏侧景抓拍，斜射阳光照亮微尘，阴影呈柔和冷青色，浅景深虚化长廊",
     "mood": "明朗、惬意、青春日常",
     "sceneTags": [
       "school",
@@ -25,42 +25,87 @@
       "hair_ornament",
       "indoor"
     ],
-    "promptProse": "Leaning one hip against the sunlit wooden windowsill, she flips through an open spiral notebook balanced on her forearm while looking down intently at the handwritten margin notes. A chipped ceramic mug, two pastel highlighters, and a worn canvas bookbag sit neatly along the sill ledge in the foreground. Faint chalk dust along the baseboard, peeling notice-board corners, and scuffed wax stripes on the corridor floorboards lend genuine daytime school texture. Tall sliding glass windows opening onto swaying courtyard trees brighten the left wall, while classroom doors, bulletin boards, and blurred students walking past stretch deep down the hallway on the right. Crisp afternoon sunlight washes across cool interior ceiling shadows, floating chalk motes shimmer inside the bright beams, captured from a slightly elevated three-quarter candid wide angle with natural depth of field.",
+    "promptProse": "She leans lightly along the sunlit wide corridor windowsill holding an open hardcover notebook steadily while reading neat handwritten notes downward. Overhead, bright transom windows above pale classroom frames pour angled shafts of golden sunlight across suspended dust motes. Along the right edge, clean white sliding classroom doors recede rhythmically beside gleaming aluminum window tracks. Down on the lower floor, long diagonal afternoon sunbeams stripe across waxed pale wooden hallway boards. Bright amber daylight plays cleanly against cool aqua-gray interior shadows in a crisp vertical shot with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
       "1girl",
-      "multiple others",
-      "background characters",
+      "solo",
       "leaning",
-      "looking down",
-      "school corridor",
       "windowsill",
-      "spiral notebook",
-      "highlighter",
-      "canvas bag",
-      "ceramic mug",
-      "sliding windows",
-      "courtyard trees",
-      "wooden floor",
+      "looking down",
+      "holding notebook",
+      "open book",
+      "reading",
+      "school",
+      "hallway",
+      "corridor",
       "classroom door",
-      "bulletin board",
-      "chalk dust",
+      "window",
       "sunbeams",
       "dust motes",
       "afternoon",
-      "daylight",
-      "warm and cool contrast",
-      "school life",
+      "sunlight",
+      "wooden floor",
+      "bright",
+      "airy",
+      "quiet",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "shallow depth of field",
+      "natural light",
       "candid",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "school_uniform",
     "compositionIntent": "group",
-    "animaCaption": "Leaning against a sunlit corridor windowsill, she opens a spiral notebook on her forearm and looks down at neat margin notes. Two pastel highlighters, a small ceramic mug, and a scuffed canvas bag rest along the ledge. Chalk dust on the baseboard, curled bulletin corners, and worn floor wax add authentic school texture. Tall sliding windows frame green courtyard trees to the left, while classroom doors and passing blurred students extend down the hall on the right. Bright daylight meets cool corridor shadows amid floating dust motes, shot from a slightly elevated candid wide angle."
+    "animaCaption": "She rests relaxed against the sunny windowsill holding open a tidy hardcover notebook with focused eyes angled downward. Bright overhead glass panes guide warm angled rays straight through the quiet school corridor. Neat pale classroom doorframes line the right side while striped amber light washes over polished floorboards along the bottom frame. Warm golden rays balance cool pale teal shadows in a fresh vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "high corridor glass transoms diffusing bright warm afternoon rays",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "clean white sliding classroom door panel receding along hallway",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "sleek brushed aluminum window track glowing in warm sun",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "striped sunlight falling across polished pale wooden hallway floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

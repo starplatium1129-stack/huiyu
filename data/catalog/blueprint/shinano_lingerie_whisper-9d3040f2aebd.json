@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3445,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinano_lingerie_whisper",
     "characterId": "shinano",
@@ -14,7 +14,7 @@
     "location": "重樱神木顶端的幻梦神殿水榻与睡莲池畔",
     "timeOfDay": "永夜幽冥与黎明交接之刻",
     "lighting": "紫藤花散发的荧光紫气与殿顶星图投下的冷月辉光，在九尾与白皙肌体上流动",
-    "camera": "ethereal elevated three-quarter shot sweeping across the luminous dream shrine",
+    "camera": "微高三分之二斜侧竖屏抓拍，俯掠发光梦境神殿",
     "mood": "至高神狐的深邃神性与慵懒妩媚，如同梦境般宏大而摄人心魄",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "重樱神木顶端的幻梦神殿，脚下水面上漂浮着发光的睡莲与紫藤花瓣。慵懒侧卧在铺着深紫织锦的巨大水榻上，九条巨大蓬松的银白狐尾如云海般环绕身侧，修长指尖托腮，半睁的睡眼泛着神秘幽紫星光。 她微微抬眸轻语——“妾身……又在梦境与现世的狭缝中见到了指挥官。若此非幻梦，便请靠近些……温存这片刻虚妄吧。”",
     "outfitId": "wisteria_constellation_open_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,71 +39,72 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
-      "resting cheek on hand",
-      "fox tails",
-      "fluffy tails",
-      "silver white tails",
-      "off-camera gaze",
-      "half-lidded eyes",
+      "lounging",
+      "cheek on palm",
+      "silver tail",
       "dreamy expression",
-      "violet brocade",
-      "floating daybed",
-      "reflective water",
-      "glowing lotus",
-      "wisteria petals",
-      "sacred tree",
-      "indigo twilight",
-      "lilac mist",
-      "lacquered railing",
-      "bioluminescent glow",
-      "mythic shrine",
-      "elevated three-quarter shot",
-      "ethereal atmosphere",
-      "soft reflections",
-      "serene mood",
-      "fantasy landscape",
-      "velvet shadows",
-      "luminous highlights",
-      "expansive composition"
+      "looking away",
+      "dream shrine",
+      "purple brocade",
+      "floating platform",
+      "lotus pond",
+      "glowing water lilies",
+      "crescent moon",
+      "misty night sky",
+      "floating lanterns",
+      "mirror pond water",
+      "blossom petals",
+      "mystical glow",
+      "silver moonlight",
+      "violet gold light",
+      "ethereal mood",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "fantasy serenity",
+      "high detail"
     ],
     "negativeTokens": [],
-    "promptProse": "Reclining languidly across a wide violet brocade daybed floating above a mirror-still shrine pool, she rests her cheek softly against one curved palm. Lush billowing clouds of silver-white fox tails coil smoothly around the platform edges, drifting just above glowing lotus blossoms and scattered wisteria petals. Her half-lidded gaze floats dreamily past the floating petals toward the towering sacred cherry tree arching across a twilight sky of deep indigo and pale lilac. Soft bioluminescent water reflections shimmer upward across her brow, dark lacquered railings, and drifting silk mist. The tranquil dreamscape balances mythic grandeur with hushed, hypnotic repose.",
-    "animaCaption": "She reclines gracefully sideways on a deep violet brocade daybed hovering over a calm reflective shrine pool at twilight. Massive plush silver-white fox tails curl around her resting form like luminous clouds drifting beside glowing water lilies. Resting her cheek lazily against her fingertips, she gazes dreamily off-camera across floating purple wisteria petals. Towering sacred blossoms and indigo night mist frame the dreamlike waters glowing softly with ethereal reflections. An elevated three-quarter composition captures mythic tranquility and velvety nocturnal light.",
+    "promptProse": "She lounges dreamily on her side across deep purple brocade cushions atop a floating platform, resting her cheek softly on her fingertips while her silver tail curves near glowing water lilies off-camera. Above her stretch soaring dreamlike night skies veiled by pale misty clouds and a luminous silver crescent moon. In the lower left glow ethereal floating lotus lanterns drifting gently across dark mirror-like pond ripples. Across the lower right ripple deep violet water reflections scattered faintly with luminous pale blossom petals. Mystical silver moonlight balances radiant violet-gold dreamlight in a vertical candid angle using shallow depth of field.",
+    "animaCaption": "Reclining languidly across rich purple brocade cushions atop a serene shrine platform, she props her cheek on her fingertips beside soft glowing pond lilies. A luminous crescent moon drifts softly through misty indigo night clouds high overhead. Glowing floating lotus lanterns drift quietly at the lower left beside dark mirror-like pond reflections. Silver moonlight blends softly with violet dreamlight inside an ethereal vertical candid perspective rendered with shallow focus across the natural vertical frame with balanced soft tones.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "massive plush silver-white fox tails circling the daybed",
+        "caption": "misty night clouds framing a luminous silver crescent moon overhead",
         "bbox": [
-          0.34,
-          0.14,
-          0.9,
-          0.86
-        ]
-      },
-      {
-        "caption": "glowing lotus blossoms drifting on reflective dark water",
-        "bbox": [
-          0.68,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "floating wisteria petals and dark lacquered shrine railing",
+        "caption": "glowing floating lotus lanterns drifting calmly across dark pond ripples",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "deep violet pond water scattered softly with pale blossom petals",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1525,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_05",
     "title": "和泉纱雾 · 车站书店外的首次出门",
@@ -12,11 +12,11 @@
     "characterId": "izumi_sagiri",
     "outfitId": "sfw_outside",
     "description": "日间喧闹而明亮的车站书店门口，她小心翼翼地停坐在花坛边的低矮石阶上，双手紧紧攥着装满画册的纸购物袋提手，深吸一口气鼓起勇气。",
-    "location": "日间采光通透的车站书店入口石阶与花坛旁",
-    "action": "安静停坐在书店玻璃门外侧的石质花坛边缘，双手微微发力攥紧手里的纸质购物袋提手，垂眸看着袋口露出的画册边角，轻轻深呼吸。",
+    "location": "采光通透的车站书店入口石阶与花坛旁",
+    "action": "安静坐在书店玻璃门外侧的石质花坛沿上，双手攥紧纸质购物袋提手，垂眸凝视袋口露出画册一角",
     "timeOfDay": "日间",
     "lighting": "柔和明亮的晴空日光铺满砖面街道，书店遮阳棚下形成舒适凉爽的浅阴影",
-    "camera": "斜侧微俯近景抓拍，以书店橱窗与宣传海报架作为背景衬托",
+    "camera": "平视宽画幅侧面取景，街景树影虚化，浅景深",
     "mood": "略带紧张、迈出第一步时的纯净勇气与成就感",
     "sceneTags": [
       "bookstore",
@@ -31,33 +31,39 @@
       "slightly_low_angle",
       "medium_shot"
     ],
-    "promptProse": "She pauses seated along the stone planter ledge outside a station bookstore, gripping a paper shopping bag while drawing a quiet breath and looking down at the tucked edges of new books. Nearby rest a sturdy outdoor wooden book-release signboard, neatly trimmed greenery framing the brick planter, and the sliding glass shop door reflecting clouds. Small details include a stray receipt corner peeking from the bag, a fallen ginkgo leaves on pale tiles, and faint sunlit shadows of distant pedestrian rails. To the left, colorful magazine racks line the interior display window; to the right, calm open station plaza stonework stretches gently under clear daytime skies. Crisp warm sunlight contrasts cool awning shade as faint breeze rustles the greenery and bag edge, in a candid angled side view.",
+    "promptProse": "She sits quietly along the clean granite ledge of a raised sidewalk planter, gripping the twisted handles of a crisp paper shopping bag securely in both hands while peering down at an art book corner tucked inside. Brick paving stones sweep cleanly toward tall glass storefront panels reflecting pale clouds and leafy potted shrubs. Bright green ivy trails gracefully down the warm terracotta edge beside the gentle steps leading indoors. Beyond the quiet pedestrian plaza, distant station awnings and cool shaded streetlamps recede into soft daylight haze. Crisp sunlit warmth contrasts smoothly with cool shadowed storefront glass in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
-      "sitting on planter ledge",
-      "clutching shopping bag",
-      "looking down at books",
-      "taking deep breath",
-      "off-camera gaze",
-      "station bookstore entrance",
-      "paper shopping bag",
-      "wooden signboard",
-      "trimmed planter greenery",
-      "sliding glass door",
-      "paper receipt",
-      "fallen ginkgo leaves",
-      "pale paving tiles",
-      "magazine display window",
-      "open station plaza",
-      "clear daytime sky",
-      "crisp warm sunlight",
-      "cool awning shade",
-      "gentle breeze",
-      "candid angled shot",
-      "slight high angle",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "on planter ledge",
+      "holding paper bag",
+      "both hands",
+      "looking down",
+      "looking away",
+      "shy expression",
+      "quiet posture",
+      "granite planter",
+      "brick paving",
+      "bookstore entrance",
+      "glass window",
+      "green ivy",
+      "potted shrub",
+      "pedestrian plaza",
+      "station awning",
+      "streetlamp",
+      "daylight haze",
+      "soft sunlight",
+      "cool reflection",
+      "warm cool contrast",
+      "slice of life",
+      "daytime",
+      "candid",
       "shallow depth of field",
-      "nervous brave mood",
-      "quiet proud moment",
-      "slice of life daytime",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
@@ -70,6 +76,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits briefly on a low stone planter ledge outside a station bookstore, clutching the handles of a paper shopping bag while looking quietly down at her new books. A wooden release signboard, neat planter greenery, and the sunlit glass shop door anchor the midground. A peeking paper receipt, fallen ginkgo leaves, and pale paving tiles ground the street scene. Colorful magazine racks appear through the left window, while the open station plaza stretches rightward. Bright sunlight balances cool awning shade in a candid angled frame."
+    "animaCaption": "Seated neatly on the smooth stone ledge of a sunlit planter, she grips the handles of a small paper shopping bag firmly in both hands while looking down quietly at its edge. Neat brick paving meets broad glass bookstore windows framed by trailing green ivy and small potted shrubs. Shaded plaza awnings and crisp daytime shadows soften quietly across the peaceful pedestrian walkway. Warm afternoon sun balances cool blue glass reflections in a wide horizontal photograph with gentle background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "trailing green ivy",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glass storefront door",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "shaded plaza awning",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

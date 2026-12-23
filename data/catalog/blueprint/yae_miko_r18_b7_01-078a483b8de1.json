@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 38,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yae_miko_r18_b7_01",
     "title": "八重神子 · 神樱月夜的狐尾低语",
@@ -12,10 +12,10 @@
     "characterId": "yae_miko",
     "description": "鸣神大社大宫司的绝对戏谑。神子将红白相间的巫女服完全褪到腰间，粉色的狐耳高高竖起，五条毛茸茸的粉白狐尾在身后妖娆舒展。跨坐在你的腰间，那对傲人的丰满雪乳毫无保留地压下，紫水晶般的眸子里带着标志性的狡黠与浓郁的情欲，主动沉腰研磨——「若是不能让本宫司尽兴……明天的八重堂轻小说，就拿你的糗事当主角哦♪」",
     "location": "鸣神大社神樱树巅月夜石栏",
-    "action": "在神樱枝干石栏边与同伴并肩而坐，狐尾轻环身侧狡黠侧眸微笑",
+    "action": "优雅倚坐在神樱树旁的石栏边缘，轻晃手中小巧纸扇，嘴角微扬狡黠侧眸望向夜色樱瓣",
     "timeOfDay": "night",
     "lighting": "moonlight through the sacred sakura canopy",
-    "camera": "sweeping low night angle framing glowing sakura canopy and moon",
+    "camera": "横向宽幅唯美侧景，浅景深虚化前景垂落樱枝与远处灯火，冷银月光对比暖橙纸灯",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,36 +30,41 @@
       "open_clothes",
       "fox_ears"
     ],
-    "promptProse": "High beneath the luminous canopy of the sacred cherry tree at night, she sits gracefully perched beside a companion along the smooth curved stone railing overlooking mist-draped peaks. Her five soft pink fox tails curl playfully behind her as she leans close with a sly, knowing smile directed sideways toward the drifting blossom petals. A giant glowing pale moon hangs beyond gnarled ancient branches bursting with luminescent pink blossoms and hanging paper prayer charms. Floating violet spirit embers weave lazily through cool silver mist above distant vermilion shrine roofs far below. Radiant moonlight washes over falling sakura petals, balancing mystical teasing elegance with breathtaking high-altitude serenity.",
+    "promptProse": "She perches effortlessly along the mossy stone railing with one shoulder tilted back against a thick cherry trunk, holding a folded lacquered paper fan lightly between her fingers while glancing sideways with a playful, knowing smile toward drifting petals. Thick gnarled roots and weathered stone lanterns crowd the elevated terrace, softly blanketed in pale fallen sakura blossoms. Below the cliffside balustrade, layered wooden shrine eaves and faint glowing mountain paths fade into silver night mist. Lush arching branches loaded with luminous pale pink blooms spill downward across the upper frame, catching delicate breezes in the moonlight. Cool silvery moonlight mingles with warm amber lantern glow across the hilltop sanctuary, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sacred cherry tree",
+      "sakura tree",
       "moonlit night",
-      "curved stone railing",
-      "perched side by side",
-      "two people",
-      "soft pink fox tails",
-      "sly knowing smile",
-      "off-camera side gaze",
-      "luminescent sakura blossoms",
-      "gnarled ancient branches",
-      "giant pale moon",
-      "floating violet embers",
-      "paper prayer charms",
-      "mist-draped mountain peaks",
-      "distant vermilion shrine roofs",
+      "stone railing",
+      "lacquered fan",
+      "stone lantern",
       "falling petals",
-      "silvery moonlight",
-      "cool indigo fog",
-      "sweeping low angle",
-      "mystical serene mood",
-      "playful teasing elegance",
-      "high-altitude vista",
-      "soft petal bokeh",
-      "dreamy luminous glow",
-      "rich fantasy depth",
-      "intimate companionship",
-      "detailed night canopy",
-      "enchanting atmosphere"
+      "misty valley",
+      "shrine terrace",
+      "playful smile",
+      "perched gracefully",
+      "side gaze",
+      "cherry blossoms",
+      "silver moonlight",
+      "warm lantern glow",
+      "night breeze",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -94,7 +99,42 @@
       "upright ears"
     ],
     "identityProseOverride": "Yae Miko from Genshin Impact, with long pink hair tied low, violet eyes and fox ears held upright.",
-    "animaCaption": "Under the glowing sacred cherry tree on a moonlit night, she sits gracefully beside a companion along a curved stone railing high above misty valleys. Her soft pink fox tails sweep playfully as she turns her sly, calm smile toward drifting blossom petals. Gnarled luminous branches overhead scatter glowing petals across distant vermilion shrine rooftops and pale moonlight. Floating violet embers drift softly through cool night fog around ancient paper prayer charms. High-altitude quiet and enchanting moonlight wrap the pair in mystical elegance.",
-    "compositionIntent": "group"
+    "animaCaption": "A woman lounges gracefully against a mossy stone railing beneath a towering cherry tree at night, holding a closed lacquered fan steadily as she casts a playful sideways smile toward drifting petals. Pale fallen blossoms blanket the weathered granite terrace alongside a softly glowing stone lantern. Misty wooden shrine roofs rest far below the quiet cliffside perch while blossoming branches arch gently overhead. Cool silver moonlight contrasts enchantingly with warm amber lantern light across the blurred hilltop in candid wide framing.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing weathered stone lantern draped in pale petals",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a distant misty hillside dotted with tiny shrine lights",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a lush arching branch of moonlit pale pink sakura blossoms",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_royal_suite_silk_spread",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 17,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "furina_r18_royal_suite_silk_spread",
     "title": "芙宁娜 · 贵宾套房的深蓝缎榻",
@@ -15,7 +15,7 @@
     "action": "斜倚于深蓝缎面床榻间双腿屈膝侧拢，双手轻抱膝头，侧首静静凝望远处阳台外的星夜灯火",
     "timeOfDay": "夜晚",
     "lighting": "水晶吊灯余光与床边暖金烛台交错，勾勒出深蓝缎面褶皱与镀金雕花轮廓",
-    "camera": "略高斜侧宽景抓拍，浅景深突出床榻层次与远景阳台夜幕",
+    "camera": "竖构图床侧微仰中近景，柔焦浅景深虚化雕花床柱与阳台夜色，烘托宁静典雅的纵深",
     "mood": "华丽、宁静、柔和私密",
     "sceneTags": [
       "opera_house",
@@ -31,43 +31,45 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She leans sideways against thick navy bolsters on an ornate suite bed, drawing her knees gently to one side with arms loosely looped around them while gazing away toward the moonlit balcony doors. Deep sapphire satin sheets, carved gilded bedposts, and an embroidered bolster cushion frame the center of the mattress. A silver tray holding a crystal glass, scattered theater ticket stubs, and a brass candlestick rest haphazardly on the inlaid side table. Tall draped balcony doors open to distant harbor lights on the left, a tufted chaise lounge anchors the right corner, and tall damask wall panels recede into the background. Warm candlelight glints against deep indigo moonlight as sheer balcony drapes sway slowly, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She reclines gently against stacked pillows on the wide bed with knees drawn to one side, hugging her legs softly with both arms while looking away toward distant starry balcony lights. Above her, a grand carved mahogany canopy beam sweeps beneath vaulted gilded ceiling moldings. On the bottom left, deep navy satin sheets ripple across the corner of the mattress in liquid moonlight sheen. On the bottom right, a tasseled velvet bolster cushion rests cleanly against the curved footboard panel. Cool silver starlight pouring from the balcony balances faint warm sconce glow from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
+      "1girl",
+      "solo",
+      "reclining",
+      "on bed",
       "hugging knees",
+      "sideways",
       "looking away",
-      "looking out balcony",
-      "sapphire bedding",
+      "contemplative",
+      "night",
+      "royal suite",
+      "carved canopy",
+      "gilded molding",
+      "navy bedding",
       "satin sheets",
-      "gilded bedpost",
-      "navy bolsters",
-      "tasseled cushion",
-      "silver tray",
-      "crystal glass",
-      "brass candlestick",
-      "paper ticket stubs",
-      "inlaid side table",
-      "balcony doors",
-      "tufted chaise lounge",
-      "damask wall panel",
-      "royal suite interior",
-      "distant harbor lights",
-      "warm candlelight",
-      "indigo moonlight",
-      "swaying curtains",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic lighting",
-      "atmospheric shadows"
+      "velvet bolster",
+      "plush pillows",
+      "starlight",
+      "moonlight sheen",
+      "warm sconce",
+      "warm cool contrast",
+      "elegant interior",
+      "quiet atmosphere",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft shadows",
+      "fine grain",
+      "refined mood"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -79,39 +81,39 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She reclines diagonally against navy bolsters on a grand bed, hugging her tucked knees while looking away toward the open balcony doors. Sapphire satin bedding, gilded bedposts, and tasseled cushions anchor the foreground and center. A silver tray with a crystal glass, stray paper tickets, and a brass candlestick clutter the side table. Draped balcony doors frame distant lights on the left, a tufted chaise sits on the right, and damask panels cover the back wall. Golden candlelight contrasts with indigo night tones as curtains drift gently, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "A serene vertical composition frames her reclining sideways on a grand bed, arms loosely hugging her bent knees as she gazes out toward distant starry balcony lights. Carved dark wood canopy framing and gilded ceiling moldings span the upper edge in soft dim light. Along the bottom, rumpled navy satin bedding gleams on the left while a velvet bolster cushion anchors the right edge. Cool silvery moonlight meets subtle warm wall sconce light, rendered with a candid vertical angle and blurred background.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.86,
-      0.72
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ornate side table with silver tray and brass candlestick",
+        "caption": "carved dark wooden canopy beam overhead",
         "bbox": [
-          0.46,
-          0.73,
-          0.85,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "tall balcony doors with swaying sheer drapes and night lights",
+        "caption": "deep navy satin sheets rippling gently",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.82,
-          0.25
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "carved gilded bedpost and stacked navy cushions",
+        "caption": "tasseled velvet bolster pillow on mattress",
         "bbox": [
-          0.12,
-          0.22,
-          0.56,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "asia_cotton_nightdress_window_starry_whisper",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2770,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asia_cotton_nightdress_window_starry_whisper",
     "characterId": "asia_argento",
     "outfitId": "pure_cotton_frilled_nightdress",
-    "title": "爱西亚 · 星空窗畔纯棉睡裙的纯白祈愿",
+    "title": "爱西亚 · 星空窗畔的静谧祈愿",
     "category": "High School DxD",
     "description": "夜幕繁星闪烁，爱西亚穿着柔软的纯白荷叶边棉质长睡裙倚在卧房窗棂边，双手交握抵在胸前，月光将她镀上一层朦胧的银白光晕。",
-    "recommendedSize": "832x1216",
-    "location": "月光清辉下的卧室窗前",
-    "action": "侧立窗前轻合双眼默祷，夜风拂过纯白裙摆与金发，随后缓缓睁开含情碧眸",
+    "recommendedSize": "1536x960",
+    "location": "月光清辉洒满的安静卧室白色木框窗台旁",
+    "action": "安静坐在铺着软垫的窗边低矮木凳上，双手轻合搁在膝头一本微厚的小型精装祈祷册上，微垂眼帘静谧祈愿",
     "timeOfDay": "夜深",
     "lighting": "满月清冷银辉与窗外繁星点点，房间内仅有微弱小夜灯",
-    "camera": "中景侧身微仰，突出轻柔棉质与纯真身段",
+    "camera": "横构图平视柔和取景，清亮月光透窗洒下柔美银蓝光晕",
     "mood": "纯洁深情，宁静动人",
-    "promptProse": "Asia Argento stands in the quiet solitude of her bedroom late at night, positioned by an open wooden window framed in starry darkness. She wears a soft pure-white ruffled cotton nightdress that catches the gentle midnight breeze. With hands clasped gently against her chest in quiet prayer, she opens her emerald eyes to look into the night, her golden hair glowing faintly under pale lunar radiance.",
+    "promptProse": "She sits serenely on a cushioned timber stool beside the tall window frame, resting both clasped hands gently atop a small closed clothbound book in her lap while lowering her peaceful gaze off-camera toward the faint floor light. Clear mullioned glass opens onto a tranquil midnight sky speckled with crisp stars and drifting pale cloud wisps. Soft ivory linen curtains sway imperceptibly inside the cool evening draft along the sill. Quiet pale plaster walls and smooth floorboards enclose the humble bedside corner with gentle warmth. Cool silvery moonlight contrasts softly with a tiny amber taper glow from a distant shelf, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "white cotton nightdress",
-      "ruffled hem",
-      "hands clasped",
-      "praying",
-      "standing by window",
-      "starry night",
-      "full moon",
-      "silver moonlight",
-      "gentle breeze",
-      "fluttering fabric",
-      "pensive gaze"
+      "sitting",
+      "wooden stool",
+      "closed book",
+      "clasped hands",
+      "serene expression",
+      "looking away",
+      "off-camera gaze",
+      "window",
+      "starry sky",
+      "ivory curtain",
+      "plaster wall",
+      "floorboards",
+      "bedroom",
+      "indoor",
+      "night",
+      "moonlight",
+      "cool silver light",
+      "warm amber glow",
+      "lighting contrast",
+      "peaceful",
+      "quiet mood",
+      "candid",
+      "humble interior",
+      "soft shadows",
+      "gentle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing beside the open bedroom window, Asia murmurs a quiet prayer under the silver glow of the starry moonlit sky.",
+    "animaCaption": "Seated quietly on a cushioned wooden stool beside the window, she rests her clasped hands over a small closed clothbound book in her lap while looking peacefully off-camera. Tall mullioned glass reveals a calm starry night sky framed by softly drifting ivory curtains. Smooth pale floorboards and matte plaster walls give the bedroom corner serene simplicity. Cool silvery moonlight balances a faint warm amber glow across the room, photographed candidly with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall white-painted mullioned bedroom windowpane",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a softly billowing ivory linen side curtain",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a tiny warm ceramic candle dish on a shelf",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

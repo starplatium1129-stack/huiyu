@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_art_room_pencil_gaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2033,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "school_blazer",
@@ -78,28 +78,28 @@
       {
         "caption": "cluttered wooden drawing desk with fresh sketch sheet",
         "bbox": [
-          0.58,
-          0.04,
-          0.99,
-          0.94
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "glass jars filled with paintbrushes and pencils",
+        "caption": "glass jars filled with paintbrushes",
         "bbox": [
-          0.42,
-          0.72,
+          0.16,
           0.68,
-          0.92
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "tall sunset-lit studio window casting amber beams",
         "bbox": [
-          0.02,
-          0.02,
-          0.56,
-          0.3
+          0.16,
+          0.01,
+          0.55,
+          0.24
         ]
       }
     ]

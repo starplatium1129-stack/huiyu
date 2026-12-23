@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1687,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_03",
-    "title": "橘美花莉 · 摄影工作室更衣间的午后小憩",
+    "title": "摄影工作室的午后小憩",
     "category": "更衣事故",
     "characterId": "tachibana_mikari",
     "description": "午后的摄影工作室准备区光线柔和，她轻撑在摆满道具与灯架的木桌边微微喘息，目光带着一丝慌乱与害羞望向桌面。",
     "location": "午后柔和光线下的摄影工作室准备区",
-    "action": "单手轻撑摄影工作室长桌边缘微微前倾，目光带着害羞与局促垂落向桌上的反光板与色卡。",
+    "action": "单手轻撑摄影工作室长桌边缘微微前倾，目光带着害羞与安静垂落向桌上的反光板与色卡。",
     "timeOfDay": "afternoon",
     "lighting": "侧方大型柔光箱倾泻均匀柔和白光，与背景昏暗器材区形成清澈层次",
-    "camera": "略低斜侧构图，借前景三脚架与柔光伞边缘自然取景",
+    "camera": "竖屏略低斜侧抓拍，借前景三脚架与柔光伞边缘自然取景，浅景深。",
     "mood": "微慌娇憨、工作间歇、柔和光影",
     "sceneTags": [
       "dressing_malfunction",
@@ -32,37 +32,41 @@
       "brown_hair",
       "pink_eyes"
     ],
-    "promptProse": "She leans forward resting one slender palm against a white studio prep table inside a photography booth, glancing shyly sideways toward a folded silver reflector disc resting beside a plastic handheld mirror. A coiled black power cable snakes beside a ceramic coffee cup, a wireless camera trigger, and a neat stack of glossy printed test shots. Strips of bright yelgaffer tape mark floor angles near the desk leg, a capped marker pen lies slanted over an annotated schedule sheet, and stray dust floats inside the studio lamp beam. Dark hanging backdrop rolls and heavy steel light rests frame the left side in muted slate shadow, while a large translucent diffuser panel on the right glows with crisp afternoon skylight. Soft balanced studio illumination fades smoothly into dim backstage corners as faint paper curls move lightly, captured from a candid low oblique angle.",
+    "promptProse": "She leans slightly forward beside a wide studio prep table, steadying one palm against the matte white rim while directing her shy calm eyes downward toward a folded reflector disc and color calibration card. High above, tall matte gray warehouse ceilings suspend heavy lighting trusses beside diffused octagonal softbox fixtures. Along the mid-left side, slender black aluminum tripod legs stand neatly beside the curved pale fabric edge of a photography umbrella. Across the lower left and bottom edge, pale seamless concrete studio flooring captures crisp soft daylight beside coiled black power cables. Neutral bright afternoon studio light balances cool metal equipment shadows in a vertical candid angle with clean shallow depth of field.",
     "promptTokens": [
-      "leaning on studio table",
-      "off-camera gaze",
-      "looking at reflector disc",
-      "white studio prep table",
-      "silver reflector disc",
-      "handheld plastic mirror",
-      "wireless camera trigger",
-      "glossy test print stack",
-      "ceramic coffee cup",
-      "yellow gaffer floor tape",
-      "annotated schedule sheet",
-      "hanging backdrop rolls",
-      "heavy steel light rests",
-      "translucent diffuser panel",
-      "coiled power cables",
-      "soft balanced studio light",
-      "dim backstage shadows",
-      "floating studio dust",
-      "shy flustered mood",
-      "behind-the-scenes calm",
-      "low oblique angle",
-      "candid studio framing",
-      "shallow depth of field",
+      "vertical composition",
       "photo background",
-      "crisp commercial clarity",
-      "modern workspace clutter"
+      "blurred background",
+      "shallow depth of field",
+      "photo studio",
+      "prep table",
+      "reflector disc",
+      "color card",
+      "tripod legs",
+      "light umbrella",
+      "softbox fixture",
+      "lighting truss",
+      "concrete floor",
+      "power cables",
+      "leaning forward",
+      "hand on table",
+      "downward gaze",
+      "candid framing",
+      "neutral daylight",
+      "cool metal",
+      "creative space",
+      "soft bokeh",
+      "quiet break",
+      "modern studio",
+      "clean lines",
+      "diffused glow",
+      "orderly gear",
+      "calm moment",
+      "bright interior",
+      "subtle mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,39 +79,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans lightly on one palm against a white studio prep table, glancing shyly toward a silver reflector disc resting nearby. A coiled cable, ceramic coffee cup, wireless trigger, and stacked glossy test prints crowd the clean surface. Yellow gaffer tape marks the dark floor, a marker pen crosses a schedule sheet, and soft dust gleams in lamp light. Hanging backdrop rolls and steel rests anchor the left shadow while a glowing diffuser panel fills the right. Smooth studio light contrasts gently with dim backstage recesses, framed from a candid low diagonal angle.",
+    "animaCaption": "Resting one hand on the smooth smooth white studio table edge, she looks shyly downward toward a flat reflector and printed color card. High matte warehouse ceilings overhead carry dark metal lighting rigs and wide softboxes. Slim aluminum tripod legs stand cleanly beside a translucent umbrella along the left side. Smooth pale studio concrete gleams softly below beside neatly coiled equipment cords. Bright diffused daylight balances cool studio gear shadows in a tidy vertical frame.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "large glowing translucent diffuser panel lighting the right studio edge",
+        "caption": "tall matte warehouse ceiling carrying wide octagonal softbox fixture",
         "bbox": [
-          0.06,
-          0.68,
-          0.68,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hanging dark backdrop rolls and steel light rests along the left wall",
+        "caption": "slender black aluminum tripod stand supporting translucent light umbrella",
         "bbox": [
-          0.06,
-          0.02,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "folded matte silver circular reflector disc resting on white desk",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.26
+          0.28
         ]
       },
       {
-        "caption": "stack of glossy test prints and coffee cup on the white prep table",
+        "caption": "smooth pale gray concrete studio floor holding coiled black cable",
         "bbox": [
-          0.6,
-          0.56,
           0.88,
-          0.86
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

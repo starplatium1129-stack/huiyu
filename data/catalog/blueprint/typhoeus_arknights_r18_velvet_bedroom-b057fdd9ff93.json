@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_r18_velvet_bedroom",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19091,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "typhoeus_arknights_r18_velvet_bedroom",
     "characterId": "typhoeus_arknights",
     "title": "提弗洛斯 · 暖灯卧榻的静夜微光",
     "category": "成人",
-    "action": "安静跪坐在铺着软毯的床铺边缘，双手轻搭在身前柔软织物上，视线偏往右侧暖灯与窗外夜色",
+    "action": "安静跪坐在铺着软毯的床铺边缘，双手轻搭在身前柔软织物上，视线偏往右侧暖灯与窗外夜色。",
     "location": "现代温馨私密卧房，深色丝绒靠背、暖色床头灯与浅灰木地板",
     "timeOfDay": "深夜",
     "lighting": "琥珀色床头小灯渲染出温暖舒适的主光区，远处角落保留沉静灰蓝暗部",
-    "camera": "略高角度四分之三广角取景，柔焦浅景深",
+    "camera": "竖构图略高斜侧近景，柔焦浅景深烘托深色靠背与暖灯氛围",
     "mood": "柔暖、安静、私密、松弛",
     "adult": true,
     "sampleRating": "R15",
     "description": "基地暖灯点缀的私密卧房里，她跪坐在柔软床榻边缘，侧首静望床头暖橘色玻璃灯罩下的光晕。",
     "outfitId": "plum_velvet_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",
@@ -32,69 +32,74 @@
       "sensual"
     ],
     "promptTokens": [
-      "kneeling",
-      "on bed edge",
+      "1girl",
+      "solo",
+      "kneeling on bed",
+      "hands on blanket",
       "looking to the side",
-      "bedroom",
-      "velvet pillows",
-      "soft blanket",
-      "walnut nightstand",
-      "amber bedside lamp",
-      "glass lamp shade",
-      "ceramic teacup",
-      "folded linen cloth",
-      "leather journal",
-      "pen",
-      "glass jar",
-      "dark curtains",
-      "narrow window",
-      "plaster wall",
-      "upholstered bench",
-      "warm amber glow",
-      "muted indigo shadows",
-      "cozy atmosphere",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "calm serene gaze",
+      "modern private bedroom",
+      "dark velvet headboard",
+      "soft woven throw",
+      "warm bedside lamp",
+      "brushed brass fixture",
+      "matte plaster wall",
+      "floor length drapes",
+      "midnight window sky",
+      "layered linen bedcover",
+      "pale gray oak floor",
+      "indirect ceiling glow",
+      "warm amber light",
+      "cool slate night",
+      "intimate quiet mood",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft night bokeh",
+      "restful atmosphere",
+      "modern cozy interior",
+      "gentle shadows"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels gracefully near the cushioned edge of a plush bed layered with deep plum velvet pillows, looking off to the side toward a warm glowing amber bedside lamp. A compact walnut nightstand displays a faceted glass lamp shade, a ceramic saucer holding a cooled teacup, and a neatly folded linen cloth. A slim leather journal with a pen tucked inside, a small glass jar of balm, and a soft blanket corner bunched near her feet add understated domestic clutter. Tall dark curtains frame a narrow city window on the left wall, while matte plaster paneling and a low upholstered bench sit softly out of focus in the right background. Cozy amber lamplight pools warmly against muted cool indigo shadows as curtain hems drift slightly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
-    "animaCaption": "She kneels near the edge of a plush bed with velvet pillows, looking aside at a warm amber bedside lamp. A walnut nightstand holds the faceted glass lamp, a ceramic teacup on a saucer, and a folded linen cloth. A leather journal with pen, a glass jar, and a soft blanket near her feet add quiet clutter. Dark curtains frame a left window, while plaster paneling and a low bench fill the right background. Warm lamplight meets muted cool shadows as curtains shift in a slightly elevated three-quarter view, candid wide shot.",
+    "promptProse": "She kneels composedly along the cushioned edge of the bed draped in a soft woven throw, resting both hands lightly upon the textured fabric before her while gazing calmly sideways toward the warm bedside lamp and dim night window. Overhead, a tall dark velvet upholstered headboard rises smoothly against matte greige plaster under soft indirect amber ceiling wash. Along the flanks, a sleek brushed brass bedside lamp glows gently beside heavy floor-length drapes parting slightly toward deep midnight sky. Across the lower corners, neat layered linen bedcovers meet smooth pale gray oak floorboards steeped cleanly in muted evening shadows. Warm golden lamp illumination balances cool slate twilight tones across the serene suite, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Kneeling calmly near the edge of a plush modern bed at night, she rests both hands softly over the woven throw gazing sideways toward a warm bedside lamp. A tall dark velvet headboard spans the upper wall under soft amber glow. Lower corners frame layered linen bedding beside pale gray oak floorboards below. Warm intimate lamplight contrasts gently against cool midnight window tones in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.15,
-      0.25,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Walnut nightstand with glowing amber faceted glass lamp",
+        "caption": "tall dark velvet headboard rising against matte plaster wall",
         "bbox": [
-          0.42,
-          0.74,
-          0.78,
-          0.95
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Dark pleated curtains framing narrow night window",
+        "caption": "layered textured linen bedding draped smoothly along bed edge",
         "bbox": [
-          0.04,
-          0.02,
-          0.56,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "Low upholstered bench softly blurred along wall",
+        "caption": "pale gray oak floorboards steeped in dim evening shadow",
         "bbox": [
-          0.68,
-          0.04,
-          0.9,
-          0.25
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

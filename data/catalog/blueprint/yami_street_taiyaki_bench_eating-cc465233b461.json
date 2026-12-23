@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yami_street_taiyaki_bench_eating",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1219,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在木质长凳上双手捧住纸袋包着的鲷鱼烧，低头小口品尝。",
-    "camera": "略高斜侧抓拍视角，沿长凳延伸方向构图，保留街景纵深",
+    "action": "安静坐在路边木质长凳上，双手稳稳捧住纸袋包着的温热鲷鱼烧，低头小口品尝露出满意神情",
+    "camera": "横向宽幅街景侧拍，浅景深虚化前景行人轮廓与招牌光晕，暖金夕阳对比街荫冷蓝",
     "category": "日常萌趣",
     "characterId": "golden_darkness",
     "coverageTags": [
@@ -20,36 +20,41 @@
     "mood": "惬意温暖、日常松弛、安静满足",
     "negativeTokens": [],
     "outfitId": "gothic_dress",
-    "promptProse": "She sits neatly on a weathered wooden street bench with her shoulders relaxed, looking down intently as both hands cradle a warm taiyaki wrapped in crisp brown paper. A small canvas shopping bag rests beside her on the slats next to a half-finished carton of iced tea with its plastic straw bent slightly. Crumbled pastry flecks dot the folded napkin edge, a printed street receipt peeks out of the paper wrap, and fallen ginkgo leaves gather near the bench legs. Warm storefront awnings and potted ferns line the left sidewalk while the right background opens onto a lively pedestrian shopping arcade with distant blurred figures and glowing signage. Late-afternoon sunlight slants beneath the canopy to cast golden patches across shaded pavers as passersby drift in soft motion, framed from a candid oblique side angle.",
+    "promptProse": "She sits neatly perched on the warm slatted wooden bench with her knees together, holding a warm fish-shaped taiyaki pastry wrapped in a small paper wrapper securely with both hands as she bows slightly to take a quiet bite. Clean gray paving stones stretch along the lively shopping promenade beside a potted planter box and sleek iron streetlamp. Across the distant lane, softly blurred shop awnings glow warmly in late afternoon sun, casting long angled shadows across the pavement. Overhead power lines and faint paper festival streamers sway lightly against a crisp pale sky turning soft peach near the horizon. Warm amber sunlight bathes the treat against cool slate shade behind the bench, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden bench",
+      "shopping street",
+      "wooden bench",
+      "taiyaki pastry",
+      "paper wrapper",
+      "eating quietly",
+      "paved walkway",
+      "planter box",
+      "iron streetlamp",
+      "blurred storefronts",
+      "afternoon sun",
+      "overhead cables",
+      "looking down",
+      "content expression",
+      "peach sky",
+      "casual stroll",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
       "off-camera gaze",
-      "looking down at snack",
-      "holding warm taiyaki",
-      "brown paper wrapper",
-      "canvas tote bag",
-      "iced tea carton",
-      "paper napkin crumbs",
-      "fallen ginkgo leaves",
-      "shopping street arcade",
-      "storefront awnings",
-      "potted sidewalk ferns",
-      "weathered brick pavement",
-      "blurred street signs",
-      "warm afternoon sunlight",
-      "dappled canopy shade",
-      "soft motion blur",
-      "gentle breeze",
-      "oblique side angle",
-      "candid street framing",
-      "natural depth of field",
+      "blurred background",
       "photo background",
-      "cozy everyday mood",
-      "peaceful afternoon",
-      "realistic street details",
-      "warm golden highlights",
-      "nostalgic urban vibe",
-      "slice of life"
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,6 +71,41 @@
     "timeOfDay": "下午",
     "title": "金色暗影 · 商店街长凳的鲷鱼烧美味",
     "compositionIntent": "group",
-    "animaCaption": "She sits quietly on a wooden bench, gazing down as both hands hold a warm taiyaki tucked in brown paper. A small tote bag and an iced tea carton with a bent straw rest beside her on the slats. Pastry crumbs gather on a napkin, a receipt peeks from the wrapper, and fallen leaves collect under the bench. Storefront awnings and potted plants frame the left while a sunlit shopping street with blurred silhouettes recedes to the right. Slanted afternoon sun contrasts with cool arcade shade as distant pedestrians pass gently, captured from a candid angled perspective."
+    "animaCaption": "A woman sits peacefully on a wooden street bench along a sunny shopping promenade, holding a paper-wrapped taiyaki pastry carefully in both hands as she leans down to take a gentle bite. Clean paved flagstones run past a neat wooden planter box and slender iron lamp post. Blurred warm storefronts and softly swaying overhead cables stretch down the afternoon lane under a pale peach sky. Golden sunlight highlights the calm moment against cool shaded pavement in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sleek dark iron streetlamp beside softly blurred awnings",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a rectangular cedar planter box lined with leafy shrubs",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a pale peach afternoon sky crossed by thin utility cables",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

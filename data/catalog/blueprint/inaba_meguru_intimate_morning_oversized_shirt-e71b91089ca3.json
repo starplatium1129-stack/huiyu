@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_morning_oversized_shirt",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2001,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "morning_white_shirt",
@@ -12,80 +12,93 @@
     "title": "因幡巡 · 晨光微曦的厨房咖啡香",
     "category": "私密温存",
     "description": "清晨刚从浴室走出，巡身上套着明显大了一号的纯白衬衫。宽大的衣领自然滑落在一侧肩头，露出白皙小巧的锁骨。她手拿着毛巾慢慢擦拭着湿漉漉的发梢，迎着厨房飘来的热咖啡香气侧过头，眼眸里漾着纯粹的依恋与微红的耳尖。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光柔和洒入的安静厨房走廊与木质吧台旁",
     "action": "微倚在厨房木质吧台边，一手轻拢尚带潮气的微湿发梢，迎着飘来的热咖啡香气轻轻侧头闭眼微笑",
     "timeOfDay": "morning",
     "lighting": "bright airy morning daylight",
-    "camera": "warm sunlit kitchen corridor framing angled past a steaming ceramic mug toward golden morning window light",
+    "camera": "竖屏偏右逆光暖拍，百叶窗晨光勾勒咖啡白雾与发梢光泽",
     "mood": "温存与动情",
-    "promptProse": "She leans comfortably beside a sunlit wooden kitchen counter inside a quiet apartment early in the morning. One hand lifts softly to gather damp ends of hair near her shoulder while her opposite palm rests warmly beside the edge of the timber countertop. Turning her head sideways toward the gentle curling steam of a freshly poured mug, she closes her eyes partway in a peaceful morning smile. A ceramic coffee dripper, glass carafe, tiled backsplash, and potted kitchen herbs frame the calm domestic corridor. Crisp golden dawn sunlight pours through the kitchen window, illuminating floating steam and warming her profile softly.",
+    "promptProse": "She leans gently beside a sunlit wooden kitchen counter with one hand gathering slightly damp hair near her shoulder, head tilted sideways with eyes softly shut in a serene smile as warm coffee aroma drifts nearby. High overhead, crisp white painted beams hold a simple glass hanging lamp bathed in fresh morning brightness. Along the left side, soft golden sunbeams slice cleanly through angled window blinds behind a steaming glass carafe. Across the lower edge, a honeyed oak breakfast counter frames a warm ceramic mug reflecting bright window highlights. Airy golden morning light blends smoothly with cool shaded tile corners in a gentle vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "leaning on counter",
-      "touching damp hair",
-      "soft smile",
-      "eyes half-closed",
-      "side view",
+      "indoors",
+      "kitchen counter",
       "morning",
-      "quiet kitchen",
-      "wooden countertop",
-      "steaming coffee mug",
-      "coffee dripper",
-      "glass carafe",
-      "tiled backsplash",
-      "potted herbs",
-      "golden sunlight",
-      "rising steam",
-      "warm highlights",
-      "soft shadows",
-      "domestic calm",
-      "cozy atmosphere",
-      "corridor framing",
-      "three-quarter view",
+      "glass coffee carafe",
+      "steam",
+      "ceramic mug",
+      "honey oak counter",
+      "window blinds",
+      "white ceiling beam",
+      "glass lamp",
+      "sunbeams",
+      "leaning",
+      "touching hair",
+      "eyes closed",
+      "soft smile",
+      "warm coffee mood",
+      "golden morning light",
+      "cool tile shadow",
       "shallow depth of field",
-      "fresh morning mood",
-      "warm palette",
-      "photo background"
+      "airy warmth",
+      "cozy home",
+      "candid framing",
+      "wood grain",
+      "peaceful start",
+      "soft glow",
+      "no text"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a quiet sunlit kitchen corridor early in the morning, she leans casually against the warm wooden countertop. One hand lightly touches damp strands of hair near her shoulder as she tilts her head toward a steaming mug of fresh coffee. Her eyes soften into a relaxed, contented smile bathed in the cozy morning aroma. A ceramic pour-over dripper, glass carafe, and small potted herbs rest cleanly along the counter. Bright golden morning rays shine across the tiled wall and trace delicate light along her hair.",
+    "animaCaption": "She rests comfortably against a warm oak kitchen counter bathed in early morning sun, gathering damp strands of hair gently with one hand while smiling with closed eyes toward drifting coffee aroma. White painted ceiling beams and a glass lamp anchor the upper frame, while slatted window blinds soften golden light across a steaming carafe on the left. A warm ceramic mug grounds the smooth wooden counter below. Fresh morning sunshine meets soft interior shadow in an inviting vertical portrait with blurred background.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
+      0.19,
       0.3,
-      0.88,
-      0.64
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden kitchen counter with steaming coffee mug",
+        "caption": "sunlit white painted kitchen beam beside a hanging glass lamp",
         "bbox": [
-          0.54,
-          0.04,
-          0.96,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic coffee dripper and glass carafe",
+        "caption": "glass coffee carafe steaming gently near sunlit window blinds",
         "bbox": [
-          0.46,
+          0.21,
+          0.01,
           0.64,
-          0.72,
-          0.86
+          0.28
         ]
       },
       {
-        "caption": "small potted herbs near sunlit window",
+        "caption": "warm ceramic coffee mug resting along a smooth wood counter",
         "bbox": [
-          0.18,
-          0.72,
-          0.48,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "honeyed oak breakfast counter catching golden morning dust",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

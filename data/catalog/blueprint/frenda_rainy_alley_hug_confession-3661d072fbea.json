@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_rainy_alley_hug_confession",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2306,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "frenda_rainy_alley_hug_confession",
     "characterId": "frenda_seivelun",
@@ -12,81 +12,92 @@
     "title": "芙兰达 · 雨天屋檐下的倚栏小憩",
     "category": "现代日常",
     "description": "夕照与暴雨交织的窄巷屋檐下，她轻吐一口气侧倚在微湿木柱边，低头看向脚边收起的彩色雨伞与积水倒影，雨滴沿铁皮檐角连成水帘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "狭窄店铺屋檐下的雨天黄昏都市小巷",
     "action": "肩背倚靠在木质店柱旁微微前倾，双手轻收指尖雨水，目光垂向屋檐外碎裂的水洼",
     "timeOfDay": "sunset",
     "lighting": "夕阳余晖穿破云层染暖巷尾湿墙，檐下冷灰蓝阴凉与水珠反光层次分明",
-    "camera": "略低侧斜宽幅取景，沿湿漉石板小巷拉出雨幕纵深",
+    "camera": "竖构图偏左平拍，人物倚靠左侧木柱，右侧延伸雨帘与湿巷倒影，底部水洼虚化",
     "mood": "心跳、雀跃、雨天傍晚的青涩温情",
-    "promptProse": "She leans her shoulder against a weathered wooden pillar under narrow shop eaves during a heavy sunset shower, looking downward toward splashing puddles while resting both hands loosely together near her side. A closed wet umbrella leans against a stacked blue plastic delivery crate beside a glowing vintage storefront sign. Scattered soggy leaflets, dripping drainpipe water, and dark damp stone seams clutter the narrow sheltered walkway near her feet. Shuttered storefronts and hanging cloth banners edge the left wall, while a rain-blurred narrow alley glows amber under low sunset clouds on the right. Warm apricot dusk light breaks across cool slate rain shadows as droplets stream rapidly off rusted metal eaves, captured in a low-angle candid wide shot.",
+    "promptProse": "She leans her shoulder gently against a damp wooden shop pillar under the eaves, leaning forward slightly to shake cool raindrops off her fingertips while gazing softly downward at rippling puddles beyond the roof edge. Overhead, corrugated tin awnings drip steady silver rain threads beneath heavy blue-violet dusk clouds fading over narrow rooftops. Along the right side, wet tiled alley walls catch blurry amber glow echoing down the quiet glistening lane. Below, rain-darkened asphalt pools reflect shattered neon gold around curved curbstone ripples. Warm amber storefront glow contrasts richly against cool steel-blue rain dusk in a candid vertical off-center angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
+      "1girl",
+      "solo",
+      "leaning",
       "looking down",
       "off-camera gaze",
-      "wooden shop pillar",
-      "narrow shop eaves",
-      "rainy city alley",
-      "closed wet umbrella",
-      "blue plastic crate",
-      "vintage storefront sign",
-      "splashing puddles",
-      "soggy leaflets",
-      "dripping drainpipe",
-      "damp stone walkway",
-      "shuttered storefronts",
-      "rusted metal eaves",
-      "falling rain streaks",
-      "sunset clouds",
-      "warm apricot light",
-      "cool slate shadows",
-      "wet reflections",
-      "transient rain",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field",
-      "moody dusk",
+      "raindrops",
+      "wet hands",
+      "pensive mood",
+      "rainy day",
+      "dusk",
+      "narrow alley",
+      "wooden pillar",
+      "tin awning",
+      "falling rain",
+      "puddle reflection",
+      "wet asphalt",
+      "tiled wall",
+      "amber storefront glow",
+      "cool blue rain",
+      "warm-cool contrast",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "urban shelter"
+      "vertical composition",
+      "realistic texture",
+      "quiet mood",
+      "city lane",
+      "evening"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against a weathered wooden pillar under narrow shop eaves in heavy sunset rain, looking down toward splashing puddles with her hands relaxed near her side. A closed wet umbrella rests beside a blue plastic crate and a glowing shop sign. Soggy leaflets, a dripping drainpipe, and damp stone seams clutter the walkway. Shuttered storefronts line the left while a rain-blurred alley glows amber right. Warm dusk light clashes against cool rain shadows as water streams off eaves, framed in a low-angle candid wide shot.",
+    "animaCaption": "A pensive young woman leans against a damp wooden shop pillar beneath an awning during a rainy dusk, gently flicking droplets from her fingertips while gazing down at rippling alley puddles. Corrugated tin shop eaves drip steady silver rain threads beneath heavy dusk clouds overhead. Wet ceramic alley tiles glow faintly amber on the right above dark rain-slick asphalt puddles below. Warm amber glow balances cool slate-blue rain light in a candid vertical angle with shallow bokeh.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "closed wet umbrella leaning beside a blue plastic delivery crate",
+        "caption": "corrugated tin shop awning dripping silver raindrops at dusk",
         "bbox": [
-          0.56,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rain-slick ceramic tiled alley wall reflecting faint warm amber glow",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.89,
-          0.88
+          0.99
         ]
       },
       {
-        "caption": "warm glowing vintage shopfront sign under dark metal eaves",
+        "caption": "curved concrete curbstone glistening beside steady gutter runoff",
         "bbox": [
-          0.12,
-          0.04,
-          0.42,
-          0.28
-        ]
-      },
-      {
-        "caption": "bright puddle reflecting sunset sky along the narrow stone curb",
-        "bbox": [
-          0.76,
           0.66,
-          0.94,
-          0.96
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark rain-rippled asphalt puddle shimmering with shattered golden light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

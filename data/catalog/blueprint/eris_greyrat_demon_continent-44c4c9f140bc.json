@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_demon_continent",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 475,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单膝蹲伏在赤红巨石阴影下，右手紧握腰侧短剑剑柄，侧头警惕望向荒野远方",
     "camera": "略低的四分之三广角取景，拉开赤红荒漠、巨石与苍穹的开阔纵深",
@@ -76,7 +76,7 @@
         ]
       },
       {
-        "caption": "travel canteen and coiled rope on cracked gravel",
+        "caption": "travel canteen",
         "bbox": [
           0.64,
           0.66,

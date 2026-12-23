@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_school_hallway",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 959,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "轻靠在走廊采光窗台边缘，双臂抱着摊开的课本与笔记本，低头静静浏览字行",
-    "camera": "沿走廊纵深拉开的斜向远景构图，留出明亮的透视引导线",
+    "camera": "沿走廊纵深拉开的斜向竖屏抓拍，留出明亮透视引导线",
     "category": "现代校园",
     "characterId": "kurokawa_akane",
     "coverageTags": [
@@ -20,37 +20,40 @@
     "mood": "安静优雅、专注克制",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "She leans gracefully against a sunlit wooden windowsill along a quiet school hallway, cradling an open hardcover textbook in her arms while gazing down off-camera across the handwritten pages. A sliding aluminum window frame, a row of pale ceramic potted plants, and the polished floor edge define the foreground and midground. Everyday details include a clipped plastic bookmark tab, faint chalk dust on the sill ledge, and a neatly stacked pair of spare notebooks resting beside her elbow. On the left stretch tall glass panes revealing leafy courtyard trees, on the right line closed classroom sliding doors, and behind her recedes the sunlit corridor vanishing point. Bright afternoon sunbeams cut diagonally across cool hallway shadows as faint dust motes drift in the light, framed from a candid diagonal wide angle.",
+    "promptProse": "She leans gently beside the sunlit windowsill with her arms cradling an open notebook and textbook, lowering her head slightly to read neat handwritten notes and printed chapter lines off-camera. Above her stretch clean white ceiling panels lined with unlit fluorescent light fixtures running down the corridor. Along the left side open tall aluminum-framed school windows revealing lush sunlit green treetops beneath a bright clear afternoon sky. Below her shine waxed wooden corridor floorboards cut by sharp cool geometric window shadows. Bright natural window glare meets warm interior wood tones in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against windowsill",
-      "holding open textbook",
-      "off-camera gaze",
-      "looking down at book",
-      "japanese school hallway",
-      "wooden windowsill",
-      "sliding glass windows",
-      "potted plants",
-      "classroom sliding doors",
+      "1girl",
+      "solo",
+      "leaning",
+      "holding textbook",
+      "open notebook",
+      "looking down",
+      "reading quietly",
+      "school hallway",
+      "windowsill",
+      "tall windows",
+      "aluminum frames",
+      "green treetops",
+      "bright afternoon sky",
+      "white ceiling panels",
+      "fluorescent fixtures",
       "polished wood floor",
-      "spare notebooks",
-      "courtyard trees",
-      "afternoon sunlight",
-      "diagonal window shadows",
-      "dust motes",
-      "depth of field",
-      "vanishing point perspective",
-      "wide environmental framing",
-      "candid diagonal angle",
-      "bright natural light",
-      "serene atmosphere",
-      "quiet break time",
-      "focused mood",
-      "airy composition",
-      "warm highlights",
-      "cool indoor shadows",
-      "photo background"
+      "geometric window shadows",
+      "warm wood tone",
+      "cool daylight",
+      "calm expression",
+      "quiet break",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural sunlight",
+      "clean architecture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "school",
       "hallway",
@@ -62,39 +65,48 @@
     ],
     "timeOfDay": "白天",
     "title": "黑川茜 · 阳东走廊窗边的课间静读",
-    "animaCaption": "She leans against a sunlit wooden windowsill in a quiet school hallway, holding an open textbook while looking down off-camera at its pages. Aluminum window frames, potted plants, and the polished floor anchor the foreground. A plastic bookmark, faint chalk dust, and stacked spare notebooks sit beside her elbow. Glass panes overlooking courtyard trees line the left, classroom doors line the right, and the corridor recedes behind. Diagonal sunbeams cut across cool shadows as dust motes float, framed from a candid wide angle.",
+    "animaCaption": "Leaning against a quiet second-floor windowsill between classes, she holds an open textbook close with her gaze lowered onto the printed pages. Clean white ceiling beams run overhead down the calm corridor. Tall sunlit windows fill the left side, framing bright green foliage above polished wooden floor planks. Crisp afternoon daylight balances soft interior shade in a clean vertical candid framing with shallow depth of field across the natural vertical scene with balanced tonal depth.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "sunlit sliding glass hallway windows",
+        "caption": "white corridor ceiling panels fitted with neat linear light fixtures",
         "bbox": [
-          0.06,
-          0.02,
-          0.66,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall aluminum-framed school windows overlooking sunlit green treetops",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "row of small potted plants on sill",
+        "caption": "a smooth pale wooden windowsill bathed in bright afternoon sunlight",
         "bbox": [
-          0.56,
-          0.64,
-          0.84,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "closed classroom sliding doors along corridor",
+        "caption": "polished wooden corridor floorboards cut by sharp window shadows",
         "bbox": [
-          0.1,
-          0.68,
-          0.78,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

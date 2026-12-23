@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_sfw_lounge_untangle_headphones",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3245,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "skadi_arknights_sfw_lounge_untangle_headphones",
     "characterId": "skadi_arknights",
     "outfitId": "cozy_orca_loungewear",
-    "title": "斯卡蒂 · 沙发前解开耳机线",
+    "title": "斯卡蒂 · 沙发前安静解开耳机线",
     "category": "舱室休息",
     "description": "舱室里响起暖气送风声。斯卡蒂坐在沙发前的圆地毯上，把缠在一起的耳机线一点点理开。台灯照着卫衣前的小白鲸图案，毛绒拖鞋还松松地套在脚上。",
-    "location": "居住舱沙发前的圆地毯",
-    "action": "盘坐在地毯上用双手理顺耳机线",
+    "location": "夜间居住舱沙发前的柔软圆地毯上",
+    "action": "盘腿坐在圆地毯中央，微垂眼眸，双手专注地慢慢理顺缠绕在一起的耳机线。",
     "timeOfDay": "夜晚",
     "lighting": "沙发边的台灯照着连帽衫和掌心的细线",
-    "camera": "低机位全身坐姿",
+    "camera": "竖幅居中构图，上方柔和顶灯与底部地毯边缘衬托，浅景深虚化背景。",
     "mood": "松弛耐心",
     "sceneTags": [
       "hoodie",
@@ -32,33 +32,84 @@
       "night",
       "full_body"
     ],
-    "promptProse": "Skadi sits on the round rug with a tangle of headphone cable in her hands. A small white orca is printed on her oversized charcoal hoodie over black lounge shorts, and plush slippers rest loosely on her feet. The only light comes from a lamp beside the sofa.",
-    "animaCaption": "She draws one loose loop free while the headphones rest on the rug by her slippers.",
+    "promptProse": "She sits cross-legged on a plush round rug, tilting her head calmly downward while both hands hold and gently separate a looped black headphone cord resting over her lap. Above her, clean cabin ceiling panels emit soft diffused warmth across muted gray bulkheads. Along the lower left corner rests a simple ceramic cup positioned safely beside the low sofa base. Lower right reveals the thick braided edge of a cream circular wool rug laid over smooth laminate decking. Soft golden cabin lighting contrasts cleanly against cool steel wall shadows in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits cross-legged on a soft circular rug inside a quiet residential cabin, heads bowed patiently as both hands carefully untangle a looped headphone cord above her lap. Warm recessed lighting washes across plain gray panels overhead. Down on the lower left rests a plain ceramic mug beside the couch base, while thick woven rug fibers border the floor on the right. Cozy amber light offsets cool steel tones. Vertical candid framing with shallow depth of field and blurred background.",
     "promptTokens": [
       "1girl",
       "solo",
-      "hoodie",
-      "long sleeves",
-      "black shorts",
-      "slippers",
       "sitting",
-      "holding",
+      "cross-legged",
+      "untangling wire",
       "headphones",
-      "rug",
-      "couch",
-      "lamp",
+      "looking down",
+      "focused expression",
+      "off-camera gaze",
+      "cabin lounge",
       "night",
-      "full body"
+      "indoor",
+      "ceiling panel",
+      "ceramic mug",
+      "round rug",
+      "wool texture",
+      "laminate floor",
+      "quiet evening",
+      "cozy",
+      "warm cabin light",
+      "cool wall shadows",
+      "warm cool contrast",
+      "calm mood",
+      "minimalist",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "recessed cabin ceiling panel glowing warm cream",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small ceramic mug resting near the sofa edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "textured circular woven wool rug edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

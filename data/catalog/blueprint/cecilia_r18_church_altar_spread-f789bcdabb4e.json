@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_church_altar_spread",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 842,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "轻跪于祭坛木质跪垫前低头合掌，目光垂向金色烛焰。",
+    "action": "轻跪于祭坛木质跪垫前低头合掌，目光垂向金色烛焰",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略低斜侧广角构图，拉出哥特石拱与彩窗的崇高寂静，宽画幅",
+    "camera": "竖构图微低平视，对称框定圣堂拱顶与暖金烛海",
     "category": "私密写真",
     "characterId": "saint_cecilia",
     "description": "深夜幽静的石砌小教堂内，她轻跪在祭坛前铺着白布的木质跪垫上，双手合拢轻抵额前，目光平静垂落在跳跃的金色烛火与白花之间。",
@@ -27,39 +27,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She kneels gracefully on a cushioned oak kneeler before a pale marble altar, folding her hands quietly beneath her chin while looking down toward a cluster of gently flickering beeswax tapers. An open gilded prayer book resting on a linen altar cover, a silver censer chain, and a glass vase of white lilies sit neatly across the carved stone table. Soft pools of melted tallow harden beside brass candle saucers, scattered lily petals dot the marble edge, and faint incense ribbons curl slowly upward. On the left dark walnut pews march into deep shadows beside stone columns, while tall arched stained-glass windows glow faintly with deep midnight indigo in the right background. Warm amber candlelight bathes golden stone carving against cool moonlit blue haze as dust motes drift through incense smoke, framed in a low-angle three-quarter wide shot with depth of field.",
+    "promptProse": "Kneeling devoutly before a carved oak prayer rail upon a padded velvet kneeler, she presses both palms cleanly together in quiet devotion and bows her head gently, her peaceful downcast gaze fixed on the golden candle glow. High overhead, soaring pointed stone cathedral vaults fade peacefully into hushed indigo midnight shadows. Below at the lower left, a row of slender beeswax votive candles flicker softly inside polished brass cups. Below at the lower right, dark polished walnut paneling catches warm amber reflections along the beveled altar step. Warm golden candlelight cuts gently through cool sacred stone darkness in a serene vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "on kneeler",
+      "prayer",
+      "clasped hands",
+      "head bowed",
       "looking down",
-      "off-camera gaze",
-      "marble altar",
-      "beeswax candles",
-      "flickering flame",
-      "gilded book",
-      "linen cover",
-      "silver censer",
-      "white lilies",
-      "glass vase",
-      "melted tallow",
-      "brass saucers",
-      "lily petals",
-      "incense smoke",
-      "walnut pews",
-      "stone columns",
-      "stained glass",
-      "arched window",
-      "midnight indigo",
-      "amber candlelight",
-      "moonlit haze",
-      "dust motes",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "gothic chapel"
+      "chapel",
+      "cathedral",
+      "night",
+      "altar",
+      "votive candles",
+      "brass cups",
+      "walnut step",
+      "stone vault",
+      "warm candlelight",
+      "cool darkness",
+      "solemn",
+      "peaceful",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "sacred mood",
+      "detailed"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cathedral_altar",
@@ -75,39 +75,39 @@
     ],
     "timeOfDay": "night",
     "title": "塞西莉亚 · 圣堂烛光下的静默祈愿",
-    "animaCaption": "She kneels on an oak kneeler before a marble altar, looking down toward flickering beeswax tapers. An open gilded book, a silver censer, and white lilies rest across the linen cover. Melted tallow, stray lily petals, and curling incense ribbons soften the stone edge. Dark walnut pews anchor the left, while tall stained-glass windows glow indigo rightward. Warm amber candlelight contrasts with cool blue moonlit haze over carved stone in a low-angle three-quarter wide shot.",
+    "animaCaption": "Kneeling quietly atop a velvet chapel kneeler, she joins both palms neatly together in serene midnight prayer. Her calm bowed eyes remain lowered peacefully toward the glowing golden votive flames ahead. High above soar grand pointed stone cathedral vaults dissolving upward into cool quiet darkness. At the lower left flicker slim brass votive candles beside warm polished walnut altar steps at lower right. Warm amber candle radiance contrasts gently with cool solemn stone shadows in a balanced vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "white lilies and beeswax tapers on marble altar",
+        "caption": "soaring pointed Gothic cathedral stone vault lost in midnight shadow",
         "bbox": [
-          0.38,
-          0.56,
-          0.72,
-          0.86
-        ]
-      },
-      {
-        "caption": "tall arched stained-glass window glowing midnight indigo",
-        "bbox": [
-          0.09,
-          0.68,
-          0.58,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "rows of dark walnut pews in shadowy nave",
+        "caption": "row of flickering beeswax votive candles in polished brass cups",
         "bbox": [
-          0.24,
-          0.02,
-          0.8,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "beveled dark walnut altar step reflecting warm amber candlelight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

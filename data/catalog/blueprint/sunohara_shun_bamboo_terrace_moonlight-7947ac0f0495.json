@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_bamboo_terrace_moonlight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2114,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sunohara_shun_bamboo_terrace_moonlight",
     "characterId": "sunohara_shun",
@@ -12,29 +12,85 @@
     "title": "春原瞬 · 竹影月台的晚风侧颜",
     "category": "古风月色",
     "description": "高悬于山海经楼阁之上的露天竹影月台，夜空皎洁如银的圆月洒下清辉。瞬迎风而立，单手握着一把精巧的泥金折扇半遮朱唇，如墨长发在夜风中徐徐飘舞。她回首望向步入露台的老师，绿色眼眸映着月光，流露出风华绝代的大家风范。",
-    "recommendedSize": "1216x832",
-    "location": "high wooden palace terrace surrounded by bamboo under full moon",
-    "action": "她回首望向步入露台的老师，绿色眼眸映着月光，流露出风华绝代的大家风范",
+    "recommendedSize": "1536x960",
+    "location": "满月高悬的翠竹环绕高处木质露台",
+    "action": "静坐于雕花木栏旁的宽阔长凳上，双手交叠轻放在木质扶手边，侧首静观竹梢月色",
     "timeOfDay": "night",
     "lighting": "ethereal silver moonlight and warm hanging paper lantern glow",
-    "camera": "cowboy_shot",
+    "camera": "宽幅横构图，竹影斜铺前景，月白冷光与廊灯暖黄辉映",
     "mood": "浪漫温存",
-    "promptProse": "Under a full moon on a high palace terrace framed by bamboo, Sunohara Shun turns gracefully with a folding fan, her long black hair trailing in the cool breeze.",
+    "promptProse": "She sits gracefully on a carved wooden bench beside the terrace balustrade, folding her hands gently atop the smooth timber armrest while turning her face sideways toward the swaying bamboo canopy. Cool silver moonlight filters between slender emerald culms, casting delicate shifting leaf shadows across aged cedar deck planks. Elevated stone garden walls enclose winding mossy paths far below, where a quiet koi pond mirrors the luminous full moon. A distant tiled pavilion roof rises gently out of pale night mist under a clear indigo sky brushed with thin clouds. Warm paper corridor lantern light contrasts against cool silvery lunar glow in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "terrace",
-      "bamboo",
-      "night sky",
-      "full moon",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on bench",
+      "folded hands",
+      "looking away",
+      "side view",
+      "bamboo forest",
+      "wooden terrace",
+      "railing",
       "moonlight",
-      "holding fan",
-      "looking back",
+      "full moon",
       "night",
-      "cowboy shot"
+      "lantern light",
+      "koi pond",
+      "pavilion",
+      "mist",
+      "warm and cool contrast",
+      "outdoor",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "serene",
+      "elegant",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shun looking back gracefully holding a folding fan on the moonlit bamboo terrace.",
+    "animaCaption": "She sits poised on a dark cedar terrace bench, hands gently folded along the polished wooden armrest while gazing serenely off to the side into the moonlit bamboo grove. Slender green bamboo leaves sway against the railing, throwing soft lace-like shadows across the timber floor. A dim courtyard pond and curved distant pavilion roof soften quietly into pale midnight mist. Warm amber lantern light contrasts against cool silver moonlight in candid wide framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of tall moonlit bamboo stalks",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "hanging warm paper corridor lantern",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "luminous full moon in indigo sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

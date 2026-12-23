@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_gothic_bedchamber_domination",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 678,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚在高背雕花木椅上，一手搭在扶手边缘，侧目望向桌角燃尽的红烛",
     "adult": true,
     "adultArtistHint": "@asakura shou",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略低机位偏轴广角构图，借前侧椅背与挂毯边沿营造压迫而华美的哥特纵深",
+    "camera": "略低机位偏轴竖屏抓拍，借前侧椅背与挂毯边沿营造哥特纵深",
     "category": "豪门极乐",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -36,38 +36,40 @@
       "masturbation"
     ],
     "outfitId": "black_lace_coat",
-    "promptProse": "She leans back at an angle in a tall carved walnut armchair, resting one hand on the curved wooden armrest while gazing sideways toward a flickering iron candelabra. Deep crimson bed curtains frame the midground behind her, paired with a dark oak side table holding a faceted crystal decanter and a heavy silver goblet. Melted red wax puddles along the candle plate beside an unsealed wax-stamped envelope and a small folded parchment note resting on the worn rug. To the left narrow gothic lancet windows reveal drifting night fog, on the right dark stone pillars rise into vaulted darkness, and ornate carved paneling anchors the background chamber. Warm scarlet candle glow cuts across cold violet moonlight as faint wisps of smoke curl upward, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
+    "promptProse": "She leans lazily across a tall carved dark walnut armchair, draping one wrist effortlessly over the wooden armrest while glancing sideways toward a dying red candle flickering off-camera. Above her cascade heavy deep-crimson velvet bed drapes descending from ornate gilded wood cornices into deep shadow. Along the right flank stands a narrow gothic stone mullion window letting slivers of cool pale moonlight pierce the gloom. Beneath her extend dark aged herringbone floorboards reflecting small flickering puddles of crimson candle glow. Smoldering ruby candlelight contrasts against icy gothic blue moonlight in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "leaning back",
-      "looking to the side",
-      "off-camera gaze",
-      "carved walnut armchair",
-      "wooden armrest",
-      "crimson bed curtains",
-      "iron candelabra",
-      "oak side table",
-      "crystal decanter",
-      "silver goblet",
-      "melted red wax",
-      "stamped envelope",
-      "parchment note",
-      "woven rug",
-      "gothic lancet window",
-      "night fog",
-      "stone pillars",
-      "vaulted ceiling",
-      "dark wood paneling",
-      "warm candlelight",
-      "violet moonlight",
-      "curling smoke motion",
-      "gothic castle chamber",
-      "low-angle wide shot",
-      "three-quarter view",
-      "dramatic chiaroscuro",
-      "depth of field",
-      "cinematic mood"
+      "1girl",
+      "solo",
+      "slouched",
+      "resting wrist",
+      "looking sideways",
+      "composed expression",
+      "gothic bedchamber",
+      "carved armchair",
+      "crimson velvet drapes",
+      "ornate cornice",
+      "gothic stone window",
+      "pale moonlight",
+      "red taper candle",
+      "wax drips",
+      "herringbone wood floor",
+      "dark walnut",
+      "ruby candlelight",
+      "icy blue shadow",
+      "moody atmosphere",
+      "classic gothic",
+      "dramatic depth",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient glow",
+      "rich texture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -84,40 +86,49 @@
     ],
     "timeOfDay": "深夜",
     "title": "恶兆红帐的古堡雕椅",
-    "animaCaption": "She leans back inside a carved walnut armchair, resting her hand on the armrest while gazing sideways at a flickering iron candelabra. Deep crimson bed curtains hang behind her next to an oak side table bearing a crystal decanter and silver goblet. Melted red wax, an unsealed stamped envelope, and a folded parchment note sit quietly near the woven rug edge. Gothic lancet windows show night fog on the left, shadowed stone pillars rise on the right, and dark wood paneling fills the background. Warm crimson candlelight clashes with cold violet moonlight as candle smoke rises, shot from a low-angle wide perspective.",
+    "animaCaption": "Slouched elegantly inside a tall carved wooden armchair, she rests one arm casually across the edge while looking sideways toward the faint glow of a dying red taper candle. Heavy crimson velvet drapes fall richly from high ornate bed cornices overhead. A narrow stone gothic window borders the right flank above aged dark herringbone wooden floorboards. Warm ruby flicker balances piercing cool silver moonlight inside a moody vertical candid frame with shallow focus across the natural vertical scene.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a dark oak side table with a crystal decanter and silver goblet",
+        "caption": "heavy deep-crimson velvet drapes hanging from ornate dark wood cornices",
         "bbox": [
-          0.5,
-          0.68,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a narrow gothic stone mullion window admitting cool pale moonlight",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a dying red taper candle melting smoothly on a dark side table",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.94
+          0.99
         ]
       },
       {
-        "caption": "a flickering iron candelabra dripping wax near the left window",
+        "caption": "aged dark herringbone wooden floorboards lit faintly by warm ruby flicker",
         "bbox": [
-          0.18,
-          0.08,
-          0.68,
-          0.28
-        ]
-      },
-      {
-        "caption": "narrow gothic lancet windows filled with drifting night fog",
-        "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.22
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

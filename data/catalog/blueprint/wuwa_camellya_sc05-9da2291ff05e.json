@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc05",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3105,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "蹲在盛开红椿花丛边手提黄铜洒水壶细心浇花，低头灿烂微笑",
     "adult": false,
@@ -83,28 +83,28 @@
       {
         "caption": "a polished brass watering can pouring a sparkling arc of water onto camellias",
         "bbox": [
-          0.46,
-          0.44,
-          0.68,
-          0.66
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "dense blooming crimson camellia shrubs against a sunlit stone garden wall",
         "bbox": [
-          0.08,
-          0.02,
-          0.78,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
-        "caption": "a woven garden basket, small soil-dusted trowel, and terracotta pot",
+        "caption": "a woven garden basket",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.9
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1716,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_01",
     "title": "迷宫营地料理锅旁的真香时刻",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_travel",
     "description": "昏黄篝火映照的迷宫营地里，她与同伴围坐在炖煮料理的铁锅旁，捧着温热木碗低头品尝，从迟疑转为满足微笑。",
     "location": "地下迷宫营地料理锅旁",
-    "action": "坐在营地木箱旁双手捧起热气腾腾的木碗，低头细嗅锅中炖菜香气",
+    "action": "安静坐在营地木箱旁双手捧起热腾腾木碗，低头细嗅锅中炖菜香气",
     "timeOfDay": "日间",
     "lighting": "篝火暖橘火光跳动，映亮石壁与飘散的炖锅白雾",
-    "camera": "略高的三分之四角度广角抓拍，自然景深",
+    "camera": "横向广角日常景，人物居左倚箱低头，右侧铁锅白汽与营地石室铺开",
     "mood": "热闹、温馨、充满冒险烟火气的营地",
     "sceneTags": [
       "triptych",
@@ -32,35 +32,40 @@
       "embarrassed_smile",
       "firelight"
     ],
-    "promptProse": "She sits huddled near a bubbling cast-iron cooking pot on a weathered wooden crate, holding a steaming soup bowl in both hands while looking down in pleasant surprise at the savory broth. Beside her, a companion stirs the hearty stew over crackling campfire embers while a third traveler rests nearby on a rolled wool mat. Scattered wooden spoons, stacked ceramic bowls, and bundles of dried herbs clutter the stone ground around the hearth. Stacked supply packs and leather pouches lean against the rough left cavern wall, while dark dungeon archways and distant torchlight fade deep into the right background. Flickering amber firelight cuts warmly through cool slate cave shadows as fragrant steam curls upward, framed from a slightly elevated three-quarter wide shot with natural depth of field.",
+    "promptProse": "She perches eagerly upon the sturdy weathered wooden supply crate beside the cooking hearth, holding a warm brimming wooden bowl close beneath her nose with both hands supported solidly above her knees as she inhales happily. Thick fragrant steam rises steadily from the bubbling cast-iron pot hung securely over bright embers. Carved wooden ladles and neat ceramic spice jars line a flat stone shelf beside the fire pit. Ancient carved cavern arches recede gently into cool dusty blue stone shadows behind the warm camp. Warm hearth radiance balances cool dungeon stone tones in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden crate",
-      "holding soup bowl",
-      "looking down",
-      "surprised smile",
-      "group campfire scene",
-      "cast-iron cooking pot",
-      "bubbling stew",
+      "camp hearth",
+      "wooden crate",
+      "seated",
+      "holding bowl",
+      "smelling food",
+      "cast iron pot",
       "rising steam",
-      "crackling campfire",
-      "rolled wool mat",
-      "wooden spoons",
-      "stacked bowls",
-      "dried herbs",
-      "supply packs",
-      "leather pouches",
-      "dungeon cavern",
-      "stone floor",
-      "rough rock walls",
-      "distant archway",
-      "warm amber firelight",
-      "cool slate shadows",
-      "fantasy adventure",
-      "slightly elevated angle",
-      "three-quarter view",
+      "stew",
+      "campfire embers",
+      "stone archway",
+      "cavern room",
+      "delighted smile",
+      "looking down",
+      "cozy cooking",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
       "candid wide shot",
-      "natural depth of field",
-      "cozy camp"
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [
       "speech balloons"
@@ -75,6 +80,41 @@
       "daily"
     ],
     "compositionIntent": "triptych",
-    "animaCaption": "She sits on a wooden crate near a bubbling iron pot, holding a steaming wooden bowl while looking down with pleasant surprise. Companions sit beside the glowing campfire tending the stew and resting on a rolled mat. Wooden spoons, spare bowls, and dried herbs clutter the rocky campsite floor. Supply packs lean along the left cavern wall while shadowy dungeon passages open toward the right background. Warm firelight contrasts with cool stone shadows as white steam rises in a slightly elevated three-quarter wide shot."
+    "animaCaption": "A delighted woman sits perched on a sturdy wooden supply crate next to an underground camp hearth, cupping a steaming wooden bowl securely in both hands while leaning down happily to savor the aroma. A heavy black cast-iron pot bubbles over glowing embers across the right side of the wide horizontal frame. Soft wisps of fragrant steam rise gracefully against cool ancient stone arches and dusty cavern shadows. Warm orange firelight meets cool stone blues with pleasant shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy black cast-iron stew pot simmering steadily over a glowing camp fire",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "rising plume of translucent cooking steam curling warmly upward in light",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "stacked weathered wooden supply crate resting on rough cavern flagstones",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

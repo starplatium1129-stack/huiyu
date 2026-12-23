@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_bamboo_courtyard",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19097,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arcane_arknights_bamboo_courtyard",
     "characterId": "arcane_arknights",
@@ -14,11 +14,11 @@
     "location": "武陵竹影庭院回廊",
     "timeOfDay": "夜晚",
     "lighting": "廊下纸灯笼柔暖微光与清凉月色",
-    "camera": "serene side-angled wide framing, warm lantern light and bamboo mist",
+    "camera": "竖构图平视略偏右的庭院回廊取景，左侧留出竹影灯笼纵深，浅景深凸显晚间暖意",
     "mood": "典雅温润",
     "description": "雅集散场后，晚风拂过院外成片修竹发出沙沙轻响。换上月白青竹改良旗袍的李织烟停步在木质回廊栏杆边，青色轻纱披肩随风滑过手肘。平日总显得疏离克制的队长此刻眼神温润，轻轻朝你抬手——「夜风正好，陪我多站片刻吧。」",
     "outfitId": "ink_bamboo_qipao",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily",
       "formal"
@@ -32,70 +32,85 @@
       "elegant"
     ],
     "promptTokens": [
-      "bamboo courtyard corridor",
-      "carved timber pillar",
-      "wooden railing",
-      "leaning shoulder pose",
-      "resting fingertips",
-      "over shoulder smile",
-      "serene poise",
-      "hanging paper lanterns",
-      "sweeping dark eaves",
-      "swaying bamboo stalks",
-      "misty night garden",
-      "mossy flagstones",
-      "lacy ink shadows",
-      "warm amber glow",
-      "cool indigo night",
-      "evening breeze",
-      "weathered floorboards",
-      "curving corridor",
-      "timeless serenity",
-      "side angled framing",
-      "wide view",
-      "balanced light contrast",
-      "nocturnal stillness",
-      "quiet elegance",
-      "tactile wood",
-      "shallow depth"
+      "1girl",
+      "solo",
+      "leaning",
+      "wooden corridor",
+      "hand on rail",
+      "gentle smile",
+      "looking away",
+      "off-camera gaze",
+      "head turned back",
+      "bamboo courtyard",
+      "night",
+      "timber eaves",
+      "paper lantern",
+      "hexagonal lantern",
+      "bamboo stalks",
+      "misty night",
+      "stone basin",
+      "water ripples",
+      "cedar floorboards",
+      "veranda",
+      "courtyard breeze",
+      "warm lantern glow",
+      "cool jade shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "poetic night",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Leaning lightly sideways with one shoulder against a carved timber pillar along a quiet bamboo courtyard corridor, she lets her fingertips rest softly on the worn wooden railing. Turning her face back over her shoulder toward glowing paper lanterns hung under dark sweeping eaves, she smiles faintly with calm, unhurried poise. Tall emerald bamboo stalks sway smoothly across a misty courtyard garden, projecting crisp lacy ink shadows over wet mossy flagstones. Warm amber lantern light melts softly into cool indigo night air humming with gentle breeze. The tranquil architectural composition wraps her quiet pause in timeless Eastern serenity.",
-    "animaCaption": "She leans gently against a carved timber pillar beside the railing of a quiet bamboo-courtyard veranda at night. Looking back sideways toward warm paper lanterns dangling beneath sweeping dark eaves, she offers a serene, delicate smile. Tall misty bamboo stalks whisper softly across mossy flagstones bathed in cool indigo evening light and dancing lantern shadows. Warm pools of amber glow soften the weathered wooden floorboards along the curving corridor. The side-angled wide framing balances crisp courtyard depth with peaceful nocturnal stillness.",
+    "promptProse": "She leans lightly beside a carved wooden corridor balustrade, resting one hand gently on the smooth lacquered rail while turning her head softly back with a faint tranquil smile toward swaying bamboo shadows. High above, carved dark timber eaves frame glowing hexagonal paper lanterns spilling gentle golden pools across midnight rafters. Along the left side, slender bamboo stalks sway subtly against misty courtyard darkness above a weathered stone garden basin shimmering with tiny ripples. Underfoot, polished dark cedar veranda boards stretch cleanly along the vertical edge catching muted amber sheen. Warm golden lantern radiance plays delicately against cool jade bamboo shadows in a poised vertical candid angle with shallow depth of field.",
+    "animaCaption": "Resting lightly against the carved railing of a wooden courtyard corridor at night, she pauses beneath swaying bamboo shadows. Her head turns slightly backward off-camera with a gentle, understated smile illuminated by warm lantern glow. Overhead hang hexagonal paper lanterns beneath dark timber eaves, while slender bamboo stalks rise softly to the left. Below glisten a weathered stone water basin and polished dark cedar veranda boards reflecting faint light. Honey-toned lantern warmth contrasts serenely against cool jade night shadows under shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.58
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "carved timber corridor pillar and wooden railing",
+        "caption": "carved dark timber corridor eaves illuminated beneath glowing hexagonal paper lanterns",
         "bbox": [
-          0.02,
-          0.04,
-          0.92,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hanging warm paper lanterns under sweeping dark eaves",
+        "caption": "slender swaying bamboo stalks softly backlit across misty midnight courtyard shadows",
         "bbox": [
-          0.02,
-          0.36,
-          0.3,
-          0.88
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall swaying bamboo stalks in misty night courtyard",
+        "caption": "curved weathered stone garden basin holding calm ripples reflecting lantern light",
         "bbox": [
-          0.16,
-          0.56,
-          0.82,
-          1
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished dark cedar veranda floorboards carrying faint nocturnal sheen",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

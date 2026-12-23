@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_desk_wings_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1219,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "跪坐在和室软垫上轻抚胸口，身后半透明羽翼泛起微弱粉光轻颤，偏头凝望窗棂月影",
+    "action": "跪坐在和室软垫上轻抚胸口，身后半透明羽翼泛起微弱粉光轻颤，偏头安静凝望窗棂月影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "Balanced wide tatami composition highlighting the glowing translucent wings silhouetted against dark wooden shoji frames.",
+    "camera": "竖构图偏左主体取景，右侧预留月光障子窗与矮几层次，柔和浅景深营造宁静夜色",
     "category": "深层欢愉",
     "characterId": "ikaros",
     "coverageTags": [
@@ -34,36 +34,40 @@
       "masturbation"
     ],
     "outfitId": "white_pink_battle_dress",
-    "promptProse": "She kneels gently atop a flat woven cushion in the center of a quiet traditional tatami room illuminated by pale moonlight filtering through paper shoji screens. One hand rests softly against her chest while her translucent mechanical wings extend slightly behind her, pulsing with delicate rose-pink luminescence. Turning her head slightly toward the shadowed wooden lattice, she keeps a serene, quietly wonder-filled expression inside the hush of midnight. Soft rosy light spills down onto the straw mat fibers and catches fine geometric shadows cast by the sliding doors. A peaceful fusion of gentle warmth and ethereal sci-fi poise fills the tranquil chamber.",
+    "promptProse": "Kneeling gracefully on a quilted floor cushion with one palm resting lightly over her heart, she turns her head off-camera toward soft lunar shadows while delicate translucent pink-lit wings tremble behind her shoulders. Overhead, exposed dark timber ceiling beams cross pale plastered panels inside the hushed Japanese room. Along the right side, translucent shoji lattice screens glow with silvery moonlight above a low lacquered tea table holding a warm ceramic teacup. Beneath her, finely woven rush tatami mats frame neat dark cloth borders stretching toward the quiet corner. Cool silver moonlight filtering through paper panes meets soft rose ambient luminescence in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
       "1girl",
       "solo",
       "kneeling",
-      "tatami room",
-      "woven cushion",
+      "floor cushion",
       "hand on chest",
-      "glowing wings",
-      "pink luminescence",
-      "looking away",
-      "serene expression",
-      "shoji screen",
-      "sliding door",
-      "moonlight shadows",
-      "wooden lattice",
-      "straw mat",
-      "indigo night",
-      "rosy glow",
-      "indoor",
-      "midnight",
-      "ethereal atmosphere",
-      "sci-fi fantasy",
-      "minimalist room",
-      "soft light contrast",
-      "calm mood",
+      "head turned",
+      "off-camera gaze",
+      "calm expression",
       "translucent wings",
-      "wide framing"
+      "soft pink glow",
+      "japanese room",
+      "tatami mats",
+      "shoji screen",
+      "wooden lattice",
+      "timber ceiling",
+      "low tea table",
+      "ceramic teacup",
+      "moonlight",
+      "silver glow",
+      "rose luminescence",
+      "warm-cool contrast",
+      "late night",
+      "quiet atmosphere",
+      "shallow depth of field",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "delicate texture",
+      "ethereal mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "tatami",
@@ -88,40 +92,49 @@
     ],
     "timeOfDay": "深夜",
     "title": "伊卡洛斯 · 榻榻米上轻颤的粉光羽翼",
-    "animaCaption": "Centered on soft tatami mats in a darkened Japanese room, she kneels calmly with one hand resting lightly over her heart. Translucent geometric wings spread gently from her back, radiating a delicate shimmering pink glow across the floor and paper walls. She looks peacefully sideways toward soft moonlight tracing crisp shadows across sliding shoji panes. Warm rosy radiance softens the muted indigo night atmosphere inside the minimalist wooden interior. Ethereal sci-fi tranquility, luminous wing glow, clean symmetrical balance, serene nocturnal mood.",
+    "animaCaption": "In a hushed vertical composition shifted softly left, she kneels upon a quilted floor cushion with one hand resting over her heart, turning her gaze off-camera while luminous translucent pink wings faintly glow behind her. Dark timber beams span the ceiling overhead. On the right stand glowing shoji paper lattice screens above a low lacquered tea table, resting upon finely woven tatami mats below. Cool moonlight contrasts delicately against warm rose light with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
+      0.19,
+      0.06,
+      0.87,
       0.7
     ],
     "mossObjects": [
       {
-        "caption": "translucent glowing pink wings extending softly behind her",
+        "caption": "exposed dark timber ceiling beam across pale plaster",
         "bbox": [
-          0.18,
-          0.08,
-          0.7,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sliding paper shoji screens lit faintly by moonlight",
+        "caption": "glowing shoji paper lattice window diffusing cool moonlight",
         "bbox": [
-          0.06,
-          0.04,
-          0.62,
-          0.34
-        ]
-      },
-      {
-        "caption": "woven tatami floor catching soft rosy light reflections",
-        "bbox": [
+          0.21,
           0.72,
-          0.04,
-          0.98,
-          0.96
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "low dark lacquered tea table beside tatami edge",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "finely woven rush tatami mat flooring with dark border",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

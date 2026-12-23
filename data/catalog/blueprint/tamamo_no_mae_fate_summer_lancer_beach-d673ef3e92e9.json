@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_summer_lancer_beach",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19123,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_summer_lancer_beach",
     "characterId": "tamamo_no_mae_fate",
@@ -85,34 +85,34 @@
       0.1,
       0.44,
       0.96,
-      0.9
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Woven wicker beach basket, tanning oil bottle, and oversized sunglasses resting on a reed beach mat.",
+        "caption": "Woven wicker beach basket resting on a reed beach mat.",
         "bbox": [
-          0.58,
-          0.1,
-          0.92,
+          0.51,
+          0.01,
+          0.97,
           0.42
         ]
       },
       {
-        "caption": "Bright striped beach ball and smooth seashells half-buried in sun-bleached white sand at lower left.",
+        "caption": "Bright striped beach ball.",
         "bbox": [
-          0.76,
-          0.04,
-          0.99,
-          0.28
+          0.03,
+          0.01,
+          0.49,
+          0.42
         ]
       },
       {
         "caption": "Colorful striped beach parasol canopy tilted against a vivid blue sky with towering white cumulus clouds.",
         "bbox": [
-          0,
-          0.22,
-          0.28,
-          0.82
+          0.03,
+          0.8,
+          0.49,
+          0.99
         ]
       }
     ]

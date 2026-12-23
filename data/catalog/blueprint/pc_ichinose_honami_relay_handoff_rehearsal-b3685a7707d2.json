@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ichinose_honami_relay_handoff_rehearsal",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3923,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
     "id": "pc_ichinose_honami_relay_handoff_rehearsal",
     "characterId": "ichinose_honami",
@@ -12,32 +12,46 @@
     "title": "一之濑帆波 · 下一棒从白线起跑",
     "category": "校园日常",
     "description": "校运会前，一之濑帆波独自在交接区核对起跑位置。深蓝滚边的白色体操上衣在奔跑中起伏，她踩到白线就回头伸出手，顺势记下交接的一拍。跑道上还留着雨后没有蒸干的几处深红。",
-    "location": "学校操场的接力交接区",
-    "action": "跑到交接白线处回头伸手，辨认下一棒交接的时机。",
+    "location": "上午阳光明媚的学校操场接力交接区",
+    "action": "在红色跑道白线前低身稳步前冲，一手向后伸展稳接接力棒，回头专注确认交接时机",
     "timeOfDay": "上午",
     "lighting": "bright morning sunlight",
-    "camera": "dynamic side-view full-body shot along sunlit school running track catching relay handoff rehearsal",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展红色塑胶跑道与洁白分道线，电影景深",
     "mood": "专注果断",
     "promptTokens": [
-      "school running track",
-      "red athletics lane",
-      "white exchange line",
-      "damp track patches",
-      "running",
-      "looking back",
-      "reaching hand backward",
-      "athletic determined smile",
-      "windblown hair",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "crouching",
+      "running start",
+      "relay baton",
+      "track",
+      "running track",
+      "white line",
+      "schoolyard",
+      "turf",
+      "fence",
       "morning",
-      "bright morning sunlight",
-      "crisp track shadows",
-      "full body",
-      "from side",
-      "dynamic motion",
-      "depth of field"
+      "sunlight",
+      "blue sky",
+      "clouds",
+      "outdoor",
+      "dynamic",
+      "looking back",
+      "looking away",
+      "focused",
+      "energetic",
+      "warm red",
+      "cool blue",
+      "sports field",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Captured in a dynamic side-view full-body shot along the red school athletics track on a clear morning, Honami runs smoothly across the white relay exchange line, turning her head back and reaching one open hand behind her to rehearse the exact baton handoff beat. Bright morning sunlight glints off damp post-rain patches on the track.",
-    "animaCaption": "In a dynamic side-view full-body shot on a sunlit school running track, she runs across the white exchange line turning her head and reaching one hand back to rehearse a relay handoff in bright morning sunlight.",
+    "promptProse": "Crouching forward in a dynamic sprint start beside the white lane mark, she reaches one open hand backward to receive a smooth relay baton while glancing attentively over her shoulder off-frame. Textured crimson track rubber stretches far across the left straightaway marked with crisp white chalk lines. Green schoolyard turf borders the sunlit inner field beside low white safety fences. Bright morning clouds drift lazily above pale academic buildings lining the distant track edge. Warm sunlit crimson track tones contrast with cool clear blue morning sky in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Crouching forward in an agile starting crouch along the white relay line, she extends one palm back firmly poised for the handoff baton while looking sharply over her shoulder down the track. Vibrant red track lanes sweep cleanly leftward beside sunlit green athletic turf. Soft white clouds float across a clear bright morning sky above the distant campus buildings. Warm sunlit track colors balance cool sky blues in a candid wide horizontal view with shallow depth of field.",
     "sceneTags": [
       "running_track",
       "running",
@@ -56,6 +70,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a crisp white painted track line",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a low white field fence",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a clear blue morning sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

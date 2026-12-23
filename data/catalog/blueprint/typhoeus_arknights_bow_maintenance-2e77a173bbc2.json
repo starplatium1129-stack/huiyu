@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_bow_maintenance",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19086,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "typhoeus_arknights_bow_maintenance",
     "characterId": "typhoeus_arknights",
@@ -77,28 +77,28 @@
       {
         "caption": "curved recurve bow resting along oak bench beside open beeswax tin",
         "bbox": [
-          0.5,
-          0.44,
-          0.8,
-          0.78
+          0.57,
+          0.67,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "three feathered wooden arrows aligned neatly in a grooved brass rack",
         "bbox": [
-          0.58,
-          0.72,
-          0.86,
-          0.94
+          0.16,
+          0.67,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "frosted workshop window showing deep evening twilight blue sky outside",
         "bbox": [
-          0.06,
-          0.66,
-          0.48,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

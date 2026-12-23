@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_misono_mika_starlight_babydoll_window_moon",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19047,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_misono_mika_starlight_babydoll_window_moon",
     "characterId": "misono_mika",
@@ -82,7 +82,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "arched window with crescent moon and starfield",
+        "caption": "arched window with crescent moon",
         "bbox": [
           0.04,
           0.02,
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "glass vase of wildflowers and lit brass candle",
+        "caption": "glass vase of wildflowers",
         "bbox": [
           0.54,
           0.72,
@@ -100,7 +100,7 @@
         ]
       },
       {
-        "caption": "open leather diary and porcelain dish",
+        "caption": "open leather diary",
         "bbox": [
           0.68,
           0.06,

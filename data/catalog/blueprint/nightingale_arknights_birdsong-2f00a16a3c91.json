@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_birdsong",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3036,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nightingale_arknights_birdsong",
     "characterId": "nightingale_arknights",
@@ -77,28 +77,28 @@
       {
         "caption": "cushioned wicker lounge chair bathed in soft dawn light",
         "bbox": [
-          0.22,
-          0.14,
-          0.94,
-          0.68
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "billowing sheer white curtain beside open wooden window",
         "bbox": [
-          0.02,
-          0.62,
-          0.72,
-          0.98
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "ceramic bud vase with pale blossoms on window sill",
         "bbox": [
-          0.46,
-          0.72,
-          0.7,
-          0.88
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       }
     ]

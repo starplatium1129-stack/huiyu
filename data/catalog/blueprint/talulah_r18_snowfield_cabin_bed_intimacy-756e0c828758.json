@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_snowfield_cabin_bed_intimacy",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1937,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "talulah_r18_snowfield_cabin_bed_intimacy",
     "characterId": "talulah_arknights",
@@ -16,9 +16,9 @@
     "mood": "极致依赖",
     "lighting": "床头一盏微弱煤油灯的温暖黄光与窗外冷蓝暴风雪",
     "timeOfDay": "深夜",
-    "camera": "wide cozy log-cabin interior shot framing heavy timber bed, crackling stone hearth, and frost-rimmed snowy night window",
+    "camera": "竖屏微俯斜角抓拍，炉火暖光与窗外飞雪营造安宁纵深",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -38,36 +38,38 @@
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
       "log cabin",
-      "timber bed",
+      "bedroom",
+      "winter night",
+      "snowing",
       "lying on side",
-      "wool quilts",
       "hugging pillow",
-      "peaceful eyes",
-      "resting",
+      "eyes closed",
+      "peaceful expression",
+      "looking away",
+      "heavy blankets",
+      "wool throw",
+      "timber bed",
+      "log beams",
       "stone hearth",
-      "crackling firelight",
-      "firewood basket",
-      "pine log walls",
+      "fireplace",
+      "embers",
       "frosted window",
       "falling snow",
-      "winter night",
-      "evergreen trees",
       "amber firelight",
-      "deep blue snow",
-      "warm refuge",
-      "wide shot",
-      "cozy shelter",
-      "intimate warmth",
-      "warm cool contrast",
-      "tactile bedding",
-      "quiet relief",
-      "fantasy cabin",
-      "soft shadows",
-      "serene night"
+      "indigo night",
+      "rustic",
+      "cozy",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "warm glow",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She rests deeply on her side amid thick woolen blankets and plush stacked pillows on a sturdy timber bed inside a remote mountain cabin. Her arms curl peacefully around an oversized bolster pillow tucked close against her chest while her curved horns catch warm amber firelight. With eyes gently half-closed in exhausted relief, she drifts peacefully toward sleep facing the crackling glow of a rough stone hearth. Across the small log room, heavy frost coats tiny paned windows framing silent falling snow outside against a deep blue winter night. The expansive wide framing juxtaposes crisp sub-zero wilderness outside with tender firelit refuge and enveloping nocturnal warmth.",
-    "animaCaption": "She lies comfortably on her side nestled inside heavy wool quilts on a rustic log-cabin bed during a quiet blizzard night. Cradling a soft bolster pillow warmly in her arms, she breathes slowly with relaxed peaceful eyes bathed in golden fireplace light. Nearby, a rough stone hearth crackles softly, casting dancing amber highlights across notched pine logs and stacked firewood baskets. Frosted window panes glimmer softly behind her, revealing silent drifting snowflakes falling past towering dark evergreens outside. Composed widely inside the shelter, the cozy winter scene weaves roaring hearth warmth through deep serene arctic night.",
+    "promptProse": "She lies on her side nestled between thick wool blankets and plump pillows, wrapping both arms peacefully around a soft cushion with gently closed eyes while absorbing the warmth beside the snowy window. Overhead, dark notched log beams cross the low cabin ceiling bathed softly in dancing orange firelight. Quiet frost lines the timber pane corners where pale drifting snow falls steadily into deep indigo night. Beneath her resting arm, woven wool throws spill gently over the heavy timber bed frame beside a stone hearth glowing with embers. Warm crackling hearth amber contrasts cold winter blue outside in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests on her side among thick cabin blankets and fluffy pillows, hugging a soft cushion comfortably with eyes closed in calm relaxation. Heavy timber rafters cross the warm ceiling overhead washed gently in golden fireplace glow. Frost-trimmed windowpanes frame drifting winter snow opposite glowing stone embers along the cabin floor below. Warm crackling orange hearth light balances crisp indigo night snow across the rustic interior in a cozy vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -80,37 +82,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.24,
-      0.2,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "sturdy timber cabin bed piled with thick wool quilts and soft pillows",
+        "caption": "dark notched log ceiling beams bathed in orange firelight",
         "bbox": [
-          0.44,
+          0.01,
           0.04,
-          0.96,
-          0.78
-        ]
-      },
-      {
-        "caption": "rough stone fireplace hearth crackling with glowing amber winter flames",
-        "bbox": [
-          0.24,
-          0.72,
-          0.78,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "frost-rimmed cabin window framing quiet falling snow and dark pines",
+        "caption": "stone hearth edge glowing warmly with low embers",
         "bbox": [
-          0.04,
-          0.06,
-          0.42,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "heavy wool blanket folds draped over timber bed frame",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_r18_b6_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1586,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zero_two_r18_b6_04",
     "title": "深夜卧房绘本旁的静谧梦境",
@@ -12,10 +12,10 @@
     "characterId": "zero_two",
     "description": "深夜个人卧房的柔软床褥上，她安静倚卧在蓬松被枕间，怀中抱着一本摊开的彩绘故事书，低头注视纸页微光。",
     "location": "科幻宿舍个人卧房床榻",
-    "action": "半倚在柔软被枕之间双手捧着绘本，低头安静阅读泛黄纸页。",
+    "action": "半倚在柔软被枕之间双手捧着绘本，低头安静阅读泛黄纸页",
     "timeOfDay": "night",
     "lighting": "床头温暖小夜灯照亮绘本纸页，与窗外清冷星蓝夜色交织出柔和对比。",
-    "camera": "略高俯拍斜侧广角，柔和浅景深",
+    "camera": "竖屏略高俯拍斜侧抓拍，柔和浅景深营造温馨梦境",
     "mood": "安静、柔软、眷恋",
     "sceneTags": [
       "self_control",
@@ -30,38 +30,41 @@
       "red_horns",
       "glowing_horns"
     ],
-    "promptProse": "She reclines against stacked soft pillows on a wide unmade bed, looking down softly at an open illustrated storybook cradled in her hands. On the low bedside locker sits a frosted glass water tumbler, a tiny porcelain dish holding bright red candy wrappers, and a warm glowing reading lamp. A folded soft blanket piles across the foot of the bed beside a stray pencil and a small brass hair pin. On the left, pale paneled cabin walls reflect faint amber light, while a tall narrow window on the right opens onto cool dark blue twilight hills. Warm bedside illumination contrasts with indigo night shadows as quiet curtains sway in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She reclines gently halfway back among plush bedroom pillows, cradling an open vintage picture book carefully in both hands while reading its yellowed illustrated pages with quiet lowered wonder. Above her, curved minimalist white ceiling panels absorb soft warm glow radiating gently from bedside lighting. At the lower left, crisp aged storybook pages display soft faded color artwork resting steadily beneath her fingers. At the lower right, fluffy snow-white quilts pile neatly across dark calm evening folds creating tranquil comfort. Warm bedside amber balances cool sleek interior walls in a tender vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
+      "reading",
+      "holding book",
+      "picture book",
+      "open book",
       "looking down",
-      "soft pillows",
-      "unmade bed",
-      "open storybook",
-      "illustrated pages",
-      "bedside locker",
-      "glass tumbler",
-      "porcelain dish",
-      "candy wrappers",
-      "reading lamp",
-      "folded blanket",
-      "stray pencil",
-      "brass pin",
-      "paneled walls",
-      "tall window",
-      "twilight hills",
-      "swaying curtains",
-      "warm bedside light",
-      "indigo shadows",
-      "quiet bedroom",
-      "late night",
-      "soft textures",
-      "gentle glow",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "calm",
+      "serene",
+      "indoor",
+      "sci-fi dorm",
+      "bedroom",
+      "night",
+      "curved ceiling",
+      "white panels",
+      "yellowed pages",
+      "illustration",
+      "white quilt",
+      "plush pillow",
+      "warm amber",
+      "minimalist",
+      "cozy",
+      "quiet",
+      "tender",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,39 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines against soft pillows on a wide bed, looking down at an open illustrated storybook. A bedside locker holds a glass tumbler, a dish with candy wrappers, and a glowing lamp. A folded blanket, stray pencil, and brass pin rest nearby. Paneled walls glow warmly on the left, while a tall window frames cool dark hills on the right. Soft bedside light meets indigo night shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She rests comfortably against plush pillows inside a sleek minimalist dorm bedroom late at night, holding an open illustrated storybook carefully while reading its yellowed pages peacefully. Sleek curved white ceiling panels glow gently with muted warm amber bedside light high overhead. The open vintage book anchors bottom left beside crisp rumpled white quilts on the right. Soft golden reading light balances cool quiet walls in a gentle vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bedside locker with reading lamp and tumbler",
+        "caption": "sleek curved futuristic white dorm ceiling panels washed gently in pale amber",
         "bbox": [
-          0.36,
-          0.72,
-          0.74,
-          0.94
-        ]
-      },
-      {
-        "caption": "narrow window framing dark twilight hills",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.56,
-          0.22
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded soft blanket at bed corner",
+        "caption": "an open worn vintage illustrated picture book glowing softly on yellowed pages",
         "bbox": [
-          0.68,
-          0.16,
-          0.9,
-          0.44
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush rumpled snow-white cotton quilts folded cozily around dark pillow edges",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

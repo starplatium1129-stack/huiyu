@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_r18_velvet_bed_straddle",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19148,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "remielle_dan_r18_velvet_bed_straddle",
     "characterId": "remielle_dan",
@@ -14,7 +14,7 @@
     "location": "淡紫薄纱帷幔与琥珀壁灯交映的私密套房大床",
     "timeOfDay": "深夜",
     "lighting": "床畔暖金柔光轻吻微汗雪肤、洁白羽翼与半透蕾丝丝袜光泽，深紫阴影柔化景深",
-    "camera": "soft low-angle three-quarter shot framed through draped sheer lavender canopy",
+    "camera": "柔和低机位竖屏抓拍，透过淡紫薄纱帷幔营造静谧层次，浅景深",
     "mood": "优雅掌控、危险甜美又令人心跳失控的近距离亲密",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "柔软的淡紫薄纱垂落床榻四周，床头琥珀壁灯将夜色晕染得温热迷离。蕾米埃尔·丹轻盈地俯身跨坐靠近，双手撑在你身侧凌乱的丝绸床垫上，洁白羽翼在身后温柔半拢隔绝外界。星紫与雪白蕾丝胸衣早已松开系带滑落肩头，半透丝绸睡袍敞挂臂弯，修长双腿仍穿着蕾丝边白色过膝丝袜。她双颊绯红、呼吸滚烫地俯视着你，粉紫双眸盈满戏谑与炽热——「现在这场一对一的游戏，可不准中途认输哦。」",
     "outfitId": "amethyst_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,42 +39,42 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "kneeling on bed",
-      "leaning forward",
-      "hands on mattress",
-      "off-camera gaze",
-      "gentle smile",
-      "lavender canopy",
-      "sheer curtains",
-      "four-poster bed",
-      "amber wall sconce",
-      "warm candlelight",
-      "ivory quilt",
-      "rumpled bedding",
-      "carved headboard",
-      "violet shadows",
-      "golden highlights",
-      "soft rim light",
-      "intimate suite",
-      "late night",
-      "dreamy atmosphere",
-      "layered depth",
-      "soft focus foreground",
-      "low-angle three-quarter shot",
-      "muted palette",
-      "calm mood",
-      "plush textures",
-      "romantic lighting",
-      "cinematic composition",
-      "photo background"
+      "kneeling",
+      "on bed",
+      "smiling",
+      "looking away",
+      "canopy bed",
+      "lavender curtains",
+      "sheer fabric",
+      "velvet pillow",
+      "silk bedding",
+      "wall sconce",
+      "candlelight",
+      "suite",
+      "bedroom",
+      "night",
+      "indoor",
+      "warm light",
+      "cool lavender",
+      "soft light",
+      "romantic",
+      "intimate",
+      "luxury",
+      "cozy",
+      "peaceful",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "swords",
       "coat",
       "armor"
     ],
-    "promptProse": "Inside a hushed suite framed by sheer lavender canopy curtains, she kneels on the wide plush bed leaning gently forward with both palms pressed into the soft mattress. Her head tilts softly sideways, gaze drifting toward a pair of flickering amber wall sconces casting golden pools across the carved timber headboard. Translucent lilac fabric cascades around the four-poster pillars, veiling the dark window corners in hazy twilight color. Soft warm rim light kisses the gentle curve of her shoulders and fingers sinking slightly into the deep ivory quilt. Layered fabric depth and muted candlelight build an intimate, dreamy nocturnal atmosphere without harsh highlights.",
-    "animaCaption": "She kneels and leans forward on a wide plush bed draped with translucent lavender canopy curtains in a quiet suite at night. Both hands sink lightly into the cream mattress as she turns her head off-camera toward glowing amber wall sconces. Soft violet shadows gather along the carved bedposts and billowing sheer drapes framing the composition. Warm candlelight casts a delicate golden sheen over the rumpled bedding and her poised, gentle silhouette. A soft low-angle three-quarter shot emphasizes layered fabric depth and dreamy nocturnal intimacy.",
+    "promptProse": "She kneels lightly atop thick bed cushions resting hands softly on the plush mattress while smiling warmly sideways toward flickering amber wall sconces. High overhead, airy translucent lavender canopy drapes sweep gracefully from dark carved timber bedposts against shadowed plaster walls. At the lower left corner, a delicate gilded bedside stool holds a small glowing glass candle dish radiating honey warmth. Across the lower right foreground, plump deep velvet throw pillows pile comfortably across luminous soft silk bedding folds. Warm golden sconce glow balances cool pastel lavender shadows in an intimate vertical view with shallow depth of field.",
+    "animaCaption": "She rests gently among plush suite cushions offering a tender smile toward amber wall lamps glowing softly nearby. Flowing sheer lavender canopy curtains sweep elegantly across the shadowed ceiling overhead. A small lit glass candle sits warmly at lower left countered by rich velvet pillows gathered across lower right. Soft violet hues blend tenderly with amber flame shimmer in a dreamy vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "unclasped bra",
       "purple lace bra slipping off",
@@ -90,36 +90,36 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.9,
-      0.68
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "billowing sheer lavender canopy curtains",
+        "caption": "airy translucent lavender canopy curtains hanging from dark bedpost",
         "bbox": [
-          0,
-          0,
-          0.94,
-          0.26
-        ]
-      },
-      {
-        "caption": "flickering amber wall sconce beside carved headboard",
-        "bbox": [
-          0.14,
-          0.74,
-          0.42,
-          0.92
-        ]
-      },
-      {
-        "caption": "wide plush bed with rumpled ivory quilt",
-        "bbox": [
-          0.54,
-          0.08,
-          0.99,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "glowing glass candle dish resting atop gilded bedside stool",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush velvet throw pillows piled smoothly over silk bedding",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

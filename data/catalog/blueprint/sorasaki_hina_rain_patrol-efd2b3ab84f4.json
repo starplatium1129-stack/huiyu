@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_rain_patrol",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 849,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "在雨夜街灯下微侧着身子并肩缓步同行，微微抬手扶稳伞柄，目光落在前方湿润反光的路面",
+    "action": "安静坐在雨夜车站廊下木椅上，单手稳扶斜倚身侧的透明雨伞柄，目光落在前方反光路面",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "wide over-the-shoulder street perspective framing two silhouettes beneath a shared black umbrella along rain-slicked cobblestones",
+    "camera": "竖屏平视廊侧抓拍，人物居右端坐，左侧纵深雨夜街灯与路面倒影",
     "category": "风纪日常",
     "characterId": "sorasaki_hina",
     "compositionIntent": "group",
@@ -21,45 +21,46 @@
     "id": "sorasaki_hina_rain_patrol",
     "kreaStyleHint": "",
     "lighting": "路灯与湿润反光",
-    "location": "雨夜路灯映照的石板街道",
+    "location": "雨夜路灯映照的车站廊下石板街道",
     "mood": "雨夜守护、温柔同行",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gehenna_uniform",
-    "promptProse": "Along a rain-drenched urban boulevard illuminated by warm sodium streetlamps, two companions pause in gentle stride beneath a broad matte-black umbrella. She leans slightly closer to keep the canopy tilted over them both, her fingers curled steadily around the smooth wooden handle while her gaze trails down the glistening pavement ahead. Silver streaks of steady rainfall catch the halo of storefront signs and diffuse across rippling puddles dotted with reflected amber and indigo light. Iron railings, wet brick walls, and glowing vending machines recede into a misty atmospheric corridor behind them. Crisp rain droplets along the umbrella rim and soft puddle reflections anchor the intimate, hushed mood of a quiet late-night patrol.",
+    "promptProse": "She sits calmly upon a slatted wooden bench beneath the sheltered station arcade, steadying the curved handle of a clear plastic umbrella leaning beside her while gazing quietly down at glowing wet flagstones across the empty street. High above, dark iron canopy eaves catch fine drifting silver mist lit warmly by tall glowing vintage streetlamps. Along the left side, receding rows of glowing street lanterns blur smoothly into glistening rain streaks slicing across nocturnal shadows. Beneath the bench edge, dark glistening cobblestone pavers reflect vivid vertical ribbons of amber sodium light and cool cyan signage. Warm golden streetlamp glow balances cold steel-blue night rain in a moody vertical candid perspective shaped by silky shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "wooden bench",
+      "clear umbrella",
+      "looking away",
       "rainy night",
-      "shared umbrella",
-      "black umbrella",
-      "wooden handle",
-      "cobblestone street",
-      "two figures",
-      "walking together",
-      "tilted umbrella",
-      "looking ahead",
-      "quiet expression",
+      "station shelter",
+      "streetlamp",
       "wet pavement",
-      "puddle reflections",
-      "falling rain",
+      "cobblestone",
+      "reflections",
       "rain streaks",
-      "streetlamps",
-      "amber glow",
-      "indigo shadows",
-      "misty air",
-      "brick facades",
-      "iron railings",
-      "storefront lights",
-      "nocturnal boulevard",
-      "wide angle",
-      "depth of field",
-      "cinematic lighting",
-      "high detail",
-      "atmosphere",
-      "muted tones",
-      "soft bokeh"
+      "night sky",
+      "amber light",
+      "cool blue rain",
+      "iron canopy",
+      "shallow depth of field",
+      "soft bokeh",
+      "quiet waiting",
+      "calm expression",
+      "candid framing",
+      "urban night",
+      "moody atmosphere",
+      "glowing mist",
+      "soft focus",
+      "peaceful patrol"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",
@@ -72,7 +73,51 @@
       "companion"
     ],
     "timeOfDay": "雨夜",
-    "title": "空崎日奈 · 雨夜巡逻的伞下同行",
-    "animaCaption": "Two figures walk closely along a wet cobblestone street at night, sheltered beneath a wide black umbrella as steady rain falls around them. She tilts the umbrella subtly, holding its curved wooden handle while gazing quietly toward the glowing reflections pooling on the pavement ahead. Warm amber streetlamps and soft neon storefront lights scatter shimmering trails across the slick asphalt and drifting mist. Wrought-iron railings and damp stone facades line both sides of the quiet nocturnal boulevard. Fine rain streaks, wet sheen textures, and layered depth evoke a serene, protective rainy-night atmosphere."
+    "title": "空崎日奈 · 雨夜巡逻的伞下静候",
+    "animaCaption": "She waits quietly on a wooden bench beneath a covered rainy-night station shelter, one hand resting firmly on her leaning clear umbrella while peering thoughtfully toward glowing wet stones ahead. Dark overhead eaves shimmer softly beneath vintage streetlamps illuminating falling rain. To the left stretch glowing blurred streetlamps mirrored cleanly over glistening dark stone pavement below. Warm amber street glare contrasts cool midnight rainlight in a serene vertical candid view framed with delicate shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark iron station canopy eaves",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "glowing vintage streetlamp post",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "rain-streaked empty stone alley",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet reflective cobblestone pavement",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

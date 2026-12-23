@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc02",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3402,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于雕花实验台前举起荧光紫药剂滴管瓶，专注端详瓶中光泽",
     "adult": false,
-    "animaCaption": "She sits composed at a carved walnut apothecary desk, holding up a glowing amethyst dropper bottle sideways to examine the shimmering purple elixir within. A delicate glass condenser, amber reagent vials, and an open leather formula ledger occupy the tabletop. Dried lavender stems, tiny brass weights, and stained marble tools scatter near her elbow. Tall shadowy shelves brimming with crystal bottles frame the left, while a misty night window glows faintly with distant tide lights on the right. Luminous violet potion light contrasts with warm brass sconce flames in a slightly elevated three-quarter wide view.",
-    "camera": "slightly elevated three-quarter wide shot, sparkling glass refraction depth of field",
+    "animaCaption": "She perches serenely at a carved wooden apothecary desk, raising a small glowing violet dropper vial steadily while observing sparkling liquid reflections in calm focus. High glass shelves sparkle softly with lined crystal bottles catching dim ambient light overhead. An ornate brass mortar and clean folded linen sit peacefully along the left counter edge. Luminous violet tones contrast warm amber brass shadows in an atmospheric vertical composition featuring softly blurred laboratory depth. Crisp glass refractions shimmer delicately across polished dark oak wood.",
+    "camera": "vertical sparkling apothecary framing glancing across gleaming crystal vials and glowing violet liquid",
     "category": "索拉里斯日常",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
@@ -28,36 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "apothecary_velvet_kimono",
-    "promptProse": "She sits poised at a carved walnut apothecary desk, raising a faceted amethyst glass dropper bottle near eye level while studying the swirling luminescent violet liquid inside with quiet concentration. Spread across the dark brass-inlaid bench stand a coiled glass condenser, two amber reagent vials, and an open leather-bound formula grimoire. Authentic laboratory clutter dots the workspace, including dried lavender sprigs, brass measuring weights, and tiny violet droplets shimmering on a marble mortar. On the left, towering wooden shelves glisten with rows of labeled crystal flasks catching candlelight, while the right shows an arched sea-mist window framed by carved stonework and glowing tide lanterns below. Electric violet refraction leaps out cleanly against rich warm amber sconce lighting from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits attentively before a carved wooden apothecary bench, lifting a delicate glass dropper bottle gently upward while studying glowing violet liquid reflections with calm quiet concentration. High above, tall dark shelving holds orderly rows of crystal flasks catching cool shimmering moonlight refraction. To her left, the luminous violet elixir sparkles clearly beside a polished antique brass mortar resting evenly near clean linen. Along the bottom edge, rich dark oak table grain mirrors gentle pools of translucent purple and amber glow. Cool iridescent violet light offsets warm golden brass shadows in an enchanting vertical candid angle with crisp shallow depth of field.",
     "promptTokens": [
-      "sitting at apothecary desk",
-      "holding dropper bottle",
-      "looking at vial",
-      "focused expression",
-      "amethyst dropper bottle",
-      "glowing violet potion",
-      "carved walnut desk",
-      "brass-inlaid surface",
-      "glass condenser coil",
-      "amber reagent vials",
-      "open leather grimoire",
-      "marble mortar",
-      "dried lavender sprigs",
-      "brass measuring weights",
-      "apothecary shelves",
-      "crystal potion flasks",
-      "arched sea window",
-      "night sea mist",
-      "brass wall sconces",
-      "glowing violet refraction",
-      "warm candlelit contrast",
-      "sparkling glass reflections",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field"
+      "1girl",
+      "solo",
+      "sitting",
+      "holding vial",
+      "violet elixir",
+      "looking sideways",
+      "focused gaze",
+      "apothecary",
+      "dropper bottle",
+      "crystal flasks",
+      "brass mortar",
+      "oak workbench",
+      "glass refraction",
+      "glowing liquid",
+      "wooden shelves",
+      "violet light",
+      "warm amber brass",
+      "cool shadow",
+      "magical lab",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "enchanting mood",
+      "crisp sparkle",
+      "refined interior",
+      "quiet study",
+      "deep wood grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -74,37 +78,46 @@
     "timeOfDay": "夜晚",
     "title": "坎特蕾拉 · 潮汐药剂调香室举起紫晶滴管瓶",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.9,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a faceted amethyst glass dropper bottle glowing with luminescent purple elixir",
+        "caption": "tall apothecary glass shelving lined brightly with glowing tinted crystal flasks",
         "bbox": [
-          0.3,
-          0.42,
-          0.48,
-          0.54
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a coiled glass condenser, amber vials, and open leather formula grimoire",
+        "caption": "slender glass dropper bottle glowing softly with luminous violet elixir",
         "bbox": [
-          0.56,
-          0.62,
-          0.78,
-          0.86
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall dark wooden shelves filled with glowing labeled crystal apothecary flasks",
+        "caption": "carved brass mortar resting calmly beside clean folded linen cloth",
         "bbox": [
-          0.06,
-          0.02,
-          0.74,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished dark oak apothecary workbench reflecting crisp purple glass refractions",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_hitachi_mako_sarashi_dojo_stretch",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19031,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "pc_hitachi_mako_sarashi_dojo_stretch",
     "characterId": "hitachi_mako",
     "outfitId": "kunoichi_sarashi_shorts",
-    "title": "常陆茉子 · 晨雾道场的缠布拉筋",
+    "title": "常陆茉子 · 晨雾道场的轻盈拉筋",
     "description": "天刚蒙蒙亮的木造练功道场里飘着淡淡桧木香，茉子赤足踩在清凉的地板上，双手绕到脑后收紧发尾，正做完早课前的压腿拉伸。墨黑缠胸布与高叉短裤利落紧实，被推门声打断后她先是一愣，随即撇撇嘴调侃你起得倒挺早。",
     "location": "晨雾微敞拉门的木造和风练功道场",
-    "action": "赤足立于木地板上整理发束与拉伸热身，回头俏皮挑眉",
+    "action": "坐在光滑木地板上舒展双腿轻盈前倾拉伸，双手轻按脚踝前侧木面，回头俏皮微望庭院晨雾",
     "timeOfDay": "微亮清晨",
     "lighting": "庭院晨雾透进敞开木拉门的清冷柔白天光",
-    "camera": "全身略侧，展现道场纵深与女忍干练身姿",
+    "camera": "低机位宽幅横构图，人物偏左，右侧展开敞开的木拉门与晨雾弥漫的和风庭院",
     "mood": "利落、飒爽、略带被撞见的小得意",
     "category": "修行日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dojo",
       "wooden_floor",
@@ -33,19 +33,39 @@
       "full_body"
     ],
     "promptTokens": [
-      "japanese dojo",
-      "polished wooden floor",
-      "open sliding doors",
-      "morning mist",
-      "tying hair",
-      "barefoot",
-      "playful smirk",
-      "looking back",
-      "natural morning light",
-      "full body"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "stretching",
+      "dojo",
+      "wooden floor",
+      "sliding door",
+      "open door",
+      "garden",
+      "bamboo",
+      "mist",
+      "fog",
+      "early morning",
+      "dawn",
+      "indoor",
+      "warm wood",
+      "cool mist",
+      "looking away",
+      "playful smile",
+      "relaxed",
+      "traditional",
+      "japanese architecture",
+      "calm",
+      "soft light",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Inside a quiet timber dojo with its sliding doors pushed open to the pale morning mist, Mako Hitachi stands barefoot on the cool floorboards lifting both hands to tighten her hair tie after warming up. Her black cotton sarashi wrap and high-slit kunoichi shorts look crisp and athletic as she glances back with a teasing smirk.",
-    "animaCaption": "Barefoot in the mist-lit wooden dojo, she tightens her hair tie after stretching and glances back with a playful smirk.",
+    "promptProse": "Seated comfortably on the warm wooden dojo floor with legs extended lightly outward, she leans forward gently bracing both hands firmly against the planks, glancing playfully sideways toward the open garden doorway. Broad honey-colored cedar boards glow softly with thin pale streaks of early morning light. Wide open timber sliding doors reveal a misty mossy courtyard fringed with tall green bamboo. Cool quiet dawn fog hangs low over pale stepping stones just outside the raised veranda. Warm interior timber tones contrast softly with cool misty blue morning air in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Seated neatly across polished wooden dojo floorboards in a gentle morning stretch, she leans lightly forward supporting her balance with both hands resting on the warm planks while glancing playfully sideways toward the garden. Wide open sliding doors frame a tranquil courtyard draped in pale morning mist beside tall swaying bamboo. Cool dawn light spills gently across weathered cedar grain. Warm wood tones contrast with cool misty blues in a candid wide horizontal view with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sarashi",
@@ -55,6 +75,41 @@
     "nsfwProse": "The taut black cotton sarashi binding and high-slit shorts frame her toned waist and athletic thighs cleanly.",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open sliding timber door",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a tall misty bamboo stalk",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a dark wooden ceiling beam",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_bridge_dawn_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2019,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "rhodes_coat",
@@ -63,27 +63,27 @@
       {
         "caption": "towering panoramic bridge glass framing golden dawn cloudbanks",
         "bbox": [
-          0.02,
-          0.04,
-          0.68,
-          0.96
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       },
       {
         "caption": "low brushed steel window bench stretching across the deck",
         "bbox": [
-          0.64,
-          0.04,
-          0.94,
-          0.96
+          0.62,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "recessed command console glowing faintly in cool shadow",
         "bbox": [
-          0.46,
-          0.04,
-          0.78,
+          0.62,
+          0.01,
+          0.97,
           0.26
         ]
       }

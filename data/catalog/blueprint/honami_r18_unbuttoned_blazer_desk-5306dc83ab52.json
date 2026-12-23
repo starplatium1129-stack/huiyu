@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_unbuttoned_blazer_desk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1892,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "honami_r18_unbuttoned_blazer_desk",
     "characterId": "ichinose_honami",
@@ -83,28 +83,28 @@
       {
         "caption": "polished wooden student desk edge illuminated by warm sunset rays",
         "bbox": [
-          0.56,
-          0.14,
-          0.94,
-          0.72
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
-        "caption": "wide classroom window with billowing sheer curtains and amber clouds",
+        "caption": "wide classroom window with billowing sheer curtains",
         "bbox": [
-          0.02,
-          0.56,
-          0.64,
-          0.98
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "rows of empty wooden desks stretching into long dusk floor shadows",
         "bbox": [
+          0.2,
+          0.01,
           0.58,
-          0.02,
-          0.96,
-          0.42
+          0.26
         ]
       }
     ]

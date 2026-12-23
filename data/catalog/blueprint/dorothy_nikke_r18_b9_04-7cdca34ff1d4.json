@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_r18_b9_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1740,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "dorothy_nikke_r18_b9_04",
     "title": "寂静王座卧榻的羽落泪光",
@@ -15,7 +15,7 @@
     "action": "斜倚在天鹅绒软枕之间，低头轻抚床面飘落的洁白羽毛，神情寂寥脆弱。",
     "timeOfDay": "night",
     "lighting": "高窗冷月照亮空旷石殿与散落羽翼，床边暖色灯盏投下孤寂金边。",
-    "camera": "略高俯拍斜侧广角，层次浅景深",
+    "camera": "竖幅微俯近景构图，沿床榻纵轴向下凝视人物倚枕抚羽的安静轮廓，虚化上方高挑帷幕与下方床褥暗影，凸显寂寥夜色",
     "mood": "凄美、孤寂、破碎",
     "sceneTags": [
       "self_control",
@@ -30,38 +30,41 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines weakly against dark velvet pillows on a grand canopy bed inside a vast forgotten palace chamber, looking down quietly at delicate white feathers scattered around her hands. A chipped gilt bedside pedestal holds a sputtering tall taper candle, an overturned silver goblet, and a cracked porcelain dish. Fallen plaster dust, torn parchment pages, and pale petals cling across the worn marble steps near her feet. On the left, towering shattered columns vanish into cool indigo moonlight streaming through broken arches, while dark gilded drapery hangs motionless beside dusty mirrors on the right. Soft warm candlelight contrasts starkly with pale silver moonlight as dust drifts across a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She reclines weakly against heaped plush pillows on a grand bed, bowing her head while her fingertips gently brush a single white feather resting on the dark bedspread beneath her. High above rises a vaulted carved canopy draped with heavy dark curtains catching faint silver moonlight. Down at the lower left edge sits a tarnished silver candelabrum resting steadily on the bedside table. Near the lower right corner rests a slender white feather lying motionless beside the carved bed frame. Cool moonlight filtering down contrasts with faint amber wax glow, captured in a candid vertical portrait frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "reclining",
-      "looking down",
-      "velvet pillows",
-      "canopy bed",
-      "white feathers",
-      "gilt pedestal",
-      "taper candle",
-      "silver goblet",
-      "porcelain dish",
-      "plaster dust",
-      "parchment scraps",
-      "pale petals",
-      "marble steps",
-      "shattered columns",
-      "broken arches",
-      "gilded drapery",
-      "dusty mirrors",
-      "palace chamber",
-      "moonlight beams",
-      "warm candlelight",
-      "indigo shadows",
-      "late night",
-      "melancholic mood",
-      "dust motes",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "leaning on pillows",
+      "head bowed",
+      "touching feather",
+      "melancholic expression",
+      "downcast gaze",
+      "off-camera gaze",
+      "plush pillows",
+      "white feather",
+      "bed canopy",
+      "heavy curtains",
+      "carved bed frame",
+      "silver candelabrum",
+      "nightstand",
+      "grand bedchamber",
+      "night",
+      "moonlight",
+      "faint candlelight",
+      "cool blue light",
+      "warm glow",
+      "quiet atmosphere",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "ornate interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,39 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines against dark velvet pillows on a grand palace bed, looking down at white feathers scattered near her hands. A gilt pedestal holds a flickering taper candle, overturned silver goblet, and cracked dish. Plaster dust, parchment scraps, and petals litter the marble steps. Shattered columns rise in cold moonlight on the left, while dark drapery hangs by dusty mirrors on the right. Warm candlelight meets pale moonlight in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She leans back softly among tall plush pillows, head bowed as her fingertips stroke a stray white feather lying flat on the dark mattress cover. Above her stretches a grand carved canopy framed by heavy night drapes dusted in silver moonlight. Below on the left stands a silver candelabrum on a dark nightstand, while on the right another delicate white feather rests beside the gilded bed rail. Cool lunar blue meets faint candle warmth in this vertical candid frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "gilt pedestal with taper candle and goblet",
+        "caption": "carved bed canopy draped with heavy midnight curtains",
         "bbox": [
-          0.46,
-          0.68,
-          0.78,
-          0.9
-        ]
-      },
-      {
-        "caption": "shattered stone column in cold moonlight",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.76,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "marble steps dusted with plaster and petals",
+        "caption": "tarnished silver candelabrum resting on dark nightstand",
         "bbox": [
-          0.74,
-          0.14,
-          0.92,
-          0.42
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "single white feather lying across dark bedspread",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

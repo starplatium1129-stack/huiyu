@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_marley_street",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 982,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "街巷中穿行",
-    "camera": "three quarter view, cowboy shot",
+    "action": "侧坐在街角矮石阶边缘屈起一膝，双手稳稳交叉搭在膝头稍作休整，神情沉静锐利凝望长街远端",
+    "camera": "竖构图偏右纵深微仰，左侧延伸浅色石砖立面与拱门阴影，浅景深自然",
     "category": "战斗前线",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
     "description": "马莱的街巷里，三笠穿着黑色军装制服走在异国的屋檐下，胸甲与束带收束出挺拔的轮廓，红围巾在灰暗的色调中是唯一的亮色——「无论走到哪里，我都会找到你。」",
     "id": "mikasa_ackerman_marley_street",
     "lighting": "阴天灰光",
-    "location": "马莱街巷",
+    "location": "阳光柔和的欧式石砌异域安静街巷",
     "mood": "肃穆警觉",
     "negativeTokens": [],
     "outfitId": "marley_uniform",
-    "promptProse": "Walking with quiet resolve down a narrow Liberio cobblestone lane beneath weathered masonry eaves, Mikasa wears her black Marley tactical uniform with fitted chest plate and leather straps. Her gaze stays alert along the road ahead, the deep crimson fold of her red scarf standing out sharply against the muted gray stonework and dark uniform. Flat overcast daylight washes the foreign street behind her without harsh shadows.",
+    "promptProse": "She sits poised atop a low weathered limestone street step with one knee raised, folding both hands calmly over her knee while her quiet vigilant gaze watches the distant sunlit bend of the cobbled lane. High above, pale terracotta roof eaves frame a clean sliver of bright midday azure sky. To the left, sun-warmed ochre stucco walls soften into cool slate doorway shadows along recessed window sills. Below across worn rounded cobblestones, sharp midday light traces subtle dust shadows near the curb gutter. Warm golden Mediterranean sunlight balances cool stone alley shadows in crisp vertical framing with shallow depth of field.",
     "promptTokens": [
-      "walking",
-      "looking ahead",
-      "serious",
-      "street",
-      "cobblestone",
-      "european architecture",
-      "building",
-      "overcast",
-      "cloudy sky",
-      "day",
-      "outdoors",
-      "three quarter view",
-      "cowboy shot"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "stone street",
+      "daylight",
+      "european alley",
+      "off-camera gaze",
+      "calm vigilance",
+      "warm sunlight",
+      "cool alley shadow",
+      "cobblestones",
+      "outdoor",
+      "quiet pause",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "street",
       "black_uniform",
@@ -45,8 +62,52 @@
       "city"
     ],
     "timeOfDay": "白天",
-    "title": "三笠 · 马莱街头",
-    "animaCaption": "Walking steadily along the quiet Liberio cobblestone street beneath stone eaves in her black tactical uniform, Mikasa scans the road ahead with solemn alertness. Her red scarf forms a vivid accent beneath the cool overcast sky.",
-    "compositionIntent": "single"
+    "title": "三笠 · 异域街巷石阶的短暂停歇",
+    "animaCaption": "Along a quiet sunlit European stone street during the day, she sits momentarily on a low weathered stone step, resting both hands steadily atop her raised knee while keeping a watchful gaze toward the far lane. Pale terracotta eaves frame clear blue sky high overhead. To the left, warm ochre stucco facades cast cool shadows across rounded cobblestones stretching along the bottom edge. Warm sunlight balances cool deep alley shadows in candid vertical framing with shallow depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale terracotta roof eaves against bright midday sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sunlit ochre stucco wall with recessed shuttered window",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered stone curb bollard beside narrow doorway",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn rounded cobblestone street glistening in daylight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

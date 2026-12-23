@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_casual_black_cafe_patisserie",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19067,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_sorasaki_hina_casual_black_cafe_patisserie",
     "characterId": "sorasaki_hina",
@@ -15,13 +15,13 @@
     "action": "坐于窗边木桌轻搅温热红茶，神色安然地望向窗外安静街景",
     "timeOfDay": "周末午后",
     "lighting": "临街木格窗斜射的暖金午后光线与柔暖店内吊灯",
-    "camera": "peaceful wide cafe window framing across the neat marble bistro table, golden afternoon reflections dancing across dainty glass pastries behind",
+    "camera": "竖屏偏左午后清拍，柔光透过窗棂洒在红茶杯与木桌表面",
     "mood": "难得的安宁、温柔松弛、小巧优雅",
     "category": "休日日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cafe",
       "window_seat",
@@ -38,39 +38,40 @@
       "blurred_foreground"
     ],
     "promptTokens": [
-      "corner patisserie",
-      "weekend afternoon",
-      "seated in booth",
-      "cafe window",
-      "marble bistro table",
-      "porcelain teacup",
-      "silver spoon",
-      "stirring tea",
-      "berry tartlet",
-      "glass bud vase",
-      "amber black tea",
-      "paned glass",
-      "cobblestone street",
-      "pastry display case",
-      "wood wainscoting",
-      "golden afternoon",
-      "dappled sunlight",
-      "serene relief",
-      "off-camera gaze",
-      "calm expression",
-      "wide shot",
-      "soft reflections",
-      "cozy cafe",
-      "restorative pause",
-      "warm palette",
-      "depth of field",
-      "natural daylight",
-      "quiet holiday",
+      "vertical composition",
       "photo background",
-      "anime illustration"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "patisserie cafe",
+      "afternoon",
+      "wooden table",
+      "porcelain teacup",
+      "brass spoon",
+      "amber tea",
+      "pendant globe",
+      "cream ceiling",
+      "multi-pane window",
+      "street foliage",
+      "linen napkin",
+      "sitting",
+      "stirring tea",
+      "looking away",
+      "peaceful expression",
+      "warm daylight",
+      "cool booth shadow",
+      "shallow depth of field",
+      "quiet holiday",
+      "soft glow",
+      "candid view",
+      "wood grain",
+      "clean interior",
+      "serene pause",
+      "no text"
     ],
-    "promptProse": "Inside a quiet corner patisserie warmed by soft weekend afternoon sunshine, she settles peacefully into a cushioned booth beside the tall paned cafe window. Her slender fingers gently stir a small silver spoon inside a porcelain teacup filled with clear amber black tea. With rare, serene relief softening her features, her quiet gaze drifts calmly outside toward dappled sunlight dancing across the sleepy cobblestone lane. A dainty porcelain plate holding a fresh berry tartlet and a tiny glass bud vase decorate the round white marble table before her. Rich warm cafe wood, soft glass display reflections, and slow afternoon quiet turn the visit into a deeply restorative pause.",
-    "animaCaption": "Seated comfortably in a sunlit window booth of a quiet neighborhood patisserie, she gently stirs her porcelain teacup with a tiny silver spoon. A delicate, peaceful smile lingers faintly on her face as she watches the quiet sunlit street outside through the tall glass panes. A small berry tart rests beside her saucer on the round marble table next to a slender vase holding fresh cream blossoms. Warm wood wainscoting and softly blurred glass pastry cases fill the cozy afternoon cafe interior behind her. The unhurried holiday moment feels calm, comforting, and softly glowing.",
+    "promptProse": "She sits comfortably beside a bright street-facing cafe booth gently stirring warm amber tea with a delicate brass spoon, peaceful eyes resting softly outward toward the quiet afternoon sidewalk. Overhead, pale cream ceilings hold frosted globe pendant fixtures bathed warmly in reflected natural daylight. To the right, crisp multi-pane windows frame soft green street foliage glowing calmly outside. Across the lower tabletop, clean light oak wood supports her white porcelain saucer beside a small linen napkin. Gentle golden afternoon sunshine balances cool interior booth shadows across the peaceful room in a serene vertical framing with shallow depth of field.",
+    "animaCaption": "She rests calmly inside a quiet corner patisserie booth during a sunny afternoon, gently stirring her warm teacup while gazing peacefully out at the calm street scene beyond. Simple pendant globes glow dimly across the pale ceiling above, while crisp glass windows open toward soft outdoor foliage on the right. Light wood grain and a porcelain saucer ground the bottom edge cleanly. Bright afternoon sun mixes softly with cool interior shadow in a refined vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
@@ -78,37 +79,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.88,
-      0.58
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "porcelain teacup",
+        "caption": "pale cream cafe ceiling framed by simple pendant globe lamps",
         "bbox": [
-          0.5,
-          0.44,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "bright paned window overlooking calm sunny street sidewalk",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.58
+          0.99
         ]
       },
       {
-        "caption": "berry tartlet plate",
+        "caption": "porcelain teacup saucer gleaming beside a tiny brass spoon",
         "bbox": [
-          0.58,
-          0.62,
-          0.78,
-          0.84
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "tall cafe window",
+        "caption": "light wood cafe table surface catching dappled window light",
         "bbox": [
-          0.04,
-          0.56,
-          0.6,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_rooftop_dusk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 538,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "背微倚金属护栏侧身远眺，单手搭在栏杆顶边，视线落向暮色渐浓的城市",
-    "camera": "微低角度广角构图，拉阔护栏线条与辽阔城市天际",
+    "camera": "竖构图微仰侧拍，留足天台暮色天空与两侧城市高楼纵深",
     "category": "泰拉都市",
     "characterId": "chen_arknights",
     "description": "黄昏余晖洒满高楼天台，她倚靠在金属防护栏边双手轻搭栏杆，远眺渐渐亮起万家灯火的现代都市天际线。",
@@ -17,38 +17,40 @@
     "mood": "沉静、辽阔、暮色余韵",
     "negativeTokens": [],
     "outfitId": "wanderer",
-    "promptProse": "She leans calmly against a sturdy galvanized rooftop railing, resting one forearm atop the cool bar while looking out across the glowing twilight skyline below. An industrial ventilation unit, a concrete utility ledge, and a pair of small rooftop warning beacons frame the foreground and midground. Quiet everyday details include a half-empty canned tea, scattered pebbles blown near the drain, and faint rainwater stains streaking the concrete deck. Glass-and-steel skyscrapers tower densely along the left horizon, a lit rooftop stairwell housing anchors the right edge, and shimmering traffic streams snake far below in the background. Deep amber sunset bands collide with twilight cobalt shadows as warm wind drifts across the deck, shot as a slightly low three-quarter candid wide view.",
+    "promptProse": "She rests her back casually against a sturdy painted metal guardrail, turning her body sideways with one hand draped along the top rail while her gaze travels calmly out across the deepening city dusk. High overhead, layers of apricot and dusky violet clouds drift silently across the tall twilight sky. Flanking both narrow edges, blurred rooftop vents and distant steel tower silhouettes rise sharply against the glowing horizon. Beneath her position, weathered concrete rooftop slabs meet the bolted rail base beside faint rainwater stains along the curb. Warm sunset amber contrasts crisply with cool twilight indigo at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "leaning on railing",
-      "looking out",
-      "rooftop",
-      "city skyline",
-      "twilight",
-      "galvanized railing",
-      "ventilation unit",
-      "warning beacon",
-      "concrete deck",
-      "canned tea",
-      "scattered pebbles",
-      "water stains",
-      "skyscrapers",
-      "stairwell housing",
-      "traffic lights",
-      "orange sunset",
-      "cobalt twilight",
-      "warm cool contrast",
-      "glowing windows",
-      "evening breeze",
-      "urban expanse",
+      "metal guardrail",
+      "hand on railing",
+      "side profile",
+      "off-camera gaze",
+      "looking at city",
+      "rooftop terrace",
+      "dusk sky",
+      "violet clouds",
+      "apricot horizon",
+      "distant skyscrapers",
+      "ventilation box",
+      "antenna spire",
+      "weathered concrete",
+      "bolted rail base",
+      "warm sunset amber",
+      "cool indigo twilight",
+      "shallow depth of field",
+      "candid angle",
+      "slightly low angle",
+      "open sky",
       "calm solitude",
-      "high elevation",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "urban vista",
+      "crisp evening",
+      "clean vertical lines"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rooftop",
       "cityscape",
@@ -58,39 +60,48 @@
     ],
     "timeOfDay": "黄昏",
     "title": "陈 · 天台暮色",
-    "animaCaption": "She leans calmly against a sturdy galvanized steel rooftop railing, looking out over the glowing twilight skyline below. An industrial ventilation box, concrete utility ledge, and red warning beacon define the midground. Small details include a half-empty canned tea, scattered pebbles, and weathered rainwater stains near the drain. Glass skyscrapers rise densely left, a lit stairwell housing anchors the right, and distant traffic streams glimmer far below. Amber sunset fades smoothly into cobalt twilight shadows as evening wind passes, in a low-angle candid wide shot.",
+    "animaCaption": "Resting lightly against the painted rooftop guardrail with one hand on the top bar, she turns in profile to watch the fading city dusk. Above, wide bands of apricot and violet clouds stretch across the evening sky. Narrow vertical frames on both sides catch distant antenna spires and low ventilation boxes above weathered concrete floor slabs. Warm dusk amber balances cool blue shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.88,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "boxy industrial rooftop ventilation unit beside warning beacon",
+        "caption": "expansive twilight dusk sky layered with soft violet clouds",
         "bbox": [
-          0.46,
-          0.68,
-          0.88,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "half-empty canned tea resting on weathered concrete parapet ledge",
+        "caption": "galvanized rooftop ventilation box tucked along the left parapet",
         "bbox": [
-          0.56,
-          0.14,
-          0.72,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "glowing distant skyscraper towers reflecting sunset clouds",
+        "caption": "slender steel rooftop beacon post framed against the right horizon",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.38
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered concrete rooftop floor slab bordering the guardrail base",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

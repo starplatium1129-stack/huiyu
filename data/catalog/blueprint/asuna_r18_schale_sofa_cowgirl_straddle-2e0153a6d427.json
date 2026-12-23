@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "asuna_r18_schale_sofa_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 947,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "慵懒跨倚在宽厚真皮沙发扶手边缘，一手轻扶沙发靠背稳住身形，微笑闭目感受夕阳余温与室内静谧",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "warm wide side angle capturing the curved leather sofa, floor-to-ceiling twilight skyline, and soft desk lamp glow",
+    "camera": "竖幅暮色人像构图，略偏低角度斜拍，借助百叶窗斜阳与真皮质感烘托温暖浅景深。",
     "category": "深层欢愉",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -34,37 +34,39 @@
       "masturbation"
     ],
     "outfitId": "cleaning_maid",
-    "promptProse": "She leans comfortably sideways across the plush curved armrest of a dark leather sofa inside a sleek high-rise office during warm twilight. One hand rests securely along the tufted sofa backrest while her other hand curls relaxed near her cheek as she tilts her head slightly back. Her eyes rest half-closed with a carefree, contented smile turned off-camera toward the vast glowing dusk horizon beyond floor-to-ceiling glass. Warm amber desk-lamp light spills softly over dark leather grain, a low glass coffee table, and tidy stacked papers. Deep violet sunset hues merge with twinkling distant city lights, filling the quiet office lounge with intimate evening warmth.",
+    "promptProse": "She leans languidly over the wide cushioned armrest of a plush leather office sofa with one hand braced lightly against the smooth backrest for balance, her eyes peacefully closed in a warm serene smile turned softly off-camera toward the evening breeze. High across the upper frame, expansive office window panes frame vivid golden sunset clouds softening slowly into twilight violet. Long diagonal sunbeams glide calmly over sleek architectural columns and quiet neutral wall paneling throughout the silent room. Near the lower corners, a polished mahogany table holds a clear glass carafe to the left beside supple dark leather cushions catching rich amber rim highlights on the right. Golden sunset warmth contrasts gently with cool slate-blue office shadows, captured from a candid slightly low vertical angle with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "modern high-rise office",
-      "dark leather sofa",
-      "perched on sofa arm",
-      "hand on backrest",
-      "relaxed carefree pose",
-      "contented soft smile",
-      "off-camera skyline gaze",
-      "floor-to-ceiling windows",
-      "violet twilight sunset",
-      "twinkling city lights",
-      "amber desk lamp glow",
-      "glass coffee table",
-      "tufted leather grain",
-      "plush throw cushion",
-      "wide side angle",
-      "intimate evening warmth",
+      "1girl",
+      "solo",
+      "leaning",
+      "resting hand",
+      "closed eyes",
+      "off-camera gaze",
+      "leather sofa",
+      "armrest",
+      "office lounge",
+      "sunset",
+      "golden dusk",
+      "glass wall",
+      "twilight clouds",
+      "mahogany table",
+      "glass carafe",
+      "leather cushion",
+      "peaceful smile",
+      "quiet evening",
+      "warm amber rays",
+      "cool slate shadows",
+      "slightly low angle",
+      "candid realism",
+      "portrait framing",
+      "rich textures",
       "shallow depth of field",
-      "tidy office lounge",
-      "warm-cool contrast",
-      "peaceful dusk pause",
-      "soft panoramic view",
-      "glossy window reflections",
-      "muted twilight shadows",
-      "calm unhurried mood",
-      "golden rim highlights",
-      "sleek contemporary room"
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -78,40 +80,40 @@
     ],
     "timeOfDay": "傍晚",
     "title": "一之濑明日奈 · 傍晚办公长椅的慵懒倚靠",
-    "animaCaption": "Late in the afternoon inside a modern high-rise office lounge, she perches relaxed along the padded edge of a wide dark leather sofa. One hand grips the smooth tufted backrest for balance while her other arm rests lazily against a plush throw cushion. Head angled gently back with a serene, faintly flushed smile, she looks softly off-frame toward the glowing evening skyline. Tall panoramic windows flood the tidy room with rich amber and violet dusk light sparkling over distant city towers. Warm low table lighting enhances supple leather textures for a cozy, unhurried twilight mood.",
+    "animaCaption": "In a calm vertical sunset portrait, she rests gracefully over the wide leather armrest of an office sofa, one hand bracing lightly against the backrest while smiling peacefully with closed eyes turned off-camera into the fading light. Expansive windows above glow warmly with golden dusk clouds settling into soft twilight violet. Below, a mahogany coffee table corner supports a clear glass carafe opposite supple dark brown leather cushions gleaming in amber light. Warm sunset rays balance cool slate interior shadows through a candid slightly low angle and velvety shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.9,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wide dark tufted leather sofa with plush throw cushion",
+        "caption": "tall office glass wall glowing warmly with golden dusk clouds",
         "bbox": [
-          0.46,
-          0.08,
-          0.98,
-          0.92
-        ]
-      },
-      {
-        "caption": "floor-to-ceiling office window revealing glowing city dusk skyline",
-        "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.56,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "low glass coffee table catching warm twilight lamp reflections",
+        "caption": "polished mahogany coffee table edge holding quiet glass carafe",
         "bbox": [
-          0.76,
-          0.58,
-          0.98,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "supple dark brown leather cushion catching low amber highlights",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

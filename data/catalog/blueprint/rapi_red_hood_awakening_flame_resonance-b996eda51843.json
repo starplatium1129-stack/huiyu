@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_red_hood_awakening_flame_resonance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1802,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rapi_red_hood_awakening_flame_resonance",
     "title": "拉毗 · 绯红风暴中的重装共鸣",
@@ -89,28 +89,28 @@
       {
         "caption": "massive heavy assault cannon resting on rock",
         "bbox": [
-          0.34,
-          0.42,
-          0.88,
-          0.78
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "cracked scorched crater ground with glowing fissures",
         "bbox": [
-          0.68,
-          0,
-          0.98,
-          0.98
+          0.61,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "towering storm clouds with distant lightning flash",
         "bbox": [
-          0.02,
-          0,
-          0.44,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

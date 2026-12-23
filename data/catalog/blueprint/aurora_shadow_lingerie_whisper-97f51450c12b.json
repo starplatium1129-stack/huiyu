@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3511,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aurora_shadow_lingerie_whisper",
     "characterId": "aurora_shadow",
@@ -14,7 +14,7 @@
     "location": "异界暮光笼罩的圣域古代神殿紫晶回廊",
     "timeOfDay": "异界暮光",
     "lighting": "紫红色晶石幽光与暮色天光交织，在断裂石柱间投下锐利长影",
-    "camera": "低角度斜侧广角拍摄，前景碎晶微虚，景深辽阔",
+    "camera": "竖幅奇幻人像构图，略偏侧面的平视近景，借紫晶冷辉与古代石柱层次烘托神秘浅景深。",
     "mood": "诡谲优雅、幽邃神秘的古代遗迹氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "异界暮光笼罩的古代神殿残迹中，她安静倚靠在悬浮紫晶石柱旁，指尖轻绕垂落肩头的发丝，目光略微垂向石面上流转的符文碎光，神秘而疏离的气息在回廊间弥漫。",
     "outfitId": "amethyst_velvet_bodysuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,38 +39,39 @@
       "low_angle"
     ],
     "promptTokens": [
-      "leaning against monolith",
+      "1girl",
+      "solo",
+      "leaning",
       "twirling hair",
       "looking down",
-      "gazing aside",
-      "floating amethyst crystal",
-      "ancient temple ruins",
+      "off-camera gaze",
+      "ancient temple",
+      "twilight",
+      "stone colonnade",
+      "floating dust",
+      "carved arches",
+      "amethyst crystal",
+      "lavender glow",
+      "marble slab",
       "glowing runes",
-      "weathered marble",
-      "jagged crystal clusters",
-      "sunken stone plinth",
-      "bronze incense burner",
-      "obsidian tablet shards",
-      "violet petals",
-      "broken colonnades",
-      "arched corridor",
-      "twilight sky",
-      "dusky crimson clouds",
-      "violet mist",
-      "shimmering motes",
-      "magenta crystal light",
-      "indigo shadows",
-      "mysterious atmosphere",
-      "dramatic lighting",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "fantasy sanctuary"
+      "sacred ruin",
+      "otherworldly mist",
+      "cool violet light",
+      "warm dusk hints",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "mystic atmosphere",
+      "crisp crystal facets",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans sideways against a floating amethyst monolith inside a ruined ancient sanctuary, lifting one finger to curl a stray lock of hair while glancing downward at glowing carved runes on the stone floor. Jagged crystal clusters and weathered marble fragments rise around a sunken circular plinth near her feet. Scattered relic details include tarnished bronze incense burners, cracked obsidian tablet shards, and drifted violet petals resting in mortar crevices. On the left broken colonnades frame a twilight rift of dusky crimson clouds, while to the right cascading energy dust drifts through towering arched ruins. Luminous magenta crystal glow clashes against indigo stone shadows as shimmering motes swirl upward in a low-angle candid wide shot with layered depth.",
-    "animaCaption": "She leans beside a floating amethyst monolith in a ruined ancient corridor, gently twirling a lock of hair while looking down at glowing floor runes. Weathered marble fragments and jagged crystal clusters surround a sunken stone plinth. Small relic details include tarnished bronze censers, cracked obsidian shards, and fallen violet petals in stone cracks. Broken colonnades frame a twilight sky on the left, while soaring arched ruins fade into violet mist on the right. Bright magenta crystal glow contrasts with deep indigo shadows as glowing dust drifts in a low-angle candid wide shot.",
+    "promptProse": "She leans gracefully against a hovering faceted amethyst pillar along the quiet temple corridor, one fingertip idly twirling a soft lock of hair while her serene gaze lowers off-camera toward glowing runes carved into the floor. High overhead, soaring ancient colonnade arches disappear into drifting twilight mist brushed with soft dusk lavender. Translucent crystalline dust motes float quietly between smooth marble columns inside the sacred otherworldly sanctuary. Near the lower corners, a faceted amethyst crystal radiates gentle purple luminescence on the left while a weathered marble flagstone etched with delicate silver runes rests cleanly on the right. Cool twilight violet crystal light balances faint warm gilded reflections along the stone arches, framed from a candid vertical side angle with shallow depth of field.",
+    "animaCaption": "Framed vertically inside an ancient twilight temple, she leans gracefully beside a hovering amethyst crystal, fingers gently twirling a strand of hair as her calm eyes lower off-camera toward faint glowing floor runes. Carved stone arches soar overhead through drifting dusk mist shimmering softly with crystal dust. Below, a glowing faceted amethyst column illuminates the left edge opposite weathered marble flagstones inscribed with quiet silver lines. Cool luminous lavender light harmonizes subtly with muted amber dusk tones through a candid side angle and silky shallow depth of field.",
     "nsfwTokens": [
       "purple velvet bodysuit",
       "plunging neckline",
@@ -83,37 +84,37 @@
     "nsfwProse": "She wears a deep-purple crushed velvet and sheer mesh plunge bodysuit fastened with antique obsidian clasps and paired with delicate thigh garters.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.9,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "floating carved amethyst monolith",
+        "caption": "ancient carved stone colonnade arch gleaming under twilight mist",
         "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.72,
-          0.29
-        ]
-      },
-      {
-        "caption": "broken marble colonnades and twilight sky",
-        "bbox": [
-          0.06,
-          0.68,
-          0.66,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "tarnished bronze censer and obsidian shards",
+        "caption": "tall faceted amethyst crystal glowing softly with lavender light",
         "bbox": [
-          0.68,
-          0.64,
-          0.94,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "weathered marble slab etched faintly with glowing silver runes",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

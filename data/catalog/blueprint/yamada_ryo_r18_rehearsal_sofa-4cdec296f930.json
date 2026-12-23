@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_rehearsal_sofa",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1833,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yamada_ryo_r18_rehearsal_sofa",
     "characterId": "yamada_ryo",
@@ -86,28 +86,28 @@
       {
         "caption": "worn dark leather sofa tucked against acoustic wall foam",
         "bbox": [
-          0.38,
-          0.06,
-          0.96,
-          0.88
+          0.61,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "weathered electric bass guitar leaning beside the couch",
         "bbox": [
-          0.34,
+          0.61,
           0.7,
-          0.92,
-          0.92
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "vintage guitar amplifier and coiled cables on the floor",
+        "caption": "vintage guitar amplifier on the floor",
         "bbox": [
-          0.56,
-          0.02,
-          0.94,
-          0.28
+          0.22,
+          0.01,
+          0.59,
+          0.26
         ]
       }
     ]

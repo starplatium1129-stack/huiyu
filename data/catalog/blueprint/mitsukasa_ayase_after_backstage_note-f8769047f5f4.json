@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_backstage_note",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2501,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_backstage_note",
     "characterId": "mitsukasa_ayase",
@@ -16,43 +16,43 @@
     "action": "坐在化妆台前的圆凳上微微前倾，指尖轻托展开的纸条，视线垂落在字迹上浅浅微笑。",
     "timeOfDay": "evening",
     "lighting": "暖色镜前灯泡照亮桌面与花瓣，门缝外走廊洒入淡淡冷蓝暮光",
-    "camera": "微低角度斜侧近景，浅景深带出镜框与花束层次",
+    "camera": "竖构图微低角度斜侧近景，浅景深带出镜框灯泡与花束层次",
     "mood": "柔和、雀跃、落幕后的私密余韵",
-    "promptProse": "She sits on a cushioned stool beside a backstage vanity table, leaning slightly with her gaze on a folded paper note between her fingers. A wrapped bouquet of fresh white lilies and pink carnations sits on the wooden counter alongside an illuminated mirror rimmed with warm bulbs and a porcelain mug of cooling tea. Hairbrushes, crumpled tissues, small scissors, and a coiled cord clutter the ledge beside an open drawer. On the left stands a dark canvas curtain parting slightly toward a dim hallway, on the right a painted folding screen hides extra stage props, and in the background warm corridor lights blur beyond an ajar doorway. Warm amber vanity glow contrasts sharply with cool evening shadows across the scuffed floorboards as dust motes drift slowly upward, captured from a candid angled three-quarter view with shallow depth of field.",
+    "promptProse": "She sits on a cushioned wooden stool leaning slightly forward, gently cradling an unfolded paper note between her fingertips while gazing softly down at the handwriting with a faint smile. Above her, a wide backstage vanity mirror framed by a row of glowing round bulbs casts warm reflections across the upper plaster wall. Beside the mirror edge, layered bouquets wrapped in soft kraft paper sit near small porcelain trays holding folded tissues along the dark walnut counter. At the lower edge, a wooden stool leg base meets worn timber floorboards scattered with a single fallen petal in the shadows. Warm tungsten vanity bulbs balance cool twilight shadows inside the quiet dressing room, captured from a slightly low vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
+      "1girl",
+      "solo",
+      "seated",
       "leaning forward",
-      "looking down",
       "holding paper note",
-      "off-camera gaze",
+      "reading note",
+      "looking down",
       "gentle smile",
       "backstage dressing room",
       "wooden vanity table",
-      "bulb-lit mirror",
-      "fresh flower bouquet",
-      "white lilies",
-      "pink carnations",
-      "ceramic teacup",
-      "hairbrushes",
-      "crumpled tissues",
-      "small scissors",
-      "coiled power cord",
-      "open drawer",
-      "heavy canvas curtain",
-      "folding screen",
-      "ajar doorway",
-      "evening dusk",
-      "warm amber lighting",
-      "cool shadow contrast",
-      "dust motes",
-      "candid angled framing",
-      "shallow depth of field",
-      "cinematic indoor",
+      "bulb mirror",
+      "warm tungsten light",
+      "wrapped flower bouquet",
+      "kraft paper",
+      "fallen petal",
+      "timber floorboards",
+      "wooden stool",
       "intimate quiet mood",
-      "photo background"
+      "cool room shadows",
+      "warm highlights",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "soft bokeh",
+      "calm atmosphere",
+      "evening interior"
     ],
-    "animaCaption": "She sits on a cushioned backstage stool, leaning slightly over a wooden vanity table with her gaze lowered toward a folded paper note held lightly in her hands. A fresh bouquet of lilies and carnations, a bulb-lit vanity mirror, and a ceramic teacup anchor the tabletop. Hairbrushes, crumpled tissues, small scissors, and a coiled cord lie scattered beside an open drawer. A heavy stage curtain borders the left, a folding screen stands on the right, and a softly lit hallway recedes through the ajar background door. Warm amber mirror light contrasts with cool dusk shadows and drifting dust motes from a candid angled viewpoint.",
-    "recommendedSize": "1536x960",
+    "animaCaption": "A quiet backstage dressing corner frames her seated forward on a round stool, softly smiling down at an unfolded paper note held delicately in her hands. The upper vanity mirror lined with glowing bulbs dominates the vertical background above the dark wooden counter. Below, floral wrapping paper edges and timber floorboards anchor the lower corners of the frame. Warm incandescent bulb light blends gently with cool dim shadows in a vertical candid composition with shallow depth of field.",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -71,37 +71,37 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fresh flower bouquet of white lilies and pink carnations resting on the wooden table",
+        "caption": "wide backstage vanity mirror framed by glowing round bulbs",
         "bbox": [
-          0.54,
-          0.56,
-          0.88,
-          0.9
-        ]
-      },
-      {
-        "caption": "bulb-lit vanity mirror mounted along the left side of the backstage counter",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.68,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "ceramic teacup beside scattered hairbrushes and small scissors on the ledge",
+        "caption": "wrapped flower bouquet resting on dark wood edge",
         "bbox": [
-          0.66,
-          0.06,
-          0.9,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round wooden stool base over worn timber floorboards",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_sixth_street_convenience_store_snack",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1055,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐于街角长凳上捧着草莓冰淇淋，神色惬意微倦，目光落向巷口闪烁的便利店灯箱",
     "camera": "wide candid street-level angle capturing the neon shopfront and glowing alley",
@@ -75,28 +75,28 @@
       {
         "caption": "weathered wooden corner bench beside storefront window",
         "bbox": [
-          0.56,
-          0.16,
-          0.94,
-          0.78
+          0.63,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "brightly lit convenience store glass window and signage",
+        "caption": "brightly lit convenience store glass window",
         "bbox": [
-          0.06,
-          0.02,
-          0.58,
-          0.56
+          0.26,
+          0.01,
+          0.61,
+          0.32
         ]
       },
       {
         "caption": "glowing vending machine along the narrow neon alley",
         "bbox": [
-          0.24,
-          0.74,
-          0.76,
-          0.96
+          0.26,
+          0.66,
+          0.61,
+          0.99
         ]
       }
     ]

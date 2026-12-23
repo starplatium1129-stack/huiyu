@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc06",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3806,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "盘腿陷在安全屋窗边皮沙发里，手捧热咖啡杯偏头享受洒入室内的晨光",
     "adult": false,
-    "animaCaption": "Sitting cross-legged in a worn caramel leather sofa beside tall loft windows at dawn, she cradles a steaming stoneware coffee mug while tilting her head calmly into the warm morning light. A bakery bag with a croissant, wire-rimmed glasses, and a notepad sit on the low wooden coffee table, with a rumpled throw blanket, smartphone, and newspapers scattered across the cushions. Black-framed industrial windows stream golden sunlight from the left while a brick wall pinned with maps and a dark bookcase anchor the shaded right. Warm dawn beams illuminate rising steam and floating dust motes, shot from a slightly elevated three-quarter candid wide angle.",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "animaCaption": "She lounges cross-legged inside a deep brown leather sofa beside wide industrial loft windows, holding a steaming coffee mug comfortably while tilting her head sideways into warm morning sunlight. Black steel window mullions frame bright sunlit skies overhead cleanly. Blurred city rooftops and delicate curling steam occupy the right side peacefully. Golden sunrise rays contrast cool matte steel shadows in a relaxed vertical composition featuring softly blurred loft depth. Aged leather cushions catch warm creamy sheen throughout the quiet morning refuge.",
+    "camera": "vertical morning industrial loft framing angled along wide steel windows and plush dark sofa",
     "category": "索拉里斯日常",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
@@ -29,41 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "safehouse_oversized_knit",
-    "promptProse": "She sits cross-legged tucked into a worn caramel leather sofa beside tall industrial loft windows in the early morning, cradling a steaming stoneware mug of black coffee as she tilts her head slightly to watch the bright sunbeams warming the room. On the low reclaimed-wood coffee table before her sit a crumpled bakery paper bag with a flaky croissant, a pair of wire-rimmed glasses, and a penciled checklist notepad. A rumpled plaid throw blanket, a charging smartphone, and a small stack of newspapers clutter the sofa cushion beside her. Tall black-framed warehouse windows pour crisp golden sunrise diagonally across the plank floor from the left, while an exposed red-brick wall pinned with city maps and a dark metal bookcase rest in cozy shade on the right. Bright morning sun catches rising coffee steam and drifting dust motes; framed from a slightly elevated three-quarter candid wide angle.",
+    "promptProse": "She sits cross-legged sunk deep inside a worn brown leather loft sofa beside tall steel-framed windows, cradling a steaming ceramic coffee mug while turning sideways calmly to savor crisp golden morning rays. High above, tall dark industrial mullions cast sharp bright sunlight grids smoothly across concrete loft walls. To her right, distant bright city rooftops blur softly outside glass panes beside warm curling coffee vapor. Down along the bottom, creased brown leather sofa cushions glow warmly with creamy satin sheen. Warm bright sunrise amber balances cool steel shadows in a relaxed vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "cross-legged",
-      "leather sofa",
-      "looking to the side",
+      "cross legged",
       "holding mug",
-      "coffee mug",
-      "steam",
-      "croissant",
-      "paper bag",
-      "glasses",
-      "notepad",
-      "coffee table",
-      "throw blanket",
-      "smartphone",
-      "newspapers",
-      "loft windows",
-      "industrial apartment",
-      "brick wall",
-      "wall map",
-      "metal bookcase",
-      "dust motes",
-      "indoors",
-      "early morning",
-      "golden sunrise",
-      "diagonal sunbeams",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "coffee cup",
+      "looking away",
+      "enjoying sunlight",
+      "industrial loft",
+      "leather sofa",
+      "steel window",
+      "morning sunlight",
+      "city skyline",
+      "rising steam",
+      "warm amber rays",
+      "cool steel shadow",
+      "safe house",
+      "relaxed morning",
+      "cozy comfort",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
       "blurred background",
-      "photo background"
+      "photo background",
+      "soft focus",
+      "peaceful break",
+      "aged leather",
+      "bright morning",
+      "urban loft",
+      "calm mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -81,37 +80,46 @@
     "timeOfDay": "清晨",
     "title": "嘉贝莉娜 · 清晨安全屋窗边沙发慵懒啜咖啡",
     "mossCharacterBox": [
-      0.08,
-      0.46,
-      0.96,
-      0.88
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Low wooden coffee table holding a paper bakery bag with a croissant, wire-rimmed glasses, and a penciled notepad.",
+        "caption": "tall black industrial steel-mullioned window pouring bright morning sunlight",
         "bbox": [
-          0.6,
-          0.1,
-          0.98,
-          0.5
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Tall black-framed industrial loft windows streaming golden diagonal morning sunbeams across wooden floorboards.",
+        "caption": "distant morning city skyline softened delicately behind clear loft glass",
         "bbox": [
-          0.02,
-          0.02,
-          0.58,
-          0.34
-        ]
-      },
-      {
-        "caption": "Rumpled plaid throw blanket, smartphone, and folded newspapers resting on the worn leather sofa cushion.",
-        "bbox": [
-          0.58,
+          0.21,
           0.72,
-          0.96,
-          0.98
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "steaming dark ceramic coffee mug cradled smoothly in morning haze",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered brown leather sofa cushion warmed softly by golden sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

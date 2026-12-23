@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "power_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3420,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "power_swimsuit_allure",
     "characterId": "power",
-    "title": "帕瓦 · 浅滩双手高举巨大冰镇西瓜的狂妄欢呼",
+    "title": "帕瓦 · 浅滩高举冰镇西瓜的狂妄欢呼",
     "category": "夏日海滩",
-    "action": "赤脚大踏步站在翻涌的海浪里，双手高高把一颗圆滚滚的大西瓜举过头顶，仰头咧嘴露出尖锐虎牙狂笑",
+    "action": "屈膝弓步踩在翻涌海浪的浅水里，双手高高稳托一颗圆滚滚的大西瓜，仰头开怀大笑望向晴空",
     "location": "烈日当空的热闹公众冲浪海滩浅水区",
     "timeOfDay": "正午盛夏",
     "lighting": "顶空暴晒的强日光在飞溅的白色浪花上炸开无数金色光斑，高反差明艳夏日色彩",
-    "camera": "full shot, low angle looking up, extremely dynamic and unhinged energy, wide lens",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展翻涌白浪与明亮盛夏海平线",
     "mood": "狂妄张扬、不可一世与极度疯癫的夏日狂欢",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "浪花四溅，帕瓦一脚把海水踢起两米高。血红色的比基尼根本遮挡不住她身上蓬勃奔放的野性，头顶两只猩红血角在烈日下红得发亮。她把一整颗冰镇西瓜像战利品一样举过头顶，金红色的乱发在狂风中倒卷，尖尖的小虎牙在阳光下闪着白光——「哇哈哈哈！人类，快看本大爷抢到了什么！最大的西瓜归本血之恶魔所有！快点拿刀切开，不然本大爷就把你当成西瓜劈成两半！」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,27 +41,74 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "strawberry blonde hair",
-      "yellow eyes",
-      "red horns",
-      "sharp teeth",
-      "fangs",
-      "blood red bikini",
-      "holding whole watermelon over head",
-      "arms raised",
-      "standing in splashing ocean waves",
-      "manic triumphant laugh",
-      "blazing noon sun",
-      "dynamic low angle",
-      "depth of field",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "crouching",
+      "wide stance",
+      "watermelon",
+      "holding overhead",
+      "shallow water",
+      "surf",
+      "beach",
+      "waves",
+      "seafoam",
+      "splash",
+      "midday",
+      "summer",
       "sunlight",
-      "direct sunlight",
-      "water reflection"
+      "blue sky",
+      "clouds",
+      "outdoor",
+      "warm sun",
+      "cool aqua",
+      "looking away",
+      "laughing",
+      "energetic",
+      "cheerful",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Power from Chainsaw Man hoists a giant cold watermelon triumphantly over her head while wading through crashing midday waves in her fiery blood-red bikini, laughing hysterically with fangs bared. Blazing midday sunlight beats down against crashing sea foam, reflecting brilliant blinding flashes of ocean light around her triumphant victory pose.",
-    "animaCaption": "Blinding midday waves explode into foam as the Blood Fiend bellows victorious laughter across the sun-drenched coast. Blazing midday sunlight beats down against crashing sea foam, reflecting brilliant blinding flashes of ocean light around her triumphant victory pose.",
+    "promptProse": "Bracing in a wide knee-bent stance inside swirling knee-deep surf, she hoists a large striped green watermelon triumphantly overhead with both hands, throwing her head back in a bold laughing cheer off-frame. Bright sparkling sea spray leaps brightly around her ankles from rolling white summer foam. Gentle translucent turquoise waves stretch cleanly toward the left horizon beneath blazing sunlight. High puffy cumulus clouds drift peacefully across a vivid azure sky above the distant coastline. Warm sunlit emerald watermelon highlights pop against cool sapphire ocean blues in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Bracing firmly in a low knee-bent stance amid sparkling ankle-deep surf, she hoists a huge striped green watermelon high overhead in both hands while laughing wildly upward toward the open sky. Frothy white seafoam swirls actively across gleaming wet sand beneath bright summer sunlight. Clear turquoise waves roll steadily rightward past a wide sunlit horizon dotted with crisp white clouds. Warm blazing daylight balances cool vibrant ocean blues in a candid wide horizontal view with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a foaming white ocean wave",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sunlit wet sandbar",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a vivid blue summer sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

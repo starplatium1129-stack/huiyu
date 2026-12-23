@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_gothic_throne_wine_goblet_command",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2364,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kirie_gothic_throne_wine_goblet_command",
     "characterId": "kagari_no_kirie",
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "soaring gothic arches and dusty stained glass on the right",
+        "caption": "soaring gothic arches on the right",
         "bbox": [
           0.06,
           0.68,

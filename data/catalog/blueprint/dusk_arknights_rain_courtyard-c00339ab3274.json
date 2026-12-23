@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_rain_courtyard",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 570,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "安静地侧倚在潮湿的木质廊柱旁，单手托腮垂眼凝望庭院里随雨点轻轻颤动的芭蕉叶与积水涟漪。",
-    "camera": "沿木廊斜向取景的宽幅诗意构图，前景垂落的雨帘增强空间清透感。",
+    "camera": "竖幅偏左构图，人物倚靠左侧湿润木柱，右侧留出雨幕芭蕉与石灯庭院纵深，虚化顶部滴水屋檐与前景青石水洼",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -20,39 +20,40 @@
     "mood": "淡泊、清寂、充满水墨山水般的悠远与安然。",
     "negativeTokens": [],
     "outfitId": "celadon_studio_hanfu",
-    "promptProse": "She rests leaning her shoulder against a weathered timber pillar beneath the eaves of a rain-washed courtyard veranda, propping her chin on one hand while gazing off-camera at plump raindrops tapping broad banana leaves. On the low wooden rail beside her sit an unglazed clay teacup, a slim bamboo brush tube, and a folded rice-paper sketchbook weighted by a flat slate pebble. rainy-day details texture the serene space, including silvery rain curtains dripping from dark tile eaves, glistening ripples inside stone puddles, fallen green leaves clinging to wet pebbles, and mist rising off mossy steps. Left, lush garden stones and banana fronds soften into gray fog, right, warm paper screens shield a dim ink-scented parlor, and behind, curved tiled roofs fade like wash painting layers. Cool celadon rain light balances against sparse warm lantern glow, in a candid angled corridor perspective.",
+    "promptProse": "She leans calmly against a damp wooden veranda pillar, resting her chin delicately in one palm while her quiet gaze drifts downward toward rain-trembling leaves and puddles off to the side. Overhead curves a dark tiled roof eave dripping fine silver threads of steady rain into the misty garden. Along the middle right spread broad wet banana leaves glistening beneath heavy overcast drizzle, beside a mossy stone garden lantern partially softened by rain mist. Across the bottom stretches dark slate courtyard paving speckled with concentric ripple rings. Cool silver rainlight balances faint amber glow from behind wooden lattice doors, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "rainy courtyard",
-      "traditional veranda",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "leaning on pillar",
+      "chin in hand",
+      "pensive expression",
+      "downcast gaze",
       "off-camera gaze",
-      "chin on hand",
+      "wooden veranda",
+      "rainy courtyard",
+      "tiled roof eave",
+      "falling rain",
       "banana leaves",
-      "raindrops",
-      "rain curtain",
-      "clay teacup",
-      "bamboo brush tube",
-      "rice-paper sketchbook",
-      "slate pebble",
-      "tiled eaves",
-      "stone puddles",
+      "stone garden lantern",
+      "mossy stone",
+      "slate paving",
       "water ripples",
-      "mossy steps",
-      "garden stones",
-      "curved roofs",
-      "pale gray mist",
-      "paper screens",
-      "celadon rain light",
-      "sparse lantern glow",
-      "ink wash mood",
-      "eastern fantasy",
-      "candid angled framing",
-      "corridor depth",
-      "quiet solitude",
-      "poetic atmosphere",
-      "wet wood sheen"
+      "rain puddle",
+      "overcast",
+      "rainy day",
+      "cool silver light",
+      "warm indoor glow",
+      "left-weighted frame",
+      "outdoors",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "tranquil mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rain",
       "courtyard",
@@ -66,39 +67,48 @@
     ],
     "timeOfDay": "雨天",
     "title": "夕 · 檐下听雨的墨意庭院",
-    "animaCaption": "She leans against a weathered timber pillar under courtyard eaves in the rain, chin resting on one hand while gazing softly at wet banana leaves. A clay teacup, bamboo brush tube, and rice-paper sketchbook rest beside her. Silver rain curtains, stone puddles, and mossy steps add quiet detail. Garden stones and banana fronds fade into mist on the left, warm screens glow on the right, and curved tiled roofs soften behind her. Celadon rain light meets sparse lantern warmth in a candid angled frame.",
+    "animaCaption": "She leans gently against a rain-damp veranda column, cupping her chin in one palm while gazing downward into the rippling courtyard puddles beyond the pillar. Overhead, dark ceramic eaves drip slender rain curtains across the open view. On the right, glossy broad banana leaves bow beneath steady drizzle beside a weathered stone lantern. Along the bottom lie glistening slate paving stones marked with delicate ripple rings. Cool misty blues contrast with warm interior light in this vertical candid frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "unglazed clay teacup and rice-paper sketchbook on low rail",
+        "caption": "dark ceramic roof eave dripping slender rain streams",
         "bbox": [
-          0.6,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "broad wet banana leaf drooping under garden drizzle",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "mossy stone garden lantern beside damp courtyard edge",
+        "bbox": [
           0.66,
-          0.84,
-          0.9
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "broad wet banana leaves glistening beneath silver rain drops",
+        "caption": "dark slate paving stones glistening with rain ripples",
         "bbox": [
-          0.22,
-          0.04,
-          0.84,
-          0.26
-        ]
-      },
-      {
-        "caption": "curved dark tile eaves dripping steady rain curtains",
-        "bbox": [
-          0.09,
-          0.04,
-          0.28,
-          0.62
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

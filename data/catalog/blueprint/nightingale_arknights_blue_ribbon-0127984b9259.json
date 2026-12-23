@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_blue_ribbon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3038,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nightingale_arknights_blue_ribbon",
     "characterId": "nightingale_arknights",
@@ -73,28 +73,28 @@
       {
         "caption": "open book",
         "bbox": [
-          0.58,
-          0.42,
-          0.78,
-          0.66
+          0.61,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sheer curtains",
         "bbox": [
-          0.08,
-          0.06,
-          0.78,
-          0.34
+          0.22,
+          0.01,
+          0.59,
+          0.3
         ]
       },
       {
         "caption": "ceramic vase",
         "bbox": [
-          0.42,
-          0.7,
-          0.68,
-          0.84
+          0.22,
+          0.64,
+          0.59,
+          0.99
         ]
       }
     ]

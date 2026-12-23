@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1729,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_03",
     "title": "桃乐丝 · 温室花房的修剪",
@@ -78,7 +78,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "ceramic watering can and woven floral basket on lattice table",
+        "caption": "ceramic watering can",
         "bbox": [
           0.54,
           0.6,
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "climbing blush and ivory blossom vines on glass arch",
+        "caption": "climbing blush",
         "bbox": [
           0.1,
           0.03,

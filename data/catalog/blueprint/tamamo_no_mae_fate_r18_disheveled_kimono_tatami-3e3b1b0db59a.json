@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_disheveled_kimono_tatami",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19127,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_disheveled_kimono_tatami",
     "characterId": "tamamo_no_mae_fate",
@@ -14,7 +14,7 @@
     "location": "月光透过格子纸窗洒入的静谧神社内殿榻榻米",
     "timeOfDay": "深夜",
     "lighting": "清冽月光透窗洒下几何银纹，与微弱烛火暖光交织",
-    "camera": "略高机位斜侧广角构图，古雅幽邃景深",
+    "camera": "竖屏略高斜拍抓拍，银白月影格子构筑古雅幽邃景深",
     "mood": "静谧魅惑、充满古社月夜灵气的清幽感",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "月光穿透格子纸窗洒入的静谧神社内殿榻榻米上，她温顺跪坐在软垫边，双手轻拢膝畔折扇，视线微垂望向地面纵横交错的银白窗影。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,39 +37,40 @@
       "r18"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "shrine interior",
+      "tatami room",
+      "night",
+      "moonlight",
+      "shoji screen",
       "kneeling",
-      "looking down",
-      "off-camera gaze",
-      "shrine inner hall",
-      "tatami mat",
-      "fox ears",
-      "fox tail",
+      "cushion",
       "folding fan",
-      "lacquered table",
-      "ceramic sake carafe",
-      "porcelain cups",
-      "folded linen cloth",
-      "bronze incense burner",
-      "incense smoke",
-      "cherry petals",
-      "melted wax",
-      "shoji lattice screens",
-      "window shadows",
-      "shadowed alcove",
-      "calligraphy scroll",
-      "clay flower vase",
-      "silver moonlight",
-      "warm candle glow",
-      "cool indigo shadows",
-      "serene midnight",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "looking down",
+      "looking away",
+      "composed",
+      "serene",
+      "lattice shadow",
+      "hinoki beams",
+      "folding screen",
+      "tatami mat",
+      "paper lantern",
+      "silver light",
+      "indigo night",
+      "amber accent",
+      "traditional",
+      "quiet atmosphere",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels gracefully on a woven straw tatami mat in a moonlit shrine hall at night, resting her hands by a folding fan while looking down at floor shadows. Nearby on a low black lacquered table sit a white ceramic sake carafe, two tiny porcelain cups, and a folded linen cloth tucked beside a bronze incense burner curling thin pale smoke. Stray cherry petals rest lightly along the tatami seam, melted wax glistens in a small corner holder, and faint dew clings beyond the wooden window sill. Left, shoji screens cast silver grids; right, a calligraphy scroll hangs above a clay vase. Cool lunar silver highlights mingle softly with warm amber candle reflections as incense wisps float in a slightly elevated candid wide shot with depth of field.",
-    "animaCaption": "She kneels on a tatami mat inside a moonlit shrine hall at night, resting her hands near a wooden folding fan while looking down at lattice floor shadows. A ceramic sake carafe, two tiny cups, and a folded linen cloth beside a smoking incense burner sit on a low lacquered table. Stray cherry petals dot the mat seam, wax pools in a corner holder, and cool dew touches the sill. Translucent shoji screens glow silver on the left, while a calligraphy scroll hangs above a clay vase on the right. Silver moonlight meets warm candle glow in a slightly elevated candid wide shot.",
+    "promptProse": "She kneels composedly atop the cushioned mat inside the quiet inner sanctuary, resting both palms gracefully along a folded painted fan while lowering her calm gaze toward silver lattice shadows on the floor. Overhead, tall geometric shoji screens glow softly silver beneath dark aged hinoki wood beams steeped in midnight calm. Soft indigo moonlight drifts cleanly across distant folding gold screens hidden subtly in deep recessed alcoves. Below her knees, crisp rectangular window patterns stretch across finely woven pale tatami beside a single dim glowing wooden lantern. Cool silver moonlight contrasts muted warm lantern amber in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels peacefully on a soft sanctuary cushion, steadying a closed painted fan lightly while directing her serene eyes down toward pale moonlit shadows across the floor. Tall translucent paper lattice frames radiate bright lunar silver beneath dark aged ceiling timber above. Crisp rectangular patterns cross the finely woven tatami mats next to a quiet floor lantern below. Cool silver moonlight balances subtle warm amber shadows inside this tranquil vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "blue kimono",
       "open kimono",
@@ -85,37 +86,37 @@
     "nsfwProse": "Her cobalt-blue kimono and crimson obi sash are untied and slipped down around her waist, leaving her bare breasts, flushed chest, and shoulders completely exposed while her wide white furisode sleeves drape loosely over her forearms.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.29,
-      0.87,
-      0.7
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "translucent shoji lattice screen glowing with bright silver moonlight grids",
+        "caption": "tall translucent shoji screens glowing beneath aged hinoki beams",
         "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.74,
-          0.25
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "low black lacquered table holding sake carafe, two cups, and smoking incense burner",
+        "caption": "crisp silver window lattice shadow across pale tatami",
         "bbox": [
-          0.54,
-          0.72,
-          0.85,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "faded calligraphy scroll hanging above a dark clay vase inside the alcove",
+        "caption": "low wooden paper floor lantern casting dim amber warmth",
         "bbox": [
-          0.08,
-          0.74,
-          0.48,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

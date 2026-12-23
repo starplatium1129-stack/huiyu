@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_pencil_box",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2927,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pozyomka_arknights_pencil_box",
     "characterId": "pozyomka_arknights",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "pine display table with notebooks and pen jars",
+        "caption": "pine display table with notebooks",
         "bbox": [
           0.56,
           0.56,
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "wooden pegboard wall holding ink bottles and rulers",
+        "caption": "wooden pegboard wall holding ink bottles",
         "bbox": [
           0.12,
           0.04,

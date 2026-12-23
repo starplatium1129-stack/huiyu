@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_urban_street_coffee",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2103,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kakudate_karin_urban_street_coffee",
     "characterId": "kakudate_karin",
@@ -64,7 +64,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Dark canvas shoulder bag and small metal mint tin resting on the slatted wooden bench beside her.",
+        "caption": "Dark canvas shoulder bag resting on the slatted wooden bench beside her.",
         "bbox": [
           0.56,
           0.14,
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "Half-empty plastic water bottle and stray leaves resting on dappled brick sidewalk pavers.",
+        "caption": "Half-empty plastic water bottle resting on dappled brick sidewalk pavers.",
         "bbox": [
           0.8,
           0.24,

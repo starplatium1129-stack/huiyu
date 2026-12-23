@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_amusement_park",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 497,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在遮阳野餐桌旁将棉花糖纸托放下，双手比出轻松心形手势朝画面外的方向灿烂微笑",
     "camera": "bright sunlit wide environmental framing from across the picnic table, capturing the Ferris wheel rising behind the railings",
@@ -82,28 +82,28 @@
       {
         "caption": "picnic table",
         "bbox": [
-          0.62,
-          0.14,
-          0.95,
-          0.88
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "cotton candy",
         "bbox": [
-          0.5,
-          0.56,
-          0.7,
-          0.72
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "ferris wheel",
         "bbox": [
-          0.04,
-          0.6,
-          0.56,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

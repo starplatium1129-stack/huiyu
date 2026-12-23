@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_garden_walk_flower_field",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 268,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "ereshkigal_garden_walk_flower_field",
     "title": "埃列什基伽勒 · 冥界花田的散步",
     "category": "专属羁绊",
     "characterId": "ereshkigal_fate",
     "description": "黑暗的国土上竟开着一整片白色的花田——是她一株一株亲手种下的。埃列什基伽勒提着裙摆走在花间，回头朝你招手，红瞳弯成温柔的弧度——「在冥界种花，是本王唯一的任性。……呐，你看，它们朝你开花了。花也是，我也是。」",
-    "location": "冥界白色花田",
-    "action": "一手提稳黑裙裙摆，另一手回身招呼同行者，沿白花间小径行走",
+    "location": "冥界盛开的白色花田小径",
+    "action": "沿着白花环绕的石板窄径缓步前行，微微回首朝侧方画外挥手招呼，指尖轻拈一朵白色花瓣",
     "timeOfDay": "花时",
     "lighting": "花田上空的柔光与幽暗国土的对比",
-    "camera": "full-body shot",
+    "camera": "横向宽幅柔焦构图，幽微淡蓝雾气与花间暖金微光交织，花海纵深虚化",
     "mood": "温柔任性、花开告白",
     "sceneTags": [
       "underworld_flower_path",
@@ -29,20 +29,41 @@
       "soft_magic_light",
       "medium_shot"
     ],
-    "promptProse": "She lifts her hem clear of the white flowers with one hand and turns to beckon the viewer along the narrow path with the other. Gentle light over the blossoms separates them from the dark underworld beyond.",
+    "promptProse": "She pauses mid-stride along the narrow winding stone footpath and turns gracefully sideways over her shoulder, pinching the slender green stem of a pale blossom gently between her fingers while looking warmly toward an unseen companion off-frame. Dense clusters of delicate white petals sway softly on either side of the weathered pale stepping stones dusted with fine soil. Further across the wide undulating meadow, soft drifts of luminous white blooms fade beneath gentle silver mist hovering low over the ground. Tall dark cypress silhouettes punctuate the distant ridge under a serene twilight sky speckled with faint pale stars. Soft golden petal glow contrasts gently with cool slate-blue cavern dusk, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "walking",
-      "holding skirt",
-      "looking back",
-      "beckoning",
-      "flower field",
-      "full body",
-      "white flowers",
-      "path",
-      "soft light"
+      "1girl",
+      "solo",
+      "turning back",
+      "looking over shoulder",
+      "looking away",
+      "gaze away",
+      "holding flower stem",
+      "gentle smile",
+      "white flower field",
+      "pale blossoms",
+      "stone footpath",
+      "stepping stones",
+      "silver mist",
+      "rolling meadow",
+      "distant cypress",
+      "twilight sky",
+      "faint stars",
+      "soft luminescence",
+      "warm petal glow",
+      "cool blue mist",
+      "warm-cool contrast",
+      "ethereal mood",
+      "calm atmosphere",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "nature textures"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -52,6 +73,41 @@
       "daily",
       "romance"
     ],
-    "animaCaption": "One hand lifts her hem above the flowers while the other beckons the viewer along the path."
+    "animaCaption": "She turns gently along a narrow stone footpath, holding the fragile stem of a pale white bloom between her fingertips while glancing warmly sideways off-frame. Dense fields of luminous white flowers roll outward beside weathered pale stepping stones dusted with dry earth. Thin wisps of cool silver mist drift low over the quiet meadow beneath a tranquil twilight canopy. Subtle golden luminescence around the blossoms balances the cool slate-blue shadows. Framed horizontally as a candid wide scene, the distant flower horizon dissolves into gentle bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "luminous white flower cluster",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered pale stepping stone",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "silver twilight cavern mist",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_headphones",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2382,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "touma_kazusa_headphones",
     "characterId": "touma_kazusa",
@@ -12,81 +12,83 @@
     "title": "冬马和纱 · 耳机里的一段旋律",
     "category": "聆听",
     "description": "她坐在地毯上听录音，手边摊开的谱纸被压在杯垫下面，免得卷起来。",
-    "location": "客厅地毯旁",
+    "location": "暖灯映照的客厅地毯与沙发旁",
     "action": "席地坐在厚地毯上靠着沙发边缘静静佩戴头戴式耳机听录音，手边乐谱被陶瓷杯垫压平",
     "timeOfDay": "evening",
     "lighting": "floor lamp light",
-    "camera": "quiet floor-level three-quarter framing across the spread sheet music, warm lamp glow brushing quiet evening shadows",
+    "camera": "竖屏略低斜拍抓拍，地毯散落乐谱与暖灯营造安静夜晚",
     "mood": "沉静",
-    "promptProse": "Quiet dusk shadows gather inside a serene contemporary living room warmed by a single shaded table lamp. Seated relaxed on a thick charcoal woven rug with her shoulders leaning lightly against the upholstered sofa base, she wears large studio monitor headphones resting softly over her ears. Her eyes remain calmly half-closed and turned downward toward loose printed piano sheets anchored down along the rug corner by a small ceramic coaster. Beside her knees sit a slender portable audio player and a neatly coiled audio cable tracing graceful curves over the textured pile. Outside tall curtained windows, muted indigo twilight settles calmly over quiet residential rooftops.",
+    "promptProse": "She sits relaxed directly on the plush carpet leaning comfortably back against the soft fabric sofa edge, wearing sleek over-ear studio headphones quietly while drifting into calm evening reflection. Overhead, warm indirect floor lamp glow washes gently across quiet cream wall paneling darkened peacefully near high corners. Dim evening shadows settle smoothly across tall quiet bookshelves tucked inside the hushed apartment living room. Beneath her resting forearm, dense beige rug pile supports spread handwritten score sheets weighted smoothly down by a small ceramic coaster. Warm amber lamplight balances cool quiet evening shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "living room floor",
-      "charcoal woven rug",
-      "leaning against sofa",
-      "studio headphones",
-      "half closed eyes",
-      "downward gaze",
-      "sheet music pages",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "living room",
+      "evening",
+      "night",
+      "sitting on floor",
+      "leaning on sofa",
+      "headphones",
+      "listening to music",
+      "calm expression",
+      "looking away",
+      "plush rug",
+      "beige carpet",
+      "sheet music",
       "ceramic coaster",
-      "portable audio player",
-      "braided cable",
-      "evening lamp glow",
-      "shaded table lamp",
-      "curtained window dusk",
-      "indigo twilight",
-      "quiet immersion",
-      "floor level framing",
-      "warm shadows",
-      "tactile rug texture",
-      "minimalist apartment",
-      "solitary music",
-      "serene expression",
+      "fabric sofa",
+      "floor lamp",
+      "cream wall",
+      "amber glow",
+      "soft shadows",
+      "cozy",
+      "musical",
+      "solitary",
+      "candid",
       "shallow depth of field",
-      "calm atmosphere",
-      "anime illustration",
-      "fine linework",
-      "muted warm palette",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
-    "animaCaption": "She sits casually on a plush woven living room rug leaning lightly back against the base of a quiet sofa. Large dark studio headphones rest over her ears as she listens intently to a recorded passage during calm evening hours. Her eyes stay softly lowered toward fanned pages of handwritten sheet music held flat under a round cork coaster. A sleek music player, braided cable, and quiet wooden coffee table leg sit softly within the warm amber lamp pool. Deep evening shadows cloak the tidy room beyond, keeping all focus on solitary musical immersion.",
+    "animaCaption": "She rests calmly against the plush lower edge of a fabric sofa sitting on thick carpeting, listening quietly through large over-ear headphones while gazing peacefully aside. Soft ambient glow illuminates quiet cream living room walls overhead. Spread sheet music weighted flat by a small ceramic coaster rests smoothly across the cozy beige rug below. Warm indoor evening lighting shapes this tender solitary vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "sheet music pages",
+        "caption": "quiet cream living room wall washed warmly by floor lamp",
         "bbox": [
-          0.64,
-          0.44,
-          0.86,
-          0.8
-        ]
-      },
-      {
-        "caption": "studio headphones",
-        "bbox": [
-          0.22,
-          0.36,
-          0.4,
-          0.56
-        ]
-      },
-      {
-        "caption": "audio player",
-        "bbox": [
-          0.62,
+          0.01,
+          0.04,
           0.16,
-          0.78,
-          0.32
+          0.96
+        ]
+      },
+      {
+        "caption": "spread handwritten sheet music weighted by ceramic coaster",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dense plush beige carpet beside soft fabric sofa border",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

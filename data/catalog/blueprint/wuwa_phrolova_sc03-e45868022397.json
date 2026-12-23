@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc03",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3503,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "优雅跪坐在雨湿的木栈道边缘，一手轻扶雕花木栏，低头凝望水面上随着雨滴荡开的绯红彼岸花倒影",
     "adult": false,
-    "animaCaption": "She kneels on rain-darkened boards of a lakeside pavilion walkway, hand on the carved rail while gazing down at spider lilies in the mirror water. Dense red spider lilies, a low bronze lantern, and a dark stepping stone frame the edge. Water sheen on cedar planks, floating petals, and low mist enrich the foreground. Pavilion pillars retreat into rain left, scarlet blossoms meet reeds right, and misty hills fade under slate clouds behind. Cool indigo light clashes with crimson blooms and lantern glow in a low-angle wide shot.",
-    "camera": "略低视角的斜侧广角，贴近镜湖水面突出涟漪倒影与栈道纵深",
+    "animaCaption": "She sits poised on her knees along a wet wooden lakeside walkway, steadying one hand upon the carved railing while gazing silently downward at rippling crimson flower reflections in rain. Dark wet pavilion eaves fade gently into misty slate dusk skies overhead. Carved wet wood rails and vivid blooming red spider lilies anchor the left edge strikingly. Cool rainy twilight blues contrast vibrant crimson water reflections in a poetic vertical composition featuring softly blurred lake depth. Delicate concentric rain ripples shimmer quietly across the dark mirrored lake.",
+    "camera": "vertical rainy mirror lake pavilion angle skimming wet boardwalk planks toward crimson spider lily reflections",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
@@ -28,37 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "mirror_lake_mourning_veil",
-    "promptProse": "She kneels on the rain-darkened planks of a lakeside wooden pavilion walkway, resting one hand on a carved railing while looking down at crimson spider lilies reflected in the rippling mirror water. Clustered along the wet bank bloom dense red spider lilies, a weathered bronze lantern hanging low from the eaves, and a smooth dark stone stepping block. Details include glistening water streaks along old cedar boards, scattered fallen petals floating near the pier posts, and curling mist clinging low above the lake edge. To the left, curving wooden pavilion pillars retreat into steady dusk rain; to the right, unbroken fields of scarlet flowers border shadowy reeds; behind, distant misty hills dissolve beneath heavy slate clouds. Cool indigo rainlight clashes with crimson petals and warm lantern amber as steady raindrops ripple the glassy surface, in a low-angle three-quarter wide shot.",
+    "promptProse": "She kneels gracefully along the edge of a rain-dampened wooden lakeside boardwalk, resting one hand gently upon the carved railing while looking peacefully downward at crimson spider lily reflections trembling across rippling water. High above, dark wet timber pavilion eaves merge smoothly into soft misty slate twilight skies streaked with steady rain. To her left, glossy wet wooden balusters frame vivid scarlet spider lily blooms rising vividly along the misty shoreline. Down along the bottom, smooth dark mirror-lake water ripples softly with delicate silver raindrops scattering scarlet streaks. Cool misty slate blues counterbalance vivid crimson reflections in a haunting vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "kneeling on wooden walkway",
-      "hand on carved rail",
-      "looking down at water",
-      "crimson spider lilies",
-      "mirror lake surface",
-      "rain-darkened wood planks",
-      "lakeside wooden pavilion",
-      "weathered bronze lantern",
-      "dark stepping stone",
-      "glistening water streaks",
-      "floating red petals",
-      "low lake mist",
-      "curving pavilion pillars",
-      "shadowy lake reeds",
-      "distant misty hills",
-      "heavy slate clouds",
-      "steady dusk rain",
-      "concentric rain ripples",
-      "indigo rainlight",
-      "warm lantern amber",
-      "vivid crimson contrast",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "1girl",
+      "solo",
+      "kneeling",
+      "hand on railing",
+      "looking down",
+      "calm gaze",
+      "spider lily",
+      "crimson flowers",
+      "mirror lake",
+      "rainy dusk",
+      "wooden boardwalk",
+      "carved railing",
+      "pavilion eaves",
+      "water ripples",
+      "red reflection",
+      "misty twilight",
+      "cool slate blue",
+      "vivid scarlet",
+      "poetic mood",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "melancholic poetic mood",
-      "ancient waterside architecture"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "haunting beauty",
+      "wet wood",
+      "quiet rain",
+      "serene lake",
+      "soft mist"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -75,37 +78,46 @@
     "timeOfDay": "傍晚",
     "title": "弗洛洛 · 彼岸花镜湖水榭暮雨",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.86,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "dense crimson spider lilies",
+        "caption": "dark wet pavilion eaves framed softly against misty twilight rain sky",
         "bbox": [
-          0.58,
-          0.6,
-          0.9,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "weathered bronze pavilion lantern",
+        "caption": "carved wet wooden pavilion balustrade glistening darkly in dusk rain",
         "bbox": [
-          0.16,
-          0.1,
-          0.44,
-          0.24
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "dark stone stepping block",
+        "caption": "crimson spider lily flowers blooming vividly along misty lake shore",
         "bbox": [
-          0.74,
-          0.12,
-          0.9,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "glossy rain-slicked dark lake water rippling brightly with red reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

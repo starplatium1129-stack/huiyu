@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_kitchen_cooking_lesson",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1857,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_nino_kitchen_cooking_lesson",
     "characterId": "nakano_nino",
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open wooden bento box filled with golden omelet slices and cherry tomatoes",
+        "caption": "open wooden bento box filled with golden omelet slices",
         "bbox": [
-          0.56,
-          0.44,
-          0.86,
-          0.76
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "rectangular skillet pan, recipe notebook, and steaming kettle on counter",
+        "caption": "rectangular skillet pan on counter",
         "bbox": [
-          0.46,
-          0.72,
-          0.82,
-          0.95
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "tilted window blinds spilling bright morning sun onto white kitchen sink",
         "bbox": [
-          0.06,
           0.03,
-          0.56,
-          0.26
+          0.01,
+          0.49,
+          0.23
         ]
       }
     ]

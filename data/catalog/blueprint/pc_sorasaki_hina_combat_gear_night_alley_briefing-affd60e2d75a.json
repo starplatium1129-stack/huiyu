@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_combat_gear_night_alley_briefing",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19068,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_sorasaki_hina_combat_gear_night_alley_briefing",
     "characterId": "sorasaki_hina",
@@ -15,13 +15,13 @@
     "action": "屈膝靠墙蹲坐于砖巷暗角，轻按无线电耳麦冷静望向前方昏暗街口",
     "timeOfDay": "深夜",
     "lighting": "冷白路灯顶光与远处暗紫街景霓虹勾出硬朗轮廓",
-    "camera": "tense low-angle three-quarter shot slicing through the dimly lit brick alley",
+    "camera": "竖屏窄巷高墙抓拍，路灯冷暖光影凸显紧张安静的夜巷氛围",
     "mood": "冷峻、果决、可靠的风纪核心",
     "category": "巡游战影",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "night_alley",
       "brick_wall",
@@ -33,38 +33,40 @@
       "outdoors"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "crouching",
-      "leaning against brick",
-      "touching earpiece",
-      "off-camera gaze",
-      "focused expression",
-      "night alley",
+      "outdoors",
+      "brick alley",
+      "night",
       "brick wall",
-      "amber streetlamp",
+      "utility pipe",
+      "midnight sky",
+      "streetlamp glow",
       "damp asphalt",
-      "stone curb",
-      "metal shutters",
-      "drainpipe",
-      "utility wires",
-      "steel-blue shadows",
-      "hazy glow",
-      "midnight atmosphere",
+      "puddle reflection",
+      "wireless earpiece",
+      "crouching",
+      "pressing earpiece",
+      "looking away",
+      "focused calm",
       "tense stillness",
-      "cool palette",
-      "low-angle three-quarter shot",
+      "warm sodium light",
+      "cool slate blue",
       "shallow depth of field",
-      "cinematic contrast",
-      "sharp rim light",
-      "urban backstreet",
-      "disciplined mood",
-      "crisp texture",
-      "quiet alert",
-      "night watch"
+      "moody night",
+      "candid angle",
+      "rough brick",
+      "narrow alley",
+      "urban shadow",
+      "quiet briefing",
+      "minimal light",
+      "no text"
     ],
-    "promptProse": "Crouched smoothly against the shadowed corner of a narrow brick alleyway at midnight, she keeps one shoulder braced close to the rough mortar wall. Two poised fingers press lightly against her compact earpiece communicator while her free hand rests grounded on a low stone curb beside her. Her sharp, vigilant gaze sweeps off-camera toward the hazy intersection where a single amber streetlamp flickers over damp cobblestones. Deep steel-blue shadows carve crisp angles across metal drainpipes, corrugated shutters, and distant utility wires etched against the night sky. Tight atmospheric tension transforms the quiet backstreet into a disciplined prelude to action.",
-    "animaCaption": "She crouches attentively against a rough brick corner inside a quiet, dimly lit urban alley late at night. One hand presses calmly to a compact radio earpiece while the other steadies herself against the damp stone curb. Her sharp, composed gaze watches off-camera down the empty lane glowing faintly beneath an amber streetlamp. Cool midnight shadows cut cleanly across corrugated shutters, metal pipes, and wet asphalt stretching toward the corner. A tense low-angle three-quarter view emphasizes tactical stillness and crisp nocturnal focus.",
+    "promptProse": "She crouches quietly against a shadowed brick corner with knees bent steadily, pressing fingertips lightly against a compact wireless earpiece while keeping her calm gaze fixed intently down the dim alley intersection. Towering overhead, narrow dark masonry walls squeeze upward toward a sliver of deep cobalt midnight sky. To the left, rough brick courses catch muted amber spill from a distant streetlamp, mirrored on the right by vertical galvanized metal conduits. Along the bottom foreground, damp asphalt pavement reflects tiny puddles glowing faintly gold. Cool nocturnal slate shadows contrast sharply against warm sodium streetlamp glare in a focused vertical perspective with shallow depth of field.",
+    "animaCaption": "She squats composed inside the shadowed corner of a quiet brick alleyway at night, pressing one hand lightly toward a small wireless earpiece while watching the dim street intersection ahead. Towering brick walls frame a narrow slice of midnight sky overhead, flanked by damp utility pipes running along the right surface. Wet asphalt pavement catches subtle amber reflections across the bottom margin cleanly. Moody sodium street glow offsets cool night shadows in a tense vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
@@ -72,37 +74,46 @@
       "action"
     ],
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.24,
-      0.9,
-      0.62
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rough weathered brick alley corner wall",
+        "caption": "dark night sky sliver framed between towering brick alley walls",
         "bbox": [
-          0.02,
-          0,
-          0.94,
-          0.36
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "flickering amber streetlamp over damp night pavement",
+        "caption": "rough shadowed brick masonry lit dimly by distant streetlamp",
         "bbox": [
-          0.08,
-          0.66,
-          0.42,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "low wet stone curb lining the narrow street",
+        "caption": "galvanized metal utility pipe running vertically down concrete",
         "bbox": [
-          0.68,
-          0.04,
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp asphalt alley ground reflecting faint amber sodium glow",
+        "bbox": [
+          0.93,
+          0.05,
           0.99,
-          0.98
+          0.95
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "amane_rainy_bus_station_shared_umbrella",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1180,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "amane_rainy_bus_station_shared_umbrella",
-    "title": "周防天音 · 雨夜站台的红伞依偎",
+    "title": "周防天音 · 雨夜站台的红伞微光",
     "category": "深情羁绊",
     "characterId": "suou_amane",
     "outfitId": "mihama_uniform",
@@ -15,11 +15,11 @@
       "rain"
     ],
     "description": "暴雨倾盆的郊外公交车站凉亭外，水洼在夜色中倒映着昏黄路灯。天音撑着一把宽大的红色雨伞，整个身子小鸟依人地紧贴在雄二的身边。雨水打湿了她的美浜制服肩膀，但她却将伞的大半部分倾向雄二。深蓝的眸子里满溢着不言而喻的温柔，在淅淅沥沥的雨声中，无声传达着想要一辈子守护在雄二身旁的宿命誓言。",
-    "location": "雨夜郊外公交车站亭旁暖光路灯下",
-    "action": "并肩坐在车站长凳边缘，倾身靠在身旁同伴肩头，同撑一把深红雨伞聆听雨声",
+    "location": "雨夜郊外公交车站亭旁暖光路灯映照的长凳",
+    "action": "安静坐在木质车站长凳边缘，双手轻握倚靠凳面的深红雨伞伞柄，倾身微靠侧旁扶手，目光柔和望向雨幕深处",
     "timeOfDay": "夜晚",
     "lighting": "昏黄复古路灯穿透密密雨幕形成的温暖光晕与地面水洼倒影",
-    "camera": "wide cinematic side-angled shot framing the glowing bus shelter, slick pavement, and red umbrella canopy",
+    "camera": "横构图平视略偏侧取景，暖黄路灯在水汽中晕开柔美光圈",
     "mood": "深情依恋",
     "sceneTags": [
       "bus_stop",
@@ -31,44 +31,80 @@
       "pantyhose",
       "hair_rings"
     ],
-    "promptProse": "She leans close beside a quiet companion seated on the narrow bench beneath a suburban bus shelter during a steady night rain. A broad crimson umbrella tilts above both figures, its wet canopy glowing warmly beneath an amber streetlamp humming through fine silver drizzle. Damp strands frame her cheek as she rests her head gently sideways, her softened gaze turning toward the companion's shoulder rather than outward. Across the glistening asphalt road, blurred brake lights and puddles stretch into long streaks of ruby and pale gold. The rainy night scene holds hushed warmth, shelter, and quiet mutual devotion against the cool storm.",
+    "promptProse": "She sits softly near the edge of a weathered wooden bus shelter bench, steadying the dark handle of a deep crimson umbrella resting securely beside her seat while her serene gaze turns off-camera toward the glistening rain. Translucent droplets cling to the glass shelter wall behind her, catching halos from a tall streetlamp outside. Wet asphalt glistens with elongated amber and cool cyan reflections along the empty suburban curb. Softly blurred cedar shrubs border the damp sidewalk under a heavy midnight sky. Warm golden streetlamp light contrasts vividly with cool deep blue rain shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "rainy night",
-      "suburban bus stop",
+      "sitting",
       "bus shelter",
-      "bench seating",
-      "shared red umbrella",
-      "crimson canopy",
-      "leaning close",
-      "amber streetlamp",
-      "steady rainfall",
+      "wooden bench",
+      "red umbrella",
+      "looking away",
+      "off-camera gaze",
+      "serene expression",
+      "rainy night",
+      "night",
+      "rain",
+      "streetlamp",
       "wet asphalt",
-      "glowing puddles",
-      "blurred taillights",
-      "damp hair strands",
-      "soft sideways gaze",
-      "quiet affection",
-      "glass shelter panel",
-      "silver drizzle",
-      "warm cool contrast",
-      "wide cinematic shot",
-      "rainy reflections",
-      "sheltered mood",
-      "moody evening",
-      "streetlamp halo",
-      "night atmosphere",
-      "soft depth of field",
-      "misty air",
-      "golden bokeh",
-      "rural road edge",
-      "photo background"
+      "reflections",
+      "glass wall",
+      "droplets",
+      "suburban",
+      "outdoor",
+      "warm gold",
+      "cool deep blue",
+      "lighting contrast",
+      "bokeh",
+      "quiet mood",
+      "candid",
+      "atmospheric",
+      "soft shadows",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
     "compositionIntent": "group",
-    "animaCaption": "Seated together along the edge of a quiet suburban bus stop bench at night, she leans tenderly against a companion beneath a wide crimson umbrella. Steady rainfall streaks past the glowing amber streetlamp, dappling the taut red canopy and puddled sidewalk. With damp hair brushing her cheek, she gazes softly sideways toward the person beside her in calm affection. Wet asphalt behind the glass shelter reflects distant city taillights in blurred golden ribbons. The wide atmospheric framing contrasts cold rainy blue shadows with warm, sheltered crimson light.",
+    "animaCaption": "Seated calmly on a wooden bus shelter bench, she holds the handle of a deep crimson umbrella leaning steadily beside her while gazing peacefully off-camera into the night rain. Droplets gather on the clear shelter glass backlit by a glowing roadside lamp. Wet asphalt holds shimmering reflections beneath dark cedar shrubs along the empty curb. Warm golden lamplight balances cool deep-blue midnight rain, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "characterTokens": [
       "kazami yuuji"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall glowing warm-amber roadside streetlamp",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a rain-beaded clear glass bus shelter panel",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a shimmering puddle along the dark wet curb",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

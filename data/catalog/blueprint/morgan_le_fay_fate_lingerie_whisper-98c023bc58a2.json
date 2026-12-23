@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3276,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "morgan_le_fay_fate_lingerie_whisper",
     "characterId": "morgan_le_fay_fate",
     "title": "冬之玉座的哥特冷雾",
     "category": "私密内衣",
-    "action": "安静斜倚在黑曜石雕花床柱与软垫之间，指尖轻抵石棱，侧目望向高窗外的白垩雾气",
+    "action": "安静斜倚在黑曜石雕花床柱与软垫之间，指尖轻抵石棱，侧目望向高窗外的白垩雾气。",
     "location": "高耸哥特花窗外白垩冷雾飘散的王宫寝殿",
     "timeOfDay": "冬夜寂灭更深时",
     "lighting": "苍白清冷的月华穿透高耸彩绘花窗，与墙边幽蓝冰晶灯火构成孤高而冷冽的明暗层次",
-    "camera": "微低仰角宽画幅斜向取景，拉出高耸哥特石拱与深邃殿堂的庄严纵深",
+    "camera": "竖构图微低仰角斜向取景，拉出高耸哥特石拱与深邃殿堂纵深",
     "mood": "冷艳、孤高、带着永恒凛冬与王者威严的寂静夜色",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "冬夜寂灭的不列颠王宫寝殿内，高耸哥特花窗外白垩冷雾缭绕，她倚坐在黑曜石雕花床柱旁，偏头俯视窗外苍白月华。",
     "outfitId": "glacial_peignoir_bandeau",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,37 +40,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "leaning against pillar",
+      "1girl",
+      "solo",
+      "reclining sideways",
+      "obsidian carved post",
+      "touching stone edge",
       "looking to the side",
-      "off-camera gaze",
-      "obsidian bed pillar",
-      "pale cushions",
-      "silver candelabrum",
-      "cold blue flames",
-      "stone side table",
-      "crystal goblet",
-      "silver seal ring",
-      "folded linen cloth",
-      "parchment scroll",
-      "crystal shard",
-      "gothic rose window",
-      "chalk-white fog",
-      "fluted stone columns",
-      "vaulted arches",
-      "icy moonlight",
-      "cobalt glow",
-      "swirling mist motion",
-      "winter royal palace",
-      "gothic bedchamber",
-      "low-angle wide shot",
-      "three-quarter view",
+      "serene regal gaze",
+      "gothic palace chamber",
+      "tall lancet window",
+      "pointed gothic arches",
+      "chalk white mist",
+      "icy blue sky",
+      "dark marble pillar",
+      "iron wall sconce",
+      "frosted stone mullions",
+      "carved wall relief",
+      "polished slate tiles",
+      "cold window reflections",
+      "solemn quiet mood",
+      "cool winter palette",
+      "vertical composition",
+      "slightly low angle",
       "candid framing",
-      "depth of field",
-      "regal atmosphere"
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft misty glow",
+      "majestic depth",
+      "rich stone texture",
+      "ethereal stillness"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans regally against a carved obsidian bed pillar amid frost-toned cushions, resting her slender fingers on the cool stone edge while gazing sideways toward pale mist drifting outside. A heavy silver candelabrum glowing with cold blue flames stands in the midground beside a polished stone side table holding a cut-crystal goblet and an ornate silver seal ring. A folded linen cloth rests quietly beside the cushion edge next to an unrolled royal decree scroll weighted down by a tiny crystal shard. To the left towering gothic rose windows filter icy moonlight through swirling chalk-white fog, on the right dark fluted columns disappear upward into gloom, and vaulted stone arches define the distant royal hall. Icy silver-blue moonlight contrasts against faint cobalt candle glow as chill mist drifts faintly along the sills, captured in a low-angle three-quarter wide shot with sharp depth of field.",
-    "animaCaption": "She leans regally against a carved obsidian bed pillar amidst pale cushions, gazing sideways toward chalk-white mist outside the high window. A silver candelabrum burns with cold blue flames beside a stone table holding a crystal goblet and an ornate seal ring. A folded linen cloth, an unrolled parchment decree, and a small crystal paperweight sit cleanly along the side table. Towering gothic windows glow with icy fog on the left, dark columns rise on the right, and vaulted arches anchor the hall background. Pale silver moonlight contrasts with cobalt flames as mist swirls gently outside, shot from a low-angle wide perspective.",
+    "promptProse": "She leans serenely back against a dark obsidian carved post and plush cushions inside the quiet chamber, touching the cool stone ridge gently with her fingertips while glancing sideways toward chalk-white fog drifting past the tall window. High above, towering pointed gothic arches frame tall leaded lancet glass glowing dimly with pale winter mist and icy blue sky light. Along the left side, sculpted dark marble pillars climb sharply upward beside delicate iron sconce brackets resting dimly in cool shadow. To the right flank, heavy stone mullions catch faint frosty luminescence filtering inward across tall carved wall reliefs. Below, polished dark slate floor tiles stretch cleanly beneath faint cold window reflections, shot vertically from a slightly low candid angle with shallow depth of field.",
+    "animaCaption": "Resting quietly against an ornate dark carved bedpost in a soaring gothic palace chamber, she lightly presses her fingertips to the stone while gazing sideways toward misty winter glass. Pointed stone arches crown tall leaded windows glowing pale blue overhead. Sculpted marble pillars anchor the left side opposite frosty stone mullions on the right above dark slate flooring. Chilly chalk-white mist contrasts deeply with solemn stone shadows in a slightly low vertical candid shot with soft misty shadows and shallow depth of field.",
     "nsfwTokens": [
       "light blue sheer robe",
       "layered peignoir",
@@ -83,37 +86,46 @@
     "nsfwProse": "She wears an ice-blue sheer layered floor-length peignoir with a thigh-high slit draped over a dark silver-embroidered filigree bandeau.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering gothic rose windows filled with swirling chalk-white winter mist",
+        "caption": "towering pointed gothic stone arch framing pale misty glass",
         "bbox": [
-          0.06,
-          0.04,
-          0.58,
-          0.3
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "a silver candelabrum with cold blue flames beside a crystal goblet",
+        "caption": "sculpted dark marble pillar bearing unlit iron wall sconce",
         "bbox": [
-          0.46,
-          0.7,
-          0.86,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "dark fluted stone columns rising into shadowed gothic vaulting",
+        "caption": "frosty leaded stone window mullions glowing pale chalk white",
         "bbox": [
-          0.06,
-          0.74,
-          0.44,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished dark slate chamber floor reflecting cold window light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

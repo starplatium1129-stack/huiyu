@@ -1,43 +1,106 @@
 {
   "kind": "blueprint",
   "id": "shizuka_home_sweatshirt_tatami_beer_can",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2778,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "shizuka_home_sweatshirt_tatami_beer_can",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "relaxing_home_oversized_sweatshirt",
-    "title": "平冢静 · 居家榻榻米宽松卫衣的啤酒叹息",
+    "title": "平冢静 · 居家榻榻米夜酌叹息",
     "category": "Oregairu",
     "description": "周末家中的起居室里，平冢静卸下所有防备，穿着宽松的大号灰色连帽衫与超短热裤，盘腿坐在矮桌旁仰头痛饮冰啤酒，双颊酡红。",
-    "recommendedSize": "832x1216",
-    "location": "单身公寓榻榻米客厅矮桌旁",
-    "action": "盘腿席地而坐，一只手捏着刚开易拉罐畅饮，喉头微动，另一只手随意搭在屈起的光洁膝盖上",
+    "recommendedSize": "1024x1536",
+    "location": "周末入夜的单身公寓榻榻米矮桌旁",
+    "action": "盘腿坐在暖融融的榻榻米上，一手轻握冰凉易拉罐贴近唇边，另一手随意搭在膝头，惬意望向窗外夜色。",
     "timeOfDay": "周末入夜",
     "lighting": "居室温馨的吸顶灯暖光，电视机屏幕闪烁的微弱冷光反衬",
-    "camera": "中景平视，直击毫无修饰的居家反差萌",
+    "camera": "竖幅抓拍构图，人物偏右，左侧矮桌与台灯铺陈居家气息，浅景深虚化背景。",
     "mood": "极度松弛，反差心动",
-    "promptProse": "Shizuka Hiratsuka unwinds completely in the private comfort of her apartment on a Friday evening, sitting cross-legged on the tatami mats beside a low wooden table. Dressed down in a baggy grey collegiate sweatshirt and denim cutoffs, she tilts her head back to take a deep, satisfying gulp from a chilled silver beer can. Her flushed cheeks and untamed black tresses convey irresistible, unpretentious domestic charm.",
+    "promptProse": "She sits cross-legged comfortably on woven tatami matting, holding a chilled aluminum beverage can near her chin with her right hand while her left rests loosely atop her knee, gazing happily off to the left. Above her, a round rice-paper pendant lamp diffuses gentle amber light across quiet cream apartment walls. To the mid-left sits the polished corner of a low walnut table softened by evening window shade. Lower left reveals a tiny stoneware dish beside clean woven tatami mats stretching along the warm floor. Cozy golden pendant radiance contrasts with cool blue balcony dusk in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "oversized grey sweatshirt",
-      "denim short shorts",
-      "cross-legged on tatami",
-      "drinking from beer can",
-      "throat swallowing",
-      "low coffee table",
-      "cozy apartment living room",
-      "warm ceiling light",
-      "rosy cheeks",
-      "relaxed messy hair",
-      "carefree expression"
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "holding can",
+      "hand on knee",
+      "relaxed smile",
+      "looking away",
+      "off-camera gaze",
+      "apartment",
+      "tatami",
+      "night",
+      "weekend",
+      "paper lamp",
+      "low table",
+      "walnut wood",
+      "ceramic bowl",
+      "cozy room",
+      "home interior",
+      "beverage can",
+      "warm amber light",
+      "cool window light",
+      "warm cool contrast",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting cross-legged on the tatami floor in a baggy sweatshirt, Shizuka gulps down cold beer with flushed, happy cheeks.",
+    "animaCaption": "She sits relaxed and cross-legged on a tatami floor in a cozy weekend apartment, holding a cold beverage can near her lips with one hand while resting the other casually on her knee as she gazes contentedly off to the side. A glowing paper pendant lamp hangs overhead. To the left sits a low walnut table beside a small stoneware snack dish resting above textured woven matting. Warm indoor lamplight balances cool night shadows from the window. Vertical candid framing with shallow depth of field and softly blurred background.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft paper ceiling pendant casting warm amber glow",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "low dark walnut chabudai table corner",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small ceramic snack bowl resting on the tabletop",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "woven tatami mat edge running across the foreground",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

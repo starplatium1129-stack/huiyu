@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1423,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "单手扶靠浅木壁橱门板，微蹲身子整理矮柜上的帆布提包与信件，侧脸带有一丝轻微懊恼",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "微低斜向构图，突出温馨紧凑的居家玄关空间感",
+    "camera": "微低斜向竖屏抓拍，突出温馨紧凑的居家玄关空间感",
     "category": "更衣事故",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -27,37 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sailor_uniform",
-    "promptProse": "She crouches lightly beside a recessed wooden closet door in a modest home entryway, steadying one palm against the warm timber panel while glancing off-camera toward a jumbled rack of keys and envelopes. A low wooden bench, a canvas tote leaning against the baseboard, and a porcelain umbrella stand define the foreground. Everyday clutter includes a stack of unopened flyers, a loose ballpoint pen on the console ledge, and a neatly placed spare notepad tucked beside the wall switch. To the left stands the frosted glass front door diffusing golden dusk light, to the right stretches a cream plastered corridor wall, and behind her rises a framed wall calendar near the stairs. Warm sunset glow leaking past the frosted panes contrasts with neutral indoor ceiling light as dust drifts quietly overhead, framed from a candid low three-quarter angle.",
+    "promptProse": "She crouches partially beside a low wooden entryway cabinet steadying herself with one hand against the light closet door, tidying a canvas tote bag beside loose mail envelopes with a mildly flustered sideways glance off-camera. Overhead spans a clean white entryway ceiling holding a warm glowing frosted dome light brightening the narrow foyer. Along the right flank stands a tall pale oak storage closet framing neat brass latch handles in soft shadow. Beneath her extend dark slate entryway tiles meeting the warm raised wooden floorboard step. Warm foyer tungsten light balances cool afternoon air drifting behind the door in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "crouching by closet",
-      "hand against wooden door",
-      "off-camera gaze",
-      "looking at ledge",
-      "japanese home entryway",
-      "wooden closet door",
-      "low wooden bench",
+      "1girl",
+      "solo",
+      "crouching",
+      "leaning on door",
+      "organizing mail",
       "canvas tote bag",
-      "umbrella stand",
-      "unopened mail flyers",
-      "key rack",
-      "wall calendar",
-      "frosted glass door",
-      "golden dusk light",
-      "warm ceiling light",
-      "wood grain texture",
-      "cream plaster wall",
-      "domestic clutter",
-      "soft long shadows",
-      "quiet evening",
-      "slightly flustered mood",
-      "cozy lived-in space",
-      "low angle",
-      "three-quarter candid framing",
-      "depth of field",
-      "natural tones",
-      "photo background"
+      "flustered glance",
+      "looking sideways",
+      "apartment entryway",
+      "genkan",
+      "pale oak closet",
+      "brass door latch",
+      "low wooden cabinet",
+      "slate entrance tiles",
+      "raised wood step",
+      "frosted dome light",
+      "after school",
+      "warm tungsten glow",
+      "cool doorway shade",
+      "compact home",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "everyday slice",
+      "tidy clutter",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -74,39 +77,48 @@
     ],
     "timeOfDay": "night",
     "title": "白银圭 · 放学后玄关壁橱前的微窘停顿",
-    "animaCaption": "She crouches lightly beside a wooden closet door in a modest entryway, resting one palm on the panel while glancing off-camera at keys and envelopes. A low wooden bench, leaning canvas tote, and porcelain umbrella stand anchor the foreground. Unopened flyers, a stray pen, and a notepad clutter the ledge. A frosted glass door glows left, a cream wall stretches right, and stairs with a calendar recede behind. Dusk light meets warm indoor illumination across the wood floor, shot from a low three-quarter angle.",
+    "animaCaption": "Crouched neatly inside a cozy apartment entryway after school, she steadies herself against a pale wood closet while straightening a canvas tote beside loose mail envelopes. A glowing frosted ceiling dome warms the clean narrow foyer overhead. Pale oak closet doors line the right side above dark slate entrance tiles meeting a raised wood step. Inviting warm foyer light contrasts gently with cool doorway shade inside a lively vertical candid view using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.9,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "recessed wooden closet door panel",
+        "caption": "a frosted glass ceiling dome glowing warmly inside a narrow foyer",
         "bbox": [
-          0.08,
-          0.62,
-          0.88,
-          0.95
-        ]
-      },
-      {
-        "caption": "porcelain umbrella stand and canvas tote",
-        "bbox": [
-          0.58,
-          0.04,
-          0.92,
-          0.28
-        ]
-      },
-      {
-        "caption": "frosted glass front door glowing with dusk",
-        "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.56,
-          0.26
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "pale oak closet doors fitted with simple neat brass latch handles",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a low wooden entryway cabinet holding neat stacks of paper mail",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark slate entrance tiles meeting a smooth raised wooden floor step",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3411,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aozaki_aoko_lingerie_whisper",
     "characterId": "aozaki_aoko",
@@ -14,7 +14,7 @@
     "location": "洋馆阁楼旧木地板简朴房间",
     "timeOfDay": "清晨",
     "lighting": "清亮斜射的清晨天窗日光洒在旧木地板纹理上，角落保留温和暗部",
-    "camera": "略低机位斜侧广角构图，带出阁楼斜顶结构与温暖生活气息",
+    "camera": "竖构图平视略俯的阁楼晨景取景，利用斜顶梁柱与地板木纹制造纵深，浅景深",
     "mood": "爽朗、自在、充满朝气的清晨松弛感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "简洁明净的阁楼木地板上阳光温暖，她盘腿坐着高举双臂用力伸了个懒腰，目光爽朗地斜望向矮窗外明澈的晨空。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,36 +40,42 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting cross-legged",
-      "stretching overhead",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "cross-legged",
+      "seated on floor",
+      "arms raised",
+      "stretching",
+      "bright expression",
+      "looking away",
       "off-camera gaze",
-      "weathered floorboards",
+      "morning energy",
       "attic room",
-      "low wooden table",
-      "folded cotton blanket",
-      "ceramic mug",
-      "rising steam",
-      "stacked magazines",
-      "wooden coaster",
-      "canvas bag",
-      "sloped ceilings",
-      "timber bookcase",
+      "morning",
+      "sloped ceiling",
+      "timber rafters",
       "dormer window",
-      "blue sky",
-      "rooftops",
-      "morning sunlight",
-      "attic shadows",
-      "lighting contrast",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "whitewashed wall",
+      "wooden posts",
+      "pine floorboards",
+      "sunlight patches",
+      "storage box",
+      "rustic attic",
+      "crisp morning sun",
+      "cool rafter shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "breezy mood",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged on the warm weathered floorboards of the attic room, raising both arms overhead in a deep stretch while looking sideways toward the bright dormer window. A low square wooden table rests nearby beside a folded cotton blanket and a simple ceramic mug of steaming tea. A small stack of magazines, a misplaced wooden coaster, and a canvas tote bag lean casually against the wainscoting. On the left, sloped plaster ceilings meet a narrow timber bookcase, while on the right an open dormer window frames crisp blue sky and rooftops in the background. Bright morning sunlight strikes across deep attic shadows as subtle steam curls upward from the mug, photographed from a slightly low three-quarter wide view with depth of field.",
-    "animaCaption": "She sits cross-legged on weathered attic floorboards, stretching overhead while looking sideways at the bright dormer window. A low wooden table sits nearby beside a folded cotton blanket and a steaming ceramic mug. Stacked magazines, a wooden coaster, and a canvas bag lean casually against the wainscoting. Sloped ceilings meet a timber bookcase on the left, while the dormer window shows blue sky in the right background. Bright morning sunlight contrasts with attic shadows as tea steam rises in a slightly low three-quarter wide shot.",
+    "promptProse": "She sits cross-legged upon warm sunlit floorboards, raising both arms high overhead in a crisp morning stretch while turning her bright relaxed gaze sideways toward the low dormer window. Above her, sloped timber rafters angle sharply toward a compact attic window flooding clear daylight across dusty beams. Simple whitewashed knee walls and exposed wooden posts flank both vertical edges with rustic unhurried charm. Along the bottom foreground, worn pine floorboards catch neat bright rectangles of sunlight beside a tidy vintage cardboard storage box. Fresh golden daylight balances cool timber shadows tucked under the eaves in a breezy vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seated cross-legged on sunlit old wooden floorboards in a rustic attic room, she reaches both arms high for a refreshing morning stretch. Her head turns casually off-camera toward cheerful daylight streaming through a low sloped dormer window. Above angle dark exposed rafters across a whitewashed ceiling sloping cleanly toward the bright window opening. Below shine warm worn pine floorboards beside a neat cardboard storage box resting against the knee wall. Crisp morning sun contrasts gently with cool rafter shadows in a candid vertical frame with shallow focus.",
     "nsfwTokens": [
       "navy tank top",
       "racerback crop top",
@@ -82,37 +88,37 @@
     "nsfwProse": "She wears a deep navy ribbed cotton racerback crop tank revealing her toned midriff paired with loose heather-grey jersey sleep boxers.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steaming ceramic mug on low wooden table",
+        "caption": "sloped attic timber ceiling opening onto a bright low dormer window frame",
         "bbox": [
-          0.56,
-          0.68,
-          0.86,
-          0.92
-        ]
-      },
-      {
-        "caption": "narrow timber bookcase along left sloped wall",
-        "bbox": [
-          0.12,
-          0.02,
-          0.86,
-          0.24
-        ]
-      },
-      {
-        "caption": "open dormer window framing bright sky",
-        "bbox": [
-          0.06,
-          0.68,
-          0.42,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "worn pine floorboards glowing with long slanted morning sunlight rectangles",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "stacked vintage cardboard storage box resting flush against the low knee wall",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

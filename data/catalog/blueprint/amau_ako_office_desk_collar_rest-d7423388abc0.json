@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_office_desk_collar_rest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2657,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "amau_ako_office_desk_collar_rest",
     "characterId": "amau_ako",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "rubber stamp and scattered sticky notes on foreground corner",
+        "caption": "rubber stamp on foreground corner",
         "bbox": [
           0.68,
           0.04,

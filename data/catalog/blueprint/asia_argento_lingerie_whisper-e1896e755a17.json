@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_argento_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3464,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asia_argento_lingerie_whisper",
     "characterId": "asia_argento",
@@ -14,7 +14,7 @@
     "location": "阳光洒满的简洁卧室床畔木地板",
     "timeOfDay": "清晨",
     "lighting": "纯净暖白的清晨阳光透过薄纱倾泻，室内阴影柔和通透",
-    "camera": "略低视角的斜侧广角构图，保留窗光延伸线与温暖静谧留白",
+    "camera": "竖幅晨光人像构图，略微俯拍的温柔侧角，借柔和光束与浅景深烘托安宁纯净的氛围。",
     "mood": "纯净、温柔、充满治愈感的清晨氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "柔和的晨光穿透薄纱窗帘洒满床前地板，她跪坐在柔软地垫上双手交握在胸前，闭目低头安静祈祷。",
     "outfitId": "pure_cotton_frilled_nightdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,71 +37,73 @@
       "angelic_healing"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "bowed head",
-      "hands clasped",
+      "clasped hands",
       "looking down",
       "off-camera gaze",
-      "quilted cushion",
-      "wooden floorboards",
-      "white cotton sheets",
-      "wooden stool",
-      "folded linen cloth",
-      "rosary case",
-      "water glass",
-      "prayer book",
-      "bedpost",
-      "wainscoting",
-      "white door",
-      "sheer curtains",
-      "garden window",
-      "golden daylight",
-      "pale shadows",
-      "lighting contrast",
-      "stirring curtains",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "morning",
+      "bedroom",
+      "sunbeams",
+      "white sheer curtains",
+      "window pane",
+      "lime-washed wall",
+      "dust motes",
+      "woven cushion",
+      "oak floorboards",
+      "ceramic vase",
+      "white daisies",
+      "serene prayer",
+      "warm morning light",
+      "cool pale shadows",
+      "slightly high angle",
+      "candid realism",
+      "portrait framing",
+      "airy atmosphere",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels gently on a soft quilted cushion resting on the wooden floorboards beside the bed, clasping both hands together while bowing her head downward in quiet morning prayer. A sunlit bed edge dressed in white cotton sheets rises behind a small wooden stool and a folded linen cloth. A tiny wooden rosary case, a ceramic glass of water, and an open small prayer book rest neatly near the bedpost. On the left, paneled bedroom wainscoting leads toward a modest white door, while on the right sheer white curtains glow softly before an open sunlit garden window in the background. Warm golden daylight contrasts lightly with cool pale shadows as sheer curtain panels stir gently in the breeze, photographed from a slightly low three-quarter wide view.",
-    "animaCaption": "She kneels on a quilted cushion beside the bed, clasping her hands and bowing her head in morning prayer. White cotton bedding rises behind a small wooden stool and a folded linen cloth. A wooden rosary case, a water glass, and an open prayer book rest neatly near the bedpost. Wainscoting leads to a white door on the left, while glowing sheer curtains frame a garden window on the right background. Golden daylight meets pale cool shadows as curtains stir gently in a slightly low three-quarter wide shot.",
+    "promptProse": "She kneels serenely atop a thick floor cushion beside the bed with her hands softly clasped together near her midsection, her head bowed peacefully as her gentle gaze rests downward off-camera. High across the upper frame, billowing white sheer curtains filter radiant morning sunshine through clean window panes across pale lime-washed walls. Delicate floating dust motes sparkle quietly inside soft diagonal sunbeams slanting across the airy, tranquil bedroom interior. Near the lower corners, warm honey-toned oak floorboards meet the woven cushion texture on the left beside a minimalist ceramic vase holding white daisies on the right. Luminous golden morning warmth contrasts tenderly with cool pale wall shadows, captured from a candid slightly high vertical angle with shallow depth of field.",
+    "animaCaption": "A peaceful vertical portrait captures her kneeling gently on a soft cushion beside the bed, hands clasped warmly together while her bowed head holds a quiet downward gaze off-camera. Sheer white curtains brighten the top frame with golden morning sunlight pouring through simple glass panes onto pale plaster walls. Below, warm honey oak floorboards stretch across the lower border beside a modest ceramic vase filled with fresh white daisies. Soft sunlit beams balance delicate cool shadows through a candid slightly high angle and luminous shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden stool with prayer book and water glass",
+        "caption": "billowing white sheer curtain brightening sunlit bedroom window frame",
         "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "white door and wainscoting along left wall",
+        "caption": "woven jute cushion resting flat across pale oak floorboards",
         "bbox": [
-          0.1,
-          0.02,
-          0.86,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "glowing sheer curtains over garden window",
+        "caption": "simple ceramic vase holding freshly clipped white daisies",
         "bbox": [
-          0.06,
-          0.68,
-          0.48,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

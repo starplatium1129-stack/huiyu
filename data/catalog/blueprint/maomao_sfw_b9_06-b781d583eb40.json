@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1710,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "maomao_sfw_b9_06",
     "title": "猫猫 · 雨廊下的药箱",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_rain",
     "description": "骤雨初歇的宫廷木质回廊水雾氤氲，她跪坐在廊下干燥木台上打开随身木药箱，逐一轻按确认瓷瓶完好，窗外雨线斜织如帘。",
     "location": "骤雨中的宫廷木质回廊檐下",
-    "action": "轻跪坐在干燥回廊木台边，双手稳稳托开打开的木制药箱检查里面排列整齐的瓷瓶，目光专注低垂",
+    "action": "轻跪坐在干燥回廊木台边，双手稳稳托开木制药箱检查里面排列整齐的瓷瓶，目光专注低垂",
     "timeOfDay": "日间",
     "lighting": "阴天青灰雨光从廊外斜映而入，湿润青石庭院泛着微光，廊内木柱沉稳幽暗",
-    "camera": "略低角度沿着回廊纵深斜拍，雨帘与朱漆柱列自然引导视线，宽画幅",
+    "camera": "竖屏略低角度沿回廊纵深斜拍，雨帘与朱漆柱列自然引导视线",
     "mood": "踏实、清冷、雨天独有的安宁感",
     "sceneTags": [
       "corridor",
@@ -30,39 +30,41 @@
       "overcast_light",
       "medium_shot"
     ],
-    "promptProse": "She kneels calmly on the dry timber deck under the palace gallery roof, cradling an open lacquered medicine box while checking its neatly nested glass and porcelain vials and looking down with careful relief. A folded oil-paper umbrella rests leaning against the vermilion column beside a damp wooden tray. Stray rainwater droplets, fallen maple leaves blown inside, and a damp linen cloth mark the edge of the floorboards. To the left, deep shadowed corridor pillars recede toward distant lattice gates; to the right, heavy rain sheets cascade into a flooded stone garden framed by shimmering puddles. Cool overcast daylight balances muted timber tones as raindrops bounce off the courtyard stones in a low-angle candid wide shot with atmospheric depth of field.",
+    "promptProse": "She kneels carefully upon the dry smooth timber veranda floor, opening the hinged lid of a tidy wooden medicine chest with both hands while gazing downward to inspect neat rows of small stoppered porcelain vials. Far above, sweeping palace eaves pour steady shimmering curtains of silver rainwater past dark painted wooden brackets into the misty afternoon courtyard. Flanking her left and right, imposing vermilion lacquered columns march smoothly down the glistening corridor toward softened misty distance. Below the wooden platform lip, rain-darkened stone courtyard flagstones splash gently under silver droplets reflecting pale sky light. Cool overcast rain tones contrast warmly against rich crimson pillars in a composed vertical candid perspective shaped by refined shallow depth of field.",
     "promptTokens": [
-      "kneeling on deck",
-      "checking vials",
-      "looking down",
-      "lacquered medicine box",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "kneeling",
+      "wooden veranda",
+      "medicine box",
       "porcelain vials",
-      "oil-paper umbrella",
-      "vermilion pillar",
+      "looking down",
+      "rain",
       "palace corridor",
-      "damp wooden tray",
-      "fallen leaves",
-      "damp linen cloth",
-      "wet floorboards",
-      "receding columns",
-      "lattice gate",
-      "falling rain sheets",
-      "stone courtyard",
-      "shimmering puddles",
-      "rain ripples",
+      "vermilion pillar",
+      "upturned eaves",
+      "rain curtain",
+      "misty courtyard",
+      "wet flagstones",
+      "focused expression",
       "cool overcast light",
-      "muted timber tones",
-      "deep gallery shadows",
-      "misty air",
-      "splashing droplets",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "tranquil mood"
+      "warm crimson tones",
+      "shallow depth of field",
+      "soft bokeh",
+      "classical china",
+      "low angle",
+      "candid framing",
+      "quiet afternoon",
+      "raindrops",
+      "dry shelter",
+      "architectural depth",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,39 +72,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She kneels on the dry gallery deck, opening a lacquered medicine box to inspect porcelain vials while looking down carefully. A folded oil-paper umbrella leans against a vermilion pillar beside a damp tray. Scattered droplets, blown leaves, and a damp linen cloth border the floorboards. Corridor pillars recede on the left, while rain falls into a glistening stone garden on the right. Cool overcast light highlights splashing raindrops in a low-angle candid wide shot with depth of field.",
+    "animaCaption": "She kneels quietly on a dry wooden palace corridor, lifting the lid of a compact medicine box carefully to examine small neatly ordered porcelain vials with a focused downward gaze. Overhead, deep dark eaves spill fine curtains of sparkling rain into the misty afternoon garden. Bold vermilion columns rise along either side above dark wet courtyard stones speckled with silver rain ripples. Cool overcast storm blues balance warm painted timber tones in a tranquil vertical candid composition finished with gentle shallow depth of field.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.36,
-      0.9,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open lacquered medicine box holding porcelain vials",
+        "caption": "rain-curtained palace veranda eaves",
         "bbox": [
-          0.6,
-          0.22,
-          0.84,
-          0.42
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "folded oil-paper umbrella leaning against red pillar",
+        "caption": "tall vermilion lacquered column",
         "bbox": [
-          0.34,
-          0.08,
-          0.86,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "puddled stone courtyard beneath heavy rain sheets",
+        "caption": "misty rain-swept courtyard garden",
         "bbox": [
-          0.46,
-          0.7,
-          0.9,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-darkened stone courtyard floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

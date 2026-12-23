@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_seventh_scripture_cannon_strike",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1329,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "单臂肩抗巨型重火器第七圣典，神圣光辉汇聚炮口，眼神冷冽推了推眼镜架",
-    "camera": "cowboy shot, dramatic low angle from below, dynamic artillery combat view",
+    "action": "单膝跪地稳稳蹲伏在冰冷水泥边沿，双手紧托着架于肩前的巨型金属重械框架，冷冽眸光锐利锁定夜空远方目标",
+    "camera": "竖幅低角张力构图，冷蓝月夜钢影与器械核心耀眼暖白金光对比，浅景深虚化",
     "category": "身份高光",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -21,25 +21,41 @@
     "mood": "冷彻重火",
     "negativeTokens": [],
     "outfitId": "official_burial_agency_habit",
-    "promptProse": "Captured from a heroic low angle from below on the abandoned industrial rooftop, Ciel braces the colossal Seventh Scripture cannon against her shoulder in full combat stance. White-gold muzzle fire, flying sparks, and smoke plumes roar into the moonlit night sky, harshly illuminating her glasses, gloves, and resolute expression.",
+    "promptProse": "She kneels firmly on one knee atop the concrete platform, bracing a massive metallic frame steadily across her shoulder with both focused hands while sighting sharply off-frame into the night. High overhead, a bright pale moon pierces ragged slate-blue clouds across the silent industrial sky. Along the left border, a towering rusted iron crane rises into drifting mist above a weathered steel vent box bolted cleanly to the deck. Beneath her braced knee, cracked grey concrete slabs scatter tiny gravel shards illuminated by faint golden energy reflections. Sharp pale golden glow from the weapon mechanism slices through icy cyan-blue moonlight, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "seventh scripture",
-      "massive cannon",
-      "firing blast",
-      "holy flame",
-      "muzzle flash",
-      "industrial ruins",
-      "bright full moon",
-      "dramatic lighting",
-      "flying sparks",
-      "smoke plumes",
-      "battle stance",
-      "cowboy shot",
-      "low angle",
-      "from below",
-      "dynamic angle"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "kneeling",
+      "bracing weapon",
+      "massive metal frame",
+      "sharp gaze",
+      "off-frame gaze",
+      "full moon",
+      "night clouds",
+      "rusted crane",
+      "steel vent box",
+      "concrete slab",
+      "gravel",
+      "rooftop platform",
+      "midnight",
+      "pale gold glow",
+      "icy moonlight",
+      "warm-cool contrast",
+      "dramatic tension",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "industrial setting",
+      "determined pose",
+      "crisp shadows",
+      "misty sky",
+      "action mood",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rooftop",
       "industrial_ruins",
@@ -56,7 +72,51 @@
       "cowboy_shot"
     ],
     "timeOfDay": "深夜月冷",
-    "title": "希耶尔 · 第七圣典月下重炮制裁",
-    "animaCaption": "Shot from a dramatic low angle looking up across the moonlit industrial rooftop, Ciel braces the massive Seventh Scripture cannon against her shoulder as a blinding plume of holy fire erupts from its muzzle. Flying sparks and white-gold blast light cut sharply across her gloved grip and cold, resolute face."
+    "title": "希耶尔 · 月下重械蓄势待发",
+    "animaCaption": "She kneels firmly on one knee atop a high concrete rooftop platform, steadying a massive metallic frame across her shoulder with both hands while gazing intensely off-frame into the night. Above, a luminous full moon shines through dark slate clouds. To the left, rusted crane steel towers over a bolted metal vent box. Cracked concrete dusted with gravel spans the bottom beneath cool moonlight and crisp amber energy reflections in vertical candid framing and softly blurred background details.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "cool luminous full moon behind drifting night clouds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall rusted iron crane lattice fading into mist",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered steel vent box bolted on platform",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "cracked grey concrete slab dusted with loose gravel",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

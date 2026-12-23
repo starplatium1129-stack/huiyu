@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_cultural_butler_prince",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1841,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yamada_ryo_cultural_butler_prince",
     "characterId": "yamada_ryo",
@@ -17,36 +17,39 @@
     "timeOfDay": "午后",
     "mood": "冷峻优雅、安静松弛、午后校园的戏剧感",
     "lighting": "高窗透入的午后暖阳在木质桌椅与白瓷茶具间勾勒出利落的明暗边缘",
-    "camera": "斜向微仰的近距离抓拍构图，以前景花瓶与菜单牌营造空间纵深",
+    "camera": "竖屏偏右优雅抓拍，午后柔光凸显白瓷杯与从容冷峻气质",
     "promptTokens": [
-      "leaning against wooden table",
-      "holding teacup and saucer",
-      "looking down at tea",
-      "off-camera gaze",
-      "cool composed expression",
-      "school festival cafe",
-      "tiered dessert stand",
-      "small scones",
-      "silver teapot",
-      "chalkboard menu easel",
-      "paper doilies",
-      "sugar bowl",
-      "glass flower vase",
-      "fallen petal",
-      "tall classroom windows",
-      "paper bunting",
-      "timber chairs",
-      "wooden bookshelf",
-      "warm afternoon sunbeams",
-      "crisp highlights",
-      "deep interior shadows",
-      "rising tea steam",
-      "candid angled framing",
-      "slight low angle",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "tea parlor",
+      "afternoon",
+      "banquet table",
+      "cream tablecloth",
+      "porcelain teacup",
+      "amber tea",
+      "wooden floor",
+      "ceiling molding",
+      "warm lights",
+      "festival decor",
+      "leaning",
+      "holding saucer",
+      "looking down",
+      "cool expression",
+      "composed elegance",
+      "warm indoor glow",
+      "cool shadow",
       "shallow depth of field",
-      "refined quiet mood",
-      "afternoon campus vibe",
-      "photo background"
+      "refined room",
+      "candid view",
+      "linen texture",
+      "quiet poise",
+      "soft daylight",
+      "peaceful moment",
+      "no text"
     ],
     "sceneTags": [
       "classroom",
@@ -63,45 +66,54 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She leans casually against the edge of a long wooden cafe table, holding a white porcelain teacup and saucer steadily in one hand while resting her other palm on the tabletop, gazing coolly down at the rippling tea. Foreground and midground props include a tiered dessert stand bearing small scones, a polished silver teapot, and a handwritten chalkboard menu easel propped nearby. Everyday clutter appears as neatly folded paper doilies, a wooden sugar bowl with tongs, and a stray fallen petal from a small glass vase. To the left, tall classroom windows let in golden afternoon shafts across hanging paper bunting; to the right, rows of dark timber chairs wait beside a wooden bookshelf in the softly shadowed background. Crisp sunlit highlights contrast deep classroom shadows while faint tea steam curls upward in a candid angled low-tilt frame.",
+    "promptProse": "She leans effortlessly beside a long banquet table draped in crisp linen holding a white porcelain teacup and saucer lightly to one side while resting her other palm flat on the edge, cool eyes lowered calmly over rippling amber tea. High overhead, vintage parlor moldings support soft glowing lights amid subtle decorative garlands. Along the left side, smooth ivory tablecloth folds drop neatly into muted warm room shadow. Across the lower foreground, dark polished wood floorboards reflect crisp diagonal afternoon sunlight softly. Cool composed poise balances warm amber parlor lighting in a refined vertical framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans against a long wooden cafe table, balancing a white porcelain teacup and saucer in one hand while resting her other hand on the table and gazing down at the tea. Nearby sit a tiered stand of scones, a silver teapot, and a handwritten chalkboard menu easel. Paper doilies, a wooden sugar bowl, and a fallen flower petal add small lived-in details. Tall sunlit windows and paper bunting line the left, while timber chairs and a bookshelf recede toward the right background. Sharp afternoon light meets cool room shadows as steam curls up in a candid angled shot.",
+    "animaCaption": "She rests casually against a cloth-draped banquet table inside an elegantly decorated festival tea parlor, lifting a white porcelain saucer effortlessly while watching faint amber ripples in her teacup with calm indifference. Soft overhead fixtures and subtle garlands warm the upper ceiling space, while crisp linen drapes cascade along the left frame. Polished hardwood floorboards ground the bottom edge cleanly. Balanced golden daylight contrasts cleanly with cool quiet poise in a refined vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tiered dessert stand and silver teapot on the table",
+        "caption": "decorated festival parlor ceiling strung with soft warm garlands",
         "bbox": [
-          0.54,
-          0.05,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "draped cream tablecloth edge falling over long banquet table",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "white porcelain teacup saucer resting calmly in warm light",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.3
+          0.28
         ]
       },
       {
-        "caption": "handwritten chalkboard menu easel resting beside the table",
+        "caption": "polished wooden parlor floor catching soft golden window rays",
         "bbox": [
-          0.24,
-          0.72,
-          0.82,
-          0.94
-        ]
-      },
-      {
-        "caption": "small glass vase with blossoms near the table corner",
-        "bbox": [
-          0.46,
-          0.25,
-          0.65,
-          0.34
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1650,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_06",
-    "title": "卡提希娅 · 铁匠铺的保养",
+    "title": "卡提希娅 · 铁匠铺的午后观火",
     "category": "日常生活",
     "characterId": "cartethyia",
     "outfitId": "sfw_travel",
     "description": "铁匠铺，她把迅刀交给师傅保养，趴在柜台边看锻打的火花；聊起剑的手感时眼睛发亮——比起圣女，她更习惯骑士的身份。",
-    "location": "日间火光跃动的铁匠铺安全柜台旁",
-    "action": "伏在坚固木柜台边安静托腮，目不转睛看着师傅在铁砧前锻打溅起的金色火花",
+    "location": "日光通透、火光跃动的铁匠铺木柜台旁",
+    "action": "她伏在厚实粗糙的橡木柜台边缘，一手轻托腮畔，另一手平放在木面上，目不转睛地注视着远处铁砧前跃动的橙金火星。",
     "timeOfDay": "日间",
     "lighting": "铁匠铺锻炉熊熊烈焰火光与工作台顶灯",
-    "camera": "wide dramatic smithy view framed across the thick timber safety counter toward the glowing forge and cascading sparks",
+    "camera": "宽幅横向室内抓拍，人物居于画面右侧，左侧展开燃着暖火的石砌锻炉、铁砧与悬挂工具墙，明暗层次饱满。",
     "mood": "自然日常",
     "sceneTags": [
       "smithy",
@@ -31,37 +31,39 @@
       "leaning_on_counter",
       "distant_forge"
     ],
-    "promptProse": "Inside an atmospheric stone blacksmith shop bathed in fierce amber hearthlight, she leans curiously along the sturdy timber safety counter with her chin propped lightly on both palms. Across the scorched stone floor, the broad silhouette of a skilled smith stands poised beside a glowing iron anvil, driving a heavy hammer that scatters bright ribbons of golden sparks. Her captivated gaze tracks the dancing embers while crisp daylight slips through wide open courtyard doors to balance the deep soot-dark rafters. Hanging iron tongs, cooling quench barrels, and racked steel billets crowd the textured masonry walls with authentic workshop craft. Vivid orange forge radiance against cool daylight edges creates a dynamic, warm scene of wonder and honest metalwork.",
+    "promptProse": "She leans her forearms onto the scarred oak counter of the smithy, cupping her chin lightly in one palm while her other hand rests flat against the wood as she watches distant golden sparks fly off the anvil with wide curiosity. Small iron nails, leather scraps, and a folded linen rag lie neatly scattered near the edge of the timber counter. Across the dusty workshop floor, glowing charcoal embers illuminate a sturdy stone forge flanked by heavy quenching barrels. Racked tongs, hammers, and spare horseshoes hang in quiet rows along the soot-darkened timber beams overhead. Warm blazing furnace amber meets cool daylight filtering through high side vents, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "two people",
-      "leaning on counter",
-      "chin on hands",
-      "captivated expression",
-      "looking ahead",
-      "blacksmith shop",
-      "wooden counter",
-      "iron anvil",
-      "golden sparks",
-      "glowing forge",
-      "heavy hammer",
-      "heated steel",
-      "quench barrel",
-      "hanging tongs",
-      "stone walls",
-      "soot-dark rafters",
-      "open doorway",
-      "amber firelight",
-      "cool daylight",
-      "dynamic contrast",
+      "1girl",
+      "horizontal composition",
       "wide angle",
-      "depth of field",
-      "high detail",
-      "fantasy workshop",
-      "warm embers",
-      "rustic texture",
-      "wonder mood",
-      "rich shadows",
-      "cinematic light"
+      "candid",
+      "off-center",
+      "leaning on counter",
+      "hand on chin",
+      "looking sideways",
+      "curious expression",
+      "relaxed pose",
+      "blacksmith shop",
+      "oak counter",
+      "stone forge",
+      "iron anvil",
+      "flying sparks",
+      "glowing embers",
+      "hanging tongs",
+      "wooden barrel",
+      "sooty beam",
+      "daytime",
+      "indoor",
+      "warm furnace glow",
+      "cool daylight",
+      "rich contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "rough wood grain",
+      "floating dust",
+      "natural film grain"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -73,6 +75,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Leaning comfortably along a thick wooden safety counter inside a rustic stone smithy, she rests her chin in her hands watching bright maintenance work unfold ahead. Near the glowing brick hearth, a sturdy artisan strikes heated steel upon an anvil, sending lively arcs of golden sparks spiraling outward into dim rafters. Warm firelight glints softly across her absorbed expression while cooler daylight enters past open doorway timbers. Quenching tubs, hung metal tongs, and neatly racked blades enrich the weathered stone walls. Rich amber contrast and crisp spark motion give the shared scene vibrant fantasy-craft energy."
+    "animaCaption": "A candid wide horizontal photograph shows her resting both elbows on a worn wooden counter inside a sunlit blacksmith shop, supporting her chin with one hand while watching glowing embers across the workshop. The scarred oak plank sits opposite a warm stone forge where bright orange sparks lift gently from a heavy iron anvil. Dusty racks of forging hammers, dark timber rafters, and water barrels complete the busy craft interior. Blazing furnace orange balances cool daylight streaming from upper shutters, delivering rich texture and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "sturdy stone forge hearth glowing bright amber with charred coals",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "heavy black iron anvil mounted solidly atop a thick timber stump",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "row of forged iron tongs hanging neatly from a dark roof beam",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

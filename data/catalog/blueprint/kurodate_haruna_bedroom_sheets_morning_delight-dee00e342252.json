@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_bedroom_sheets_morning_delight",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2674,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurodate_haruna_bedroom_sheets_morning_delight",
     "characterId": "kurodate_haruna",
@@ -12,85 +12,85 @@
     "title": "黑馆晴奈 · 晨光全景套房的优雅初醒",
     "category": "私密温存",
     "description": "阳光洒满的现代豪华套房卧室内，全景玻璃窗外城市明亮开阔，她斜倚在凌乱洁白的枕堆间，单手托腮，目光轻落在身旁的早餐茶杯上。",
-    "action": "斜倚在松软的白色枕堆上，单手轻托脸颊，眼神悠闲望向窗边早茶托盘方向",
-    "recommendedSize": "1536x960",
+    "action": "斜倚在松软的白色枕堆上，单手轻托脸颊，眼神悠闲望向窗边早茶托盘方向。",
+    "recommendedSize": "1024x1536",
     "location": "阳光洒满的现代豪华全景玻璃卧室",
     "timeOfDay": "morning",
     "lighting": "充沛清澈的晨光穿透全景落地窗，在白色软被与金属边几上映射出通透亮泽",
-    "camera": "微俯三分之二侧角广角构图，前景自然虚化花瓶与茶具",
+    "camera": "微俯三分之二侧角竖屏构图，前景自然虚化花瓶与茶具。",
     "mood": "优雅、从容、明亮而富有高级质感",
-    "promptProse": "She lounges sideways among crisp white pillows on a wide luxury bed, propping her cheek lightly on one hand looking off-camera toward the sunlit breakfast tray resting beside her. Nearby sit a brass-framed bed tray holding a delicate porcelain espresso cup, a fresh croissant on a rimmed plate, and a small glass bud vase. Clutter includes a folded silver-gray linen cloth near her feet, a tiny butter knife placed diagonally, and an open culinary magazine laid flat. To the left stands a textured cream fabric headboard flanked by sleek glass pendants, to the right expansive panoramic windows frame a bright airy city skyline under clear skies, and a gleaming marble corridor retreats into the background. Luminous morning sunlight balances clean cool bedding shadows as delicate coffee steam curls upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She reclines effortlessly against stacked fluffy white pillows, propping her cheek lightly on one palm while glancing leisurely toward the sunlit morning tea tray by the glass. High across the airy luxury suite, panoramic floor-to-ceiling window panes open onto pale morning clouds hovering above distant city rooftops. Near the lower left edge, crisp sunlit hotel sheets fold softly beneath plump white pillow seams in gentle calm. Beside the lower right corner, a gleaming silver breakfast tray holds a steaming porcelain teapot warming quietly in the light. Crisp pale morning daylight enhances soft warm porcelain sheen in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "lounging sideways",
-      "propping cheek",
-      "looking to the side",
-      "averted gaze",
-      "white pillows",
-      "luxury bed",
-      "brass bed tray",
-      "espresso cup",
-      "croissant plate",
-      "glass bud vase",
-      "folded linen cloth",
-      "butter knife",
-      "culinary magazine",
-      "cream headboard",
-      "pendant lamps",
-      "panoramic windows",
-      "bright skyline",
-      "marble corridor",
-      "coffee steam",
-      "clear morning sky",
-      "bright natural light",
-      "cool bedding shadows",
-      "luxury aesthetic",
-      "morning",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "elegant mood"
+      "luxury suite",
+      "bedroom",
+      "morning",
+      "panoramic window",
+      "city view",
+      "blue sky",
+      "reclining",
+      "on bed",
+      "white pillows",
+      "resting cheek",
+      "looking away",
+      "relaxed",
+      "leisurely",
+      "breakfast tray",
+      "silver tray",
+      "porcelain teapot",
+      "crisp sheets",
+      "bright daylight",
+      "cool sky",
+      "warm glow",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "airy"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lounges sideways against crisp white pillows, propping her cheek on one hand and looking toward a sunlit breakfast tray. A brass bed tray holds an espresso cup, a croissant plate, and a small glass vase. Clutter includes a folded linen cloth, a butter knife, and an open culinary magazine. A cream headboard and pendant lamps sit on the left, panoramic city windows line the right, and a marble hall recedes behind her. Bright morning sun meets cool sheet shadows as coffee steam drifts upward, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans comfortably on fluffy white pillows inside a sunlit panoramic bedroom suite, resting her cheek on one palm while glancing toward the morning tea tray. Above her, floor-to-ceiling windows reveal bright blue morning skies above distant rooftops. Below, soft white sheets sit opposite a silver breakfast tray with a porcelain teapot. Crisp daylight warms smooth porcelain highlights in a vertical candid angle with shallow depth of field. Soft daylight glances gently off the gleaming silver tray, framing an effortless and peaceful morning routine.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a brass-framed bed tray holding an espresso cup, croissant, and glass vase",
+        "caption": "panoramic floor-to-ceiling glass wall revealing clear blue morning",
         "bbox": [
-          0.6,
-          0.62,
-          0.94,
-          0.94
-        ]
-      },
-      {
-        "caption": "expansive panoramic glass windows overlooking a sunlit city skyline",
-        "bbox": [
-          0.05,
-          0.74,
-          0.6,
-          0.98
-        ]
-      },
-      {
-        "caption": "a sleek glass pendant lamp hanging beside a textured cream headboard",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.56,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked fluffy white hotel pillows resting in sunlit sheets",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "silver breakfast tray holding steaming porcelain teapot",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

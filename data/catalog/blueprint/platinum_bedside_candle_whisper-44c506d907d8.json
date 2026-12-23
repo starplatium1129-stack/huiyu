@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_bedside_candle_whisper",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3108,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "platinum_bedside_candle_whisper",
     "characterId": "platinum_arknights",
@@ -16,7 +16,7 @@
     "action": "侧卧倚在厚实软枕上，单手轻触床畔烛台旁的木沿，视线柔和望向摇曳的金色火苗",
     "timeOfDay": "夜深人静",
     "lighting": "黄铜烛台散发出温暖摇曳的橙金微光，将深色丝绒帷幔映衬得浓郁深邃",
-    "camera": "略高斜侧广角构图，透过前景帷幔边角与花瓶虚化取景",
+    "camera": "竖屏略高斜侧抓拍，透过前景帷幔边角柔和虚化取景",
     "mood": "静谧、幽暗、典雅、温存",
     "sceneTags": [
       "lying on side",
@@ -27,40 +27,42 @@
       "tender smile",
       "intimate"
     ],
-    "promptProse": "She reclines sideways against deep velvet pillows on a grand draped bed, looking quietly aside toward the gentle trembling flame of a bedside brass taper candle. On the foreground dark oak nightstand sit the glowing candlestick dripping amber wax, a crystal goblet holding dark ruby liquid, and a folded handwritten note. Subtle nocturnal clutter settles at the corner with a soft blanket pooled loosely near her feet, a small pearl-inlaid hairpin, and a single dried white rose. To the left cascade heavy velvet bed curtains catching golden highlights, while carved dark wood paneling and shadowed arches fade into the silent right background. Rich amber candlelight brushes softly across cool obsidian shadows as faint wax smoke drifts upward in the still air from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She reclines sideways against velvet pillows on a draped bed, looking aside toward the trembling flame of a brass taper candle. The glowing candlestick, a crystal goblet of ruby liquid, and a folded note rest on the dark oak nightstand. A soft blanket near her feet, a pearl-inlaid hairpin, and a dried white rose add subtle detail. Heavy velvet curtains hang on the left while carved wood paneling and shadowed arches recede into the right background. Warm amber candlelight meets deep obsidian shadows with rising smoke in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She reclines sideways atop plush pillows, resting one hand lightly along the wooden edge beside a bedside candlestick while gazing softly toward the flickering golden flame. High above, heavy dark velvet canopy curtains hang gracefully beneath carved oak ceiling moldings lost in quiet evening shadow. At the lower left, an antique brass taper holder casts shimmering amber rings over polished timber grain near the mattress frame. At the lower right, thick cream bedding folds calmly across the corner of the classical bed in undisturbed nocturnal stillness. Warm trembling candle halos soften cool slate room shadows in an intimate vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She rests on her side against thick soft pillows inside a classical canopy bed, lightly touching the wooden bedside rim while watching a flickering golden candle flame nearby. Dark velvet canopy drapes hang heavily beneath carved wooden ceiling beams high overhead. An antique brass candleholder glows softly at bottom left beside rumpled cream bedding on the right. Warm golden candlelight blends smoothly against cool dark shadows in a tranquil vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "reclining sideways",
-      "looking aside",
-      "off-camera gaze",
-      "velvet pillows",
-      "draped bed",
-      "brass candlestick",
-      "taper candle",
-      "amber wax",
-      "crystal goblet",
-      "dark oak nightstand",
-      "folded note",
-      "soft blanket",
-      "pearl hairpin",
-      "dried white rose",
-      "velvet curtains",
-      "wood paneling",
-      "shadowed arches",
+      "1girl",
+      "solo",
+      "lying",
+      "on side",
+      "resting",
+      "looking away",
+      "calm",
+      "soft smile",
+      "indoor",
+      "classical bedroom",
+      "night",
+      "canopy bed",
+      "velvet drapes",
+      "carved wood",
       "candlelight",
-      "obsidian shadows",
-      "wax smoke",
-      "classical boudoir",
-      "intimate night",
-      "rich textures",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "cinematic lighting"
+      "brass candlestick",
+      "flickering flame",
+      "plush pillows",
+      "cream bedding",
+      "wooden rim",
+      "warm amber",
+      "cool shadow",
+      "intimate mood",
+      "quiet",
+      "nostalgic",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R18",
     "coverageTags": [
@@ -79,37 +81,37 @@
     ],
     "nsfwProse": "She wears an ice-blue silk slip dress with slender spaghetti straps, scalloped lace neckline trim, an open back, and a high side slit.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.85,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass candlestick with flickering taper flame",
+        "caption": "heavy dark velvet canopy drapes suspended beneath carved ceiling beams",
         "bbox": [
-          0.22,
-          0.74,
-          0.58,
-          0.92
-        ]
-      },
-      {
-        "caption": "crystal goblet and dried white rose on nightstand",
-        "bbox": [
-          0.6,
-          0.72,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "heavy velvet bed curtains in warm highlight",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.74,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "an antique brass candlestick glowing softly beside a carved wooden rim",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick plump cream pillows stacked warmly across dark woven bedding",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

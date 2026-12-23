@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_skateboard_wheel_check",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 695,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "lungmen_streetwear_skater",
@@ -84,28 +84,28 @@
       {
         "caption": "upside-down wooden skateboard held steady with steel axles",
         "bbox": [
-          0.54,
-          0.32,
-          0.72,
-          0.64
+          0.51,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
-        "caption": "canvas tool pouch, iced tea bottle, and spare wheels on bench",
+        "caption": "canvas tool pouch",
         "bbox": [
-          0.58,
-          0.68,
-          0.78,
-          0.92
+          0.51,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glass railing beside concrete plaza steps on the left",
         "bbox": [
-          0.22,
-          0.02,
-          0.74,
-          0.24
+          0.03,
+          0.01,
+          0.49,
+          0.28
         ]
       }
     ]

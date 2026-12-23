@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_balcony_night_breeze_cuddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2240,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kei_balcony_night_breeze_cuddle",
     "characterId": "karuizawa_kei",
@@ -79,27 +79,27 @@
       {
         "caption": "brushed metal balcony railing overlooking night lights",
         "bbox": [
-          0.46,
-          0,
+          0.16,
           0.64,
-          1
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "blurred glowing campus buildings across dark valley",
         "bbox": [
-          0.16,
-          0.48,
-          0.5,
-          1
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "partially open sliding glass door spilling warm light",
         "bbox": [
-          0.02,
-          0,
-          0.88,
+          0.16,
+          0.01,
+          0.55,
           0.24
         ]
       }

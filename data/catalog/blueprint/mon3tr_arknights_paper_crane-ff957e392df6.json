@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_paper_crane",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3073,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mon3tr_arknights_paper_crane",
     "characterId": "mon3tr_arknights",
@@ -16,7 +16,7 @@
     "action": "微弯着身坐在靠背椅上，双手细心抚平彩纸折痕，低头对照摊开的图解页仔细比划。",
     "timeOfDay": "下午",
     "lighting": "侧窗洒入干净清澈的午后日光，木桌面与浅色折纸呈现柔和明暗。",
-    "camera": "斜侧微俯抓拍，未完成的彩纸鹤与折纸图册居于前景清晰焦点。",
+    "camera": "竖构图斜侧微俯抓拍，未完成的彩纸鹤与折纸图册清晰入焦",
     "mood": "专注、宁静、治愈",
     "sceneTags": [
       "sitting",
@@ -26,39 +26,42 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "She sits attentively at a light birch lounge table, pressing crisp creases into a square of pastel origami paper while glancing off-camera toward an open folding guide. Two finished paper cranes, a neatly squared stack of colored sheets, and a small glass of iced tea occupy the midground. Stray paper scraps, a wooden ruler, and a stray gel pen scatter quiet afternoon clutter. A low upholstered bench rests beside a magazine rack on the left, while tall louvered windows on the right filter warm daylight across indoor planters behind her. Bright clean sunlight contrasts gently against cool interior shadows as delicate paper corners flutter slightly, photographed from a candid angled view.",
-    "animaCaption": "She sits focused at a pale wood table, creasing pastel origami paper cleanly while eyeing an open instruction booklet off-camera. Two finished paper cranes, colored square sheets, and a glass of iced tea rest nearby. Tiny paper trimmings, a wooden ruler, and a single pen create gentle clutter. A fabric bench and magazine rack line the left side, while sunlit louvered windows and planters fill the right background. Crisp afternoon sun softens cool indoor shade as lightweight paper shifts faintly, captured from a candid diagonal angle.",
+    "promptProse": "She sits gently hunched forward on a pale wooden lounge chair, smoothing crisp creases into a square sheet of colored origami paper with both hands while glancing carefully down at an open instruction booklet. Overhead, bright soft daylight floods through high horizontal clerestory windows framed smoothly against clean off-white acoustic ceiling tiles. Along the left side, an open stack of pastel folding sheets rests beside a nearly finished paper crane sitting neatly atop a smooth laminate tabletop. Down across the bottom edge, brushed steel chair legs meet light gray commercial flooring streaked softly with bright afternoon window light. Clean cool afternoon daylight warms naturally across the pale wood and pastel paper, shot vertically from a slightly elevated candid angle with shallow depth of field.",
+    "animaCaption": "Seated comfortably in a bright afternoon lounge, she carefully folds colored origami paper with both hands while referencing an open instruction booklet laid before her. High clerestory windows wash clean daylight across pale upper walls. To the left, pastel paper stacks and a neatly folded crane sit atop the smooth desk above light gray flooring below. Crisp afternoon light balances warm timber details in a slightly elevated vertical candid shot framed with soft foreground bokeh and shallow depth of field.",
     "promptTokens": [
-      "sitting at lounge table",
+      "1girl",
+      "solo",
+      "seated",
+      "hunched slightly forward",
       "folding origami paper",
-      "off-camera gaze",
-      "looking at guide",
-      "bright lounge room",
-      "afternoon light",
-      "birch wood table",
-      "paper cranes",
-      "pastel origami sheets",
-      "instruction booklet",
-      "glass of iced tea",
-      "paper scraps",
-      "wooden ruler",
-      "gel pen",
-      "magazine rack",
-      "upholstered bench",
-      "louvered windows",
-      "indoor planters",
-      "filtered sunlight",
-      "cool indoor shadows",
-      "quiet focus",
-      "calm mood",
-      "clean composition",
-      "diagonal framing",
-      "candid angle",
+      "smoothing paper crease",
+      "looking down",
+      "focused calm expression",
+      "bright afternoon lounge",
+      "wooden lounge chair",
+      "open instruction booklet",
+      "clerestory windows",
+      "off-white ceiling",
+      "pastel paper stack",
+      "folded paper crane",
+      "smooth laminate table",
+      "steel chair legs",
+      "light gray flooring",
+      "soft afternoon sunbeams",
+      "clean cool daylight",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "gentle pastel tones",
+      "quiet craft hobby",
+      "soft bokeh",
+      "airy room"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.19,
       0.3,
-      0.88,
-      0.72
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open folding guide and finished pastel paper cranes on table",
+        "caption": "high horizontal clerestory windows glowing with bright afternoon daylight",
         "bbox": [
-          0.58,
-          0.14,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "neatly folded pastel paper crane resting on smooth tabletop",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "colorful stack of crisp square origami sheets beside booklet",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "light gray lounge floor streaked gently with afternoon sunbeams",
+        "bbox": [
           0.88,
-          0.56
-        ]
-      },
-      {
-        "caption": "magazine rack beside upholstered wooden bench",
-        "bbox": [
-          0.22,
-          0.04,
-          0.68,
-          0.24
-        ]
-      },
-      {
-        "caption": "tall louvered window filtering afternoon sunlight onto plants",
-        "bbox": [
-          0.08,
-          0.74,
-          0.72,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

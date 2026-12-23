@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 285,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_03",
     "title": "克洛伊 · 游戏厅的连胜",
@@ -82,28 +82,28 @@
       {
         "caption": "arcade cabinet",
         "bbox": [
-          0.1,
-          0.5,
-          0.96,
-          0.92
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "padded stool",
         "bbox": [
-          0.68,
-          0.3,
-          0.94,
-          0.52
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "joystick deck",
         "bbox": [
-          0.5,
-          0.52,
+          0.57,
           0.64,
-          0.72
+          0.97,
+          0.99
         ]
       }
     ]

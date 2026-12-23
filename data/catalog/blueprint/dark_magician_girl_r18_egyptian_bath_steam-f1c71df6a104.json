@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_r18_egyptian_bath_steam",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19114,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "dark_magician_girl_r18_egyptian_bath_steam",
     "characterId": "dark_magician_girl",
@@ -14,7 +14,7 @@
     "location": "飘浮蓝睡莲与鎏金铜灯的古埃及王宫温泉浴殿",
     "timeOfDay": "夜晚",
     "lighting": "鎏金铜灯散发出浓稠暖金光辉，穿过升腾水汽在水面洒下碎金涟漪",
-    "camera": "略高侧向广角拍摄，前景水雾与莲瓣微虚，景深典雅",
+    "camera": "竖构图微俯水面近景，展现雪花石池沿与鎏金灯影层次",
     "mood": "古典奢靡、温热朦胧的王宫浴殿夜晚氛围",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "description": "古埃及王宫的温泉浴殿内雾气氤氲，水面漂浮着盛开的蓝睡莲。她安静半倚在温润的雪花石浴池边缘，微湿发丝垂落池畔，目光柔和落在水中摇曳的铜灯倒影与蓝色花瓣上。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,42 +37,44 @@
       "r18"
     ],
     "promptTokens": [
-      "leaning on pool rim",
-      "reclining by water",
-      "looking down",
-      "gazing aside",
-      "alabaster bath pool",
-      "warm water",
-      "floating blue lilies",
-      "rippling reflections",
-      "gilded bronze lamps",
-      "sunken stone steps",
-      "alabaster ointment jars",
-      "folded linen cloth",
-      "mosaic tiles",
-      "fluted sandstone columns",
-      "arched colonnades",
-      "desert night sky",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on pool edge",
+      "alabaster ledge",
+      "forearms resting",
+      "eyes lowered",
+      "off-camera gaze",
+      "blue water lilies",
+      "shimmering ripples",
+      "palace bathhouse",
+      "nighttime",
+      "pierced brass lamp",
+      "sandstone ceiling",
+      "fluted columns",
       "rising steam",
-      "golden firelight",
-      "turquoise reflections",
-      "ancient royal bathhouse",
-      "humid hazy air",
-      "opulent calm mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "night",
-      "ancient interior"
+      "turquoise water",
+      "brass brazier rim",
+      "warm gilded light",
+      "cool cerulean water",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "serene luxury",
+      "ancient charm",
+      "floating lotus",
+      "soft steam",
+      "peaceful night"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "She leans softly against the carved alabaster rim of an ancient royal lotus bath, resting her forearm on smooth wet stone while looking down at floating blue water lilies drifting past her fingers. Warm rippling water glows beneath flickering gilded bronze braziers positioned along the sunken stone steps. Bathhouse details include alabaster ointment jars with gold stoppers, folded linen cloths stacked on a low stool, and scattered sapphire petals stuck to damp mosaic tiles. On the left fluted sandstone columns painted with turquoise bands recede into rising steam, while to the right arched colonnades reveal deep desert twilight sky. Rich golden lantern fire meets cool turquoise bath reflections as fragrant vapor curls upward in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She reclines against the smooth alabaster rim of an ancient bath pool, gazing down at floating blue water lilies drifting across warm ripples. Gilded bronze oil lamps glow along sunken stone steps beside the water. Bathhouse details include carved alabaster jars, stacked folded linen cloths on a stool, and fallen flower petals on wet tiles. Fluted sandstone columns rise through drifting steam on the left, while desert night sky shows through arched colonnades on the right. Warm golden lamplight contrasts with cool turquoise water reflections as mist spirals upward in a slightly elevated candid wide shot.",
+    "promptProse": "She reclines gently along the smooth warm edge of a carved alabaster lotus bath pool, resting her forearms comfortably over the stone ledge while gazing calmly downward toward pale blue water lilies drifting slowly across shimmering lantern ripples. Overhead, high painted sandstone ceiling vaults hold suspended pierced brass lamps scattering warm golden lacework through curling steam. Fluted pale palace columns recede symmetrically behind translucent rising bath mist. Along the bottom corner, luminous turquoise bathwater cradles a single floating blue lotus blossom glowing softly next to a brass floor brazier edge. Warm gilded brass glow contrasts richly with cool cerulean water tones at a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Resting calmly along a smooth alabaster pool rim, she props her forearms gently on the ledge while looking down at blue water lilies drifting across golden-lit ripples. Overhead, pierced brass hanging lamps glow warmly beneath high painted sandstone ceilings through thin curls of steam. Near the lower frame, a glowing blue lotus floats quietly on luminous turquoise bathwater. Warm gilded tones balance cool cerulean water light through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "nsfwTokens": [
       "nude",
       "naked",
@@ -87,37 +89,37 @@
     "nsfwProse": "Completely naked except for a delicate ancient Egyptian gold-and-turquoise collar and thin gold armlet, her wet bare breasts and glistening collarbones rise above the steaming lotus-strewn turquoise bathwater.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.88,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "gilded bronze oil lamp glowing warm",
+        "caption": "suspended pierced brass palace lamps glowing beneath high sandstone vaults",
         "bbox": [
-          0.18,
+          0.01,
           0.04,
-          0.72,
-          0.22
-        ]
-      },
-      {
-        "caption": "alabaster jars and folded linen on stool",
-        "bbox": [
-          0.58,
-          0.7,
-          0.9,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "fluted sandstone column in rising steam",
+        "caption": "single floating blue lotus blossom resting on rippling turquoise water",
         "bbox": [
-          0.04,
-          0.72,
-          0.56,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm gilded bronze brazier base anchored beside the stone pool edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

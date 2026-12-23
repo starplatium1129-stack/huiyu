@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_bedroom_soles_choker_pull",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 426,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reze_r18_bedroom_soles_choker_pull",
     "characterId": "reze_chainsaw",
@@ -20,35 +20,36 @@
       "barefoot",
       "dramatic_shadows"
     ],
-    "promptProse": "She perches sideways atop the chipped wooden sill of a apartment window, resting one elbow casually against the peeling painted frame while her enigmatic tilted gaze drifts outward toward distant streetlights glowing through night haze. A narrow iron bedstead rests close beneath the sill beside a glass tumbler holding half-melted ice and a crumpled paperback mystery novel. Flaking plaster softens the lower baseboard, tiny moth wings cling silently near a cracked windowpane corner, and a coiled desk fan cord drops lazily toward worn linoleum. Damp dark wallpaper and a switched-off floor lamp occupy the left room recess in deep slate shadow, while the tall glass sash on the right frames moody indigo rooftops glistening beneath a pale crescent moon. Cool silver moonlight cuts starkly across faint amber neon bounce from below as curtains stir subtly, framed from a candid low oblique angle.",
+    "promptProse": "She sits with knees bent along the peeling wooden apartment windowsill resting one hand calmly on weathered framing while gazing silently toward cool moonlight. High overhead, pale glowing moonbeams pierce thin hazy clouds far above darkened urban apartment towers. Along the left edge, thin faded cotton curtains sway faintly against cracked matte plaster bedroom walls. To the right, slender black window mullions frame twinkling distant amber streetlamps glowing softly below. Cool pale silver moonbeams offset muted dark apartment shadows in a hushed vertical perspective with shallow depth of field and delicate ambient textures across the surrounding scene emphasizing natural spatial depth between foreground layers.",
     "promptTokens": [
-      "perching on windowsill",
-      "off-camera gaze",
-      "looking out night window",
-      "chipped wooden sill",
-      "peeling window frame",
-      "narrow iron bedstead",
-      "glass tumbler ice",
-      "creased paperback novel",
-      "flaking wall plaster",
-      "cracked glass corner",
-      "worn linoleum floor",
-      "dark floor lamp",
-      "faded apartment wallpaper",
-      "indigo night rooftops",
-      "pale crescent moon",
-      "distant amber neon",
-      "cool silver moonlight",
-      "deep slate shadows",
-      "subtle curtain motion",
-      "enigmatic lonely mood",
-      "cinematic noir vibe",
-      "low oblique angle",
-      "candid bedroom framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "knees up",
+      "windowsill",
+      "looking away",
+      "old apartment",
+      "peeling paint",
+      "wooden window",
+      "moonlight",
+      "night sky",
+      "clouds",
+      "city lights",
+      "curtains",
+      "plaster wall",
+      "night",
+      "late night",
+      "quiet",
+      "melancholic",
+      "cool light",
+      "warm bokeh",
+      "indoor",
+      "solitude",
       "shallow depth of field",
+      "candid",
+      "blurred background",
       "photo background",
-      "moody nocturnal glow",
-      "gritty lived-in details"
+      "vertical composition"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -61,51 +62,60 @@
     "nsfwProse": "",
     "category": "私密写真",
     "location": "深夜老旧公寓斑驳木窗台旁",
-    "action": "屈膝坐在老旧公寓木质窗台上，一手轻搭剥落漆面的窗框，侧眸安静望向窗外清冷月色与城市微光。",
+    "action": "屈膝坐在老旧公寓木质窗台上，一手轻搭剥落漆面的窗框，侧眸安静望向窗外清冷月色与城市微光",
     "timeOfDay": "深夜",
     "lighting": "银白冷月与远处霓虹微光穿透玻璃窗，在室内墙面与旧地板上投下清冷斜影",
-    "camera": "略低斜侧构图，借前景旧铁床架边缘自然取景",
+    "camera": "微低斜侧竖屏抓拍，借前景旧铁床架边缘自然取景，浅景深",
     "mood": "神秘危险、寂寥清冷、电影夜色",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She perches lightly on a chipped wooden apartment windowsill, leaning against peeling paint while gazing outward at hazy night lights. A narrow iron bedstead, a glass tumbler, and a creased paperback novel rest closely beneath the sill edge. Flaking plaster edges the baseboard, faint cracks mark one glass corner, and a coiled fan cord drops across worn flooring. Shadowed wallpaper and a dark floor lamp fill the left while indigo rooftops gleam under a crescent moon on the right. Silver moonlight meets subtle distant neon glow as sheer curtains tremble softly, captured from a candid low angle.",
+    "animaCaption": "She perches thoughtfully on the worn timber sill resting fingertips on peeling paint while watching moonlit rooftops outside. Thin cloudy midnight skies glow pale silver far above cramped dark apartment glass. Aged pale drapery borders the left edge while distant amber city dots shimmer through dark window frames on the right. Scuffed wooden ledge paint grounds the bottom edge in a quiet vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.88,
-      0.68
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "narrow iron bedstead with a creased paperback novel near the sill",
+        "caption": "pale glowing moonlight drifting behind thin clouds over city roofs",
         "bbox": [
-          0.6,
-          0.06,
-          0.94,
-          0.36
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "switched-off floor lamp leaning against dark shadowed wallpaper left",
+        "caption": "thin faded cotton curtain hanging beside cracked plaster wall",
         "bbox": [
-          0.18,
-          0.04,
-          0.72,
-          0.22
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "tall glass window framing moody indigo rooftops and a crescent moon",
+        "caption": "distant amber streetlamp dots framed by dark wooden mullions",
         "bbox": [
-          0.06,
-          0.62,
-          0.54,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed wooden apartment windowsill ledge streaked with pale light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

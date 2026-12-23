@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_breakfast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2447,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "arihara_nanami_breakfast",
     "characterId": "arihara_nanami",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden tray with ceramic teapot, mugs, and toast rack",
+        "caption": "wooden tray with ceramic teapot, mugs",
         "bbox": [
           0.54,
           0.46,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "wooden cutting board and folded linen cloth beside toaster",
+        "caption": "wooden cutting board",
         "bbox": [
           0.42,
           0.72,

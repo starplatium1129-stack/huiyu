@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "momo_morning_futon_cuddle_tease",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1246,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "侧卧被窝内手撑香腮贴近对方，半透薄纱睡裙露出深邃乳沟，爱心尾巴暗中缠腿调情",
-    "camera": "close-up two-shot, side view",
+    "action": "侧卧于松软白色被褥上轻手撑腮，眉眼弯弯带温柔浅笑偏望窗外晨曦",
+    "camera": "横向广角晨景，人物居左舒展侧卧，右侧明亮窗棂与柔和绿植晨光干净",
     "category": "日常晨起",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -16,31 +16,48 @@
     "description": "清晨薄雾弥漫的结城家卧室内，柔和的淡金朝阳刚刚穿透窗帘。梦梦早已脱去外衣，身穿一袭半透明的浅紫蕾丝吊带睡裙悄悄钻进了梨斗的被窝里。她侧卧在枕边，一手撑着香腮，整个人像柔滑的小猫般贴紧梨斗，身后纤细的黑色恶魔尾巴早已在被子下缠上了梨斗的小腿，眼波流转带着娇媚微喘——「早上好，梨斗先生……今天的晨间唤醒服务，还令您感到满意吗？」",
     "id": "momo_morning_futon_cuddle_tease",
     "lighting": "白色棉被边缘漏进的柔和清冽晨光与床头暗调温暖色温",
-    "location": "结城家卧室大床羽绒被窝内部",
+    "location": "阳光温馨的卧室大床羽绒被旁",
     "mood": "极其撩人",
     "negativeTokens": [
       "nude"
     ],
     "outfitId": "harem_negligee",
-    "promptProse": "Momo lies on the left with her pink bob brushing one cheek as she props her chin in her palm. Rito, with short tousled brown hair and a buttoned blue pajama top, lies facing her at the other pillow. Beneath the covers, Momo's tail curls around his lower leg. Cool window light and warm bedside glow reach both faces.",
+    "promptProse": "She lounges comfortably on her side across the plush sunlit white duvet, resting her smiling cheek lightly upon one curved hand supported solidly on the mattress while glancing playfully sideways toward the bright morning window. Soft puffy cotton folds ripple effortlessly around her calm relaxed posture in gentle ivory tones. A small green potted plant rests serenely along the bright wooden sill framed by pale crisp morning air. Delicate slanted sunbeams scatter warm golden glow smoothly across smooth honey-colored floorboards. Warm morning sunlight balances cool clean white fabric shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "yuuki rito",
+      "morning bedroom",
       "lying on side",
-      "under covers",
-      "chin in hand",
-      "demon tail",
-      "teasing smile",
-      "bed",
-      "morning",
-      "window light",
-      "morning light",
-      "warm lighting",
-      "from side",
-      "close-up"
+      "resting cheek on hand",
+      "playful smile",
+      "soft duvet",
+      "sunny window",
+      "potted plant",
+      "wooden sill",
+      "golden rays",
+      "ivory tones",
+      "looking aside",
+      "relaxed morning",
+      "warm sunlight",
+      "cozy home",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -52,13 +69,48 @@
       "seductive_smile"
     ],
     "timeOfDay": "清晨",
-    "title": "梦梦 · 清晨被窝里的甜蜜偷袭",
+    "title": "梦梦 · 清晨被窝里的温柔晨光",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "group",
-    "animaCaption": "Under the white duvet, Momo props her chin in one palm beside tousled brown-haired Rito in his blue pajama top, her tail curling around his leg. Cool morning window light and warm bedside glow catch her teasing smile.",
+    "animaCaption": "A playful woman rests comfortably on her side atop a soft sunlit white duvet in the early morning, supporting her gently smiling cheek in one relaxed hand while looking warmly off toward the bright window. A sunlit wooden window sill holding a small potted green plant fills the right half of the wide horizontal bedroom. Soft morning light washes warmly across ivory cotton folds and pale smooth plaster wall textures. Warm golden sunbeams balance cool crisp morning shadows with pleasant shallow depth of field.",
     "characterTokens": [
       "yuuki rito"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright square bedroom window gleaming softly with pale golden morning haze",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "small terracotta potted houseplant basking peacefully on a pale wooden sill",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "smooth white painted wall lit gently by drifting angled window light",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

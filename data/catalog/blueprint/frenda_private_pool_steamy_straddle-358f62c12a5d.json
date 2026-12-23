@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "frenda_private_pool_steamy_straddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2308,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:41:43.225434+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "frenda_private_pool_steamy_straddle",
     "characterId": "frenda_seivelun",
     "outfitId": "summer_resort_sailor_bikini",
-    "title": "芙兰达 · 私人泳池水汽的湿身跨坐",
+    "title": "芙兰达 · 私人泳池畔的夜灯水汽",
     "category": "私密温存",
     "description": "夜晚私密室内泳池畔，蓝白条纹水手比基尼细带早已解开漂在水面。金发完全湿透贴在白皙背脊上，芙兰达跨坐在你腿上，紧贴着你泛着水光的胸膛，娇喘连连地在你颈间印下一记记红痕。",
-    "recommendedSize": "832x1216",
-    "location": "private indoor heated swimming pool cabana at night",
-    "action": "跨坐在你腿上，紧贴着你泛着水光的胸膛，娇喘连连地在你颈间印下一记记红痕",
+    "recommendedSize": "1536x960",
+    "location": "夜晚水汽氤氲的私密室内温水泳池边",
+    "action": "屈膝坐在温水泳池平滑石沿边，指尖轻拨荡开涟漪的温热池水，神情惬意微侧望向水面灯影",
     "timeOfDay": "night",
     "lighting": "shimmering blue water lamp reflections dancing across wet glowing skin",
-    "camera": "cowboy shot, eye level",
+    "camera": "横向宽幅夜景构图，水下青蓝微光与池畔暖黄壁灯交织，蒸腾水汽与远墙柔焦虚化",
     "mood": "温存与俏皮",
-    "promptProse": "Inside a secluded indoor pool at night lit by warm reflected lamps, Frenda sits astride her partner's lap and presses warm kisses along his neck with damp hair trailing across her shoulders.",
+    "promptProse": "She perches relaxed on the smooth heated limestone pool coping with her ankles resting quietly near the surface and one hand dipping gently to stir glowing ripples, turning her pleased gaze sideways across the water off-frame. Thin luminous wisps of warm steam drift slowly upward across glossy turquoise pool tiles shimmering with moving caustic patterns. Behind the damp stone rim, low teak lounge platforms hold neatly rolled cream towels beside smooth matte slate pillars. Along the far vaulted gallery wall, recessed amber uplights warm dark vertical louvers enclosing the serene nocturnal retreat. Electric cyan pool reflections contrast cleanly against warm golden wall glow, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "neck kiss",
-      "swimming pool",
-      "indoor pool",
-      "water",
-      "wet hair",
-      "wet skin",
-      "heavy blush",
-      "warm lighting",
-      "night",
-      "cowboy shot"
+      "solo",
+      "sitting at poolside",
+      "dipping fingers",
+      "rippling water",
+      "looking away",
+      "gaze away",
+      "relaxed smile",
+      "calm mood",
+      "indoor heated pool",
+      "limestone coping",
+      "turquoise water",
+      "water caustics",
+      "rising steam",
+      "teak lounge chair",
+      "slate pillars",
+      "amber uplights",
+      "wooden louvers",
+      "nighttime",
+      "serene retreat",
+      "cyan water glow",
+      "warm amber lighting",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "steamy atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Straddling her partner's thighs at the edge of the quiet night indoor pool with wet hair clinging to her bare back, she leans into his neck with flushed cheeks and parted lips while her untied blue-and-white striped bikini drifts loose on the water.",
+    "animaCaption": "She sits comfortably along the damp stone edge of a heated indoor pool, brushing one fingertip through rippling turquoise water while gazing sideways across the steam off-frame. Glossy pool tiles glow vibrantly beneath dancing cyan caustic reflections and delicate wisps of warm vapor. Low teak loungers sit neatly along the wet limestone rim beside rolled pale towels. Recessed amber sconces illuminate dark vertical wooden slats lining the serene night chamber. Cool aquatic turquoise light balances smoothly against warm wall accents in candid wide framing with soft bokeh.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -53,6 +69,41 @@
       "parted lips",
       "water reflection"
     ],
-    "nsfwProse": "Her navy-and-white ruffled striped sailor bikini has come untied and floats loose on the water, leaving her wet breasts and toned waist pressed bare against her partner."
+    "nsfwProse": "Her navy-and-white ruffled striped sailor bikini has come untied and floats loose on the water, leaving her wet breasts and toned waist pressed bare against her partner.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "shimmering turquoise pool water ripple",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "low smooth teak lounge platform",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "recessed amber vertical wall sconce",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

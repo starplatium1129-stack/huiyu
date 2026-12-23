@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3416,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "saten_ruiko_swimsuit_allure",
     "characterId": "saten_ruiko",
@@ -84,30 +84,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "vibrant red white and blue beach volleyball held firmly",
+        "caption": "vibrant red white",
         "bbox": [
-          0.46,
-          0.44,
-          0.72,
-          0.66
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "taut white beach volleyball net spanning golden sand",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       },
       {
-        "caption": "sparkling turquoise waves and fluttering blue resort banners",
+        "caption": "sparkling turquoise waves",
         "bbox": [
-          0.34,
-          0.72,
-          0.66,
-          0.98
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       }
     ]

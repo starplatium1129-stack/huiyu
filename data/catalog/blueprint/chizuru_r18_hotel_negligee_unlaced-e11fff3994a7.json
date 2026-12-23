@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_hotel_negligee_unlaced",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1883,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chizuru_r18_hotel_negligee_unlaced",
     "characterId": "mizuhara_chizuru",
@@ -21,37 +21,38 @@
     "timeOfDay": "深夜",
     "mood": "迷离释怀",
     "lighting": "障子纸门透过的温润昏黄和室纸灯",
-    "camera": "Tranquil low tatami-level horizontal composition facing glowing shoji door",
+    "camera": "竖构图侧面平视柔光，凸显和室木格障子门与榻榻米层次",
     "promptTokens": [
       "1girl",
       "solo",
-      "kneeling",
-      "seated",
-      "floor cushion",
-      "brushing hair",
-      "gentle smile",
-      "looking aside",
-      "off-camera gaze",
-      "tatami mats",
-      "japanese inn",
-      "shoji doors",
-      "bamboo shadows",
-      "lacquer table",
-      "porcelain carafe",
-      "stoneware cups",
-      "white camellia",
-      "ceramic vase",
-      "lantern glow",
-      "warm amber light",
-      "night",
-      "minimalist interior",
-      "cedar alcove",
-      "quiet retreat",
-      "horizontal framing",
-      "shallow depth of field",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "soft shadows",
-      "serene relief"
+      "kneeling gracefully",
+      "tatami mat",
+      "smoothing hair",
+      "head tilted",
+      "gentle smile",
+      "off-camera gaze",
+      "shoji paper door",
+      "lantern shadow",
+      "ryokan interior",
+      "late night",
+      "cedar ceiling",
+      "dark wood beams",
+      "wooden lattice",
+      "rush tatami border",
+      "lacquered tray",
+      "porcelain cup",
+      "warm amber light",
+      "cool cedar shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "eye-level vertical",
+      "serene relief",
+      "traditional calm",
+      "woven texture",
+      "peaceful warmth"
     ],
     "sceneTags": [
       "japanese_room",
@@ -67,57 +68,48 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Inside a peaceful Japanese inn tatami suite late at night, she sits composed on a flat floor cushion beside a low dark-lacquer table and neatly folded linen futon. Brushing a soft lock of dark hair calmly behind her shoulder, she turns a relaxed, relieved gaze toward the warm backlit shoji lattice glowing softly along the courtyard veranda. Shadows of swaying bamboo leaves paint gentle ink-like silhouettes across the translucent paper panels as soft lantern warmth pools over woven green rush mats. A porcelain tea carafe, two tiny stoneware cups, and a simple ceramic vase holding one white camellia rest calmly nearby. Quiet nighttime hush settles evenly across the minimalist room, capturing genuine relief, grace, and unhurried sanctuary warmth.",
+    "promptProse": "She kneels gracefully beside a low woven floor cushion on warm golden tatami mats, fingers gently smoothing her long hair while she tilts her head slightly toward soft garden lantern shadows cast through translucent shoji paper doors with a serene relieved smile. Overhead, pale cedar ceiling planks run cleanly between slender dark structural beams in soft lantern glow. Vertical wooden lattice lines soften out of focus along the rear translucent screen glowing amber in the quiet night. Below her knees, tightly woven rush tatami borders align cleanly next to a low lacquered wooden tray holding a small porcelain cup resting flat. Warm amber shoji light contrasts softly with cool shadowed cedar corners at a candid vertical angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits gracefully on a soft cushion across woven tatami mats inside a quiet traditional hot-spring inn late at night. Gently smoothing dark hair back across her shoulder, she gazes peacefully toward glowing translucent shoji doors etched with faint bamboo shadows from the garden. A low dark lacquer table holds a porcelain tea flask, tiny stoneware cups, and a single pale camellia stem inside a ceramic vase. Warm lantern glow spreads tenderly across textured rush flooring while deep calm shadows gather near the cedar alcove. Minimalist poise and hushed nocturnal air turn the private suite into a serene, restorative retreat.",
+    "animaCaption": "Kneeling gracefully beside a low cushion on warm tatami mats, she smooths her long hair gently while turning softly toward garden lantern shadows shining through shoji paper doors. Above, pale cedar ceiling boards span dark horizontal beams. At the bottom floor, crisp rush tatami edges frame a low lacquered tray holding a small ceramic cup. Warm amber paper glow offsets cool timber shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "nsfwTokens": [
       "pussy"
     ],
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing translucent shoji door with bamboo shadows",
+        "caption": "pale cedar ceiling planks bordered by slender dark wood beams",
         "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.64,
-          0.42
-        ]
-      },
-      {
-        "caption": "low dark-lacquer table with porcelain tea set",
-        "bbox": [
-          0.58,
-          0.64,
-          0.9,
-          0.94
-        ]
-      },
-      {
-        "caption": "woven green tatami mat floor with cushion",
-        "bbox": [
-          0.64,
-          0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "ceramic vase holding a single white camellia",
+        "caption": "low dark lacquered tray holding a single small porcelain cup",
         "bbox": [
-          0.46,
-          0.72,
-          0.64,
-          0.86
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tightly woven golden rush tatami mat corner border",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

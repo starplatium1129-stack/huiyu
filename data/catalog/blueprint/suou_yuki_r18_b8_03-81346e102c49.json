@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_r18_b8_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 802,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "一手撑手办柜，另一手拉住卡在短裤蕾丝上的卫衣拉链，回头向画外求助",
+    "action": "单手扶着展示柜边沿微微回身，唇角带着狡黠笑意，望向画外一侧。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, three-quarter rear view",
+    "camera": "竖幅居中构图，上方柔和灯槽与下方收藏箱地毯呼应，浅景深虚化背景。",
     "category": "更衣事故",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -21,34 +21,46 @@
     "id": "suou_yuki_r18_b8_03",
     "kreaStyleHint": "",
     "lighting": "手办柜彩色展示灯照在面料上，房内暖灯补亮回望的脸",
-    "location": "有希秘密宅房间·周末",
+    "location": "周末夜晚灯影温馨的秘密收藏房间",
     "mood": "意外失控与羞赧",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "graphic_zip_hoodie_shorts",
-    "promptProse": "Yuki braces one hand on the figure cabinet, the other tugging the hoodie zipper caught on her shorts, looking back for help in colored display light. Warm room light fills her turned face while the display colors fall on the fabric.",
+    "promptProse": "She leans sideways gently against the polished corner of a tall glass display cabinet, steadying herself with one open palm while glancing playfully back off to the left with a cheerful smirk. High above, recessed LED cove lighting washes softly across dark acoustic ceiling panels in quiet weekend dimness. Along the lower left corner sits a neat stack of unmarked collector storage boxes beside the base molding. Lower right features soft plush gray carpeting catching faint warm reflections spilling out from the shelf glass. Warm cream cabinet glow contrasts subtly with cool indigo screen reflections in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "adult",
-      "gray hoodie",
-      "stuck zipper",
-      "open clothes",
-      "sideboob",
-      "black short shorts",
-      "black pantyhose",
-      "bent over",
-      "looking back",
+      "1girl",
+      "solo",
+      "leaning",
       "display cabinet",
-      "cowboy shot",
-      "graphic print",
-      "violet zipper",
-      "lace trim",
       "hand on cabinet",
-      "zipper pull",
-      "colored light",
-      "warm fill light"
+      "looking back",
+      "looking away",
+      "off-camera gaze",
+      "playful smirk",
+      "night",
+      "hobby room",
+      "weekend",
+      "led strip",
+      "glass cabinet",
+      "storage boxes",
+      "gray carpet",
+      "cozy room",
+      "indoor",
+      "quiet night",
+      "warm glow",
+      "cool blue tint",
+      "warm cool contrast",
+      "subtle reflections",
+      "relaxed",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -64,7 +76,42 @@
       "bare_breasts"
     ],
     "timeOfDay": "night",
-    "title": "周防有希 · 宅房间痛衣拉链卡壳的露肉事故",
-    "animaCaption": "The hoodie zipper catches on her shorts beside the figure cabinet."
+    "title": "周防有希 · 秘密宅房间的周末午夜",
+    "animaCaption": "She leans comfortably against the smooth edge of a glass display cabinet inside a cozy late-night hobby room, resting one palm against the frame while looking sideways with a playful smirk. Soft LED cove lighting illuminates the upper ceiling panels. Below on the left sits a neat stack of storage boxes next to plush gray carpeting reflecting faint warm glow on the right. Warm shelf lights balance cool twilight shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft LED display shelf strip glowing above dark paneling",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "stack of pastel collector storage boxes along the floor",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush gray woven carpet mat beside the cabinet corner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

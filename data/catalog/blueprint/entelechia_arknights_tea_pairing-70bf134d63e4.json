@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_tea_pairing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3019,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "entelechia_arknights_tea_pairing",
     "characterId": "entelechia_arknights",
@@ -76,28 +76,28 @@
       {
         "caption": "pastry dishes",
         "bbox": [
-          0.64,
-          0.28,
-          0.88,
-          0.6
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "ceramic teapot",
         "bbox": [
-          0.54,
-          0.64,
-          0.82,
-          0.84
+          0.45,
+          0.7,
+          0.84,
+          0.99
         ]
       },
       {
         "caption": "lattice screen",
         "bbox": [
-          0.08,
-          0.04,
-          0.56,
-          0.3
+          0.03,
+          0.01,
+          0.43,
+          0.26
         ]
       }
     ]

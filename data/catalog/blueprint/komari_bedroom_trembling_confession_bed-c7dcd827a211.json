@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_bedroom_trembling_confession_bed",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2283,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "komari_bedroom_trembling_confession_bed",
     "characterId": "komari_chika",
@@ -12,48 +12,49 @@
     "title": "小鞠知花 · 柔光卧房的微颤低语",
     "category": "私密温存",
     "description": "昏黄静谧的私人卧室床边，她抱着松软抱枕蜷坐在凌乱被褥间，指尖轻攥枕角，目光含着羞怯与微光安静望向微暗的房门方向。",
-    "recommendedSize": "1536x960",
-    "location": "dim softly lit private bedroom with ruffled sheets",
+    "recommendedSize": "1024x1536",
+    "location": "柔光微暗的私密卧房，铺有褶皱软毯的床榻与窗帘边缘",
     "action": "抱膝蜷坐在铺着褶皱软毯的床铺中央，怀里紧抱着浅色方形靠枕，微微侧首望向台灯照不到的窗帘边缘。",
     "timeOfDay": "night",
     "lighting": "柔和暖黄的夜灯在墙面与被单上晕开温柔暗影，与窗缝透入的冷灰月色形成细腻反差。",
-    "camera": "略高斜侧广角抓拍，利用床头微光与层层褶皱软毯营造亲密静谧感。",
+    "camera": "略高斜侧竖屏近景抓拍，利用床头微光与层层褶皱软毯营造亲密静谧感。",
     "mood": "腼腆、温柔、细腻",
-    "promptProse": "She curls up sideways against ruffled linen sheets on a softly lit bedroom bed, hugging a plush cotton pillow close while looking to the side toward the quiet glow of a shaded bedside lamp. A small glass water carafe, a ceramic trinket dish, and a well-thumbed paperback book sit neatly on the wooden side table. A folded paper crane, tangled earbud wires, and scattered cushion creases lend quiet everyday authenticity to the bed corner. Heavy curtains hang across the left window, the warm wooden bedframe anchors the right, and soft pastel posters line the dimly lit rear wall. Gentle amber lamplight dissolves into cool indigo night shadows as faint dust hovers in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She curls on the soft bed hugging a pale square cushion tightly against her knees while turning her head away toward the shadowed curtain edge. Above the quiet bed, heavy draped curtains hang down across the dim plaster wall in muted indigo shadows. Around the lower left side, crumpled pale sheets gather into gentle folds beneath the cushion corner. Beside the lower right edge, a small ceramic table lamp rests on a wooden nightstand beside a folded blanket corner. Warm amber bedside light brushes her turned profile against cool slate shadows in an elevated vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "curled up",
-      "sitting on bed",
-      "hugging pillow",
-      "looking to the side",
-      "off-camera gaze",
-      "ruffled sheets",
-      "soft blanket",
-      "cotton pillow",
-      "shaded lamp",
-      "wooden nightstand",
-      "glass carafe",
-      "ceramic dish",
-      "paperback book",
-      "paper crane",
-      "earbud wires",
-      "heavy curtains",
-      "wooden bedframe",
-      "wall prints",
-      "private bedroom",
-      "amber lamplight",
-      "indigo shadows",
-      "warm and cool contrast",
-      "quiet evening",
-      "intimate mood",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft focus"
+      "bedroom",
+      "bed",
+      "hugging pillow",
+      "curled up",
+      "knees up",
+      "looking away",
+      "profile",
+      "side glance",
+      "dim lighting",
+      "warm lamp light",
+      "cool shadows",
+      "draped curtains",
+      "plaster wall",
+      "ruffled sheets",
+      "soft cushion",
+      "wooden nightstand",
+      "table lamp",
+      "cozy",
+      "quiet",
+      "intimate mood",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "natural grain",
+      "indoors",
+      "night"
     ],
     "negativeTokens": [],
-    "animaCaption": "Curling up on ruffled linen sheets, she hugs a soft cotton pillow while looking to the side toward a shaded bedside lamp. A glass carafe, a small ceramic dish, and a worn paperback rest on the wooden nightstand. A folded paper crane and tangled earbuds add gentle lived-in detail near the pillow edge. Curtains border the left window, the bedframe anchors the right, and muted wall prints sit in shadow behind. Warm amber glow fades into cool indigo shade across a candid elevated wide shot.",
+    "animaCaption": "She sits curled on a bed inside a dim bedroom, hugging a pale square cushion while glancing sideways toward the shadowed curtain edge. Overhead, long draped curtains hang across a quiet plaster wall. Below her, ruffled bedding folds toward a small glowing ceramic table lamp on the wooden nightstand. Warm amber lamplight softens the cool evening shadows in a vertical candid angle with gentle shallow depth of field. Soft shadows collect naturally along the pillow seams, preserving an intimate and restful late-evening atmosphere.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -67,37 +68,37 @@
       "panting"
     ],
     "mossCharacterBox": [
-      0.24,
-      0.31,
-      0.87,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "warm shaded bedside lamp beside glass carafe on wooden nightstand",
+        "caption": "dark draped bedroom curtain against dim plaster wall",
         "bbox": [
-          0.42,
-          0.06,
-          0.84,
-          0.27
-        ]
-      },
-      {
-        "caption": "worn paperback book and folded paper crane resting on sheets",
-        "bbox": [
-          0.68,
-          0.66,
-          0.88,
-          0.88
-        ]
-      },
-      {
-        "caption": "closed window curtain framing the dimly lit left wall",
-        "bbox": [
-          0.04,
           0.01,
-          0.48,
-          0.19
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft pale square bedside cushion resting on ruffled sheet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm glowing ceramic table lamp on wooden side table",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

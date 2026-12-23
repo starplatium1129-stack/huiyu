@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_drunk_bedroom_desperate_plea",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2229,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rossweisse_drunk_bedroom_desperate_plea",
     "characterId": "rossweisse",
@@ -12,82 +12,85 @@
     "title": "罗丝薇瑟 · 暖灯床畔微醺的木地板独坐",
     "category": "私密温存",
     "description": "深夜微醺后的温馨卧室内，她背靠床沿席坐在温润的木地板上，一手轻轻搭在微凉的玻璃水杯旁，视线有些涣散地望向一旁床头的柔光台灯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "昏暗温暖的公寓卧室，床边木地板散落着柔软被角与微光夜灯",
-    "action": "安静席坐在木地板上背靠柔软床沿，单手轻触旁边的玻璃杯壁，目光偏斜地望向床头昏黄灯光",
+    "action": "安静席坐在木地板上背靠柔软床沿，单手轻触旁边的玻璃杯壁，目光偏斜地望向床头昏黄灯光。",
     "timeOfDay": "night",
     "lighting": "低矮床头暖灯洒出蜂蜜般的柔和光晕，将房间另一侧的书桌与窗帘沉入静谧暖影",
-    "camera": "略低角度的四分之三斜侧广角抓拍，利用前景床尾毯角打造亲近而克制的景深",
+    "camera": "略低角度的四分之三斜侧竖屏抓拍，利用前景床尾毯角打造亲近而克制的景深。",
     "mood": "微醺、松弛、安静吐露心绪的深夜卧房",
-    "promptProse": "She sits relaxed on the warm hardwood floor leaning back against the side of a rumpled bed, resting one hand loosely beside a small glass of water while gazing off toward the glowing bedside lamp. On the woven floor rug nearby sit an empty ceramic mug, a half-finished bottle of plum wine, and a folded soft blanket off the bed. Everyday clutter fills the corners: a wooden tray holding coasters, scattered hairpins next to a pocket mirror, and thick paperbacks stacked below. To the left, the quilted bed rises beneath rumpled neutral cushions, while on the right tall curtains cover the night window beside a small wooden dresser in the background. Soft amber lamplight carves gentle warm gradients across deep cozy shadows as faint reflections shimmer on the glass surface, captured in a low-angle three-quarter candid wide shot with natural depth of field.",
+    "promptProse": "She sits quietly on the wooden floorboards leaning her back against the soft bed edge, brushing her fingertips gently against a cool glass tumbler while glancing sideways toward the dim bedside glow. High above her resting corner, the dim apartment wall catches soft amber radiance rising slowly beside quiet ceiling shadows. Near the lower left edge, the half-empty glass tumbler catches thin golden rim reflections directly above smooth honey oak planks. Beside the lower right corner, a soft draped corner of pale cotton quilt spills effortlessly across the floor edge. Warm muted bedside amber melts into cool shadowed wood corners in a low vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden floor",
-      "leaning against bed",
-      "looking to the side",
-      "off-camera gaze",
-      "warm hardwood floor",
-      "woven floor rug",
-      "rumpled bed edge",
-      "soft folded blanket",
-      "neutral pillows",
-      "glass of water",
-      "ceramic mug",
-      "plum wine bottle",
-      "wooden coaster tray",
-      "pocket mirror",
-      "stacked paperbacks",
-      "bedside table lamp",
-      "warm amber glow",
-      "cozy bedroom shadows",
-      "wooden dresser",
-      "closed night curtains",
-      "intimate quiet mood",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "lived-in bedroom",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bedroom",
+      "night",
+      "dim lighting",
+      "sitting on floor",
+      "leaning on bed",
+      "glass tumbler",
+      "touching glass",
+      "looking away",
+      "tipsy",
+      "quiet",
+      "bedside lamp",
+      "amber glow",
+      "plaster wall",
+      "cotton quilt",
+      "oak floor",
+      "wooden floor",
+      "cool shadows",
+      "warm light",
+      "intimate mood",
+      "solitude",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "relaxed"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on the hardwood floor leaning against the edge of a rumpled bed, looking sideways toward a glowing bedside lamp. A glass of water, a ceramic mug, and a bottle of plum wine rest on the woven rug nearby. A small tray, scattered hairpins, a pocket mirror, and stacked paperbacks add lived-in warmth. Rumpled bed pillows fill the left side, while heavy curtains and a wooden dresser stand in the right background. Warm amber lamplight fades softly into dim shadows across polished wood, framed in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "She sits calmly on the oak floor leaning back against a soft bed edge inside a dim bedroom, touching the side of a glass tumbler while looking sideways toward the warm lamp. Overhead, muted amber light brushes gently across the quiet bedroom wall. Below, the half-empty tumbler rests opposite a draped corner of pale cotton quilt along the smooth floorboards. Soft amber glow balances cool night shadows in a low vertical candid angle with shallow depth of field. Subtle reflections glint across the glass rim, maintaining an intimate and unhurried quiet late at night.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.12,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass of water and plum wine bottle on woven rug",
+        "caption": "dim bedroom wall illuminated softly by bedside amber lamp",
         "bbox": [
-          0.66,
-          0.66,
-          0.9,
-          0.88
-        ]
-      },
-      {
-        "caption": "warm glowing bedside table lamp on wooden stand",
-        "bbox": [
-          0.22,
-          0.74,
-          0.56,
-          0.92
-        ]
-      },
-      {
-        "caption": "folded soft blanket trailing off the rumpled bed edge",
-        "bbox": [
-          0.28,
+          0.01,
           0.04,
-          0.82,
-          0.25
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "half-empty clear glass tumbler resting on wooden floor",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "draped corner of pale cotton quilt touching oak planks",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

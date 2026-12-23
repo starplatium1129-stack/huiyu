@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3333,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tobiichi_origami_lingerie_whisper",
     "characterId": "tobiichi_origami",
@@ -14,7 +14,7 @@
     "location": "简洁现代卧室，墙面贴着整齐排列的日常作息手写便签与时间表",
     "timeOfDay": "深夜突击夜袭时刻",
     "lighting": "床头台灯投下柔和暖黄光晕，与房间阴影角落的冷灰月光形成层次",
-    "camera": "略高角度四分之三广角取景，自然浅景深",
+    "camera": "竖屏略高斜拍抓拍，整洁墙面便签与床铺营造克制夜感",
     "mood": "冷静、专注、克制、安静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@tsunako",
     "description": "深夜简洁的日式卧室中，她端坐在床铺中央，神情平静地低头检视手中折好的纸笺与笔记本。",
     "outfitId": "metatron_bridal_corset",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,38 +37,40 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting upright",
-      "on bed",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "modern bedroom",
+      "minimalist room",
+      "night",
+      "sitting",
+      "bed",
+      "holding letter",
+      "notebook",
       "looking down",
-      "folded paper note",
-      "bedroom",
-      "soft blanket",
-      "pillow",
-      "oak nightstand",
-      "ceramic lamp",
-      "hardcover notebook",
-      "ballpoint pen",
-      "digital alarm clock",
-      "tape dispenser",
-      "paperclips",
-      "schedule sheets",
-      "pinned papers",
-      "plaster wall",
-      "sliding window",
-      "window blinds",
-      "night sky",
-      "warm lamplight",
-      "cool blue shadows",
+      "looking away",
+      "composed",
+      "calm expression",
+      "handwritten notes",
+      "schedule grid",
+      "white wall",
+      "white sheets",
+      "tidy bed",
+      "wooden nightstand",
+      "digital clock",
+      "cool lighting",
       "soft shadows",
-      "quiet atmosphere",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "clean",
+      "sparse",
+      "quiet night",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits upright near the center of a neatly made bed with her legs folded neatly underneath a soft blanket, looking down at a crisp folded paper note held in both hands. A small matte ceramic lamp, a stacked pair of hardcover notebooks, and a silver ballpoint pen rest atop the pale oak bedside cabinet. An alarm clock glowing softly, a roll of clear tape, and a small plastic tray containing paperclips clutter the corner of the desk beside the mattress. Dense rows of neatly pinned handwritten schedule sheets cover the pale plaster wall on the left, while a sliding window with half-drawn blinds reveals dark suburban rooftops in the right background. Warm desk lamp glow cuts across cool indigo window light as sheer curtain edges sway faintly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
-    "animaCaption": "She sits upright in the middle of a tidy bed near a soft blanket, looking down at a folded white note in her hands. A ceramic lamp, two hardcover notebooks, and a metal pen sit on the pale oak nightstand. A digital alarm clock, a tape dispenser, and a small tray of paperclips clutter the adjacent desk. Rows of pinned schedule sheets cover the left wall, while a window with blinds shows dark rooftops in the right background. Warm lamplight meets cool night blue as the curtain trembles in a slightly elevated three-quarter view, candid wide shot.",
+    "promptProse": "She sits impeccably centered atop the neatly made bed, holding a folded white letter gently against a hardcover notebook with both hands while lowering her composed gaze steadily toward the crisp paper. Overhead, pale minimalist walls display tidy symmetrical rows of handwritten schedule notes lit softly by a cool overhead lamp. Quiet evening shadows settle sharply along plain matte white corners free of clutter. Below her folded palms, smooth crisp white cotton sheets show minimal creases beside a sleek pale wooden nightstand holding a digital clock. Cool minimalist fluorescent white balances subtle warm bedside shadow in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits upright upon a flawlessly tidy bed, cradling a neatly folded letter beside a closed hardcover notebook while reading calmly downward. Symmetrical rows of handwritten routine notes cover the pale bedroom wall neatly overhead. Crisp white sheets stretch smoothly down beside a sparse wooden nightstand displaying a dim digital clock below. Clean cool night lighting balances soft room shadows across this quiet vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "nsfwTokens": [
       "white lingerie",
       "lace bra",
@@ -81,36 +83,36 @@
     "nsfwProse": "She wears a pure white scalloped bridal lace bralette set with matching sheer panties, lace leg garters, and sheer white tulle fingerless gloves.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Rows of handwritten schedule sheets pinned to pale wall",
+        "caption": "tidy symmetrical rows of handwritten schedule notes on white wall",
         "bbox": [
-          0.06,
-          0.03,
-          0.56,
-          0.25
-        ]
-      },
-      {
-        "caption": "Ceramic bedside lamp and notebooks on oak cabinet",
-        "bbox": [
-          0.46,
-          0.74,
-          0.78,
-          0.95
-        ]
-      },
-      {
-        "caption": "Half-drawn window blinds showing night sky",
-        "bbox": [
+          0.01,
           0.04,
-          0.75,
-          0.42,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "crisp neatly tucked white cotton bedsheets over flat mattress",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "sparse pale wooden nightstand supporting a dim digital clock",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

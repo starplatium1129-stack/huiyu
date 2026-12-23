@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_hot_spring_steam_towel",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 702,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "typhon_arknights_r18_hot_spring_steam_towel",
     "characterId": "typhon_arknights",
@@ -16,9 +16,9 @@
     "mood": "静谧辽阔、雪国地热温泉的悠远暖意",
     "lighting": "黄昏绯紫余晖穿透乳白热雾洒在水面，深色火山岩与暖泉蒸汽交织出冷暖鲜明对比",
     "timeOfDay": "黄昏",
-    "camera": "斜侧低视角广角抓拍，以木桶与缭绕水汽营造空间纵深",
+    "camera": "竖构图斜侧低视角近景，木桶与缭绕水汽营造纵深层次",
     "outfitId": "hot_spring_towel",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "onsen",
       "steam",
@@ -31,35 +31,38 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting on volcanic rock",
-      "hand dipping in water",
-      "looking at distant peaks",
-      "off-camera gaze",
-      "secluded hot spring",
-      "geothermal steam",
-      "rising white mist",
-      "cypress wooden bucket",
-      "bamboo ladle",
-      "mossy basalt stones",
-      "pine needles",
-      "frosted pebbles",
+      "1girl",
+      "solo",
+      "seated sideways",
+      "volcanic basalt rock",
+      "hand in water",
+      "gentle ripples",
+      "looking at mountains",
+      "serene relaxed gaze",
+      "northern geothermal spring",
       "snowy mountain peaks",
-      "evergreen pine trees",
-      "volcanic cliffs",
-      "twilight fog",
-      "dusk winter sky",
-      "rose-gold reflections",
-      "cool slate shadows",
-      "warm cool contrast",
-      "gentle water ripples",
-      "candid angled shot",
-      "low angle perspective",
+      "rose twilight clouds",
+      "evening alpine mist",
+      "rising white steam",
+      "weathered cedar bucket",
+      "dark wet stone",
+      "turquoise spring water",
+      "submerged basalt pebbles",
+      "warm sunset coral",
+      "cool alpine dusk",
+      "remote outdoor refuge",
+      "vertical composition",
+      "low oblique angle",
+      "candid framing",
       "shallow depth of field",
-      "serene vast mood",
-      "fantasy northern wilderness",
-      "steaming calm atmosphere"
+      "blurred background",
+      "photo background",
+      "soft steam bokeh",
+      "peaceful wilderness",
+      "natural realism",
+      "calm evening"
     ],
-    "promptProse": "She sits peacefully upon a smooth dark volcanic boulder along the rim of a secluded geothermal hot spring, dipping one relaxed hand gently into the steaming pool while gazing off toward distant snow-dusted peaks beneath dusk clouds. Nearby rest a weathered cypress wooden water bucket resting beside a bamboo ladle, mossy jagged basalt stones encircling the pool, and curling ribbons of dense white steam rising across the glassy water. Small details include stray pine needles clinging to damp stones, a small cluster of frost-tipped pebbles, and fallen dry twigs gathered in rock crevices. To the left, snow-laden evergreen pines crowd along steep ridges; to the right, jagged volcanic cliffs fade into glowing twilight fog in the background. Cool slate winter dusk contrasts warm rose-gold horizon light reflecting in gentle ripples as steam billows upward, in a candid angled low perspective.",
+    "promptProse": "She sits sideways upon a smooth dark volcanic boulder edging the steaming geothermal spring, dipping one hand gently into the rippling warm mineral water while gazing peacefully outward toward distant snowy peaks catching fading dusk light. High above, pale rose twilight clouds drift quietly above jagged snow-dusted mountain ridges shrouded partly in thin evening mist. Along the left side, thick curling billows of sunlit steam rise gracefully past a weathered cedar bath bucket set on wet dark stone. Across the lower edge, shallow steaming turquoise water ripples softly around submerged smooth basalt pebbles glowing faintly amber. Warm fading sunset coral contrasts crisply with chilly alpine twilight shadows, framed vertically from a low oblique candid angle with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -71,39 +74,48 @@
     "adultArtistHint": "@anmi",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits calmly on a smooth volcanic boulder beside a secluded hot spring, trailing one hand in the steaming water while gazing toward distant snowy peaks at dusk. A cypress wooden bucket, a bamboo ladle, and mossy basalt stones encircle the pool beneath drifting ribbons of white steam. Stray pine needles, frosted pebbles, and dry twigs scatter across damp rocks. Snow-laden evergreens line the left ridge, while dark volcanic cliffs recede into twilight mist rightward. Cool winter dusk contrasts warm rose-gold reflections in a candid angled low view.",
+    "animaCaption": "Seated calmly upon smooth dark basalt at the rim of a remote northern geothermal spring, she trails one hand lightly through warm rippling water while gazing toward twilight snow peaks. Soft rose dusk clouds hover high over misty jagged ridges. To the left, drifting sunlit steam curls gently beside a weathered wooden bucket over shallow basalt pebbles below. Warm sunset coral balances cool alpine twilight hues in a low vertical candid shot with soft misty bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
+      0.19,
       0.3,
-      0.88,
-      0.64
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "weathered cypress wooden bucket and bamboo ladle on damp rock",
+        "caption": "jagged snowy mountain ridges under pale rose twilight clouds",
         "bbox": [
-          0.6,
-          0.64,
-          0.88,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "snow-laden evergreen pine trees rising along the left slope",
+        "caption": "billowing sunlit white steam rising across misty rocks",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "dense white geothermal steam drifting across glassy dark water",
+        "caption": "weathered cedar wooden bucket resting on wet basalt ledge",
         "bbox": [
-          0.54,
-          0.08,
-          0.82,
-          0.34
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "shallow steaming turquoise water rippling over smooth basalt pebbles",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_rain_umbrella",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2995,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoshiguma_arknights_rain_umbrella",
     "characterId": "hoshiguma_arknights",
@@ -13,10 +13,10 @@
     "category": "亲密时刻",
     "description": "雨夜霓虹倒映湿漉柏油路的龙门街角，她斜倚斑驳路灯杆并轻倾透明雨伞，目光望向雨雾中的红灯笼巷口。",
     "location": "红灯笼与霓虹倒映的龙门雨夜街角",
-    "action": "斜倚街角铁质灯柱，单手稳握透明雨伞柄，侧望霓虹街面",
+    "action": "斜倚街角铁质灯柱，单手稳握透明雨伞柄，侧望霓虹街面。",
     "timeOfDay": "雨夜",
     "lighting": "洋红霓虹、暖红纸灯笼与冷青雨雾在湿地面交织出强烈色温对比",
-    "camera": "微低三分之二广角抓拍，前景积水倒影与雨丝虚化",
+    "camera": "竖构图低角度仰拍，高悬红灯笼与雨夜霓虹纵向层叠，浅景深虚化街景倒影。",
     "mood": "豪爽、可靠、雨夜喧嚣中的安静守护",
     "sceneTags": [
       "holding umbrella",
@@ -28,44 +28,42 @@
       "neon reflections",
       "medium close-up"
     ],
-    "promptProse": "Leaning one shoulder easily against a damp dark-green streetlamp post at a bustling Lungmen intersection, she tilts a wide transparent vinyl umbrella slightly forward while looking to the side toward the neon-lit crosswalk beneath the steady downpour. A steaming roadside paper lantern rack and a stacked crate of damp plastic delivery boxes sit near the curb in the foreground. Scattered takeout chopsticks, glistening rain puddles reflecting magenta signage, and wet asphalt cracks pool near her feet. Glowing red paper lanterns hang beneath tiled shop eaves to the left, while towering blurred neon storefronts and distant taxi headlights streak through misty rain on the right. Vibrant warm red and cool cyan reflections ripple across the wet street as raindrops hammer the clear canopy, captured in a slightly low-angle three-quarter candid wide shot.",
-    "animaCaption": "She leans against a damp streetlamp at a Lungmen corner, holding a clear vinyl umbrella while looking to the side toward the crosswalk. A glowing lantern rack and wet delivery crates sit beside the curb ahead. Rain puddles reflecting bright neon signage and asphalt cracks gather near her feet. Red paper lanterns hang under shop eaves to the left, while blurred neon signs and taxi lights glow on the right. Warm lantern light contrasts cool cyan rain as droplets bounce off the umbrella in a slightly low wide candid shot.",
+    "promptProse": "Leaning effortlessly against the slick iron streetlamp post, she grips the handle of an open clear vinyl umbrella steadily with one hand while glancing sideways down the rain-drenched street. Overhead, glowing crimson paper lanterns hang beneath damp awnings streaked with silver night rain. To the mid-left, rain-blurred neon reflections ripple across dark storefronts, above a wet granite curb stone glistening on the lower left. Across the bottom edge, slick dark asphalt mirrors crimson and cyan streaks in shimmering puddles. Warm red lantern light contrasts boldly against cool cyan neon rain reflections in a vertical candid upward angle with shallow depth of field.",
+    "animaCaption": "She leans casually against a wet iron streetlamp pole, holding an open clear umbrella steadily in one hand while turning her gaze quietly down the rainy street. Overhead, warm crimson paper lanterns glow beneath dark eaves laced with falling silver rain. Softly blurred storefronts line the mid-left edge, above a glistening wet curbstone on the lower left. Slick asphalt puddles mirror red and cyan reflections along the bottom border. Warm lantern red meets cool neon cyan in a vertical candid low-angle frame.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning against pole",
-      "looking to the side",
-      "profile",
-      "single horn",
-      "streetlamp",
-      "transparent umbrella",
-      "vinyl canopy",
-      "raindrops",
-      "red paper lanterns",
-      "neon signs",
-      "lungmen street",
-      "delivery crates",
-      "wet asphalt",
-      "rain puddles",
-      "neon reflections",
-      "crosswalk",
-      "taxi headlights",
-      "shop eaves",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "leaning on pole",
+      "looking away",
+      "holding clear umbrella",
       "rainy night",
-      "downpour",
-      "magenta glow",
-      "cool cyan rain",
-      "high contrast",
-      "wet surfaces",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "iron streetlamp",
+      "calm gaze",
+      "city corner",
+      "paper lanterns",
+      "falling rain",
+      "neon reflections",
+      "wet storefront",
+      "granite curb",
+      "slick asphalt",
+      "shimmering puddle",
+      "warm crimson glow",
+      "cool cyan light",
+      "midnight rain",
+      "urban stillness",
+      "soft bokeh",
+      "cinematic contrast",
+      "atmospheric wet",
+      "candid moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -73,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
+      0.19,
       0.3,
-      0.88,
-      0.62
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "transparent vinyl umbrella covered in raindrops",
+        "caption": "Glowing crimson paper lanterns beneath dark rainy awnings",
         "bbox": [
-          0.06,
-          0.24,
-          0.32,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing red paper lanterns hanging under shop eaves",
+        "caption": "Rain-blurred glass storefront glowing with cool neon light",
         "bbox": [
-          0.08,
-          0.02,
-          0.56,
-          0.22
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "wet neon street crosswalk with taxi headlight bokeh",
+        "caption": "Glistening wet granite curbstone beside the streetlamp",
         "bbox": [
-          0.46,
           0.66,
-          0.9,
-          0.98
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "Slick dark asphalt puddle reflecting vivid neon streaks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

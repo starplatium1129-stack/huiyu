@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3136,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rosa_arknights_lingerie_whisper",
     "characterId": "rosa_arknights",
@@ -14,7 +14,7 @@
     "location": "私人文学茶沙龙，精致骨瓷茶具与温暖壁炉，墙上挂着雪景油画",
     "timeOfDay": "冬夜漫长茶歇时",
     "lighting": "壁炉跃动的琥珀橙火光与角落玻璃阅读灯交织，柔和勾勒出温暖而微带忧郁的室内光影",
-    "camera": "略高角度的四分之三斜侧广角构图，虚化的前景书脊与清晰茶具营造典雅纵深",
+    "camera": "略高角度四分之三斜侧竖屏抓拍，虚化的书脊与清晰茶具营造典雅纵深，浅景深",
     "mood": "典雅、沉静、微带怀旧余温的冬夜",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "漫长冬夜的文学茶歇时分，她安静地侧倚在红丝绒贵妃榻上，指尖轻拈着骨瓷茶匙，低垂视线望向茶杯中缓缓上升的温热雾气。",
     "outfitId": "champagne_empire_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,40 @@
       "eye_level"
     ],
     "promptTokens": [
-      "reclining on chaise lounge",
-      "looking down at teacup",
-      "off-camera gaze",
-      "holding porcelain spoon",
-      "burgundy velvet chaise",
-      "walnut side table",
-      "bone china teacup",
-      "floral porcelain teapot",
-      "rising tea steam",
-      "sugar cubes",
-      "open hardcover book",
-      "silver tea strainer",
-      "folded linen napkin",
-      "reading spectacles",
-      "bookmark ribbon",
-      "mahogany bookshelves",
-      "framed snow painting",
-      "stone fireplace",
-      "glowing embers",
-      "warm amber hearth light",
-      "cool evening shadows",
-      "private tea salon",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "elegant interior",
-      "photo background"
+      "1girl",
+      "solo",
+      "reclining",
+      "chaise lounge",
+      "looking down",
+      "teaspoon",
+      "bone china",
+      "teacup",
+      "steam",
+      "tea salon",
+      "oil painting",
+      "fireplace",
+      "warm light",
+      "cool shadows",
+      "crimson velvet",
+      "gilded table",
+      "wainscoting",
+      "indoor",
+      "classic",
+      "aristocratic",
+      "elegant",
+      "cozy",
+      "quiet",
+      "refined",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines gracefully against the plush bolsters of a deep burgundy chaise lounge, lightly holding a delicate bone china teaspoon while looking down into the curling steam of a freshly poured cup. On the polished walnut side table beside her rest a floral porcelain teapot, a tiered saucer with two sugar cubes, and a cloth-bound anthology opened flat. Refined everyday clutter includes a silver tea strainer resting on a linen napkin, a gold bookmark ribbon trailing across the pages, and reading spectacles folded near the rim. To the left, tall mahogany bookshelves rise beside a framed winter landscape painting, while on the right a stone fireplace crackles softly with warm embers in the background. Rich amber hearth light balances cool evening shadows along the paneling as faint steam drifts upward, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She reclines on a deep burgundy chaise lounge, holding a bone china teaspoon while gazing down at steam rising from her teacup. A porcelain teapot, small saucer with sugar cubes, and an open anthology sit on the walnut table. A silver tea strainer, folded spectacles, and a silk ribbon bookmark rest nearby. Tall mahogany bookshelves and a winter painting frame the left, while a crackling stone fireplace warms the right background. Amber firelight softens cool winter shadows as delicate steam curls upward, framed in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She reclines poised among velvet chaise cushions gripping a delicate bone-china teaspoon edge lightly while watching soft steam rise warmly from her tea. High overhead, a framed winter landscape oil painting hangs serenely above ornate cream salon wainscoting washed in soft hearthlight. At the lower left corner, a petite gilded side table holds a gleaming bone-china teapot beside delicate scalloped saucers. Across the lower right foreground, soft crimson velvet lounge folds shimmer gently beneath warm flickering firelight. Cozy amber fireplace radiance counters cool snowy salon highlights in a refined vertical view with shallow depth of field.",
+    "animaCaption": "She rests gracefully on the crimson velvet chaise delicately holding a fine china spoon while studying curling tea steam softly. A quiet winter oil painting hangs framed above classic paneled salon walls overhead. Fine porcelain teaware shines warmly at lower left balanced by rich crimson velvet folds sweeping across lower right. Glowing hearth warmth tempers crisp snowy elegance in an aristocratic vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "champagne slip dress",
       "gold embroidery",
@@ -83,37 +85,37 @@
     ],
     "nsfwProse": "She wears a pale champagne-gold double-layered sheer silk empire-waist slip gown embroidered with fine gold scrollwork along the neckline.",
     "mossCharacterBox": [
-      0.1,
-      0.24,
-      0.85,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "porcelain teapot and teacup with rising steam on walnut table",
+        "caption": "framed winter landscape oil painting above ornate salon wainscoting",
         "bbox": [
-          0.56,
-          0.64,
-          0.88,
-          0.88
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "crackling stone fireplace with glowing amber embers",
+        "caption": "gilded side table holding gleaming bone-china teapot saucer",
         "bbox": [
-          0.18,
-          0.78,
-          0.74,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall mahogany bookshelf beside framed snow painting",
+        "caption": "deep crimson velvet chaise lounge cushion catching hearth glow",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.22
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

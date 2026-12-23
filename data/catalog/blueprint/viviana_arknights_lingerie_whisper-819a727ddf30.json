@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3290,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "viviana_arknights_lingerie_whisper",
     "characterId": "viviana_arknights",
@@ -14,7 +14,7 @@
     "location": "燃着壁炉与金烛台的私人沙龙。",
     "timeOfDay": "深夜独处读诗时刻",
     "lighting": "跳动的橙金壁炉火焰与高脚烛台暖光相互映照，落地窗外冷蓝夜色沉稳收底。",
-    "camera": "低角度斜侧抓拍，前景烛光与地毯绒毛微虚，书架与高窗在景深后方化开。",
+    "camera": "竖构图低角度斜侧近景，前景烛光与地毯绒毛微虚",
     "mood": "典雅、沉静、温润",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深夜高雅私人沙龙静谧温暖，壁炉柴火与高脚金烛台静静跳动，窗外映着远处微亮的城光。",
     "outfitId": "golden_chiffon_fleur_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,36 +43,40 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting on wool rug",
-      "holding open book",
-      "off-camera gaze",
-      "reading poetry",
-      "private salon",
-      "crackling fireplace",
-      "cream wool rug",
-      "poetry volume",
-      "brass candelabra",
-      "carved stone hearth",
-      "porcelain saucer",
-      "bookmark ribbon",
-      "wax droplets",
-      "firewood stack",
-      "oak paneling",
-      "tall arched window",
-      "distant city lights",
-      "golden firelight",
-      "sapphire night light",
-      "warm and cool contrast",
-      "elegant mood",
-      "quiet contemplation",
-      "low angle",
-      "candid framing",
+      "1girl",
+      "solo",
+      "seated on rug",
+      "tucked knees",
+      "holding poetry book",
+      "reading open book",
+      "looking down",
+      "serene poetic gaze",
+      "private candlelit salon",
+      "warm crackling fireplace",
+      "gilded candle sconces",
+      "carved oak paneling",
+      "plaster ceiling molding",
+      "burgundy velvet drapes",
+      "built in bookshelves",
+      "thick wool rug",
+      "fringed ivory carpet",
+      "dark slate hearth tiles",
+      "golden candlelight",
+      "cool evening shadows",
+      "vertical composition",
+      "low candid angle",
       "shallow depth of field",
-      "cinematic lighting"
+      "blurred background",
+      "photo background",
+      "soft candle bokeh",
+      "noble quiet mood",
+      "rich antique texture",
+      "restful evening",
+      "warm glow"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits gracefully on a thick cream wool rug before a crackling stone fireplace, holding an open cloth-bound poetry volume gently between both hands while reading off-camera across warm cream pages. Tall gilded brass candelabras, a carved stone hearth ledge, and a porcelain tea saucer rest nearby. Fallen bookmark ribbons, faint wax droplets, and scattered dry firewood add quiet salon clutter. Warm glowing hearth embers illuminate dark oak paneling on the left, while tall arched windows on the right reveal cool distant city lights fading behind rain-misted glass. Rich golden firelight collides softly with cool sapphire midnight reflections as delicate embers crackle upward, shot from a candid low angled camera.",
-    "animaCaption": "She sits peacefully on a plush wool rug beside a warm stone fireplace, cradling an open poetry book while reading intently off-camera. Tall brass candelabras, a carved mantel, and a porcelain saucer stand nearby. Stray ribbons, melted wax, and stacked firewood enrich the quiet room. Glowing hearth flames brighten dark oak panels on the left, while tall arched windows on the right frame cool distant city lights. Warm amber firelight balances deep midnight blue as sparks flutter gently in the hearth, captured from a candid low angle.",
+    "promptProse": "She sits gracefully with tucked knees upon a plush woven wool rug before the crackling salon hearth, holding an open hardcover book of lyric poetry steadily in both hands while gazing serenely down at yellowed printed pages. High above, tall carved dark oak paneling surrounds warm glowing gilded candle sconces flickering steadily beneath high plaster moldings. Along the flanks, rich burgundy velvet drapes frame tall leaded glass windows echoing soft amber candlelight across built-in bookshelves. Across the lower corners, thick fringed ivory wool rug fibers border polished dark slate hearth tiles glowing warmly from dancing firelight. Warm golden candle and hearth illumination balances cool evening shadows deep in the quiet salon, shot vertically from a low candid angle with shallow depth of field.",
+    "animaCaption": "Seated gracefully on a thick wool rug inside a candlelit private salon, she holds an open hardcover poetry book gently with both hands reading softly beside the warm hearth. Tall dark oak paneling and gilded candle sconces glow warmly overhead. Lower corners frame thick woven wool rug fibers opposite dark slate hearth tiles catching orange reflections. Rich golden candlelight balances cool deep salon shadows in a low vertical candid shot with soft bokeh and shallow depth of field.",
     "nsfwTokens": [
       "gold dress",
       "yellow nightgown",
@@ -84,37 +88,37 @@
     "nsfwProse": "She wears a floor-length pale-golden double-layer chiffon slip gown embroidered with a delicate fleur-de-lis crest and suspended by slender gold cord straps.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "crackling stone fireplace with glowing embers and stacked firewood",
+        "caption": "carved dark oak salon wall holding flickering gilded sconces",
         "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.82,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall gilded brass candelabra gleaming with steady warm flames",
+        "caption": "thick fringed ivory wool rug bathed warmly in firelight",
         "bbox": [
-          0.2,
-          0.72,
-          0.74,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open cloth-bound poetry volume resting above wool rug",
+        "caption": "polished dark slate hearth tiles reflecting dancing orange flames",
         "bbox": [
-          0.58,
-          0.38,
-          0.84,
-          0.66
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

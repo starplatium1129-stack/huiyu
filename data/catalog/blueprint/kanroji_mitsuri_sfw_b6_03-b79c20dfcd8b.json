@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1460,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "跪坐在木回廊边轻轻推过去缝好的软垫，收起双手满眼期待看着猫咪",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "low porch angle framing veranda boards, cushion, and sunlit garden，宽画幅",
+    "camera": "竖屏低角度回廊视角，前景木纹与阳光庭院自然虚化",
     "category": "日常生活",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -23,38 +23,40 @@
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "Along a sunlit wooden veranda overlooking a lush Japanese garden, she sits kneeling lightly as she gently slides a freshly stitched plump cat cushion toward a curious stray calico perched nearby. Drawing her hands softly back to her lap, she tilts her head with a sparkling, hopeful smile directed entirely at the small cat. A small wooden sewing box, colorful thread spools, and round embroidery hoop rest neatly on a low bamboo tray beside her knee. Beyond the veranda edge, dappled maple shade drifts across mossy stepping stones and a tranquil stone basin glistening in afternoon warmth. Rich wood grain and crisp green foliage fill the scene with breezy, heartwarming domestic charm.",
+    "promptProse": "She kneels happily along the sunlit wooden veranda edge, gently pushing forward a freshly stitched cushion while drawing both hands back in eager anticipation toward a curious cat. Overhead, carved timber roof eaves shade crisp sunlight filtering through vibrant garden foliage swaying beyond. Along the right flank, a plump calico cat pauses attentively above the soft pastel quilted pad waiting neatly beside it. Beneath her, smooth cedar porch boards absorb warm golden daylight traced delicately by trembling leaf shadows. Cheerful sunlit warmth offsets cool shady interior wood in a charming vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "japanese wooden veranda",
-      "afternoon sunlight",
-      "kneeling gentle pose",
-      "freshly sewn cushion",
-      "small calico cat",
-      "off-camera warm smile",
-      "hands gathered calmly",
-      "wooden sewing box",
-      "pastel thread spools",
-      "bamboo tray",
-      "dappled maple shade",
-      "mossy stepping stones",
-      "stone garden basin",
-      "lush green garden",
-      "polished wood grain",
-      "low porch angle",
-      "traditional courtyard",
-      "heartwarming mood",
-      "natural bounced sun",
-      "soft foliage shadows",
-      "breezy calm atmosphere",
-      "quiet afternoon craft",
-      "detailed garden view",
-      "shallow background blur",
-      "warm wood tones",
-      "crisp daylight",
-      "tranquil domestic scene",
-      "solo human figure"
+      "1girl",
+      "solo",
+      "kneeling",
+      "leaning forward",
+      "smiling",
+      "happy",
+      "anticipating",
+      "looking away",
+      "outdoor",
+      "veranda",
+      "japanese porch",
+      "garden",
+      "afternoon",
+      "calico cat",
+      "cat",
+      "quilted cushion",
+      "handmade cushion",
+      "cedar boards",
+      "wooden eaves",
+      "green foliage",
+      "sunbeams",
+      "dappled shadow",
+      "warm light",
+      "heartwarming",
+      "cheerful",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "seiza",
@@ -70,39 +72,48 @@
     ],
     "timeOfDay": "afternoon",
     "title": "甘露寺蜜璃 · 给猫咪缝的小软垫",
-    "animaCaption": "On a sunlit wooden veranda beside a quiet garden, she kneels gracefully while pushing a freshly sewn plush cushion toward a small calico cat. Her hands gather gently as she watches the cat with a warm, eager smile directed off-camera. A tidy wooden sewing box and spools of pastel thread rest on a bamboo tray beside her. Soft maple leaf shadows dapple mossy garden stepping stones and a sunlit stone water basin outside. Breezy afternoon brightness wraps the traditional porch in gentle, affectionate peace.",
+    "animaCaption": "She kneels joyfully on a bright wooden garden veranda, gently nudging a handmade quilted cushion toward a plump calico cat while clasping her hands in warm anticipation. Lush sunlit green garden treetops peek softly beyond weathered timber eaves across the top edge. The attentive cat and pastel cushion anchor the right side above sunlit weathered porch planks below. Golden afternoon light meets gentle porch shade in a heartwarming vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.22,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "plush cat cushion",
+        "caption": "sunlit wooden roof eaves overlooking lush green garden treetops",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a plump calico cat sitting attentively upon sunlit porch planks",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.5,
+          0.99
+        ]
+      },
+      {
+        "caption": "a freshly stitched pastel quilted cushion slid gently forward",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.72
+          0.99
         ]
       },
       {
-        "caption": "small calico cat",
+        "caption": "warm weathered cedar veranda boards dusted with crisp leaf shadows",
         "bbox": [
-          0.52,
-          0.68,
-          0.78,
-          0.86
-        ]
-      },
-      {
-        "caption": "wooden sewing box",
-        "bbox": [
-          0.64,
-          0.08,
-          0.84,
-          0.24
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

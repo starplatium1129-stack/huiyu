@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_shiromuku_bridal_vow",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1399,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端正跪坐在光滑草席上，双手轻轻合拢素白折扇，微垂眼帘倾听殿前静风",
     "adult": false,
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "ceramic vase holding fresh green sakaki branches and paper streamers",
+        "caption": "ceramic vase holding fresh green sakaki branches",
         "bbox": [
           0.34,
           0.72,

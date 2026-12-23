@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_fitz_unbuttoned_desk",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 468,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "侧坐在书桌沿，轻扶滑落鼻梁的墨镜，低头望向羊皮手稿与油灯",
+    "action": "侧坐在书桌沿，低头静静望向羊皮手稿与暖光油灯。",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高机位斜侧广角构图，古典学院景深",
+    "camera": "竖屏略高斜侧抓拍，古典学院景深突出橡木书桌与油灯暖光。",
     "category": "私密写真",
     "characterId": "sylphiette",
     "description": "深夜幽静的古典宅邸书房内，她侧坐在宽大橡木书桌边缘，鼻梁上的细框墨镜微微滑落，视线低垂望向桌面上摊开的羊皮手稿与暖光油灯。",
@@ -29,39 +29,40 @@
       "parted lips"
     ],
     "outfitId": "silent_fitz_uniform",
-    "promptProse": "She sits sideways along the polished edge of a broad oak study desk late at night, nudging dark-tinted glasses gently down her nose while looking down toward an open parchment manuscript bathed in warm lamplight. Nearby on the cluttered desktop sit a glowing brass oil lamp, a glass inkwell with a white feather quill, and a folded linen cloth under a teacup. Wax seals lie scattered beside rolled scrolls, faint ink smudges mark the leather blotter, and a tall leather-bound tome stays propped open by a small wooden weight. Left, tall bookshelves recede into shadow; right, leaded windows spill moonlight across the rug. Rich golden lamp pools contrast crisply with muted indigo night hues as fine dust sparkles in a slightly elevated candid wide shot with depth of field.",
+    "promptProse": "She sits sideways perched gracefully on the beveled edge of a massive oak study desk, resting one palm lightly on smooth polished wood while lowering her attentive gaze quietly toward spread parchment manuscripts and glowing lamp light. High above, tall dark carved bookshelves filled with aged leather volumes vanish quietly into hushed midnight ceiling shadows. Along the mid-left side, a vintage brass desk oil lamp casts a warm golden pool across rolled parchment scrolls and ink pots. Across the lower left and bottom edge, worn dark hardwood planks gleam softly beneath heavy carved desk legs. Rich golden oil-lamp glow contrasts softly against cool deep mahogany shadows in a vertical candid angle with scholarly shallow depth of field.",
     "promptTokens": [
-      "sitting sideways",
-      "perching on desk",
-      "looking down",
-      "off-camera gaze",
-      "oak study desk",
-      "dark-tinted glasses",
-      "parchment manuscript",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "classic study",
+      "oak desk",
+      "parchment scrolls",
       "brass oil lamp",
-      "glass inkwell",
-      "feather quill",
-      "folded linen cloth",
-      "ceramic teacup",
-      "wax seals",
-      "rolled scrolls",
-      "leather blotter",
-      "leather-bound tome",
-      "wooden bookshelves",
-      "antique books",
-      "leaded-glass window",
-      "patterned rug",
-      "warm golden light",
-      "cool indigo moonlight",
-      "dust motes",
-      "classical study",
-      "midnight quiet",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "dark bookshelves",
+      "leather bindings",
+      "ink pot",
+      "hardwood floor",
+      "desk legs",
+      "midnight study",
+      "seated pose",
+      "perched edge",
+      "downward gaze",
+      "candid framing",
+      "amber lamplight",
+      "mahogany shadow",
+      "scholarly mood",
+      "soft bokeh",
+      "antique desk",
+      "quiet evening",
+      "aged paper",
+      "warm pool",
+      "calm focus",
+      "timber grain",
+      "noble interior",
+      "still night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "study_room",
@@ -74,40 +75,49 @@
       "sunglasses"
     ],
     "timeOfDay": "night",
-    "title": "书房夜灯 · 宽大木桌沿的静谧小憩",
-    "animaCaption": "She sits sideways on a broad oak study desk at night, looking down toward an open parchment manuscript as tinted glasses slip softly lower. A glowing brass oil lamp, an inkwell with a feather quill, and a folded linen cloth beside a teacup clutter the surface. Wax seals lie near rolled scrolls, ink specks mark the blotter, and a leather tome rests open under a weight. Tall wooden bookshelves fade into left shadows, while leaded-glass windows let cool moonlight cross the right rug. Golden lamp light contrasts with indigo night shadows in a slightly elevated candid wide shot.",
+    "title": "书房夜灯的橡木桌沿",
+    "animaCaption": "Perched calmly on the edge of a broad oak desk, she leans slightly downward to inspect aged parchment pages under warm lamplight. Towering dark wood bookshelves lined with old leather bindings recede quietly above into midnight shadow. A glowing brass oil lamp illuminates rolled scrolls neatly along the left corner. Dark varnished floorboards reflect subtle golden light beneath heavy desk legs below. Intimate amber radiance warms quiet deep study shadows in a classic vertical shot.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
+      0.19,
+      0.3,
       0.87,
-      0.69
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing brass oil lamp beside a glass inkwell, feather quill, and open parchment",
+        "caption": "tall dark carved library bookshelves disappearing into midnight ceiling shadow",
         "bbox": [
-          0.46,
-          0.72,
-          0.84,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "floor-to-ceiling antique wooden bookshelves receding deep into warm brown shadows",
+        "caption": "vintage brass oil lamp emitting warm golden light pool",
         "bbox": [
-          0.05,
-          0.04,
-          0.84,
-          0.24
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall leaded-glass window admitting cool silver moonlight across the far corner",
+        "caption": "rolled cream parchment manuscripts tied near glass ink bottle",
         "bbox": [
-          0.06,
-          0.72,
-          0.42,
-          0.95
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn dark hardwood floor gleaming faintly under carved desk edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_ferris_wheel_sunset",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1876,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "chizuru_ferris_wheel_sunset",
     "characterId": "mizuhara_chizuru",
@@ -12,29 +12,44 @@
     "category": "假期出行",
     "outfitId": "rental_date_red_knit_skirt",
     "description": "游乐园摩天轮缓缓升至最高点，车厢被浓郁的金红落日笼罩。千鹤并肩坐在身侧，双手轻轻按在膝盖上的白裙边，晚风吹乱了鬓边发丝。少女微红着脸颊别过视线——「最高处的风景……确实很漂亮呢。不过，你到底是在看风景，还是在看我？」",
-    "action": "并肩坐在摩天轮车厢内，双手按膝，转头微红着脸轻笑调侃",
-    "location": "游乐园摩天轮顶端车厢内",
+    "action": "她与身旁同伴并肩坐在狭小透明的车厢座椅上，双手轻搭光滑膝侧，微微侧转过脸颊泛起浅淡红晕，眼中映着窗外绚烂金橘夕阳柔和微笑。",
+    "location": "游乐园摩天轮顶端观景车厢内",
     "timeOfDay": "黄昏",
     "mood": "心跳害羞",
     "lighting": "透过车厢玻璃倾泻的浓烈金色夕阳光晕",
-    "camera": "cowboy shot, angled three-quarter perspective inside the glass gondola, slightly low angle",
+    "camera": "宽幅横向黄昏抓拍，人物居于画面左侧，右侧透过微弯玻璃展示辽阔海湾、游乐园灯影与金色晚霞，浅景深温暖浪漫。",
     "promptTokens": [
       "1girl",
-      "1boy",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated in cabin",
+      "hands folded",
+      "looking sideways",
+      "soft blush",
+      "gentle smile",
       "ferris wheel",
-      "sunset",
+      "gondola interior",
+      "curved glass",
+      "harbor view",
+      "sunset sky",
+      "apricot clouds",
+      "distant city",
+      "steel strut",
       "golden hour",
-      "sitting",
-      "hands on lap",
-      "side glance",
-      "blush",
-      "sweet smile",
-      "cowboy shot",
-      "glass gondola",
-      "cityscape",
-      "three-quarter view",
-      "slightly low angle",
-      "angled composition"
+      "evening",
+      "indoor",
+      "warm sunset light",
+      "cool twilight shadow",
+      "romantic contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "glass reflections",
+      "airy warmth",
+      "natural grain"
     ],
     "sceneTags": [
       "ferris_wheel",
@@ -49,13 +64,48 @@
       "low_angle",
       "angled_composition"
     ],
-    "promptProse": "Viewed from a slightly low, angled three-quarter perspective inside the glass gondola, Chizuru sits on the left seat with long chestnut hair spilling over her red knit top as she smooths her white pleated skirt. Beside her, a short dark-haired young man in a navy overshirt and khaki trousers sits close while she steals a blushing side glance as the last orange sunset light climbs across both seats.",
+    "promptProse": "She sits close beside a companion along the smooth bench inside the elevated Ferris wheel cabin, folding her hands gently together near her knees while turning her blushing profile sideways toward the sunset horizon with a soft smile. Curved transparent glazing surrounds the compact metallic carriage, catching crisp golden reflections along thin aluminum window ribs. Outside, miniature harbor rooftops and sparkling bay water stretch miles beneath sweeping apricot and rose clouds. Glowing steel spokes of the neighboring wheel rim arch cleanly across the distant evening sky. Warm honey sunset beams pour inside against cool twilight slate shadows beneath the seats, rendered in candid wide framing with a shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from an angled slightly low three-quarter perspective inside the glass Ferris wheel gondola, Chizuru sits on the left holding the hem of her white pleated skirt beneath her red knit top while glancing shyly at the dark-haired young man in a navy overshirt beside her. Golden sunset light washes across both seats and the distant cityscape.",
-    "compositionIntent": "group"
+    "animaCaption": "In a wide horizontal golden-hour shot, she sits beside a companion inside a quiet Ferris wheel gondola, resting her hands neatly near her knees as she glances sideways toward glowing orange clouds with a shy, gentle blush. Panoramic window glass curves cleanly around the right side, opening onto sparkling harbor water and miniature city silhouettes far below. Slender white steel struts intersect the horizon beyond faint evening reflections on the cabin pane. Warm amber sunlight fills the space against cool twilight shadows inside, producing intimate serenity and a softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved transparent cabin window glowing with crisp golden reflections",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "slender white painted steel gondola frame bolted cleanly at seam",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant glittering bay horizon tucked beneath layered rose sunset clouds",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

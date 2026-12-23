@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_eta_shadow_bench_pressure_reading",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3918,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_eta_shadow_bench_pressure_reading",
     "characterId": "eta_shadow",
@@ -79,28 +79,28 @@
       {
         "caption": "intricate brass pressure manifold with glowing circular dial gauge",
         "bbox": [
-          0.36,
-          0.5,
-          0.78,
-          0.88
+          0.57,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "coiled glass tubing and amber reagent vials on timber bench",
+        "caption": "coiled glass tubing",
         "bbox": [
-          0.58,
-          0.04,
-          0.96,
-          0.44
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "suspended overhead workshop lantern casting warm focused light",
         "bbox": [
-          0.02,
-          0.46,
-          0.26,
-          0.76
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

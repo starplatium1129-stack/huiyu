@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_weekend_bookstore_shojo_manga",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1257,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "屈膝蹲坐在木地板的书架前，双手捧起一本粉色封面的漫画细细翻看，低头沉浸阅读",
-    "camera": "略高的过道斜角广角抓拍，两侧高耸书架形成安静包覆的私密景深，宽画幅",
+    "action": "屈膝蹲坐在木地板的书架前，双手捧起一本粉色封面的漫画细细翻看，低头沉浸阅读。",
+    "camera": "略高的过道斜角竖屏抓拍，两侧高耸书架形成安静包覆的私密景深。",
     "category": "少女心事",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -20,36 +20,40 @@
     "mood": "纯情软萌、闲适午后、阅读沉浸",
     "negativeTokens": [],
     "outfitId": "casual_sweater",
-    "promptProse": "She sits tucked low on a small cushioned wooden stool in the manga aisle, looking down intently with absorbed wonder as both hands cradle an open pastel comic volume. Foreground details feature neat rows of shrink-wrapped paperbacks, small handwritten recommendation cards, and a canvas tote resting beside her knee. Realistic bookstore clutter includes tiny price label stickers, angled plastic bookends, and a stepped wooden kick-stool tucked under the bay. Brightly colored shelves packed with glossy volumes wall off the left side while sunlit glass storefront doors shimmer at the far right end. Soft warm fluorescent light balances gentle afternoon street glare as pages flutter lightly, captured in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She crouches comfortably near the lower wood shelf, cradling an open pink-covered manga volume in both hands while peering down absorbed in its pages. Overhead along the cozy corner store, warm track lights beam gently across neat signage lining the ceiling beam. Along the middle left side, a tall display rack rises filled with colorful serialized manga spines arranged in tidy tiers. Lower down near the left edge, a cardboard promotional bin sits neatly beside the light maple flooring stretching down the quiet corridor. Warm honey store lighting balances cool shaded corners between tall racks in a slightly elevated vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on low stool",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bookstore",
+      "manga aisle",
+      "crouching",
+      "reading",
+      "holding book",
+      "pink book",
       "looking down",
-      "corner bookstore",
-      "open manga book",
-      "pastel comic cover",
-      "canvas tote bag",
-      "recommendation cards",
-      "shrink-wrapped books",
-      "price stickers",
-      "plastic bookends",
-      "wooden aisle",
-      "colorful bookshelves",
-      "kick-stool",
-      "sunlit storefront",
-      "warm fluorescent glow",
-      "soft shadows",
-      "cozy weekend",
-      "absorbed reading",
-      "quiet nook",
-      "gentle atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural grain",
-      "photo background"
+      "absorbed",
+      "quiet",
+      "weekend",
+      "track lighting",
+      "wooden shelves",
+      "manga stacks",
+      "maple floor",
+      "display bin",
+      "warm light",
+      "cool shadows",
+      "cozy",
+      "afternoon",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "natural mood",
+      "calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bookstore",
       "bookshelf",
@@ -65,39 +69,48 @@
     ],
     "timeOfDay": "下午",
     "title": "古手川唯 · 假日书店的少女漫画",
-    "animaCaption": "She sits on a low cushioned stool in the manga aisle, looking down intently at an open pastel comic held in both hands. Shrink-wrapped volumes, recommendation cards, and a canvas tote rest nearby. Price stickers and plastic bookends clutter the wooden bay. Colorful tall shelves line the left while sunlit storefront glass glows at the right end. Warm indoor fluorescent light blends softly with bright afternoon street glare as thin comic pages flutter lightly, framed in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She crouches on the maple floor of a quiet bookstore aisle, holding an open pink-covered manga in both hands while looking down absorbed in reading. Overhead, warm track lights brighten the narrow wooden ceiling. To the left, tall shelves packed with manga volumes rise above a small promotional bin on the clean walkway. Warm honey shop glow softens cool aisle shadows in a vertical candid angle with shallow depth of field. Rows of colorful spines blur softly behind her crouched posture, preserving the quiet concentration of a weekend visit.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open pastel manga volume held in hands",
+        "caption": "warm track lighting beaming down narrow bookstore aisle",
         "bbox": [
-          0.46,
-          0.4,
-          0.68,
-          0.62
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "canvas tote bag resting on aisle floor",
+        "caption": "tall pastel display rack filled with serialized manga volumes",
         "bbox": [
-          0.68,
-          0.68,
-          0.94,
-          0.92
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "colorful tall wooden bookshelves",
+        "caption": "neatly stacked promotional cardboard book bin beside aisle",
         "bbox": [
-          0.1,
-          0.02,
+          0.66,
+          0.01,
           0.86,
           0.28
+        ]
+      },
+      {
+        "caption": "smooth light maple flooring running along quiet walkway",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_summer_ocean_splash_sunshine",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1089,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "cheshire_summer_ocean_splash_sunshine",
     "title": "柴郡 · 盛夏蔚蓝浪花的浅滩嬉水",
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "folded soft beach blanket and coconut cup resting on pale dry sand",
+        "caption": "folded soft beach blanket resting on pale dry sand",
         "bbox": [
           0.62,
           0.7,

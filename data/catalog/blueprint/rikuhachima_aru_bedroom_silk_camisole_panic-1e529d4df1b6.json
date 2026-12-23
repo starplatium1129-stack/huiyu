@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_bedroom_silk_camisole_panic",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2663,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rikuhachima_aru_bedroom_silk_camisole_panic",
     "characterId": "rikuhachima_aru",
@@ -13,47 +13,46 @@
     "category": "私密温存",
     "description": "点着温暖夜灯的办公室后间卧室里，她略显慌张地坐在床边靠垫旁整理散落桌面的文件与台灯，颊边微红却强装镇定。",
     "action": "略显慌乱地坐在床铺边缘一手扶住靠垫一手轻推滑落的纸质文件夹，眼神闪烁望向暖黄台灯",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "点着温暖夜灯的舒适办公室后间休息卧室",
     "timeOfDay": "night",
     "lighting": "暖橙复古台灯在桌面与床单洒下温馨光晕，墙角陷入柔和棕暗",
-    "camera": "斜侧角低景深抓拍，前景堆叠公文夹与马克杯虚化",
+    "camera": "斜侧角低景深竖屏抓拍，前景堆叠公文夹与马克杯虚化，浅景深",
     "mood": "手忙脚乱、反差可爱",
-    "promptProse": "Sitting stiffly on the edge of the cozy backroom bed, she presses one hand awkwardly against a stack of slipping folders while glancing sideways toward the glowing brass desk lamp with a flustered expression. A small cluttered side table holds a steaming mug of instant cocoa, a cheap alarm clock, and an open spiral planner scrawled with bold red ink. Nearby details include stray paperclips scattered beside a ruler, a crumpled sticky note, and a small framed motivational sign leaning crookedly against the wall. To the left, warm amber lamplight pools over neatly pinned corkboard reminders, while shadowed office shelving and a closed wooden door frame the quiet right background. Cozy orange interior light clashes gently with cool indigo night outside in a candid angled shot.",
+    "promptProse": "She sits flustered along the cozy bed edge steadying a plush pillow with one hand while nudging slipping paper folders away as she glances nervously toward the glowing lamp. Above her, muted cream wallpaper hangs softly behind neat hanging framed office notices washed in warm evening shadow. At the lower left corner, a stack of tilted brown paper document folders sits beside a small round ceramic coffee mug. Across the lower right foreground, soft crumpled plaid throw blankets bunch gently along the narrow mattress edge. Warm amber desk lamp light balances cool shadowy corners in a lively vertical portrait with shallow depth of field.",
     "promptTokens": [
-      "cozy backroom office bedroom",
-      "photo background",
-      "sitting stiffly on bed",
-      "off-camera gaze",
-      "flustered sideways glance",
-      "slipping paper folders",
-      "warm brass desk lamp",
-      "steaming cocoa mug",
-      "small alarm clock",
-      "open spiral planner",
-      "stray paperclips",
-      "wooden ruler",
-      "crumpled sticky note",
-      "crooked framed sign",
-      "pinned corkboard wall",
-      "shadowed office shelves",
-      "closed wooden door",
-      "warm amber lamplight",
-      "cool indigo night shadow",
-      "cozy night contrast",
-      "flustered comedic mood",
-      "charming clumsy energy",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "flustered",
+      "looking away",
+      "pillow",
+      "paper folders",
+      "documents",
+      "office bedroom",
+      "bedroom",
+      "nightstand",
+      "table lamp",
+      "coffee mug",
+      "blanket",
+      "night",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "cozy",
+      "cluttered",
+      "expressive",
+      "candid",
+      "domestic",
       "shallow depth of field",
-      "authentic office clutter",
-      "soft warm highlights",
-      "intimate cramped space",
-      "relatable character vibe",
-      "indoors",
-      "night"
+      "soft light",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits stiffly on the bed edge in the cozy backroom office, awkwardly catching a stack of slipping folders while looking sideways toward the warm brass lamp. A cluttered side table holds a steaming mug of cocoa, small alarm clock, and open spiral planner. Stray paperclips, a ruler, sticky note, and slightly crooked framed sign add comedic character. Warm amber light brightens a pinned corkboard on the left while dark shelves and a closed door line the right background. Cozy golden glow contrasts with faint cool night shadows in a candid angled frame.",
+    "animaCaption": "She perches nervously on the tidy back-room bed pushing sliding document folders aside while blinking anxiously toward warm lamplight. Quiet matte plaster walls rise cleanly overhead in cozy evening dusk tones. Tilted brown folders sit near a ceramic mug at lower left while soft rumpled bedding bunches across lower right. Friendly golden light highlights warm comic fluster in a charming vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -72,37 +71,37 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.9,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "side table with brass lamp, steaming cocoa mug, alarm clock, and planner",
+        "caption": "warm cream office bedroom wall softly shadowed near evening lamp",
         "bbox": [
-          0.46,
-          0.66,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "corkboard covered with pinned paper reminders lit by warm amber lamp",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.56,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "slipping stack of paper folders resting beside a ruler on the bed edge",
+        "caption": "tilted stack of brown paper folders beside ceramic coffee mug",
         "bbox": [
-          0.64,
-          0.22,
-          0.9,
-          0.52
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft crumpled cotton throw blanket bunched along bed edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

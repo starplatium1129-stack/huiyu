@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mako_school_corridor_cat_mouth_chat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1132,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚在向阳走廊的宽大木制窗台上，双手轻撑窗框向外微微探身说笑，嘴角弯起灵动猫嘴笑意望向窗外操场树梢",
-    "camera": "breezy eye-level corridor framing along sunlit wooden windows and polished floors",
+    "camera": "竖屏平视窗廊抓拍，明亮日光与抛光地板纵深自然舒展",
     "category": "校园趣事",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -20,37 +20,40 @@
     "mood": "轻松诙谐",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "She leans playfully sideways against the warm sunlit wooden sill of a wide open classroom hallway window during lazy bright afternoon break. Both hands brace comfortably against smooth lacquered timber while her shoulders tilt lightly outward toward rustling green camphor treetops swaying outside. A cheeky, charming cat-like grin lights her cheerful face as her bright glance darts playfully sideways down the breezy sunlit corridor. Rows of pale sliding wooden windows, dark notice boards, and warm polished strip flooring stretch crisply down the empty school hallway in rhythmic afternoon perspective. Clean floating dust specks and soft leafy shadows evoke nostalgic youthful mischief and carefree schoolyard warmth.",
+    "promptProse": "She leans playfully sideways against the broad sunlit wooden windowsill, bracing both palms lightly along the open frame as she tilts forward with a lively cat-like grin toward swaying courtyard treetops outside. High above, tall divided classroom windowpanes bathe the quiet hallway ceiling in crisp bright morning sunshine beneath fluttering cream curtains. Along the right flank, rows of warm varnished wooden window frames march cleanly toward softly blurred distant doorway arches. Down below, freshly waxed hardwood corridor floorboards catch gleaming diagonal reflections of bright blue sky and pale green foliage. Warm honeyed sunlight cuts briskly across cool hallway shade in an energetic vertical candid angle softened by airy shallow depth of field.",
     "promptTokens": [
-      "school hallway",
-      "open wooden window",
-      "leaning on windowsill",
-      "sunny afternoon",
-      "cheeky cat-like smile",
-      "sideways playful gaze",
-      "polished wooden floor",
-      "sliding window frames",
-      "green camphor trees",
-      "diagonal sunlight",
-      "leafy window shadows",
-      "floating dust specks",
-      "corridor perspective",
-      "empty hallway",
-      "bright blue sky",
-      "breezy afternoon break",
-      "warm wood grain",
-      "youthful mischief",
-      "nostalgic school mood",
-      "lacquered window sill",
-      "clean rhythmic lines",
-      "soft background blur",
-      "airy bright interior",
-      "natural bounce light",
-      "carefree warmth",
-      "eye-level framing",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning",
+      "windowsill",
+      "playful smile",
+      "looking away",
+      "school corridor",
+      "sunlit hallway",
+      "wooden window",
+      "morning light",
+      "treetops",
+      "waxed floor",
+      "cream curtain",
+      "light reflections",
+      "bright sky",
+      "varnished wood",
+      "warm sunlight",
+      "cool shadows",
+      "shallow depth of field",
+      "soft bokeh",
+      "energetic mood",
+      "candid framing",
+      "airy atmosphere",
+      "japanese school",
+      "clean interior",
+      "daytime",
+      "cheerful expression"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "school_hallway",
       "window",
@@ -62,39 +65,48 @@
     ],
     "timeOfDay": "午后",
     "title": "常陆茉子 · 走廊窗边的猫嘴调侃",
-    "animaCaption": "Along a bright sunlit school corridor in mid-afternoon, she leans cheerfully sideways on the open wooden windowsill overlooking leafy campus trees. Bracing both palms lightly on warm painted wood, she laughs softly with a mischievous cat-like smile while glancing playfully across the empty hallway. Bright sunlight streams diagonally across pale wooden sliding frames, casting crisp lattice shadows over glossy waxed floorboards. Swaying lush green branches and bright sky fill the tall open panes behind her. Relaxed horizontal framing preserves youthful charm, crisp afternoon light, and nostalgic school warmth.",
+    "animaCaption": "She leans breezily along a sunny wooden school corridor windowsill, resting both palms lightly on the frame with a cheeky playful smile as she looks out toward leafy treetops beyond the glass. Bright morning light pours overhead through tall wooden panes framed with fluttering curtains. Along the right side stretch neatly aligned timber frames above gleaming waxed floorboards reflecting crisp sky light. Warm sunshine balances cool indoor corridor shadows in a lively vertical candid composition enhanced with gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.89,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open wooden hallway window showing lush green treetops",
+        "caption": "tall sunlit wooden corridor window",
         "bbox": [
-          0.06,
-          0.04,
-          0.66,
-          0.38
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "warm sunlit lacquered wooden windowsill",
+        "caption": "varnished timber window frame",
         "bbox": [
-          0.56,
-          0.04,
-          0.82,
-          0.68
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "polished strip hallway floor stretching into perspective",
+        "caption": "glowing waxed corridor baseboard",
         "bbox": [
           0.66,
-          0.56,
-          0.98,
-          0.96
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "gleaming polished hardwood floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

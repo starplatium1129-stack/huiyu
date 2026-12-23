@@ -1,46 +1,55 @@
 {
   "kind": "blueprint",
   "id": "chizuru_aquarium_turning_smile",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1875,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "chizuru_aquarium_turning_smile",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 水族馆观景廊的回眸牵手",
+    "title": "水原千鹤 · 水族馆观景廊的回眸浅笑",
     "category": "假期出行",
     "outfitId": "summer_aquarium_offshoulder",
     "description": "在水族馆干燥的浅灰瓷砖观景廊里，中性白色顶灯照亮千鹤的侧颜。厚玻璃与金属窗框清楚隔开游客和水槽，鱼群只在玻璃后游动。她回过身来，轻握住你的手，温柔地示意你跟上。",
-    "action": "站在玻璃外的干燥观景廊回头，轻握画外同伴的手",
-    "location": "水族馆干燥观景走廊，巨大玻璃水族箱外侧",
+    "action": "她轻倚在干燥观景廊的黑色金属栏杆旁，一手轻搭冰凉护栏，微转过头唇角扬起温柔浅笑，目光柔和地望向玻璃水槽内游动的湛蓝鱼群。",
+    "location": "水族馆干燥观景走廊、巨大玻璃水族箱外侧",
     "timeOfDay": "白天",
     "mood": "浪漫依恋",
     "lighting": "neutral white LED gallery lighting, balanced daylight, natural skin tones",
-    "camera": "cowboy shot, over-the-shoulder three-quarter view, slightly low angle, turning back",
+    "camera": "宽幅横向室内抓拍，人物居于画面右侧，左侧延展幽蓝发光的巨型水族玻璃幕墙、游弋鱼影与光滑反光地面，梦幻通透。",
     "promptTokens": [
-      "aquarium viewing corridor",
-      "indoors",
-      "dry light grey tiled floor",
-      "standing outside fish tank",
-      "large clear glass wall",
-      "metal window frames",
-      "handrail",
-      "fish behind glass",
-      "white ceiling",
-      "neutral white LED light",
-      "balanced colors",
-      "natural skin tone",
-      "turning back",
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on railing",
+      "hand on bar",
+      "looking sideways",
       "gentle smile",
-      "holding hands with viewer",
-      "interlocked fingers",
-      "hand in foreground",
-      "cowboy shot",
-      "over-the-shoulder",
-      "three-quarter view",
-      "slightly low angle",
-      "looking back"
+      "warm expression",
+      "aquarium gallery",
+      "glass tank",
+      "swimming fish",
+      "coral rock",
+      "blue glow",
+      "caustic ripples",
+      "polished floor",
+      "dry walkway",
+      "dim ceiling light",
+      "indoor",
+      "daytime",
+      "cool cyan light",
+      "subtle warm bounce",
+      "serene contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "clear water reflection",
+      "dreamy mood",
+      "natural grain"
     ],
     "sceneTags": [
       "aquarium",
@@ -57,7 +66,7 @@
       "low_angle",
       "looking_back"
     ],
-    "promptProse": "Captured from a slightly low over-the-shoulder three-quarter perspective along the public aquarium viewing corridor, Chizuru stands on dry light-grey tiles outside the glass tanks. Neutral white LED ceiling lights keep her skin and clothes naturally colored as fish glide behind clearly framed panels, while she turns back with a gentle smile and interlocks fingers with the viewer's hand.",
+    "promptProse": "She leans gracefully beside the matte black rail along the dry viewing gallery, resting one calm hand smoothly on the cool metal bar while she turns her shoulder sideways to watch gliding fish behind the thick acrylic panel with a gentle smile. Deep azure illumination floods out across dark polished terrazzo flooring, tracing shimmering caustic ripples across her quiet corner. Massive curving aquarium glass fills the left wall where slender schools of silver fish drift past coral boulders. Overhead ceiling fixtures stay dimmed to faint warm pinpoints guiding the curved walkway into distant shadow. Cool luminous cyan water glow balances subtle warm ambient bounce along the hallway railing, shot in candid wide framing with a shallow depth of field.",
     "negativeTokens": [
       "underwater",
       "submerged",
@@ -73,10 +82,45 @@
       "monochrome",
       "color cast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Seen from a slightly low over-the-shoulder three-quarter angle on dry light-grey tiles in the public aquarium corridor, Chizuru holds the viewer's hand in the foreground and looks back with a gentle smile. Neutral white LED ceiling lights keep her skin and clothes naturally colored while fish swim behind framed clear glass panels."
+    "animaCaption": "A candid wide horizontal photograph shows her resting lightly against a matte viewing rail inside a quiet aquarium gallery, one hand steady on the bar while she turns slightly with a warm, gentle smile toward luminous blue water. Towering acrylic glass encloses schools of silver fish gliding peacefully past pale coral shelves across the left side. Shimmering caustic light ripples reflect delicately off the dark polished corridor floor. Rich cyan underwater glow contrasts subtly with warm dim ceiling pinpoints, leaving a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering curved acrylic aquarium wall illuminated vivid translucent cyan",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glossy dark terrazzo floor reflecting soft rippling underwater light",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dim recessed warm corridor ceiling pinlight guiding quiet passage",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_r18_bunk_late",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 724,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "盘腿坐在舱室窄床边缘，背靠冰凉的金属舱壁，一手轻揉发涩的眼角，另一手搭在膝旁摊开的简报文件夹上，神色疲惫地垂眸望着纸页。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高角度斜侧俯拍，捕捉狭窄舱室的包裹感与静谧疲惫。",
+    "camera": "竖屏居中低光科幻抓拍，冷青壁灯衬托深夜独处疲惫感",
     "category": "成人",
     "characterId": "perlica_arknights",
     "description": "深夜的私人舱室只留下一盏琥珀色壁灯，她盘腿坐在铺着柔软床单的窄床上揉着眼角，身旁散落着待阅的纸质简报与凉透的马克杯。",
@@ -23,39 +23,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bunk_shirt_shorts",
-    "promptProse": "She sits cross-legged on a recessed bunk bed in a cabin, leaning her back against the paneled bulkhead wall as one hand rubs her tired eye and the other rests beside an open briefing folder, her downcast gaze fixed on the printed pages. On the firm mattress around her lie a folded dark quilt, a slim tablet dimmed to brightness, and a clipped metal pen. Clutter gathers on the shelf, including a half-empty ceramic mug, a small pill organizer, and a tangled charging cable coiled beside an analog timer. On the left a reinforced storage locker frames recessed indicator LEDs, while on the right a bulkhead desk holds stacked dossiers, and behind her a small frosted porthole glows with faint midnight blue light. Amber sconce warmth pools across cool steel shadows as dust drifts past the glowing screen, from a candid elevated angle.",
+    "promptProse": "She sits cross-legged along the narrow edge of a cabin bunk leaning back against cool brushed bulkhead metal, one hand gently rubbing her tired eye corner while the other rests softly over an open briefing folder with lowered gaze. Overhead, dim recessed cyan bunk strip lighting grazes quiet composite ceiling panels fading into dark cabin shadow. Minimalist metallic paneling encloses both narrow margins calmly without visual distraction. Along the lower edge, crisp cream briefing pages meet dark woven blanket creases beside the slim aluminum bunk rail. Cool desaturated slate light contrasts faintly with warm bedside indicator glow in an intimate vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sci-fi private cabin",
-      "sitting cross-legged on bunk",
-      "leaning on bulkhead wall",
-      "off-camera gaze",
-      "rubbing tired eye",
-      "downcast gaze",
-      "open briefing folder",
-      "folded dark quilt",
-      "dimmed slim tablet",
-      "metal pen",
-      "bolted bedside shelf",
-      "ceramic mug",
-      "coiled charging cable",
-      "analog timer",
-      "storage locker",
-      "indicator LED lights",
-      "narrow bulkhead desk",
-      "stacked dossiers",
-      "frosted porthole",
-      "midnight blue glow",
-      "amber wall sconce",
-      "warm cool contrast",
-      "late night fatigue",
-      "quiet intimate mood",
-      "candid elevated angle",
-      "three-quarter view",
-      "floating dust",
-      "metal panel texture",
-      "cinematic lighting"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "sci-fi cabin",
+      "late night",
+      "narrow bunk",
+      "metal bulkhead",
+      "briefing folder",
+      "open documents",
+      "aluminum rail",
+      "recessed light strip",
+      "dark blanket",
+      "sitting cross-legged",
+      "rubbing eye",
+      "looking down",
+      "tired calm",
+      "cool cyan glow",
+      "deep cabin shadow",
+      "shallow depth of field",
+      "quiet fatigue",
+      "minimalist room",
+      "soft light",
+      "candid framing",
+      "brushed metal",
+      "late shift",
+      "intimate solitude",
+      "calm pause",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "quarters",
@@ -66,39 +68,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "佩丽卡 · 深夜舱室的微光小憩",
-    "animaCaption": "She sits cross-legged on a recessed bunk inside a compact futuristic cabin, leaning against the bulkhead while rubbing one eye and resting her other hand beside an open briefing folder. Nearby on the mattress are a folded quilt, a dimmed tablet, and a metal pen. The bedside shelf holds a ceramic mug, a small organizer, and a coiled charging cable. A storage locker with indicator LEDs sits left, a narrow desk sits right, and a frosted porthole glows midnight blue behind her. Warm amber sconce light contrasts cool steel shadows in a candid elevated angled view.",
+    "animaCaption": "She sits cross-legged against cool brushed metal walls inside a dim private vessel cabin late at night, rubbing one tired eye gently while keeping her other hand on an open briefing folder. Faint recessed cyan light strips wash across dark overhead panels, enclosing the narrow sleeping berth quietly. Crisp printed sheets and the aluminum bunk rail anchor the lower edge cleanly. Cool nocturnal sci-fi blues contrast delicately with tired stillness in a softly blurred vertical portrait.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.68
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open briefing folder and dimmed tablet",
+        "caption": "brushed matte bulkhead wall lit faintly by cool recessed bunk strip",
         "bbox": [
-          0.58,
-          0.42,
-          0.9,
-          0.78
-        ]
-      },
-      {
-        "caption": "bedside shelf with mug and coiled cable",
-        "bbox": [
-          0.34,
-          0.68,
-          0.72,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "frosted porthole with midnight blue glow",
+        "caption": "open briefing folder resting flat across dark bunk blanket",
         "bbox": [
-          0.12,
-          0.06,
-          0.42,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "narrow aluminum bunk rail gleaming softly in low night light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

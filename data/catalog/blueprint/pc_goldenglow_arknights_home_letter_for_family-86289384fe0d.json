@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_goldenglow_arknights_home_letter_for_family",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3936,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_goldenglow_arknights_home_letter_for_family",
     "characterId": "goldenglow_arknights",
@@ -80,28 +80,28 @@
       {
         "caption": "folded envelope",
         "bbox": [
-          0.58,
-          0.44,
-          0.78,
-          0.66
+          0.6,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "potted succulents",
         "bbox": [
-          0.22,
-          0.08,
-          0.54,
+          0.2,
+          0.01,
+          0.58,
           0.28
         ]
       },
       {
         "caption": "porcelain teacup",
         "bbox": [
-          0.46,
-          0.7,
-          0.7,
-          0.86
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       }
     ]

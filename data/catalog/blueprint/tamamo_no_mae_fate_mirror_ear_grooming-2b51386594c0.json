@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_mirror_ear_grooming",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19125,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_mirror_ear_grooming",
     "characterId": "tamamo_no_mae_fate",
     "title": "玉藻前 · 梳妆铜镜前轻理狐尾",
     "category": "亲密时刻",
     "action": "跪坐于古典漆木梳妆镜前低头轻梳蓬松尾毛，烛光映照镜面",
-    "location": "candlelit classical Japanese wooden bedroom vanity",
+    "location": "烛光微明的古典日式木造卧房梳妆镜前",
     "timeOfDay": "深夜",
     "lighting": "warm swaying candlelight reflected in bronze mirror against cool shadowed shoji screens",
-    "camera": "angled side three-quarter wide shot, candid intimate framing, shallow depth of field，宽画幅",
+    "camera": "竖屏略侧俯拍抓拍，漆木铜镜与烛光营造温润古雅景深",
     "mood": "intimate, tranquil, nostalgic",
     "adult": false,
     "sampleRating": "R15",
@@ -23,7 +23,7 @@
     "animaStyleHint": "moody_night_scene",
     "description": "古典和风木造寝室内烛火轻轻摇曳，漆木梳妆台前摆着青铜圆镜。她跪坐在软垫上微微低头，手持细齿木梳轻柔梳理蓬松尾毛，暖光映亮镜面。",
     "outfitId": "fox_silk_negligee",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -38,77 +38,80 @@
       "r15"
     ],
     "promptTokens": [
-      "kneeling on cushion",
-      "holding wooden comb",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "japanese bedroom",
+      "traditional room",
+      "night",
+      "candlelight",
+      "mirror",
+      "bronze mirror",
+      "lacquered vanity",
+      "kneeling",
+      "grooming tail",
+      "fluffy tail",
       "looking down",
-      "off-camera gaze",
-      "black-lacquered vanity",
-      "round bronze mirror",
-      "brass candle stand",
-      "flickering candlelight",
-      "ceramic oil jar",
-      "folded linen cloth",
-      "melted tallow drips",
-      "woven floor cushion",
-      "tatami floor",
-      "sliding shoji screens",
-      "cedar wooden shelves",
-      "lacquered storage boxes",
-      "antique Japanese bedroom",
-      "warm amber light",
-      "cool moonlit shadows",
-      "warm cool contrast",
-      "mirror reflection",
-      "dusty wood grain",
-      "angled perspective",
-      "three-quarter view",
-      "candid wide shot",
+      "looking away",
+      "calm expression",
+      "shoji screen",
+      "cedar ceiling",
+      "tatami mat",
+      "candle holder",
+      "vanity box",
+      "incense burner",
+      "amber glow",
+      "warm shadows",
+      "classical",
+      "intimate",
+      "candid",
       "shallow depth of field",
-      "tranquil intimate mood",
-      "soft trembling shadows"
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "straw hat",
       "bikini",
       "armor"
     ],
-    "promptProse": "She kneels gently on a woven floor cushion in front of a low black-lacquered Japanese vanity, bowing her head slightly while guiding a fine-toothed wooden comb carefully beside her side. A polished round bronze mirror, a small brass candle holder with melting tallow, and a ceramic jar of camellia oil rest together on the gleaming tabletop. Subtle lived-in details include a folded linen cloth draped by the tray, several stray white hairs near the comb edge, and faint dust gleaming along the lacquered drawers. Closed sliding shoji screens tinted pale blue by moonlight line the left wall, while shadowed cedar shelving holding stacked boxes anchors the far right corner. Warm flickering candle glow contrasts intimately with cool night shadows as shadows tremble gently across the mirror in an angled three-quarter wide shot.",
-    "animaCaption": "She kneels on a woven cushion before a low black-lacquered vanity, bowing her head slightly while slowly drawing a fine-toothed wooden comb downward. A round bronze mirror, brass candle stand, and ceramic oil jar occupy the lacquered tabletop. A folded linen cloth, tallow drips, and softly gleaming dust enrich the quiet antique corner. Moonlit shoji screens close off the left side, while cedar shelves and storage boxes fade into shade on the right. Warm amber candlelight flickers against cool night shadows in an angled three-quarter candid wide shot.",
+    "promptProse": "She kneels serenely before the antique lacquered dressing mirror, brushing smoothly along her fluffy tail with relaxed fingertips while lowering her gentle gaze toward the glowing brass reflection. Overhead, warm cedar ceiling slats soften quiet shoji lattice shadows washed gently by flickering amber candlelight. Dim wooden wall niches shelter delicate ceramic incense burners tucked peacefully beside shadowed folding screens. Beneath her folded knees, fine woven tatami edging meets a lacquered wooden vanity box holding tiny ivory combs resting near tall candleholders. Warm golden candle glow contrasts cool shadowed timber corners in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels gracefully beside a traditional lacquered vanity, grooming her soft fluffy tail carefully while gazing downward toward warm flickering reflections inside the rounded bronze mirror. Quiet cedar beams and translucent shoji frames hover softly across the upper room. Neat wooden cosmetics boxes and glowing candle stands anchor the woven tatami matting cleanly below. Warm amber candlelight balances soft shadowed wood grain inside this serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.9,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "black-lacquered vanity table with bronze mirror and candle",
+        "caption": "warm cedar ceiling beams above glowing shoji lattice",
         "bbox": [
-          0.22,
-          0.08,
-          0.86,
-          0.33
-        ]
-      },
-      {
-        "caption": "moonlit sliding shoji screens along left wall",
-        "bbox": [
+          0.01,
           0.04,
-          0,
-          0.64,
-          0.22
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "cedar shelving holding stacked wooden storage boxes",
+        "caption": "lacquered wooden vanity tray lit by tall candleholders",
         "bbox": [
-          0.14,
-          0.72,
-          0.88,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "woven tatami matting edged cleanly in dark border trim",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

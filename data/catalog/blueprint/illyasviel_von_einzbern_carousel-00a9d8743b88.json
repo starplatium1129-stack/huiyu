@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_carousel",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 164,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_carousel",
     "title": "伊莉雅丝菲尔 · 旋转木马",
@@ -79,28 +79,28 @@
       {
         "caption": "a sculpted white carousel horse with gilded floral trim",
         "bbox": [
-          0.5,
-          0.22,
-          0.88,
-          0.72
+          0.57,
+          0.01,
+          0.97,
+          0.29
         ]
       },
       {
         "caption": "warm glowing carnival festoon bulbs along the canopy rim",
         "bbox": [
-          0.06,
-          0.08,
-          0.24,
-          0.9
+          0.01,
+          0.03,
+          0.13,
+          0.97
         ]
       },
       {
         "caption": "a distant Ferris wheel silhouette against bright sky",
         "bbox": [
-          0.22,
-          0.76,
-          0.56,
-          0.96
+          0.15,
+          0.67,
+          0.55,
+          0.99
         ]
       }
     ]

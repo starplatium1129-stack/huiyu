@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_simulator",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 200,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "negativeTokens": [
       "injured bodies"
     ],
     "id": "mash_kyrielight_simulator",
-    "title": "玛修 · 模拟战斗",
+    "title": "玛修 · 模拟训练室的低位防御",
     "category": "近未来",
     "characterId": "mash_kyrielight",
     "description": "迦勒底模拟训练室的虚拟战场里，玛修举起圆桌型大盾挡在队友身前，装甲裙的菱形镂空处渗出微光，紫瞳燃着战意——「交给我吧，前辈的后背，由我来守护！」",
-    "location": "迦勒底模拟训练室",
-    "action": "单膝稳住低位防御姿势，将大盾挡在训练队友身前",
+    "location": "高科技模拟训练室平台",
+    "action": "单膝稳稳跪地压低重心，双手牢牢抵住巨大金属盾牌内侧侧目戒备",
     "timeOfDay": "白天",
     "lighting": "模拟全息光",
-    "camera": "full-body shot, low angle",
+    "camera": "横向广角科幻景，人物居左低姿抵盾，右侧洁净模拟大厅与冷光网格延展",
     "mood": "坚毅可靠",
     "sceneTags": [
       "training_simulator",
@@ -32,24 +32,80 @@
       "holographic_light",
       "full_body"
     ],
-    "promptProse": "Mash drops to one knee in her dark training armor, raising the round cross shield between the incoming blue arcs and her teammate. Just behind her right shoulder, the trainee with cropped dark hair and an olive field jacket crouches, their face and upper body clear past the shield rim. A low, full-body view includes both figures against the simulator grid.",
+    "promptProse": "She drops sharply onto one steadied knee across the polished training floor, bracing both braced forearms firmly against the heavy matte shield resting solidly on the ground while turning her resolute gaze cautiously aside. Crisp interlocking white hexagonal composite deck plates show subtle worn scuff marks from repeated combat drills. Bright cyan holographic gridlines drift gently up through clean minimalist simulator pylons across the hall. High curved metallic ceiling trusses stretch symmetrically into cool pale atmospheric distance. Warm subtle amber floor beacon notes balance cool clinical simulator glow in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "2people",
-      "cross-shaped shield",
+      "training room",
       "kneeling",
-      "defending",
+      "heavy shield",
+      "bracing shield",
+      "hexagonal floor",
       "holographic grid",
-      "blue energy",
-      "full body",
-      "shielding",
-      "teammate",
-      "sunlight",
-      "soft lighting"
+      "cyan glow",
+      "futuristic hall",
+      "resolute gaze",
+      "low stance",
+      "steel ceiling",
+      "clean architecture",
+      "scuffed tiles",
+      "focused mood",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_shield_training_armor",
     "coverageTags": [],
     "compositionIntent": "group",
-    "animaCaption": "Pink-haired Mash kneels in front with the round cross shield. Just behind her right shoulder, a short dark-haired trainee in an olive field jacket braces against the blue energy arcs."
+    "animaCaption": "A determined woman kneels low on one knee across a sleek futuristic training room floor, supporting a massive matte metallic shield resting solidly on the deck while looking sharply off toward the distant horizon. Geometric cyan grid pillars and white hexagonal floor tiles stretch widely across the right half of the horizontal space. Vaulted steel ceiling panels glow cleanly under linear cool light above soft reflective surfaces. Subtle warm floor accents contrast cleanly with crisp cool cyan simulator light and shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimalist geometric holographic training pillar glowing softly cyan blue",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "sleek white hexagonal composite deck floor reflecting soft ambient light",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "high vaulted steel simulator ceiling lined with linear cool white strips",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

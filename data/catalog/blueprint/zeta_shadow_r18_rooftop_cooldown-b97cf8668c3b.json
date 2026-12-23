@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_rooftop_cooldown",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2829,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zeta_shadow_r18_rooftop_cooldown",
     "characterId": "zeta_shadow",
@@ -12,12 +12,12 @@
     "title": "泽塔 · 夏夜屋顶边缘的晚风乘凉",
     "category": "谍报秘辛",
     "description": "夏夜凉风习习的石质屋顶边缘，她蹲坐在通风矮墙阴影里，望向远方霓虹点缀的静寂城区灯火。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "夏夜据点石质屋顶女儿墙阴影",
     "action": "安静地蹲坐在屋顶矮墙内侧阴影中，双臂交叠轻搭石沿，微仰头享受拂面而来的清爽夜风",
     "timeOfDay": "夏夜",
     "lighting": "清冷银色月辉勾勒出屋顶轮廓与金属栏杆，远处城市灯火染红低垂夜云",
-    "camera": "低角度斜向远景构图，突出夏夜开阔与隐秘感",
+    "camera": "竖屏低角度斜向远景构图，突出夏夜开阔与隐秘感",
     "mood": "慵懒惬意、神秘静寂",
     "sceneTags": [
       "rooftop",
@@ -27,36 +27,38 @@
       "tail",
       "moonlight"
     ],
-    "promptProse": "She crouches effortlessly atop a cool shadowed concrete ledge along a quiet rooftop parapet, folding her arms over the stone coping while gazing off-camera across the sleeping city skyline. The weathered stone railing, a humming steel ventilation unit, and a small glass water bottle resting beside her anchor the foreground. Small rooftop details include scattered windblown leaves, faint puddle rings drying near a floor drain, and coiled utility conduit running along the ledge. To the left drop shadowed terracotta gables toward narrow alleyways, to the right rise dark water towers against the starry sky, and behind her yawns the dimly lit roof access hatch. Cool silver moonlight cuts sharply against distant amber streetlamp haze as gentle summer gusts stir dry leaves, framed from a candid low diagonal wide angle.",
+    "promptProse": "She crouches relaxed deep inside the shadowed inner edge of a stone rooftop parapet, folding both arms comfortably atop the cool ledge while tilting her chin gently upward into crisp summer night breezes. Far overhead, an expansive velvet sky glitters richly with faint starfields arching effortlessly across quiet summer air. Along the right flank, scattered glowing town lights twinkle softly far beyond dark rolling silhouettes above rough weathered stone coping. Beneath her, flat dark rooftop concrete absorbs silent deep shadows offering cool hidden refuge from the warm night. Cool breezy midnight blues soften warm distant town lights in a liberating vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "crouching on ledge",
-      "arms on stone coping",
-      "off-camera gaze",
-      "looking at skyline",
-      "rooftop at night",
-      "stone parapet",
-      "steel ventilation unit",
-      "glass water bottle",
-      "windblown leaves",
-      "utility conduit",
-      "drying puddle",
-      "terracotta gables",
-      "water towers",
-      "roof access hatch",
-      "starry night sky",
-      "distant city lights",
-      "silver moonlight",
-      "amber streetlamp haze",
-      "summer breeze",
-      "cool shadows",
-      "quiet solitude",
-      "mysterious calm",
-      "low diagonal angle",
-      "wide environmental framing",
-      "candid composition",
-      "depth of field",
-      "cinematic night",
-      "atmospheric perspective"
+      "1girl",
+      "solo",
+      "crouching",
+      "sitting",
+      "arms on wall",
+      "looking up",
+      "relaxed",
+      "peaceful",
+      "outdoor",
+      "rooftop",
+      "summer night",
+      "night",
+      "starry sky",
+      "parapet wall",
+      "stone ledge",
+      "distant lights",
+      "town view",
+      "concrete roof",
+      "deep shadow",
+      "cool breeze",
+      "indigo sky",
+      "quiet",
+      "hidden",
+      "open sky",
+      "calm",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -69,39 +71,48 @@
       "bodysuit pull"
     ],
     "nsfwProse": "",
-    "animaCaption": "She crouches quietly on a shadowed rooftop parapet ledge, folding her arms along the stone coping while gazing off-camera across the night skyline. The weathered railing, steel ventilation unit, and small glass bottle anchor the foreground. Windblown leaves, drying puddles, and utility conduit add texture. Terracotta gables fall away left, water towers silhouette right, and a roof hatch sits behind. Silver moonlight contrasts with distant amber city haze as summer breeze moves leaves, shot from a low diagonal wide angle.",
+    "animaCaption": "She sits crouching peacefully in the cool shadow of a stone rooftop wall on a quiet summer night, resting crossed arms lightly along the ledge while lifting her face toward fresh evening breeze. Vast starry sky opens brightly across the upper margin overhead. Distant town lights and weathered stone coping line the right flank above dark flat rooftop concrete below. Crisp cool night air softens tiny warm city sparkles in a serene vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.9,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "steel ventilation unit on roof deck",
+        "caption": "vast clear summer midnight sky dusted densely with glowing distant stars",
         "bbox": [
-          0.46,
+          0.01,
           0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "distant twinkling town rooftop lights shimmering faintly beneath dark hills",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered pale concrete parapet coping stones cooled by midnight breeze",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "shadowed flat stone rooftop deck bordered quietly by crisp parapet shadows",
+        "bbox": [
           0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "distant night skyline and city glow",
-        "bbox": [
-          0.16,
-          0.64,
-          0.56,
-          0.96
-        ]
-      },
-      {
-        "caption": "weathered stone parapet ledge",
-        "bbox": [
-          0.64,
-          0.52,
-          0.94,
-          0.94
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

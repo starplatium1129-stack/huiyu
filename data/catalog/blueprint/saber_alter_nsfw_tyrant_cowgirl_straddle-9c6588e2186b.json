@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_tyrant_cowgirl_straddle",
-  "revision": 11,
+  "revision": 13,
   "sortOrder": 229,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "saber_alter_nsfw_tyrant_cowgirl_straddle",
-    "title": "黑呆 · 暴君骑士王的狂热主控骑乘",
+    "title": "黑呆 · 深夜寝殿软榻的孤高静坐",
     "category": "主控骑乘",
     "characterId": "artoria_pendragon_alter",
     "description": "奢华的软垫床榻上，黑呆浑身汗水淋漓，全裸跨坐在你的腰跨之上。她身体笔直，双手霸道地按在你的双肩上，腰臀以近乎野蛮的频率上下起伏骑乘，主导着每一次沉重到底的吞吐。沉甸甸的玉乳随动作剧烈颠簸晃荡，粉嫩乳尖在微光下拉扯出极具冲击力的视觉张力。她低头俯身凑在你的唇边狠狠咬吻，暗金眼眸泛着疯狂的占有欲——「你是我的……身心、灵魂，甚至连每一滴汗水……全都是本王的私有物！」",
     "location": "私密寝宫深色软榻正中央",
-    "action": "全裸跨坐腰间疯狂起伏主导骑乘，双手按住肩膀，俯身咬吻，眼神炽热霸道",
+    "action": "端正斜坐在深色软榻边缘，单手轻抵厚实绒面靠枕，垂下眼帘凝望地毯上的冷月光斑。",
     "timeOfDay": "深夜",
     "lighting": "昏暗壁灯映照出汗湿滑腻的雪白身躯",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "竖屏平视偏侧构图，左侧展开石砌拱门与冷冽月色，浅景深虚化。",
     "mood": "狂野占有",
     "sceneTags": [
       "bedroom",
@@ -30,26 +30,41 @@
       "dominant",
       "heavy_blush"
     ],
-    "promptProse": "On a dark silk bed inside a private chamber, a completely nude and sweat-slicked Saber Alter rides her partner in a dominant cowgirl position, both hands pinning his shoulders. Bending down to kiss him fiercely with possessive golden eyes, she is illuminated from below by a dim warm wall lamp in first-person view.",
+    "promptProse": "She sits poised sideways along the edge of the dark cushioned daybed, bracing one calm palm firmly against a thick velvet bolster while lowering her gaze toward moonlight pools across the floor. High above the stately private chamber, soaring stone archways reveal a frigid indigo night sky veiled behind drifting pale clouds. Along the middle left edge, a massive carved stone pillar drops silently into deep midnight gloom streaked weakly by silver light. Lower down near the left base, thick charcoal carpet catches crisp rectangular patches of glowing moonlight in hushed symmetry. Cool glacial moonlight balances muted charcoal shadows inside a regal vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "hands on another's shoulders",
-      "leaning forward",
-      "kissing",
-      "bed",
-      "silk sheets",
-      "dim wall lamp",
-      "warm light",
-      "from below",
-      "pov",
-      "cowboy shot"
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "stone chamber",
+      "palace",
+      "midnight",
+      "night",
+      "daybed",
+      "sitting on edge",
+      "velvet bolster",
+      "looking down",
+      "composed",
+      "regal",
+      "stone archway",
+      "gothic arch",
+      "carved pillar",
+      "moonlight",
+      "charcoal carpet",
+      "silver light",
+      "cool shadows",
+      "dim lighting",
+      "solitude",
+      "quiet",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "dramatic light",
+      "stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -72,6 +87,50 @@
     ],
     "nsfwProse": "She is completely nude and slick with sweat, riding her partner hard with both hands pinning his shoulders as she bends down to claim his lips.",
     "compositionIntent": "group",
-    "animaCaption": "Nude and sweat-slicked on dark silk sheets, she rides astride the viewer with both hands pinning their shoulders and leans down into a fierce possessive kiss. Dim warm wall lamplight traces the sheen along her pale skin."
+    "animaCaption": "She sits composed on the edge of a dark daybed inside a quiet stone chamber, pressing one palm lightly onto a velvet bolster while looking down at moonlight patches on the carpet. Overhead, a soaring stone archway frames the pale midnight sky. To the left, a dark carved pillar rises above deep charcoal carpet lit softly by cool silver patches below. Frigid silver moonlight balances deep quiet shadows in a vertical candid angle with shallow depth of field. Clean architectural stone lines frame her stillness with regal, understated restraint.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "soaring gothic stone archway bathed in pale moonlight",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark carved stone pillar rising from midnight shadows",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "plush obsidian velvet bolster resting on wooden frame",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "deep charcoal woven carpet patched with silver moonlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

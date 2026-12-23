@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_confessional_pew_bent",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 238,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "jeanne_nsfw_confessional_pew_bent",
     "title": "圣女贞德 · 彩窗下的静默祈祷",
@@ -12,10 +12,10 @@
     "characterId": "jeanne_d_arc",
     "description": "深夜幽静的古典教堂内，她端坐在厚重橡木长椅上双手十指轻扣，安静垂首望向彩窗投下的斑斓光影。",
     "location": "彩绘玻璃窗透光的古典教堂橡木长椅前",
-    "action": "端坐于光滑的橡木祈祷长椅上，双手轻叠在身前木栏边缘，静默低眉望向地上流淌的彩窗光斑。",
+    "action": "端坐于光滑的橡木祈祷长椅上，双手轻叠在身前木栏边缘，静默低眉望向地上流淌的彩窗光斑",
     "timeOfDay": "深夜",
     "lighting": "幽蓝月光穿透高耸彩色玻璃洒下红蓝金斑斓光束，圣坛远处烛光摇曳泛暖",
-    "camera": "微低斜侧视角，沿一排排长椅拉出庄重纵深",
+    "camera": "竖屏微低斜侧视角，沿一排排长椅与高耸拱窗拉出庄重纵深",
     "mood": "神圣、肃穆、深夜独处祈祷时的安详纯净",
     "sceneTags": [
       "church",
@@ -27,43 +27,46 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She sits serenely on a dark polished oak church pew inside a quiet vaulted sanctuary, folding her hands on the wooden rail while gazing down at colored light across the stone floor. A small weathered hymnal bound in dark leather, a slim brass bookmark ribbon, and flickering beeswax votive candles on an iron stand anchor the aisle. Faint wax drips along the stone base, subtle wood-grain scuffs, a stray dried olive sprig, and worn velvet kneeling cushions add solemn authenticity. On the left soaring stained-glass lancets spill rich sapphire and amber shafts across flagstones, on the right carved confessional woodwork fades into velvety gloom, and in the background distant altar tapers glow softly beneath towering Gothic arches. Cool nocturnal stained-glass light contrasts richly with warm trembling candlelight as thin wisps of incense smoke drift quietly upward, shot from a candid angled perspective.",
+    "promptProse": "She sits composed upon a smooth oak prayer bench, folding both hands gently along the wooden rail before her while lowering her gaze toward drifting pools of colored light. Far overhead, a towering stained glass window radiates luminous ruby, cobalt, and golden beams across vaulted stone. To her left, a fluted limestone pillar catches crisp angled streaks from the afternoon sun. To her right, ordered rows of dark wooden pews march back toward cool dim chapel shadows above patterned flagstone tiles below. Rich stained glass warmth balances hushed slate stone in a solemn vertical candid perspective with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting on church pew",
+      "1girl",
+      "solo",
+      "sitting",
       "folded hands",
-      "looking downward",
-      "off-camera gaze",
-      "serene peaceful expression",
-      "gothic cathedral interior",
-      "oak wooden pew",
-      "leather-bound hymnal",
-      "brass ribbon bookmark",
-      "iron candle stand",
-      "flickering votive candles",
-      "velvet kneeling cushion",
+      "looking down",
+      "serene",
+      "quiet",
+      "indoor",
+      "cathedral",
+      "chapel",
+      "oak pew",
+      "wooden rail",
+      "stained glass",
+      "rose window",
+      "colored light",
+      "sunbeams",
+      "stone pillar",
       "flagstone floor",
-      "wax drips",
-      "stained-glass windows",
-      "sapphire amber light rays",
-      "carved dark woodwork",
-      "towering gothic arches",
-      "distant altar candles",
-      "quiet late night",
-      "warm candlelight contrast",
-      "cool stained-glass glow",
-      "drifting incense smoke",
-      "solemn sacred mood",
-      "candid angled framing",
+      "vaulted ceiling",
+      "afternoon",
+      "reverent",
+      "solemn",
+      "ruby glow",
+      "cobalt light",
+      "cool shadow",
       "shallow depth of field",
-      "cinematic fantasy"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -72,41 +75,50 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She sits calmly on a dark oak church pew, folding her hands lightly along the wooden rail while lowering her gaze toward pools of colored light. A leather hymnal, brass bookmark, and iron stand of flickering votive candles anchor the aisle. Wax drips, scuffed wood grain, and worn velvet kneelers enrich the quiet sanctuary. Stained-glass windows pour sapphire and amber rays on the left, carved woodwork recedes right, and distant altar candles shine under Gothic arches behind. Cool window glow meets warm candlelight and rising incense wisps from a candid angle.",
+    "animaCaption": "She sits calmly on a polished oak pew inside a grand chapel, resting her folded hands against the wooden rail with lowered eyes watching colored sunbeams across the floor. A tall glowing stained glass window dominates the high vaulted backdrop. A fluted stone column frames the left side while receding rows of pews line the right above shimmering tiled stone below. Vibrant sunlit jewel tones balance cool quiet church shadows in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [],
     "adultArtistHint": "",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.9,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "iron stand holding flickering beeswax votive candles along the left aisle",
+        "caption": "a towering stained glass rose window glowing with ruby cobalt",
         "bbox": [
-          0.42,
-          0.04,
-          0.88,
-          0.26
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "soaring stained-glass lancet windows casting glowing sapphire and amber light beams",
+        "caption": "a tall fluted limestone cathedral pillar bathed in colored light",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.34
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "weathered leather hymnal resting along the polished oak pew on the right",
+        "caption": "rows of polished dark oak pews receding into quiet nave",
         "bbox": [
-          0.58,
-          0.66,
-          0.88,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "flagstone chapel flooring streaked with shimmering amber violet patterns",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

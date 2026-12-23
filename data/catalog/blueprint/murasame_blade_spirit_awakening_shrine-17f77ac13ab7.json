@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "murasame_blade_spirit_awakening_shrine",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1119,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "双手背后微倾身从空中缓缓降下，青蓝鬼火环绕；将臣在下方握着发光断刀。",
-    "camera": "full body, low angle, descending Murasame above Masaomi holding the broken sword",
+    "action": "双臂微展在半空轻盈降落，周身环绕微弱青蓝灵火，目光清澈地望向中庭古木深处",
+    "camera": "低机位仰拍宽幅横构图，人物偏左，右侧展开参天古神木与木造大殿屋檐",
     "category": "刀灵显世",
     "characterId": "murasame",
     "coverageTags": [
@@ -20,22 +20,40 @@
     "mood": "神秘元气",
     "negativeTokens": [],
     "outfitId": "spirit_kimono",
-    "promptProse": "The green-haired sword spirit Murasame floats down in her dark frilled kimono, both hands behind her back and blue spirit flames trailing her. Below her, short-haired Masaomi looks up from the broken Murasamemaru, which he holds at chest height over his pale short-sleeved shirt. Gold morning light filters through the shrine trees.",
+    "promptProse": "Floating gently downward just above the courtyard stones, she leans lightly forward with arms poised softly behind her back, gazing serenely toward the sacred tree off to the side. Small luminous pale blue spirit wisps drift quietly around her gentle descent over swept gravel and smooth stone tiles. A massive ancient cedar rises tall along the right courtyard edge wrapped neatly in braided straw rope. Weathered timber shrine eaves rise cleanly against drifting morning clouds and filtered forest sun. Warm morning sunbeams contrast with cool cyan spirit embers across a candid wide frame with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
       "floating",
-      "hands behind back",
-      "spirit fire",
-      "broken sword",
-      "shrine",
-      "morning",
       "descending",
-      "blue spirit flames",
-      "golden light",
-      "arichi masaomi"
+      "shrine",
+      "courtyard",
+      "sacred tree",
+      "cedar",
+      "spirit flame",
+      "blue fire",
+      "stone path",
+      "wooden eaves",
+      "morning",
+      "sunlight",
+      "clouds",
+      "outdoor",
+      "mystical",
+      "warm light",
+      "cool cyan",
+      "looking away",
+      "serene",
+      "traditional",
+      "japanese architecture",
+      "glowing wisps",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shrine",
       "sacred_tree",
@@ -54,6 +72,41 @@
     "characterTokens": [
       "arichi masaomi"
     ],
-    "animaCaption": "Green-haired Murasame descends in her frilled spirit kimono with blue fire around her. Masaomi stands below in a pale short-sleeved shirt, his dark hair cropped short, holding the glowing broken blade at chest height."
+    "animaCaption": "Floating softly downward above swept shrine flagstones, she leans gently forward with arms tucked lightly behind her back while looking serenely toward the ancient courtyard tree off-frame. Pale cyan spirit wisps drift lightly in the calm air beside mossy stone lanterns. A towering sacred cedar dominates the quiet timber hall courtyard beneath bright morning sky. Warm sunlit roof eaves balance cool ethereal blue highlights in a candid horizontal wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a towering sacred cedar trunk",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a weathered stone shrine lantern",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a curved timber shrine eave",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

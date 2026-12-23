@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_sniper_dawn_vantage",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3100,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
     "id": "platinum_sniper_dawn_vantage",
     "characterId": "platinum_arknights",
@@ -12,13 +12,14 @@
     "title": "白金 · 拂晓高塔的天马视界",
     "category": "战斗高光",
     "description": "【大骑士领钟楼天台·拂晓】清晨冷风掠过卡西米尔的哥特式尖顶，白金单膝跪在天台石砌围栏后，从容拉开漆黑重弓。箭簇尖端亮起微弱的源石光晕，青蓝眼眸平静无波，锁定了数千米外的商业联合会目标。",
-    "location": "大骑士领钟楼天台",
-    "action": "单膝跪姿拉满机械重弓瞄准",
+    "location": "拂晓黎明的大骑士领钟楼天台",
+    "action": "单膝跪姿稳守高塔石栏边，双手拉满机械重弓稳稳瞄准远方天际，神情冷静锐利",
     "timeOfDay": "拂晓黎明",
     "lighting": "地平线冷蓝与薄金晨曦对冲光",
-    "camera": "仰视中远景，高耸尖顶与城市地平线为底",
+    "camera": "低机位宽幅横构图，人物偏左，右侧展开黎明金光映照的远山高塔与云海，电影景深",
     "mood": "冷静专注",
     "sceneTags": [
+      "standing",
       "kneeling",
       "holding bow",
       "aiming",
@@ -26,30 +27,82 @@
       "dawn light",
       "city skyline"
     ],
-    "promptProse": "On a gothic clocktower rooftop at chilly daybreak, Platinum kneels gracefully behind stone balustrades, pulling back a sleek high-tech compound longbow. Her silver-white straight hair and hooded cape whip dynamically in the morning gale. A glowing crystalline arrow tip illuminates her sharp, tranquil blue eyes, overlooking the sprawling skyline of Kazimierz in soft dawn mist.",
-    "animaCaption": "Kneeling behind the stone balustrade of a gothic clocktower rooftop at daybreak, she draws back a sleek compound bow with calm, intense aim. Cold dawn wind whips her hair while cool blue and pale gold light washes the misty skyline.",
+    "promptProse": "Kneeling steadily on one knee behind the carved stone parapet, she holds a sleek mechanical compound bow braced firmly at full draw with both hands, sighting calmly out toward the distant horizon off-frame. Cool granite battlements catch the first pale rim of sunrise across the quiet elevated rooftop. Vast city spires rise softly through drifting morning mist far across the right skyline. A band of luminous gold and rose stretches cleanly beneath fading deep-indigo dawn clouds. Warm breaking dawn light contrasts sharply with cool slate-blue tower shadows in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Kneeling firmly on one knee beside a carved stone roof ledge, she holds a sleek mechanical bow at steady full draw with both hands while eyeing the far skyline off-frame. Chiseled rooftop parapets frame a sweeping vista of distant spires rising through pale morning mist. Warm peach and gold dawn light breaks neatly beneath deep cool night-blue clouds overhead. Radiant sunrise rims balance cool stone shadows in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
+      "1girl",
       "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
       "kneeling",
-      "holding bow",
+      "one knee",
+      "bow",
+      "mechanical bow",
       "aiming",
-      "compound bow",
       "rooftop",
-      "gothic clocktower",
-      "dawn sky",
-      "city skyline",
-      "wind",
-      "floating hair",
-      "intense gaze",
-      "cool lighting"
+      "clock tower",
+      "stone parapet",
+      "cityscape",
+      "spires",
+      "mist",
+      "dawn",
+      "sunrise",
+      "clouds",
+      "outdoor",
+      "warm dawn",
+      "cool blue",
+      "looking away",
+      "focused",
+      "calm",
+      "elevated view",
+      "dramatic light",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "combat"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a carved granite tower parapet",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a misty distant city spire",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a glowing pale dawn cloud",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

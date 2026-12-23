@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_shop_window",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2410,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiiba_tsumugi_shop_window",
     "characterId": "shiiba_tsumugi",
@@ -78,7 +78,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "boutique glass showcase holding velvet tray and dried flowers",
+        "caption": "boutique glass showcase holding velvet tray",
         "bbox": [
           0.18,
           0.04,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "sunlit boulevard trees and distant bicycle rack",
+        "caption": "sunlit boulevard trees",
         "bbox": [
           0.18,
           0.72,

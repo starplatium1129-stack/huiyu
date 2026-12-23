@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_05",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1741,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_05",
     "title": "不知火舞 · 海滨道场的扇子与浪花",
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a lacquer box and ceramic flask beside coiled hemp rope",
+        "caption": "a lacquer box",
         "bbox": [
           0.58,
           0.08,
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "dark wooden veranda posts and hanging reed blinds",
+        "caption": "dark wooden veranda posts",
         "bbox": [
           0.02,
           0.02,

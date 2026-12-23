@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1422,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐在石砌池沿低头看水面倒影，手指轻划水面激起细涟漪",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高斜侧广角，前景木桶与水面层次分明",
+    "camera": "略高斜侧竖屏抓拍，前景木桶与水面层次分明",
     "category": "水光湿身",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -27,36 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She sits quietly along the warm tiled edge of a private bathhouse pool during late afternoon, looking down as she trails one hand gently across rippling turquoise water shrouded in soft mist. On the wet slate ledge in the foreground sit a small cedar water bucket, a neat folded linen cloth, and a frosted glass bottle of bath salts. Realistic details include beaded condensation trickling down ceramic wall tiles, tiny steam halos glowing near the drain rim, and a stray wooden ladle resting sideways. Frosted sliding glass windows glow warmly along the left, while dark slate masonry and a potted fern sit quietly in the right background. Low golden sunset beams slice through milky white steam against cool blue water shadows, captured in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "promptProse": "She sits calmly along the smooth damp stone rim of a private bath, dragging one fingertip lightly through warm water to trace delicate expanding ripples while gazing quietly downward off-camera. Above her glow dark vertical cedar wall panels catching warm coral sunset light streaming past high frosted vents. In the lower left rests a smooth round wooden rinse bucket surrounded loosely by curling white mist. Across the lower right shimmer translucent jade-tinted bath ripples reflecting faint golden dusk sparkles clearly. Warm coral-amber dusk light balances cool wet stone blues in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on pool edge",
+      "1girl",
+      "solo",
+      "sitting",
+      "trailing finger",
       "looking down",
-      "trailing fingers in water",
+      "calm expression",
       "private bathhouse",
-      "warm turquoise water",
+      "stone pool rim",
+      "wood rinse bucket",
+      "cedar wall panels",
+      "frosted vent window",
+      "coral sunset glow",
       "rising steam",
-      "tiled ledge",
-      "cedar wooden bucket",
-      "folded linen cloth",
-      "glass bath salt bottle",
-      "wooden ladle",
-      "wall condensation",
-      "water ripples",
-      "frosted glass window",
-      "dark slate masonry",
-      "potted fern",
-      "golden sunset beams",
-      "milky steam glow",
-      "cool water reflections",
-      "warm and cool contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "soft bokeh",
-      "depth of field",
-      "peaceful afternoon mood",
-      "photo background"
+      "jade bathwater",
+      "expanding ripples",
+      "dusk reflections",
+      "wet stone texture",
+      "cool blue shadows",
+      "warm evening tint",
+      "quiet dusk",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "natural grain",
+      "peaceful mood",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -83,39 +87,39 @@
       "black hairband"
     ],
     "identityProseOverride": "Kei Shirogane from Kaguya-sama: Love Is War, with silver-grey hair tied into a small bun, blue eyes and a black headband.",
-    "animaCaption": "She sits along the tiled edge of a private bathhouse pool, looking down while trailing fingers through warm misty water. A cedar bucket, a folded linen cloth, and a frosted bottle of bath salts rest across the foreground slate. Condensation beads on wall tiles, gentle water ripples, and a sideways wooden ladle add realistic texture. Glowing frosted windows line the left wall, while dark stone tiles and a potted fern anchor the right background. Golden sunset beams pierce soft steam against cool blue reflections in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated quietly along the stone edge of a steamy private bath at dusk, she trails one finger lazily through warm water watching tiny ripples expand across the surface. Warm coral sunset light filters across dark cedar wall panels high overhead. A wooden rinse bucket sits at the lower left beside clear jade-tinted ripples catching soft golden dusk glints. Warm evening light offsets cool wet stone tones inside a calm vertical candid view using shallow focus.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.86,
-      0.62
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a cedar wooden bucket beside a folded linen cloth",
+        "caption": "dark cedar bath walls lit softly by warm coral sunset light",
         "bbox": [
-          0.6,
-          0.14,
-          0.88,
-          0.34
-        ]
-      },
-      {
-        "caption": "frosted glass windows glowing with warm sunset light",
-        "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.24
-        ]
-      },
-      {
-        "caption": "a small potted green fern beside dark slate tiles",
-        "bbox": [
-          0.42,
-          0.74,
-          0.74,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "a smooth round wooden rinse bucket veiled lightly in drifting steam",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "translucent jade-tinted bathwater ripples catching faint golden dusk sparkles",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

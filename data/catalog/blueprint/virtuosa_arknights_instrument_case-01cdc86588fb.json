@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_instrument_case",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3099,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "virtuosa_arknights_instrument_case",
     "characterId": "virtuosa_arknights",
@@ -75,28 +75,28 @@
       {
         "caption": "an open velvet-lined wooden instrument case resting on a low bench",
         "bbox": [
-          0.5,
-          0.44,
-          0.82,
-          0.78
+          0.51,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall acoustic wood panels lining the left rehearsal room wall",
         "bbox": [
-          0.06,
-          0.02,
-          0.8,
+          0.03,
+          0.01,
+          0.49,
           0.26
         ]
       },
       {
         "caption": "wide sunlit practice mirrors reflecting empty chairs on the right",
         "bbox": [
-          0.12,
-          0.72,
-          0.76,
-          0.97
+          0.03,
+          0.64,
+          0.49,
+          0.99
         ]
       }
     ]

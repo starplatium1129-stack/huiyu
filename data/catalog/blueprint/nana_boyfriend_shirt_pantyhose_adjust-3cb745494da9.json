@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nana_boyfriend_shirt_pantyhose_adjust",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1775,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nana_boyfriend_shirt_pantyhose_adjust",
     "title": "娜娜 · 晨光镜旁的木凳与慌乱小插曲",
@@ -13,12 +13,12 @@
     "adult": false,
     "category": "展会纪念",
     "action": "坐在木质长凳边缘微微俯身，双手忙着抚平膝旁叠放的浅色布料，闻声略带羞恼地偏向一侧",
-    "camera": "斜侧微高广角拍摄，纳入落地镜反射与柔和晨间光影",
+    "camera": "vertical morning dressing corner angle capturing soft mirror reflections and clean wood grain",
     "lighting": "清晨金白阳光穿过百叶窗，在橡木地板和全身镜面斜切出温暖光带",
     "location": "卧房更衣角木质长凳与落地镜旁",
     "mood": "生活气息、微微慌张、清爽明亮",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "wooden_bench",
@@ -37,72 +37,74 @@
     ],
     "description": "清晨暖阳铺满安静卧房的更衣角，她坐在木质长凳边缘急忙整理手边的折叠织物，听见动静后羞恼地侧过头避开视线。",
     "promptTokens": [
-      "sitting on wooden bench",
+      "1girl",
+      "solo",
+      "sitting",
       "leaning forward",
-      "looking to the side",
+      "flustered glance",
       "looking away",
-      "floor mirror",
-      "oak dressing bench",
-      "folded linen cloth",
-      "wicker basket",
-      "ceramic tea mug",
-      "wooden comb",
-      "hairpins",
-      "soft blanket",
-      "wooden blinds",
-      "potted houseplant",
-      "open doorway",
-      "polished floorboards",
-      "striped morning sunlight",
-      "cool interior shadows",
-      "dust motes",
-      "plaster wall",
+      "wooden bench",
+      "full-length mirror",
+      "mirror reflection",
+      "folded linen",
+      "cream cotton",
       "morning light",
-      "warm reflection",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "dressing corner",
+      "honey oak",
+      "plaster wall",
+      "bright daylight",
+      "cool shadows",
+      "bedroom morning",
+      "wood grain",
+      "playful moment",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "cozy bedroom corner",
-      "natural daylight"
+      "soft focus",
+      "airy mood",
+      "crisp highlights",
+      "quiet room",
+      "natural light"
     ],
-    "promptProse": "She sits on the edge of a warm oak dressing bench beside the tall mirror, leaning slightly forward while smoothing a neatly folded linen cloth near her feet and turning her head quickly to the side. A framed floor mirror tilts against the plaster wall beside a wicker storage basket and a ceramic mug of morning tea. Two scattered hairpins, a small wooden comb, and a draped soft blanket trail slightly over the far corner of the bench. Slatted wooden blinds stripe the left wall with bright morning beams, an open doorway reveals a quiet hallway on the right, and a potted fiddle-leaf plant anchors the sunlit background corner. Crisp dawn light contrasts with cool pale shadows across polished floorboards as dust motes rise lazily, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits briskly forward along the edge of a low wooden bench, smoothing out neatly folded pale linen resting beside her knees with both hands before glancing sideways in flustered surprise. High above, a tall timber-framed mirror bounces bright morning sky radiance gently down across clean plaster walls. Along the bottom left, smooth honey-oak bench planks glow warmly with fine natural grain texture. To the lower right, a tidy stack of soft cream cotton cloth rests evenly beside quiet morning shadows. Warm crisp morning sunlight contrasts soft cool shadow reflections in a lively vertical candid angle with gentle shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits perched on a wooden dressing bench beside a floor mirror, glancing hurriedly to the side while steadying a folded linen cloth near her feet. A leaning mirror, a wicker basket, and a ceramic tea mug sit neatly across the quiet corner. Loose hairpins, a wooden comb, and a soft blanket rest rumpled along the far end of the bench. Sunlit wooden blinds line the left wall, an open doorway leads right, and a potted houseplant stands softly in the rear corner. Warm striped sunrise cuts through cool room shadows as fine dust drifts, framed in an elevated three-quarter wide shot.",
+    "animaCaption": "She leans slightly forward sitting on a narrow oak dressing bench, pressing smooth palms across folded cream linen while turning sideways with a cute flustered glance. A tall full-length wooden mirror reflects crisp morning daylight softly overhead. Polished timber grain and a tidy stack of soft white cloth frame the lower edges calmly. Bright natural warmth meets cool airy indoor shadows in a charming vertical composition featuring softly blurred room depth. Bright morning light glances cleanly off natural oak wood grain throughout the cheerful quiet corner.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.86,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall framed floor mirror leaning against the wall",
+        "caption": "tall pale wooden full-length mirror catching diffused morning window brightness",
         "bbox": [
-          0.1,
-          0.06,
-          0.86,
-          0.3
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wicker basket and folded linen cloth on the floor",
+        "caption": "sturdy honey-oak wooden bench grain glowing gently in daylight",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "ceramic tea mug resting on the side shelf",
+        "caption": "neatly folded pile of soft cream cotton linen beside the bench",
         "bbox": [
-          0.48,
-          0.72,
-          0.62,
-          0.82
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_fireworks_furisode_okawaii",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1394,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "斜坐在鸭川河畔石阶上轻摇团扇，侧首仰望金色烟花",
+    "action": "斜坐在鸭川河畔温凉的石阶上，双手轻握竹柄团扇轻倚膝前，侧首仰望夜空绽放的金色烟花",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "略低角度斜侧宽景抓拍，将烟花倒影与岸边人潮一同纳入画面，横图构图",
+    "camera": "微低角度宽画幅侧后取景，河面火光虚化，浅景深",
     "category": "夏夜花火",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -25,38 +25,39 @@
     "mood": "华丽、欢愉、夏夜微醺",
     "negativeTokens": [],
     "outfitId": "festive_furisode_kimono",
-    "promptProse": "Sitting sideways on the warm stone steps above the Kamo River, she rests one hand against the granite riser and gently waves a bamboo paper fan while looking up to the side toward bursting golden fireworks. A small cloth drawstring pouch and a half-empty cup of shaved ice rest on the step beside her in the foreground. Damp stone seams, stray paper napkins tucked near a railing post, and festival flyers clinging to the low embankment lend authentic summer-night bustle. Warm lantern-lit wooden teahouses and blurred festivalgoers line the upper promenade to the left, while wide dark water mirrors cascading gold sparks and a distant arched bridge on the right. Blazing amber firework glare cuts through deep indigo river shadows, drifting smoke trails shimmer across the sky, shot from a slightly low three-quarter candid wide angle with soft crowd depth of field.",
+    "promptProse": "She sits gracefully sideways along wide smooth stone embankment steps overlooking the river, holding a delicate bamboo-framed paper fan lightly between both hands while turning her chin skyward toward blooming golden sparks. Gentle dark currents below reflect cascading amber chrysanthemums and subtle willow branches swaying near the bank. Across the water, low wooden teahouses glow softly with warm vermilion paper lanterns lining the narrow promenade. Vast indigo summer skies hold drifting smoke wisps surrounding radiant starburst trails overhead. Dazzling golden firework radiance contrasts vividly against cool midnight river tones in a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "multiple others",
-      "crowd",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "low angle",
       "sitting",
+      "sideways pose",
+      "holding fan",
       "looking up",
-      "looking to the side",
-      "paper fan",
+      "looking away",
+      "soft smile",
+      "side profile",
       "stone steps",
-      "kyoto",
-      "kamo river",
+      "riverbank",
+      "bamboo fan",
       "fireworks",
       "golden sparks",
       "water reflection",
-      "drawstring pouch",
-      "shaved ice",
-      "paper lanterns",
+      "willow branch",
       "wooden teahouse",
-      "bridge",
-      "summer festival",
-      "night sky",
+      "paper lantern",
+      "summer night",
       "drifting smoke",
-      "festival flyers",
-      "blurred spectators",
-      "warm and cool contrast",
-      "gold and indigo",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
+      "indigo sky",
+      "amber glow",
+      "warm cool contrast",
+      "festival mood",
+      "kyoto river",
       "candid",
-      "depth of field",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "recommendedSize": "1536x960",
@@ -75,6 +76,41 @@
     "timeOfDay": "夏夜",
     "title": "四宫辉夜 · 鸭川烟花的河畔仰望",
     "compositionIntent": "group",
-    "animaCaption": "Perched sideways on the riverside stone steps, she braces one hand on the stone and waves a bamboo fan while looking upward at golden fireworks. A drawstring pouch and a shaved-ice cup sit beside her on the lower ledge. Weathered step joints, stray napkins, and fluttering festival flyers add lived-in summer crowd texture. Lantern-lit wooden buildings and blurred spectators fill the left bank, while dark water reflects sparks beneath a bridge on the right. Gold firework blooms illuminate indigo shadows through drifting smoke, framed in a slightly low candid wide angle."
+    "animaCaption": "Seated sideways on broad riverside stone steps, she rests a bamboo paper fan lightly in both hands and gazes upward toward glowing golden fireworks blooming high above. Dark ripples mirror bright amber reflections beneath swaying willow limbs bordering the tranquil quiet riverbank. Traditional wooden teahouses glow warmly with soft paper lanterns across the calm summer night water. Brilliant golden spark bursts stand out sharply against deep indigo night skies in a wide candid horizontal frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "golden firework burst",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "paper river lantern",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "swaying willow branch",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

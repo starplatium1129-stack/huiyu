@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 95,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_06",
     "title": "鸢一折纸 · 夏日祭的射击摊",
@@ -16,7 +16,7 @@
     "action": "俯身靠在夏祭射击摊木质柜台边缘，低头双手端详刚赢来的小毛绒玩偶",
     "timeOfDay": "傍晚或夜间",
     "lighting": "暖红与琥珀色纸灯笼近景照明，与远处夜空深蓝暮色形成浓郁节庆对比",
-    "camera": "略高机位四分之三广角抓拍，将奖品木架、木台与热闹祭典灯火纳入景深，横图构图",
+    "camera": "竖屏略高斜拍抓拍，奖品木架与灯笼烘托热闹祭典纵深",
     "mood": "冷静反差萌、热闹温馨",
     "sceneTags": [
       "festival",
@@ -31,40 +31,41 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She leans forward gently against the worn wooden counter of a lantern-lit summer festival shooting stall, looking down intently as she holds and examines a small newly won plush mascot with both hands. A wooden cork rifle rests neatly aligned on the scarred counter beside a small tin saucer containing two leftover cork pellets. Loose festival ticket stubs, a folded paper fan, and a small vinyl pouch sit next to the booth edge near her feet, while stray confetti clings to the damp gravel lane. Tiered wooden prize shelves crowded with boxed sweets and colorful plush dolls rise to the left, while glowing red-and-white paper lanterns guide the eye down a bustling evening lane on the right. Warm amber lantern glow contrasts sharply with deep twilight indigo as gentle evening smoke drifts past in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "promptProse": "She leans gently forward against the weathered wooden festival counter, cradling a newly won small plush charm carefully between both hands while studying it calmly downward. Overhead, rows of glowing red and cream paper lanterns sway gently along dark timber booth eaves under warm summer night skies. Along the left side, tiered wooden display shelves hold colorful boxed prizes illuminated brightly by dangling festival string bulbs. Below her forearms, scarred painted timber counter edges meet dusty gravel lit warmly by pools of golden booth light. Vibrant amber lantern glow balances cool summer indigo night in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
       "summer festival",
-      "shooting gallery stall",
-      "wooden counter",
+      "night",
+      "game stall",
       "leaning on counter",
+      "holding plush",
+      "tiny prize",
       "looking down",
-      "small plush toy",
-      "cork rifle",
-      "cork pellets",
-      "tin saucer",
-      "prize shelves",
-      "boxed sweets",
+      "looking away",
+      "calm expression",
       "paper lanterns",
-      "ticket stubs",
-      "folded paper fan",
-      "vinyl pouch",
-      "gravel lane",
-      "evening festival",
-      "warm amber light",
-      "deep indigo twilight",
-      "lantern bokeh",
-      "festive smoke",
-      "nostalgic atmosphere",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "slice of life",
+      "red lantern",
+      "wooden eaves",
+      "prize shelf",
+      "string bulbs",
+      "wooden counter",
+      "gravel ground",
+      "amber glow",
+      "indigo night",
+      "festive",
+      "nostalgic",
+      "warm bokeh",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
       "rifle in hands"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,39 +73,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans against the wooden counter of a festival shooting stall, looking down at a newly won plush toy. A neatly laid cork rifle and a tiny tin saucer of spare cork pellets rest directly on the counter in front of her. Scattered paper ticket stubs, a folded festival fan, and a small vinyl pouch near her feet bring authentic stall texture. Packed wooden prize shelves line the left side, while rows of glowing paper lanterns recede along the evening festival lane on the right. Warm amber glow contrasts against deep blue twilight in an elevated three-quarter candid wide shot.",
+    "animaCaption": "She rests forward along a wooden summer festival game stall, admiring a tiny plush prize warmly between both palms with a quiet downward glance. Glowing red and white paper lanterns swing softly across dark booth eaves overhead. Tiered prize shelves gleam brightly with dangling string bulbs along the left side. Weathered wood counters and golden gravel anchor this festive vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
+      0.19,
+      0.3,
       0.87,
-      0.62
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden cork rifle resting neatly beside a tin saucer of pellets on counter",
+        "caption": "glowing red paper lanterns strung along dark festival eaves",
         "bbox": [
-          0.6,
-          0.56,
-          0.78,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tiered wooden prize shelves packed with colorful plush toys and boxed sweets",
+        "caption": "tiered wooden stall shelves lined with colorful boxed prizes",
         "bbox": [
-          0.08,
-          0.04,
-          0.74,
-          0.3
-        ]
-      },
-      {
-        "caption": "row of glowing red and white paper lanterns hanging above festival stall",
-        "bbox": [
-          0.05,
+          0.21,
+          0.01,
           0.64,
-          0.34,
-          0.96
+          0.28
+        ]
+      },
+      {
+        "caption": "warm dangling festival string bulbs illuminating timber posts",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered wooden stall counter catching soft golden lantern light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

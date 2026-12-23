@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mahiru_shopping_blush_sidewalk",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1473,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "mahiru_shopping_blush_sidewalk",
-    "title": "椎名真昼 · 商业街并肩同行的微热红晕",
+    "title": "椎名真昼 · 商业街树影下的腼腆微笑",
     "category": "街头约会",
     "characterId": "shiina_mahiru",
     "outfitId": "casual_winter_coat",
     "description": "放学后一起采购食材的路上。真昼裹着象牙白牛角扣羊毛大衣和红格子围巾，双手缩在袖口里悄悄拉住你的衣角。两人的指尖在冬日寒风中无意相触，她整张脸颊瞬间泛起诱人的绯红，慌乱地偏过头看地砖。",
     "location": "冬日繁华商业街林荫道",
-    "action": "放慢步调在树影斑驳的人行道长椅旁微低脸颊轻笑，脸颊染上一层腼腆暖红，视线含羞偏斜",
+    "action": "静坐于树影斑驳的人行道木长椅，双手交叠放于膝上微低脸颊轻笑",
     "timeOfDay": "冬日午后",
     "lighting": "冬日清亮冷暖交织的阳光穿过枯枝",
-    "camera": "warm winter afternoon three-quarter framing along the tree-lined shopping promenade, golden low sun filtering through bare branches",
+    "camera": "横向广角冬日街景，人物居右端坐长椅，左侧橱窗暖光与林荫大道退远",
     "mood": "青涩悸动、并肩同行",
     "sceneTags": [
       "winter",
@@ -29,35 +29,40 @@
       "shy",
       "looking_down"
     ],
-    "promptProse": "Crisp golden winter sunlight cuts slantwise between bare ginkgo branches along a bustling brick-paved shopping avenue. Pausing beside a wrought-iron street bench near glowing storefront displays, she lowers her chin slightly with a soft, bashful blush blooming warmly across her cheeks. Her shy gaze glances delicately downward and aside across the bright paving stones rather than meeting the lens, lips curving gently in unspoken delight. Warm bakery signs, paper shopping bags, and distant silhouettes of strolling couples dissolve into luminous afternoon bokeh down the promenade. Long cool-blue shadows stretch across the brick walkway, framing the quiet winter warmth between glittering shop windows.",
+    "promptProse": "She sits politely upright on the slatted wooden park bench along the sidewalk, folding both hands gently together atop her lap while lowering her soft blush and smiling sideways down the quiet tree-lined street. Pale winter sunlight filters through leafless twigs to scatter lacy patterns across warm concrete paving. Clean glass arcades and neat brick planters edge the broad pedestrian walkway in the mid-ground. Cool crisp shadows lengthen slowly toward far shopfronts tinted in soft golden afternoon light. Warm honey sun rays meet cool winter air tones in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "shopping promenade",
+      "sidewalk bench",
+      "seated",
+      "folded hands",
+      "gentle blush",
+      "shy smile",
       "winter afternoon",
-      "bare tree branches",
-      "brick paved sidewalk",
-      "wrought iron bench",
-      "leaning relaxed",
-      "shy downward gaze",
-      "soft rosy blush",
-      "gentle smile",
-      "glowing shop windows",
-      "paper shopping bags",
-      "bakery signage",
-      "long blue shadows",
-      "golden low sun",
-      "warm street bokeh",
-      "strolling silhouettes",
-      "off-camera gaze",
-      "three-quarter framing",
-      "crisp winter air",
-      "warm cool contrast",
-      "romantic slice of life",
-      "clean composition",
+      "ginkgo tree",
+      "dappled sunlight",
+      "fallen leaves",
+      "paved walkway",
+      "brick planter",
+      "soft glow",
+      "looking aside",
+      "city avenue",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "anime illustration",
-      "fine linework",
-      "delicate highlights",
-      "photo background"
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -70,6 +75,41 @@
       "date"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She pauses softly beside a wrought-iron street bench along a sunlit winter shopping avenue. Leaning slightly inward with relaxed shoulders, she ducks her chin shyly while a delicate rosy blush warms her cheeks. Her eyes drift coyly toward the sunlit brickwork beneath her, softened by a tender, understated smile. Warmly lit bakery facades, hanging winter banners, and bare golden-lit branches line the bustling promenade fading into gentle bokeh. Crisp late-afternoon sunlight casts long clean shadows across the pavement, balancing chilly air with unmistakable warmth."
+    "animaCaption": "A gentle woman sits neatly on a slatted wooden sidewalk bench on a crisp winter afternoon, resting her folded hands quietly on her lap while offering a shy sideways smile toward the sunlit avenue. Bare ginkgo branches and scattered golden leaves border the left side of the wide horizontal street scene. Soft afternoon sunlight illuminates distant brick planters and glowing glass shopfronts along the walkway. Warm sunlit tones balance cool crisp blue shadows with natural shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender winter ginkgo tree casting delicate dappled afternoon shadows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "stone sidewalk curb lined with scattered golden fallen leaves",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "soft glowing glass storefront arcade receding down the quiet avenue",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

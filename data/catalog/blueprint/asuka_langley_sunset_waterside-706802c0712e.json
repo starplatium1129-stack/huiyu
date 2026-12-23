@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_sunset_waterside",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1025,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "赤足坐在木栈桥边晃动双腿，侧颜温柔",
-    "camera": "side profile, three-quarter view, slightly high angle, full body",
+    "action": "放松坐在温热干燥的木质栈桥边缘，双手向后轻撑在旧木板面上，微仰侧颜安静注视夕阳在湖面融化出的金红色碎光",
+    "camera": "横构图平视略宽视角，落日余晖将远山与木栈桥染成深邃暖橘色调",
     "category": "风景日常",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -16,27 +16,44 @@
     "description": "波光粼粼的芦之湖畔，金红色的夕阳将湖水染作一片锦绣。明日香脱下凉鞋坐在木质栈桥边缘，双脚在清澈的湖水中轻轻晃荡，橙红色的双马尾在晚霞中如燃烧的火焰。她褪去了一身的防备与傲气，侧颜透着难得一见的少女柔和——「偶尔……能像这样什么都不用想地吹吹晚风，也挺不错的呢。」",
     "id": "asuka_langley_sunset_waterside",
     "lighting": "夕阳熔金逆光与湖面反光",
-    "location": "芦之湖畔夕阳栈桥",
+    "location": "黄昏残阳铺满湖面的芦之湖畔木质栈桥边缘",
     "mood": "宁静柔美",
     "negativeTokens": [],
     "outfitId": "sfw_yellow_sundress_barefoot",
-    "promptProse": "Framed in a serene slightly high side profile at the edge of a lakeside wooden pier, Asuka sits relaxed in her yellow sundress with removed sandals beside her as both bare feet stir the golden sunset water against distant mountain silhouettes.",
+    "promptProse": "She sits peacefully along the edge of a weathered timber pier, leaning back slightly with both palms braced securely on warm silvered wood planks while turning her gentle side profile off-camera toward the glowing sunset water. Crisp gentle ripples carry ribbons of amber, coral, and muted violet across the tranquil mountain lake surface. Dark pine-covered ridges curve softly along the distant shoreline beneath fading evening mist. Sturdy weathered timber bollards stand quiet intervals down the narrow dock behind her seat. Warm golden-orange sunset tones contrast serenely with cool deep-indigo lake shadows, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "lake",
-      "pier",
-      "yellow sundress",
       "sitting",
-      "sunset",
-      "feet in water",
-      "sandals beside her",
-      "water ripples",
-      "relaxed",
-      "backlighting",
+      "wooden pier",
+      "hands braced",
       "side profile",
-      "slightly high angle",
-      "full body"
+      "gentle expression",
+      "looking away",
+      "off-camera gaze",
+      "lake",
+      "sunset",
+      "dusk",
+      "ripples",
+      "reflections",
+      "distant mountains",
+      "pine trees",
+      "mist",
+      "bollard",
+      "warm orange",
+      "cool indigo",
+      "lighting contrast",
+      "outdoor",
+      "scenic",
+      "tranquil",
+      "candid",
+      "nostalgic",
+      "evening",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "lake",
       "wooden_pier",
@@ -50,6 +67,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "惣流·明日香 · 湖畔残阳的静谧",
-    "animaCaption": "Viewed in a tranquil slightly high side profile along a sunset wooden pier, Asuka sits barefoot in her yellow sundress with her sandals resting beside her, gently trailing her feet across gold-red lake ripples."
+    "animaCaption": "Seated quietly along the edge of a weathered wooden pier, she braces both palms behind her on the warm planks while turning her gentle profile off-camera toward the sunset lake. Calm ripples stretch amber and coral reflections beneath dark forested mountain ridges fading into mist. Simple weathered timber bollards line the quiet dock edge. Warm glowing sunset orange balances cool deep-indigo water shadows, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered square wooden dock mooring bollard",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a dark pine-covered mountain ridge across the lake",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a shimmering golden-orange sunset reflection trail",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

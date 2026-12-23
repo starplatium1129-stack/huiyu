@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_sunset_wooden_pier_suitcase_farewell",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2580,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kamome_sunset_wooden_pier_suitcase_farewell",
     "title": "夕阳木栈桥上的皮箱远眺",
@@ -64,7 +64,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "coiled hemp rope and wooden fishing creel",
+        "caption": "coiled hemp rope",
         "bbox": [
           0.64,
           0.14,

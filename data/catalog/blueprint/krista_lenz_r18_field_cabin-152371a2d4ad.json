@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_field_cabin",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1000,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "斜坐在敞开的木窗台上，单手扶住温热木窗框，侧首望向窗外晴朗蓝天与金色田野",
+    "action": "斜坐在敞开的木窗台上，单手扶住温热木窗框，侧首望向窗外晴朗蓝天与金色田野。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "从屋内略带角度的广角抓拍，将温暖木屋家具与窗外辽阔田园尽收视野",
+    "camera": "从屋内略带角度的竖屏抓拍，将温暖木屋家具与窗外辽阔田园尽收视野。",
     "category": "成人",
     "characterId": "krista_lenz",
     "coverageTags": [],
@@ -23,36 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "corps_uniform",
-    "promptProse": "She sits relaxed along the broad timber sill of an open cabin window, looking away across bright wind-rippled meadows while resting one hand on the sun-warmed wood frame. Foreground details feature a rough-hewn pine sill, a chipped ceramic pitcher filled with wildflowers, and a neatly folded linen cloth draped nearby. Cozy cabin clutter dots the interior table with an open sketchbook, a glass jam jar, and scattered dried wheat stalks. Dark planked walls and hanging dried herbs anchor the left corner while sunlit rolling fields sweep toward white horizon clouds beyond the right window. Crisp daylight floods inward past cool rustic shadows as billowing curtains sway gracefully, captured in a candid three-quarter wide shot.",
+    "promptProse": "She sits sideways along the warm open timber windowsill, resting one palm lightly on the smooth frame while turning her face toward the bright blue sky and golden fields. Across the upper frame, a clear summer sky stretches high with soft sunlit clouds drifting lazily over the meadow ridge. Along the middle right distance, rolling golden wheat fields sway gently in warm afternoon breeze beyond the sill. Down near the lower right edge, an open wooden shutter frames green vines hovering above rustic pine floorboards glowing in sun. Warm honey timber light meets crisp sky blue breeze in a tranquil vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on windowsill",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "wood cabin",
+      "open window",
+      "windowsill",
+      "sitting",
       "looking away",
-      "field cabin",
-      "open wooden window",
-      "pine sill",
-      "ceramic pitcher",
-      "wildflowers",
-      "folded linen cloth",
-      "open sketchbook",
-      "glass jam jar",
-      "wheat stalks",
-      "dried herbs",
-      "planked wood wall",
-      "billowing curtains",
-      "rolling meadow",
-      "horizon clouds",
-      "bright daylight",
-      "cool rustic shadows",
-      "warm breeze",
-      "pastoral calm",
-      "candid wide shot",
-      "three-quarter view",
-      "depth of field",
-      "natural grain",
-      "sunlit interior",
-      "fantasy countryside"
+      "blue sky",
+      "summer clouds",
+      "wheat field",
+      "golden meadow",
+      "breeze",
+      "rustic interior",
+      "pine floor",
+      "wooden shutter",
+      "green vines",
+      "sunbeam",
+      "warm sunlight",
+      "cool interior",
+      "peaceful",
+      "freedom",
+      "countryside",
+      "natural light",
+      "candid",
+      "shallow depth of field",
+      "daytime",
+      "airy"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -67,39 +71,48 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 田野木屋的晴空微风",
-    "animaCaption": "She sits along the timber sill of an open cabin window, looking away across bright meadows with one hand on the frame. A ceramic pitcher of wildflowers and a folded linen cloth rest on the wood. An open sketchbook, jam jar, and wheat stalks clutter the table. Planked walls and dried herbs frame the left while rolling fields fill the right view. Warm sunlight balances rustic shadows as curtains billow, framed in a candid three-quarter wide shot.",
+    "animaCaption": "She sits comfortably on an open wooden windowsill inside a rustic cabin, steadying one hand on the frame while gazing out over golden fields. Above her, bright blue summer sky meets drifting white clouds. To the right, swaying wheat stretches beside green vines near the warm pine floorboards below. Golden sunlight softens cool cabin interior shadows in a vertical candid angle with shallow depth of field. Gentle breezes ripple across the sunlit meadow outside, bringing a calm natural openness into the timber room.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "ceramic pitcher filled with fresh wildflowers",
+        "caption": "clear blue sky streaked with bright floating summer clouds",
         "bbox": [
-          0.58,
-          0.08,
-          0.88,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open wooden window with billowing curtain",
+        "caption": "rolling golden wheat field swaying gently in warm breeze",
         "bbox": [
-          0.1,
-          0.64,
+          0.21,
           0.72,
-          0.96
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "open sketchbook and glass jam jar on table",
+        "caption": "open timber window shutter framed by green climbing vine",
         "bbox": [
-          0.68,
           0.66,
-          0.92,
-          0.9
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "rustic pine cabin floorboards warming in bright sunbeam",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

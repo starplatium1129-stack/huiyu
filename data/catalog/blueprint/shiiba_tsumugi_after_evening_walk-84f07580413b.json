@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_evening_walk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2492,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_evening_walk",
     "characterId": "shiiba_tsumugi",
@@ -12,47 +12,48 @@
     "title": "椎叶紬 · 路灯下的晚归长椅",
     "category": "恋爱后日谈",
     "description": "傍晚的微风带着凉意，她坐在温暖路灯洒下的街角木长椅上，双手轻交叠在身侧纸袋旁，侧首微笑望向渐渐亮起灯火的静谧小镇街道。",
-    "location": "quiet town street",
+    "location": "暮色宁静的小镇街角路灯与木长椅旁",
     "action": "坐在温暖路灯下的街角木长椅上，侧首微笑望向静谧小镇街道",
     "timeOfDay": "evening",
     "lighting": "黄昏余晖与街角暖黄色路灯交织，柔和暗影沿沥青路面铺展",
-    "camera": "slightly low side-angled wide shot, cinematic dusk bokeh，宽画幅",
+    "camera": "略低斜侧竖屏抓拍，柔化暮色街灯散景",
     "mood": "温柔、宁静、归途余韵",
-    "promptProse": "She sits relaxed on a weathered slatted wooden bench under a glowing streetlamp, looking to the side with a gentle smile toward the quiet town lane. A kraft paper bakery bag folded at the top rests beside her, alongside a compact thermos flask with its lid slightly unscrewed. Around the bench base sit a few fallen autumn leaves, a crumpled receipt tucked under the bag handle, and faint scuff marks on the damp sidewalk pavers. A tall iron lamppost and trimmed hedge anchor the left edge, while low residential roofs, utility poles, and distant lit windows recede along the right curve of the road. Amber lamp glow contrasts against the cooling indigo sky as moths drift past the bulb, captured in a slightly low angled wide shot.",
+    "promptProse": "She sits comfortably along a weathered wooden street-corner bench, resting her folded hands gently on the slats while turning her head aside with a soft smile aimed off-camera. High above stretches a deep twilight periwinkle sky crossed by delicate dark power lines glowing below an amber streetlamp globe. Along the right flank curve quiet residential hedges and low concrete garden walls softening into soft evening bokeh. Beneath her lie pale textured sidewalk pavers washed in overlapping pools of warm tungsten light and cool dusk shade. Golden streetlamp warmth counters serene twilight blue in a vertical candid angle captured with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "bench",
-      "looking to the side",
-      "soft smile",
-      "wooden slats",
-      "kraft paper bag",
-      "bakery bag",
-      "thermos flask",
-      "iron streetlamp",
-      "warm amber glow",
-      "fallen leaves",
-      "paper receipt",
-      "sidewalk pavers",
-      "trimmed hedge",
-      "utility poles",
-      "power lines",
+      "wooden bench",
+      "gentle smile",
+      "looking away",
       "quiet street",
-      "lit windows",
-      "distant rooftops",
-      "indigo dusk sky",
-      "fluttering moths",
-      "evening breeze",
-      "warm-cool contrast",
-      "dusk bokeh",
-      "slightly low angle",
-      "side-angled view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "evening walk",
+      "streetlamp globe",
+      "amber streetlamp",
+      "twilight sky",
+      "periwinkle dusk",
+      "utility lines",
+      "residential hedges",
+      "concrete wall",
+      "sidewalk pavers",
+      "lamp light pool",
+      "cool dusk shade",
+      "peaceful town",
+      "warm tungsten glow",
+      "soft bokeh",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "evening atmosphere",
+      "everyday slice",
+      "high detail"
     ],
-    "animaCaption": "She sits on a wooden bench beneath a glowing streetlamp, smiling softly off to the side down a quiet town street. A folded kraft bakery bag and a small thermos flask rest beside her on the slats. Fallen autumn leaves, a stray paper receipt, and damp stone pavers gather around the bench. An iron lamppost rises along the left edge while shadowed rooftops and utility wires trail into the right distance. Warm amber lamplight meets cool dusk blue as moths flutter overhead in a slightly low wide shot.",
+    "animaCaption": "Seated calmly on a quiet corner wooden bench beneath a glowing streetlamp, she turns her head with a gentle smile toward the hushed evening street off-camera. A soft periwinkle twilight sky stretches overhead above slender silhouetted utility lines. Trimmed residential hedges line the right side above pale sidewalk pavers dappled with overlapping warm lamp glow. Amber streetlamp warmth balances cool evening blue inside a peaceful vertical candid view rendered with shallow depth of field across the natural vertical frame.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
@@ -70,37 +71,46 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a folded kraft bakery bag and metal thermos flask on the bench",
+        "caption": "a glowing amber streetlamp globe set beneath deep periwinkle twilight skies",
         "bbox": [
-          0.56,
-          0.64,
-          0.82,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a tall iron streetlamp emitting warm amber light",
+        "caption": "trimmed green residential hedges bordering a quiet neighborhood wall",
         "bbox": [
-          0.02,
-          0.04,
-          0.56,
-          0.24
-        ]
-      },
-      {
-        "caption": "utility poles and glowing residential windows down the dusk road",
-        "bbox": [
-          0.22,
+          0.21,
           0.72,
-          0.62,
-          0.98
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a weathered wooden bench armrest warmed by golden streetlamp light",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale textured sidewalk pavers washed in overlapping warm amber pools",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

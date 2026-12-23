@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_beach_sunbed_breeze",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3103,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "platinum_beach_sunbed_breeze",
     "characterId": "platinum_arknights",
@@ -12,11 +12,11 @@
     "title": "白金 · 珊瑚海岸的夏日私暇",
     "category": "夏日海滩",
     "description": "【珊瑚海岸度假海滩·午间】热带棕榈树与条纹遮阳伞投下清凉阴凉，白金斜倚在木质沙滩躺椅上，修长指尖托着冰镇海盐柠檬水，微眯着清澈眼眸吹着海风：“呼……这才是生活啊，在罗德岛加班什么的就先忘掉吧。”",
-    "location": "珊瑚海岸沙滩木质栈桥",
-    "action": "斜倚躺椅手持冷饮微眯双眸",
+    "location": "正午盛夏的珊瑚海岸沙滩木质栈桥",
+    "action": "斜倚在木质躺椅上，一手稳持冰凉玻璃冷饮杯，微眯双眸偏望碧蓝海面微光",
     "timeOfDay": "正午盛夏",
     "lighting": "碧海蓝天与遮阳伞下的清爽漫射阴影",
-    "camera": "侧向全身镜头，远景海浪与近景躺椅",
+    "camera": "低机位宽幅横构图，人物偏左，右侧铺展阳光海面与摇曳棕榈树影",
     "mood": "悠然度假",
     "sceneTags": [
       "lying on side",
@@ -27,31 +27,82 @@
       "summer breeze",
       "drink in hand"
     ],
-    "promptProse": "Lounging comfortably under a striped beach parasol on a tropical wooden boardwalk, Platinum rests on a sunbed with glistening turquoise ocean waves in the distance. Her semi-sheer chiffon cover-up flutters gently in the salty ocean breeze as she sips iced lemonade, looking towards the viewer with half-lidded relaxed eyes.",
-    "animaCaption": "Lounging on her side along a boardwalk sunbed beneath a striped parasol, she holds an iced drink and gazes lazily with half-lidded eyes. Warm coastal sunlight and salty breeze lift her sheer wrap over turquoise waves.",
+    "promptProse": "Reclining casually on a cushioned wooden sunbed, she holds a frosted glass iced drink securely against the wooden armrest with one hand, squinting gently aside toward the sparkling ocean breeze. Sun-bleached weathered boardwalk planks stretch steadily across warm pale beach sand beside soft natural coastal shadows. Clear sparkling sapphire waves crest gently along the bright sunny shoreline curving far across the right distance. A broad white canvas parasol casts crisp cooling shade beneath a radiant cloudless summer sky. Warm golden midday sunshine contrasts with cool turquoise ocean hues in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Reclining effortlessly on a padded timber sunbed, she supports a chilled glass drink lightly against the armrest while narrowing her eyes gently against the bright seaside breeze off-frame. Warm wooden boardwalk decking stretches out toward soft pale sand and glistening blue sea. Overhead, a crisp white umbrella filters brilliant midday sun under a wide cloudless sky. Warm golden highlights contrast with cool turquoise waves in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
-      "lying on side",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "reclining",
       "sunbed",
-      "wooden boardwalk",
-      "holding drink",
+      "lounger",
       "iced drink",
+      "glass cup",
+      "boardwalk",
       "beach",
+      "sand",
       "ocean",
-      "palm trees",
-      "beach umbrella",
-      "half-closed eyes",
-      "outdoors",
+      "waves",
+      "parasol",
+      "midday",
+      "summer",
       "sunlight",
-      "full body",
-      "from side"
+      "clear sky",
+      "breeze",
+      "outdoor",
+      "warm light",
+      "cool blue",
+      "looking away",
+      "relaxed",
+      "slight smile",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "Sensitive",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a crisp white canvas parasol",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sparkling sapphire ocean wave",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a bright cloudless summer sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

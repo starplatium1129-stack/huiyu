@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_sticker_notebook",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3063,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ceobe_arknights_sticker_notebook",
     "characterId": "ceobe_arknights",
@@ -12,11 +12,11 @@
     "title": "刻俄柏 · 食物贴纸",
     "category": "泰拉日常",
     "description": "她把面包、苹果和小蛋糕贴纸排成一行，说这是下次想尝的东西。",
-    "location": "书桌",
-    "action": "在本子上贴贴纸",
+    "location": "窗边整洁的木质书桌前",
+    "action": "趴坐在宽大木桌旁，双手捧着展开的厚笔记本与一排小巧圆贴纸，认真地将贴纸按在页面角落，神情专注又开心",
     "timeOfDay": "下午",
     "lighting": "桌边日光",
-    "camera": "中近景，贴纸和本子清晰",
+    "camera": "竖幅侧前视角，午后暖黄光影与清爽青蓝阴影交错，浅景深虚化",
     "mood": "愉快",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,92 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "At a sunny wooden study desk, Ceobe carefully presses a shiny holographic sticker of a frosted cupcake into a colorful personal scrapbook, sticking out the tip of her tongue in deep concentration. Sheets of cute food stickers, glitter pens, and washi tapes clutter the desk, while soft morning sunshine pours over potted plants on the windowsill.",
-    "animaCaption": "Seated at a wooden desk cluttered with sticker sheets and washi tape, she concentrates intently while aligning food stickers in her scrapbook. Warm afternoon window light brightens the windowsill plants.",
+    "promptProse": "She leans happily at the wide wooden desk, steadying an open blank notebook beneath her left palm while carefully placing a tiny colorful round sticker onto the page corner with a cheerful downward gaze. Above her, a cream painted wall catches a soft slanted rectangle of warm afternoon sunlight. Along the left border, a tall ceramic tumbler holding bright wooden markers rests above a small woven wicker basket sitting neatly near the edge. Across the foreground, smooth pale birch tabletop grain gleams softly beneath cool ambient shade near the corner. Golden afternoon warmth contrasts brightly against cool daylight blue shadows, framed in vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She leans happily forward at a pale birch desk, steadying an open blank notebook with one hand while pressing a tiny colorful sticker onto the page corner and gazing down enthusiastically. Warm sunlight paints the cream wall above. On the left, a ceramic tumbler of colored markers sits above a small wicker basket. Smooth pale wood fills the bottom edge under soft reflections, combining warm afternoon glow with cool interior shade in vertical candid framing and shallow depth of field.",
     "promptTokens": [
-      "wooden desk",
-      "sitting",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "leaning forward",
-      "notebook",
-      "stickers",
-      "washi tape",
-      "pen",
-      "potted plant",
-      "windowsill",
-      "focused",
+      "sitting",
       "looking down",
-      "afternoon sunlight",
-      "window light",
-      "slightly high angle",
-      "upper body"
+      "happy expression",
+      "open notebook",
+      "colorful sticker",
+      "birch desk",
+      "sunlit wall",
+      "ceramic tumbler",
+      "wooden markers",
+      "wicker basket",
+      "afternoon",
+      "warm sunlight",
+      "cool shade",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "craft desk",
+      "peaceful",
+      "bright tones",
+      "soft reflections",
+      "wood grain",
+      "detailed hands",
+      "daily moment",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream painted bedroom wall with warm sunlight patch",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall ceramic tumbler holding colored wooden markers",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small wicker basket resting on tabletop edge",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth pale birch desk surface with soft reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

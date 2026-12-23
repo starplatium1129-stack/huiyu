@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_sofa_armor_off_cuddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 224,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "saber_alter_sofa_armor_off_cuddle",
     "title": "黑呆 · 沙发依偎的沉静温存",
     "category": "温柔陪伴",
     "characterId": "artoria_pendragon_alter",
     "description": "深夜寂静无声的客厅里，黑呆将笨重的黑色战甲全部卸在墙角，仅穿着一件纯黑无光的哥特抹胸短裙。她有些疲惫地靠在沙发上，随后顺从地将头轻轻靠在你的胸膛上，长发散开垂在肩头。没有了暴君的威压与黑泥的侵蚀，她闭上眼眸安静地聆听着你的心跳声，呼吸轻微而平稳——「只有在没有铠甲的时候，我才不是什么冷酷的暴君……不要松手，就这样抱紧我。」",
-    "location": "深夜灯火微弱的客厅里，宽大柔软的深色皮质转角沙发静谧温暖",
-    "action": "两人并肩陷在柔软的沙发角落里，她卸下所有防备轻靠在同伴胸侧闭目小憩，双手安稳交叠腹前",
+    "location": "深夜灯火微弱的客厅转角沙发",
+    "action": "深陷在宽大深色皮质沙发角落里，双手安稳交叠于膝前，轻轻闭目侧倚着靠垫浅憩",
     "timeOfDay": "深夜",
     "lighting": "壁挂式暖光夜灯散发的静谧微黄色",
-    "camera": "cozy dim wide living-room framing across the plush leather sectional toward glowing floor lamp shadows，宽画幅",
+    "camera": "横向宽幅柔和构图，人物居左呼应右侧微亮落地灯与茶几氛围，浅景深虚化",
     "mood": "卸下防备",
     "sceneTags": [
       "living_room",
@@ -29,36 +29,38 @@
       "warm_wall_lamp",
       "side_view"
     ],
-    "promptProse": "Inside a hushed living room well past midnight, gentle amber light from a corner floor lamp pools warmly across deep shadow corners and thick carpeting. Settled deeply into the plush expanse of a dark leather sectional sofa beside a companion, she rests securely curled inward against the shoulder beside her. With her eyes closed peacefully and her hands folded serenely over herself, every trace of daytime tension dissolves into calm unguarded rest. A low wooden coffee table holds a half-empty mug and folded paper napkin catching quiet golden reflections nearby. The dim cozy wide composition wraps austere quiet strength inside soft, tender domestic tranquility.",
+    "promptProse": "She nestles deep into the cushioned corner of the dark leather sectional sofa with both hands folded peacefully together in her lap, resting her cheek against the padded backrest while her eyes stay softly closed. Smooth matte grain stretches across the low seating cushions beside a knitted throw blanket draped casually across the far armrest. On the walnut coffee table nearby, a ceramic mug rests cleanly on a cork coaster beside an unread paperback book. Cool midnight blue city light seeps faintly past cream linen drapes flanking the living room window. Warm amber glow from a frosted floor lamp balances gently against cool nocturnal shadows in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "dim midnight living room",
-      "dark leather sectional",
-      "corner floor lamp",
-      "plush carpet",
-      "low coffee table",
+      "1girl",
+      "solo",
+      "resting",
+      "sitting",
+      "closed eyes",
+      "peaceful expression",
+      "folded hands",
+      "night",
+      "living room",
+      "leather sofa",
+      "soft cushion",
+      "walnut coffee table",
       "ceramic mug",
-      "drawn curtains",
-      "muted amber glow",
-      "deep restful shadows",
-      "quiet home interior",
-      "reclining close together",
-      "leaning peacefully",
-      "eyes gently closed",
-      "folded resting hands",
-      "unguarded trust",
-      "calm sleeping profile",
-      "serene domestic mood",
-      "warm soft lighting",
-      "tactile leather sheen",
-      "cozy stillness",
-      "subtle reflections",
-      "wide interior framing",
+      "cork coaster",
+      "floor lamp",
+      "linen curtain",
+      "warm amber light",
+      "midnight blue",
+      "warm-cool contrast",
+      "cozy atmosphere",
+      "quiet evening",
+      "knitted throw",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
       "shallow depth of field",
-      "detailed home decor",
-      "intimate warmth",
-      "restful atmosphere",
+      "blurred background",
       "photo background",
-      "tender poise"
+      "soft lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -69,6 +71,41 @@
       "cuddle"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sleeps peacefully curled against a companion's side on a spacious dark leather sectional sofa late at night. Her hands rest calmly folded together while her serene face leans securely inward with eyes closed in unguarded trust. Warm muted amber light from a corner floor lamp washes softly across deep carpet, sofa seams, and a quiet coffee table holding a ceramic mug. Midnight shadows settle comfortably around drawn curtains and neat living-room shelves behind them. The cozy wide framing honors silent tender companionship and soothing deep domestic stillness."
+    "animaCaption": "She rests quietly deep inside the corner of a dark leather sectional sofa, hands folded gently over her lap and eyes peacefully closed as she leans against the soft cushion. A low walnut coffee table nearby holds a ceramic mug on a cork coaster beside an open paperback book. Sheer linen curtains soften the faint cool city glow coming through the tall living room window at midnight. Warm amber light from the frosted floor lamp contrasts smoothly against deep blue shadows, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted glass floor lamp glowing warm",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "low walnut coffee table with mug",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "textured cream linen curtain drape",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

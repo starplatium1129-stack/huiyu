@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_nikke_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3376,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rapi_nikke_lingerie_whisper",
     "characterId": "rapi_nikke",
@@ -14,7 +14,7 @@
     "location": "战术全息终端沉寂暗淡的野战指挥所单间",
     "timeOfDay": "地表作战前夜的休眠周期",
     "lighting": "仅余角落暗红低照度夜勤灯与冷灰金属反光，烘托出克制而静谧的战前夜色",
-    "camera": "微低斜侧广角构图，透过前景折叠箱边缘与通讯耳麦虚化取景",
+    "camera": "微低斜侧竖屏抓拍，透过前景折叠箱边缘与通讯耳麦虚化取景，浅景深",
     "mood": "克制、坚定、孤寂、柔和喘息",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "地表作战前夜的休眠周期里，她静坐在野战指挥所的折叠椅上，指尖搭于膝前桌面边缘，低眉望向熄灭的全息战术终端。",
     "outfitId": "counters_carbon_bralette",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,38 +38,40 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting composedly",
+      "1girl",
+      "solo",
+      "sitting",
       "folding chair",
       "looking down",
-      "off-camera gaze",
-      "field bunker",
-      "holographic table",
-      "darkened screen",
-      "steel case",
-      "tactical headset",
-      "amber lantern",
-      "metal canteen",
-      "paper map",
-      "radio wires",
-      "folded linen cloth",
-      "supply crate",
-      "ribbed steel wall",
-      "blast door",
-      "server rack",
-      "slate shadows",
-      "low amber glow",
-      "quiet night",
-      "sci-fi outpost",
-      "moody contrast",
-      "depth of field",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "cinematic lighting"
+      "calm",
+      "command center",
+      "field office",
+      "metal desk",
+      "hologram console",
+      "headset",
+      "equipment case",
+      "industrial",
+      "steel beams",
+      "dark room",
+      "night",
+      "indoor",
+      "quiet",
+      "dim lighting",
+      "cool cyan",
+      "warm accent",
+      "minimalist",
+      "modern",
+      "tactical room",
+      "shallow depth of field",
+      "cinematic",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits composedly on a dark canvas folding chair inside a quiet field command bunker, resting one hand gently along her lap while looking down silently toward a darkened holographic map table. On the foreground steel case sit a compact tactical headset, a dimmed lantern casting low amber light, and a metal canteen capped tight beside a folded paper map. Spartan outpost clutter marks the concrete corner with coiled radio wires, a neatly folded linen cloth near her feet, and a small matte-black supply crate. To the left loom reinforced ribbed steel walls faintly etched with stencil numbers, while a heavy blast door and silent dark server rack sit in the dim right background. Warm low-output amber glow cuts carefully through chilly slate military shadows as fine bunker dust floats lazily in the stillness from a low-angle three-quarter wide shot.",
-    "animaCaption": "She sits composedly on a folding chair inside a quiet command bunker, looking down silently at a darkened holographic map table. A tactical headset, a dimmed amber lantern, and a metal canteen rest on the foreground steel case. Coiled radio wires, a folded linen cloth near her feet, and a black supply crate line the floor. Ribbed steel walls stand on the left while a blast door and server rack recede into the right background. Sparse warm amber light cuts chilly slate shadows in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits poised on a canvas folding chair resting both hands steadily on the dark metal desk rim while gazing softly down toward the dormant console surface. Overhead, reinforced gray steel ceiling ribs frame muted ventilation ducts lit dimly by low emergency strips. Along the right edge, dark matte holographic display panels rest powered down beside a coiled communications headset resting quietly. Across the lower floor, rugged olive equipment cases align tightly along scuffed slate industrial deck plates. Cool cyan console standby glow contrasts soft amber overhead strips in a hushed vertical perspective with shallow depth of field.",
+    "animaCaption": "She rests upright on the field chair steadying her hands along the cool metal table as her gaze settles downward. Heavy industrial steel rafters span overhead inside the silent dormant command room. Inactive dark display panels border the right flank next to a coiled headset resting near the desk corner. Rugged military storage crates line the lower slate floor in a calm vertical frame with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "red and black lingerie",
       "sheer bralette",
@@ -82,37 +84,46 @@
     "nsfwProse": "Beneath a parted black sleep robe she wears a structured scarlet-silk and carbon-weave sheer tactical bralette with harness clasps and matching high-waist boyleg briefs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
+      0.19,
+      0.06,
+      0.87,
       0.7
     ],
     "mossObjects": [
       {
-        "caption": "darkened holographic map table",
+        "caption": "reinforced dark steel ceiling ribs with dim amber strip lights",
         "bbox": [
-          0.56,
-          0.04,
-          0.88,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "amber lantern and metal canteen on steel case",
+        "caption": "powered-down matte holographic command display console panel",
         "bbox": [
-          0.52,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "coiled black communications headset resting near desk corner",
+        "bbox": [
+          0.66,
           0.72,
           0.86,
-          0.94
+          0.99
         ]
       },
       {
-        "caption": "heavy reinforced blast door",
+        "caption": "scuffed slate metal deck plates beside olive equipment case",
         "bbox": [
-          0.08,
-          0.76,
-          0.5,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

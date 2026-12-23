@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_training_ground",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 477,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "压低重心在沙地上大步疾冲前挥木剑，炽红长发狂野扬起，汗珠飞溅间眼神炽烈如火盯住前方木靶。",
     "camera": "Dynamic low-angle wide action shot freezing her explosive forward lunge against soaring amber dust clouds and fiery sunset skies.",
@@ -71,28 +71,28 @@
       {
         "caption": "wooden sparring post",
         "bbox": [
-          0.18,
+          0.16,
           0.74,
-          0.88,
-          0.92
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "wooden practice sword",
         "bbox": [
-          0.28,
-          0.34,
-          0.56,
-          0.76
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "amber dust clouds",
         "bbox": [
-          0.52,
-          0.04,
-          0.94,
-          0.62
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

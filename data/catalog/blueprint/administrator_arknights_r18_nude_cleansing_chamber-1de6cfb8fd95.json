@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_nude_cleansing_chamber",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 772,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "administrator_arknights_r18_nude_cleansing_chamber",
     "characterId": "administrator_arknights",
@@ -16,9 +16,9 @@
     "mood": "纯净空灵、静谧肃穆、柔和洗礼",
     "lighting": "穹顶垂直洒下纯净暖白光柱，与环形浅蓝科技墙面暗影形成洁净高反差",
     "timeOfDay": "白天",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和空灵景深",
+    "camera": "竖构图微仰对称拍摄，引出高耸穹顶光柱与脚下浅池倒影",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rotunda",
       "light_beam",
@@ -28,36 +28,40 @@
       "standing"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "stone plinth",
-      "looking down",
-      "purification chamber",
-      "circular room",
-      "vertical light beam",
-      "warm white glow",
-      "open palms",
-      "glass vial holder",
-      "linen cloth",
-      "water channels",
-      "rising mist",
-      "brushed metal floor",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "circular rotunda",
+      "domed skylight",
+      "light beam",
+      "daytime",
+      "seated on stone",
+      "composed posture",
+      "hands resting",
+      "downcast gaze",
+      "off-camera gaze",
+      "drifting mist",
+      "travertine bench",
+      "shallow basin",
+      "gentle ripples",
       "alabaster walls",
-      "blue indicator lights",
-      "high dome ceiling",
-      "skylight",
-      "minimalist sci-fi",
-      "cool slate shadows",
-      "serene atmosphere",
-      "clean geometry",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "diffused daylight",
+      "warm white glow",
+      "cool silver shadows",
+      "architectural seams",
+      "mirror reflection",
+      "tranquil mood",
+      "vertical symmetry",
+      "shallow depth of field",
+      "soft atmospheric haze",
+      "minimalist interior",
+      "serene light",
+      "polished stone",
+      "cinematic glow",
+      "peaceful silence",
+      "clean geometry"
     ],
-    "promptProse": "She sits calmly on the smooth edge of a circular pale-stone plinth inside a cavernous purification chamber, looking down quietly as a soft vertical beam of warm white light pours over her shoulders and open palms. Resting beside her on the curved ledge are a sleek glass vial holder and a neatly folded linen cloth catching the pale sheen. Thin concentric channels holding clear water, faint mist drifting along the brushed metal floor grooves, and subtle blue indicator dots give the chamber serene precision. Curved monolithic alabaster walls sweep gracefully upward to the left, while the illuminated circular skylight pillar dominates the right center. Luminous overhead white radiance contrasts smoothly with cool slate-blue ambient shadows as translucent steam wisps rise lazily in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits composed along the smooth edge of a pale curved stone bench, hands resting lightly beside her hips as she lowers her head calmly into the falling warmth. High overhead, a circular domed skylight funnels a serene column of diffused warm-white radiance downward through wispy floating vapor. Curved alabaster-toned rotunda walls wrap smoothly around her on both sides, etched with faint architectural seams catching soft indirect bounce light. At the base, glistening pale travertine stone meets a shallow mirror-still water basin traced with delicate concentric ripples. Luminous warm-white skylight balances cool silver wall shadows in a tranquil vertical candid perspective rendered with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -70,39 +74,39 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She sits on the smooth edge of a pale-stone circular plinth inside a purification chamber, looking down quietly beneath a vertical beam of warm white light. A glass vial holder and a folded linen cloth rest beside her on the curved ledge. Water channels, faint mist along metal floor grooves, and tiny blue indicator lights add clinical calm. Curved alabaster walls sweep high to the left, while the radiant skylight beam descends from the right. Pure overhead glow contrasts with cool slate-blue shadows as fine vapor drifts upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "A serene vertical composition captures her seated composedly on the curved stone rim of a circular light-filled rotunda, head tilted gently downward. A tall pillar of diffused warm-white daylight streams steadily from the domed circular skylight overhead through delicate drifting mist and quiet air. Smooth pale alabaster walls curve quietly outward behind soft drifting mist and diffused ambient light. Below, polished travertine stone and a shallow rippled cleansing pool catch radiant warm-white bounce light with crisp shallow focus.",
     "mossCharacterBox": [
-      0.16,
-      0.36,
-      0.85,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "vertical warm white skylight beam descending from dome",
+        "caption": "circular domed ceiling skylight pouring a diffused warm-white light column",
         "bbox": [
+          0.01,
           0.04,
-          0.5,
-          0.72,
-          0.82
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "curved monolithic alabaster wall panels in cool shadow",
+        "caption": "smooth pale travertine stone ledge polished by subtle mist",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.86,
-          0.3
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "folded linen cloth and glass vial holder on stone plinth",
+        "caption": "shallow reflective cleansing basin shimmering with gentle ripples",
         "bbox": [
-          0.64,
-          0.66,
-          0.86,
-          0.86
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 60,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_03",
     "title": "双叶理央 · 雨夜的一碗热汤",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_refined_daily",
     "description": "雨夜冷清的便利店靠窗高脚座前，她推好微微起雾的眼镜，用汤匙轻轻搅动冒着热气的纸碗热汤。",
     "location": "雨夜灯光通明的便利店靠窗座位",
-    "action": "安静地坐在便利店窗边吧台高凳上，一手轻扶起雾的眼镜框，另一手用小勺轻缓搅拌热气腾腾的热汤，视线落在不断扩散的涟漪上。",
+    "action": "安静地坐在便利店窗边吧台高凳上，一手轻护碗沿，另一手用小勺轻缓搅拌热气腾腾的热汤，视线落在不断扩散的涟漪上",
     "timeOfDay": "night",
     "lighting": "室内清冷明亮的荧光白光与窗外湿润街面反射的橘红车灯形成细腻对比。",
-    "camera": "沿窗台微斜抓拍构图，利用玻璃雨痕与倒影营造孤独又温暖的都市夜色。",
+    "camera": "竖构图窗侧斜拍中近景，浅景深虚化雨滴玻璃与街边霓虹倒影，突出温暖室内与清冷雨夜反差",
     "mood": "微凉、治愈、宛如雨夜里手心捂热的一杯温汤。",
     "sceneTags": [
       "sitting_at_counter",
@@ -30,40 +30,41 @@
       "relieved",
       "medium_shot"
     ],
-    "promptProse": "She perches on a tall stool along the window counter of a convenience store on a rainy night, adjusting fogged reading glasses with one hand while stirring a steaming paper cup of hot soup with a plastic spoon and gazing downward. Beside the cup sit a folded paper napkin, a chilled bottled drink, and a printed paper receipt at one corner. late-night clutter adds quiet warmth, including condensation beading along the lower window glass, a cup ring on the faux-wood laminate, a plastic shopping bag tucked near the rail, and rising wisps of fragrant steam. Left, clean white tile shelves glimmer dimly behind glass reflections, right, rain-streaked panes blur passing headlights into golden bokeh, and behind, vacant aisles hum under lights. Crisp fluorescent brightness contrasts with deep indigo rainy pavement outside, in a candid angled perspective.",
+    "promptProse": "She sits quietly perched on the window counter stool, steadying the ceramic bowl with one hand while slowly stirring steaming broth with a small spoon, watching ripples circle downward. Above her, tall plate-glass panes beaded with raindrops reflect cool passing headlight streaks from the rainy street. On the bottom left, the pale laminated counter surface supports a folded paper napkin beside a wooden chopstick wrapper. On the bottom right, a ceramic soup bowl radiates delicate warm steam clouds over a dark coaster mat. Warm fluorescent store light contrasts sharply with cool blue rainy reflections from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "convenience store",
-      "rainy night",
-      "photo background",
-      "window counter",
-      "perched on stool",
-      "off-camera gaze",
-      "adjusting glasses",
-      "fogged glasses",
+      "1girl",
+      "solo",
+      "sitting",
+      "counter stool",
+      "holding spoon",
       "stirring soup",
-      "paper soup cup",
-      "rising steam",
-      "plastic spoon",
-      "bottled drink",
-      "curled receipt",
-      "paper napkin",
-      "rain-streaked window",
-      "headlight bokeh",
-      "wet street glow",
+      "looking down",
+      "quiet mood",
+      "rainy night",
+      "convenience store",
+      "raindrops",
+      "tall window",
+      "city reflections",
       "fluorescent light",
-      "indigo night",
-      "quiet solitude",
-      "urban warmth",
-      "candid angled framing",
-      "window reflections",
-      "natural clutter",
-      "late night",
+      "steaming bowl",
+      "hot broth",
+      "ceramic bowl",
+      "paper napkin",
+      "laminate counter",
+      "warm indoor light",
+      "cool rain blue",
+      "night bokeh",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
       "cozy contrast",
-      "soft depth of field",
-      "reflective mood"
+      "fine grain",
+      "calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +72,39 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She perches on a tall stool at a convenience store window counter on a rainy night, adjusting fogged glasses while stirring a steaming cup of hot soup. A napkin, bottled drink, and curled receipt sit beside her. Window condensation, a faint cup ring, and rising steam ground the scene. Bright shelves reflect on the left, rain-streaked glass blurs golden headlights on the right, and quiet aisles recede behind her. Crisp indoor light meets rainy night indigo in a candid angled frame.",
+    "animaCaption": "A reflective vertical composition captures her seated at a convenience store window counter, steadying a steaming bowl with one hand and stirring slowly with a spoon while gazing downward. Rain-streaked tall glass spans the top edge, speckled with cool blurred city lights beyond the pane. Along the lower edge, a folded napkin sits neatly on the left counter while the steaming ceramic soup bowl rests firmly on the right. Warm indoor brightness contrasts against cool blue rainy night tones, rendered with a candid vertical angle and blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steaming paper cup of hot soup with small spoon and napkin",
+        "caption": "tall rain streaked glass window pane",
         "bbox": [
-          0.58,
-          0.44,
-          0.8,
-          0.62
-        ]
-      },
-      {
-        "caption": "rain-streaked window glass blurring glowing golden headlights",
-        "bbox": [
-          0.09,
-          0.68,
-          0.62,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "chilled bottled drink and curled paper receipt on counter",
+        "caption": "folded white napkin on laminate counter",
         "bbox": [
-          0.64,
-          0.12,
-          0.86,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "steaming ceramic soup bowl on coaster",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

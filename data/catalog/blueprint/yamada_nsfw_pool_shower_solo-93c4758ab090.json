@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_pool_shower_solo",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 1503,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yamada_nsfw_pool_shower_solo",
     "title": "山田杏奈 · 泳池浴室黄昏水光",
@@ -15,7 +15,7 @@
     "action": "坐在贴满方格瓷砖的沐浴间矮凳上，微倾身体靠向墙面，伸手接住落下的温热水流并低头看水花溅落",
     "timeOfDay": "evening",
     "lighting": "高处磨砂气窗透入傍晚柔和金橘光束，穿过蒸腾水雾映在湿润白瓷砖与金属花洒上形成晶莹反光",
-    "camera": "略微抬高的斜侧广角，借助柔和蒸气与前景水滴虚化营造含蓄朦胧的层次",
+    "camera": "竖屏居中黄昏水光抓拍，瓷砖反射暖橙夕阳与晶莹水花",
     "mood": "温热、静谧、充满水汽折射与夕阳余温的放学后时刻",
     "sceneTags": [
       "indoors",
@@ -28,39 +28,43 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "She sits comfortably on a smooth tiled bench inside a misty shower alcove, leaning one shoulder against the damp ceramic wall while looking down at warm water streaming across her open palm. Beside her sit a brushed chrome overhead showerhead, a small frosted glass shelf holding two soap bottles, and a ribbed rubber mat angled near the drain. Details include glistening condensation trails sliding down pale blue tiles, soapy bubbles gathering around the metal grate, and a folded linen cloth resting dry on a distant hook shelf. To the left, tiled privacy partitions frame soft rising steam; to the right, a high frosted louver window spills warm amber dusk rays; behind, faint pool deck echoes blur behind a semi-open glass doorway. Golden twilight beams contrast with cool aquamarine tile reflections as droplets shimmer in midair, in a selevated three-quarter wide shot.",
+    "promptProse": "She sits quietly perched on a low tiled shower stool leaning softly back against smooth square wall tiles, extending one palm beneath falling warm water droplets while watching bright shimmering splashes scatter downward. Overhead, pale ceramic grid tiles reflect rich golden twilight sunlight slipping warmly through frosted high clerestory panes amid curling steam. Quiet tiled walls enclose both edges calmly glistening with fresh moisture. Along the lower edge, smooth damp ceramic bench planes meet sparkling runoff puddles catching faint amber gleams. Warm golden dusk highlights contrast peacefully against cool damp aquatic tile tones in a refreshing vertical perspective with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting on tiled bench",
-      "leaning against damp wall",
-      "looking down at water",
-      "hand catching water",
-      "warm shower stream",
-      "rising steam mist",
-      "brushed chrome showerhead",
-      "frosted glass shelf",
-      "two soap bottles",
-      "ribbed rubber mat",
-      "metal floor drain",
-      "condensation trails",
-      "pale blue ceramic tiles",
-      "small soap bubbles",
-      "folded linen cloth",
-      "tiled privacy partition",
-      "frosted louver window",
-      "amber dusk rays",
-      "aquamarine tile reflections",
-      "semi-open glass doorway",
-      "glistening water droplets",
-      "warm cool lighting",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "shower room",
+      "twilight",
+      "square wall tiles",
+      "tiled stool",
+      "warm water stream",
+      "water droplets",
+      "splashes",
+      "steam haze",
+      "frosted window",
+      "wet floor",
+      "sitting",
+      "catching water",
+      "looking down",
+      "gentle calm",
+      "warm amber reflection",
+      "cool damp blue",
       "shallow depth of field",
-      "quiet atmospheric steam",
-      "photo background"
+      "quiet dusk",
+      "soft mist",
+      "candid angle",
+      "ceramic sheen",
+      "sparkling water",
+      "peaceful moment",
+      "fresh mood",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -71,39 +75,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She sits on a smooth tiled bench in a misty shower alcove, leaning against the damp wall while looking down at water falling across her palm. A chrome showerhead, frosted glass shelf with bottles, and ribbed drain mat anchor the midground. Condensation trails, light bubbles near the grate, and a dry folded linen cloth add detail. Tiled partitions sit left, a frosted window pours amber dusk right, and glass doors blur behind. Warm sunset meets cool aquamarine tile glow in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests calmly atop a low tiled bench inside a quiet pool shower room at twilight, leaning gently against damp ceramic walls while holding one hand out to catch glittering arcs of warm water. Square grid tiles glow softly overhead with golden sunset steam filtering through frosted upper windows. Wet tile surfaces and rippling water splashes ground the lower margin cleanly. Warm amber twilight mixes softly with cool damp blues in a serene vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "chrome overhead showerhead",
+        "caption": "square ceramic shower tiles glowing warmly with amber sunset steam",
         "bbox": [
-          0.1,
-          0.42,
-          0.34,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "frosted glass shelf with bottles",
+        "caption": "chrome wall shower head spraying sparkling warm droplet arcs",
         "bbox": [
-          0.4,
-          0.12,
-          0.64,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "ribbed floor mat by drain",
+        "caption": "low matte tiled bench wet with rippling shallow water puddles",
         "bbox": [
-          0.74,
-          0.56,
-          0.9,
-          0.88
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

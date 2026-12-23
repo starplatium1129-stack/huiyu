@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_flower_choice",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1984,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "togakushi_touko_daily_flower_choice",
     "title": "户隐憧子 · 花店门口的两枝花",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "galvanized metal buckets overflowing with white carnations and eucalyptus sprigs",
+        "caption": "galvanized metal buckets overflowing with white carnations",
         "bbox": [
           0.46,
           0.62,

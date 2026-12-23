@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_container_port_wire_slash_combat",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2607,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "itsuwa_container_port_wire_slash_combat",
     "title": "五和 · 集装箱港口的钢丝暗器疾舞",
@@ -12,44 +12,47 @@
     "outfitId": "amakusa_combat_casual_attire",
     "description": "学园都市深夜码头高耸的集装箱阵列间，月色清寒。五和双手舞动海军用枪与天草式术式钢丝，数十道寒芒在夜空编织成致命罗网，身手矫健凌厉，目光专注果断。",
     "location": "明月高悬、塔吊林立的工业集装箱港口开阔货场",
-    "action": "压低身形在潮湿水泥地面疾速回旋，双手舞动海军用枪与无数银亮术式钢丝，寒芒在夜空交织出凌厉罗网。",
+    "action": "压低身形在潮湿水泥地面疾速回旋，双手紧握长柄海军用枪与银亮钢丝戒备前视远方",
     "timeOfDay": "夜晚",
     "lighting": "高空月光寒辉与钢丝折射白芒",
-    "camera": "Dynamic wide low-angle action shot freezing glistening wire arcs slashing dramatically across towering stacked shipping containers under crisp moonlight.",
+    "camera": "竖构图低角度仰拍动感抓拍，上方呈现高悬圆月与港口塔吊，两侧夹带高耸货柜箱壁",
     "mood": "飒爽战意",
-    "promptProse": "Twisting agilely mid-stride across damp concrete dockyards surrounded by towering colorful steel shipping containers under crisp full moonlight, she swings a gleaming polearm fluidly through a wide kinetic sweep. Dozens of razor-thin silver combat wires burst outward from her free hand, weaving intersecting luminous arcs across the cool midnight sky like deadly spider silk. Sparks scatter briefly where taut steel lines graze nearby rusty container edges while her determined focused eyes track sharply across the shadowed corridor ahead. Enormous silhouetted harbor cranes rise starkly against pale drifting clouds and glittering dark ocean water beyond the breakwater. Razor-sharp motion trails radiate relentless martial precision.",
+    "promptProse": "Crouching low in a swift pivoting motion across wet concrete, she grips a long metal naval spear firmly in both hands as taut glistening silver wires fan outward around her, eyes locked sharply off-camera in determined focus. Above her, towering skeletal port gantry cranes silhouette starkly beneath a luminous full moon swimming through drifting slate night clouds. On both her left and right flanks, stacked corrugated steel shipping containers rise steeply into dark misty depth. Beneath her, rain-slicked dockyard concrete reflects crisp silvery moonlight alongside pale painted safety stripes receding quickly. Cool icy moonlight glinting off steel wires contrasts powerfully with warm sodium floodlights along the distant wharf in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "industrial container port",
-      "moonlit night",
-      "mid-stride spin",
-      "dynamic combat",
-      "steel polearm",
-      "silver combat wires",
-      "crisscrossing wire web",
-      "flying sparks",
-      "brown hair",
-      "focused gaze",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "crouching",
+      "low stance",
+      "dynamic pivot",
+      "long metal spear",
+      "silver wires",
+      "sharp focus",
       "off-camera gaze",
-      "stacked shipping containers",
-      "wet concrete dock",
-      "harbor gantry cranes",
-      "full moonlight",
-      "cool silver clouds",
-      "dark ocean water",
-      "motion arcs",
-      "low-angle wide shot",
-      "kinetic energy",
-      "razor-sharp focus",
-      "midnight shadows",
-      "martial precision",
-      "dramatic rim light",
-      "steel reflections",
+      "determined expression",
+      "shipping port",
+      "gantry cranes",
+      "full moon",
+      "night clouds",
+      "shipping containers",
+      "wet concrete",
+      "moonlight reflection",
+      "cool silver light",
+      "warm sodium lamp",
+      "warm-cool contrast",
+      "night action",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "natural grain",
+      "crisp metal",
+      "misty harbor"
     ],
-    "animaCaption": "Moving explosively mid-stride across a moonlit industrial container port, she swings a gleaming steel polearm dynamically through a crisp defensive arc. Dozens of fine silver wires erupt cleanly into luminous crisscrossing webs glowing starkly across dark nocturnal air. Sparks glint briefly near towering stacked shipping containers while her alert fierce gaze tracks sharply down the shadowed lane. Massive harbor gantry cranes silhouette dramatically against cool silver clouds and dark sea water beyond. Dynamic wide low-angle framing vibrates with lethal kinetic grace.",
+    "animaCaption": "In a dynamic vertical night frame, she crouches low mid-pivot gripping a long steel spear steadily with both hands while taut silver wires glint around her, eyes locked intently off-camera. Overhead loom dark gantry cranes beneath a bright full moon and drifting clouds. Stacked steel shipping containers rise tightly on both flanks above rain-slicked reflective concrete below. Cool moonlit steel highlights contrast dramatically with warm distant sodium port lamps under shallow depth of field. Misty harbor haze and razor-sharp moonlight glints intensify the dramatic nocturnal stance.",
     "characterId": "itsuwa",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -69,37 +72,46 @@
       "wide_shot"
     ],
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.9,
-      0.7
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "silver wire web",
+        "caption": "tall port gantry cranes silhouetted against luminous full moon",
         "bbox": [
-          0.08,
-          0.06,
-          0.64,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "shipping containers",
+        "caption": "stacked corrugated steel shipping container wall in dim mist",
         "bbox": [
-          0.24,
-          0.04,
-          0.84,
-          0.34
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "harbor gantry crane",
+        "caption": "towering weathered cargo container flank reflecting port light",
         "bbox": [
-          0.04,
-          0.64,
-          0.44,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-slicked industrial dockyard concrete reflecting silver moon",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

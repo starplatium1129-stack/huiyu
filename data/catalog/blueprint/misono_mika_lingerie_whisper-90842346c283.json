@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3185,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "misono_mika_lingerie_whisper",
     "characterId": "misono_mika",
@@ -14,7 +14,7 @@
     "location": "汉白玉回廊外星海璀璨的大教堂顶层私密露台",
     "timeOfDay": "繁星密布的静夜",
     "lighting": "清冷星辉洒满白色石栏与雕花长椅，回廊壁灯散出微弱温金暖光柔化边缘",
-    "camera": "微低仰角宽画幅斜向取景，凸显壮丽汉白玉拱廊与辽阔流星夜空的纵深感",
+    "camera": "竖屏略低仰拍抓拍，汉白玉拱廊与璀璨星海拉出辽阔纵深",
     "mood": "纯净、梦幻、带着祈愿与静夜温柔期待的童话诗意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "繁星密布的静夜里，大教堂顶层汉白玉露台洁白无瑕，她坐在雕花石椅上，单手托腮静静仰望划过深蓝夜空的微弱流星。",
     "outfitId": "starlight_chiffon_babydoll",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,37 +41,41 @@
       "full_body"
     ],
     "promptTokens": [
-      "sitting on marble bench",
-      "cheek in hand",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "marble terrace",
+      "cathedral rooftop",
+      "night",
+      "starry sky",
+      "shooting star",
+      "sitting",
+      "marble bench",
+      "cheek on hand",
       "looking up",
-      "off-camera gaze",
-      "white marble terrace",
-      "alabaster balustrade",
-      "shooting stars",
-      "starry night sky",
-      "brass lantern",
-      "ceramic plate",
-      "pink macarons",
-      "folded linen cloth",
-      "open sketchbook",
-      "silver pen",
-      "gothic arches",
-      "climbing roses",
-      "stone pillar",
-      "cathedral spires",
-      "drifting rose petals",
-      "cool silver starlight",
-      "warm lantern glow",
-      "fantasy cathedral",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "ethereal mood"
+      "looking away",
+      "dreamy expression",
+      "white arches",
+      "chalk-white stone",
+      "balustrade",
+      "iron lantern",
+      "marble flagstones",
+      "starlight",
+      "nebula wisps",
+      "amber lantern glow",
+      "cool indigo",
+      "majestic",
+      "magical",
+      "serene",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits sideways on a carved white marble terrace bench, resting her cheek softly in one hand as she gazes upward toward bright shooting stars crossing the night sky. Ornate alabaster balustrades curve across the foreground beside a brass lantern resting on the stone floor and a small ceramic plate holding pink macarons. A folded linen cloth lies neatly next to an open silver sketchbook and a tiny fountain pen resting across the page crease. To the left soaring gothic arches open directly onto a vast sea of constellations, on the right blooming climbing roses drape along a stone pillar, and distant cathedral spires shimmer under pale moonlight in the background. Cool silver starlight contrasts gracefully with warm golden lantern rays as rose petals drift gently across the terrace floor, captured in a low-angle three-quarter wide shot with airy depth of field.",
-    "animaCaption": "She sits on a carved white marble terrace bench, resting her cheek on one hand while gazing upward at shooting stars in the night sky. Carved alabaster balustrades border the terrace next to a glowing brass lantern and a small plate of pink macarons. A folded linen cloth, an open sketchbook, and a silver pen rest quietly beside the bench edge. Gothic arches reveal starry skies on the left, climbing roses climb a stone pillar on the right, and cathedral spires pierce the background. Cool silver starlight blends with warm golden lantern light as rose petals drift softly, framed in a low-angle wide view.",
+    "promptProse": "She sits gracefully upon the carved white marble bench, propping her cheek thoughtfully against one palm while tilting her face upward toward a bright shooting star arcing across the night sky. Towering overhead, lofty chalk-white arches open directly onto a vast glittering starfield brushed faintly with delicate silver nebula wisps. Along the narrow left and right flanks, fluted stone balustrades catch cool stellar sheen beside quiet iron terrace lanterns. Beneath her knees, pale smooth marble flagstones mirror gentle amber lantern glow against long cool indigo night shadows. Crisp starlight silver contrasts warm flickering lantern gold in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests calmly upon an ornate white marble terrace bench, resting her cheek softly on one hand while gazing upward toward a radiant shooting star crossing the cosmos. Tall carved stone arches silhouette cleanly beneath a vast starry night sky overhead. Fluted balustrades and warm iron lanterns frame both narrow sides neatly. Luminous marble paving stretches smoothly below in a magical vertical composition. Crisp stellar silver sheen contrasts warm flickering lantern gold across the marble terrace in a serene vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "pink babydoll",
       "lilac sheer dress",
@@ -84,37 +88,46 @@
     "nsfwProse": "She wears a pearly pink-and-lilac double-layered sheer chiffon babydoll dusted with tiny silver stars and trimmed with white feathers along the straps.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a glowing brass lantern and ceramic plate of pink macarons on marble",
+        "caption": "soaring white marble arches beneath a glowing shooting star",
         "bbox": [
-          0.58,
-          0.68,
-          0.88,
-          0.92
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "soaring gothic arches framing a starry night sky with shooting stars",
+        "caption": "fluted stone balustrade dusted softly in silver starlight",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.3
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "climbing pink roses cascading down a carved white stone pillar",
+        "caption": "ornate wrought-iron terrace lantern radiating warm amber glow",
         "bbox": [
-          0.08,
-          0.72,
-          0.52,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth chalk-white marble flagstones catching soft indigo shadows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

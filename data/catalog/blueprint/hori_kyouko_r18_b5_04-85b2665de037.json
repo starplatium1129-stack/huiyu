@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1566,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_04",
     "title": "堀京子 · 盛夏草席上的午后小憩",
@@ -15,7 +15,7 @@
     "action": "安静仰靠在草席软枕上微屈双膝，目光偏望透出光斑的竹帘窗外。",
     "timeOfDay": "afternoon",
     "lighting": "盛夏午后阳光穿过垂落的竹帘拉出细密光栅，氛围安静清凉。",
-    "camera": "略高四分之三广角抓拍，前景风铃与茶杯增添夏日清透感。",
+    "camera": "竖构图微俯拍，竹帘光斑纵向洒落草席，柔和景深营造慵懒夏日氛围。",
     "mood": "慵懒、安静、带着盛夏午后的微热与惬意。",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,41 @@
       "hickey",
       "bare_breasts"
     ],
-    "promptProse": "She reclines lazily across a woven bamboo mat on a quiet guestroom floor on a summer afternoon, resting her hand near her shoulder while looking toward slats of light filtered through bamboo blinds. On a low wooden tray beside her sit a clear glass of iced barley tea, a painted paper round fan, and a folded linen cloth. Authentic warm-weather details dot the room, including condensation beads on the glass, a ceramic saucer, and a shadow of a glass wind chime drifting across the mat. To the left hang rolled bamboo blinds framing green garden foliage buzzing faintly outside, while timber closet doors and an airy white electric fan rest in the background right. Crisp afternoon sunbeams paint golden stripes across shaded reeds as wind stirs the paper fan edge, captured in a slightly elevated three-quarter view, candid shot with serene depth of field.",
+    "promptProse": "Resting lazily back on a soft linen cushion over the woven summer mat, she draws her knees upward gently while turning her calm gaze toward dappled sunlight filtering through the bamboo blind. High above, pale sliding paper panels meet dark cedar crossbeams casting crisp diagonal summer shadows. Fine golden light stripes drift across the neutral tatami wall, evoking the stillness of a warm afternoon. Along the lower left sits a neatly placed round straw fan resting flat, while the lower right shows a condensation-beaded glass tumbler of chilled barley tea. Warm golden sunlight plays against cool shaded bamboo tones in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "summer guestroom",
-      "woven bamboo mat",
-      "reclining lazily",
-      "looking to the side",
-      "bamboo window blinds",
-      "iced barley tea",
-      "wooden serving tray",
-      "round paper fan",
-      "folded linen cloth",
-      "condensation beads",
-      "ceramic saucer",
-      "wind chime shadow",
-      "green garden foliage",
-      "timber closet doors",
-      "white electric fan",
-      "golden sun stripes",
-      "cool reed shadows",
-      "midsummer breeze",
-      "calm afternoon nap",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "nostalgic summer mood",
-      "natural wood grain",
-      "soft airy light"
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
+      "reclining on mat",
+      "looking away",
+      "bent knees",
+      "resting on pillow",
+      "calm expression",
+      "lazy afternoon",
+      "japanese guestroom",
+      "woven summer mat",
+      "bamboo blind",
+      "dappled sunlight",
+      "cedar beam",
+      "paper screen",
+      "round straw fan",
+      "glass tumbler",
+      "barley tea",
+      "warm sunshine",
+      "cool shade",
+      "summer stillness",
+      "soft stripes",
+      "peaceful rest",
+      "natural light",
+      "interior calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -73,39 +77,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines on a woven bamboo mat during summer afternoon, looking sideways toward light filtered through bamboo blinds. A wooden tray holds iced barley tea, a round paper fan, and a folded linen cloth cleanly nearby. Condensation beads, a ceramic saucer, and a wind chime shadow enrich the cool tatami corner. Bamboo blinds frame bright green garden leaves left, while timber doors and an electric fan sit right. Golden sun stripes contrast cool shaded reeds calmly, shot in a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "She reclines peacefully on a soft cushion laid across a woven summer mat, bending her knees comfortably while turning her serene gaze toward dappled sunlight beyond the bamboo blind. Overhead, crisp paper screen frames meet dark cedar beams filled with bright summer light. Soft diagonal sunbeams stripe the quiet interior wall. A woven round hand fan rests on the lower left, opposite a chilled glass of barley tea on the lower right. Warm golden sunshine contrasts cool indoor shade in a vertical candid frame.",
     "mossCharacterBox": [
-      0.22,
-      0.26,
-      0.87,
-      0.58
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden tray holding iced barley tea and painted paper fan",
+        "caption": "Dark cedar ceiling beam framing sunlit paper panels",
         "bbox": [
-          0.58,
-          0.6,
-          0.78,
-          0.82
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rolled bamboo blinds filtering bright summer garden light",
+        "caption": "Flat woven round straw fan resting on the summer mat",
         "bbox": [
-          0.1,
+          0.83,
           0.03,
-          0.56,
-          0.2
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "white oscillating electric fan resting near timber doors",
+        "caption": "Chilled glass tumbler of barley tea beaded with condensation",
         "bbox": [
-          0.36,
-          0.72,
-          0.72,
-          0.9
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

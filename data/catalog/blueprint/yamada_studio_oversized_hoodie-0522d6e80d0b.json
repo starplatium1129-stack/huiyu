@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_studio_oversized_hoodie",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1492,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yamada_studio_oversized_hoodie",
     "title": "山田杏奈 · 拍摄休息室皮沙发上的软糖眼神",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_studio_rest",
     "description": "摄影工作结束，杏奈换上宽松连帽卫衣和牛仔短裤，坐进休息室的皮沙发里。她把扎发的发圈取下放在靠垫旁，黑发散到肩上；看到你拿出软糖，立刻抬起头，从宽袖口里伸出一根手指指向糖袋，疲惫的脸也跟着亮了起来。",
     "location": "摄影棚后台休息区皮沙发",
-    "action": "窝在柔软深棕皮沙发角落放松双腿，抬头望向一旁敞开的软糖袋并俏皮轻伸指尖示意",
+    "action": "舒适窝在深棕皮沙发角落放松双腿，单手轻伸指尖朝向身旁敞开的彩色软糖袋，目光俏皮亮晶晶",
     "timeOfDay": "afternoon",
     "lighting": "warm dressing-room mirror lamps",
-    "camera": "relaxed eye-level framing inside the bright backstage lounge, daylight softboxes glowing gently beyond canvas dividers",
+    "camera": "横向宽幅自然平拍，浅景深虚化前景摄影支架与背景灯具，暖黄休息区灯光对比冷灰棚墙",
     "mood": "大型犬撒娇、惊人大长腿",
     "sceneTags": [
       "dressing_room",
@@ -35,35 +35,41 @@
       "three_quarter_view",
       "looking_up"
     ],
-    "promptProse": "Soft diffused light spills from tall studio softboxes behind canvas partitions into a cozy backstage break area. Curled comfortably into the corner of a supple caramel-brown leather sofa, she rests her knees up loosely against the plump cushion while reaching one hand lightly toward a crinkled pastel candy pouch sitting near the low coffee table. Her bright gaze turns upward and slightly aside toward the snack bag with an eager, playful expression rather than facing the camera. Magazines, bottled green tea, and rolled backdrop tubes rest neatly along the polished concrete floor. Crisp studio bounce light softens every crease in the leather upholstery, capturing a candid, cheerful pause between shoots.",
+    "promptProse": "She curls comfortably into the deep corner of a worn brown leather sofa with her legs tucked sideways, reaching one playful fingertip toward an open glossy bag of fruit gummies balanced beside her while glancing sideways with bright anticipation. A low metal-framed coffee table in front holds a pair of bottled drinks, paper tissue box, and rolled script folders resting neatly. Behind the seating area, matte gray studio walls hold coiled black cables, canvas equipment cases, and leaning folding tripods. Overhead softboxes emit diffused daylight that blends softly with warm amber wall sconces hanging along the brick corridor edge. Warm golden lounge reflections balance cleanly against cool slate studio tones, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "photo studio lounge",
-      "brown leather sofa",
-      "lounging on sofa",
-      "curled legs",
-      "reaching hand",
-      "open candy pouch",
+      "studio lounge",
+      "leather sofa",
+      "gummy bag",
+      "curled up",
+      "coffee table",
+      "tripod stand",
+      "softbox light",
+      "wall sconce",
+      "playful gaze",
+      "bright eyes",
+      "coiled cables",
+      "brick wall",
+      "indoor break",
+      "warm leather",
+      "candid rest",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
       "off-camera gaze",
-      "eager playful smile",
-      "low coffee table",
-      "bottled tea",
-      "glossy magazines",
-      "equipment flight cases",
-      "canvas divider",
-      "studio softbox glow",
-      "concrete floor",
-      "daylight bounce",
-      "candid pause",
-      "relaxed posture",
-      "warm neutral tones",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "natural shadows",
-      "cheerful mood",
-      "behind the scenes",
-      "anime illustration",
-      "crisp linework",
-      "clean composition",
-      "photo background"
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -76,6 +82,41 @@
       "date"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She lounges comfortably in the deep corner of a worn brown leather sofa inside a brightly lit studio break room. Leaning sideways with relaxed shoulders, she lifts one hand gently toward an open pastel candy pouch perched near the table edge. Her eager eyes turn upward toward the snack with a bright, expectant smile. Glossy magazines, bottled tea, and stacked equipment cases sit scattered along the pale concrete floor behind canvas dividers. Diffused daylight from tall studio softboxes fills the cheerful interior with soft highlights and gentle contact shadows."
+    "animaCaption": "A woman nestles comfortably in the corner of a deep brown leather sofa inside a studio lounge, pointing playfully toward an open bag of colorful gummies resting on the cushion while glancing brightly aside. A low coffee table holds bottled drinks and rolled folders near coiled floor cables and leaning camera tripods. Warm amber wall sconces glow softly against matte gray studio partitions behind the seating area. Cool diffused softbox light contrasts nicely with cozy leather warmth in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall folding tripod stand beside coiled studio cables",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a low metal-framed table holding rolled paper folders",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing rectangular overhead softbox panel",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_balcony_moonlight_clasp",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1882,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chizuru_r18_balcony_moonlight_clasp",
     "characterId": "mizuhara_chizuru",
@@ -21,38 +21,38 @@
     "timeOfDay": "深夜",
     "mood": "紧张情动",
     "lighting": "窗外繁华城市霓虹夜景与月华冷光",
-    "camera": "intimate low-angle three-quarter shot framed against panoramic city night glass",
+    "camera": "竖构图侧面微俯，拉升高层落地窗外璀璨流光夜景",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated on window sill",
-      "leaning on glass",
-      "touching window",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on ledge",
+      "knees drawn up",
+      "touching glass",
+      "looking out window",
       "off-camera gaze",
-      "wistful calm",
-      "panoramic window",
-      "high-rise suite",
-      "midnight skyline",
+      "high-rise window",
+      "night skyline",
       "city bokeh",
-      "amber traffic",
-      "velvet curtains",
-      "silver moonlight",
-      "dark interior",
-      "glass reflections",
-      "warm rim light",
-      "indigo shadows",
-      "intimate solitude",
-      "quiet night",
-      "low-angle three-quarter shot",
+      "dark window mullions",
+      "recessed ceiling",
+      "indigo clouds",
+      "amber highway glow",
+      "cyan skyline dots",
+      "low-pile carpet",
+      "stone baseboard",
+      "cool sapphire glass",
+      "warm distant lights",
       "shallow depth of field",
-      "cinematic mood",
-      "soft contrast",
-      "urban vista",
-      "graceful poise",
-      "tender silence",
-      "sleek glass",
-      "night glow",
-      "photo background"
+      "candid portrait",
+      "side angle",
+      "quiet contemplation",
+      "serene poise",
+      "clean geometry",
+      "glass reflection",
+      "urban stillness"
     ],
     "sceneTags": [
       "window",
@@ -68,45 +68,45 @@
       "low_angle",
       "side_angle"
     ],
-    "promptProse": "Seated quietly atop the low timber sill of a floor-to-ceiling suite window high above a sparkling midnight skyline, she leans softly back against the cool glass. One hand rests delicately flat against the pane while her head tilts slightly sideways, eyes reflecting soft amber highways and distant tower beacons below. Heavy velvet drapes gather loosely along the darkened corners behind her, leaving the quiet interior bathed only in silver moonlight and city bokeh. Delicate highlights trace her cheekbone, relaxed shoulders, and fingertips resting peacefully near the frame edge. The soaring night perspective crafts hushed intimacy, tender quiet, and cinematic urban solitude.",
+    "promptProse": "She sits tucked sideways with her knees drawn close along a low carpeted window ledge, pressing her fingertips delicately against the cool glass pane while gazing calmly out over the glittering city lights far below. Overhead, tall dark anodized window mullions rise sharply into recessed ceiling channels framing deep indigo night clouds. Distant golden highway ribbons and cool cyan office dots melt into soft vertical bokeh across the glass expanse. Below the padded ledge edge, dark low-pile carpet transitions quietly down into a smooth brushed-stone baseboard edge. Cool sapphire glass reflections contrast subtly with distant warm amber city lights at a candid vertical angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She rests sideways atop a low wooden sill beside floor-to-ceiling windows high above a glowing midnight cityscape. Leaning gently against the cool panoramic glass, she places one palm lightly near faint distant reflections of tower beacons. Her serene, wistful gaze drifts off-camera over sweeping bands of blurred golden traffic far below. Dark velvet curtains frame the quiet suite corners while soft city bokeh washes gently across her silhouette. An intimate low-angle three-quarter view captures serene vulnerability and dazzling urban night depth.",
+    "animaCaption": "Sitting with knees drawn close against a low window ledge, she rests her fingertips gently on the cool pane while watching glittering city lights far outside. Above, dark metal mullions rise toward recessed ceiling channels framing deep indigo clouds. Along the bottom frame, plush dark carpet meets a clean brushed-stone window base. Cool midnight glass reflections offset distant amber skyline bokeh through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "panoramic floor-to-ceiling glass showing glowing city skyline",
+        "caption": "tall dark anodized window mullions meeting a recessed ceiling channel",
         "bbox": [
-          0,
-          0.02,
-          0.88,
-          0.98
-        ]
-      },
-      {
-        "caption": "low wooden window sill catching soft bokeh reflections",
-        "bbox": [
-          0.64,
-          0.02,
-          0.99,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "heavy dark velvet drapes gathered along suite corner",
+        "caption": "smooth brushed-stone baseboard supporting the low carpeted window ledge",
         "bbox": [
-          0,
-          0.72,
-          0.78,
-          0.99
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark low-pile hotel carpet corner absorbing faint blue night glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

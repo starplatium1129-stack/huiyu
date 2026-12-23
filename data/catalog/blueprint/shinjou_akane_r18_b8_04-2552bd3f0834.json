@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1552,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_04",
     "title": "新条茜 · 黎明微光下的床角静坐",
@@ -15,7 +15,7 @@
     "action": "抱膝缩坐在床角边缘，下巴轻抵膝头，视线安静落在散落着塑料模型盒的地板与晨光里",
     "timeOfDay": "dawn",
     "lighting": "凌晨青灰的微弱天光斜切进凌乱室内，与未熄的显示屏蓝光形成微弱冷暖层差",
-    "camera": "微俯四分之三宽幅构图，以大面积留白强化孤寂与沉思感",
+    "camera": "微俯四分之三竖屏抓拍，以大面积留白强化孤寂与沉思感",
     "mood": "疲惫、释然、微凉寂静",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,41 @@
       "pink_nipples",
       "spread_legs"
     ],
-    "promptProse": "She sits curled up in the corner of an unmade bed with her knees drawn close, looking away toward the pale dawn light slipping past the blinds. A crumpled soft blanket, an overturned ceramic mug, and a pair of dark headphones sit within reach across the wrinkled sheets. Scattered empty soda cans, stray plastic model sprues, and crumpled paper tissues clutter the floor beside the bedframe. On the left, slatted window blinds cast crisp gray bands across messy posters, while on the right, a glowing computer monitor and cluttered desk recede into dim shadow. Cool slate-blue dawn light contrasts with faint cyan screen glow as dust motes drift slowly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits curled tightly at the corner of an unmade mattress with her chin propped softly on her drawn knees, her quiet gaze drifting downward toward dusty cardboard boxes off-camera. Above her stretches a wide pale bedroom wall painted gradually in soft pearly dawn blue rising toward the ceiling. In the lower left lie stacked cardboard plastic-model boxes resting quietly along scuffed laminate flooring. Across the lower right ripple rumpled grey cotton bedsheets catching cool early morning slivers through parted curtains. Quiet pale dawn blues blend softly with muted warm wood undertones in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "solo",
       "curled up",
-      "looking away",
+      "hugging knees",
+      "chin on knee",
+      "looking down",
+      "pensive expression",
       "unmade bed",
-      "soft blanket",
-      "overturned mug",
-      "headphones",
-      "soda cans",
-      "plastic model scraps",
-      "paper tissues",
-      "slatted window blinds",
-      "wall posters",
-      "computer monitor",
-      "cluttered desk",
       "dawn light",
-      "slate-blue morning",
-      "cyan screen glow",
-      "dust motes",
       "messy bedroom",
+      "model kit boxes",
+      "cardboard stacks",
+      "laminate floor",
+      "grey cotton sheets",
+      "pale bedroom wall",
+      "pearly blue light",
+      "parted curtains",
+      "early morning",
       "quiet solitude",
-      "reflective atmosphere",
+      "minimalist space",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
       "soft shadows",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "reflective mood",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,30 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She sits curled against the bed corner with knees tucked close, looking away toward pale dawn light through the blinds. A crumpled blanket, an overturned mug, and dark headphones lie nearby on the sheets. Empty soda cans, plastic model scraps, and paper tissues clutter the floor. Slatted blinds cast gray stripes leftward across wall posters, while a glowing monitor and messy desk fill the right background. Cool morning light balances soft cyan screen glow over floating dust in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Curled quietly in the corner of an unmade bed as dawn breaks, she rests her chin softly on her knees while gazing down toward scattered model boxes. Wide pale bedroom walls absorb soft pearly blue morning light overhead. Cardboard plastic-model boxes sit stacked in the lower left beside rumpled grey bedsheets bathed in cool early light. Gentle dawn blues pair with hushed interior stillness inside a reflective vertical candid framing using shallow depth of field.",
     "mossCharacterBox": [
-      0.3,
-      0.28,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Glowing computer monitor and cluttered desk in dim shadow",
+        "caption": "a wide pale bedroom wall brushed gently by pearly dawn blue light",
         "bbox": [
-          0.3,
-          0.7,
-          0.76,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "Slatted window blinds admitting cool pale dawn stripes",
+        "caption": "stacked cardboard plastic-model boxes resting quietly on laminate flooring",
         "bbox": [
-          0.1,
-          0.04,
-          0.58,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "rumpled grey cotton bedsheets lit faintly by early morning slivers",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

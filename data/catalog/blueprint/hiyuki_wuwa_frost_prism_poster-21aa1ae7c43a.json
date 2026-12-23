@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_frost_prism_poster",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19166,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hiyuki_wuwa_frost_prism_poster",
     "characterId": "hiyuki_wuwa",
@@ -14,7 +14,7 @@
     "location": "冰青、绯粉与暖金水彩笔触铺展的东方梦幻概念空间",
     "timeOfDay": "不限",
     "lighting": "cool crystalline ice-blue luminescence harmonizing with warm golden pigment glow",
-    "camera": "vertical art-poster composition, slightly elevated three-quarter framing, painterly depth",
+    "camera": "竖幅偏左构图，右侧冰青与绯粉水彩留白烘托东方空灵意境，浅景深柔化",
     "mood": "crystalline, poetic, luminous",
     "adult": false,
     "sampleRating": "All",
@@ -34,32 +34,35 @@
       "glowing_object"
     ],
     "promptTokens": [
-      "sitting quietly",
-      "cupped palms",
+      "1girl",
+      "solo",
+      "sitting",
+      "cupped hands",
+      "holding crystal flower",
+      "cherry blossom",
       "looking down",
-      "off-camera gaze",
-      "frosted crystal blossom",
-      "ice-blue luminescence",
-      "glacial cyan wash",
-      "crimson ink strokes",
-      "sakura pink watercolor",
-      "golden pigment trail",
-      "floating ice shards",
-      "scarlet petals",
-      "watercolor bloom rings",
-      "brushstroke texture",
-      "mulberry paper grain",
-      "luminous mist",
-      "drifting light motes",
-      "warm blush shadows",
-      "oriental fantasy",
-      "abstract art space",
-      "crystalline glow",
-      "art poster",
-      "vertical composition",
-      "slightly elevated angle",
-      "three-quarter view",
-      "painterly depth"
+      "serene expression",
+      "abstract background",
+      "watercolor wash",
+      "glacial cyan",
+      "crimson ink",
+      "gold leaf",
+      "rose pigment",
+      "ivory paper",
+      "frost haze",
+      "eastern aesthetic",
+      "translucent petals",
+      "warm accents",
+      "cool cyan",
+      "poetic mood",
+      "ethereal",
+      "minimalist art",
+      "delicate lighting",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "modern city",
@@ -67,43 +70,52 @@
       "dark horror",
       "harsh neon"
     ],
-    "promptProse": "Sitting serenely amidst layered strokes of glacial cyan and warm crimson ink, she cups a luminous frosted crystal cherry blossom in both palms and gazes calmly downward. Floating translucent ice shards, swirling scarlet blossom petals, and delicate golden dust trails drift gracefully across the foreground space. Fine watercolor bloom rings, faint brush-hair streaks, and crisp textured mulberry paper flecks appear along the lower borders. Cool ice-blue pigment washes climb smoothly up the left side, soft sakura-pink and gold brushstrokes curve along the right margin, and an ethereal misty glow fades upward into the background. Crystalline cyan light radiates gently against warm blush watercolor shadows as glistening motes rise slowly, framed in a vertical slightly elevated three-quarter art-poster composition.",
-    "animaCaption": "She sits quietly inside layered glacial cyan and crimson watercolor washes, cradling a glowing frosted cherry blossom in her cupped hands with lowered gaze. Translucent floating ice shards, scarlet petals, and fine gold dust wisps drift delicately through the foreground. Watercolor bleed rings, raw brush textures, and matte paper grain show clearly across the lower edge. Ice-blue strokes rise up the left side, blush-pink and gold washes sweep along the right, and luminous mist softens the upper background. Cool crystalline luminescence balances warm golden blush shadows as tiny motes float upward in a vertical three-quarter poster shot.",
+    "promptProse": "She sits serenely with palms gently cupped together, cradling a luminous ice-crystal blossom while bowing her gaze quietly downward to study its soft internal shimmer. Above her head, pale crystalline washes of glacial cyan unfurl smoothly across warm ivory watercolor paper. Along the right side, faint misty brushstrokes sketch a delicate scarlet blossom branch beside floating flecks of pale gold leaf. Beneath her posture, translucent pools of soft rose pigment dissolve gracefully outward into luminous paper grain. Warm scarlet-gold warmth contrasts serenely against cool icy cyan shadows in poetic vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits quietly holding a glowing frosted cherry blossom delicately in both cupped hands, gazing softly downward at its faint radiant shimmer and delicate translucent petals. Overhead, airy cyan watercolor washes float smoothly over warm textured cotton paper. A subtle crimson blossom branch drifts along the right edge beside tiny specks of shimmering gold leaf, resting gently over soft rose pigment pools below. Warm blush-gold hues balance crisp icy cyan tones inside a poetic vertical portrait with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.84,
-      0.78
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "glacial cyan ice-blue watercolor strokes and shards on left",
+        "caption": "crystalline cyan watercolor wash drifting across warm ivory paper",
         "bbox": [
-          0.14,
+          0.01,
           0.03,
-          0.68,
-          0.22
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "crimson and warm gold sakura petals drifting down right side",
+        "caption": "delicate scarlet blossom branch painted in misty translucent ink",
         "bbox": [
-          0.18,
-          0.76,
+          0.21,
           0.72,
-          0.96
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "watercolor bloom rings and textured paper edge along bottom",
+        "caption": "shimmering pale gold leaf fleck suspended inside frost haze",
         "bbox": [
-          0.85,
-          0.06,
-          0.97,
-          0.94
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "soft rose-tinted pigment pool fading gently into bright border",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

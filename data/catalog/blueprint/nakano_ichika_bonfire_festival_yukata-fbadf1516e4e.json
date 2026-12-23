@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_bonfire_festival_yukata",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1954,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_ichika_bonfire_festival_yukata",
     "title": "中野一花 · 夏夜祭典的烟火侧影",
@@ -63,28 +63,28 @@
       {
         "caption": "weathered cedar railing overlooking valley sky",
         "bbox": [
-          0.5,
-          0,
-          0.72,
-          0.98
+          0.58,
+          0.58,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "blooming golden and rose fireworks filling night sky",
+        "caption": "blooming golden",
         "bbox": [
-          0.02,
-          0.34,
-          0.48,
-          0.98
+          0.18,
+          0.58,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "carved stone lantern glowing softly beside railing",
         "bbox": [
-          0.34,
-          0.04,
-          0.72,
-          0.22
+          0.18,
+          0.01,
+          0.56,
+          0.2
         ]
       }
     ]

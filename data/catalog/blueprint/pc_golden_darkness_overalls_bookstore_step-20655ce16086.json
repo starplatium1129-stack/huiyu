@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_overalls_bookstore_step",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19029,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
     "id": "pc_golden_darkness_overalls_bookstore_step",
     "characterId": "golden_darkness",
     "outfitId": "casual_overalls",
-    "title": "金色暗影 · 旧书店木梯上的踮脚取书",
+    "title": "金色暗影 · 旧书店木梯上的取书时光",
     "description": "午后安静的街角旧书店里弥漫着纸页与木头香气，金色暗影穿着清爽的浅蓝牛仔背带短裤踩在低矮木踏凳上，踮起帆布鞋尖伸手去够高处书架的地球图鉴。阳光从高窗斜洒下来，在她的金发与明黄条纹衫上缀满轻尘微光。",
-    "location": "满墙木书架与高窗阳光的街角旧书店",
-    "action": "站在木踏凳上踮脚伸手取高处书架的厚书",
+    "location": "满墙胡桃木书架与高窗阳光交织的街角旧书店",
+    "action": "午后安静书店内，她稳稳坐在木梯中段阶板上，仰起小脸伸手轻扶高处书架上的一本厚精装书，神情专注沉静",
     "timeOfDay": "午后",
     "lighting": "高窗斜射的暖金光线与书架间的静谧柔影",
-    "camera": "slightly low three-quarter side full-body shot in sunlit secondhand bookstore",
+    "camera": "竖构图低角度仰视侧拍，高窗暖光尘埃与深色木架冷影相映，浅景深，电影景深",
     "mood": "专注、纯朴、充满假日生活感",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bookstore",
       "bookshelves",
@@ -33,31 +33,89 @@
       "full_body"
     ],
     "promptTokens": [
-      "used bookstore",
-      "tall wooden bookshelves",
-      "wooden step stool",
-      "standing on stool",
-      "tiptoes",
-      "reaching up for book",
-      "thick hardcover book",
+      "1girl",
+      "solo",
+      "sitting",
+      "on ladder",
+      "reaching up",
       "looking up",
-      "calm focused expression",
+      "focused",
+      "calm expression",
       "afternoon",
-      "warm slanted sunbeams",
-      "floating dust motes",
-      "warm wood shadows",
-      "slightly low angle",
-      "from side",
-      "full body",
-      "depth of field"
+      "indoors",
+      "bookstore",
+      "library",
+      "bookshelf",
+      "old books",
+      "wooden ladder",
+      "brass rail",
+      "arched window",
+      "dust motes",
+      "sunbeam",
+      "wooden floor",
+      "warm light",
+      "cool shadows",
+      "nostalgic",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "quiet mood",
+      "literary",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Inside a quiet secondhand bookstore filled with tall timber shelves, Golden Darkness balances on a small wooden step stool and reaches up to pull a thick encyclopedia from an upper shelf. Warm afternoon sunbeams from a high window catch her golden hair and the brass clasps of her light-blue denim short overalls.",
-    "animaCaption": "From a slightly low side full-body angle in a quiet secondhand bookstore, she balances on tiptoes atop a wooden step stool reaching up for a thick book in warm afternoon sunbeams.",
+    "promptProse": "She sits carefully perched on a sturdy mid-level step of the wooden library ladder, steadying one hand along the side rail while reaching calmly upward to touch a thick volume resting on the high shelf, eyes focused softly above. High overhead, a tall arched window admits golden afternoon shafts swirling with delicate floating dust motes. Along the left stands a dense oak bookcase packed tightly with aged muted spines beside the gleaming brass ladder track running neatly along the right molding. At the lower edge, wide scuffed floorboards reflect soft honey light between deep quiet aisle shadows. Warm diagonal window sun contrasts cool dusty shadows in a nostalgic candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits steadily on a wooden ladder step inside an old bookstore, holding the side rail while reaching softly up to steady a heavy hardcover book on the shelf above. High overhead, an arched transom window filters golden afternoon rays filled with gentle dust motes. Dark oak shelves lined with vintage book spines flank the left opposite a gleaming brass ladder rail along the right wall. Warm sunlit floorboards meet cool aisle shadows in a cozy candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched transom window admitting hazy afternoon dust beams",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "crowded dark oak bookshelf lined with worn clothbound spines",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "rolling brass ladder rail bolted cleanly along the upper frieze",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed plank wooden floorboards dusted with warm window glow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
     ]
   }
 }

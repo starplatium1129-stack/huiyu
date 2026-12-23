@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3366,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "administrator_arknights_lingerie_whisper",
     "characterId": "administrator_arknights",
@@ -14,7 +14,7 @@
     "location": "凌晨微光的地底基站核心监控室起居隔间",
     "timeOfDay": "凌晨",
     "lighting": "全息屏幕柔和的浅蓝微光与床头暖黄应急灯在墙角交汇",
-    "camera": "low-key diagonal framing from the doorway showing the folding cot, faint console glow, and shadowed concrete walls",
+    "camera": "竖构图微微侧倾近拍，将上方控制台冷光与床沿软垫收纳于纵深框内",
     "mood": "理智内敛、卸下重担的松弛与无声信任",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "终末地基站的换气系统发出沉稳低鸣。管理员脱下厚重的防辐射制服，换上一件特供的极简碳灰无缝吊带睡裙。她坐在窄小的行军床沿，伸手轻揉眉心，长长的银灰发丝滑落在雪白臂弯间。看到你递来的热咖啡，她清冷的唇角浮现出一抹极淡的温和——「数据演算已经归档……接下来的两小时，允许我们保持绝对的安静。」",
     "outfitId": "silk_nightgown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,70 +41,76 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "underground base alcove",
-      "seated on folding cot",
-      "massaging temple gently",
-      "tucking hair behind ear",
-      "distant wall monitor glow",
-      "cool cyan ambient light",
-      "concrete bulkhead walls",
-      "brushed steel frame",
-      "folded dark blanket",
-      "metal crate side table",
-      "small steel flask",
-      "lowered weary gaze",
-      "before dawn stillness",
-      "low-key industrial lighting",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "underground base",
+      "monitoring alcove",
+      "pre-dawn",
+      "camp cot",
+      "seated on edge",
+      "hand on temple",
+      "tucking hair",
+      "downcast eyes",
+      "off-camera gaze",
+      "recessed lighting",
+      "cyan strip light",
+      "metal wall panel",
+      "quiet fatigue",
+      "aluminum tray",
+      "thermos cup",
+      "industrial interior",
+      "folded bedding",
+      "cool ambient",
+      "subtle warm glow",
+      "candid angle",
       "shallow depth of field",
-      "quiet decompression moment",
-      "tiled bunker floor",
-      "soft teal rim light",
-      "relaxed slumped posture",
-      "minimalist living quarters",
-      "muted charcoal palette",
-      "subtle shadow contrast",
-      "diagonal doorway framing",
-      "calm solitary pause",
-      "crisp metal textures",
-      "tranquil late shift"
+      "soft bokeh",
+      "muted palette",
+      "late night quiet",
+      "clean lines",
+      "textured canvas",
+      "resting moment",
+      "cinematic shadows",
+      "intimate vertical"
     ],
     "negativeTokens": [],
-    "promptProse": "Before dawn inside a quiet underground living alcove beside the central monitoring deck, she sits thoughtfully along the firm edge of a simple folding cot. Leaning her elbows lightly near her knees, one hand sweeps loose strands behind her ear while the other gently massages her temple in quiet decompression. Soft teal glow from a distant wall terminal washes faintly across the brushed steel bunk frame, folded blanket, and small metal flask on a crate. Her eyes remain lowered toward the tiled floor, conveying serene exhaustion after long hours of quiet focus. Clean architectural geometry and subdued console light soften the solitude of a quiet late-night pause.",
-    "animaCaption": "She sits perched on the edge of a folding cot inside a hushed underground rest compartment before sunrise. One hand tucks loose hair behind her ear while the other lightly eases tension at her temple. Cool cyan light spills softly from a distant status monitor across the concrete walls, metal crate, and folded dark blanket beside her. Her downward gaze reflects deep calm and quiet relief. Crisp architectural shadows and subdued industrial lighting frame the intimate nocturnal break.",
+    "promptProse": "She sits poised on the edge of a folding camp cot, tucking loose strands of hair behind her ear with one hand while gently massaging her temple with eyes lowered off-camera. High above, recessed ceiling louvers emit a narrow strip of cool cyan light across matte industrial panels inside the quiet underground living alcove. Brushed steel partition walls and soft out-of-focus telemetry indicators flank the narrow room, humming silently in the pre-dawn hush. Along the bottom edge, the sturdy canvas cot rail and a brushed aluminum tray supporting a lidded thermos anchor her tired posture. Cool cyan facility lighting balances a faint warm desk lamp off-side in a candid vertical angle with gentle shallow depth of field.",
+    "animaCaption": "In a quiet pre-dawn vertical portrait, she sits along the edge of a folding camp cot inside an underground monitoring alcove, eyes lowered in gentle fatigue. One hand brushes loose hair neatly behind her ear while the other rests softly at her temple. Cool cyan light filters from recessed ceiling strips above matte metal walls and blurred panel glow. Below, the sturdy cot frame and an aluminum tray holding a thermos ground the intimate scene in shallow focus.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "folding cot frame",
+        "caption": "recessed ceiling vent housing casting muted cyan strip light",
         "bbox": [
-          0.54,
-          0.12,
-          0.94,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "distant wall monitor",
+        "caption": "folded canvas camp cot frame edge beside crisp bedding",
         "bbox": [
-          0.14,
-          0.72,
-          0.48,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "metal crate table",
+        "caption": "brushed aluminum side tray supporting a lidded thermos cup",
         "bbox": [
-          0.56,
-          0.08,
-          0.84,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

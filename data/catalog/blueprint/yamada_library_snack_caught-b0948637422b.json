@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yamada_library_snack_caught",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1491,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yamada_library_snack_caught",
-    "title": "山田杏奈 · 图书馆书架死角偷吃薯片的受惊回眸",
+    "title": "山田杏奈 · 图书馆书架死角的悄悄零食",
     "category": "校园日常",
     "characterId": "yamada_anna",
     "outfitId": "official_school_uniform",
     "description": "午休的图书室里，杏奈躲在书架间吃薯片，腮帮子还鼓着，就看见你走进过道。她穿着整齐的校服和米色开衫，一手把零食袋藏到背后，另一手赶紧把食指抵在唇边，请你替她保守这个小秘密。",
     "location": "图书室高耸书架死角矮凳前",
-    "action": "蹲在书架间，一手藏薯片袋，另一手竖指示意安静，嘴里还含着零食。",
+    "action": "俏皮蹲坐在高耸书架间的小矮凳旁，一手轻抱纸袋藏向身侧，另一手食指轻抵唇边示意安静",
     "timeOfDay": "noon",
     "lighting": "soft library window light",
-    "camera": "cowboy shot, slightly high-angle three-quarter view down the library bookshelf aisle",
+    "camera": "横向宽幅趣味侧拍，浅景深虚化前景书脊与木地板反光，暖黄台灯对比书廊冷青阴影",
     "mood": "吃货反差萌、可爱爆棚",
     "sceneTags": [
       "library",
@@ -34,24 +34,44 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Seen from a playful slightly high three-quarter perspective down the quiet library aisle, Yamada crouches between bookshelves in her beige cardigan concealing crisps behind her back, cheeks puffed full as she shushes a shorter dark-haired boy in a navy school vest standing at the aisle mouth.",
+    "promptProse": "She crouches mischievously beside a low wooden step-stool with her balance tucked low, clutching a crinkled snack bag securely behind her elbow while lifting one slender index finger toward her lips in a playful hush toward the side aisle. Towering oak bookshelves packed with colorful reference volumes narrow into quiet corridors carpeted in muted woven runner tiles. On the nearby study counter, an open spiral notebook rests beside stacked hardcover dictionaries and a shaded green reading lamp. High clerestory windows along the upper wall admit soft pale daylight that reflects faintly off polished wooden aisle markers. Warm golden reading lamp hues mingle with cool slate shadows between the tall stacks, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
+      "quiet library",
+      "tall bookshelves",
+      "step stool",
+      "crouching playfully",
+      "finger to lips",
+      "snack bag",
+      "reading lamp",
+      "stacked books",
+      "woven carpet",
+      "mischievous expression",
+      "looking aside",
+      "daylight window",
+      "wood shelves",
+      "indoor calm",
+      "soft shadows",
       "1girl",
-      "1boy",
-      "chips",
-      "finger to mouth",
-      "puffed cheeks",
-      "library",
-      "cowboy shot",
-      "crouching",
-      "hiding snack bag",
-      "finger on lips",
-      "window light",
-      "slightly high angle",
-      "three-quarter view"
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +81,41 @@
       "school"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Framed from a slightly high three-quarter angle down the sunlit library shelf aisle, long-haired Yamada crouches in her beige school cardigan hiding a snack bag behind her back while pressing one finger to her puffed-cheek lips. A shorter boy with tousled black hair and a navy school vest stands frozen at the aisle entrance watching her."
+    "animaCaption": "A woman crouches playfully beside a small wooden stool tucked between tall library bookshelves, cradling a crinkled snack bag tightly against her side while holding one finger softly near her lips in a mischievous hush. Rows of tightly packed hardcovers rise along both sides of the quiet woven carpet aisle. A shaded reading lamp casts warm amber light over stacked volumes and an open notebook nearby. Cool pale daylight from high windows contrasts gently with warm wood shadows in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a towering oak bookshelf densely packed with hardcovers",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a low wooden step-stool resting on woven aisle carpet",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a high clerestory window admitting pale afternoon light",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

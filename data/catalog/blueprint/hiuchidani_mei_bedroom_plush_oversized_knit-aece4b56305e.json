@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2636,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
     "characterId": "hiuchidani_mei",
@@ -12,44 +12,48 @@
     "title": "火打谷爱衣 · 周末居室的暖灯独处",
     "category": "私密温存",
     "description": "暖黄色壁灯亮起的私密卧室内，爱衣坐在木质地板坐垫上。宽松的米白色落肩毛衣微微滑落，露出精致锁骨与雪白香肩。她双手抱着曲起的双膝，目光闪烁地望向镜头，眼中带着不加掩饰的依恋与少女独有的心跳张力。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "挂满暖黄串灯的木质卧室角落",
-    "action": "蜷坐在蓬松靠垫间轻抱双膝，目光带着柔和依恋望向窗侧微亮的串灯",
+    "action": "蜷坐在蓬松靠垫间轻抱双膝，目光带着柔和依恋望向窗侧微亮的串灯。",
     "timeOfDay": "night",
     "lighting": "warm amber bedside lamp creating intimate golden glow",
-    "camera": "cozy low-angle corner framing surrounded by plush cushions and soft glowing fairy lights",
+    "camera": "竖构图微俯拍，串灯沿画幅上方垂落形成柔和光斑，浅景深聚焦身形与神态。",
     "mood": "温存与动情",
-    "promptProse": "Wrapped inside a snug wooden bedroom corner glowing with tiny warm fairy lights at night, she curls sideways atop a thick pile of plush floor cushions. Drawing both knees comfortably toward her torso, she wraps her forearms lightly around them while tilting her head softly toward a strand of sparkling amber bulbs draped along the wall. Her quiet expressive gaze drifts thoughtfully off-camera into the gentle golden shimmer. Warm oak wainscoting, soft woven throws, a small stuffed pillow, and a low wooden shelf frame the intimate, unhurried weekend sanctuary. Soft glowing highlights and rich wood tones linger warmly across the cozy, private evening nook.",
+    "promptProse": "Curled softly among plump cushions, she wraps both arms around her drawn-up knees while turning her gaze affectionately toward the warm string lights beyond the frame. Along the upper timber wall, delicate fairy light garlands drape in gentle arcs that dissolve into creamy golden bokeh. Smooth wood-paneled walls curve inward behind her, framing the cozy corner with warm grain texture. In the lower left lies a plush woven throw cushion resting on the floorboards, while the lower right holds a low round wooden tray with a ceramic teacup. Golden incandescent sparkle plays against cool twilight window tones in a vertical slightly elevated candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "cozy wooden bedroom",
-      "curled on plush cushions",
-      "hugging folded knees",
-      "warm glowing fairy lights",
-      "string bulb amber bokeh",
-      "oak wall wainscoting",
-      "soft woven throw blanket",
-      "low wooden corner shelf",
-      "gentle tilted head",
-      "off-camera soft gaze",
-      "intimate weekend night",
       "shallow depth of field",
-      "warm golden highlights",
-      "rich velvet shadows",
-      "realistic home interior",
-      "relaxed tender posture",
-      "snug corner sanctuary",
-      "muted cream and amber",
-      "subtle lamp glow",
-      "peaceful nighttime calm",
-      "low-angle corner framing",
-      "delicate light reflections",
-      "soft pillow textures",
-      "quiet affectionate mood",
-      "serene nocturnal warmth"
+      "candid framing",
+      "slightly high angle",
+      "curled sitting",
+      "looking away",
+      "hugging knees",
+      "soft expression",
+      "relaxed posture",
+      "cozy bedroom",
+      "timber wall",
+      "string lights",
+      "golden bokeh",
+      "wood paneling",
+      "plush cushion",
+      "woven throw",
+      "wooden tray",
+      "ceramic teacup",
+      "warm amber light",
+      "cool twilight",
+      "soft contrast",
+      "weekend mood",
+      "quiet corner",
+      "intimate warmth",
+      "gentle glow",
+      "indoor scene"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits curled on plush floor cushions in a cozy wooden bedroom corner lit by delicate warm fairy lights at night. Both arms rest loosely around her raised knees as she tilts her chin toward the glowing string bulbs along the timber wall. Her soft gaze stays gently off-camera, brimming with quiet evening warmth. Folded knitted throws, soft pillows, and dim shadowed shelves enrich the snug interior. Golden bokeh and shallow depth of field create tender domestic intimacy.",
+    "animaCaption": "She curls softly among fluffy cushions, hugging her knees lightly with both arms as her gentle gaze drifts sideways toward glowing string lights. Across the upper timber wall, warm fairy light garlands hang in soft sweeping arcs against the dark ceiling line. The warm wood grain encloses the corner intimately. A plump woven cushion anchors the lower left, opposite a small round wooden tray holding a ceramic cup on the lower right. Warm amber sparkle meets cool dusk light in a vertical candid angle with blurred bokeh.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -66,37 +70,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.89,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fairy light strand",
+        "caption": "Warm glowing fairy light garland draped across timber",
         "bbox": [
-          0.06,
-          0.1,
-          0.34,
-          0.9
-        ]
-      },
-      {
-        "caption": "plush floor cushions",
-        "bbox": [
-          0.56,
-          0.14,
-          0.94,
-          0.86
-        ]
-      },
-      {
-        "caption": "low wooden shelf",
-        "bbox": [
-          0.34,
-          0.7,
-          0.78,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "Plush woven throw cushion resting beside the wall",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Low round wooden tray holding a ceramic teacup",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

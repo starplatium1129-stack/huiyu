@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3144,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoshiguma_arknights_lingerie_whisper",
     "characterId": "hoshiguma_arknights",
     "title": "星熊 · 般若盾牌旁的深夜独酌",
     "category": "私密内衣",
-    "action": "盘膝坐在榻榻米软垫上，一手端着大口清酒海碗，侧头露出豪爽自在的浅笑",
+    "action": "盘膝坐在榻榻米软垫上，一手端着大口清酒海碗，侧头露出豪爽自在的浅笑。",
     "location": "靠着漆面巨盾的私人宿所低矮木几与榻榻米旁",
     "timeOfDay": "深夜",
     "lighting": "矮几和纸提灯泛出暖橘光晕，巨盾漆面与远处屏风浸在深青夜色中",
-    "camera": "略低斜三分之二广角构图，带前景酒器与木纹层次",
+    "camera": "竖构图微俯拍，漆面巨盾靠在后侧壁面，低矮木几与暖灯构成沉稳层次。",
     "mood": "豪爽、松弛又富有江湖侠气的深夜小酌",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深夜私人宿所木香微暖，她盘膝坐在低矮木几旁倚靠着漆面厚重的般若巨盾，一手稳稳端起大口粗陶海碗，爽朗侧望摇曳纸灯。",
     "outfitId": "lungmen_silk_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,36 +37,40 @@
       "hearty_laugh"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
       "sitting cross-legged",
-      "looking to the side",
-      "off-camera gaze",
-      "stoneware bowl",
-      "low timber table",
-      "paper lantern",
-      "painted shield",
-      "ceramic flasks",
-      "snack dishes",
-      "floor cushion",
+      "looking away",
+      "holding sake bowl",
+      "ceramic bowl",
+      "confident smile",
+      "relaxed poise",
+      "private room",
       "tatami mat",
-      "bamboo coaster",
-      "cup rings",
-      "sliding screens",
-      "balcony doors",
-      "private quarters",
-      "night interior",
-      "warm amber glow",
-      "indigo shadows",
-      "warm cool contrast",
-      "relaxed warmth",
-      "lacquer sheen",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "floor cushion",
+      "lacquered shield",
+      "plaster wall",
+      "timber trim",
+      "low wooden table",
+      "ceramic carafe",
+      "warm lantern light",
+      "cool deep shadows",
+      "late night",
+      "calm relaxation",
+      "soft contrast",
+      "traditional interior",
+      "ambient glow",
+      "candid mood"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged on a woven floor cushion beside a low timber table, raising a wide stoneware sake bowl in one hand while looking sideways with relaxed warmth toward a flickering paper lantern. Leaning against the dark partition right beside her rests a massive painted steel shield, while ceramic flasks and small pickled snack dishes crowd the low wood table. Wet circular cup rings, rolled bamboo coasters, and a stray wooden chopstick rest dot the tatami edge near her knee. Painted sliding screens span the left wall, the towering lacquered shield anchors the right foreground, and dark night balcony doors open onto a faint cool mist behind. Warm amber lantern light glows sharply against cool indigo night air in a low-angle candid three-quarter wide shot.",
-    "animaCaption": "She sits cross-legged on a floor cushion beside a low timber table, raising a wide stoneware bowl while looking sideways at a flickering paper lantern. A massive painted shield leans nearby while ceramic flasks and snack dishes crowd the table. Wet cup rings, bamboo coasters, and a chopstick rest mark the neat tatami edge. Sliding screens line the left, the lacquered shield anchors the right, and cool night opens behind. Warm amber lantern glow meets deep indigo shadows in a low-angle three-quarter wide shot.",
+    "promptProse": "Sitting cross-legged comfortably on a thick tatami floor cushion, she holds a wide ceramic sake bowl steadily in one hand while turning her head with an easygoing confident smile toward the warm lantern side. Rising against the rear plaster wall, a grand dark-lacquered shield frame leans securely beneath subtle timber trim. Quiet woven tatami textures and warm paper-screen reflections envelop the calm private room. Along the lower left sits a low rustic wooden side table resting flat, while the lower right holds a dark ceramic sake carafe beside the cushion edge. Warm amber lantern light balances cool deep shadow across lacquer wood in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits cross-legged comfortably on a thick tatami cushion, raising a wide ceramic sake bowl lightly with one hand while smiling warmly off to the side. Behind her, a tall dark-lacquered shield rests against quiet plaster walls beneath warm timber beams. Muted woven mats frame the peaceful late-night room. A low rustic wooden table anchors the lower left, paired with a dark ceramic sake bottle on the lower right. Warm amber glow contrasts cool lacquer shadows in a vertical candid view.",
     "nsfwTokens": [
       "black robe",
       "open robe",
@@ -78,37 +82,37 @@
     ],
     "nsfwProse": "She wears a loose open-collar ink-black silk-linen lounging robe with wide raglan sleeves and a thick rope tie, parted casually at the front over her toned waist.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "massive lacquered painted shield",
+        "caption": "Upper edge of a dark-lacquered shield against plaster wall",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.7,
-          0.86,
           0.96
         ]
       },
       {
-        "caption": "low timber table with sake flasks",
+        "caption": "Low rustic wooden side table resting flat on tatami",
         "bbox": [
-          0.58,
-          0.12,
-          0.86,
-          0.38
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "painted paper sliding wall screens",
+        "caption": "Dark glazed ceramic sake carafe perched near the cushion",
         "bbox": [
-          0.1,
-          0.03,
-          0.54,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

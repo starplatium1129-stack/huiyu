@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_veranda_watermelon_summer_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1777,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mikan_veranda_watermelon_summer_breeze",
     "title": "结城美柑 · 午后缘侧的清凉西瓜",
@@ -77,28 +77,28 @@
       {
         "caption": "watermelon slice",
         "bbox": [
-          0.46,
-          0.42,
-          0.64,
-          0.58
+          0.2,
+          0.62,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "wind chime",
         "bbox": [
-          0.12,
-          0.16,
-          0.34,
-          0.26
+          0.2,
+          0.01,
+          0.58,
+          0.3
         ]
       },
       {
         "caption": "garden pond",
         "bbox": [
-          0.58,
-          0.66,
-          0.92,
-          0.96
+          0.6,
+          0.62,
+          0.97,
+          0.99
         ]
       }
     ]

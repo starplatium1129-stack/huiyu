@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_dawn_altar_shroud_bridal_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 215,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "caren_dawn_altar_shroud_bridal_vow",
     "title": "卡莲 · 破晓圣坛的白百合之誓",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "fallen white lily petals and prayer book on stone step",
+        "caption": "fallen white lily petals on stone step",
         "bbox": [
           0.72,
           0.7,

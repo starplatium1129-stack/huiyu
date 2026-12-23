@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc09",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3809,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "斜坐在陈旧的深棕色皮质长椅上，单手轻扶椅背，微微低头打量着金属矮桌上散落的地图与战术怀表",
+    "action": "斜坐在陈旧的深棕色皮质长椅上，单手轻扶椅背，微微低头打量着金属矮桌上散落的地图与怀表",
     "adult": true,
-    "animaCaption": "She sits on a worn dark leather bench, leaning one arm along the backrest while looking down at a folded map on a metal crate table. The scarred tabletop holds an amber tea glass, a brass compass, and a flickering tin lantern. Coiled rope, handwritten notes, and a folded wool blanket near her feet clutter the safehouse. A pinned corkboard hangs on the left concrete wall, a shuttered window sits on the right, and wooden crates fill the shadowed background. Warm overhead bulb light contrasts with cold blue shadows as dust drifts through the beam in a low-angle wide shot.",
-    "camera": "微低角度斜侧面广角构图，增强空间压迫感与电影质感",
+    "animaCaption": "She rests seated sideways upon a worn brown leather bench in a dim hideout, touching the top cushion loosely while gazing calmly downward toward scattered maps and a small pocket watch. Raw shadowed concrete ceilings glow softly from muted amber side lamps overhead. A brushed steel coffee table holding paper maps and brass timepiece details occupies the left edge neatly. Warm amber highlights balance deep charcoal concrete shadows in a moody vertical composition featuring softly blurred room depth. Cinematic quietness settles smoothly across the weathered safe house interior.",
+    "camera": "vertical moody loft framing glancing along worn leather bench and scattered maps on steel table",
     "category": "深层欢愉",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
@@ -34,37 +34,40 @@
       "sweat"
     ],
     "outfitId": "open_hunter_coat_bare_r18",
-    "promptProse": "She sits angled along a worn dark-brown leather bench, resting one hand across the creased backrest while looking down at a folded paper map spread over the low metal crate table. On the scratched steel surface sit a heavy glass tumbler half full of amber tea, a vintage brass pocket compass, and a flickering tin oil lantern casting narrow shadows. Coiled lengths of weathered rope, scribbled field notes weighed down by spare brass casings, and a neatly folded wool blanket near her feet anchor the hideout in practical realism. Pinned corkboards line the left concrete wall, a shuttered window rests right, and wooden crates recede behind. Overhead tungsten bulb warmth cuts sharply through cold slate-blue shadows as fine dust drifts through the light beam, framed from a low-angle three-quarter wide shot.",
+    "promptProse": "She sits angled softly along an aged dark brown leather bench, resting one hand loosely over the backrest rim while looking calmly downward at folded paper maps and a brass pocket watch laid on a steel table. High above, raw dark concrete beams absorb dim warm amber glow rising quietly from low side lighting. To her left, brushed steel tabletop edges scatter faint reflections near weathered map corners and the vintage brass watch. Down along the bottom, deep worn leather upholstery catches subtle satin sheen fading gently into shadowy corners. Warm amber tungsten accents contrast cool charcoal concrete shadows in a cinematic vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on leather bench",
-      "leaning on backrest",
+      "1girl",
+      "solo",
+      "sitting sideways",
+      "hand on backrest",
       "looking down",
-      "off-camera gaze",
-      "worn leather bench",
-      "metal crate table",
-      "folded paper map",
-      "glass tumbler",
-      "amber tea",
-      "brass compass",
-      "tin oil lantern",
-      "coiled rope",
-      "field notes",
-      "folded wool blanket",
-      "concrete wall",
-      "corkboard",
-      "pinned clippings",
-      "shuttered window",
-      "wooden supply crates",
-      "overhead pendant lamp",
-      "tungsten light",
-      "slate-blue shadows",
-      "dust in light beam",
-      "gritty hideout",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field"
+      "calm scrutiny",
+      "leather bench",
+      "safe house",
+      "steel table",
+      "paper maps",
+      "pocket watch",
+      "brass timepiece",
+      "concrete ceiling",
+      "dim lamp light",
+      "warm amber glow",
+      "cool charcoal shadow",
+      "cinematic mood",
+      "quiet planning",
+      "weathered texture",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "moody hideout",
+      "satin leather",
+      "deep shadows",
+      "stillness",
+      "tactile detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -84,37 +87,46 @@
     "timeOfDay": "深夜",
     "title": "嘉贝莉娜 · 深夜安全屋的皮质长椅歇息",
     "mossCharacterBox": [
-      0.16,
-      0.28,
+      0.19,
+      0.3,
       0.87,
-      0.66
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "metal crate table with map and tin lantern",
+        "caption": "exposed concrete safe house ceiling streaked gently by low warm pipe glare",
         "bbox": [
-          0.52,
-          0.42,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "low brushed steel coffee table scattered with folded paper field maps",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "tarnished brass pocket watch resting quietly beside crisp map corners",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.82
+          0.28
         ]
       },
       {
-        "caption": "corkboard covered with pinned field clippings",
+        "caption": "aged dark brown leather bench cushion glowing dimly under muted lamp light",
         "bbox": [
-          0.12,
-          0.04,
-          0.54,
-          0.24
-        ]
-      },
-      {
-        "caption": "stacked wooden supply crates in corner",
-        "bbox": [
-          0.34,
-          0.72,
-          0.78,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

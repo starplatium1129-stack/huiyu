@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1554,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_02",
     "title": "梅雨阳台的潮湿午后",
@@ -12,10 +12,10 @@
     "characterId": "takarada_rikka",
     "description": "暴雨连绵的梅雨午后，她斜倚在公寓后阳台的玻璃拉门旁，微低头看着窗外密集雨线与溅起水花。",
     "location": "公寓后阳台·梅雨天",
-    "action": "斜靠在湿润的玻璃拉门边缘，指尖轻触门框，侧脸望向屋外雨幕",
+    "action": "斜靠在湿润的玻璃拉门边缘，指尖轻触门框，侧脸望向屋外雨幕。",
     "timeOfDay": "afternoon",
     "lighting": "灰青阴天散射光穿透雨帘，阳台上积水泛出清冷湿光",
-    "camera": "略高的斜侧三分之四广角抓拍，真实日常浅景深",
+    "camera": "竖屏略高斜侧抓拍，真实日常浅景深突出湿润玻璃与梅雨灰蓝天色。",
     "mood": "潮湿、慵懒、略带闷热感的梅雨午后",
     "sceneTags": [
       "wet",
@@ -30,39 +30,41 @@
       "wet_skin",
       "water_droplets"
     ],
-    "promptProse": "She leans casually against the cool aluminum frame of a sliding glass balcony door during a heavy afternoon downpour, resting one wrist gently along her hip while looking away toward the sheets of falling rain. Wet concrete tiles glisten beside a dark metal railing lined with small potted ferns and a tilted plastic watering can. A ceramic ashtray, a half-full canned drink, and a neatly folded linen cloth rest quietly on a small outdoor stool near her elbow. A stacked laundry rack and cardboard storage bin occupy the sheltered left corner, while misty neighboring rooftops and drooping power lines vanish into gray storm clouds to the right. Cool overcast daylight produces soft metallic reflections across wet surfaces as raindrops splash continuously over the ledge, framed from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She leans casually against the damp aluminum frame of a sliding glass balcony door, touching the cool metal edge lightly with her fingertips while gazing calmly sideways out into steady overcast rain falling over the neighborhood. High above, overcast silver-gray rain clouds hang softly over wet concrete balcony eaves dripping fine clear beads. To the left side, sliding glass panels mist lightly with tiny vertical raindrops blurring muted rooftop silhouettes beyond. Along the right edge and bottom floor, damp matte gray concrete tiles glisten softly beside a weathered metal drain grate. Cool muted rainy-day slate balances faint warm indoor hallway glow in a vertical candid angle with realistic shallow depth of field.",
     "promptTokens": [
-      "leaning against doorframe",
-      "resting casually",
-      "looking away",
-      "pensive expression",
-      "apartment balcony",
-      "heavy rainstorm",
-      "sliding glass door",
-      "wet concrete tiles",
-      "metal balcony railing",
-      "potted ferns",
-      "plastic watering can",
-      "outdoor stool",
-      "canned drink",
-      "folded linen cloth",
-      "cardboard storage bin",
-      "misty rooftops",
-      "power lines",
-      "gray storm clouds",
-      "raindrop splashes",
-      "overcast daylight",
-      "cool blue-gray tones",
-      "wet reflections",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field",
+      "vertical composition",
       "photo background",
-      "humid afternoon"
+      "blurred background",
+      "shallow depth of field",
+      "rainy balcony",
+      "sliding glass door",
+      "aluminum frame",
+      "raindrops",
+      "overcast sky",
+      "concrete eaves",
+      "wet tiles",
+      "drain grate",
+      "rooftop view",
+      "humid air",
+      "leaning posture",
+      "touching frame",
+      "side glance",
+      "candid framing",
+      "slate blue",
+      "indoor warmth",
+      "rainy season",
+      "soft bokeh",
+      "everyday realism",
+      "quiet mood",
+      "misty glass",
+      "damp concrete",
+      "still afternoon",
+      "casual calm",
+      "cool daylight",
+      "soft drizzle"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,39 +77,48 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She leans against a damp sliding glass balcony door during a steady rainstorm, looking away toward the wet skyline. Glistening concrete tiles, a metal railing, and potted ferns frame the foreground balcony. A plastic watering can, canned drink, and folded linen cloth rest on a small stool. A sheltered storage bin sits left while blurred misty rooftops and sagging power lines recede into gray clouds on the right. Cool overcast light contrasts with glossy rainwater reflections in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Leaning softly against the cool frame of a sliding glass balcony door, she rests her fingertips on metal while watching steady afternoon rain. Overcast silver clouds above darken wet concrete eaves dripping steady droplets outside. Tiny misty raindrops blur muted neighborhood roofs beyond the left sliding glass pane. Damp textured concrete balcony tiles gleam quietly beside a metal drain along the bottom. Cool slate overcast tones balance subtle indoor warmth in an authentic vertical shot.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "potted ferns along the wet metal railing",
+        "caption": "wet concrete balcony overhang framed beneath overcast silver rain clouds",
         "bbox": [
-          0.46,
-          0.68,
-          0.82,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "small stool with watering can and folded linen",
+        "caption": "sliding glass door pane streaked with tiny vertical clear raindrops",
         "bbox": [
-          0.6,
-          0.08,
-          0.88,
-          0.3
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "misty rainy rooftops beyond the balcony ledge",
+        "caption": "muted neighborhood rooftops blurred softly behind steady gray rain",
         "bbox": [
-          0.06,
-          0.64,
-          0.5,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp matte gray concrete balcony tiles bordering small metal drain",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

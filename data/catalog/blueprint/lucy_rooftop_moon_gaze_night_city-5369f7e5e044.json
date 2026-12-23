@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lucy_rooftop_moon_gaze_night_city",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1097,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "倚靠栏杆仰望夜空巨大月球，指间夹着泛紫光的电子烟，渐变短发随风飘散",
-    "camera": "wide cinematic low angle, grand city and moon backdrop",
+    "action": "坐在天台低矮水泥女儿墙边，单手搭稳栏杆仰望夜空巨大月球",
+    "camera": "横向广角仰景，人物居左静坐侧望，右侧巨大圆月与都市灯火交融",
     "category": "赛博夜空",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
@@ -16,25 +16,46 @@
     "description": "夜之城沃森区摩天大楼锈迹斑斑的天台边缘，脚下是无边无际、闪烁着赛博幻彩广告牌的钢铁巨兽之城。露西倚坐在生锈的铁栏杆上，手里夹着一根泛着淡紫荧光的赛博香烟。她抬起头，那对涂着鲜艳红眼影的眸子静静凝望着天幕中洁白无瑕的巨型月球，彩虹渐变的短发在夜风中轻盈飞扬——「总有一天……我会去那里的。离开这个令人窒息的地狱。」",
     "id": "lucy_rooftop_moon_gaze_night_city",
     "lighting": "下方城市汹涌的青蓝紫红霓虹天光与苍白月光交汇",
-    "location": "沃森区高空大厦废弃天台边缘",
+    "location": "高空大厦废弃天台边缘",
     "mood": "孤独清冷",
     "negativeTokens": [],
     "outfitId": "netrunner_suit",
-    "promptProse": "Lucy watches the moon from the rooftop railing with a violet-lit electronic cigarette between her fingers. Pale moonlight catches her windblown hair above the cyan and magenta glow of the city.",
+    "promptProse": "She sits calmly along the weathered concrete parapet beside the rusted rooftop rail, resting both forearms steadily against the rough ledge while tilting her chin upward toward the distant moon. Gravel-strewn tar decking stretches across the quiet open roof behind cracked weathered steel ventilation housings. Below the terrace drop, dense blocks of apartments glitter faintly under drifting silver bands of industrial haze. A single distant beacon blinks steadily from a slender antenna tower against the deep indigo night dome. Warm faint amber city bounce meets cool silvery moonlight in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "electronic cigarette",
-      "railing",
-      "rooftop",
-      "moon",
-      "wide shot",
-      "leaning",
-      "smoking",
-      "windblown hair",
-      "neon lights",
-      "moonlight",
-      "from below"
+      "rooftop parapet",
+      "seated",
+      "resting arms",
+      "full moon",
+      "looking up",
+      "concrete ledge",
+      "antenna tower",
+      "night haze",
+      "distant buildings",
+      "gravel roof",
+      "quiet atmosphere",
+      "silhouette",
+      "indigo sky",
+      "moonlit",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "night_city",
       "cyberpunk",
@@ -47,7 +68,42 @@
       "skyscrapers"
     ],
     "timeOfDay": "夜晚",
-    "title": "露西 · 沃森天台的月球凝望与霓虹",
-    "animaCaption": "The violet-lit cigarette rests between her fingers as she watches the moon from the railing."
+    "title": "露西 · 沃森天台的月球凝望",
+    "animaCaption": "A quiet woman sits along the weathered concrete parapet of a rooftop terrace at night, resting her arms steadily on the ledge while gazing away upward toward the bright full moon. Gravel decking and aging rooftop vents shape the foreground across the wide horizontal frame. Distant apartment silhouettes glow softly far below through cool nocturnal haze beneath a vast starry sky. Subtle warm city light contrasts delicately with crisp silver moonlight and gentle shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive luminous pale moon hanging low over distant dark city spires",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered concrete rooftop parapet ledge streaked with faint rain marks",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "tangled rooftop steel antenna mast silhouetted against twilight indigo haze",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

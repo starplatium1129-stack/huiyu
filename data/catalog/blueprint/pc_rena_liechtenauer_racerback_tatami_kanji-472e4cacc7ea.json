@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_rena_liechtenauer_racerback_tatami_kanji",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19061,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pc_rena_liechtenauer_racerback_tatami_kanji",
     "characterId": "rena_liechtenauer",
     "outfitId": "sky_mesh_racerback",
     "title": "蕾娜·莉希特娜瓦 · 和室矮桌的夜间练字",
     "description": "洗完温泉澡后的夏夜和室里，蕾娜换上轻爽透气的晴空蓝网眼吊带短裤套，赤脚趴在榻榻米矮桌边，一手托腮、一手认真抄写着新学的日语词汇与穗织俗语。额前金发随着微风轻垂，她写完一行便得意地举起本子请你打分。",
-    "location": "亮着纸罩台灯的温泉旅馆夏夜和室",
-    "action": "趴在榻榻米矮桌边手持圆珠笔练字，得意举起笔记本展示",
+    "location": "亮着温暖纸罩台灯的温泉旅馆夏夜和室",
+    "action": "夏夜安静和室内，她趴坐在榻榻米矮桌边，一手轻握圆珠笔，另一手得意地微举刚写满字的笔记本斜侧展示给桌旁空气",
     "timeOfDay": "夏夜",
     "lighting": "和纸台灯温润暖光照亮榻榻米与晴空蓝轻爽睡衣",
-    "camera": "斜俯中景，摊开的日语笔记本与凉麦茶入画",
+    "camera": "竖构图微俯侧拍，纸灯柔暖光芒与夏夜庭院青阴影交织，浅景深",
     "mood": "认真、活泼、清新居家",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "tatami_room",
       "low_table",
@@ -33,24 +33,80 @@
       "warm_lighting"
     ],
     "promptTokens": [
-      "japanese tatami room",
-      "low wooden table",
-      "lying on stomach",
-      "holding notebook and pen",
-      "barefoot",
-      "proud cheerful smile",
-      "warm paper lamp",
-      "night",
-      "slightly from above",
-      "indoors"
+      "1girl",
+      "solo",
+      "leaning",
+      "on stomach",
+      "holding pen",
+      "notebook",
+      "looking away",
+      "cheerful",
+      "proud smile",
+      "summer night",
+      "indoors",
+      "tatami",
+      "low table",
+      "japanese room",
+      "paper lamp",
+      "wooden ceiling",
+      "stationery",
+      "warm light",
+      "cool shadows",
+      "cozy",
+      "everyday life",
+      "playful",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "peaceful mood",
+      "natural grain",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Stretched out comfortably on the tatami beside a low wooden table under a warm paper lamp, Lena props herself on one elbow and lifts her study notebook to show off newly written Japanese words. Her sky-blue mesh racerback camisole and side-striped sleep boyshorts look breezy and athletic in the summer evening calm.",
-    "animaCaption": "Lying on the tatami by a low lamplit table, she proudly holds up her language notebook with a cheerful smile.",
+    "promptProse": "She leans lazily across the low lacquered table propped on one bent elbow, holding a slim pen near the open notebook page while tilting the other edge proudly upward as her bright eyes glance sideways. Overhead, honey-toned cedar ceiling slats catch mellow diffused warmth from a hanging woven lantern shade. Down at the lower left, a compact wooden paper lamp rests squarely on the table edge glowing softly across dark grain. At the lower right, a spare open notebook sits flat atop the braided edge of woven straw flooring. Warm amber lantern tones contrast cool summer night shadows beyond the screen in a lively candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman leans playfully across a low Japanese wooden table at night, holding a pen near a notebook page while lifting the corner proudly with a cheerful sideways glance. Overhead, cedar ceiling panels glow softly beneath a paper shade lamp. Below, a compact wooden desk lamp lights the left table edge opposite a flat open notebook resting on the tatami mat. Cozy warm light balances cool night shadows in a candid vertical photograph with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm wood paneled ceiling lit by a hanging paper lantern shade",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small wooden desk lamp casting golden glow over dark lacquer",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "open blank sketchbook resting flat on the woven straw mat",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

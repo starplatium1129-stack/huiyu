@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3513,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "gamma_shadow_lingerie_whisper",
     "characterId": "gamma_shadow",
-    "title": "伽玛 · 平地摔倒前的知性从容",
+    "title": "伽玛 · 红木书桌前的知性微笑",
     "category": "私密内衣",
-    "action": "端着文件从书桌前款款走来，推着金丝眼镜露出极度干练睿智的笑容，然而脚底高跟拖鞋正踩在睡裙下摆边缘即将摔倒",
-    "location": "三越商会顶层总裁办公室红木书桌旁",
+    "action": "优雅端坐在宽大红木书桌前的扶手椅上，一手稳稳托着一叠整齐空白公文夹，另一手轻抚桌角钢笔，微微侧首露出极度睿智自信的浅笑",
+    "location": "典雅宏伟的总裁办公室红木书桌旁",
     "timeOfDay": "深夜",
     "lighting": "商会顶层水晶吊灯散发出的奢华暖白光束，照亮知性深蓝真丝高开叉睡裙与丰腴优雅身段",
-    "camera": "eye level, full body",
+    "camera": "竖幅典雅偏侧构图，暖琥珀台灯辉光与落地窗冷蓝夜色对照，浅景深虚化",
     "mood": "知性干练、大商贾自信、千钧一发平地摔的反差萌",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "富可敌国的三越商会深夜总部。掌控全大陆商业命脉的‘露娜商会会长’伽玛，身穿一件知性深蓝真丝高开叉睡裙，鼻梁上架着金丝细框眼镜。她正仪态万方地端着商会本季度的千亿利润报表走向暗影大人，脸上满是对主上智慧的崇拜与自信的微笑。然而那双天生缺乏平衡感的双脚，拖鞋边缘正狠狠踩住飘逸的睡裙拖尾，整个人重心前倾即将扑倒——「暗影大人！三越商会本季度的全域分红已经核算完毕……呀啊啊啊？！裙、裙子绊住了！暗影大人救我——！」",
     "outfitId": "luna_executive_wrap_gown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,41 @@
       "luxurious_study"
     ],
     "promptTokens": [
-      "tripping",
-      "falling",
-      "dropping papers",
-      "flying papers",
-      "panicked",
-      "flustered",
-      "open mouth",
-      "office",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "confident smile",
+      "off-frame gaze",
+      "poised posture",
+      "leather folder",
+      "office chair",
       "mahogany desk",
-      "crystal chandelier",
-      "warm lighting",
-      "night",
-      "eye level",
-      "full body"
+      "brass chandelier",
+      "stacked folders",
+      "wood moldings",
+      "executive office",
+      "midnight",
+      "warm amber glow",
+      "slate blue shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "intelligent mood",
+      "luxury texture",
+      "polished wood",
+      "calm aura",
+      "refined hands",
+      "quiet night",
+      "elegant",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Striding across the rug of her lavish Mitsugoshi executive office late at night in a navy-blue heavyweight silk satin wrap nightgown with an empire sash, sweeping side slit, and gold-rimmed glasses, Gamma steps on her own hem and pitches forward in wide-eyed panic as revenue papers fly everywhere beneath the warm crystal chandelier.",
-    "animaCaption": "Stepping gracefully across her lavish executive office in a high-slit navy silk wrap gown and gold-rimmed glasses, she catches her slipper on the trailing hem and pitches forward in sudden panic as ledger sheets scatter through the air. Bright crystal chandelier light catches the flowing satin.",
+    "promptProse": "She sits poised in the high-backed office chair, cradling a neat plain folder steadily atop her knee while touching her free fingertips lightly against the desk rim with a confident off-frame smile. High overhead, an ornate brass chandelier casts mellow amber pools across dark paneled ceiling moldings. At the lower left, neatly stacked plain leather folders sit squared solidly against quiet cool sapphire night shadows. At the lower right, a polished dark mahogany desk edge mirrors faint crisp reflections of distant evening glow. Warm golden chandelier light contrasts richly with chilly slate-blue office shadows, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits composed in a tall office chair beside a mahogany desk late at night, balancing a plain leather folder calmly across her lap while smiling wisely sideways off-frame. Overhead, a brass chandelier glows softly amber against dark moldings. Below left rest neat stacked leather folders; below right gleams polished mahogany wood under cool window shadows. Rich golden warmth meets crisp midnight slate blue in vertical candid framing with shallow depth of field and softly blurred background details.",
     "nsfwTokens": [
       "navy silk wrap gown",
       "satin nightgown",
@@ -65,6 +82,41 @@
       "slippers"
     ],
     "nsfwProse": "She wears a heavyweight navy-blue silk satin wrap nightgown with an empire waist sash and sweeping high side slit, styled with gold-rimmed glasses and heeled slippers.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched brass chandelier glowing warmly amber",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly stacked plain leather folders resting flat",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished dark mahogany desk edge reflecting light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

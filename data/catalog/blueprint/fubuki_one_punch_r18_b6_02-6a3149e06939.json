@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1604,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_02",
     "title": "吹雪 · 奢华大理石浴池的夜色静澜",
@@ -15,7 +15,7 @@
     "action": "斜靠在大理石池壁内沿，一手轻搭池边雕花石沿，目光斜望向浮在水面的微光水汽与酒杯",
     "timeOfDay": "night",
     "lighting": "暖金壁灯透过拱柱与水雾折射出华丽光晕，与深绿大理石池底形成沉稳对比",
-    "camera": "微俯四分之三宽幅构图，突出对称柱廊与水面反光层次",
+    "camera": "竖构图低位斜拍，人物斜靠中景大理石池沿，上方罗马柱影与微光留白，前景水面酒杯虚化",
     "mood": "高雅、静谧、微醺慵懒",
     "sceneTags": [
       "wet",
@@ -30,38 +30,40 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "She reclines gracefully against the curved stone step of a spacious marble Roman bath, looking to the side toward a crystal flute resting beside a silver ice bucket. Rolled white linen sheets, a carved alabaster soap dish, and small brass oil lamps line the broad tiled rim nearby. Scattered eucalyptus leaves, gleaming water droplets, and tiny glass stoppers clutter the wet stone surface. On the left, arched marble colonnades reflect softly across the emerald water, while on the right, tall frosted windows and indoor potted ferns frame the shadowed recess. Warm golden sconce light contrasts with cool aquamarine water caustics drifting gently through thin steam in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans serenely against the curved inner rim of a grand marble bath, resting one hand effortlessly on sculpted stone coping while turning her cool gaze sideways toward delicate shimmering vapor near a resting crystal glass. High above, smooth fluted limestone columns rise quietly into soft recessed warm sconces beneath shadowy arched ceiling vaults. Gentle wisps of aromatic mist soften clean pale stone veins across the hushed midnight sanctuary. Below, mirror-still mineral water shimmers delicately with warm gold ripples beside a crisp crystal flute resting securely on dry stone ledge. Warm amber sconce reflections contrast deeply against cool pale-blue marble shadow in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "looking to the side",
-      "roman marble bath",
-      "warm water",
-      "curved stone step",
-      "silver ice bucket",
-      "crystal flute",
-      "rolled linen sheets",
-      "alabaster dish",
-      "brass oil lamps",
-      "eucalyptus leaves",
-      "water droplets",
-      "glass stoppers",
-      "marble colonnade",
-      "emerald water",
-      "frosted window",
-      "potted ferns",
-      "golden sconce light",
-      "aquamarine caustics",
-      "steam mist",
-      "luxury bathroom",
-      "architectural symmetry",
-      "night interior",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "1girl",
+      "solo",
+      "leaning back",
+      "resting hand",
+      "looking away",
+      "off-camera gaze",
+      "calm expression",
+      "marble bath",
+      "roman columns",
+      "sculpted coping",
+      "rising steam",
+      "crystal glass",
+      "still water",
+      "arched vault",
+      "wall sconce",
+      "pale limestone",
+      "late night",
+      "indoor lighting",
+      "warm amber glow",
+      "cool blue marble",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "luxurious mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -74,39 +76,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines against the stone step of a circular marble bath, looking sideways at a crystal flute beside a silver ice bucket. Rolled linen sheets, an alabaster dish, and small brass lamps line the tiled rim. Eucalyptus leaves, water beads, and glass stoppers clutter the wet ledge. Arched colonnades mirror into emerald water on the left, while frosted glass and ferns anchor the right background. Warm golden light meets cool aquatic reflections across drifting mist in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A serene young woman leans inside a grand Roman-style marble bath late at night, resting one hand gracefully on sculpted stone coping while gazing sideways toward shimmering steam and a resting crystal glass. Fluted pale limestone columns rise warmly beneath recessed amber wall sconces and arched vaults overhead. Mirror-still glowing mineral water ripples softly beside a dry sculpted marble rim below. Warm amber reflections balance cool blue marble shadows in a candid vertical low angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Silver ice bucket and crystal flute on marble bath rim",
+        "caption": "fluted pale limestone column rising into warm recessed arched vault",
         "bbox": [
-          0.48,
-          0.7,
-          0.78,
-          0.92
-        ]
-      },
-      {
-        "caption": "Arched marble colonnades reflected in emerald water",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.62,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Brass oil lamp and folded white linen sheets on stone ledge",
+        "caption": "mirror-still warm bathwater shimmering faintly with golden sconce bounce",
         "bbox": [
-          0.6,
-          0.08,
-          0.84,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dry sculpted marble ledge supporting a delicate resting crystal glass",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

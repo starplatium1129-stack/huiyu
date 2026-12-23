@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3507,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "delta_shadow_lingerie_whisper",
     "characterId": "delta_shadow",
@@ -14,7 +14,7 @@
     "location": "昏黄暖灯映照的训练场旁软垫兽穴卧室",
     "timeOfDay": "睡前",
     "lighting": "墙壁铁艺火把状暖灯投下明亮橘光，深木梁柱间阴影浓重",
-    "camera": "略低斜侧动态广角抓拍，前景飞起的羽毛与软垫微虚",
+    "camera": "竖幅低机位近景构图，沿软垫床沿斜向仰拍俯卧起身的动态姿态，虚化上方暖色壁灯与下方床褥褶皱，强化私密暖夜纵深感",
     "mood": "野性欢脱、直白充满生命力的睡前玩闹氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "训练场旁的宽敞软垫卧室内，昏黄壁灯照亮厚实的皮毛坐垫与蓬松被褥。她像敏捷的大猫一样四肢撑在软垫大床上，前身微伏，目光兴奋地锁定枕畔滚开的软枕与绳结玩具，充满野性活力。",
     "outfitId": "wild_cheetah_bandeau",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "crouching on bed",
-      "all fours pose",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "on all fours",
+      "crouching",
+      "playful pose",
+      "excited expression",
       "looking sideways",
-      "gazing aside",
-      "wide cushioned bed",
-      "tumbled feather pillow",
-      "wool blankets",
-      "faux-fur throw",
-      "cedar bedposts",
-      "woven rush mats",
-      "leather pouch",
-      "wooden bowl",
-      "rough stone wall",
-      "iron wall sconces",
-      "shuttered wooden window",
-      "loose feather",
-      "floating dust",
-      "amber sconce light",
-      "midnight blue shadows",
-      "rustic timber bedroom",
-      "playful energetic mood",
-      "dramatic contrast",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "bedtime",
-      "fantasy interior"
+      "off-camera gaze",
+      "padded mattress",
+      "bedding folds",
+      "bolster pillow",
+      "quilted cushion",
+      "timber beams",
+      "wall sconce",
+      "amber glow",
+      "dark paneling",
+      "wooden stool",
+      "training baton",
+      "cozy bedroom",
+      "night",
+      "warm lighting",
+      "cool shadows",
+      "indoor scene",
+      "candid angle",
+      "low angle",
+      "shallow depth of field",
+      "soft bokeh"
     ],
     "negativeTokens": [],
-    "promptProse": "She crouches playfully on all fours across a wide cushioned mattress in a rustic timber bedroom, tilting her ears forward while staring eagerly sideways at a tumbled feather pillow near the bed corner. Thick faux-fur throws, rumpled wool blankets, and stout cedar posts frame the low sprawling resting area. Lived-in details include a leather training pouch resting by the doorway, an empty wooden drinking bowl, and a scattered pile of spare pillows spilled across woven rush mats. On the left rough-hewn stone walls hold glowing iron wall sconces, while to the right wooden shuttered windows open slightly to cool forest night air. Warm amber torchlight balances cool midnight blue shadows as faint dust and a loose feather drift aloft in a low-angle candid wide shot.",
-    "animaCaption": "She crouches playfully on a broad cushioned mattress, looking excitedly sideways toward a tumbled feather pillow near the bed corner. Thick wool blankets and plush throws pile around stout wooden bedposts. Small details include a leather pouch near the floor, a wooden bowl, and spilled cushions across woven rush mats. Rough stone walls hold iron sconces on the left, while shuttered wooden windows admit dark forest air on the right. Warm amber sconce glow contrasts with cool night shadows as a stray feather drifts in a low-angle candid wide shot.",
+    "promptProse": "She crouches playfully on hands and knees atop thick cushioned bedding, lifting her chin slightly with an eager gaze directed sideways toward a plush bolster pillow off to the side. Overhead hangs a warm amber wall sconce glowing against dark timber beams and textured plaster paneling. Along the lower left corner rests a plump quilted throw pillow pressed firmly into the mattress seam. At the lower right edge lies a coiled wooden training baton placed squarely across a sturdy side stool. Soft amber lamplight contrasts with cool slate shadows along the far paneling, framed as a candid vertical low-angle portrait with shallow depth of field.",
+    "animaCaption": "She perches playfully on all fours across thick padded bedding, arching her back slightly as her excited gaze shifts sideways toward a bolster pillow. Above her, a dim amber wall sconce casts warm light across dark wood ceiling beams and textured wall panels. Below on the left sits a quilted cushion embedded in the mattress fold, while on the right a wooden baton rests on a compact stool. Warm lamplight balances cool evening shadows in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [
       "leopard print bandeau",
       "strapless crop top",
@@ -84,37 +86,37 @@
     "nsfwProse": "She wears a fitted cheetah-print stretch bandeau crop top and black faux-fur trimmed sleep shorts cut for her athletic figure.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "iron wall sconce glowing on stone wall",
+        "caption": "warm amber wall sconce mounted on dark wood paneling",
         "bbox": [
-          0.12,
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plump quilted cushion resting on mattress seam",
+        "bbox": [
+          0.83,
           0.03,
-          0.56,
-          0.22
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "shuttered window with forest night air",
+        "caption": "carved wooden baton resting across compact bedside stool",
         "bbox": [
-          0.06,
-          0.72,
+          0.83,
           0.52,
-          0.96
-        ]
-      },
-      {
-        "caption": "tumbled pillows and leather pouch on mat",
-        "bbox": [
-          0.64,
-          0.68,
-          0.94,
-          0.96
+          0.99,
+          0.97
         ]
       }
     ]

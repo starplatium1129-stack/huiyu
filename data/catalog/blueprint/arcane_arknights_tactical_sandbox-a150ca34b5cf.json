@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_tactical_sandbox",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19096,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "arcane_arknights_tactical_sandbox",
     "characterId": "arcane_arknights",
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "rugged tablet and metal stylus resting on lower left rim",
+        "caption": "rugged tablet resting on lower left rim",
         "bbox": [
           0.68,
           0.04,

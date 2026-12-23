@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_art_album",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 3030,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "specter_arknights_art_album",
     "characterId": "specter_arknights",
@@ -12,11 +12,11 @@
     "title": "幽灵鲨 · 画册里的蓝色",
     "category": "泰拉日常",
     "description": "她翻到一幅海洋画，指尖停在颜色交界的地方。那片蓝让她想起一件还没讲完的事。",
-    "location": "图书馆",
-    "action": "翻看海洋画册",
+    "location": "午前阳光透入的静谧图书馆阅览木桌",
+    "action": "端坐在实木阅览椅上，双手平放摊开的海洋画册两侧轻抚纸页，低眸专注欣赏插画",
     "timeOfDay": "上午",
     "lighting": "书架柔光",
-    "camera": "中近景，打开的画册清晰",
+    "camera": "竖屏斜侧抓拍，人物居左倚桌观画，右侧柔光书架浅虚衬托",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,91 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "In a quiet cathedral-like archive room, Laurentina (Specter) slowly turns the heavy parchment pages of an antique illuminated maritime art book, her slender finger tracing the deep cobalt hues of a stormy seascape. Golden sunbeams lance through tall arched stained-glass windows, illuminating swirling marble dust on the oak table and the dark crimson glint in her mesmerizing eyes.",
-    "animaCaption": "Over an open maritime art book in the quiet archive room, she traces a deep cobalt seascape with one gloved fingertip. Morning sunbeams through stained glass catch floating dust and her crimson gaze.",
+    "promptProse": "She sits upright serenely on a sturdy oak reading chair before a wide wooden table, placing both palms flat along the margins of an open ocean art album while lowering her peaceful gaze to study vivid blue illustrations across glossy pages. Above her, tall arched library windows channel gentle late-morning daylight smoothly over pale cream plaster walls. Along the right flank, orderly rows of dark wooden bookshelves hold neatly aligned hardcover volumes softened in calm shallow focus. Down beneath the sunlit desk edge, clean herringbone oak floorboards shine softly beneath angled golden windowpane shadows. Warm natural morning light balances cool library timber shadows in a tranquil vertical candid perspective finished with gentle shallow depth of field.",
+    "animaCaption": "She sits calmly in an oak library chair at a wide reading table, resting both palms softly beside an open ocean illustration album while gazing down in quiet fascination. Tall bright arched windows fill the upper chamber with soft clear late-morning daylight. At right stand quiet rows of wooden bookshelves above sunlit herringbone oak floorboards below. Warm natural window rays offset cool shaded timber tones in a peaceful vertical candid scene with gentle shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "library",
-      "open art book",
-      "seascape painting",
-      "pointing",
+      "reading chair",
+      "open book",
+      "art album",
       "looking down",
-      "contemplative",
-      "stained glass",
-      "morning",
-      "sunbeam",
-      "window light",
-      "upper body",
-      "three-quarter view"
+      "library",
+      "morning light",
+      "arched window",
+      "bookshelves",
+      "wooden desk",
+      "ocean illustration",
+      "oak floor",
+      "herringbone wood",
+      "warm sunlight",
+      "cool shadows",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "focused expression",
+      "quiet study",
+      "candid framing",
+      "natural light",
+      "calm atmosphere",
+      "clean interior",
+      "soft focus"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched sunlit library window",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "orderly dark wooden bookshelf",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "stacked hardcover library volume",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit herringbone oak floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

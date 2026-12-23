@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_metronome",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2387,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "touma_kazusa_metronome",
     "characterId": "touma_kazusa",
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "a glass water tumbler and graphite pencil on the piano rack",
+        "caption": "a glass water tumbler",
         "bbox": [
           0.54,
           0.66,

@@ -1,59 +1,98 @@
 {
   "kind": "blueprint",
   "id": "astraea_park_lawn_nap_wings_cover",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2209,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "astraea_park_lawn_nap_wings_cover",
     "characterId": "astraea",
     "outfitId": "cozy_domestic_fluffy_knit",
-    "title": "阿斯特蕾亚 · 草坪暖阳的羽翼遮阳伞",
+    "title": "阿斯特蕾亚 · 草坪暖阳的惬意午睡",
     "category": "日常约会",
     "description": "绿草如茵的小镇山坡上，阿斯特蕾亚与你并肩躺在草地上。她展开两面巨大洁白的羽毛翅膀，像轻柔的毛毯般将你遮挡住刺眼的阳光，像小狗一样亲昵地蹭着你的手臂。",
     "recommendedSize": "1536x960",
-    "location": "晴空开阔的夏日绿意草坪山坡",
-    "action": "并肩躺在柔软草地上展开洁白羽翼为同伴温柔遮阳，眉眼弯起惬意依赖的微笑",
+    "location": "晴空开阔的夏日绿意草坪山坡野餐垫上",
+    "action": "慵懒侧坐在铺开的浅米色格子野餐垫上，单手轻撑垫面，另一手轻松搭在身旁藤编小篮盖上，眉眼弯起惬意依赖的微笑",
     "timeOfDay": "day",
     "lighting": "brilliant summer daylight diffused softly by translucent white feathers",
-    "camera": "expansive sunny hillside framing from slightly above showing lush green meadow, drifting clouds, and arched white wings",
+    "camera": "横构图平视柔和取景，明亮夏日阳光透过远方树冠洒满碧绿坡地",
     "mood": "宁静与神圣",
-    "promptProse": "Beneath a vast radiant summer sky dotted with fluffy drifting white clouds, she reclines contentedly on a lush sunlit meadow hillside beside a sleeping companion. Arching her broad pristine white feathered wings gracefully overhead like a natural sunshade, she casts cool soft shadow across both their resting faces while resting her cheek snugly near their arm. Her relaxed, joyfully content eyes half-close with warm affection completely away from the lens. Tiny white clover blossoms, waving emerald blades of grass, and bright hazy horizon warmth compose an idyllic afternoon nap. Radiant sky blues and feather-soft shade cradle both resting figures inside idyllic afternoon calm.",
+    "promptProse": "She sits lazily relaxed on a woven cream picnic blanket spread over lush hillside grass, bracing one hand calmly on the soft cloth while resting her other fingers casually against the lid of a small wicker basket beside her, curving a happy smile off-camera. Soft emerald blades of sunlit turf ripple gently down the rolling slope toward neat rows of distant park trees. Tiny white clover blossoms speckle the green ground beside the blanket's fringed border. Fluffy summer cumulus clouds sail effortlessly across a bright clear azure sky above the crest. Warm golden midday light contrasts refreshingly with cool emerald tree shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "sunlit emerald grassy hill",
-      "two figures resting together",
-      "broad white feathered wings",
-      "arched wing sunshade",
-      "cool gentle wing shadow",
-      "drowsy contented smile",
-      "tiny white clover blooms",
-      "swaying lush meadow grass",
-      "wide bright summer sky",
-      "fluffy drifting white clouds",
-      "warm sunny afternoon",
-      "cheek resting affectionately",
+      "sitting",
+      "picnic blanket",
+      "wicker basket",
+      "relaxed pose",
+      "happy smile",
+      "looking away",
+      "off-camera gaze",
+      "park lawn",
+      "hillside",
+      "green grass",
+      "clover",
+      "park trees",
+      "summer",
+      "daytime",
+      "sunlight",
+      "clear sky",
+      "cumulus clouds",
+      "warm gold",
+      "cool emerald",
+      "lighting contrast",
+      "outdoor",
+      "nature",
+      "peaceful",
+      "candid",
+      "sunny",
       "shallow depth of field",
-      "idyllic peaceful nap",
-      "azure and emerald palette",
-      "expansive hillside framing",
-      "radiant sunlit feathers",
-      "soft natural breeze",
-      "carefree outdoor comfort",
-      "closed half-squinting eyes",
-      "off-camera sleepy warmth",
-      "bright hazy horizon",
-      "delicate feather textures",
-      "wholesome tranquil bonding",
-      "fresh summer air",
-      "luminous sunny meadow"
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines peacefully on a sunlit emerald grassy hill beside a resting companion under a wide bright summer sky. Her broad pristine white feathered wings arch smoothly overhead, shading both figures gracefully from warm noon glare. Resting her cheek affectionately close beside them, she wears a drowsy contented smile with softly squinting eyes. Fluffy drifting clouds, swaying meadow blades, and tiny pale clover blooms fill the sunny expansive landscape. Luminous sky blues and fresh summer greens radiate pure carefree comfort.",
+    "animaCaption": "Seated relaxed on a cream picnic blanket spread across a sunny hillside lawn, she braces one hand lightly on the mat while resting her fingers on a small wicker basket lid and smiling off-camera. Lush emerald grass speckled with tiny white clover rolls gently down toward distant park trees. Bright white cumulus clouds float calmly across the clear blue summer sky. Warm midday sunshine balances cool emerald shadows, captured candidly with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a small lidded wicker picnic basket on grass",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cluster of soft white blooming hillside clover",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a wide green park tree canopy shading the slope",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

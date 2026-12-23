@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_starry_barista",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1832,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yamada_ryo_starry_barista",
     "characterId": "yamada_ryo",
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "frosted highball glass with clear ice and citrus dish",
+        "caption": "frosted highball glass with clear ice",
         "bbox": [
           0.6,
           0.58,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaoruko_nsfw_bath_foam_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1514,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kaoruko_nsfw_bath_foam_solo",
     "title": "和栗薰子 · 深夜温热浴池的宁静泡澡",
@@ -12,10 +12,10 @@
     "characterId": "waguri_kaoruko",
     "description": "深夜柔和暖灯照耀的浴室里，她舒适地斜靠在铺满细密白色泡沫的浴池边缘，闭眼放松并聆听轻柔水声。",
     "location": "深夜温暖安静的家庭浴室泡沫浴池",
-    "action": "安静靠在温热浴缸的瓷砖边缘，双臂舒展搭在池沿旁，微微仰面闭眼享受散着淡香的白色泡沫与氤氲水汽。",
+    "action": "安静靠在温热浴缸的瓷砖边缘，双臂舒展搭在池沿旁，微微仰面闭眼享受散着淡香的白色泡沫与氤氲水汽",
     "timeOfDay": "深夜",
     "lighting": "暖黄色磨砂壁灯穿过氤氲水汽，在洁白泡沫与湿润瓷砖表面晕开柔和朦胧的光泽。",
-    "camera": "斜侧低位柔和抓拍，前景带出木质托盘与香氛蜡烛虚影。",
+    "camera": "斜侧低位柔和竖屏抓拍，前景带出木质托盘与香氛蜡烛虚影，浅景深",
     "mood": "放松、静谧、甜暖、深夜舒缓",
     "sceneTags": [
       "indoors",
@@ -24,38 +24,42 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "She reclines peacefully against the smooth curved rim of a deep porcelain bathtub filled with thick fragrant white foam, resting her cheek near one bent arm while gazing gently sideways toward the rising steam. A small cedar bath tray holding a lit scented candle, a frosted glass tumbler of water, and a smooth river pumice sits across the foreground ledge. Intimate quiet details include glistening droplets clinging to tile grout, drifting soap bubbles catching candlelight, and a folded white linen mat resting neatly along the floor edge. To the left frosted bathroom glass filters faint midnight blue light, to the right warm ceramic wall tiles reflect soft amber ripples, and a potted green plant breathes softly in the misty background. Golden candle glow diffuses through swirling warm vapor as water laps quietly against the porcelain wall, framed from a candid low side angle.",
+    "promptProse": "She reclines peacefully against the tiled bathtub rim with relaxed arms resting along the ledge, tilting her face upward with closed eyes amid fragrant foam. Above her, soft white steam curls upward past frosted glass panels and matte beige ceramic wall tiles. Along the lower left edge, a narrow cedar bath tray holds a small glowing glass candle jar above drifting bubbles. Across the lower right foreground, thick mounds of snowy white bath foam float gently over shimmering warm water ripples. Warm amber candlelight meets cool misted tile shadows in a calm vertical angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "reclining in bathtub",
-      "resting on rim",
-      "off-camera gaze",
-      "looking at steam",
-      "warm home bathroom",
-      "deep porcelain bathtub",
-      "thick white foam",
-      "drifting soap bubbles",
-      "cedar bath tray",
+      "1girl",
+      "solo",
+      "bathing",
+      "bathtub",
+      "bubble bath",
+      "foam",
+      "closed eyes",
+      "head tilted back",
+      "relaxed",
+      "steam",
+      "bathroom",
+      "ceramic tiles",
+      "frosted glass",
+      "wooden tray",
       "scented candle",
-      "glass water tumbler",
-      "smooth stone",
-      "wet ceramic tiles",
-      "condensation droplets",
-      "frosted glass window",
-      "midnight blue tint",
-      "potted green plant",
-      "rising warm steam",
-      "amber candle glow",
-      "soft misty diffusion",
-      "water reflection ripples",
-      "peaceful relaxation",
-      "soothing night mood",
-      "candid low angle",
+      "candlelight",
+      "water ripples",
+      "night",
+      "indoors",
+      "warm light",
+      "cool shadows",
+      "cozy",
+      "peaceful",
+      "soft lighting",
+      "hazy",
       "shallow depth of field",
-      "photo background"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -68,39 +72,39 @@
     "nsfwTokens": [
       "nipples"
     ],
-    "animaCaption": "She reclines peacefully against a deep porcelain bathtub filled with thick white foam, gazing gently toward the rising steam. A cedar tray holds a lit scented candle, water tumbler, and smooth stone across the foreground. Tile water droplets, drifting bubbles, and a folded floor mat add quiet detail. Frosted glass glows deep blue on the left, warm tiles ripple on the right, and a potted green plant fades into steam behind. Soft amber candlelight cuts through warm mist in a candid low angle.",
+    "animaCaption": "She leans back calmly inside a warm bubble-filled tub, resting her arms on the smooth rim with eyes softly closed. Rising steam blurs the frosted bathroom window along the pale ceramic upper wall. A cedar caddy holding a lit scented candle sits at the lower left while dense frothy foam ripples across the lower right surface. Soft golden flame glow contrasts against cool hazy bathroom tones in a quiet vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cedar bath tray holding a lit scented candle and water glass",
+        "caption": "steamed beige ceramic bathroom tiles beside a frosted window",
         "bbox": [
-          0.6,
-          0.14,
-          0.9,
-          0.46
-        ]
-      },
-      {
-        "caption": "frosted window glowing faintly blue in the steam on the left",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.46,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "potted green plant softening the tiled corner on the right",
+        "caption": "narrow cedar bath caddy holding a lit glass candle",
         "bbox": [
-          0.16,
-          0.72,
-          0.68,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dense mounds of white bath foam over rippling water",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

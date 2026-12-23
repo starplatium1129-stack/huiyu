@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_r18_bed_mating_press_creampie_shameless",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1264,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "侧卧在被窝中真丝吊带单肩滑落半露酥胸，害怕雷声并拢双腿探入被底自抚，眼角含泪娇喘",
+    "action": "屈膝侧卧在蓬松柔软的纯白棉被中，双手轻抱住松软枕头一角抵在颌边，微蹙秀眉望向微闪雨夜窗帘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from side, wide shot",
+    "camera": "竖构图俯侧近拍，窗外冷蓝闪电微光与床头暖黄夜灯形成柔和对照",
     "category": "深层欢愉",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "kotegawa_r18_bed_mating_press_creampie_shameless",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "窗外电闪雷鸣的瞬态苍白冷光与床头暖黄壁灯交织的私密光影",
-    "location": "雷雨之夜卧室双人床纯白被窝正中",
+    "location": "窗外微雷细雨的温暖私密双人床被窝",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "One narrow shoulder strap of her sheer pale-pink silk camisole slips down her arm to leave one breast bared while her free hand slips between her tightly pressed thighs beneath the quilt.",
@@ -33,24 +33,40 @@
       "masturbation"
     ],
     "outfitId": "pink_silk_camisole",
-    "promptProse": "Viewed from the side across a plush white bed during a stormy night, Yui huddles under the blankets clutching the sheet corner with tearful, frightened blush as cold lightning flashes beyond the window against the warm bedside lamp.",
+    "promptProse": "She curls gently on her side beneath a soft white cotton duvet, hugging the corner of a fluffy pillow securely beneath her chin while glancing cautiously sideways toward the rain-misted window curtain. Across the upper frame, dark painted ceiling molding catches faint passing flashes of cool silver rainlight. Heavy pleated curtains shift subtly beside muted raindrop streaks echoing outside the frosted glass. Along the lower folded duvet edge, soft linen wrinkles blend calmly into warm dim indoor shadows. Warm cozy bedside lamp glow contrasts against cool stormy slate-blue window light in tender vertical framing with shallow depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "curled up",
-      "holding blanket",
-      "teary eyes",
-      "heavy blush",
-      "bedroom",
-      "bed",
-      "white sheets",
-      "lightning",
-      "storm",
-      "warm lighting",
-      "from side",
-      "wide shot"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "lying on side",
+      "hugging pillow",
+      "rainy night",
+      "cozy bedroom",
+      "off-camera gaze",
+      "shy expression",
+      "warm nightlight",
+      "cool storm blue",
+      "soft duvet",
+      "indoor",
+      "quiet mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -68,8 +84,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "古手川唯 · 雷雨之夜纯白大床真丝吊带滑落与害怕雷声的娇羞自抚",
-    "animaCaption": "Curled beneath the white blankets during a midnight thunderstorm with lightning cutting across the warm bedside glow, she clutches the quilt corner with one hand as a strap of her sheer pale-pink silk camisole slips to bare one breast while her other hand touches herself beneath the covers.",
-    "compositionIntent": "single"
+    "title": "古手川唯 · 雷雨静夜被窝里的蜷缩听雨",
+    "animaCaption": "During a rainy night inside a cozy bedroom, she curls snugly on her side against thick white bedding, holding a soft pillow edge close while looking cautiously toward the rain-streaked window off to the side. Quiet dark ceiling molding runs cleanly across the top edge. Below, a small ceramic nightlight sits softly on the left bedside edge beside a folded cotton throw blanket on the right. Warm amber bedside glow offsets cool stormy blue shadows in candid vertical framing with shallow depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "smooth dark bedroom ceiling molding reflecting faint rainlight",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "compact round ceramic nightlight glowing warm amber",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "neatly folded pale grey throw blanket edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_return",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2503,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arihara_nanami_after_return",
     "characterId": "arihara_nanami",
@@ -16,40 +16,45 @@
     "action": "安静斜倚在明亮的厨房门框边，双手稳稳端着盛有两杯热茶的浅色木托盘，目光柔和垂落在冒着细碎白雾的茶杯上。",
     "timeOfDay": "evening",
     "lighting": "厨房内柔和暖白灯光勾勒出轮廓，客厅方向渐暗的暮色带来安静温柔的反差",
-    "camera": "斜侧近景抓拍，以木门框形成天然框景并延伸厨房景深",
+    "camera": "竖构图平视略偏左的居家门框取景，右侧留出厨房暖灯纵深，浅景深凸显茶雾暖意",
     "mood": "温馨归属感、疲惫归家后被温柔接住的安心",
-    "promptProse": "She leans gently against the warm timber frame of a kitchen doorway, cradling a shallow wooden tray with two steaming teacups while glancing down at the rising tea mist. Nearby rest the matching ceramic teapot waiting behind her shoulder on the counter, a neat wooden knife block, and a small potted basil plant thriving along the tiled ledge. Small details include a folded checkered dishcloth on the oven handle, a stray grocery magnet pinned to the refrigerator edge, and a ceramic spoon rest holding a wooden ladle. To the left, sunlit kitchen tiles gleam softly beneath under-cabinet lights; to the right, a cozy hallway wall with a light switch recedes toward the dimmed living room background. Golden domestic warmth contrasts cool evening hallway shadows as faint tea steam drifts lazily past the doorway, in a candid angled side shot.",
+    "promptProse": "She leans gently against a bright wooden kitchen doorway frame, steadying a pale birch tray firmly with both hands while holding two steaming cups of hot tea as her soft gaze lowers toward curling white vapor. High above, warm recessed under-cabinet lights illuminate clean white wall trim and tidy wooden shelves softly fading behind her. Along the right side, glossy white subway tiles catch shimmering hints of evening warmth across crisp clean grout lines. Underfoot, smooth honey oak hallway floorboards meet the tidy doorway threshold squarely below her poised posture. Golden kitchen lighting balances cool quiet twilight hallway shade in a welcoming vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against doorframe",
-      "holding wooden tray",
-      "carrying steaming teacups",
-      "looking down at tea",
-      "off-camera gaze",
-      "home kitchen doorway",
-      "porcelain teacups",
-      "rising tea steam",
-      "ceramic teapot",
-      "wooden knife block",
-      "potted basil plant",
-      "checkered dishcloth",
-      "refrigerator magnets",
-      "ceramic spoon rest",
-      "wooden ladle",
-      "tiled kitchen backsplash",
-      "under-cabinet lighting",
-      "dimmed hallway wall",
-      "warm domestic light",
-      "cool evening shadows",
+      "1girl",
+      "solo",
+      "leaning",
+      "doorframe",
+      "holding tray",
+      "birch tray",
+      "two teacups",
+      "steaming tea",
+      "looking down",
+      "gentle smile",
+      "home kitchen",
+      "evening",
+      "kitchen lights",
+      "tiled backsplash",
+      "subway tiles",
+      "rising steam",
+      "wooden shelves",
+      "oak floor",
+      "doorway trim",
+      "warm welcome",
+      "cozy home",
+      "warm amber light",
+      "cool hallway shade",
       "warm cool contrast",
-      "candid angled shot",
-      "three-quarter side view",
+      "candid portrait",
+      "eye level angle",
       "shallow depth of field",
-      "welcoming cozy mood",
-      "quiet evening home",
-      "photo background"
+      "homely warmth",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She leans gently against a warm kitchen doorway frame, holding a wooden tray with two steaming porcelain teacups while smiling warmly down at the swirling mist. A matching ceramic teapot on the counter, a knife block, and a small basil plant fill the midground. A checkered dishcloth, a fridge magnet, and a wooden ladle add homey clutter. Gleaming kitchen tiles sit left beneath warm lights, while a dimmed hallway recedes rightward. Golden kitchen glow contrasts cool evening shadows in a candid angled shot.",
-    "recommendedSize": "1536x960",
+    "animaCaption": "Resting comfortably against a pale wooden kitchen doorway at evening, she holds a birch tray steadily with both hands. Two warm porcelain teacups send up thin wisps of steam as her gentle gaze softens downward. Overhead glow warm kitchen lamps illuminating clean pale cabinetry and white subway tilework to the right. Below runs smooth honey oak flooring cleanly meeting the neat wooden doorway trim. Warm amber home light contrasts softly against cool dusky hallway shadows under shallow depth of field.",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -67,37 +72,46 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.89,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wooden tray holding two steaming porcelain teacups",
+        "caption": "warm under-cabinet kitchen lights shining cleanly across pale tiled backsplash",
         "bbox": [
-          0.5,
-          0.36,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "glossy white ceramic subway tiles reflecting soft evening steam gently",
+        "bbox": [
+          0.21,
           0.72,
-          0.62
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "kitchen counter with ceramic teapot and small potted basil",
+        "caption": "pale birch serving tray holding two steaming porcelain cups securely",
         "bbox": [
-          0.46,
-          0.04,
-          0.82,
-          0.28
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "wooden knife block tucked beneath warm kitchen cabinets",
+        "caption": "smooth honey oak hallway flooring meeting clean kitchen doorway trim",
         "bbox": [
-          0.24,
-          0.06,
-          0.44,
-          0.24
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

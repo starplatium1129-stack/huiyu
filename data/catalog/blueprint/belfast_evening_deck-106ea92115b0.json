@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_evening_deck",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2073,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "belfast_evening_deck",
     "title": "贝尔法斯特 · 甲板上的灯",
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "open weathered leather logbook and small brass compass on wooden crate",
+        "caption": "open weathered leather logbook on wooden crate",
         "bbox": [
           0.58,
           0.68,

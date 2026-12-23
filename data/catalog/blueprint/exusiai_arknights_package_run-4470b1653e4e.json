@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_package_run",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 629,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "抱着包裹全力奔跑，衣摆飞扬",
-    "camera": "full body, from below",
+    "action": "微俯身沿着宽阔步道疾步前冲，双臂稳稳抱紧系绳牛皮纸包裹盒，目光警觉灵动望向前方路况",
+    "camera": "横向宽幅动感构图，正午暖金阳光与高架阴影蓝调对撞，街景建筑柔焦虚化",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "coverageTags": [
@@ -16,26 +16,45 @@
     "description": "繁华拥挤的龙门老街上，能天使双手紧紧抱着盖着绝密火漆印章的急件包裹，在摩肩接踵的人流与巷道障碍物之间以令人咋舌的高速全速穿梭奔跑，红色的防风外套在身后猎猎飞扬——「借过借过！企鹅物流极速特派！迟到一秒可是要扣老板奖金的！」",
     "id": "exusiai_arknights_package_run",
     "lighting": "bright daylight, motion energy",
-    "location": "龙门街道",
+    "location": "白昼阳光洒落的龙门高架街区步道",
     "mood": "风风火火",
     "negativeTokens": [],
     "outfitId": "red_delivery_windbreaker",
-    "promptProse": "She races between the pedestrians and lane obstacles with the sealed parcel held firmly in both arms. Bright daylight catches her flying red windbreaker above the shaded Lungmen street.",
+    "promptProse": "She leans forward in an energetic sprint along the sun-splashed sidewalk, hugging a sturdy twine-tied cardboard parcel securely against her torso with both hands while directing her bright focused gaze ahead off-frame. Textured concrete paving slabs rush beneath her stride past yellow tactile strips and scattered wind-blown city leaves. Along the wide street edge, painted steel guardrails separate the pedestrian corridor from sleek elevated transit viaducts casting sharp diagonal shadows. Layered glass-and-concrete storefronts recede down the busy boulevard beneath a crisp azure sky scattered with pale cumulus clouds. Warm midday sunlight highlights her determined profile against cool slate overpass shadows, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "crowd",
+      "solo",
       "running",
-      "parcel",
-      "street",
-      "day",
-      "full body",
-      "from below",
-      "holding package",
-      "both arms",
-      "windblown clothes",
-      "sunlight"
+      "sprinting",
+      "leaning forward",
+      "dynamic pose",
+      "holding parcel",
+      "carrying cardboard box",
+      "looking ahead",
+      "looking away",
+      "gaze away",
+      "energetic expression",
+      "urban street",
+      "concrete sidewalk",
+      "tactile paving",
+      "metal guardrail",
+      "elevated viaduct",
+      "city skyline",
+      "cumulus clouds",
+      "bright daylight",
+      "daytime",
+      "warm sunlight",
+      "cool overpass shadows",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "motion feel"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "running",
       "package",
@@ -46,6 +65,41 @@
     "timeOfDay": "白天",
     "title": "能天使 · 极速派送",
     "compositionIntent": "group",
-    "animaCaption": "She holds the sealed parcel firmly in both arms while running between pedestrians and obstacles."
+    "animaCaption": "She sprints dynamically forward along a sunlit urban walkway, bracing a twine-wrapped cardboard parcel firmly in both arms while looking alertly ahead off-frame. Rough concrete paving stretches laterally beside crisp yellow tactile strips and painted metal railings. Towering elevated viaduct pillars cast cool angled shadows across the busy avenue. Layered modern buildings recede smoothly under a bright clear afternoon sky. Warm sunlit highlights play against crisp cool shadows in candid horizontal framing with soft motion bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "elevated concrete transit viaduct",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "painted steel pedestrian guardrail",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "layered sunlit urban building facade",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

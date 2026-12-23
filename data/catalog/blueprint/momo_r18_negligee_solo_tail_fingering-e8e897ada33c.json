@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "momo_r18_negligee_solo_tail_fingering",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1255,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "安静坐在软床边缘微微前倾，目光低垂看着手中的花瓣与暖光。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "微俯四分之三角度广角抓拍，柔焦虚化前景窗帘边缘。",
+    "camera": "竖构图微俯斜侧抓拍，柔焦虚化前景薄纱窗帘边缘",
     "category": "私密探索",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -35,38 +35,40 @@
       "parted lips"
     ],
     "outfitId": "harem_negligee",
-    "promptProse": "She sits along the edge of a cushioned bed draped with a soft blanket, leaning slightly forward to hold a pink blossom while looking down pensively at its petals. On the round bedside table rest a frosted glass nightlight, a porcelain carafe with an inverted tumbler, and a folded linen cloth resting beneath a brass tray. Everyday quiet clutter softens the corner, including a paperback book with a cord marker, two scattered soft petals on the comforter, and a glass bud vase. To the left hang sheer cream window curtains lifting in the midnight air, while warm paneled walls, a potted indoor greenery, and a framed botanical print fill the background right. Cool silver moonlight pools over the soft blanket against warm apricot nightlight tones as dust drifts lazily, captured in a slightly elevated three-quarter view, candid shot with dreamy depth of field.",
+    "promptProse": "She sits quietly along the plush upholstered edge of the bed leaning slightly forward, cradling a delicate blossom petal between her fingers while looking serenely downward into the warm soft light. Overhead, airy translucent curtains filter faint midnight blue glow across pale matte plaster painted with soft drifting floral shadows. Along the flanks, a slender dark iron bedpost rises gracefully beside a small shaded ceramic lamp casting golden pools against the wall. Down at the lower corners, crisp folded cream bedsheets drape gently toward a soft woven bedside rug bordering dark oak flooring. Warm amber bedside glow contrasts peacefully with cool moonlit curtain tones, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "quiet bedroom",
-      "soft blanket",
-      "sitting on bed edge",
+      "1girl",
+      "solo",
+      "seated on bed",
+      "leaning forward",
+      "holding flower petal",
       "looking down",
-      "pink blossom",
-      "round bedside table",
-      "frosted glass nightlight",
-      "porcelain carafe",
-      "folded linen cloth",
-      "brass tray",
-      "paperback book",
-      "glass bud vase",
-      "sheer cream curtains",
-      "potted indoor greenery",
-      "botanical wall print",
-      "paneled wood wall",
-      "cool moonlight",
-      "apricot nightlight",
-      "gentle breeze",
-      "soft shadows",
-      "dreamy atmosphere",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "serene quiet gaze",
+      "midnight bedroom",
+      "sheer window curtains",
+      "floral wall shadows",
+      "moonlit blue glow",
+      "pale plaster wall",
+      "iron bedpost",
+      "ceramic bedside lamp",
+      "warm amber light",
+      "cream cotton bedsheets",
+      "woven bedside rug",
+      "dark oak floor",
+      "intimate peaceful mood",
+      "cool night tones",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "calm solitude",
-      "pastel evening tones",
-      "gentle glow"
+      "soft foreground bokeh",
+      "quiet solitude",
+      "gentle highlights",
+      "restful evening"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -80,39 +82,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "梦梦 · 深夜花影卧房的安静独处",
-    "animaCaption": "She sits on a cushioned bed edge beside a soft blanket, holding a pale pink blossom while looking down thoughtfully. A frosted nightlight, a porcelain carafe, and a folded linen cloth rest on the round bedside table. A paperback book, fallen petals, and a glass bud vase bring delicate everyday clutter to the room. Sheer cream curtains sway gently on the left, while warm paneled walls, a potted plant, and framed prints occupy the right. Silver moonlight blends with apricot nightlight glow in quiet air, framed as a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated quietly on the soft bed edge in a tranquil midnight bedroom, she leans slightly forward gazing calmly down at a delicate flower petal resting in her hands. Translucent curtains soften faint blue moonlight across the floral-shadowed upper wall. Lower corners frame crisp cream bedsheets opposite a soft woven rug on dark oak wood. Warm amber lamplight balances cool nocturnal shadows in a slightly elevated vertical candid shot framed with soft foreground bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.29,
-      0.88,
-      0.57
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "round wooden bedside table with frosted glass nightlight",
+        "caption": "translucent bedroom curtains bathed in faint midnight shadows",
         "bbox": [
-          0.46,
-          0.62,
-          0.78,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sheer cream curtains softly glowing in moonlight",
+        "caption": "crisp folded cream cotton bedsheet draping over edge",
         "bbox": [
-          0.1,
+          0.83,
           0.03,
-          0.68,
-          0.2
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "potted green indoor plant near paneled wall",
+        "caption": "soft woven bedside rug resting on dark oak",
         "bbox": [
-          0.36,
-          0.78,
-          0.68,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

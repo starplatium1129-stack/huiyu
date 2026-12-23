@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_safehouse_dining_table_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2175,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "d_wife_safehouse_dining_table_embrace",
     "characterId": "d_killer_wife",
@@ -66,30 +66,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "lit brass candlestick with wine glasses and open bottle on table",
+        "caption": "lit brass candlestick with wine glasses on table",
         "bbox": [
-          0.54,
-          0.44,
-          0.86,
-          0.8
+          0.45,
+          0.66,
+          0.85,
+          0.99
         ]
       },
       {
         "caption": "shadowed louvered kitchen cabinets along dark wall",
         "bbox": [
-          0.06,
           0.03,
-          0.82,
-          0.27
+          0.01,
+          0.43,
+          0.32
         ]
       },
       {
         "caption": "night window blinds with distant city lights bokeh",
         "bbox": [
-          0.08,
-          0.72,
-          0.54,
-          0.96
+          0.03,
+          0.66,
+          0.43,
+          0.99
         ]
       }
     ]

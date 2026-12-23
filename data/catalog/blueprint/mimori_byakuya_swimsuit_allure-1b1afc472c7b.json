@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mimori_byakuya_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3263,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mimori_byakuya_swimsuit_allure",
     "characterId": "mimori_byakuya",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "frosted glass lemonade bottle and small open tin on mat",
+        "caption": "frosted glass lemonade bottle",
         "bbox": [
           0.64,
           0.68,

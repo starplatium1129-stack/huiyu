@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_bedroom_solo_chain_fingering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1222,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "靠卧在床榻软枕上微微侧首，指尖轻触散落在床单上的金属细链陷入安静沉思",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "soft oblique wide angle beside the low bed, deep midnight window shadows balanced by a muted bedside amber glow",
+    "camera": "竖构图微俯拍近景取景，上方纳入夜色窗帘顶部阴影，下方铺陈褶皱床单与木质床沿",
     "category": "私密探索",
     "characterId": "ikaros",
     "coverageTags": [
@@ -25,40 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Late at night inside a quiet minimalist bedroom, she reclines gently against stacked soft pillows along the edge of the mattress. Her fingers rest delicately atop a loose coiled length of weathered metal chain lying still across the rumpled cotton quilt. With her head tilted slightly toward the dim window, her quiet gaze drifts outward into the pale moonlight filtering through sheer blinds. A muted warm bedside lamp illuminates the smooth wooden headboard, a small glass of water, and soft folded bedsheets nearby. Deep indigo shadows wrap the peaceful room, giving the solitary midnight moment a fragile, contemplative intimacy.",
+    "promptProse": "Reclining lightly against soft plump pillows with her head tilted gently sideways, she touches a delicate metallic chain coiled flat across the wrinkled bedsheet with her resting fingertips while lost in quiet off-camera contemplation. Above her, pale ceiling plaster meets the upper folds of heavy draped curtains washed in muted night blue. Along the flanking margins, soft shadows across the bedroom wall frame a softly glowing bedside sconce out of focus. Beneath her, rumpled cotton bedding drapes smoothly over a low warm oak bedframe beside a small wooden nightstand tray. Warm amber bedside lamplight balances cool blue moonlight seeping through the curtains in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "quiet bedroom",
-      "midnight",
-      "reclining on bed",
-      "soft pillows",
-      "rumpled quilt",
-      "metal chain links",
-      "wooden headboard",
-      "bedside lamp",
-      "glass of water",
-      "sheer blinds",
-      "pale moonlight",
-      "indigo shadows",
-      "warm amber glow",
-      "contemplative mood",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "reclining",
+      "on pillows",
+      "head tilted",
       "off-camera gaze",
-      "gentle expression",
-      "relaxed posture",
-      "soft folds",
-      "minimalist room",
-      "oblique wide shot",
-      "shallow depth",
-      "intimate solitude",
-      "low light",
-      "soft contrast",
-      "nighttime calm",
-      "textured cotton",
-      "muted palette",
-      "quiet atmosphere",
+      "quiet contemplation",
+      "serene expression",
+      "fingertips resting",
+      "metal chain",
+      "bedsheet",
+      "rumpled bedding",
+      "bedroom",
+      "heavy curtains",
+      "oak bedframe",
+      "wooden tray",
+      "nightstand edge",
+      "warm bedside lamp",
+      "cool moonlight",
+      "warm-cool contrast",
+      "late night",
+      "soft shadows",
+      "shallow depth of field",
+      "candid framing",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "gentle grain",
+      "peaceful atmosphere",
+      "fine fabric texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "masturbation",
@@ -76,39 +76,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "伊卡洛斯 · 卧房夜色的静谧沉思",
-    "animaCaption": "She leans back comfortably against plush pillows on the edge of a quiet bed during the hushed hours before dawn. One hand lightly holds a loose loop of dull metallic chain resting over the wrinkled pale bedding, while her other hand settles softly beside her. Looking pensively toward the moonlit window blinds off-camera, her expression stays tender and quietly absorbed. A dim bedside sconce washes warm cream light over the headboard and surrounding sheets, contrasting gently with cool blue night shadows. The tranquil bedroom setting feels hushed, poetic, and deeply atmospheric.",
+    "animaCaption": "In a quiet vertical view, she leans against soft bedroom pillows with her head turned aside, fingertips gently touching a fine metal chain resting across the bedsheet in thoughtful silence. Above her, draped heavy curtains soften the dim upper bedroom wall. Along the lower edges, rumpled cotton bedding meets a warm oak bedframe and a small wooden tray. Warm bedside glow contrasts gently with cool midnight blue light under shallow depth of field. Gentle film grain and softly blurred bedroom corners heighten the tranquil late-night mood.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "metal chain links",
+        "caption": "heavy pleated bedroom curtains along upper window edge",
         "bbox": [
-          0.58,
-          0.42,
-          0.74,
-          0.62
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "bedside lamp",
+        "caption": "low warm oak wooden bedframe corner under bedding",
         "bbox": [
-          0.26,
-          0.76,
-          0.58,
-          0.92
-        ]
-      },
-      {
-        "caption": "stacked pillows",
-        "bbox": [
-          0.3,
-          0.14,
-          0.62,
+          0.83,
+          0.03,
+          0.99,
           0.48
+        ]
+      },
+      {
+        "caption": "small carved wooden valet tray resting beside bedding",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

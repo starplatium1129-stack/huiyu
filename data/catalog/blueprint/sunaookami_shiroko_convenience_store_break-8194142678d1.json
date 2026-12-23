@@ -1,59 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_convenience_store_break",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2125,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sunaookami_shiroko_convenience_store_break",
     "characterId": "sunaookami_shiroko",
     "outfitId": "road_bike_cycling_suit",
-    "title": "砂狼白子 · 便利店路沿的饮料小憩",
+    "title": "便利店路沿的饮料小憩",
     "category": "日常相处",
     "description": "白日微风轻拂的郊外便利店门前，她安静坐在干净的水泥路沿石上，单手握着冰凉运动饮料瓶，侧目望向静谧街景。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "白日晴朗、停有单车的郊外便利店门前人行道",
-    "action": "屈膝坐于便利店门前水泥路沿石上，单手握住凝结水珠的蓝色运动饮料瓶远望安静街道",
+    "action": "屈膝坐于便利店门前水泥路沿石上，单手握住凝结水珠的蓝色运动饮料瓶远望安静街道。",
     "timeOfDay": "day",
     "lighting": "明朗通透的白昼日光在屋檐投下清爽蓝灰阴影",
-    "camera": "斜侧角低机位街拍，前景金属车把与饮料罐边缘虚化",
+    "camera": "竖屏略低斜侧街拍，前景金属车把与饮料瓶边缘虚化，展现晴朗午后层次。",
     "mood": "沉静悠然、日常清爽",
-    "promptProse": "Sitting calmly atop the sunlit concrete sidewalk curb outside the quiet suburban convenience store, she rests one forearm lazily across her knee while gripping a chilled blue sports drink and gazing off down the empty street. Her silver bicycle leans neatly against the glass storefront beside a small crinkled plastic bag holding a foil-wrapped rice ball. Everyday street clutter includes faint painted crosswalk stripes, a stray vending-machine receipt pinned beneath the bottle, and a potted green shrub near the automatic door. To the left, bright glass windows display neat rows of snacks under soft fluorescent tubes, while power lines and hazy blue afternoon sky stretch quietly above low houses on the right background. Clear midday sunshine contrasts with cool building overhang shade in a candid angled shot.",
+    "promptProse": "She sits with knees drawn neatly along the sun-warmed concrete curb outside a suburban store, holding a condensation-beaded blue sports drink bottle comfortably in one hand while gazing distantly down the quiet street. High above, bright midday sunlight reflects off clean aluminum awning trim framing clear blue suburban skies. Along the mid-left side, the chrome handlebar and front basket of a parked bicycle catch crisp metallic glare beside glass shop windows. Across the lower left and bottom edge, pale dry sidewalk concrete tiles border dark asphalt dappled with faint curb shadows. Bright natural daylight balances crisp cool building shade in a vertical candid angle with fresh shallow depth of field.",
     "promptTokens": [
-      "suburban convenience store",
+      "vertical composition",
       "photo background",
-      "sitting on sidewalk curb",
-      "off-camera gaze",
-      "looking down quiet street",
-      "chilled blue sports drink",
-      "silver parked bicycle",
-      "wrapped rice ball",
-      "small plastic store bag",
-      "concrete curbstone",
-      "storefront glass window",
-      "rows of indoor snacks",
-      "automatic sliding door",
-      "potted green shrub",
-      "crosswalk stripes",
-      "overhead power lines",
-      "low suburban rooftops",
-      "hazy blue daytime sky",
-      "bright midday sunlight",
-      "cool awning shade",
-      "calm restful mood",
-      "refreshing daily break",
-      "candid angled framing",
-      "low street perspective",
+      "blurred background",
       "shallow depth of field",
-      "authentic Japanese street",
-      "crisp natural lighting",
-      "quiet urban slice-of-life",
-      "outdoors",
-      "daytime"
+      "concrete curb",
+      "suburban street",
+      "sports bottle",
+      "condensation beads",
+      "parked bicycle",
+      "chrome handlebar",
+      "store awning",
+      "glass storefront",
+      "blue sky",
+      "sidewalk tiles",
+      "bright midday",
+      "seated pose",
+      "holding bottle",
+      "distant gaze",
+      "candid framing",
+      "natural daylight",
+      "cool shade",
+      "quiet break",
+      "soft bokeh",
+      "summer street",
+      "fresh air",
+      "asphalt edge",
+      "urban calm",
+      "casual moment",
+      "crisp glare",
+      "peaceful afternoon"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits calmly on the concrete sidewalk curb outside a quiet convenience store, holding a chilled blue sports drink while gazing down the peaceful suburban street. Her silver bicycle rests nearby against the storefront glass beside a small bag holding a wrapped rice ball. Painted crosswalk lines, a stray paper receipt, and a potted shrub add grounded everyday street clutter. Store windows glow faintly behind rows of goods on the left while low rooftops and power lines stretch beneath hazy blue sky on the right. Bright midday sunlight balances crisp awning shade in a candid angled frame.",
+    "animaCaption": "Seated calmly along a sunny concrete curb, she grips a chilled blue sports bottle while gazing peacefully down the quiet suburban road. Clean store awning edges overhead frame crisp pale blue skies in bright midday light. A parked bicycle chrome handlebar gleams softly near glass storefront panels on the left. Dry pale sidewalk slabs anchor the bottom foreground beside cool sharp curb shadows. Fresh outdoor daylight balances cool shaded pavement in an effortless vertical street frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -70,37 +70,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "silver bicycle leaning neatly against convenience store glass storefront",
+        "caption": "clean aluminum storefront awning beneath bright clear blue sky",
         "bbox": [
-          0.36,
-          0.04,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "chrome bicycle handlebar gleaming beside parked front wire basket",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "chilled blue plastic sports bottle beaded with water droplets",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-warmed pale concrete sidewalk slab bordering shadowed asphalt road",
+        "bbox": [
           0.88,
-          0.3
-        ]
-      },
-      {
-        "caption": "chilled blue sports drink bottle and wrapped rice ball beside paper receipt",
-        "bbox": [
-          0.58,
-          0.62,
-          0.84,
-          0.8
-        ]
-      },
-      {
-        "caption": "low suburban rooftops and utility power lines under hazy blue daytime sky",
-        "bbox": [
-          0.06,
-          0.62,
-          0.42,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

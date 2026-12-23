@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_toes",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 504,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝坐在柔软床垫边缘低头涂抹指甲油，神情专注又带笑意，目光停在手中纤细画刷上",
     "adult": true,
@@ -84,37 +84,37 @@
       {
         "caption": "frosted bedside table lamp glowing warmly",
         "bbox": [
-          0.14,
-          0.72,
-          0.56,
-          0.94
+          0.16,
+          0.7,
+          0.55,
+          0.99
         ]
       },
       {
-        "caption": "small lacquer bottles and ceramic dish on bed",
+        "caption": "small lacquer bottles",
         "bbox": [
-          0.64,
-          0.58,
-          0.86,
-          0.84
+          0.57,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "rumpled white cotton duvet and pillows",
+        "caption": "rumpled white cotton duvet",
         "bbox": [
-          0.46,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "sheer window curtains along back wall",
         "bbox": [
-          0.02,
-          0.04,
-          0.48,
-          0.3
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_dispatch_chart",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2070,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "belfast_dispatch_chart",
     "title": "贝尔法斯特 · 出航前的海图研判",
@@ -63,20 +63,20 @@
     ],
     "mossObjects": [
       {
-        "caption": "Nautical chart, brass compass, and spyglass on mahogany desk",
+        "caption": "Nautical chart",
         "bbox": [
-          0.56,
-          0.24,
           0.86,
-          0.6
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
-        "caption": "Tall mullioned window overlooking harbor masts and seagulls",
+        "caption": "Tall mullioned window overlooking harbor masts",
         "bbox": [
-          0.1,
-          0.04,
-          0.58,
+          0.24,
+          0.01,
+          0.53,
           0.28
         ]
       }

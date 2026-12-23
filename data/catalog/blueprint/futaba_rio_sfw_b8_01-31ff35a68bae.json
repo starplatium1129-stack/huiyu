@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 58,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_01",
     "title": "双叶理央 · 实验室的烧杯咖啡",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "open spiral notebook and mechanical pencil on wooden table",
+        "caption": "open spiral notebook on wooden table",
         "bbox": [
           0.64,
           0.58,

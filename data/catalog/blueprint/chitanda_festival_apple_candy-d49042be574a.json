@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chitanda_festival_apple_candy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1484,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "chitanda_festival_apple_candy",
-    "title": "千反田爱瑠 · 夏夜祭典苹果糖的娇憨浅笑",
+    "title": "千反田爱瑠 · 夏夜祭典苹果糖的浅笑",
     "category": "街头约会",
     "characterId": "chitanda_eru",
     "outfitId": "festive_shrine_kimono",
     "description": "提着金鱼袋漫步在祭典街市。爱瑠手里拿着红亮剔透的苹果糖，凑到折木嘴边递出。身后是五彩缤纷的灯笼长廊与捞金鱼摊位，人声鼎沸中，她的紫瞳里只有折木的影子，面颊在灯火掩映下泛起可爱的酡红。",
-    "location": "夏夜祭典红灯笼高悬的庙会街市中，木质摊位灯火通明",
-    "action": "两人并肩坐在石阶边缘避开人流，她手举晶亮红苹果糖轻凑唇边，另一手提着小金鱼袋眉眼倒映满街灯火",
+    "location": "红灯笼高悬的夏夜祭典庙会石阶旁",
+    "action": "她与身旁同伴并肩坐在安静避开人流的石阶边缘，一手稳稳轻举插着木棍的晶亮红苹果糖凑近唇边，另一手轻搭石面，眉眼弯弯望向挂满红灯笼的喧闹街市。",
     "timeOfDay": "夏夜",
     "lighting": "百盏纸灯笼暖红光芒与摊位烟火气",
-    "camera": "vibrant wide summer festival framing looking past glowing red lanterns toward bustling wooden market stalls",
+    "camera": "宽幅横向夏夜抓拍，人物居于画面右侧，左侧铺展木质祭典摊位、发光红灯笼与暖黄光晕，浅景深极具节日氛围。",
     "mood": "纯夏浪漫、娇憨宠溺",
     "sceneTags": [
       "festival",
@@ -30,36 +30,39 @@
       "blush",
       "romantic"
     ],
-    "promptProse": "Along a lively summer festival street overflowing with crimson paper lanterns and glowing timber stalls, warm twilight sky deepens above drifting sparkler haze. Seated side by side along quiet stone shrine steps slightly apart from the bustling lane, she holds a gleaming ruby-glazed candy apple delicately near her smile. Her other hand balances a clear plastic bag holding tiny orange goldfish while dazzling festival reflections dance happily across her wide bright eyes. Golden stall glow spills warmly across damp stone edges, wooden booth signs, and blurred evening crowds fading harmoniously into rich night bokeh. The vibrant wide framing captures unforgettable nostalgic joy, glowing summer magic, and sweet shared festival warmth.",
+    "promptProse": "She sits comfortably beside a companion on the worn edge of quiet shrine steps, lifting a glossy red candy apple securely by its wooden stick while resting her other palm flat on the stone as she glances sideways toward the glowing lanterns with a bright, joyful smile. Crisp caramel glaze catches flickering reflections beside a small clear water pouch resting safely flat on the step beside her. Across the left slope, wooden festival stalls draped in pale bunting glow warmly beneath trailing strings of crimson paper lanterns. Dark cedar branches frame the night sky above soft wisps of food-stall smoke drifting into cool midnight air. Warm vermilion lantern light contrasts richly against deep indigo summer sky shadows, rendered in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "summer festival street",
-      "glowing red lanterns",
-      "wooden market stalls",
-      "stone shrine steps",
-      "glossy candy apple",
-      "clear goldfish bag",
-      "tiny orange goldfish",
-      "warm stall lights",
-      "drifting festival haze",
-      "deep twilight sky",
-      "evening crowd bokeh",
-      "seated side by side",
-      "raising candy apple",
-      "sparkling wide eyes",
-      "delighted sweet smile",
-      "in-scene gaze",
-      "crimson amber glow",
-      "nostalgic summer magic",
-      "festive night colors",
-      "glossy sugar sheen",
-      "vibrant lively mood",
-      "wide festival framing",
+      "1girl",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated on steps",
+      "holding candy apple",
+      "looking sideways",
+      "joyful smile",
+      "warm expression",
+      "summer festival",
+      "shrine steps",
+      "wooden stall",
+      "paper lantern",
+      "glossy glaze",
+      "cedar branch",
+      "incense smoke",
+      "warm crowd bokeh",
+      "summer night",
+      "evening event",
+      "outdoor",
+      "warm vermilion light",
+      "cool indigo sky",
+      "festive contrast",
       "shallow depth of field",
-      "rich lantern reflections",
-      "detailed streetscape",
-      "shared wonder",
+      "bokeh",
+      "blurred background",
       "photo background",
-      "warm evening"
+      "stone step texture",
+      "ambient glow",
+      "film grain"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -72,6 +75,41 @@
       "date"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits cheerfully beside a companion on quiet stone steps bordering a vibrant summer festival lined with glowing red paper lanterns. Holding a glossy red candy apple joyfully near her smile, she gently lifts a clear bag of tiny goldfish catching crisp lantern sparkles. Bright warm stall lights illuminate wooden booth eaves, drifting festival haze, and lively evening crowds softly blurred down the street. Crimson and amber reflections shimmer cleanly across her delighted expression and sparkling eyes. The wide atmospheric shot celebrates nostalgic summer magic, festive glowing color, and tender shared wonder."
+    "animaCaption": "A candid wide horizontal night shot shows her seated next to a companion along weathered stone shrine steps, raising a shiny red candy apple on its wooden stick with a delighted smile aimed off toward the glowing market lane. Warm crimson lanterns hang thickly above timber festival booths lined cleanly along the left slope. Dark cedar boughs arch across the upper darkness where faint incense smoke meets humid summer sky. Vibrant warm lantern glare balances cool indigo shadows, creating lively festive depth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of glowing crimson paper lanterns strung above timber eaves",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "small wooden festival booth counter draped neatly with pale cloth",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dark spreading cedar branch silhouetted cleanly against summer night sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

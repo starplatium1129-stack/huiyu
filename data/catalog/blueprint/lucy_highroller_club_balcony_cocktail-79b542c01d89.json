@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lucy_highroller_club_balcony_cocktail",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 1102,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "侧倚琉璃吧台，指尖轻托发光鸡尾酒杯，视线越过栏杆望向远方霓虹",
-    "camera": "低角度广角构图，突出高空栏杆与无限延展的霓虹都市纵深",
+    "action": "侧倚琉璃吧台坐定，指尖轻托玻璃杯，视线越过栏杆望向远方霓虹",
+    "camera": "竖屏高空露台斜侧抓拍，人物居左倚台侧望，右侧纵深霓虹天际线",
     "category": "名流潜行",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
@@ -16,40 +16,44 @@
     "description": "高空霓虹俱乐部露天水榭内，她倚靠在琉璃吧台旁轻晃荧光酒杯，目光警惕地望向远处天际线。",
     "id": "lucy_highroller_club_balcony_cocktail",
     "lighting": "冷蓝与洋红霓虹从吧台底部和城市高楼映入夜雾",
-    "location": "云顶高空奢华俱乐部露天水榭，远处是流光溢彩的都市天际线",
+    "location": "云顶高空露天水榭露台",
     "mood": "摩登、锐利、暗流涌动的夜色氛围",
     "negativeTokens": [],
     "outfitId": "neon_evening_dress",
-    "promptProse": "She leans casually against a sleek illuminated glass bar counter on a high-rise open terrace, cradling a glowing cocktail glass while looking away toward the distant neon skyline. Condensation glistens on a triangular glass coaster next to a brushed chrome ice bucket and two slender crystal flutes reflecting cyan light. Scattered cocktail picks, a folded dark napkin, and a sleek translucent menu tablet sit neatly along the curved polished bar ledge. Silhouetted terrace lounges and tall glass planters line the left perimeter, while towering holographic billboards and flying transit trails pierce the misty purple sky on the right background. Electric magenta and cool cyan rim lighting slice through faint rain haze as ambient reflections shimmer in a low-angle candid wide shot with crisp depth of field.",
+    "promptProse": "She leans sideways on a sleek barstool beside the glowing frosted counter, balancing a chilled crystal glass lightly between her fingertips while gazing calmly past the glass balustrade toward the sprawling neon skyline. High above, dark open sky stretches between towering distant skyscrapers streaked with vibrant magenta and cyan light bands. Along the right side, sleek vertical glass railings catch vivid reflections from pulsing rooftop holographic signs far below. Down along the terrace base, polished dark terrazzo flooring reflects wet pools of electric pink and teal neon glare. Cool cybernetic cyan light balances warm amber lounge accents in a crisp vertical candid perspective with velvety shallow depth of field.",
     "promptTokens": [
-      "leaning against bar counter",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "barstool",
+      "holding glass",
       "looking away",
-      "off-camera gaze",
       "rooftop terrace",
-      "illuminated glass bar",
-      "glowing cocktail glass",
-      "chrome ice bucket",
-      "crystal flutes",
-      "glass coaster",
-      "menu tablet",
-      "folded napkin",
-      "metal railing",
-      "glass planters",
-      "terrace lounge seating",
-      "neon skyline",
-      "holographic billboards",
-      "night haze",
-      "cyan neon light",
-      "magenta rim light",
-      "wet glass reflections",
-      "luxury sci-fi bar",
-      "low-angle wide shot",
+      "cyberpunk skyline",
+      "neon lights",
+      "night sky",
+      "skyscraper",
+      "glass railing",
+      "cyan light",
+      "magenta glow",
+      "amber accent",
+      "terrazzo floor",
+      "reflections",
+      "shallow depth of field",
+      "soft bokeh",
+      "cool mood",
+      "high altitude",
+      "sleek interior",
+      "city night",
       "candid framing",
-      "three-quarter view",
-      "depth of field",
-      "atmospheric night"
+      "color contrast",
+      "modern lounge",
+      "calm expression"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "nightclub",
       "cocktail",
@@ -63,6 +67,50 @@
     "timeOfDay": "夜晚",
     "title": "露西 · 云顶露台的幻彩夜色",
     "compositionIntent": "group",
-    "animaCaption": "She leans against an illuminated glass bar counter, holding a glowing cocktail glass while looking away across the night skyline. A chrome ice bucket, slender crystal flutes, and a wet glass coaster catch vivid cyan reflections on the ledge. Stray cocktail picks, a folded napkin, and a dark menu tablet clutter the polished edge. Shadowed lounge seating and tall glass planters border the left side while distant holographic towers rise through misty night air on the right. Magenta and cyan neon lights shimmer across damp glass in a low-angle candid wide shot."
+    "animaCaption": "She sits angled against a sleek rooftop bar counter, lightly cradling a cool glass tumbler while peering past the clear balustrade toward a dazzling neon city skyline. Above her, dark high-altitude skies rise behind glowing skyscraper spires painted in magenta and electric cyan. Along the right railing shimmer colorful reflections stretching down to dark glossy terrazzo deck tiles. Cool blue neon glare contrasts subtle warm bar highlights in a vivid vertical candid composition framed with rich shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "neon-lit distant skyscraper spire",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "clear glass terrace balustrade",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "glowing bar edge counter",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "reflective dark terrazzo floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

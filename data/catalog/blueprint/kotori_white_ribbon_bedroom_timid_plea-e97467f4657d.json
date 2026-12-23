@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_white_ribbon_bedroom_timid_plea",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2253,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kotori_white_ribbon_bedroom_timid_plea",
     "characterId": "kotori_itsuka",
@@ -67,7 +67,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a round nightstand with a glowing lamp, snow globe, and ceramic mug",
+        "caption": "a round nightstand with a glowing lamp, snow globe",
         "bbox": [
           0.26,
           0.04,

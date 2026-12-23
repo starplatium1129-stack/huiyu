@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_rooftop_wind",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 846,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "侧身轻倚在生锈的铁丝网护栏旁，双手搭在栏杆边缘稳住身形，侧首极目远眺暮色渐沉的城市",
+    "action": "侧身轻倚在斑驳的金属网格护栏旁，双手稳稳搭在栏杆边缘，侧首极目远眺暮色渐沉的城市",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "略低的斜侧三分之二宽幅构图，拉阔天台与血橙色天穹比例",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧辽阔夕阳城市天际线与晚风层次，浅景深虚化",
     "category": "风纪日常",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -20,43 +20,44 @@
     "id": "sorasaki_hina_rooftop_wind",
     "kreaStyleHint": "",
     "lighting": "浓烈晚霞将云层染作琥珀绯红，在天台水泥与铁网上勾勒出冷峻逆光轮廓",
-    "location": "歌赫娜旧校舍天台",
+    "location": "歌赫娜旧校舍天台护栏边",
     "mood": "沉稳、冷峻、带着风纪守望与暮色微凉的肃穆感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gehenna_uniform",
-    "promptProse": "She leans steadily against a weathered chain-link rooftop fence high above old school grounds, both hands resting firmly along the top rail as she gazes out toward darkening urban districts. Nearby rest a sturdy painted metal utility box, a weathered folded wooden stool sitting flat near concrete vents, and a clipped metal clipboard holding neat inspection sheets. Rooftop clutter includes rusted bolt washers along fence posts, stray windblown paper corners clinging to drainage grates, and crisp gravel scattered near her feet. On the left, a battered concrete stairwell housing catches deep burnt-orange sunset glare, while on the right endless rooftops and distant smoky silhouettes fade beneath towering crimson-gold cloud banks. Dramatic blazing twilight contrasts deep indigo shadows as fierce evening wind whips loose dust across cement, captured in a slightly low three-quarter candid wide shot with wide depth of field.",
+    "promptProse": "She leans softly sideways against the weathered rooftop perimeter rail with both palms resting steadily along the cool steel bar, turning her calm profile far outward toward the darkening city skyline. Fine diamond patterns of oxidized metal mesh slice cleanly across dramatic amber bands melting into dusky violet clouds. Below the broad concrete ledge, layered urban rooftops and distant school towers shimmer dimly as evening lights begin waking. Cool breezy twilight air sweeps across smooth gravel drainage channels and quiet rooftop ventilation housings. Warm molten horizon sunset glows vibrantly against cool indigo dusk shadows in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "old school rooftop",
-      "evening",
-      "leaning on fence",
+      "1girl",
+      "solo",
+      "leaning",
+      "rooftop railing",
+      "resting hands",
       "looking away",
-      "looking out",
-      "chain-link fence",
-      "utility box",
-      "folding stool",
-      "clipboard",
-      "inspection sheets",
-      "rusted bolts",
-      "windblown paper",
-      "drain grate",
-      "loose gravel",
-      "concrete stairwell",
-      "city rooftops",
-      "distant skyline",
-      "crimson clouds",
-      "burnt orange sky",
-      "twilight",
-      "dramatic contrast",
-      "indigo shadows",
-      "heavy wind",
-      "rim lighting",
-      "slightly low angle",
-      "three-quarter view",
+      "side profile",
+      "calm expression",
+      "sunset",
+      "school rooftop",
+      "metal mesh fence",
+      "concrete ledge",
+      "city skyline",
+      "violet clouds",
+      "amber horizon",
+      "twinkling lights",
+      "evening breeze",
+      "rooftop vents",
+      "warm sunset",
+      "cool dusk",
+      "warm-cool contrast",
+      "melancholic calm",
       "wide shot",
-      "candid",
-      "depth of field"
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "All",
@@ -70,6 +71,41 @@
     "timeOfDay": "傍晚",
     "title": "空崎日奈 · 旧校舍天台的极目远眺",
     "compositionIntent": "group",
-    "animaCaption": "She leans against a weathered chain-link rooftop fence, hands gripping the rail while looking out over darkening city blocks. A metal utility box, folded wooden stool, and inspection clipboard rest along the cement floor. Rusted bolts, windblown paper scraps, and loose gravel scatter near her feet. A concrete stairwell glows orange on the left while smoky skylines fade beneath crimson clouds on the right. Blazing twilight contrasts deep shadows in a slightly low candid wide shot."
+    "animaCaption": "She leans gently sideways along the weathered rooftop railing, resting both hands securely on the cool steel crossbar while gazing calmly off toward the fading horizon skyline. Oxidized metal mesh fencing silhouettes sharply against sweeping amber and violet sunset clouds above dense distant rooftops. Evening window lights begin twinkling softly across the sprawling city sinking quietly into twilight mist. Warm glowing sunset hues contrast smoothly with cool slate concrete tones, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered steel rooftop chain-link fence",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant warm sunset city skyline",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "low concrete rooftop perimeter ledge",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

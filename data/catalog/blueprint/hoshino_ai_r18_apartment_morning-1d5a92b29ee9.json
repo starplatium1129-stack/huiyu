@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_r18_apartment_morning",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 961,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "清晨阳光地毯上抱抱枕屈膝斜倚，单人独处微笑注视镜头",
+    "action": "屈膝斜倚在厚实绒毯上，双臂怀抱柔软素色抱枕，侧首望向窗外洒进的晨曦",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "high angle, from above, three-quarter cowboy shot",
+    "camera": "竖构图略低机位侧拍，柔和逆光勾勒轮廓，背景浅景深虚化",
     "category": "成人",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -19,33 +19,46 @@
     "id": "hoshino_ai_r18_apartment_morning",
     "kreaStyleHint": "",
     "lighting": "落地窗洒入的清晨金色阳光与柔和丁达尔光束",
-    "location": "私密公寓温暖客厅",
+    "location": "安静公寓沐浴晨光的温暖客厅",
     "mood": "纯真爱恋",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_string_bikini",
-    "promptProse": "Captured from a gentle high three-quarter angle in golden morning sun streaming through floor-to-ceiling apartment windows, Hoshino Ai lounges barefoot on the rug in a black string bikini with a pink heart clasp. Hugging a plush white pillow with knees bent, she looks upward with an unguarded, radiant smile.",
+    "promptProse": "She reclines sideways on a plush woven rug with knees drawn together, cradling a soft cream cushion against her torso as her gaze settles toward the sunlit window off to the side. Across the upper frame, sheer cream curtains billow lightly beneath a recessed plaster ceiling beam. Muted wood grain along the distant hallway wall absorbs the pale morning bounce light without harsh glare. Below, the thick braided rug fibers meet smooth oak floorboards illuminated by soft diagonal sunbeams. Warm golden morning rays contrast against cool pale indoor shadows in intimate vertical framing with shallow depth of field.",
     "promptTokens": [
-      "adult",
-      "black string bikini",
-      "pink heart clasp",
-      "hugging pillow",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
       "reclining",
-      "knees up",
-      "rug",
-      "morning",
-      "sunlight",
-      "white pillow",
-      "relaxed smile",
-      "window light",
-      "looking up",
-      "high angle",
-      "from above",
-      "three-quarter view",
-      "cowboy shot"
+      "hugging cushion",
+      "morning light",
+      "living room",
+      "woven rug",
+      "off-camera gaze",
+      "gentle smile",
+      "warm sunlight",
+      "cool indoor shadow",
+      "soft focus",
+      "calm mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "living_room",
@@ -59,7 +72,42 @@
       "cowboy_shot"
     ],
     "timeOfDay": "清晨",
-    "title": "星野爱 · 客厅地毯抱枕纯欲",
-    "animaCaption": "Viewed from a sun-drenched high three-quarter angle over her apartment rug, Ai reclines with knees drawn up in a black string bikini fastened with a pink heart clasp, hugging a white pillow against her chest and gazing up with a soft morning smile."
+    "title": "星野爱 · 客厅地毯抱枕晨间微光",
+    "animaCaption": "On a quiet morning inside a sunlit apartment, she lounges comfortably on a thick woven rug, hugging a soft fabric cushion while looking sideways toward the bright window. Sheer white curtains hang gently from the upper ceiling rail in airy morning light. Below, a ceramic teacup on a low wooden coaster sits to the left and a small potted fern rests to the right. Golden sunlight contrasts softly with cool room shadows in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheer cream curtain panel hanging across the upper window rail",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic teacup resting on a round wooden coaster",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small potted indoor fern on the oak floor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

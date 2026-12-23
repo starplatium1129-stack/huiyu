@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_private_onsen_passionate_soak",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2230,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rossweisse_private_onsen_passionate_soak",
     "characterId": "rossweisse",
@@ -12,33 +12,49 @@
     "title": "罗丝薇瑟 · 隐秘温泉的湿发水汽",
     "category": "私密温存",
     "description": "竹林环抱的高级日式私汤内，腾腾的水汽模糊了月影。罗丝薇瑟浸在热气蒸腾的温汤中，双手轻搭在光滑的池边青石上。湿润的长长银发贴在光洁滑腻的雪肩上，温热的泉水让她浑身泛着诱人的粉红。她低垂着眼眸害羞地不敢直视前方，水雾中的北欧女武神展现出罕见的极尽柔媚。",
-    "recommendedSize": "832x1216",
-    "location": "secluded natural stone outdoor hot spring surrounded by bamboo",
-    "action": "浸在温汤中双手轻搭池边青石，银发贴在雪肩，羞涩回眸浅笑",
+    "recommendedSize": "1024x1536",
+    "location": "竹林环绕升腾着柔雾的天然石砌露天温泉",
+    "action": "夜晚露天温汤中，她安坐浸在温热池水里，双手轻搭池边湿润青石，脸颊微微泛红羞涩侧首浅笑望向竹影雾气",
     "timeOfDay": "night",
     "lighting": "flickering stone lantern light dancing over warm rising steam",
-    "camera": "three quarter view, cowboy shot",
+    "camera": "竖构图平视略近侧拍，暖黄石灯波光与青绿竹影夜雾相映，浅景深",
     "mood": "柔媚诱人",
-    "promptProse": "Soaking nude to chest depth inside a secluded natural stone outdoor hot spring encircled by tall bamboo at night, Rossweisse rests her arms gently across the smooth wet rocks along the pool edge. Clinging damp strands of her long hair trail over her flushed bare shoulders as rising steam curls softly around her collarbones and she lowers her eyes in bashful shyness. Warm flickering light from a nearby stone lantern dances across the mist and rippling water.",
+    "promptProse": "She sits peacefully submerged to her chest inside the warm mineral pool resting both relaxed palms atop the smooth damp rim rock, turning her shy blushing face gracefully sideways with a gentle smile toward the drifting mist. High overhead, slender dark green bamboo stalks arch gracefully across cool misty night air filled with rising vapor. At the lower left, a mossy natural granite boulder glistens solidly along the quiet rippling pool margin. At the lower right, a low traditional stone garden lantern glows warmly through curling steam illuminating wet fern fronds nearby. Warm amber stone lantern glow balances cool misty bamboo shadows in a tranquil candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "onsen",
+      "1girl",
+      "solo",
+      "sitting",
       "hot spring",
-      "in water",
-      "arms on rock",
-      "wet hair",
+      "onsen",
+      "outdoor bath",
       "steam",
+      "mist",
       "blush",
       "shy",
-      "looking down",
-      "bamboo",
-      "stone lantern",
+      "gentle smile",
+      "looking away",
       "night",
-      "warm lighting",
-      "three quarter view",
-      "cowboy shot"
+      "outdoors",
+      "bamboo",
+      "stone pool",
+      "mossy rock",
+      "stone lantern",
+      "ferns",
+      "water ripples",
+      "warm glow",
+      "cool night",
+      "relaxing",
+      "tranquil",
+      "candid",
+      "shallow depth of field",
+      "soft light",
+      "atmospheric",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaking nude in a secluded bamboo-ringed stone hot spring, Rossweisse rests her arms along the wet rocks with damp hair clinging to her flushed shoulders and looks down shyly. Flickering stone lantern light glows softly through the rising steam.",
+    "animaCaption": "A young woman sits relaxed inside a secluded outdoor natural stone hot spring at night, resting both hands lightly on the wet rim stone while smiling shyly sideways through gentle rising steam. Overhead, tall dark bamboo leaves soften against cool misty night air. Below, mossy granite boulders border the left pool edge opposite a warmly glowing stone lantern tucked behind damp foliage. Soft amber lantern light balances cool misty shadows in a serene candid vertical photograph with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -54,6 +70,41 @@
       "water droplets",
       "flushed skin"
     ],
-    "nsfwProse": "She soaks nude up to her chest in the steaming natural stone hot spring, warm water and mist veiling her lower body while leaving her glistening wet shoulders and collarbone bare."
+    "nsfwProse": "She soaks nude up to her chest in the steaming natural stone hot spring, warm water and mist veiling her lower body while leaving her glistening wet shoulders and collarbone bare.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark green bamboo leaves silhouetted against misty night sky",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "mossy natural granite boulder resting along the steaming water edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm glowing stone garden lantern nestled dimly behind wet ferns",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

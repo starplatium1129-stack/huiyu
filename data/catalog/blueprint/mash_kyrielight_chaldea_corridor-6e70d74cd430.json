@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_chaldea_corridor",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 199,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "negativeTokens": [
       "tablet",
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "minimalist corridor bench holding tablet, chart, and stylus",
+        "caption": "minimalist corridor bench holding tablet, chart",
         "bbox": [
           0.58,
           0.54,

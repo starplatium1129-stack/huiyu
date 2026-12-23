@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc09",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3709,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "跪坐在深蓝色星纹软垫上，双手轻扶展开在膝前的古老星盘卷轴，仰望斜上方拱窗外倾泻而下的银色月华",
     "adult": true,
-    "animaCaption": "She kneels on a midnight-blue cushion over marble inlay, resting her hands on an unrolled star chart while looking up and aside at the tall window. A brass pedestal holds an armillary sphere, a glass prism, and an inkwell with a feather quill. Brass calipers, coiled blue cord near her knees, and a folded linen cloth clutter the quiet floor. Painted stone walls curve on the left, a moonlit gothic arch opens on the right, and high rafters fill the background. Silver moonlight meets warm oil-lamp glow as sparkling dust floats in a low-angle three-quarter wide shot.",
-    "camera": "微低角度斜角广角构图，烘托高塔穹顶的庄严与星辉纵深",
+    "animaCaption": "She rests serenely on her knees upon a deep navy embroidered cushion, steadying an unrolled antique star scroll calmly across her lap while gazing upward into luminous moonlight streaming through tall tower stone. Slender arched window panes pour crisp silver beams brightly across quiet dark ceilings. Rich midnight-blue cushion folds and detailed parchment charts anchor both bottom edges evenly. Cool silver moonlight contrasts warm antique brass accents in a stately vertical composition featuring softly blurred tower depth. Tranquil celestial grace fills the lofty stone chamber.",
+    "camera": "vertical noble tower sanctuary angle framing arched moonlit window and unrolled antique star scroll",
     "category": "深层欢愉",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
@@ -33,37 +33,40 @@
       "pussy"
     ],
     "outfitId": "unfastened_oracle_ribbons_r18",
-    "promptProse": "She kneels on a plush midnight-blue velvet cushion set atop an inlaid marble floor, resting both palms lightly on a partially unrolled parchment star chart while looking upward and aside toward the tall lancet window. On a tripod brass pedestal nearby rest an intricate armillary sphere, a clear crystal prism catching silver light, and a slender glass inkwell paired with a pale feather quill. Scattered brass divider calipers, a coiled strand of royal-blue cord near her knees, and a folded linen cloth resting neatly along the edge add quiet scholarly detail. Painted stone walls curve left, a gothic arch reveals the moon right, and rafters climb behind. Luminous silver moonlight meets gentle golden oil-lamp glow as fine dust sparkles in the beam, framed from a low-angle three-quarter wide shot.",
+    "promptProse": "She kneels gracefully atop a deep blue embroidered cushion inside the tall moon tower chamber, steadying an unrolled antique astrolabe scroll lightly before her knees while tilting her gaze upward toward silver moonlight pouring through arched stone. High above, slim stone window tracery cuts bright clear lunar shafts cleanly across hushed vaulted walls. Along the bottom left, rich navy cushion weave catches delicate pale sheen glowing softly in quiet night stillness. To the lower right, crisp ink star diagrams shine gently over aged parchment weighted cleanly down. Pure cool lunar silver balances subtle warm antique brass highlights in a reverent vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "kneeling on cushion",
-      "looking upward",
-      "looking aside",
-      "off-camera gaze",
-      "midnight-blue cushion",
-      "inlaid marble floor",
-      "parchment star chart",
-      "armillary sphere",
-      "brass pedestal",
-      "crystal prism",
-      "glass inkwell",
-      "feather quill",
-      "brass calipers",
-      "folded linen cloth",
-      "celestial mural",
-      "lancet window",
-      "crescent moon",
-      "misty clouds",
-      "timber rafters",
-      "silver moonlight",
-      "warm oil-lamp glow",
-      "sparkling dust motes",
-      "observatory tower",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "mystical ambiance"
+      "1girl",
+      "solo",
+      "kneeling",
+      "looking up",
+      "holding scroll",
+      "star scroll",
+      "astrolabe chart",
+      "navy cushion",
+      "moonlit tower",
+      "arched window",
+      "stone tracery",
+      "silver moonbeam",
+      "parchment map",
+      "brass weights",
+      "vaulted ceiling",
+      "cool lunar silver",
+      "midnight blue",
+      "reverent mood",
+      "quiet night",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "celestial grace",
+      "noble stillness",
+      "crisp light",
+      "ancient astronomy",
+      "dreamy atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -83,37 +86,37 @@
     "timeOfDay": "深夜",
     "title": "尤诺 · 月轮观星塔的星图与蓝丝微光",
     "mossCharacterBox": [
-      0.15,
-      0.28,
-      0.87,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass armillary sphere on tripod pedestal",
+        "caption": "tall arched stone tower window pouring radiant silver moonlight beams downward",
         "bbox": [
-          0.34,
-          0.68,
-          0.82,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "unrolled parchment star chart with calipers",
+        "caption": "deep navy star-embroidered floor cushion bathed gently in pale silver",
         "bbox": [
-          0.6,
-          0.34,
-          0.86,
-          0.64
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall moonlit gothic arch window",
+        "caption": "unrolled antique parchment astrolabe scroll weighted quietly by brass corners",
         "bbox": [
-          0.06,
-          0.72,
-          0.56,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

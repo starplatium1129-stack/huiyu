@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3304,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于木桌前手握鹅毛笔专注抄写彩绘古籍手稿，低头微笑",
     "adult": false,
-    "animaCaption": "She sits gracefully at a heavy wooden desk guiding a pale feather quill, looking downward with a soft smile at an open illuminated manuscript. A gilded parchment codex, a glass inkwell, and a brass magnifying glass sit nearby on the table. Small pigment jars, curled vellum strips, and a folded linen cloth rest casually along the edge. Arched leaded windows brighten the left wall, while towering shelves of ancient scrolls fill the right background. Soft morning light balances rich walnut shadows as dust drifts lazily in a slightly elevated candid wide shot.",
-    "camera": "略高角度四分之三侧拍，古卷书架虚化",
+    "animaCaption": "She leans patiently forward at a broad wooden archive table, holding a delicate feather quill steadily while copying colorful illuminated manuscript details with a warm downward smile. Bright skylight glass sheds airy natural daylight over dark ceiling rafters high above. Old archival shelves and a clear glass inkwell rest neatly along the right side. Soft ivory warmth balances cool timber shadows in a peaceful vertical composition featuring softly blurred workshop depth. Fine parchment textures glow softly across the quiet sunlit restoration desk.",
+    "camera": "vertical sunlit archive framing angled neatly across illuminated manuscript desk toward old shelves",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
@@ -29,40 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "archivist_cardigan_ensemble",
-    "promptProse": "She sits poised at a sturdy timber drafting table holding a pale feather quill delicately between her fingers, looking down with a gentle smile while copying an illuminated manuscript. An open gilded parchment codex, a cut-glass inkwell, and a brass magnifying lens rest neatly spaced across the broad wooden desk. Tiny pots of mineral pigment, curled vellum scraps, and a folded linen cloth clutter the corner beside her elbow casually. Tall arched leaded windows brighten the left wall with diffused daylight, while towering mahogany shelves packed with rolled manuscripts fill the right background. Warm honeyed morning rays balance deep walnut shadows as soft dust floats calmly across the desk in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits attentively at a wide walnut restoration desk, guiding a crisp white quill pen delicately across an illuminated parchment manuscript while smiling softly downward in patient concentration. High above, tall archive skylight windows diffuse bright gentle daylight smoothly past dark aged timber beams. To her right, quiet oak shelves hold tidy rolled scrolls just behind a slender glass inkwell sitting beside rich gilded paper edges. Along the bottom edge, smooth polished walnut wood grain mirrors crisp morning brightness across tidy desk corners. Warm parchment ivory light offsets cool shaded wood tones in a serene vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting at wooden desk",
-      "holding feather quill",
-      "looking down",
+      "1girl",
+      "solo",
+      "sitting",
+      "writing",
+      "quill pen",
       "gentle smile",
-      "off-camera gaze",
-      "ancient scriptorium",
-      "illuminated manuscript",
-      "gilded parchment",
+      "looking down",
+      "manuscript",
+      "parchment",
       "glass inkwell",
-      "brass magnifying lens",
-      "mineral pigment jars",
-      "vellum scraps",
-      "folded linen cloth",
-      "timber drafting table",
-      "arched leaded window",
-      "mahogany bookshelves",
+      "restoration room",
+      "archive shelves",
+      "walnut desk",
+      "skylight",
       "rolled scrolls",
-      "diffused daylight",
-      "honeyed morning rays",
-      "walnut shadows",
-      "floating dust motes",
-      "classical craft",
-      "serene focus",
-      "warm wood grain",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft window light",
-      "historic interior"
+      "morning daylight",
+      "warm ivory light",
+      "cool wood shadow",
+      "patient focus",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "scholarly mood",
+      "quiet craft",
+      "aged paper",
+      "peaceful work",
+      "natural light"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -79,37 +79,46 @@
     "timeOfDay": "上午",
     "title": "菲比 · 古籍修复室的鹅毛笔抄录",
     "mossCharacterBox": [
-      0.17,
-      0.29,
-      0.89,
-      0.67
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall arched leaded window streaming diffused morning light",
+        "caption": "high timber archive ceiling beams glowing softly beneath pale skylight panes",
         "bbox": [
-          0.05,
-          0.02,
-          0.68,
-          0.26
-        ]
-      },
-      {
-        "caption": "mahogany bookshelf packed with rolled parchment manuscripts",
-        "bbox": [
-          0.06,
-          0.7,
-          0.82,
+          0.01,
+          0.03,
+          0.17,
           0.97
         ]
       },
       {
-        "caption": "pigment jars and brass magnifying glass on foreground corner",
+        "caption": "aged oak archival shelf stocked carefully with rolled paper scrolls",
         "bbox": [
-          0.68,
-          0.04,
-          0.94,
-          0.27
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "illuminated parchment manuscript resting calmly beside a neat glass inkwell",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth sturdy walnut restoration desk catching warm diffused daylight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

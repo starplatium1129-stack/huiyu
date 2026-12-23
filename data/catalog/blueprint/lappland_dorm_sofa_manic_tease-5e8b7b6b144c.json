@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_dorm_sofa_manic_tease",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 675,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "慵懒地斜卧在暗红天鹅绒沙发扶手间，单手轻托腮边，指尖漫不经心轻叩桌面金属杯盖，侧眼望向暗处光斑。",
     "camera": "斜侧低角度抓拍，前景沙发绒面纹理微虚，百叶窗与挂画沉入深沉暗部。",
@@ -73,7 +73,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "round glass side table with heavy tumbler and scattered cards",
+        "caption": "round glass side table with heavy tumbler",
         "bbox": [
           0.6,
           0.1,

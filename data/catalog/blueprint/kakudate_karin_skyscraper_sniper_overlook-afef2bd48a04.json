@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_skyscraper_sniper_overlook",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2100,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kakudate_karin_skyscraper_sniper_overlook",
     "characterId": "kakudate_karin",
@@ -14,81 +14,92 @@
     "description": "基沃托斯百米摩天钟楼顶端的狭窄平台，凌冽的高空夜风呼啸而过。花凛单膝跪地，将沉重威严的反器材狙击步枪架在围墙边缘。深小麦色的修长双腿与高叉女仆装在冷冽月光下线条凌厉，熔金色的眼眸透过瞄准镜锁死千里之外的目标，冷艳沉静。",
     "recommendedSize": "1024x1536",
     "location": "高耸摩天钟楼顶端狭长的冷冽黑石观景平台",
-    "action": "稳稳跪踞在狭窄钟楼边缘的黑石平台上，肩抵重型狙击步枪精准瞄准夜色都市，冷冽月光勾勒凌厉身姿。",
+    "action": "稳稳跪踞在狭窄钟楼边缘的黑石平台上，肩抵重型狙击步枪精准瞄准夜色都市，冷冽月光勾勒凌厉身姿",
     "timeOfDay": "night",
     "lighting": "dramatic cold moonlight and sweeping searchlight beams across clouds",
-    "camera": "Dramatic vertical high-contrast framing peering sharply past her crouched sniper perch toward sprawling glittering skyscraper grids far below.",
+    "camera": "竖幅低角度偏侧构图，巨大时钟玻璃幕墙盘踞上方背景，下方夜色都市霓虹虚化",
     "mood": "并肩默契",
-    "promptProse": "Crouching firmly low atop a dizzyingly narrow stone ledge projecting from the summit of a towering nocturnal clock tower, she rests a heavy matte-black anti-materiel sniper rifle securely along a folded bipod. Her sleek warm-toned forearm stabilizes the barrel calmly as one focused golden eye squints intently through the glowing optic scope aimed far downward over sleeping city canyons. Sharp silver moonlight cuts vividly along her high ponytail, dark sweeping hairline, and athletic curved silhouette suspended high above drifting urban clouds. Far below the dizzying clock face, endless grids of emerald, amber, and sapphire skyline lights glitter across vast nocturnal depth. Cold wind brushes the narrow stone parapet, heightening the silent poise of her elevated watch.",
+    "promptProse": "She kneels firmly anchored on one knee along a tight ledge, bracing a heavy sniper rifle solidly on its bipod resting across the stone rail while squinting intently down the optic toward distant urban lights. High overhead, the luminous curved face of a towering clocktower glows pale amber against deep indigo midnight haze. On the left side, exposed dark steel trusses gleam dimly under silver moonlight, balanced right by a weathered basalt corner overlooking blurred city towers below. Beneath her poise, damp black stone pavement catches soft streaks of distant neon orange and cool cyan bounce. Crisp silver lunar rim light sharpens against distant warm cityscape bokeh in tense vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "skyscraper clock tower",
-      "midnight",
-      "narrow stone ledge",
-      "crouching pose",
-      "heavy sniper rifle",
-      "bipod mount",
-      "aiming off-camera",
-      "focused golden eye",
-      "dark ponytail",
-      "warm skin tone",
-      "crisp moonlight",
-      "sharp rim light",
+      "1girl",
+      "solo",
+      "kneeling",
+      "aiming rifle",
+      "sniper rifle",
+      "bipod",
+      "focused expression",
+      "looking away",
+      "clocktower",
+      "skyscraper rooftop",
+      "night",
+      "giant clockface",
+      "steel truss",
+      "basalt ledge",
+      "wet stone",
+      "city skyline",
+      "neon bokeh",
       "high altitude",
-      "city skyline below",
-      "amber window grids",
-      "cyan neon lights",
-      "drifting mist",
-      "midnight blue sky",
-      "vertical framing",
-      "dramatic perspective",
-      "dizzying height",
-      "athletic poise",
-      "tactical discipline",
-      "deep shadows",
-      "sharp focus",
-      "nocturnal overlook",
-      "anime illustration"
+      "tactical mood",
+      "silver moonlight",
+      "warm amber glow",
+      "cool night shadows",
+      "rim light",
+      "dramatic",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "Crouching solidly atop a narrow stone platform crowning a towering skyscraper clock tower at night, she braces a heavy matte-black sniper rifle firmly on its bipod. Focused golden eyes peer keenly through the telescopic optic scope aimed downward across vast sleeping city avenues. Crisp silver moonlight outlines her poised athletic silhouette and flowing dark ponytail against deep midnight blue air. Distant sprawling grids of glowing amber and cyan skyscraper windows shimmer far beneath swirling high-altitude mist. Vertical dramatic framing heightens exhilarating altitude and razor-sharp discipline.",
+    "animaCaption": "She kneels poised along a narrow stone perch, steadying a heavy sniper rifle mounted solidly on its bipod across the parapet as she focuses sharply down the scope into the distance. Overhead, a massive illuminated clocktower face casts soft amber light into midnight mist. Dark steel beams frame the left edge, a rugged basalt corner overlooks hazy city glow on the right, and slick stone anchors the ledge below. Cool silver moonlight cuts against distant warm urban bokeh in a focused vertical portrait with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.34,
-      0.26,
-      0.9,
-      0.74
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "heavy sniper rifle",
+        "caption": "giant illuminated glass clockface glowing cool amber above parapet",
         "bbox": [
-          0.5,
-          0.36,
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark steel truss beam streaked with faint silver moonlight",
+        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.94
+          0.17
         ]
       },
       {
-        "caption": "clock tower face",
+        "caption": "weathered basalt corner turret overlooking distant hazy skyline",
         "bbox": [
-          0.04,
-          0.12,
-          0.3,
-          0.88
+          0.28,
+          0.85,
+          0.76,
+          0.99
         ]
       },
       {
-        "caption": "glittering skyline below",
+        "caption": "narrow rain-slick black stone ledge catching muted city reflection",
         "bbox": [
-          0.7,
-          0.04,
-          0.96,
-          0.96
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

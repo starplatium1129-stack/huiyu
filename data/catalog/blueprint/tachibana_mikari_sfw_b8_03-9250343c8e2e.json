@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1677,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_03",
-    "title": "橘美花莉 · 放学后社团教室的布光讲解",
+    "title": "橘美花莉 · 放学教室的布光讲解",
     "category": "日常生活",
     "characterId": "tachibana_mikari",
     "outfitId": "sfw_school",
     "description": "日落时分的漫研社教室内，她倚靠在讲台边缘指点黑板上的布光草图，身旁围坐着几位专注记笔记的社员。",
-    "location": "日落余晖染红的放学后漫研社教室",
-    "action": "微倚在黑板前的木质讲台边缘，一手拿着粉笔指向黑板草图，一手轻比受光方向，偏头微笑望向身旁社员",
+    "location": "日落余晖染红的放学后社团教室讲台旁",
+    "action": "安坐于讲台旁的木质矮凳上，一手轻握粉笔停在黑板斜下方，一手轻指窗外受光方向，偏头微笑",
     "timeOfDay": "日落时分",
     "lighting": "低垂的琥珀色夕阳透过高窗洒满黑板与课桌，勾勒出明亮温暖的轮廓光",
-    "camera": "斜侧广角教室群像构图，以黑板与课桌形成纵深层次",
+    "camera": "侧面宽幅横构图，夕阳长影斜铺木地板，红橙与青灰反差",
     "mood": "朝气明亮、充实热烈",
     "sceneTags": [
       "clubroom",
@@ -39,36 +39,38 @@
       "sunset",
       "medium_shot"
     ],
-    "promptProse": "She leans casually against the corner of a wooden podium beneath the classroom chalkboard, gesturing with a stick of white chalk toward sketched lighting diagrams while turning her gaze off-camera toward seated clubmates. A tripod-mounted lamp reflector, a clutter of open sketchbooks, and a chalk tray dusted with pastel powder anchor the foreground and midground. Everyday clubroom details include rolled poster tubes, a chipped ceramic mug holding spare markers, and taped color swatches pinned beside the board. On the left stretch tall classroom windows burning with amber sunset glow, on the right stand rows of stacked folding desks, and behind her hangs a faded cork bulletin board. Warm orange sunset shafts contrast cleanly with cool blue shadows across the linoleum floor as chalk dust swirls lightly in the air, framed from a candid low diagonal wide angle.",
+    "promptProse": "She sits slightly leaned back on a tall classroom stool beside the wooden lectern, holding a slender white chalk stick near her palm resting on the desk corner while gesturing gently toward the window side with a bright smile. Deep amber sunset streams through rowed sliding windows, illuminating chalk dust clouds hovering above the dark slate blackboard tray. Empty student desks and stacked wooden chairs stretch down the quiet room, casting long parallel stripes across scuffed parquet flooring. Cool indigo shadow settles along the interior corridor wall, framing soft paper curtains billowing slightly in the evening draft. Warm crimson-orange sunbeams contrast against cool slate interior shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "leaning against podium",
-      "holding chalk",
-      "off-camera gaze",
-      "looking at clubmates",
-      "after-school clubroom",
-      "classroom chalkboard",
-      "lighting diagrams",
-      "tripod reflector",
-      "open sketchbooks",
-      "chalk tray",
-      "poster tubes",
-      "marker mug",
-      "taped color swatches",
-      "cork bulletin board",
-      "stacked desks",
-      "tall classroom windows",
-      "amber sunset glow",
-      "cool blue shadows",
-      "floating chalk dust",
-      "group workshop",
-      "collaborative mood",
-      "warm nostalgic light",
-      "diagonal composition",
-      "wide environmental framing",
-      "candid angle",
-      "depth of field",
-      "japanese classroom",
-      "photo background"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on stool",
+      "chalk",
+      "gesturing",
+      "smiling",
+      "looking away",
+      "classroom",
+      "blackboard",
+      "lectern",
+      "wooden desks",
+      "sunset",
+      "evening",
+      "sunbeam",
+      "chalk dust",
+      "curtains",
+      "indoor",
+      "warm and cool contrast",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "nostalgic",
+      "warm",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -80,6 +82,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She leans against a classroom podium beneath the chalkboard, pointing chalk at sketched lighting diagrams while looking off-camera toward seated clubmates. A tripod reflector, open sketchbooks, and chalk tray anchor the foreground. Rolled poster tubes, a mug of markers, and taped color swatches add clubroom clutter. Tall sunset-lit windows line the left, stacked desks sit right, and a cork bulletin board hangs behind. Amber sunbeams cut against cool blue floor shadows as chalk dust drifts, captured from a wide diagonal angle."
+    "animaCaption": "She sits poised on a wooden stool beside the classroom podium, steadying a stick of white chalk with one hand near the desk edge while her other hand gestures softly toward the sunlit windows. Rich golden sunset pours through open classroom windows, illuminating floating chalk dust and polished wooden desks. Rows of quiet chairs cast lengthening shadows down the sunlit floor toward the dim corridor wall. Warm orange dusk light contrasts against cool blue-gray classroom shade in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark slate wall chalkboard tray",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden classroom student desk row",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "billowing sunlit cotton window curtain",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

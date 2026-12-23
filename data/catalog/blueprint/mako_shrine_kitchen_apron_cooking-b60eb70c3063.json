@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mako_shrine_kitchen_apron_cooking",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1131,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "微倚原木料理台边缘，双手稳稳端起放着热汤碗与小菜的木托盘并低头确认摆盘",
-    "camera": "斜侧角平视抓拍，前景砧板与葱花小碟形成生活层次",
+    "camera": "竖屏斜侧平视抓拍，前景砧板与葱花小碟形成生活层次",
     "category": "居家温情",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -20,40 +20,40 @@
     "mood": "暖心温柔、人间烟火",
     "negativeTokens": [],
     "outfitId": "shrine_casual",
-    "promptProse": "Leaning lightly against the warm wooden edge of the kitchen counter, she steadies a rectangular serving tray holding steaming soup bowls and looks down happily with a gentle smile at the finished breakfast. The polished wood tray carries two dark lacquered bowls brimming with golden broth, tiny chopped scallions, and neat wooden chopsticks resting horizontally. Nearby kitchen clutter includes a scarred cypress cutting board, a stoneware soy sauce bottle, a simmering iron kettle, and a small spice rack along the tile ledge. To the left, bright morning sun shines cleanly through a slatted wooden window over garden bamboo, while wooden cabinetry and hanging brass ladles line the cozy right background. Crisp dawn light contrasts softly against warm hearth shadows as fragrant steam curls upward in a candid angled shot.",
+    "promptProse": "She leans lightly beside the warm natural timber kitchen counter, holding a smooth wooden tray laden with steaming soup bowls carefully in both hands while peering down attentively to check the neat morning arrangement. Above her, soft dawn light glows pleasantly through translucent sliding shoji panes brightening honey-toned wooden cabinetry overhead. To the left, neatly lined ceramic seasoning jars rest beside a smooth Hinoki wood cutting board glistening softly with morning light. Down along the foreground counter edge sit a tiny porcelain dish of chopped green scallions and a neatly folded linen dishcloth. Warm amber morning sunlight softens cool pale plaster shadows in a welcoming vertical candid perspective shaped by crisp shallow depth of field.",
     "promptTokens": [
-      "warm traditional kitchen",
-      "leaning on wood counter",
-      "off-camera gaze",
-      "smiling down at tray",
-      "wooden serving tray",
-      "steaming soup bowls",
-      "dark lacquered bowls",
-      "chopped scallions",
-      "wooden chopsticks",
-      "cypress cutting board",
-      "soy sauce bottle",
-      "simmering iron kettle",
-      "ceramic spice jars",
-      "hanging brass ladles",
-      "slatted wooden window",
-      "garden bamboo outside",
-      "wooden kitchen cabinets",
-      "morning sunlight beams",
-      "warm indoor shadows",
-      "rising breakfast steam",
-      "homely caring mood",
-      "cozy daily warmth",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning",
+      "kitchen counter",
+      "holding tray",
+      "looking down",
+      "soup bowl",
+      "steam",
+      "japanese kitchen",
+      "morning light",
+      "shoji window",
+      "wood cabinets",
+      "cutting board",
+      "scallion dish",
+      "ceramic jar",
+      "folded cloth",
+      "warm glow",
+      "cool shadows",
       "shallow depth of field",
-      "natural wood grain",
-      "authentic kitchen clutter",
-      "crisp morning clarity",
-      "inviting atmosphere",
-      "indoors",
-      "morning"
+      "soft bokeh",
+      "domestic warmth",
+      "focused expression",
+      "natural light",
+      "candid framing",
+      "home cooking",
+      "neat counter",
+      "peaceful morning"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "kitchen",
       "apron",
@@ -66,39 +66,48 @@
     ],
     "timeOfDay": "早晨",
     "title": "常陆茉子 · 朝武家厨房的晨炊汤香",
-    "animaCaption": "She leans against the wooden kitchen counter, holding a rectangular serving tray steady while smiling down at freshly ladled steaming breakfast bowls. Dark lacquered bowls filled with broth, chopped scallions, and resting wooden chopsticks balance neatly on the tray. A cypress cutting board, soy sauce bottle, iron kettle, and ceramic spice jars clutter the nearby prep counter. Morning sunlight filters through slatted wooden windows on the left while cabinets and hanging ladles fill the right background. Golden daylight meets soft warm kitchen shadows as curls of steam drift upward in a candid angled frame.",
+    "animaCaption": "She leans effortlessly beside a warm wooden kitchen counter, carefully balancing a wooden breakfast tray topped with steaming bowls as she glances down to double-check her neat arrangement. Bright morning rays filter softly overhead through shoji window panels lighting clean cedar cabinets. To the left sit a wooden cutting board and a small porcelain condiment dish above a neatly folded cloth. Warm golden breakfast light blends gently with cool shadows in a cozy vertical candid scene with soft shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.25,
-      0.9,
-      0.63
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden serving tray holding steaming dark lacquered soup bowls and chopsticks",
+        "caption": "sunlit wooden shoji kitchen window",
         "bbox": [
-          0.46,
-          0.44,
-          0.72,
-          0.74
-        ]
-      },
-      {
-        "caption": "cypress cutting board, stoneware soy sauce bottle, and iron kettle on counter",
-        "bbox": [
-          0.56,
-          0.72,
-          0.86,
-          0.95
-        ]
-      },
-      {
-        "caption": "slatted wooden window revealing bright morning sunlight and garden bamboo",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.56,
-          0.26
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "smooth hinoki wooden cutting board",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "tiny porcelain condiment dish",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm natural timber counter edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

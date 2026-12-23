@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1603,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_01",
-    "title": "毛利兰 · 空手道社的晨训",
+    "title": "毛利兰 · 空手道场的晨间热身",
     "category": "日常生活",
     "characterId": "mouri_ran",
     "outfitId": "sfw_karate",
     "description": "清晨道场，她扎起头发穿着道服练习正拳，动作干净利落；朝阳从道场高窗斜照进来，汗水与呼出的白气——「主将」二字的说服力全在这一帧。",
-    "location": "清晨空手道场",
-    "action": "清晨道场，她扎起头发穿着道服练习正拳，动作干净利落",
+    "location": "清晨阳光洒入的木地板空手道场角落",
+    "action": "清晨道场内，她跪坐在抛光木地板上活动手腕，目光专注望向身侧前方的木墙",
     "timeOfDay": "清晨",
     "lighting": "morning_light",
-    "camera": "low angle, three-quarter side cowboy shot",
+    "camera": "竖构图低角度侧拍，前景虚化，柔和晨光与清冷阴影形成对比，浅景深",
     "mood": "自然日常",
     "sceneTags": [
       "dojo",
@@ -30,23 +30,42 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from a grounded low three-quarter side cowboy shot across the polished dojo floor, Ran freezes cleanly at the end of a focused straight punch in her white karate gi and black belt. High morning window sunlight illuminates a bead of sweat on her cheek as her tied dark hair settles behind her.",
+    "promptProse": "She kneels calmly on the polished floor with both palms resting lightly against her knees while rotating one wrist, her eyes focused sideways toward the far wooden wall. Above her, a heavy timber roof beam spans beneath a row of frosted clerestory windows admitting pale morning glare. Along the left side, a plain weathered wooden plaque hangs flat against pale plaster above a single rolled woven mat leaning upright against the timber baseboard. Across the lower edge, wide honey oak floorboards show fine grain lines streaked with diagonal bands of sunlight. Cool morning air light meets warm amber wood reflections in a candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "hair tied",
-      "white karate gi",
-      "black belt",
-      "straight punch",
-      "dojo",
+      "1girl",
+      "solo",
+      "kneeling",
+      "seiza",
+      "looking away",
+      "side glance",
+      "focused expression",
       "morning",
-      "balanced stance",
-      "sweat",
-      "morning light",
+      "indoors",
+      "dojo",
+      "wooden floor",
+      "sunlight",
+      "sunbeam",
+      "warm light",
+      "cool shadows",
+      "clerestory window",
+      "timber beam",
+      "plaster wall",
+      "woven mat",
+      "wood grain",
+      "calm atmosphere",
+      "candid",
       "low angle",
-      "three-quarter side view",
-      "cowboy shot"
+      "shallow depth of field",
+      "soft focus foreground",
+      "natural lighting",
+      "morning light",
+      "serene",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +74,50 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Shot from a crisp low three-quarter side angle inside a sunlit wooden dojo, Ran holds the extension of a clean karate straight punch in her white gi and black belt as morning window light catches sweat on her cheek and her settling tied hair."
+    "animaCaption": "A young woman kneels on a smooth wooden dojo floor, resting one palm on her knee and gently loosening her wrist while looking off to the side. High overhead, thick timber rafters sit beneath frosted glass transoms letting in crisp morning daylight. To the left, a plain dark wooden wall panel rises beside a rolled woven mat propped quietly along the corner baseboard. Honey-toned floor planks spread across the foreground with warm sunlight stripes contrasting cool indoor shadows, captured with shallow depth of field and natural candid framing.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "high timber roof beam beneath a frosted clerestory window",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "framed wooden calligraphy plaque hanging on a pale plaster wall",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "rolled woven training mat resting vertically against the baseboard",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished honey oak floorboards catching slanted morning light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

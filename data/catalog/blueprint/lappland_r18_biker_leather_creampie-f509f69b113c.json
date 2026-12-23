@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_biker_leather_creampie",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 680,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜坐在停泊的重型机车皮革鞍座上，一手轻搭车把，偏头望向远处公路霓虹",
     "adult": true,
@@ -99,28 +99,28 @@
       {
         "caption": "a scuffed metal motorcycle helmet resting on the gravel shoulder",
         "bbox": [
-          0.64,
-          0.12,
-          0.88,
+          0.54,
+          0.01,
+          0.84,
           0.32
         ]
       },
       {
-        "caption": "chrome front wheel and headlight beam shining left onto cracked asphalt",
+        "caption": "chrome front wheel",
         "bbox": [
-          0.46,
-          0.04,
-          0.86,
-          0.34
+          0.22,
+          0.01,
+          0.52,
+          0.32
         ]
       },
       {
         "caption": "dry desert scrub brush beside a weathered roadside milepost",
         "bbox": [
-          0.36,
-          0.72,
-          0.78,
-          0.96
+          0.54,
+          0.68,
+          0.84,
+          0.99
         ]
       }
     ]

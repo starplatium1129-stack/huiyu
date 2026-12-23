@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_dark_shadow_bedroom",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 180,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sakura_r18_dark_shadow_bedroom",
     "characterId": "matou_sakura",
@@ -95,28 +95,28 @@
       {
         "caption": "swirling obsidian shadow ribbons cradling her suspended form",
         "bbox": [
-          0.36,
-          0.04,
-          0.94,
-          0.96
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "glowing crimson runes drifting across dark mystic air",
         "bbox": [
-          0.14,
-          0.62,
-          0.44,
-          0.88
+          0.22,
+          0.72,
+          0.52,
+          0.99
         ]
       },
       {
         "caption": "luminous scarlet tendrils curving upward through black mist",
         "bbox": [
-          0.06,
-          0.08,
-          0.56,
-          0.32
+          0.22,
+          0.01,
+          0.52,
+          0.28
         ]
       }
     ]

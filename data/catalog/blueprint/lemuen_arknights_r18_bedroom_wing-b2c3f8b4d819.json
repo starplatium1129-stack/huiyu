@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_bedroom_wing",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 564,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "端坐于窗前软椅，怀抱热牛奶杯，纯白光翼轻展于星夜，银发流泻，温柔浅笑注视观众",
+    "action": "端坐在窗边软垫扶手椅上微松双肩，双手稳稳捧着冒出微弱白汽的温热马克杯，温柔微笑望向窗外繁星",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "竖构图居中略偏侧，高拱窗与轻纱帘对称围合，浅景深营造宁静温润感",
     "category": "成人",
     "characterId": "lemuen_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "lemuen_arknights_r18_bedroom_wing",
     "kreaStyleHint": "",
     "lighting": "窗外澄澈月光与天使光翼纯白微芒",
-    "location": "拉特兰圣堂宿舍",
+    "location": "高窗洒落静谧星光的圣堂安静宿舍角落",
     "mood": "病隙静养中的超然宁静与至纯依赖",
     "negativeTokens": [
       "from behind",
@@ -30,34 +30,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "travel_shirt_stockings",
-    "promptProse": "Captured from a graceful slightly low three-quarter cowboy shot beside open bedroom curtains fluttering in cool starlight, Lemuen sits in her wheelchair with an oversized white shirt unbuttoned and sliding off her shoulder to reveal her collarbone, subtle cleavage, and bare thighs above sheer black stockings. Her glowing halo and delicate light wings shimmer softly as she holds the viewer's gaze with a tender, rosy smile.",
+    "promptProse": "She sits serenely in a plush padded armchair beside a tall window, cradling a warm ceramic mug gently with both hands as faint steam curls upward while her soft smile turns sideways toward the starry night. Overhead, delicate cream arch molding crowns a tall clear pane overlooking deep indigo starlight. Softly gathered pale curtains frame both vertical borders, absorbing quiet silver lunar reflections. Below along polished herringbone parquet flooring, a slender brass floor lamp base gleams softly in warm shadow. Warm cozy ceramic mug bounce light balances cool starlit indigo glass in peaceful vertical framing with shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "1girl",
       "solo",
-      "long pink hair",
-      "halo",
-      "translucent light wings",
-      "oversized white shirt",
-      "unbuttoned shirt",
-      "off-shoulder",
-      "bare shoulder",
-      "delicate collarbone",
-      "cleavage",
-      "bottomless silhouette",
-      "bare thighs",
-      "sheer black stockings",
-      "sitting in wheelchair by window",
-      "white curtains blowing",
-      "soft night breeze",
-      "tender smile",
-      "blush",
-      "moonlight",
-      "starlight",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "seated",
+      "armchair",
+      "holding mug",
+      "starry night",
+      "tall window",
+      "off-camera gaze",
+      "gentle smile",
+      "warm indoor glow",
+      "cool starlight blue",
+      "indoor",
+      "peaceful mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -72,7 +78,7 @@
       "cowboy_shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "蕾缪安 · 窗前微风与羽翼轻展",
+    "title": "蕾缪安 · 窗前软椅上的星夜热饮",
     "identityTokensOverride": [
       "lemuen (arknights)",
       "1girl",
@@ -83,6 +89,50 @@
       "arknights"
     ],
     "identityProseOverride": "Lemuen from Arknights, a Sankta sharpshooter with long pink hair and a luminous halo.",
-    "animaCaption": "Framed from an intimate slightly low three-quarter angle beside a breezy moonlit window, Lemuen sits in her wheelchair wearing an unbuttoned white shirt slipping off one shoulder above sheer black stockings and bare thighs, her halo and translucent light wings glowing softly as she meets the viewer with a tender blush."
+    "animaCaption": "Inside a quiet dorm room bathed in starlight at night, she sits peacefully on a soft armchair beside the tall window, holding a steaming ceramic mug comfortably between both hands while offering a gentle smile toward the night sky outside. Tall arched window frames reveal calm stars overhead. Soft pale curtains drape cleanly along both left and right edges above smooth wooden parquet flooring below. Warm interior lamp glow blends with cool indigo starlight in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched night window showing deep indigo stars",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "softly draped pale linen curtain in cool moonlight",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "slim dark wooden window casing catching warm light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished warm herringbone wood parquet flooring",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_shower",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 398,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "背倚着温热微湿的磨砂玻璃门沿缓缓坐下，指尖轻抹开玻璃上的雾气，侧眼望向水珠滑落的透明轨迹。",
     "adult": true,
@@ -83,30 +83,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "recessed tile shelf holding minimalist bottles and ceramic dish",
+        "caption": "recessed tile shelf holding minimalist bottles",
         "bbox": [
-          0.28,
-          0.06,
-          0.64,
-          0.24
+          0.2,
+          0.01,
+          0.58,
+          0.28
         ]
       },
       {
         "caption": "fogged frosted-glass door streaked with dripping water beads",
         "bbox": [
-          0.1,
+          0.2,
           0.72,
-          0.86,
-          0.96
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "brushed chrome shower fixture gleaming through soft steam",
         "bbox": [
-          0.16,
-          0.14,
-          0.44,
-          0.28
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

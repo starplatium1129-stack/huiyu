@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_afternoon_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2997,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "horn_arknights_afternoon_tea",
     "characterId": "horn_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "午后茶室阳光安然，她端坐在软垫木扶手椅中，稳稳执起瓷壶为茶杯斟满琥珀色红茶，低头注视升起的袅袅热气。",
     "location": "窗光柔和的木质茶室与低茶几",
-    "action": "端坐在扶手椅上执起瓷壶细细斟茶，目光垂落在杯中升腾的热茶色泽上",
+    "action": "端坐在扶手椅上执起瓷壶细细斟茶，目光垂落在杯中升腾的热茶色泽上。",
     "timeOfDay": "下午",
     "lighting": "斜射午后日光透过蕾丝窗帘在瓷器与茶汤上浮现柔亮光泽",
-    "camera": "微俯斜三分之二广角构图，舒缓优雅景深",
+    "camera": "竖构图侧面平拍，右侧端坐身形与左侧窗棂茶几形成舒适纵深，浅景深虚化庭院绿影。",
     "mood": "端庄、舒心而略显珍贵的安宁午后",
     "sceneTags": [
       "pouring tea",
@@ -27,38 +27,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "She sits upright in a cushioned wooden armchair inside a quiet tearoom, tilting a white porcelain teapot carefully to pour amber tea while looking down at the rising stream. On the low linen-covered table rest a matching teacup, a two-tier biscuit plate, and a tiny silver sugar tong. Fine biscuit crumbs, a folded cream napkin, and delicate steam curls soften the table surface near her hand. Lace-draped windows brighten the left wall, dark framed landscape sketches hang right, and calm potted ferns fill the sunlit rear corner. Warm afternoon sunbeams cut gently across cool interior shadows in a slightly elevated candid three-quarter wide shot.",
-    "animaCaption": "She sits upright in a cushioned armchair in the quiet tearoom, pouring amber tea from a porcelain pot while looking down at the stream. A matching cup, tiered biscuit plate, and silver tongs rest on the linen table. Tiny crumbs, folded linen, and delicate steam curls soften the foreground. Lace curtains brighten the left wall, framed sketches hang right, and potted ferns sit behind. Warm afternoon light meets cool tearoom shade in a slightly elevated three-quarter wide shot.",
+    "promptProse": "Seated upright on the cushioned armchair, she grasps the handle of a white porcelain teapot steadily with one hand to pour golden tea, lowering her focused gaze toward the rising steam in the cup below. Above her, warm oiled wood paneling runs up to tall muntin window frames glowing with soft afternoon light. To the mid-left, sheer linen curtains diffuse pale garden greenery, while the lower-left ledge carries a ceramic tea canister resting neatly on a coaster. Across the bottom edge stretches the warm low walnut tea table catching delicate amber highlights. Soft golden window light contrasts calmly with deep muted interior wood in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits poised in a wooden armchair, lifting a porcelain teapot steadily to pour fragrant amber tea while gazing quietly down at the curling steam. Overhead, tall timber window frames wash the room in soft afternoon sunshine. Sheer linen drapes filter soft greenery along the mid-left edge, above a small ceramic tea caddy placed on the lower-left ledge. A warm low walnut tea table spans the bottom edge. Warm sunlight balances cool indoor wood shadows in a vertical candid composition with gentle blur.",
     "promptTokens": [
-      "sitting in armchair",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting upright",
       "looking down",
-      "off-camera gaze",
-      "porcelain teapot",
       "pouring tea",
-      "amber tea stream",
+      "porcelain teapot",
+      "teacup",
       "rising steam",
-      "matching teacup",
-      "biscuit plate",
-      "silver tongs",
-      "linen tablecloth",
-      "folded napkin",
-      "lace curtains",
-      "framed sketches",
-      "potted ferns",
-      "quiet tearoom",
-      "afternoon sunlight",
-      "cool interior shade",
-      "soft reflections",
-      "serene mood",
-      "wooden armchair",
-      "warm wood",
-      "slightly elevated view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "calm focus",
+      "wooden tea room",
+      "armchair",
+      "window muntins",
+      "linen curtains",
+      "garden greenery",
+      "tea canister",
+      "walnut tea table",
+      "warm sunlight",
+      "cool wood shadows",
+      "amber tea",
+      "afternoon quiet",
+      "serene poise",
+      "soft contrast",
+      "natural daylight",
+      "cozy interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,36 +71,45 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,
-      0.34,
-      0.85,
-      0.65
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "linen-draped table with biscuit plate",
+        "caption": "Tall wooden window frame washing soft afternoon light",
         "bbox": [
-          0.58,
-          0.14,
-          0.86,
-          0.42
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bright lace-curtained tearoom window",
+        "caption": "Sheer linen curtain filtering muted garden greenery",
         "bbox": [
-          0.08,
-          0.03,
+          0.21,
+          0.01,
           0.64,
           0.28
         ]
       },
       {
-        "caption": "potted ferns in sunlit corner",
+        "caption": "Small ceramic tea caddy resting on a woven coaster",
         "bbox": [
-          0.18,
-          0.72,
-          0.7,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "Warm oiled walnut tea table catching golden highlights",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

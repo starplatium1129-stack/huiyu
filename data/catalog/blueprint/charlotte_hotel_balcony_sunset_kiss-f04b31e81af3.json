@@ -1,49 +1,60 @@
 {
   "kind": "blueprint",
   "id": "charlotte_hotel_balcony_sunset_kiss",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2182,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "charlotte_hotel_balcony_sunset_kiss",
     "characterId": "charlotte_dunois",
     "outfitId": "summer_breeze_sundress",
-    "title": "夏洛特 · 度假阳台的落日粉裙",
+    "title": "夏洛特 · 度假阳台的落日海风",
     "category": "私密温存",
     "description": "夏日海滨度假酒店的高层阳台，金粉色的落日余晖洒满海面。夏洛特身穿一袭轻盈的蜜桃粉真丝细吊带裙，海风拂动她柔顺的金发与薄透裙摆。她单手轻抚被风吹乱的发丝，另一只手按在被风吹拂的胸前领口，在晚霞的亲吻下羞涩微笑着看向你，宛如一朵娇艳绽放的法兰西玫瑰。",
-    "recommendedSize": "832x1216",
-    "location": "private resort hotel balcony overlooking sea at sunset",
-    "action": "身穿粉色吊带裙倚在露台边，海风拂动裙摆与金发，轻抚发丝侧首凝望",
+    "recommendedSize": "1024x1536",
+    "location": "面朝大海的度假酒店私密露台边",
+    "action": "斜倚在白色石栏旁轻轻曲膝坐上宽厚扶台，单手轻拢被海风吹乱的发丝，侧首凝望远处落日海面与霞光",
     "timeOfDay": "sunset",
     "lighting": "vivid peach and gold sunset sky illuminating ocean and balcony",
-    "camera": "from behind, three-quarter view, looking back, cowboy shot",
+    "camera": "竖幅贴近侧影构图，橙金落日余晖与清冷靛蓝海面形成柔美对比，背景虚化",
     "mood": "浪漫温存",
-    "promptProse": "Standing by the railing of an oceanfront resort balcony at golden sunset, Charlotte Dunois is captured from a three-quarter rear angle that highlights the open back of her white floral spaghetti-strap sundress. Sea wind lifts her golden hair as she glances back over her shoulder with a glowing, affectionate smile.",
+    "promptProse": "She sits relaxed atop the wide stone balcony ledge, lifting one hand gently to tuck wind-swept strands behind her ear while gazing sideways off-frame toward the distant ocean horizon. Overhead, a glowing coral sunset sky deepens seamlessly into calm twilight indigo laced with thin warm cloud ribbons. At the lower left, a frosted glass filled with chilled amber citrus drink rests securely upon the corner of a small mosaic table. At the lower right, a smooth white stone balcony railing glows warmly along its beveled rim against darkening sea shadows. Golden-pink twilight light balances crisp oceanic slate-blue reflections across the breezy terrace, framed vertically with candid shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "relaxed pose",
+      "hand in hair",
+      "side gaze",
+      "off-frame gaze",
+      "peaceful smile",
+      "sunset sky",
+      "coral clouds",
+      "balcony ledge",
+      "frosted glass",
+      "citrus drink",
+      "stone railing",
+      "seaside terrace",
+      "twilight",
+      "golden light",
+      "indigo twilight",
+      "warm-cool contrast",
+      "sea breeze",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "romantic mood",
+      "soft glow",
+      "horizon haze",
+      "coastal view",
       "1girl",
       "solo",
-      "side ponytail",
-      "orange eyes",
-      "white floral sundress",
-      "spaghetti strap",
-      "backless dress",
-      "bare shoulders",
-      "bare back",
-      "balcony",
-      "ocean",
-      "sunset",
-      "golden hour",
-      "wind",
-      "blush",
-      "sweet smile",
-      "from behind",
-      "three-quarter view",
-      "looking back",
-      "cowboy shot"
+      "portrait"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a three-quarter rear angle on a golden-hour resort balcony overlooking the sea, Charlotte turns back over her bare shoulder in her white floral backless sundress with a warm, shy smile.",
+    "animaCaption": "She sits relaxed on a wide white stone balcony ledge at sunset, brushing loose hair back gently with one hand while gazing peacefully sideways across the sea off-frame. Above, coral twilight clouds fade into deep indigo twilight. At the lower left, a frosted glass of chilled citrus drink rests securely on a mosaic corner table; at the lower right, smooth white stone catches warm golden light. Sunset warmth balances cool ocean blue in vertical candid framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +70,41 @@
       "three_quarter_view",
       "looking_back",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm coral sunset sky melting into indigo",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted glass holding chilled amber citrus drink",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "white stone balcony railing catching golden sheen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

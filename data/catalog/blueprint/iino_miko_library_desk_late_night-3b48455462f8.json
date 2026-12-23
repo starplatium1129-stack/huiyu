@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_library_desk_late_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2005,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iino_miko_library_desk_late_night",
     "characterId": "iino_miko",
@@ -12,47 +12,47 @@
     "outfitId": "legal_formal_suit",
     "category": "职场日常",
     "description": "夜深人静的事务所书斋内，暖黄台灯照亮堆积如山的法律文献。弥子把金尖钢笔抵在唇间苦思冥想，微鼓的腮帮子带着可爱的孩子气。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "安静寂寥的深夜书斋阅览桌",
-    "action": "坐于堆满法典的书桌前，将钢笔轻抵唇间微微鼓腮苦思冥想",
+    "action": "坐于堆满法典的书桌前，将钢笔轻抵唇间微微鼓腮苦思冥想。",
     "timeOfDay": "night",
     "lighting": "学生会图书角暖调复古台灯与高耸书柜木质暖影",
-    "camera": "elevated wide shot skimming over tall neat stacks of hardcover casebooks, warm desk lamp carving an intimate circle against the shadowed library",
+    "camera": "竖构图侧面平拍，左侧专注身影与右侧台灯书堆形成纵深层次，浅景深虚化书柜暗影。",
     "mood": "宁静与坚毅",
-    "promptProse": "Inside a hushed wood-paneled office library late at night, she leans forward intently at a broad reading desk buried beneath towering stacks of thick law volumes. Her right hand rests a slender gold-nibbed fountain pen lightly against her parted lips while her cheeks puff softly in deep, adorable concentration. Focused eyes dart steadily down along highlighted lines of an open reference book pinned flat with brass weights. A warm glowing banker's lamp lights her pale fingers, crisp cream pages, and a cooling ceramic mug beside neatly color-coded sticky notes. Dark floor-to-ceiling bookshelves vanish into peaceful midnight silence all around her cozy pool of amber light.",
+    "promptProse": "Seated neatly at the broad wooden reading desk, she pauses with a fountain pen resting lightly against her lower lip and cheeks softly puffed while gazing thoughtfully toward an open reference volume before her. Rising above the study table, dark timber bookshelves disappear softly into quiet midnight shadow. To the mid-right, tall neatly stacked hardcover volumes lean against brass bookends, beneath a glowing banker lamp illuminating the lower-right desk edge. Across the bottom border, polished mahogany desk wood mirrors warm golden pools of lamp light. Warm concentrated desk lamp light contrasts sharply with cool midnight study shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "office library",
-      "late night",
-      "seated at desk",
-      "law casebooks",
-      "book stacks",
-      "fountain pen",
-      "pen near lips",
-      "puffed cheeks",
-      "focused gaze",
-      "downward gaze",
-      "open book",
-      "sticky notes",
-      "banker lamp",
-      "amber glow",
-      "ceramic mug",
-      "brass paperweight",
-      "oak bookshelves",
-      "deep shadows",
-      "quiet study",
-      "elevated angle",
-      "wide shot",
-      "warm desk light",
-      "earnest mood",
-      "neat clutter",
-      "vintage wood",
-      "midnight silence",
-      "soft contrast",
-      "depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting at desk",
+      "looking down",
+      "holding fountain pen",
+      "puffed cheeks",
+      "thoughtful pose",
+      "focused expression",
+      "late night study",
+      "wooden desk",
+      "bookshelves",
+      "stacked hardcovers",
+      "desk lamp",
+      "brass bookend",
+      "mahogany wood",
+      "open volume",
+      "warm amber glow",
+      "cool midnight shadows",
+      "quiet study",
+      "diligent mood",
+      "soft contrast",
+      "focused beam",
+      "academic calm",
+      "interior light"
     ],
-    "animaCaption": "Seated diligently amid stacked hardcover reference books in a quiet midnight library, she ponders a tricky passage with a gold fountain pen resting against her lip. Her cheeks puff slightly in cute concentration while her sharp gaze traces neatly underlined paragraphs on the open page before her. Warm amber desk lamplight gleams over sticky note tabs, a glass paperweight, and a half-finished mug of tea. Towering dark oak bookshelves retreat into deep velvet shadows throughout the deserted reading hall. The tranquil late-night study feels earnest, cozy, and deeply absorbed.",
+    "animaCaption": "She sits attentively at a grand wooden study desk, resting the end of a fountain pen lightly against her lip with a faintly puzzled expression while studying an open book. High overhead, dark mahogany bookshelves fade into quiet late-night stillness. Tall stacks of dense hardcover volumes sit neatly along the mid-right side, bathed beneath a glowing green-shaded desk lamp on the lower right. Gleaming dark wood spans the bottom border. Warm focused amber contrasts cool midnight darkness in a vertical candid shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -69,37 +69,46 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.84,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "hardcover book stacks",
+        "caption": "Dark mahogany study bookshelves fading into quiet shadow",
         "bbox": [
-          0.42,
-          0.04,
-          0.88,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open reference book",
+        "caption": "Tall neat stack of dense hardcover reference books",
         "bbox": [
-          0.62,
-          0.34,
-          0.9,
-          0.68
-        ]
-      },
-      {
-        "caption": "desk lamp",
-        "bbox": [
-          0.28,
+          0.21,
           0.72,
           0.64,
-          0.92
+          0.99
+        ]
+      },
+      {
+        "caption": "Glowing vintage green-shaded desk lamp casting warm light",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "Polished dark mahogany desk surface catching golden reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

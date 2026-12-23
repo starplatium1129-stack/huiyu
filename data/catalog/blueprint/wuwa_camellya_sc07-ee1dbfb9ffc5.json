@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc07",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3107,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "跪坐于昏暗暖光的红丝绒卧榻上，单指轻触唇畔侧目望向摇曳烛影",
     "adult": false,
-    "animaCaption": "She kneels gracefully on a plush crimson velvet daybed, resting a fingertip thoughtfully near her lip while glancing sideways toward flickering candlelight. A cut-glass decanter, a gleaming red wine glass, and a dish holding fallen camellia petals sit on the black lacquer table beside her. Dripping wax pools, an open silk fan, and a slipping dark throw add tactile warmth. Heavy brocade drapery shadows the arched window on the left, while a glowing brass candelabra illuminates carved dark wood on the right. Moody amber-red light drifts across smoky shadows in a slightly elevated three-quarter wide view.",
-    "camera": "slightly elevated three-quarter wide shot, intimate dramatic depth of field",
+    "animaCaption": "She rests poised on her knees over a deep crimson velvet daybed, brushing one fingertip thoughtfully near her lips while looking sideways toward wavering candle flames. Shadowed dark burgundy canopies drape warmly across the upper lounge ceiling. Tufted velvet folds and a glowing brass candlestick frame the bottom corners softly. Rich golden candlelight meets dark midnight shadows in a dramatic vertical composition featuring softly blurred room depth. Gentle amber highlights ripple softly over plush red upholstery during the quiet evening.",
+    "camera": "vertical moody crimson chamber framing angled softly past flickering candle shadows",
     "category": "索拉里斯私密",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
@@ -29,36 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "scarlet_silk_slip_r15",
-    "promptProse": "She kneels softly across the cushioned surface of a deep scarlet velvet daybed, touching one fingertip lightly against her lower lip while looking sideways toward the flickering shadow of a tall candle flame. On the ornate black-lacquer side table sit a crystal decanter, a stemmed wine glass catching amber glints, and a porcelain dish scattered with crimson camellia petals. Intimate evening details rest nearby, including hardened pools of dark wax, a half-folded silk fan, and a draped velvet throw slipping toward the rug. On the left, heavy brocade curtains frame an ornate arched lattice window in night shadow, while the right glows softly from a brass candelabra casting warm streaks along carved dark paneling. Rich golden-red candlelight pierces curling smoke tendrils against cool charcoal shadows from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels gracefully upon a plush crimson velvet daybed bathed in flickering warm light, lifting one fingertip playfully near her smiling lips while glancing sideways toward dancing candle shadows. High above, draped dark burgundy fabric canopies sweep smoothly into quiet deep midnight chamber shadows. Along the bottom left, deep tufted velvet cushions catch subtle satin pools of amber candlelight. To the lower right, a slender antique brass candlestick glows brightly beside warm drifting smoke curls. Warm amber candle radiance counterbalances deep cool obsidian corners in a mysterious vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "kneeling on daybed",
-      "fingertip near lip",
-      "looking sideways",
-      "gazing at candlelight",
-      "scarlet velvet daybed",
-      "draped velvet throw",
-      "black lacquer side table",
-      "cut-glass decanter",
-      "wine glass",
-      "crimson camellia petals",
-      "porcelain petal dish",
-      "open silk fan",
-      "brass candelabra",
-      "flickering candle flames",
-      "dripping dark wax",
-      "brocade curtains",
-      "arched lattice window",
-      "carved dark paneling",
-      "moody crimson lighting",
-      "warm amber highlights",
-      "charcoal shadows",
-      "curling smoke tendrils",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field"
+      "1girl",
+      "solo",
+      "kneeling",
+      "finger to lips",
+      "side glance",
+      "playful smile",
+      "crimson daybed",
+      "velvet cushion",
+      "burgundy canopy",
+      "candlestick",
+      "brass holder",
+      "flickering flame",
+      "dim chamber",
+      "warm amber glow",
+      "cool obsidian shadow",
+      "dramatic lighting",
+      "mysterious mood",
+      "satin sheen",
+      "quiet night",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "atmospheric warmth",
+      "rich red",
+      "deep shadows",
+      "poised stillness",
+      "candlelight"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "kneeling",
@@ -75,37 +79,37 @@
     "timeOfDay": "深夜",
     "title": "椿 · 红丝绒卧榻的暗夜微醺",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a tall brass candelabra glowing with flickering amber flames and melting wax",
+        "caption": "draped dark burgundy ceiling canopy shadowed softly by warm candlelight",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.68,
-          0.62,
-          0.88
+          0.96
         ]
       },
       {
-        "caption": "a cut-glass decanter and wine glass on a black lacquer table with red petals",
+        "caption": "deep crimson plush velvet chaise cushion catching dim amber sheen",
         "bbox": [
-          0.58,
-          0.62,
-          0.8,
-          0.84
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "heavy dark brocade curtains framing an arched shadowed lattice window",
+        "caption": "small ornate brass candlestick holder dripping warm glowing wax",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

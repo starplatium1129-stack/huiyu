@@ -1,42 +1,97 @@
 {
   "kind": "blueprint",
   "id": "astraea_lace_camisole_window_morning_glow",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2754,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "astraea_lace_camisole_window_morning_glow",
     "characterId": "astraea",
     "outfitId": "pure_white_lace_camisole",
-    "title": "阿斯特蕾亚 · 晨曦窗边纯白蕾丝的无邪伸展",
+    "title": "阿斯特蕾亚 · 晨曦窗边的舒展伸腰",
     "category": "Sora no Otoshimono",
     "description": "初升晨曦洒满卧室窗棂，阿斯特蕾亚穿着纯白蕾丝吊带背心，背靠窗框惬意舒展双臂，白羽羽毛在微风中轻舞。",
-    "recommendedSize": "832x1216",
-    "location": "晨光清新的卧室窗畔",
-    "action": "单腿微屈靠在窗台，双手上举拉伸纤细腰身，纯白羽翼轻展接纳朝阳",
+    "recommendedSize": "1024x1536",
+    "location": "晨光清新的明亮卧室窗畔",
+    "action": "轻坐在宽阔浅木窗台边缘，双臂高举惬意伸展腰身，闭目侧首迎接柔和的金色朝阳",
     "timeOfDay": "清晨",
     "lighting": "金白晨光自窗外逆光斜射，为金色发丝与纯白羽翼勾勒金边",
-    "camera": "中景三分之二身位，侧逆光营造梦幻通透感",
+    "camera": "竖幅低机位构图，浅景深凸显窗纱光影与尘埃微粒，暖金朝阳与浅蓝晨影自然交叠",
     "mood": "纯洁无瑕，私密初醒",
-    "promptProse": "Astraea awakens gracefully beside a sun-drenched bedroom window, extending her slender arms upward in a luxurious morning stretch. Dressed in a sheer white lace camisole with delicate floral embroidery, her snowy feathered wings unfurl softly behind her to catch the golden dawn. Beams of early sunlight filter across her golden locks and porcelain skin, creating an ethereal and intimate morning silhouette.",
+    "promptProse": "She sits relaxed along a bright wide pine window bench, stretching both arms gracefully upward to savor the warmth while closing her eyes with a refreshed smile angled softly toward the morning sun. High above, pale translucent linen curtains billow softly across crisp blue morning skies beyond neat white timber frames. Along the bottom-left corner, a small glazed ceramic pot sprouts fresh green basil leaves in morning light. At the bottom-right corner, clean pale ash floorboards glow softly with warm slanted window light. Fresh golden dawn sun rays meet cool pale sky shadows inside the room in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "white lace camisole",
-      "angel wings",
-      "arms raised",
-      "stretching body",
-      "standing beside window sill",
-      "morning sunbeams",
-      "backlighting",
-      "sunlight filtering",
-      "bedroom",
-      "peaceful waking expression"
+      "1girl",
+      "solo",
+      "seated",
+      "window bench",
+      "stretching arms",
+      "closed eyes",
+      "bright smile",
+      "morning sunlight",
+      "translucent linen curtains",
+      "blue sky",
+      "timber frame",
+      "terracotta pot",
+      "green herbs",
+      "ash floorboard",
+      "warm gold light",
+      "cool dawn shade",
+      "fresh morning",
+      "airy bedroom",
+      "peaceful joy",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "breezy atmosphere",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "radiant dawn",
+      "natural calm"
     ],
     "negativeTokens": [],
-    "animaCaption": "Dawn sunlight outlines Astraea's white feathers as she stretches luxuriously beside the open window in her sheer lace camisole.",
+    "animaCaption": "She sits comfortably on a wide sunlit pine window ledge, lifting both arms high in a blissful morning stretch with closed eyes and a radiant smile turned gently toward warm dawn light. Overhead, breezy translucent white curtains frame clear pale blue morning sky. A small terracotta pot of green herbs rests in the bottom-left corner opposite warm ash floorboards at the bottom-right. Golden sunrise warmth balances cool airy dawn shadows in vertical candid framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "breezy white translucent window curtain",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small glazed herb flowerpot",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm sunlit ash floorboard",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

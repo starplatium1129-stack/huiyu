@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc05",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3705,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "安静蜷坐在露台宽大藤椅软垫上，双手合捧冒着热气的瓷花茶杯，轻偏脸颊望向星光闪耀的夜空栏杆",
     "adult": false,
-    "animaCaption": "She curls inside a cushioned rattan chair on a private observatory balcony, cradling a warm porcelain herbal tea cup while gazing off-camera at the starry horizon. A low wooden table, glowing brass lantern, and carved stone balustrade anchor the foreground. Steeping tea petals, a half-unrolled star chart, and railing dew add quiet detail. A tall brass telescope points skyward left, arched stone columns rise right, and starry sky with crescent glow stretches behind. Golden lantern bounce meets cool sapphire night as steam curls up, shot from a low wide angle.",
-    "camera": "微低斜侧广角构图，将辽阔繁星夜幕与温馨露台尽收眼底",
+    "animaCaption": "She sits curled warmly inside a wide cushioned terrace chair high on a stargazing tower, cradling a steaming porcelain teacup in both palms while turning calmly toward glittering night skies. Crisp silver stars scatter densely across clear deep indigo heavens overhead. Pale stone columns and an angled brass telescope balance both quiet balcony sides cleanly. Warm amber cup glow contrasts cool starlit blues in a peaceful vertical composition featuring softly blurred skyline depth. Gentle night breezes ripple past curling steam on the hushed celestial terrace.",
+    "camera": "vertical starlit observatory terrace angle framing sweeping night constellations past curved balcony rail",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
@@ -28,38 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "terrace_knit_shawl_dress",
-    "promptProse": "She curls into plump cushions inside a woven rattan chair atop a private observatory balcony, cradling a warm porcelain cup of herbal tea while gazing off-camera toward the starry horizon. A dark wooden side table, a glowing brass lantern, and a carved stone balustrade anchor the foreground. Small details include pale petals steeping inside the cup, a half-unrolled star-chart scroll, and fine dew droplets gleaming along the railing. To the left stands a tall brass telescope aimed toward twilight, to the right rise arched observatory columns in night shadow, and behind her spreads a shimmering sea of stars and crescent moon glow. Warm golden lantern bounce contrasts cleanly with cool sapphire night air as delicate steam rises, framed from a candid low wide diagonal angle.",
+    "promptProse": "She curls comfortably inside a broad cushioned rattan chair on the observatory terrace, cupping a steaming porcelain floral teacup in both palms while tilting her cheek gently sideways toward glittering night sky railings. High above, clear velvet midnight heavens blaze brightly with countless crisp silver constellations arching over quiet horizon mist. On her left, pale stone balcony columns glow dimly beside a dark brass stargazing telescope angled steadily skyward on the right. Down along the bottom, plush woven cushion folds cradle quiet warmth under drifting wisps of pale tea vapor. Cool crisp silver starlight balances gentle amber teacup warmth in a serene vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "curling in rattan chair",
-      "cradling warm teacup",
-      "off-camera gaze",
-      "looking at starry sky",
-      "observatory balcony",
-      "private night terrace",
-      "carved stone balustrade",
-      "brass lantern",
-      "herbal porcelain teacup",
-      "rising tea steam",
-      "star-chart scroll",
-      "railing dew droplets",
+      "1girl",
+      "solo",
+      "curled sitting",
+      "cupping teacup",
+      "floral tea",
+      "rising steam",
+      "looking away",
+      "gentle smile",
+      "starry sky",
+      "observatory terrace",
       "brass telescope",
-      "arched stone columns",
-      "crescent moon glow",
-      "starry night sky",
-      "golden lantern bounce",
-      "cool sapphire night",
-      "gentle night breeze",
-      "tranquil romance",
-      "cozy solitude",
-      "low diagonal angle",
-      "wide environmental framing",
-      "candid composition",
-      "depth of field",
-      "fantasy observatory",
-      "soft bokeh",
-      "atmospheric stillness"
+      "rattan chair",
+      "stone column",
+      "constellations",
+      "midnight blue",
+      "silver starlight",
+      "warm cup glow",
+      "cool night breeze",
+      "celestial view",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "serene wonder",
+      "quiet evening",
+      "peaceful break",
+      "clear night",
+      "soft steam"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -77,37 +79,46 @@
     "timeOfDay": "夜晚",
     "title": "尤诺 · 夜风观星露台的热花茶",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.24,
-      0.9,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall sleek brass telescope pointing at night sky",
+        "caption": "vast clear midnight sky glittering densely with crisp silver starlight",
         "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.72,
-          0.28
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glowing brass lantern on low wooden side table",
+        "caption": "pale stone observatory balcony column bathed calmly in faint cool starlight",
         "bbox": [
-          0.58,
-          0.62,
-          0.9,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "starry horizon and crescent moon glow",
+        "caption": "sleek dark brass stargazing telescope angled quietly toward bright stars",
         "bbox": [
-          0.08,
-          0.42,
-          0.36,
-          0.88
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "curved woven rattan chair cushion glowing dimly under warm teacup steam",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

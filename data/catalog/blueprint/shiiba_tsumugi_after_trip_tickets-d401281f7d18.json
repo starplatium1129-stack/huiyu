@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_trip_tickets",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2494,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_trip_tickets",
     "characterId": "shiiba_tsumugi",
@@ -12,48 +12,48 @@
     "title": "椎叶紬 · 下一次出门",
     "category": "恋爱后日谈",
     "description": "清晨阳光铺满原木餐桌，她坐在餐椅上微倾身躯，低头在摊开的旅行地图与火车票旁用钢笔认真勾画下一站路线，手边放着刚泡好的咖啡。",
-    "location": "dining table",
+    "location": "晨光洒满的居家木质餐桌前",
     "action": "坐在晨光餐桌前低头在旅行地图与车票旁用钢笔勾画下一站路线",
     "timeOfDay": "morning",
     "lighting": "清透晨光斜切原木桌面，形成明朗高光与轻柔蓝灰阴影",
-    "camera": "elevated diagonal three-quarter candid wide shot, crisp foreground detail，宽画幅",
+    "camera": "微高斜侧三分之二竖屏抓拍，前景餐具细节清晰",
     "mood": "明快、期待、充满出发前的兴致",
-    "promptProse": "She sits leaning forward at a sunlit wooden dining table, looking down intently while tracing a route across a folded paper map with a slender fountain pen. Beside her elbow lie two printed train tickets, a small glass jar of marmalade, and a porcelain cup of black coffee still lightly steaming. Everyday table clutter includes an uncapped ink bottle, a sticky-note pad with scribbled dates, and a tiny crumb plate with a butter knife. To the left, a bright kitchen window framed by small herb pots lets in crisp light, while a pale sideboard and wall clock mark the soft-focus right background. Bright morning glare along the map creases contrasts with cool underside table shadows as steam drifts slowly upward, framed from an elevated diagonal three-quarter candid wide shot.",
+    "promptProse": "She sits leaning forward over a sunlit wooden dining table, guiding a slender fountain pen carefully across an unfolded transit map beside crisp paper tickets while looking intently down off-camera. Above her hang pale linen kitchen curtains letting bright clear morning sunbeams illuminate delicate floating dust motes. Along the left side rests a bright white ceramic pitcher beside a small potted windowsill herb catching airy daylight. Beneath her spreads a warm honey-oak tabletop patterned with folded paper maps and clean geometric morning window shadows. Fresh golden morning sunlight balances cool shaded kitchen corners in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
       "leaning forward",
+      "fountain pen",
+      "travel map",
+      "paper tickets",
       "looking down",
-      "holding fountain pen",
-      "folded travel map",
-      "train tickets",
-      "wooden dining table",
-      "coffee cup",
-      "rising steam",
-      "marmalade jar",
-      "ink bottle",
-      "sticky notes",
-      "crumb plate",
-      "butter knife",
-      "kitchen window",
-      "potted herbs",
-      "sideboard",
-      "wall clock",
+      "focused expression",
+      "dining table",
+      "honey oak wood",
       "morning sunlight",
-      "crisp shadows",
-      "map creases",
-      "blue-gray shadow",
-      "warm wood grain",
-      "planning trip",
-      "elevated angle",
-      "diagonal composition",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "linen curtains",
+      "dust motes",
+      "ceramic pitcher",
+      "potted herb",
+      "windowsill",
+      "geometric shadows",
+      "trip planning",
+      "cozy kitchen",
+      "fresh daylight",
+      "cool shade",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural lighting",
+      "high detail"
     ],
-    "animaCaption": "She sits leaning over a sunlit wooden dining table, gazing down while tracing a route on a paper map with a fountain pen. Printed train tickets, a marmalade jar, and a steaming coffee cup rest close by. An uncapped ink bottle, scribbled sticky notes, and a butter knife clutter the surface. Herb pots line the bright window on the left while a pale sideboard and wall clock sit softly on the right. Crisp morning sunlight plays against cool shadows as steam rises in an elevated diagonal wide shot.",
+    "animaCaption": "Leaning thoughtfully across a bright morning dining table, she guides a fountain pen neatly along an unfolded travel map beside printed rail tickets. Pale linen curtains soften vibrant early sunlight floating through the upper room. A white ceramic pitcher sits on the left beside a honey-oak tabletop marked with crisp window shadows. Cheerful golden morning rays balance cool interior shade inside a crisp vertical candid view using shallow depth of field across the natural vertical frame.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
@@ -71,37 +71,46 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.14,
+      0.19,
       0.3,
-      0.86,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a folded paper map with printed train tickets and an ink bottle",
+        "caption": "pale linen kitchen curtains filtering bright early morning sunlight beams",
         "bbox": [
-          0.58,
-          0.16,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a white ceramic pitcher resting beside a potted windowsill herb",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a neat wooden coaster supporting a clear glass water tumbler",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a honey-oak tabletop laid with unfolded paper travel maps",
+        "bbox": [
           0.88,
-          0.44
-        ]
-      },
-      {
-        "caption": "a bright kitchen window lined with small potted herbs",
-        "bbox": [
-          0.04,
-          0.02,
-          0.56,
-          0.24
-        ]
-      },
-      {
-        "caption": "a wooden sideboard and minimal round wall clock",
-        "bbox": [
-          0.16,
-          0.72,
-          0.62,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

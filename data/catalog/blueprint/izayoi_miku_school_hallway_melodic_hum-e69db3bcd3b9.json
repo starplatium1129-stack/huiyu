@@ -1,43 +1,107 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_school_hallway_melodic_hum",
-  "revision": 2,
+  "revision": 4,
   "sortOrder": 2756,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "izayoi_miku_school_hallway_melodic_hum",
     "characterId": "izayoi_miku",
     "outfitId": "rindo_academy_uniform",
-    "title": "诱宵美九 · 学院黄昏长廊的水手服浅唱",
+    "title": "诱宵美九 · 学院黄昏长廊的轻哼",
     "category": "Date A Live",
     "description": "放学后的私立凛道女子学院，美九身穿深蓝优雅水手服漫步于空旷木质走廊，指尖划过窗框，轻哼动人旋律。",
-    "recommendedSize": "832x1216",
-    "location": "贵族女子学院古典长廊",
-    "action": "抱书漫步在长廊中央，侧颜微扬，唇瓣微张轻哼旋律，双马尾随步伐轻摆",
+    "recommendedSize": "1024x1536",
+    "location": "古典木质窗格的学院长廊",
+    "action": "屈膝靠坐在长廊深处宽阔的木质窗台上，双手稳抱精装乐谱本，偏首闭眼聆听窗外微风",
     "timeOfDay": "黄昏时分",
     "lighting": "走廊长窗投下的斜长金红色夕阳，在地板上切割出温暖几何光影",
-    "camera": "中景纵深构图，长廊透视感突出宁静悠长的氛围",
+    "camera": "竖屏高拱窗纵深抓拍，暮色柔光穿透木格窗洒向乐谱本",
     "mood": "优雅宁静，清澈纯美",
-    "promptProse": "Miku Izayoi strolls unhurried down the polished wooden hallway of Rindo Academy after class, hugging a stack of textbooks to her chest. Dressed in her dignified dark-navy school sailor uniform, her long twin-tails sway rhythmically with each graceful step. Golden afternoon sunbeams slice horizontally through the tall multi-paned windows, framing her delicate profile as she softly hums a melody.",
+    "promptProse": "She perches comfortably with knees drawn gently along a wide wooden window sill cradling a hardcover music score against herself, head tilted peacefully with closed eyes while listening to soft evening breeze outside. Towering overhead, a tall arched hallway window divided by slender timber mullions glows warmly with amber sunset clouds. On the left, rich wooden wall paneling rises beside carved pilasters, balanced by a dim polished brass sconce shimmering softly along the right frame. Along the bottom edge, smooth polished sill timber meets gleaming corridor floorboards receding into shadow. Rich sunset amber offsets cool violet twilight corners in a lyrical vertical framing with shallow depth of field.",
     "promptTokens": [
-      "navy sailor uniform",
-      "white collar",
-      "pleated skirt",
-      "holding textbooks",
-      "walking along hallway",
-      "wooden floorboards",
-      "afternoon sunbeams",
-      "window shadows",
-      "twin tails swaying",
-      "humming expression",
-      "gentle smile"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "academy hallway",
+      "sunset",
+      "arched window",
+      "wooden mullions",
+      "window sill",
+      "hardcover score",
+      "timber paneling",
+      "brass sconce",
+      "carved pilaster",
+      "amber clouds",
+      "perched sitting",
+      "hugging score",
+      "eyes closed",
+      "tilted head",
+      "serene listening",
+      "warm sunset glow",
+      "cool violet shadow",
+      "shallow depth of field",
+      "lyrical mood",
+      "candid view",
+      "wood grain",
+      "tall architecture",
+      "evening breeze",
+      "peaceful moment",
+      "no text"
     ],
     "negativeTokens": [],
-    "animaCaption": "Hugging her textbooks to her chest, Miku hums a gentle melody as she walks along the sun-striped academy corridor.",
+    "animaCaption": "She rests quietly along a broad wooden window sill inside a classical academy hallway at sunset, hugging a hardcover score volume carefully with closed eyes and tilted head. A towering arched timber window crowns the upper space, glowing warmly against fading evening clouds. Vertical wood pilasters frame the left wall while a brass sconce reflects soft evening light on the right. Polished sill grain anchors the lower edge cleanly. Golden sunset beams mingle with cool hallway shadows in a melodic vertical portrait with blurred background.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched hallway window glowing with golden sunset sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "warm timber paneling lined with carved vertical pilasters",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "polished brass sconce reflecting amber evening light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "wide wooden window sill holding a hardcover music score",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

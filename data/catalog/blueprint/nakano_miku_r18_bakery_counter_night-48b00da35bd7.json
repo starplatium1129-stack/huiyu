@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_bakery_counter_night",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1852,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_miku_r18_bakery_counter_night",
     "characterId": "nakano_miku",
@@ -21,35 +21,38 @@
     "timeOfDay": "深夜",
     "mood": "浓烈诱惑",
     "lighting": "操作间侧方微弱暖黄壁灯与操作台反光",
-    "camera": "intimate side-angle framing, soft warm practical lighting，宽画幅",
+    "camera": "vertical quiet closed bakery framing angled along flour-dusted timber counter and warm overhead lamp",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "leaning",
+      "touching mug",
+      "looking away",
+      "calm breathing",
+      "closed bakery",
+      "pastry counter",
+      "flour dust",
+      "wooden rolling pin",
+      "flour jar",
+      "ceramic mugs",
+      "butcher block",
+      "baking rack",
+      "enamel lamp",
+      "midnight window",
+      "warm amber light",
+      "cool night blue",
+      "quiet kitchen",
+      "after hours",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "closed bakery kitchen",
-      "wooden pastry workbench",
-      "dusted flour",
-      "ceramic mug",
-      "reclining lean",
-      "sideways gaze",
-      "soft expression",
-      "midnight stillness",
-      "under shelf lamp",
-      "amber lighting",
-      "stainless cooling rack",
-      "baking tins",
-      "proofing basket",
-      "dark window glass",
-      "rain droplets",
-      "streetlamp glow",
-      "tiled backsplash",
-      "deep shadows",
-      "warm intimacy",
-      "quiet atmosphere",
-      "side angle framing",
-      "shallow depth",
-      "tactile wood grain",
-      "late night warmth",
-      "soft bokeh",
-      "domestic bakery"
+      "soft focus",
+      "peaceful mood",
+      "rustic wood",
+      "gentle shadows",
+      "stillness"
     ],
     "sceneTags": [
       "bakery",
@@ -63,45 +66,54 @@
       "heavy_blush",
       "flushed"
     ],
-    "promptProse": "In the quiet stillness of a closed bakery kitchen after midnight, she reclines lightly on one elbow along the edge of a broad wooden pastry workbench dusted with fine white flour. One hand curves around a warm ceramic mug resting near a linen-lined proofing basket, while her other hand lingers softly against the grain of the timber counter. Her gaze drifts sideways toward rain-speckled glass panes where pale streetlamp glow filters inside, her lips parted in a quiet, relaxed sigh. Soft amber light from an under-shelf lamp warms brushed stainless racks, cooling trays, and stacked baguette tins. Deep shadows gather in the far corners, wrapping the intimate nocturnal workspace in hush and gentle warmth.",
+    "promptProse": "She leans softly against the rounded corner of a warm flour-dusted pastry counter, tracing fingertips idly along a heated ceramic cup while turning calmly toward silent night windows. Above her, a matte enamel pendant lamp casts cozy amber glow past tall empty steel baking racks. To her left, a wooden rolling pin rests quietly near stacked stoneware mugs beside a dusted ceramic flour canister. Along the bottom edge, smooth maple butcher-block wood shows delicate pale swirls of baking flour catching quiet reflections. Warm amber kitchen tones offset cool nocturnal window blues in a tranquil vertical candid framing with soft shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She leans back softly against a flour-dusted wooden pastry workbench inside a quiet closed bakery late at night. One hand rests around a warm ceramic mug while her gaze drifts sideways toward faint streetlamp glow on the dark window glass. A single under-shelf lamp casts intimate amber light across stainless cooling racks, stacked baking tins, and scattered wisps of flour. Rich shadows settle along the tiled wall and recessed ovens behind her, keeping the focus calm and atmospheric. The side-angle framing balances intimate closeness with authentic late-night bakery textures.",
+    "animaCaption": "She rests lightly beside a flour-dusted wooden kitchen counter after closing hours, touching one warm ceramic mug while gazing serenely toward dark night glass. An enamel lamp overhead spreads gentle golden radiance across empty metal cooling racks. A wooden rolling pin, flour jar, and simple ceramic mugs sit peacefully along the left edge. Warm golden shadows balance deep blue midnight panes in a calm vertical composition with richly blurred background depth. Muted flour dust catches delicate golden glow across the calm empty kitchen workspace after dark.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "flour-dusted wooden pastry workbench",
+        "caption": "warm enamel pendant lamp glowing gently above silent cooling racks",
         "bbox": [
-          0.58,
-          0.04,
-          0.98,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "warm ceramic mug resting beside proofing basket",
+        "caption": "lightly floured wooden rolling pin resting quietly on maple board",
         "bbox": [
-          0.46,
-          0.62,
-          0.66,
-          0.78
-        ]
-      },
-      {
-        "caption": "stainless steel rack holding stacked baking tins",
-        "bbox": [
-          0.06,
-          0.04,
-          0.62,
+          0.21,
+          0.01,
+          0.64,
           0.28
+        ]
+      },
+      {
+        "caption": "stacked stoneware mugs cooling beside a dusty ceramic flour jar",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth butcher-block counter dusted softly with fine white flour",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

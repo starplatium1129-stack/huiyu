@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_valkyrie_ice_magic_circle",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2763,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "rossweisse_valkyrie_ice_magic_circle",
     "characterId": "rossweisse",
@@ -12,33 +12,86 @@
     "title": "罗丝薇瑟 · 冰霜符文法阵中的女武神咏唱",
     "category": "High School DxD",
     "description": "极北冰雪荒原之上，前女武神罗丝薇瑟身披银白战铠，脚下巨大的北欧如尼冰霜魔法阵升腾，法杖挥洒绝对零度的神圣冰晶。",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "location": "北欧极地冰雪荒原",
-    "action": "高举卢恩符文法杖引导法术，银发在暴风雪中激荡，战裙铠甲在极光下熠熠生辉",
+    "action": "单膝稳稳跪在覆雪黑岩上，双手紧握稳插冰面的长杖柄端，仰望夜空缓缓旋转的极光",
     "timeOfDay": "极夜",
     "lighting": "天穹绿色绚烂极光与脚下冰蓝魔法光芒交相辉映",
-    "camera": "大角度斜向仰拍，突出魔法阵宏大尺度与女武神凛然神威",
+    "camera": "横向宽幅略低视角，人物居左对应右侧辽阔冰原与极光幕布，浅景深虚化",
     "mood": "威严肃穆，冰雪宏大",
-    "promptProse": "Rossweisse commands absolute zero frost magic atop an arctic glacial wasteland under a swirling emerald aurora borealis. Dressed in her full silver-and-white Valkyrie plate armor with deep blue accents, she thrusts her glowing runic staff high into the blizzard. A massive, intricate Nordic ice magic circle flares beneath her boots, channeling blinding shards of crystalline frost with majestic authority.",
+    "promptProse": "She kneels steadily on a flat frost-covered basalt ledge with both hands gripping the upright shaft of a carved rune staff planted firmly into packed snow, lifting her gaze sideways toward the drifting sky. Glowing ice-blue geometric rune rings radiate cleanly across translucent snowdrifts surrounding dark crystalline boulders. Far across the frozen tundra, jagged glacier ridges rise sharply beneath wind-carved snow crests dusted with fine glittering rime. Above the horizon, luminous emerald and violet aurora curtains ripple slowly across an endless polar starfield. Crisp cyan rune luminescence contrasts gently against warm faint starlight reflections in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "valkyrie battle armor",
-      "silver plate armor",
-      "blue tabard",
-      "holding rune staff",
-      "giant ice magic circle",
-      "frost runes",
-      "swirling blizzard",
-      "arctic tundra",
-      "green aurora borealis",
-      "silver hair billowing",
-      "commanding expression",
-      "glow"
+      "1girl",
+      "solo",
+      "kneeling",
+      "on snow",
+      "holding staff",
+      "planted staff",
+      "looking up",
+      "looking away",
+      "focused expression",
+      "polar night",
+      "frozen tundra",
+      "frost rune circle",
+      "glowing runes",
+      "glacier ridge",
+      "aurora borealis",
+      "starry sky",
+      "snowdrifts",
+      "basalt ledge",
+      "ice crystals",
+      "cyan glow",
+      "emerald light",
+      "windblown snow",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Raising her runic staff above a roaring ice magic circle, Valkyrie Rossweisse commands the arctic storm beneath dancing auroras.",
+    "animaCaption": "She kneels securely upon a frosted stone ledge, gripping the upright shaft of a rune staff anchored firmly in packed snow while looking up toward the distant horizon. Luminous blue geometric rune circles glow softly across the crystalline snowfield beside jagged glacier ice formations. Sweeping emerald aurora bands shimmer overhead across the dark polar sky scattered with faint stars. Cool glacial light balances subtly against pale silver snow highlights, presented in candid wide framing with shallow depth of field and softly blurred background.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall jagged glacier ice ridge formation",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing geometric frost rune circle",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "shimmering emerald aurora borealis band",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

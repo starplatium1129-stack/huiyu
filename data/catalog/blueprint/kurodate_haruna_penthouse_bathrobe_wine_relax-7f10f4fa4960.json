@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_penthouse_bathrobe_wine_relax",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2671,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurodate_haruna_penthouse_bathrobe_wine_relax",
     "characterId": "kurodate_haruna",
@@ -67,7 +67,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a smoked-glass coffee table with an uncorked wine bottle and silver corkscrew",
+        "caption": "a smoked-glass coffee table with an uncorked wine bottle",
         "bbox": [
           0.6,
           0.04,

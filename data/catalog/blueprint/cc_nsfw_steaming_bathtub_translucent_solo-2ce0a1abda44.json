@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_steaming_bathtub_translucent_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1321,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "慵懒斜靠在温热浴缸边缘，单手轻轻撩拨水面涟漪，微仰头闭目感受袅袅水汽与柔和灯光",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "intimate slightly elevated side angle across the rippling water surface and softly glowing candlelit tiles",
+    "camera": "竖构图微俯斜侧，柔和蒸汽与暖烛笼罩大理石浴池",
     "category": "水光私语",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -26,37 +26,39 @@
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "white_bath_camisole",
-    "promptProse": "She reclines languidly along the sculpted rim of a deep vintage marble bathtub nestled inside a dimly lit European bathhouse. Warm curling steam rises lazily across the still emerald-tinted water, softening the ornate brass faucets and pale veined stone tiles behind her. Resting her head gently back against the curved basin edge, she closes her eyes in quiet contentment while one hand trails lightly across the glistening water surface to stir delicate concentric ripples. Clustered beeswax candles flicker along the tiled ledge, casting amber pools across the humid air. Golden reflections shimmer against frosted arched glass panes as midnight shadows settle peacefully around the room.",
+    "promptProse": "Leaning effortlessly against the smooth curved ledge of a vintage marble tub, she skims one relaxed fingertip gently through the warm water to trace silver ripples, her eyes softly closed and chin lifted calmly into drifting steam. Upper framing melts pale cream plaster arches and gilt wall moldings smoothly behind thick floating ribbons of warm evening vapor. Below at the lower left, a clustered brass sconce tray steadies three glowing ivory pillar candles on dark stone. Below at the lower right, carved marble lion-paw edge molding gleams dimly under tiny clear beads of bath condensation. Warm golden candle flicker balances cool silver nocturnal steam in a tranquil vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "vintage marble bathroom",
-      "deep soaking tub",
-      "reclining on tub rim",
-      "curling warm steam",
-      "rippling bath water",
-      "eyes gently closed",
-      "tilted head back",
-      "fingertips tracing water",
-      "beeswax candles",
-      "flickering amber light",
-      "ornate brass faucet",
-      "veined stone tiles",
-      "frosted arched window",
-      "humid midnight air",
-      "golden water reflections",
-      "intimate tranquil mood",
-      "soft mist haze",
-      "elevated side angle",
+      "1girl",
+      "solo",
+      "reclining",
+      "marble tub",
+      "eyes closed",
+      "head tilted back",
+      "touching water",
+      "ripples",
+      "vintage bathroom",
+      "night",
+      "steam",
+      "mist",
+      "gilded molding",
+      "pillar candles",
+      "brass tray",
+      "water droplets",
+      "warm candlelight",
+      "cool mist",
+      "relaxed",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
       "shallow depth of field",
-      "european classic interior",
-      "warm shadows contrast",
-      "peaceful relaxation",
-      "candlelit ledge",
-      "rippled specular gleam",
-      "quiet night sanctuary",
-      "ceramic floor tiles"
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "classical",
+      "serene"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -73,39 +75,39 @@
     ],
     "timeOfDay": "深夜沐浴",
     "title": "C.C. · 氤氲大理石浴缸的深夜静憩",
-    "animaCaption": "Inside a candlelit vintage marble bathroom at night, she reclines softly against the curved rim of a deep soaking tub filled with steaming water. With eyes gently closed and chin lifted slightly toward the rising mist, she rests peacefully off-axis from the viewer. One hand dips gracefully into the warm surface, creating faint circular ripples illuminated by nearby flickering flames. Polished brass swan-neck faucets, veined stone walls, and tall frosted arched windows emerge faintly through curling vapor. Warm amber candlelight balances cool shadowed tilework for an intimate, tranquil midnight mood.",
+    "animaCaption": "Reclining lazily along the curved ledge of an antique marble tub, she stirs gentle water ripples with one relaxed hand. Her eyes remain peacefully closed with her face tilted upward into the drifting clouds of warm mist. Above her fade gilded wall moldings and cream plaster arches softened behind curling bath steam. At the lower left flicker ivory pillar candles beside gleaming carved marble beaded with droplets on the lower right. Warm amber candlelight balances cool bluish mist shadows in a restful vertical composition with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep vintage marble bathtub filled with steaming rippling water",
+        "caption": "gilded classical wall molding veiled behind curling white evening steam",
         "bbox": [
-          0.42,
-          0.05,
-          0.98,
-          0.94
-        ]
-      },
-      {
-        "caption": "polished ornate brass swan-neck faucet against veined stone",
-        "bbox": [
-          0.26,
-          0.72,
-          0.56,
-          0.92
-        ]
-      },
-      {
-        "caption": "cluster of flickering beeswax candles on the tiled ledge",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.06,
-          0.42,
-          0.28
+          0.96
+        ]
+      },
+      {
+        "caption": "three glowing ivory pillar candles resting steadily on a brass tray",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "carved cream marble tub rim gleaming with delicate water droplets",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

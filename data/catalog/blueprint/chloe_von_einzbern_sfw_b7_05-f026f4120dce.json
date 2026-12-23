@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 287,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_05",
     "title": "克洛伊 · 海滨沙滩毯的融化冰激凌",
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "striped beach umbrella and sand mat edge",
+        "caption": "striped beach umbrella",
         "bbox": [
           0.06,
           0.03,
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "caption": "turquoise ocean surf and rocky cliff",
+        "caption": "turquoise ocean surf",
         "bbox": [
           0.22,
           0.72,

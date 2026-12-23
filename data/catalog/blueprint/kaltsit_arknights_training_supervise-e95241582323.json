@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_training_supervise",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 530,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在场边长椅上微靠金属护栏，低头核对手中的训练计时记录板，身后远处学员正进行协作演练",
-    "camera": "高处斜角宽广抓拍，前景记录长椅清晰，中远景舒展展现多人协作训练场面",
+    "action": "端坐在场边木质长椅上背靠金属护栏，双手稳托训练计时记录板，低头仔细核对记录数据",
+    "camera": "平视宽画幅侧面取景，远景场地虚化，浅景深",
     "category": "泰拉日常",
     "characterId": "kaltsit_arknights",
     "coverageTags": [
@@ -20,34 +20,40 @@
     "mood": "严谨有序、团队协同、明朗克制",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "She sits composed on a steel sideline bench leaning lightly against the guard rail, looking down at a handheld timing tablet while distant trainees coordinate drills across the mat. Foreground props include a coiled stopwatch lanyard, a chalked clipboard, and a stainless water flask resting beside her. Training clutter lines the boundary with scuffed foam target pads, stacked wooden practice rods, and stray adhesive floor markers. Tall concrete columns and padded wall barriers anchor the left edge while the bright open arena fills with active blurred figures under skylights in the right background. Crisp cool daylight pours diagonally across rubberized flooring as faint chalk dust hangs suspended, captured in a slightly elevated candid wide shot.",
+    "promptProse": "She sits straight and alert along a clean timber bench pressed against brushed steel arena railings, cradling an aluminum clipboard firmly in both hands while examining its lined sheets intently. Scuffed maple gymnasium flooring stretches across wide chalked boundary zones lined with neat orange practice cones. Farther down the cavernous training hall, padded shock mats and timber vault boxes frame distant exercise lanes. High clerestory skylights pour crisp overcast daylight down over pale exposed steel trusses overhead. Warm natural timber tones balance cool fluorescent ceiling reflections in a candid wide horizontal frame with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "on wooden bench",
+      "holding clipboard",
+      "both hands",
       "looking down",
-      "training arena",
-      "guard rail",
-      "timing tablet",
-      "stopwatch lanyard",
-      "chalked clipboard",
-      "steel flask",
-      "foam target pads",
-      "wooden practice rods",
-      "floor markers",
-      "concrete columns",
-      "rubberized mat",
-      "distant trainees",
-      "team drill",
-      "overhead skylights",
-      "cool daylight",
-      "diagonal shadows",
-      "floating chalk dust",
-      "sci-fi facility",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "disciplined mood",
-      "clean lines"
+      "looking away",
+      "focused expression",
+      "calm posture",
+      "steel railing",
+      "training hall",
+      "maple floor",
+      "boundary lines",
+      "practice cone",
+      "safety mat",
+      "vault box",
+      "steel truss",
+      "skylight",
+      "overcast daylight",
+      "cool ceiling",
+      "warm wood",
+      "warm cool contrast",
+      "spacious interior",
+      "daytime",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -57,8 +63,43 @@
       "daylight"
     ],
     "timeOfDay": "白天",
-    "title": "凯尔希 · 训练督导",
+    "title": "凯尔希 · 室内演武场的训练督导",
     "compositionIntent": "group",
-    "animaCaption": "She sits on a sideline bench by the guard rail, looking down at a timing tablet while trainees drill across the arena. A stopwatch lanyard, clipboard, and steel flask rest beside her. Foam pads, wooden practice rods, and floor markers clutter the edge. Concrete columns line the left while active blurred figures train beneath skylights on the right. Cool daylight slashes diagonally across the mat as chalk dust drifts, framed in a slightly elevated wide shot."
+    "animaCaption": "Seated neatly on a wooden bench against brushed steel railings, she holds an aluminum clipboard securely in both hands while carefully reviewing notes with focused calm. Broad maple floor planks marked with crisp boundary lines stretch across the spacious indoor training arena. Padded safety mats and high clerestory skylights brighten steel roof trusses overhead under pale daylight. Warm wooden surfaces contrast cleanly with cool slate structural shadows in a wide horizontal shot with gentle background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "aluminum record clipboard",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "padded safety mat",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "high clerestory skylight",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_nsfw_grand_piano_moonlit_surrender",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1785,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yumiko_nsfw_grand_piano_moonlit_surrender",
     "title": "榊由美子 · 月夜琴房的微光独处",
@@ -14,12 +14,12 @@
     "category": "私密失守",
     "description": "深夜万籁俱寂的美浜学园旧校舍音乐教室，高耸的复古彩色玻璃拱窗将冷冽圣洁的满月银辉倾洒在正中央的黑色九尺施坦威三角钢琴上。乐谱零落散乱，由美子完全褪去衣物，双腿微分坐在冰凉锃亮的钢琴盖边缘。如瀑如墨的漆黑长发凌乱铺散在琴键与琴身之上，白瓷般晶莹通透的肌肤在清冷月光下泛着象牙光泽，饱满坚挺的胸脯因急促呼吸而剧烈起伏，粉嫩茱萸娇艳欲滴。紫罗兰色的眼眸水雾迷蒙，眼角悬着屈辱与快感交织的泪珠，微张的檀口溢出压抑不住的甜腻喘息。",
     "location": "月华满溢的旧音乐教室三角钢琴前",
-    "action": "侧坐在黑色三角钢琴边沿，单手轻撑散落的乐谱边缘，身体微微后仰，目光朦胧静望倾泻入高窗的银色月华。",
+    "action": "侧坐在黑色三角钢琴边沿，单手轻撑散落的乐谱边缘，身体微微后仰，目光朦胧静望倾泻入高窗的银色月华",
     "timeOfDay": "深夜",
     "lighting": "清冷皎洁的纯净满月冷光与黑色琴漆的高亮反光交织",
-    "camera": "dramatic low wide framing across the glossy grand piano reflection and tall moonlit panes",
+    "camera": "竖屏略低斜侧构图，映衬光洁三角钢琴倒影与高耸月夜窗棂",
     "mood": "沉沦凄艳",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -47,33 +47,38 @@
       "pant"
     ],
     "promptTokens": [
-      "music hall",
-      "grand piano",
-      "perched pose",
+      "1girl",
+      "solo",
+      "sitting",
+      "perched",
       "leaning back",
-      "scattered sheet music",
-      "hand on piano",
-      "off-camera gaze",
-      "soft expression",
-      "tall arched windows",
-      "silver moonlight",
-      "moonbeams",
-      "black lacquer",
-      "mirror reflections",
+      "looking up",
+      "dreamy",
+      "serene",
+      "indoor",
+      "music room",
+      "night",
+      "moonlight",
+      "grand piano",
+      "obsidian lacquer",
+      "sheet music",
+      "arched window",
+      "silver beams",
       "parquet floor",
-      "music stands",
-      "dust motes",
-      "midnight blue",
-      "dramatic shadows",
-      "low framing",
-      "intimate mood",
-      "quiet vulnerability",
-      "nocturnal stillness",
-      "crisp highlights",
-      "poetic atmosphere",
+      "indigo sky",
+      "classical",
+      "romantic",
+      "quiet",
+      "dramatic light",
+      "reflections",
+      "poetic",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "promptProse": "She perches delicately along the curved glossy rim of a grand piano inside a hushed, moonlit music hall late at night. Leaning slightly backward for poise, one hand rests flat among scattered sheets of crisp musical scores while the other settles softly near the polished wood edge. Her softened gaze drifts upward off-camera toward enormous silver moonbeams slanting cleanly through tall arched classroom windows. Mirror-like black lacquer reflects shimmering indigo light, swirling dust, and the silhouettes of distant wooden music stands lined neatly across the parquet floor. Deep midnight blues, luminous silver rims, and dramatic shadows shape poetic, intimate vulnerability.",
+    "promptProse": "She perches delicately along the sleek edge of a dark grand piano, steadying one palm behind her beside scattered sheet music while leaning softly back to gaze dreamily into pouring silver moonbeams. Far overhead, towering arched windows open wide toward clear indigo skies lighting quiet classical architecture. Along the right flank, the mirror-gloss ebony piano lid reflects crisp bright window mullions above fanned ivory music pages. Beneath her, smooth aged wooden flooring stretches wide beneath dramatic diagonal moonlight slicing sharply across nocturnal stillness. Cool luminous silver contrasts rich obsidian piano reflections in a romantic vertical candid perspective with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "nude",
@@ -84,40 +89,49 @@
       "bare thighs"
     ],
     "nsfwProse": "Completely unclothed on the dark piano lid with her thighs slightly parted, moonlight traces her bare breasts, slender waist, and exposed hips.",
-    "animaCaption": "She perches gracefully against the polished rim of a black grand piano in a silent moonlit music room. Leaning lightly back, one hand braces gently across scattered sheet music pages. Her calm gaze turns upward off-camera toward tall arched windows pouring silver moonlight over the parquet floor. Glossy piano lacquer mirrors bright lunar highlights, drifting dust motes, and silent rows of wooden music stands. Deep midnight indigo and crisp silver rims craft poetic nocturnal stillness.",
+    "animaCaption": "She sits sideways along a glossy black grand piano edge inside a quiet moonlit music room, bracing one hand beside scattered music sheets while leaning lightly back toward pouring silver light. Tall arched music-room windowpanes brightly illuminate shadowed high timber rafters overhead. Glossy ebony piano lacquer and scattered ivory sheets anchor the right side above moonlit parquet flooring below. Crisp silver moonlight offsets velvety black shadows in a dramatic vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.32,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "grand piano",
+        "caption": "tall arched music room windows flooding luminous silver moonbeams downward",
         "bbox": [
-          0.44,
-          0.08,
-          0.94,
-          0.88
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sheet music",
+        "caption": "smooth glossy obsidian grand piano lid reflecting shimmering midnight clouds",
         "bbox": [
-          0.56,
-          0.46,
+          0.21,
           0.72,
-          0.68
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "arched windows",
+        "caption": "scattered ivory sheet music pages drifting loosely near black keys",
         "bbox": [
-          0.08,
-          0.62,
-          0.52,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "aged herringbone parquet studio floorboards drenched in crisp silver moonlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

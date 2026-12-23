@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_public_bath_steam",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 837,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在湿润的木质矮凳上，背脊轻倚微暖的瓷砖墙面，视线安静垂向地面水流",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高的侧面四分之三广角构图，透过前景水雾自然取景",
+    "camera": "竖构图微俯平视，柔和蒸汽弥漫上下瓷砖与木桶空间",
     "category": "私密写真",
     "characterId": "mimori_byakuya",
     "coverageTags": [
@@ -26,39 +26,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_towel",
-    "promptProse": "She sits quietly on a low slatted cedar stool, resting her shoulder gently against pale damp ceramic wall tiles while looking down at warm water swirling toward a floor drain. Swirling steam clouds, a wooden bucket, and a neatly folded linen cloth occupy the foreground and midground. Beside the bench sit an amber pump bottle, a fogged wall mirror streaked with droplets, and a frosted glass shower enclosure partially ajar. Stacked white tiled shelves line the left wall, chrome piping and a handheld fixture glisten on the right, and warm mist fills the quiet tiled alcove behind. Diffused overhead tungsten light melts into cool pale-blue shadow corners as condensation trickles slowly down glass, framed from a slightly elevated three-quarter candid wide shot with misty depth of field.",
+    "promptProse": "Seated calmly atop a low damp hinoki wood bath stool, she rests her back gently against the warm tiled wall with hands relaxed at her sides, her quiet gaze lowered toward thin ripples of warm water sliding across the floor. Upper framing blurs pale pastel-blue ceramic mosaic wall tiles veiled behind thick floating curtains of warm evening steam. Below at the lower left, an overturned cedar bath bucket rests neatly along the sloping grooved tile drain. Below at the lower right, thin clear ribbons of water shimmer softly across smooth square pale-gray floor tiles. Soft warm overhead globe light filters through cool misty blue tile reflections in a peaceful vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
-      "leaning against wall",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden stool",
+      "leaning on wall",
       "looking down",
-      "ceramic tile wall",
-      "warm steam",
-      "warm water",
-      "cedar stool",
-      "wooden bucket",
-      "folded linen cloth",
-      "floor drain",
-      "amber bottle",
-      "fogged mirror",
-      "water droplets",
-      "frosted glass",
-      "chrome fixture",
-      "tiled shelf",
-      "wet floor",
-      "condensation",
-      "soft tungsten light",
-      "cool steam shadows",
-      "diffused glow",
-      "quiet midnight",
-      "relaxing atmosphere",
-      "misty depth",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "bathroom",
+      "public bath",
+      "night",
+      "steam",
+      "mist",
+      "mosaic tile",
+      "cedar bucket",
+      "wet tile",
+      "water ripples",
+      "warm globe light",
+      "cool mist",
+      "restful",
+      "quiet mood",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "atmospheric",
+      "detailed"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -70,39 +70,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "深森白夜 · 打烊后的温水休憩",
-    "animaCaption": "She sits quietly on a low slatted cedar stool leaning softly against damp ceramic tiles, looking down at warm swirling water. Thick rising steam, a wooden bucket, and a neatly folded linen cloth sit nearby. Details include an amber pump bottle, fogged wall mirror, and glistening droplets on frosted glass. White tiled shelves line the left, chrome fixtures mark the right, and warm mist fills the background alcove. Soft warm ceiling light diffuses gently through cool steam shadows, in a slightly elevated candid wide shot.",
+    "animaCaption": "Seated restfully on a damp wooden bath stool, she leans her back lightly against the softly warmed ceramic wall. Her calm downcast eyes watch gentle streams of clear warm water gliding across the floor tiles. Above her, soft mosaic tiles recede behind drifting layers of late-night bath steam. At the lower left sits a cedar wash bucket beside rippling water puddles along gray tiles on the lower right. Warm amber overhead globe light balances cool misty shadows in a serene vertical frame with shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.58
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden slatted bucket holding warm water and folded linen cloth",
+        "caption": "pale blue ceramic mosaic wall veiled in thick warm evening steam",
         "bbox": [
-          0.64,
-          0.62,
-          0.9,
-          0.86
-        ]
-      },
-      {
-        "caption": "fogged wall mirror streaked with slow water condensation",
-        "bbox": [
-          0.1,
-          0.68,
-          0.44,
-          0.92
-        ]
-      },
-      {
-        "caption": "frosted glass partition framing stacked amber ceramic bottles",
-        "bbox": [
-          0.28,
+          0.01,
           0.04,
-          0.78,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "round cedar wooden wash bucket resting flat on grooved tile",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth wet gray floor tile catching soft shimmering water ripples",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

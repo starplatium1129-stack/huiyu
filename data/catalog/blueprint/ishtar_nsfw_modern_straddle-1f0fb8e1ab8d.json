@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_modern_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 261,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "ishtar_nsfw_modern_straddle",
-    "title": "伊什塔尔 · 现代房间的女神骑乘",
+    "title": "伊什塔尔 · 现代公寓的夜灯休憩",
     "category": "主控骑乘",
     "characterId": "ishtar_fate",
     "description": "「和女神共度一夜，是要写进神话传唱的。」伊什塔尔跨坐在你的腰间，金色内衣的细链随她的动作轻响，王冠被她随手搁在床头——「准备好了吗？女神的宠爱可是很有分量的……啊、不过今晚……稍微、稍微温柔一点点也可以……毕竟是你。」",
-    "location": "现代公寓大床",
-    "action": "跨坐腰间金链轻响，王冠搁床头，红瞳恍惚温柔",
+    "location": "高空夜景环绕的现代公寓卧房",
+    "action": "屈腿侧坐在宽大床垫一隅，双手轻搭在身前柔软抱枕上，微扬下颌安静望向落地窗外霓虹",
     "timeOfDay": "深夜",
     "lighting": "都市夜灯透过窗帘的暖光",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "平视宽画幅侧角取景，城市散景虚化，浅景深",
     "mood": "女神宠爱、终于温柔",
     "sceneTags": [
       "nsfw",
@@ -27,27 +27,44 @@
       "night",
       "romance"
     ],
-    "promptProse": "In a modern apartment bedroom at night, Ishtar straddles her partner's waist with her tiara left on the nightstand, her black-and-gold lace lingerie opened to bare her breasts while a jeweled waist chain and garter straps glint above black thighhighs. Warm city night light slips through the curtains across her flushed face, seen from below in first-person view.",
+    "promptProse": "She sits comfortably near the cushioned edge of a low platform bed, resting both palms gently atop a plush linen bolster while turning her gaze sideways toward the luminous skyline. Creased ivory duvets and textured knit throws layer neatly across the dark walnut bed frame beside a quiet side table. A glowing glass orb lamp casts gentle golden pools over sleek minimalist shelving and pale oak flooring. Beyond expansive frameless windows, blurred ribbons of twilight traffic weave below distant cobalt skyscraper peaks. Soft amber bedside warmth contrasts against crisp midnight city blues in a candid wide horizontal view with shallow depth of field.",
     "nsfwProse": "Her black-and-gold lace lingerie is unfastened to bare her chest while a jeweled gold waist chain, garter straps, and black thighhighs glint softly as she rides astride her partner.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "blush",
-      "looking down",
-      "tiara on nightstand",
-      "bed",
-      "bedroom",
-      "city lights",
-      "night",
-      "from below",
-      "pov",
-      "cowboy shot"
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "side angle",
+      "hands on pillow",
+      "looking away",
+      "calm expression",
+      "soft gaze",
+      "modern bedroom",
+      "platform bed",
+      "linen bolster",
+      "ivory duvet",
+      "walnut frame",
+      "orb lamp",
+      "minimalist shelf",
+      "oak floor",
+      "floor window",
+      "city skyline",
+      "midnight blue",
+      "distant traffic",
+      "soft bokeh",
+      "warm glow",
+      "warm cool contrast",
+      "cozy interior",
+      "cinematic",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -69,6 +86,41 @@
       "sex"
     ],
     "compositionIntent": "group",
-    "animaCaption": "With her tiara set on the nightstand beside the bed, she straddles the viewer's lap topless in gold-trimmed black lace lingerie, jeweled waist chain, and black thighhighs, gazing down with a dazed tender flush. Warm city light through the curtains catches the fine chains at her hips."
+    "animaCaption": "Seated casually on a low cushioned bed edge, she rests both hands on a soft bolster cushion and gazes sideways across the sweeping night windows. Layered ivory linens and a warm glowing orb lamp soften the clean minimalist modern apartment interior. Outside the broad glass panes, tall cobalt skyscrapers glitter softly above drifting evening twilight haze. Warm golden room light meets cool sapphire city reflections cleanly in a wide candid frame with soft background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing glass lamp",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "plush linen bolster",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "cobalt skyscraper view",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

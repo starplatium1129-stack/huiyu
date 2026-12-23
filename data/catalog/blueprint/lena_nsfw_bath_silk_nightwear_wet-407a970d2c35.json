@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_bath_silk_nightwear_wet",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1365,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚温热浴缸边缘仰靠瓷枕，一手轻搭缸沿另一手轻点水面泛起细微涟漪",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "斜侧角平视抓拍，前景升腾蒸汽与水珠玻璃柔化画面层次",
+    "camera": "竖屏斜侧平视抓拍，前景升腾蒸汽与水珠柔化画面层次",
     "category": "单人成人",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -26,40 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "sensual_silk_nightwear",
-    "promptProse": "Reclining lightly back against the curved rim of the warm ceramic bathtub, she rests one forearm along the cool porcelain edge while watching delicate ripples radiate from her fingertips across the clear water. A small wooden bath tray spans the far corner, holding a frosted amber bottle of bath oil, a tiny round ceramic candle, and a neatly folded sponge. Condensed water droplets bead thickly down a polished wall mirror beside two glass jars of sea salts and a small brass soap dish. To the left, frosted high windows admit faint cool indigo night light through rolling steam, while pale tiled walls glow under warm wall sconces along the right background. Golden lamp haze blends with pale blue moonlight as rising vapor drifts smoothly in a candid angled frame.",
+    "promptProse": "She reclines gently inside the warm soaking tub, resting her head lightly on a smooth porcelain headrest as one hand steadies along the rim and the other touches the water surface, her eyes drifting off to the misted glass. Overhead, curling plumes of white vapor rise toward a brass wall sconce glowing softly through the haze. Around the vertical ceramic walls, fine droplets trail down pale frosted panes catching the cool midnight glow outside. Below the tub curve, clean stone floor tiles sit neatly beside a low wooden stool and a folded cream towel. Warm tungsten light plays softly against cool blue steam in an intimate vertical candid shot with gentle shallow depth of field.",
     "promptTokens": [
-      "steamy quiet bathroom",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "reclining in bathtub",
-      "off-camera gaze",
-      "watching water ripples",
-      "ceramic bathtub rim",
-      "warm bathwater",
-      "wooden bath tray",
-      "amber bath oil bottle",
-      "round ceramic candle",
-      "natural sea sponge",
-      "fogged wall mirror",
-      "condensation droplets",
-      "glass jars bath salts",
-      "brass soap dish",
-      "frosted high window",
-      "pale tiled walls",
-      "warm wall sconces",
-      "indigo night glow",
-      "rising steam vapor",
-      "soft water reflections",
-      "golden ambient haze",
-      "cool twilight contrast",
-      "candid angled framing",
+      "reclining",
+      "bathtub",
+      "looking away",
+      "touching water",
+      "water ripples",
+      "steam",
+      "bathroom",
+      "night",
+      "wall sconce",
+      "warm lighting",
+      "cool shadows",
+      "water droplets",
+      "ceramic tiles",
+      "frosted glass",
+      "wooden stool",
+      "folded towel",
       "shallow depth of field",
-      "tranquil restful mood",
-      "quiet nighttime sanctuary",
-      "delicate moisture texture",
-      "atmospheric softness",
-      "night"
+      "soft bokeh",
+      "tranquil mood",
+      "quiet evening",
+      "intimate atmosphere",
+      "candid framing",
+      "hazy air",
+      "stone floor",
+      "peaceful moment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -74,39 +74,39 @@
     "timeOfDay": "深夜",
     "title": "芙拉蒂蕾娜 · 雾气浴室的静水夜憩",
     "nsfwTokens": [],
-    "animaCaption": "She reclines against the smooth rim of the warm bathtub, resting one arm along the edge while watching gentle ripples spread across the calm water. A wooden bath tray holds an amber oil bottle, a small lit candle, and a natural sponge. Thick condensation coats the nearby mirror above glass jars of bath salts and a brass soap dish. Cool indigo night light filters through a frosted window on the left while tiled walls reflect warm sconces across the right background. Golden haze meets pale blue twilight as steam curls steadily upward from a candid angled camera.",
+    "animaCaption": "She leans back peacefully along the inner curve of a warm soaking tub, resting one hand on the smooth rim while her fingertips create quiet ripples on the water, looking gently away into the mist. Thick soft steam drifts upward toward a glowing wall lamp against tiled vertical surfaces. Below the rim rest a low cedar bath stool and a neatly folded cream towel on clean stone tiles. Warm amber lamp glow blends with cool evening shadows in a serene vertical candid composition with delicate background blur.",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.88,
-      0.68
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden bath tray holding amber oil bottle, ceramic candle, and natural sponge",
+        "caption": "brass bathroom wall sconce",
         "bbox": [
-          0.46,
-          0.64,
-          0.72,
-          0.9
-        ]
-      },
-      {
-        "caption": "fogged wall mirror covered in water droplets above glass salt jars",
-        "bbox": [
-          0.06,
-          0.64,
-          0.44,
-          0.92
-        ]
-      },
-      {
-        "caption": "frosted bathroom window glowing softly with cool indigo night light",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.56,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "low cedar bath stool",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded cream bath towel",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

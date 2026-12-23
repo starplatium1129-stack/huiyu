@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3329,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hori_kyouko_swimsuit_allure",
     "characterId": "hori_kyouko",
@@ -80,28 +80,28 @@
       {
         "caption": "low charcoal barbecue grill releasing warm curling smoke over embers",
         "bbox": [
-          0.58,
-          0.56,
-          0.9,
-          0.86
+          0.62,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "cream canvas camping tent pitched beneath dark coastal pines",
         "bbox": [
-          0.16,
-          0.02,
-          0.72,
-          0.28
+          0.24,
+          0.01,
+          0.6,
+          0.26
         ]
       },
       {
-        "caption": "folding aluminum camp table holding vegetables and a glowing lantern",
+        "caption": "folding aluminum camp table holding vegetables",
         "bbox": [
-          0.46,
-          0.7,
-          0.74,
-          0.94
+          0.24,
+          0.64,
+          0.6,
+          0.99
         ]
       }
     ]

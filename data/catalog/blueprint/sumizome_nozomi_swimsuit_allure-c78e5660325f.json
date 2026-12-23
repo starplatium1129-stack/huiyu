@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3397,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sumizome_nozomi_swimsuit_allure",
     "characterId": "sumizome_nozomi",
-    "title": "墨染希 · 神社后山泉溪的击水嬉闹",
+    "title": "墨染希 · 后山泉溪的清澈嬉水",
     "category": "夏日海滩",
-    "action": "挽起裙摆涉在齐踝深的清泉里，弯腰双手捧起一汪清澈山泉猛地向前泼洒，水珠在空中飞溅，脸上洋溢着元气灿烂的治愈笑容",
-    "location": "丛林环抱的神社后山清澈瀑布溪潭",
+    "action": "屈膝蹲在浅水鹅卵石上，双手掬起一汪清亮山泉轻洒向前，明朗笑着望向水花。",
+    "location": "丛林环抱的神社后山清澈溪潭边",
     "timeOfDay": "上午",
     "lighting": "树冠漏下的明朗晨光打在透明水花上",
-    "camera": "高速快门动感中景抓拍，飞溅水珠在前景凝结成晶莹光点",
+    "camera": "竖幅抓拍构图，人物偏左，右侧翠竹溪水与跃动水珠形成层次，浅景深虚化背景。",
     "mood": "元气活泼、治愈欢快、青梅竹马般的无拘无束",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "幽静山涧中鸟鸣与水声回响。墨染希换上水蓝碎花和风系带改良泳裙，赤足踩在清凉刺骨的山泉中。她双手捧起泉水向你迎面泼来，明媚晨光穿过飞散的水珠映照着她毫无保留的元气笑容，整个夏日的暑气瞬间被清凉融化。",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -36,20 +36,85 @@
       "morning_sun"
     ],
     "promptTokens": [
-      "yukata swimdress",
-      "floral print",
-      "splashing water",
-      "mountain stream",
-      "sunny morning",
+      "1girl",
+      "solo",
+      "crouching",
+      "stream",
+      "cupping water",
+      "splashing",
+      "happy smile",
+      "looking away",
+      "off-camera gaze",
+      "morning",
+      "forest creek",
+      "bamboo canopy",
+      "sunbeams",
+      "mossy boulder",
+      "water droplets",
+      "river pebbles",
+      "clear water",
+      "ripples",
+      "summer day",
+      "warm sunlight",
+      "cool emerald shadow",
+      "warm cool contrast",
+      "refreshing",
       "energetic",
-      "smile",
-      "sunlight",
-      "dappled sunlight"
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Nozomi Sumizome splashing pure mountain spring water enthusiastically toward the viewer with cupped hands. She wears a charming azure-blue yukata-wrap swimdress patterned with blooming morning glories and cheerful ruffled skirts. Droplets sparkle in midair like diamonds against the dappled woodland sunbeams as her eyes crinkle with genuine laughter.",
-    "animaCaption": "Nozomi Sumizome splashing pure mountain spring water enthusiastically toward the viewer with cupped hands. She wears a charming azure-blue yukata-wrap swimdress patterned with blooming morning glories and cheerful ruffled skirts.",
+    "promptProse": "She crouches lightly atop smooth wet river stones, cupping both hands together to scoop shimmering clear stream water and gently lifting her laughing face toward the sparkling splash on the right. High overhead, sunlit emerald bamboo leaves filter bright morning rays into dancing dappled forest shade. To the mid-right, a large mossy granite boulder anchors the quiet edge of the shallow woodland pool. Lower right features suspended bright water droplets hovering above gleaming river pebbles under rippling clear current. Warm golden morning sunbeams contrast with cool emerald stream shadows in vertical candid framing with a shallow depth of field.",
+    "animaCaption": "She crouches cheerfully beside a crystal-clear mountain stream, scooping shimmering cold water in both cupped hands while laughing softly toward sparkling droplets dancing to the right. Overhead, lush emerald bamboo branches cast dappled morning sunlight down across dark mossy granite boulders on the right bank. Submerged smooth river stones gleam brightly beneath brisk clear ripples below. Warm sun-dappled highlights balance cool shaded teal water throughout the quiet glen. Vertical candid framing with shallow depth of field and softly blurred background.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit green bamboo canopy overarching the forest stream",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "moss-covered granite boulder rising along the right bank",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "sparkling water droplets suspended above clear ripples",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth submerged river pebbles glowing under sunlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

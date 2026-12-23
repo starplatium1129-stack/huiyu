@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_recording_desk_climax",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1844,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yamada_ryo_r18_recording_desk_climax",
     "characterId": "yamada_ryo",
@@ -21,35 +21,38 @@
     "timeOfDay": "深夜",
     "mood": "极度绝顶",
     "lighting": "调音台LED指示灯五彩微光与微弱顶射暖光",
-    "camera": "wide cinematic studio framing behind the glowing mixing console and acoustic foam walls",
+    "camera": "竖屏居中霓虹暗调抓拍，调音台微光映照闭目沉思侧颜",
     "promptTokens": [
-      "recording studio",
-      "mixing console",
-      "glowing faders",
-      "swivel studio chair",
-      "reclining pose",
-      "hands on armrests",
-      "closed eyes",
-      "tilted head",
-      "absorbed expression",
-      "acoustic foam wall",
-      "dual monitors",
-      "cyan screen glow",
-      "amber indicators",
-      "audio cables",
-      "soundproof glass window",
-      "vocal booth",
-      "wide studio framing",
-      "moody lighting",
-      "deep shadows",
-      "shallow depth of field",
-      "nocturnal calm",
+      "vertical composition",
       "photo background",
-      "detailed equipment",
-      "cinematic contrast",
-      "emerald accents",
-      "hypnotic atmosphere",
-      "crisp reflections"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "recording studio",
+      "late night",
+      "mixing console",
+      "faders",
+      "tiny led lights",
+      "swivel chair",
+      "soundproof window",
+      "acoustic baffles",
+      "violet neon",
+      "dark booth",
+      "leaning back",
+      "eyes closed",
+      "relaxed hands",
+      "immersed calm",
+      "cool neon glow",
+      "deep studio shadow",
+      "shallow depth of field",
+      "moody music",
+      "soft bokeh",
+      "candid framing",
+      "sleek gear",
+      "quiet resonance",
+      "night session",
+      "no text"
     ],
     "sceneTags": [
       "recording_studio",
@@ -68,49 +71,49 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "Inside a soundproof recording control room deep at night, rows of glowing amber and emerald fader lights shimmer across a sweeping mixing console. She leans deeply back into a cushioned swivel studio chair, resting her palms lazily along the curved armrests while tilting her head slightly upward. Her eyes drift gently closed in quiet absorption as soft cyan reflections wash across her serene profile from the dual monitor screens. Thick acoustic foam panels, tangled braided audio cables, and the dark glass window facing the empty vocal booth recede into shadow behind her. Rich moody contrast between glowing console indicators and dark studio walls evokes hypnotic nocturnal focus.",
+    "promptProse": "She sinks deeply into a cushioned studio swivel chair leaning slightly back with both hands resting calmly along padded armrests, eyes peacefully shut as she absorbs lingering musical resonance silently. Towering overhead, thick angled glass separates the dim control room from soft violet and magenta neon glow spilling calmly inside the recording booth. Minimal acoustic baffles soften both margins neatly into quiet nocturnal depth. Along the lower edge, intricate mixing console faders gleam cleanly with rows of tiny turquoise and amber indicator LEDs. Moody cyberpunk-tinted neon highlights balance deep dark studio shadows in an atmospheric vertical perspective with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Rows of glowing console LEDs illuminate a dark quiet recording studio control room late at night. She reclines comfortably in a padded swivel chair before the sweeping mixing desk, resting her hands softly along the chair edges. With eyes peacefully closed and head tilted gently upward, she breathes calmly in the hushed glow of twin monitors. Textured acoustic foam panels, analog rack units, and the soundproof glass partition frame the shadowy backdrop. Subtle cyan and amber console lights give the nocturnal studio crisp atmospheric depth.",
+    "animaCaption": "She leans calmly back inside a padded swivel chair before a quiet recording studio console late at night, hands draped effortlessly over the armrests with eyes peacefully closed inside lingering musical silence. Soft violet neon glows gently across the angled glass control window overhead. Detailed console faders lit by tiny colored LEDs anchor the lower foreground cleanly. Moody neon glow mixes smoothly with deep dark acoustics across the silent control room in a serene vertical portrait with gentle blurred background.",
     "nsfwTokens": [
       "nipples",
       "pussy"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wide analog mixing console glowing with amber and green LEDs",
+        "caption": "angled soundproof studio window lit dimly by purple neon glow",
         "bbox": [
-          0.56,
+          0.01,
           0.04,
-          0.96,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "dual studio monitor displays casting soft cyan glow",
+        "caption": "sleek mixing console faders glowing with tiny colored LEDs",
         "bbox": [
-          0.16,
-          0.64,
-          0.5,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "textured dark acoustic foam wall beside booth window",
+        "caption": "cushioned dark leather studio chair armrest resting in shadow",
         "bbox": [
-          0.02,
-          0.02,
-          0.54,
-          0.38
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

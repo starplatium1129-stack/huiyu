@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_after_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 868,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "蜷坐在休息角柔软布艺沙发一隅，双手小心捧着冒着白气的陶瓷马克杯，目光放松落在袅袅热气与窗外夜色上。",
+    "action": "蜷坐在休息角柔软布艺沙发一隅，双手小心捧着冒着白气的陶瓷马克杯，目光放松落在袅袅热气与窗外夜色上",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "warm lounge framing captured diagonally past the wooden coffee table and drooping pendant lamp",
+    "camera": "暖调休息角斜侧竖屏抓拍，越过木茶几与垂落吊灯取景",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,35 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "after_bath_hoodie",
-    "promptProse": "She curls snugly into the corner of a deep fabric sofa inside a closed dessert shop lounge after hours. Both hands cradle a warm stoneware mug close to her chest as soft wisps of cocoa steam curl gracefully upward. Her gaze lowers calmly over the steaming rim toward the dim reflection along the polished timber coffee table. Outside the wide shopfront glass, quiet indigo streetlights glimmer against soft night drizzle while a single warm pendant lamp lights the wooden chairs and bakery shelves behind her. Muted cocoa browns, soft amber light, and cozy shadows create a restful late-night haven.",
+    "promptProse": "She curls comfortably into the soft corner of a fabric sofa, cradling a steaming ceramic mug carefully between both palms while her relaxed gaze follows rising wisps off-camera toward the dark window. Above her hangs a low frosted-glass pendant lamp casting a quiet golden dome against dimmed cafe ceiling tiles. In the lower left stands a smooth walnut coffee table holding a small folded linen napkin beside a ceramic saucer. Across the lower right spread soft textured oatmeal sofa cushions illuminated faintly by cool midnight blue glass outside. Warm amber cafe lighting balances hushed night shadows in a vertical candid angle shaped by shallow depth of field.",
     "promptTokens": [
-      "bakery lounge",
-      "after hours",
+      "1girl",
+      "solo",
+      "curled up",
+      "holding mug",
+      "steaming cocoa",
+      "looking away",
+      "relaxed expression",
+      "cozy cafe lounge",
       "fabric sofa",
-      "curled pose",
-      "stoneware mug",
-      "hot cocoa",
+      "oatmeal cushions",
+      "ceramic mug",
       "rising steam",
-      "cradled hands",
-      "lowered gaze",
-      "calm expression",
       "pendant lamp",
-      "timber table",
-      "display case",
-      "shop window",
-      "indigo streetlights",
-      "rain-dusted glass",
-      "wooden chairs",
-      "warm amber",
-      "cocoa browns",
-      "cozy shadows",
-      "diagonal framing",
-      "restful mood",
-      "late night",
-      "soft depth",
-      "intimate warmth"
+      "frosted glass shade",
+      "walnut coffee table",
+      "ceramic saucer",
+      "folded napkin",
+      "night window",
+      "warm tungsten light",
+      "cool twilight blue",
+      "after closing",
+      "quiet evening",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient glow",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cafe",
@@ -72,39 +77,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "杏山和纱 · 打烊后的热可可时光",
-    "animaCaption": "She curls comfortably on a soft sofa inside a quiet closed bakery lounge, cradling a steaming stoneware mug in both hands. Delicate cocoa steam rises past her relaxed face as her gaze settles calmly downward. A low amber pendant lamp casts warm pools across the timber coffee table, tucked chairs, and empty glass display case. Dim indigo streetlights shine softly through the rain-dusted shop window in the background. Warm brown tones and hushed shadows evoke comforting after-hours calm.",
+    "animaCaption": "Curled peacefully in the corner of a plush fabric sofa after closing time, she holds a steaming ceramic mug while watching the rising vapor drift toward the night window. A soft frosted-glass pendant lamp glows warmly below the quiet cafe ceiling. A walnut coffee table anchors the lower left across textured sofa cushions softened by cool evening light. Cozy golden tungsten illumination balances deep twilight blue in a vertical candid frame with shallow focus across the natural vertical scene.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "stoneware mug",
+        "caption": "a frosted-glass pendant lamp glowing softly beneath dimmed ceiling tiles",
         "bbox": [
-          0.5,
-          0.42,
-          0.66,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "pendant lamp",
+        "caption": "a smooth walnut coffee table holding a small ceramic saucer",
         "bbox": [
-          0.08,
-          0.58,
-          0.3,
-          0.78
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "display case",
+        "caption": "textured oatmeal fabric sofa cushions brushed by cool window light",
         "bbox": [
-          0.24,
-          0.06,
-          0.68,
-          0.32
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

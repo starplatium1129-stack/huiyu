@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1717,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "maomao_r18_b9_03",
     "title": "猫猫 · 黄昏药柜抽屉前的微慌整理",
@@ -12,10 +12,10 @@
     "characterId": "maomao",
     "description": "黄昏时的太医院药房木香弥漫，斜阳将百子柜抽屉染成暗金暖色，她俯身撑在药柜台面上，回头侧望卡住的木抽屉与药纸，神情专注又略带懊恼。",
     "location": "太医院黄昏百子药柜台面前",
-    "action": "倾身俯靠在厚重药柜台面上，一手稳撑木台边缘，另一手小心翼翼地轻拉卡住的黄铜抽屉拉环，目光偏望抽屉缝隙",
+    "action": "倾身俯靠在厚重药柜台面上，一手稳撑木台边缘，另一手小心翼翼轻拉卡住的黄铜抽屉拉环，目光偏望抽屉缝隙",
     "timeOfDay": "黄昏",
     "lighting": "夕阳余晖自格栅高窗斜切而下，照亮飞扬药尘与古旧黄铜拉环的温润反光",
-    "camera": "略低机位的侧面四分之三广角，突出百子柜整面木格纵深",
+    "camera": "竖屏略低斜侧视角抓拍，突出百子柜整面木格纵向纵深",
     "mood": "生动、生活化、古色古香中透出轻喜剧感",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,36 +30,38 @@
       "stuck_clothes",
       "clothes_pull"
     ],
-    "promptProse": "She leans awkwardly over the worn timber counter beside the towering apothecary cabinet, steadying one palm on the smooth wood while carefully tugging a slightly jammed brass drawer pull and looking to the side at the stuck seam. Ceramic mortar bowls, tied paper packets of dried roots, and a wooden abacus occupy the middle ledge. Loose dried chrysanthemum petals, spilled herbal powder, and a small bamboo brush scatter across the workspace corner. On the left, neatly labeled dark medicine drawers rise tightly from floor to ceiling; on the right, a slatted wooden window opens onto amber dusk shadows in the quiet courtyard. Low golden sunset pours across floating herbal dust as warm rim light catches the brass handles in a low-angle three-quarter candid wide shot with rich depth of field.",
+    "promptProse": "She leans attentively over the heavy worn apothecary counter, bracing one hand squarely along the rounded wood lip while her opposite fingers carefully tug a jammed brass drawer ring, gazing sideways into the narrow opening. Soaring overhead, endless neat grids of darkened wood medicine drawers rise vertically toward dusty ceiling rafters lit by slanting golden dusk rays. Along the left side, golden afternoon dust motes drift gently across carved ink-brushed drawer labels glistening softly in warm sunlight. Down along the foreground counter rest a weathered porcelain mortar and a neatly rolled parchment recipe scroll awaiting sorting. Warm sunset honey light cuts boldly across deep cool timber shadows in a crisp vertical candid angle defined by refined shallow depth of field.",
     "promptTokens": [
-      "leaning over counter",
-      "tugging drawer pull",
-      "looking to the side",
-      "apothecary cabinet",
-      "brass drawer handles",
-      "worn timber counter",
-      "ceramic mortar",
-      "paper herb packets",
-      "wooden abacus",
-      "dried chrysanthemums",
-      "spilled herbal powder",
-      "bamboo brush",
-      "labeled wood drawers",
-      "slatted wooden window",
-      "courtyard dusk",
-      "amber sunset",
-      "golden light beams",
-      "warm rim light",
-      "deep wood shadows",
-      "drifting herb dust",
-      "ancient pharmacy",
-      "textured wood grain",
-      "warm palette",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic composition"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning forward",
+      "apothecary counter",
+      "pulling drawer",
+      "looking away",
+      "brass ring",
+      "medicine cabinet",
+      "sunset rays",
+      "dust motes",
+      "dusk",
+      "wooden drawers",
+      "porcelain mortar",
+      "parchment scroll",
+      "clinic interior",
+      "warm golden light",
+      "cool deep shadows",
+      "shallow depth of field",
+      "soft bokeh",
+      "curious expression",
+      "classical china",
+      "low angle",
+      "candid framing",
+      "textured wood",
+      "evening atmosphere",
+      "high contrast",
+      "detailed grid"
     ],
     "negativeTokens": [
       "extra arms",
@@ -67,7 +69,7 @@
       "disconnected limb",
       "floating hand"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,40 +82,49 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans over the worn timber counter beside the apothecary cabinet, tugging a jammed brass drawer handle while looking to the side at the stuck seam. Ceramic mortars, tied herb packets, and a wooden abacus crowd the ledge. Dried chrysanthemum petals, spilled powder, and a bamboo brush scatter across the corner. Towering labeled medicine drawers fill the left, while a slatted window glows with dusk on the right. Golden sunset illuminates drifting dust in a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She leans intently forward over a heavy wooden clinic counter, steadying one palm on the rim while carefully tugging a stubborn brass pull ring on a narrow apothecary drawer. Towering dark grids of medicine drawers rise vertically overhead illuminated by slanting amber dusk rays. To the left drift sunlit dust motes above a worn porcelain mortar and a rolled parchment scroll along the wooden tabletop. Warm twilight gold offsets cool shadowed cabinetry in a lively vertical candid scene with gentle shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.35,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden apothecary cabinet with brass pulls",
+        "caption": "towering grid of medicine drawers",
         "bbox": [
-          0.06,
-          0.04,
-          0.88,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic mortar and tied paper herb packets",
+        "caption": "sunlit vintage brass drawer pull",
         "bbox": [
-          0.58,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered porcelain grinding mortar",
+        "bbox": [
           0.66,
-          0.8,
-          0.88
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "wooden abacus resting near edge of counter",
+        "caption": "rolled parchment scroll counter",
         "bbox": [
-          0.76,
-          0.68,
-          0.92,
-          0.86
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

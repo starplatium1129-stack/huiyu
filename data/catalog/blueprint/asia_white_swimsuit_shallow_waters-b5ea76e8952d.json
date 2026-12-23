@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_white_swimsuit_shallow_waters",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2769,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "asia_white_swimsuit_shallow_waters",
     "characterId": "asia_argento",
@@ -64,7 +64,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "woven reed basket and clear water bottle on wet white sand",
+        "caption": "woven reed basket",
         "bbox": [
           0.62,
           0.04,

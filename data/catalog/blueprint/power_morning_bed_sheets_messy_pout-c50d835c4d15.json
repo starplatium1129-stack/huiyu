@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_morning_bed_sheets_messy_pout",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2690,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "power_morning_bed_sheets_messy_pout",
     "characterId": "power",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "juice carton and tipped alarm clock on crate",
+        "caption": "juice carton",
         "bbox": [
           0.54,
           0.72,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "stacked comic books and empty soda cans",
+        "caption": "stacked comic books",
         "bbox": [
           0.7,
           0.04,

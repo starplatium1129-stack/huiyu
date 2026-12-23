@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3117,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pramanix_arknights_lingerie_whisper",
     "characterId": "pramanix_arknights",
@@ -14,7 +14,7 @@
     "location": "银质香炉轻烟袅袅的神殿暖阁",
     "timeOfDay": "风雪封山之夜",
     "lighting": "室内暖黄炉火与纸灯微光映照银香炉，窗外幽蓝雪夜光透入冷冽反差",
-    "camera": "略高斜侧广角构图，透过前景银质香炉与细烟虚化取景",
+    "camera": "竖屏略高斜侧抓拍，透过前景银质香炉与细烟虚化取景",
     "mood": "圣洁、静谧、卸下重担、温柔",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "风雪封山的夜晚，神龛后侧暖阁内银质香炉升起细细熏香，她跪坐在柔软皮毯上，双臂环抱温暖软枕，安静望向窗外飘雪。",
     "outfitId": "sanctuary_fur_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,38 +39,40 @@
       "eye_level"
     ],
     "promptTokens": [
-      "kneeling on rug",
-      "holding cushion",
-      "looking out window",
-      "off-camera gaze",
-      "shrine alcove",
-      "cream rug",
-      "silver incense burner",
-      "curling smoke",
-      "floor lantern",
-      "prayer bell",
-      "velvet mat",
-      "folded soft blanket",
-      "herbal teacup",
-      "parchment scrolls",
-      "lattice window",
-      "frost rimmed glass",
-      "wind chimes",
-      "swirling snowflakes",
-      "cedar screens",
-      "gilded pillars",
+      "1girl",
+      "solo",
+      "kneeling",
+      "hugging pillow",
+      "listening",
+      "looking away",
+      "serene",
+      "calm",
+      "indoor",
+      "sanctuary",
+      "winter",
+      "snowy night",
+      "falling snow",
+      "lattice screen",
+      "silver censer",
+      "incense smoke",
+      "ivory blanket",
+      "warm timber",
+      "wind chime",
+      "tranquil",
+      "sacred",
+      "cool silver",
       "amber glow",
-      "glacial snowlight",
-      "warm cool contrast",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "cinematic lighting"
+      "quiet mood",
+      "soft mist",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels peacefully on a thick cream fur-textured rug inside a secluded timber shrine alcove, embracing a soft cushion close while gazing quietly away toward swirling snowflakes outside a lattice window. In the foreground stand an ornate silver incense burner releasing delicate curling ribbons of smoke, a warm glowing floor lantern, and a carved wooden prayer bell resting on a velvet mat. Serene evening clutter gathers beside her with a folded soft blanket near her feet, a small teacup of steaming herbal tea, and a stack of bound parchment scrolls. To the left sits the dark frost-rimmed window framed by dangling metallic wind chimes, while gilded shrine pillars and shadowed cedar screens recede into the right background. Intimate warm amber lantern glow clashes softly against glacial midnight snowlight as fine smoke drifts across the frame from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She kneels on a thick cream rug inside a secluded shrine alcove, holding a soft cushion while looking away at snowflakes outside a lattice window. A silver incense burner emitting fine smoke, a glowing floor lantern, and a carved bell sit in the foreground. A folded soft blanket near her feet, a teacup of herbal tea, and parchment scrolls add quiet detail. Frost-rimmed glass and dangling wind chimes frame the left while cedar screens and pillars recede into the right background. Warm amber lantern light meets glacial blue snowlight with drifting smoke in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels quietly across a thick white sanctuary blanket, folding both arms softly around a plump cushion while tilting her head to listen to wind chimes beyond the snowy night. High above, dark lattice sanctuary windows frame silent curtains of crisp falling snow floating softly across deep blue twilight. At the lower left, a carved silver incense censer releases fragile ribbons of translucent pale smoke drifting lazily upward. At the lower right, lush ivory bedding rests warmly across smooth timber flooring bathed faintly by quiet lamp amber. Cool silver snowlight balances gentle golden candle haze in a hushed vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She kneels calmly on a thick pale blanket inside a quiet temple chamber, embracing a soft pillow gently while listening peacefully toward falling snow outside the lattice windows. Drifting indigo snowfall shimmers gently beyond dark sanctuary screens overhead. A carved silver incense burner releases faint smoke at bottom left beside lush ivory bedding on the right. Cool wintry blue light softens warm interior amber in a serene vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "white slip dress",
       "sheer nightgown",
@@ -84,36 +86,36 @@
     "nsfwProse": "She wears a translucent silver-white silk slip dress edged with soft white fur trim along the neckline and hem, plus a small silver bell ribbon tied at her ankle.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.86,
-      0.7
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "silver incense burner emitting delicate smoke",
+        "caption": "tall snow-rimmed sanctuary lattice screens revealing drifting indigo snowfall",
         "bbox": [
-          0.56,
+          0.01,
           0.04,
-          0.88,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "frost-rimmed lattice window with falling snow",
+        "caption": "an ornate silver incense burner trailing delicate wisps of pale smoke",
         "bbox": [
-          0.04,
-          0.02,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a plush ivory fur-textured blanket spread smoothly across warm timber flooring",
+        "bbox": [
+          0.83,
           0.52,
-          0.26
-        ]
-      },
-      {
-        "caption": "glowing floor lantern and prayer bell",
-        "bbox": [
-          0.5,
-          0.72,
-          0.86,
-          0.94
+          0.99,
+          0.97
         ]
       }
     ]

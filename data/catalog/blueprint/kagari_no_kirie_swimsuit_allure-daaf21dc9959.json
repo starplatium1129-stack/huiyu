@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kagari_no_kirie_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3487,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kagari_no_kirie_swimsuit_allure",
     "characterId": "kagari_no_kirie",
@@ -14,7 +14,7 @@
     "location": "月夜静谧的黑礁海蚀潮池与沙洲",
     "timeOfDay": "盛夏月夜",
     "lighting": "清冷幽邃的银白高空满月直射平滑潮池水面，泛起如同水银镜面般的纯净反光，烟雾在冷光中缭绕如梦",
-    "camera": "low serene wide framing, ethereal moonlight and sea mist",
+    "camera": "竖屏低角度静谧视角，突出月光海雾与水面银波",
     "mood": "凄美空灵、超脱凡世的幽艳与永恒岁月的寂寥",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜海的潮水平息在黑礁石围成的天然水镜里。雾枝半跪在水边，朱黑相间的和风泳衣与如墨长发铺散在岩石上，雪白肌肤在皎洁月华下泛着玉石般的微光。她轻吐出一缕薄如蝉翼的青白烟雾，赤红双瞳注视着水底游动的银鱼，唇角泛起若有若无的缥缈浅笑——「凡人的盛夏如此喧嚣短暂，唯有这月夜下的退潮之水，还能保留几分永恒的清凉。……坐到妾身身边来吧。这万华镜中倒映的海景，若是少了你，终究只是一场虚妄。」",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,70 +37,83 @@
       "ethereal_pale_skin"
     ],
     "promptTokens": [
-      "secluded tide pool",
-      "black volcanic rocks",
-      "half kneeling pose",
-      "antique brass lantern",
-      "golden lantern glow",
-      "silver moonlight",
-      "mirror water reflection",
-      "sideways downward gaze",
-      "ethereal expression",
-      "delicate sea mist",
-      "crescent sandbar",
-      "starlit indigo sky",
-      "distant rock arch",
-      "wet basalt edge",
-      "nocturnal stillness",
-      "quiet mystery",
-      "cool blue shadows",
-      "amber accent light",
-      "serene wide framing",
-      "low angle",
-      "glassy water surface",
-      "lunar shimmer",
-      "austere beauty",
-      "calm reflections",
-      "shallow depth",
-      "hushed atmosphere"
+      "1girl",
+      "solo",
+      "kneeling",
+      "outdoor",
+      "night",
+      "moonlight",
+      "tide pool",
+      "coast",
+      "black rock",
+      "wet stone",
+      "brass lantern",
+      "holding lantern",
+      "looking down",
+      "ethereal",
+      "pensive",
+      "crescent moon",
+      "sea mist",
+      "basalt stacks",
+      "water reflection",
+      "calm sea",
+      "midnight blue",
+      "silver glow",
+      "amber lantern",
+      "quiet",
+      "dreamy",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Kneeling on one knee at the quiet dark edge of a secluded tide pool ringed by weathered black sea rock, she rests one hand lightly on damp volcanic stone. Her other hand lifts an antique brass pocket lantern near the calm mirror-like water, scattering tiny flecks of warm gold against cool silver moonlight. Lowering her gaze gracefully sideways into the shimmering pool surface, she maintains a serene, otherworldly expression wrapped in hushed stillness. Delicate sea mist curls across the glassy pool and pale crescent sandbar, blurring distant cliff arches under a vast starlit indigo sky. The austere contrast of silver water and single brass ember creates quiet nocturnal enchantment.",
-    "animaCaption": "She kneels softly beside a secluded black-rock tide pool glowing beneath clear silver moonlight. Balancing on one knee, she holds an antique brass lantern low over the calm glassy water where golden ripples mingle with lunar reflections. Gazing sideways down into the mirror-like pool, she wears a pale, ethereal expression wrapped in hushed mystery. Delicate sea mist hugs the dark volcanic basin and distant crescent sandbar beneath an expansive starlit sky. The serene wide framing emphasizes stillness, cool lunar shadows, and luminous water reflection.",
+    "promptProse": "She kneels half-turned along a damp coastal ledge, gently cradling an aged brass lantern in her fingertips while gazing down at the trembling moon reflection in quiet wonder. Far overhead, a sharp crescent moon hangs behind drifting veils of silver mist above the horizon. To her left, dark jagged basalt sea stacks emerge silently from midnight swells near the softly glowing lantern frame. Below her, mirror-still tide pool water captures rippled streaks of pearl and slate reflection along smooth black pebbles. Icy moonlight contrasts the lantern's tiny amber heart in an ethereal vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She rests half-kneeling beside a calm rocky tide pool under the night sky, delicately balancing an antique brass lantern while staring thoughtfully into shimmering water reflections. A crisp thin crescent moon glows softly through pale blue sea mist high overhead. Wet basalt sea stacks anchor the left silhouette above a glassy dark pool lined with glistening coastal stones. Cool silver moonlight balances delicate amber lantern glow in a serene vertical candid angle with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.88,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "calm black-rock tide pool mirroring silver moonlight",
+        "caption": "a crisp crescent moon drifting through thin indigo sea mist",
         "bbox": [
-          0.54,
-          0.02,
-          0.98,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "antique brass lantern glowing warmly above water",
+        "caption": "jagged wet basalt sea stacks rising from calm midnight swells",
         "bbox": [
-          0.42,
-          0.56,
-          0.6,
-          0.68
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "misty distant rock arch beneath starlit night sky",
+        "caption": "a weathered brass hand lantern glowing softly above damp stone",
         "bbox": [
-          0.06,
-          0.54,
-          0.42,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "mirror-calm dark tide pool water reflecting fractured silver moonlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

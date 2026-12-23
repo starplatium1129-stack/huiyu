@@ -1,55 +1,55 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_stationery_test",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2011,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_stationery_test",
     "title": "英梨梨 · 这支笔的线更细",
     "description": "放学后明亮的文具店试笔台前，她坐于圆凳上俯身画线比对针管笔，眼神专注挑剔。",
     "promptTokens": [
-      "stationery shop",
-      "test counter",
-      "sitting",
-      "leaning forward",
-      "looking down",
-      "fineliner pen",
-      "test paper",
-      "ink lines",
-      "acrylic trays",
-      "brass ruler",
-      "spiral pad",
-      "eraser shavings",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "stationery store",
+      "art shop",
+      "daytime",
       "wooden stool",
-      "pastel markers",
-      "sketchbook stacks",
-      "display racks",
-      "price stickers",
-      "glass window",
-      "street trees",
-      "afternoon light",
+      "leaning forward",
+      "holding pen",
+      "testing pen",
+      "fineliner",
+      "looking down",
+      "focused",
+      "paper pad",
+      "ink lines",
+      "colorful markers",
+      "display rack",
+      "oak counter",
       "track lighting",
-      "metallic glints",
-      "soft shadows",
-      "creative mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
+      "warm light",
+      "cool reflections",
+      "tidy",
+      "high angle",
       "candid",
-      "depth of field",
-      "photo background"
+      "shallow depth of field",
+      "indoors",
+      "creative",
+      "everyday"
     ],
-    "promptProse": "She sits on a compact wooden stool hunched slightly over a brightly lit stationery test counter, drawing crisp parallel ink strokes onto scrap paper while looking down critically at the fine tip. Spread before her stand clear acrylic trays crowded with numbered fineliners, a brass ruler gleaming beside sticky swatch tabs, and an open spiral pad speckled with test curls. Everyday shop details include stray rubber eraser shavings, a small woven basket holding clipped caps, and price stickers taped along timber edges near her feet. On the left, tiered display racks glow with pastel markers and sketchbook stacks, while on the right tall glass store windows overlook warm late-afternoon street trees. Crisp neutral track lighting contrasts softer shelf shadows as air conditioning gently lifts one corner of test paper, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She sits on a wooden stool over a bright stationery test counter, drawing fine ink lines onto test paper while looking down closely. Acrylic trays of fineliners, a brass ruler, and a spiral test pad crowd the surface. Tiny eraser shavings, a basket of spare caps, and shelf stickers add realistic detail. Colorful marker racks rise on the left while sunlit glass windows face street trees on the right. Crisp track lighting contrasts soft shelf shadows in a slightly elevated candid wide shot.",
-    "camera": "微高俯角三分之二侧面宽幅构图，展现满架色彩斑斓的文具",
-    "recommendedSize": "1536x960",
+    "promptProse": "She sits perched forward on a round wooden stool before the stationery counter, holding a slim black fineliner pen steadily while drawing delicate lines across test paper with focused eyes. High overhead inside the tidy shop, clean warm track lights brighten pale ceiling beams lining crisp rows of shelves. Along the middle left side, a tall vertical rack holds vibrant organized marker trays shimmering with pastel caps. Lower down near the left edge, the curled white paper test pad sits over smooth light oak wood streaked with fresh ink tests. Warm honey retail light balances cool crisp plastic shelf reflections in a slightly elevated vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She leans slightly forward on a wooden shop stool, carefully testing a fine black ink pen across a white scratch pad while looking down to compare line widths. Overhead, bright warm track lighting illuminates the clean stationery ceiling. To the left, colorful shelves of stacked markers rise above the oak testing counter lined with ink-marked paper below. Bright warm retail lighting keeps shadows crisp and inviting in a vertical candid angle with shallow depth of field. Neat rows of pastel supplies soften behind her, capturing the quiet joy of a small creative errand.",
+    "camera": "微高俯角三分之二侧面竖屏构图，展现满架色彩斑斓的文具。",
+    "recommendedSize": "1024x1536",
     "lighting": "店铺暖白射灯聚焦在试写纸面与透明笔筒上，金属笔夹闪烁清亮高光",
     "location": "文具店木质试笔台前",
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "school_blazer",
-    "action": "坐在圆木高凳上微倾身体，手持黑色针管笔在试写纸上细致划出线条，垂眼比对粗细",
+    "action": "坐在圆木高凳上微倾身体，手持黑色针管笔在试写纸上细致划出线条，垂眼比对粗细。",
     "timeOfDay": "放学后",
     "mood": "认真、细致、带着创作小执念的放学后时光",
     "category": "日常相处",
@@ -72,37 +72,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "clear acrylic trays filled with numbered fineliner pens",
+        "caption": "warm track lighting illuminating neat stationery shop signage",
         "bbox": [
-          0.46,
-          0.08,
-          0.68,
-          0.32
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open test paper sheet marked with fine ink strokes",
+        "caption": "colorful vertical pen display rack stacked neatly with markers",
         "bbox": [
-          0.58,
-          0.62,
-          0.78,
-          0.84
-        ]
-      },
-      {
-        "caption": "tiered store shelves displaying pastel markers and sketchbooks",
-        "bbox": [
-          0.1,
-          0.04,
-          0.42,
+          0.21,
+          0.01,
+          0.64,
           0.28
+        ]
+      },
+      {
+        "caption": "white paper test pad covered in fine ink test strokes",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth light oak wooden counter gleaming in bright light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_archive_ledger",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 531,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "端坐在皮质转椅上微微倾身，一手按住厚重档案账册的纸页，一手执黑色钢笔在空白栏细致批注。",
-    "camera": "Elevated three-quarter framing down the quiet aisle of towering metal archive shelves, cool green banker-lamp illumination pooling cleanly across the ledger desk.",
+    "action": "端坐在皮质转椅上微微倾身，一手按住厚重档案账册的纸页，一手执黑色钢笔在空白栏细致批注",
+    "camera": "竖屏略高斜侧视角，沿高耸金属档案架拉出冷静纵深",
     "category": "泰拉日常",
     "characterId": "kaltsit_arknights",
     "coverageTags": [
@@ -22,38 +22,40 @@
       "readable records"
     ],
     "outfitId": "victorian_traveler_coat",
-    "promptProse": "Seated upright yet slightly leaned forward in a high-backed swivel chair, she rests one palm gently across the stiff edge of an open hardcover archive ledger. Her right hand glides a slender dark fountain pen across crisp ruled columns, annotating rows of neatly indexed entries with calm precision. Cool mint-toned light from a shaded desk lamp illuminates her pale silver-green hair, pointed feline ears, and the sharp line of her downward gaze. Towering steel filing stacks fade into deep slate shadows behind her, crammed with labeled document boxes, bound dossiers, and rolled schematic tubes. Absolute nocturnal silence hangs across the archive hall, broken only by the steady scratch of ink on thick paper.",
+    "promptProse": "She sits upright in a leather swivel chair leaning slightly forward, pinning down the crisp page of a heavy ledger while guiding a black fountain pen delicately across neat margin lines. Far above, multi-tier steel archive shelves ascend endlessly into shadowy industrial rafters under muted night silence. To her right, a glowing emerald glass banker lamp casts precise cool pools over neatly labeled stacks of archival volumes. Below her, a long slate-gray desk surface holds clean crisp edges softened only by subtle dust motes in the light cone. Cool clinical green lamp light offsets deep charcoal room shadows in a focused vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "archive room",
-      "late night",
-      "seated pose",
+      "1girl",
+      "solo",
+      "sitting",
       "leaning forward",
-      "open ledger",
+      "writing",
       "fountain pen",
-      "writing annotations",
-      "feline ears",
-      "silver-green hair",
-      "downward gaze",
-      "calm expression",
+      "ledger",
+      "archive",
+      "library",
+      "indoor",
+      "night",
+      "late night",
+      "focused",
+      "serious",
+      "looking down",
+      "steel shelves",
+      "bookshelf",
       "banker lamp",
-      "cool green light",
-      "steel filing shelves",
-      "document boxes",
-      "bound dossiers",
-      "rolled schematics",
-      "wooden desk",
-      "slate shadows",
-      "quiet atmosphere",
-      "elevated three-quarter",
-      "crisp paper texture",
-      "ink lines",
-      "rim lighting",
-      "symmetrical shelves",
+      "green lamp",
+      "stacked books",
+      "slate table",
+      "swivel chair",
+      "cool lighting",
+      "industrial",
+      "charcoal shadow",
       "shallow depth of field",
-      "serious mood",
-      "anime illustration"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "archive",
       "desk_lamp",
@@ -63,40 +65,49 @@
     ],
     "timeOfDay": "夜晚",
     "title": "凯尔希 · 档案核录",
-    "animaCaption": "Seated at a heavy desk inside a quiet nocturnal archive room, she leans slightly forward over a thick open ledger. One palm steadies the ruled page while her right hand writes careful annotations with a dark fountain pen. A shaded banker lamp casts focused cool-toned light over her silver-green hair, feline ears, and lowered gaze. Towering steel shelves packed with labeled document boxes and bound dossiers recede into deep shadows behind her. Elevated three-quarter framing captures the hushed order of late-night cataloging.",
+    "animaCaption": "She sits composed at a quiet late-night archive desk, holding thick ledger pages steady with one palm while annotating carefully using a black fountain pen. Towering steel archive bookshelves climb neatly high into shadowed dark industrial overhead rafters. An emerald banker lamp and neat stacked volumes line the right side above a broad slate worktable below. Focused cool green illumination cuts crisp contrast against hushed dark aisles in a vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.32,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open ledger",
+        "caption": "towering steel archive shelves rising into dim industrial ceiling rafters",
         "bbox": [
-          0.6,
-          0.36,
-          0.84,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "banker lamp",
+        "caption": "an emerald glass banker lamp shedding crisp focused desk pools",
         "bbox": [
-          0.34,
-          0.16,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "neatly stacked thick archival ledgers stamped with catalog labels",
+        "bbox": [
           0.66,
-          0.34
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "filing shelves",
+        "caption": "a long slate-gray worktable marked with crisp shadow geometry",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

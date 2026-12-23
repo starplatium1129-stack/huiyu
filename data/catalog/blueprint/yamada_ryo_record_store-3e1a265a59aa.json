@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_record_store",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1830,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yamada_ryo_record_store",
     "characterId": "yamada_ryo",
@@ -79,28 +79,28 @@
       {
         "caption": "a waist-high wooden crate filled with vinyl album covers",
         "bbox": [
-          0.54,
-          0.14,
-          0.94,
-          0.64
+          0.51,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "vintage framed music posters lining a brick wall",
         "bbox": [
-          0.04,
-          0.02,
-          0.62,
+          0.03,
+          0.01,
+          0.49,
           0.26
         ]
       },
       {
         "caption": "a cluttered wooden counter with a turntable in back",
         "bbox": [
-          0.28,
-          0.7,
-          0.78,
-          0.98
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

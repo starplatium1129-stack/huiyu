@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_bedroom_soles_black_socks",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 352,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yui_r18_bedroom_soles_black_socks",
     "characterId": "yuigahama_yui",
@@ -21,38 +21,38 @@
       "pajamas",
       "window"
     ],
-    "promptProse": "Reclining comfortably across the sunlit bed beside the wide window, she props herself lightly against plump cushions while holding an open tin of butter cookies and looking down playfully inside. Crumbly golden biscuits nestle in crinkled paper cups inside the painted metal tin beside a tall frosted glass of iced tea. Nearby clutter includes a pastel throw blanket corner, a half-read paperback face down, and a small charging cable coiled near the bedpost. To the left, bright afternoon light beams past sheer white drapes onto pale wooden floorboards, while a framed wall poster and tidy study desk fill the right background. Airy sunlit highlights balance soft bedroom shadows as fine crumbs glint faintly on the tin lid in a candid angled shot.",
+    "promptProse": "She lounges comfortably on her side across windowside bedding with lightly bent knees, steadying an open metal cookie tin in both hands while chuckling softly down at the remaining golden butter biscuits. Above her, sheer white curtains glow brightly with warm afternoon sunlight drifting gently across calm bedroom walls. At the lower left, the pastel biscuit tin glints softly with tiny sugar crumbs tucked neatly inside its rim. At the lower right, plump rounded pillows tumble softly across smooth cream sheets soaked in crisp warm daylight. Bright golden afternoon sun balances gentle cool sheet shadows in a sweet vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sunny modern bedroom",
-      "photo background",
-      "reclining on bed",
-      "off-camera gaze",
-      "looking down at cookie tin",
-      "open metal cookie tin",
-      "golden butter biscuits",
-      "crinkled paper liners",
-      "frosted glass iced tea",
-      "plump bed cushions",
-      "face-down paperback",
-      "coiled charging cable",
-      "wide bedroom window",
-      "sheer white drapes",
-      "pale wooden floor",
-      "framed wall poster",
-      "tidy study desk",
-      "bright afternoon sunlight",
-      "soft indoor shadows",
-      "airy daylight glow",
-      "warm cozy mood",
-      "relaxed lazy energy",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "lying",
+      "reclining",
+      "bent knees",
+      "holding tin",
+      "cookie box",
+      "butter cookies",
+      "smiling",
+      "looking down",
+      "indoor",
+      "bedroom",
+      "afternoon",
+      "sunlight",
+      "white curtains",
+      "linen sheets",
+      "plush pillows",
+      "pastel tin",
+      "cozy",
+      "sweet",
+      "relaxed",
+      "warm light",
+      "cool shadow",
+      "slice of life",
+      "casual",
       "shallow depth of field",
-      "authentic teen room clutter",
-      "natural pastel palette",
-      "subtle crisp highlights",
-      "soft fabric bedding",
-      "peaceful home life",
-      "afternoon"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -65,48 +65,48 @@
     "action": "横卧在靠窗床褥上微屈双膝，双手扶住打开的金属曲奇盒低头轻笑看着剩余的黄油饼干",
     "timeOfDay": "午后",
     "lighting": "明媚温暖的午后窗光洒满床单与金属饼干盒，产生柔和漫反射",
-    "camera": "斜侧角近景抓拍，前景圆润抱枕与半开书本微微虚化",
+    "camera": "竖屏斜侧抓拍，前景圆润抱枕与半开书本微微虚化",
     "mood": "慵懒甜美、午后惬意",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She reclines lazily across the sunlit bed near the window, resting against soft cushions while looking down inside an open tin of butter cookies. Golden biscuits sit in crinkled paper liners beside a frosted glass of iced tea on the nearby tray. A face-down paperback book, folded blanket edge, and coiled charging cable scatter casually across the bed corner. Bright afternoon sun streams through sheer curtains on the left while a wall poster and tidy desk anchor the right background. Warm daylight fills the airy room against gentle corner shadows in a candid angled frame.",
+    "animaCaption": "She reclines playfully on a sunlit modern bedroom bed, holding an open pastel cookie tin lightly in both hands while smiling brightly downward at the crisp butter biscuits remaining inside. Bright golden afternoon sunlight filters cleanly through sheer white bedroom curtains high overhead. The opened tin anchors bottom left beside plump cream pillows across sunlit linens on the right. Warm honeyed daylight softens cool sheet folds in a cozy vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open painted metal tin filled with golden butter cookies on bed corner",
+        "caption": "sheer sunlit bedroom curtains fluttering brightly beside clear afternoon panes",
         "bbox": [
-          0.54,
-          0.48,
-          0.78,
-          0.72
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "frosted glass of iced tea and face-down paperback book on small tray",
+        "caption": "an opened pastel tin cookie box filled neatly with crisp butter cookies",
         "bbox": [
-          0.56,
-          0.74,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "sheer sunlit window drapes brightening pale bedroom floorboards",
-        "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.7,
-          0.24
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush rounded cotton pillows scattered softly across sunlit linen sheets",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

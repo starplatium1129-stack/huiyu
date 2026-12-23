@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_tea_and_draft",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2935,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pozyomka_arknights_tea_and_draft",
     "characterId": "pozyomka_arknights",
@@ -80,28 +80,28 @@
       {
         "caption": "clear glass teapot filled with amber tea sitting on a woven coaster",
         "bbox": [
-          0.58,
-          0.66,
-          0.86,
-          0.88
+          0.51,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "scattered cream draft pages with fountain pen and crossed-out ink notes",
+        "caption": "scattered cream draft pages with fountain pen",
         "bbox": [
-          0.64,
-          0.24,
-          0.9,
-          0.62
+          0.51,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "warm amber desk lamp glowing near rain-speckled night windowpane",
         "bbox": [
-          0.14,
-          0.05,
-          0.56,
-          0.26
+          0.03,
+          0.01,
+          0.49,
+          0.28
         ]
       }
     ]

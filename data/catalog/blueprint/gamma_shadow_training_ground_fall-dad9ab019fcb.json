@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_training_ground_fall",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2803,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "gamma_shadow_training_ground_fall",
     "characterId": "gamma_shadow",
@@ -71,7 +71,7 @@
         ]
       },
       {
-        "caption": "battered wooden sparring dummies and weapon rack",
+        "caption": "battered wooden sparring dummies",
         "bbox": [
           0.12,
           0.04,

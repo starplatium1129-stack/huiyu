@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_mansion_tea_reunion",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1982,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aozaki_aoko_mansion_tea_reunion",
     "characterId": "aozaki_aoko",
@@ -12,47 +12,49 @@
     "outfitId": "misaki_school_uniform",
     "category": "昔日回忆",
     "description": "典雅的维多利亚风洋馆客厅里，她倚坐在古董扶手椅上交叠双腿，双手端着冒热气的红茶瓷杯安静望向窗外庭院。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光柔和的维多利亚风格洋馆客厅",
     "action": "倚坐古董扶手椅交叠双腿，双手端着热红茶望向窗景",
     "timeOfDay": "day",
     "lighting": "午后天光透过拱形格栅窗柔和洒落，茶杯瓷釉与铜器泛出温润光泽",
-    "camera": "略高角度斜侧宽景，古典室内景深",
+    "camera": "竖构图平视略偏右的人像取景，左侧留出古典边桌与窗景纵深，浅景深烘托优雅午后",
     "mood": "典雅、怀旧、从容",
-    "promptProse": "She settles deeply into an antique tufted velvet armchair with her legs crossed, holding a steaming porcelain teacup and looking sideways out the garden window. A carved mahogany tea table displays a matching silver teapot, a two-tiered pastry stand, and a small cream pitcher in the midground. A tarnished teaspoon, scattered biscuit crumbs on a lace doily, and a folded linen napkin rest carelessly beside the saucer. High multipane windows framed by dark green drapes occupy the right background, while paneled wainscot walls and a grandfather clock stand on the left. Soft cream afternoon light contrasts gently with rich espresso shadows as delicate tea steam rises in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She settles gracefully back into a tufted antique armchair with her legs neatly crossed, holding a delicate porcelain teacup and saucer firmly with both hands while gazing pensively toward the sunlit garden window. Overhead, an ornate plaster ceiling rosette frames a subtle unlit antique brass chandelier against soft sunlit shadows. To the left, a tall mullioned window with delicate translucent trim spills soft filtered warmth across a round mahogany tea table holding a porcelain teapot. Underfoot, a patterned woven parlor rug rests cleanly across dark parquet timber boards with warm afternoon gleam. Soft golden parlor light plays against cool shadowed wallpaper in a poised vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting in armchair",
+      "1girl",
+      "solo",
+      "seated",
+      "antique armchair",
       "crossed legs",
       "holding teacup",
-      "looking out window",
+      "porcelain saucer",
+      "looking away",
       "off-camera gaze",
+      "composed smile",
+      "victorian parlor",
+      "afternoon",
+      "ceiling rosette",
+      "brass chandelier",
+      "mullioned window",
+      "sheer trim",
+      "mahogany table",
+      "porcelain teapot",
+      "woven rug",
+      "parquet floor",
+      "classic interior",
+      "filtered sunlight",
+      "cool wall shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "elegant calm",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "victorian living room",
-      "antique velvet armchair",
-      "porcelain teacup",
-      "curling tea steam",
-      "mahogany tea table",
-      "silver teapot",
-      "tiered pastry stand",
-      "cream pitcher",
-      "silver teaspoon",
-      "lace doily",
-      "linen napkin",
-      "multipane windows",
-      "dark green drapes",
-      "grandfather clock",
-      "wainscot wall panels",
-      "garden view",
-      "soft cream daylight",
-      "espresso shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "classic elegance",
-      "realistic interior"
+      "vertical composition"
     ],
-    "animaCaption": "She relaxes in an antique tufted armchair with crossed legs, cradling a warm porcelain teacup while looking sideways out the garden window. A carved mahogany tea table holds a silver teapot, a two-tier cake stand, and a cream pitcher. A silver teaspoon, a lace doily, and a folded linen cloth rest casually near the cup saucer. Tall multipane windows brighten the right background, while paneled walls and a grandfather clock anchor the left side. Soft afternoon daylight blends with deep walnut shadows as thin steam drifts upward in a slightly elevated candid wide shot.",
+    "animaCaption": "Relaxing effortlessly in a tufted antique armchair inside a Victorian parlor, she crosses her legs gracefully. Both hands hold a delicate porcelain teacup and saucer steadily as her thoughtful gaze drifts off-camera toward sunlit window panes. Above rises an ornate plaster ceiling molding holding a subtle antique chandelier above soft parlor wallpaper. To the left sit a tall bright window and a mahogany tea table with teapot over a patterned woven rug. Warm filtered sunlight contrasts softly against cool shadowed paneling under shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -69,36 +71,45 @@
       "side_angle"
     ],
     "mossCharacterBox": [
-      0.17,
-      0.29,
-      0.89,
-      0.67
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "carved mahogany tea table with silver teapot and cake stand",
+        "caption": "ornate plaster ceiling rosette cradling a subtle unlit antique brass chandelier",
         "bbox": [
-          0.56,
-          0.69,
-          0.94,
-          0.96
-        ]
-      },
-      {
-        "caption": "tall grandfather clock set against paneled left wall",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.82,
-          0.23
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "multipane garden window framed by dark drapes on upper right",
+        "caption": "tall sheer-trimmed mullioned window pouring soft filtered afternoon sunshine inward",
         "bbox": [
-          0.05,
-          0.7,
-          0.48,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "round mahogany tea table supporting a porcelain teapot cleanly atop a doily",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "patterned crimson-and-ivory woven parlor rug resting over dark parquet timber",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

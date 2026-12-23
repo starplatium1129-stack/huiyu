@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_window_light",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3034,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "specter_arknights_window_light",
     "characterId": "specter_arknights",
@@ -12,11 +12,11 @@
     "title": "幽灵鲨 · 雨夜窗边的煤油灯影",
     "category": "亲密时刻",
     "description": "夜晚细雨不断敲打玻璃，她背倚雕花木窗框安静坐在宽大窗台上，指尖轻触冰凉窗玻璃，侧首凝望窗外迷蒙夜雨与窗台摇曳的煤油灯影。",
-    "location": "休息室窗边",
+    "location": "休息室雕花木窗边",
     "action": "背倚雕花木窗框坐于宽大窗台，指尖轻触窗玻璃凝望夜雨与煤油灯",
     "timeOfDay": "夜晚",
     "lighting": "窗台煤油灯散发浓暖琥珀微光，与窗外清冷幽蓝雨夜形成鲜明光影对照",
-    "camera": "side-angled three-quarter candid wide shot across rain-streaked glass",
+    "camera": "竖屏窗侧斜角抓拍，雨痕玻璃与温暖煤油灯影相映成趣",
     "mood": "静谧、略带孤清、电影感十足的雨夜",
     "sceneTags": [
       "leaning against window",
@@ -27,41 +27,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "She sits tucked against a carved dark-wood window frame on a wide cushioned sill, gazing sideways out through rain-streaked glass while one fingertip traces a slow droplet. Right beside her glows a vintage brass kerosene lamp throwing warm golden arcs across a closed leather-bound book. Everyday cozy details include a small china saucer holding cooled tea, a folded soft blanket bunched behind her shoulder, and glistening condensation fog near the lower window corner. Heavy dark wood paneling and rain-beaded mullions anchor the left edge, while blurred blue night gardens and swaying wet branches vanish into the right exterior darkness. Warm flickering amber light opposes deep midnight blue as raindrops trail down the pane, framed from a side-angled three-quarter candid wide shot.",
-    "animaCaption": "She sits leaning against a carved wooden frame on a wide window sill, gazing sideways through rain-streaked glass as one finger touches a droplet. A vintage brass kerosene lamp glows brightly beside a closed leather-bound book. A china tea saucer, bunched soft blanket, and fogged lower glass complete the cozy nook. Dark paneling and wet mullions frame the left while blurred blue rain-swept trees fade right. Warm amber flame meets cool night blue in a side-angled three-quarter wide shot.",
+    "promptProse": "She sits perched back against a carved dark wooden window frame atop the broad sill, touching cool rain-misted glass softly with her fingertips while peering silently outward into stormy night rain illuminated dimly by a nearby kerosene lamp. Above her, tall arched timber panes catch countless sparkling silver droplets racing down into the dark midnight gloom. Flanking her left and right, heavily carved classical wooden casings echo warm flickering amber reflections radiating across the sill. Below the ledge base, dark weathered wooden floorboards mirror faint golden pools beside quiet shadows stretching across the room. Warm flickering kerosene orange contrasts sharply against cold indigo rain outside in an atmospheric vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She rests against a carved timber window frame on a wide sill during a rainy night, touching cool wet glass softly while peering out toward dark falling rain and glowing lamp reflections. Tall dark wooden panes glitter overhead with racing silver raindrops. Ornate timber window casings frame either edge above dark floorboards catching warm flickering amber light. Warm kerosene glow contrasts cold blue storm darkness in a moody vertical candid view softened by gentle shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "leaning against frame",
-      "looking out window",
-      "looking sideways",
+      "windowsill",
       "touching glass",
-      "rain-streaked window",
-      "carved wood frame",
-      "wide window sill",
-      "brass kerosene lamp",
-      "flickering flame",
-      "leather-bound book",
-      "china saucer",
-      "soft blanket",
-      "condensation fog",
-      "trailing raindrops",
-      "wood paneling",
-      "window mullions",
-      "wet branches",
-      "night garden",
-      "amber glow",
-      "midnight blue",
-      "warm-cool contrast",
-      "quiet lounge",
+      "looking away",
       "rainy night",
-      "side-angled view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "kerosene lamp",
+      "carved wood",
+      "raindrops",
+      "wet window",
+      "arched panes",
+      "stormy sky",
+      "amber glow",
+      "cool indigo rain",
+      "wooden floor",
+      "shallow depth of field",
+      "soft bokeh",
+      "moody atmosphere",
+      "quiet evening",
+      "classical interior",
+      "candid framing",
+      "warm contrast",
+      "reflective droplets",
+      "deep shadows",
+      "peaceful stillness",
+      "soft focus"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -69,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.88,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a vintage brass kerosene lamp casting warm amber light on a book",
+        "caption": "rain-covered arched wooden window",
         "bbox": [
-          0.46,
-          0.14,
-          0.82,
-          0.32
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "rain-streaked dark windowpanes overlooking blurred wet night branches",
+        "caption": "carved dark timber window casing",
         "bbox": [
-          0.04,
-          0.7,
-          0.68,
-          0.98
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "a folded soft blanket bunched along the wide cushioned window sill",
+        "caption": "warm flickering brass kerosene lamp",
         "bbox": [
-          0.62,
-          0.1,
-          0.88,
-          0.36
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark weathered wooden floorboard",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_sfw_backstage_pinwheels",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3525,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sparkle_hsr_sfw_backstage_pinwheels",
     "characterId": "sparkle_hsr",
@@ -13,10 +13,10 @@
     "category": "游园筹备",
     "description": "傍晚游园剧场后台微风穿堂，她半蹲在道具桌旁扶起彩色纸风车，眼神灵动看着风车飞转。",
     "location": "游园剧场的布景门与准备桌",
-    "action": "半蹲在敞开的木质布景门旁，一手稳住细长竹杆将彩纸风车竖进穿堂风里，侧眼笑看它飞快旋转",
+    "action": "半蹲在敞开的木质布景门旁，一手稳住细长竹杆将彩纸风车竖进穿堂风里，侧眼笑看它旋转",
     "timeOfDay": "傍晚",
     "lighting": "暖黄后台灯泡与门外夕阳余晖交织，将纸风车映得半透明鲜亮",
-    "camera": "略低的斜侧三分之二宽幅构图，门外彩灯与舞台通道层次丰富",
+    "camera": "竖屏略低斜侧抓拍，门外彩灯与舞台通道层次丰富",
     "mood": "俏皮、鲜活、充满游园筹备热闹气息的傍晚",
     "sceneTags": [
       "yukata",
@@ -32,44 +32,44 @@
       "side_angle",
       "cowboy_shot"
     ],
-    "promptProse": "She crouches playfully beside a half-open wooden backstage set door, steadying a slender bamboo stick to lift a bright paper pinwheel directly into the breeze glancing sideways at its spinning blades. On a table behind her sit lacquer paint pots, ribbon spools, brass scissors, and two festival masks. Realistic backstage clutter includes fine wood shavings clustered around sawhorses, coiled stage power cables taped cleanly across floorboards, and scattered paper scraps resting near her feet. On the left, heavy red velvet curtains hang softly near warm glowing makeup bulbs, while on the right the open doorway frames strung outdoor lanterns shimmering across pale dusk sky. Warm amber interior glow balances crisp purple twilight gusts as the spinning pinwheel blurs lightly, captured in a slightly low three-quarter candid wide shot with lively depth of field.",
-    "animaCaption": "She crouches by an open backstage set door, lifting a bright paper pinwheel into the breeze while glancing happily at its spinning blades. Lacquer paint pots, ribbon spools, scissors, and painted masks clutter a nearby preparation table. Wood shavings, taped stage cables, and paper scraps scatter near her feet. Velvet curtains glow warm on the left while outdoor dusk lanterns twinkle through the open door on the right. Warm amber bulbs balance twilight blue in a slightly low candid wide shot.",
+    "promptProse": "She crouches playfully beside the propped-open wooden stage door, steadying a slender bamboo stick vertically in one hand to catch the brisk backstage draft so a bright paper pinwheel spins happily, grinning sideways at its whirling colors. High above, tall painted wooden theater arches frame strings of glowing warm festival bulbs hanging down the shadowy hallway. Flanking her left and right, stacked painted plywood flats lean casually beside coiled stage rigging ropes and glowing marquee trim. Beneath her stance, scuffed dark stage floorboards catch scattered splashes of warm amber and crisp cyan corridor glow. Warm carnival marquee bulbs clash cheerfully against cool backstage shadows in a playful vertical candid perspective refined by gentle shallow depth of field.",
+    "animaCaption": "She squats cheerfully beside an open wooden theater stage door, holding a tall bamboo stick so a colorful paper pinwheel catches the indoor breeze while laughing sideways at its rapid spin. Strings of glowing warm festival lights hang overhead across tall painted backstage arches. Painted wooden scenery panels flank either side above worn dark theater floorboards reflecting amber bulb light. Warm backstage lanterns contrast cool corridor shadows in a lively vertical candid scene softened by subtle shallow depth of field.",
     "promptTokens": [
-      "theater backstage",
-      "evening",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "crouching",
-      "looking to the side",
-      "paper pinwheel",
+      "holding pinwheel",
       "bamboo stick",
-      "spinning blades",
-      "wooden door",
-      "worktable",
-      "paint pots",
-      "ribbon spool",
-      "brass scissors",
-      "festival masks",
-      "newsprint",
-      "wood shavings",
-      "stage cables",
-      "velvet curtains",
-      "makeup bulbs",
-      "outdoor lanterns",
-      "dusk sky",
-      "amber glow",
-      "purple twilight",
-      "motion blur",
-      "breeze",
-      "playful mood",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "looking away",
+      "playful grin",
+      "backstage",
+      "theater door",
+      "festival lights",
+      "painted flats",
+      "scenery door",
+      "paper pinwheel",
+      "wooden floor",
+      "amber bulbs",
+      "cool shadows",
+      "shallow depth of field",
+      "soft bokeh",
+      "energetic mood",
+      "low angle",
+      "candid framing",
+      "carnival atmosphere",
+      "warm glow",
+      "color contrast",
+      "lively scene",
+      "wooden arch",
+      "stage hallway"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
@@ -77,37 +77,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "brightly colored spinning paper pinwheel held on bamboo stick",
+        "caption": "glowing festival backstage light string",
         "bbox": [
-          0.16,
-          0.6,
-          0.44,
-          0.84
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "cluttered backstage table holding paint pots and festival masks",
+        "caption": "tall painted wooden theater flat",
         "bbox": [
-          0.54,
-          0.06,
-          0.84,
-          0.32
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "strung festive lanterns glowing through open doorway",
+        "caption": "open rustic wooden stage door",
         "bbox": [
-          0.08,
-          0.72,
-          0.34,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed dark theater stage floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

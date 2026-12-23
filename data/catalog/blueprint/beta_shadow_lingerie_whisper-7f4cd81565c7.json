@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3505,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "beta_shadow_lingerie_whisper",
     "characterId": "beta_shadow",
@@ -14,7 +14,7 @@
     "location": "古典研究室起居套间的天鹅绒大床",
     "timeOfDay": "深夜",
     "lighting": "床头欧式古董玻璃罩油灯发出柔和的蜜黄暖光，映照在丰腴傲人的身材与银灰真丝睡衣上",
-    "camera": "wide slightly elevated diagonal shot across the velvet bed, gilt journal, and candlelit study",
+    "camera": "竖构图微俯斜侧，展现床面日记与暖灯古典氛围",
     "mood": "狂热崇拜、花痴心动、丰腴魅惑下的少女情怀",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "暗影庭园副官贝塔的私密闺房。白日里是以才华横溢闻名帝都的小说家‘夏目老师’，到了深夜，她换上一件银灰缎面深V荷叶边吊带睡裙，整个人趴在松软的大床上。手里握着珍藏的鹅毛笔，银色短发微颤，正在秘密笔记本上奋笔疾书《暗影大人今日伟业记》。看到暗影大人推门，她惊得差点把墨水打翻，立刻红着脸把本子藏在身后，水汪汪的蓝眸闪烁着崇拜的小星星——「暗、暗影大人？！贝塔刚才只是……只是在整理庭园的日常记录！绝对没有在写那种奇怪的狂热小说哦！」",
     "outfitId": "moonlit_satin_chemise",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,39 @@
       "high_angle"
     ],
     "promptTokens": [
-      "fantasy study suite",
+      "1girl",
+      "solo",
+      "lying on stomach",
+      "on bed",
+      "chin rest",
+      "writing",
+      "feather quill",
+      "gilt journal",
+      "looking down",
+      "late night",
+      "classic suite",
       "velvet bed",
-      "midnight interior",
-      "reclining on stomach",
-      "propped on elbows",
-      "peacock feather quill",
-      "gilt-edged journal",
-      "handwriting ink",
-      "glass inkwell",
-      "brass candelabrum",
-      "flickering candlelight",
-      "embroidered pillows",
-      "crimson drapes",
-      "mahogany bookshelves",
-      "rolled parchments",
-      "downward gaze",
-      "delighted smile",
-      "flushed cheeks",
-      "warm amber glow",
-      "opulent woodwork",
-      "wide diagonal framing",
+      "wall sconce",
+      "crystal inkwell",
+      "wood paneling",
+      "warm candlelight",
+      "cool shadows",
+      "deep blue",
+      "gold accents",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
       "shallow depth of field",
-      "rich shadows",
-      "enchanted atmosphere",
-      "cozy fantasy",
-      "soft rim light",
-      "quiet night",
-      "dusty tomes"
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "detailed textures",
+      "cozy study"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines on her stomach across a plush velvet bed inside an opulent fantasy study suite late at night. Propped on her elbows over thick embroidered pillows, she guides a delicate peacock-feather quill swiftly across the open pages of a gilt-edged leather journal. Warm candlelight from a nearby brass candelabrum dances over scattered inkwells, rolled parchments, and crimson bed drapes. Her cheeks glow with delighted concentration as her sparkling gaze follows every curved line of fresh ink across the parchment. Deep mahogany shelves lined with dusty tomes dissolve into soft amber shadow behind the serene, enchanted bedroom.",
-    "animaCaption": "Lying comfortably on her stomach across a plush velvet mattress late at night, she leans on her elbows over stacked cushions. Holding an ornate peacock-feather quill, she writes eagerly inside an open gilt-edged journal illuminated by warm candlelight. A small ink bottle and spare parchment sheets rest nearby on the dark embroidered bedcover. Her flushed face carries an enchanted, thrilled smile as she gazes down at the handwritten page. The wide diagonal shot blends opulent fantasy woodwork, flickering amber light, and cozy late-night passion.",
+    "promptProse": "Resting comfortably on her stomach across the thick velvet bed, she props her chin lightly on one palm while guiding a slender peacock feather quill across an open gilt-edged journal supported directly by the mattress, her lively eyes focused on the ink. Upper framing blurs dark paneled wainscoting topped by an antique gilded sconce radiating steady amber candlelight. Below at the lower left, a faceted crystal inkwell rests securely inside a recessed saucer beside the heavy journal spine. Below at the lower right, deep midnight-blue velvet folds bunch softly around an embroidered gold-tasseled bed corner. Warm flickering sconce highlights contrast richly against cool shadowed velvet in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Resting on her stomach across a plush velvet bed, she props her cheek on one hand while writing with a feather quill. Her eager gaze stays fixed on the open gilt-edged journal lying securely against the quilted mattress. Above her glows an antique gilded wall sconce mounted against dark classical timber paneling. Below, a crystal inkwell anchors the lower left beside rich midnight-blue velvet folds at the lower right. Warm golden candlelight balances cool deep shadows in a refined vertical composition with shallow depth of field.",
     "nsfwTokens": [
       "grey satin slip dress",
       "plunging neckline",
@@ -84,36 +85,36 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.22,
-      0.84,
-      0.78
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "peacock quill and journal",
+        "caption": "antique gilded wall sconce glowing warmly against dark wood paneling",
         "bbox": [
-          0.56,
-          0.34,
-          0.88,
-          0.66
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "brass candelabrum",
+        "caption": "faceted crystal inkwell resting steadily inside a small brass saucer",
         "bbox": [
-          0.22,
-          0.78,
-          0.64,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "velvet pillows",
+        "caption": "creased midnight-blue velvet bedding draped near a corner tassel",
         "bbox": [
-          0.3,
-          0.08,
-          0.66,
-          0.4
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

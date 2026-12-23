@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_hotel_balcony_kiss",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 2152,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "prinz_eugen_hotel_balcony_kiss",
     "characterId": "prinz_eugen",
@@ -12,46 +12,48 @@
     "title": "欧根亲王 · 海景阳台的月夜回首",
     "category": "私密温存",
     "description": "月色与浪涛相伴的豪华海景套房阳台上，她微倚石质栏杆轻晃高脚杯，仰头侧望漫天繁星与月光碎海。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "月色清澈、浪声阵阵的海景套房阳台",
     "action": "斜倚白色石质阳台栏杆，轻握半杯微红酒液，仰首侧望海面月色与夜风吹动的纱幔",
     "timeOfDay": "night",
     "lighting": "清冷银蓝月光映亮海浪与阳台石面，室内暖黄落地灯自门缝洒出柔和余晖",
-    "camera": "微低斜侧广角构图，透过前景玻璃门框与摇曳白纱虚化取景",
+    "camera": "竖屏微低斜侧抓拍，透过前景摇曳白纱柔和虚化取景",
     "mood": "醉意微醺、浪漫、夜海辽阔、温柔",
-    "promptProse": "She leans sideways against the cool stone balustrade of a luxury oceanfront balcony while seated on a narrow cushioned bench, gazing dreamily upward toward a luminous moon shimmering over dark rolling waves. On the foreground wrought-iron bistro table sit a half-empty long-stemmed wine glass, a frosted glass bottle resting inside a silver ice bucket, and a small flickering votive candle. Quiet terrace details soften the corner with a folded soft blanket near her feet, condensation droplets trailing down the bucket rim, and a stray white petal blown across the tiles. To the left extends the open dark ocean striped with silver moonbeams, while billowing sheer terrace curtains and a warm golden hotel suite glow in the right background. Crisp moonlight mingles richly with warm indoor amber light as sea wind ripples the curtains gently from a low-angle three-quarter wide shot.",
+    "promptProse": "She leans gracefully along a pale stone balcony rail, cradling a half-filled glass of rose wine loosely in one hand while tilting her face sideways toward moonlit waves and drifting white curtains. Far overhead, a radiant silver moon hangs calmly above dark endless sea horizons brushed softly by scattered stars. Along the left side, airy sheer balcony curtains billow delicately beside sliding glass doors catching quiet cool night drafts. Beneath her forearm, carved pale stone railing reflects faint ripples of silver moonlight stretching across tranquil coastal darkness. Cool moonlit silver merges smoothly with delicate warm suite spill in a romantic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against balustrade",
-      "seated on bench",
-      "looking upward",
-      "off-camera gaze",
-      "oceanfront balcony",
+      "1girl",
+      "solo",
+      "leaning",
+      "balcony",
       "stone railing",
-      "rolling waves",
-      "luminous moon",
-      "wine glass",
-      "ice bucket",
-      "votive candle",
-      "bistro table",
-      "folded soft blanket",
-      "condensation droplets",
-      "white petal",
-      "terrace tiles",
+      "holding glass",
+      "wineglass",
+      "looking away",
+      "looking up",
+      "serene",
+      "romantic",
+      "outdoor",
+      "night",
+      "moonlight",
+      "full moon",
+      "starry sky",
+      "ocean view",
+      "sea breeze",
       "sheer curtains",
-      "golden suite glow",
-      "silver moonbeams",
-      "sea wind",
-      "warm cool contrast",
-      "romantic night",
-      "coastal terrace",
-      "depth of field",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "white curtains",
+      "silver glow",
+      "warm spill",
+      "coastal",
+      "luxury suite",
+      "tranquil",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans sideways against a stone balcony balustrade on a narrow bench, gazing upward at the moon over dark rolling waves. A half-empty wine glass, a silver ice bucket, and a flickering votive candle rest on the bistro table. A folded soft blanket near her feet, condensation droplets, and a stray white petal accent the terrace tiles. Silver moonbeams cross the dark ocean on the left while sheer curtains and a warm suite glow in the right background. Crisp moonlight meets amber indoor light with wind-rippled curtains in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans calmly against a smooth white stone balcony railing overlooking the midnight ocean, holding a wineglass softly while gazing toward shimmering moonlight and fluttering sheer drapes. A bright luminous full moon hangs quietly inside the deep starry midnight sky high overhead. Billowing white curtains and gleaming crystal stemware line the left side above pale carved stone below. Icy silver moonbeams balance subtle warm suite glow in an elegant vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -60,37 +62,46 @@
     "identityProseOverride": "Prinz Eugen from Azur Lane, with ash grey hair in elegant twin braids with a striking crimson streak, alluring amber eyes, and a signature beauty mark beneath her right eye.",
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.7
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "moonlit ocean waves beyond stone railing",
+        "caption": "a luminous full moon glowing gently above deep starry ocean sky",
         "bbox": [
-          0.04,
-          0.02,
-          0.6,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wine glass and silver ice bucket on bistro table",
+        "caption": "billowing sheer white balcony curtains lifted softly by midnight sea breeze",
         "bbox": [
-          0.58,
-          0.72,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a slender crystal wineglass catching shimmering pale silver moon reflections",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth pale stone balcony balustrade overlooking faint glistening sea waves",
+        "bbox": [
           0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "billowing sheer curtains with golden suite light",
-        "bbox": [
-          0.08,
-          0.74,
-          0.52,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

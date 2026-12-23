@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_firing_range",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 868,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单膝稳跪在防滑战术垫上，双手稳托精密训练步枪瞄准远方电子靶标，神情冷静专注",
     "adult": false,
@@ -77,28 +77,28 @@
       {
         "caption": "matte precision training rifle aimed down firing lane",
         "bbox": [
-          0.34,
-          0.34,
-          0.52,
-          0.8
+          0.18,
+          0.6,
+          0.56,
+          0.99
         ]
       },
       {
-        "caption": "brushed steel lane divider and distant illuminated target",
+        "caption": "brushed steel lane divider",
         "bbox": [
-          0.1,
-          0.56,
-          0.68,
-          0.98
+          0.58,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "overhead LED light bars reflecting across range ceiling",
         "bbox": [
-          0,
-          0.04,
-          0.22,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

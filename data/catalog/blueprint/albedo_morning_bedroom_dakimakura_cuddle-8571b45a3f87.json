@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_morning_bedroom_dakimakura_cuddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1297,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "albedo_morning_bedroom_dakimakura_cuddle",
     "title": "雅儿贝德 · 晨间的柔软赖床",
@@ -15,7 +15,7 @@
     "action": "侧卧在蓬松软枕之间紧紧搂住宽大长枕蹭脸，微微抬头轻捂嘴角羞赧发愣，漆黑双翼松弛半展在床榻边缘。",
     "timeOfDay": "清晨",
     "lighting": "透过哥特雕花窗洒在床榻上的金色晨光",
-    "camera": "Low oblique wide shot peering softly across ornate dark bedposts and sunlit billowing linen folds bathed in warm early morning light.，宽画幅",
+    "camera": "竖构图低角度微侧拍，串连高垂深色幔帐、蓬松枕堆与金色晨曦",
     "mood": "极品反差萌",
     "sceneTags": [
       "bedroom",
@@ -30,77 +30,82 @@
       "drooling",
       "flustered"
     ],
-    "promptProse": "Reclining lazily on her side amidst towering stacks of velvet-trimmed pillows on an opulent canopy bed at daybreak, she hugs a long plush bolster cushion tightly beneath her chin. One delicate hand rises shyly near her blushing cheek as her golden gaze darts startled sideways toward a faint beam of morning dust floating past the heavy bed curtain. Her sweeping jet-black feathered wings droop softly across the carved mahogany bedframe while thick cascading ink-dark hair spills warmly over silky white sheets. Opulent gothic wall sconces and gilded scrollwork line the shadowed stone walls beyond tall sheer drapes. Soft honey-gold sunlight bathes the entire sanctuary in tranquil morning stillness.",
+    "promptProse": "She lies curled on her side amid plump pillows clinging affectionately to a large bolster pillow, tilting her face slightly upward with one shy hand brushing near her mouth as dark wings relax softly beside her. Overhead, sweeping dark canopy curtains catch translucent spears of bright morning gold filtering downward across the grand bed alcove. Gilded bedroom paneling and warm amber dust motes drift gently along both shadowed flanks in serene early stillness. Along the bottom edge, soft ivory quilt folds curl neatly around the oversized pillow resting squarely across the deep mattress. Radiant golden sunrise counters cool violet curtain shadows in a candid vertical perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "opulent canopy bed",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "luxury bedroom",
+      "canopy bed",
       "morning sunlight",
-      "reclining on side",
-      "hugging long bolster",
-      "plush pillows",
-      "hand near cheek",
-      "blushing expression",
-      "startled side gaze",
+      "side lying",
+      "hugging bolster pillow",
+      "hand near mouth",
+      "shy expression",
       "off-camera gaze",
-      "black feathered wings",
-      "cascading dark hair",
-      "golden eyes",
-      "white bedsheets",
-      "carved mahogany frame",
-      "velvet drapes",
-      "gilded sconces",
-      "floating dust motes",
-      "warm morning glow",
-      "gothic luxury",
-      "cozy stillness",
-      "low oblique wide",
+      "dark wings",
+      "draped curtain",
+      "ivory quilt",
+      "plush pillows",
+      "golden sunbeams",
+      "violet shadows",
+      "dust motes",
+      "gilded paneling",
+      "soft bedding",
+      "cozy morning",
+      "waking up",
+      "warm-cool contrast",
       "shallow depth of field",
-      "soft linen folds",
-      "rich dark gold contrast",
-      "playful mood",
-      "morning light",
-      "anime illustration"
+      "candid vertical",
+      "soft bokeh",
+      "rich textures",
+      "grand chamber",
+      "serene dawn",
+      "intimate warmth",
+      "relaxed pose",
+      "cinematic morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "cozy_nightwear_lingerie",
     "coverageTags": [
       "daily",
       "gap_moe",
       "sweet"
     ],
-    "animaCaption": "Reclining softly on her side across plush pillows inside a grand canopy bed at morning, she cuddles a long bolster cushion snugly against her cheek. One slender hand lifts shyly near her blushing mouth as her bright golden eyes glance startled sideways toward floating sunbeams. Broad jet-black feathered wings sprawl relaxed along the dark carved mahogany bedframe beside cascading ink-dark hair. Heavy sunlit velvet drapes and gilded wall sconces cast rich warm tones across rumpled white linens. Low oblique wide framing captures playful, cozy morning warmth.",
+    "animaCaption": "A soft morning vertical portrait captures her nestled on her side inside a luxurious canopy bed, hugging an oversized bolster pillow affectionately. One hand lifts shyly near her lips as she gazes quietly off-camera, while relaxed dark wings spread loosely along the edge of the mattress. Tall dark canopy curtains overhead catch bright ribbons of golden sunrise. Deeply folded ivory quilt layers below anchor the cozy bed in glowing warmth and shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "long bolster cushion",
+        "caption": "tall draped dark canopy bed curtain illuminated by golden morning rays",
         "bbox": [
-          0.44,
-          0.3,
-          0.82,
-          0.62
-        ]
-      },
-      {
-        "caption": "black feathered wings",
-        "bbox": [
-          0.22,
-          0.56,
-          0.74,
-          0.94
-        ]
-      },
-      {
-        "caption": "velvet canopy drapes",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.84,
-          0.28
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "oversized plush white bolster pillow hugged firmly into bedding",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "sun-warmed ivory mattress quilt ruffled into soft deep folds",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

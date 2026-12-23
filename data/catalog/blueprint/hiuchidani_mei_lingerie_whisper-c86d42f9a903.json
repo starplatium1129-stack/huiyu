@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3400,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hiuchidani_mei_lingerie_whisper",
     "characterId": "hiuchidani_mei",
     "title": "火打谷爱衣 · 阁楼软垫的拉伸休憩",
     "category": "私密内衣",
-    "action": "盘坐在木地板瑜伽软垫上伸展手臂舒气，侧头向窗边露出元气V字手势",
+    "action": "盘坐在木地板瑜伽软垫上伸展手臂舒气，侧头向窗边露出元气V字手势。",
     "location": "咖啡馆阁楼卧室瑜伽软垫",
     "timeOfDay": "睡前",
     "lighting": "卧室内明亮活泼的白炽暖光，照亮健康的古铜透亮肌肤与丁香紫运动抹胸",
-    "camera": "slightly wide floor-level angle framing sloped attic ceiling and skylight",
+    "camera": "竖构图微俯拍，斜顶木梁在上方汇聚，柔和夜光衬托轻松伸展姿态。",
     "mood": "元气爽朗、活泼健康、青梅竹马般的无拘无束",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "咖啡馆阁楼二楼的夜晚。作为田径部王牌选手的火打谷爱衣，睡前必定要完成一套高难度柔韧拉伸。她穿着一套丁香紫无缝运动抹胸和宽松平角短裤，双腿在瑜伽垫上轻松做出一字马劈叉。额前细小的汗珠在灯光下闪闪发亮，看见推门进来的你，她毫无淑女矜持地仰起头，笑嘻嘻地比出一个大大的V字手势——「哟！今天店里的招待辛苦啦！看我这个劈叉，韧带是不是超厉害？等我拉伸完这组，我们一起吃冰箱里留的那块巧克力芭菲吧！」",
     "outfitId": "violet_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,73 +39,74 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sloped attic bedroom",
-      "honey wood floorboards",
-      "cushioned yoga mat",
-      "seated stretch pose",
-      "playful v-sign hand",
-      "off-camera smile",
-      "energetic calm mood",
-      "cork yoga block",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
+      "sitting cross-legged",
+      "looking away",
+      "stretching arm",
+      "peace sign",
+      "cheerful smile",
+      "relaxed pose",
+      "attic bedroom",
+      "wooden rafters",
+      "sloped ceiling",
+      "skylight",
+      "cedar paneling",
+      "exercise mat",
+      "hardwood floor",
+      "foam bolster",
       "water bottle",
-      "folded blanket",
-      "exposed timber rafters",
-      "warm fairy lights",
-      "dormer skylight window",
-      "deep indigo evening",
-      "evening breeze",
-      "soft wood reflections",
-      "cozy compact loft",
-      "bedtime wind-down",
-      "floor-level wide angle",
-      "gentle warm lighting",
-      "cool blue window rim",
-      "clean uncluttered space",
-      "minimalist decor",
-      "relaxed posture",
+      "warm amber glow",
+      "cool evening blue",
+      "cozy loft",
+      "bedtime stretch",
+      "playful energy",
       "soft shadows",
-      "quiet evening sanctuary",
-      "natural grain texture",
-      "solo composition",
-      "photo background"
+      "interior light"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a cozy sloped-ceiling attic room before bedtime, she sits relaxed on a cushioned yoga mat across warm honey-toned floorboards, stretching one arm upward after evening mobility exercises. With a playful burst of energy, she raises a bright V-sign gesture toward the skylight breeze while turning her smiling face slightly off-camera. A small water bottle, rolled cork exercise block, and neatly folded knit blanket rest beside the mat edge. Warm bedside fairy lights trace the timber rafters overhead, blending softly with cool evening indigo visible through the dormer pane. Gentle highlights glint across the polished hardwood planks, turning the quiet loft into an inviting evening sanctuary.",
-    "animaCaption": "Under the sloped timber ceiling of a cozy attic bedroom, she sits on a soft floor mat after gentle stretching, tossing a cheerful V-sign off to the side. Her smile stays bright and energetic as cool breeze drifts in from the open dormer skylight. A reusable water bottle, cork yoga block, and folded blanket rest cleanly along the mat border. Strands of warm fairy lights illuminate wooden rafters against the deepening blue sky outside. Soft amber floor reflections give the compact loft an airy, peaceful bedtime mood.",
+    "promptProse": "Sitting cross-legged on a cushioned floor mat, she stretches one arm upward to unwind and turns her head cheerfully toward the window while flashing a playful peace sign with her raised fingers. Above her, sloped attic ceiling beams frame a skylight dotted with faint stars and soft evening haze. Warm cedar planking lines the attic walls, catching soft bounce light from the adjacent wooden stairs. Along the lower left rests a rolled foam bolster on the hardwood floor, while the lower right displays a ceramic water bottle set beside the mat edge. Cozy amber ceiling bounce contrasts with cool blue skylight air in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits cross-legged on a soft exercise mat, stretching one arm upward while turning her head toward the side window with a bright playful peace sign. Sloped wooden attic rafters rise overhead, framing a quiet skylight under deep evening tones. Warm cedar paneling softens the background space. A rolled foam bolster lies across the lower left floorboard corner, paired with a ceramic water bottle resting neatly on the lower right. Warm amber room light balances cool dusk air in a vertical candid shot with gentle blur.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cushioned yoga mat",
+        "caption": "Sloped wooden attic ceiling beam beneath a dark skylight",
         "bbox": [
-          0.7,
-          0.14,
-          0.96,
-          0.86
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "dormer skylight",
+        "caption": "Rolled cushioned foam bolster on hardwood floorboards",
         "bbox": [
-          0.08,
-          0.62,
-          0.44,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "water bottle",
+        "caption": "Matte ceramic water bottle resting beside the mat",
         "bbox": [
-          0.62,
-          0.7,
-          0.8,
-          0.8
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,59 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shinano_kotatsu_fluffy_warmth",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 2143,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinano_kotatsu_fluffy_warmth",
     "characterId": "shinano",
     "outfitId": "soft_knitted_loungewear",
-    "title": "信浓 · 冬日暖桌的九尾包裹",
+    "title": "信浓 · 冬日暖桌的柔光轻憩",
     "category": "日常约会",
     "description": "冬日居室内暖桌散发融融暖意，窗外轻雪纷飞。信浓穿着软糯开衫依偎在身旁，将九条巨大蓬松的雪白狐尾完全展开裹住你取暖，亲手喂你吃剥好的甜橘，满脸恬静。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "窗外飘雪的温馨冬日和室暖桌旁",
-    "action": "依偎在暖桌被褥旁，蓬松雪白的九条狐尾舒展环绕取暖，手托微甜橘瓣递向身侧",
+    "action": "慵懒依偎在低矮木质暖桌软垫旁，双手稳稳轻托一枚新鲜橘子，温柔垂眸望着桌面热茶",
     "timeOfDay": "day",
     "lighting": "warm cozy domestic lamplight contrasting with cold outdoor snow",
-    "camera": "wide environmental indoor shot angled gently across the low heated table toward snowy shoji glass",
+    "camera": "平视斜侧竖屏抓拍，右侧人物展开左侧暖桌桌面与窗外雪景",
     "mood": "温存与宁静",
-    "promptProse": "She reclines gently beside a low heated table inside a tranquil winter living room, wrapped by expansive snow-white fox tails fanning across the woven floor mats. Soft daylight filters through wide sliding glass panels where delicate snowflakes drift downward against pale winter pines. Beside a ceramic bowl heaped with bright citrus fruit, she extends one peeled orange segment sideways toward a quiet companion resting inside the warm quilt. Her eyelids droop peacefully as her gaze drifts toward the glowing table rim rather than outward. Steam curls lazily from two stoneware teacups, uniting cool snowy blue light outside with golden indoor comfort.",
+    "promptProse": "She leans lazily beside a low heated wooden table cushioned by plush winter quilts, cradling a bright fresh mandarin orange carefully in both palms while gazing drowsily down at hot tea off-camera. Overhead hang warm pale shoji window frames overlooking crisp drifting snowflakes falling calmly through cool blue winter twilight. Along the left side rests a smooth matte ceramic teapot releasing gentle wisps of warm white steam. Beneath her spreads a thick quilted winter tabletop drape illuminated warmly in amber evening lamp light. Cozy golden indoor warmth contrasts peacefully with crisp icy snow outside in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "winter living room",
-      "low heated table",
-      "kotatsu quilt",
-      "fluffy white fox tails",
-      "nine tails",
-      "reclining pose",
-      "tatami floor",
-      "sliding glass door",
-      "falling snow",
-      "winter pines",
-      "ceramic fruit bowl",
-      "peeled mandarins",
-      "stoneware teacups",
-      "rising steam",
-      "soft overcast light",
-      "warm interior glow",
-      "cool outdoor tones",
-      "plush cushions",
+      "1girl",
+      "solo",
+      "leaning",
+      "holding mandarin",
       "drowsy smile",
-      "sideways gaze",
-      "wooden tabletop",
-      "shared warmth",
-      "tranquil mood",
-      "wide environmental shot",
-      "layered textures",
-      "cozy atmosphere",
-      "gentle snowfall",
-      "soft depth of field",
+      "looking down",
+      "winter kotatsu",
+      "heated low table",
+      "ceramic teapot",
+      "rising tea steam",
+      "quilted table drape",
+      "falling snow",
+      "winter twilight",
+      "shoji window",
+      "tatami room",
+      "cozy evening",
+      "warm amber glow",
+      "icy blue snow",
       "peaceful winter",
-      "warm highlights"
+      "fluffy comfort",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "natural grain",
+      "homey mood",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beside a low heated table in a serene winter room, she leans comfortably against thick cushions while enormous fluffy white fox tails spread across the floor. Outside the wide glass window, gentle snowfall settles over quiet garden branches under soft overcast light. A small dish of peeled mandarins and two steaming teacups rest on the polished wooden tabletop. She holds a sweet orange slice toward the side of the quilt, smiling drowsily with half-closed eyes. The wide framing balances plush warm textures, soft steam, and cool winter tones.",
+    "animaCaption": "Resting sleepily beside a cozy winter heated table, she cradles a bright mandarin orange gently in both hands while watching rising tea steam off-camera. Cool blue winter snowflakes drift calmly outside translucent windowpanes high overhead. A matte ceramic teapot warms the left side above thick quilted winter bedding glowing softly in amber light. Inviting golden warmth contrasts cleanly against icy blue snowfall inside a tranquil vertical candid view using shallow focus across the natural vertical frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -68,6 +68,50 @@
       "warm_lighting",
       "high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "shoji window panes overlooking drifting snowflakes in cool winter twilight",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a matte ceramic teapot emitting gentle wisps of warm white steam",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a shallow bamboo basket holding bright fresh winter mandarin oranges",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a thick quilted kotatsu table drape glowing in warm amber light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

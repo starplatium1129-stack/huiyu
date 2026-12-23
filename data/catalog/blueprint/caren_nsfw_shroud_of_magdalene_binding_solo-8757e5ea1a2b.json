@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "caren_nsfw_shroud_of_magdalene_binding_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 217,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "caren_nsfw_shroud_of_magdalene_binding_solo",
-    "title": "卡莲 · 抹大拉圣骸布缠绕与圣痕发热自持",
+    "title": "卡莲 · 圣堂烛光下的静谧独祷",
     "category": "圣痕自抚",
     "characterId": "caren_hortensia",
     "description": "深夜庄严幽闭的礼拜堂圣坛前，卡莲身上的特殊无裙祭服前襟松散解开，露出白皙娇嫩、未着寸缕的雪白胸脯与娇小挺立的粉红乳头。赤红色的「抹大拉的圣骸布」如灵蛇般缠绕在她的纤细腰肢与浑圆大腿根部，将细嫩的白肉勒出极度艳丽的凹痕。由于感应到周遭魔性，她体内的圣痕泛起灼热的高温与生理潮红，银白短发被细汗浸湿贴在颈侧。卡莲单膝跪在红毯上，单手拉着圣骸布的一角微仰起头，另一只手探入没有裙子遮掩的双腿深处，两根纤指在湿漉泥泞的花核间抽送自抚，琥珀色眼眸涣散泛着水光，咬着下唇低吟——「哈啊……恶魔的毒素……已经侵蚀到这里了吗……才不是因为……身体感到快感了呢……」",
-    "location": "寂静无人的大礼拜堂圣坛前红毯上",
-    "action": "无裙祭服敞开露胸，圣骸布缠绕紧勒腰臀，单手探入腿心深处自抚，琥珀色眼眸水雾弥漫失神喘息",
+    "location": "寂静无人的大礼拜堂圣坛台阶前",
+    "action": "安坐于深红绒毯覆裹的石阶上，双手交叠轻轻抚住膝前垂落的白色亚麻布卷，微微仰首望向高处微弱彩窗光束，神情沉静微醺",
     "timeOfDay": "深夜",
     "lighting": "大礼拜堂彩绘花窗清冷月华与圣坛烛火",
-    "camera": "low angle, cowboy shot",
+    "camera": "竖幅庄重偏侧构图，冷蓝月辉穿过彩窗与暖黄烛火形成强烈对比，背景虚化",
     "mood": "圣痕禁断",
     "sceneTags": [
       "church",
@@ -34,25 +34,42 @@
       "heavy_blush",
       "sensual_solo"
     ],
-    "promptProse": "Kneeling on one knee atop the red carpet before a deserted cathedral altar at midnight, Caren holds the red Shroud of Magdalene pulled taut around her hips and thighs with one hand while touching herself between her legs with the other. Her skirtless black-and-white gold-embroidered vestments hang open across her bare breasts above black thighhighs as cold stained-glass moonlight meets warm altar candles.",
+    "promptProse": "She sits poised upon the carpeted stone steps, resting folded hands gently atop a pale linen roll in her lap while gazing upward off-frame toward high arched light. High overhead, a tall stained glass window filters cool silver-blue midnight radiance through intricate dark tracery. Along the right flank, a tall brass floor candelabrum burns with steady amber flames above the carved edge of a dark oak pew. Beneath her, a deep crimson velvet runner softens the cold stone steps with subtle shadowed folds and hushed sheen. Flickering golden candlelight clashes dramatically against icy sapphire moonlight, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "one knee",
-      "red ribbon",
-      "blush",
-      "heavy breathing",
-      "teary eyes",
-      "cathedral",
-      "altar",
-      "red carpet",
-      "stained glass",
-      "altar candles",
-      "moonlight",
-      "low angle",
-      "cowboy shot"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "folded hands",
+      "looking up",
+      "off-frame gaze",
+      "serene expression",
+      "linen roll",
+      "stained glass window",
+      "brass candelabrum",
+      "candlelight",
+      "carved oak pew",
+      "crimson velvet",
+      "stone steps",
+      "chapel",
+      "midnight",
+      "blue moonlight",
+      "warm-cool contrast",
+      "dramatic lighting",
+      "solemn mood",
+      "quiet interior",
+      "vertical framing",
+      "shallow depth of field",
+      "soft bokeh",
+      "rich textures",
+      "reverent",
+      "atmospheric",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "official_exorcist_habit",
@@ -77,7 +94,51 @@
       "masturbation",
       "pussy"
     ],
-    "animaCaption": "Kneeling on one knee before the silent cathedral altar with her skirtless clerical vestments parted open to bare her chest and the red Shroud pulled tight across her thighs, she grips the ribbon with one hand while touching herself with breathless, tear-misted eyes. Cold stained-glass moonlight mixes with warm altar candlelight.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits quietly on carpeted stone steps inside an empty chapel late at night, her hands lightly folded over a pale linen roll while gazing serenely toward high off-frame window light. Above her, tall arched stained glass glows softly blue in the darkness. To the right, a brass floor candelabrum casts warm flame near a carved oak pew corner. Deep crimson velvet covers the cold stone floor below. Warm candlelight meets cool moonlight in vertical candid framing with shallow depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched stained glass window glowing blue",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall brass floor candelabrum burning softly",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "carved dark oak pew corner catching candlelight",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "deep crimson velvet runner draped over stone",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

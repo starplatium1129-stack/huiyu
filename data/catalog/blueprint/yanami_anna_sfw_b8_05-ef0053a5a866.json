@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1668,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_05",
     "title": "八奈见杏菜 · 海边防波堤的薯条时光",
@@ -101,7 +101,7 @@
         ]
       },
       {
-        "caption": "iced soda cup and ketchup packets resting on seawall ledge",
+        "caption": "iced soda cup resting on seawall ledge",
         "bbox": [
           0.68,
           0.04,

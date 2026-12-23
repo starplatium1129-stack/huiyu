@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_yellow_sundress_train",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1021,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在月台长椅上轻倚靠背，侧头静看高架轨道远处驶近的列车",
-    "camera": "略低角度四分之三宽幅构图，透视延伸出笔直轨道与远山云层",
+    "camera": "竖幅夏日人像构图，略偏侧面的平视视角，借晴空纵深与钢架顶棚打造清爽浅景深。",
     "category": "现代日常",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -20,38 +20,39 @@
     "mood": "明快、清澈而充满夏日气息",
     "negativeTokens": [],
     "outfitId": "yellow_summer_sundress",
-    "promptProse": "She sits casually on a weathered molded bench beneath the open steel platform canopy, looking away along the elevated concrete tracks toward the approaching glint of a commuter train. A small canvas daypack rests neatly beside her next to an iced lemon drink bottle beading brightly with condensation. Everyday station clutter includes faded yellow tactile warning blocks, a laminated route placard on a steel post, and a few wind-tossed green leaves along the track curb. To the left, open steel railings overlook sunlit city rooftops framed against bright white cumulus clouds; to the right, overhead catenary wires stretch sharply above shimmering silver rails. Bright summer daylight contrasts cleanly with cool canopy shade as warm wind ripples the platform safety banner, framed in a low-angle three-quarter wide shot with crisp depth of field.",
+    "promptProse": "She sits relaxed on a slatted station bench leaning lightly against its curved backrest, turning her head calmly sideways off-camera to watch an approaching commuter train gliding along the elevated tracks. High overhead, a radiant summer sky stretches upward in clear cerulean hues streaked delicately with thin sunlit cirrus clouds. Steel catenary masts and overhead wire lines frame the far track on the left while a clean corrugated shelter pillar reflects sharp daylight glare on the right. Across the lower edge, pale weathered concrete platform tiles lead cleanly alongside a raised yellow tactile strip catching warm midday bounce. Crisp sunlit highlights balance cool blue canopy shadows, captured in a candid vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "looking away",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning back",
+      "looking sideways",
       "off-camera gaze",
-      "elevated train platform",
-      "molded bench",
-      "steel canopy",
-      "concrete tracks",
-      "silver rails",
-      "canvas daypack",
-      "lemon drink bottle",
-      "condensation",
-      "tactile warning blocks",
-      "route placard",
-      "fallen leaves",
-      "city rooftops",
-      "cumulus clouds",
-      "catenary wires",
-      "safety banner",
-      "summer daylight",
-      "canopy shadow",
-      "warm wind",
-      "bright atmosphere",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "elevated platform",
+      "train station",
+      "summer",
+      "daytime",
+      "station bench",
+      "cerulean sky",
+      "wispy clouds",
+      "catenary mast",
+      "steel tracks",
+      "shelter pillar",
+      "concrete tiles",
+      "tactile strip",
+      "summer breeze",
+      "bright sun",
+      "cool canopy shade",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "urban summer"
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "train_station",
       "platform",
@@ -65,39 +66,48 @@
     ],
     "timeOfDay": "白天",
     "title": "惣流·明日香 · 夏日高架月台的微风",
-    "animaCaption": "She sits on a molded bench beneath the open platform canopy, looking away down elevated tracks toward an approaching train glint. A canvas daypack sits beside a condensation-beaded lemon drink bottle. Yellow tactile blocks, a route placard, and wind-blown leaves clutter the concrete edge. Steel railings overlook sunlit city rooftops left, while silver rails and catenary wires stretch right. Summer daylight contrasts with cool canopy shade as breeze moves a banner in a low-angle wide shot.",
+    "animaCaption": "In a crisp vertical daytime portrait, she sits back on a slatted platform bench along an elevated train station, glancing calmly sideways off-camera toward the distant approaching rail line. Brilliant summer sky fills the top frame with soft white clouds drifting behind slender overhead station wires. A steel catenary pole anchors the left flank opposite a bright corrugated shelter pillar positioned cleanly on the right. Concrete platform tiles and a yellow tactile strip line the bottom edge, pairing crisp warm sun against cool canopy shadows with shallow depth of field.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.24,
-      0.85,
-      0.56
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "canvas daypack and condensation-beaded lemon drink bottle",
+        "caption": "bright summer cerulean sky streaked with wispy white clouds",
         "bbox": [
-          0.58,
-          0.54,
-          0.82,
-          0.78
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "elevated silver train rails under overhead catenary wires",
+        "caption": "steel overhead catenary mast framing distant elevated rail tracks",
         "bbox": [
-          0.32,
-          0.62,
-          0.78,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "sunlit city rooftops beneath bright summer cumulus clouds",
+        "caption": "corrugated station shelter pillar catching crisp midday glare",
         "bbox": [
-          0.1,
-          0.04,
-          0.44,
-          0.34
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "textured concrete platform tiles lined with yellow tactile strip",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

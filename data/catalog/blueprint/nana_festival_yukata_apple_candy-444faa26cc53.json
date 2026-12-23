@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "nana_festival_yukata_apple_candy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1269,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "侧身朝向身旁同伴，举起晶莹红亮的苹果糖欢快递向对方，脸颊微红露出小虎牙笑容",
-    "camera": "lively festive street-level framing glowing with strings of red paper lanterns and candid warm bokeh",
+    "action": "坐在路边长凳上微微侧身，双手稳举着晶莹红亮的苹果糖欢快递向前侧，笑容明亮灿烂",
+    "camera": "平视宽幅横构图，人物偏右，左侧展开挂满暖红灯笼的祭典小吃街景深",
     "category": "夏夜漫步",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -20,34 +20,38 @@
     "mood": "甜美傲娇",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Beneath warm swaying strings of red paper lanterns lining a cheerful summer festival alleyway, she leans happily sideways toward a companion positioned just beside her in the vibrant night glow. Raising a glossy crimson candied apple on a wooden skewer playfully toward them, she breaks into a radiant blushing smile revealing a tiny cheerful fang as her lively heart-tipped tail wags behind. Crowded glowing food stalls, drifting barbecue smoke, and golden fairy reflections blur richly into dreamy nocturnal bokeh. The candid composition pulses with affectionate warmth and joyful festival energy. Sparkling crimson highlights and warm night breeze fill the festival lane with pure lighthearted joy.",
+    "promptProse": "Seated sideways on a narrow festival bench, she raises a glossy crimson candied apple securely on its wooden stick with both hands, flashing a cheerful smile off toward the left. Soft amber reflections shimmer across the smooth caramelized glaze under swaying lantern light. Dense rows of glowing red and white paper lanterns curve gently along the lively wooden stalls. Dark summer treetops rise silently above warm timber roofs against a deep navy night sky. Warm crimson lantern radiance contrasts with cool midnight blue sky tones in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "summer festival alley",
-      "two figures close together",
-      "offering glossy candied apple",
-      "crimson glazed apple skewer",
-      "glowing red paper lanterns",
-      "playful blushing fang smile",
-      "heart-tipped waving tail",
-      "lively night food stalls",
-      "drifting warm festival smoke",
-      "golden amber night bokeh",
-      "in-scene companion gaze",
-      "cheerful affectionate mood",
-      "vibrant crimson and gold",
-      "shallow depth of field",
-      "warm festive street glow",
-      "dark summer night sky",
-      "candid street-level framing",
-      "paper booth signage",
-      "energetic joyful leaning",
-      "glossy sugar candy sheen",
-      "nostalgic summer memory",
-      "dense crowd silhouettes",
-      "soft backlit edges",
-      "radiant playful warmth",
-      "rich evening contrast",
-      "carefree festival night"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "bench",
+      "candied apple",
+      "apple candy",
+      "festival",
+      "summer festival",
+      "night",
+      "red lantern",
+      "paper lantern",
+      "wooden stall",
+      "outdoor",
+      "warm glow",
+      "crimson",
+      "cool night",
+      "dark sky",
+      "looking away",
+      "cheerful smile",
+      "lively",
+      "bokeh",
+      "crowd blur",
+      "glowing lights",
+      "traditional",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -68,6 +72,41 @@
     "characterTokens": [
       "yuuki rito"
     ],
-    "animaCaption": "She leans brightly toward a companion along a lively festival street lit overhead by glowing red paper lanterns. Holding up a glossy crimson candied apple on a stick, she offers it cheerfully with a blushing grin and playful eyes turned wholly toward them. Her slender heart-shaped tail swishes gently behind in buoyant night excitement. Glowing snack booths, paper signs, and warm crowd silhouettes dissolve softly into amber bokeh behind both figures. Vibrant crimson and golden tones capture pure carefree summer joy."
+    "animaCaption": "Seated lightly sideways along a festival lane bench, she holds a gleaming red candied apple steadily by its wooden stick while smiling playfully off to the side. Glossy sugar glaze catches flickering reflections from overhead paper lanterns. Vibrant rows of glowing red and white lanterns stretch down the crowded night walkway beside warm wooden stalls. Warm festival lights contrast against cool deep-blue summer night air in a candid wide horizontal view with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a hanging crimson paper lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a weathered wooden festival stall",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dark starry summer sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

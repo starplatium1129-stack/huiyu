@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_corrupt_armor_unlacing_solo",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 228,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "saber_alter_nsfw_corrupt_armor_unlacing_solo",
     "title": "黑呆 · 月影王座间的沉静长跪",
@@ -96,28 +96,28 @@
       {
         "caption": "heavy dark broadsword planted upright in the floor seam",
         "bbox": [
-          0.3,
-          0.56,
-          0.9,
-          0.68
+          0.6,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "polished obsidian marble steps and reflective tiles",
+        "caption": "polished obsidian marble steps",
         "bbox": [
-          0.58,
-          0.02,
-          0.99,
-          0.98
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "tall gothic stone pillar catching pale moonlight",
         "bbox": [
-          0.02,
-          0.72,
-          0.86,
-          0.96
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       }
     ]

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 277,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_01",
-    "title": "美杜莎 · 书店角落的安静阅读",
+    "title": "书店角落的安静阅读",
     "category": "日常生活",
     "characterId": "medusa_rider",
     "outfitId": "sfw_casual",
     "description": "安静的现代书店文库本过道，高耸书架隔出一方私密角落，她轻倚书架木柱，低头静静翻阅手中的袖珍文库本，神情沉静悠然。",
     "location": "书店文库本高耸书架过道角落",
-    "action": "侧身轻倚在深色木质书架侧板旁，双手捧着打开的文库本静静翻页，目光专注低垂落于纸页文字",
+    "action": "侧身轻倚在深色木质书架侧板旁，双手捧着打开的文库本静静翻页，目光专注低垂落于纸页文字。",
     "timeOfDay": "日间",
     "lighting": "柔和顶灯自过道上方倾泻而下，书脊色彩沉稳温润，木地板泛出低调柔光",
-    "camera": "略微斜侧的过道广角抓拍，两侧高大书架自然拉出纵深透视，宽画幅",
+    "camera": "竖屏略斜侧过道抓拍，两侧高大书架自然拉出纵深透视，浅景深。",
     "mood": "静谧、知性、不受打扰的午后独处",
     "sceneTags": [
       "bookstore",
@@ -30,38 +30,41 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "She leans calmly against the side panel of a tall dark wooden bookcase in the quiet paperback aisle, holding an open pocket novel with both hands while looking down intently at the dense printed lines. A small stack of selected paperbacks rests on a low wooden step stool beside her shoulder-height shelf. Slip-in paper bookmarks, a tiny tote handle, and a small brass clip sit neatly on the stool corner. To the left, colorful book spines rise densely toward warm ceiling track lights; to the right, a narrow carpeted walkway recedes past wooden end-cap signs toward bright storefront windows in the background. Soft indoor illumination balances shaded shelf niches as a single page bends gently mid-turn in a candid three-quarter wide shot with quiet depth of field.",
+    "promptProse": "She leans softly sideways against the dark stained panel of a towering wooden bookshelf, cradling an open compact paperback with both hands while lowering her focused gaze neatly onto the printed lines. Overhead, recessed warm track spotlights glow softly between towering narrow canyon walls of stacked books. To the left side, vertical rows of colorful paper spines recede smoothly into quiet bookstore depth. Along the right edge and bottom, scuffed oak aisle floorboards reflect warm amber pools beneath lower shelf kickboards. Cozy warm shop lighting contrasts gently with deep shaded spine rows in a vertical candid angle with intimate shallow depth of field.",
     "promptTokens": [
-      "leaning against bookcase",
-      "reading pocket novel",
-      "looking down",
-      "tall wooden shelves",
-      "paperback books",
-      "colorful book spines",
-      "low step stool",
-      "stacked paperbacks",
-      "paper bookmarks",
-      "brass clip",
-      "carpeted aisle",
-      "track lighting",
-      "storefront windows",
-      "end-cap sign",
-      "bookstore interior",
-      "turning page",
-      "warm overhead light",
-      "shaded niches",
-      "wood grain",
-      "quiet corner",
-      "soft reflections",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful atmosphere",
-      "rich detail",
-      "photo background"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "quiet bookstore",
+      "narrow aisle",
+      "tall bookshelves",
+      "open paperback",
+      "track spotlights",
+      "book spines",
+      "oak floorboards",
+      "dark wood panel",
+      "shelf kickboard",
+      "reading corner",
+      "leaning posture",
+      "holding book",
+      "downward gaze",
+      "candid framing",
+      "warm shop light",
+      "shaded rows",
+      "literary calm",
+      "soft bokeh",
+      "cozy aisle",
+      "afternoon break",
+      "paper texture",
+      "amber pool",
+      "peaceful focus",
+      "intimate space",
+      "timber grain",
+      "still moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,39 +73,48 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She leans against a tall wooden bookcase in the paperback aisle, holding an open pocket novel while looking down at the pages. Selected paperbacks rest on a low step stool beside her. Paper bookmarks and a small brass clip sit near the stool corner. Dense rows of colorful book spines rise on the left, while the quiet aisle recedes toward distant storefront windows on the right. Soft overhead lighting accents a gently turning page in a candid three-quarter wide shot with depth of field.",
+    "animaCaption": "Leaning gently against a tall dark timber bookcase end panel, she holds an open compact paperback closely while reading with quiet focus. Warm recessed ceiling spotlights glow dimly down between tight towering canyon rows of paper volumes. Packed wooden shelves filled with muted colorful spines stretch sharply away along the left aisle. Warm scuffed oak flooring reflects soft golden cones across the bottom margin. Gentle amber shop lighting creates calm literary stillness in a vertical composition.",
     "mossCharacterBox": [
-      0.14,
-      0.36,
-      0.9,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden bookcase packed with paperbacks",
+        "caption": "recessed warm ceiling spotlight beaming down tall narrow book aisle",
         "bbox": [
-          0.06,
-          0.04,
-          0.88,
-          0.3
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "low wooden step stool holding stacked books",
+        "caption": "dense vertical shelves packed with muted colorful paperback spines",
         "bbox": [
-          0.64,
-          0.68,
-          0.92,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "bright distant storefront window down the aisle",
+        "caption": "dark stained wooden bookcase end panel edged with warm glare",
         "bbox": [
-          0.16,
-          0.72,
-          0.56,
-          0.92
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed oak bookstore aisle floorboards reflecting soft golden light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

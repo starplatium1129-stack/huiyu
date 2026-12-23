@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_nsfw_bed_missionary_tenderness",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1395,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "安静仰卧在洁白软毯与羽绒枕之间，双手自然轻叠在身前信笺上，视线偏往窗边拂动的晨曦轻纱",
+    "action": "安静仰卧在洁白软毯与羽绒枕之间，双手自然轻叠在身前信笺上，视线偏往窗边拂动的晨曦轻纱。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高角度四分之三广角取景，柔亮浅景深",
+    "camera": "竖构图略高斜侧近景，柔亮浅景深展现轻纱帷幔通透质感",
     "category": "成人私密",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -26,37 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "Her lace-trimmed white silk nightgown falls completely open down the front to bare her breasts and pink nipples, while sheer white crotchless lace panties expose her glistening pussy between her spread knees.",
     "outfitId": "charming_nightgown_slip",
-    "promptProse": "She reclines peacefully on her back across crisp white linen bedding beneath softly draped bed canopies, looking away toward sheer curtains billowing gently in the bright morning air. A small cream-painted bedside table holds a porcelain vase of white lilies, an unopened parchment envelope resting on a folded linen cloth, and a brass candlestick extinguished at dawn. An antique silver pocket watch, a delicate glass scent bottle, and two loose white petals scattered on polished wood add tender morning stillness. Flowing translucent bed curtains frame the tall left arched window overlooking sunny garden treetops, while a carved oak wardrobe and sunlit rug rest softly in the right background. Diffused golden dawn sunlight turns the floating veils luminous against soft pearl shadows as dust motes shimmer in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She rests serenely on her back between crisp white down pillows and soft layered throws on the antique four-poster bed, folding both hands gently over a folded cream paper letter while gazing peacefully sideways toward drifting sheer curtains lit by early dawn. High above, tall carved wooden bedposts uphold airy white gauze canopy drapes billowing softly beneath pale golden morning sunbeams. Along the flanks, soaring arched classical windows flood luminous pastel morning light evenly across delicate cream wall moldings. Down at the lower corners, neat folded white cotton bedding drapes smoothly past dark parquet wood floors gleaming faintly in dawn warmth. Bright soft champagne sunrise balances delicate cool linen shadows inside the serene bedroom, shot from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "on back",
-      "looking away",
-      "canopy bed",
-      "white linen bedding",
-      "soft blanket",
-      "sheer curtains",
-      "morning bedroom",
-      "bedside table",
-      "white lilies",
-      "porcelain vase",
-      "parchment envelope",
-      "folded linen cloth",
-      "brass candlestick",
-      "pocket watch",
-      "glass bottle",
-      "loose petals",
-      "arched window",
-      "garden treetops",
-      "oak wardrobe",
-      "sunlit rug",
-      "golden morning light",
-      "soft pearl shadows",
-      "dust motes",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "lying on back",
+      "holding folded letter",
+      "looking to the side",
+      "serene tender gaze",
+      "classical bedroom",
+      "four poster bed",
+      "white gauze canopy",
+      "billowing sheer curtains",
+      "arched classical windows",
+      "early morning sunrise",
+      "cream wall molding",
+      "crisp white pillows",
+      "cotton layered bedding",
+      "dark parquet floor",
+      "champagne warm light",
+      "cool linen shadows",
+      "airy peaceful dawn",
+      "ethereal quiet mood",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft luminous bokeh",
+      "refined vintage suite",
+      "gentle breeze",
+      "restful calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nsfw",
@@ -93,40 +96,40 @@
       "mechanical hands"
     ],
     "identityProseOverride": "Violet Evergarden from Violet Evergarden, an Auto Memories Doll with loose golden-blonde hair, red hair ribbons, blue eyes and articulated silver prosthetic hands.",
-    "animaCaption": "She reclines on white linen bedding under draped canopies, looking away toward curtains swaying in morning breeze. A cream bedside table holds a vase of white lilies, an envelope on a folded linen cloth, and a brass candlestick. A silver pocket watch, a glass scent bottle, and loose petals rest quietly on the wood. Sheer bed curtains frame garden treetops on the left, while an oak wardrobe fills the right background. Golden dawn sunlight illuminates translucent veils as dust shimmers in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "Resting peacefully amidst crisp white down pillows on a grand four-poster bed at dawn, she folds both hands gently over a paper letter looking sideways toward billowing sheer curtains. White gauze canopy drapes catch luminous morning sunlight beneath carved posts overhead. Below, neat cream cotton bedding overhangs gracefully above polished dark parquet floorboards. Warm champagne dawn glow balances soft cool linen shadows in a slightly elevated vertical candid shot with airy bokeh and shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.85,
-      0.78
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Cream bedside table with white lilies and envelope",
+        "caption": "airy white gauze bed canopy glowing in soft dawn sunlight",
         "bbox": [
-          0.46,
-          0.76,
-          0.82,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "Flowing translucent canopy curtains backlit by dawn sun",
+        "caption": "crisp white layered cotton bedding overhanging carved bed frame",
         "bbox": [
-          0.02,
-          0.02,
-          0.64,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "Arched window framing sunlit green garden treetops",
+        "caption": "polished dark parquet floor catching gentle pastel morning light",
         "bbox": [
-          0.06,
-          0.22,
-          0.34,
-          0.44
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

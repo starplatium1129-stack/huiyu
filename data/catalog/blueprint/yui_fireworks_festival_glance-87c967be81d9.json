@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_fireworks_festival_glance",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 349,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yui_fireworks_festival_glance",
     "characterId": "yuigahama_yui",
@@ -20,33 +20,37 @@
       "looking_back",
       "night_sky"
     ],
-    "promptProse": "She sits gently along the weathered stone edge of a festival stairway, resting one hand lightly beside a wooden railing while turning her face upward toward blooming golden fireworks high across the summer night sky. Glowing red paper lanterns, a painted folding hand fan, and a small translucent cup of shaved ice rest along the nearby stone ledge. Festive evening clutter includes stray wooden fortune slips tied to thin ropes, tiny sparks drifting high overhead, and glowing reflections pooled across slightly worn flagstones. To the left lush hillside cedar trees glow orange from festival stalls below, to the right rows of hanging paper lanterns march downward, and dazzling fireworks burst over distant dark hills in the background. Warm lantern crimson contrasts vividly with deep midnight indigo as gentle night wind sways the lantern tassels, captured from a candid low side angle.",
+    "promptProse": "She sits quietly along the edge of worn stone shrine steps, steadying one hand gently against a nearby granite post while tilting her face upward toward blossoming summer fireworks lighting the sky. Far overhead, brilliant golden bursts bloom radiantly across velvet midnight darkness drifting past glowing smoke trails. To her left, a mossy stone pillar absorbs warm festival radiance opposite strings of red paper lanterns swaying along the right edge. Below her, wide granite steps shimmer faintly with shifting pastel sparks painted gently across cool stone. Vibrant firework gold meets deep summer indigo in a nostalgic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on stone steps",
-      "looking up at fireworks",
-      "off-camera gaze",
-      "summer festival night",
-      "golden fireworks burst",
-      "weathered stone stairs",
-      "red paper lanterns",
-      "folding hand fan",
-      "shaved ice cup",
-      "wooden fortune slips",
-      "lantern tassels",
-      "worn flagstones",
-      "hillside cedar trees",
-      "midnight indigo sky",
-      "drifting sparks",
-      "warm crimson glow",
-      "festive reflection",
-      "night breeze",
-      "joyful wonder",
-      "nostalgic summer mood",
-      "candid low angle",
-      "diagonal stair depth",
-      "foreground lantern bokeh",
-      "vivid contrast",
-      "cinematic night scene",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking up",
+      "looking away",
+      "serene",
+      "happy",
+      "outdoor",
+      "shrine",
+      "stone steps",
+      "summer festival",
+      "night",
+      "fireworks",
+      "midnight sky",
+      "paper lanterns",
+      "stone post",
+      "red lantern",
+      "cedar eaves",
+      "granite steps",
+      "sparkling",
+      "warm gold",
+      "indigo night",
+      "nostalgic",
+      "festive",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
@@ -54,50 +58,59 @@
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
     "location": "夏夜祭典灯笼映照的神社石阶",
-    "action": "安静坐在祭典神社的石阶边缘，一手轻扶身旁石柱，微侧头仰望远处夜空盛放的夏夜花火。",
+    "action": "安静坐在祭典神社的石阶边缘，一手轻扶身旁石柱，微侧头仰望远处夜空盛放的夏夜花火",
     "timeOfDay": "night",
     "lighting": "夜空绽放的暖金烟花与沿途红灯笼共同洒下缤纷光晕，与深邃夏夜蓝形成梦幻对比。",
-    "camera": "略低的斜侧构图，借用前景纸灯笼虚影同时收拢石阶人物与夜空花火。",
+    "camera": "竖屏略低斜侧构图，借前景纸灯笼虚影同时收拢石阶与夜空花火",
     "mood": "欣喜、绚烂、浪漫、夏夜羁绊",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits on weathered stone festival steps, hand resting by a wooden railing while turning upward toward golden fireworks in the night sky. Red paper lanterns, a folding fan, and a shaved ice cup sit near the ledge. Wooden fortune slips, floating sparks, and lantern reflections dot the flagstones. Dark hillside cedars rise on the left, hanging lantern rows descend on the right, and bright bursts fill the sky behind. Warm crimson glow meets midnight indigo in a candid low angle.",
+    "animaCaption": "She rests quietly on weathered shrine steps during a lively summer festival night, bracing one hand against a stone post while gazing upward toward sparkling golden fireworks across the dark sky. Radiant bursts scatter softly across deep midnight clouds high overhead. A warm stone pillar lines the left flank opposite glowing paper festival lanterns on the right above worn granite steps below. Vibrant warm sparks balance cool indigo night air in a poetic vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.89,
-      0.65
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "glowing red paper lanterns strung along the right side of the stairs",
+        "caption": "blooming golden summer fireworks sparkling vividly across deep midnight sky",
         "bbox": [
-          0.12,
-          0.68,
-          0.66,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "folding hand fan and shaved ice cup on the stone ledge",
+        "caption": "a tall weathered stone shrine lantern post glowing with amber warmth",
         "bbox": [
-          0.62,
-          0.14,
-          0.9,
-          0.42
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "blooming golden fireworks across the upper night sky background",
+        "caption": "clusters of glowing red paper festival lanterns hung along dark cedar eaves",
         "bbox": [
-          0.04,
-          0.24,
-          0.34,
-          0.78
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "wide worn granite shrine steps bathed faintly in shifting firework colors",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

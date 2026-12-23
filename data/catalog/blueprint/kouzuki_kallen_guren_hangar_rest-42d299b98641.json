@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_guren_hangar_rest",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1986,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kouzuki_kallen_guren_hangar_rest",
     "characterId": "kouzuki_kallen",
@@ -68,7 +68,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open metal wrench tray and sweating sports bottle on a steel worktable",
+        "caption": "open metal wrench tray",
         "bbox": [
           0.54,
           0.06,
@@ -77,7 +77,7 @@
         ]
       },
       {
-        "caption": "towering crimson and dark mechanical frame docked behind safety railings",
+        "caption": "towering crimson",
         "bbox": [
           0.06,
           0.64,

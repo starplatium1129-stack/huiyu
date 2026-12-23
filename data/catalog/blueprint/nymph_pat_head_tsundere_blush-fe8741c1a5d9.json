@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_pat_head_tsundere_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2269,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nymph_pat_head_tsundere_blush",
     "characterId": "nymph",
@@ -61,7 +61,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wicker picnic basket and two glass bottles",
+        "caption": "wicker picnic basket",
         "bbox": [
           0.6,
           0.66,

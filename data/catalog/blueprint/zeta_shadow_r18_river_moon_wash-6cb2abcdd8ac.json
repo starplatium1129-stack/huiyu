@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_river_moon_wash",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2842,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zeta_shadow_r18_river_moon_wash",
     "characterId": "zeta_shadow",
@@ -12,12 +12,12 @@
     "title": "泽塔 · 月夜河滩的清流倾听",
     "category": "水光湿身",
     "description": "清冷皎洁的月夜山间浅滩边，她屈膝蹲坐在光滑鹅卵石上，单手轻探微凉溪水感受水流，侧耳倾听夜风与蛙鸣。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "皎洁月光洒满的山间鹅卵石浅滩溪流",
     "action": "屈膝蹲在月光泛白的浅滩鹅卵石旁，一手轻抚水面搅动银色波纹，微偏头倾听山林夜声",
     "timeOfDay": "月夜",
     "lighting": "清冷银白月光垂直洒在水面与湿润卵石上，岸边林影深邃幽蓝",
-    "camera": "斜侧角低机位水景抓拍，前景芦苇与跃动水光柔焦",
+    "camera": "竖屏斜侧低机位水景抓拍，前景芦苇与跃动水光柔焦",
     "mood": "凛冽空灵、静谧警觉",
     "sceneTags": [
       "river",
@@ -27,38 +27,38 @@
       "cat_ears",
       "tail"
     ],
-    "promptProse": "Crouching low beside the glistening gravel bank of the shallow mountain stream, she dips one hand gently beneath the cold current while tilting her head to listen quietly into the dark woods. Silver moonlight fractures into dancing ripples around smooth river cobbles and a dark wooden lantern case resting dry upon a flat boulder nearby. Scattered drifting leaves, wet moss patches, and tall swaying riverside reeds crowd the rocky shoreline edge. To the left, the winding creek gleams bright white between steep dark boulders, while dense silhouettes of mountain pines climb beneath a misty indigo sky on the right background. Crisp silver moonlight contrasts with velvety black forest shadows as cool current ripples steadily in a candid low-angle frame.",
+    "promptProse": "She crouches quietly beside smooth pale cobblestones along a moonlit mountain stream, trailing one slender hand softly across clear flowing shallows to stir silver ripples while tilting her head to listen calmly to night forest sounds. Far overhead, crisp midnight stars twinkle brightly above dark towering pine silhouettes hugging calm ridges. Along the left side, slender reeds sway lightly in cool mist above shimmering liquid silver currents gliding down the rocky bend. Beneath her, rounded wet river stones glow faintly pearlescent beneath transparent rippling mountain water. Cool silver moonlight softens dark tranquil woodland shadows in a serene vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "moonlit mountain stream",
-      "crouching by shallow bank",
-      "off-camera gaze",
-      "listening to night forest",
-      "hand dipping in water",
-      "dancing silver ripples",
-      "smooth wet river pebbles",
-      "flat mossy boulder",
-      "wooden lantern case",
-      "swaying riverside reeds",
-      "drifting fallen leaves",
-      "shallow gravel creek",
-      "steep dark boulders",
-      "dense mountain pine silhouettes",
-      "misty indigo sky",
-      "bright silver moonlight",
-      "velvety black shadows",
-      "cool crisp contrast",
-      "flowing water motion",
-      "serene watchful mood",
-      "ethereal wild atmosphere",
-      "candid angled framing",
-      "low waterside angle",
+      "1girl",
+      "solo",
+      "crouching",
+      "kneeling",
+      "touching water",
+      "listening",
+      "looking away",
+      "serene",
+      "quiet",
+      "outdoor",
+      "mountain stream",
+      "riverbank",
+      "night",
+      "moonlight",
+      "starry sky",
+      "pine ridge",
+      "reeds",
+      "clear water",
+      "ripples",
+      "cobblestones",
+      "wet stone",
+      "silver glow",
+      "indigo night",
+      "woodland",
+      "calm",
       "shallow depth of field",
-      "shimmering water reflections",
-      "natural rocky textures",
-      "quiet night wilderness",
-      "subtle river mist",
-      "cinematic nightscape",
-      "night"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -69,39 +69,48 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She crouches low along the wet pebble bank of the mountain stream, dipping one hand into the cool current while tilting her head to listen to the forest. Moonlight scatters crisp ripples around river stones near a dark flat boulder holding a closed lantern case. Floating leaves, mossy rocks, and swaying shoreline reeds frame the shallow water edge. The moonlit stream winds brightly along the left while shadowed mountain pines rise into misty indigo night on the right background. Bright silver moonlight cuts through deep forest shadows as water flows briskly in a candid low angled shot.",
+    "animaCaption": "She kneels crouching beside a clear moonlit mountain creek, skimming one calm hand lightly across shallow water to trace silver ripples while tilting her head toward quiet forest night sounds. Deep starry indigo midnight sky shines brightly over dark mountain pine silhouettes high overhead. Swaying reeds and glittering water ripples line the left flank above smooth wet cobblestones below. Crisp icy moonlight softens peaceful woodland shadows in a tranquil vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "moonlit shallow creek rippling swiftly over smooth wet river pebbles",
+        "caption": "deep starry midnight sky framed softly by silhouetted mountain pine ridges",
         "bbox": [
-          0.56,
-          0.04,
-          0.92,
-          0.36
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "flat mossy boulder holding a dark closed wooden lantern case",
+        "caption": "dark swaying riverside reed clusters glistening faintly in cool silver mist",
         "bbox": [
-          0.56,
-          0.68,
-          0.84,
-          0.92
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "swaying riverside reeds silhouetted against misty indigo mountain pines",
+        "caption": "rippling clear mountain stream water reflecting fractured liquid moonlight",
         "bbox": [
-          0.06,
-          0.68,
-          0.5,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth wet river cobblestones gleaming starkly beneath clear flowing shallows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

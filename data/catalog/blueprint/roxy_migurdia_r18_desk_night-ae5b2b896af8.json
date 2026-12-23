@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_desk_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 461,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "伏坐在木质书桌前将下巴轻枕在交叠双臂上，神情略显倦意，目光安静凝视跳动的暖色烛火。",
     "adult": true,
     "adultArtistHint": "@jazz_jack",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高斜侧构图，借前景墨水瓶与羽毛笔虚化勾勒安静深夜氛围",
+    "camera": "略高斜侧竖屏构图，借前景墨水瓶与羽毛笔虚化勾勒安静深夜氛围。",
     "category": "成人",
     "characterId": "roxy_migurdia",
     "description": "深夜的教师宿舍安静微凉，她伏在铺满手稿的木书桌前稍作小憩，脸颊轻枕手臂望向跳动微光的蜡烛与星夜窗台。",
@@ -25,37 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "blue_nightgown",
-    "promptProse": "She rests drowsily forward against a cluttered oak writing desk on folded arms, tilting her face sideways as her sleepy eyes watch a golden candle flame flicker inside a worn brass holder. An open leather lecture notebook lies flat beside a glass inkwell, a trimmed white quill pen, and a cooling ceramic tea mug ringed on a cork coaster. Curled parchment notes spill soff the left blotter, wax drippings harden into pale pools around the dish, and dark ink blots dot a spare blotting sheet. A narrow wooden shelf filled with bottled dried herbs and rolled maps shadows the left wall, while small diamond-paned dormer windows on the right open toward quiet midnight rooftops glowing faintly beneath scattered stars. Intimate warm candlelight melts smoothly into cool indigo night shadows as the small flame sways softly, shot from a candid elevated side angle.",
+    "promptProse": "She leans gently forward across the quiet wooden study desk, resting her chin comfortably on folded arms while gazing sleepily toward a flickering amber flame nearby. High across the dim teacher quarters, a tall arched window reveals deep indigo night clouds floating silently above distant courtyard eaves. Along the middle right side, a small glass inkwell rests cleanly beside a curved feather quill casting slender shadows across warm oak. Lower down near the right corner, golden taper glow softens handwritten parchment notes scattered neatly across the scratched tabletop. Warm flickering flame contrasts softly against cool midnight window glass in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "resting on oak desk",
-      "off-camera gaze",
-      "looking at candle flame",
-      "brass candle holder",
-      "flickering warm candle",
-      "open lecture notebook",
-      "glass inkwell bottle",
-      "white quill pen",
-      "ceramic tea mug",
-      "curled parchment notes",
-      "hardened wax drippings",
-      "blotting paper specks",
-      "wooden herb shelf",
-      "rolled parchment maps",
-      "diamond-paned window",
-      "quiet starry rooftops",
-      "warm amber candlelight",
-      "cool indigo shadows",
-      "sleepy late night mood",
-      "scholarly quiet stillness",
-      "gentle flame flicker",
-      "elevated oblique angle",
-      "candid desk framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "study desk",
+      "dorm room",
+      "late night",
+      "night",
+      "resting chin",
+      "folded arms",
+      "sleepy",
+      "quiet",
+      "looking away",
+      "arched window",
+      "indigo sky",
+      "ink bottle",
+      "feather quill",
+      "wax taper",
+      "warm flame",
+      "parchment",
+      "wooden desk",
+      "amber glow",
+      "cool night",
+      "high angle",
+      "candid",
       "shallow depth of field",
-      "cinematic chiaroscuro",
-      "cozy medieval dormitory",
-      "textured aged oak"
+      "indoors",
+      "dim lighting",
+      "cozy"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "wooden_study",
@@ -67,39 +70,48 @@
     ],
     "timeOfDay": "深夜",
     "title": "洛琪希 · 教师宿舍的深夜伏案",
-    "animaCaption": "She rests forward across a cluttered oak desk on folded arms, gazing sleepily toward a flickering candle in a brass holder. An open lecture notebook, glass inkwell, trimmed quill pen, and cooling ceramic mug crowd the warm lamplit center. Curled parchment sheets spill near the blotter, pale wax pools harden nearby, and ink specks mark blotting paper. Herb bottles and rolled maps line the left wall while diamond-paned windows show quiet starry rooftops on the right. Warm candlelight softens deep indigo night shadows as the flame sways lightly, framed from a candid elevated angle.",
+    "animaCaption": "She rests her chin on folded arms across a quiet wooden desk late at night, gazing softly toward a flickering amber flame. Overhead, a tall arched window shows deep indigo sky outside the dormant dormitory. To the right, an ink bottle and feather quill cast slender shadows over warm parchment sheets below. Golden flame glow balances cool midnight tones in a vertical candid angle with shallow depth of field. Soft reflections gleam faintly along the glass inkwell, capturing a peaceful and sleepy late-night pause.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "brass candle holder with flickering flame and hardened wax pools",
+        "caption": "tall arched dorm window framing dark indigo night sky",
         "bbox": [
-          0.46,
-          0.62,
-          0.78,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden wall shelf crowded with rolled maps and glass herb jars",
+        "caption": "glass ink bottle resting beside curved white feather quill",
         "bbox": [
-          0.08,
-          0.02,
-          0.68,
-          0.24
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "diamond-paned dormer window overlooking quiet starry midnight rooftops",
+        "caption": "flickering amber taper flame casting warm pool on oak",
         "bbox": [
-          0.08,
-          0.7,
-          0.48,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scratched wooden study desk strewn with parchment notes",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

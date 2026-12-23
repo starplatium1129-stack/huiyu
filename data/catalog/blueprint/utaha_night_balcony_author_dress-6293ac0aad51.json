@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "utaha_night_balcony_author_dress",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1425,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "utaha_night_balcony_author_dress",
     "title": "霞之丘诗羽 · 深夜阳台的都市夜话",
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "round iron table holding dark glass bottle and notebook",
+        "caption": "round iron table holding dark glass bottle",
         "bbox": [
           0.54,
           0.6,

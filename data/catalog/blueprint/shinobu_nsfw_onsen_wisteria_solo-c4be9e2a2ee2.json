@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_nsfw_onsen_wisteria_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1461,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "斜倚温热池边石沿，轻拨水面花瓣，目光侧移注视水中花影。",
+    "action": "斜倚温热池边石沿，轻拨水面花瓣，目光侧移注视水中花影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高斜侧广角构图，前景蒸汽轻柔虚化，保留完整池畔与花棚空间，宽画幅",
+    "camera": "略高斜侧竖屏抓拍，前景蒸汽轻柔虚化保留池畔与花棚空间",
     "category": "单人成人",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -26,40 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "white_bath_yukata",
-    "promptProse": "She reclines against the warm mossy stone rim of an open-air hot spring pool, resting one forearm on the damp ledge while looking to the side at wisteria reflections drifting across the water. A wooden hinoki ladle, a folded linen cloth set neatly on a flat slate slab, and a small ceramic sake cup rest near the pool edge. Fallen violet wisteria petals gather along the wet stone cracks, condensation beads across a bamboo water spout, and wispy steam curls above smooth river pebbles. On the left a dark timber pillar supports drooping wisteria vines heavy with blossoms, while stepped basalt rocks, a stone lantern, and misty cedar trunks recede into the right background. Warm amber lantern light slices through cool moonlight mist over gently rippling water, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She leans back gracefully along the smooth warm boulder rim of an outdoor stone bath, brushing floating blossom petals delicately across ripples while glancing sideways toward watery floral reflections off-camera. High above cascade heavy luminous clusters of pale violet wisteria hanging densely beneath a deep indigo night sky. In the lower left glows a low mossy granite garden lantern casting soft amber reflections through rising steam. Across the lower right shimmer dark mirror-like hot spring ripples sprinkled gently with drifting lilac flower petals. Warm amber lantern glow balances ethereal cool violet moonlight in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "leaning on stone",
-      "looking to the side",
-      "off-camera gaze",
-      "hot spring",
-      "mossy stone rim",
-      "warm water",
-      "water reflections",
-      "rising steam",
+      "1girl",
+      "solo",
+      "leaning back",
+      "touching petals",
+      "looking sideways",
+      "gentle expression",
+      "outdoor hot spring",
+      "stone bath",
       "wisteria blossoms",
-      "wooden ladle",
-      "folded linen cloth",
-      "slate slab",
-      "ceramic cup",
-      "violet petals",
-      "bamboo spout",
-      "river pebbles",
-      "timber pillar",
-      "basalt rocks",
-      "stone lantern",
-      "cedar trees",
-      "night mist",
-      "amber lantern light",
-      "cool moonlight",
-      "rippling water",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "atmospheric lighting"
+      "hanging flowers",
+      "violet canopy",
+      "indigo night sky",
+      "granite garden lantern",
+      "amber lantern glow",
+      "rising steam",
+      "floating petals",
+      "rippling pool water",
+      "mirror reflections",
+      "mystical night",
+      "quiet serenity",
+      "cool warm contrast",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "ambient light",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -74,39 +74,39 @@
     "timeOfDay": "夜雾",
     "title": "蝴蝶忍 · 紫藤夜雾中的温泉独处",
     "nsfwTokens": [],
-    "animaCaption": "She reclines against the mossy stone rim of a hot spring, looking to the side at drifting wisteria reflections. A wooden ladle, a folded linen cloth on slate, and a ceramic cup sit beside the water. Violet petals gather in stone cracks while condensation beads along a bamboo spout over river pebbles. A timber pillar draped in wisteria anchors the left, and stepped rocks with a lantern recede on the right. Warm lantern glow contrasts with cool moonlight mist in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Resting serenely against the damp stone edge of an open-air hot spring, she trails her fingertips softly near drifting blossom petals while watching floral reflections on the water. Heavy clusters of violet wisteria drape overhead against deep indigo night skies. A mossy granite lantern glows warmly at the lower left beside shimmering pool waters dotted with lilac petals. Amber lantern warmth harmonizes with cool violet moonlight inside a poetic vertical candid view using shallow focus.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden ladle and folded linen cloth on flat slate",
+        "caption": "heavy luminous clusters of pale violet wisteria hanging under night skies",
         "bbox": [
-          0.64,
-          0.66,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "stone lantern glowing softly through night mist",
-        "bbox": [
-          0.26,
-          0.74,
-          0.6,
-          0.94
-        ]
-      },
-      {
-        "caption": "dark timber pillar draped with drooping wisteria vines",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.72,
-          0.28
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "a mossy granite garden lantern glowing warmly through rising steam",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark rippling mineral pool water sprinkled with drifting lilac petals",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

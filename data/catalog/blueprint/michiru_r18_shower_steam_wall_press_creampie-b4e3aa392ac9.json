@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "michiru_r18_shower_steam_wall_press_creampie",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1793,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "michiru_r18_shower_steam_wall_press_creampie",
-    "title": "松岛满 · 雾气淋浴间的静谧相依",
+    "title": "松岛满 · 雾气淋浴间的静谧水声",
     "characterId": "matsushima_michiru",
     "outfitId": "nsfw_nude",
     "adult": true,
     "category": "禁忌高潮",
     "description": "水汽缭绕、热气腾腾的玻璃浴室中，花洒喷洒下温热的水流顺着两人纠缠的裸体流淌。满双手撑在光滑冰凉的瓷砖墙壁上，修长双腿分开，浑圆翘臀向后挺起。金发湿漉漉地贴在光滑的后背。雄二从后方狠狠撞击贯穿到底，每一次挺进都精准撞在最深处的敏感宫口上。伴随着满带着哭腔的极致高潮尖叫，滚烫浓郁的白浊精液如暴雨般尽数喷射灌入子宫深处，浓厚的白精混合着爱液与水珠从红肿合不拢的小穴口噗嗤溢出，顺着白皙的大腿内侧蜿蜒淌落。",
     "location": "热气弥漫的磨砂玻璃淋浴间瓷砖墙角",
-    "action": "微倾身体双手轻扶湿滑的瓷砖墙面，侧首靠向蒸气笼罩的温热肩颈，双眸微闭沉浸在细密水雾与温暖水声之中。",
+    "action": "微倾倚坐于温润白瓷边台，单手轻扶光滑瓷砖墙面，双眸微闭感受细密水雾",
     "timeOfDay": "夜晚",
     "lighting": "浴室顶灯透过浓厚水汽形成的朦胧丁达尔光束与水滴反射高光",
-    "camera": "atmospheric steam-softened side framing inside a glowing ceramic tile shower corner",
+    "camera": "横向广角朦胧景，人物居右微闭静息，左侧磨砂玻璃与水珠反光细腻柔和",
     "mood": "肉欲狂潮",
     "recommendedSize": "1536x960",
     "coverageTags": [
@@ -45,33 +45,40 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "shower enclosure",
-      "ceramic tiles",
-      "steam mist",
-      "leaning pose",
-      "hands on wall",
+      "steamy room",
+      "tiled bench",
+      "seated",
+      "hand on wall",
       "closed eyes",
-      "tilted head",
       "frosted glass",
       "water droplets",
-      "brushed steel",
-      "overhead light",
-      "translucent vapor",
-      "damp surface",
+      "ceramic tile",
+      "chrome fixture",
+      "warm mist",
+      "serene calm",
+      "condensation",
+      "soft haze",
+      "diffused light",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
       "soft bokeh",
-      "ivory glow",
-      "cool blue shadows",
-      "warm steam",
-      "intimate mood",
-      "side framing",
-      "hushed stillness",
-      "poetic haze",
-      "shallow depth",
-      "relaxed expression",
-      "late night",
-      "photo background"
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "promptProse": "She leans gently forward inside a warm steam-filled shower corner, resting both palms flat against cool damp cream ceramic tiles for support. Her head tilts softly aside with closed eyes and relaxed brow, enveloped quietly amid glowing vapor and rhythmic cascading droplets. Behind the layered silhouettes, diffused overhead light glows softly through frosted glass partitions, glistening down brushed steel fixtures and beaded wall grout. Thick translucent mist dissolves hard edges into serene bokeh, balancing cool water sparkles against soft golden steam warmth. Hushed nocturnal blues, ivory tile glow, and tender misty atmosphere craft intimate, poetic quietude.",
+    "promptProse": "She leans serenely seated upon the clean tiled shower bench corner, steadying one relaxed palm flat against the smooth damp ceramic wall while lowering her eyelids calmly into the drifting cloud of warm mist. Fine translucent condensation beads run slowly down orderly grids of pale matte wall tiles. A tall frosted glass partition cleanly diffuses cool silver ceiling light into soft glowing haze. Delicate watery arcs mist downward from a brushed chrome fixture along the opposite tiled edge. Warm recessed cove lighting balances cool pale misty blue reflections in candid wide framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "nude",
@@ -84,7 +91,42 @@
       "open mouth"
     ],
     "nsfwProse": "Unclothed in standing rear entry against the wet bathroom wall, she tilts her head back with an open-mouthed gasp as thick white cum wells out and mixes with the running shower water along her thighs.",
-    "animaCaption": "She leans softly forward against damp cream ceramic tiles inside a steam-filled shower enclosure. Both palms press lightly onto the wet wall as her head tilts gently aside with eyes peacefully closed. Warm overhead light filters softly through billowing white vapor and frosted glass panes behind the close silhouettes. Glistening water droplets trail down steel fixtures and tile lines in delicate shallow focus. Soft misty haze, ivory tile reflections, and warm shadows create quiet nocturnal intimacy.",
-    "compositionIntent": "group"
+    "animaCaption": "A tranquil woman sits resting softly against the smooth damp ceramic wall of a steam-filled shower stall, steadying one hand flat on the pale tile while closing her eyes peacefully within the warm mist. A frosted glass partition covered in glistening water beads spans the left half of the wide horizontal frame. Fine shimmering droplets mist gently through diffused cool white light bouncing cleanly off glossy surfaces. Warm subtle accent light contrasts softly against cool pale blue vapor and shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted glass shower partition beaded softly with clear warm condensation droplets",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "smooth matte white ceramic wall tile glowing faintly with diffused light",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "brushed chrome rain fixture dispersing fine misty arcs of silver water",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

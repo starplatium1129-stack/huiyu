@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_garden_tomato",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3062,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ceobe_arknights_garden_tomato",
     "characterId": "ceobe_arknights",
@@ -78,28 +78,28 @@
       {
         "caption": "ripe tomato",
         "bbox": [
-          0.42,
-          0.52,
-          0.56,
-          0.66
+          0.16,
+          0.6,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "tomato trellis",
         "bbox": [
-          0.08,
-          0.46,
-          0.86,
-          0.94
+          0.57,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "woven basket",
         "bbox": [
-          0.62,
-          0.1,
-          0.88,
-          0.32
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

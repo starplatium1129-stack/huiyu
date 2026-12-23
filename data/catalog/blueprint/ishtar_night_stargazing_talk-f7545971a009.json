@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ishtar_night_stargazing_talk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 259,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "ishtar_night_stargazing_talk",
     "title": "伊什塔尔 · 星空下的真心话",
     "category": "专属羁绊",
     "characterId": "ishtar_fate",
     "description": "伊什塔尔与你并肩躺在平整的屋顶平台上，指向西方低空明亮的金星。天边的余晖尚未散尽，几颗较亮的星已显现。她难得放轻了声音，说起爱与战争之外那些不擅表达的心事。",
-    "location": "神殿屋顶瓦片",
-    "action": "并肩躺看星空指金星，红瞳柔软低语",
+    "location": "神殿高处的陶瓦屋脊",
+    "action": "屈腿侧坐在温润的青灰瓦片上，一手撑住身后屋脊，另一手轻抬指向夜空中明亮的金星",
     "timeOfDay": "日落后的暮色",
     "lighting": "西方地平线残留的暮光与神殿暖灯",
-    "camera": "wide two-shot, side view",
+    "camera": "低角度宽画幅仰拍取景，星云前景虚化，浅景深",
     "mood": "女神真心、星空秘密",
     "sceneTags": [
       "temple_rooftop",
@@ -28,21 +28,43 @@
       "golden_tiara",
       "wide_two_shot"
     ],
-    "promptProse": "Ishtar reclines in her black-and-gold goddess outfit on the left side of the temple roof, pointing toward Venus low over the western twilight. Her companion with short copper hair lies beside her in a slate-blue travel shirt and watches the point of light she indicates. The wide side view holds both figures in the glow from the temple lamps.",
+    "promptProse": "She sits comfortably across cool curved clay roof tiles, bracing one palm securely behind her on the masonry ridge while lifting her other hand toward a brilliant evening star. Rows of aged terracotta ridges catch faint silver dew along the sloping temple roof stretching into shadow. Carved stone cornices and quiet cypress silhouettes rise below the wide balustrade edge. Overhead, a sweeping velvet expanse sparkles with scattered constellations and a pale glowing crescent moon. Warm amber lantern glow from lower courtyards balances deep sapphire starlight in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "2people",
-      "reclining",
-      "pointing",
-      "starry sky",
-      "rooftop",
-      "temple",
-      "twilight",
+      "1girl",
+      "solo",
+      "horizontal composition",
       "wide shot",
-      "temple lamps",
-      "warm light"
+      "low angle",
+      "sitting",
+      "pointing up",
+      "hand on roof",
+      "looking up",
+      "looking away",
+      "soft smile",
+      "side profile",
+      "temple roof",
+      "terracotta tiles",
+      "stone cornice",
+      "cypress tree",
+      "starry sky",
+      "constellations",
+      "crescent moon",
+      "bright star",
+      "night breeze",
+      "twilight glow",
+      "lantern light",
+      "deep sapphire",
+      "warm amber",
+      "warm cool contrast",
+      "serene night",
+      "atmospheric",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -54,6 +76,41 @@
       "romance"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Black-haired Ishtar reclines on the left in her gold tiara and points out Venus. On her right, her copper-haired companion in a slate-blue travel shirt follows her hand toward the horizon."
+    "animaCaption": "Seated calmly upon cool curved roof tiles, she braces one hand on the ridge behind her and raises her other arm softly toward a bright star high above. Rows of shadowed terracotta slopes descend toward dark stone parapets and swaying cypress silhouettes. A vast indigo night sky glitters brightly overhead beside soft drifting mist and distant lantern warmth. Warm courtyard glow offsets crisp sapphire starlight cleanly in a wide candid composition with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved terracotta tiles",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall cypress silhouette",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "bright crescent moon",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

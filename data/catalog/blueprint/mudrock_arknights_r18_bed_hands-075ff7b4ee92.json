@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_bed_hands",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 584,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "侧倚靠在简朴床铺软枕上，双手轻轻交叠放松，低头注视在微弱床灯下泛暖的掌心。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略低平视斜角，沿床沿折线向墙角石盾自然延展",
+    "camera": "竖构图略低平视斜角，沿床沿折线向墙角柔和延展",
     "category": "成人",
     "characterId": "mudrock_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "mudrock_arknights_r18_bed_hands",
     "kreaStyleHint": "",
     "lighting": "低矮壁灯倾泻柔和琥珀色暖光，在简朴金属舱壁与厚重石盾上拉出柔和明暗",
-    "location": "罗德岛泥岩私人舱室深夜",
+    "location": "私人舱室深夜",
     "mood": "卸下重担、安心静谧、温柔内敛",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -28,36 +28,40 @@
       "nipples"
     ],
     "outfitId": "wrist_wraps_gloves",
-    "promptProse": "She reclines on her side across a made cabin bed against pillows, letting both palms rest open together while her tranquil downcast gaze lingers over the quiet glighting her relaxed fingers. A steel bedside crate holds a glowing amber desk lamp beside an earthenware mug and a compact potted succulent thriving inside a tin cup. Fine grains of pale quarry dust settle near the baseboard, a folded woolen throw creases across the mattress corner, and faint scratch marks tell quiet stories along the brushed metal wall panel. Her massive weathered stone shield leans solidly upright against the shadowed left bulkhead, while the right background reveals a narrow reinforced viewport framing faint distant night stars over dark rocky ridges. Warm amber lamplight cradles the quiet bunk against cool slate-blue cabin shadows as dust motes settle peacefully, framed from a candid low side angle.",
+    "promptProse": "She leans softly sideways against stacked pillows along the modest cabin bunk, resting her hands loosely overlapped together while gazing thoughtfully downward at her palms glowing warmly under the dim bedside lamp. Overhead, brushed matte steel bulkhead panels curve gently beneath a quiet overhead reading strip casting faint cool shadows across the compact room. Along the flanks, an unpretentious wall shelf holds a neat tin mug beside the solid curved edge of a heavy stone shield resting peacefully in the corner. Down at the lower corners, crisp cotton sheets drape lightly across the bunk frame above cool matte cabin deck plates. Warm amber bedside lamplight contrasts softly against cool slate bulkhead shadows, shot vertically from a slightly low candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining on cabin bed",
-      "off-camera gaze",
-      "looking at open palms",
-      "narrow cabin bunk",
-      "steel bedside crate",
-      "amber glowing desk lamp",
-      "earthenware water mug",
-      "potted tin cup succulent",
-      "massive stone shield",
-      "weathered stone texture",
-      "fine quarry dust",
-      "brushed metal bulkhead",
-      "scuffed steel panel",
-      "narrow reinforced viewport",
-      "distant night stars",
-      "warm amber lamplight",
-      "cool slate-blue shadows",
-      "peaceful late night",
-      "quiet relief mood",
-      "tender restrained mood",
-      "low side angle",
-      "candid oblique framing",
+      "1girl",
+      "solo",
+      "leaning sideways",
+      "cabin bunk bed",
+      "hands loosely clasped",
+      "looking at palms",
+      "thoughtful calm gaze",
+      "quiet private cabin",
+      "late night",
+      "matte steel bulkhead",
+      "reading strip light",
+      "dim bedside lamp",
+      "wall shelf mug",
+      "heavy stone shield",
+      "cotton bedsheets",
+      "stacked soft pillows",
+      "cabin deck plates",
+      "warm amber glow",
+      "cool slate shadows",
+      "peaceful solitude",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
       "shallow depth of field",
-      "cinematic sci-fi warmth",
-      "soft pillow folds",
-      "still interior atmosphere"
+      "blurred background",
+      "photo background",
+      "compact cozy room",
+      "soft night lighting",
+      "quiet reflection",
+      "natural grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -70,39 +74,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "泥岩 · 私人舱室的掌心温热",
-    "animaCaption": "She reclines quietly on her side across a narrow cabin bed, looking down calmly at her relaxed palms glowing in warm light. A steel bedside crate holds an amber lamp, an earthenware mug, and a tiny succulent planted inside a tin cup. Pale dust specks settle near the wall seam, a rumpled throw rests nearby, and subtle scuffs mark steel panels. A massive weathered stone shield leans left while a narrow reinforced viewport shows dim night stars on the right. Soft amber lamp warmth balances cool slate cabin shadows as quiet stillness fills the room, captured from a candid low angle.",
+    "animaCaption": "Resting quietly against pillows on a simple cabin bunk late at night, she loosely clasps her hands together gazing gently at her warm palms lit by the dim bedside lamp. Curved matte steel bulkhead panels enclose the peaceful upper space. Below, folded cotton bedsheets frame cool matte deck plates beside the corner of her resting stone shield. Warm amber lamp glow balances chilly slate shadows in a slightly low vertical candid shot with soft misty shadows and shallow depth of field.",
     "mossCharacterBox": [
-      0.28,
-      0.28,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "massive weathered stone shield leaning upright against the left cabin wall",
+        "caption": "curved brushed steel bulkhead panels dimly lit overhead",
         "bbox": [
-          0.14,
-          0.02,
-          0.9,
-          0.26
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "steel bedside crate holding an amber lamp and tiny potted succulent",
+        "caption": "folded cotton bunk bedsheet corner above deck plates",
         "bbox": [
-          0.46,
-          0.68,
-          0.84,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "narrow reinforced cabin viewport showing faint stars over dark ridges",
+        "caption": "heavy carved stone shield resting peacefully against wall",
         "bbox": [
-          0.12,
-          0.7,
-          0.36,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

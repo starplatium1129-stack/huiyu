@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_wooden_schoolhouse_rain_eaves_shelter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2335,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiroha_wooden_schoolhouse_rain_eaves_shelter",
     "characterId": "naruse_shiroha",
@@ -12,84 +12,93 @@
     "title": "鸣濑白羽 · 旧校舍檐下的避雨时光",
     "category": "日常陪伴",
     "description": "倾盆夏雨笼罩的岛屿木造旧校舍外廊下，她轻倚在斑驳木柱与窄檐之间，双手抱在身前，侧首静静凝望水帘般落下的檐雨与湿润草地。",
-    "recommendedSize": "1536x960",
-    "location": "narrow wooden veranda of an antique rustic island school building during downpour",
-    "action": "安静倚靠在避雨木廊的旧木柱边，一手轻触栏杆上凉润的雨丝，微偏侧脸凝望雨帘之外被冲刷得翠绿发亮的草丛。",
+    "recommendedSize": "1024x1536",
+    "location": "暴雨中的岛屿旧木造校舍窄廊檐下",
+    "action": "安静倚靠在旧木柱边，一手轻触栏杆凉润雨丝，微偏侧脸凝望雨帘外翠绿草丛",
     "timeOfDay": "afternoon",
     "lighting": "阴沉雨幕散射出柔和冷青光感，濡湿的木阶、雨帘与水洼折射出清透微光。",
-    "camera": "略低斜侧广角构图，透过垂直雨帘与窄廊木柱勾勒清凉纵深。",
+    "camera": "竖屏略低斜侧抓拍，借垂落雨帘与窄廊木柱勾勒清凉纵深",
     "mood": "清凉、安静、柔和",
-    "promptProse": "She leans quietly against a weathered wooden pillar along the narrow sheltered veranda of an antique island schoolhouse during a heavy downpour, looking out toward the silver curtain of rain falling from the eaves. A folded clear umbrella resting upright, a damp canvas bookbag, and a small puddle of rainwater sit neatly against the porch boards near her feet. Dark splash rings, mossy gaps between wooden slats, and stray soaked leaves decorate the rustic step edge. Aged timber sliding doors line the left wall, lush drenched grass sweeps across the right yard, and mist-veiled hills blur softly in the overcast background. Cool silver-green storm light sparkles off falling rain streaks and glossy puddles in a low-angle three-quarter candid wide shot, depth of field.",
+    "promptProse": "She leans softly against a weathered timber pillar beneath the narrow island schoolhouse eaves, brushing her fingertips gently through cool rain mist along the wooden rail while turning her profile toward gleaming wet grass beyond the downpour. High above, dark dripping roof rafters spill steady translucent curtains of silver rain past old cedar gutters into the overcast sky. Flanking her left and right, aged wooden corridor posts frame glistening island shrubs bowing heavily beneath thick summer droplets. Below her, damp worn veranda planks darken smoothly where stray windblown raindrops splash along the weathered edge. Cool slate-blue storm light contrasts softly with faint warm timber tones in a calm vertical candid perspective finished with gentle shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
-      "looking out",
-      "off-camera gaze",
-      "sheltered veranda",
-      "wooden schoolhouse",
-      "weathered pillar",
-      "heavy downpour",
-      "falling rain",
-      "clear umbrella",
-      "canvas bookbag",
-      "rainwater puddles",
-      "splash rings",
-      "mossy wood",
-      "wet leaves",
-      "sliding timber doors",
-      "drenched grass",
-      "misty hills",
-      "overcast sky",
-      "cool silver light",
-      "green storm tones",
-      "rain streaks",
-      "glossy reflections",
-      "peaceful shelter",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "realistic rain",
-      "low-angle wide shot",
-      "three-quarter view",
+      "leaning",
+      "wooden pillar",
+      "rain",
+      "looking away",
+      "profile",
+      "schoolhouse",
+      "veranda",
+      "downpour",
+      "eaves",
+      "raindrops",
+      "wet grass",
+      "island",
+      "wooden rail",
+      "overcast sky",
+      "cool blue light",
+      "warm wood tones",
+      "shallow depth of field",
+      "soft bokeh",
+      "quiet afternoon",
+      "nostalgic mood",
+      "summer rain",
       "candid framing",
-      "depth of field",
-      "nostalgic summer"
+      "wet planks",
+      "weathered timber",
+      "serene atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning against a weathered wooden pillar beneath narrow schoolhouse eaves, she looks out quietly at a heavy silver downpour. A clear umbrella, a damp canvas bag, and small puddles rest near her feet on the veranda. Splash marks, mossy seams, and wet leaves speckle the rough timber boards. Aged sliding doors border the left, drenched green grass expands right, and misty hills fade behind. Cool overcast storm light glints off falling rain in a serene low-angle candid wide shot.",
+    "animaCaption": "She rests quietly against a rustic timber post under the narrow wooden veranda eaves, touching falling raindrops gently along the railing as she gazes sideways at rain-washed green grass. Overhead, aged roof beams shed crisp vertical curtains of rain into cool misty summer air. Dark wooden posts frame wet island foliage above darkened timber veranda floorboards slick with stray splashes. Cool overcast blues balance warm weathered cedar hues in a serene vertical candid composition with delicate background blur.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.21,
-      0.29,
-      0.89,
-      0.61
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "folded clear umbrella leaning beside damp canvas bag on porch boards",
+        "caption": "dripping weathered schoolhouse eaves",
         "bbox": [
-          0.56,
-          0.64,
-          0.9,
-          0.85
-        ]
-      },
-      {
-        "caption": "weathered wooden porch pillar framing the left edge under rain eaves",
-        "bbox": [
-          0.02,
           0.01,
-          0.88,
-          0.2
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "silver curtain of pouring rain splashing off drenched green yard",
+        "caption": "aged cedar veranda pillar",
         "bbox": [
-          0.18,
-          0.72,
-          0.68,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "rain-soaked green shrub",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "darkened damp veranda floorboard",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "miyabi_executive_office_report_reading",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1068,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在皮椅上，一手按住卷宗，另一手执笔签字，长袴覆住交叠的双腿",
-    "camera": "cowboy shot, slightly low-angle three-quarter view across the executive desk",
+    "action": "端坐于宽大深色办公皮椅上，一手稳按纸质卷宗，一手执钢笔冷静审阅",
+    "camera": "横向广角黄昏职场景，人物居左端坐案前，右侧落地窗夕阳与都市天际线壮阔",
     "category": "职场威严",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -16,27 +16,46 @@
     "description": "充满现代机能美感的对空六课总指挥办公室内，巨幅防弹落地窗外俯瞰着繁华璀璨的新艾利都天际线。雅坐在高背真皮皮椅上，面前整齐码放着机密空洞调查卷宗。她手执钢笔正专注签批报告，长袴覆住桌下交叠的双腿，外套衣摆自然垂在椅侧，散发出上位者不可侵犯的清冷威严。",
     "id": "miyabi_executive_office_report_reading",
     "lighting": "落地窗外落日熔金晚霞与室内冷白科技全息光幕",
-    "location": "对空六课总指挥官高空办公室",
+    "location": "高空指挥官办公室落地窗前",
     "mood": "清冷威严",
     "negativeTokens": [],
     "outfitId": "section6_uniform",
-    "promptProse": "Seen from a composed slightly low three-quarter perspective beside the Section 6 executive desk, Miyabi sits with crossed legs steadying official paperwork with her left hand as she signs neatly with a fountain pen, sunset skyline light blending with cool screen glow.",
+    "promptProse": "She sits impeccably straight in the tall dark leather executive chair beside the broad walnut desk, pressing one poised palm flat against an open official dossier while holding a fine fountain pen lightly above the page and glancing thoughtfully aside. Polished dark wood reflects orderly stacks of crisp bound folders and a minimalist glass paperweight. Massive floor-to-ceiling windows rise cleanly behind the desk, unveiling a sweeping dusk metropolis far below. Slanted amber sunset light washes boldly over smooth slate carpeting and clean vertical blinds. Warm golden horizon beams balance cool steel interior shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "crossed legs",
-      "files",
-      "pen",
-      "office",
-      "sunset",
-      "writing",
-      "signing",
-      "hand on report",
-      "screen glow",
-      "cowboy shot",
-      "three-quarter view",
-      "slightly low angle"
+      "executive office",
+      "walnut desk",
+      "leather chair",
+      "seated",
+      "fountain pen",
+      "document folder",
+      "floor to ceiling window",
+      "sunset skyline",
+      "desk lamp",
+      "serious focus",
+      "looking aside",
+      "glass paperweight",
+      "modern architecture",
+      "golden hour",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "office",
       "desk",
@@ -50,7 +69,42 @@
       "low_angle"
     ],
     "timeOfDay": "黄昏",
-    "title": "星见雅 · 对空六课课长的严谨案卷",
-    "animaCaption": "Framed from a sharp slightly low three-quarter angle across the Section 6 executive desk, Miyabi sits with crossed legs steadying a report with her left hand while signing with a fountain pen in her right. Tall-window sunset glow meets the cool shimmer of office monitors."
+    "title": "星见雅 · 对空六课的严谨案卷",
+    "animaCaption": "A disciplined woman sits upright in a tall leather office chair behind a spacious dark walnut desk at dusk, anchoring one hand on an open document folder while holding a sleek fountain pen thoughtfully and looking briefly aside. Huge floor-to-ceiling glass windows reveal glowing golden skyscraper silhouettes across the right side of the wide horizontal office. A minimalist desk lamp casts subtle warm light across crisp paper stacks and reflective dark wood surfaces. Warm blazing sunset rays balance cool modern architectural shadows with crisp shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "floor-to-ceiling office glass window framing a blazing amber sunset skyline",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "neatly stacked manila document folders resting squarely on a dark walnut desk",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sleek matte black architectural desk lamp glowing softly warm beside papers",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

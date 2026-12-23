@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_rainy_bedroom_missionary",
-  "revision": 16,
+  "revision": 18,
   "sortOrder": 20,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "furina_r18_rainy_bedroom_missionary",
     "title": "芙宁娜 · 暴雨夜的窗畔低语",
@@ -12,10 +12,10 @@
     "characterId": "furina",
     "description": "雨夜的枫丹公寓卧房灯光柔和，两人相伴倚坐在凌乱床榻的软枕间，静听窗外细密雨声。",
     "location": "枫丹公寓卧房内紧邻雨窗的柔软床铺",
-    "action": "斜倚在床头堆叠的软枕之间，手指轻触身侧微凉的床单褶皱，视线静静望向雨滴滑落的玻璃窗外",
+    "action": "斜倚在床头堆叠的软枕之间，指尖轻触身侧微凉的床单褶皱，视线静静望向雨滴滑落的玻璃窗外",
     "timeOfDay": "深夜",
     "lighting": "暖琥珀色床头壁灯与窗外冷蓝雨夜闪电微光交织，在木饰墙面与床面形成冷暖对比",
-    "camera": "略低角度斜侧宽景，抓拍式电影景深，清晰呈现雨窗、床榻与室内暖光",
+    "camera": "竖屏居中忧郁低光抓拍，雨窗冷蓝水痕映照床头柔暖壁光",
     "mood": "静谧、缠绵、电影感十足",
     "sceneTags": [
       "rainy_night",
@@ -26,36 +26,39 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She reclines against plush stacked pillows near the headboard while looking sideways toward the rain-streaked glass window, fingers resting lightly on the wrinkled sheets beside a second resting silhouette partially visible near the foreground. Dark blue satin bedding, carved brass sconces, and a small velvet ottoman anchor the intimate bedroom center. Two half-finished teacups, a folded linen cloth, and an open leather-bound scorebook sit cluttered across the marble bedside table. To the left tall arched French windows stream with rain over city rooftops, to the right stands a gilded antique vanity, and behind them gilded paneling frames a painted fresco wall. Warm amber lamplight contrasts with cool slate-blue storm reflections as raindrops race down the glass, captured in a low-angle three-quarter candid wide shot with shallow depth of field.",
+    "promptProse": "She reclines diagonally among piled soft pillows against the headboard with her fingertips brushing lightly over cool wrinkled linen beside her, gaze drifting silently outward toward glistening raindrops tracing the window glass. Towering overhead, an arched rain-streaked apartment window framed by parted velvet drapes casts shimmering cool blue patterns across the high ceiling. Soft distant streetlights blur into pale silver halos behind heavy rain streaks beyond the pane. Along the lower edge, deep ivory sheet folds pool beside pale blue cushions catching dim warm reflections from an off-frame lamp. Cool stormy cyan balances faint amber interior glow in an evocative vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
-      "leaning on pillows",
-      "looking sideways",
-      "looking out window",
-      "two figures",
-      "intimate atmosphere",
-      "rain-streaked window",
-      "arched French window",
-      "dark blue bedding",
-      "satin sheets",
-      "brass wall sconce",
-      "velvet ottoman",
-      "porcelain teacups",
-      "folded linen cloth",
-      "open music score",
-      "marble bedside table",
-      "antique vanity",
-      "ornate wall paneling",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "apartment bedroom",
       "rainy night",
-      "stormy blue light",
-      "warm amber lamp",
-      "warm and cool contrast",
-      "raindrops sliding",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic mood"
+      "arched window",
+      "raindrops on glass",
+      "velvet drapes",
+      "stacked pillows",
+      "ivory linen sheet",
+      "headboard",
+      "streetlight halos",
+      "reclining",
+      "touching sheet",
+      "looking away",
+      "melancholic calm",
+      "cool cyan rainlight",
+      "warm ambient glow",
+      "shallow depth of field",
+      "intimate stillness",
+      "stormy evening",
+      "soft shadow",
+      "candid framing",
+      "linen folds",
+      "glass reflections",
+      "quiet refuge",
+      "poetic mood",
+      "no text"
     ],
     "negativeTokens": [
       "from behind",
@@ -63,7 +66,7 @@
       "nude",
       "topless"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -84,7 +87,42 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She reclines against soft pillows near the headboard, turning her gaze toward the rain-covered window while a quiet companion rests beside her in the foreground. Deep blue satin sheets, brass wall sconces, and a tufted ottoman fill the core bedroom space. Two porcelain teacups, a folded linen cloth, and an open music notebook clutter the bedside table. Arched rain-streaked windows line the left wall, an ornate vanity sits on the right, and paneled molding crosses the back wall. Amber lamplight meets cool stormy blue glow as raindrops trickle downward, framed in a low-angle three-quarter candid wide shot.",
-    "compositionIntent": "group"
+    "animaCaption": "She leans gently against stacked pillows on a soft bed beside a rain-streaked apartment window during a stormy night, fingertips brushing lightly over folded linen. Her quiet gaze watches glistening droplets trail down the cool dark glass outside. The tall arched window and heavy drapes define the upper margin, letting hazy silver streetlight scatter through the storm. Ivory sheets and pale blue pillows finish the bottom edge. Melancholic blue rainlight meets subtle warm room glow in a softly blurred vertical portrait.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched rain-streaked glass window with parted velvet drapes",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked pale blue satin pillows tucked near a headboard",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "rumpled ivory linen sheet catching soft street glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_sfw_b7_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 297,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kama_fate_sfw_b7_03",
     "title": "迦摩 · 连败之后的重开按钮",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_refined_daily",
     "description": "深夜微亮的客厅软地毯上，她抱着方靠垫赌气停顿片刻，又忍不住伸手去够地上的无线游戏手柄。",
     "location": "深夜微光闪烁的现代客厅地毯角落",
-    "action": "盘腿窝在客厅厚实的地毯上，一手抱着软靠垫微微鼓腮，另一只手不甘心地伸向地毯上的无线手柄，视线还粘在闪烁的电视屏幕上。",
+    "action": "盘腿窝在客厅厚实的地毯上，一手抱着软靠垫微微鼓腮，另一只手不甘心地伸向地毯上的无线手柄，视线还粘在闪烁的电视屏幕上",
     "timeOfDay": "night",
     "lighting": "前方屏幕投来流动的冷蓝彩光，与身后昏黄落地灯交错出惬意的宅家质感。",
-    "camera": "微低斜侧抓拍构图，前景零食碗与电线自然营造真实生活气息。",
+    "camera": "竖屏微低斜侧抓拍构图，前景零食碗与地毯柔和虚化",
     "mood": "不服输的可爱、慵懒又鲜活的深夜独处日常。",
     "sceneTags": [
       "cross-legged",
@@ -29,42 +29,43 @@
       "table_lamp",
       "medium_shot"
     ],
-    "promptProse": "She sits cross-legged on a plush living room rug late at night, hugging a plump square cushion briefly against her side while reaching reluctantly back toward a dark wireless game controller and keeping her gaze glued off-camera to the glowing screen. Scattered across the low glass coffee table are a half-empty ceramic bowl of popcorn, a chilled aluminum soda can, and a thin TV remote. late-night clutter completes the cozy scene, including a tangled charging cord near the base, condensation rings on the table glass, a floor blanket folded askew, and reflections rippling on the wall. Left, a dim shaded floor lamp casts honeyed warmth, right, dark balcony curtains hang still over quiet city lights, and behind, a low fabric sofa softens into shadow. Cool fluctuating screen glow contrasts playfully with warm amber lamp light, in a candid low angled perspective.",
+    "promptProse": "She sits cross-legged nestled in thick carpet, hugging a plush cushion with slightly puffed cheeks while reaching stubbornly toward a wireless controller and keeping her eyes fixed on the glowing screen. High above, smooth apartment walls absorb shifting pale blue light radiating upward from the television corner. Along the left side, a bright flatscreen glows with vibrant late-night reflections beside the white game controller resting nearby. Beneath her, deep cream shag carpet fibers cushion soft cluttered shadows from a quiet snack bowl corner. Cool cyan display glow contrasts cozy dim amber room light in a playful vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "modern living room",
-      "night",
-      "photo background",
-      "plush rug",
-      "cross-legged pose",
-      "hugging cushion",
-      "reaching for controller",
-      "off-camera gaze",
-      "looking at screen",
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "hugging pillow",
+      "pouting",
+      "puffed cheeks",
+      "reaching",
       "game controller",
-      "popcorn bowl",
-      "soda can",
-      "tv remote",
-      "glass coffee table",
-      "charging cord",
-      "condensation rings",
-      "floor lamp",
-      "balcony curtains",
-      "fabric sofa",
-      "cool screen glow",
-      "amber lamp light",
-      "late night gaming",
-      "stubborn cute mood",
-      "cozy clutter",
-      "candid low angle",
-      "angled framing",
-      "relaxed solitude",
-      "soft depth of field",
-      "warm contrast"
+      "looking at screen",
+      "indoor",
+      "living room",
+      "night",
+      "late night",
+      "tv glow",
+      "flatscreen",
+      "shag carpet",
+      "cream rug",
+      "playful",
+      "casual",
+      "cozy",
+      "cyan glow",
+      "blue light",
+      "dim lighting",
+      "warm shadow",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "visible television text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,39 +73,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits cross-legged on a plush living room rug at night, hugging a cushion briefly while reaching back toward a wireless game controller and gazing off-camera at the glowing screen. Popcorn in a bowl, a soda can, and a remote rest on the low coffee table. A tangled charging cord, condensation rings, and a folded floor blanket add cozy realism. A dim lamp warms the left, dark curtains hang on the right, and a sofa softens behind her. Cool screen glow meets amber lamp light in a candid angled shot.",
+    "animaCaption": "She curls cross-legged across a plush living room rug late at night, hugging a soft throw pillow while puffing her cheeks and reaching for a wireless controller with eyes glued to the screen. Dim apartment walls glow faintly cyan above the cozy corner. A bright monitor and resting game controller anchor the left side above thick cream carpet below. Cool television radiance balances warm midnight shadows in a candid vertical perspective with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.9,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "dark wireless game controller resting on plush rug edge",
+        "caption": "a shadowed apartment living room wall glowing dimly with blue spill",
         "bbox": [
-          0.72,
-          0.56,
-          0.9,
-          0.74
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic bowl of popcorn and chilled soda can on glass table",
+        "caption": "a flickering wide flatscreen monitor casting shifting game reflections",
         "bbox": [
-          0.58,
-          0.7,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "shaded floor lamp casting soft amber warmth on sofa corner",
-        "bbox": [
-          0.1,
-          0.04,
+          0.21,
+          0.01,
           0.64,
-          0.24
+          0.28
+        ]
+      },
+      {
+        "caption": "a sleek white wireless game controller resting over plush fibers",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a thick cream shag carpet scattered with snack bowl shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

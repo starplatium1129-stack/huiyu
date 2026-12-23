@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_bikini_poolside_deck",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19013,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "pc_albedo_overlord_bikini_poolside_deck",
     "characterId": "albedo_overlord",
     "outfitId": "pure_white_bikini",
     "title": "雅儿贝德 · 碧水池畔的骄阳小憩",
     "description": "第六层模拟晴空下的石质泳池边，清澈水面折射出细碎波光。雅儿贝德双腿浸在池沿浅水中，双手撑在微温的大理石池边微微后仰，任由日光落在缀着金环的纯白泳装与黑羽之上，朝递来冰饮的人展露罕见的明快笑颜。",
-    "location": "第六层人工晴空下的大理石泳池畔",
-    "action": "坐在池边双腿入水，双手撑地微仰抬头含笑",
+    "location": "人工晴空下的明亮大理石泳池畔",
+    "action": "坐在大理石池边将双脚轻浸水中，双手撑地微微仰头含笑，目光柔婉地偏望晴空微光",
     "timeOfDay": "晴朗午后",
     "lighting": "通透烈日直射与水面漫反射的湛蓝波纹光影",
-    "camera": "微俯中景，收进池水倒影与舒展的腿部线条",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展波光粼粼的蔚蓝泳池与远方白柱",
     "mood": "明媚、放松、带着隐秘的炫耀",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "poolside",
       "feet_in_water",
@@ -33,19 +33,39 @@
       "outdoors"
     ],
     "promptTokens": [
-      "poolside",
-      "marble edge",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
       "sitting",
-      "feet in water",
-      "leaning back",
-      "bright sunlight",
-      "water reflection",
-      "smile",
-      "slightly from above",
-      "outdoors"
+      "poolside",
+      "marble",
+      "swimming pool",
+      "clear water",
+      "ripples",
+      "reflection",
+      "columns",
+      "garden",
+      "hedges",
+      "afternoon",
+      "sunny",
+      "blue sky",
+      "clouds",
+      "outdoor",
+      "warm sunlight",
+      "cool aqua",
+      "looking away",
+      "serene smile",
+      "relaxed",
+      "luxury",
+      "architecture",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Sitting on the sunlit marble rim of the sixth-floor pool, Albedo dangles her legs into the sparkling turquoise water and leans back on both palms. Bright afternoon light catches the gold rings of her white bikini and paints dancing water ripples across her pale skin as she looks up with a radiant smile.",
-    "animaCaption": "She sits on the sunlit marble pool edge with her legs dipped in the water, leaning back on both hands.",
+    "promptProse": "Seated gracefully on the sun-warmed marble pool edge, she braces both palms securely against the smooth stone behind her while tilting her face gently upward with a serene smile off-frame. Clear sparkling turquoise ripples shimmer across the vast pool surface catching crisp bright afternoon sky reflections. Polished pale carved stone columns line the distant left colonnade framed cleanly by lush manicured garden hedges. Bright fluffy white clouds float slowly across an expansive clear azure sky above the deck. Warm golden sunlight glistens off the cool sapphire pool water in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Seated calmly at the edge of a sunlit marble swimming pool, she supports herself effortlessly on both palms braced against the warm stone behind her while gazing serenely sideways toward the bright sky. Crisp turquoise ripples sparkle across the expansive pool water reflecting pale stone arches and neatly trimmed hedges. Drifting white clouds brighten the deep blue afternoon sky. Warm sunlight contrasts crisply with cool aqua water tones in a candid wide horizontal view with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "cleavage",
@@ -55,6 +75,41 @@
     "nsfwProse": "Beads of pool water glisten across her collarbone and thighs beneath the direct summer sun.",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a pale carved marble column",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sparkling turquoise water ripple",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a bright drifting cumulus cloud",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

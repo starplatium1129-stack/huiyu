@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc05",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3205,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在画廊中央皮质长凳上，低头翻阅膝头摊开的硬壳油画展览画册",
     "adult": false,
@@ -83,19 +83,19 @@
       {
         "caption": "Large classical oil painting in an ornate gilded frame illuminated by a brass picture lamp on the left wall.",
         "bbox": [
-          0.08,
-          0.04,
-          0.68,
-          0.42
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
-        "caption": "Structured leather folio bag, slim spectacles, and a note card with a brass pencil resting on the cream gallery bench.",
+        "caption": "Structured leather folio bag resting on the cream gallery bench.",
         "bbox": [
-          0.64,
-          0.68,
-          0.96,
-          0.96
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       }
     ]

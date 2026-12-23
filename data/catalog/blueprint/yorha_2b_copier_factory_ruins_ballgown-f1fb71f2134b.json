@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_copier_factory_ruins_ballgown",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1113,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yorha_2b_copier_factory_ruins_ballgown",
     "title": "2B · 沉沦大理石殿堂的回眸",
@@ -16,10 +16,10 @@
     ],
     "description": "幽暗宏伟的地下古代大理石殿堂内，她沿着残破石阶半跪歇息，一手轻扶断柱边缘，侧头静望穿过穹顶裂隙垂落的清冷月光。",
     "location": "地下古代残破大理石宫殿台阶",
-    "action": "在宽阔的残破大理石阶梯上微侧身坐定，单手轻触冰凉石阶棱角，偏头回望光柱中浮动的微尘与穹顶",
+    "action": "在宽阔残破的大理石阶梯上微侧身坐定，单手轻触冰凉石阶棱角，偏头回望光柱中浮动的微尘与穹顶",
     "timeOfDay": "夜间",
     "lighting": "高耸穹顶裂口洒下清冷银白月光柱，与四周深沉幽黑的残柱拱廊形成庄严静谧的戏剧对比",
-    "camera": "略低仰拍的纵深斜侧广角，突显高耸残柱、漫长石阶与垂直穹顶空间感",
+    "camera": "竖幅低角度斜构图，浅景深虚化残柱与高窗尘柱，冷白光束与深邃石影形成强烈对比",
     "mood": "冷艳、圣洁、寂静回响着古老回音的地下殿堂",
     "sceneTags": [
       "ruined_palace",
@@ -31,72 +31,84 @@
       "blindfold",
       "gazing_back"
     ],
-    "promptProse": "She sits poised along the wide cracked marble steps of a sunken ancient palace, resting one hand on a smooth stone ridge while looking away toward pale moonlight pouring from high above. Around her lie fallen carved plinth fragments, a thin film of rainwater pooling inside step hollows, and weathered iron candelabra tilting near the wall. Details include fine pale dust mottling dark veined marble, delicate fern fronds pushing through damp mortar seams, and faint chipped gilt traces fading along the balustrade. To the left, colossal broken columns climb vertically into vaulted gloom; to the right, broad terraced steps descend toward dark reflective floor pools; behind, towering arched windows glow with misty nocturnal silver. Cold silvery shafts contrast dramatically against deep charcoal shadows as faint dust motes drift across the luminous air, in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits composedly angled across a broad weathered marble stair tread, resting one palm solidly upon the cool beveled stone edge while turning her head softly back toward the drifting dust illuminated off-frame. High overhead, fractured limestone dome ribs open toward an unseen shaft of pale wintry daylight pouring down. Shattered fluted marble columns border both the left and right edges, streaked faintly with pale moss and damp shadow. Along the bottom foreground margin, cracked pale travertine rubble chunks anchor the monumental ruined floor. Crisp silver-white zenith shafts contrast sharply against deep slate stone shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on marble steps",
-      "looking away upward",
-      "hand on stone ridge",
-      "sunken ancient palace",
-      "cracked veined marble",
-      "fallen plinth fragments",
-      "shallow rainwater pools",
-      "iron candelabra",
-      "fine pale dust",
-      "small mortar ferns",
-      "faded gilt trim",
-      "colossal broken columns",
-      "vaulted ceiling gloom",
-      "tall arched windows",
-      "reflective floor pools",
-      "silver moonlight shaft",
-      "deep charcoal shadows",
-      "dramatic light contrast",
-      "floating dust motes",
-      "nocturnal mist",
-      "vertical ruin architecture",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "1girl",
+      "solo",
+      "seated",
+      "marble stairs",
+      "looking away",
+      "composed expression",
+      "ancient ruins",
+      "broken dome",
+      "shaft of light",
+      "dust motes",
+      "fractured columns",
+      "weathered stone",
+      "moss accents",
+      "travertine floor",
+      "cool daylight",
+      "deep shadows",
+      "melancholic mood",
+      "monumental scale",
+      "candid portrait",
       "shallow depth of field",
-      "solemn quiet mood",
-      "gothic ruin atmosphere"
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed stonework",
+      "quiet atmosphere",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "atmospheric haze",
+      "crisp contrast"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
-    "animaCaption": "She sits poised on cracked marble steps in a sunken ancient palace, resting one hand on stone while gazing away toward overhead moonlight. Fallen plinth fragments, shallow rainwater pools, and a tilted iron candelabra sit nearby. Dust mottles dark veined marble beside small mortar ferns and faded gilt trim. Broken columns soar left, steps descend toward dark floor pools right, and misty tall arches glow behind. Cold silver shafts slice charcoal shadows as dust drifts in a low-angle wide shot.",
+    "animaCaption": "She sits quietly angled on a broad ruined marble stair, steadying one palm against the chipped stone edge as she tilts her head softly aside toward drifting motes in diagonal light. High overhead, broken arched dome ribs admit pale wintry daylight from above. Weathered broken marble columns rise along both outer margins. Pale cracked travertine floor slabs anchor the bottom edge. Crisp cool skylight contrasts against deep cavernous slate shadows in vertical candid framing with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
       0.28,
-      0.86,
-      0.68
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tilted iron candelabra",
+        "caption": "fractured limestone palace dome",
         "bbox": [
-          0.46,
-          0.72,
-          0.82,
-          0.92
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "fallen marble plinth fragment",
+        "caption": "shattered fluted marble column",
         "bbox": [
-          0.72,
-          0.1,
-          0.9,
-          0.34
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "colossal broken marble column",
+        "caption": "weathered mossy stone pillar",
         "bbox": [
-          0.09,
-          0.08,
-          0.56,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "cracked pale travertine slab",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

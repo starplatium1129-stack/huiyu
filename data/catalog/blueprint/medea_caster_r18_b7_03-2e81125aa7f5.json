@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 311,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medea_caster_r18_b7_03",
-    "title": "美狄亚 · 夜间客房的精致模型手作",
+    "title": "夜间客房的精致模型手作",
     "category": "更衣事故",
     "characterId": "medea_caster",
     "description": "深夜的日式客房里，她伏在打蜡木桌前低头专注摆弄精细的微缩模型零件，暖黄台灯映亮木纹与散落工具。",
@@ -15,7 +15,7 @@
     "action": "坐于矮椅前倾俯身桌面，指尖轻拈微缩零件低头端详。",
     "timeOfDay": "night",
     "lighting": "单盏可调金属台灯聚焦桌面形成明亮暖圈，四周木墙隐入深蓝夜影。",
-    "camera": "略高于视平线的侧方四分之三广角抓拍，桌面道具层次分明。",
+    "camera": "竖屏略高于视平线的斜侧抓拍，桌面道具层次分明，浅景深。",
     "mood": "专注、惬意、带有私密匠心乐趣的夜晚时光。",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,39 +30,41 @@
       "elf_ears",
       "pointed_ears"
     ],
-    "promptProse": "She sits leaning forward over a low waxed wooden workbench, pinching a tiny sculpted figurine part with fine tweezers while looking down closely at the assembly mat. Spread across the cutting mat are a brass-necked desk lamp, a half-assembled miniature figure on a clear mount, and neat rows of tiny glass paint bottles. Everyday hobby clutter fills the tabletop, including coiled craft cord, snippets of gray plastic runner frames, and a folded linen cloth resting near her feet. To the left slide pale paper shoji screens casting faint moonlight geometry, while dark timber shelving holding boxed kits and ceramic teacups lines the background right. Warm tungsten lamplight carves crisp reflections off the waxed floor against deep indigo shadows as dust motes float gently, captured in a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
+    "promptProse": "She sits on a low wooden stool leaning forward across a polished work table, pinching a tiny miniature piece delicately between her fingertips while focusing her eyes down closely on the fine detail. Above her, soft warm lamplight illuminates pale plaster walls crossed by dark cedar frame strips beneath quiet ceiling shadow. Along the mid-left side, neatly aligned hobby jars sit behind slender steel calipers resting on a green cutting mat. Across the lower left and bottom edge, glossy waxed hardwood flooring reflects golden task light below the sturdy desk edge. Focused warm amber desk lighting balances cool midnight timber shadow in a vertical candid angle with crisp shallow depth of field.",
     "promptTokens": [
-      "japanese guest room",
-      "waxed wooden floor",
-      "wooden workbench",
-      "leaning forward",
-      "looking down",
-      "fine tweezers",
-      "miniature figurine",
-      "cutting mat",
-      "glass paint bottles",
-      "brass desk lamp",
-      "plastic runner frames",
-      "coiled cord",
-      "folded linen cloth",
-      "shoji paper screens",
-      "timber shelving",
-      "stacked model boxes",
-      "ceramic teacup",
-      "tungsten lamplight",
-      "indigo shadows",
-      "floating dust motes",
-      "warm cool contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "hobby craft table",
+      "vertical composition",
       "photo background",
-      "natural wood grain",
-      "quiet night"
+      "blurred background",
+      "shallow depth of field",
+      "guestroom study",
+      "wooden worktable",
+      "miniature part",
+      "waxed floor",
+      "cedar molding",
+      "cutting mat",
+      "steel calipers",
+      "hobby jars",
+      "task lamp",
+      "low stool",
+      "warm light",
+      "leaning forward",
+      "pinching fingers",
+      "downward focus",
+      "candid framing",
+      "amber lamp",
+      "midnight shadow",
+      "quiet craft",
+      "soft bokeh",
+      "neat workspace",
+      "detailed hobby",
+      "calm evening",
+      "natural grain",
+      "wood interior",
+      "intimate glow",
+      "patient mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits leaning forward at a wooden workbench, holding fine tweezers over a miniature part while looking down closely. A metal desk lamp, a green cutting mat with a half-built figurine, and glass paint bottles fill the desk. Coiled craft cord, plastic runner clippings, and a folded linen cloth near her feet complete the hobby clutter. Pale paper shoji screens sit to the left, while dark timber shelves stacked with model boxes line the background right. Warm tungsten light contrasts deep indigo room shadows as dust floats, shot in a slightly elevated three-quarter candid wide frame.",
+    "animaCaption": "Seated at a low worktable, she bends closely forward while inspecting a delicate miniature part between her fingers. Warm amber lamp glow touches smooth plastered walls crossed by dark timber molding overhead. Small paint jars and slender tools sit tidily across the green cutting mat on the left. Waxed hardwood flooring reflects soft golden light beneath the desk along the bottom edge. Intimate warm task light contrasts cleanly with quiet night shadow in a vertical shot.",
     "mossCharacterBox": [
-      0.17,
-      0.24,
+      0.19,
+      0.3,
       0.87,
-      0.56
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "brass-necked desk lamp casting warm light over desk",
+        "caption": "warmly lit plaster wall crossed by slim dark cedar molding",
         "bbox": [
-          0.16,
-          0.62,
-          0.48,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "rows of small glass paint bottles on cutting mat",
+        "caption": "row of tiny glass hobby jars aligned along wooden shelf",
         "bbox": [
-          0.58,
-          0.56,
-          0.74,
-          0.82
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "wooden shelving filled with stacked cardboard hobby boxes",
+        "caption": "dark green self-healing cutting mat holding slender steel calipers",
         "bbox": [
-          0.12,
-          0.76,
-          0.56,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "glossy waxed hardwood floor reflecting golden task lamp glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_bedroom_bed_destiny_confession",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2266,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kuroneko_bedroom_bed_destiny_confession",
     "characterId": "kuroneko",
@@ -12,48 +12,48 @@
     "title": "五更琉璃 · 夜纱窗畔的命定低语",
     "category": "私密温存",
     "description": "昏暗静谧的深夜卧房里，她坐在微皱床铺边缘轻别过泛红的脸颊，低眸凝视手中泛黄日记本与床头摇曳的暗紫灯影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "垂挂深色半透纱帘与复古台灯的昏暗夜间卧室",
     "action": "静坐于床铺边缘双手轻捧旧式手账本，微微别过脸颊垂眸望向摇曳的窗纱与星光",
     "timeOfDay": "night",
     "lighting": "床头暗琥珀小灯勾勒柔和轮廓，窗外深蓝夜色穿过轻纱洒在床单",
-    "camera": "斜侧角低景深抓拍，前景垂落纱帘与蜡烛瓶虚化",
+    "camera": "斜侧角浅景深竖屏抓拍，前景垂落纱帘与蜡烛瓶虚化",
     "mood": "矜持傲娇、幽邃浪漫",
-    "promptProse": "Sitting lightly on the edge of the softly rumpled bed, she cradles a thick leather-bound notebook in both hands and turns her blushing profile softly aside toward the dim swaying window curtains. A small antique bedside table supports a low warm glass lamp, an unlit rose taper candle, and a tiny dark porcelain teacup resting upon a saucer. Quiet everyday clutter includes stacked gothic paperbacks, a dried dark rose tucked into a small vial, and a metallic bookmark chain coiled beside the lamp base. To the left, sheer dark curtains billow gently against midnight blue sky and faint distant stars, while framed monochrome prints and a cluttered desk disappear into warm shade along the right background. Low amber lamplight contrasts with deep indigo night shadows as sheer fabric folds stir faintly in a candid angled shot.",
+    "promptProse": "She sits calmly at the edge of the mattress cradling a leather-bound notebook in both palms, turning her face slightly aside with lowered eyes directed toward swaying window gauze off-camera. Above her hang dark sheer canopy curtains brushed by cool faint starlight drifting from a tall night window. In the lower left stands a vintage brass desk lamp radiating a delicate halo of amber candlelight across stacked papers. Across the lower right fold deep plum-tinted cotton bedsheets creased along the darkened wooden bed frame. Cool moonlight filtering through sheer drapes counters warm vintage lamp glow in a vertical candid angle with shallow focus.",
     "promptTokens": [
-      "dim gothic-touched bedroom",
-      "photo background",
-      "sitting on bed edge",
-      "off-camera gaze",
-      "turning face sideways",
-      "leather-bound notebook",
-      "antique bedside table",
-      "warm glass lamp",
-      "unlit taper candle",
-      "dark porcelain teacup",
-      "stacked paperbacks",
-      "dried rose glass vial",
-      "metal bookmark chain",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding notebook",
+      "looking sideways",
+      "lowered gaze",
+      "dark bedroom",
       "sheer dark curtains",
-      "midnight blue sky",
-      "framed monochrome prints",
-      "rumpled dark bedding",
-      "amber lamplight glow",
-      "deep indigo shadows",
-      "gentle night breeze",
-      "shy earnest mood",
-      "poetic quiet atmosphere",
-      "candid angled framing",
+      "night window",
+      "starlight glow",
+      "vintage brass lamp",
+      "candlelight amber",
+      "leather notebook",
+      "plum cotton sheets",
+      "wooden bed frame",
+      "cool moonlight",
+      "warm lamp halo",
+      "quiet night",
+      "shy expression",
+      "gothic mood",
+      "soft shadows",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "moody cozy clutter",
-      "soft rim lighting",
-      "nocturnal stillness",
-      "intimate low-key light",
-      "subtle filmic grain",
-      "night"
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits quietly along the rumpled bed edge, holding a thick leather-bound notebook while turning her face slightly away toward the dim window curtains. A small bedside table supports a warm glass lamp, taper candle, and dark porcelain teacup. Stacked paperbacks, a single dried rose in a small glass vial, and a metal bookmark add quiet personal detail. Sheer dark curtains ripple softly against midnight sky on the left while framed prints and a desk darken along the right wall. Amber lamplight contrasts smoothly with deep indigo shadows in a candid angled frame.",
+    "animaCaption": "Seated quietly on the edge of her darkened bed, she holds a weathered notebook carefully in both hands, glancing sideways toward swaying sheer curtains glowing with faint night sky light. Dark semi-transparent drapes frame the upper shadows overhead. A vintage amber desk lamp anchors the lower left beside deeply folded plum cotton bedsheets draped along the wooden frame. Cool nocturnal blues balance hushed candlelight amber inside a vertical candid perspective rendered with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -66,37 +66,37 @@
       "heavy blush"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.9,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "warm glowing glass lamp, dried rose vial, and dark teacup on bedside table",
+        "caption": "dark sheer canopy curtains swaying gently against cool night starlight",
         "bbox": [
-          0.44,
-          0.68,
-          0.8,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sheer dark window curtains billowing gently against midnight blue sky",
+        "caption": "a vintage brass desk lamp glowing warmly beside stacked papers",
         "bbox": [
-          0.05,
+          0.83,
           0.03,
-          0.72,
-          0.26
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "stacked gothic paperbacks resting casually near crumpled bedding corner",
+        "caption": "deep plum cotton bedsheets folded across a dark wooden bed frame",
         "bbox": [
-          0.7,
-          0.14,
-          0.92,
-          0.42
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

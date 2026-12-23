@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc03",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3603,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "双手撑在沙盘长桌边缘微微俯身，低头审阅摊开的烫金城邦卷轴",
     "adult": false,
@@ -78,36 +78,36 @@
     "title": "奥古斯塔 · 元老院议事厅俯案审阅卷轴",
     "mossCharacterBox": [
       0.08,
-      0.48,
+      0.46,
       0.96,
-      0.9
+      0.78
     ],
     "mossObjects": [
       {
         "caption": "Unfurled gilt-edged parchment treaty weighted with brass paperweights beside terracotta map markers on a marble table.",
         "bbox": [
-          0.52,
-          0.1,
-          0.96,
-          0.56
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Silver inkwell with white quill pen, crimson sealing wax, signet stamp, and unsealed letters at the table corner.",
+        "caption": "Silver inkwell with white quill pen, crimson sealing wax, signet stamp.",
         "bbox": [
-          0.64,
-          0.02,
-          0.94,
-          0.28
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
         "caption": "Tall arched stone windows pouring diagonal golden sunbeams through drifting dust motes on the left.",
         "bbox": [
-          0.02,
-          0.02,
-          0.52,
-          0.3
+          0.03,
+          0.8,
+          0.49,
+          0.99
         ]
       }
     ]

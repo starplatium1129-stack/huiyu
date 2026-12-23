@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3214,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hatsune_miku_lingerie_whisper",
     "characterId": "hatsune_miku",
@@ -14,7 +14,7 @@
     "location": "未来音乐工坊的浮空全息投影圆台边缘",
     "timeOfDay": "深夜",
     "lighting": "柔和青蓝与粉紫全息光辉自底座向上漫射，与深邃夜空工作室背景形成鲜明层次",
-    "camera": "低角度斜侧广角抓拍，突出悬浮圆台、环绕光环与远处设备纵深",
+    "camera": "竖构图微俯斜拍中近景，浅景深虚化半透明全息光环与夜空工坊，突出清透垂直纵深",
     "mood": "梦幻、轻快、科技诗意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "未来感音乐工坊内全息光环流转，她盘坐在浮空发光底座上，双指轻点打着节拍望向漂浮音符。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,38 +37,40 @@
       "eternal_diva"
     ],
     "promptTokens": [
-      "sitting cross-legged",
-      "looking down",
+      "1girl",
+      "solo",
+      "sitting",
+      "cross legged",
+      "circular stage",
       "tapping rhythm",
-      "floating platform",
-      "holographic projector",
-      "cyan audio waveforms",
-      "equalizer rings",
-      "studio headphones",
-      "fiber-optic cables",
-      "soda can",
-      "guitar picks",
-      "coiled cord",
-      "console ledge",
-      "soundproof glass panel",
-      "distant neon lights",
-      "synthesizer rack",
-      "acoustic wall",
+      "gentle smile",
+      "looking down",
+      "late night",
       "music studio",
+      "holographic arcs",
+      "glass rafters",
+      "teal glow",
+      "acrylic trim",
+      "soundwave rings",
+      "audio interface",
+      "cyan pulse",
+      "amber beacon",
+      "cool teal light",
+      "dreamy tech",
+      "serene humming",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "ethereal glow",
       "futuristic room",
-      "cyan glow",
-      "magenta highlights",
-      "midnight shadows",
-      "glowing particles",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "dreamy sci-fi mood"
+      "peaceful"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged on the glowing rim of a levitating holographic projector platform, tapping her fingers softly to an unheard beat while looking down at swirling cyan audio waveforms near her lap. Translucent floating equalizer rings, sleek white studio headphones resting beside her knee, and glowing fiber-optic cables surround the circular deck. A half-empty soda can, scattered guitar picks, and a coiled patch cord clutter the dark console ledge below the platform. Tall glass soundproof panels reflect distant neon city lights on the left, racks of blinking synthesizers rise on the right, and dark acoustic foam walls recede into the background. Crisp cyan and soft magenta hologram light contrasts against deep midnight studio shadows as glowing dust particles drift upward, framed in a low-angle three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She sits cross-legged atop a glowing levitating projector platform, tapping a steady rhythm while gazing down at rotating cyan audio waves. Floating equalizer rings, white studio headphones beside her, and lit cables frame the smooth circular base. A soda can, loose picks, and a coiled patch cord clutter the low console ledge beneath the edge. Glass panels mirror city lights on the left, synthesizer racks blink on the right, and acoustic walls stretch behind. Cyan hologram rays contrast with dark midnight shadows as glowing motes rise slowly, captured in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits cross-legged on the glowing circular dais, tapping a gentle rhythm softly against her knee with one hand while smiling down warmly at floating cyan soundwave rings spinning ahead. Above her, sweeping translucent holographic arcs shimmer silently against dark curved glass workshop rafters. On the bottom left, glowing teal acrylic edge trim borders the smooth circular stage deck cleanly. On the bottom right, a compact matte wireless audio interface emits faint cyan pulse bars beside the platform rim. Cool electric teal projection light balances tiny warm amber ceiling beacons from a vertical candid angle with shallow depth of field.",
+    "animaCaption": "A luminous vertical composition finds her seated cross-legged on a glowing circular platform, tapping a soft beat lightly on her knee while smiling down at spinning cyan waveform arcs. Translucent holographic rings hover quietly across dark glass rafters along the upper frame. At the bottom edge, illuminated teal platform trim sweeps left while a compact matte audio unit glows dimly on the right rim. Cool cyan projection glow balances tiny warm amber ambient accents, captured from a candid vertical angle with a blurred background.",
     "nsfwTokens": [
       "black silk camisole",
       "luminescent cyan seams",
@@ -79,37 +81,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.85,
-      0.7
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "floating cyan holographic equalizer ring near platform edge",
+        "caption": "translucent holographic arcs under glass rafters",
         "bbox": [
-          0.22,
+          0.01,
           0.04,
-          0.74,
-          0.28
-        ]
-      },
-      {
-        "caption": "blinking synthesizer rack beside dark acoustic wall",
-        "bbox": [
-          0.12,
-          0.74,
-          0.86,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "low console ledge with soda can and coiled cord",
+        "caption": "illuminated teal circular stage acrylic rim",
         "bbox": [
-          0.74,
-          0.2,
-          0.96,
-          0.56
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "compact matte audio interface pulsing cyan",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

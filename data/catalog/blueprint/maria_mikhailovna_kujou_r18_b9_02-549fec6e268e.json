@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 805,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "靠坐在温热的桧木桶内壁，手臂轻搭在覆着薄雪的木缘上，侧头静看夜空中缓缓飘落的雪花",
+    "action": "靠坐在温热的桧木桶内壁，手臂轻搭在覆着薄雪的木缘上，侧头静看夜空中缓缓飘落的雪花。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略低角度四分之三宽幅构图，拉出积雪松枝与远山夜雾",
+    "camera": "竖屏略低斜侧抓拍，拉出积雪松枝与远山夜雾，柔焦飘雪景深。",
     "category": "水光湿身",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -27,37 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She reclines comfortably against the smooth cypress edge of a steaming outdoor wooden bath tub, looking up to the side as silent winter snowflakes drift gently past the eaves. A small wooden tray holding a ceramic sake flask, one tiny cup, and a folded linen cloth rest right on the rim beside her arm. Melting snow patches, droplets beaded across dark cedar grain, and stray fallen pine needles clutter the wet lip. On the left, a glowing amber paper lantern hangs beneath snow-laden pine boughs, while on the right, misty dark mountain peaks rise quietly under deep indigo skies. Warm lantern glow contrasts with cool sapphire twilight as thick white steam curls upward in a low-angle three-quarter wide shot.",
+    "promptProse": "She leans comfortably inside a steaming round cypress tub, resting one forearm along the damp wooden rim dusted with frost while turning her gaze sideways toward drifting snowflakes in the night sky. High overhead, dark pine boughs bowed under fresh white snow overhang a deep navy midnight sky filled with falling flakes. Along the lower left edge, frosted flat stepping stones sit beside wisps of rising steam above dark mossy soil. At the lower right corner, a warm cedar stone lantern casts golden reflections across tiny ripples in the thermal water. Golden lantern light contrasts magically with icy blue snowfall in a vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "looking away",
-      "wooden bath tub",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "outdoor hot spring",
-      "warm water",
-      "steaming mist",
+      "cypress tub",
       "falling snow",
-      "cypress tray",
-      "ceramic flask",
-      "folded linen cloth",
-      "melting snow",
-      "pine needles",
-      "beaded water",
-      "paper lantern",
-      "snowy pine boughs",
-      "misty mountains",
-      "indigo night sky",
-      "amber lantern glow",
-      "cool sapphire twilight",
+      "snowy pine branches",
+      "midnight sky",
+      "wooden rim",
       "rising steam",
+      "thermal water",
+      "stone lantern",
+      "stepping stones",
+      "frosted wood",
+      "reclining posture",
+      "side glance",
+      "candid framing",
+      "amber glow",
+      "icy blue",
       "winter night",
-      "tranquil retreat",
-      "hot spring inn",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "photo background"
+      "mountain inn",
+      "quiet atmosphere",
+      "soft bokeh",
+      "rippling surface",
+      "fresh snow",
+      "steam haze",
+      "serene retreat",
+      "cold air",
+      "warm contrast"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -73,31 +76,40 @@
       "snowfall"
     ],
     "timeOfDay": "night",
-    "title": "玛夏 · 飘雪露天木桶汤池的静夜",
-    "animaCaption": "She reclines inside a steaming cypress outdoor bath, looking upward sideways at snowflakes drifting past the wooden eaves. A tray with a ceramic flask, tiny cup, and folded linen cloth rests on the rim. Melting snow, beaded water, and pine needles clutter the damp lip. A warm lantern glows beneath snowy pines on the left, while misty mountains rise rightward under dark blue sky. Amber light meets cool winter snow through rising steam in a low-angle three-quarter wide shot.",
+    "title": "飘雪露天木桶汤池的静夜",
+    "animaCaption": "Seated calmly inside a round cedar cypress tub, she rests an arm on the snow-dusted wood edge while watching flakes drift downward. Heavy evergreen pine branches bowed with fresh snow frame the dark indigo night sky above. Frosted flat stepping stones line the misty lower left perimeter beside quiet damp garden moss. A warm stone lantern illuminates gentle surface ripples along the lower right water corner. Warm amber glow balances crisp winter blues in a tranquil vertical view.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Warm hanging paper lantern beneath snow-laden pine branches",
+        "caption": "snow-laden dark pine branches reaching across indigo night sky",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.56,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Wooden rim tray holding ceramic flask and folded linen cloth",
+        "caption": "frosted flat garden stepping stone rimmed with white snow",
         "bbox": [
-          0.54,
-          0.68,
-          0.82,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "lit stone garden lantern reflecting amber onto rippling water",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

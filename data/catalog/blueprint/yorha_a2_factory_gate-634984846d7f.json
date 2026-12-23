@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_factory_gate",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2083,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yorha_a2_factory_gate",
     "title": "A2 · 废厂门前的夜色守望",
@@ -69,28 +69,28 @@
       {
         "caption": "towering half-open rusted iron factory gate",
         "bbox": [
-          0.1,
+          0.24,
           0.58,
-          0.82,
-          0.96
+          0.6,
+          0.99
         ]
       },
       {
-        "caption": "collapsed corrugated panels and coiled cables",
+        "caption": "collapsed corrugated panels",
         "bbox": [
-          0.64,
-          0.04,
-          0.88,
-          0.26
+          0.62,
+          0.01,
+          0.97,
+          0.2
         ]
       },
       {
         "caption": "weathered caution bollard on cracked concrete",
         "bbox": [
-          0.46,
           0.62,
-          0.78,
-          0.76
+          0.58,
+          0.97,
+          0.99
         ]
       }
     ]

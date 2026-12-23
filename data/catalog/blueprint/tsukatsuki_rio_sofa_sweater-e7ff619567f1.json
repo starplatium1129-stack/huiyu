@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_sofa_sweater",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 891,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "侧身斜倚在真皮沙发扶手旁，双腿优雅交叠在靠垫侧边，视线垂向茶几上热气微升的玻璃茶壶",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "略高角度四分之三广角取景，柔和浅景深",
+    "camera": "竖屏略高斜拍抓拍，真皮沙发与玻璃茶壶呈现静谧夜感",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
@@ -26,35 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "charcoal_offshoulder_knit",
-    "promptProse": "She reclines sideways along a supple dark leather lounge sofa with her legs folded comfortably to one side and a soft glowing halo tilted above her hair, looking down at a clear glass teapot on the low table. A smoked-glass coffee table holds two ceramic teacups, a wooden coaster set, and a neatly folded linen cloth beside an amber jar. A forgotten tablet propped against a soft blanket, a slim notebook, and an overturned silver teaspoon add relaxed late-night clutter near the cushion edge. A tall brushed-brass floor lamp glows warmly in the left corner next to framed minimalist prints, while wide horizontal windows overlook quiet dark rooftops across the right background. Warm golden lamp illumination wraps across deep cool slate shadows as wisps of tea steam curl upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She reclines gracefully sideways against the bolster of the deep brown leather sofa, legs neatly crossed beside plush accent cushions while lowering her serene gaze toward faint steam drifting from a clear glass teapot. Overhead, muted warm architectural plaster rises peacefully beneath a slender floor lamp casting a calm golden cone. Soft midnight shadows settle neatly across minimal dark window frames overlooking quiet blurred skyline glints. Below her resting position, a low tempered-glass coffee table holds delicate ceramic cups reflecting subtle amber lamp sheen above smooth woven carpet. Warm golden floor lamp light balances cool dark lounge shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "reclining sideways",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "modern lounge",
+      "seminar room",
+      "night",
       "leather sofa",
-      "soft glowing halo",
+      "reclining",
+      "legs crossed",
       "looking down",
-      "lounge room",
+      "looking away",
+      "calm expression",
       "glass teapot",
-      "ceramic teacups",
-      "wooden coasters",
-      "folded linen cloth",
-      "smoked-glass table",
-      "tablet",
-      "soft blanket",
-      "slim notebook",
-      "teaspoon",
-      "brass floor lamp",
-      "framed prints",
-      "wide window",
-      "dark rooftops",
-      "tea steam",
-      "warm lamplight",
-      "cool slate shadows",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "rising steam",
+      "glass coffee table",
+      "floor lamp",
+      "amber glow",
+      "plaster wall",
+      "dark window",
+      "woven rug",
+      "ceramic cup",
+      "minimalist",
+      "elegant",
+      "quiet evening",
+      "cozy",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "lounge",
@@ -68,40 +73,40 @@
     ],
     "timeOfDay": "夜晚",
     "title": "调月莉音 · 休息室沙发的夜色小憩",
-    "animaCaption": "She reclines sideways on a dark leather sofa with a glowing halo tilted above, looking down at a glass teapot. A smoked-glass coffee table holds two ceramic teacups, wooden coasters, and a folded linen cloth. A tablet beside a soft blanket, a slim notebook, and a teaspoon clutter the cushion edge. A brass floor lamp glows beside framed prints on the left, while dark rooftops appear past right windows. Warm lamplight softens cool slate shadows as steam curls in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "She lounges comfortably sideways across a smooth brown leather couch, legs gracefully crossed while gazing down calmly at light steam curling from a glass teapot resting ahead. Soft amber light from a tall slim lamp warms quiet plaster walls overhead. Minimal dark glass tables hold delicate tea cups resting smoothly atop a dark woven rug below. Refined warm lighting contrasts deep midnight lounge shadows in a tranquil vertical candid framing with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.17,
-      0.24,
-      0.85,
-      0.75
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Brushed-brass floor lamp glowing beside minimalist wall print",
+        "caption": "muted architectural plaster wall bathed warmly by floor lamp",
         "bbox": [
-          0.06,
-          0.03,
-          0.62,
-          0.21
-        ]
-      },
-      {
-        "caption": "Smoked-glass coffee table with steaming glass teapot",
-        "bbox": [
-          0.64,
-          0.28,
-          0.9,
-          0.64
-        ]
-      },
-      {
-        "caption": "Horizontal night window overlooking dark urban rooftops",
-        "bbox": [
-          0.1,
-          0.76,
-          0.48,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "clear steaming glass teapot resting atop tempered-glass table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark woven lounge rug framing sleek low sofa base",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

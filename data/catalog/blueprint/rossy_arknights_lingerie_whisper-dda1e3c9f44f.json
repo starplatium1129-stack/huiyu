@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3368,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rossy_arknights_lingerie_whisper",
     "characterId": "rossy_arknights",
     "title": "洛茜 · 观测台侧的电磁微光",
     "category": "私密内衣",
-    "action": "坐在高脚仪器箱上，一手轻调探测仪天线，一手撑在箱沿，目光掠向窗外闪烁的矿脉",
+    "action": "坐在高脚仪器箱上，一手轻调探测仪天线，一手撑在箱沿，目光掠向窗外闪烁的矿脉。",
     "location": "终末地前哨站观测窗口侧，窗外是苍凉的荧光矿脉",
     "timeOfDay": "深夜雷达休眠周期",
     "lighting": "仪表盘泛出的淡琥珀暖光与窗外矿脉的幽蓝冷光交相辉映",
-    "camera": "low-angle wide-to-side environmental composition framing the tall observation viewport and metal equipment crate",
+    "camera": "略低角度斜侧竖屏构图，框入高耸观测窗与金属仪器箱。",
     "mood": "科技前哨站的硬朗冰冷与研究员少女的知性温存碰撞",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "终末地技术探索部前哨站，观测窗口外是塔卫二苍凉的荧光矿脉。坐在高脚仪器箱上，一手摆弄着战术探测仪天线，一手轻按在膝间睡裙边缘，金铜色发丝微卷，抬眼迎向管理员，神情从容带着一丝探究。 她微微抬眸轻语——“电磁信号侦测完毕，目前读数一切平稳。管理员……今晚就留在观测台，别回去了。”",
     "outfitId": "bronze_mesh_bralette",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,39 @@
     ],
     "promptTokens": [
       "1girl",
-      "perched",
-      "seated on crate",
-      "side profile",
-      "looking away",
-      "calm expression",
-      "hand on antenna",
-      "field detector",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sci-fi",
+      "outpost",
+      "observation deck",
+      "viewport",
+      "mineral veins",
+      "turquoise glow",
+      "sitting on crate",
       "equipment crate",
-      "observation window",
-      "glowing mineral veins",
-      "cyan glow",
-      "outpost interior",
-      "metal racks",
-      "coiled cables",
-      "indicator lights",
-      "amber leds",
-      "midnight",
-      "cool rim light",
-      "glass reflections",
-      "condensation",
+      "adjusting antenna",
+      "looking away",
+      "focused",
+      "calm",
+      "alien sky",
+      "rocky valley",
+      "sensor box",
+      "green diode",
+      "steel floor",
+      "cool cyan",
+      "dim amber",
       "low angle",
-      "wide framing",
-      "depth of field",
-      "sci-fi architecture",
-      "riveted steel",
-      "high detail",
-      "quiet atmosphere",
-      "muted palette"
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "industrial",
+      "solitude"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a dimly lit frontier outpost observatory during a quiet midnight cycle, she perches on a rugged steel equipment crate beside a tall reinforced viewport. One hand carefully adjusts the slender brass antenna of a portable detector unit, while her other palm steadies her balance against the riveted corner of the crate. Her calm, inquisitive gaze drifts outward toward pale cyan mineral veins glowing across the desolate canyon ridge beyond the thick glass. Console status LEDs, coiled telemetry cables, and brushed aluminum instrument racks cast faint amber and cool blue reflections across her profile. Deep steel shadows and luminous glass condensation build a hushed, atmospheric sci-fi mood rich with tactile metal grain.",
-    "animaCaption": "She perches atop a riveted steel equipment crate beside a wide observation window inside a quiet midnight outpost station. Her fingers delicately tune the thin antenna of a field detector while her opposite hand rests firmly along the cold crate edge. Turning slightly sideways, she directs a thoughtful gaze outside toward pale cyan mineral veins shimmering across the barren valley. Amber indicator lights, coiled cables, and brushed metal racks softly reflect along the reinforced glass and concrete floor. Cool exterior glow contrasts with warm console light to create a serene, mysterious late-night mood.",
+    "promptProse": "She sits perched upon a tall metal equipment crate beside the viewport, adjusting a slender detector antenna lightly while steadying her free palm and gazing toward flickering mineral veins. High above her quiet watch, a reinforced outpost window frames the stark alien sky fading into cool dusk haze. Along the middle right distance, glowing turquoise crystal seams shimmer dimly across barren rocky ridges outside. Lower down near the right corner, a compact metallic sensor box flashes faint green telemetry above scuffed steel deck plating. Cool cyan mineral radiance contrasts sharply with muted warm interior diodes in a slightly low vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She perches on a metal equipment crate beside a tall outpost viewport, adjusting a thin detector antenna while looking out toward glowing mineral veins. Overhead, reinforced glass reveals the bleak dusky alien horizon. To the right, shimmering turquoise mineral seams descend toward a small metallic sensor unit and scuffed steel deck floor below. Cool cyan crystal light contrasts with dim amber console glows in a low vertical candid angle with shallow depth of field. Stark metallic textures sharpen the quiet isolation of the remote observation post.",
     "nsfwTokens": [
       "lingerie",
       "bralette",
@@ -85,37 +86,46 @@
     "nsfwProse": "She wears a bronze-gold silk strappy bralette with sheer black mesh side panels, miniature tactical buckles, and matching low-rise boyleg briefs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "equipment crate",
+        "caption": "tall reinforced outpost viewport overlooking dim alien sky",
         "bbox": [
-          0.54,
-          0.22,
-          0.94,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "field detector",
+        "caption": "distant glowing turquoise mineral veins across bleak valley",
         "bbox": [
-          0.34,
-          0.48,
-          0.56,
-          0.68
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "observation window",
+        "caption": "compact metallic sensor box blinking tiny green diode",
         "bbox": [
-          0.08,
-          0.04,
-          0.62,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed steel observation deck floor beneath cool glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

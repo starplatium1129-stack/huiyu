@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3474,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "itsuwa_lingerie_whisper",
     "characterId": "itsuwa",
     "title": "五和 · 走廊门前的温热奉茶",
     "category": "私密内衣",
-    "action": "跪坐在门前矮凳旁端着热气腾腾的木托盘茶盏，害羞地泛起红晕不敢抬头",
+    "action": "跪坐在门前木地板上双手稳端热气腾腾的木托盘茶盏，害羞泛起红晕垂眸轻望地面",
     "location": "安静宿舍的木质走廊门前",
     "timeOfDay": "晚间",
     "lighting": "走廊暖白吸顶灯映照在蒸腾的热水雾气上，衬出少女刚出浴粉嫩通红的白皙肌肤",
-    "camera": "wide hallway angle leading softly down the warm-lit wooden corridor, gentle steam rising from the tray near the foreground",
+    "camera": "竖构图侧面微俯拍视角，上方带出走廊暖色壁灯，下方呈现木地板纹路与矮凳边缘",
     "mood": "极度羞涩、慌乱笨拙、暗恋至深的纯情侍奉少女",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "天草式宿舍浴室外的走廊。被同伴们怂恿执行‘用温热毛巾让上条当麻产生家庭好感’大作战的五和，刚洗完澡仅裹着一条纯白吸水大浴巾，头上包着干发毛巾。她战战兢兢地端着盛有热毛巾的木盘，还没走到房前，一抬头正好看见当麻光着膀子走出来。五和瞬间整张脸像开了高压锅一样狂冒蒸汽，双手一抖差点把木盘扣在地上，语无伦次地红透了脖子——「上、上条先生？！不、不是的！这是天草式代代相传的……擦汗毛巾！绝对不是什么居心叵测的诱惑！哇啊啊不要看着我啦！」",
     "outfitId": "amakusa_terrycloth_bath_wrap",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,74 +42,74 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "dormitory hallway",
-      "evening",
+      "vertical composition",
+      "1girl",
+      "solo",
       "kneeling",
-      "wooden doorway",
-      "lacquer tray",
-      "ceramic teapot",
+      "wooden tray",
+      "two hands holding",
       "steaming teacup",
-      "rising steam",
-      "wall sconces",
-      "amber light",
-      "wood plank floor",
-      "brass doorknob",
-      "woven mat",
-      "blushing cheeks",
-      "shy expression",
-      "downward gaze",
-      "earnest posture",
-      "warm shadows",
-      "quiet corridor",
-      "wide perspective",
-      "depth of field",
-      "domestic warmth",
-      "intimate mood",
-      "muted palette",
-      "soft glow",
-      "wooden paneling",
-      "tranquil evening",
-      "natural lighting",
+      "shy blush",
+      "downcast gaze",
+      "off-camera gaze",
+      "gentle demeanor",
+      "wooden corridor",
+      "sliding door",
+      "wall sconce",
+      "cedar floorboards",
+      "wooden stool",
+      "quiet dormitory",
+      "warm amber glow",
+      "cool blue shadow",
+      "warm-cool contrast",
+      "evening care",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "natural grain",
+      "soft steam",
+      "peaceful moment",
+      "realistic wood"
     ],
     "negativeTokens": [],
-    "promptProse": "Outside a softly illuminated wooden doorway in a quiet dormitory hallway, she kneels attentively on a small woven mat while balancing a polished lacquer tray. Steam curls upward from a freshly brewed ceramic teapot and a small cup resting carefully between her steady hands. Her cheeks flush deeply with flustered bashfulness, and her eyes drop shyly toward the rim of the wooden tray instead of glancing ahead. Warm amber wall sconces glow along the wallpapered corridor, casting elongated shadows across the plank flooring and brass door handle. The hushed evening air carries the faint comforting scent of roasted tea and quiet, earnest devotion.",
-    "animaCaption": "She kneels neatly near a wooden bedroom door in a dim evening corridor, holding out a wooden tray with a steaming ceramic teapot and cup. A warm rosy blush colors her cheeks as she bows her head slightly, gazing shyly downward at the delicate teacup. Soft light from mounted hallway lamps touches the grained wood panels and warm beige plaster walls leading into the quiet background. Curving wisps of white steam rise smoothly into the gentle amber glow around her hands. The intimate domestic scene radiates earnest warmth, gentle shyness, and evening calm.",
+    "promptProse": "Kneeling politely beside a quiet doorway, she cradles a smooth wooden tray holding a steaming ceramic teacup steadily with both palms, cheeks faintly flushed as she gazes shyly downward off-camera. Above her, pale plaster corridor walls glow softly beneath a warm frosted wall sconce tucked near the ceiling molding. Along the side edges, natural wood sliding door frames and faint hallway shadows soften gently into peaceful evening depth. Beneath her, polished cedar corridor floorboards border the base edge of a compact unpainted wooden footstool. Warm amber hallway light contrasts delicately against cool blue evening shadows slipping beneath the far window in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "In a tender vertical evening frame, she kneels calmly by a wooden doorway cradling a wooden tray holding a steaming teacup in both hands, blushing shyly with eyes lowered. Overhead glows a warm frosted wall lamp against pale corridor plaster. Below stretch polished cedar floor planks beside a small low wooden stool edge. Warm amber corridor light balances cool evening shadows with shallow depth of field. Delicate curling teacup steam and warm wooden shadows deepen the gentle caring evening mood.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden tea tray",
+        "caption": "warm frosted corridor wall sconce glowing softly near ceiling",
         "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "polished honey cedar floorboards running cleanly down hallway",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "compact unpainted wooden footstool corner resting against wall",
+        "bbox": [
+          0.83,
           0.52,
-          0.42,
-          0.72,
-          0.68
-        ]
-      },
-      {
-        "caption": "wooden doorway",
-        "bbox": [
-          0.06,
-          0.06,
-          0.9,
-          0.34
-        ]
-      },
-      {
-        "caption": "wall sconce",
-        "bbox": [
-          0.14,
-          0.74,
-          0.34,
-          0.86
+          0.99,
+          0.97
         ]
       }
     ]

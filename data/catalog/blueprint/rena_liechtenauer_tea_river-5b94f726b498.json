@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_tea_river",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2429,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rena_liechtenauer_tea_river",
     "characterId": "rena_liechtenauer",
@@ -12,36 +12,97 @@
     "title": "蕾娜·莉希特娜瓦 · 河边的休息时间",
     "category": "休息日",
     "description": "办完事后，蕾娜在河边长椅上坐下，把买来的热茶捧在手里。她抬眼望向对岸，等茶稍微凉一些。",
-    "location": "riverside bench",
-    "action": "在河边长椅上坐下，把买来的热茶捧在手里，抬眼望向对岸，等茶稍微凉一些",
+    "location": "傍晚柔风拂面的河畔原木长椅",
+    "action": "傍晚微凉时，她坐在河畔长椅上，双手捧着温热茶杯静待茶水微凉，目光惬意望向对岸暮色柔光",
     "timeOfDay": "late afternoon",
     "lighting": "late afternoon light",
-    "camera": "three quarter view, cowboy shot",
+    "camera": "竖构图平视侧拍，夕阳金色波光与河岸青蓝暮影相融，浅景深",
     "mood": "放松",
-    "promptProse": "Taking an unhurried break on a weathered wooden riverside bench in late afternoon, Lena sits in her light blue cardigan and brown long skirt cradling a warm cup of hot tea between both palms. A faint wisp of steam curls past her chin as she gazes peacefully across the gleaming river toward the wooded far bank while waiting for her drink to cool. Low golden sunlight catches the water ripples and softens her relaxed smile.",
+    "promptProse": "She sits comfortably on the weathered riverside wooden bench cradling a warm matte ceramic cup gently between both palms, gazing contentedly sideways across the shimmering far bank. High overhead, soft peach twilight clouds drift slowly above dark rounded silhouettes along the quiet horizon. Along the left side, slender green willow fronds sway lightly near the smooth worn timber armrest catching warm horizontal glare. Across the bottom edge, packed light gravel river path gleams faintly under mellow sunset reflections fading toward shadow. Warm evening apricot light balances cool rippling river blues in a peaceful candid vertical frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "bench",
+      "on bench",
       "holding cup",
-      "steam",
+      "warm tea",
       "looking away",
+      "content",
       "gentle smile",
-      "river",
-      "water",
-      "trees",
-      "outdoors",
+      "late afternoon",
       "sunset",
+      "dusk",
+      "outdoors",
+      "riverside",
+      "wooden bench",
+      "willow tree",
+      "river",
+      "gravel path",
       "golden hour",
-      "three quarter view",
-      "cowboy shot"
+      "warm sunset",
+      "cool river",
+      "breeze",
+      "peaceful mood",
+      "candid",
+      "shallow depth of field",
+      "natural light",
+      "serene",
+      "everyday life",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "Seated on the wooden riverside bench in her light blue cardigan, Lena cradles a steaming cup of hot tea in both hands and gazes calmly across the water. Warm late-afternoon sunlight glints across the river ripples and leafy far bank.",
+    "animaCaption": "A young woman sits relaxed on a wooden riverside bench late in the afternoon, cupping a warm ceramic tea mug in both hands while glancing contentedly off across the water. Overhead, gentle peach clouds glow calmly in the softening sky. Slender willow branches sway softly on the left beside the smooth sunlit edge of the wooden bench arm. Golden dusk light touches the gravel path below against cool river shadows in a tranquil candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm peach dusk cloud stretching calmly over distant river hills",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "slender willow branch trailing softly into gentle evening breeze",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered wooden bench armrest catching soft golden sunset edge",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "calm riverside gravel path glowing warmly under low dusk light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

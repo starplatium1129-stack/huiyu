@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_resort_cabana_bikini_intimacy",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1918,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rapi_r18_resort_cabana_bikini_intimacy",
     "characterId": "rapi_nikke",
@@ -16,9 +16,9 @@
     "mood": "深情献身",
     "lighting": "海风掀开白纱帘涌入的黄昏金色余晖",
     "timeOfDay": "黄昏",
-    "camera": "Wide sunset-lit resort cabana interior angled toward open ocean deck",
+    "camera": "落日余晖映照的竖屏抓拍，斜向望出木格窗外的海面木栈道，浅景深",
     "outfitId": "crimson_resort_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cabana",
       "bikini",
@@ -36,35 +36,37 @@
       "1girl",
       "solo",
       "kneeling",
-      "leaning",
-      "holding cushion",
-      "looking outside",
-      "off-camera gaze",
-      "serene expression",
-      "seaside cabana",
-      "wooden shutters",
-      "white linen",
-      "layered cushions",
-      "sheer curtains",
-      "ocean horizon",
+      "holding pillow",
+      "looking away",
       "sunset",
-      "golden hour",
+      "ocean",
+      "sea",
+      "cabana",
+      "wooden house",
+      "resort",
+      "window lattice",
+      "sheer curtains",
+      "white blanket",
+      "cushions",
       "rattan table",
-      "glass tumblers",
-      "small candle",
-      "warm breeze",
-      "amber light",
-      "lavender twilight",
-      "bleached wood",
-      "coastal view",
-      "soft shadows",
-      "intimate mood",
+      "glass",
+      "dusk",
+      "evening",
+      "golden hour",
+      "warm light",
+      "cool ocean",
+      "indoor",
+      "peaceful",
+      "relaxed",
       "shallow depth of field",
-      "horizontal framing",
-      "calm atmosphere"
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Inside a quiet seaside timber cabana at dusk, she kneels sideways against layered white linen cushions, holding a soft woven bolster gently against her chest. With her cheek resting lightly near her forearm, she gazes peacefully outward toward the molten gold horizon shimmering between open wooden shutters. Sheer pale curtains billow slowly inward on the warm salt breeze, casting soft undulating shadows across the bleached floor planks and low rattan table. Two chilled glass tumblers with citrus slices sit untouched on the wooden tray beside folded coastal magazines and a small ceramic candle holder. Deep amber sunset melts seamlessly into dusty lavender twilight over the calm waves, wrapping the private shelter in gentle warmth.",
-    "animaCaption": "She kneels comfortably among plush white cushions inside an open seaside wooden cabana during golden sunset. Leaning lightly against a soft woven bolster, she turns her serene gaze outward toward the glowing ocean horizon framed by louvered timber shutters. Breezy translucent curtains drift gently inward, throwing moving light patterns over bleached floor planks and a low rattan coffee table. Chilled tumblers with citrus slices and a tiny glowing candle rest quietly across the corner tray. Warm amber dusk fades into pale lavender along the calm shoreline, evoking unhurried intimacy and coastal peace.",
+    "promptProse": "She kneels lightly among plush white cushions clutching a soft pillow closely, leaning her cheek near the warm wooden window lattice to observe the setting sun over calm waves. Overhead, breezy sheer white linen drapes sway beneath pale cedar cabana rafters bathed in fiery apricot twilight. At the lower left corner, a low rattan side table supports a tall clear iced drink glass reflecting warm orange skies. Across the lower right foreground, crumpled sunlit white cotton blankets layer softly across deep comfortable lounge pads. Rich sunset tangerine meets cool turquoise dusk ocean hues in a tranquil vertical view with shallow depth of field.",
+    "animaCaption": "She rests gently among soft white pillows hugging a cushion near the wooden lattice window gazing toward golden ocean sunset. Flowing white cabana drapes hang high below warm cedar ceiling beams in glowing dusk light. A rattan table holds a chilled glass at lower left while soft rumpled cotton bedding sweeps across lower right. Vivid amber sunset balances cool sea breeze shadows in a dreamy vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -74,46 +76,37 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low rattan table with chilled glass tumblers",
+        "caption": "flowing sheer white cabana curtains under pale cedar rafters",
         "bbox": [
-          0.64,
-          0.64,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "open timber shutters facing golden sunset sea",
-        "bbox": [
+          0.01,
           0.04,
-          0.04,
-          0.66,
-          0.34
-        ]
-      },
-      {
-        "caption": "layered white linen cushions and woven bolster",
-        "bbox": [
-          0.5,
-          0.14,
-          0.96,
-          0.68
-        ]
-      },
-      {
-        "caption": "billowing sheer curtain beside open doorway",
-        "bbox": [
-          0.02,
-          0.72,
-          0.68,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "low woven rattan side table holding a clear glass",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft rumpled white cotton throw blanket piled across cushions",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_music_annotation",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3096,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "virtuosa_arknights_music_annotation",
     "characterId": "virtuosa_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "她把一处旋律圈出来，在旁边补了几个记号，随后轻轻哼出另一种演奏方式。",
     "location": "晨光静谧的木质音乐室桌旁",
-    "action": "微俯身坐在谱架与长桌旁，手持细杆墨笔在泛黄乐谱页边细致批注，神情沉静专注",
+    "action": "微俯身坐在谱架与长桌旁，手持细杆墨笔在泛黄乐谱页边细致批注，神情沉静专注。",
     "timeOfDay": "上午",
     "lighting": "高窗自然光",
-    "camera": "Clean horizontal music-room view across grand piano edge and desk",
+    "camera": "竖构图斜侧自然近景，带出三角钢琴边缘与晨光木质书桌",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,41 +26,42 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "During a quiet sunlit morning inside a resonant wooden music room, she sits poised beside a polished walnut table next to the curved rim of a dark cello case. With her fine-tipped fountain pen hovering neatly above a wide printed score, she writes delicate pencil notes in the wide margins while keeping her gaze calmly lowered. Tall arched windows admit bright morning rays that catch drifting dust motes and throw crisp diagonal slats across stacked sheet music and varnished floorboards. A metronome, coiled rosin cloth, and porcelain teacup rest unhurriedly near the far edge of the tabletop. Soft timber acoustics seem to echo through the spacious stillness, framing careful artistic preparation with timeless elegance.",
-    "animaCaption": "She sits composed beside a polished walnut desk inside a sunlit wooden music room during a quiet morning. Holding a slender fountain pen, she bows gently over an open printed sheet score to jot thoughtful annotations along the margin. A wooden metronome, stacked manuscripts, and the curved dark surface of a resting instrument case frame her work area. Tall arched windows pour bright pale sunlight across varnished floorboards and swirling dust motes. Clean shadows and warm amber wood grain give the classical chamber a refined, contemplative atmosphere.",
+    "promptProse": "She leans softly forward beside the polished wooden desk next to an ornate music stand, holding a slender ink pen with quiet precision to jot fine annotations along the yellowed sheet music margin while looking peacefully downward. High above, tall paneled music-room windows flood luminous cool morning daylight across smooth wainscoting and muted plaster ceiling moldings. Along the left side, the glossy curved black lid edge of a grand piano reflects bright morning window grids cleanly above neatly ordered sheet binders. Across the lower edge, smooth honey-toned oak floorboards catch crisp diagonal sunlight stripes running calmly beneath the desk leg. Crisp cool morning daylight complements rich warm lacquered wood tones, captured vertically from a candid side angle with shallow depth of field.",
+    "animaCaption": "Leaning thoughtfully over a quiet wooden music-room desk at morning, she jots delicate pen annotations along the margin of aged sheet music with serene focus. Tall paneled windows bathe the smooth cream upper wall in crisp daylight. To the left, the curved glossy rim of a grand piano reflects sunlit panes above warm oak floorboards below. Cool morning clarity contrasts gently with rich wooden warmth in a vertical candid shot with soft bokeh and shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "seated",
       "leaning forward",
-      "writing",
-      "holding pen",
+      "holding ink pen",
+      "annotating sheet music",
       "looking down",
-      "calm focus",
-      "sheet music",
-      "musical score",
-      "fountain pen",
-      "walnut desk",
-      "wooden metronome",
-      "instrument case",
-      "music room",
-      "arched windows",
-      "morning sunlight",
-      "light beams",
-      "dust motes",
-      "varnished wood",
-      "porcelain teacup",
-      "stacked manuscripts",
-      "classical interior",
-      "horizontal framing",
+      "serene focused gaze",
+      "wooden music room",
+      "morning daylight",
+      "tall paneled windows",
+      "ceiling molding",
+      "grand piano edge",
+      "glossy piano reflection",
+      "sheet music binders",
+      "ornate music stand",
+      "yellowed music score",
+      "honey oak floorboards",
+      "diagonal sun stripes",
+      "quiet artistic study",
+      "vertical composition",
+      "candid side angle",
       "shallow depth of field",
-      "warm timber",
-      "crisp shadows",
-      "serene mood",
-      "quiet elegance"
+      "blurred background",
+      "photo background",
+      "soft natural bokeh",
+      "refined morning mood",
+      "rich wood grain",
+      "calm precision",
+      "airy interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,46 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open printed musical score on walnut desk",
+        "caption": "tall paneled music room windows glowing with crisp morning light",
         "bbox": [
-          0.6,
-          0.36,
-          0.88,
-          0.7
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden metronome resting near stacked papers",
+        "caption": "glossy curved black grand piano rim reflecting sunlit panes",
         "bbox": [
-          0.46,
-          0.72,
-          0.72,
-          0.86
-        ]
-      },
-      {
-        "caption": "tall arched window with bright morning sun",
-        "bbox": [
-          0.02,
-          0.04,
-          0.62,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "dark curved instrument case along back wall",
+        "caption": "tidy wooden music stand holding open aged score pages",
         "bbox": [
-          0.22,
-          0.76,
-          0.68,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth honey oak floorboards striped with bright morning sunlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

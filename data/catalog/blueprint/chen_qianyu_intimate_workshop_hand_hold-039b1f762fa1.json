@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_intimate_workshop_hand_hold",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2022,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "characterId": "chen_qianyu",
     "outfitId": "endfield_work",
@@ -12,79 +12,83 @@
     "title": "陈千语 · 机械工坊的静夜轻憩",
     "category": "私密温存",
     "description": "深夜的装备维修车间里，焊枪与火花早已熄灭。千语擦干净指尖残留的机油，靠在工作台旁微微喘息。当管理员的手指轻轻包裹住她长年握剑而生有薄茧的右手时，这位平日里严谨果决的干员眼睫微颤，主动收拢五指，与对方深深相扣。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "深夜灯光微暗、停放着机械装置与工具台的安静工坊机库",
     "action": "安静坐在重型钢制工作台边沿，低眸注视自己常年握剑生有微茧的右手，耳尖微热眼神柔和安静",
     "timeOfDay": "night",
     "lighting": "industrial work light focused on workshop table",
-    "camera": "quiet cinematic side angle inside the vast hangar highlighting warm task-lamp glow and soaring steel gantry cranes",
+    "camera": "竖构图低角度微俯，呈现高耸机库钢架与重型工具台层次",
     "mood": "神圣与坚毅",
-    "promptProse": "She perches quietly along the sturdy timber edge of a wide steel workbench inside a hushed mechanical engineering hangar late at night. Resting her left palm flat on the scuffed benchtop beside neat wrenches and diagnostic tablets, she lifts her calloused right hand slightly into the warm circle of an overhead task lamp. Her lashes tremble faintly as her calm, unexpectedly softened gaze studies her own palm off-camera, touched by faint shy warmth. Towering industrial gantry cranes and cool blue maintenance beacons recede quietly into vast cavern shadows behind the workshop bay. Amber desk light reflects cleanly off brushed metal tools and oil-darkened concrete floor seams.",
+    "promptProse": "She sits peacefully along the thick edge of a heavy steel workbench, lowering her gaze thoughtfully to her open right palm resting lightly against her knee while a faint blush warms the tips of her ears. Overhead, tall hangar steel trusses hold suspended warm sodium work lamps casting soft pools down through dark rafters. Rearward machinery frames and tool cabinets blur into vertical bands of brushed iron and deep indigo shadow. Beneath her quiet elevated perch, scuffed poured concrete slabs border an oil-stained steel storage crate resting near the lower frame edge. Warm amber work-lamp glow balances cool steel-blue shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "mechanical engineering hangar",
-      "heavy steel workbench",
-      "perched on bench edge",
-      "raised right hand",
-      "softened shy gaze",
-      "off-camera downward look",
-      "warm gooseneck task lamp",
-      "scattered metal wrenches",
-      "diagnostic tablet screen",
-      "schematic blueprint sheet",
-      "steel gantry cranes",
-      "cool blue beacons",
-      "cavernous bay shadows",
-      "concrete hangar floor",
-      "cinematic side angle",
-      "warm-cool industrial contrast",
-      "quiet late-night pause",
-      "brushed metal sheen",
-      "gentle tungsten pool",
-      "intimate calm moment",
-      "subtle eye reflection",
-      "detailed workshop props",
-      "vast interior scale",
-      "peaceful solemn atmosphere",
-      "crisp tool silhouettes",
-      "soft dusk ambience"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on workbench",
+      "steel workbench",
+      "looking at hand",
+      "head lowered",
+      "off-camera gaze",
+      "gentle expression",
+      "subtle blush",
+      "quiet workshop",
+      "late night",
+      "hangar steel trusses",
+      "hanging sodium lamp",
+      "brushed iron",
+      "scuffed concrete",
+      "metal storage crate",
+      "warm amber light",
+      "cool steel-blue",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "peaceful pause",
+      "industrial mood",
+      "clean vertical lines",
+      "textured metal",
+      "soft shadows",
+      "quiet solitude"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated calmly along the corner of a cluttered steel workbench inside a cavernous engineering hangar at night, she pauses quietly after long hours. One hand rests casually on the bench edge while she raises her opposite hand slightly beneath a bright warm gooseneck lamp. Her softened, contemplative gaze dips gently toward her palm off-frame with a subtle trace of shy warmth across her features. Tidy socket wrenches, schematic scrolls, and dark steel girders fill the vast shadowed industrial backdrop. Warm localized tungsten light balances cool cyan emergency markers across quiet concrete bay floors.",
+    "animaCaption": "Seated quietly on the rim of a steel workbench, she gazes downward at her right hand resting on her knee with a calm, gently flushed expression. Above, high steel hangar trusses hold warm hanging work lamps against dark rafters. Along the lower edge, scuffed concrete flooring borders a heavy metal storage crate near the bench base. Warm amber illumination offsets cool hangar steel tones in a candid vertical portrait composition with softly blurred background depth and crisp natural contrast.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.9,
-      0.62
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wide heavy steel workbench lined with wrenches and schematic sheets",
+        "caption": "suspended warm sodium work lamp hanging from dark steel hangar trusses",
         "bbox": [
-          0.58,
+          0.01,
           0.04,
-          0.98,
-          0.94
-        ]
-      },
-      {
-        "caption": "warm glowing gooseneck task lamp illuminating the workshop desk",
-        "bbox": [
           0.16,
-          0.66,
-          0.56,
-          0.9
+          0.96
         ]
       },
       {
-        "caption": "towering steel gantry cranes fading into cool dark hangar shadows",
+        "caption": "heavy brushed steel storage crate resting on scuffed concrete",
         "bbox": [
-          0.02,
-          0.04,
-          0.44,
-          0.64
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "weathered concrete floor corner beside the workbench footplate",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

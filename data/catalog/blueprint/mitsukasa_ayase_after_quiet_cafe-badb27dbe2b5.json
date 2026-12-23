@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_quiet_cafe",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2500,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_quiet_cafe",
     "characterId": "mitsukasa_ayase",
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "ceramic latte mug and porcelain cake plate on walnut table",
+        "caption": "ceramic latte mug",
         "bbox": [
-          0.58,
-          0.42,
-          0.88,
-          0.76
+          0.51,
+          0.72,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "timber-framed cafe window with soft afternoon daylight",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
-          0.28
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       },
       {
         "caption": "potted indoor fern beside the exposed brick wall",
         "bbox": [
-          0.22,
-          0.74,
-          0.68,
-          0.96
+          0.03,
+          0.72,
+          0.49,
+          0.99
         ]
       }
     ]

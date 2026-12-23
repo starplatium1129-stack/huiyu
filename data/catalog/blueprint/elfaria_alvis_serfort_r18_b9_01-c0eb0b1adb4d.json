@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1695,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_01",
-    "title": "艾尔菲利亚 · 至高魔导塔冰晶王座的深夜静语",
+    "title": "艾尔菲利亚 · 魔导塔冰晶王座的深夜静语",
     "category": "主控骑乘",
     "characterId": "elfaria_alvis_serfort",
     "description": "极冰的至高魔法使。艾尔菲利亚将繁复神圣的雪白法袍解开，跨坐在你的腰间。冰蓝色的长发垂落，冰蓝色的双眸温柔得让人心碎，那对神圣的雪峰在冰晶反光下剧烈颠簸——「为了追上我……吃了那么多苦……今晚就由艾尔菲来治愈你的一切疲惫吧，威尔。」",
     "location": "至高魔导塔冰晶神殿·深夜",
-    "action": "倚坐在晶莹剔透的冰晶王座扶手旁微垂眼眸望向漂浮的寒霜微光，气场圣洁而温柔亲近",
+    "action": "她端坐在晶莹剔透的冰晶王座宽大扶手旁，一手轻搭冰凉光滑的水晶面，微垂眼眸望向漂浮在半空的寒霜微光，气场圣洁而温柔亲近。",
     "timeOfDay": "night",
     "lighting": "blue light from the ice throne and floating magical orbs, with soft reflections on the white robe",
-    "camera": "majestic yet intimate three-quarter framing inside the crystalline spire hall, pale sapphire starlight refracting through frosted pillars",
+    "camera": "宽幅横向夜景奇幻，人物居于画面左侧，右侧铺展通透冰柱走廊、星辰拱窗与悬浮光粒，浅景深澄澈空灵。",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,35 +30,39 @@
       "crystal",
       "robe"
     ],
-    "promptProse": "Pale sapphire moonlight filters through soaring vaulted arches carved seamlessly from frosted alabaster and living ice crystal. Seated gracefully against the sculpted armrest of an elevated crystalline throne, she leans subtly forward with unhurried poise as crystalline dust drifts softly across the mirrored hall floor. Her serene, deeply tender gaze turns slightly downward toward glowing icy motes orbiting lightly above her open palm instead of facing the lens. Tall translucent frost columns scatter delicate prismatic rainbows across inlaid silver floor runes and drifting mist banks. Cold shimmering radiance wraps the hushed nocturnal sanctum in sacred stillness and quiet emotional intimacy.",
+    "promptProse": "She sits gracefully along the smooth faceted seat of a towering crystal throne inside the high spire, steadying one delicate hand on the cool icy armrest while lowering her serene eyes sideways toward hovering frost lights drifting gently ahead. Translucent ice steps cascade downward across polished frosted marble patterned with faint pale silver geometry. Across the right hall, soaring glass-clear pillars line narrow arched windows overlooking distant snow-dusted peaks beneath a starry vault. Tiny shimmering ice crystals float effortlessly through the silent chamber like weightless nocturnal embers. Cool luminous azure glow from the frost merges gently with faint warm candlelight warming the far stone vestibule, framed candidly wide with a shallow depth of field.",
     "promptTokens": [
-      "ice crystal throne",
-      "gothic crystal spire",
-      "midnight starlight",
-      "seated gracefully",
-      "leaning on armrest",
-      "floating frost motes",
-      "prismatic refraction",
-      "translucent ice pillars",
-      "silver inlaid runes",
-      "mirror clear floor",
-      "drifting white mist",
-      "sapphire blue palette",
-      "off-camera gaze",
-      "tender serene expression",
-      "vaulted crystal arches",
-      "sacred stillness",
-      "intimate majesty",
-      "three-quarter framing",
-      "delicate shimmer",
-      "ethereal lighting",
-      "deep cool shadows",
-      "high fantasy sanctum",
-      "painterly anime",
-      "crisp crystalline detail",
-      "soft bloom",
-      "calm emotion",
-      "nocturnal radiance"
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "seated on throne",
+      "hand on armrest",
+      "looking sideways",
+      "gentle expression",
+      "serene poise",
+      "crystal throne",
+      "frost motes",
+      "ice pillar",
+      "frosted marble",
+      "arched window",
+      "snowy peaks",
+      "starry sky",
+      "high spire",
+      "night",
+      "ethereal hall",
+      "cool azure glow",
+      "subtle warm light",
+      "crisp contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "faceted ice texture",
+      "weightless particles",
+      "film grain",
+      "sacred calm"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -82,7 +86,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits gracefully along the carved edge of a luminous ice-crystal throne inside a towering gothic spire hall at night. Resting one slender hand lightly against the frosted armrest, she tilts her head gently downward toward swirling specks of glowing frost. Her eyes gleam with tender, quiet affection framed cleanly by soaring translucent ice pillars behind her. Silver inlaid runes shimmer softly beneath mirror-clear floorboards veiled in drifting white mist. Cool sapphire starlight refracts delicate prism beams across the silent hall, blending regal majesty with tender midnight intimacy.",
-    "compositionIntent": "group"
+    "animaCaption": "In a wide horizontal night photograph, she rests serenely on the wide translucent throne of a lofty crystal sanctuary, placing one hand gently along the smooth icy armrest while glancing sideways toward delicate hovering frost motes. Faceted pale ice stairs lead down onto frosted marble lined by slender translucent columns. Tall arched windows across the right wall look out over dark snowy peaks sparkling quietly beneath a deep starry sky. Cool ethereal blue luminescence balances faint warm glow from distant chamber lamps, finishing with a softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall translucent ice spire column glowing softly with crisp azure rim",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "polished frosted marble dais step glistening subtly under cool starlight",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "high arched sanctuary window framing dark snow-capped peaks at night",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

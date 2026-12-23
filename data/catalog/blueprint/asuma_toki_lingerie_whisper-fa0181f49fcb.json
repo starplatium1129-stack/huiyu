@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3269,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asuma_toki_lingerie_whisper",
     "characterId": "asuma_toki",
@@ -14,7 +14,7 @@
     "location": "夜晚安静整洁的临时整备室休息仓",
     "timeOfDay": "睡前",
     "lighting": "整备室内工业冷灰壁灯，与金属货架反射出的整齐光影，构成充满科技感的静止画面",
-    "camera": "clean symmetrical cabin framing placing her crisp centered posture against cool sleek paneling and subtle nightlight strips",
+    "camera": "竖幅简约人像构图，端正略偏微侧的平视视角，借助舱壁灯带柔和虚化整洁的休息仓。",
     "mood": "无口呆萌、忠实执行、令人忍俊不禁的可爱反差",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "千年科技学园深处的装备休眠舱。C&C的秘密武器飞鸟马时卸下厚重的阿比凡斯动力外骨骼，穿上一套极简的石墨黑无痕吸汗连体工装睡衣。她笔直端坐在整备床沿，双腿并拢，两手一丝不苟地在脸侧比出标志性的双V手势，一言不发地注视着老师——「……呼呼。Sensei，和平。已经按照生活指南完成睡衣换装。目前进入就寝前待机模式，请下达今晚的晚安摸头许可。」",
     "outfitId": "graphite_compression_bodysuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,70 +42,73 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sleek minimalist rest pod",
-      "seated upright on bunk",
-      "symmetrical double peace signs",
-      "earnest deadpan expression",
-      "knees neatly together",
-      "indirect cool wall lighting",
-      "brushed metal cabin panel",
-      "faint indicator glow",
-      "folded dark throw blanket",
-      "tidy bunk bed edge",
-      "slightly averted calm gaze",
-      "clean architectural lines",
-      "late night quiet hush",
+      "1girl",
+      "solo",
+      "sitting",
+      "peace sign",
+      "double peace",
+      "off-camera gaze",
+      "modular cabin",
+      "night",
+      "rest pod",
+      "bunk edge",
+      "led light strip",
+      "composite ceiling",
+      "aluminum panel",
+      "gray wool blanket",
+      "bed rail",
+      "amber indicator",
+      "deadpan calm",
+      "tidy interior",
+      "cool white light",
+      "warm tiny dot",
+      "slightly oblique angle",
+      "candid realism",
+      "portrait framing",
+      "minimalist design",
       "shallow depth of field",
-      "subtle cool slate palette",
-      "clean symmetrical framing",
-      "dry understated humor",
-      "crisp poised posture",
-      "modern sleeping alcove",
-      "soft glowing wall strip",
-      "calm nocturnal standby",
-      "minimalist interior design",
-      "fine metal panel seam",
-      "restful quiet pause",
-      "serene balanced symmetry",
-      "cool gentle shadows"
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a sleek quiet rest pod bathed in cool faint indirect wall lighting late at night, she sits with impeccable upright posture along the crisp edge of a neatly made bunk. Pressing both knees cleanly together, she raises both hands symmetrically beside her cheeks in two neat crisp peace signs with earnest deadpan poise. Her calm composed gaze drifts faintly sideways toward an illuminated wall panel indicator rather than straight outward. Minimal brushed metal shelving, a folded dark throw, and clean architectural panel lines frame the quietly humorous serene standby pause. Clean architectural symmetry and soft muted light elevate the calm deadpan gesture into quiet charm.",
-    "animaCaption": "She sits upright with neat immaculate posture on the edge of a tidy bunk inside a minimalist modern rest pod at night. Both hands rise symmetrically beside her cheeks in crisp deadpan peace signs while her knees rest cleanly together. Her calm serene expression remains subtly averted toward faint indirect indicator light along the wall panel. Sleek brushed metal surfaces, tidy folded bedding, and soft cool slate shadows fill the quiet interior. Dry understated humor meets tranquil nocturnal minimalism.",
+    "promptProse": "She sits neatly upright at the edge of the narrow cabin bunk with knees pressed calmly together, raising both hands near her cheeks in symmetrical peace gestures while keeping her serene gaze angled slightly off-camera toward the wall strip. High overhead, a clean recessed LED light bar glows softly along the pale composite ceiling inside the tidy modular rest pod. Smooth matte cabin panels and soft rounded aluminum corners lend quiet precision to the silent late-night quarters. Along the lower corners, a neatly folded gray wool blanket rests beside the bunk frame to the left while a brushed metal wall plate glows with a tiny amber standby dot to the right. Clean cool cabin illumination balances gentle amber indicator warmth, framed from a candid vertical slightly oblique angle with shallow depth of field.",
+    "animaCaption": "In a crisp vertical portrait, she sits neatly on the edge of a tidy modular bunk, raising both hands calmly beside her cheeks in symmetrical peace signs while looking slightly off-camera toward the glowing cabin wall. A recessed cool LED light strip illuminates the pale upper ceiling smoothly across clean composite seams. Below, a neatly stacked gray wool blanket rests beside the bed rail opposite a brushed aluminum panel displaying a tiny amber standby light. Soft cool cabin tones contrast gently against the warm indicator glow through a candid slight angle and clean shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tidy bunk bed",
+        "caption": "recessed cool white cabin light strip running cleanly overhead",
         "bbox": [
-          0.56,
-          0.1,
-          0.94,
-          0.9
-        ]
-      },
-      {
-        "caption": "brushed metal panel",
-        "bbox": [
+          0.01,
           0.04,
-          0.06,
-          0.44,
-          0.94
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wall indicator strip",
+        "caption": "folded pale gray wool blanket stacked smoothly beside bed rail",
         "bbox": [
-          0.18,
-          0.72,
-          0.34,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "brushed aluminum wall panel bearing tiny amber standby indicator",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

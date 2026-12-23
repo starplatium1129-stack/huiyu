@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_r18_b9_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1739,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "dorothy_nikke_r18_b9_03",
     "title": "桃乐丝 · 午后更衣室的微光停驻",
@@ -15,7 +15,7 @@
     "action": "单手撑在储物柜边缘微微前倾，另一手轻触肩侧，神色略带局促地侧望百叶窗洒下的午后光斑。",
     "timeOfDay": "afternoon",
     "lighting": "午后暖金光线被百叶窗切成条状，斜斜铺在木地板与光滑柜面上，营造出静谧而富有张力的氛围。",
-    "camera": "斜后侧自然抓拍，利用更衣柜门板制造景深遮挡与空间层次。",
+    "camera": "竖幅斜侧近景构图，贴近储物柜纵线微俯拍摄人物前倾停驻的侧颜，虚化顶部百叶窗光条与前景柜门边缘，突出细腻光影层次",
     "mood": "静谧、克制、微窘、午后余温",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,37 +30,41 @@
       "angel_wings",
       "mechanical_parts"
     ],
-    "promptProse": "She leans forward with one palm braced against the smooth door of a cream wooden locker, turning her gaze sideways toward the slatted afternoon light falling across the wall. A cushioned bench, a brass-framed floor mirror, and a shallow ceramic tray sit nearby in the foreground. Everyday details include a delicate glass perfume atomizer, a folded ivory cloth, and a pair of small paper tags resting on the bench edge. On the left stand tall paneled lockers, on the right louvered window blinds filter bright daylight, and potted indoor greenery softens the corner in the background. Warm striped sunlight plays across the polished floorboards as dust drifts in the still air, shot from a candid over-the-shoulder angle.",
+    "promptProse": "She leans slightly forward with one palm braced firmly against the painted edge of a tall metal locker, her other hand lifted lightly near her shoulder while her guarded gaze turns sideways toward bright afternoon stripes. Across the upper frame hang slatted horizontal window blinds casting crisp golden bands across pale wall paneling. At the lower left rests a smooth ceramic vase resting securely atop a low wooden bench. Down at the lower right sits a neat stack of folded pale towels on the polished floor corner. Warm afternoon slats cut across cool steel-blue room shadows, photographed from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against locker",
-      "hand on door",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning forward",
+      "hand on locker",
+      "touching shoulder",
+      "hesitant expression",
       "looking sideways",
-      "private dressing room",
-      "cream wooden lockers",
-      "afternoon sunlight",
-      "louvered window blinds",
-      "striped shadows",
-      "cushioned bench",
-      "brass floor mirror",
-      "ceramic tray",
-      "glass perfume bottle",
-      "folded ivory cloth",
-      "paper tags",
-      "polished wood floor",
-      "indoor greenery",
-      "floating dust",
-      "warm daylight",
-      "soft contrast",
-      "intimate quiet atmosphere",
-      "candid angled shot",
-      "over-the-shoulder perspective",
+      "off-camera gaze",
+      "metal locker",
+      "window blinds",
+      "light stripes",
+      "pale paneling",
+      "wooden bench",
+      "ceramic vase",
+      "folded towels",
+      "polished floor",
+      "afternoon",
+      "warm sunlight",
+      "cool steel shadows",
+      "private room",
+      "indoors",
+      "minimalist interior",
+      "high contrast light",
+      "candid angle",
       "shallow depth of field",
-      "cinematic shadows",
-      "photo background"
+      "soft bokeh",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -73,39 +77,39 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans with one hand braced on a cream wooden locker, glancing sideways toward striped sunlight on the wall. A cushioned bench, brass-framed mirror, and small ceramic tray sit in the foreground. A glass perfume bottle, a folded ivory cloth, and paper tags scatter on the bench. Tall lockers run along the left, louvered blinds glow on the right, and greenery fills the rear corner. Slatted afternoon light falls across polished wood in a candid angled view.",
+    "animaCaption": "She leans forward with one hand resting securely against the vertical edge of a tall locker, touching near her shoulder while glancing sideways with hesitant composure. High above, horizontal window blinds slice bright afternoon light across minimalist pale paneling. Near the bottom left, a glazed ceramic vase rests on a narrow wooden bench, and near the bottom right folded white towels stack neatly on the floor. Warm light stripes balance cool metallic shadows in a candid vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.32,
-      0.88,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cream paneled wooden lockers along the left wall",
+        "caption": "horizontal slatted window blinds filtering afternoon sunlight",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.86,
-          0.3
-        ]
-      },
-      {
-        "caption": "cushioned bench holding a ceramic tray and perfume bottle",
-        "bbox": [
-          0.62,
-          0.36,
-          0.94,
-          0.82
-        ]
-      },
-      {
-        "caption": "louvered window blinds casting striped afternoon sunlight on the right",
-        "bbox": [
-          0.12,
-          0.72,
-          0.64,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "glazed ceramic vase sitting on low wooden bench",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "neatly stacked folded towels resting on polished floor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

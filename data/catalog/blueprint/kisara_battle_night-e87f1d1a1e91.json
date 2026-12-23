@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kisara_battle_night",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 506,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kisara_battle_night",
-    "title": "木更 · 都市恶魔战斗",
+    "title": "木更 · 霓虹夜空的凌空疾掠",
     "category": "近未来",
     "characterId": "kisara_engage_kiss",
     "description": "繁华海岛都市的幽暗夜空下，完全恶魔化的木更背后展开漆黑华丽的能量羽翼，手中紧握的妖刀在风中撕裂出凌厉的紫黑剑芒。她侧目回望地面的修，眼中交织着狂热与深情——「修的一切记忆都是属于我的代价！胆敢妨碍我们的人，全部都要在这个夜晚斩成碎屑！」",
-    "location": "Baylong City 夜晚",
-    "action": "恶魔化形态在都市上空战斗",
+    "location": "未来都市高楼霓虹交错的深夜天台边沿",
+    "action": "单膝屈蹲于湿润的摩天楼天台护栏旁蓄势前倾，指尖轻抵冰冷金属台面，冷峻侧眸凝望远方闪烁的都市霓虹",
     "timeOfDay": "夜晚",
     "lighting": "贝隆市夜空恶魔之剑粉色炽烈雷火光芒与都市高楼灯海",
-    "camera": "full-body shot, low angle",
+    "camera": "低角度斜侧竖屏抓拍，冷蓝夜空与品红霓虹交错，浅景深虚化纵横高楼群",
     "mood": "炽烈危险",
     "sceneTags": [
       "city",
@@ -29,33 +29,90 @@
       "demon_wings",
       "cursed_sword"
     ],
-    "promptProse": "Captured from a kinetic low-angle full-body shot soaring above the illuminated skyscrapers of Baylong City at night, Kisara spreads jagged black energy wings and draws her cursed greatsword back for a strike, gazing fiercely downward with glowing pink eyes. Crackling magenta lightning and violet-black aura flare around her blade against the sparkling neon skyline.",
+    "promptProse": "She crouches sharply on one knee beside the damp rooftop guardrail pressing fingertips against cold steel while casting a sharp sideways glance across distant neon towers. Above her, towering dark skyscrapers pierce hazy midnight clouds tinted magenta and electric blue by rising city glow. Along the right edge, glowing vertical holographic signage shines vibrantly beside tangled dark roof antennae. Down on the lower floor, rain-slicked concrete rooftop tiles mirror vivid cyan and pink streaks across steel drain grates. Electric magenta neon offsets deep cobalt midnight shadows in a crisp vertical angle with shallow depth of field.",
     "promptTokens": [
-      "night city skyline",
-      "illuminated skyscrapers",
-      "floating in midair",
-      "spread black energy wings",
-      "holding cursed greatsword",
-      "sword drawn back",
-      "glowing pink eyes",
-      "fierce devoted gaze",
-      "looking down",
-      "crackling magenta lightning",
-      "violet black blade aura",
+      "1girl",
+      "solo",
+      "crouching",
+      "one knee down",
+      "looking away",
+      "serious",
+      "rooftop",
+      "railing",
+      "cityscape",
       "night",
-      "neon city lights",
-      "dramatic pink rim light",
-      "volumetric rays",
-      "from below",
-      "full body",
-      "depth of field"
+      "neon",
+      "neon lights",
+      "skyscrapers",
+      "cyberpunk",
+      "futuristic",
+      "wet concrete",
+      "reflections",
+      "magenta",
+      "cyan",
+      "blue sky",
+      "clouds",
+      "outdoors",
+      "dramatic lighting",
+      "cool shadows",
+      "tense",
+      "shallow depth of field",
+      "cinematic",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "outfitId": "demon_dress",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "From a dramatic low-angle full-body shot above an illuminated night skyline, she hovers with spread black energy wings drawing back a lightning-wreathed cursed sword with glowing pink eyes."
+    "animaCaption": "She holds a taut crouched posture along the rain-damp metal parapet gazing sharply toward shimmering city towers. Dramatic futuristic skyscrapers tower upward against hazy night clouds washed with vibrant neon glow. Bright illuminated signage anchors the right side next to slender rooftop antennas, while glistening dark concrete stretches beneath her along the bottom edge. Saturated magenta highlights slice cool deep blue darkness in a sleek vertical frame with shallow depth of field capturing quiet atmosphere across vertical planes.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "hazy midnight clouds lit faintly by distant towering city skyscrapers",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "bright vertical glowing magenta neon signboard across dark towers",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark metallic rooftop antenna array rising beside concrete ledge",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-slicked concrete rooftop floor reflecting neon cyan streaks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

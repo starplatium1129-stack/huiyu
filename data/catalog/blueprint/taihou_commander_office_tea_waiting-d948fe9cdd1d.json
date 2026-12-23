@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "taihou_commander_office_tea_waiting",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1076,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "taihou_commander_office_tea_waiting",
-    "title": "大凤 · 深夜红木书桌热茶静候",
+    "title": "深夜红木书桌热茶静候",
     "category": "日常侍奉",
     "characterId": "taihou_azur",
     "outfitId": "forbidden_banquet",
@@ -16,10 +16,10 @@
     ],
     "description": "深夜灯光温润的宏伟红木办公室里，她轻伏在宽大桌边，低头凝望尚冒热气的骨瓷茶杯与钢笔文件，静静等待夜晚延续。",
     "location": "深夜灯光柔和的红木书桌旁",
-    "action": "伏坐在宽大红木桌沿，低头轻扶骨瓷茶杯碟静候对方归来",
+    "action": "伏坐在宽大红木桌沿，低头轻扶骨瓷茶杯碟静候。",
     "timeOfDay": "深夜",
     "lighting": "绿色玻璃银行台灯发出温润暖光，与窗外深蓝夜色形成经典对比",
-    "camera": "略高斜侧广角，书桌物件丰富有序",
+    "camera": "竖屏略高斜侧抓拍，书桌物件丰富有序，浅景深。",
     "mood": "温情幽静",
     "sceneTags": [
       "office",
@@ -31,72 +31,84 @@
       "twintails",
       "gentle_smile"
     ],
-    "promptProse": "She leans softly across the edge of a wide mahogany desk in a quiet office late at night, looking down tenderly at a delicate porcelain teacup resting beside a neat stack of bound ledgers. On the dark leather blotter sit a glowing brass banker's lamp, a fountain pen uncapped near an inkwell, and a silver sugar tray catching warm golden reflections. Refined everyday clutter includes a folded paper memo tucked under a brass paperweight, faint tea rings along a linen coaster, and a tilted vintage timepiece ticking quietly nearby. Tall dark wood bookshelves dominate the left wall, while arched night windows frame distant twinkling harbor lights across the right background. Rich amber lamp glow contrasts against cool indigo moonlight as wispy tea steam curls upward, framed in a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "promptProse": "She rests seated gently leaning forward along the beveled edge of a grand dark mahogany desk, steadying the delicate rim of a bone-china teacup and saucer while lowering her serene eyes toward faint curls of steam. High above, tall dark wood-paneled office walls catch soft golden uplight from quiet evening brass sconces. Along the mid-right side, neat leather desk blotters hold upright fountain pens beside stacked official document folders. Across the lower foreground, mirror-glossy mahogany desktop grain reflects delicate golden cup trim and soft warm lamp glare. Rich amber desk illumination contrasts gracefully with deep cool mahogany shadows in a vertical candid angle with refined shallow depth of field.",
     "promptTokens": [
-      "leaning on desk",
-      "looking down",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "mahogany desk",
-      "porcelain teacup",
-      "steaming tea",
-      "leather desk blotter",
-      "brass banker lamp",
-      "fountain pen",
-      "glass inkwell",
-      "silver sugar tray",
-      "bound ledgers",
-      "brass paperweight",
-      "vintage timepiece",
-      "linen coaster",
-      "wooden bookshelves",
-      "arched night window",
-      "distant harbor lights",
+      "grand office",
+      "bone china cup",
+      "porcelain saucer",
       "rising steam",
-      "amber lamp glow",
-      "cool indigo moonlight",
-      "rich warm shadows",
-      "polished wood grain",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet elegant mood",
-      "photo background"
+      "wood paneling",
+      "brass sconce",
+      "leather blotter",
+      "fountain pen",
+      "document folders",
+      "seated pose",
+      "touching cup",
+      "downward gaze",
+      "candid framing",
+      "amber lamplight",
+      "deep shadow",
+      "late evening",
+      "soft bokeh",
+      "quiet waiting",
+      "noble interior",
+      "glossy wood",
+      "refined calm",
+      "warm glare",
+      "orderly desk",
+      "still night",
+      "patient mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
-    "animaCaption": "She leans softly across a wide mahogany desk at night, looking down at a steaming porcelain teacup. A brass banker's lamp, an uncapped fountain pen, and bound ledgers sit cleanly across the leather blotter. A folded memo under a paperweight, a linen coaster, and a resting vintage timepiece add quiet lived-in detail. Dark bookshelves rise along the left, while arched night windows reveal distant harbor lights in the right background. Warm amber lamp light meets cool blue moonlight as tea steam curls in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated calmly beside a vast dark mahogany desk, she touches the edge of a delicate warm bone-china teacup while watching quiet steam drift upward. Tall wood-paneled office walls above glow warmly beneath understated evening brass sconces. Stacked document folders and neat brass pen holders occupy the right desktop corner. Glossy reddish mahogany grain reflects warm golden highlights across the lower foreground edge. Intimate evening lamplight enriches deep noble office shadows in a serene vertical frame.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a glowing brass desk lamp with warm amber shade",
+        "caption": "tall dark wood-paneled office wall lit by warm brass sconce",
         "bbox": [
-          0.22,
-          0.1,
-          0.56,
-          0.32
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a steaming porcelain teacup on a linen coaster beside bound ledgers",
+        "caption": "neat leather desk blotter holding slim upright brass fountain pen",
         "bbox": [
-          0.6,
-          0.42,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "tidy stack of dark bound office folders resting on mahogany",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "mirror-glossy dark mahogany desktop reflecting warm golden cup trim",
+        "bbox": [
           0.88,
-          0.72
-        ]
-      },
-      {
-        "caption": "tall arched night windows overlooking distant harbor lights",
-        "bbox": [
-          0.06,
-          0.68,
-          0.62,
-          0.98
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

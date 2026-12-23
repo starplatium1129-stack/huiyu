@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_basketball_court_towel_water",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1495,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yamada_basketball_court_towel_water",
     "title": "山田杏奈 · 篮球场边拧开的水瓶",
@@ -84,37 +84,37 @@
       {
         "caption": "weathered wooden sideline bench across foreground",
         "bbox": [
-          0.6,
-          0.04,
-          0.92,
-          0.94
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "orange basketball stopped along white court line",
         "bbox": [
-          0.76,
+          0.16,
           0.66,
-          0.96,
-          0.82
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "clear water bottle held in both hands",
         "bbox": [
-          0.44,
-          0.44,
-          0.6,
-          0.56
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
-        "caption": "chain-link fence and sunlit green court behind",
+        "caption": "chain-link fence",
         "bbox": [
-          0.06,
-          0.02,
-          0.58,
-          0.98
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

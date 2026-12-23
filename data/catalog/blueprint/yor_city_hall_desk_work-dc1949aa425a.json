@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_city_hall_desk_work",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 810,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yor_city_hall_desk_work",
     "title": "约尔·福杰 · 午后归档的小小成就",
@@ -17,7 +17,7 @@
     "action": "坐于办公椅微前倾，一手轻压文件夹，一手将最后一页文件对齐塞入。",
     "timeOfDay": "afternoon",
     "lighting": "柔和午后自然光从侧窗洒入，与桌面上淡绿复古台灯相映。",
-    "camera": "略高四分之三角度广角抓拍，书柜与百叶窗形成舒适景深。",
+    "camera": "竖屏偏左纪实抓拍，自然窗光照亮木桌文件与满足神情",
     "mood": "踏实、温柔、带着些许日常满足感。",
     "sceneTags": [
       "sitting_at_desk",
@@ -33,75 +33,86 @@
       "small_smile",
       "window_light"
     ],
-    "promptProse": "She sits at an oak municipal desk beside a sunlit window, pressing one palm flat over a thick manila folder while looking down carefully as she aligns the final sheet inside. On the tidy blotter sit a green-shaded banker lamp, a heavy metal ink stamp, and a neat wooden inbox tray piled with bound files. Everyday office clutter grounds the desk, including a white ceramic mug, a dish of brass paperclips, and a folded linen cloth tucked beside a desk calendar. To the left rise tall windows lined with partially opened vertical blinds casting warm stripes, while rows of dark metal filing cabinets and potted ficus plants fill the background right. Warm afternoon sunbeams soften shaded aisles as a dust mote drifts above the sorted papers, captured in a slightly elevated three-quarter view, candid wide shot with depth of field.",
+    "promptProse": "She sits upright leaning slightly forward at a window-side wooden filing desk pressing one palm gently onto an open folder while sliding the final crisp sheet neatly into place, gaze lowered attentively in quiet satisfaction. Overhead, crisp clean office ceiling panels reflect calm diffused daylight drifting smoothly through airy open space. To the right, large gridded windows look out toward pale distant city rooftops under calm clear afternoon sky. Across the lower foreground, warm oak wood grain supports stacked manila folders neatly aligned beside a simple ceramic pen cup. Bright natural window light balances cool shaded corner wood in a calm vertical framing with shallow depth of field.",
     "promptTokens": [
-      "city hall office",
-      "oak desk",
-      "sitting at desk",
-      "looking down",
-      "manila folder",
-      "aligned paper sheets",
-      "green banker lamp",
-      "metal ink stamp",
-      "wooden inbox tray",
-      "white ceramic mug",
-      "brass paperclips",
-      "folded linen cloth",
-      "desk calendar",
-      "tall office windows",
-      "vertical blinds",
-      "metal filing cabinets",
-      "potted ficus plant",
-      "afternoon sunbeams",
-      "striped window shadows",
-      "quiet satisfaction",
-      "orderly workspace",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "vertical composition",
       "photo background",
-      "warm natural light",
-      "vintage desk vibe",
-      "clean wood grain"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "city hall office",
+      "afternoon",
+      "wooden desk",
+      "manila folders",
+      "printed documents",
+      "office chair",
+      "gridded window",
+      "city rooftops",
+      "pen cup",
+      "ceiling panel",
+      "leaning forward",
+      "aligning paper",
+      "looking down",
+      "quiet satisfaction",
+      "bright daylight",
+      "soft shadow",
+      "shallow depth of field",
+      "tidy workspace",
+      "candid angle",
+      "wood grain",
+      "clean interior",
+      "calm work",
+      "paper texture",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits at an oak office desk beside a sunny window, pressing a manila folder while looking down to align papers. A green banker lamp, a metal ink stamp, and a wooden inbox tray occupy the center blotter. A white mug, brass paperclips, and a folded linen cloth beside a calendar add authentic everyday clutter. Tall windows with vertical blinds stripe warm light on the left, while metal filing cabinets line background right. Afternoon sun balances cool office shade as dust floats, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans gently forward at a tidy city hall wooden desk during the afternoon, steadying an open folder calmly while aligning the final document neatly inside with quiet pride. Diffused natural light brightens spotless ceiling panels overhead, while wide gridded windows frame distant city rooftops along the right edge. Stacked official folders and smooth oak grain anchor the bottom edge cleanly. Crisp afternoon daylight contrasts softly with muted interior shadows in a pleasant vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "green-shaded banker lamp glowing softly on oak desk",
+        "caption": "tidy office ceiling panel lit brightly by soft afternoon daylight",
         "bbox": [
-          0.36,
-          0.62,
-          0.62,
-          0.8
-        ]
-      },
-      {
-        "caption": "rows of dark metal filing cabinets along office wall",
-        "bbox": [
-          0.14,
-          0.72,
-          0.66,
-          0.94
-        ]
-      },
-      {
-        "caption": "tall sunny window framed with pale vertical blinds",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.58,
-          0.22
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "large gridded office window framing quiet city rooftops",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "neatly stacked official manila folders bound with clips",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth oak filing desk corner with aligned printed pages",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

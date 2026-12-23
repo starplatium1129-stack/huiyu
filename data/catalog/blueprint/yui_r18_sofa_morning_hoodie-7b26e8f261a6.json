@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_sofa_morning_hoodie",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 353,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yui_r18_sofa_morning_hoodie",
     "characterId": "yuigahama_yui",
@@ -20,35 +20,37 @@
       "frying_pan",
       "dog_ears"
     ],
-    "promptProse": "She curls sideways on a plush fabric living room sofa, carefully balancing a ceramic breakfast plate with both hands while peering off-camera toward a tilted butter knife on the coffee table edge. A golden slice of toast, a tiny glass dish of melting butter, and a steaming mug of cocoa sit in the foreground. Casual morning clutter includes crumpled paper napkins, a stray bread crumb trail on the cushion, and a television remote tucked beside a checkered throw. To the left hang sheer white curtains glowing in strong morning light, to the right stretches a potted indoor fig tree, and behind her fades a tidy dining corner. Bright sunbeams cut across soft indoor shadows as steam curls upward from the cocoa, captured from a candid low three-quarter angle.",
+    "promptProse": "She curls snugly into a bright fabric sofa corner, balancing a ceramic plate of jam toast cautiously in both hands while puffing her cheeks slightly downward at a butter knife slipping toward the edge. High above, soft morning sunbeams glide across clean living room walls glowing peacefully beyond open window blinds. At the lower left, crisp golden toast gleams gently with ruby berry jam catching bright morning highlights. At the lower right, plush oat-colored cushions fold warmly under crisp diagonal daylight stretching cleanly across the couch. Cheerful golden morning clarity balances cool soft fabric shadows in a charming vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "curling on sofa",
-      "holding breakfast plate",
-      "off-camera gaze",
-      "looking at table",
-      "sunny living room",
-      "plush fabric couch",
-      "morning breakfast",
-      "golden toast",
-      "melting butter dish",
-      "steaming cocoa mug",
-      "crumpled paper napkins",
-      "bread crumbs",
-      "checkered throw",
-      "tv remote",
-      "sheer white curtains",
-      "potted fig tree",
-      "dining corner",
-      "bright morning sunbeams",
-      "soft indoor shadows",
-      "rising steam",
-      "cozy domestic mood",
-      "cheerful warmth",
-      "low angle",
-      "three-quarter candid framing",
-      "depth of field",
-      "airy lighting",
-      "lived-in home",
+      "1girl",
+      "solo",
+      "curled up",
+      "sitting",
+      "holding plate",
+      "breakfast",
+      "toast",
+      "berry jam",
+      "pouting",
+      "looking down",
+      "indoor",
+      "living room",
+      "sofa",
+      "morning",
+      "morning light",
+      "window blinds",
+      "ceramic plate",
+      "oat cushion",
+      "cozy",
+      "casual",
+      "lazy morning",
+      "warm sunlight",
+      "cool shadow",
+      "slice of life",
+      "cheerful",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
@@ -62,45 +64,45 @@
     "action": "蜷坐在柔软布艺沙发角落，双手端稳盛着烤土司与果酱的瓷盘，低头微微鼓腮查看滑落桌边的黄油刀",
     "timeOfDay": "清晨",
     "lighting": "清透金黄晨光透过薄纱窗帘铺满沙发靠垫与茶几表面",
-    "camera": "斜侧微低视角构图，烘托慵懒温暖的晨间生活气息",
+    "camera": "竖屏斜侧微低视角构图，烘托慵懒温暖的晨间生活气息",
     "mood": "憨厚可爱、轻松暖意",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "She curls sideways on a plush fabric sofa, balancing a ceramic breakfast plate while glancing off-camera at a tilted butter knife. Golden toast, melting butter in a glass dish, and steaming cocoa anchor the foreground. Crumpled napkins, stray crumbs, and a remote near a checkered throw add clutter. Bright sheer curtains glow left, a potted fig tree sits right, and a dining corner fades behind. Morning sunbeams cross soft shadows as delicate steam rises, framed from a low three-quarter angle.",
+    "animaCaption": "She curls sleepily inside a sunlit living room sofa corner, carefully steadying a ceramic plate holding golden berry-jam toast while looking down with puffed cheeks at a slipping knife. Bright golden morning sunlight pours warmly past clean window blinds high overhead. The breakfast plate sits softly at bottom left beside cozy oat-colored fabric cushions on the right. Warm morning radiance offsets crisp indoor shadows in a playful vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing sheer white curtains left",
+        "caption": "sunlit modern living room wall framed softly beside bright window blinds",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.24
-        ]
-      },
-      {
-        "caption": "breakfast toast plate and cocoa mug",
-        "bbox": [
-          0.58,
-          0.56,
-          0.9,
-          0.92
-        ]
-      },
-      {
-        "caption": "potted indoor fig tree on the right",
-        "bbox": [
-          0.12,
-          0.72,
-          0.64,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "a glazed ceramic breakfast plate holding golden toast topped with berry jam",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft oat-colored fabric sofa cushions creased warmly under early sunbeams",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

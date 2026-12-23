@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "katou_megumi_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3313,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "katou_megumi_lingerie_whisper",
     "characterId": "katou_megumi",
@@ -14,7 +14,7 @@
     "location": "柔和整洁的晚间客房单人床铺边沿",
     "timeOfDay": "晚间",
     "lighting": "顶灯已关，唯有床头小夜灯与手机屏幕散发淡暖与微蓝的柔和双色光",
-    "camera": "微俯斜侧广角构图，前景虚化浅木床头柜",
+    "camera": "微俯斜侧竖屏抓拍，前景自然虚化浅木床头柜与暖灯，浅景深",
     "mood": "平淡、日常、温柔而富有安宁感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "安静柔和的晚间客房里，她随性坐在单人床沿的白被边上，双手捧着发亮的手机屏幕，微微低头回着消息，神情恬淡松弛。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,74 +37,75 @@
       "main_heroine_presence"
     ],
     "promptTokens": [
-      "sitting on bed edge",
-      "holding smartphone",
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
       "looking down",
-      "averted gaze",
-      "single bed",
-      "soft white blanket",
-      "light-wood nightstand",
-      "ceramic mug",
-      "folded linen cloth",
-      "charging cord",
-      "paperback novel",
-      "earbuds",
-      "corkboard",
-      "pinned snapshots",
-      "beige wall",
-      "closed window",
-      "soft curtain folds",
-      "closet door",
-      "woven rug",
-      "small night lamp",
-      "cool screen glow",
-      "warm amber light",
-      "subtle contrast",
+      "holding phone",
+      "smartphone",
+      "reading",
+      "bedroom",
+      "guest room",
+      "bed",
+      "duvet",
+      "pillow",
+      "nightstand",
+      "lamp",
+      "minimalist",
+      "neat",
+      "night",
       "evening",
+      "indoor",
+      "warm light",
+      "cool glow",
+      "soft lighting",
+      "calm",
+      "natural",
+      "shallow depth of field",
+      "candid",
+      "quiet",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "everyday calm"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits casually on the edge of a tidy single bed draped in a soft white blanket, holding a glowing phone and looking down at it. Nearby sit a compact light-wood nightstand with a small ceramic mug and a folded pale linen cloth resting near her feet on the rug. Clutter includes a charging cord, a marked paperback novel, and earbuds by the lamp. To the left stands a smooth matte-beige wall with a small corkboard holding pinned snapshots, to the right a closed wooden window frame with soft curtain folds catches gentle moonlight, and a quiet closet door fades behind her. Cool pale phone light contrasts softly with the warm amber glow of the small night lamp as a curtain edge sways faintly, in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She sits on the edge of a single bed with a soft white blanket, holding a glowing smartphone in both hands and looking down at it. A light-wood nightstand holds a ceramic mug and a folded pale linen cloth near her feet. Clutter includes a white charging cord, a paperback novel, and earbuds. A beige wall with a small corkboard sits on the left, curtained windows line the right, and a closet door fades into the background. Soft blue phone glow meets warm amber lamplight, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She perches casually along the single bed edge cradling a glowing smartphone with both hands, lowering her eyes softly to read incoming text messages. Above her, matte pale gray wallpaper rises beneath clean modern ceiling trim softly washed by evening shadow. At the lower left corner, a pale oak bedside table supports a compact frosted-glass lamp diffusing gentle amber warmth. Across the lower right foreground, neatly folded crisp white duvet sheets rest softly atop smooth gray linen cushions. Cool pale phone luminescence contrasts warm bedside lamplight in a natural vertical portrait with shallow depth of field.",
+    "animaCaption": "She sits quietly at the tidy bed edge reading messages on a softly glowing smartphone. Minimal matte wall paneling rises smoothly overhead inside the calm evening guest room. On the lower left rests a pale wood nightstand lamp projecting warm light, balanced on the lower right by smooth folded white bedding. Cool screen glow pairs delicately with honeyed amber tones in an understated vertical shot with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a light-wood nightstand with a small glowing night lamp and paperback novel",
+        "caption": "matte light gray bedroom wall under simple clean ceiling molding",
         "bbox": [
-          0.36,
+          0.01,
           0.04,
-          0.88,
-          0.25
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a softly draped curtain beside a closed window catching faint moonlight",
+        "caption": "pale oak bedside table holding a small frosted glass lamp",
         "bbox": [
-          0.06,
-          0.74,
-          0.82,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "neatly folded crisp white bed duvet beside a soft gray pillow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
-        ]
-      },
-      {
-        "caption": "a folded pale linen cloth resting on a woven rug",
-        "bbox": [
-          0.76,
-          0.64,
-          0.95,
-          0.88
         ]
       }
     ]

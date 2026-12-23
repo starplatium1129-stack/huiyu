@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_akihabara_crosswalk_umbrella_neon",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2565,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurisu_akihabara_crosswalk_umbrella_neon",
     "title": "牧濑红莉栖 · 雨夜霓虹下的短暂停留",
@@ -12,43 +12,47 @@
     "outfitId": "tokyo_date_turtleneck",
     "description": "雨夜霓虹璀璨的秋叶原十字路口旁，她轻倚在透明雨棚金属立柱边，手握收拢的黑色雨伞，微低头看着积水路面折射的霓虹倒影。",
     "location": "雨夜霓虹闪耀的东京十字路口",
-    "action": "微侧身倚靠在车站雨棚立柱旁，指尖轻抚伞柄，目光垂落在脚边湿漉漉的霓虹水洼上",
+    "action": "微侧身倚靠在车站雨棚立柱旁，指尖轻抚伞柄，目光垂落在脚边湿漉漉的霓虹水洼上。",
     "timeOfDay": "夜晚",
     "lighting": "高耸广告牌的绯红青蓝霓虹倒映在湿滑沥青路面，形成绚烂潮湿的冷暖对比",
-    "camera": "低角度四分之三宽幅构图，拉出雨夜高楼与斑马线纵深",
+    "camera": "低角度四分之三竖屏构图，拉出雨夜高楼与斑马线纵深。",
     "mood": "微赧、浪漫、都市雨夜",
-    "promptProse": "She leans softly against a wet steel canopy pillar beside a neon-lit Tokyo crosswalk, looking down shyly at shimmering reflections across the rain-slicked asphalt while steadying a black umbrella against her shoulder. A glowing pedestrian signal pole, sleek metal bollards, and a translucent bus shelter anchor the immediate sidewalk edge. Scattered wet flyers, fallen gingko leaves, and gleaming rainwater ripples clutter the curb drainage grate. On the left, zebra crosswalk stripes stretch toward bright blurred headlights, while on the right, towering animated billboards and crimson storefront signs climb steeply into rainy night mist. Vivid magenta and cyan neon glows contrast with deep wet shadows as fine raindrops slant downward in a low-angle three-quarter wide shot.",
+    "promptProse": "She rests slightly sideways against the damp steel station pillar, brushing her fingertips gently over a clear umbrella handle while lowering her eyes toward glowing puddles near her feet. High above the crowded Tokyo crossing, towering rain-blurred neon billboards ignite humid mist suspended between sleek glass facades. Along the middle left edge, the wet metallic shelter column gathers glistening rain streaks beneath soft yellow awning lamps. Lower down near the left curb, rain-slick asphalt crosswalk stripes mirror vibrant magenta and cyan light pools across the intersection. Electric cool neon blues clash crisply against warm amber awning light in a low vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "akihabara",
+      "tokyo",
+      "crosswalk",
+      "rain",
+      "night",
+      "neon signs",
+      "leaning on pillar",
+      "umbrella handle",
       "looking down",
-      "black umbrella",
-      "tokyo crosswalk",
-      "rain-slicked asphalt",
-      "pedestrian signal",
-      "metal bollards",
-      "bus shelter",
-      "wet flyers",
-      "gingko leaves",
-      "drainage grate",
-      "zebra stripes",
-      "blurred headlights",
-      "neon billboards",
-      "storefront signs",
-      "rainy night mist",
-      "magenta neon",
-      "cyan reflections",
-      "slanting rain",
+      "reflective",
+      "quiet",
+      "station canopy",
+      "steel column",
+      "wet asphalt",
+      "puddles",
+      "magenta reflection",
+      "cyan glow",
+      "warm awning",
+      "city mist",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
       "urban night",
-      "wet pavement",
-      "cinematic glow",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "photo background"
+      "dramatic light"
     ],
-    "animaCaption": "She leans softly against a damp steel canopy pillar beside a neon-lit crosswalk, looking down at colorful rain reflections while holding a closed black umbrella. A pedestrian signal, metal bollards, and bus shelter frame the sidewalk. Wet flyers, fallen gingko leaves, and ripples clutter the curb. Zebra stripes lead leftward toward blurred headlights, while towering billboards climb rightward into night mist. Magenta and cyan neon light reflects over slanting rain in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans gently beside a wet steel station pillar at a rainy Tokyo crosswalk, touching an umbrella handle while looking down at neon puddles on the asphalt. Overhead, towering rain-blurred signs glow across the misty night sky. To the left, the glistening canopy column drops toward slick zebra stripes reflecting colorful magenta pools below. Vibrant cool neon contrasts against warm awning glow in a low vertical candid angle with shallow depth of field. Slick reflections stretch cleanly down the crosswalk stripes, grounding the quiet pause amid the rainy neon glow.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -58,28 +62,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.24,
+      0.19,
       0.3,
-      0.84,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "Towering illuminated billboards and neon signs in rainy mist",
+        "caption": "towering rain-blurred neon city signs glowing overhead",
         "bbox": [
-          0.1,
-          0.68,
-          0.64,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Wet zebra crosswalk reflecting crimson headlights and ripples",
+        "caption": "steel station canopy column beaded with drifting mist",
         "bbox": [
-          0.58,
-          0.04,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "clear vinyl umbrella grip resting lightly by curb",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "rain-slick asphalt crosswalk gleaming with magenta reflections",
+        "bbox": [
           0.88,
-          0.32
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_onsen_drowse_touch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2845,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eta_shadow_r18_onsen_drowse_touch",
     "characterId": "eta_shadow",
@@ -12,12 +12,12 @@
     "title": "埃塔 · 温泉里的半梦半醒",
     "category": "水光湿身",
     "description": "遗迹温泉泡到第七分钟，埃塔的意识开始融化。浴巾沉进水里，她靠在池边岩石上，双腿在热气腾腾的水下缓缓分开，指尖漫无目的地打着转。密纹也好、实验也好，都等睡醒再说——「唔……这个温度……刚好可以……做个好梦……」紫眸彻底阖上之前，她的手始终没有停。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "黄昏薄雾笼罩的古代遗迹露天温泉",
     "action": "慵懒倚靠在温泉池畔平滑石壁上，半阖眼眸任指尖轻随温热涟漪荡漾",
     "timeOfDay": "黄昏",
     "lighting": "dusk light melting into onsen steam",
-    "camera": "wide twilight framing across weathered stone ruin arches toward glowing amber lanterns and rising steam",
+    "camera": "竖构图低位斜拍，人物居中微偏下，上方石拱与雾气留白，前景池水波纹虚化",
     "mood": "温泉沉溺",
     "sceneTags": [
       "onsen",
@@ -29,34 +29,40 @@
       "from_above",
       "three_quarter_view"
     ],
-    "promptProse": "At dusk beside crumbling carved stone ruins, she reclines lazily against a warm rounded boulder lining a steaming outdoor thermal bath. Her eyelids droop half-shut in peaceful drowsiness as one relaxed wrist drapes across the smooth mossy edge while her other fingertips skim slowly along the glowing glassy surface. Thick ribbons of twilight vapor drift past ancient stone columns and hanging paper lanterns cast in dusky violet and soft apricot reflections. Completely unhurried and turned gently toward the drifting clouds above, she lingers in quiet dreamlike warmth. Hushed twilight reflections and rising amber mist seal the ancient pool inside timeless peaceful warmth.",
+    "promptProse": "She reclines drowsily against a smooth weathered stone ledge at the pool rim, eyelids half-lowered while her fingertips trail gently across warm rippling water. Above her, moss-draped ancient stone arches and crooked timber eaves frame a strip of pale violet dusk sky drifting with wispy steam. To both sides, damp carved basalt walls hold soft amber lantern reflections alongside clinging ferns and condensation beads. Below, translucent turquoise thermal water glimmers with delicate concentric ripples over submerged flat pebbles and smooth stepping stones. Warm amber stone-lantern glow contrasts against cool twilight blue mist in a candid vertical close angle with shallow depth of field.",
     "promptTokens": [
-      "ancient ruin hot spring",
-      "reclining on pool rock",
-      "drowsy half-closed eyes",
-      "twilight violet sky",
-      "rising mineral steam",
-      "glowing stone lanterns",
-      "weathered carved columns",
-      "glassy water reflections",
-      "smooth mossy boulder",
-      "relaxed drifting fingertips",
-      "faint concentric ripples",
-      "off-camera dreamy gaze",
-      "dusky apricot horizon",
+      "1girl",
+      "solo",
+      "reclining",
+      "eyes half-closed",
+      "drowsy",
+      "finger in water",
+      "looking away",
+      "off-camera gaze",
+      "profile view",
+      "hot spring",
+      "open-air bath",
+      "ancient ruins",
+      "stone arch",
+      "rising steam",
+      "rippling water",
+      "mossy stone",
+      "basalt ledge",
+      "stone lantern",
+      "amber glow",
+      "twilight",
+      "dusk",
+      "violet sky",
+      "cool mist",
+      "warm-cool contrast",
+      "candid angle",
       "shallow depth of field",
-      "peaceful evening stillness",
-      "warm water vapor",
-      "muted indigo and amber",
-      "wide scenic framing",
-      "quiet ruined sanctuary",
-      "gentle slumped shoulders",
-      "translucent misty veils",
-      "rippling dusk reflections",
-      "natural thermal pool",
-      "calm restorative warmth",
-      "soft ambient shadows",
-      "serene atmospheric glow"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "cinematic lighting",
+      "realistic texture",
+      "serene mood"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -69,39 +75,39 @@
       "nipples"
     ],
     "nsfwProse": "",
-    "animaCaption": "She reclines against a smooth boulder along the edge of an ancient open-air hot spring at twilight. Half-closed eyes and a relaxed resting arm evoke deep drowsiness wrapped in warm mineral steam. Her fingers skim lazily across faint ripples mirroring dusk violet skies and glowing amber stone lanterns. Carved weathered ruins frame the misty pool in hushed solitude behind her. Soft twilight reflections and luminous rising steam create a deeply serene, atmospheric evening twilight sanctuary surrounded by calm mist.",
+    "animaCaption": "A drowsy young woman reclines beside a smooth stone ledge inside a misty open-air ruin hot spring at dusk, eyes half-closed while trailing her fingertips through warm rippling water. Overhead, mossy carved arches open to a pale violet twilight sky filled with rising steam. Damp basalt ledges and gentle amber lantern reflections frame the lower edges over translucent turquoise water and smooth pebbles. Warm golden lantern light meets cool dusk blue mist in a vertical candid angle with soft shallow bokeh.",
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.89,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "smooth pool boulder",
+        "caption": "moss-draped ancient stone arch beneath a misty violet dusk sky",
         "bbox": [
-          0.42,
-          0.1,
-          0.9,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing stone lantern",
+        "caption": "weathered stone ledge wet with warm thermal droplets",
         "bbox": [
-          0.24,
-          0.72,
-          0.62,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "weathered ruin pillar",
+        "caption": "rippling turquoise hot spring water over submerged dark pebbles",
         "bbox": [
-          0.08,
-          0.56,
+          0.83,
           0.52,
-          0.74
+          0.99,
+          0.97
         ]
       }
     ]

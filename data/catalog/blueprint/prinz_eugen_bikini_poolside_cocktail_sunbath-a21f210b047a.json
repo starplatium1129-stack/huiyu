@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_bikini_poolside_cocktail_sunbath",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2714,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "prinz_eugen_bikini_poolside_cocktail_sunbath",
     "characterId": "prinz_eugen",
@@ -13,82 +13,93 @@
     "category": "盛夏海滨",
     "description": "蔚蓝海天相接的豪华热带无边泳池露台上，她慵懒倚靠在躺椅靠垫间，单手轻触身旁冰饮杯沿，侧眸望向粼粼波光。",
     "action": "慵懒斜倚在白色躺椅软垫上，指尖轻搭冰镇鸡尾酒杯沿，侧首笑望海天一线波光",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "俯瞰蔚蓝大海的热带无边泳池露台",
     "timeOfDay": "afternoon",
     "lighting": "盛夏午后灿烂阳光倾泻在泳池与露台白石上，阴影清透并带有水面焦散波纹",
-    "camera": "微低斜侧广角构图，透过前景遮阳伞阴影边缘与热带饮品虚化取景",
+    "camera": "竖屏微低斜侧抓拍，透过前景遮阳伞阴影边缘柔和取景",
     "mood": "慵懒、明艳、自信、度假风情",
-    "promptProse": "She reclines comfortably sideways across a cushioned white poolside lounger, resting one fingertip gently on the rim of a chilled cocktail glass while looking playfully aside toward shimmering ocean waves. On the foreground teak side table sit a bright tropical drink garnished with citrus, a neatly folded linen cloth, and a glossy hardcover travel magazine. Sunlit leisure clutter accents the terrace with water droplets glistening along the stone deck, a pair of sleek frames folded beside the glass, and a plump cushion resting near her feet. To the left spans the glassy edge of an infinity pool merging into vivid azure sea, while swaying palm fronds and a crisp white cabana rise in the sunlit right background. Brilliant golden afternoon light illuminates moving aqua water caustics against cool umbrella shade from a low-angle three-quarter wide shot.",
+    "promptProse": "She lounges lazily across a white cushioned poolside chair, trailing her fingertips calmly along the rim of a chilled cocktail glass while smiling sideways toward shimmering sea horizons. Far overhead, brilliant azure sky stretches endlessly above tranquil ocean ripples gleaming under high summer sun. Along the right flank, smooth aquamarine infinity pool water reflects crisp daylight beside a frosted tropical glass dotted with condensation. Beneath her, clean pale travertine terrace tiles hold sharp parasol shade cutting effortlessly across warm sunlit stone. Sun-drenched turquoise radiance balances cool shaded lounge lines in a breezy vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "reclining sideways",
-      "poolside lounger",
-      "looking aside",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "lounging",
+      "reclining",
+      "smiling",
+      "looking away",
+      "relaxed",
+      "outdoor",
       "infinity pool",
-      "ocean waves",
+      "poolside",
+      "terrace",
+      "summer",
+      "tropical",
+      "ocean view",
+      "horizon",
+      "turquoise sky",
+      "aquamarine water",
       "cocktail glass",
-      "tropical drink",
-      "citrus garnish",
-      "teak side table",
-      "folded linen cloth",
-      "travel magazine",
-      "stone deck",
-      "water droplets",
-      "cushion",
-      "palm fronds",
-      "white cabana",
-      "azure sea",
-      "umbrella shade",
-      "aqua caustics",
-      "golden sunlight",
-      "luxury terrace",
-      "summer afternoon",
-      "depth of field",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "condensation",
+      "white lounger",
+      "travertine stone",
+      "parasol shade",
+      "bright sunlight",
+      "breezy",
+      "vacation mood",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines sideways on a cushioned white poolside lounger, fingers grazing a cocktail glass while looking aside at shimmering ocean waves. A citrus-garnished tropical drink, a folded linen cloth, and a travel magazine sit on the teak side table. Glistening deck droplets, folded dark frames, and a spare cushion rest near her feet. The infinity pool meets vivid azure sea on the left while palm fronds and a white cabana stand in the right background. Bright afternoon sun casts aqua water caustics across cool shade in a low-angle three-quarter wide shot.",
+    "animaCaption": "She reclines carelessly on a white cushioned lounger overlooking a tropical infinity pool, touching the rim of a frosted cocktail glass while smiling sideways toward sparkling ocean horizons. Clear bright turquoise summer sky arches brightly above shimmering distant sea waves high overhead. Shimmering pool water and a chilled glass line the right side above sunlit travertine decking below. Bright tropical sunlight balances cool parasol shade in a relaxed vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.85,
-      0.72
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "infinity pool edge overlooking azure ocean",
+        "caption": "a crisp turquoise summer sky melting softly into distant ocean horizon",
         "bbox": [
-          0.06,
-          0.02,
-          0.64,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "teak side table with cocktail and magazine",
+        "caption": "glassy aquamarine infinity pool water sparkling brightly beneath tropical sun",
         "bbox": [
-          0.56,
+          0.21,
           0.72,
-          0.88,
-          0.94
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "swaying palm fronds beside white cabana",
+        "caption": "a chilled condensation-beaded cocktail glass resting beside citrus garnish",
         "bbox": [
-          0.04,
-          0.74,
-          0.46,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "white cushioned poolside loungers lined neatly along pale sunlit travertine stone",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_morning_bed_shy_cuddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2183,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "charlotte_morning_bed_shy_cuddle",
     "characterId": "charlotte_dunois",
@@ -12,47 +12,48 @@
     "title": "夏洛特 · 晨曦枕边的娇羞初醒",
     "category": "私密温存",
     "description": "清晨的柔和光线穿过白色纱帘照在凌乱的被褥上。夏洛特侧躺在枕头边，娇小的身躯裹在宽大的纯白羽绒被中，只露出圆润白皙的香肩与粉嫩的锁骨。浅金色发丝散乱在枕套上，她拉起被角遮住半张通红的脸颊，碧蓝眼眸清澈微漾，轻声吐露着清晨的动人问候。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光洒落的纯白亚麻床铺",
     "action": "侧卧在蓬松枕头与白色羽绒被中半睁双眼，轻抓被角望向晨光窗帘",
     "timeOfDay": "morning",
     "lighting": "soft diffused morning sunbeam casting delicate highlights on white linen",
-    "camera": "soft mattress-level angle framing backlit sheer curtains and linen folds",
+    "camera": "竖构图微俯床畔近景，突出晨曦光带与白色床品层次",
     "mood": "温存与动情",
-    "promptProse": "Inside a sun-drenched bedroom in early morning, she reclines sideways along a soft pillow tucked neatly beneath rumpled clouds of crisp white linen bedding. Her cheeks carry a faint warm sleep flush as her half-lidded eyes blink softly toward glowing sheer curtains instead of turning toward the lens. Delicate lace shadows from the window lattice drift smoothly across plump pillowcases, pale oak headboard paneling, and soft layered blanket folds. On the slender nightstand beside the bed sit a cooling porcelain teacup and small frosted glass bud vase holding a single white stem. Bright diffused dawn wraps every crease of fabric in featherlight warmth, sealing the peaceful waking moment in gentle tenderness.",
+    "promptProse": "She lies on her side amid plump pillows and a lofty white duvet, half-opening her sleepy eyes as her fingers gently gather the upper corner of the quilt while her gaze drifts toward the sunlit window curtains. Overhead, a soft expanse of white bedroom ceiling catches pale golden morning reflections from the rising sun. Bright diagonal shafts of sunlight fall gracefully down across the sheer headboard wall and rumpled linen folds. Below her curled shoulders, layered cotton bedding spills over the padded mattress edge toward the warm oak floor. Crisp golden morning light contrasts with cool blue linen shadows in a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "sun-drenched bedroom",
-      "early morning light",
-      "white linen bedding",
-      "rumpled duvet folds",
-      "reclining sideways",
-      "soft plump pillow",
-      "sleepy half-lidded eyes",
-      "faint warm cheek flush",
-      "off-camera window gaze",
-      "backlit sheer curtains",
-      "window lattice shadows",
-      "pale oak headboard",
-      "slender wooden nightstand",
-      "porcelain teacup",
-      "glass bud vase",
-      "single white flower",
-      "mattress-level angle",
-      "featherlight dawn glow",
-      "tender waking calm",
-      "bright diffused bounce",
-      "soft fabric texture",
-      "airy pastel highlights",
-      "quiet cozy stillness",
-      "unhurried morning",
-      "minimalist clean decor",
-      "gentle shadow gradient",
-      "delicate peaceful mood",
-      "solo composition",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "lying on side",
+      "morning waking",
+      "plump pillows",
+      "white duvet",
+      "sleepy eyes",
+      "holding quilt corner",
+      "off-camera gaze",
+      "looking away",
+      "sunlit window",
+      "morning light",
+      "white ceiling",
+      "diagonal light shafts",
+      "linen folds",
+      "mattress edge",
+      "oak floor",
+      "warm sunlight",
+      "cool linen shadows",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "soft glow",
+      "peaceful mood",
+      "airy bedroom",
+      "fresh morning",
+      "natural texture"
     ],
     "negativeTokens": [],
-    "animaCaption": "Early morning sun washes through a bright bedroom where she reclines comfortably on a plush pillow tucked within soft white linen bedding. Her sleepy eyes blink softly toward the backlit sheer curtains while her fingers gather lightly near the rumpled blanket edge. Gentle window lattice shadows ripple smoothly over bright mattress folds and a pale oak headboard. A small ceramic cup and glass bud vase rest quietly on the wooden nightstand nearby. Featherlight dawn brightness bathes the intimate corner in peaceful, tender waking warmth.",
+    "animaCaption": "Resting on her side across plush pillows and a fluffy white duvet, she blinks sleepily while lightly holding the quilt corner and looking away toward sunlit window curtains. Above, soft pale ceiling plaster glows with reflected early daylight. Along the lower frame, crisp linen folds overhang the mattress beside pale oak floorboards. Warm morning sunlight contrasts cleanly with cool sheet shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -79,37 +80,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.26,
-      0.28,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "white linen duvet",
+        "caption": "white plastered bedroom ceiling lit by pale golden morning reflections",
         "bbox": [
-          0.48,
-          0.1,
-          0.96,
-          0.9
-        ]
-      },
-      {
-        "caption": "backlit sheer curtains",
-        "bbox": [
-          0.06,
-          0.68,
-          0.62,
-          0.98
-        ]
-      },
-      {
-        "caption": "wooden nightstand",
-        "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.82,
-          0.26
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "layered linen duvet folds draping down the padded mattress edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm oak floorboard section glimpsed beneath the lower bed corner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

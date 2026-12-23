@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3191,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "krista_lenz_lingerie_whisper",
     "characterId": "krista_lenz",
     "title": "希斯特里亚 · 晨露亚麻间的圣洁曦光",
     "category": "私密内衣",
-    "action": "安静跪坐在铺满微皱亚麻布的木床中央，双手轻轻理顺垂落肩前的金色长发，微微仰面静静迎着窗外洒落的纯净晨曦。",
+    "action": "安静跪坐在铺满微皱亚麻布的木床中央，双手轻轻拂理身侧被角，微微仰面静静迎着窗外洒落的纯净晨曦。",
     "location": "破晓微风拂过、石砌朴素明亮的乡村寝室",
     "timeOfDay": "破晓晨露微明",
     "lighting": "清透温暖的破晓金光穿过木格窗洒满床单，石墙微冷阴影营造神圣而宁静的反差",
-    "camera": "斜侧微俯近景抓拍，以木格窗框与窗外草原雾气作景深引导",
+    "camera": "斜侧微俯近景竖屏抓拍，以木格窗框与窗外草原雾气作景深引导。",
     "mood": "纯净圣洁、黎明草原微风般的轻柔安宁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "破晓晨光柔和穿透石砌寝室的木格窗，窗外是葱茏草原与流动晨雾，她安静跪坐在干净亚麻床单中央，双手轻抚金色长发，神情温柔纯净。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,70 +40,74 @@
       "front_view"
     ],
     "promptTokens": [
-      "kneeling on linen bed",
-      "smoothing golden hair",
-      "looking toward dawn window",
-      "serene pure expression",
-      "off-camera gaze",
-      "stone cottage bedroom",
-      "unbleached linen sheets",
-      "wood-mullioned window",
-      "clay water pitcher",
-      "drinking cup",
-      "carved wooden stool",
-      "woven wool rug",
-      "dried wildflowers jar",
-      "whitewashed stone walls",
-      "oak cottage door",
-      "misty green meadows",
-      "drifting morning fog",
-      "radiant golden sunrise",
-      "cool slate shadows",
-      "floating dust motes",
-      "fresh morning breeze",
-      "candid angled shot",
-      "slight high angle",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "rustic bedroom",
+      "stone wall",
+      "morning",
+      "dawn",
+      "meadow mist",
+      "lattice window",
+      "kneeling",
+      "on bed",
+      "linen sheets",
+      "looking up",
+      "serene",
+      "pure mood",
+      "peaceful",
+      "wooden bedpost",
+      "breeze",
+      "soft sunlight",
+      "cool shadows",
+      "pastel dawn",
+      "quiet",
+      "natural light",
+      "high angle",
+      "candid",
       "shallow depth of field",
-      "pure peaceful mood",
-      "pastoral fantasy dawn"
+      "indoors",
+      "minimal"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels serenely amid rumpled linen sheets inside a stone cottage bedroom, lifting both hands gently to smooth loose golden hair while gazing toward the warm dawn window. Nearby rest a rustic wood-mullioned casement window flung slightly open, a clay pitcher and cup on a stool, and a neat woven wool rug spread over cool stone tiles. Small details include a dried wildflowers in a jar, a folded linen cloth, and tiny dust motes dancing inside morning light. To the left, vast green rolling meadows fade into delicate drifting morning fog; to the right, whitewashed stone walls and a stout oak doorway fade into cool dawn shade. Radiant golden sunrise streams across pale textured linen against crisp slate-blue shadows as fresh meadow breeze stirs the hair, in a candid angled side shot.",
-    "animaCaption": "She kneels calmly on rumpled linen sheets inside a stone cottage bedroom, smoothing golden hair softly while gazing toward the open dawn window. A wood-mullioned casement, a clay pitcher with a cup on a stool, and a woven wool rug anchor the scene. Dried wildflowers in a glass jar, a folded cloth, and floating dust motes add gentle detail. Misty green meadows stretch beyond the left window, while stone walls and an oak door fade rightward. Golden sunrise contrasts cool slate shadows in a candid angled side view.",
+    "promptProse": "She kneels gracefully in the middle of the rustic bed, smoothing a fold of pale linen softly beside her knee while tilting her serene face upward toward pure dawn light. High across the quiet stone wall, a rustic wooden lattice window opens softly toward misty pastel meadows brushed by early breeze. Down along the lower left edge, wrinkled cream linen sheets pool naturally into organic folds across the soft mattress surface. Near the lower right corner, a rough-hewn timber bedpost catches fresh pale gold sunlight along its natural grain. Crisp dawn clarity contrasts gently with cool stone wall shadows in a peaceful vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She kneels calmly on a rustic wooden bed covered in wrinkled pale linen, tilting her face softly toward pure dawn light streaming through the window. Above her, a wooden lattice window reveals misty morning meadows outside the stone wall. Below, pale cream linen gathers beside a rough timber bedpost bathed in crisp sunlight. Pure golden morning rays soften cool room shadows in a vertical candid angle with shallow depth of field. Soft meadow mist drifts gently beyond the open lattice, deepening the pure serenity of the dawn chamber.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.89,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open wood-mullioned window overlooking misty green meadows",
+        "caption": "rustic wooden lattice window overlooking misty dawn meadow",
         "bbox": [
-          0.06,
-          0.03,
-          0.62,
-          0.28
-        ]
-      },
-      {
-        "caption": "clay water pitcher and drinking cup on a carved stool",
-        "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "glass jar of dried wildflowers catching golden dawn light",
-        "bbox": [
-          0.42,
+          0.01,
+          0.04,
           0.16,
-          0.6,
-          0.26
+          0.96
+        ]
+      },
+      {
+        "caption": "wrinkled pale cream linen sheet pooling across mattress",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "simple rough-hewn wooden bedpost catching crisp daylight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

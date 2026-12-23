@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_r18_b6_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 99,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yatogami_tohka_r18_b6_04",
     "title": "夜刀神十香 · 灵力微光环绕的静夜休憩",
@@ -15,7 +15,7 @@
     "action": "静静侧卧在蓬松软枕与被褥之间，双手轻握着泛起淡紫微光的枕角，长发铺散在雪白床单上，望向窗外静谧夜空",
     "timeOfDay": "night",
     "lighting": "淡紫色灵力微光照亮近处被褥与发丝，客房背景保留暗部",
-    "camera": "soft diagonal elevated framing bathed in twilight indigo and pale violet luminescence，宽画幅",
+    "camera": "竖屏居中星芒低光抓拍，淡紫微光与窗外星夜营造静谧梦幻感",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,40 +30,41 @@
       "glowing",
       "completely_nude"
     ],
-    "promptProse": "Nestled quietly across crisp rumpled sheets in a shadowed guest bedroom late at night, she reclines on her side against stacked plush pillows with hair fanned outward like dark silk. One hand rests softly over her chest while the other curls lightly around the folded edge of the duvet as faint translucent motes of violet spirit light drift upward from the mattress. A single glistening tear catches the ambient shimmer at the corner of her eye while her wistful gaze lingers out toward the moonlit bedroom window. Simple pale wallpaper, a sliding wooden closet door, and a quiet bedside table fade harmoniously into deep midnight blue shadows. The ethereal violet luminescence mingles gently with cool silver moonlight, lending the serene nocturnal scene emotional depth and delicate intimacy.",
+    "promptProse": "She reclines peacefully sideways amid plush white pillows holding a softly glowing corner of fabric lightly in both hands, quiet serene eyes turning upward toward crisp distant stars through the night window. High above, tall dark window glass reveals deep indigo midnight sky speckled with faint silver pinpoints shining quietly across calm plaster walls. Subtle lavender luminescence floats faintly along the pillow edge creating gentle magical stillness. Along the lower foreground, crisp white cotton sheets pool peacefully across deep quiet shadows. Ethereal pale violet shimmer contrasts softly with deep nocturnal indigo in a tranquil vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "solo",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
-      "reclining",
-      "lying on side",
-      "bedding",
-      "long hair spread",
+      "solo",
+      "indoors",
+      "bedroom",
+      "midnight",
+      "white pillows",
+      "cotton sheets",
+      "starry window",
+      "indigo night",
+      "faint violet glow",
+      "dust motes",
+      "matte wall",
+      "side lying",
+      "holding pillow",
       "looking away",
-      "emotional expression",
-      "soft tear",
-      "gentle blush",
-      "guest bedroom",
-      "rumpled sheets",
-      "plush pillows",
-      "folded blanket",
-      "wooden door",
-      "bedside table",
-      "window light",
-      "glowing particles",
-      "violet light",
-      "translucent motes",
-      "moonlight",
-      "midnight blue",
-      "cool palette",
-      "soft luminescence",
-      "deep shadows",
-      "night",
-      "intimate atmosphere",
-      "fantasy glow",
-      "depth of field"
+      "serene calm",
+      "gentle rest",
+      "pale violet shimmer",
+      "cool night blue",
+      "shallow depth of field",
+      "dreamy stillness",
+      "ethereal glow",
+      "candid framing",
+      "linen texture",
+      "quiet sanctuary",
+      "peaceful sleep",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -88,39 +89,39 @@
       "purple_eyes"
     ],
     "identityProseOverride": "Tohka Yatogami from Date A Live, with very long dark-purple hair worn loose and violet eyes.",
-    "animaCaption": "She lies peacefully on her side across rumpled guestroom bedding while faint specks of violet spirit light drift upward around her. Her dark hair fans smoothly across plump pillows as one hand rests calmly over her chest and the other holds the blanket edge. Her moist eyes gaze wistfully out toward the dark bedroom window lined with soft silver moonlight. Muted bedside furniture, folded quilts, and quiet shadowy walls fade softly behind the glowing particles. Cool indigo shadows blend smoothly with delicate translucent light to evoke tender nocturnal emotion.",
+    "animaCaption": "She rests calmly on her side between plush white pillows inside a quiet guest room late at night, hands holding a soft pillow edge touched by faint lavender starlight while gazing peacefully toward the dark starry window. Clear indigo night sky spans the upper frame cleanly, dusted with subtle silver stars. Snowy white cotton bedding grounds the lower margin cleanly. Ethereal soft violet glow balances cool nocturnal shadows in a dreamy vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "drifting translucent violet spirit motes glowing softly above the bedding",
+        "caption": "clear midnight bedroom window twinkling gently with faint stars",
         "bbox": [
-          0.12,
+          0.01,
+          0.04,
           0.16,
-          0.56,
-          0.76
+          0.96
         ]
       },
       {
-        "caption": "crumpled pale linen blankets and stacked plush pillows on the bed",
+        "caption": "fluffy snow-white pillow glowing softly with pale violet light",
         "bbox": [
-          0.54,
-          0.06,
-          0.96,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a shadowed bedroom window casting a narrow silver moonbeam across the wall",
+        "caption": "rumpled pure white cotton sheet pooling calmly across bed",
         "bbox": [
-          0.06,
-          0.74,
-          0.58,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

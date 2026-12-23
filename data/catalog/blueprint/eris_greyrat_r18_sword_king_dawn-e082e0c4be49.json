@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_sword_king_dawn",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 480,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "侧身坐在旅店木桌边低头擦拭短剑并翻看冒险地图",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，明快写实景深",
+    "camera": "竖幅偏左构图，人物安坐左侧木桌边，右侧留出朝阳窗棂与剑鞘木架，虚化上方梁柱与底部木地板，凸显晨光整备氛围",
     "category": "成人",
     "characterId": "eris_greyrat",
     "coverageTags": [
@@ -26,38 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "inn_rest_shirt",
-    "promptProse": "She sits sideways on a wooden chair beside a sunlit inn table at dawn, looking down sharply as she wipes a short sword blade with a folded linen cloth beside an unrolled parchment map. Next to her rest a wooden oil bottle, a leather whetstone pouch, and a gleaming tin mug. Curled map corners weighted by copper coins, a canvas satchel leaning against the leg, and chalk scuff marks add traveler realism. An unmade timber bed under a wool blanket sits in shadow to the left, while the bright lattice window opening onto morning mist glows warmly on the right. Crisp golden dawn light cuts across cool timber shadows as dust motes float above the blade in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits angled briskly beside a sturdy wooden tavern table, bracing a short steel blade flat against a folded cloth with one hand while pressing down a curling map corner with the other and looking sharply downward. High overhead stretch heavy rough-hewn oak beams crossed by crisp slanted shafts of bright morning sun. Along the middle right glows a rustic mullioned window opening onto soft green village haze, above a leather-wrapped scabbard propped firmly against the wooden table leg. Across the bottom gleams scratched pine flooring dusted lightly with warm sunrise rays. Golden morning light contrasts nicely with cool shaded wood corners, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "sideways",
-      "wooden chair",
-      "looking down",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting at table",
+      "polishing blade",
       "short sword",
-      "steel blade",
-      "linen cloth",
-      "parchment map",
-      "copper coins",
-      "oil bottle",
-      "whetstone pouch",
-      "tin mug",
-      "canvas satchel",
-      "wooden table",
-      "inn room",
-      "lattice window",
-      "morning mist",
-      "golden sunrise",
-      "dust motes",
-      "cool shadows",
-      "fantasy inn",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "downcast gaze",
+      "focused expression",
+      "off-camera gaze",
+      "wooden tavern table",
+      "adventure map",
+      "oak beams",
+      "mullioned window",
+      "leather scabbard",
+      "pine floorboards",
+      "dawn",
+      "morning",
+      "warm golden sunlight",
+      "cool timber shadows",
+      "left-weighted frame",
+      "indoors",
+      "adventurer vibe",
+      "rustic inn",
+      "natural light",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "crisp atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "inn",
@@ -75,39 +77,48 @@
     ],
     "timeOfDay": "清晨",
     "title": "艾莉丝 · 旅店木桌前的晨光整备",
-    "animaCaption": "She sits sideways at a sunlit inn table at dawn, looking down while wiping a short sword blade with a linen cloth beside an open parchment map. A wooden oil bottle, a whetstone pouch, and a tin mug rest nearby. Curled map corners weighted with copper coins and a leaning canvas satchel add traveler grit. A shadowed wooden bed sits to the left, while a bright lattice window overlooking morning mist glows on the right. Crisp golden sunrise slices across cool wood shadows with floating dust motes in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits focused beside a heavy wooden inn table, polishing a short steel blade securely across a soft cloth while steadying an unrolled map edge with her eyes lowered decisively. Overhead, thick dark oak beams catch bright slanted sunrise light. On the right, a rustic mullioned window brightens above a worn leather scabbard leaning safely against the table leg. Scratched wooden planks span the lower frame under warm dawn light. Golden morning rays balance cool timber shadows in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
+      0.19,
+      0.06,
       0.87,
-      0.64
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open parchment map with copper coins and tin mug on table",
+        "caption": "thick rough-hewn oak ceiling beams lit by morning shafts",
         "bbox": [
-          0.56,
-          0.44,
-          0.86,
-          0.78
-        ]
-      },
-      {
-        "caption": "wooden lattice window flooding room with golden dawn light",
-        "bbox": [
-          0.06,
-          0.72,
-          0.58,
-          0.96
-        ]
-      },
-      {
-        "caption": "rustic timber bed with wool blanket in dim left corner",
-        "bbox": [
-          0.24,
+          0.01,
           0.03,
-          0.84,
-          0.28
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rustic mullioned window overlooking bright village morning haze",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "leather-wrapped sword scabbard leaning against table leg",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scratched pine floorboards bathed in warm dawn sunlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

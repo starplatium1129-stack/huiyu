@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_lab_desk_nap",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2817,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "eta_shadow_lab_desk_nap",
     "characterId": "eta_shadow",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "brass microscope and copper tubing on the cluttered bench",
+        "caption": "brass microscope",
         "bbox": [
           0.22,
           0.7,

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "asuna_r18_hotel_shower_glass_fingering_blush",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 948,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "安静坐在水汽氤氲的浴室石台边缘，背靠微凉的磨砂玻璃，任温热细雾漫过肩头，双颊微红地侧眸望向水珠滑落的玻璃纹路",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "soft diffused framing softened through gentle translucent steam and warm stone reflections",
+    "camera": "竖幅水汽人像构图，略偏侧面的平视近景，借磨砂玻璃透光与水珠纹理形成朦胧浅景深。",
     "category": "私密探索",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -28,39 +28,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Inside a serene modern hotel bath shrouded in soft swirling vapor, she sits composed along a smooth slate bench leaning lightly back against a frosted glass divider. Warm mist clings delicately to the surface while glistening droplets trace slow winding paths down the translucent pane behind her shoulders. One hand rests softly against the warm stone edge beside her hip while the other brushes lightly across her damp collarbone, her expression tender and shyly flushed. Her gaze drifts dreamily sideways toward the pale blurred ripples of water sliding across the tile wall rather than the doorway ahead. Diffused golden vanity lighting filters gently through dense warm steam, wrapping the quiet nocturnal bath in dreamy, tasteful intimacy.",
+    "promptProse": "She sits serenely atop the smooth edge of a marble shower bench leaning back lightly against cool frosted glass, her flushed cheeks turned sideways as her calm gaze watches glistening water droplets trace slow paths off-camera down the partition. Overhead, recessed hotel ceiling spotlights bloom softly into luminous halos diffused evenly through billowing evening steam. Delicate layered mist softens vertical stone seams and quiet stainless fittings enclosing the peaceful contemporary bath enclosure. Near the lower corners, translucent frosted glass panels streak gracefully with condensation on the left beside honed gray marble bench stone shining softly with moisture on the right. Warm amber spotlight radiance blends softly with cool blue-gray stone mist, framed from a candid vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "solo",
       "1girl",
-      "seated",
-      "stone bench",
+      "solo",
+      "sitting",
       "leaning back",
-      "wet hair",
-      "looking aside",
-      "soft blush",
-      "tender smile",
-      "relaxed pose",
+      "looking sideways",
+      "off-camera gaze",
       "hotel bathroom",
+      "shower bench",
       "frosted glass",
       "water droplets",
-      "heavy steam",
-      "misty air",
-      "slate tile",
-      "chrome fixture",
-      "recessed light",
-      "warm glow",
-      "diffused light",
-      "night",
-      "cool gray shadows",
-      "golden highlights",
-      "atmospheric haze",
-      "intimate mood",
-      "tranquil sanctuary",
-      "soft focus",
-      "depth of field",
-      "photo background"
+      "rising steam",
+      "ceiling spotlight",
+      "condensation",
+      "gray marble",
+      "stone seams",
+      "misty haze",
+      "blushing calm",
+      "warm golden light",
+      "cool slate shadows",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "soft reflections",
+      "modern luxury",
+      "shallow depth of field",
+      "tranquil mood",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -73,39 +73,39 @@
     ],
     "timeOfDay": "夜间",
     "title": "一之濑明日奈 · 浴室磨砂玻璃前的水雾微醺",
-    "animaCaption": "She rests gently on a smooth dark stone bench inside a steam-filled modern hotel bathroom at night. Leaning softly against a frosted glass partition lined with sliding droplets, she draws calm warmth from the swirling mist. One hand steadies against the damp bench edge while her shy, flushed gaze follows glistening beads rolling down the glass. Warm recessed ceiling lights diffuse softly through thick white vapor, illuminating polished ceramic tiles and chrome fixtures. Gentle golden highlights and misty blue-gray shadows create a serene, deeply intimate nocturnal mood.",
+    "animaCaption": "Viewed vertically inside a misty hotel shower enclosure, she sits calmly on a honed marble bench leaning lightly against cool frosted glass, watching tiny droplets glide slowly off-camera down the foggy partition. Warm ceiling spotlights glow overhead through swirling layers of steam softening pale stone walls. Along the bottom corners, wet frosted glass streaked with condensation sits opposite smooth gray marble glistening softly with fine beads. Warm golden light meets cool misty slate shadows through a candid side angle and lush shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a frosted glass shower partition streaked with glistening water droplets",
+        "caption": "warm recessed hotel ceiling spotlight blooming through thick steam",
         "bbox": [
+          0.01,
           0.04,
-          0.04,
-          0.88,
-          0.42
-        ]
-      },
-      {
-        "caption": "dense swirling bathroom steam illuminated by recessed warm amber lighting",
-        "bbox": [
-          0.06,
-          0.42,
-          0.52,
-          0.94
-        ]
-      },
-      {
-        "caption": "a smooth dark slate bath bench dampened with mist and tiny droplets",
-        "bbox": [
-          0.68,
           0.16,
-          0.96,
-          0.88
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted glass partition panel streaked gracefully with sliding droplets",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "honed gray marble bench corner glistening softly under mist",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

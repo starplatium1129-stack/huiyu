@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_mangekyou_recline_pipe_smoke_screen",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2587,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "renge_mangekyou_recline_pipe_smoke_screen",
     "title": "莲华 · 屏风红榻前的青烟万华",
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "low black-lacquered table with teacup and tray",
+        "caption": "low black-lacquered table with teacup",
         "bbox": [
           0.62,
           0.72,

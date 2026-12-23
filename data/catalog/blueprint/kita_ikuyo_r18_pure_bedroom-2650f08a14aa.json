@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_pure_bedroom",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1828,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kita_ikuyo_r18_pure_bedroom",
     "characterId": "kita_ikuyo",
@@ -21,34 +21,39 @@
     "timeOfDay": "午后",
     "mood": "羞涩娇柔",
     "lighting": "窗帘透过的柔和白光与漫射微光",
-    "camera": "soft elevated side framing, airy sunlit bedroom glow，宽画幅",
+    "camera": "略高斜侧竖屏抓拍，通透午后暖光弥漫洁白卧房，浅景深",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "reclining",
+      "on side",
+      "on bed",
+      "shy smile",
+      "blush",
+      "looking away",
+      "holding sheet",
+      "white bedding",
+      "duvet",
+      "pillow",
+      "bedroom",
+      "sunlight",
+      "afternoon",
+      "sheer curtains",
+      "bright",
+      "airy",
+      "flower vase",
+      "pink flowers",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "soft lighting",
+      "pure",
+      "shallow depth of field",
+      "natural light",
+      "candid",
+      "blurred background",
       "photo background",
-      "bright sunlit bedroom",
-      "crisp white sheets",
-      "plump linen pillow",
-      "reclining side pose",
-      "shy fingers",
-      "soft blush",
-      "tender smile",
-      "sideways gaze",
-      "sheer lace curtains",
-      "afternoon sunlight",
-      "golden light beams",
-      "hardwood flooring",
-      "cream knit rug",
-      "small daisy vase",
-      "wooden nightstand",
-      "soft linen folds",
-      "airy shadows",
-      "pure warm mood",
-      "luminous glow",
-      "elevated side framing",
-      "domestic sanctuary",
-      "shallow depth",
-      "pastel daylight",
-      "gentle breeze",
-      "serene intimacy"
+      "vertical composition"
     ],
     "sceneTags": [
       "bedroom",
@@ -60,49 +65,49 @@
       "shy",
       "covering_breasts"
     ],
-    "promptProse": "Reclining gently on her side across a broad sun-warmed mattress covered in crisp white cotton sheets, she tucks one cheek softly near a plump linen pillow. Her slender fingers curl shyly over the folded corner of the lightweight duvet while her posture stays relaxed and naturally curled. Turning her bright gaze sideways toward the sunlit lace curtains, she wears a blushing, tender smile filled with innocent warmth. Bright afternoon sunlight streams diagonally across clean hardwood flooring, a cream knit rug, and a tiny vase holding pale daisies on the nightstand. Luminous airy shadows soften every crisp linen crease into a pure, serene sanctuary.",
+    "promptProse": "She reclines softly on her side across sunlit white bedding pinching the crisp sheet corner lightly while offering a shy smiling glance aside. Overhead, soft cream curtains diffuse glowing afternoon rays down pale smooth bedroom walls. At the lower left corner, a petite wooden bedside table supports a clear glass bud vase holding pale pink blossoms. Across the lower right foreground, fluffy sunlit folds of pure white duvet pile gently around a plump cotton pillow. Bright honeyed daylight softens cool clean pale blue shadows in a gentle vertical view with shallow depth of field and delicate ambient textures across the surrounding room.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She reclines softly on her side across crisp white cotton bedding inside a bright sunlit bedroom. Resting her head near a plump pillow, she lightly gathers the edge of the white duvet with shy fingers while glancing sideways toward glowing curtains. A soft blush warms her smiling face as golden afternoon light pours across rumpled linen folds, pale hardwood floor, and a small bedside daisy vase. Sheer white curtains billow gently against the sunny window frame behind the headboard. The airy elevated framing captures innocent warmth and luminous domestic calm.",
+    "animaCaption": "She lounges softly sideways across sun-warmed white sheets gripping the fabric corner gently with a blushing shy smile turned aside. Airy translucent drapery diffuses bright afternoon rays along the quiet bedroom wall overhead. A clear glass vase with soft blossoms rests at lower left balanced by layered crisp bedding at lower right. Luminous golden sun counters gentle pale shadows in a delicate vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "nipples",
       "pussy"
     ],
     "mossCharacterBox": [
-      0.24,
-      0.16,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "sunlit bed covered in crisp white cotton sheets",
+        "caption": "bright sheer white bedroom curtains glowing in warm afternoon light",
         "bbox": [
-          0.34,
-          0.02,
-          0.98,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sheer white bedroom curtains glowing with afternoon sun",
+        "caption": "small clear glass vase holding delicate pale pink blossoms",
         "bbox": [
-          0,
-          0.62,
-          0.5,
-          1
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "small bedside vase holding pale white daisies",
+        "caption": "fluffy sunlit folds of crisp white cotton duvet bedding",
         "bbox": [
-          0.28,
-          0.72,
+          0.83,
           0.52,
-          0.86
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_r18_pantyhose",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 51,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sakurajima_mai_r18_pantyhose",
-    "title": "樱岛麻衣 · 黑丝微褪·足尖的大透视",
+    "title": "樱岛麻衣 · 午后卧室榻边的慵懒柔光",
     "category": "成人",
     "characterId": "sakurajima_mai",
     "description": "午后试装结束，二十岁以上成年后的麻衣独自斜倚在卧室床头。白衬衫前襟敞开，她把黑色连裤袜从一条腿缓慢卷到脚踝，另一条腿仍被薄纱完整包裹；褪袜的手指压出大腿勒痕，裸露足尖在前景微微蜷缩。她侧过脸露出女演员熟练又羞恼的目光——「看了这么久，总该学会哪一边更上镜了吧？」",
-    "location": "温馨卧室床榻",
-    "action": "斜靠在柔软抱枕上，纤细手指轻轻褪下薄透黑丝至脚踝，足尖微微蜷缩，透出诱人的冷白肤色",
+    "location": "温馨卧室床榻柔光角落",
+    "action": "慵懒斜靠在厚实蓬松抱枕上，双手轻搭在身侧柔软被面上，侧脸静静望向百叶窗透入的微光",
     "timeOfDay": "午后",
     "lighting": "柔和午后窗光与暖色室内光，照亮精致足弓与足趾细腻反光",
-    "camera": "full body, low three-quarter angle",
+    "camera": "横向宽幅平视构图，人物居右留出左侧窗纱光影与床头空间，浅景深虚化",
     "mood": "私密性感",
     "sceneTags": [
       "living_room",
@@ -27,24 +27,41 @@
       "soles",
       "afternoon"
     ],
-    "promptProse": "Adult Mai reclines against the headboard, both hands rolling one tights leg to her ankle while the other stays covered; her bare toes curl in the foreground. Soft afternoon window light meets warm indoor fill across her open blouse and the stockings.",
+    "promptProse": "She leans back comfortably against a stack of firm cream pillows atop the quiet bed, resting both palms loosely against the smooth woven mattress cover while looking peacefully sideways toward sunlit window blinds. Crisp horizontal bands of warm afternoon light drape across softly rumpled cotton sheets and pale oak bedroom floorboards. Beside the low wooden headboard, a rounded ceramic table lamp sits quietly next to a small glass carafe and open magazine. Farther across the tranquil room, muted plaster walls and a slim wooden shelf recede softly into airy neutral shadow. Golden afternoon window stripes balance delicately against cool blue shaded wall tones in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "white blouse",
-      "black pantyhose",
+      "1girl",
+      "solo",
       "reclining",
-      "bed",
+      "leaning back",
+      "on bed",
+      "looking away",
+      "looking sideways",
+      "relaxed expression",
       "afternoon",
-      "topless",
-      "open clothes",
-      "full body",
-      "both hands",
-      "barefoot",
-      "toes",
-      "warm lighting",
-      "low angle"
+      "quiet bedroom",
+      "cream pillows",
+      "venetian blinds",
+      "sunlight stripes",
+      "oak floorboards",
+      "ceramic lamp",
+      "glass carafe",
+      "soft bedding",
+      "neutral plaster",
+      "warm sunlight",
+      "cool shadows",
+      "warm-cool contrast",
+      "serene mood",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "barefoot, 5_toes, detailed_toes, pantyhose_pull, soft lighting",
@@ -56,6 +73,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both hands roll one tights leg to her ankle while the other leg remains covered."
+    "animaCaption": "She reclines gracefully against stacked cream pillows on the quiet bed, both hands resting relaxed against the smooth sheet as she gazes peacefully sideways toward dappled afternoon light. Wooden venetian blinds cast crisp golden stripes across soft pale bedding and light oak floorboards. A rounded ceramic bedside lamp and small glass water carafe sit quietly beside the minimalist headboard. Warm window sunlight contrasts gently with cool pale wall shadows, composed in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden venetian blinds casting stripes",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "plush cream lumbar bed pillow",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "ceramic bedside table lamp base",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

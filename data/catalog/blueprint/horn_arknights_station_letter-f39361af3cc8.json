@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_station_letter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2999,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "horn_arknights_station_letter",
     "characterId": "horn_arknights",
@@ -12,11 +12,11 @@
     "title": "号角 · 车站的信",
     "category": "泰拉日常",
     "description": "列车还要等一会儿。她在候车长椅上写完最后一行，把信收好，准备到站后寄出。",
-    "location": "车站候车厅",
-    "action": "将信收进信封",
+    "location": "白昼阳光穿过的宽敞石砌火车站候车厅",
+    "action": "坐在候车厅长木椅上微低脑袋，双手沉稳细心地将折好的信纸收进牛皮纸信封",
     "timeOfDay": "白日",
     "lighting": "高窗自然光",
-    "camera": "中近景，信封与长椅可见",
+    "camera": "横向宽幅建筑构图，高窗斜射暖金阳光与大厅冷灰石材对撞，远处月台柔焦虚化",
     "mood": "温和",
     "sceneTags": [
       "sitting",
@@ -26,30 +26,83 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "Seated on a polished wooden waiting bench on a sunlit steam train platform, Horn methodically folds a handwritten dispatch into its envelope, sealing it with quiet deliberation. Billowing white steam from a departing locomotive catches the morning light, with iron platform trusses, baggage carts, and brass station clocks framing her composed solitary journey.",
-    "animaCaption": "Seated on a wooden platform bench, she methodically folds a handwritten letter into its envelope with quiet deliberation. Billowing white locomotive steam catches the morning sunlight around the iron station trusses.",
+    "promptProse": "She sits poised on the worn wooden station bench angled subtly forward, using both steady hands to tuck a neatly folded cream letter cleanly inside an unlabelled kraft envelope while her calm gaze rests downward off-frame. Polished granite floor slabs span expansively across the bright concourse lined with ornate cast-iron bench armrests and subtle luggage silhouettes. High arched steel windows along the towering stone vault cast wide diagonal ribbons of golden daylight drifting lazily through thin station dust. Further back through open boarding arches, pale distant train platforms fade quietly into crisp cool shadow. Warm afternoon sunlight illuminates her composed hands against cool slate masonry, captured as a candid wide shot with shallow depth of field.",
+    "animaCaption": "She sits quietly along a sturdy wooden station bench, guiding a folded cream letter gently into a plain kraft envelope with both hands while gazing calmly downward off-frame. Smooth granite tiles stretch broadly across the grand concourse beneath high vaulted ceilings. Tall arched windows pour diagonal bands of golden light across muted steel pillars. Open stone archways frame distant blurred station platforms shrouded in cool afternoon shade. Warm sunlit shafts contrast crisply with cool granite tones in candid horizontal framing with soft bokeh.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "train platform",
+      "tucking letter",
+      "kraft envelope",
+      "two-handed grip",
+      "looking down",
+      "gaze away",
+      "composed expression",
+      "calm focus",
+      "train station",
+      "waiting hall",
       "wooden bench",
-      "folding letter",
-      "envelope",
-      "calm expression",
-      "locomotive steam",
-      "iron trusses",
-      "station clock",
-      "morning sunlight",
-      "natural window light",
-      "three-quarter view",
-      "eye level"
+      "granite floor",
+      "arched steel windows",
+      "stone vault",
+      "light shafts",
+      "floating dust",
+      "boarding arches",
+      "daytime",
+      "warm diagonal sunlight",
+      "cool stone shadows",
+      "warm-cool contrast",
+      "quiet farewell",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched station steel window",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "ornate cast-iron bench armrest",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant shaded stone boarding arch",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

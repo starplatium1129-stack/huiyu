@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_train_ticket",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3080,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "angelina_arknights_train_ticket",
     "characterId": "angelina_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在候车厅木质长椅上，低头将一张小巧纸质车票仔细夹进翻开的笔记本页间",
     "timeOfDay": "上午",
     "lighting": "高窗自然光",
-    "camera": "wide station concourse shot capturing high arched windows, slatted wooden benches, and bright morning travel atmosphere",
+    "camera": "竖构图平视略俯的候车厅视角，主体居左让出右侧阳光窗影与长椅纵深，浅景深",
     "mood": "细心",
     "sceneTags": [
       "sitting",
@@ -26,41 +26,44 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "She sits comfortably along a polished slatted wooden bench inside a bright high-ceilinged train station waiting hall on a crisp morning. Balanced gently across her lap rests an open leather-bound travel notebook, where her fingers carefully tuck a printed paper rail ticket cleanly between the cream pages. She smiles softly down at the keepsake, quiet anticipation softening her posture while her canvas carry bag leans upright against the bench leg beside her. Tall arched windows behind her cast clean parallel rectangles of morning sunlight across pale terrazzo floors and distant departure boards. The generous horizontal view pairs crisp architectural daylight with nostalgic journey stillness and delicate everyday anticipation.",
-    "animaCaption": "She perches comfortably on a slatted oak bench inside an airy morning train station concourse, resting an open travel notebook across her lap. With gentle precision, she slides a compact paper ticket cleanly inside the cream pages, wearing a quiet contented smile. Beside her sits a small canvas daypack propped softly against the bench slats while distant luggage carts cross the far hall. Morning light pours through tall arched steel windows, stretching clean bright geometric patterns over polished terrazzo tiles. Shot widely across the hall, the crisp travel moment blends uplifting daylight with serene architectural depth.",
+    "promptProse": "She sits comfortably along a warm wooden station bench, holding an open notebook steadily against her lap as her fingers neatly tuck a small blank paper ticket stub securely between its crisp pages. High above, a tall arched steel window pours luminous morning sunlight diagonally across clean pale concrete vaulting. To the right, slender painted iron bench supports catch bright golden highlights echoing down the uncluttered waiting hall. Below, polished terrazzo flooring gleams cleanly with long geometric window shadows leading outward beneath the slatted bench edge. Crisp sunlit warmth contrasts cleanly against cool blue shadows across the high hall in a serene candid vertical frame with shallow depth of field.",
+    "animaCaption": "Resting peacefully on a long wooden waiting hall bench, she bows her head slightly over an open notebook held flat on her lap. Her fingers delicately slip a small paper ticket stub snugly between two crisp open pages. High overhead spans a tall arched steel window pouring bright morning sunshine into the airy station interior. On the right gleams the iron bench armrest above polished terrazzo flooring crisscrossed by soft window shadows. Warm sunlit highlights play cleanly against cool pale concrete shade in a vertical candid shot with shallow focus.",
     "promptTokens": [
       "1girl",
       "solo",
-      "train station",
-      "waiting hall",
-      "wooden bench",
       "seated",
+      "wooden bench",
       "open notebook",
-      "tucking rail ticket",
+      "tucking ticket",
       "paper ticket",
-      "gentle smile",
       "looking down",
-      "canvas bag",
-      "high arched windows",
-      "morning sunlight",
-      "geometric light beams",
+      "gentle focus",
+      "station hall",
+      "waiting room",
+      "morning",
+      "arched window",
+      "steel frame",
+      "sunbeams",
+      "concrete wall",
+      "iron armrest",
+      "bench slats",
       "terrazzo floor",
-      "departure board",
-      "airy concourse",
-      "bright daylight",
-      "slatted oak",
-      "wide shot",
-      "nostalgic travel",
-      "clean architecture",
-      "calm anticipation",
-      "soft depth",
-      "crisp morning",
-      "slice of life",
-      "peaceful moment",
-      "light reflections"
+      "window shadows",
+      "airy interior",
+      "crisp morning light",
+      "cool concrete shade",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "quiet travel",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open cream-paged travel notebook holding a small printed paper ticket",
+        "caption": "tall arched steel station window flooding clear morning beams across pale concrete",
         "bbox": [
-          0.54,
-          0.4,
-          0.68,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "long slatted oak station waiting bench anchored over bright terrazzo tile",
+        "caption": "slender painted iron bench armrest catching crisp sunlit highlights along its curve",
         "bbox": [
-          0.56,
-          0.08,
-          0.94,
-          0.92
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "tall arched steel station window spilling crisp morning sunbeams inside",
+        "caption": "open spiral notebook resting flat across the warm wooden bench slat",
         "bbox": [
-          0.02,
-          0.14,
-          0.48,
-          0.86
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished terrazzo station floor patterned with elongated diagonal window shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

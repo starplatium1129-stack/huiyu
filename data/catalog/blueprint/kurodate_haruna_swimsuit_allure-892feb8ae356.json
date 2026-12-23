@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3437,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurodate_haruna_swimsuit_allure",
     "characterId": "kurodate_haruna",
@@ -82,28 +82,28 @@
       {
         "caption": "seafood plate",
         "bbox": [
-          0.62,
-          0.34,
-          0.86,
-          0.64
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "hurricane candle",
         "bbox": [
-          0.44,
-          0.12,
-          0.76,
+          0.16,
+          0.01,
+          0.55,
           0.28
         ]
       },
       {
         "caption": "ocean sunset bay",
         "bbox": [
-          0.14,
-          0.66,
-          0.54,
-          0.96
+          0.16,
+          0.7,
+          0.55,
+          0.99
         ]
       }
     ]

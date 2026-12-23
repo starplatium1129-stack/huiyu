@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_apartment_sofa_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 376,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "haruno_nsfw_apartment_sofa_straddle",
-    "title": "雪之下阳乃 · 深夜单身公寓的黑丝魅影",
+    "title": "雪之下阳乃 · 深夜公寓沙发的慵懒微笑",
     "category": "主控骑乘",
     "characterId": "yukinoshita_haruno",
     "description": "微醺的魔性大姐姐跨坐在你的腰间，薄如蝉翼的黑色吊带睡裙滑到腰间。黑丝长腿死死盘住你的腰，指甲陷入你的肩膀，平日里玩世不恭的笑容化作灼热的执念——「比企谷君……整天把‘真物’挂在嘴边……那现在，姐姐身上流出来的热度，算不算真物呢？」",
-    "location": "阳乃的高层公寓客厅·午夜",
-    "action": "跨坐近处同伴腰间，双手扶住对方肩膀，睡裙聚在腰侧",
+    "location": "深夜高层公寓静谧客厅的深色软沙发",
+    "action": "优雅斜倚在深色软皮沙发靠垫上，单手轻托下巴肘部稳撑扶手，眼尾微弯侧眸流露狡黠神采",
     "timeOfDay": "深夜",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "three-quarter view, cowboy shot",
+    "camera": "横向宽幅夜景室内构图，落地窗冷蓝夜色与角落暖橙落地灯对比，都市光斑柔焦虚化",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "apartment",
@@ -25,23 +25,40 @@
       "sitting",
       "cowboy_shot"
     ],
-    "promptProse": "On a sofa inside her high-rise apartment at midnight, a tipsy Yukinoshita Haruno straddles her partner with her sheer black chemise pulled down to her waist, topless in black stockings and garter straps. Pressing her fingers into his shoulders as she leans close with an intense flushed smile, she is lit by warm indoor lamplight and distant city windows from below.",
+    "promptProse": "She lounges gracefully against thick charcoal cushions along the corner sofa, resting one elbow steadily on the wide armrest while propping her chin delicately on her fingertips with a teasing sideways smile aimed off-frame. Smooth low walnut tables spread across a soft woven area rug catching faint golden rays from a slender arc floor lamp. Behind the seating zone, clean matte concrete accent walls frame minimalist open bookshelves holding quiet unlabelled ceramic vases. Through expansive floor-to-ceiling panes, twinkling midnight city lights shimmer softly against deep slate-blue haze hanging low over the skyline. Warm honeyed lamp glow sculpts her relaxed posture against cool urban dusk shadows, captured as a candid wide shot with shallow depth of field.",
     "nsfwProse": "Her sheer black chemise has slipped down around her waist, leaving her topless in black stockings and garter straps as she straddles her partner on the sofa.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "on lap",
-      "hands on shoulders",
-      "leaning forward",
-      "blush",
-      "sofa",
-      "apartment",
-      "city lights",
-      "warm lamp",
-      "three-quarter view",
-      "cowboy shot"
+      "solo",
+      "reclining",
+      "sitting on sofa",
+      "chin resting on hand",
+      "teasing smile",
+      "looking away",
+      "looking to the side",
+      "gaze away",
+      "composed posture",
+      "modern apartment",
+      "charcoal sofa",
+      "walnut table",
+      "woven rug",
+      "arc floor lamp",
+      "concrete wall",
+      "ceramic vase",
+      "panoramic window",
+      "city skyline",
+      "midnight",
+      "warm amber lamplight",
+      "cool blue skyline",
+      "warm-cool contrast",
+      "stylish interior",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "urban bokeh"
     ],
     "negativeTokens": [
       "extra arms",
@@ -50,7 +67,7 @@
       "disconnected arms",
       "backless"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,7 +87,42 @@
       "garter straps",
       "sex"
     ],
-    "animaCaption": "Seen from a three-quarter view on her moonlit apartment sofa, Haruno straddles her male partner with both hands placed clearly on his shoulders, her black chemise slipped down to her waist.",
-    "compositionIntent": "group"
+    "animaCaption": "She reclines gracefully along a deep dark sofa, resting her elbow neatly on the armrest while supporting her chin lightly with a playful sideways smile off-frame. A minimalist walnut coffee table sits across a woven rug illuminated softly by a tall arc lamp. Clean matte concrete walls frame quiet shelves decorated with sleek ceramic vases. Through expansive midnight panes, cool blue city lights twinkle distantly across the quiet skyline. Warm amber lamp glow balances cleanly against cool slate night tones in candid horizontal framing with soft bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender warm amber arc floor lamp",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "minimalist matte ceramic shelf vase",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sparkling midnight city window view",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

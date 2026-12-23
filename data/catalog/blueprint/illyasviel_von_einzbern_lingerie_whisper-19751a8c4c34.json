@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3225,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_lingerie_whisper",
     "characterId": "illyasviel_von_einzbern",
     "title": "伊莉雅 · 四柱软榻上的大白熊玩偶",
     "category": "私密内衣",
-    "action": "坐在四柱豪华软榻中央紧紧抱着巨型白熊玩偶，歪头侧望窗外飘散微光的雪夜天幕",
+    "action": "坐在四柱豪华软榻中央双臂紧紧抱着巨型白熊玩偶，歪头侧望窗外飘散微光的雪夜天幕",
     "location": "古典城堡客房的超大四柱豪华软榻正中",
     "timeOfDay": "睡前",
     "lighting": "床畔暖金壁灯辉映柔软白色羽绒与木雕床柱，与高窗外幽蓝夜色形成童话对比",
-    "camera": "略高斜侧广角抓拍，将四柱帷幔、巨型玩偶与古典房间层次完整纳入",
+    "camera": "竖构图微低角度正侧取景，顶部收进雕花床幔顶架，底部铺展蓬松绒被与床边软毯",
     "mood": "童真、温馨、古典梦幻",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "城堡客房内烛火与月色柔和，她靠坐在四柱软榻上怀抱巨型白熊玩偶，侧眸望向高窗外的雪夜星空。",
     "outfitId": "lilac_velvet_fur_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,38 +37,40 @@
       "fairy_tale_bedroom"
     ],
     "promptTokens": [
-      "sitting on bed",
-      "hugging giant plush bear",
-      "looking sideways",
-      "looking out window",
-      "four-poster bed",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "canopy bed",
+      "hugging plush",
       "white bear plush",
-      "carved oak bedpost",
-      "canopy drapes",
-      "velvet pillows",
-      "cream bedding",
-      "open storybook",
-      "brass handbell",
-      "porcelain teapot",
-      "carved side table",
-      "arched mullioned window",
-      "snowy night sky",
-      "marble fireplace",
-      "paneled castle wall",
-      "fairytale bedroom",
-      "golden hearthlight",
-      "indigo moonlight",
-      "warm and cool contrast",
-      "floating dust",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "whimsical cozy mood"
+      "head tilted",
+      "off-camera gaze",
+      "gentle expression",
+      "carved wood canopy",
+      "ivory quilt",
+      "soft pillows",
+      "plush rug",
+      "castle bedroom",
+      "snowy night",
+      "frosty blue light",
+      "warm candlelight",
+      "warm-cool contrast",
+      "cozy winter",
+      "shallow depth of field",
+      "soft bokeh",
+      "intimate room",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "detailed fur texture",
+      "quiet mood",
+      "classic interior",
+      "gentle grain"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits comfortably amidst lush cream bedding atop a grand four-poster castle bed, hugging an oversized fluffy white bear plush while tilting her head sideways toward the tall frost-rimmed window. Carved dark oak bedposts, billowing pale canopy drapes, and embroidered velvet pillows frame the spacious sleeping chamber. An open illustrated storybook, a brass handbell, and a tiny porcelain teapot rest neatly on the carved bedside table. Tall arched mullioned windows reveal deep starry blue snowfields on the left, a glowing marble fireplace sits gently crackling on the right, and paneled castle walls recede into the background. Warm golden hearthlight contrasts vividly against crisp indigo moonlight as tiny dust motes float serenely through the chamber, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She sits on a grand four-poster bed cradling an oversized white plush bear, turning her gaze sideways toward a tall frosted window. Carved oak bedposts, sheer canopy drapes, and velvet cushions frame the fairytale castle chamber. An open storybook, a small brass bell, and a porcelain teapot rest on the carved side table. Arched windows frame snowy night sky on the left, a warm fireplace glows right, and wood paneling fills the rear. Amber hearthlight contrasts with cool indigo moonlight as soft dust drifts calmly, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Sitting nestled in the middle of a grand cushioned bed, she hugs a giant fluffy white plush bear tightly against her chest with both arms, tilting her head aside to gaze off-camera toward the glowing snowy night. Above her, dark carved wooden canopy bedposts support softly gathered pale cream fabric valances curving across the ceiling height. Along both flanks, dim paneled castle walls and distant arched frost-rimmed panes dissolve into rich winter shadow. Below her, thick quilted ivory bedding spills over a tufted mattress edge next to a plush bedside rug. Warm golden bedside candlelight contrasts delicately with crisp icy blue starlight outside in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "In a cozy vertical view, she sits comfortably on a large canopy bed hugging an oversized fluffy white bear plush with both arms while tilting her head sideways off-camera. Overhead, carved wooden canopy beams drape with softly gathered pale valances. Beneath her, billowing ivory quilting meets a plush woven rug resting beside the bedframe. Warm golden interior glow meets cool frosty blue winter light through a shallow depth of field. Soft out-of-focus shadows and delicate plush texture complete the serene winter evening atmosphere.",
     "nsfwTokens": [
       "purple nightgown",
       "velvet",
@@ -80,37 +82,37 @@
     "nsfwProse": "She wears a fairytale pastel-lilac crushed-velvet camisole nightdress bordered with soft white faux-fur trim, satin bows, and fluffy pom-pom accents.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall arched mullioned window showing snowy night sky",
+        "caption": "carved dark wood canopy bed top beam with draped valance",
         "bbox": [
-          0.06,
-          0.03,
-          0.76,
-          0.25
-        ]
-      },
-      {
-        "caption": "carved bedside table with open storybook and porcelain teapot",
-        "bbox": [
-          0.46,
-          0.72,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "white canopy drape gathered along oak bedpost",
+        "caption": "billowing quilted ivory bedding piled along mattress edge",
         "bbox": [
-          0.04,
-          0.24,
-          0.42,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick cream bedside floor rug on dark timber planks",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

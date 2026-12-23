@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_cake_party",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2886,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nymph_arknights_cake_party",
     "characterId": "nymph_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在厨房木凳上微微前倾，捏着小餐夹将草莓稳稳放在白色蛋糕奶油上，低头全神贯注",
     "timeOfDay": "上午",
     "lighting": "窗外洒入明快上午日光，照亮晶莹草莓籽与细腻奶油波纹",
-    "camera": "略高于桌面的斜侧广角拍摄，聚焦蛋糕装饰细节与周围烘焙杂物",
+    "camera": "竖屏偏右明亮抓拍，自然日光清晰呈现奶油与草莓红白质感",
     "mood": "欢快期待、细致认真、甜蜜明亮",
     "sceneTags": [
       "standing",
@@ -26,40 +26,43 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "She perches forward on a sturdy wooden kitchen stool, gazing intently downward away from the viewer while carefully placing a glossy red strawberry atop a frosted white cake using small metal tongs. A porcelain bowl of rinsed berries, a folded parchment piping cone, and a small glass jar of mint leaves sit across the wooden counter. Fine sugar dust, tiny cream smears, and stacked pastel paper plates scatter near a discarded berry stem. A sunlit casement window floods the left wall with warm breeze, hanging copper whisks line the right backsplash, and tidy wooden pantry shelves fill the soft background. Bright late-morning sunlight sparkles off fresh berries against soft pale room shadows as dust drifts lazily, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
-    "animaCaption": "She sits leaning forward on a wooden stool at a bright kitchen table, looking down intently while placing a red strawberry onto a white frosted cake. A bowl of rinsed berries, a piping bag, and a small glass jar of mint rest beside the cake pedestal. Powdered sugar dusting, tiny cream specks, and pastel paper plates clutter the wooden surface nearby. An open bright window frames the left, hanging whisks border the right, and wooden pantry shelves soften behind. Crisp morning daylight sparkles on fruit surfaces against gentle shadows, shot in a candid elevated three-quarter wide view.",
+    "promptProse": "She perches leaning slightly forward on a wooden kitchen stool guiding delicate metal tongs carefully to set a glossy red strawberry onto smooth white frosting, eyes lowered intently in happy concentration. High above, bright white kitchen shelves line neat stacks of pastel ceramic bowls and glass jars gleaming cleanly. Along the left side, expansive sunlit window panes show soft green garden foliage swaying brightly beyond the sill. Across the lower foreground, the smooth wooden countertop displays the frosted cream cake beside pale flour dust. Crisp natural morning daylight balances soft bright cabinet shadows in a lively vertical perspective with shallow depth of field.",
+    "animaCaption": "She leans attentively on a wooden stool beside a sunlit kitchen counter, using delicate tongs to place a bright red strawberry gently atop frosted white cream cake. Pale shelving packed with ceramic bowls lines the upper wall, while green garden leaves shimmer brightly through the left window. The frosted cake and wooden counter anchor the bottom edge cleanly. Cheerful natural sunlight meets gentle kitchen shadows across the tidy preparation counter in a crisp vertical portrait with gentle blurred background.",
     "promptTokens": [
-      "sitting on stool",
-      "leaning forward",
-      "looking down",
-      "frosted white cake",
-      "fresh strawberries",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bright kitchen",
+      "morning",
+      "frosted cake",
+      "white cream",
+      "red strawberry",
       "metal tongs",
-      "ceramic cake pedestal",
-      "porcelain bowl",
-      "piping cone",
-      "mint leaves jar",
-      "powdered sugar dust",
-      "paper plates",
-      "wooden kitchen table",
-      "hanging whisks",
-      "casement window",
-      "pantry shelves",
-      "bright morning light",
-      "soft indoor shadows",
-      "glossy fruit highlights",
-      "clean cream texture",
-      "sweet kitchen",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural daylight",
-      "cheerful mood",
-      "warm wood grain",
-      "baking preparation"
+      "wooden stool",
+      "wooden counter",
+      "kitchen shelves",
+      "ceramic bowls",
+      "garden window",
+      "green foliage",
+      "leaning forward",
+      "placing berry",
+      "looking down",
+      "focused joy",
+      "bright daylight",
+      "soft shadow",
+      "shallow depth of field",
+      "cheerful preparation",
+      "candid angle",
+      "clean interior",
+      "fresh color",
+      "party mood",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.32,
-      0.84,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "white frosted cake on a porcelain pedestal",
+        "caption": "bright white kitchen shelving lined with pastel ceramic bowls",
         "bbox": [
-          0.54,
-          0.34,
-          0.78,
-          0.58
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bowl filled with glossy red strawberries",
+        "caption": "sunlit kitchen window pane framing soft green garden leaves",
         "bbox": [
-          0.58,
+          0.21,
+          0.01,
           0.64,
-          0.76,
-          0.84
+          0.28
         ]
       },
       {
-        "caption": "stacked pastel paper plates and piping cone",
+        "caption": "frosted white cream cake topped with a fresh red strawberry",
         "bbox": [
-          0.64,
-          0.12,
-          0.82,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "pale wooden kitchen counter dusted lightly with pale flour",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

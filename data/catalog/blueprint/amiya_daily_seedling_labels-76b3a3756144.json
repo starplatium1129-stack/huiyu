@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_seedling_labels",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1996,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
     "id": "amiya_daily_seedling_labels",
     "title": "阿米娅 · 新芽长到了刻度线",
@@ -12,31 +12,44 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "botanical greenhouse",
-      "glass roof",
-      "seedling trays",
       "crouching",
-      "flower pots",
-      "wooden plant marker",
-      "watering can nearby",
-      "looking down",
-      "warm gentle smile",
-      "morning",
-      "dappled sunlight",
-      "warm greenhouse light",
-      "cowboy shot",
-      "three-quarter view",
-      "depth of field"
+      "planter box",
+      "green seedling",
+      "pointing",
+      "bright smile",
+      "looking away",
+      "glass greenhouse",
+      "sunlit glass",
+      "hanging pots",
+      "watering can",
+      "terracotta pot",
+      "dark soil",
+      "morning sunlight",
+      "cool shade",
+      "fresh greenery",
+      "hopeful mood",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "organic textures",
+      "peaceful garden",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "dewy leaves",
+      "warm daylight"
     ],
-    "promptProse": "Framed in a bright three-quarter cowboy shot inside a tidy glass-roofed greenhouse in the morning, Amiya crouches beside neat rows of potted seedlings, gently comparing a fresh sprout against the notch on a small wooden marker with a soft proud smile, a watering can resting beside her. Dappled morning sunlight filters through the glass panes onto the tender leaves.",
-    "animaCaption": "In a bright three-quarter cowboy shot inside a sunlit greenhouse, she crouches beside potted seedlings comparing a new leaf to a wooden marker with a warm smile, a watering can nearby in dappled morning light.",
-    "camera": "warm three-quarter cowboy shot inside sunlit greenhouse framing crouching pose and seedling tray",
-    "recommendedSize": "832x1216",
+    "promptProse": "She crouches lightly beside a wooden greenhouse planter box, steadying one hand upon the weathered timber rim while pointing tenderly toward a tiny green seedling sprouting beside a smooth blank wooden stake with a bright joyful smile. Overhead, arched white steel greenhouse ribs support translucent glass panes glowing softly with filtered pale morning sun. Along the upper left margin, suspended terracotta pots trail delicate cascading ivy leaves in crisp daylight; below them on the lower left side, a sturdy galvanized watering can sits quietly on damp stone edging. Across the bottom border, dark loamy potting soil dusted with tiny clover leaves grounds the bright garden floor. Fresh sunlit leaf warmth blends brightly against cool shaded stone shadows in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She crouches cheerfully next to a rustic wooden planter bed, steadying one palm on the plank edge and pointing gently at a tender young sprout beside a plain wooden marker stake with a beaming smile. High above, curved white glasshouse frames diffuse soft morning sunshine. Hanging terracotta pots cascade softly along the upper left margin above a galvanized watering can below. Rich dark potting soil frames the lower floor. Crisp morning sunlight balances cool shaded foliage tones in vertical candid framing with shallow depth of field.",
+    "camera": "竖幅偏右低机位构图，左侧留出绿植藤架与阳光玻璃顶，浅景深凸显嫩叶露珠，电影景深",
+    "recommendedSize": "1024x1536",
     "lighting": "greenhouse sunlight",
-    "location": "罗德岛温室",
+    "location": "阳光充沛、绿意盎然的罗德岛玻璃温室",
     "characterId": "amiya",
     "outfitId": "greenhouse_work",
-    "action": "蹲下比较新叶与木牌的高度刻度",
+    "action": "轻巧蹲坐在湿润红土花圃边，一手轻扶花盆沿口，一手轻指身旁插着木牌的新芽，眼神亮晶晶地微笑",
     "timeOfDay": "上午",
     "mood": "细小的喜悦",
     "category": "日常相处",
@@ -56,6 +69,50 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved white greenhouse glass roof",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "hanging terracotta ivy pot",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "galvanized metal watering can",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "rich dark garden potting soil",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

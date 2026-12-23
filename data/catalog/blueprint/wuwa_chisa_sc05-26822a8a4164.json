@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc05",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3905,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "跪坐榻榻米茶室双手捧起青瓷抹茶碗，低头细赏茶沫",
     "adult": false,
-    "animaCaption": "She kneels calmly on woven tatami mats cradling a celadon matcha bowl in both hands, gazing down at the frothy green tea. A bamboo tea whisk, a steaming iron kettle, and a small plate of sweets sit arranged on the low tray beside her. A folded linen cloth, a bamboo scoop, and faint tea powder dust rest along the mat border. Open shoji doors frame lush green bamboo outside on the right, while a recessed alcove and ceramic vase anchor the left. Filtered afternoon daylight balances warm cedar shadows as gentle steam rises in a slightly elevated candid wide shot.",
-    "camera": "略高角度四分之三侧拍，庭院竹林虚化",
+    "animaCaption": "She sits politely on her knees upon calm straw tatami flooring, holding a smooth celadon matcha bowl carefully with both hands while admiring delicate green foam downward. Wide sliding shoji doors reveal breezy green bamboo stalks glowing softly outside. Braided tatami edges and the textured ceramic tea vessel ground both bottom corners cleanly. Natural jade greens contrast warm amber wood tones in a tranquil vertical composition featuring softly blurred bamboo depth. Quiet afternoon stillness settles gently throughout the traditional tea pavilion.",
+    "camera": "vertical peaceful tea room angle peering across green celadon bowl toward softly blurred garden bamboo",
     "category": "索拉里斯日常",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
@@ -28,40 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tea_club_bolero_dress",
-    "promptProse": "She kneels serenely on woven pale tatami mats cupping a textured celadon matcha bowl in both hands, looking down closely at the vibrant green foam inside. A fine bamboo tea whisk, a black iron kettle steaming softly, and a small lacquered plate of seasonal sweets rest neatly on the low wooden tray beside her. A folded white linen cloth, a slender bamboo tea scoop, and stray grains of matcha powder mark the mat border quietly. Wide sliding shoji doors open onto swaying green bamboo stalks on the right background, while a recessed tokonoma alcove with a floral ceramic vase frames the left wall. Cool filtered afternoon light contrasts with deep cedar shadows as thin steam drifts upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She kneels serenely upright over woven tatami matting inside the quiet tea room, cradling a smooth celadon ceramic bowl in both palms while gazing gently downward at frothy green matcha foam. High above, fully opened wooden shoji frames reveal tall emerald bamboo stalks rustling softly under diffused daylight. Along the bottom left, braided rush tatami weave meets tidy dark cloth borders bathed in natural garden breeze. To the lower right, soft jade matcha foam glows gently inside the rounded ceramic tea bowl. Fresh cool bamboo greens balance warm subtle wooden room tones in a meditative vertical candid view with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "cupping matcha bowl",
+      "holding tea bowl",
       "looking down",
-      "off-camera gaze",
-      "tatami tea room",
-      "celadon matcha bowl",
-      "green tea foam",
-      "bamboo tea whisk",
-      "iron kettle",
-      "lacquered sweet plate",
-      "folded linen cloth",
-      "bamboo tea scoop",
-      "shoji sliding doors",
-      "green bamboo forest",
-      "tokonoma alcove",
-      "ceramic flower vase",
-      "woven tatami mats",
-      "cedar beams",
-      "curling steam",
-      "dappled bamboo shadows",
-      "tranquil ceremony",
-      "zen stillness",
-      "traditional craft",
-      "afternoon breeze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft diffused light",
-      "serene interior"
+      "calm smile",
+      "matcha bowl",
+      "celadon ceramic",
+      "tea foam",
+      "tatami room",
+      "shoji screen",
+      "bamboo forest",
+      "green bamboo",
+      "woven straw mat",
+      "traditional tea",
+      "natural daylight",
+      "cool jade green",
+      "warm wood tone",
+      "meditative mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "peaceful club",
+      "serene stillness",
+      "gentle breeze",
+      "tea ceremony",
+      "tranquil corner"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "seiza",
@@ -79,37 +79,37 @@
     "timeOfDay": "下午",
     "title": "千咲 · 竹林茶道社的和室抹茶时光",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.89,
-      0.67
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open shoji sliding door revealing green bamboo grove",
+        "caption": "open shoji screen framing vibrant green bamboo grove swaying outside",
         "bbox": [
-          0.05,
-          0.69,
-          0.72,
-          0.97
-        ]
-      },
-      {
-        "caption": "black iron kettle and bamboo whisk on low lacquer tray",
-        "bbox": [
-          0.62,
+          0.01,
           0.04,
-          0.93,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "recessed tokonoma alcove with simple ceramic flower vase",
+        "caption": "woven pale straw tatami mat rimmed neatly with dark cloth",
         "bbox": [
-          0.08,
+          0.83,
           0.03,
-          0.56,
-          0.25
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round celadon matcha tea bowl holding delicate frothy green foam",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

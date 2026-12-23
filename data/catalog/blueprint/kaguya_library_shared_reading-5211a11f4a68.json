@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_library_shared_reading",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1400,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "并肩共读留三厘米距离，侧脸微近，余光偷看",
+    "action": "端坐在宽阔的木质阅览椅上，双手轻扶摊开的精装书页边缘，微偏侧脸望向窗外静谧庭院",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium two-shot, window seat reading, dust motes, quiet intimacy",
+    "camera": "平视宽画幅侧面取景，书架纵深虚化，浅景深",
     "category": "校园日常",
     "characterId": "shinomiya_kaguya",
     "compositionIntent": "group",
@@ -25,21 +25,42 @@
     "mood": "计算中的心动、静谧",
     "negativeTokens": [],
     "outfitId": "official_shuchiin_uniform",
-    "promptProse": "At the library window, Kaguya sits in a pleated black uniform skirt, her folded black ponytail tied with a red ribbon. The blond boy to her right wears a buttoned black school jacket. He reads his own open book while she steals a glance at his page, leaving a three-centimeter gap between their books. Afternoon light catches dust and paper edges.",
+    "promptProse": "She sits composed on a high-backed oak reading chair at a sunlit corner desk, resting her fingertips softly against the open pages of a thick cloth-bound volume while casting a quiet sideways glance toward the tall garden panes. Stacked reference books, a green-shaded brass reading lamp, and a neat wooden index card box line the polished table. Towering mahogany bookshelves filled with orderly gilded spines recede deeply down the quiet timber aisle. Slanted golden sunbeams float dust particles across cool shaded stone alcoves overlooking trimmed courtyard hedges. Warm amber afternoon sun offsets calm slate-blue shadow depth in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "reading",
-      "open books",
-      "library",
-      "window",
-      "afternoon",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
       "sitting",
-      "blush",
-      "window light",
-      "medium two-shot"
+      "upright posture",
+      "reading book",
+      "hands on book",
+      "looking away",
+      "quiet smile",
+      "side profile",
+      "library",
+      "oak desk",
+      "hardcover book",
+      "brass lamp",
+      "stacked books",
+      "index box",
+      "bookshelf",
+      "mahogany wood",
+      "tall window",
+      "sunbeams",
+      "dust motes",
+      "courtyard hedge",
+      "afternoon light",
+      "slate shadow",
+      "warm cool contrast",
+      "scholarly mood",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "library",
@@ -53,6 +74,41 @@
     ],
     "timeOfDay": "午后",
     "title": "四宫辉夜 · 图书室的共读午后",
-    "animaCaption": "Red-ribboned Kaguya glances right from her own book at the short blond boy in a buttoned black school jacket. A deliberate gap separates their open books on the window seat."
+    "animaCaption": "Seated upright in a carved wooden reading chair, she rests her fingertips calmly along an open hardcover book and glances sideways toward tall library windows. Stacked volumes and a brass green-glass lamp occupy the sunlit oak study desk beside towering mahogany shelves. Fine dust motes drift slowly inside quiet diagonal rays overlooking calm shaded garden greenery outside. Warm golden afternoon light balances cool slate blue shadows in a wide horizontal photograph with soft background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass reading lamp",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "mahogany book shelf",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "courtyard hedge view",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

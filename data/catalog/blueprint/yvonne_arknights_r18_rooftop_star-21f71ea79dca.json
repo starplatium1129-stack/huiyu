@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_rooftop_star",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 745,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "斜靠在布艺沙发软垫上单手举着亮屏手机，另一手轻搭扶手，唇角扬起惬意坏笑",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Relaxed diagonal overhead framing across the sunlit fabric sofa, catching warm dawn rays stretching across the cushion.，宽画幅",
+    "camera": "竖屏轻松斜俯抓拍，晨曦暖光洒满软垫与抱枕",
     "category": "成人",
     "characterId": "yvonne_arknights",
     "coverageTags": [
@@ -25,36 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_underwear",
-    "promptProse": "She reclines lazily across a wide fabric sofa in a quiet dormitory lounge as early sunrise spills pale gold across the floor. One hand holds a glowing smartphone angled casually above her chest while her free arm drapes loosely across the plush armrest behind her. A playful, teasing smirk tugs at her lips as she scrolls through morning messages without lifting her head from the soft throw pillow. Warm apricot light highlights the textured upholstery, a low coffee table with a half-empty mug, and a potted succulent perched on the windowsill. Airy curtains sway faintly in the crisp dawn breeze, wrapping the scene in unhurried comfort.",
+    "promptProse": "She lounges lazily across plush fabric sofa cushions, holding a glowing smartphone casually in one hand while draping her other arm across the armrest with a playful smirk turning aside. High above, tall dormitory windows open cleanly onto peaceful sunrise skies tinted softly peach and gold. At the lower left, textured lavender upholstery gleams softly beneath crisp warm diagonal sunbeams sweeping across morning stillness. At the lower right, a chunky knit throw pillow collects gentle honeyed shadows resting undisturbed along the cozy corner. Warm sunrise gold contrasts soft cool lavender fabric in a relaxed vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
+      "lounging",
       "reclining",
-      "fabric sofa",
-      "holding smartphone",
-      "throw pillow",
-      "playful smirk",
-      "looking at phone",
-      "dormitory lounge",
-      "sunrise light",
-      "golden rays",
-      "sheer curtains",
-      "wooden coffee table",
-      "ceramic mug",
-      "potted plant",
-      "windowsill",
+      "holding phone",
+      "smartphone",
+      "smirk",
+      "playful",
+      "looking away",
       "indoor",
+      "dorm room",
+      "sofa",
       "morning",
-      "warm cream palette",
-      "soft shadows",
-      "relaxed mood",
-      "textured upholstery",
-      "shallow focus",
+      "sunrise",
+      "dawn",
+      "peach sky",
+      "tall window",
+      "lavender cushion",
+      "knit pillow",
+      "sunbeams",
+      "warm gold",
+      "cool shadow",
+      "relaxed",
+      "cozy",
+      "casual",
+      "shallow depth of field",
+      "vertical composition",
       "candid angle",
-      "quiet comfort",
-      "airy atmosphere"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dorm",
@@ -73,39 +77,39 @@
     ],
     "timeOfDay": "日出",
     "title": "伊冯 · 晨光宿舍沙发的慵懒滑屏",
-    "animaCaption": "In a cozy dormitory lounge bathed in gentle sunrise, she reclines comfortably along a deep fabric sofa propped against soft pillows. Holding a glowing smartphone lightly with one hand, she wears a cheeky amused smile while her gaze rests casually on the bright screen. Golden dawn shafts streak across textured cushions and illuminate a ceramic mug left on the low wooden table. Sheer pale curtains stir gently beside a windowsill lined with small potted plants. Relaxed morning atmosphere, soft peach and cream lighting, cozy lived-in interior, natural candid diagonal angle.",
+    "animaCaption": "She rests lazily against soft fabric sofa cushions at sunrise, holding a bright smartphone up loosely in one hand while wearing a relaxed playful smirk turned sideways. Tall neat dormitory windows clearly frame glowing peach and gold early dawn sky high overhead. Sunlit lavender cushions anchor bottom left beside a cozy knit throw pillow on the right. Warm sunrise light softens cool morning shadows in a breezy vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.84,
-      0.78
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep textured fabric sofa piled with soft pillows",
+        "caption": "bright dawn sky glowing peach gold beyond neat tall dormitory windows",
         "bbox": [
-          0.36,
-          0.08,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "glowing smartphone held casually above the cushion",
-        "bbox": [
-          0.3,
-          0.42,
-          0.44,
-          0.56
-        ]
-      },
-      {
-        "caption": "low wooden coffee table holding a ceramic morning mug",
-        "bbox": [
-          0.72,
-          0.68,
-          0.98,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "soft sunlit lavender fabric sofa cushions gleaming gently under sunrise rays",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a plump rounded knit throw pillow resting warmly along the sofa armrest",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

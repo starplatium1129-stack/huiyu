@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rias_cathedral_bridal_vow",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1280,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rias_cathedral_bridal_vow",
     "title": "莉雅丝 · 逆光圣殿的真红誓约",
@@ -15,7 +15,7 @@
     "action": "在彩绘玻璃洒下的正午圣光中跪坐于圣坛石阶前，双手轻捧纯白鲜花束，眼眶微润并带着幸福浅笑仰望穹顶光柱",
     "timeOfDay": "正午圣光",
     "lighting": "彩绘玻璃透下的绚丽丁达尔神圣光柱",
-    "camera": "vertical low-angle architectural shot emphasizing soaring gothic stained glass arches",
+    "camera": "低角度竖幅仰拍，高耸彩绘玻璃与逆光光柱倾泻上方，石阶与白花浅景深虚化",
     "mood": "圣洁深情",
     "sceneTags": [
       "cathedral",
@@ -29,36 +29,38 @@
       "gentle_smile",
       "holy"
     ],
-    "promptProse": "She kneels gracefully on the sunlit marble steps before the carved altar of a soaring gothic cathedral at high noon. Both hands cradle a lush bouquet of white lilies and pale roses, their soft petals luminous inside a diagonal shaft of dust-filled radiance. Her chin lifts slightly toward the radiant rose window overhead, eyes glistening with quiet emotion and a tender serene smile curving her lips. Towering limestone pillars, ribbed stone vaults, and jewel-toned stained glass lancets rise high above her, showering crimson and sapphire reflections across the flagstones. The vertical composition frames her low against the monumental nave, allowing bright sanctuary light and deep architectural shadows to carry the solemn vow.",
+    "promptProse": "She kneels serenely on pale stone altar steps, cupping a pure white flower bouquet tenderly against her heart while lifting her misty-eyed joyful smile upward toward radiant beams falling off-axis. High overhead, towering gothic stained-glass arches spill brilliant golden noon backlight through floating luminous dust motes. Along the left side, a sculpted stone pillar glows warmly along its gilded edges, paired on the right with a slender brass candelabra flickering softly in quiet shade. Across the sunlit marble steps below, delicate white petals soften crisp cool edges against broad shafts of afternoon brilliance. Warm backlit golden rays embrace cool slate sanctuary shadows in radiant vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "kneeling",
+      "holding bouquet",
+      "white flowers",
+      "looking up",
+      "looking away",
+      "joyful smile",
+      "teary eyes",
       "gothic cathedral",
-      "marble altar steps",
-      "kneeling pose",
-      "white flower bouquet",
-      "stained glass window",
-      "rose window",
-      "vertical architecture",
-      "noon sunbeams",
+      "stained glass",
+      "backlit",
+      "sunbeams",
+      "light shafts",
+      "stone pillar",
+      "brass candelabra",
+      "candles",
+      "marble steps",
+      "white petals",
       "dust motes",
-      "upward gaze",
-      "serene smile",
-      "glistening eyes",
-      "limestone pillars",
-      "ribbed stone vault",
-      "colored light reflections",
-      "wooden pews",
-      "backlight radiance",
-      "pointed arches",
-      "solemn atmosphere",
-      "flagstone floor",
-      "carved stone altar",
-      "crimson glow",
-      "sapphire tint",
-      "incense haze",
-      "white lilies",
-      "pale roses",
-      "monumental scale",
-      "symmetrical nave"
+      "noon light",
+      "warm rim light",
+      "cool stone shadows",
+      "radiant mood",
+      "serene",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -70,39 +72,48 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Within a towering gothic cathedral at midday, she kneels on pale marble altar steps holding a rich bouquet of white flowers against her chest. She gazes upward toward soaring stained glass windows where bright sunlight pours downward through floating motes of incense dust. Her expression radiates gentle devotion with shimmering eyes and a calm, heartfelt smile caught in warm backlight. Symmetrical stone columns, pointed arches, and rows of distant wooden pews recede into cool shadow beneath the vaulted ceiling. The tall vertical frame honors both the delicate petals and the awe-inspiring height of the sacred hall.",
+    "animaCaption": "She kneels gently before sunlit marble altar steps, cradling a fragrant bouquet of pure white flowers softly in both hands as she looks upward with a misty-eyed joyful smile. Overhead, towering gothic stained-glass arches pour radiant golden backlight through dusty air. Carved limestone pillars gleam along the left side, a tall brass candelabra flickers quietly right, and pale fallen petals scatter over sunlit steps below. Warm sunlit rim glow balances cool stone shadows inside a graceful vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.46,
       0.28,
-      0.88,
-      0.72
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "lush bouquet of white lilies and pale roses",
+        "caption": "soaring gothic stained glass arch radiating luminous backlit sunbeams",
         "bbox": [
-          0.58,
-          0.39,
-          0.72,
-          0.61
-        ]
-      },
-      {
-        "caption": "carved marble sanctuary altar steps",
-        "bbox": [
-          0.76,
-          0.04,
-          0.99,
-          0.96
-        ]
-      },
-      {
-        "caption": "soaring jewel-toned gothic stained glass windows",
-        "bbox": [
+          0.01,
           0.03,
-          0.14,
-          0.43,
-          0.86
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved pale stone cathedral pillar rimmed in soft golden glow",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "tall slender brass sanctuary candelabra holding warm glowing tapers",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit marble altar steps scattered sparsely with white petals",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_camisole_balcony_night_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2683,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kouzuki_kallen_camisole_balcony_night_breeze",
     "characterId": "kouzuki_kallen",
@@ -12,85 +12,94 @@
     "title": "红月卡莲 · 星空阳台门前的微风独语",
     "category": "私密温存",
     "description": "宁静的学生宿舍通向繁星微亮的阳台，夜风轻拂窗纱，她倚坐在阳台玻璃门旁的低椅上，双手轻扶杯身，目光望向远方夜空。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "通向星空阳台的宁静学生宿舍房间内",
-    "action": "侧倚在玻璃门旁的软垫低椅上，双手轻捧温热玻璃杯，望向阳台外繁星闪烁的夜空",
+    "action": "侧倚在玻璃门旁的软垫低椅上，双手轻捧温热玻璃杯，望向阳台外繁星闪烁的夜空。",
     "timeOfDay": "night",
     "lighting": "室内温暖小台灯与阳台外清凉星光夜色在玻璃边缘形成细腻冷暖对比",
-    "camera": "微俯斜侧广角构图，前景自然虚化书桌与窗纱边角",
+    "camera": "微俯斜侧竖屏构图，前景自然虚化书桌与窗纱边角。",
     "mood": "宁静、柔和、微凉而带有夜风松弛感",
-    "promptProse": "She sits slightly reclined in a cushioned armchair beside an open glass balcony door, cradling a warm ceramic cup gently in both hands while gazing away toward the starry night horizon. Nearby sit a compact round stool holding a folded dark linen cloth near her feet and a paperback novel laid open face down. Clutter includes a coiled desk-lamp cord, a small potted herb resting on the window ledge, and a pair of earbuds beside a keychain. To the left stands a tidy wooden desk bathed in dim warm light, to the right the open sliding door reveals a metal balcony railing silhouetted against deep indigo sky, and a folded bed fades behind her. Warm indoor tungsten light contrasts cleanly with cool nocturnal skylight as sheer white curtains billow gently inward, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She leans sideways on a cushioned low chair right beside the open glass door, cupping a warm clear tumbler with both palms while gazing quietly out toward the starry night sky. Across the upper frame, deep midnight indigo spreads outward dotted with faint shimmering stars above distant city rooftops. Along the middle right side, the tall sliding glass balcony door catches subtle amber reflections from the indoor lamp. Down by the lower right edge, a slender metal balcony railing frames cool breeze drifting above the light wood dormitory floor. Crisp indigo night air balances warm indoor lamplight in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting reclined",
-      "holding warm cup",
-      "looking out window",
-      "averted gaze",
-      "cushioned armchair",
-      "open balcony door",
-      "starry night sky",
-      "wooden stool",
-      "folded linen cloth",
-      "paperback novel",
-      "potted herb",
-      "earbuds",
-      "keychain",
-      "wooden desk",
-      "metal railing",
-      "sheer white curtains",
-      "dorm room",
-      "tidy bed",
-      "lamp cord",
-      "night breeze",
-      "warm tungsten light",
-      "cool indigo skylight",
-      "curtain billowing",
-      "night",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful mood"
+      "dorm room",
+      "balcony door",
+      "night",
+      "starry sky",
+      "night breeze",
+      "low chair",
+      "leaning",
+      "holding glass",
+      "looking away",
+      "contemplative",
+      "quiet",
+      "sliding glass door",
+      "metal railing",
+      "sheer curtain",
+      "wooden floor",
+      "city glow",
+      "indigo night",
+      "warm lamp light",
+      "cool air",
+      "peaceful",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "solitude"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits reclined in a cushioned chair beside an open balcony door, holding a warm ceramic cup and gazing out at the starry night. A compact stool holds a folded dark linen cloth and an open paperback novel nearby. Clutter includes a lamp cord, a small potted herb, and earbuds beside a keychain. A wooden desk glows softly on the left, the metal balcony railing silhouettes the right, and a neat bed recedes behind her. Warm tungsten light meets cool night air as sheer curtains sway, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits leaning on a cushioned low chair by an open balcony door, holding a warm glass tumbler while gazing out at the starry sky. Above her, deep midnight air glitters faintly beyond the glass. To the right, a sliding balcony door reflects soft lamplight above a metal railing and light wooden floor below. Cool starry night contrasts with gentle amber interior glow in a vertical candid angle with shallow depth of field. Delicate stars glimmer weakly above the hazy rooftops, keeping the nighttime atmosphere calm and deeply reflective.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.72
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "an open sliding balcony door with a dark metal railing and starry night sky",
+        "caption": "deep midnight sky dotted with tiny shimmering stars",
         "bbox": [
-          0.06,
-          0.72,
-          0.82,
-          0.98
-        ]
-      },
-      {
-        "caption": "a wooden student desk holding a dim warm lamp and keychain",
-        "bbox": [
-          0.3,
+          0.01,
           0.03,
-          0.86,
-          0.24
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a small round stool supporting a folded dark linen cloth and open book",
+        "caption": "sliding glass balcony door reflecting dim room lamp",
         "bbox": [
-          0.68,
-          0.6,
-          0.94,
-          0.86
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "metal balcony railing silhouetted against soft city glow",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth light wood dormitory floor beneath sheer curtain",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

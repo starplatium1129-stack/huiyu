@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_bed_mating_press_tearful_climax",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1798,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "makina_r18_bed_mating_press_tearful_climax",
     "title": "入巢莳菜 · 深夜卧房的幽微暖光",
@@ -14,12 +14,12 @@
     "category": "私密温存",
     "description": "幽暗静谧的卧室内，墨绿色的军用厚毛毯散乱铺展。完全赤裸的莳菜被雄二将双腿高高抬起、向内折压在大腿根部紧贴着小巧的胸口（折叠对折位）。娇小纤细的身躯被雄二沉重的身躯完全笼罩，雪白平坦的腹部随着粗大肉棒的狂猛捣弄而剧烈起伏凸起轮廓。浅棕双马尾被泪水与汗水沾湿散乱铺在枕上。娇嫩幼小的粉色花核被撞得红肿发烫，内壁贪婪地死死咬住肉棒疯狂吸吮。在极致快感的剧烈冲击下，莳菜眼角滚落快感过载的泪水，娇嫩的小穴深处骤然剧烈痉挛，大股滚烫透明的爱液如喷泉般潮吹失禁而出，溅湿了两人紧密交叠的腹部与床毯。",
     "location": "昏暗静谧散发幽微木香的私密卧房",
-    "action": "安静蜷卧在松软深色被褥间，双手轻攥软枕边角，微阖双眸望向摇曳着暖黄微光的床头小灯，神情安静而温柔",
+    "action": "安静蜷卧在松软深色被褥间，双手轻攥软枕边角，微阖双眸望向摇曳着暖黄微光的床头小灯",
     "timeOfDay": "深夜",
     "lighting": "幽微冷月光透过窗隙在两人交合的肌肤上流淌出如玉的光泽与戏剧性阴影",
-    "camera": "soft intimate low bedside angle across folded linen sheets and warm lamp glow",
+    "camera": "竖屏柔和高低床侧视角抓拍，突出褶皱被褥与暖黄微光",
     "mood": "极乐失控",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -45,35 +45,38 @@
       "from_above"
     ],
     "promptTokens": [
-      "quiet bedroom",
-      "rumpled linen bedding",
-      "reclining on side",
-      "plump cotton pillow",
-      "bedside table lamp",
-      "warm amber glow",
-      "incense dish",
-      "thin rising smoke",
-      "late night stillness",
-      "soft shadows",
-      "drawn heavy curtains",
-      "textured plaster wall",
-      "calm expression",
-      "sideways gaze",
-      "timber bedside table",
-      "soft fabric folds",
-      "intimate sanctuary",
-      "low bedside angle",
-      "subtle rim light",
-      "muted warm palette",
-      "peaceful mood",
-      "soft bokeh background",
-      "gentle contrast",
-      "cozy resting nook",
-      "tactile linen texture",
-      "warm cedar tones",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "lying on side",
+      "curled up",
+      "dark bedding",
+      "pillow",
+      "looking away",
+      "sleepy expression",
+      "dim bedroom",
+      "night",
+      "bedside lamp",
+      "warm glow",
+      "wood paneling",
+      "deep shadows",
+      "linen folds",
+      "diffuser bottle",
+      "nightstand",
+      "quiet atmosphere",
+      "cozy warmth",
+      "cool dark tones",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "candid framing",
+      "soft light",
+      "wooden scent",
+      "restful night"
     ],
-    "promptProse": "She reclines softly on her side across plush rumpled linen bedding inside a quiet, dimly lit bedroom late at night. Her hands rest lightly curled around the soft corner of a plump cotton pillow, breathing calm stillness into the hushed room scented faintly by cedarwood. A small ceramic incense dish releases one whisper-thin wisp of pale smoke near the low timber bedside table, curling lazily past a glowing shaded lamp. Her gaze drifts thoughtfully toward warm amber shadows pooling softly across textured plaster walls and dark drawn window drapes. The low intimate framing prioritizes soft tactile fabric folds, delicate warm-cool shadow transitions, and peaceful sheltered quietude.",
+    "promptProse": "She curls softly sideways among deep plush bedding, gripping a crinkled pillow corner lightly with both hands while gazing drowsily toward the flickering warm halo of a small bedside lamp. Above her, dark grain wood paneling rises quietly into gentle shadow softened by diffused amber light spreading across the ceiling corner. Around the serene room, hushed silence settles deeply over textured dark linen drapes. Across the lower frame edge rest deep folded quilt ridges beside a low wooden nightstand holding a frosted glass diffuser bottle. Warm intimate honey glow offsets cool deep indigo shadows in a tranquil vertical candid perspective featuring creamy shallow depth of field.",
     "negativeTokens": [
       "1boy",
       "lower body",
@@ -86,40 +89,40 @@
       "parted lips"
     ],
     "nsfwProse": "Framed cleanly from the chest up on the wool blanket under soft moonlight.",
-    "animaCaption": "Deep into a quiet night, she curls softly reclined atop layered rumpled bedsheets inside a warm dimly lit bedroom. Both hands gather lightly against a soft down pillow while her calm half-lidded eyes rest on the gentle amber halo of a bedside lamp. A slim trail of fragrant smoke drifts upward from a tiny ceramic incense holder resting beside a wooden tray. Heavy drawn curtains and textured muted plaster walls deepen the peaceful shadows enveloping the low resting nook. Soft intimate framing celebrates quiet warmth, delicate linen creases, and serene late-night sanctuary.",
+    "animaCaption": "She curls peacefully inside soft dark bedding, holding a plump pillow corner lightly between both hands as her gentle drowsy eyes look toward the faint golden bedside lamp. Dark warm-toned cedar wood walls rise overhead into hushed quiet evening shadows. Along the lower mattress edge lie folded dark linen layers next to a small frosted glass diffuser bottle. Warm glowing amber light contrasts cool dark shadows in a restful vertical candid scene with lush shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.27,
-      0.25,
-      0.85,
-      0.69
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "layered rumpled linen sheets and plump cotton pillow",
+        "caption": "shadowed dark wood wall panel",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.96,
-          0.94
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing shaded amber bedside lamp on timber table",
+        "caption": "folded dark linen quilt",
         "bbox": [
-          0.14,
-          0.71,
-          0.56,
-          0.93
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "small ceramic incense dish with delicate smoke trail",
+        "caption": "frosted glass diffuser bottle",
         "bbox": [
-          0.42,
-          0.66,
-          0.56,
-          0.76
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

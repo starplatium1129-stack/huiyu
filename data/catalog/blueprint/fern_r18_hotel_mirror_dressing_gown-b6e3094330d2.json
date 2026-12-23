@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_hotel_mirror_dressing_gown",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 122,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fern_r18_hotel_mirror_dressing_gown",
     "characterId": "fern_frieren",
@@ -22,33 +22,37 @@
       "fogged_mirror",
       "from_behind"
     ],
-    "promptProse": "She sits quietly sideways on a smooth wooden stool beside a lightly fogged tall dressing mirror inside a peaceful hotel room, brushing one fingertip gently across the misty glass edge while looking sideways toward a warm wall lamp. A small ceramic saucer holding a pale hair clip, a neatly folded linen cloth, and a warm glass mug of herbal tea rest quietly on the nearby side stand. Soft steam condensation beads along the lower timber frame above faint reflections on the dark floorboards. Sheer cream window curtains anchor the left wall, while dimmed room shadows and glowing amber bedside lamps blur peacefully inside the fogged mirror on the right background. Warm golden wall sconces balance cool blue twilight corners as subtle vapor lingers softly in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
+    "promptProse": "She sits sideways on a compact turned-wood stool beside a softly steamed vanity mirror, resting one palm lightly against the beveled frame while gazing pensively toward a glowing wall lamp off-camera. Overhead, condensation-softened mirror glass blurs warm golden bulbs into creamy bokeh framed by matte antique bronze trim. Quiet nighttime air fills the small wood-paneled alcove where cool shadowed corners absorb the soft yellow reflection. Below, smooth travertine countertop space supports a folded pale cotton hand towel next to a clean glass scent bottle. Warm honeyed lamp glow meets cool charcoal shadows in a candid vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
-      "leaning slightly",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways",
+      "touching frame",
+      "pensive",
+      "looking away",
       "off-camera gaze",
-      "fogged dressing mirror",
-      "condensation droplets",
-      "wooden mirror frame",
-      "ceramic dish",
-      "hair clip",
-      "folded linen cloth",
-      "warm herbal tea",
-      "side stand",
-      "smooth floorboards",
-      "sheer cream curtains",
-      "amber wall sconces",
-      "blurred mirror reflection",
-      "cool room shadows",
-      "lingering mist",
-      "quiet hotel room",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft lighting",
-      "photo background"
+      "hotel room",
+      "fogged mirror",
+      "bronze trim",
+      "wooden stool",
+      "stone counter",
+      "folded towel",
+      "glass bottle",
+      "wall lamp",
+      "late night",
+      "indoor lighting",
+      "warm honey glow",
+      "cool charcoal shadow",
+      "warm-cool contrast",
+      "side angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet mood"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -61,45 +65,45 @@
     "action": "侧坐在更衣镜前圆木凳上，一手轻扶微雾镜框，侧眸静静望向一旁暖灯",
     "timeOfDay": "night",
     "lighting": "镜前柔和琥珀壁灯穿透薄雾，在深色木框与桌面反射温润微光",
-    "camera": "略高的四分之三广角取景，凸显雾镜质感与静谧夜间氛围",
+    "camera": "竖构图偏侧平拍，人物侧坐中景圆凳旁，上方微雾镜面与暖灯留白，前景桌面虚化",
     "mood": "安宁、柔缓、略带羞怯的深夜私密时刻",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "She sits quietly on a wooden stool beside a lightly fogged dressing mirror, touching the misty glass edge while looking sideways toward a wall lamp. A ceramic dish with a hair clip, a folded linen cloth, and a warm glass tea mug sit on a small stand nearby. Fine condensation droplets cling along the dark wood mirror frame above smooth floorboards. Sheer curtains frame the left side while blurred amber lamps glow dimly across the foggy right mirror pane. Warm golden sconce light contrasts softly with cool room shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "A thoughtful young woman sits sideways on a small wooden stool beside a lightly fogged hotel vanity mirror at night, resting one hand gently on the frame while glancing toward a warm lamp. Misted mirror glass blurs golden bulbs softly inside matte antique bronze framing trim overhead. A folded pale hand towel and glass bottle sit quietly on the stone counter below. Warm honey light contrasts with cool charcoal shadows in a candid vertical angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall lightly fogged mirror in dark wood frame",
+        "caption": "antique bronze mirror trim framing softly fogged golden light bokeh",
         "bbox": [
-          0.1,
-          0.6,
-          0.72,
-          0.94
-        ]
-      },
-      {
-        "caption": "side stand with herbal tea mug and linen cloth",
-        "bbox": [
-          0.6,
-          0.08,
-          0.86,
-          0.3
-        ]
-      },
-      {
-        "caption": "sheer cream curtains catching subtle twilight",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.5,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly folded pale cotton hand towel on smooth stone counter",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "clean minimalist clear glass bottle catching soft warm highlights",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

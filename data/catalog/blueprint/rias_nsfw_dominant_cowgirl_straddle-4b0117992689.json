@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_dominant_cowgirl_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1287,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "rias_nsfw_dominant_cowgirl_straddle",
-    "title": "莉雅丝 · 反客为主的红发女皇骑乘",
+    "title": "莉雅丝 · 深夜卧榻软垫的烛影凝思",
     "category": "主控骑乘",
     "characterId": "rias_gremory",
     "description": "宽敞的卧榻上，莉雅丝浑身泛着晶莹汗珠跨坐在你腰腹之上。她挺直腰背居高临下注视着你，长发如燃烧的赤焰随身体摇曳。双手按在你的胸膛上，主动沉腰主导着韵律。沉甸甸的玉乳随着动作剧烈晃动，粉色乳晕泛着诱人光泽，眼神里既有公爵女皇的傲然，又有彻底沦陷的深情——「今晚……全都要听我的。把你的一切，都尽数交给我吧。」",
     "location": "华丽卧榻深色软垫中央",
-    "action": "全裸跨坐在视角腰间，居高临下主导骑乘，双手按在胸口，长发翻飞胸脯起伏",
+    "action": "优雅跪坐在深色天鹅绒软垫中央，双手轻叠于膝前，微抬下巴望向侧方跳动的烛光",
     "timeOfDay": "深夜",
     "lighting": "柔和氛围壁灯勾勒身段轮廓",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧床头烛台与垂帘层次，浅景深虚化",
     "mood": "女王占有",
     "sceneTags": [
       "bedroom",
@@ -29,26 +29,41 @@
       "sweat",
       "heavy_blush"
     ],
-    "promptProse": "On dark silk sheets in a richly furnished bedroom, a completely nude Rias Gremory rides her partner in dominant cowgirl position with both palms pressed against his chest. Looking down with poised affection as her long crimson hair sweeps back in motion, she glows beneath soft warm wall lamplight in first-person view from below.",
+    "promptProse": "She kneels gracefully on the plush dark cushions at the center of the low platform bed, folding both hands gently in front of her knees while turning her gaze sideways toward flickering candlelight. Deep burgundy velvet drapery falls in soft vertical folds beside carved walnut bedposts catching faint golden highlights. A heavy brass candle holder rests upon the curved marble nightstand next to an unlit glass decanter and folded linen runner. Farther back, cool midnight mist presses against tall leaded glass doors framed by dark stone pilasters and muted wall tapestries. Warm amber candle glow meets cool blue nocturnal window light in a candid wide horizontal shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "hands on another's chest",
-      "looking down",
-      "blush",
-      "bed",
-      "dark silk sheets",
-      "warm wall lamp",
+      "solo",
+      "kneeling",
+      "on bed",
+      "folded hands",
+      "looking away",
+      "looking sideways",
+      "serene expression",
       "night",
-      "from below",
-      "pov",
-      "cowboy shot"
+      "bedroom sanctuary",
+      "dark cushions",
+      "carved bedpost",
+      "velvet curtain",
+      "brass candle holder",
+      "candlelight",
+      "marble nightstand",
+      "leaded glass window",
+      "midnight blue",
+      "amber glow",
+      "warm-cool contrast",
+      "quiet interior",
+      "plush texture",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -72,6 +87,41 @@
       "sweat"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Completely nude on dark silk bedding, she rides astride the viewer with both palms braced firmly against their chest and gazes down with a warm, commanding flush. Soft wall lamplight outlines her silhouette and flowing hair."
+    "animaCaption": "She kneels serenely on plush dark cushions atop the wide platform bed, hands resting gently together near her knees while looking softly toward flickering candlelight to the side. Carved walnut bedposts and flowing dark canopy curtains frame the quiet sanctuary beside a marble nightstand holding a glowing brass candle holder. Cool midnight light filters faintly through distant leaded glass doors across muted stone wall textures. Warm amber flamelight contrasts smoothly with cool blue twilight, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall carved wooden bed canopy post",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "brass candle holder glowing amber flame",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark velvet draped canopy curtain fold",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

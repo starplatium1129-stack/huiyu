@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_puzzle_corner",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2963,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:46.290049700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rosmontis_arknights_puzzle_corner",
     "characterId": "rosmontis_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "桌上的拼图只缺一个角。她找遍盒底，最后发现那块拼图藏在自己的袖口旁。",
     "location": "傍晚柔和灯光的休息室矮桌旁",
-    "action": "跪坐在地垫边缘，低头在散落的拼图碎片间仔细寻找最后一块缺角",
+    "action": "跪坐在地垫边缘，低头在散落的拼图碎片间仔细寻找最后一块缺角。",
     "timeOfDay": "傍晚",
     "lighting": "桌灯暖光",
-    "camera": "wide three-quarter angle across the low table, slight high tilt keeping the puzzle board and her posture clearly framed，横图构图",
+    "camera": "略高斜侧四分之三竖屏构图，清晰纳入拼图板与柔和室内光影。",
     "mood": "投入",
     "sceneTags": [
       "sitting",
@@ -26,41 +26,42 @@
       "warm lamplight",
       "medium shot"
     ],
-    "promptProse": "In a quiet lounge corner bathed in amber dusk light, she kneels beside a low timber table covered by a nearly finished cardboard jigsaw puzzle. Her fingers hover gently over a scattering of loose corner pieces while her gaze stays absorbed in the gap near the bottom right edge. Soft twilight filters through frosted panel windows behind a plush fabric couch, illuminating drifting dust motes and warm grain across the floor mat. Small wooden sorting trays, a ceramic mug, and a folded paper reference sheet frame the foreground with calm everyday clutter. Gentle overhead shadow gradients give the room a peaceful, unhurried evening mood with crisp texture detail across the puzzle board and tabletop.",
-    "animaCaption": "She kneels beside a low timber table in a quiet lounge at dusk, leaning slightly forward over a nearly finished jigsaw puzzle. Her hand brushes loose cardboard pieces while her attention remains fixed on a small missing corner along the puzzle border. Amber twilight enters through frosted windows, casting long soft shadows across the floor mat and nearby cushioned sofa. Sorting trays, a ceramic mug, and a reference sheet rest neatly near the tabletop edge. Warm rim highlights and crisp surface textures establish a calm, intimate atmosphere across the wide framing.",
+    "promptProse": "She kneels quietly along the edge of the soft floor mat, leaning downward to trace loose jigsaw pieces scattered beside a nearly finished puzzle board. High overhead in the calm lounge, a warm pendant lamp spreads amber glow cleanly across matte evening plaster walls. Along the middle right side, a soft cream sofa softens quietly into muted twilight shadow beside neat throw cushions. Lower down near the right corner, the open cardboard puzzle box rests beside scattered pieces resting atop the thick quilted floor mat. Warm golden lamp brightness contrasts softly against cool twilight lounge shadows in a slightly elevated vertical candid framing with gentle shallow depth of field.",
+    "animaCaption": "She kneels gently at the edge of a padded lounge mat during evening hours, searching intently among loose jigsaw pieces for the final missing corner. Overhead, a warm pendant lamp casts golden glow across the quiet wall. To the right, a soft cream sofa sits above an open puzzle box and scattered pieces on the thick floor mat. Cozy amber lamplight balances cool evening shadows in a vertical candid angle with shallow depth of field. Quiet focus settles naturally over the low table, turning the simple pastime into a peaceful evening moment.",
     "promptTokens": [
       "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "lounge",
+      "evening",
       "kneeling",
-      "leaning forward",
-      "looking down",
-      "focused expression",
+      "floor mat",
       "jigsaw puzzle",
       "puzzle pieces",
-      "low wooden table",
-      "floor mat",
-      "sorting tray",
-      "ceramic mug",
-      "reference sheet",
-      "plush sofa",
-      "frosted window",
-      "lounge interior",
-      "amber dusk light",
-      "twilight",
-      "soft shadows",
-      "dust motes",
-      "warm palette",
-      "wood grain",
-      "wide angle",
-      "three-quarter view",
+      "searching",
+      "looking down",
+      "focused",
+      "quiet",
+      "pendant lamp",
+      "warm light",
+      "cream sofa",
+      "puzzle box",
+      "low table",
+      "scattered pieces",
+      "cozy",
+      "cool shadows",
+      "amber glow",
+      "high angle",
+      "candid",
       "shallow depth of field",
-      "high detail",
-      "calm atmosphere",
-      "ambient lighting",
-      "subtle rim light",
-      "quiet corner"
+      "indoors",
+      "relaxed",
+      "home"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "jigsaw puzzle",
+        "caption": "warm ceiling pendant lamp glowing over quiet lounge wall",
         "bbox": [
-          0.56,
-          0.38,
-          0.86,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "low wooden table",
+        "caption": "soft cream lounge sofa illuminated by golden dusk light",
         "bbox": [
-          0.52,
-          0.28,
-          0.94,
-          0.86
-        ]
-      },
-      {
-        "caption": "ceramic mug",
-        "bbox": [
-          0.44,
+          0.21,
           0.72,
-          0.58,
-          0.82
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small cardboard puzzle box resting beside low table",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "thick quilted floor mat strewn with scattered jigsaw pieces",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

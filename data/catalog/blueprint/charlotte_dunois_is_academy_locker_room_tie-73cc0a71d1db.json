@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_is_academy_locker_room_tie",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2734,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "charlotte_dunois_is_academy_locker_room_tie",
     "characterId": "charlotte_dunois",
@@ -77,37 +77,37 @@
       {
         "caption": "polished wooden locker room bench",
         "bbox": [
-          0.64,
-          0.04,
-          0.96,
-          0.94
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "rows of brushed metal lockers with open doors",
         "bbox": [
-          0.06,
-          0.04,
-          0.64,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "louvered window casting striped afternoon light",
         "bbox": [
-          0.04,
-          0.68,
-          0.56,
-          0.96
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "canvas gym bag resting along bench corner",
         "bbox": [
-          0.56,
-          0.68,
-          0.84,
-          0.9
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

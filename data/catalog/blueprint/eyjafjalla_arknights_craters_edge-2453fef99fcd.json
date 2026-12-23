@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_craters_edge",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 547,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "蹲在火山口边缘的平缓玄武岩上，一手拿着地质锤轻敲岩石样本，另一手稳住装有标贴的玻璃样本管，低头仔细观察。",
     "camera": "略高斜侧广角构图，兼顾脚下采样细节与远处壮阔火山口。",
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "canvas sample satchel with glass vials and compass on stone",
+        "caption": "canvas sample satchel with glass vials on stone",
         "bbox": [
           0.62,
           0.63,

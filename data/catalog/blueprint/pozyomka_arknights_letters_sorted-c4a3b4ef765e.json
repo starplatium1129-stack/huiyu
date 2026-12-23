@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_letters_sorted",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2932,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pozyomka_arknights_letters_sorted",
     "characterId": "pozyomka_arknights",
@@ -12,11 +12,11 @@
     "title": "鸿雪 · 寄往远方的信",
     "category": "泰拉日常",
     "description": "桌上有几封写给旧友的信。她逐一核对收件人，把不同颜色的书签夹进去，最后才封好信口。",
-    "location": "书桌旁",
-    "action": "把信件装入不同信封",
+    "location": "傍晚橘光照入的原木书桌旁",
+    "action": "傍晚时分，她坐在书桌前，双手轻巧地把叠齐的信纸装入素色信封，眼神微垂带着一丝温柔期盼",
     "timeOfDay": "傍晚",
     "lighting": "桌灯暖光",
-    "camera": "中近景，信纸和信封同框",
+    "camera": "竖构图微俯侧拍，夕阳暖橙余晖与室内淡青阴影交织，浅景深",
     "mood": "温暖",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,92 @@
       "lamplight",
       "medium close-up"
     ],
-    "promptProse": "Seated at a grand mahogany writing desk in a private study at night, Pozyomka arranges handwritten correspondence and wax-sealed parchment envelopes into categorized wooden sorting trays. The warm amber pool of a classic brass banker's lamp illuminates an ornate glass inkpot, sealing wax sticks, and her fluffy Lupo ears perked with gentle reflection.",
-    "animaCaption": "Sorting handwritten letters at her mahogany desk at dusk, she tucks colored bookmarks inside and slides each into its sealed envelope. Warm amber light from a brass desk lamp softens her poised expression.",
+    "promptProse": "She sits comfortably at the wooden writing table sliding a neatly folded cream letter sheet carefully inside an open envelope held gently between both hands, her calm gaze directed softly downward. Overhead, parted pale curtains reveal warm orange twilight stretching across fading afternoon sky. Along the right edge sits a shallow wooden tray holding tidy stacks of blank envelopes above a heavy brass sealing stamp parked securely on the blotter. Across the lower surface, polished walnut tabletop grain catches bright slanted golden beams fading toward soft shadow. Warm amber dusk glow balances cool blue indoor shadow in a heartfelt candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits quietly at a warm wooden desk at sunset, carefully tucking folded letter paper into an envelope with a soft downward gaze and gentle smile. Overhead, parted curtains show soft orange evening sky outside. Along the right edge rest tidy stacks of cream envelopes beside a small brass seal stamp. Golden sunset light washes across polished walnut grain contrasting cool shadows in a nostalgic candid vertical shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "wooden desk",
-      "letter",
+      "holding letter",
       "envelope",
-      "bookmark",
-      "wax seal",
-      "inkwell",
-      "desk lamp",
+      "looking down",
       "gentle smile",
-      "indoors",
+      "nostalgic",
       "evening",
-      "lamplight",
-      "upper body",
-      "three-quarter view"
+      "sunset",
+      "indoors",
+      "writing desk",
+      "walnut wood",
+      "stationery",
+      "wax seal",
+      "brass stamp",
+      "curtains",
+      "golden hour",
+      "warm sunset",
+      "cool shadows",
+      "quiet evening",
+      "cozy",
+      "peaceful mood",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "soft focus",
+      "natural color",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm sunset sky framed gently beyond pale parted window drapes",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "neatly stacked cream envelopes tied upright in a corner tray",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "vintage brass wax seal stamp parked upright beside ink bottle",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth walnut desk corner bathed in angled golden evening glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

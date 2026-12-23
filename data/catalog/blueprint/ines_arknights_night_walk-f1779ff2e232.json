@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_night_walk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2872,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ines_arknights_night_walk",
     "characterId": "ines_arknights",
     "outfitId": "under_flaming_dome",
-    "title": "伊内丝 · 回程的路灯",
+    "title": "伊内丝 · 归途路灯下的短暂停歇",
     "category": "泰拉日常",
     "description": "夜里街上人很少。她走在靠外的一侧，听完你说的事后只答了一句“我知道了”，脚步却放慢了些。",
-    "location": "安静街道",
-    "action": "沿着路灯下的人行道慢行",
+    "location": "夜晚静谧街角暖黄路灯下的石砖人行道",
+    "action": "半倚在路边低矮铁艺护栏旁微微屈膝，双手自然垂搭栏杆顶部金属面，侧眸望向寂静长街远处",
     "timeOfDay": "夜晚",
     "lighting": "街灯与路面反光",
-    "camera": "全身，街道延伸至背景",
+    "camera": "竖构图偏右纵深构图，左侧虚化暖光街灯与湿润路面，浅景深突出侧颜",
     "mood": "沉静",
     "sceneTags": [
       "walking",
@@ -25,27 +25,91 @@
       "night",
       "full body"
     ],
-    "promptProse": "Strolling along a quiet urban sidewalk late at night, Ines walks with a steady, graceful pace under the warm, rhythmic glow of glowing streetlights. The damp, dark asphalt of the street reflects the amber halos of the lights, while quiet city storefronts, locked bicycle racks, and the distant, twinkling city skyline create a calm, atmospheric nighttime mood.",
-    "animaCaption": "Strolling calmly along a quiet night sidewalk, she moves through pools of amber streetlamp light mirrored across damp dark asphalt. Quiet storefronts and distant twinkling skyline lights frame her unhurried late-night walk.",
+    "promptProse": "She leans sideways against a low wrought-iron sidewalk railing with one knee relaxed, resting both palms gently along the cool metal rail as her gaze follows the quiet lane into the night distance. High overhead, slender dark tree branches arch smoothly beneath the glowing sodium halo of a streetlamp. To the left, a painted steel lamppost casts soft amber luminance down across matte red brick storefronts. Below along the stone walkway, slightly damp flagstones catch muted reflections of silver twilight overhead. Warm amber streetlight pools contrast against deep indigo night shadows in quiet vertical framing with shallow depth of field.",
+    "animaCaption": "Along a peaceful city sidewalk late at night, she rests lightly against a low dark iron railing, hands balanced softly on the cold bar while gazing thoughtfully down the quiet street. Slender tree branches stretch across the upper night sky. To the left, a tall warm streetlamp illuminates damp brick walls beside a neat curbstone, leading down to reflective stone paving below. Warm amber streetlight balances deep cool indigo shadows in candid vertical framing with shallow depth of field.",
     "promptTokens": [
-      "walking",
-      "night walk",
-      "quiet urban sidewalk",
-      "rhythmic streetlights",
-      "damp dark asphalt",
-      "light reflections",
-      "twinkling city skyline",
-      "calm atmospheric mood",
-      "night",
-      "full body"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "leaning",
+      "night street",
+      "streetlamp",
+      "iron railing",
+      "off-camera gaze",
+      "quiet mood",
+      "damp pavement",
+      "warm amber glow",
+      "cool indigo night",
+      "candid portrait",
+      "outdoor",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender dark tree branches silhouetted against night sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "warm glowing wrought-iron streetlamp pole beside brick",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low concrete curb planter with neatly trimmed shrubs",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "damp stone sidewalk flagstones reflecting soft amber light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

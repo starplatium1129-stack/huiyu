@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1424,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "侧卧趴在柔软薄被褥上双手轻揽抱枕，眼神悄悄转向木格纸门外寂静的暗色走廊",
     "adult": true,
     "animaStyleHint": "",
-    "camera": "略高侧角宽幅取景，紧凑私密空间展现真实生活感",
+    "camera": "略高侧角竖屏抓拍，紧凑私密空间展现真实生活感",
     "category": "私密自持",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -27,36 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_camisole",
-    "promptProse": "She lies comfortably sideways across a thin folded futon laid over compact tatami mats in a quiet narrow partition room, looking attentively away toward the shadowed sliding door while hugging a soft cotton pillow tightly against her arms. A compact plastic desk lamp glows warmly beside an open school notebook, a small alarm clock, and a neat mug on a low shelf. Tangled headphone cords, scattered hair ties, and faint creases along the thin quilt clutter the modest bedside corner. A thin crack of cool hallway light outlines the right wooden door frame, while neatly stacked textbooks line the tight left wall. Warm amber bedside glow balances cool charcoal room shadows as dust drifts lazily in still night air, shot from a slightly elevated candid wide angle.",
+    "promptProse": "She lies quietly on her stomach atop thin soft futon bedding clutching a plump pillow snugly in both arms, directing a watchful curious sideways glance toward dark silent corridor doors off-camera. Above her glow dim wooden-latticed paper sliding doors revealing faint cool midnight stillness beyond the bedroom. In the lower left rests an open paperback novel beside a tiny clipped reading light casting a quiet honey glow. Across the lower right ripple neat pale beige cotton quilt folds bordering finely woven rush tatami edges. Warm tiny reading-light amber balances cool darkened hallway blues in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "lying sideways",
+      "1girl",
+      "solo",
+      "lying prone",
       "hugging pillow",
-      "looking away",
-      "off-camera gaze",
-      "thin folded futon",
-      "tatami mats",
-      "narrow room",
-      "cotton pillow",
-      "plastic desk lamp",
-      "open notebook",
-      "small alarm clock",
-      "ceramic mug",
-      "headphone cords",
-      "hair ties",
-      "quilt creases",
-      "sliding wooden door",
-      "stacked textbooks",
-      "warm amber glow",
-      "cool charcoal shadows",
-      "hallway light crack",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "quiet modest interior",
+      "curious glance",
+      "looking sideways",
+      "compact tatami nook",
+      "late night",
+      "wooden lattice doors",
+      "shoji screen",
+      "paperback novel",
+      "clip reading light",
+      "warm honey glow",
+      "beige cotton quilt",
+      "woven rush tatami",
+      "dark hallway",
+      "cool shadow blue",
+      "quiet home",
+      "cozy alcove",
+      "alert expression",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
       "photo background",
-      "late night calm"
+      "blurred background",
+      "ambient light",
+      "natural grain",
+      "lived-in room",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "adult",
@@ -71,39 +75,39 @@
     ],
     "timeOfDay": "night",
     "title": "白银圭 · 隔间榻榻米的深夜读书角",
-    "animaCaption": "She lies sideways on a thin futon over compact tatami mats in a narrow room, looking away toward the sliding door while hugging a soft cotton pillow. A small glowing desk lamp sits beside an open notebook, clock, and mug. Headphone cords, hair ties, and quilt creases clutter the modest bedside corner. A slim crack of hallway light edges the right door while textbooks stack left. Warm amber lamp glow contrasts cool charcoal shadows in still night air, captured in an elevated candid wide shot.",
+    "animaCaption": "Resting quietly on her stomach across neat futon bedding late at night, she hugs a soft pillow closely while glancing cautiously toward shadowed sliding doors outside. Dim latticed paper doors separate the cozy nook from cold dark hallway stillness overhead. An open paperback and tiny clip light anchor the lower left beside pale beige quilt folds. Hushed amber reading light offsets cool corridor shadows inside a snug vertical candid view using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "compact glowing desk lamp beside an open notebook and alarm clock",
+        "caption": "dim wooden-latticed shoji doors sealing off quiet dark corridor stillness",
         "bbox": [
-          0.46,
-          0.06,
-          0.78,
-          0.26
-        ]
-      },
-      {
-        "caption": "neat vertical stacks of worn school textbooks against left wall",
-        "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.48,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "narrow sliding wooden door leaking a cool vertical crack of light",
+        "caption": "an open paperback novel lit softly by a tiny clip lamp",
         "bbox": [
-          0.1,
-          0.74,
-          0.82,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "pale beige cotton quilt folds bordering finely woven rush tatami mats",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

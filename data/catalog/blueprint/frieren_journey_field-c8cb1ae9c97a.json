@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "frieren_journey_field",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 107,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "frieren_journey_field",
     "title": "芙莉莲 · 旷野旅途·苍月草的花海",
     "category": "奇幻",
     "characterId": "frieren",
     "description": "傍晚，中央诸国的缓坡铺满蔚蓝苍月草，近处的大朵蓝花虚化，花海沿窄径渐渐退向低低的地平线，上方展开带有薄云的蓝紫天空。镜头从花丛高度望向芙莉莲的背影，她手持法杖回首看向画面外的同行者，神情平静；法杖斜穿画面下方，银白双马尾和白金短斗篷随风向左扬起。右后方的低位暖光勾亮发丝和斗篷，近侧阴影映着天空与花海的冷蓝色——「精灵的时间很长，人类的一生很短。但既然答应了陪你同行，无论接下来走多久，我都会记着这段旅程。」",
-    "location": "中央诸国蔚蓝花田",
-    "action": "在花间窄径上回首望向画外同行者，法杖斜持于身后并穿过画面下方，双马尾和短斗篷随风向左扬起",
+    "location": "中央诸国广袤的蔚蓝苍月草花田",
+    "action": "在蔚蓝花间窄径上放缓脚步轻盈回首，单手斜扶稳固的木质法杖柄端，神情淡然柔和望向画外",
     "timeOfDay": "傍晚",
     "lighting": "右后方地平线附近的低位暖光勾亮银发、白金短斗篷与花瓣；人物近侧和近处花丛保留冷蓝色阴影",
-    "camera": "cowboy shot, low angle, back view",
+    "camera": "横向宽幅旷野构图，傍晚暖金落日余晖与蔚蓝花海冷调对撞，远山云层柔焦虚化",
     "mood": "史诗而宁静",
     "sceneTags": [
       "flower_field",
@@ -30,35 +30,81 @@
       "low_angle",
       "cowboy_shot"
     ],
-    "promptProse": "Seen from behind at flower height, she fills the frame from head to mid-thigh and looks back calmly toward her unseen companion, holding her staff diagonally across the lower frame. Her silver twintails and short capelet stream to the left. Large blurred blue flowers overlap the foreground; smaller blossoms recede along the path to a low horizon beneath a broad blue-violet sky with thin clouds. Low warm light from behind her right shoulder rims her hair, gold-edged capelet and petals, while cool blue light fills her near-side shadows and the shaded flowers.",
+    "promptProse": "She slows mid-step along the curving dirt track through blue wildflowers and looks calmly back over her shoulder, resting her slender hand steadily around the polished wooden grip of her angled staff while her serene gaze reaches off-frame. Dense swaying stems of pale cobalt blooms brush lightly along the weathered footpath dotted with tiny smooth pebbles. Across the rolling windswept meadow, gentle ridges of blue blossoms climb smoothly toward scattered mossy rocks under drifting evening breeze. On the distant horizon, low pastel mountain silhouettes dissolve softly into amber twilight clouds fading upward into calm slate blue. Warm low sunset glow highlights her quiet profile against cool azure field shadows, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "holding staff",
-      "looking back",
-      "blue flowers",
-      "flower field",
-      "path",
-      "wind",
-      "evening",
-      "sky",
-      "clouds",
-      "depth of field",
-      "cowboy shot",
-      "from below",
-      "from behind",
+      "turning back",
+      "looking over shoulder",
+      "looking away",
+      "gaze away",
+      "holding wooden staff",
       "calm expression",
-      "backlighting",
-      "blue fill light",
-      "foreground flowers"
+      "gentle gaze",
+      "blue flower field",
+      "cobalt wildflowers",
+      "dirt footpath",
+      "rolling meadow",
+      "mossy boulders",
+      "distant mountains",
+      "evening breeze",
+      "sunset sky",
+      "amber dusk clouds",
+      "twilight",
+      "warm golden light",
+      "cool blue field",
+      "warm-cool contrast",
+      "fantasy landscape",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "expansive horizon"
     ],
     "negativeTokens": [
       "barren landscape",
       "dry grass",
       "desert"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "travel_clothes",
-    "animaCaption": "Her staff crosses the lower frame while her hair and cape stream left."
+    "animaCaption": "She pauses gently on a narrow dirt track amid blue wildflowers and turns serenely over her shoulder, steadying her angled wooden staff with one calm hand while gazing off-frame. Layered fields of cobalt blossoms ripple across the open meadow flanking the smooth worn path. Mossy stones dot the rolling hillside rising quietly beneath a drifting twilight breeze. Far pastel mountain ridges fade softly under glowing amber dusk clouds and cool blue sky. Warm sunset light balances gracefully against cool flower shadows in candid horizontal framing with gentle bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "swaying cobalt wildflower cluster",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered dirt meadow footpath",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant pastel twilight mountain ridge",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

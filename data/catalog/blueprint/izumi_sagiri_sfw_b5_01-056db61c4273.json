@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1523,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_01",
     "title": "和泉纱雾 · 被炉桌前的绘图午后",
@@ -84,28 +84,28 @@
       {
         "caption": "tilted pen display tablet glowing softly on low wooden table",
         "bbox": [
-          0.58,
-          0.14,
-          0.88,
-          0.54
+          0.62,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "packed wooden bookshelf lined with reference books",
         "bbox": [
-          0.1,
-          0.04,
-          0.66,
-          0.24
+          0.24,
+          0.01,
+          0.6,
+          0.26
         ]
       },
       {
         "caption": "sheer curtained window diffusing bright afternoon daylight",
         "bbox": [
-          0.1,
+          0.24,
           0.74,
-          0.72,
-          0.96
+          0.6,
+          0.99
         ]
       }
     ]

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_r18_bed_sword",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 544,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "侧卧榻上，剑搁在枕边",
+    "action": "侧卧在整洁深色寝具上，一手轻托下颌，另一手松松搭着榻边横放的古朴剑柄，目光平静望向窗外微弱城市夜光",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, from above",
+    "camera": "竖幅贴近静谧构图，冷青窗光与昏黄床头壁灯柔和对照，浅景深虚化",
     "category": "成人",
     "characterId": "chen_arknights",
     "description": "卧房大床上，侧卧在床铺上的陈已褪去轻薄内衣，赤霄古剑静静横放在枕边。她将手掌轻轻覆在你的手背上，平日严厉的眼眸中满是脉脉温情——「有你在身边的时候，这柄剑才能真正安稳地收在鞘中……今夜，就让我好好依靠你一次吧。」",
     "id": "chen_arknights_r18_bed_sword",
     "kreaStyleHint": "",
     "lighting": "dim bedside lamp",
-    "location": "龙门近卫局宿舍",
+    "location": "安静简朴的宿舍木榻旁",
     "mood": "柔韧相伴",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -26,22 +26,41 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She lies on her side with one hand over the viewer's hand on the sheet. Her sheathed sword rests beside the pillow, separate from her body. The bedside lamp lights her softened expression and the sword fittings.",
+    "promptProse": "She reclines sideways atop the neat mattress, propping her chin lazily on one palm while her free hand rests lightly beside a dark hilt laid firmly along the edge as she gazes peacefully off-frame. Above the headboard, a minimal dark metal wall sconce radiates muted amber light across smooth matte concrete. Along the lower left, a dark lacquered scabbard lies flat and stable along the inner timber rail beneath soft warm reflections. At the lower right, a neatly folded charcoal linen cushion catches cool slate-blue window haze drifting quietly into the room. Subtle golden sconce glow balances chilly midnight blue shadows across smooth wood surfaces, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "bedroom",
-      "nude",
-      "sheathed sword",
-      "lying",
-      "on side",
-      "holding hands",
-      "pillow",
-      "night",
-      "lying on side",
-      "hand on hand",
-      "bedside lamp",
-      "gentle expression"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "reclining",
+      "side lying",
+      "hand under chin",
+      "off-frame gaze",
+      "calm expression",
+      "resting hand",
+      "dark hilt",
+      "lacquered scabbard",
+      "wall sconce",
+      "charcoal cushion",
+      "dorm bedroom",
+      "midnight",
+      "amber glow",
+      "slate blue light",
+      "warm-cool contrast",
+      "quiet room",
+      "minimalist interior",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "restful mood",
+      "soft shadows",
+      "smooth wood",
+      "nighttime",
+      "stillness",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -51,7 +70,42 @@
       "lamp"
     ],
     "timeOfDay": "深夜",
-    "title": "陈 · 床边赤霄",
-    "animaCaption": "The sheathed sword rests beside the pillow, separate from her body."
+    "title": "陈 · 榻边横刃的深夜小憩",
+    "animaCaption": "She reclines sideways on neat dark bedding late at night, resting her chin comfortably on one hand while her other fingers linger near a dark sword hilt resting along the bedside edge as she looks peacefully off-frame. Above, a small metal wall sconce casts soft amber light. Below left, a dark lacquered scabbard lies flat on the rail; below right, a charcoal cushion absorbs cool midnight light. Warm-cool tones balance quietly in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimal dark metal wall sconce glowing softly",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark lacquered blade scabbard resting flat parallel",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded charcoal linen cushion catching cool sheen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

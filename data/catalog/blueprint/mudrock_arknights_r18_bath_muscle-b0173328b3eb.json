@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_bath_muscle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 583,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单膝跪在石池边缘，一手提着木水桶，低头注视水流落入石槽",
     "adult": true,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "frosted industrial window and steamy steel pipes",
+        "caption": "frosted industrial window",
         "bbox": [
           0.09,
           0.68,

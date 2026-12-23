@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_night_story",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 452,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "emilia_rezero_r18_night_story",
     "title": "爱蜜莉雅 · 睡前童话",
     "category": "成人",
     "characterId": "emilia_rezero",
     "description": "深夜昏黄的床头灯下，爱蜜莉雅只着薄透睡衣趴在松软的大枕头上翻看童话书，雪白的双足在半空中轻轻晃动。她转过脸拉了拉被角——「昴，这本书里的故事有些地方我看不懂……可以躺到我身边，亲自念给我听吗？」",
-    "location": "王城寝宫",
-    "action": "深夜趴在松软大枕头上看童话书，双足轻晃",
+    "location": "典雅宁静的王城寝宫床畔",
+    "action": "趴坐在松软蓬松的大白枕上，双手轻轻压着摊开的厚皮面童话绘本页角，微微晃动小腿低头沉醉阅读，唇角满含纯真温柔笑意",
     "timeOfDay": "深夜",
     "lighting": "warm bedside-lamp light across the book, pillow and near blanket folds",
-    "camera": "cozy slightly high three-quarter side full-body bedside angle framing prone posture, kicked-up feet, open storybook, and sheer white nightgown",
+    "camera": "竖幅温馨偏侧构图，暖橘壁灯辉光与窗外清澈星夜蓝光交错，浅景深虚化",
     "mood": "纯真温存",
     "sceneTags": [
       "royal_bedroom",
@@ -30,31 +30,42 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a cozy slightly elevated three-quarter side full-body perspective beside her lamplit royal bed, adult Emilia lounges on her stomach atop soft pillows in a translucent white nightgown holding a storybook open while tugging the blanket toward the viewer.",
+    "promptProse": "She sprawls happily across a plump ivory pillow, anchoring an open leather-bound storybook flat beneath her palms while gazing warmly downward at quiet illustrated pages with an innocent gentle smile. Overhead, a carved pale wooden bed canopy glows gently inside warm hushed bedroom shadows. Along the left flank, a tall arched stone window glimmers cool starry blue directly above a small brass candle holder sitting steadily on the sill. Across the lower edge, smooth fluffy ivory bedding stretches peacefully beneath soft mingled lamplight and faint lunar reflections. Cozy golden candlelight contrasts harmoniously against crisp midnight sapphire sky tones, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "lying on stomach",
+      "reading",
+      "looking down",
+      "gentle smile",
+      "open storybook",
+      "leather book",
+      "ivory pillow",
+      "bed canopy",
+      "arched window",
+      "starry night",
+      "brass candle holder",
+      "white bedding",
+      "royal bedroom",
+      "midnight",
+      "warm candlelight",
+      "sapphire moonlight",
+      "warm-cool contrast",
+      "cozy mood",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "peaceful atmosphere",
+      "innocent expression",
+      "soft light",
+      "fairy tale vibe",
       "1girl",
       "solo",
-      "adult",
-      "sheer white nightgown",
-      "on stomach",
-      "on bed",
-      "feet up",
-      "reading",
-      "book",
-      "night",
-      "lamplight",
-      "holding book",
-      "pillow",
-      "pulling blanket",
-      "from side",
-      "side view",
-      "slightly high angle",
-      "three-quarter view",
-      "full body",
-      "depth of field"
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -63,6 +74,50 @@
     "adultArtistHint": "@anmi",
     "outfitId": "sheer_nightgown",
     "sampleRating": "R15",
-    "animaCaption": "Seen from a cozy slightly elevated three-quarter side full-body angle under warm bedside lamplight, adult Emilia lies on her stomach in a sheer white nightgown with bare feet kicked up holding an open storybook while tugging the blanket edge invitingly."
+    "animaCaption": "She lies cheerfully on her stomach across plump ivory pillows at bedtime, steadying an open leather-bound storybook beneath her palms while reading downward with a warm gentle smile. Above curves a pale carved bed canopy in golden haze. To the left, a tall arched window glows starry blue above a small brass candle holder. Soft white bedding anchors the foreground, balancing amber candlelight against cool midnight blue in vertical candid framing with shallow depth of field and softly blurred background details.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved pale wooden bed canopy catching warm light",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall arched stone window glowing pale starry blue",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small brass candle holder resting safely on ledge",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "fluffy ivory mattress edge smoothed neatly across",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

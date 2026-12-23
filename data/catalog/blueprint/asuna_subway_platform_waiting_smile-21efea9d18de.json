@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuna_subway_platform_waiting_smile",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 939,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "轻坐在现代地铁站台的候车长椅上，双手优雅交叠于膝侧，偏头望向远处闪烁着微光的列车轨道。",
-    "camera": "沿站台安全黄线透视方向斜侧抓拍，带出深邃轨道与现代建筑线条。",
+    "camera": "竖幅都会站台人像构图，略偏左侧的平视中近景，利用延伸灯带与轨道纵深营造通透浅景深。",
     "category": "城市街头",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -20,36 +20,39 @@
     "mood": "明快、灵动、安心、夜归都会",
     "negativeTokens": [],
     "outfitId": "casual_sweater",
-    "promptProse": "She sits lightly on the edge of a sleek stainless platform bench inside a spotless modern subway station, hands folded comfortably at her side while looking sideways down the gleaming tracks for an approaching train. A neat yellow tactile warning strip, a glass transit map kiosk, and a small paper takeaway bag rest nearby in the foreground. Urban station details include faint reflections on scuffed granite tiles, small glowing directional floor arrows, and a fluttering paper poster inside a lit wall frame. To the left glass platform safety doors mirror overhead light strips, to the right polished concrete columns march into tunnel darkness, and luminous overhead signage stretches deep into the background. Cool fluorescent platform glow blends with warm amber approach lights as gentle tunnel breeze sweeps loose dust along the floor, captured from a candid angled perspective.",
+    "promptProse": "She sits gracefully on a modern subway platform bench with both hands neatly folded near her lap, tilting her head gently sideways off-camera toward faint approaching headlights glowing softly down the track. High overhead, clean recessed linear ceiling lights stretch away in crisp geometric symmetry across the bright metropolitan station hall. Along the left side, sleek dark tiled walls recede toward the luminous tunnel mouth above brushed stainless safety screen panels reflecting passing amber bokeh. Across the lower foreground, speckled granite station flooring grounds the scene alongside a vivid yellow tactile warning strip lining the clean walkway. Cool crisp fluorescent station light balances subtle warm headlight reflections, captured from a candid vertical oblique angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on platform bench",
+      "1girl",
+      "solo",
+      "sitting",
+      "folded hands",
+      "looking sideways",
       "off-camera gaze",
-      "looking down tracks",
-      "modern subway station",
-      "stainless bench",
-      "yellow tactile strip",
-      "glass map kiosk",
-      "paper takeaway bag",
-      "granite station tiles",
-      "floor directional arrows",
-      "lit wall posters",
-      "glass safety doors",
-      "concrete columns",
-      "deep subway tunnel",
-      "overhead light strips",
-      "luminous station signs",
-      "warm approach light",
-      "cool fluorescent glow",
-      "tunnel breeze",
-      "sleek reflections",
-      "calm urban night",
-      "candid angled framing",
-      "strong leading lines",
+      "subway platform",
+      "night",
+      "waiting bench",
+      "ceiling lights",
+      "linear fixtures",
+      "tunnel wall",
+      "distant headlight",
+      "safety screen",
+      "stainless panel",
+      "granite floor",
+      "tactile strip",
+      "urban evening",
+      "cool fluorescent light",
+      "warm amber reflection",
+      "oblique angle",
+      "candid realism",
+      "portrait framing",
+      "clean architecture",
       "shallow depth of field",
-      "clean modern city",
-      "photo background"
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "subway",
       "train_station",
@@ -65,39 +68,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "一之濑明日奈 · 都会站台的晚风微候",
-    "animaCaption": "She sits on a sleek stainless bench in a clean modern subway station, looking sideways down the tracks for an approaching train. A yellow tactile strip, map kiosk, and paper takeaway bag sit nearby. Tile reflections, glowing floor arrows, and wall posters add urban authenticity. Glass safety doors line the left, concrete columns run right, and lit signage recedes down the tunnel. Cool platform lights meet warm amber tunnel glow in a candid angled shot.",
+    "animaCaption": "Framed vertically along a clean metropolitan subway platform, she sits gracefully on a waiting bench with folded hands, glancing softly sideways off-camera toward distant glowing train tracks. Linear ceiling fixtures stretch crisply overhead in luminous perspective across the spotless station hall. To the left, dark tiled tunnel walls frame distant amber glow above brushed stainless safety screen doors. Speckled granite flooring and a yellow tactile strip anchor the lower edge, pairing crisp cool overhead light with faint warm headlight bounce in shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glass platform safety doors reflecting white overhead light strips",
+        "caption": "recessed cool linear ceiling lights curving smoothly down subway platform",
         "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.78,
-          0.3
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "stainless waiting bench and paper takeaway bag in foreground",
+        "caption": "dark tiled tunnel wall framing softly blurred distant headlight glow",
         "bbox": [
-          0.6,
-          0.36,
-          0.9,
-          0.72
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "illuminated transit map kiosk beside concrete column on right",
+        "caption": "brushed stainless platform safety screen panel catching subtle reflection",
         "bbox": [
-          0.16,
-          0.72,
-          0.74,
-          0.95
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "speckled granite station flooring crossed by bright yellow tactile strip",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

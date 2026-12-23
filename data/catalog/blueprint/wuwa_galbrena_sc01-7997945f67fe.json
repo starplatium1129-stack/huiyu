@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc01",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3801,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单膝蹲踞在雨后钟楼女儿墙内侧，低头检查充盈幽蓝魔焰的猎魔手枪弹匣",
     "adult": false,
@@ -80,34 +80,34 @@
       0.09,
       0.44,
       0.98,
-      0.88
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Spare silver pistol magazine, open leather ammo pouch, and scratched metal lighter on rain-wet stone masonry.",
+        "caption": "Spare silver pistol magazine.",
         "bbox": [
-          0.64,
-          0.12,
-          0.94,
-          0.44
+          0.51,
+          0.01,
+          0.97,
+          0.42
         ]
       },
       {
         "caption": "Giant weathered bronze clockwork gears looming inside the shadowed stone tower interior on the right.",
         "bbox": [
-          0.06,
-          0.72,
-          0.72,
+          0.03,
+          0.8,
+          0.49,
           0.99
         ]
       },
       {
-        "caption": "Blurred rain-misted city skyscrapers and glowing magenta-cyan neon signage far below the left battlement.",
+        "caption": "Blurred rain-misted city skyscrapers.",
         "bbox": [
-          0.1,
-          0.02,
-          0.64,
-          0.36
+          0.03,
+          0.01,
+          0.49,
+          0.42
         ]
       }
     ]

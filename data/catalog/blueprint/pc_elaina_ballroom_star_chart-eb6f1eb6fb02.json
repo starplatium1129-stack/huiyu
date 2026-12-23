@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_elaina_ballroom_star_chart",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3917,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_elaina_ballroom_star_chart",
     "characterId": "elaina",
@@ -78,28 +78,28 @@
       {
         "caption": "spread parchment star chart resting flat on the stone balustrade",
         "bbox": [
-          0.54,
-          0.34,
-          0.78,
-          0.76
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall arched ballroom doors spilling warm golden chandelier light",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.28
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
         "caption": "distant valley town lights sparkling beneath starry indigo sky",
         "bbox": [
-          0.04,
-          0.62,
+          0.18,
+          0.64,
           0.56,
-          0.98
+          0.99
         ]
       }
     ]

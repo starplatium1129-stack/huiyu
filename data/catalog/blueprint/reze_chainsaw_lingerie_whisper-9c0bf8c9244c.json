@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_chainsaw_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3260,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reze_chainsaw_lingerie_whisper",
     "characterId": "reze_chainsaw",
@@ -14,7 +14,7 @@
     "location": "老旧公寓高层露台窗台，远处夜空中依稀绽放着夏日祭典的绚烂花火",
     "timeOfDay": "夏夜花火大会的终章",
     "lighting": "远处花火转瞬即逝的橙金与玫红闪光掠过轮廓，与室内幽蓝昏暗的夜影形成强烈反差",
-    "camera": "略低角度的斜侧广角抓拍，利用前景窗框营造偷窥般的电影景深层次",
+    "camera": "微低角度斜侧竖屏抓拍，借前景窗框构出幽深电影景深层次，浅景深",
     "mood": "慵懒、危险而浪漫的夏夜余温",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夏夜祭典的尾声，她侧坐在老旧公寓高层的露台窗台上，一手轻扶斑驳的水泥窗沿，偏头望向远处夜空中缓缓散开的彩色花火余烬。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,37 +40,38 @@
       "side_view"
     ],
     "promptTokens": [
-      "perching on window ledge",
+      "1girl",
+      "solo",
+      "sitting",
+      "window ledge",
+      "leaning back",
       "looking away",
-      "off-camera gaze",
-      "hand on railing",
-      "concrete balcony ledge",
-      "rusted iron rail",
-      "aging apartment",
-      "summer fireworks",
-      "distant golden sparks",
-      "city rooftops at night",
-      "power lines",
-      "glass soda bottle",
-      "water condensation",
-      "aluminum ashtray",
-      "portable desk fan",
-      "stacked paperbacks",
-      "ceramic planter",
-      "peeling wallpaper",
-      "indigo night shadows",
-      "warm firework glow",
-      "drifting faint haze",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic mood",
-      "photo background"
+      "fireworks",
+      "summer festival",
+      "night sky",
+      "apartment",
+      "old building",
+      "iron railing",
+      "window frame",
+      "rooftops",
+      "bokeh",
+      "night",
+      "outdoors",
+      "warm sparks",
+      "cool blue",
+      "nostalgic",
+      "romantic",
+      "quiet",
+      "cinematic",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She perches sideways on the narrow concrete ledge of an aging apartment balcony window, resting one palm against the rusted iron rail as she turns her head away toward distant summer fireworks. On the ledge and floor beside her sit a half-empty glass soda bottle with condensation, an aluminum ashtray, and a battered portable fan humming softly. Everyday clutter fills the edge of the room: stacked paperbacks near the doorway, a crumpled convenience store receipt, and a ceramic planter with wilting herbs. To the left, peeling indoor wallpaper fades into cool blue shadow, while the right opens past power lines toward sprawling city rooftops and bursting golden sparks across the night sky in the background. Fleeting warm firework bursts cut across deep indigo shadows as stray smoke drifts past the rail, captured in a low-angle three-quarter candid wide shot with cinematic depth of field.",
-    "animaCaption": "She sits sideways on a concrete apartment window ledge, hand resting on the rusted rail while looking away toward distant summer fireworks. A cool glass bottle, a small metal ashtray, and a worn portable fan sit close by. Stacked paperbacks, a stray receipt, and a dry ceramic planter add lived-in clutter. Peeling indoor walls darken the left side, while city rooftops, power lines, and fading golden fireworks fill the right background sky. Warm sparks flash against cool night shadows as faint haze drifts, framed in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits sideways along the cool apartment window ledge leaning slightly back with fingertips touching the painted iron rail while admiring distant festival fireworks. High overhead, vivid golden and crimson firework bursts blossom brilliantly across velvety deep navy summer night skies. Along the left edge, peeling dark window frame timber anchors dim faded apartment walls softly tinted by distant explosions. To the right, rusted iron balcony bars silhouette crisp urban apartment rooftops against glowing festival smoke. Vivid amber firework sparkles contrast deep cool nocturnal blues in an evocative vertical view with shallow depth of field.",
+    "animaCaption": "She rests relaxed on the old window ledge touching the weathered iron railing as her face turns softly toward bursting fireworks. Bright golden spark trails flower high across deep midnight summer skies overhead. Aged wooden window molding frames the left edge while silhouetted urban roofs glow warmly past iron bars on the right. Cool concrete sill edges anchor the lower base in a dreamy vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "purple lace bra",
       "sheer bralette",
@@ -83,36 +84,45 @@
     "nsfwProse": "She wears a smoky-violet sheer floral-lace cropped bralette and low-rise cheeky briefs paired with her black velvet pin-ring choker.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.1,
       0.28,
-      0.87,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "half-empty glass soda bottle with condensation on ledge",
+        "caption": "bright golden festival fireworks blooming across deep navy night sky",
         "bbox": [
-          0.68,
-          0.64,
-          0.89,
-          0.77
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "worn portable fan resting beside stacked paperbacks",
+        "caption": "weathered wooden apartment window frame peeling faintly in shadow",
         "bbox": [
-          0.6,
-          0.04,
-          0.91,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "ceramic planter with small herbs on the balcony corner",
+        "caption": "silhouetted dark iron railing framing distant glowing rooftop smoke",
         "bbox": [
-          0.64,
-          0.79,
-          0.92,
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "cool painted concrete window sill ledge catching soft spark glow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
           0.95
         ]
       }

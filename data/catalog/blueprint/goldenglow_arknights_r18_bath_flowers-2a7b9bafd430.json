@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_bath_flowers",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 603,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "舒缓靠在温水浴缸边缘，指尖轻拨水面漂浮的淡粉花瓣，半阖双眸享受暖雾",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Soft elevated angle across the steaming porcelain tub, delicate petals drifting through translucent warm haze.",
+    "camera": "竖构图浴缸斜侧俯拍中近景，柔焦浅景深虚化水雾瓷砖与漂浮花瓣，营造柔和治愈质感",
     "category": "成人",
     "characterId": "goldenglow_arknights",
     "description": "洒满新鲜玫瑰花瓣的温热浴缸里，苏茜赤身泡在清澈的水中，纤细娇柔的双臂搭在浴缸边沿，湿漉漉的粉色猫耳害羞地紧紧贴在头顶。她红着脸将下巴藏在水面下——「博士……水里漂着好多香香的花瓣呢。能进来……帮苏茜洗头发吗？」",
@@ -25,36 +25,40 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She leans back comfortably against the curved edge of a deep porcelain bathtub filled with warm, milky water and floating pastel petals. Soft wisps of rising steam drift lazily across the frosted tile wall while her fingertips trace gentle ripples among scattered pink blooms. With her eyes half-closed in peaceful relaxation, she watches concentric rings radiate softly toward the gleaming brass faucet. Warm sconce light glows warmly through the dense vapor, lending gentle pearly highlights across the tiled alcove and ceramic tray nearby. The tranquil evening bath wraps the quiet room in fragrant serenity and effortless calm.",
+    "promptProse": "She rests comfortably back against the smooth ceramic tub rim, dipping her fingertips gently into warm bathwater to swirl drifting pink petals while her eyes half-close in quiet relaxation. Above her, soft clouds of white steam float upward past warm cream wall tiles glowing under a frosted sconce. On the bottom left, rippling warm water shimmers with pastel pink flower petals drifting cleanly near the curved inner wall. On the bottom right, a neatly folded pastel towel rests flat atop a small waterproof cedar bath stool. Warm amber sconce reflections contrast softly with cool misty blue highlights from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
-      "porcelain bathtub",
-      "floating petals",
+      "leaning back",
+      "bathtub",
+      "touching water",
       "flower petals",
-      "rippling water",
-      "looking down",
-      "half-closed eyes",
-      "peaceful smile",
-      "rising steam",
-      "warm mist",
-      "cream tile wall",
-      "brass faucet",
-      "wall sconce",
-      "amber glow",
-      "bathroom",
-      "indoor",
+      "half closed eyes",
+      "relaxed",
+      "peaceful",
       "night",
-      "serene atmosphere",
-      "pastel palette",
-      "soft lighting",
-      "dreamy haze",
-      "relaxing mood",
-      "water reflections",
-      "shallow focus"
+      "bathroom",
+      "rising steam",
+      "cream tiles",
+      "frosted sconce",
+      "water ripples",
+      "pink petals",
+      "cedar stool",
+      "folded cloth",
+      "warm amber glow",
+      "cool mist",
+      "soothing atmosphere",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "delicate light",
+      "cozy steam",
+      "serene"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -65,39 +69,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "澄闪 · 暖雾花瓣浴",
-    "animaCaption": "Inside a serene tiled bathroom filled with curling warm mist, she rests peacefully against the rim of a deep porcelain tub. Pastel flower petals float across the calm milky surface as one slender hand playfully ripples the water. Her serene gaze drifts downward toward the delicate floating blossoms with soft contentment warming her face. Amber wall sconces glow diffusely through thick translucent steam, highlighting glossy cream tiles and a polished brass faucet. Soothing evening spa mood, dreamy haze, soft pastel reflections, tranquil intimate atmosphere.",
+    "animaCaption": "A soothing vertical composition shows her leaning comfortably against a ceramic tub edge, fingertips trailing softly through floating pink petals as she rests with half-closed eyes. Delicate steam drifts upward over cream ceramic tiles lit warmly from above. Across the lower frame, gently rippling water dotted with petals spans the left while a small cedar stool topped with a folded cloth anchors the right. Warm golden sconce glow meets cool misty highlights, rendered from a candid vertical angle with a blurred background.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.84,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep porcelain bathtub brimming with warm petal-strewn water",
+        "caption": "cream wall tiles veiled in rising steam",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.96,
-          0.94
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "frosted warm wall sconce glowing diffusely through steam",
+        "caption": "warm rippling water with pink petals",
         "bbox": [
-          0.06,
-          0.7,
-          0.32,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "scattered pastel flower petals floating on rippled water",
+        "caption": "small cedar stool holding folded cloth",
         "bbox": [
-          0.64,
-          0.18,
-          0.88,
-          0.62
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

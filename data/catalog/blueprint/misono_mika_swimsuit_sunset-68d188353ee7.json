@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_swimsuit_sunset",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 904,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "半蹲在被晚霞染红的浅浪沙滩上轻拢微湿发梢，回眸望向金色波光笑意温柔灿烂",
+    "action": "半蹲在被晚霞染红的浅浪沙滩上轻拢微湿发梢，回眸望向金色波光笑意温柔",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "sweeping golden-hour three-quarter framing across the glassy wet shoreline, vivid coral clouds mirrored in shallow foam",
+    "camera": "横向广角晚霞景，人物居左半蹲回眸，右侧金色浪花与晚霞天际铺满柔光",
     "category": "泳装夏日",
     "characterId": "misono_mika",
     "coverageTags": [
@@ -26,35 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Molten rose and gold sunset clouds stretch brightly across an expansive quiet beach where shallow glassy surf glides thinly over smooth wet sand. Crouching playfully right along the retreating edge of glistening foam, she steadies her balance lightly with one fingertip brushing near a smooth sea pebble while her other hand tucks damp strands aside from her cheek. Her warm, radiant gaze angles playfully sideways across glittering amber wave crests instead of facing directly toward the lens. Gentle violet twilight creeps along distant headlands framing soft curved silhouettes of coastal palms. Crisp golden rim light sparkles across flying droplets and mirror-flat tide reflections, celebrating tender summer evening joy.",
+    "promptProse": "She crouches lightly near the edge of the receding golden tide on damp sunset sand, steadying one hand gently against her bent knee while brushing damp strands of hair softly behind her ear and smiling serenely off toward the glowing surf. Broad glossy ribbons of mirror-wet sand mirror blazing coral and violet hues from the low evening sky. Shallow foaming ripples slide lazily across fine sparkling pebbles scattered near the quiet shoreline. Far across the bay, muted lavender dusk bands settle softly behind the sparkling golden horizon line. Warm fiery sunset glow balances cool violet tide shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sunset beach shoreline",
-      "rose gold clouds",
-      "shallow glassy waves",
-      "crouching on wet sand",
-      "brushing damp hair",
-      "radiant affectionate smile",
-      "off-camera gaze",
-      "mirror surf reflections",
-      "golden wave crests",
-      "coastal headland",
-      "white sea foam",
-      "smooth wet pebbles",
-      "sunset backlight",
-      "sparkling droplets",
-      "violet horizon haze",
-      "warm sea breeze",
-      "wide three-quarter angle",
-      "expansive sky",
-      "vivid coral palette",
-      "summer twilight",
-      "clean natural reflections",
-      "joyful serenity",
-      "peaceful coast",
-      "anime illustration",
-      "crisp linework",
-      "luminous glow",
-      "photo background"
+      "sunset beach",
+      "crouching",
+      "brushing hair",
+      "wet sand",
+      "golden ripples",
+      "sunset sky",
+      "violet clouds",
+      "gentle smile",
+      "sea foam",
+      "coral reflection",
+      "warm dusk",
+      "looking aside",
+      "evening breeze",
+      "serene coast",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "All",
@@ -68,6 +73,41 @@
     "timeOfDay": "黄昏",
     "title": "圣园未花 · 晚霞海滩的湿发私语",
     "compositionIntent": "group",
-    "animaCaption": "She crouches happily along the glassy wet edge of a serene beach washed in dazzling rose-gold sunset light. Brushing damp strands delicately away from her cheek, she tilts her head sideways toward rolling amber foam crests with a radiant, affectionate smile. Thin mirror-like waves ripple cleanly across smooth dark sand, reflecting brilliant bands of coral and violet sky. Distant coastal cliffs soften lazily into twilight haze under warm sea breeze and scattered golden sparkles. Luminous sunset backlight crowns the joyful shoreline scene in crisp, dreamlike warmth."
+    "animaCaption": "A gentle woman crouches lightly along the gleaming shallow surf of a sunset beach, resting one hand calmly on her knee while brushing loose hair behind her ear and gazing warmly toward the golden horizon waves. Broad wet sand reflections and glowing coral-violet evening clouds unfold expansively across the right side of the wide seascape. Delicate white sea foam glides peacefully over glistening sand catching soft twilight ripples. Warm sunset orange balances cool lavender dusk blues with creamy shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing tangerine sunset sky melting smoothly across layered violet horizon clouds",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "mirror-wet shallow beach sand gleaming with warm golden sunset reflections",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "gentle curving sea foam ripple drifting softly toward the warm shore",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_typewriter_draft",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2926,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pozyomka_arknights_typewriter_draft",
     "characterId": "pozyomka_arknights",
@@ -76,28 +76,28 @@
       {
         "caption": "vintage typewriter",
         "bbox": [
-          0.5,
-          0.44,
-          0.8,
-          0.74
+          0.58,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "stacked draft pages",
         "bbox": [
+          0.18,
           0.62,
-          0.74,
-          0.86,
-          0.92
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "sunlit study window",
         "bbox": [
-          0.08,
-          0.64,
-          0.5,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

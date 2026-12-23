@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1689,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_05",
     "title": "艾尔菲利亚 · 冰海浮台的夏日微光",
@@ -80,30 +80,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "blooming frost flowers and silver tray",
+        "caption": "blooming frost flowers",
         "bbox": [
           0.58,
-          0.56,
-          0.9,
-          0.92
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "drifting floating ice floes on azure sea",
         "bbox": [
           0.18,
-          0.03,
-          0.68,
-          0.3
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
         "caption": "distant glacial peaks on bright horizon",
         "bbox": [
-          0.06,
-          0.36,
-          0.38,
-          0.96
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

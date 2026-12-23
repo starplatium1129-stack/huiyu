@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_penguin_office",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 626,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "往后仰靠在办公转椅上把双脚轻松搭上桌面，单手比出俏皮手势望向窗外都市霓虹灿笑",
     "camera": "Dynamic tilted-horizon interior shot framing lively cluttered office shelves, warm desk lamps, and bright city skyline.",
@@ -69,30 +69,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "cluttered wooden office desk holding glowing monitors and crates",
+        "caption": "cluttered wooden office desk holding glowing monitors",
         "bbox": [
-          0.56,
-          0.04,
-          0.96,
-          0.94
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "stacked brown delivery boxes beside a corkboard route map",
         "bbox": [
-          0.1,
-          0.02,
-          0.62,
-          0.3
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       },
       {
         "caption": "wide office window framing sparkling daytime city skyscrapers",
         "bbox": [
-          0.04,
-          0.66,
-          0.56,
-          0.98
+          0.2,
+          0.7,
+          0.58,
+          0.99
         ]
       }
     ]

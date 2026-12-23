@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1555,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_03",
-    "title": "宝多六花 · 电器店柜台的卡顿抽屉",
+    "title": "电器店柜台的卡顿抽屉",
     "category": "更衣事故",
     "characterId": "takarada_rikka",
     "description": "放学后的复古电器杂货店柜台前，她俯身扶着旧木柜台低头查看卡住的滑轨抽屉，略显困扰地轻蹙眉头。",
     "location": "光线暖黄的复古电器杂货店，堆满旧收音机与工具的木柜台",
-    "action": "俯身撑着旧木柜台边缘，另一手轻轻晃动卡住的木抽屉，低头检查金属滑轨",
+    "action": "俯身撑着旧木柜台边缘，另一手轻轻晃动卡住的木抽屉，低头检查金属滑轨。",
     "timeOfDay": "afternoon",
     "lighting": "店头吊灯暖光与橱窗外斜照的午后夕阳交织出怀旧光影",
-    "camera": "略高的四分之三广角取景，完整收入旧电器货架与柜台细节",
+    "camera": "竖屏略高斜侧抓拍，完整收入旧电器货架与柜台细节，浅景深。",
     "mood": "日常、真实、带着点小麻烦的放学后时光",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,38 +30,41 @@
       "skirt_lift",
       "stuck_clothes"
     ],
-    "promptProse": "She leans one hand on the scuffed timber counter of a cozy vintage electronics shop while kneeling slightly to tug gently at a jammed wooden drawer, looking down at the metal slide rail. A small Phillips screwdriver, a coiled strip of black electrical tape, and a dusty multimeter rest neatly atop the glass display mat. Loose brass screws, a folded linen cloth, and curling paper receipts scatter across the sunlit counter edge beside an old desk fan. Crowded wooden shelves stocked with retro radios and spare cables climb up the left wall, while a sunlit sliding storefront window glows softly behind potted ferns on the right background. Warm overhead bulb light balances late afternoon gold pouring through the door as faint dust glints in a slightly elevated three-quarter candid wide shot with realistic depth of field.",
+    "promptProse": "She leans slightly forward over a cluttered vintage shop counter, bracing one palm firmly along the scuffed wood edge while tugging gently at a jammed wooden drawer and peering downward at its metal track. High above, warm yellowed fluorescent ceiling tubes illuminate crowded wooden shelves packed tightly with retro radios and cardboard parts boxes. Along the mid-left side, a vintage boxed transistor radio sits beside coiled copper wire spools and small steel screwdrivers. Across the lower left and bottom edge, worn scratched dark timber floorboards meet chipped countertop panels in nostalgic warm shade. Mellow warm shop lighting contrasts gently with cool metallic tool glints in a vertical candid angle with lived-in shallow depth of field.",
     "promptTokens": [
-      "leaning on counter",
-      "crouching slightly",
-      "looking down",
-      "off-camera gaze",
-      "vintage electronics shop",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "retro shop",
       "wooden counter",
       "jammed drawer",
-      "metal slide rail",
-      "screwdriver",
-      "electrical tape",
-      "multimeter",
-      "brass screws",
-      "paper receipts",
-      "folded linen cloth",
-      "retro radios",
-      "coiled cables",
-      "potted ferns",
-      "storefront window",
-      "dust motes",
-      "warm pendant light",
-      "afternoon sunlight",
-      "nostalgic atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "metal track",
+      "vintage radios",
+      "parts boxes",
+      "copper wire",
+      "screwdrivers",
+      "fluorescent light",
+      "scratched floor",
+      "leaning forward",
+      "checking rail",
+      "downward gaze",
+      "candid framing",
+      "warm amber",
+      "metallic glint",
+      "cluttered charm",
+      "soft bokeh",
+      "everyday task",
+      "nostalgic mood",
+      "aged wood",
+      "cozy shop",
+      "authentic detail",
+      "quiet afternoon",
+      "lived in space",
+      "calm focus"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -74,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans one hand on a worn wooden shop counter, crouching slightly to inspect a jammed drawer while looking down at the metal track. A screwdriver, roll of black tape, and dusty multimeter rest neatly on the glass display surface. Stray screws, curling receipts, and a folded linen cloth clutter the sunlit counter edge. Shelves packed with vintage radios and tangled cables line the left wall while late afternoon light enters through the right storefront glass. Warm shop bulbs mix with golden window sunbeams in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Bending slightly across an old old cluttered dark wooden counter, she steadies the edge while nudging a stuck drawer to inspect metal tracks. Warm overhead shop lights illuminate packed wooden shelves crowded with vintage electronics above. Old transistor radios and coiled wire rest tidily along the left countertop corner. Scratched worn wood flooring meets chipped shop panels across the lower foreground margin. Cozy nostalgic amber lighting pairs authentically with crisp hardware detail in a vertical view.",
     "mossCharacterBox": [
-      0.2,
+      0.19,
       0.3,
-      0.88,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "shelves packed with retro radios and cables",
+        "caption": "warm yellow overhead shop lights brightening packed retro electronics shelves",
         "bbox": [
-          0.1,
-          0.04,
-          0.66,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "vintage boxy gray transistor radio resting neatly beside parts boxes",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "jammed wooden drawer with multimeter on counter",
+        "caption": "small coiled copper wire spool placed beside steel screwdrivers",
         "bbox": [
-          0.58,
-          0.62,
-          0.88,
-          0.9
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "sunlit glass shop window with potted ferns",
+        "caption": "scratched dark timber shop flooring beneath chipped wooden counter edge",
         "bbox": [
-          0.12,
-          0.68,
-          0.5,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

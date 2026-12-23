@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3188,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mikasa_ackerman_swimsuit_allure",
     "characterId": "mikasa_ackerman",
@@ -81,28 +81,28 @@
       {
         "caption": "steep wave-lashed black coastal rock ledge",
         "bbox": [
-          0.48,
-          0.04,
-          0.98,
-          0.86
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "crashing white ocean breakers throwing translucent mist",
         "bbox": [
-          0.4,
-          0.54,
-          0.84,
-          1
+          0.57,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "golden sunrise breaking beneath heavy indigo clouds",
         "bbox": [
-          0,
-          0.42,
-          0.36,
-          1
+          0.16,
+          0.6,
+          0.55,
+          0.99
         ]
       }
     ]

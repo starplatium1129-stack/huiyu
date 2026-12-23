@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_lingerie_moonlit_drapes",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19078,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_yarai_miu_lingerie_moonlit_drapes",
     "characterId": "yarai_miu",
@@ -15,13 +15,13 @@
     "action": "轻倚在厚重的暗红丝绒帷幔与窗框之间，指尖轻拨开垂落肩头的长发，侧脸望向窗外静谧明亮的满月。",
     "timeOfDay": "满月深夜",
     "lighting": "清冷银白月光自右侧大片洒入，与左侧深暗红绒面和微弱壁灯形成浓郁对比。",
-    "camera": "斜侧仰低抓拍，厚重绒面褶皱虚化在近处前景，夜空与枝影清晰后退。",
+    "camera": "竖屏居中冷暖对比抓拍，银月冷辉映照暗红丝绒褶皱",
     "mood": "典雅、静谧、幽美",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R18",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "velvet_curtains",
       "moonlight",
@@ -37,35 +37,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "leaning on window frame",
-      "brushing hair",
-      "off-camera gaze",
-      "looking at moon",
-      "moonlit bedroom",
-      "crimson velvet drapes",
-      "tall mullioned window",
-      "antique side table",
-      "silver candlestick",
-      "open poetry book",
-      "wax drips",
-      "bookmark ribbon",
-      "burgundy folds",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom window",
+      "moonlit night",
       "full moon",
-      "moonlit rooftops",
-      "garden silhouettes",
-      "silvery moonlight",
-      "warm dark shadows",
-      "rich contrast",
-      "poetic mood",
-      "nocturnal stillness",
-      "side angle",
-      "candid framing",
+      "crimson velvet drapes",
+      "tall glass window",
+      "indigo sky",
+      "wooden window frame",
+      "dark floorboard",
+      "velvet folds",
+      "leaning",
+      "touching hair",
+      "side profile",
+      "looking away",
+      "serene expression",
+      "cool silver moonlight",
+      "deep crimson shadow",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "dramatic elegance",
+      "quiet night",
+      "candid framing",
+      "velvet texture",
+      "lunar glow",
+      "atmospheric calm",
+      "poetic mood",
+      "no text"
     ],
-    "promptProse": "She leans calmly against a carved window casing beside heavy crimson velvet drapes, lifting one hand softly through loose hair while gazing off-camera toward the luminous full moon. A small antique wooden side table, a silver candlestick, and an open poetry volume rest nearby. Faint candle wax streaks, a fallen bookmark ribbon, and glass dust specks add subtle nocturnal clutter. Rich burgundy curtain folds sweep dramatically down the left frame, while tall mullioned panes on the right reveal moonlit rooftops and quiet garden silhouettes. Crisp silvery moonlight clashes deeply with warm burgundy shadows as night air stirs the sheer underlayer, photographed from a candid angled perspective.",
-    "animaCaption": "She rests gently beside heavy crimson velvet drapes at a tall window, brushing loose hair while looking off-camera toward the bright moon. An antique side table, a silver candlestick, and an open book sit beside her. Wax drips and a cloth bookmark add delicate nocturnal clutter. Deep burgundy curtains dominate the left side, while tall window panes on the right open onto moonlit rooftops and quiet trees. Cool silver lunar light contrasts sharply against warm velvet shadows as curtains sway lightly, framed from a candid angle.",
+    "promptProse": "She leans gracefully between thick crimson velvet curtains and a tall window frame gently sweeping loose hair past her shoulder with delicate fingertips, face turned in quiet profile toward the luminous full moon outside. High above, clear silver moonlight beams cleanly across dark glass panes revealing deep indigo midnight sky. Heavy crimson drapery wraps both vertical sides in rich velvety shadows absorbing faint lunar sheen. Along the lower edge, deep fabric pools touch polished dark wood floorboards gleaming subtly in pale silver rays. Crisp silver moonlight contrasts vividly against rich crimson velvet shadows in an atmospheric vertical framing with shallow depth of field.",
+    "animaCaption": "She leans serenely against heavy dark crimson velvet drapes framing a tall floor-to-ceiling bedroom window on a clear moonlit night, gently brushing hair from her shoulder as she gazes sideways toward the bright full moon. Deep midnight indigo fills the upper glass cleanly, letting pale silver beams graze rich fabric folds. Pooling velvet hems and dark polished wood planks anchor the bottom edge cleanly. Cool luminous moonlight balances rich crimson shadows in an elegant vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "gothic black lace lingerie",
@@ -79,36 +84,36 @@
     ],
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.72
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "heavy crimson velvet drapes swept along window frame",
+        "caption": "full glowing silver moon hanging above dark bedroom window glass",
         "bbox": [
+          0.01,
           0.04,
-          0.04,
-          0.9,
-          0.28
-        ]
-      },
-      {
-        "caption": "antique side table with silver candlestick and open book",
-        "bbox": [
-          0.6,
-          0.62,
-          0.9,
-          0.88
-        ]
-      },
-      {
-        "caption": "tall window panes overlooking moonlit rooftops and branches",
-        "bbox": [
-          0.08,
-          0.72,
-          0.68,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "heavy crimson velvet drapery folds pooling beside floor frame",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished dark wooden floor edge gleaming in pale lunar light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

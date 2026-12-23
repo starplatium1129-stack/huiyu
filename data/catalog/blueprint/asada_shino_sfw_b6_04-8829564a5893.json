@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1376,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_04",
     "title": "朝田诗乃 · 晨光琴畔蓝花",
@@ -85,7 +85,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open sheet music binder and crystal vase on upright piano",
+        "caption": "open sheet music binder",
         "bbox": [
           0.28,
           0.08,

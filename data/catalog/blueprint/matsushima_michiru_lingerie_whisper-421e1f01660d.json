@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "matsushima_michiru_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3530,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "matsushima_michiru_lingerie_whisper",
     "characterId": "matsushima_michiru",
     "title": "柠檬汽水与宿舍夜灯",
     "category": "私密内衣",
-    "action": "屈膝坐在床沿软垫上，双手抱着淡黄抱枕，偏头望向书桌旁的闹钟与汽水罐",
-    "location": "桌上摆着柠檬汽水罐与彩色软糖的美滨学园女生宿舍",
+    "action": "屈膝坐在床沿软垫上，双手抱着淡黄抱枕，偏头望向书桌旁的闹钟与汽水罐。",
+    "location": "桌上摆着柠檬汽水罐与彩色软糖的女生宿舍",
     "timeOfDay": "午夜突击查房时刻",
     "lighting": "夹式小台灯散发出温暖鹅黄光圈，窗外校园路灯透过米白窗帘染上淡青夜色",
-    "camera": "略高侧角广角构图，借凌乱可爱的书桌小物与软垫前景传递生活化青春气息",
+    "camera": "竖屏略高斜侧抓拍，借可爱书桌小物与软垫前景传递生活化青春气息，浅景深。",
     "mood": "俏皮、轻快、带着深夜偷吃零食小秘密的松弛感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午夜安静的女生宿舍内，书桌上摆着拉环汽水罐与彩色软糖罐，她跪坐在床沿软垫边，双手轻捧暖黄抱枕，视线羞怯地撇向一侧书架。",
     "outfitId": "lemon_dot_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,41 +41,43 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting on cushion",
-      "hugging pillow",
-      "looking to the side",
-      "off-camera gaze",
-      "dorm room",
-      "wooden study desk",
-      "lemon soda can",
-      "gummy candy jar",
-      "clip-on desk lamp",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "dorm bedroom",
+      "bed edge",
+      "yellow cushion",
+      "paper lamp",
+      "cork board",
+      "soda can",
+      "snack bowl",
       "alarm clock",
-      "sticky notes",
-      "pencil case",
-      "open comic book",
-      "soft blanket",
-      "pale window curtains",
-      "crowded bookshelf",
-      "wooden bed frame",
-      "warm yellow light",
-      "cool streetlight tint",
-      "campus night",
-      "playful clutter",
-      "everyday realism",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cozy mood",
-      "photo background"
+      "charging cord",
+      "window blinds",
+      "nightlight glow",
+      "tucked knees",
+      "hugging pillow",
+      "side glance",
+      "candid framing",
+      "amber warmth",
+      "cool shadows",
+      "youthful room",
+      "soft bokeh",
+      "cozy clutter",
+      "everyday life",
+      "pastel palette",
+      "late evening",
+      "relaxed mood",
+      "playful warmth",
+      "quiet night"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She sits tucked up on a soft floor cushion beside the bed, hugging a plush pale pillow against herself while glancing away sideways toward the glowing bedside alarm clock. A cluttered wooden study desk dominates the midground with an opened lemon soda can, a glass jar of colorful vitamin gummies, and a clip-on desk lamp. Scattered sticky notes, a pastel pencil case, and a paperback comic book turned face-down clutter the corner near her feet. To the left pale curtains cover a dorm window glowing faintly with campus streetlights, on the right a neatly stacked bookshelf rises beside the wall, and the low wooden bed frame spans the background. Warm buttery desk light contrasts softly with cool midnight blue window tint as tiny fizz bubbles pop silently in the glass, captured in a slightly elevated candid wide shot with natural depth of field.",
-    "animaCaption": "She sits tucked onto a soft cushion beside the dorm bed, hugging a pale pillow while glancing sideways at a glowing bedside alarm clock. A wooden study desk carries an opened lemon soda can, a jar of colorful gummy candies, and a warm clip-on desk lamp. Sticky notes, a pastel pencil case, and an open face-down comic book rest casually near her feet. Pale curtains filter streetlight glow on the left, a crowded bookshelf fills the right, and the bed frame anchors the background. Warm buttery lamp light meets cool night tint through the blinds, framed in a slightly elevated candid wide shot.",
+    "promptProse": "She sits with knees tucked against the padded mattress edge, hugging a soft pale yellow cushion close while tilting her head sideways toward a buzzing alarm clock and chilled soda can across the room. Overhead, pale wallpaper framed with cork memo squares glows warmly beneath the amber halo of a round paper ceiling shade. Along the lower left corner, a bright metallic lemon soda can stands beside a crinkled wrapper and pastel snack bowl. At the lower right margin, a retro twin-bell bedside alarm clock rests beside coiled white charging cord edges. Cozy golden nightlight warmth contrasts with cool moonlight peeking past blinds in a vertical candid angle with playful shallow depth of field.",
+    "animaCaption": "Perching on her soft mattress edge, she hugs a sunny yellow cushion and glances sideways toward the cluttered night desk. A glowing paper ceiling lamp above bathes pale pastel dorm walls in gentle warmth. A chilled lemon soda can sits beside a ceramic snack dish at the lower left edge. A rounded retro alarm clock rests cleanly along the lower right table corner. Warm amber lamp glow mixes with cool late-night shadows in a lively vertical frame.",
     "nsfwTokens": [
       "yellow camisole",
       "polka dot",
@@ -88,37 +90,37 @@
     "nsfwProse": "She wears a bright lemon-yellow white-polka-dot ruffled camisole paired with high-waisted ruffled bloomer shorts, showing her bare shoulders and legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a wooden study desk with a lemon soda can and colorful gummy jar",
+        "caption": "warm glowing round paper ceiling lamp hanging near pastel wall",
         "bbox": [
-          0.46,
-          0.66,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "pale dorm window curtains glowing softly with cool exterior streetlight",
+        "caption": "chilled metallic lemon soda can standing beside small snack dish",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a glowing bedside alarm clock and comic book near the floor edge",
+        "caption": "pastel retro twin-bell alarm clock sitting near coiled cord",
         "bbox": [
-          0.64,
-          0.08,
-          0.86,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

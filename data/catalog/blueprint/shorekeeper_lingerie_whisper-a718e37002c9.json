@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3349,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shorekeeper_lingerie_whisper",
     "characterId": "shorekeeper",
-    "title": "黑石水镜 · 星核微光的静谧祈愿",
+    "title": "守岸人 · 黑石水镜的星核微光",
     "category": "私密内衣",
     "action": "跪坐在镜面黑石水池浅台中央，低头凝视双手捧着的发光水晶星核",
-    "location": "黑海岸核心星核水镜大厅，垂落发光数据水母与深海星云",
+    "location": "黑海岸核心星核水镜大厅，发光浮游微光环绕",
     "timeOfDay": "文明复苏的沉静归宿之刻",
     "lighting": "水晶星核与浮游数据水母散发出冷冽幽蓝与银白微光",
-    "camera": "略低机位广角侧视构图，深邃空间景深",
+    "camera": "竖屏略低侧角抓拍，纵向延展大厅深邃景深与微光倒影",
     "mood": "空灵沉静、宿命与柔光交织的静谧感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黑海岸核心星核水镜大厅内，她安静跪坐在如镜面般的浅水石台上，双手轻捧发光的水晶星核，视线低垂注视掌心折射的淡蓝星芒。",
     "outfitId": "stellar_jellyfish_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,38 +36,40 @@
       "low_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "kneeling",
+      "holding crystal",
+      "glowing core",
       "looking down",
-      "off-camera gaze",
-      "cupping hands",
-      "glowing crystal core",
-      "obsidian platform",
-      "mirror water pool",
-      "water ripples",
-      "bioluminescent filaments",
-      "data jellyfish",
-      "prism shards",
-      "etched stone runes",
-      "holographic rings",
-      "dormant pedestal",
-      "curved pillar",
-      "silver circuitry",
-      "arched frames",
-      "deep-sea nebula",
-      "starfield reflection",
-      "floating light motes",
-      "cyan glow",
-      "dark slate shadows",
-      "ethereal atmosphere",
-      "cool rim light",
-      "glossy reflection",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field"
+      "black stone",
+      "mirror water",
+      "luminous filaments",
+      "vaulted hall",
+      "starry ceiling",
+      "obsidian pillar",
+      "cyan light",
+      "bioluminescent",
+      "azure glow",
+      "cool tones",
+      "reflective pool",
+      "shallow depth of field",
+      "soft bokeh",
+      "mystical mood",
+      "serene expression",
+      "quiet sanctuary",
+      "low angle",
+      "candid framing",
+      "ethereal light",
+      "deep shadows",
+      "peaceful stillness"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels serenely on a shallow obsidian platform in the center of a mirror-still water hall, gazing downward at a luminous crystalline core cradled gently between both hands. Translucent glowing filaments hang overhead like drifting deep-sea jellyfish, casting pale cyan reflections across the glossy black water and a circle of etched floor runes. Tiny droplets ripple outward from the rim of the stone dais, scattered light motes hover near a pair of smooth prism shards, and faint holographic rings flicker around an inactive pedestal. On the left rises a tall curved pillar traced with silver circuitry, while on the right luminous ribbons descend toward a vast starfield nebula shimmering behind arched obsidian frames. Cool bioluminescent highlights clash softly with the shadowed slate interior as light dust drifts through a low-angle candid wide shot with deep cinematic depth of field.",
-    "animaCaption": "She kneels on a shallow obsidian platform in a mirror-still water hall, looking down at a glowing crystal core cradled in both hands. Translucent luminous filaments drift overhead like deep-sea jellyfish, reflecting pale blue light onto the dark water and carved stone rings. Soft ripples spread beside the dais edge, two small prism shards rest nearby, and faint data circles pulse around a dormant pedestal. A tall silver-lined pillar rises on the left, while a vast nebula glows beyond dark arched frames on the right. Cool cyan radiance contrasts with shadowed black stone in a low-angle candid wide shot.",
+    "promptProse": "She kneels serenely at the center of a shallow obsidian stone dais, cradling a softly glowing translucent crystal core delicately within both cupped palms while bowing her calm gaze toward its luminous blue shimmer. Soaring high above, ethereal hanging light tendrils drift slowly like luminous deep-sea filaments against an endless starry cathedral vault. To the left and right, soaring monolith pillars mirror faint cerulean energy veins rising gracefully out of deep reflective silence. Beneath her knees, mirror-still black stone water reflects crisp constellations of cool azure stardust across glassy ripples. Cool bioluminescent cyan light blends tenderly with delicate silver rim illumination in a mystical vertical candid perspective shaped by refined shallow depth of field.",
+    "animaCaption": "She kneels calmly on a dark polished stone platform inside a vast subterranean sanctuary, holding a glowing crystal core carefully in both hands while gazing peacefully down at its light. Luminous floating light filaments cascade overhead beneath soaring dark starlit hall ceilings. Flanking obsidian pillars mirror cool azure ripples stretching across shallow glassy black water below. Cool glowing cyan highlights balance deep midnight shadows in an ethereal vertical candid scene softened by creamy shallow depth of field.",
     "nsfwTokens": [
       "blue nightgown",
       "sheer dress",
@@ -81,36 +83,45 @@
     "nsfwProse": "She wears a crystalline azure gradient sheer gossamer slip gown whose translucent tendril hem floats weightlessly around her bare legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.89,
-      0.67
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall curved obsidian pillar traced with faint silver geometric lines",
+        "caption": "luminous hanging light filament",
         "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "soaring obsidian hall pillar",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "glowing cerulean energy column",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "mirror-still black stone water",
+        "bbox": [
+          0.93,
           0.05,
-          0.04,
-          0.84,
-          0.25
-        ]
-      },
-      {
-        "caption": "dormant stone pedestal surrounded by faint glowing holographic rings",
-        "bbox": [
-          0.46,
-          0.72,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "translucent glowing deep-sea jellyfish filaments suspended near the upper ceiling",
-        "bbox": [
-          0.04,
-          0.68,
-          0.38,
+          0.99,
           0.95
         ]
       }

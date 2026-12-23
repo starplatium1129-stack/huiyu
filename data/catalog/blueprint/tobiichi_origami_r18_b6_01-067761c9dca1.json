@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 100,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_01",
     "title": "鸢一折纸 · 深夜公寓的数据终端",
     "category": "主控骑乘",
     "characterId": "tobiichi_origami",
     "description": "深夜单身公寓里，她与身旁同伴并肩靠坐在低矮沙发与地毯边缘，低头核对悬浮与桌面上的监测终端读数。",
-    "location": "现代极简风单身公寓起居区，深灰地毯、玻璃茶几与落地窗夜景",
-    "action": "在沙发与软垫间俯身靠坐，手指轻点手中的平板终端，视线专注地落向发光屏幕数据",
+    "location": "深夜现代极简风单身公寓起居区",
+    "action": "屈膝靠坐在厚实灰色地毯与矮沙发之间，双手稳稳托持发光平板终端置于膝前，专注垂眸浏览屏幕数据",
     "timeOfDay": "night",
     "lighting": "屏幕冷白蓝光映亮桌面与近处墙面，落地窗外城市霓虹微光补足层次",
-    "camera": "略高角度四分之三广角俯拍，自然景深",
+    "camera": "低机位宽幅横构图，冷白屏光映亮前景，暖壁灯与冷夜幕反差",
     "mood": "冷峻、专注、紧凑、静谧",
     "sceneTags": [
       "cowgirl",
@@ -30,37 +30,38 @@
       "open_clothes",
       "bare_breasts"
     ],
-    "promptProse": "She sits perched on the edge of a low charcoal sofa beside a companion reclining nearby against cushions, looking down intently at a glowing handheld tablet resting in her lap. A tempered glass coffee table holds a sleek laptop displaying line graphs, a matte black insulated mug, and a folded linen cloth. Charging cables coil beside a half-used stack of sticky notes, a small desk lamp switched off, and a glass bottle of sparkling water along the table edge. Minimalist white bookshelves line the left wall behind the seating area, while floor-to-ceiling glass windows overlook hazy city streetlamps and dark rooftops across the right background. Cool blue-white screen glow contrasts sharply with warm distant amber streetlamps as dust motes drift across the beam in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits comfortably against the front cushion of a low gray sofa on plush carpeting, holding a slim illuminated tablet steadily against her knees with both hands while gazing calmly downward at the pale glow. Cool bluish screen light reflects softly off her poised fingertips and across the clear edge of a minimalist tempered-glass coffee table. Floor-to-ceiling sheer window panels frame blurred midnight apartment towers shimmering peacefully across the quiet urban horizon. A recessed amber wall strip casts soft warmth behind matte charcoal shelving holding neatly aligned ceramic vessels. Warm recessed wall glow contrasts against cool cyan tablet illumination in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
       "sitting",
-      "perched",
-      "reclining",
-      "two people",
-      "looking down",
-      "apartment living room",
-      "charcoal sofa",
-      "cushions",
-      "handheld tablet",
+      "on floor",
+      "leaning on sofa",
+      "holding tablet",
+      "tablet",
       "glowing screen",
-      "glass coffee table",
-      "open laptop",
-      "data graphs",
-      "insulated mug",
-      "folded linen cloth",
-      "charging cables",
-      "sticky notes",
-      "water bottle",
-      "bookshelves",
-      "floor-to-ceiling window",
+      "looking down",
+      "focused",
+      "modern apartment",
+      "night",
+      "carpet",
+      "glass table",
       "city lights",
-      "night view",
-      "cool blue glow",
-      "warm ambient light",
-      "dust motes",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "warm and cool contrast",
+      "indoor",
+      "quiet",
+      "minimalist",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "calm",
+      "soft glow",
+      "blue light",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -95,6 +96,41 @@
       "hair_ornament"
     ],
     "identityProseOverride": "Origami Tobiichi from Date A Live, with short snow-white hair, pale blue eyes and a hair ornament.",
-    "animaCaption": "She perches on a low charcoal sofa beside a companion leaning against cushions, looking down at a glowing handheld tablet. A glass coffee table holds an open laptop with graphs, a black insulated mug, and a folded linen cloth. Coiled charging cables, sticky notes, and a water bottle clutter the table edge near her feet. White bookshelves stand against the left wall, while tall windows overlook dim city lights in the right background. Cool screen light contrasts with warm distant amber glow as dust drifts in a slightly elevated three-quarter view, candid wide shot."
+    "animaCaption": "She sits calmly upon soft gray carpeting leaning lightly against the sofa edge, cradling an illuminated tablet firmly across her knees while studying the screen quietly below. A sleek glass coffee table and neat ceramic vase sit dimly lit beside the wide apartment window. Cool distant city towers glow peacefully behind sheer vertical window shades in midnight stillness. Warm amber wall lighting balances cool cyan screen glow in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear minimalist glass coffee table",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall dark apartment window city glow",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "recessed warm amber ceiling light strip",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

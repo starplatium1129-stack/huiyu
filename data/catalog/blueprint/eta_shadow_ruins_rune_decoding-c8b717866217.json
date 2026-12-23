@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_ruins_rune_decoding",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2818,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eta_shadow_ruins_rune_decoding",
     "characterId": "eta_shadow",
@@ -12,45 +12,49 @@
     "title": "埃塔 · 古代遗迹的密纹解读",
     "category": "建筑天才",
     "description": "阳光从倾颓石顶斜洒进尘埃飞舞的古代遗迹密室，她蹲在雕满密纹的石壁旁，轻压泛黄拓印纸，侧头打着轻柔的哈欠。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "刻满古代密纹的石室与倒塌石柱遗迹",
     "action": "蹲在斑驳石壁前按住拓印纸，一手轻托炭笔，微侧过头望向斜照的光束",
     "timeOfDay": "day",
     "lighting": "倾斜天光穿透断顶照亮悬浮尘埃与石刻沟槽",
-    "camera": "略低斜角广角构图，突出高大石壁纵深",
+    "camera": "竖构图微俯斜拍，人物稳坐中下部石阶，上方高耸拱顶与光柱纵深延伸，左右石柱收边",
     "mood": "慵懒、古朴而充满探秘感的午后时光",
-    "promptProse": "She crouches beside a rune-carved sandstone wall, pressing a curled parchment rubbing flat with one palm while looking sideways into a slanting sunbeam. On the dusty floor sit an open leather satchel, sticks of dark charcoal, and a brass folding lantern beside her knee. Fallen mortar crumbs, dried moss tufts, and rolled spare sheets clutter the cracked flagstones nearby. A shattered marble pillar leans diagonally along the left foreground, sunlit carved arches step down the right wall, and deep shadowed vaults recede behind her. Warm shafts of daylight catch drifting dust motes against cool stone gloom in a low-angle candid wide shot.",
+    "promptProse": "She crouches steadily on a worn stone step before a mottled wall, pressing a rubbing sheet flat with one palm while her other hand rests a charcoal stick against the paper, head tilted toward a slanting sunbeam. High above, cracked vaulted ceilings and broken sandstone lintels open to shafts of drifting dust suspended in cool daylight. On the left and right, towering fluted pillars etched with weathered geometric carvings narrow the stone chamber into layered shadows. Beneath her, chipped flagstones scatter pale grit beside a wooden clipboard resting securely on the floor. Crisp golden sunbeams slice against cool slate shadow in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "crouching",
-      "looking to the side",
+      "head tilt",
+      "looking away",
       "off-camera gaze",
-      "rune-carved wall",
-      "parchment rubbing",
-      "sandstone texture",
-      "leather satchel",
-      "charcoal sticks",
-      "brass lantern",
-      "cracked flagstones",
-      "mortar crumbs",
-      "dry moss",
-      "rolled papers",
-      "fallen pillar",
-      "ancient arches",
-      "shadowed vaults",
+      "holding charcoal",
+      "rubbing paper",
+      "focused expression",
       "ancient ruins",
-      "sunbeam shafts",
+      "stone chamber",
+      "carved wall",
+      "geometric grooves",
+      "fluted pillar",
+      "vaulted ceiling",
+      "sunbeam",
       "floating dust",
-      "warm sunlight",
-      "cool stone shadows",
-      "depth of field",
-      "low-angle view",
-      "candid wide shot",
-      "three-quarter view",
-      "quiet atmosphere",
-      "archaeological clutter"
+      "flagstone floor",
+      "weathered sandstone",
+      "daylight",
+      "cool shadows",
+      "warm sunbeam",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "She crouches beside a rune-carved sandstone wall, flattening a parchment rubbing with one hand while looking sideways into a bright sunbeam. An open leather satchel, charcoal sticks, and a brass lantern rest on the floor beside her. Mortar crumbs, dry moss, and rolled spare sheets scatter across cracked flagstones. A fallen pillar slants along the left edge, carved arches line the right, and shadowed vaults recede behind. Golden light shafts illuminate drifting dust against cool stone shade in a low-angle wide shot.",
+    "animaCaption": "A focused young woman crouches on a worn stone step in an ancient chamber, holding a rubbing sheet against a carved wall with one palm and resting a charcoal stick in her other hand as she glances toward a slanting sunbeam. Cracked vaulted stonework rises overhead with sunlit dust motes. Fluted pillars etched with geometric grooves frame both sides, while chipped flagstones lie beneath her feet. Golden diagonal light contrasts with cool slate shadows in a vertical candid slightly high angle with shallow bokeh.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -69,37 +73,46 @@
       "full_body"
     ],
     "mossCharacterBox": [
-      0.27,
-      0.36,
-      0.88,
-      0.67
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open leather satchel and charcoal sticks",
+        "caption": "cracked vaulted sandstone ceiling admitting slanting golden daylight beams",
         "bbox": [
-          0.68,
-          0.14,
-          0.9,
-          0.34
-        ]
-      },
-      {
-        "caption": "fallen marble pillar in rubble",
-        "bbox": [
-          0.2,
-          0.02,
-          0.78,
-          0.25
-        ]
-      },
-      {
-        "caption": "carved sandstone arches in sunbeam",
-        "bbox": [
-          0.1,
-          0.68,
-          0.76,
+          0.01,
+          0.03,
+          0.26,
           0.97
+        ]
+      },
+      {
+        "caption": "weathered fluted stone pillar carved with recessed geometric grooves",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "collapsed ancient stone column leaning into cool chamber shadow",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "chipped pale flagstone floor dusted with fine limestone grit",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

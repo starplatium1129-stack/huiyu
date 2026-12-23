@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_bikini_cove_sunset",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19014,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_albedo_overlord_bikini_cove_sunset",
     "characterId": "albedo_overlord",
@@ -85,28 +85,28 @@
       {
         "caption": "smooth dark tide rock surrounded by glassy evening ripples",
         "bbox": [
-          0.56,
-          0.14,
-          0.98,
-          0.78
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "mirror-like wet sand reflecting coral sunset clouds",
         "bbox": [
-          0.68,
-          0.02,
-          0.99,
-          0.98
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "distant silhouetted coastal cliffs fading into violet mist",
         "bbox": [
-          0.22,
+          0.18,
           0.66,
-          0.46,
-          0.98
+          0.56,
+          0.99
         ]
       }
     ]

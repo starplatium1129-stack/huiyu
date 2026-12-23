@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3359,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "dorothy_nikke_lingerie_whisper",
     "characterId": "dorothy_nikke",
     "title": "桃乐丝 · 玫瑰庭院的孤独夜宴",
     "category": "私密内衣",
-    "action": "端坐在汉白玉石阶上，单手托着装有红酒的高脚杯，粉金长卷发披散在洁白睡袍上，眼神高傲凄绝",
-    "location": "伊甸园失落圣殿白大理石喷泉阶梯",
+    "action": "端庄优雅地坐于冰凉汉白玉石阶上，单手轻托高脚水晶酒杯底座于膝前，微微侧首望向幽暗玫瑰花丛，神情高傲而带着一丝凄美",
+    "location": "失落圣殿白大理石喷泉阶梯",
     "timeOfDay": "午夜",
     "lighting": "清冷皎洁的圆月照亮喷泉溅落的水沫，在薄纱羽毛高定睡袍上泛起冰晶般高贵凄美的光芒",
-    "camera": "古典悲剧史诗感的全景推近，勾勒出被背叛的神明遗孤极致的尊贵与深入骨髓的孤独",
+    "camera": "竖幅清冷典雅构图，清银月辉洒落石阶与远处暖金庭灯对照，浅景深虚化",
     "mood": "高贵悲凉、执念深种、优雅绝美的复仇者孤影",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "伊甸园沉寂的深夜。桃乐丝身着一袭以天鹅绒与真丝薄纱手工订制的圣洁挂脖睡袍，肩头与裙摆缀满轻柔的白羽。她独自端坐在汉白玉喷泉台阶上，纤手托着剔透的水晶红酒杯，长长的粉金色卷发如瀑布般覆在冰凉的台阶上。她微微摇晃着猩红的酒液，清冷的美眸望向地平线外破败的方舟，嘴角泛起凄美而讽刺的微笑——「看着这片虚伪的乐园……您也在为昔日女神部队的牺牲感到悲哀吗？指挥官……请留下来吧，在这场孤独的夜宴结束之前。」",
     "outfitId": "eden_feather_halter_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,19 +37,86 @@
       "tragic_goddess"
     ],
     "promptTokens": [
-      "white feather nightgown",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "sitting",
-      "holding wine glass",
-      "marble fountain steps",
-      "pink blonde hair",
-      "sad smile",
-      "violet eyes",
-      "moonlight"
+      "regal posture",
+      "crystal wine glass",
+      "crimson liquid",
+      "distant gaze",
+      "off-frame gaze",
+      "melancholic poise",
+      "stone archway",
+      "rose vines",
+      "crimson roses",
+      "marble fountain",
+      "marble steps",
+      "courtyard",
+      "midnight",
+      "silver moonlight",
+      "warm garden lamp",
+      "warm-cool contrast",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "elegant mood",
+      "night dew",
+      "refined atmosphere",
+      "classic architecture",
+      "solitude",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Dorothy presiding over a solitary nocturnal reverie beside a pristine marble fountain in Eden. Clothed in a celestial white sheer silk halter gown edged with downy swan feathers, she rests on the stone steps while holding a goblet of red wine. Her breathtaking pastel pink-blonde hair spills like liquid silk across the marble under a silver moon that mirrors her tragic, immortal elegance.",
-    "animaCaption": "Dorothy sits on marble fountain steps, holding a glass of wine as moonlight falls across the courtyard.",
+    "promptProse": "She sits regally upon the wide white marble step, steadying a slender crystal wine glass filled with dark crimson liquid above her knee while gazing distantly off-frame with poised melancholy. Overhead, a carved white stone archway draped in shadowy rose vines frames the quiet midnight sky. Along the left flank, dark crimson rose blossoms glisten faintly with night dew against deep cool foliage. To the right curves the pale rim of a marble fountain, while smooth white steps span the bottom edge in crisp silver highlights. Cool silvery moonlight contrasts wistfully with faint golden garden lamp warmth from beyond the hedge, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits regally on white marble steps inside a moonlit courtyard late at night, holding a delicate crystal wine glass steadily by its stem above her lap while gazing distantly off-frame with quiet poise. Overhead, a carved white archway curves beneath midnight vines. To the left, crimson roses glisten with dew; to the right, a marble fountain edge catches silver radiance above pale stone steps below. Cool moonlight meets faint golden garden warmth in vertical candid framing and softly blurred background details.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved white stone archway entwined with roses",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark crimson garden rosebush glistening with dew",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "marble garden fountain rim catching silver moonlight",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth pale marble step reflecting faint shadows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

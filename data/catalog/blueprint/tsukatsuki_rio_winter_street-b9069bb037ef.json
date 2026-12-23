@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_winter_street",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 879,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "在落雪街道的铸铁街灯旁暂歇倚靠石柱，抬眸安静望向暖黄光晕中缓缓飘落的雪花",
+    "action": "安坐于街灯下的石砌花坛边缘，双手交叠轻放在膝头，微仰脸庞安静望向暖黄光晕中缓缓飘落的雪花",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "serene wide three-quarter framing along the snow-dusted urban boulevard, warm amber streetlamps illuminating drifting flakes",
+    "camera": "侧面宽幅横构图，落雪形成前景光斑，暖橘街灯与冷蓝雪夜对照",
     "category": "研讨会日常",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
@@ -20,41 +20,44 @@
     "id": "tsukatsuki_rio_winter_street",
     "kreaStyleHint": "",
     "lighting": "雪天柔光",
-    "location": "冬季都市林荫街道",
+    "location": "冬日傍晚静谧飘雪的都市林荫街道",
     "mood": "清冷干练",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "winter_coat",
-    "promptProse": "Gentle evening snow drifts straight down between sleek glass buildings and neatly pruned winter trees along a hushed boulevard. Pausing briefly beneath the golden cone of a tall wrought-iron streetlamp, she leans lightly beside a brushed stone bollard while catching her breath in the crisp air. Her calm, contemplative gaze turns slightly upward toward glowing flakes swirling lazily through soft amber radiance rather than toward the lens. Fresh white powder clings to wooden benches, crosswalk stripes, and distant glowing café awnings curving along the gentle street bend. Crisp blue twilight pools quietly beneath long reflections on damp asphalt, blending urban elegance with hushed winter serenity.",
+    "promptProse": "She sits poised upon a snow-dusted granite planter curb beneath a tall streetlamp, folding her hands calmly atop her knees while tilting her head softly upward to watch snowflakes drift through the golden halo. Fresh powder settles silently over cast-iron lamp bases, brick sidewalk borders, and pale stone benches along the hushed avenue. Bare maple branches weave intricate silhouettes overhead against drifting mist glowing pale amber from distant storefront windows. A wide urban boulevard curves smoothly into blue winter twilight, dotted faintly with shimmering car tail-light reflections on wet tarmac. Warm sodium streetlamp glow contrasts against cool icy blue winter twilight in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "winter city boulevard",
-      "evening snowfall",
-      "wrought iron streetlamp",
-      "amber lamp halo",
-      "stone bollard",
-      "leaning relaxed",
-      "off-camera gaze",
-      "upward serene look",
-      "falling snowflakes",
-      "snow dusted bench",
-      "pruned winter trees",
-      "wet asphalt reflections",
-      "warm storefront glow",
-      "indigo twilight sky",
-      "crisp winter air",
-      "wide three-quarter angle",
-      "quiet urban elegance",
-      "warm cool contrast",
-      "soft depth of field",
-      "peaceful atmosphere",
-      "delicate bokeh",
-      "modern campus avenue",
-      "anime illustration",
-      "crisp linework",
-      "rich lighting",
-      "calm solitude",
-      "photo background"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on curb",
+      "folded hands",
+      "looking up",
+      "looking away",
+      "winter",
+      "snow",
+      "falling snow",
+      "streetlamp",
+      "evening",
+      "city street",
+      "bare trees",
+      "brick sidewalk",
+      "warm and cool contrast",
+      "outdoor",
+      "peaceful",
+      "quiet",
+      "calm",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "serene",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "All",
@@ -66,8 +69,43 @@
       "coat"
     ],
     "timeOfDay": "冬日傍晚",
-    "title": "调月莉音 · 冬季街道的雪夜漫步",
-    "animaCaption": "She pauses calmly beneath an amber-lit streetlamp along a quiet city boulevard during a gentle evening snowfall. Resting slightly beside a sleek stone bollard, she tilts her face subtly upward to watch snowflakes whirl lazily through glowing lamplight. Delicate wisps of breath fade softly into the chilly dusk air while her expression stays tranquil and composed. Snow blankets iron park benches, crisp tree branches, and warm storefront windows stretching softly away behind her. Deep twilight indigo reflects across wet pavement, framing a hushed, cinematic winter stroll.",
-    "compositionIntent": "group"
+    "title": "调月莉音 · 冬季街道的雪夜静望",
+    "animaCaption": "She sits calmly along a stone planter ledge beside an ornate streetlamp, hands folded quietly on her knees while gazing softly upward into slowly falling snow. Soft golden light glows warmly around fluttering snowflakes drifting above dark brick walkways lightly coated in fresh powder. Leafless avenue trees and distant winter storefronts soften into misty indigo evening light. Warm amber streetlamp light contrasts against cool wintry blue twilight in candid wide framing with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark cast-iron winter streetlamp",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "bare maple branch dusted with snow",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "stone sidewalk planter covered in powder",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

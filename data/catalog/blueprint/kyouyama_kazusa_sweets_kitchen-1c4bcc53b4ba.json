@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_sweets_kitchen",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 855,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "倚在厚实木质烘焙台边缘，一手扶稳瓷碗，另一手握着不锈钢打蛋器顺时针搅匀面糊，目光低垂专注。",
     "adult": false,
@@ -84,30 +84,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "ceramic mixing bowl and dusted flour sifter on wooden counter",
+        "caption": "ceramic mixing bowl on wooden counter",
         "bbox": [
           0.58,
-          0.14,
-          0.9,
-          0.56
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "white tiled shelves filled with glass baking jars",
         "bbox": [
-          0.1,
-          0.04,
-          0.58,
-          0.24
+          0.18,
+          0.01,
+          0.56,
+          0.28
         ]
       },
       {
         "caption": "sunny kitchen window overlooking leafy green hedges",
         "bbox": [
-          0.1,
-          0.74,
-          0.68,
-          0.96
+          0.18,
+          0.72,
+          0.56,
+          0.99
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_lantern_festival",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 652,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "倚靠灯会木桥栏杆轻举酒葫芦，侧目赏满街花灯",
-    "camera": "微俯斜侧宽景抓拍，将桥栏近景与远方沸腾灯海自然融合，横图构图",
+    "action": "倚靠木桥栏杆坐下轻举酒葫芦，侧目赏满街花灯",
+    "camera": "横向广角抓拍，人物居右倚栏侧望，左侧灯笼与桥影形成冷暖景深",
     "category": "泰拉都市",
     "characterId": "ling_arknights",
     "description": "上元灯会长街流光溢彩，少女倚在雕花木桥栏杆旁轻举温热的青瓷酒葫芦，微笑侧目望向满街游动的人影与成千上万盏暖橙花灯。",
@@ -19,40 +19,40 @@
       "empty street"
     ],
     "outfitId": "zhuoying",
-    "promptProse": "Leaning one elbow casually against the carved timber bridge railing above the festival canal, she lifts a lacquered wine gourd gently toward the breeze while looking sideways over the glowing lantern street. A small folded paper scroll, two delicate ceramic tasting cups, and faint amber lamp reflections across the weathered handrail anchor the foreground. Wax flecks from paper lanterns, fallen blossom petals along the plank gaps, and tangled crimson silk tassels swaying off the corner post enrich the historic night market. Multistory wooden eaves dripping with glowing lanterns and softly blurred festivalgoers crowd the bustling avenue to the left, while dark ink-blue canal waters mirror drifting lotus lamps and curved stone arches on the right. Radiant vermilion-and-gold lantern glow softens deep twilight shadows, drifting incense smoke and firefly-like sparks curl upward, photographed from a slightly elevated three-quarter candid wide angle with atmospheric depth of field.",
+    "promptProse": "She rests seated sideways against the carved wooden bridge railing, raising a lacquered gourd bottle with one steady hand supported on her bent knee while gazing softly off to the side. Layered dark timber balustrades run into the mid-ground beside smooth damp flagstones slick with cool evening mist. Rows of glowing vermilion paper lanterns drift gently beneath tiered curved eaves across the far side of the canal. Dark ripples below catch broken trails of warm amber reflection between drifting lotus petals. Warm amber lantern glow contrasts against cool indigo twilight in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "multiple others",
-      "crowd",
-      "dragon horns",
-      "pointy ears",
-      "leaning",
-      "looking to the side",
-      "relaxed smile",
-      "wine gourd",
+      "leaning on railing",
+      "seated",
+      "gourd bottle",
+      "holding gourd",
       "wooden bridge",
-      "bridge railing",
-      "paper scroll",
-      "ceramic cups",
-      "silk tassel",
-      "paper lanterns",
-      "lantern festival",
-      "lotus lantern",
-      "wooden eaves",
+      "paper lantern",
       "canal reflection",
-      "stone arch",
-      "fallen petals",
-      "incense smoke",
-      "night market",
-      "blurred crowd",
-      "warm gold glow",
-      "indigo shadows",
-      "fantasy chinese city",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "festival night",
+      "misty flagstones",
+      "indigo sky",
+      "warm lantern glow",
+      "relaxed expression",
+      "side profile",
+      "river mist",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,6 +67,41 @@
     "timeOfDay": "夜晚",
     "title": "令 · 大炎灯会的桥畔微醺",
     "compositionIntent": "group",
-    "animaCaption": "Leaning lazily against a carved wooden bridge rail, she raises a wine gourd slightly and looks sideways over the radiant lantern street. A small paper scroll and two ceramic cups rest beside her on the weathered ledge. Lantern wax flecks, fallen petals in plank seams, and crimson tassels enrich the lively night market. Lantern-draped eaves and blurred revelers pack the left avenue, while dark canal waters mirror floating lotus lamps on the right. Warm gold lantern light melts deep indigo shadows through curling incense smoke, shot in an elevated candid wide view."
+    "animaCaption": "A serene woman rests seated along a wooden festival bridge at night, lifting a ceramic gourd bottle supported against her knee while turning her gaze away toward the glowing canal. Carved dark wood railings and misty flagstones frame the left side of the wide horizontal scene. Paper lanterns glow softly along distant timber facades reflected in the dark canal water below. Warm golden lantern light balances cool blue night air with gentle bokeh and shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red paper festival lantern hanging from a dark wooden eave",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "weathered timber bridge railing polished by evening mist",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant curved dark tile rooftop silhouette against an indigo night sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

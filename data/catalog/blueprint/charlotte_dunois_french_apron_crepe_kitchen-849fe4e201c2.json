@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_french_apron_crepe_kitchen",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2732,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "charlotte_dunois_french_apron_crepe_kitchen",
     "characterId": "charlotte_dunois",
@@ -77,37 +77,37 @@
       {
         "caption": "dark flat skillet cooking golden crepe",
         "bbox": [
-          0.6,
-          0.4,
-          0.82,
-          0.68
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wicker fruit basket filled with strawberries",
         "bbox": [
-          0.52,
-          0.7,
-          0.82,
-          0.94
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "white-framed sunlit window with green herb pots",
         "bbox": [
-          0.04,
-          0.04,
-          0.56,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "pale marble island counter with honey jar",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

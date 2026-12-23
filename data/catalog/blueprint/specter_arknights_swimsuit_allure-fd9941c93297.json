@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3151,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "specter_arknights_swimsuit_allure",
     "characterId": "specter_arknights",
@@ -87,7 +87,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "weathered gothic stone arches and broken chapel columns framing the coast",
+        "caption": "weathered gothic stone arches",
         "bbox": [
           0.05,
           0.04,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "woven reed basket and tarnished brass handbell on a dry marble step",
+        "caption": "woven reed basket",
         "bbox": [
           0.56,
           0.72,

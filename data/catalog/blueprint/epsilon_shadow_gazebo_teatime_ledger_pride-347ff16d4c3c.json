@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_gazebo_teatime_ledger_pride",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2548,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "epsilon_shadow_gazebo_teatime_ledger_pride",
     "title": "顶层花园亭阁的账目呈阅",
@@ -63,7 +63,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "round tea table with porcelain set and tarts",
+        "caption": "round tea table with porcelain set",
         "bbox": [
           0.54,
           0.56,

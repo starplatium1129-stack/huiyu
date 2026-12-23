@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_pinafore_evening",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 971,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "坐在试衣室软垫长凳上微微侧身，一手轻扶垂落的丝绒更衣帘，偏头安静望向墙角暖灯",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略微侧向的广角抓拍构图，突出典雅室内陈设与温柔光影层次",
+    "camera": "略微斜侧的竖屏抓拍构图，突出典雅室内陈设与温柔光影层次",
     "category": "成人",
     "characterId": "kurokawa_akane",
     "coverageTags": [
@@ -25,36 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "halter_evening_gown",
-    "promptProse": "She sits poised along the corner of a tufted velvet bench inside a quiet boutique fitting alcove, looking sideways toward a glowing brass sconce while lightly touching a heavy velvet curtain. Foreground props include polished dark oak flooring, a gilded vanity tray holding pearl pins, and a folded linen cloth resting neatly on the cushion. Subtle room clutter remains tasteful with glossy shopping bags tucked beside the bench, a discarded paper tag, and a slender brass shoehorn near her feet. Deep emerald velvet curtains frame the left doorway while tall beveled mirrors reflect warm amber hallway light across the right background. Soft diffused tungsten illumination highlights lush curtain folds as shadows settle gently across corners, captured in a candid three-quarter wide shot.",
+    "promptProse": "She sits sideways on a tufted padded bench, resting one hand gently against a heavy hanging velvet drape while turning her head calmly toward a glowing wall fixture off-camera. High above rises pale plaster molding rimmed by warm recessed boutique spotlights glowing softly in sequence. Along the right flank falls a pleated deep burgundy velvet curtain beside a slim gilded wall mirror edge. Beneath her spreads plush low-pile neutral carpeting marked by delicate pools of amber lamp light. Soft warm boutique illumination contrasts with cool shadowed drapery folds in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "looking sideways",
-      "boutique alcove",
-      "velvet curtain",
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways pose",
+      "touching curtain",
+      "looking away",
+      "boutique dressing room",
       "tufted bench",
-      "brass sconce",
-      "gilded tray",
-      "pearl pins",
-      "folded linen cloth",
-      "shopping bags",
-      "paper tag",
-      "brass shoehorn",
-      "beveled mirror",
-      "oak flooring",
-      "warm amber glow",
-      "soft tungsten light",
-      "deep shadows",
-      "elegant calm",
-      "refined interior",
-      "rich drapery",
-      "candid wide shot",
-      "three-quarter view",
-      "depth of field",
-      "natural grain",
-      "warm muted tones",
-      "photo background"
+      "velvet curtain",
+      "burgundy drapery",
+      "gilded mirror edge",
+      "plaster molding",
+      "recessed spotlights",
+      "neutral carpet",
+      "warm amber light",
+      "cool shadow folds",
+      "elegant interior",
+      "calm expression",
+      "quiet moment",
+      "soft texture",
+      "vertical composition",
+      "candid framing",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "evening mood",
+      "high detail",
+      "natural grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "fitting_room",
@@ -68,39 +72,48 @@
     ],
     "timeOfDay": "室内",
     "title": "黑川茜 · 精品店丝绒帘前的安静一瞥",
-    "animaCaption": "She sits on a tufted velvet bench inside a boutique fitting alcove, looking sideways at a brass sconce while touching a heavy curtain. A gilded tray of pearl pins and folded linen cloth occupy the foreground. Shopping bags, a paper tag, and a brass shoehorn sit near the bench. Emerald velvet curtains anchor the left while beveled mirrors reflect warm light on the right. Soft tungsten light sculpts lush folds, framed in a candid three-quarter wide shot.",
+    "animaCaption": "Seated calmly on a cushioned boutique bench, she steadies a hanging velvet curtain with one hand and turns her head gently toward soft warm amber wall light glowing off-camera. Pale molded ceiling trim holds recessed warm spotlights high overhead. Rich burgundy drapery hangs smoothly down the right side above soft neutral carpeting dotted with golden light. Warm amber fixtures balance deep shadowed folds in a refined vertical candid frame with shallow depth of field across the natural vertical scene.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "heavy emerald velvet curtain folds",
+        "caption": "pale plaster ceiling molding fitted with warm recessed spotlights",
         "bbox": [
-          0.1,
-          0.02,
-          0.88,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "gilded tray with pearl pins on bench",
+        "caption": "a heavy pleated burgundy velvet curtain draped beside a mirror frame",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a slim brass wall sconce casting soft golden interior light",
         "bbox": [
           0.66,
-          0.64,
-          0.9,
-          0.88
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "beveled glass mirror reflecting hallway light",
+        "caption": "plush neutral low-pile carpeting lit by warm circular lamp pools",
         "bbox": [
-          0.12,
-          0.7,
-          0.62,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_rabbits_book",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2969,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_rabbits_book",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,7 +16,7 @@
     "action": "安静坐在木质阅览椅上低头翻看绘有白兔插画的精装画册，指尖轻抚书页神色沉静",
     "timeOfDay": "白日",
     "lighting": "书架间柔光",
-    "camera": "Serene lateral library framing capturing neat oak tables, warm sunlight beams, and quiet towering bookcases.",
+    "camera": "vertical sunlit library framing angled neatly across oak reading tables toward tall wooden bookcases",
     "mood": "安静",
     "sceneTags": [
       "sitting",
@@ -28,38 +28,42 @@
       "slightly_high_angle",
       "medium_close_up"
     ],
-    "promptProse": "She sits quietly upright at a smooth oak reading table inside a hushed library illuminated by soft afternoon shafts descending from high clerestory windows. Both hands delicately rest along the thick open pages of an illustrated picture book featuring gentle watercolor drawings of white rabbits in green meadows. With her head tilted slightly downward and long calm lashes lowered, she studies every quiet detail with serene, understated fascination. Neatly aligned wooden chairs, warm tabletop lamps, and endless aisles of quiet bookshelves recede softly into golden ambient depth. The tranquil room wraps her solitary afternoon in soft paper fragrance and gentle quietude.",
-    "animaCaption": "In a calm sunlit library lined with tall wooden shelves, she sits gracefully at a polished oak table absorbed in a hardcover picture book about rabbits. Delicate fingertips rest lightly against charming painted illustrations as she lowers her peaceful gaze over the wide spread. Warm beams of afternoon daylight drift diagonally across quiet reading lamps, empty chairs, and dusty bookshelves stretching into soft focus. Muted beige, honey wood, and leafy green accents lend serene softness to the tranquil scene. Gentle solitary mood, airy natural light, clean editorial composition, peaceful scholarly atmosphere.",
+    "promptProse": "She sits silently on a carved wooden library chair, turning thick cream pages of a hardcover rabbit picture book gently with delicate fingertips while gazing peacefully downward. High above, tall arched transom windows cast clean golden sunlight shafts across serene dark timber library ceilings. To her right, towering bookcases packed steadily with classic volumes frame the quiet sunlit reading desk. Along the bottom edge, smooth polished oak planks mirror crisp bright diagonal bands of morning warmth. Warm golden sunbeams offset deep cool bookshelf shadows in a restful vertical candid view with soft shallow depth of field.",
+    "animaCaption": "She rests quietly seated in a wooden reading chair, lightly tracing thick cream pages inside a hardcover rabbit illustration book while gazing calmly downward in stillness. High arched library windows diffuse bright pale daylight cleanly overhead. Tall dark wooden bookcases and neat open pages fill the right side peacefully. Amber afternoon warmth balances cool deep shadows in a tranquil vertical composition featuring softly blurred library depth. Sunlit oak grain glows smoothly beneath quiet diagonal rays across the hushed room.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated",
-      "oak table",
-      "library chair",
-      "picture book",
-      "rabbit illustrations",
-      "turning page",
-      "calm expression",
+      "sitting",
       "looking down",
-      "quiet library",
-      "tall bookshelves",
-      "reading lamp",
-      "clerestory window",
-      "sunbeams",
-      "dust motes",
-      "afternoon",
-      "indoor",
-      "warm wood tones",
-      "serene mood",
-      "peaceful solitude",
+      "reading",
+      "picture book",
+      "hardcover book",
+      "turning page",
+      "library",
+      "oak table",
+      "tall bookcases",
+      "arched window",
+      "sunbeam",
+      "quiet room",
+      "morning light",
+      "warm gold",
+      "cool shadow",
+      "calm expression",
+      "peaceful mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
       "soft focus",
-      "gentle lighting",
-      "muted palette",
-      "scholarly calm",
-      "photo background"
+      "serene reading",
+      "wood grain",
+      "dust motes",
+      "classic interior",
+      "quiet stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open hardcover picture book with delicate rabbit illustrations",
+        "caption": "high sunlit library ceiling lined softly with bright arched window transoms",
         "bbox": [
-          0.6,
-          0.34,
-          0.88,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass tabletop reading lamp on the polished oak desk",
+        "caption": "tall mahogany reading bookcase filled evenly with quiet aged volumes",
         "bbox": [
-          0.36,
+          0.21,
           0.72,
-          0.68,
-          0.9
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "tall library bookshelves receding into warm afternoon light",
+        "caption": "open hardcover picture book showing delicate pale rabbit illustrations",
         "bbox": [
-          0.02,
-          0.02,
-          0.74,
-          0.28
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "long warm oak study table reflecting crisp golden diagonal sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

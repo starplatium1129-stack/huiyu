@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_crimson_dissolve_silk_poster",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19165,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "acheron_crimson_dissolve_silk_poster",
     "characterId": "acheron",
@@ -14,7 +14,7 @@
     "location": "单色灰紫与炽烈绯红泼彩对撞的虚无概念海报空间",
     "timeOfDay": "不限",
     "lighting": "高对比绯红逆光与灰紫冷调暗部交错，裂隙边缘泛出炽烈光晕",
-    "camera": "仰角三分之二竖幅构图，动态斜切景深",
+    "camera": "低角度竖幅近中景构图，以灰紫冷调与绯红暖斑形成强烈视觉对撞，前景虚化浅景深",
     "mood": "凌厉、孤寂、诗意张力",
     "adult": false,
     "sampleRating": "R15",
@@ -34,35 +34,36 @@
       "multicolored_background"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
+      "leaning back",
+      "profile",
       "looking away",
-      "side profile",
-      "abstract poster",
-      "crimson ink splash",
-      "gray-violet void",
-      "floating slate slab",
-      "obsidian shards",
-      "drifting red petals",
-      "ash flakes",
-      "pigment splatters",
-      "hairline fractures",
-      "vertical composition",
-      "low-angle wide shot",
-      "diagonal framing",
-      "stark contrast",
-      "vermilion rim light",
-      "cold plum shadows",
-      "minimalist surrealism",
-      "painterly texture",
-      "ink wash",
-      "suspended droplets",
-      "glowing fissure",
-      "sharp depth",
-      "dramatic mood",
-      "off-camera gaze",
-      "monochrome contrast",
-      "fine art poster",
-      "hand on chest"
+      "looking to the side",
+      "hand on chest",
+      "head tilted up",
+      "abstract background",
+      "watercolor splash",
+      "crimson",
+      "violet",
+      "slate grey",
+      "floating petals",
+      "red petals",
+      "dark stone steps",
+      "basalt",
+      "reflective floor",
+      "obsidian",
+      "mist",
+      "high contrast",
+      "dramatic lighting",
+      "warm light",
+      "cool shadows",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "modern room",
@@ -70,43 +71,52 @@
       "bright daytime street",
       "explicit"
     ],
-    "promptProse": "She reclines against a low floating slab of cracked slate while looking sideways past drifting crimson droplets toward the glowing fissure. Two sweeping ribbons of translucent scarlet ink and fractured obsidian shards hover diagonally across the foreground. Fine dried paint splatters, curled ash flakes, and faint geometric hairline fractures scatter over the matte gray-violet surface around her. Deep desaturated plum mist fills the upper background, while a jagged crimson splash surges from the lower left corner toward the right margin. Harsh vermilion rim lighting slices against cold slate shadows as suspended petals drift past in a low-angle vertical wide shot.",
-    "animaCaption": "She reclines on a low floating slate slab, looking away toward drifting crimson droplets near a glowing fissure. Sweeping scarlet ink washes and sharp obsidian shards cut diagonally across the foreground. Ash flakes, dried pigment specks, and faint hairline fractures litter the matte violet-gray surface beneath her hand. Desaturated plum fog rises in the background while a jagged red splash surges from the bottom left toward the right. Stark vermilion rim light contrasts with cool charcoal shadows as petals drift downward in a dramatic low-angle vertical shot.",
+    "promptProse": "She reclines diagonally against a dark stone step, resting one palm lightly over her heart while turning her profile aside to watch drifting flecks of crimson pigment beyond the frame. High overhead, a sweeping swath of saturated vermilion watercolor cuts across a quiet expanse of muted slate-violet wash. Along the left edge, suspended scarlet petals float gently through dusty silver mist beside weathered basalt geometry. Beneath her seat, a shallow reflective obsidian plane mirrors faint crimson streaks fading into soft charcoal shadow. Fiery crimson highlights play against cool violet-grey shadows in candid vertical framing with creamy shallow depth of field.",
+    "animaCaption": "She half-reclines on a dark carved step in an abstract void, one hand resting gently over her chest as her gaze drifts toward scattered crimson splashes off to the side. Overhead, bold scarlet paint streaks dissolve into a misty grey-violet sky. Along the left border, floating vermilion petals hover beside cracked basalt ledges, while the glossy obsidian floor below reflects soft red ripples. Warm scarlet edge light contrasts sharply with cool slate ambient tones inside a balanced vertical portrait with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.26,
-      0.76,
-      0.74
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "jagged crimson ink splash surging across the lower left",
+        "caption": "sweeping crimson watercolor splash streaking across muted slate void",
         "bbox": [
-          0.58,
-          0.02,
-          0.96,
-          0.24
-        ]
-      },
-      {
-        "caption": "floating dark obsidian shard hovering in the upper right",
-        "bbox": [
-          0.04,
-          0.75,
-          0.26,
+          0.01,
+          0.03,
+          0.17,
           0.97
         ]
       },
       {
-        "caption": "cracked slate slab ledge supporting the lower foreground",
+        "caption": "drifting scarlet petal cluster suspended in hazy twilight air",
         "bbox": [
-          0.78,
-          0.14,
-          0.97,
-          0.86
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "fractured dark basalt step edge dusted with pale ash",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "shallow obsidian mirror plane reflecting faint crimson pigment trails",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

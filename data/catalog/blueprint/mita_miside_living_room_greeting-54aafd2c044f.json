@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_living_room_greeting",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19131,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mita_miside_living_room_greeting",
     "characterId": "mita_miside",
@@ -89,28 +89,28 @@
       {
         "caption": "sheer white curtains glowing beside potted monstera",
         "bbox": [
-          0.05,
-          0.02,
-          0.7,
-          0.25
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
-        "caption": "glass teapot and toast plate on oak table",
+        "caption": "glass teapot",
         "bbox": [
-          0.56,
-          0.44,
-          0.78,
-          0.72
+          0.57,
+          0.67,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tidy kitchen counter with hanging kettle in background",
         "bbox": [
-          0.18,
-          0.72,
-          0.64,
-          0.97
+          0.16,
+          0.67,
+          0.55,
+          0.99
         ]
       }
     ]

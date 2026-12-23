@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_06",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1544,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_06",
     "title": "新条茜 · 文化祭摊位后的片刻歇息",
@@ -16,7 +16,7 @@
     "action": "曲膝坐在矮木箱上，后背轻靠水泥外墙，单手搭在膝盖上拿着饮料纸杯，目光望向侧方空处放空",
     "timeOfDay": "日间",
     "lighting": "明亮午后阳光被遮阳棚切成几何光影，在地面与墙面间形成清透冷暖对比",
-    "camera": "微侧低角度四分之三宽幅构图，保留走廊与操场的延伸感",
+    "camera": "微侧低角度四分之三竖屏抓拍，保留走廊与操场纵向延伸感",
     "mood": "慵懒、放松、喧嚣后的短暂宁静",
     "sceneTags": [
       "school_festival",
@@ -31,38 +31,41 @@
       "stall_light",
       "medium_shot"
     ],
-    "promptProse": "She sits resting on a weathered wooden crate against the concrete wall behind a school festival booth, looking away toward the open yard with a half-empty paper drink cup in hand. A cardboard supply box, a folded plastic tarp, and an overturned bucket sit clustered beside her feet. Stray colorful streamers, flattened paper cups, and lengths of masking tape clutter the concrete ground around the booth corner. On the left, canvas canopy poles lead toward sunlit festival tents and blurred passersby, while on the right, stacked folding chairs and a metal locker door fill the shaded alley. Crisp overhead daylight contrasts against deep canopy shadows as loose paper flags sway gently in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits resting on a low wooden supply crate with her back leaning loosely against cool concrete walling, holding a paper beverage cup casually atop her knee while her blank gaze drifts sideways off-camera. Overhead extend bright sunlit white school eaves casting sharp diagonal shadow bars above open blue sky. Along the left side runs a quiet concrete walkway lined with folded wooden festival boards and parked handcarts. Beneath her lie sun-warmed grey asphalt tiles speckled lightly with crisp shadows from fluttering festival bunting. Bright crisp afternoon sun balances cool concrete alcove shade in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "leaning against wall",
-      "looking away",
       "wooden crate",
-      "paper drink cup",
+      "leaning on wall",
+      "holding paper cup",
+      "looking away",
+      "daydreaming",
+      "school festival",
+      "backstage walkway",
       "concrete wall",
-      "festival booth",
-      "cardboard boxes",
-      "folded tarp",
-      "plastic bucket",
-      "colorful streamers",
-      "masking tape",
-      "flattened cups",
-      "canvas canopy",
-      "school festival tents",
-      "stacked folding chairs",
-      "metal door",
-      "shaded alley",
-      "bright afternoon sunlight",
-      "cool canopy shadow",
-      "fluttering flags",
-      "breeze motion",
+      "festival boards",
+      "folded handcart",
+      "asphalt tiles",
+      "fluttering bunting",
+      "diagonal shadows",
+      "sunlit eaves",
+      "blue afternoon sky",
+      "bright sunlight",
+      "cool alcove shade",
       "quiet break",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "photo background"
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural daylight",
+      "everyday slice",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,30 +73,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a wooden crate leaning against a shaded concrete wall behind a festival booth, looking away across the yard while holding a paper cup. Cardboard boxes, a folded tarp, and a bucket sit near her feet. Stray streamers, paper cups, and masking tape clutter the ground. Canvas canopy poles open leftward to bright festival tents, while stacked chairs and a metal door anchor the right background. Sharp afternoon sun meets cool shade as bunting flags flutter in a low-angle three-quarter wide shot.",
+    "animaCaption": "Taking a quiet breather on a wooden crate behind school festival stalls, she rests against a concrete wall holding a paper drink cup while staring thoughtfully sideways. White school eaves frame sharp diagonal shadows beneath bright afternoon skies overhead. Folded wooden festival boards border the quiet left walkway above grey asphalt dotted with bunting shadows. Crisp golden sunlight contrasts smoothly with cool concrete shade inside a candid vertical view rendered with shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.26,
+      0.19,
       0.3,
-      0.86,
-      0.64
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "Cardboard supply boxes and folded tarp beside booth wall",
+        "caption": "sunlit white school eaves casting crisp diagonal shadows against blue skies",
         "bbox": [
-          0.56,
-          0.68,
-          0.86,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Sunlit festival canopy poles and fluttering paper streamers",
+        "caption": "folded wooden festival display boards leaning against quiet corridor walls",
         "bbox": [
-          0.1,
-          0.04,
-          0.56,
-          0.3
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a parked steel utility handcart shadowed neatly along concrete paving",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-warmed grey asphalt tiles dappled with fluttering bunting shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

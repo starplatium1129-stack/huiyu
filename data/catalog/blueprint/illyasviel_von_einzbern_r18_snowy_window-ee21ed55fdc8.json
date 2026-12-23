@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_snowy_window",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 166,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_snowy_window",
     "title": "伊莉雅丝菲尔 · 雪夜窗边的静谧微光",
@@ -12,10 +12,10 @@
     "characterId": "illyasviel_von_einzbern",
     "description": "冬夜大雪悄然飘落城堡窗外，她安静跪坐在厚实的窗台软垫上，一手轻贴冰凉玻璃，目光追随漫天雪花。",
     "location": "古典城堡卧室的宽大雪夜窗台",
-    "action": "跪坐在铺着绒毯的宽大窗台软垫上，一手轻贴起雾的玻璃窗面，神情安静地凝望窗外飘雪的冬夜。",
+    "action": "跪坐在铺着绒毯的宽大窗台软垫上，一手轻贴起雾的玻璃窗面，神情安静地凝望窗外飘雪的冬夜",
     "timeOfDay": "夜晚",
     "lighting": "窗外雪夜泛出清冷的湛蓝微光，与室内角落壁炉及床头暖黄台灯形成鲜明冷暖对比。",
-    "camera": "斜侧低位抓拍，透过窗棂与软毯纹理带出深邃雪景与静谧卧室。",
+    "camera": "竖构图偏左构图取景，右侧大面积展开起雾雪夜拱窗，下方衔接厚绒窗台垫与木质护墙板",
     "mood": "纯净、静谧、思念、冬夜微暖",
     "sceneTags": [
       "castle_bedroom",
@@ -25,37 +25,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She kneels gently on thick plush cushions lining a wide castle window seat, pressing one open palm against the frosty leaded glass while gazing quietly out at drifting snowflakes. A heavy knitted wool throw, a steaming porcelain mug, and an open brass candle lantern sit close in the foreground. Subtle winter details include delicate frost crystals along the pane edges, tiny condensation droplets beneath her fingers, and a folded linen bookmark resting on the sill. To the left dark velvet drapery frames the arched window, to the right a carved wooden side table glows beneath a warm bedside lamp, and shadowed stone walls anchor the deep background. Crisp moonlight blue meets amber lantern warmth as snow swirls silently beyond the glass, captured from a candid angled interior view.",
+    "promptProse": "Kneeling gently on a thick plush window seat cushion, she presses one open palm delicately against frosted glass while turning her serene gaze off-camera toward softly drifting snowflakes outside. Above her, the curved stone lintel of a tall castle window frames drifting winter cloud glow behind draped velvet curtains. Along the right flank, frost-edged windowpanes shimmer with distant icy blue snowfall above a small brass candlestick holder resting on the wooden ledge. Below her, a folded fleece throw blanket rests atop the broad oak windowsill seating bench. Cool sapphire winter twilight through the glass contrasts warmly with soft golden interior candlelight in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling on window seat",
-      "hand on frosty glass",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
+      "window seat",
+      "hand on glass",
+      "foggy window",
+      "snowy night",
       "off-camera gaze",
-      "watching snowfall",
-      "castle bedroom",
-      "arched leaded window",
-      "plush window cushions",
-      "knitted wool throw",
-      "steaming porcelain mug",
-      "brass candle lantern",
-      "frost crystals",
-      "window condensation",
-      "linen bookmark",
-      "dark velvet curtains",
-      "carved side table",
-      "bedside lamp",
-      "stone interior walls",
-      "snowy winter night",
-      "cool blue moonlight",
-      "warm amber glow",
-      "swirling snowflakes",
-      "cold warm contrast",
-      "quiet contemplative mood",
-      "candid angled framing",
-      "cinematic fantasy interior",
-      "shallow depth of field"
+      "calm expression",
+      "falling snow",
+      "stone window arch",
+      "velvet drape",
+      "brass candleholder",
+      "fleece blanket",
+      "oak windowsill",
+      "castle interior",
+      "cool sapphire light",
+      "warm candlelight",
+      "warm-cool contrast",
+      "winter stillness",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "frost texture",
+      "gentle grain",
+      "quiet evening",
+      "detailed glass"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -67,39 +71,48 @@
     "adultArtistHint": "@tiv",
     "outfitId": "cozy_wool_blanket",
     "sampleRating": "R15",
-    "animaCaption": "She kneels on plush cushions along a wide castle window seat, palm resting against frosty glass as she watches falling snow. A thick wool throw, steaming porcelain mug, and brass lantern sit in the foreground. Frost crystals, faint condensation, and a linen bookmark mark the sill. Dark velvet curtains frame the left, a lamp-lit side table glows on the right, and stone walls fade behind. Cool blue snowlight meets amber warmth in a candid angled view.",
+    "animaCaption": "Positioned softly left in a vertical frame, she kneels on a padded window bench with one hand pressed lightly to frosted glass, quietly watching snowfall off-camera. Overhead curves the carved stone arch of the window frame. On the right shine icy blue snowy panes above a small brass candle holder, with a plush folded throw covering the oak bench below. Cool winter twilight meets warm interior candlelight under shallow depth of field. Delicate frost edges and dreamy distant snowfall deepen the quiet wintry atmosphere.",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.89,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "arched frosty leaded window with swirling snow outside on the left",
+        "caption": "curved stone window arch lintel against winter night sky",
         "bbox": [
-          0.06,
-          0.04,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "frost-rimmed castle glass pane showing softly falling snow",
+        "bbox": [
+          0.21,
           0.72,
-          0.34
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "thick wool throw and steaming porcelain mug on the window sill",
+        "caption": "small antique brass candlestick holder resting on ledge",
         "bbox": [
-          0.62,
-          0.38,
-          0.92,
-          0.72
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "carved wooden side table with warm glowing bedside lamp on the right",
+        "caption": "folded plush cream throw blanket covering oak bench",
         "bbox": [
-          0.34,
-          0.74,
-          0.82,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

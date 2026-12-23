@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_ribbon_gift",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3084,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "angelina_arknights_ribbon_gift",
     "characterId": "angelina_arknights",
@@ -78,28 +78,28 @@
       {
         "caption": "neatly wrapped square kraft paper gift box tied with twine on the desk",
         "bbox": [
-          0.54,
-          0.44,
-          0.78,
-          0.68
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "small brass craft scissors beside curled wrapping paper and dried flowers",
+        "caption": "small brass craft scissors beside curled wrapping paper",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.94
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "sunset window pane pouring warm golden dusk light across bookshelves",
         "bbox": [
-          0.02,
-          0.64,
-          0.56,
-          0.98
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

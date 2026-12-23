@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_shower_tile_water_cascade_delirium",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 2339,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiroha_shower_tile_water_cascade_delirium",
     "characterId": "naruse_shiroha",
@@ -12,46 +12,48 @@
     "title": "鸣濑白羽 · 淋浴间瓷砖与水幕",
     "category": "私密温存",
     "description": "黄昏空旷的公共淋浴间水汽升腾，她双手扶着湿润瓷砖墙微微俯身，任由水珠顺着石台滴落。",
-    "recommendedSize": "1536x960",
-    "location": "放学后回声清澈的潮湿瓷砖公共淋浴间",
-    "action": "侧身轻靠在湿润瓷砖隔墙边缘并微俯身体，双手扶着光滑瓷砖，垂眸凝视地面不断蔓延的温水涟漪",
+    "recommendedSize": "1024x1536",
+    "location": "放学后回声清澈的潮湿瓷砖淋浴间",
+    "action": "侧身轻靠在湿润瓷砖隔墙边缘，双手稳稳扶着光滑瓷砖，垂眸凝视地面不断蔓延的温水涟漪",
     "timeOfDay": "dusk",
     "lighting": "黄昏微光透过高窗雾气映成冷蓝青调，顶灯水雾光晕带来层次对比",
-    "camera": "略低的斜侧三分之二宽幅构图，瓷砖线条自然拉长纵深",
+    "camera": "平视斜侧竖屏抓拍，右侧雾气瓷砖墙与地面水纹清晰分层",
     "mood": "迷离、湿润、回荡着空旷水声的黄昏余韵",
-    "promptProse": "She leans heavily against a glistening ceramic tile partition inside a spacious empty communal shower room, palms resting on cool wet glaze looking down at water flowing toward a floor grate. Overhead chrome pipes mist damp concrete benches beside soap bottles and a folded linen cloth on a dry rack. Quiet room details include dark condensation trails tracing tiled grout, stray water puddles reflecting faint dusk tint, and a wooden bath scrub brush resting near her feet. On the left, long rows of tiled stalls fade deep into swirling white steam, while on the right high wire-glass windows let fading amber dusk spill across slick blue walls. Cool fading twilight clashes with warm misty overhead lamps as endless water drops echo across porcelain surfaces, framed in a slightly low three-quarter candid wide shot with soft hazy depth of field.",
+    "promptProse": "She leans sideways quietly against a damp smooth tiled partition wall, bracing both palms steadily along wet ceramic squares while her lowered gaze follows expanding warm ripples off-camera. Above her glow cool pale frosted-glass ceiling panels diffusing gentle misty white illumination through falling spray. In the lower left hangs fine drifting shower steam softening crisp vertical tile grout lines. Across the lower right ripple clear shallow pools of rushing warm bathwater flowing steadily across small square floor tiles. Crisp cool aquatic cyan light balances soft warm hazy steam in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "communal shower",
-      "dusk",
-      "leaning on wall",
+      "1girl",
+      "solo",
+      "leaning",
+      "palms on tiles",
       "looking down",
-      "ceramic tiles",
-      "steam",
-      "water cascade",
-      "chrome pipes",
-      "floor grate",
-      "soap bottles",
-      "wire rack",
-      "folded linen cloth",
-      "wet grout",
-      "puddle reflections",
-      "wooden brush",
-      "wire-glass window",
-      "concrete bench",
-      "echoing water",
-      "hazy atmosphere",
-      "amber dusk light",
-      "cool blue tiles",
-      "misty lamp glow",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "calm expression",
+      "shower stall",
+      "wet ceramic tiles",
+      "rising steam",
+      "falling water mist",
+      "frosted ceiling panel",
+      "grout lines",
+      "shallow water ripples",
+      "square floor tiles",
+      "cool cyan light",
+      "hazy white warmth",
+      "quiet echo",
+      "after school",
+      "clean wet surface",
+      "serene mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wet texture",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against a wet ceramic partition inside a steamy communal shower room, palms resting on smooth tile while looking down at rippling floor water. Chrome shower pipes spray warm streams over benches, soap bottles, and a folded linen cloth on a high dry rack. Dark wet grout lines, glassy puddles, and a wooden brush scatter near her feet. Rows of stalls vanish into steam on the left while amber dusk glows through high windows on the right. Cool twilight meets misty lamp glow in a slightly low candid wide shot.",
+    "animaCaption": "Resting quietly against damp glossy ceramic tiles inside a steaming shower stall, she steadies both hands calmly while gazing down at rippling warm water across the floor. Frosted ceiling panels spread cool hazy illumination high overhead through falling mist. Thick gentle steam softens lower tile corners beside clear shallow ripples washing steadily across small square floor tiles. Refreshing cool cyan reflections balance misty warmth inside a tranquil vertical candid perspective using shallow focus across the natural vertical frame.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,6 +70,41 @@
       "wet skin",
       "barefoot"
     ],
-    "nsfwProse": "Her soaked navy school swimsuit is pulled aside at the crotch as her partner grips her waist and thrusts into her from behind beneath the running shower."
+    "nsfwProse": "Her soaked navy school swimsuit is pulled aside at the crotch as her partner grips her waist and thrusts into her from behind beneath the running shower.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "cool pale frosted ceiling panels diffusing misty white shower illumination",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "thick drifting warm steam softening crisp vertical ceramic grout lines",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "shallow pools of warm water rippling across small square floor tiles",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

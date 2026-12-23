@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_morning_room",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 326,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hatsune_miku_r18_morning_room",
     "title": "初音未来 · 晨光公寓的慵懒苏醒",
@@ -12,10 +12,10 @@
     "characterId": "hatsune_miku",
     "description": "清晨阳光洒满的录音室公寓卧室里，她半靠在松软被褥边缘伸展手臂，偏头望向百叶窗外亮起的街景与树影，室内安静而明媚。",
     "location": "录音室公寓卧室",
-    "action": "坐在凌乱松软的床铺边缘微微伸懒腰，侧头望向透进晨光的百叶窗方向，身旁床头柜放着耳机与温水杯。",
+    "action": "坐在凌乱松软的床铺边缘微微伸懒腰，侧头望向透进晨光的百叶窗方向，身旁床头柜放着温水杯",
     "timeOfDay": "清晨",
     "lighting": "明亮暖白的清晨日光透过半开百叶窗，在被褥褶皱、木地板与墙面上切出细长光栅。",
-    "camera": "略高斜侧广角抓拍，将床铺、窗景与桌面录音小物收入同一景深。",
+    "camera": "竖构图床侧平视微仰中近景，柔焦浅景深虚化百叶窗条纹晨光与床头柜小物，突出慵懒晨意",
     "mood": "慵懒、清新、日常",
     "sceneTags": [
       "bedroom",
@@ -24,41 +24,41 @@
       "morning_light",
       "intimate"
     ],
-    "promptProse": "She kneels comfortably atop rumpled cotton sheets on a low studio apartment bed, stretching one arm upward while looking out the slatted window toward the bright morning sky. A pair of studio headphones, a glass of water, and a wooden alarm clock rest on the compact oak nightstand within reach. A spiral lyric notebook, tangled charging cables, and a mug ring stain clutter the sunlit corner of the nearby desk. Half-open venetian blinds dominate the left wall, an acoustic foam panel lines the right edge, and a neat bookshelf holding vinyl records anchors the quiet background. Warm morning beams stripe across cool sheet shadows as floating dust glints in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits lazily at the edge of the soft rumpled mattress, raising her shoulders in a slow morning stretch while glancing sideways toward crisp stripes of sunlight slipping through angled window blinds. Above her, pale slatted aluminum blinds paint rhythmic golden bands across calm eggshell plaster walls. On the bottom left, tousled pale cotton duvet layers spill gently over the wooden bedframe edge. On the bottom right, a compact oak nightstand supports a clear glass tumbler filled halfway with cool morning water. Warm dawn sun stripes balance cool cyan room shadows from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "kneeling on bed",
+      "1girl",
+      "solo",
+      "sitting",
+      "bed edge",
       "stretching",
-      "looking out window",
-      "off-camera gaze",
-      "rumpled sheets",
-      "soft blanket",
-      "low wooden bed",
-      "studio headphones",
-      "water glass",
-      "alarm clock",
+      "sleepy",
+      "side glance",
+      "looking away",
+      "morning",
+      "sunrise",
+      "studio apartment",
+      "window blinds",
+      "light stripes",
+      "eggshell wall",
+      "cotton duvet",
+      "bedframe",
       "oak nightstand",
-      "spiral notebook",
-      "charging cables",
-      "venetian blinds",
-      "morning window",
-      "acoustic panels",
-      "bookshelf",
-      "vinyl records",
-      "hardwood floor",
-      "warm morning light",
-      "sunlight stripes",
-      "floating dust",
-      "soft shadows",
-      "cozy apartment",
+      "glass tumbler",
+      "morning water",
+      "warm sun",
+      "cool cyan shade",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural interior"
+      "natural light",
+      "soft grain",
+      "fresh waking",
+      "cozy"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,39 +69,39 @@
     "adultArtistHint": "@jazz_jack",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "Kneeling on soft rumpled sheets of a low apartment bed, she stretches lightly while looking out toward morning light through venetian blinds. Studio headphones, a water glass, and an alarm clock rest on the oak nightstand. A spiral notebook, tangled cables, and a stray pen clutter the adjacent wooden desk. Slatted blinds brighten the left wall, acoustic panels line the right, and a record shelf fills the background. Golden daylight stripes soft bedding shadows as dust glows in a candid elevated wide shot.",
+    "animaCaption": "In a bright vertical composition, she sits relaxed along the edge of a soft rumpled bed, stretching gently as she looks sideways toward sunlight filtering through slatted blinds. Crisp horizontal morning rays sweep across eggshell plaster along the top edge. At the bottom margin, tousled white bedding tumbles on the left while a glass tumbler of water rests neatly on the right oak nightstand. Warm sunrise stripes meet cool pale cyan shadows, rendered from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.87,
-      0.63
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "oak nightstand holding studio headphones, water glass, and alarm clock",
+        "caption": "slatted aluminum blinds filtering morning stripes",
         "bbox": [
-          0.54,
-          0.08,
-          0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "half-open venetian blinds glowing with bright morning light",
-        "bbox": [
-          0.05,
-          0.02,
-          0.5,
-          0.23
-        ]
-      },
-      {
-        "caption": "wooden bookshelf filled with vinyl records and small notebooks",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.72,
-          0.78,
           0.96
+        ]
+      },
+      {
+        "caption": "tousled pale cotton duvet edge folds",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glass tumbler of water on nightstand",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

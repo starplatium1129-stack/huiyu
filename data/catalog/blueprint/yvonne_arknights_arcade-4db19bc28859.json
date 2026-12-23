@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_arcade",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 737,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "坐在金属圆凳上双手猛敲街机按键，目光紧盯闪烁屏幕。",
-    "camera": "略低斜侧广角构图，拉长一排闪烁街机与暗色走廊的赛博景深",
+    "action": "坐在金属圆凳上双手猛敲街机按键，目光紧盯闪烁屏幕",
+    "camera": "竖屏略低斜侧构图，拉长闪烁街机与暗色走廊的赛博景深",
     "category": "末世科幻",
     "characterId": "yvonne_arknights",
     "coverageTags": [],
@@ -18,38 +18,40 @@
     "mood": "热烈、赛博朋克、充满街头胜负欲与活力",
     "negativeTokens": [],
     "outfitId": "sfw_coral_game_cardigan",
-    "promptProse": "She sits forward on a scuffed red vinyl arcade stool before a bulky upright cabinet, slapping bright backlit arcade buttons and flicking the joystick while looking intently to the side into the glowing pixel display. A small stack of bronze game tokens, a chilled soda can sweating lightly, and a folded maintenance pass rest along the scratched aluminum control ledge. Faint rubber scuff arcs mark the tiled floor, tangled conduit cables crawl behind adjacent machines, and a faded hand-drawn high-score sticker peels at the bezel corner. On the left glowing neon signage hangs above a row of humming claw cranes, while receding darkened arcade cabinets pulse with alternating cyan and magenta reflections in the right background. Electric cyan screen glow clashes with neon magenta light across steel, framed in a low-angle three-quarter wide shot with depth of field.",
+    "promptProse": "She sits focused atop a sturdy metal round stool, tapping arcade cabinet buttons rapidly with both hands while keeping her excited eyes locked onto the flashing retro screen. High above, vivid magenta and cyan neon tubes slice brightly through shadowy dark steel ceiling trusses running down the narrow hall. Along the left flank, stacked glowing arcade monitors pulse rhythmically beside flashing button panels catching eager reflections. Beneath her, dark industrial tiles reflect pools of electric pinks and cool blues streaking cleanly behind metal stool legs. Saturated neon lights clash sharply against deep midnight shadows in an energetic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "on stool",
-      "looking to the side",
-      "off-camera gaze",
+      "metal stool",
+      "arcade",
+      "gaming",
+      "pressing buttons",
+      "focused",
+      "looking at screen",
+      "indoor",
+      "retro arcade",
+      "night",
+      "neon lights",
+      "magenta glow",
+      "cyan light",
       "arcade cabinet",
-      "arcade buttons",
       "joystick",
-      "glowing screen",
-      "pixel display",
-      "game tokens",
-      "soda can",
-      "maintenance pass",
-      "control ledge",
-      "floor scuffs",
-      "conduit cables",
-      "score sticker",
-      "neon signage",
-      "claw cranes",
-      "darkened cabinets",
-      "cyan glow",
-      "magenta neon",
-      "brushed steel",
-      "dust sparks",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "sci-fi arcade"
+      "button console",
+      "industrial floor",
+      "reflections",
+      "cyberpunk",
+      "energetic",
+      "vibrant",
+      "dark corridor",
+      "dynamic",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "arcade",
       "neon",
@@ -63,39 +65,48 @@
     "title": "伊冯 · 补给站街机厅的霓虹连胜",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits forward on a red vinyl stool working arcade buttons, looking intently at a glowing screen. Stacked game tokens, a soda can, and a maintenance pass rest along the scratched control ledge. Floor scuffs, conduit cables, and a peeling score sticker detail the retro gaming corner. Neon signs and claw cranes glow left, while darkened cabinets pulse cyan and magenta rightward. Electric cyan screen glow meets vibrant magenta neon light over steel in a low-angle three-quarter wide shot.",
+    "animaCaption": "She sits intently on a round metal stool hammering arcade buttons rapidly with both hands, keeping sharp focused eyes on flashing retro screen graphics. Glowing electric magenta and cyan neon strip tubes run sharply down dark steel ceilings high overhead. Glowing arcade cabinets and colorful joysticks anchor the left edge above reflective dark floor tiles below. Vivid cyberpunk neon glows offset deep shadowy aisles in a dynamic vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing upright retro arcade cabinet and control deck",
+        "caption": "glowing magenta cyan neon strip tubes lining dark metal ceiling trusses",
         "bbox": [
-          0.16,
-          0.56,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a row of glowing retro arcade cabinets pulsing vividly with pixel graphics",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "an illuminated joystick console deck flashing bright colorful button lights",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.92
+          0.28
         ]
       },
       {
-        "caption": "row of humming neon claw cranes along left wall",
+        "caption": "scuffed dark industrial arcade floor tiles mirroring vivid neon reflections",
         "bbox": [
-          0.12,
-          0.02,
-          0.72,
-          0.26
-        ]
-      },
-      {
-        "caption": "stack of bronze tokens and chilled soda can",
-        "bbox": [
-          0.56,
-          0.56,
-          0.74,
-          0.72
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

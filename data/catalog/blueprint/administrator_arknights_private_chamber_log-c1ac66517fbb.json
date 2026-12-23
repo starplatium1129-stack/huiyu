@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_private_chamber_log",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 754,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "administrator_arknights_private_chamber_log",
     "characterId": "administrator_arknights",
@@ -16,9 +16,9 @@
     "mood": "宁静、安心、治愈",
     "lighting": "室内暖黄落地灯与窗外冷蓝雨光柔和交错，玻璃雨滴折射微光",
     "timeOfDay": "雨夜",
-    "camera": "略高角度四分之三侧拍，宽幅生活景深",
+    "camera": "竖构图偏右坐姿侧拍，左侧展开雨滴玻璃窗、暖色落地灯与热茶几层次",
     "outfitId": "gray_piped_pajamas",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "couch",
       "rain",
@@ -35,75 +35,86 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting cross-legged",
-      "hugging cushion",
-      "looking down",
-      "off-camera gaze",
+      "vertical composition",
+      "blurred background",
       "photo background",
+      "living room",
       "rainy night",
-      "cozy living room",
-      "woven cream rug",
-      "walnut coffee table",
-      "steaming ceramic mug",
-      "amber glass lamp",
-      "water carafe",
-      "cork coaster",
-      "paper notes",
-      "charger cable",
+      "cross-legged",
+      "hugging cushion",
+      "square cushion",
+      "side glance",
+      "off-camera gaze",
+      "oak coffee table",
+      "steaming mug",
       "rain-streaked window",
-      "potted fern",
-      "fabric sofa",
-      "warm lamplight",
-      "cool blue rainlight",
-      "curling steam",
-      "indoor shelter",
-      "quiet mood",
-      "wood floor",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "ceiling cove light",
+      "woven rug",
+      "warm indoor light",
+      "cool blue rain",
+      "cozy apartment",
+      "calm expression",
+      "domestic warmth",
+      "night rain",
       "soft shadows",
-      "realistic interior"
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "natural textures",
+      "plaster wall",
+      "quiet evening",
+      "warm-cool contrast",
+      "intimate setting",
+      "peaceful",
+      "cinematic indoor"
     ],
-    "promptProse": "She sits cross-legged on a woven cream rug with her arms wrapped around a plush linen cushion, looking downward toward a steaming ceramic mug. A low walnut coffee table holds a small amber glass lamp and a rain-spotted glass carafe in the midground. Folded paper notes, a coiled phone charger cable, and a slightly skewed coaster scatter casually across the tabletop. Tall rain-streaked windows line the back wall on the right, while a deep fabric sofa frames the left edge beside a potted indoor fern. Warm golden lamplight contrasts with cool slate-blue rain outside as steam curls upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits cross-legged holding a plush square cushion securely against her torso, turning her head gently to the side toward a steaming mug and rain-streaked glass beyond. Above her, soft recessed ceiling cove lights cast a gentle amber sheen over pale plaster walls inside the serene living room. To the left, tall window glass carries glistening trails of evening rain alongside a slender floor lamp halo and a low oak coffee table. Across the bottom plane, the soft woven pile of a neutral area rug anchors the cozy room with tactile domestic warmth. Warm amber interior light contrasts naturally against deep cobalt night rain in a candid vertical perspective with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits cross-legged on a woven rug hugging a soft linen cushion, gazing down at a steaming ceramic mug. A walnut coffee table in front of her holds an amber table lamp and a glass water carafe. Tucked paper notes, a coiled charger cord, and an offset cork coaster rest near the cup. A plush sofa sits along the left edge, while rain-streaked windows and a potted fern occupy the background right. Warm interior lamplight meets cool blue rainlight as thin steam drifts upward in a slightly elevated candid wide shot.",
+    "animaCaption": "A cozy vertical portrait shows her seated cross-legged while hugging a soft cushion comfortably, gazing sideways toward a steaming mug on a low oak table. Warm ceiling cove light washes quietly over the pale plaster wall above her calm side profile. To the left, night rain streaks down tall glass beside soft indoor lamp glow. A textured woven area rug spans the lower foreground, unifying the cozy warm-cool rainy evening mood under soft shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.31,
-      0.9,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "walnut coffee table with steaming ceramic mug and glass carafe",
+        "caption": "warm recessed living room ceiling cove reflecting soft indoor glow",
         "bbox": [
-          0.58,
-          0.04,
-          0.94,
-          0.33
-        ]
-      },
-      {
-        "caption": "tall rain-streaked living room window showing night city glow",
-        "bbox": [
-          0.06,
-          0.69,
-          0.62,
+          0.01,
+          0.03,
+          0.17,
           0.97
         ]
       },
       {
-        "caption": "potted green fern resting in the corner beside the window",
+        "caption": "tall apartment window pane streaked with silver night raindrops",
         "bbox": [
-          0.56,
-          0.78,
-          0.95,
-          0.98
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low oak coffee table holding a steaming ceramic mug",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "plush woven area rug catching golden edge shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

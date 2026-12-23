@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_banquet_formal_dress_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 371,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "haruno_banquet_formal_dress_smile",
     "title": "雪之下阳乃 · 晚宴幕间的壁龛独处",
@@ -90,7 +90,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "narrow marble side ledge with champagne flute and program card",
+        "caption": "narrow marble side ledge with champagne flute",
         "bbox": [
           0.58,
           0.14,
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "caption": "carved stone arch and pillar framing the alcove left side",
+        "caption": "carved stone arch",
         "bbox": [
           0.06,
           0.03,
@@ -108,7 +108,7 @@
         ]
       },
       {
-        "caption": "golden-lit arched doorway and checkered marble hallway on the right",
+        "caption": "golden-lit arched doorway on the right",
         "bbox": [
           0.12,
           0.7,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_tea_timer",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3051,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ptilopsis_arknights_tea_timer",
     "characterId": "ptilopsis_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "沙漏里的最后一点细沙落下，她才取出茶包，平静地宣布泡茶完成。",
     "location": "整洁宁静的医疗部茶水间",
-    "action": "安静坐在茶水间圆凳上托着微倾的下巴，目光一动不动落在桌面晶莹流淌的玻璃沙漏上，神情柔和静谧。",
+    "action": "安静坐在茶水间圆凳上托着微倾的下巴，目光一动不动落在桌面晶莹流淌的玻璃沙漏上，神情柔和静谧",
     "timeOfDay": "下午",
     "lighting": "台面柔光",
-    "camera": "eye-level quiet profile view framed closely beside the backlit glass hourglass and teapot",
+    "camera": "竖屏平视静谧侧角抓拍，背光玻璃沙漏与茶壶柔和虚化",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,37 +26,42 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "She sits serene and upright on a sleek rounded stool inside a spotless medical-wing breakroom, resting her chin gently against one open palm. Her gaze stays completely absorbed by a slender wooden-framed glass hourglass resting beside a steaming porcelain teapot as pale amber sand trickles downward. Soft late-afternoon light streams through frosted tall windows, turning the falling grains luminous and reflecting delicately across stainless counters and white ceramic mugs. Neat tea tins, a folded cloth coaster, and a small wall clock frame the tidy minimalist background. Cool porcelain whites and warm honey sand tones create hushed, meditative calm.",
-    "animaCaption": "She sits calmly on a rounded breakroom stool, resting her chin gently in one hand beside a clean counter. Her eyes stay fixed softly on a glass hourglass as pale sand falls beside a steaming porcelain teapot. Filtered afternoon sunlight streams across frosted windows, warming the steel backsplash and white ceramic cups. Neat tea tins, a woven coaster, and a minimal wall clock sit quietly in soft blur behind her. Crisp white surfaces and warm amber glass glow inspire serene stillness.",
+    "promptProse": "She sits serene upon a simple round stool resting her tilted chin calmly in one palm, watching fine sand trickle steadily through a sparkling glass hourglass with gentle unwavering eyes. Above her, clean pale ceramic tiles gleam evenly under diffused daylight brightening the hushed minimalist pantry corner. Along the left side, soft backlighting shines crisply through flowing amber sand grains beside a quiet matte white porcelain teapot. Beneath her forearm, pale ash wood tabletop surfaces display crisp clean lines softened by faint steaming reflections. Cool morning clarity offsets delicate amber hourglass glow in a tranquil vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits calmly on a round pantry stool cupping her chin gently, focusing serenely on golden sand trickling quietly down a glowing glass hourglass. Clean pale glazed wall tiles glow smoothly under soft diffused cool morning daylight high overhead. The backlit hourglass and steaming porcelain teapot frame the left edge above neat pale wood counters below. Soft cool brightness balances subtle warm amber shimmer in a peaceful vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "breakroom counter",
-      "rounded stool",
-      "seated pose",
-      "chin resting on hand",
-      "glass hourglass",
-      "falling sand",
-      "porcelain teapot",
-      "rising steam",
-      "lowered gaze",
-      "calm expression",
-      "tea tins",
-      "ceramic mugs",
-      "frosted window",
-      "afternoon sunlight",
-      "stainless counter",
-      "wall clock",
-      "minimalist space",
-      "cool white",
+      "1girl",
+      "solo",
+      "sitting",
+      "resting chin",
+      "watching",
+      "hourglass",
+      "sand timer",
+      "focused",
+      "serene",
+      "gentle",
+      "indoor",
+      "pantry",
+      "tearoom",
+      "morning",
+      "teapot",
+      "porcelain",
+      "steam",
+      "pale tiles",
+      "ash wood",
+      "countertop",
+      "backlit glass",
       "amber sand",
-      "meditative calm",
-      "quiet profile",
-      "soft reflections",
-      "tidy interior",
-      "subtle bokeh",
-      "sci-fi lounge"
+      "minimalist",
+      "cool daylight",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -64,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.32,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glass hourglass",
+        "caption": "clean pale ceramic kitchen backsplash tiles bathed softly in daylight",
         "bbox": [
-          0.44,
-          0.56,
-          0.68,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "porcelain teapot",
+        "caption": "a delicate backlit glass hourglass streaming fine pale amber sand",
         "bbox": [
-          0.48,
-          0.68,
-          0.72,
-          0.86
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "frosted window",
+        "caption": "a minimalist matte white porcelain teapot releasing tiny curls of steam",
         "bbox": [
-          0.1,
-          0.06,
-          0.56,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a spotless pale ash wood counter catching quiet diffused morning sheen",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

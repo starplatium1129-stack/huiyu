@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "michiru_morning_bed_sunlit_shirt_cuddle",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 2321,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "michiru_morning_bed_sunlit_shirt_cuddle",
     "characterId": "hyoudou_michiru",
     "outfitId": "oversized_boyfriend_white_shirt",
-    "title": "冰堂美智留 · 晨曦微光里的长腿纠缠早安",
+    "title": "晨曦微光里的慵懒早安",
     "category": "私密温存",
     "description": "清晨刺眼的阳光洒在被单上。美智留修长健美的大长腿紧紧缠在你的双腿间，半敞开的衬衫贴着彼此的体温。少女眼睫轻颤、眼角泪痣在晨光中格外性感，伸手揉着你的头发，带着慵懒的沙哑笑意道早安。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit bright morning bedroom with rumpled white duvet",
-    "action": "少女眼睫轻颤、眼角泪痣在晨光中格外性感，伸手揉着你的头发，带着慵懒的沙哑笑意道早安",
+    "recommendedSize": "1024x1536",
+    "location": "阳光洒满的明亮清晨卧室",
+    "action": "舒展侧卧在松软白色枕垫之间，单手轻托微扬脸颊，带慵懒笑意侧望窗光。",
     "timeOfDay": "morning",
     "lighting": "bright radiant morning sunlight illuminating bare skin and tangled sheets",
-    "camera": "close-up, eye level",
+    "camera": "竖屏略高斜侧抓拍，人物居左舒展侧卧，右侧明亮白纱窗帘通透干净，浅景深。",
     "mood": "温存与慵懒",
-    "promptProse": "Bright morning sunlight spills across the rumpled bed where Michiru lies pressed close against her partner, her long legs intertwined with his. She runs one hand affectionately through his hair and greets him with a relaxed, sleepy smile.",
+    "promptProse": "She stretches comfortably on her side across plush white cotton pillows, resting one cheek lazily against her propped palm while smiling gently sideways toward luminous morning sunlight pouring through sheer curtains. High above, tall bedroom windows draped with airy semi-translucent white gauze brighten clean pale walls under golden dawn rays. Along the lower left corner, softly rumpled white linen sheet folds catch warm sunlit creases beside a plump pillow edge. At the lower right margin, a smooth pale oak bedside table holds a plain glass tumbler gleaming warmly in bright glare. Radiant warm golden morning light washes over cool crisp shadow folds in a vertical candid angle with dreamy shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "hetero",
-      "lying",
-      "cuddling",
-      "hand in hair",
-      "smile",
-      "blush",
-      "bedroom",
-      "messy bed",
-      "morning",
-      "sunlight",
-      "close-up"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "morning bedroom",
+      "white pillows",
+      "linen sheet",
+      "sheer white curtain",
+      "dawn sunlight",
+      "bright window",
+      "oak table",
+      "glass tumbler",
+      "rumpled folds",
+      "golden glow",
+      "crisp shadows",
+      "side resting",
+      "propped cheek",
+      "sleepy smile",
+      "side glance",
+      "candid framing",
+      "warm sunrise",
+      "airy mood",
+      "soft bokeh",
+      "clean bedroom",
+      "peaceful morning",
+      "luminous light",
+      "soft cotton",
+      "relaxed wakefulness",
+      "bright calm",
+      "tender warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Tangled under the sunlit morning sheets with her bare legs wrapped around her partner's and her white shirt hanging open at the collar, she combs her fingers lazily through his hair with a warm morning smile.",
+    "animaCaption": "Resting stretched sideways among soft white pillows, she props her cheek on her hand with a sleepy smile turned toward morning glare. Billowing sheer white curtains above glow brightly with golden dawn light across clean walls. Rumpled pale cotton sheet layers catch luminous warm folds along the lower left corner. A clear glass tumbler sparkles quietly atop a light oak table on the lower right. Fresh radiant morning sun softens airy shadows in a tranquil vertical composition.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +69,41 @@
       "bare thighs",
       "cleavage"
     ],
-    "nsfwProse": "Her oversized white shirt is left half-unbuttoned and bunched around her waist, revealing bare sun-warmed shoulders, collarbone, and smooth thighs tangled in the sheets."
+    "nsfwProse": "Her oversized white shirt is left half-unbuttoned and bunched around her waist, revealing bare sun-warmed shoulders, collarbone, and smooth thighs tangled in the sheets.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright airy window glowing behind billowing sheer white gauze curtains",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "softly rumpled white cotton sheet folds bathed in golden sun",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "clear glass water tumbler gleaming atop pale oak bedside edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

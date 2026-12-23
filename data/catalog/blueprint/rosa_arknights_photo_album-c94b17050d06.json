@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_photo_album",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2954,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rosa_arknights_photo_album",
     "characterId": "rosa_arknights",
@@ -12,11 +12,11 @@
     "title": "早露 · 相册里的旧合照",
     "category": "泰拉日常",
     "description": "她在一张合照前停下来，指认照片里熟悉的面孔。说到某件趣事时，早露自己也笑了。",
-    "location": "起居室",
-    "action": "坐着翻看相册",
+    "location": "下午柔光照入的安静起居室沙发旁",
+    "action": "下午温暖光线中，她坐在宽厚布艺沙发上，双手轻捧摊开的厚实旧相册缓缓翻阅，眼中泛起怀念柔和笑意",
     "timeOfDay": "下午",
     "lighting": "暖色室内光",
-    "camera": "中近景，相册与双手清晰",
+    "camera": "竖构图平视略侧，午后斜阳暖光与米白墙影相融，浅景深虚化前景",
     "mood": "怀念",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,92 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "On a comfortable, cushioned window seat, Rosa flips through an expansive, leather-bound family photo album, her face lighting up with nostalgic fondness as she encounters a cherished childhood photograph. Soft twilight filters through the window pane, casting a gentle, moody glow over the aged paper pages, photo corners, and her reflective, sentimental expression.",
-    "animaCaption": "Settled comfortably on a cushioned window seat, she opens a leather-bound photo album on her lap and touches an old group snapshot with a fond, amused smile. Warm afternoon window light softens the aged paper pages.",
+    "promptProse": "She sits poised comfortably on the soft upholstered sofa holding an open thick linen photo album carefully across her lap, turning one matte page softly with gentle fingertips while smiling fondly downward. High overhead, translucent white window drapery diffuses bright afternoon sunlight into a soothing pale wash across the ceiling. Along the right wall rests a simple wooden frame beside a delicate porcelain teacup perched securely on the side table coaster. Across the lower edge, warm textured sofa fabric shows subtle linen weave lit by soft slanted amber rays. Warm nostalgic afternoon light balances cool gentle corner shadows in a tender candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits comfortably on a soft living room sofa in afternoon sunlight, cradling an open thick photo album on her lap and smiling warmly downward as she turns a page. Overhead, sheer white curtains glow brightly with diffused daylight. Along the right rests a plain framed painting above a small porcelain teacup on a wooden coaster. Warm sunlight washes soft woven upholstery against gentle shadows in a nostalgic candid vertical shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "window seat",
+      "holding album",
       "photo album",
-      "photographs",
-      "turning page",
       "looking down",
-      "warm smile",
-      "living room",
-      "indoors",
+      "nostalgic",
+      "gentle smile",
       "afternoon",
+      "indoors",
+      "living room",
+      "sofa",
+      "sheer curtain",
       "window light",
-      "warm lighting",
-      "upper body",
-      "from above"
+      "porcelain teacup",
+      "framed picture",
+      "linen weave",
+      "sunbeam",
+      "warm sunlight",
+      "cool shadows",
+      "cozy",
+      "peaceful mood",
+      "candid",
+      "shallow depth of field",
+      "natural color",
+      "everyday life",
+      "soft focus",
+      "tender",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheer white window curtain glowing softly with afternoon warmth",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "framed landscape painting hanging flat above cream wainscoting",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small porcelain teacup resting squarely on a wooden coaster",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "textured woven sofa upholstery catching mellow diagonal sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

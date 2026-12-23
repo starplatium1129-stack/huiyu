@@ -1,49 +1,50 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_station_map",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2018,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shirai_kuroko_daily_station_map",
     "title": "白井黑子 · 下一站换哪条线",
     "description": "冬日白昼微风清冽，她靠在车站入口雨棚护栏旁低头展开折页路线图仔细核对换乘站。",
     "promptTokens": [
       "1girl",
-      "leaning against railing",
+      "solo",
+      "leaning",
+      "holding folded map",
+      "transit map",
       "looking down",
-      "holding map",
-      "route map",
+      "focused expression",
       "train station",
-      "entrance canopy",
+      "station canopy",
       "steel railing",
-      "paper cup",
-      "steam",
-      "winter",
-      "daytime",
-      "automatic doors",
-      "transit sign",
-      "tactile paving",
-      "dry leaves",
-      "bare trees",
-      "city street",
-      "concrete ledge",
-      "cold air",
-      "crisp sunlight",
-      "cool shadows",
-      "everyday life",
-      "candid",
-      "slightly elevated",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "winter day",
+      "glass entrance doors",
+      "granite plaza tiles",
+      "cool platform lights",
+      "pale winter clouds",
+      "warm lobby glow",
+      "commuter reflection",
+      "urban architecture",
+      "everyday slice",
+      "crisp daylight",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural lighting",
+      "clean lines",
+      "high detail",
+      "urban mood"
     ],
-    "promptProse": "Leaning her hip lightly against a frosted brushed-steel railing beneath a station entrance canopy, she looks down intently while unfolding a crisp rail route map with both hands. A compact commuter pouch and steaming paper coffee cup rest along the wide concrete ledge beside her. Dry winter leaves gather against the curb corner, faint scuff marks cross yellow tactile tiles near her feet, and breath condenses in the chilly air. Glass automatic doors and illuminated transit signs glow inside the entrance to the left, while bare street trees and winter traffic sweep past on the right. Crisp winter sunlight highlights white map folds against cool steel shadows as steam curls from the cup, framed from a slightly elevated three-quarter candid wide angle with depth of field.",
-    "animaCaption": "Leaning against a steel railing under a station canopy, she looks down carefully while opening a folded rail route map in both hands. A commuter pouch and steaming paper coffee cup rest on the concrete ledge beside her. Dry leaves collect near yellow tactile paving tiles near her feet. Glass automatic doors and backlit transit signs frame the left, while bare winter trees and street traffic stretch on the right. Bright winter daylight contrasts with cool shade as gentle steam rises, captured in a slightly elevated three-quarter candid wide shot.",
-    "camera": "略高俯角三分之四广角抓拍，浅景深",
-    "recommendedSize": "1536x960",
+    "promptProse": "She leans casually against the steel station railing beneath winter canopy shelter, holding open a crisp folded transit map with both hands while scanning transfer lines intently down off-camera. Overhead spans a dark corrugated station canopy rimmed by glowing cool-white platform light tubes against chilly pale clouds. Along the left side stand bright glass station doors reflecting distant blurred commuter shadows across polished metal frames. Beneath her lie speckled pale granite plaza tiles swept clean by cold crisp winter daylight shadows. Cool sterile transit lighting contrasts subtly against soft warm indoor lobby glow in a vertical candid angle using shallow depth of field.",
+    "animaCaption": "Leaning against a metal railing beneath a winter station canopy, she opens a folded transit map with both hands while checking transfer stops intently. Cool-white overhead canopy lights line dark steel framing against pale chilly clouds. Bright glass station entrance doors border the left side above clean speckled granite plaza tiles. Crisp winter daylight offsets faint warm lobby light inside a sharp vertical candid perspective using shallow depth of field across the natural vertical frame.",
+    "camera": "略高俯角三分之二竖屏抓拍，浅景深",
+    "recommendedSize": "1024x1536",
     "lighting": "清朗冬日斜阳穿过透明雨棚骨架，与金属护栏冷色反光相映",
     "location": "冬日车站入口雨棚护栏下",
     "characterId": "shirai_kuroko",
@@ -70,37 +71,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.36,
-      0.88,
-      0.63
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "unfolded crisp paper rail route map in hands",
+        "caption": "a dark corrugated station canopy lined with cool-white overhead lights",
         "bbox": [
-          0.43,
-          0.38,
-          0.6,
-          0.56
-        ]
-      },
-      {
-        "caption": "steaming paper coffee cup and commuter pouch on ledge",
-        "bbox": [
-          0.56,
-          0.64,
-          0.78,
-          0.84
-        ]
-      },
-      {
-        "caption": "illuminated station entrance doors and transit sign",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.82,
-          0.3
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "bright glass station entrance doors reflecting blurred commuter shadows",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a sturdy brushed steel safety railing catching crisp winter daylight",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "clean speckled granite plaza tiles shaded neatly beneath winter canopies",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

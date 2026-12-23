@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_summer_heatwave_soda_cheek",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2324,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurisu_summer_heatwave_soda_cheek",
     "characterId": "makise_kurisu",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "scratched wooden coffee table with notebook and desk fan",
+        "caption": "scratched wooden coffee table with notebook",
         "bbox": [
           0.58,
           0.56,
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "caption": "metal shelving unit with CRT monitor and oscilloscope",
+        "caption": "metal shelving unit with CRT monitor",
         "bbox": [
           0.12,
           0.02,

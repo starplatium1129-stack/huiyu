@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_moon_roof",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 625,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在屋顶瓦檐边轻晃双腿，手托柠檬气泡水杯仰望月光洒落的港湾夜空",
     "adult": true,
@@ -86,30 +86,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "terracotta rooftop tile ledge and sloped eaves",
+        "caption": "terracotta rooftop tile ledge",
         "bbox": [
           0.58,
-          0.02,
-          0.99,
-          0.98
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "weathered canvas satchel resting on the roof tiles",
         "bbox": [
-          0.6,
-          0.08,
-          0.8,
+          0.58,
+          0.01,
+          0.97,
           0.28
         ]
       },
       {
         "caption": "frosted glass of sparkling lemon water",
         "bbox": [
-          0.44,
-          0.6,
-          0.62,
-          0.72
+          0.18,
+          0.68,
+          0.56,
+          0.99
         ]
       }
     ]

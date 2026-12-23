@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_blood_moon_magic_scythe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2489,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "aurora_blood_moon_magic_scythe",
     "characterId": "aurora_shadow",
@@ -14,83 +14,94 @@
     "description": "巨大的猩红血月低悬在午夜天穹，她单膝蹲倚在残破高耸的石塔尖端，手中握着凝聚成型的赤红魔力长镰，目光妖冶冷静地望向远方翻涌的暗云。",
     "recommendedSize": "1024x1536",
     "location": "血月高悬的午夜苍穹与残破高耸石塔尖端",
-    "action": "单膝蹲倚残破石塔尖端执赤红长镰，目光远望暗红血月。",
+    "action": "单膝蹲倚残破石塔尖端执赤红长镰，目光远望暗红血月",
     "timeOfDay": "night",
     "lighting": "巨型血月散发出浓烈猩红逆光，勾勒出长镰、石塔碎片与飘扬雾气",
-    "camera": "极低仰角竖幅广角构图，烘托血月巨大压迫感与高空纵深",
+    "camera": "低角度竖幅仰拍，右侧人物稳踞残塔，左侧巨大血月与飘散云雾形成压迫构图",
     "mood": "妖冶、孤傲、充满末世降临般的压迫美感",
-    "promptProse": "She crouches balanced atop the crumbling gothic spire of a towering dark stone turret beneath a vast midnight sky, gripping the glowing shaft of a crimson magic scythe while looking away across churning night clouds. Shattered stone gargoyle fragments, swirling ribbons of translucent scarlet energy, and drifting ash flecks surround the narrow ledge near her feet. Deep fractures spider across weathered granite slabs, dark lichen clings to broken iron railings, and loose gravel tumbles silently into the misty abyss below. On the left jagged steeple silhouettes cut sharply against glowing red haze, while an enormous luminous blood-red moon dominates the upper right sky behind racing storm clouds. Intense crimson lunar backlight clashes dramatically with cold obsidian cliff shadows as magic embers whip upward, framed from a low-angle three-quarter wide shot with depth of field.",
+    "promptProse": "She crouches balanced on one knee atop a narrow weathered ledge, gripping a tall crimson scythe pole resting solidly against the stone while looking far off toward the dark horizon. High across the sky, an immense blood moon glows ember-red behind shredding bands of obsidian cloud. Along the left side, luminous scarlet ash drifts slowly past jagged remnants of a ruined gothic spire emerging from thick fog. Underneath her weight, cracked basalt stones overhang a vast misty drop faded into deep twilight. Smoldering crimson backlight cuts sharply against icy slate-blue night shadows in striking vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "crouching",
-      "on spire",
+      "kneeling",
+      "holding scythe",
+      "red scythe",
       "looking away",
-      "off-camera gaze",
-      "crimson scythe",
-      "magic energy",
+      "determined expression",
       "blood moon",
-      "midnight sky",
-      "gothic turret",
-      "crumbling stone",
-      "gargoyle fragments",
-      "scarlet ribbons",
-      "drifting ash",
-      "iron railing",
-      "tumbling gravel",
-      "misty abyss",
-      "storm clouds",
-      "jagged steeples",
-      "crimson backlight",
-      "obsidian shadows",
-      "magic embers",
-      "dramatic rim light",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "vertical composition",
-      "dark fantasy"
+      "crimson moon",
+      "midnight",
+      "torn clouds",
+      "red ash",
+      "ruined tower",
+      "gothic spire",
+      "stone parapet",
+      "cracked stone",
+      "mist",
+      "high altitude",
+      "dramatic backlight",
+      "rim light",
+      "crimson glow",
+      "cool night shadows",
+      "atmospheric haze",
+      "epic mood",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "She crouches atop a crumbling stone turret holding a crimson magic scythe, looking toward night clouds. Shattered stone fragments, scarlet energy ribbons, and drifting ash swirl near the narrow ledge. Weathered fractures, broken iron rails, and tumbling gravel detail the ancient spire. Jagged steeples cut left against red haze, while a massive blood moon fills the upper right. Intense crimson lunar backlight meets deep obsidian cliff shadows amidst whipping embers in a low-angle three-quarter wide shot.",
+    "animaCaption": "She crouches poised on one knee along a cracked tower ledge, steadying a long crimson scythe whose shaft rests firmly beside her while gazing out past the ruins. Overhead, a massive scarlet blood moon burns through torn dark clouds across the midnight sky. Floating red ash clouds sweep along the left edge above jagged spire silhouettes, anchored below by crumbling basalt stonework. Fierce crimson rim light contrasts with cold indigo shadows inside a dramatic vertical portrait with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.38,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "enormous glowing blood-red moon behind storm clouds",
+        "caption": "huge crimson blood moon glowing through torn midnight clouds",
         "bbox": [
-          0.09,
-          0.24,
-          0.42,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing crimson magic scythe blade held above spire",
+        "caption": "drifting scarlet ash cloud illuminated by lunar haze",
         "bbox": [
-          0.24,
-          0.14,
-          0.72,
-          0.44
-        ]
-      },
-      {
-        "caption": "crumbling iron railing and broken stone turret ledge",
-        "bbox": [
-          0.68,
+          0.21,
+          0.01,
           0.64,
-          0.92,
-          0.94
+          0.28
+        ]
+      },
+      {
+        "caption": "jagged weathered gothic spire fragment rising from mist",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "crumbling dark stone parapet ledge overlooking distant abyss",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

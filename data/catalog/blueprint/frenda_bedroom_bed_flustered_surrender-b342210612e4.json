@@ -1,44 +1,60 @@
 {
   "kind": "blueprint",
   "id": "frenda_bedroom_bed_flustered_surrender",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2307,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "frenda_bedroom_bed_flustered_surrender",
     "characterId": "frenda_seivelun",
     "outfitId": "sheer_pink_lace_babydoll",
-    "title": "芙兰达 · 卧室软床上的贝雷帽卸下温存",
+    "title": "芙兰达 · 卧室软床上的害羞小憩",
     "category": "私密温存",
     "description": "静谧的卧室内贝雷帽掉在一旁，波浪金发铺散在床单上。粉色透纱娃娃裙被推高，平时不可一世的小恶魔少女此刻满面烧红、双手捂着眼睛害羞求饶，在热烈的深吻中彻底融化。",
-    "recommendedSize": "832x1216",
-    "location": "dim softly lit private bedroom with ruffled sheets",
-    "action": "粉色透纱娃娃裙被推高，平时不可一世的小恶魔少女此刻满面烧红、双手捂着眼睛害羞求饶",
+    "recommendedSize": "1536x960",
+    "location": "柔暖微光笼罩的私密卧室大床",
+    "action": "屈腿斜靠在松软褶皱的白色被褥与枕堆之间，双手轻掩双颊面露微羞，偏首避开画外视线",
     "timeOfDay": "night",
     "lighting": "soft warm bedside lamp glow illuminating bare curves and golden hair",
-    "camera": "high angle, close-up",
+    "camera": "横向宽幅柔暖室内构图，床头小灯暖橙光晕与深蓝夜影交错，背景帘幕柔焦虚化",
     "mood": "傲娇与温存",
-    "promptProse": "Pinned gently back across rumpled sheets in a dimly lit bedroom at night, Frenda Seivelun wears a translucent pastel-pink ruffled lace babydoll nightgown pushed high over her thighs. Wrapping both arms around her partner's neck with a furious blush and breathless parted lips, she glows beneath a warm bedside lamp.",
+    "promptProse": "She sits tucked sideways against a mound of ruffled down pillows with both open palms raised lightly beside her flushed cheeks, turning her flustered gaze nervously downward toward the edge of the mattress off-frame. Crisp crumpled linen duvets spill effortlessly across the wide bed frame beside a smooth painted timber bedside table. A compact fabric-shaded table lamp glows softly from the shelf edge, casting rounded amber circles across matte pastel wall plaster. Beyond the quiet corner window, deep midnight-blue dusk hangs silently behind neatly gathered sheer white drapes. Warm intimate lamplight illuminates her bashful expression against cool slate room shadows, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "lying",
-      "on back",
-      "arms around neck",
-      "heavy blush",
-      "panting",
-      "embarrassed",
-      "messy bed",
-      "bedroom",
-      "bedside lamp",
-      "warm light",
-      "high angle",
-      "close-up"
+      "solo",
+      "sitting on bed",
+      "leaning on pillows",
+      "hands near face",
+      "flustered expression",
+      "blushing",
+      "looking away",
+      "gaze away",
+      "cozy bedroom",
+      "ruffled pillows",
+      "white duvet",
+      "linen sheets",
+      "wooden nightstand",
+      "fabric table lamp",
+      "pastel wall",
+      "sheer curtains",
+      "night window",
+      "dim lighting",
+      "evening",
+      "warm amber lamplight",
+      "cool slate shadows",
+      "warm-cool contrast",
+      "soft mood",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "gentle bokeh"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pinned back across ruffled sheets with her sheer pastel-pink lace babydoll pushed high, she hooks her arms around her partner's neck with a furiously flustered blush and breathless parted lips. Soft warm bedside lamplight glows over her bare shoulders.",
+    "animaCaption": "She rests shyly against a soft pile of ruffled pillows on the cozy bed, lifting both hands playfully beside her warm cheeks while looking nervously away off-frame. Crumpled soft white linen folds generously across the broad mattress next to a quiet painted bedside stand. A small fabric-shaded lamp radiates warm amber glow across smooth matte bedroom walls. Soft sheer curtains hang beside a dark window framing calm midnight blue outside. Warm indoor lamplight balances crisp night shadows in candid wide framing with creamy background bokeh.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -55,6 +71,41 @@
       "bare shoulders",
       "bare thighs"
     ],
-    "nsfwProse": "Her translucent pastel-pink ruffled lace babydoll nightgown is pushed up across her bare thighs as she wraps her arms around her partner's neck."
+    "nsfwProse": "Her translucent pastel-pink ruffled lace babydoll nightgown is pushed up across her bare thighs as she wraps her arms around her partner's neck.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "fabric-shaded amber bedside lamp",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "mound of ruffled down pillows",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "sheer white midnight window drape",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

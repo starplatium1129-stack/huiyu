@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_frontline_breach",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 752,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "administrator_arknights_frontline_breach",
     "characterId": "administrator_arknights",
@@ -79,28 +79,28 @@
       {
         "caption": "full kraft paper grocery bag resting on entryway step",
         "bbox": [
-          0.58,
-          0.5,
-          0.88,
-          0.74
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "ceramic umbrella stand beside wooden door frame",
         "bbox": [
-          0.54,
-          0.14,
-          0.86,
-          0.3
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "narrow console table with brass key tray and envelopes",
+        "caption": "narrow console table with brass key tray",
         "bbox": [
-          0.38,
+          0.15,
           0.68,
-          0.66,
-          0.94
+          0.55,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_r18_atelier",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 331,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yuzuriha_inori_r18_atelier",
     "title": "楪祈 · 虚空晶簇间的独奏",
@@ -77,28 +77,28 @@
       {
         "caption": "glowing crystal shards",
         "bbox": [
-          0.34,
-          0.36,
-          0.56,
-          0.62
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       },
       {
         "caption": "microphone stand",
         "bbox": [
-          0.14,
+          0.24,
           0.74,
-          0.82,
-          0.9
+          0.6,
+          0.99
         ]
       },
       {
         "caption": "acoustic wood panels",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.42
+          0.24,
+          0.01,
+          0.6,
+          0.22
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_rainy_apartment_acoustic",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2026,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "cream_home_tshirt",
@@ -12,82 +12,83 @@
     "title": "伊地知虹夏 · 雨夜公寓的席地轻哼",
     "category": "私密温存",
     "description": "雨夜温暖的木质公寓客厅里，她盘腿坐在厚软坐垫上轻拍身旁空位，侧首望向放着吉他的角落带着弯弯笑眼轻哼旋律。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "雨声滴答的温馨木质公寓客厅",
-    "action": "盘腿坐在铺着织毯的木地板软垫上，一手轻拍身旁靠垫，另一手搭在膝边木吉他边缘柔和微笑。",
+    "action": "盘腿坐在铺着织毯的木地板软垫上，一手轻拍身旁靠垫，另一手稳稳扶住膝边木吉他边缘柔和微笑",
     "timeOfDay": "night",
     "lighting": "角落暖橘落地灯散出柔雾般的光晕，阳台玻璃窗泛起细密雨滴与冷蓝夜色",
-    "camera": "低角度斜侧近景，借前景木吉他与矮茶几营造包裹感",
+    "camera": "竖构图平视略俯拍视角，保留上方雨夜窗影与下方地毯木纹层次，浅景深柔和过渡",
     "mood": "温暖、治愈、雨夜音乐相伴的轻松亲密",
-    "promptProse": "She sits cross-legged on a plump floor cushion atop a woven rug in a cozy wooden apartment, resting one hand gently near the smooth curve of a propped acoustic guitar while looking warmly toward the glowing paper lamp off-camera. A low timber coffee table holding two steaming mugs, an open spiral chord notebook, and a resting brass capo anchors the foreground. Scattered guitar picks, a tangled charging cable, crumpled tissue paper, and two extra knitted cushions add authentic lived-in warmth. On the left dark balcony glass glitters with sliding raindrops behind parted curtains, on the right simple wooden shelves display stacked vinyl records and potted vines, and in the background a dim hallway leads toward a warm kitchen glow. Amber floor-lamp radiance contrasts tenderly with deep indigo rainlight as subtle shadows tremble across the floorboards, captured from a candid low-angled viewpoint.",
+    "promptProse": "Sitting cross-legged on a plush floor cushion with a gentle off-camera smile, she pats an adjacent woven pillow with one palm while resting her other hand steadily on the curved wooden edge of an acoustic guitar beside her knee. Above her, rain-streaked glass windowpanes reflect muted city twilight beneath a softly folded linen curtain rail. To the sides, warm timber wall shelving and potted trailing leaves soften the cozy apartment corners. Beneath her, a thick fringed woven rug covers honey-toned oak floorboards next to a ceramic mug resting on a cork coaster. Warm indoor amber lamp light contrasts with cool blue rainy window hues from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged",
-      "floor cushion",
-      "hand near guitar",
-      "looking sideways",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "cross-legged",
+      "sitting on cushion",
       "off-camera gaze",
-      "warm cheerful smile",
-      "wooden apartment room",
-      "woven area rug",
+      "gentle smile",
       "acoustic guitar",
-      "low coffee table",
-      "steaming ceramic mugs",
-      "chord notebook",
-      "brass capo",
-      "scattered guitar picks",
-      "charging cable",
-      "extra knitted cushions",
-      "rain-speckled window",
-      "parted curtains",
-      "vinyl record shelves",
-      "potted trailing vines",
+      "hand on guitar",
+      "floor pillow",
+      "cozy living room",
       "rainy night",
-      "amber floor lamp",
-      "indigo rainlight",
-      "soft wood shadows",
-      "cozy intimate mood",
-      "candid angled framing",
+      "rain on window",
+      "wooden floor",
+      "woven rug",
+      "ceramic mug",
+      "cork coaster",
+      "amber lamp light",
+      "cool twilight",
+      "warm-cool contrast",
       "shallow depth of field",
-      "slice of life",
-      "photo background"
+      "soft shadows",
+      "indoor atmosphere",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "quiet mood",
+      "wooden apartment",
+      "peaceful moment"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits cross-legged on a floor cushion over a woven rug, resting one hand near an acoustic guitar while glancing warmly toward a soft lamp. A low coffee table supports steaming mugs, an open chord notebook, and a brass capo. Guitar picks, a coiled cable, crumpled tissues, and extra cushions lend lived-in charm. Rain-speckled balcony glass marks the left, vinyl shelves and vines line the right, and a glowing hallway recedes behind. Amber lamplight contrasts with deep blue rainlight from a candid low-angled shot.",
+    "animaCaption": "In a quiet vertical candid view, she sits cross-legged on a soft cushion, smiling softly off-camera as one hand pats a nearby pillow and her other hand steadies an acoustic guitar leaning by her knee. Overhead, a rain-dotted window pane glows softly with dim blue night sky. Below her, a textured woven rug spreads across warm wood planks beside a ceramic mug on a coaster. Amber lamp glow balances the cool rainy twilight, framed with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.9,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden acoustic guitar propped beside a plush cushion on the right",
+        "caption": "rain-streaked apartment glass window with dim twilight reflections",
         "bbox": [
-          0.36,
-          0.66,
-          0.9,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rain-speckled dark balcony glass door framed by parted curtains on the left",
+        "caption": "thick fringed woven rug resting on honey oak floorboards",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.56,
-          0.28
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "low wooden coffee table holding steaming mugs and an open chord notebook",
+        "caption": "glazed ceramic mug placed atop a round cork coaster",
         "bbox": [
-          0.64,
-          0.06,
-          0.92,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

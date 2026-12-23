@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc06",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3206,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐于阳光花架铸铁椅上端起骨瓷茶杯，侧目欣赏柑橘花影",
     "adult": false,
@@ -82,7 +82,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a tiered silver stand laden with lemon tarts and macarons beside a porcelain teapot",
+        "caption": "a tiered silver stand laden with lemon tarts",
         "bbox": [
           0.46,
           0.6,
@@ -100,7 +100,7 @@
         ]
       },
       {
-        "caption": "a bone-china teacup and saucer resting near fallen white citrus blossoms on marble",
+        "caption": "a bone-china teacup resting near fallen white citrus blossoms on marble",
         "bbox": [
           0.52,
           0.36,

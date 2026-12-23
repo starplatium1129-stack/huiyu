@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_bed_supine_devotion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 271,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ereshkigal_nsfw_bed_supine_devotion",
     "title": "埃列什基伽勒 · 冥府寝宫的微光夜思",
@@ -15,7 +15,7 @@
     "action": "斜倚在叠起的柔软暗色枕垫间，单手轻触床头插着幽光花朵的青铜瓶，视线投向远方石柱烛火",
     "timeOfDay": "深夜",
     "lighting": "幽暗青灰的寝宫被温暖金色的悬浮魂灯照亮，勾勒出庄严神秘的冷暖对比",
-    "camera": "微俯四分之三宽幅构图，拉出宏大石柱回廊与床幔层次，宽画幅",
+    "camera": "竖幅斜俯近景构图，沿暗色软枕向青铜幽花延伸，虚化上方高耸石梁与下方暗影床框，营造庄重而柔和的深夜氛围",
     "mood": "庄严、温柔、微凉深沉",
     "sceneTags": [
       "nsfw",
@@ -28,38 +28,42 @@
       "glowing",
       "tears"
     ],
-    "promptProse": "She reclines gracefully upon plump dark pillows on a broad carved stone bed inside an ancient subterranean chamber, looking away toward rows of glowing floating lanterns. A folded obsidian blanket, a slender bronze vase holding pale luminous lilies, and a small carved stone dish rest quietly beside her. Scattered fallen petals, wax drips from tall tapers, and delicate brass rings clutter the dark bedside ledge. On the left, towering fluted basalt columns vanish into cool indigo cavern mist, while on the right, arched stone alcoves and warm gilded sconces illuminate shadowed reliefs in the background. Soft golden candle glow contrasts against deep sapphire ambient shadows as tiny shimmering motes drift slowly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She reclines gracefully sideways against stacked dark pillows on a wide carved bed, resting her fingertips lightly along the rim of a bronze vase beside her while her contemplative gaze drifts across the dark hall toward distant candle flicker. Overhead soar heavy chiseled stone arches partially veiled by drifting pale dust motes. At the lower left rests an antique bronze vessel containing a softly glowing pale blossom seated securely on a low shelf. Down at the lower right gathers smooth charcoal bedding trimmed delicately by faint amber rim light. Cool stony indigo shadows contrast gracefully against warm distant candlelight, captured from a candid vertical angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "reclining",
+      "leaning on pillows",
+      "touching vase",
+      "contemplative gaze",
       "looking away",
-      "carved stone bed",
+      "off-camera gaze",
       "dark pillows",
-      "folded blanket",
+      "charcoal bedding",
+      "stone arches",
       "bronze vase",
-      "luminous lilies",
-      "stone dish",
-      "fallen petals",
-      "wax drips",
-      "brass rings",
-      "basalt columns",
-      "indigo cavern mist",
-      "arched alcoves",
-      "gilded sconces",
-      "floating lanterns",
-      "golden candle glow",
-      "sapphire shadows",
-      "shimmering motes",
-      "underworld palace",
-      "gothic fantasy",
-      "majestic solitude",
-      "quiet devotion",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field"
+      "glowing blossom",
+      "bedside shelf",
+      "distant candlelight",
+      "midnight",
+      "cool indigo shadows",
+      "warm amber light",
+      "underworld chamber",
+      "indoors",
+      "quiet night",
+      "solemn mood",
+      "ancient stone",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "ethereal glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -82,30 +86,39 @@
       "hair_down",
       "red_eyes"
     ],
-    "animaCaption": "She reclines on dark pillows across a carved stone bed inside a quiet subterranean hall, looking away toward glowing floating lanterns. A folded dark blanket, a bronze vase with pale lilies, and a stone dish rest nearby. Fallen petals, candle wax drips, and small brass rings clutter the bedside ledge. Basalt columns recede leftward into indigo mist, while arched alcoves and gilded sconces light the right background. Warm candlelight balances deep sapphire shadows and drifting motes in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans comfortably among dark piled pillows on a grand stone-framed bed, gently touching the cool bronze rim of a bedside flower vessel while looking quietly past the frame toward dim distant candlelight. Above her arch towering carved stone beams fading smoothly into dark ceiling shadows. Below on the left sits a weathered bronze vase holding a faintly glowing bloom, while on the right charcoal blankets catch gentle amber rim glow. Cool deep slate contrasts with warm candle warmth in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.28,
-      0.28,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Bronze vase with pale luminous lilies on carved stone ledge",
+        "caption": "towering chiseled stone arches disappearing into dark ceiling",
         "bbox": [
-          0.46,
-          0.7,
-          0.78,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Towering fluted basalt columns vanishing into indigo mist",
+        "caption": "antique bronze vase holding glowing pale blossom on shelf",
         "bbox": [
-          0.1,
-          0.04,
-          0.68,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "charcoal bedding edge catching soft warm amber rim light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

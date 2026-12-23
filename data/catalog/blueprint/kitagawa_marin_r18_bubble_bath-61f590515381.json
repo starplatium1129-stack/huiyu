@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_bubble_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 503,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "舒适地半靠在满是洁白泡沫的浴缸内，指尖轻拨起一小撮漂浮气泡，歪头看着泡泡在微光中闪烁折射。",
+    "action": "舒适地半靠在满是洁白泡沫的浴缸内，指尖轻拨起一小撮漂浮气泡，歪头看着泡泡在微光中闪烁折射",
     "adult": true,
     "adultArtistHint": "@atdan",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "斜侧低俯视角，前景泡沫颗粒与漂浮小鸭子清晰可爱，镜面与窗帘柔和虚化。",
+    "camera": "斜侧低俯竖屏抓拍，前景泡沫颗粒与漂浮小鸭子清晰灵动，镜面与窗帘柔和虚化，浅景深",
     "category": "成人",
     "characterId": "kitagawa_marin",
     "description": "夜间浴室温暖湿润，白玉般的宽敞浴缸里堆满轻盈细腻的白色泡泡，水汽柔化了灯光边缘。",
     "id": "kitagawa_marin_r18_bubble_bath",
     "kreaStyleHint": "",
     "lighting": "柔和暖白浴室顶灯穿过水汽，给洁白泡沫与浅色瓷砖映出通透粉暖光泽。",
-    "location": "水雾轻盈的现代家庭浴室。",
+    "location": "水雾轻盈的现代家庭浴室",
     "mood": "轻松、明亮、治愈",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -25,36 +25,40 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines playfully inside a spacious white ceramic bathtub overflowing with thick iridescent soap bubbles, lifting a tiny tuft of foam on her fingertips while watching off-camera as bubbles shimmer in warm light. A small yellow rubber duck, a pastel bath caddy, and a frosted pump bottle rest securely along the wide tiled ledge. Floating tiny suds, glistening tile splashes, and warm vapor droplets add lighthearted bath clutter. Pale cream ceramic walls rise smoothly along the left edge, while a steamed vanity mirror and small potted fern sit calmly behind her on the right. Warm bright bathroom lighting diffuses gently across crisp cool steam as buoyant foam bubbles wobble slightly, shot from a candid angled camera.",
+    "promptProse": "She reclines comfortably inside the foam-filled bathtub pinching a delicate cluster of floating bubbles upward while tilting her head curiously at the shimmering light. Overhead, faint wispy vapor softens sleek white subway wall tiles beneath a steamed rectangular mirror frame. At the lower left corner, a cheerful bright yellow rubber duck floats brightly amid pearly glossy bath suds. Across the lower right foreground, towering airy white bubble peaks catch rainbow reflections over rippled warm water. Warm ceiling downlights counter cool misty bathroom tones in a playful vertical capture with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
-      "reclining in bathtub",
-      "playing with bubbles",
-      "off-camera gaze",
-      "looking at foam",
-      "modern home bathroom",
+      "1girl",
+      "solo",
+      "bathing",
+      "bathtub",
       "bubble bath",
-      "white ceramic tub",
-      "thick soap bubbles",
-      "yellow rubber duck",
-      "bath caddy",
-      "frosted pump bottle",
-      "tile splashes",
-      "steam droplets",
-      "cream ceramic tiles",
-      "steamed mirror",
-      "potted fern",
-      "warm overhead light",
-      "cool misty vapor",
-      "iridescent shimmer",
-      "bright mood",
-      "playful relaxation",
-      "low angle",
-      "candid framing",
+      "foam",
+      "bubbles",
+      "head tilt",
+      "curious",
+      "touching bubbles",
+      "rubber duck",
+      "steam",
+      "bathroom",
+      "subway tiles",
+      "mirror",
+      "night",
+      "warm light",
+      "cool mist",
+      "playful",
+      "cozy",
+      "indoor",
+      "soft lighting",
+      "shiny",
+      "happy",
+      "relaxed",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -68,39 +72,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "喜多川海梦 · 夜晚绵密泡泡浴",
-    "animaCaption": "She lounges calmly in a white tub piled high with shimmering soap bubbles, lifting light foam while watching rainbows flicker off-camera. A rubber duck, a narrow caddy, and a frosted bottle line the tiled rim. Drifting suds and warm moisture droplets lend breezy everyday detail. Cream tiles frame the left wall, while a fogged mirror and small fern soften the right corner. Warm soft overhead light diffuses cleanly through delicate cool vapor as foam shifts gently, captured from a candid angled view.",
+    "animaCaption": "She relaxes deeply within the bubbly modern tub lifting a small clump of foam thoughtfully as she studies sparkling highlights. Light steam blurs the sleek white tiled wall and mirror edge soaring above her. A playful yellow rubber duck drifts warmly near lower left balanced by rich iridescent soap suds heaped across lower right. Soft amber bathroom glow balances cool misty highlights in a joyful vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "yellow rubber duck floating near thick iridescent foam",
+        "caption": "steamed white ceramic subway wall tiles beneath a bathroom mirror",
         "bbox": [
-          0.6,
-          0.14,
-          0.86,
-          0.36
-        ]
-      },
-      {
-        "caption": "frosted pump bottle and small pastel bath caddy on ledge",
-        "bbox": [
-          0.46,
-          0.72,
-          0.82,
-          0.94
-        ]
-      },
-      {
-        "caption": "fogged mirror and potted fern against cream tile wall",
-        "bbox": [
-          0.1,
-          0.68,
-          0.44,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "bright yellow rubber duck floating smoothly amid dense suds",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "mounded iridescent white soap bubbles glistening over water",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

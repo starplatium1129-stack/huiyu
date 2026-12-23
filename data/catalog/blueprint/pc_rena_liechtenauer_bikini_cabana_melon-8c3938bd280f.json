@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_rena_liechtenauer_bikini_cabana_melon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19060,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_rena_liechtenauer_bikini_cabana_melon",
     "characterId": "rena_liechtenauer",
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "rustic tray holding honeydew melon slices and iced lime sodas",
+        "caption": "rustic tray holding honeydew melon slices",
         "bbox": [
           0.58,
           0.68,
@@ -97,7 +97,7 @@
         ]
       },
       {
-        "caption": "bright golden sand and cobalt waves beyond the cabana steps",
+        "caption": "bright golden sand",
         "bbox": [
           0.46,
           0.02,

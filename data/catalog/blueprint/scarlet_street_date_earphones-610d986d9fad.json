@@ -1,47 +1,98 @@
 {
   "kind": "blueprint",
   "id": "scarlet_street_date_earphones",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2137,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "scarlet_street_date_earphones",
     "characterId": "scarlet_nikke",
     "outfitId": "modern_turtleneck_shorts",
-    "title": "红莲 · 繁华都市街头并肩漫步",
+    "title": "红莲 · 繁华都市街头的暮色停驻",
     "category": "浪漫约会",
     "description": "华灯初上的都市步行街，换上现代干练便服的红莲与你并肩漫步。两人共享同一副有线耳机听着欢快的旋律，红莲好奇又俏皮地歪头看着你，十指紧扣不放。",
-    "recommendedSize": "832x1216",
-    "location": "vibrant pedestrian shopping street at twilight",
-    "action": "与你并肩漫步，两人共享同一副有线耳机听着欢快的旋律，红莲好奇又俏皮地歪头看着你",
+    "recommendedSize": "1536x960",
+    "location": "暮色渐起的步行商业街石阶长椅",
+    "action": "悠闲坐在步行街树荫木长椅上，单手轻托垂落的耳机线端，带着俏皮笑意望向远方亮起的街灯",
     "timeOfDay": "twilight",
     "lighting": "colorful city neon bokeh and soft twilight ambient glow",
-    "camera": "cowboy_shot",
+    "camera": "横向宽幅平视构图，人物居右留白左侧纵深霓虹街景与行道树光影，浅景深虚化",
     "mood": "温存与明媚",
-    "promptProse": "White-haired Scarlet wears one red wired earbud as she crosses the lively shopping street at twilight. The commander at her side has short dark hair and a dark blue utility jacket. He wears the other earbud, the joined cord hanging between their separate shoulders as they hold hands.",
+    "promptProse": "She sits relaxed on a slatted timber street bench with one hand gently lifting a wired earphone cord resting across her palm, tilting her head playfully sideways toward glowing boulevard lamps. Warm twilight reflections glide over textured granite paving stones lining the wide pedestrian shopping promenade. Overhead, airy ginkgo branches frame softly illuminated storefront awnings and paper lantern fixtures casting pools of honeyed light. Down the receding avenue, evening sky clouds shift into deep cerulean behind layered urban silhouettes and soft glowing bokeh dots. Warm golden storefront lights contrast cleanly against cool dusk sky tones in this candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "city street",
-      "walking",
-      "holding hands",
-      "interlocked fingers",
-      "shared earphones",
-      "head tilt",
-      "happy smile",
+      "solo",
+      "sitting",
+      "wooden bench",
+      "holding earphones",
+      "looking away",
+      "playful smile",
       "twilight",
-      "streetlights",
-      "bokeh",
-      "cowboy shot",
-      "three-quarter view"
+      "pedestrian street",
+      "granite pavers",
+      "street lamp",
+      "ginkgo canopy",
+      "lantern glow",
+      "dusk sky",
+      "cerulean blue",
+      "amber bokeh",
+      "warm-cool contrast",
+      "urban evening",
+      "storefront awnings",
+      "relaxed mood",
+      "city street",
+      "breezy dusk",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Strolling hand in hand down the twilight shopping street beside the commander, Scarlet tilts her head playfully while sharing a wired earbud with him. Warm storefront bokeh glows softly behind them.",
+    "animaCaption": "She sits comfortably on a wooden bench along the lively pedestrian street, gently holding a wired earphone cord above her palm while looking playfully sideways toward rising dusk streetlamps. Smooth granite pavers shimmer subtly beneath golden ginkgo branches and warm glowing lantern fixtures. Soft unfocused shopfront awnings and twilight clouds stretch deep down the quiet evening avenue. Warm amber sidewalk glow contrasts smoothly against cool cerulean dusk sky tones, rendered in candid wide framing with shallow depth of field and softly blurred background.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "coiled wired earphone cable resting",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing paper lantern street lamp",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "lush urban ginkgo tree canopy",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

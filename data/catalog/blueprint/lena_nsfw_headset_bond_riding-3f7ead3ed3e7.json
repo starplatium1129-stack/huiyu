@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_headset_bond_riding",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1364,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "静坐于微凉床褥上微微前倾，双手轻搭在自己的膝头，目光静静望向窗边泛起的微蓝晨曦与桌旁通讯器",
+    "action": "静坐于微凉床褥上微微前倾，双手轻搭膝头，目光静静望向窗边微蓝晨曦与桌旁通讯器",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "wide quiet minimalist bedroom framing looking toward the tall dawn window and desk console",
+    "camera": "竖屏静谧寝室俯侧抓拍，突出高窗微蓝晨光与浅景深层次",
     "category": "主控骑乘",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -26,37 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "Completely unclothed apart from white thigh-high stockings fastened to delicate garter straps, her bare breasts and hips are softly outlined in the cool blue light.",
     "outfitId": "white_stockings_headset",
-    "promptProse": "Inside a spotless spartan officer quarters just before sunrise, cool cerulean dawn light breaks quietly across a tall unadorned windowpane. She rests seated neatly atop folded grey bedding, leaning subtly forward while resting both palms gently together over her lap in poised stillness. Her hushed gaze drifts off-center toward a small glowing communications headset resting quietly beside a dim desk lamp on the wooden table. Crisp linen folds, austere plaster walls, and a pale bedside chair compose the quiet disciplined interior around her. Soft indigo shadows recede slowly before advancing morning silver, evoking resolute tenderness and faithful silence.",
+    "promptProse": "She sits upright near the edge of the cool neatly made bed, leaning slightly forward with both hands resting calmly near her lap as her quiet gaze turns toward the pale dawn glow beside the window. High above, tall pale curtains catch the first slate-blue shimmer of daybreak entering the quiet room. Along the uncluttered plaster walls, minimal architectural lines reinforce the hushed pre-dawn stillness. Below along the room perimeter, a matte desk console rests beside the dark oak floor edge and a small metal desk clock. Cool twilight blues fade gently toward faint warm indoor reflections in a restrained vertical candid composition with delicate shallow depth of field.",
     "promptTokens": [
-      "minimalist quarters",
-      "pre-dawn blue light",
-      "folded grey bedding",
-      "tall plain window",
-      "seated pose",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "bed edge",
       "leaning forward",
-      "hands on knees",
-      "off-camera gaze",
-      "quiet resolve",
-      "desk comm unit",
-      "dim desk lamp",
-      "plaster walls",
-      "bedside chair",
-      "silver morning rim",
-      "slate indigo shadows",
-      "wide austere framing",
-      "disciplined stillness",
-      "soft linen folds",
+      "looking away",
+      "calm mood",
+      "pre-dawn",
+      "bedroom",
+      "minimalist interior",
+      "tall window",
+      "blue light",
+      "pale curtain",
+      "plaster wall",
+      "desk console",
+      "analog clock",
+      "dark wood floor",
+      "quiet morning",
+      "cool tones",
+      "soft light",
       "shallow depth of field",
-      "faithful calm",
-      "clean interior",
-      "detailed textures",
-      "subtle glow",
-      "emotional silence",
-      "early morning",
-      "balanced contrast",
-      "poised mood"
+      "soft bokeh",
+      "serene expression",
+      "candid framing",
+      "hushed atmosphere",
+      "subtle shadows",
+      "clean lines"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -80,40 +83,40 @@
       "pussy",
       "bare thighs"
     ],
-    "animaCaption": "Pale pre-dawn blue light slips quietly into a tidy minimalist bedroom before sunrise. She sits poised atop folded cool grey bedding, leaning softly forward with hands resting gently over her knees. Looking silently away toward a small communication unit glowing faintly on the dark desk nearby, her expression holds quiet resolve. Plain plaster walls, neat bed corners, and tall frosted glass windows keep the composition stark and atmospheric. Soft silver dawn highlights and deep slate shadows evoke hushed longing and unwavering calm.",
+    "animaCaption": "She sits still on the edge of a cool bed just before sunrise, resting her hands calmly as she looks thoughtfully toward the growing blue light at the tall window. Above her, pale minimalist curtains frame the quiet early sky against clean matte walls. Down below near the dark wood floor stand a compact communications console and a quiet analog desk clock. Cool pre-dawn tones soften the austere room in a poised vertical candid view with gentle shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall unadorned window glowing with pre-dawn blue sky",
+        "caption": "tall dawn bedroom window",
         "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.56,
-          0.38
-        ]
-      },
-      {
-        "caption": "dimly lit desk holding small glowing communications unit",
-        "bbox": [
-          0.34,
-          0.68,
-          0.72,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "neatly folded cool grey bedding on minimalist bed",
+        "caption": "compact matte communications console",
         "bbox": [
-          0.56,
-          0.16,
-          0.96,
-          0.82
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small round analog clock",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

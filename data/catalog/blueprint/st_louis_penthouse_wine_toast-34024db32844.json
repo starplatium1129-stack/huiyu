@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_penthouse_wine_toast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2161,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "st_louis_penthouse_wine_toast",
     "characterId": "st_louis_azur",
@@ -12,83 +12,93 @@
     "title": "圣路易斯 · 顶层酒廊吧台的香槟微醺",
     "category": "浪漫约会",
     "description": "落地窗外都市灯海如星河倾泻，她侧身坐在高脚吧椅上轻摇香槟笛杯沉醉夜景。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "俯瞰都市灯海的顶层豪华酒廊",
     "action": "侧身坐在顶层酒廊高脚吧椅上轻摇香槟笛杯俯瞰夜景",
     "timeOfDay": "night",
     "lighting": "低奢琥珀吧台暗灯与窗外冷蓝高楼灯火形成高级明暗层次",
-    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "camera": "竖屏略高斜侧抓拍，人物居左倚坐，右侧都市灯海散景奢华通透",
     "mood": "微醺华美而松弛",
-    "promptProse": "Sitting sideways with easy poise on a plush leather barstool along a sleek dark-marble penthouse counter, she looks out to the side over a glittering nocturnal skyline while gently swirling a slender crystal champagne flute. A silver ice bucket cradling a chilled bottle and a second untouched flute gleam softly on the veined marble top beside a small crystal dish of olives. Delicate condensation rings, a folded dark cloth napkin, and shimmering reflections streak the polished counter surface near her elbow. Backlit bottle shelves and brass bar fixtures glow warmly in the lounge to the left, while floor-to-ceiling glass windows unveil dazzling skyscraper lights far below on the right. Warm amber accent lighting glints against cool blue-silver skyline bokeh as tiny golden bubbles rise inside the flute, framed from a slightly elevated three-quarter candid wide angle with depth of field.",
+    "promptProse": "She sits sideways with effortless poise upon a tall leather barstool inside the luxury penthouse lounge, gently swirling a slender crystal champagne flute while turning her confident gaze outward over a glittering carpet of midnight skyscrapers. High above, sweeping smoked-glass skylights mirror soft golden chandelier sparks floating gently above deep cobalt city skies. Along the right side, soaring frameless panorama windows reveal endless warm amber and cool neon towers dissolving softly into creamy night bokeh. Down beneath the backlit marble bar edge, gleaming dark polished stone flooring catches subtle streaks of golden lounge illumination. Warm champagne amber highlights contrast cool midnight skyline blues in a sophisticated vertical candid perspective accented by rich shallow depth of field.",
     "promptTokens": [
       "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
       "barstool",
-      "looking to the side",
-      "champagne flute",
       "holding glass",
-      "luxury lounge",
-      "penthouse",
-      "marble counter",
-      "ice bucket",
-      "champagne bottle",
-      "backlit shelves",
-      "floor-to-ceiling window",
+      "champagne flute",
+      "looking away",
+      "penthouse lounge",
       "city skyline",
       "night",
-      "bokeh",
-      "skyscraper lights",
-      "warm lighting",
-      "amber glow",
-      "cool blue",
-      "glass reflections",
-      "bubbles",
-      "sophisticated",
-      "intimate",
-      "slightly elevated",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "panorama window",
+      "city bokeh",
+      "marble bar",
+      "dark floor",
+      "warm amber light",
+      "cool midnight blue",
+      "shallow depth of field",
+      "soft bokeh",
+      "elegant mood",
+      "relaxed poise",
+      "luxury interior",
+      "candid framing",
+      "sparkling reflections",
+      "high rise",
+      "glamorous night",
+      "soft focus",
+      "calm smile"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting sideways on a leather barstool at a dark-marble penthouse bar, she looks to the side across glittering city skyscrapers while gently swirling a crystal champagne flute. A chilled bottle in a silver ice bucket, a spare flute, and a tiny dish of olives rest neatly on the counter. Condensation rings and folded cloth napkins glimmer softly along the dark polished stone. Warm backlit lounge shelves glow to the left, while expansive glass walls frame sparkling city lights on the right. Rich amber bar light contrasts with cool blue skyline bokeh as effervescent bubbles stream upward, viewed from a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She perches elegantly on a sleek leather barstool inside a high-rise lounge, gently tilting a crystal champagne flute while peering out over a dazzling sea of city lights below. Smoked glass ceilings glitter warmly overhead against deep midnight blue skies. To the right sweep expansive windows full of golden city bokeh above dark reflective marble flooring. Warm amber bar lights balance cool urban night blues in a sophisticated vertical candid scene with silky shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.15,
-      0.36,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "silver ice bucket with chilled champagne bottle and flute",
+        "caption": "smoked glass lounge skylight",
         "bbox": [
-          0.48,
-          0.08,
-          0.78,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sparkling nocturnal city skyline beyond tall glass wall",
+        "caption": "panorama night cityscape window",
         "bbox": [
-          0.06,
-          0.68,
-          0.62,
-          0.98
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "slender crystal champagne flute catching golden bubbles",
+        "caption": "backlit marble bar counter",
         "bbox": [
-          0.36,
-          0.38,
-          0.56,
-          0.49
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "reflective dark marble floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

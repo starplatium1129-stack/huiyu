@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3233,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "exusiai_arknights_lingerie_whisper",
     "characterId": "exusiai_arknights",
@@ -86,28 +86,28 @@
       {
         "caption": "flaky golden apple pie wedge resting near an open cardboard bakery box",
         "bbox": [
-          0.54,
-          0.56,
-          0.72,
-          0.8
+          0.6,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "polished dark wooden bar counter lit by warm overhead pendant lamps",
         "bbox": [
-          0.58,
-          0.04,
-          0.96,
-          0.96
+          0.6,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
-        "caption": "rain-speckled lounge window glowing with vivid amber and crimson neon",
+        "caption": "rain-speckled lounge window glowing with vivid amber",
         "bbox": [
-          0.06,
-          0.68,
-          0.52,
-          0.98
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       }
     ]

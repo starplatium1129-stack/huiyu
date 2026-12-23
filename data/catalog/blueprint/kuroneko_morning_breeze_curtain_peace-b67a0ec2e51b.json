@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_morning_breeze_curtain_peace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2267,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kuroneko_morning_breeze_curtain_peace",
     "characterId": "kuroneko",
@@ -12,85 +12,94 @@
     "title": "五更琉璃 · 晨风窗纱下的安宁红茶",
     "category": "私密温存",
     "description": "阳光充沛的卧室里，白色窗纱被晨风吹得高高扬起，她安静坐在窗边矮凳上，双手捧着温热的红茶杯，侧眸望向随风晃动的树影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "晨风吹动白色窗纱的阳光卧室窗畔",
     "action": "安静坐在窗边低矮木凳上，双手捧着温热红茶杯，微微侧头望向窗外晃动的晨风树影",
     "timeOfDay": "morning",
     "lighting": "清澈明朗的晨光穿透半透明白纱，柔和照亮屋内木地板与茶杯热气",
-    "camera": "微俯斜侧广角构图，前景自然虚化飘起的窗纱边角",
+    "camera": "微俯斜侧竖屏抓拍，前景自然虚化飘起的窗纱边角",
     "mood": "恬淡、舒心、清爽而富有晨间宁静感",
-    "promptProse": "She sits peacefully on a small wooden bench beside a sunlit bedroom window, cradling a warm porcelain teacup of black tea in both hands looking off-camera toward tree branches shifting outside. Nearby rest a low round stool carrying a toast plate and a folded dark linen cloth. Clutter includes an open hardcover novel, a silver teaspoon, and a ceramic coaster. To the left stands a neat desk lined with stacked notebooks and a sleeping mug warmer, to the right tall open windows spill breezy golden daylight through billowing white sheer curtains, and a tidy bookshelf fades behind her. Bright airy morning light contrasts softly with cool indoor wood shadows as delicate tea steam rises into the moving curtain breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She sits peacefully on a low wooden stool cradling a warm ceramic teacup between both palms, her head tilted slightly away as she watches swaying morning tree shadows off-camera. High above billows a translucent white sheer curtain lifting lightly in the crisp early morning breeze. Along the right flank stands an open white-framed casement window looking onto fresh sunlit garden leaves. Beneath her lie pale birch floorboards washed by soft cool dawn light meeting warm teacup steam. Airy morning sunlight contrasts softly against cool shadowed bedroom corners in a vertical candid angle with shallow focus.",
     "promptTokens": [
-      "sitting calmly",
+      "1girl",
+      "solo",
+      "sitting",
       "holding teacup",
-      "looking out window",
-      "averted gaze",
-      "wooden bench",
-      "black tea",
-      "porcelain teacup",
-      "tea steam",
-      "low round stool",
-      "buttered toast",
-      "folded linen cloth",
-      "hardcover novel",
-      "silver teaspoon",
-      "ceramic coaster",
-      "neat desk",
-      "stacked notebooks",
-      "open window",
-      "sheer white curtains",
-      "swaying trees",
-      "tidy bookshelf",
-      "bright morning light",
-      "cool wood shadows",
+      "looking away",
+      "peaceful expression",
+      "morning bedroom",
+      "wooden stool",
+      "ceramic teacup",
+      "rising steam",
+      "white sheer curtain",
       "billowing curtain",
-      "morning",
+      "casement window",
+      "sunlit garden leaves",
+      "birch floorboards",
+      "morning breeze",
+      "soft dawn light",
+      "cool interior shade",
+      "warm golden sunbeams",
+      "quiet morning",
+      "airy atmosphere",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful mood"
+      "blurred background",
+      "natural lighting",
+      "fresh mood",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits calmly on a wooden bench beside a sunny window, holding a warm black teacup and gazing out at swaying trees. A low stool holds buttered toast and a folded dark linen cloth near her feet. Clutter includes an open hardcover novel, a silver teaspoon, and a ceramic coaster. A neat desk stands on the left, billowing white sheer curtains fill the right, and a bookshelf fades behind her. Bright morning light softens cool indoor shadows as tea steam drifts upward, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Resting quietly on a low wooden stool near an open window, she warms both hands around a ceramic teacup while turning toward the gentle movement of sunlit morning leaves outside. A light white sheer curtain billows softly across the upper frame in the breeze. Crisp white window frames line the right side above pale birch floorboards washed in airy dawn light. Gentle golden sunbeams soften cool interior shadows under a vertical candid view with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.72
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall open bedroom windows with billowing white sheer curtains in the breeze",
+        "caption": "a billowing white sheer curtain lifting in the gentle morning breeze",
         "bbox": [
-          0.05,
-          0.72,
-          0.82,
-          0.98
-        ]
-      },
-      {
-        "caption": "a low round wooden stool holding a plate of toast and open hardcover novel",
-        "bbox": [
-          0.62,
-          0.04,
-          0.94,
-          0.28
-        ]
-      },
-      {
-        "caption": "a neat wooden desk holding stacked notebooks along the left wall",
-        "bbox": [
-          0.2,
+          0.01,
           0.03,
-          0.58,
-          0.22
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "an open white-framed casement window showing sunlit green foliage",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a small wooden side tray resting beneath dappled window shadows",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale birch floorboards washed in airy cool morning sunlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

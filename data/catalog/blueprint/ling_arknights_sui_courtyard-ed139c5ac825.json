@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_sui_courtyard",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 650,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "半卧在檐下竹榻上把玩酒葫芦，仰望烟雨庭院静听雨打芭蕉",
-    "camera": "poetic wide veranda angle framing bamboo couch, rain eaves, and pond，宽画幅",
+    "action": "半卧在檐下竹榻上轻握酒葫芦，仰首望向烟雨庭院静听雨打芭蕉",
+    "camera": "竖屏回廊高檐纵向视角抓拍，兼顾檐雨垂落与庭院池影",
     "category": "泰拉古风",
     "characterId": "ling_arknights",
     "coverageTags": [
@@ -22,38 +22,40 @@
       "clear sunny weather"
     ],
     "outfitId": "drunkard_loungewear",
-    "promptProse": "Beneath the deep curved eaves of a tranquil courtyard corridor on a rainy day, she reclines casually along a cool woven bamboo daybed leaning her elbow on a rounded bolster. Her other hand lazily turns a glossy lacquered wine gourd while her dreamy half-lidded eyes wander serenely out into the silver rain curtain. Steady streams of raindrops bead off carved dark roof tiles, cascading into rippling jade lotus leaves floating across a misty garden pond. Tall wet bamboo stalks and ink-washed distant mountains soften gently into cool slate fog beyond the wooden railing. Warm lantern light under the sheltered timber gallery harmonizes effortlessly with poetic overcast rain stillness.",
+    "promptProse": "She reclines lazily across a cool woven bamboo daybed beneath the veranda eaves, resting a polished gourd flask gently in her fingertips while tilting her head slightly upward to watch steady rain fall across the misty courtyard. High above, dark glistening roof tiles slant downward as fine silver curtains of rain stream continuously from wooden gutters. Flanking her left and right, tall weathered timber pillars stand beside glistening broad green plantain leaves bowing under raindrops. Down below, damp stone flagstones edge a dark rain-dappled koi pond ringed with mossy garden rocks. Cool misty blues soften faint warm interior lantern light in a serene vertical candid composition shaped by gentle shallow depth of field.",
     "promptTokens": [
-      "traditional wooden corridor",
-      "rainy overcast day",
-      "woven bamboo daybed",
-      "reclining casual pose",
-      "leaning on bolster",
-      "lacquered wine gourd",
-      "dreamy half-lidded eyes",
-      "off-camera rain gaze",
-      "silver rain curtain",
-      "curved dark roof tiles",
-      "dripping rainwater",
-      "rippling lotus pond",
-      "wet bamboo stalks",
-      "misty distant mountains",
-      "ink-wash cool fog",
-      "wooden veranda railing",
-      "warm hanging lantern",
-      "poetic wide angle",
-      "classical leisure mood",
-      "gentle amber shelter",
-      "cool slate rain tones",
-      "serene listening stillness",
-      "tactile bamboo weave",
-      "rippling water circles",
-      "calm atmospheric depth",
-      "fantasy east asian garden",
-      "peaceful solitude",
-      "solo composition"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "reclining",
+      "bamboo daybed",
+      "gourd flask",
+      "looking up",
+      "rain",
+      "veranda",
+      "courtyard",
+      "upturned eaves",
+      "roof tiles",
+      "plantain leaves",
+      "wooden pillar",
+      "garden pond",
+      "stone flagstones",
+      "misty air",
+      "cool blue tones",
+      "warm lantern accent",
+      "shallow depth of field",
+      "soft bokeh",
+      "peaceful mood",
+      "traditional garden",
+      "wet surfaces",
+      "raindrops",
+      "candid framing",
+      "overcast light",
+      "quiet afternoon"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rain",
       "courtyard",
@@ -65,39 +67,48 @@
     ],
     "timeOfDay": "雨天",
     "title": "令 · 岁府闲居听雨",
-    "animaCaption": "Under the sweeping eaves of a quiet wooden gallery in the rain, she reclines loosely on a bamboo daybed turning a lacquered wine gourd in one hand. Her serene, sleepy gaze drifts toward silver streaks of rain falling across misty garden greenery. Raindrops drip steadily from dark curved roof tiles into rippling lotus leaves on a calm stone pond. Wet bamboo groves and distant foggy peaks fade into soft ink-wash tones beyond the railing. Warm sheltered corridor tones meet cool rainy air for timeless classical leisure.",
+    "animaCaption": "She lounges comfortably upon a woven bamboo couch under deep courtyard eaves, gently turning a smooth gourd flask in one hand while gazing peacefully into the steady silver rainfall outside. Above her, dark rain-slicked eaves spill delicate vertical streams across hazy garden air. Weathered timber columns frame lush wet plantain foliage above dark stepping stones bordering a rippled garden pond. Cool overcast rain tones contrast faint warm porch light in a tranquil vertical candid scene with soft background blur.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.84,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "woven bamboo daybed",
+        "caption": "rain-slicked tiled veranda eaves",
         "bbox": [
-          0.56,
-          0.12,
-          0.92,
-          0.74
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "lacquered wine gourd",
+        "caption": "weathered dark timber pillar",
         "bbox": [
-          0.4,
-          0.44,
-          0.56,
-          0.56
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "rainy lotus pond",
+        "caption": "wet green plantain leaf",
         "bbox": [
-          0.34,
-          0.68,
-          0.86,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-rippled stone courtyard pond",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

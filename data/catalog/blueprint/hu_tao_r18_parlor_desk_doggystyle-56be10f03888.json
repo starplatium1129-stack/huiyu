@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_parlor_desk_doggystyle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 30,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hu_tao_r18_parlor_desk_doggystyle",
     "title": "胡桃 · 红木书案的墨香与暖灯",
@@ -12,10 +12,10 @@
     "characterId": "hu_tao",
     "description": "深夜的往生堂书房墨香幽远，她端坐于红木书案旁的木凳上，一手轻握毛笔抵在唇边望向宣纸诗笺。",
     "location": "往生堂红木书案边缘的长椅旁",
-    "action": "端坐在红木书案边的木凳上，一手轻撑桌面，一手持毛笔轻抵唇畔低头凝视案上微干的诗稿",
+    "action": "端坐在红木书案边的木凳上，一手轻撑桌面，一手持毛笔轻抵唇畔低头凝视案上微干的诗稿。",
     "timeOfDay": "深夜",
     "lighting": "案头暖色宫灯照亮宣纸与砚台，四周高耸的深木书架浸在幽蓝静夜影中",
-    "camera": "略低斜侧广角抓拍，将书案文房道具、人物侧影与身后牌匾纵深结合",
+    "camera": "竖构图侧面平拍，右侧人物与左侧书案墨具形成纵深平衡，暖黄灯火柔和洒落。",
     "mood": "俏皮、雅致、夜深人静",
     "sceneTags": [
       "wangsheng_parlor",
@@ -31,43 +31,45 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She sits perched on a dark wooden bench beside a polished rosewood writing desk, resting one elbow lightly along the edge while holding a bamboo calligraphy brush near her chin and looking down at an unfinished ink scroll. A carved inkstone, brass paperweights, and a softly glowing paper desk lantern illuminate the smooth timber workspace. Crumpled draft sheets, a small ceramic brush rest, and an open ledger notebook clutter the corner near her resting hand. Tall dark lattice screens filter cool moonlight across the left wall, ceiling-high wooden scroll racks fill the right side, and hanging crimson banners recede into the dim background. Warm amber lantern light contrasts richly against deep charcoal shadows as gentle incense smoke wisps slowly upward, framed in a slightly low three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Seated upright on the wooden stool beside the writing desk, she rests one palm lightly on the polished surface while lifting a bamboo calligraphy brush gently near her lip, gazing thoughtfully down at blank rice paper below. High above her, hanging octagonal wooden lanterns shed warm amber light beneath dark rafter beams. To her mid-left, tall rosewood shelves hold neat stacked scrolls, above a heavy carved stone inkstone resting on the lower-left desk corner. Along the bottom margin, gleaming dark rosewood desktop grain reflects soft lantern warmth. Warm amber lantern glow contrasts peacefully against cool deep ink shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "leaning on desk",
-      "holding calligraphy brush",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting on stool",
       "looking down",
-      "rosewood writing desk",
-      "ink scroll",
-      "carved inkstone",
-      "brass paperweight",
-      "paper desk lantern",
-      "crumpled draft sheets",
-      "ceramic brush rest",
-      "open ledger",
-      "lattice screen",
-      "moonlight spill",
-      "scroll racks",
-      "hanging crimson banners",
-      "ancient study room",
+      "holding brush",
+      "calligraphy brush",
+      "thoughtful gaze",
+      "subtle smile",
+      "classical study",
+      "rosewood desk",
+      "wooden lantern",
+      "rafter beams",
+      "scroll shelf",
+      "stone inkstone",
+      "rice paper",
       "warm amber glow",
-      "charcoal shadows",
-      "incense smoke",
-      "timber interior",
-      "polished wood grain",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "literary night mood",
-      "warm and cool contrast"
+      "cool dark shadows",
+      "late night",
+      "quiet study",
+      "poetic mood",
+      "wood grain",
+      "soft contrast",
+      "amber light",
+      "interior calm"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -87,40 +89,49 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She sits on a dark wooden bench beside a rosewood desk, resting one elbow down while holding a calligraphy brush near her chin and looking at an ink scroll. A carved inkstone, brass weights, and a glowing paper lantern anchor the cluttered writing surface. Draft papers, a ceramic brush rest, and an open ledger sit scattered nearby. Lattice screens let cool moonlight enter on the left, scroll racks rise right, and hanging banners darken behind. Warm lantern glow contrasts with deep ink shadows as faint incense rises slowly, captured in a low three-quarter candid wide shot.",
+    "animaCaption": "She sits thoughtfully on a wooden stool beside a rosewood writing desk, steadying one palm on the desktop while holding a bamboo calligraphy brush delicately against her lip as she gazes down toward the paper. Overhead, an octagonal wooden lantern casts warm golden light below dark ceiling beams. Carved rosewood shelving holds rolled scrolls along the mid-left, above a dark stone inkstone resting on the lower left. Polished rosewood desk grain lines the bottom border. Warm lantern amber meets cool nocturnal shadows in a vertical candid shot.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
+      0.19,
       0.3,
       0.87,
-      0.7
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "rosewood desk corner with glowing lantern and inkstone",
+        "caption": "Hanging octagonal wooden lantern glowing beneath dark beams",
         "bbox": [
-          0.44,
-          0.04,
-          0.88,
-          0.34
-        ]
-      },
-      {
-        "caption": "wooden scroll racks stacked with rolled manuscripts",
-        "bbox": [
-          0.08,
-          0.72,
-          0.84,
-          0.96
-        ]
-      },
-      {
-        "caption": "latticed window screen glowing softly with cool moonlight",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.48,
-          0.24
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "Rosewood wall shelf stacked neatly with rolled paper scrolls",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "Carved dark stone inkstone resting flat on the desk edge",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "Polished dark rosewood desk surface catching warm light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

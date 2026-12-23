@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_chika_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3472,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "komari_chika_lingerie_whisper",
     "characterId": "komari_chika",
@@ -14,7 +14,7 @@
     "location": "堆满精装书与手稿的昏黄书房一隅",
     "timeOfDay": "黄昏暮色时分",
     "lighting": "桌面小台灯的暖黄色聚光笼罩周身，房间其余角落沉浸在蓝调暮霭中",
-    "camera": "cozy enclosed study view peeking between tall stacked hardcovers and glowing brass lamp",
+    "camera": "竖屏略高斜侧抓拍，借高叠精装书与黄铜台灯暖光营造局促幽静的书房氛围。",
     "mood": "内向文学少女的极度害羞，安静怯弱却让人怜惜",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "堆满精装书与手稿的书房一隅，黄铜台灯散发昏黄暖光。蜷缩在厚厚的榻榻米坐垫上，双手紧抓着睡裙下摆遮住膝盖，推了推鼻梁上的红框眼镜，脸红到耳根轻声喃喃，目光局促不敢直视。 她微微抬眸轻语——“那、那个……不要一直盯着我看啦……文艺部的前辈们，才不会穿这种衣服给人看呢……”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,69 +39,74 @@
       "high_angle"
     ],
     "promptTokens": [
-      "home study",
-      "book stacks",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "study room",
+      "tatami",
       "floor cushion",
-      "curled pose",
-      "drawn-up knees",
-      "manuscript paper",
-      "blushing cheeks",
-      "lowered gaze",
-      "shy expression",
+      "knees up",
+      "hunched",
+      "holding paper",
+      "looking down",
+      "blush",
+      "shy",
+      "manuscripts",
+      "scattered papers",
+      "bookshelf",
+      "hardcover books",
       "brass lamp",
-      "golden light pool",
-      "tatami mat",
-      "wooden shelves",
-      "scattered notebooks",
-      "dust motes",
-      "walnut shadows",
-      "sepia tones",
-      "cozy clutter",
-      "enclosed view",
-      "intimate mood",
-      "shallow depth",
-      "warm dusk",
-      "paper texture",
-      "endearing shyness",
-      "photo background"
+      "warm light",
+      "cool shadows",
+      "dim lighting",
+      "enclosed space",
+      "cozy",
+      "quiet",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "wood texture"
     ],
     "negativeTokens": [],
-    "promptProse": "She curls bashfully atop a plush woven floor cushion tucked deep inside a cluttered home study lined with towering stacks of hardcover books. Both hands hold quietly onto the corner of a loose manuscript sheet resting across her drawn-up knees. Her head ducks slightly sideways with blushing cheeks and shy lowered eyes fixed nervously on the woven tatami edge. A single brass banker lamp spills a small intimate dome of golden light across scattered notebooks, stacked paperbacks, and amber dust motes. Deep walnut shadows and cozy paper textures evoke quiet, endearing shyness.",
-    "animaCaption": "She curls shyly onto a thick floor cushion nestled amid towering stacks of hardcover books in a dim home study. Both hands fidget gently against a loose manuscript page resting over her drawn-up knees. Her blushing gaze stays nervously lowered away from the camera toward the woven tatami floor. Warm amber light from a brass desk lamp pools across wooden bookshelves, scattered notebooks, and drifting dust. Rich sepia shadows and cozy clutter foster quiet endearing intimacy.",
+    "promptProse": "She huddles on a thick floor cushion with her knees tucked close, gently pinching the corner of scattered cream manuscript pages while lowering her shy gaze away from the surrounding glow. High above the narrow corner, a tall wooden bookcase rises packed with worn hardcover volumes in deep umber shadow. Along the lower left edge, loose drafts pile beside paperbound stacks across the woven mat. Near the lower right edge, an antique brass desk lamp casts a steady cone of amber brightness over the floorboards. Warm golden desk light contrasts with cool ink shadows inside an enclosed vertical candid framing with soft shallow depth of field.",
+    "animaCaption": "She curls onto a thick floor cushion inside a crowded study corner, holding the corner of loose cream manuscript pages with her eyes lowered shyly. Above her, tall wooden shelves hold dense rows of worn hardcover books. Below, scattered draft sheets meet a glowing antique brass desk lamp resting on the woven mat. Warm amber radiance balances cool room shadows in a vertical candid angle with shallow depth of field. Layered textures of paper, wood, and woven mat reinforce the cozy vertical depth around her.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.24,
-      0.32,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass lamp",
+        "caption": "tall wooden bookcase packed with worn hardcover volumes",
         "bbox": [
-          0.24,
-          0.72,
-          0.56,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "book stacks",
+        "caption": "scattered stack of cream manuscript pages on floor",
         "bbox": [
-          0.22,
-          0.06,
-          0.88,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "floor cushion",
+        "caption": "glowing antique brass desk lamp emitting amber light",
         "bbox": [
-          0.66,
-          0.28,
-          0.92,
-          0.7
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

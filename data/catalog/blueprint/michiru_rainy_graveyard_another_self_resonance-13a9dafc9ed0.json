@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_rainy_graveyard_another_self_resonance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1790,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "michiru_rainy_graveyard_another_self_resonance",
     "title": "松岛满 · 阴雨墓园的静谧低语",
@@ -17,9 +17,9 @@
     "action": "屈膝跪坐在湿润的青石墓碑前，一手稳稳斜撑黑色雨伞遮蔽细雨，另一手将洁白小花轻贴胸前，神色恬静深邃凝望石碑",
     "timeOfDay": "阴雨天",
     "lighting": "冷色调漫反射阴天雨光，雨伞内部泛着微弱柔和的面部补光",
-    "camera": "somber low misty cemetery framing angled past glistening dark gravestones and falling rain streaks",
+    "camera": "竖屏略低斜拍抓拍，湿润石碑与细雨营造沉静纵深",
     "mood": "深情救赎",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -47,70 +47,82 @@
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
+      "cemetery",
+      "graveyard",
+      "rain",
+      "mist",
+      "fog",
       "kneeling",
-      "holding umbrella",
       "black umbrella",
-      "white flower",
-      "hand on chest",
-      "serene expression",
-      "looking at stone",
-      "rainy day",
-      "misty cemetery",
-      "granite headstone",
+      "holding flower",
+      "white blossom",
+      "looking at gravestone",
+      "looking away",
+      "solemn",
+      "serene",
+      "cedar trees",
       "mossy stone",
-      "falling rain",
-      "wet puddles",
+      "granite monument",
       "stone lantern",
-      "evergreen trees",
-      "dense fog",
-      "overcast light",
-      "silver highlights",
-      "muted blue-gray",
-      "melancholic mood",
-      "poetic atmosphere",
-      "low angle",
-      "wide shot",
+      "wet flagstones",
+      "fallen petals",
+      "raindrops",
+      "overcast",
+      "cool slate light",
+      "melancholic",
+      "candid",
       "shallow depth of field",
-      "quiet grief",
+      "atmospheric",
+      "blurred background",
       "photo background"
     ],
-    "promptProse": "She kneels quietly upon damp mossy stone beside a weathered granite headstone inside a serene misty cemetery on a rainy afternoon. One hand balances the curved wooden handle of an open black umbrella tilted protectively over her shoulders while her other hand holds a delicate white flower gently over her heart. Her gaze rests softly and peacefully on the carved stone inscriptions with quiet tenderness and deep reflection. Rain-slicked stone lanterns, rows of distant dark headstones, wet evergreens, and glistening puddles fade gently into cool pale fog. Overcast silver daylight softens every edge, accentuating crisp falling raindrops and the luminous white petals against the muted blue-gray scene.",
+    "promptProse": "She kneels solemnly on her folded knees before a rain-darkened gravestone, angling a black umbrella overhead with one hand while pressing a tiny white blossom against her chest and gazing quietly at the stone. Above the canopy, pale mist drifts through dense cedar boughs streaked with fine silver rain. To the left, rows of mossy granite monuments recede into cool fog beside damp stone lanterns. Beneath her knees, glistening wet flagstones catch blurred reflections of overcast gray daylight and fallen wet petals. Cool slate-blue overcast light meets faint warm granite tones in a vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Kneeling quietly on damp mossy stone in a misty rainy cemetery, she tilts an open black umbrella thoughtfully over her shoulders. Her free hand cradles a single pale white blossom gently against her chest with serene, reflective emotion. She gazes peacefully at the weathered granite headstone rather than away into the fog. Wet stone lanterns, dark evergreens, and glistening puddles dissolve smoothly into the overcast afternoon mist. Soft cool silver daylight catches crisp rain streaks and delicate reflections along the dark wet stone.",
+    "animaCaption": "She kneels calmly beside a damp granite gravestone, balancing an angled black umbrella in one hand while cradling a small white flower close and looking solemnly toward the stone. Misty cedar branches fill the upper edge beneath falling raindrops. Weathered mossy markers line the foggy left side of the cemetery path. Wet flagstones and scattered petals cover the ground below in a quiet vertical composition. Cool slate-blue overcast daylight softens muted granite textures inside this solemn vertical candid framing shaped by gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open black umbrella glistening with rain",
+        "caption": "misty cedar boughs beneath falling silver rain",
         "bbox": [
-          0.06,
-          0.24,
-          0.34,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "weathered wet granite headstone",
+        "caption": "weathered mossy granite gravestones receding into fog",
         "bbox": [
-          0.34,
-          0.06,
-          0.9,
-          0.34
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "misty evergreen trees and stone lantern",
+        "caption": "rain-dampened stone lantern nestled in wet ferns",
         "bbox": [
-          0.08,
-          0.72,
-          0.72,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "glistening wet flagstones speckled with fallen petals",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

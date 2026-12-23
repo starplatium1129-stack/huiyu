@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_maanna_sky_ride",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 253,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ishtar_maanna_sky_ride",
     "title": "伊什塔尔 · 天舟玛安娜的巡空",
@@ -81,28 +81,28 @@
       {
         "caption": "the curved gilded ivory bow of a floating sky-boat",
         "bbox": [
-          0.46,
-          0.14,
-          0.88,
-          0.76
+          0.8,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "jagged mountain ridges rising through sunlit clouds",
         "bbox": [
-          0.58,
-          0.72,
-          0.9,
-          0.96
+          0.49,
+          0.68,
+          0.78,
+          0.99
         ]
       },
       {
         "caption": "bright sunlit cumulus cloud banks filling the left horizon",
         "bbox": [
-          0.28,
-          0.04,
-          0.62,
-          0.28
+          0.18,
+          0.01,
+          0.47,
+          0.34
         ]
       }
     ]

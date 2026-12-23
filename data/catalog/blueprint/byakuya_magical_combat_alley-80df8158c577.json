@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "byakuya_magical_combat_alley",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 825,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "单膝半蹲于积水石板上，单掌轻触地面悬浮展开的星尘法阵，目光紧锁前方巷道",
+    "action": "她单膝半蹲于积水青石板上，一手稳稳轻按地面缓缓流转的金色星尘光纹，微抬侧颜警惕地望向巷道尽头被雨帘笼罩的幽暗转角。",
     "adult": false,
-    "camera": "低角度广角构图，突出地面光阵透视与漫天雨线",
+    "camera": "宽幅横向雨夜抓拍，人物居于画面左侧，右侧纵深延伸反光的湿润石板、滴水屋檐与模糊霓虹灯影，冷暖光感强烈。",
     "category": "战斗守护",
     "characterId": "mimori_byakuya",
     "coverageTags": [
@@ -18,41 +18,43 @@
     "description": "暴雨夜的窄巷被璀璨的星尘光阵照亮，她半蹲伏在湿滑石板上俯身催动法阵，目光侧向巷道深处汹涌而来的雨幕与光屑。",
     "id": "byakuya_magical_combat_alley",
     "lighting": "冰蓝与银紫星光自地面法阵迸发，撕开深沉雨夜与暗红砖墙的厚重阴影",
-    "location": "霓虹映照的雨夜窄巷",
+    "location": "霓虹映照的雨夜湿滑窄巷",
     "mood": "凌厉、绚烂、守护感十足",
     "negativeTokens": [],
     "outfitId": "magical_girl_dress",
-    "promptProse": "She kneels low on one knee over rain-slicked alley cobblestones, pressing one palm toward a luminous stardust circle blooming above the puddles while looking sideways down the shadowed lane. Shattered glowing shards, swirling mist wisps, and silver sparks radiate brightly across the foreground. Everyday alley clutter includes overturned plastic crates, tangled dark cables, and crushed tin cans pushed aside by the energy pulse. Damp brick walls layered with rusted pipes close in on the left, shuttered metal storefronts line the right, and dark distant silhouettes stir behind sheets of pouring rain in the background. Brilliant cyan-violet magic cuts sharply through cold storm shadows as raindrops freeze in midair sparks, captured in a dynamic low-angle candid wide shot with cinematic depth of field.",
+    "promptProse": "She crouches low on one knee beside a rain-filled stone puddle, pressing one open palm steady against the damp flagstones where faint luminous rune rings hover just above the water while her watchful gaze cuts down the shadowed alley. Fine silver raindrops bounce off dark cobbles, fracturing bright reflections into shimmering streaks along the narrow drainage channel. Damp brick walls lined with rusted pipes, timber window shutters, and stacked plastic crates compress the wet passage inward. At the distant turn, blurred lantern bulbs and steaming street grates dissolve behind dense midnight rainfall. Warm golden light radiating from the hovering circle contrasts dramatically with frigid blue rainlight, captured in candid wide framing with a shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
       "kneeling",
-      "crouching",
-      "looking away",
+      "hand near ground",
+      "glowing rune circle",
+      "looking sideways",
+      "alert expression",
       "rainy alley",
-      "stardust magic circle",
-      "glowing shards",
-      "floating sparks",
       "wet cobblestones",
-      "puddle reflections",
-      "pouring rain",
+      "puddle reflection",
       "brick wall",
-      "rusted pipes",
-      "metal shutters",
-      "plastic crate",
-      "tangled cables",
-      "tin cans",
-      "cyan glow",
-      "violet light",
+      "rusted pipe",
+      "wooden crate",
+      "falling rain",
+      "distant street bulb",
+      "night",
+      "urban atmosphere",
+      "warm gold glow",
+      "cool blue rainlight",
       "dramatic contrast",
-      "deep shadows",
-      "energy pulse",
-      "swirling mist",
-      "fantasy combat",
-      "night storm",
-      "dynamic angle",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field"
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "wet stone texture",
+      "rain streaks",
+      "moody shadows",
+      "cinematic depth"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
     "recommendedSize": "1536x960",
@@ -68,6 +70,41 @@
     "timeOfDay": "night",
     "title": "深森白夜 · 雨中小巷与星尘光阵",
     "compositionIntent": "group",
-    "animaCaption": "She kneels low over rain-slicked alley stones, pressing one hand toward a glowing stardust circle while looking down the shadowed lane. Floating luminous shards, swirling mist, and bright silver sparks expand across the foreground. Everyday clutter includes overturned plastic crates, dark cables, and dented tin cans. Wet brick walls and rusted pipes crowd the left, shuttered metal storefronts line the right, and pouring rain sweeps behind. Electric cyan-violet magic glow pierces deep storm shadows with suspended raindrops, in a dynamic low-angle wide shot."
+    "animaCaption": "In a wide horizontal night scene, she kneels cautiously on wet alley flagstones, anchoring one hand near a glowing circular rune hovering low above a puddle while she watches the darkened lane ahead away from frame. Falling rain ripples across glossy cobbles framed by weathered brick walls, damp pipes, and stacked wooden crates. Distant warm street bulbs glow softly through heavy rain haze at the far bend of the cramped passage. Golden luminescence on the ground contrasts richly with cool midnight blue reflections, ending in a crisp yet softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered red brick wall lined with damp vertical iron drainage pipes",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden storage crate resting beside shimmering rain-filled stone gutter",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing bare street bulb hanging beneath dark dripping wooden eaves",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

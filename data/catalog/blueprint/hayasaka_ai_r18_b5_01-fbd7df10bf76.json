@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1425,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "两人并肩坐在深色软皮沙发上，她轻托下巴偏首露出狡黠自信的浅笑，指尖轻轻晃动着玻璃杯",
+    "action": "优雅斜靠在深色软皮沙发上，指尖轻晃透明矮脚玻璃杯，另一手轻托下巴偏首露出狡黠浅笑",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "sleek wide nocturnal interior shot looking across the glass lounge table toward dazzling skyline lights",
+    "camera": "横向宽幅都市夜景构图，落地窗霓虹冷蓝光与室内暖金壁灯辉映，街景光斑柔焦虚化",
     "category": "主控骑乘",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -37,36 +37,39 @@
       "sex"
     ],
     "outfitId": "beige_cardigan_blue_lace",
-    "promptProse": "High above glittering neon avenues in a sleek upper-floor lounge suite, floor-to-ceiling windows reveal a sweeping sea of amber and electric-blue city bokeh. Settled relaxed into a supple dark sofa beside a companion, she tilts slightly sideways resting her cheek lazily on one bent hand. A small teasing smile curls her lips as her free fingers turn a cut-crystal glass holding iced amber soda under dim accent lights. Low indirect strips trace soft warm glows across marble side tables, crisp pleated curtains, and smooth dark timber paneling. The polished wide framing blends sophisticated urban nightlife with playful private rapport.",
+    "promptProse": "She leans comfortably sideways against the plush charcoal leather sofa, swirling clear ice gently inside a heavy low glass resting on her palm while supporting her chin lightly with a witty smile angled off-frame. Low brushed brass coffee tables glimmer smoothly across rich dark floorboards near crisp folded napkins and faint glowing reflections. Behind the seating nook, tall dark walnut slat panels absorb soft amber indirect light from slender ceiling recesses. Outside the vast floor-to-ceiling panes, shimmering waves of cool electric blue and magenta urban beacons blanket the midnight sprawl below. Warm amber lounge accents contrast effortlessly against vivid midnight skyline tones, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "high-rise lounge suite",
-      "dark leather sofa",
-      "panoramic night windows",
-      "city skyline bokeh",
-      "crystal glass",
-      "iced amber drink",
-      "marble side table",
-      "indirect cove lighting",
-      "dark wood paneling",
-      "pleated sheer curtains",
-      "reclining relaxed pose",
-      "chin resting on hand",
-      "teasing confident smile",
-      "in-scene gaze",
-      "playful intimacy",
-      "sleek modern interior",
-      "warm amber accents",
-      "electric blue bokeh",
-      "moody shadows",
-      "glass reflections",
-      "sophisticated nightlife",
-      "wide cinematic framing",
+      "1girl",
+      "solo",
+      "reclining",
+      "sitting on sofa",
+      "holding glass",
+      "chin on hand",
+      "playful smirk",
+      "looking away",
+      "looking to the side",
+      "gaze away",
+      "high-rise suite",
+      "leather sofa",
+      "brass coffee table",
+      "dark wood floor",
+      "walnut slat wall",
+      "cove lighting",
+      "panoramic window",
+      "neon city skyline",
+      "nighttime",
+      "urban glow",
+      "warm amber lighting",
+      "cool blue neon",
+      "warm-cool contrast",
+      "stylish night",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "detailed cityscape",
-      "subtle rim light",
-      "rich contrast",
+      "blurred background",
       "photo background",
-      "calm glamour"
+      "creamy bokeh"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "R15",
@@ -83,7 +86,42 @@
     ],
     "timeOfDay": "night",
     "title": "早坂爱 · 涩谷高层夜景下的微醺笑语",
-    "animaCaption": "She reclines playfully on a dark leather sofa beside a companion in a sleek high-rise suite overlooking glowing city avenues at night. Propping her chin casually against one hand, she flashes a confident teasing smile while turning an iced crystal glass gently on the low table. Brilliant skyline bokeh floods through sweeping panoramic windows behind sheer tailored curtains. Warm indirect cove lighting softly illuminates the dark wood wall, marble table edge, and subtle glass reflections. The wide cinematic framing captures effortless nocturnal glamour and intimate playful tension.",
-    "compositionIntent": "group"
+    "animaCaption": "She reclines playfully along a dark leather sofa, swirling a chilled low tumbler in one hand while propping her chin softly with a clever sideways smile off-frame. A sleek brushed brass table catches soft amber highlights atop smooth dark flooring. Vertical walnut slat walls glow gently under warm hidden cove lighting. Expansive night glass overlooks glittering blue urban horizons melting smoothly into darkness. Warm golden glow balances vivid cool city lights in candid horizontal framing with lush bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "low brushed brass coffee table",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "vertical walnut cove-lit slat wall",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "glittering midnight urban glass vista",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

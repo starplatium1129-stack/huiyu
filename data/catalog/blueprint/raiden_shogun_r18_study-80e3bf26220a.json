@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_study",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 8,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "raiden_shogun_r18_study",
     "title": "雷电将军 · 书斋墨夜",
@@ -90,28 +90,28 @@
       {
         "caption": "open scroll",
         "bbox": [
-          0.62,
-          0.36,
-          0.86,
-          0.72
+          0.6,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "paper lantern",
         "bbox": [
-          0.28,
-          0.76,
+          0.2,
           0.7,
-          0.92
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "lacquered armrest",
         "bbox": [
-          0.5,
-          0.14,
-          0.74,
-          0.34
+          0.6,
+          0.01,
+          0.97,
+          0.2
         ]
       }
     ]

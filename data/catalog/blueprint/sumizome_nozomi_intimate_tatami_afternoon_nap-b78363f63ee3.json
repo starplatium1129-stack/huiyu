@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_intimate_tatami_afternoon_nap",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2009,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "sumizome_nozomi",
     "outfitId": "market_casual",
@@ -65,28 +65,28 @@
       {
         "caption": "floor pillow",
         "bbox": [
-          0.56,
-          0.14,
+          0.57,
+          0.01,
           0.84,
-          0.42
+          0.22
         ]
       },
       {
         "caption": "folded blanket",
         "bbox": [
-          0.62,
-          0.56,
-          0.9,
-          0.86
+          0.57,
+          0.8,
+          0.84,
+          0.99
         ]
       },
       {
         "caption": "open shoji veranda",
         "bbox": [
-          0.06,
-          0.04,
-          0.46,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       }
     ]

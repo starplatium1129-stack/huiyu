@@ -1,44 +1,97 @@
 {
   "kind": "blueprint",
   "id": "astraea_fluffy_knit_sofa_watermelon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2753,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "astraea_fluffy_knit_sofa_watermelon",
     "characterId": "astraea",
     "outfitId": "cozy_domestic_fluffy_knit",
-    "title": "阿斯特蕾亚 · 居家毛衣沙发上的西瓜满足",
+    "title": "阿斯特蕾亚 · 午后客厅的西瓜满足",
     "category": "Sora no Otoshimono",
     "description": "客厅暖风习习，阿斯特蕾亚穿着蓬松的宽松米色毛衣，坐在沙发前地毯上大口啃着红瓤西瓜，腮帮鼓鼓满是幸福。",
-    "recommendedSize": "832x1216",
-    "location": "温馨日式客厅沙发旁",
-    "action": "盘腿坐在柔软地毯上，双手抱着鲜甜西瓜片，鼓着塞满食物的双颊傻笑",
+    "recommendedSize": "1024x1536",
+    "location": "温馨明亮的日式客厅沙发旁",
+    "action": "盘腿稳坐在柔软厚地毯上，双手稳抱鲜红水润的西瓜片送近嘴边，鼓着腮帮侧首露出开心傻笑",
     "timeOfDay": "午后小憩",
     "lighting": "阳台薄纱滤过的柔和散射光，室内气氛暖融融",
-    "camera": "近景平视，聚焦灵动的可爱吃相与毛绒针织纹理",
+    "camera": "竖幅低机位近景构图，浅景深虚化矮桌与落地窗光，鲜红瓜肉与暖黄午后日光相映",
     "mood": "呆萌可爱，幸福居家",
-    "promptProse": "Astraea sits cross-legged on a fluffy living room rug beside a plush sofa, happily indulging in a large crescent of crimson watermelon. Wearing an oversized beige chunky knit sweater that slips comfortably off one shoulder, her cheeks puff out with sweet fruit as she beams an innocent, carefree smile. Soft filtered daylight through lace balcony curtains wraps the domestic scene in golden warmth.",
+    "promptProse": "She sits happily cross-legged upon a plush woven living room rug, gripping a chilled wedge of crimson watermelon solidly with both hands braced close to her lap while turning aside with puffed cheeks and an ecstatic grin. Overhead, bright sunlit plaster walls rise beneath a cream ceiling edge bathed in gentle golden afternoon glare. At the bottom-left floor corner, a low pale oak table supports a smooth glossy porcelain plate. At the bottom-right corner, a tall glass pitcher of cool water gleams softly beside a bamboo coaster. Warm sunny amber room light offsets crisp cool shadow folds across the floor in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "oversized beige sweater",
-      "chunky knit",
-      "holding watermelon slice",
+      "1girl",
+      "solo",
+      "seated",
+      "cross-legged",
+      "watermelon slice",
       "puffed cheeks",
-      "eating snack",
-      "sitting on rug",
-      "living room sofa",
-      "sunny morning",
-      "blissful smile",
-      "playful expression",
-      "sunlight",
-      "warm lighting"
+      "happy smile",
+      "looking away",
+      "woven rug",
+      "cream wall",
+      "afternoon sun",
+      "oak table",
+      "porcelain plate",
+      "glass pitcher",
+      "bright crimson",
+      "warm daylight",
+      "cool shadows",
+      "cozy home",
+      "joyful mood",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "summer afternoon",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "cheerful warmth",
+      "natural textures"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting cozily by the sofa, Astraea munches on a crisp slice of watermelon with puffed cheeks and pure contentment.",
+    "animaCaption": "She sits happily cross-legged on a cozy woven floor rug, cradling a juicy wedge of red watermelon tightly in both hands near her lap as she smiles joyfully off-frame with cheerful puffed cheeks. High overhead, warm afternoon daylight washes softly over clean cream walls. A pale oak table edge corners the bottom-left above a smooth porcelain plate while a cool glass pitcher sits at bottom-right. Bright honeyed sunshine balances soft cool floor shadows in vertical candid framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit cream plaster ceiling",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "low pale oak coffee table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "clear glass water pitcher",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

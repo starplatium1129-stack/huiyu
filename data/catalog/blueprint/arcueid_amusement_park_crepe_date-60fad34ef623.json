@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_amusement_park_crepe_date",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1320,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "一手牵着视角手腕，一手举着可丽饼，嘴角沾着奶油回头露出纯真灿烂的笑容",
-    "camera": "cowboy shot, eye level, joyful street date",
+    "action": "轻快坐在太阳晒暖的广场木质长椅上，双手稳稳捧着搁在纸托里的草莓奶油可丽饼，侧头回眸露出纯真灿烂的笑颜",
+    "camera": "横构图平视柔和取景，晴朗午后暖阳衬托远方摩天轮清晰剪影",
     "category": "街头约会",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -18,25 +18,44 @@
     "description": "热闹缤纷的游乐园摩天轮下，爱尔奎特身穿经典的白色高领毛衣与长紫裙，手里捧着一份刚买的巧克力香蕉可丽饼。她嘴角沾着一抹白色的甜奶油，一手拉着你的手腕回头灿笑，双眸闪烁着从未体验过人类市井快乐的纯粹幸福——「人类发明的东西真的太棒了！这个叫可丽饼的点心超级甜，你也快尝一口！」",
     "id": "arcueid_amusement_park_crepe_date",
     "lighting": "明媚清透的阳光与摩天轮倒影",
-    "location": "摩天轮与旋转木马转动的主题游乐园广场",
+    "location": "晴朗午后摩天轮缓缓转动的主题游乐园木质长椅旁",
     "mood": "纯真欢快",
     "negativeTokens": [],
     "outfitId": "official_white_sweater_purple_skirt",
-    "promptProse": "She draws the viewer forward by the wrist with one hand, holding the crepe clear in the other, and looks back with cream at the corner of her smile. Only the viewer's hand and wrist enter the foreground; bright afternoon light falls across the path beneath the Ferris wheel.",
+    "promptProse": "She sits happily on a painted park bench along the wide sunlit promenade, holding a freshly wrapped strawberry cream crepe securely in its paper cone while turning a bright, pure smile off-camera. Gentle brick paving stretches across the tidy square toward ornate garden hedges and pastel plaza lamps. Far across the bright courtyard rises a graceful white Ferris wheel turning slowly against a crisp azure sky dotted with soft clouds. Low wooden railings separate quiet flowerbeds blooming with soft pink and ivory blossoms. Warm golden afternoon sun contrasts cheerfully with cool pale-blue sky tones, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
+      "sitting",
+      "park bench",
+      "crepe",
+      "paper cone",
+      "bright smile",
+      "looking away",
+      "off-camera gaze",
       "amusement park",
       "ferris wheel",
-      "crepe",
-      "holding hand",
-      "smile",
-      "cowboy shot",
-      "holding crepe",
-      "holding hands",
-      "looking back",
-      "cream on lip",
-      "afternoon light"
+      "brick paving",
+      "flowerbed",
+      "plaza",
+      "afternoon",
+      "daytime",
+      "clear sky",
+      "soft clouds",
+      "warm sunlight",
+      "cool blue sky",
+      "lighting contrast",
+      "outdoor",
+      "cheerful",
+      "pure smile",
+      "candid",
+      "sunny",
+      "summer",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "amusement_park",
       "ferris_wheel",
@@ -49,8 +68,43 @@
       "radiant_smile"
     ],
     "timeOfDay": "晴朗午后",
-    "title": "爱尔奎特 · 游乐园可丽饼的甜蜜回眸",
+    "title": "爱尔奎特 · 游乐园午后的甜蜜回眸",
     "compositionIntent": "single",
-    "animaCaption": "Only the viewer's hand and wrist enter as she draws them forward."
+    "animaCaption": "Seated cheerfully on a sunlit wooden park bench, she cradles a paper-wrapped strawberry crepe while turning a radiant smile off-camera. Clean brick walkways lead past trimmed plaza hedges toward a graceful white Ferris wheel rising slowly against a crisp blue sky. Soft blooming flowerbeds brighten the open square in gentle afternoon breeze. Warm golden sunlight contrasts nicely with cool sky-blue shadows, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a graceful white Ferris wheel turning in the distance",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a low brick planter brimming with soft pink blossoms",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "an ornate cream-painted plaza lamp post",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

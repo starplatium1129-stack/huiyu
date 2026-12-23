@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_classroom_desk_fingering_masturbation",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1067,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在私人实验室的讲台边缘，一手轻扶金属烧杯架，目光安静落在泛着夕照光晕的玻璃器皿上。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "斜侧低位抓拍，透过玻璃仪器虚影展现桌面层次与窗外晚霞。",
+    "camera": "竖幅微侧近景构图，沿实验室讲台边缘斜向拍向人物坐姿侧颜，虚化上方吊灯暮色与下方玻璃量筒，呈现安静黄昏科学室氛围",
     "category": "私密探索",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -25,36 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "She sits loosely along the polished edge of a dark lab desk, resting one hand lightly beside a steel beaker stand while gazing off-camera toward the amber sunset reflections on the glass. Clear graduated cylinders, a corked reagent bottle, and a stacked spiral notebook occupy the foreground desk surface. Small everyday details include a uncapped gel pen, a sticky note tucked under a glass saucer, and faint chalk smudges near the desk corner. To the left rise tall casement windows glowing with deep orange twilight, to the right stands a dark shelving unit packed with glass jars, and a slate chalkboard stretches across the background. Fiery dusk light cuts sharply across cool blue shadows as dust floats gently above the bench, framed from a candid low side angle.",
+    "promptProse": "She sits quietly perched upon the sturdy wooden edge of a tall laboratory bench, resting one hand steadily against the cool frame of a metal beaker stand while her calm eyes drift downward toward sunlit glassware off to the side. Overhead hang industrial pendant fixtures framed against high transom windows flushed warm amber by fading sunset. At the lower left rests a clear glass graduated cylinder seated firmly on the dark countertop. Down at the lower right corner lies a closed dark notebook resting neatly beside a brass caliper. Warm sunset light cuts across cool steel-gray laboratory shadows, photographed from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on desk edge",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on desk",
+      "hand on rack",
+      "calm expression",
+      "downcast gaze",
       "off-camera gaze",
-      "looking at glassware",
-      "private laboratory",
-      "sunset lighting",
-      "amber twilight",
-      "cool blue shadows",
-      "graduated cylinders",
-      "glass beakers",
-      "steel beaker stand",
-      "reagent bottle",
-      "spiral notebook",
-      "gel pen",
-      "sticky note",
-      "chalkboard",
-      "tall casement windows",
-      "storage shelves",
-      "glass jars",
-      "chalk dust",
-      "floating particles",
-      "lazy evening mood",
-      "quiet solitude",
-      "candid low angle",
-      "side framing",
-      "foreground glassware bokeh",
-      "photo background"
+      "laboratory bench",
+      "metal beaker stand",
+      "graduated cylinder",
+      "glassware",
+      "pendant lamp",
+      "transom window",
+      "dark notebook",
+      "slate countertop",
+      "sunset",
+      "twilight",
+      "warm amber glow",
+      "cool steel shadows",
+      "private lab",
+      "indoors",
+      "quiet mood",
+      "dramatic light",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "reflective surfaces"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -66,39 +70,39 @@
     ],
     "timeOfDay": "日落",
     "title": "艾莲 · 私人实验室的暮色独处",
-    "animaCaption": "She sits along the edge of a dark lab desk, one hand resting by a steel beaker stand as she watches amber sunset reflections. Graduated cylinders, a reagent bottle, and a spiral notebook sit on the foreground bench. A gel pen, a sticky note, and chalk smudges add lived-in detail. Glowing dusk windows line the left, jar-filled shelves stand on the right, and a chalkboard spans the rear. Warm sunset clashes with blue shadows in a candid low side angle.",
+    "animaCaption": "She sits comfortably along the edge of a wooden lab desk, steadying one hand upon a metal beaker rack as her quiet gaze rests on glowing glass flasks nearby. High above, suspended pendant lamps hang beneath amber-lit sunset transom windows. Below on the left sits a glass graduated cylinder upon dark slate stone, and on the right rests a closed leather notebook. Warm sunset light balances cool steel shadows in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.17,
-      0.34,
-      0.9,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steel beaker stand and glass cylinders on the dark lab bench",
+        "caption": "suspended industrial pendant lamp beneath amber sunset transom",
         "bbox": [
-          0.46,
-          0.14,
-          0.84,
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "clear glass graduated cylinder resting on dark countertop",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
           0.48
         ]
       },
       {
-        "caption": "tall casement windows glowing with orange sunset on the left",
+        "caption": "closed dark notebook lying flat beside metal desk edge",
         "bbox": [
-          0.08,
-          0.03,
-          0.56,
-          0.28
-        ]
-      },
-      {
-        "caption": "slate chalkboard and dark shelving with glass jars on the right",
-        "bbox": [
-          0.16,
-          0.7,
-          0.78,
-          0.96
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_riverside_picnic",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2881,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "muelsyse_arknights_riverside_picnic",
     "characterId": "muelsyse_arknights",
@@ -12,11 +12,11 @@
     "title": "缪尔赛思 · 河岸上的午餐",
     "category": "泰拉日常",
     "description": "她把水果从篮子里拿出来，挑了一颗熟透的递给你。河风吹动餐布的一角，她伸手用篮子把它压住。",
-    "location": "河岸草地",
-    "action": "坐在野餐布上整理水果",
+    "location": "中午阳光柔和的河岸草地",
+    "action": "屈膝坐在铺开的野餐布上整理新鲜水果，指尖轻托着一只红苹果，目光轻快地望向篮中果蔬",
     "timeOfDay": "中午",
     "lighting": "晴朗日光",
-    "camera": "远景，河岸和野餐篮入画",
+    "camera": "微高机位宽幅横构图，人物偏左，右侧延伸清澈河水与微风摇曳的柳岸",
     "mood": "轻松",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,82 @@
       "daylight",
       "wide shot"
     ],
-    "promptProse": "Sitting cross-legged on a pale blue linen picnic blanket spread across a verdant riverbank, Muelsyse holds up a cluster of sweet purple grapes with a radiant smile. Clear sparkling river currents lap against polished stones nearby, with wildflowers, an overflowing wicker basket, and sun-warmed grassy slopes stretching across the cheerful outdoor setting.",
-    "animaCaption": "Sitting cross-legged on a pale linen blanket along the grassy riverbank, she holds up a cluster of purple grapes with a radiant smile. Bright sunlight sparkles off the flowing water beside a wicker basket and wildflowers.",
+    "promptProse": "Seated comfortably cross-legged on a woven picnic blanket, she cradles a fresh apple in both hands as she sorts fruit beside an open wicker basket, looking cheerfully down at the spread. Lush sunlit clover and thick soft green meadow grass border the calm curving riverbank beside the spread cloth. Clear shallow water sparkles steadily along smooth rounded river pebbles beneath a gentle warm midday breeze. Distant leafy riverside trees cast dappled shade across the open meadow and soft blue sky. Warm golden noon light balances cool shimmering river blues across a candid wide frame with shallow depth of field.",
+    "animaCaption": "Seated comfortably on a woven picnic blanket along the grassy bank, she holds a glossy apple gently between her palms while arranging fresh fruit near an open wicker basket, looking cheerfully downward. Sunlit meadow grass slopes gently down to clear rippling river water bordered by pale pebbles. Dappled tree shadows drift across the calm outdoor lawn under a bright sky. Warm sunlight highlights contrast with cool sparkling water in a candid wide horizontal frame with shallow depth of field.",
     "promptTokens": [
-      "picnic on riverbank",
-      "sitting cross-legged",
-      "holding fresh grapes",
-      "radiant cheerful smile",
-      "sparkling river currents",
-      "wicker picnic basket",
-      "linen blanket",
-      "wildflowers in grass",
-      "bright sunny day",
-      "soft daylight",
-      "wide shot"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "picnic",
+      "picnic blanket",
+      "wicker basket",
+      "fruit",
+      "apple",
+      "riverbank",
+      "grass",
+      "meadow",
+      "river",
+      "clear water",
+      "trees",
+      "midday",
+      "sunlight",
+      "dappled light",
+      "outdoor",
+      "breeze",
+      "looking down",
+      "gentle smile",
+      "warm light",
+      "cool water",
+      "nature",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open wicker picnic basket",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a clear rippling river bend",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a leafy green willow branch",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_bedroom_nightfall_fantasy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 826,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fiona_frost_r18_bedroom_nightfall_fantasy",
     "characterId": "fiona_frost",
@@ -16,7 +16,7 @@
     "action": "侧卧在厚实的床垫上，双臂环抱一只素色长枕，侧头望向床头柜上低亮度的暖光灯罩",
     "timeOfDay": "深夜",
     "lighting": "夜色深沉，窗帘缝隙漏入冷灰街灯，与床头暖黄微光形成克制的明暗对比",
-    "camera": "微俯侧视四分之三宽幅构图，柔和景深烘托私密静夜感",
+    "camera": "竖构图平视略俯，人物侧卧中景厚实床垫上，上方暗蓝窗帘与夜色留白，前景床头暖灯虚化",
     "mood": "静谧、克制、微凉孤寂",
     "sceneTags": [
       "adult_only",
@@ -30,40 +30,42 @@
       "night",
       "lamp"
     ],
-    "promptProse": "She reclines on her side across a neatly made bed in a quiet safe-house bedroom, hugging a long bolster pillow while looking away toward the dim bedside lamp. A folded charcoal blanket, a small frosted glass carafe, and a closed leather notebook rest along the dark wooden nightstand. Stray keys, a ceramic coaster, and a half-empty water tumbler clutter the uncluttered tabletop edge. On the left, heavy blackout curtains leave a narrow slit admitting cool indigo streetlight across the floorboards, while on the right, a minimalist wardrobe and framed geometric print disappear into shadow. Soft amber lamp glow contrasts against cool blue night light as faint dust drifts slowly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She rests softly on her side across a thick upholstered mattress, cradling a plain long bolster pillow lightly in both arms while turning her composed gaze sideways toward a dim glowing bedside shade. Above her, tailored dark navy drapes fall smoothly over clean muted wall panels echoing quiet late-night stillness. Low diffused light softens subtle linen folds while deep midnight blue gathers calmly behind the headboard. Below, crisp pressed gray cotton sheets tuck neatly beside a clean matte walnut nightstand holding a dark glass carafe. Warm subdued amber lamp light balances cool charcoal-indigo shadow in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
+      "1girl",
+      "solo",
+      "lying on side",
+      "hugging pillow",
       "looking away",
+      "off-camera gaze",
+      "calm expression",
+      "bedroom",
+      "late night",
+      "thick mattress",
       "bolster pillow",
-      "safe-house bedroom",
-      "folded charcoal blanket",
-      "wooden nightstand",
-      "dim bedside lamp",
-      "frosted glass carafe",
-      "leather notebook",
-      "water tumbler",
-      "ceramic coaster",
-      "stray keys",
-      "blackout curtains",
-      "indigo streetlight",
-      "wood floorboards",
-      "minimalist wardrobe",
-      "framed print",
-      "warm amber glow",
-      "cool blue shadows",
-      "dust motes",
-      "night interior",
-      "quiet atmosphere",
-      "subtle lighting contrast",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "gray cotton sheets",
+      "navy curtains",
+      "headboard",
+      "walnut nightstand",
+      "bedside lamp",
+      "glass carafe",
+      "indoor lighting",
+      "warm dim glow",
+      "cool indigo shadow",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet mood"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -71,30 +73,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She reclines sideways on a quiet bedroom bed, holding a long bolster pillow while looking away toward the dim lamp. A folded charcoal blanket, a frosted carafe, and a leather notebook rest on the nightstand. Stray keys, a coaster, and a water glass clutter the wooden edge. Heavy curtains on the left reveal cool streetlight, while a dark wardrobe recedes into the right background. Warm lamp glow meets deep indigo shadows across calm air in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A serene young woman lies on her side on a thick bed mattress late at night, hugging a plain long pillow loosely while gazing quietly sideways toward a softly glowing bedside lamp. Tailored dark navy drapes hang smoothly down the quiet matte plaster wall above. Pressed slate-gray cotton sheets meet a matte walnut nightstand holding a clear dark glass carafe below. Warm dim amber glow balances cool indigo night shadow in a candid vertical slightly high angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.34,
-      0.24,
+      0.18,
+      0.14,
       0.82,
-      0.72
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Dark wood nightstand with dim lamp, carafe, and leather notebook",
+        "caption": "heavy tailored navy curtains draped smoothly beneath dim ceiling shadow",
         "bbox": [
-          0.42,
-          0.72,
-          0.8,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Heavy blackout curtains with thin indigo streetlight gap",
+        "caption": "pressed slate-gray cotton bedsheet folded sharply along mattress edge",
         "bbox": [
-          0.1,
-          0.04,
-          0.72,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "minimalist matte walnut nightstand holding a clear night carafe",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

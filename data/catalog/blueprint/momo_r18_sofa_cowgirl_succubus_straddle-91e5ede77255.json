@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "momo_r18_sofa_cowgirl_succubus_straddle",
-  "revision": 14,
+  "revision": 16,
   "sortOrder": 1254,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "跨坐在画面外恋人腰间，睡裙滑在双肘，双手按住对方胸口借力，尾巴在身后轻摆。",
+    "action": "屈膝斜倚在真皮沙发软垫间，指尖轻托着身旁抱枕一角，目光柔和地望向茶几方向的暖光。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "竖构图低机位斜侧近景，柔和浅景深突出真皮光泽与暖灯层次",
     "category": "深层欢愉",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "momo_r18_sofa_cowgirl_succubus_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "客厅暗调落地灯照耀在起伏的雪肤与桃心恶魔尾巴上的温润反光",
-    "location": "客厅真皮大沙发中央骑乘姿态",
+    "location": "深夜暖灯微亮的客厅真皮大沙发",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her translucent lavender silk negligee with white floral lace hangs slipped off her shoulders around her elbows, exposing her bare breasts as she rides smoothly in a cowgirl position.",
@@ -33,24 +33,40 @@
       "cowgirl position"
     ],
     "outfitId": "harem_negligee",
-    "promptProse": "Seen from a low first-person angle on a leather living-room sofa at night, Momo sits astride her partner with both hands braced against his chest and her slender tail swaying gracefully in the warm floor-lamp glow.",
+    "promptProse": "She reclines languidly with bent knees among the soft cushions of the dark leather sofa, resting her fingertips lightly along the corner of a throw pillow while gazing gently toward the warm glow coming from the coffee table. Overhead, textured charcoal accent plaster glows subtly beneath a narrow linear picture light highlighting a framed minimalist print. To the flanks, soft ambient amber light traces the supple stitched contour of the broad leather backrest beside a draped wool curtain. Across the lower corners, a warm flickering glass candle rests on the smoked glass coffee table opposite the smooth edge of a thick plush carpet. Rich golden indoor light contrasts smoothly with deep midnight lounge shadows, shot from a low vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "pov",
-      "straddling",
-      "hands on chest",
-      "looking down",
-      "heavy blush",
-      "parted lips",
-      "living room",
-      "sofa",
-      "floor lamp",
-      "from below",
-      "cowboy shot"
+      "solo",
+      "reclining",
+      "bent knees",
+      "touching pillow corner",
+      "gentle calm gaze",
+      "late night living room",
+      "dark leather sofa",
+      "soft throw pillow",
+      "charcoal plaster wall",
+      "framed minimal print",
+      "linear picture light",
+      "wool window curtain",
+      "smoked glass table",
+      "flickering glass candle",
+      "thick plush carpet",
+      "warm golden light",
+      "deep lounge shadows",
+      "cozy quiet night",
+      "supple leather texture",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "intimate mood",
+      "soft bokeh",
+      "amber highlights",
+      "restful evening",
+      "calm interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -62,8 +78,43 @@
       "seductive_smile"
     ],
     "timeOfDay": "深夜",
-    "title": "梦梦 · 沙发跨坐主动起伏与娇媚呢喃",
+    "title": "梦梦 · 深夜沙发的慵懒倚靠",
     "compositionIntent": "group",
-    "animaCaption": "Straddling her partner's waist on the leather living-room sofa under the warm floor lamp, she braces both palms on his chest as her sheer lavender silk negligee slips down to her elbows, baring her flushed breasts while her demon tail sways behind her."
+    "animaCaption": "Nestled comfortably on a deep dark leather sofa late at night, she lightly touches a plush throw pillow corner while gazing peacefully toward warm table candlelight. A minimal framed artwork hangs across the charcoal upper wall under subtle accent lighting. Below, a smoked glass coffee table edge holding a flickering candle rests near a thick soft carpet. Warm golden shadows balance deep midnight tones in a low vertical candid frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "framed minimalist artwork glowing on charcoal plaster wall",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "smoked glass coffee table corner holding flickering candle",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick plush woven carpet edge in warm shadow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

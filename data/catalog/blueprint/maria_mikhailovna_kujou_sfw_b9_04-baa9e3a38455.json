@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 793,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端坐在阳光温室钢琴前轻触象牙琴键，低头望向琴架旁摆放的白色花束露出温柔微笑。",
     "adult": false,
@@ -81,30 +81,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open grand piano keys with sheet music and white bouquet",
+        "caption": "open grand piano keys with sheet music",
         "bbox": [
-          0.44,
-          0.42,
-          0.9,
-          0.9
+          0.57,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall white-framed arched glasshouse window glowing in sunlight",
         "bbox": [
-          0.04,
-          0.02,
-          0.68,
-          0.24
+          0.16,
+          0.01,
+          0.55,
+          0.22
         ]
       },
       {
-        "caption": "terracotta shelves filled with lush ferns and white hydrangeas",
+        "caption": "terracotta shelves filled with lush ferns",
         "bbox": [
-          0.12,
-          0.74,
-          0.66,
-          0.98
+          0.16,
+          0.62,
+          0.55,
+          0.99
         ]
       }
     ]

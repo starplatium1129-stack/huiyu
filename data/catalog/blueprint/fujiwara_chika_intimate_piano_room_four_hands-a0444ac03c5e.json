@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_piano_room_four_hands",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2030,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "music_recital",
@@ -14,48 +14,85 @@
     "description": "夕阳染红整间音乐活动室，金色光尘在黑白三角钢琴边起舞。千花身穿典雅的海军蓝褶裙，并肩坐在琴凳上指导指法。当少年的手覆上她的指尖按下和弦时，向来大大咧咧的千花突然停下了弹奏，红着耳尖转过脸，罕见地露出了真正千金名媛的心动与羞怯。",
     "recommendedSize": "1536x960",
     "location": "夕阳斜照的音乐室，黑色三角钢琴静置在落地长窗旁",
-    "action": "两人并肩坐在琴凳上进行四手联弹，身旁同伴的手覆上她的指尖按下和弦时，她停下弹奏红着耳尖偏头轻看琴键",
+    "action": "坐在琴凳上轻俯身躯，双手十指舒展轻落黑白琴键上，耳尖微红偏首轻看斜侧琴键",
     "timeOfDay": "sunset",
     "lighting": "dramatic crimson and golden sunset streaming through windows",
-    "camera": "intimate side-angle environmental shot along the grand piano keyboard, capturing warm sunset beams across the wooden floor",
+    "camera": "横向宽幅夕阳逆光构图，暖橙晚霞透过长窗洒亮琴盖，教室角落与谱架柔焦虚化",
     "mood": "浪漫温存",
-    "promptProse": "Golden sunset pours through tall arched windows into a quiet music room where a polished grand piano anchors the polished parquet floor. Seated side by side on the long padded piano bench, she rests her hands softly along the ivory keys beside a companion sharing the keyboard. When the companion reaches across to guide a chord over her fingertips, she pauses mid-melody with flushed cheeks and a shy glance toward the music rest. Floating dust motes drift across diagonal amber light shafts while sheet music pages curve gently beside a brass metronome. The side-angle framing captures warm emotional closeness framed by gleaming ebony lacquer and lingering twilight.",
+    "promptProse": "She sits lightly angled along the padded wooden piano bench with both wrists lifted gracefully, resting her slender fingertips softly atop glossy ivory keys while turning her slightly flushed cheek shyly downward off-frame. Crisp unlabelled sheet music pages lie fanned neatly across the dark lacquered music rack catching glowing reflections of amber dusk. Beside the grand curved piano lid, warm parquet floorboards stretch brightly beneath floating dust motes swirling lazily in evening rays. Tall classroom casement windows along the far wall open softly toward cool blue twilight trees silhouetted across the quiet campus grounds. Warm sunset light wraps cleanly around her profile against cool blue hall shadows, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "grand piano",
+      "1girl",
+      "solo",
+      "sitting",
+      "playing piano",
+      "fingers on keys",
+      "looking down",
+      "looking away",
+      "shy smile",
+      "light blush",
       "music room",
-      "sunset lighting",
-      "tall arched windows",
-      "golden light beams",
-      "dust motes",
-      "ivory piano keys",
-      "ebony lacquer",
-      "padded piano bench",
-      "four hands playing",
-      "side by side seated",
+      "grand piano",
+      "piano bench",
+      "ivory keys",
       "sheet music",
-      "brass metronome",
-      "parquet wooden floor",
-      "window shadows",
-      "warm amber glow",
-      "shy expression",
-      "flushed cheeks",
-      "paused mid-melody",
-      "in-scene gaze",
-      "intimate atmosphere",
-      "quiet afternoon",
-      "soft rim light",
-      "reflective lid",
-      "detailed interior",
-      "cinematic composition",
+      "parquet floor",
+      "floating dust motes",
+      "tall windows",
+      "campus trees",
+      "sunset",
+      "golden hour",
+      "warm sunset rays",
+      "cool twilight shadows",
+      "warm-cool contrast",
+      "nostalgic mood",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
+      "blurred background",
       "photo background",
-      "romantic warmth"
+      "soft backlight"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits beside a companion on a long bench at a polished grand piano in a sunset-lit music room. Her hands pause gently over the ivory keys as the companion covers her fingertips to play a soft chord together. Warm amber sunlight streams through tall glass windows, casting crisp shadows of window mullions across the glossy black piano lid. Open sheet music and a wooden metronome rest quietly above the keyboard while her gaze dips shyly toward the pages. The intimate side framing balances soft twilight warmth with delicate musical serenity.",
+    "animaCaption": "She sits comfortably at a grand piano bench, hovering her slender fingers gently over polished ivory keys while glancing shyly sideways toward the keys off-frame. Blank music sheets sit neatly on the glossy dark rack reflecting warm amber light. Rich wooden parquet flooring gleams beneath drifting dust motes near the tall classroom windows. Soft dusk clouds tint the outdoor campus trees in cool slate-blue shadows. Golden sunset illumination contrasts delicately against cool interior gloom in candid wide framing with creamy bokeh.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glossy curved grand piano lid",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "open unlabelled music sheet rack",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall golden-lit casement window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

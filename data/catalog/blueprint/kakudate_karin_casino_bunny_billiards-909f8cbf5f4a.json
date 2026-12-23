@@ -1,45 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_casino_bunny_billiards",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2101,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kakudate_karin_casino_bunny_billiards",
     "characterId": "kakudate_karin",
     "outfitId": "luxurious_highleg_bunny",
-    "title": "角楯花凛 · 黄金赌船的桌球俯身瞄准",
+    "title": "角楯花凛 · 黄金游船桌球室的瞄准",
     "category": "名流潜入",
     "description": "极尽奢华的游轮贵宾VIP厅内，绿色丝绒斯诺克桌球台在水晶吊灯下流光溢彩。花凛换上了引人瞩目的黑色高叉漆皮兔女郎连体衣，俯身压低重心架杆击球。小麦色健康紧致的背部与臀腿曲线毕露，金眸凝视着白球，散发出兼具危险特工与致命尤物的双重魅力。",
-    "recommendedSize": "1216x832",
-    "location": "luxury cruise VIP billiards lounge",
-    "action": "小麦色健康紧致的背部与臀腿曲线毕露，金眸凝视着白球，散发出兼具危险特工与致命尤物的双重魅力",
+    "recommendedSize": "1536x960",
+    "location": "豪华游船贵宾桌球休息室",
+    "action": "屈身前倾轻靠在墨绿绒面桌球台沿，双手稳稳架起木质球杆，目光冷静锁定前方雪白母球",
     "timeOfDay": "night",
     "lighting": "warm glamorous chandelier highlights on glossy black leather and smooth tanned skin",
-    "camera": "cowboy_shot",
+    "camera": "低角度宽画幅侧面取景，吊灯柔光虚化，浅景深",
     "mood": "冷艳从容",
-    "promptProse": "Leaning over a green velvet pool table in a luxury VIP casino lounge, Kakudate Karin aims a billiards cue dressed in a sleek high-leg black bunny suit, her golden eyes blazing.",
+    "promptProse": "She leans low beside the cushioned rail of a rich emerald billiard table, stabilizing the slender wooden cue across one braced hand while gripping the butt firmly with her other fingers and focusing intently on the white cue ball. Clustered glossy spheres rest cleanly on smooth baize beneath low brass pendant shades casting warm amber pools. Carved mahogany paneling, plush velvet booths, and subtle framed nautical mirrors line the dimly lit salon. Beyond arched porthole glass, cool midnight ocean waves shimmer softly past distant golden harbor beacons. Warm brass pool-table light offsets crisp navy sea reflections in a candid wide horizontal shot with shallow depth of field.",
     "promptTokens": [
-      "cowboy shot",
-      "three-quarter view",
-      "slightly low angle",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "low angle",
       "leaning forward",
-      "holding pool cue",
-      "aiming",
-      "focused expression",
-      "pool table",
-      "billiards",
+      "braced pose",
+      "holding cue stick",
+      "both hands",
+      "looking down",
+      "focused gaze",
+      "looking away",
+      "confident expression",
+      "billiard table",
+      "emerald baize",
+      "cue ball",
+      "glossy spheres",
+      "wooden cue",
+      "brass lamp",
+      "mahogany panel",
+      "velvet booth",
+      "porthole glass",
+      "midnight sea",
+      "harbor beacons",
+      "amber glow",
+      "navy shadow",
+      "warm cool contrast",
       "luxury lounge",
-      "chandelier",
-      "warm lighting",
-      "ambient lighting",
-      "night"
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning low over the green velvet pool table in her glossy black bunny suit, she steadies her billiards cue with cool golden-eyed focus. Warm chandelier highlights gleam across her tanned skin and suit.",
+    "animaCaption": "Leaning calmly over the rail of a plush emerald billiard table, she bridges a polished wooden cue firmly with both hands while eyeing the crisp white sphere ahead. Glossy colored balls rest neatly across smooth baize lit warmly by low hanging brass pendant lamps. Dark mahogany paneling and arched porthole glass reveal cool midnight waves glowing softly outside the quiet cruise lounge. Warm amber tabletop light contrasts sharply against deep navy shadows in a wide horizontal photograph with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass pendant shade",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "glossy billiard sphere",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "arched porthole window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

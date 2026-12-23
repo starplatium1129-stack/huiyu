@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_park_grass_break",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1831,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yamada_ryo_park_grass_break",
     "characterId": "yamada_ryo",
@@ -79,28 +79,28 @@
       {
         "caption": "a flat empty folded leather wallet held open in warm golden sunlight",
         "bbox": [
-          0.46,
-          0.36,
-          0.66,
-          0.58
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       },
       {
         "caption": "a slatted wooden park bench shaded deeply beneath leafy branches",
         "bbox": [
-          0.56,
-          0.04,
-          0.96,
-          0.9
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
-        "caption": "glowing distant park lampposts beside sunlit clover and gravel paths",
+        "caption": "glowing distant park lampposts beside sunlit clover",
         "bbox": [
-          0.06,
-          0.62,
-          0.54,
-          0.98
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       }
     ]

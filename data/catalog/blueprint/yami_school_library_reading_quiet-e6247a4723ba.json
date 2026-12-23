@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yami_school_library_reading_quiet",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1220,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "倚靠在窗台书桌旁单手捧厚书阅读，制服裙摆微拂，金发及踝，眼神清冷专注",
-    "camera": "cowboy shot, eye level, Yami by the desk and approaching companion visible",
+    "action": "安静倚靠在窗台书桌边缘，双手稳稳托住厚重精装书低头专注阅读，神情清冷宁静",
+    "camera": "横向宽幅静谧侧景，浅景深虚化前景书脊与光斑，暖金午后阳光对比书架冷青阴影",
     "category": "学园静谧",
     "characterId": "golden_darkness",
     "coverageTags": [
@@ -20,20 +20,43 @@
     "mood": "知性清冷",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "By the window, Yami props a heavy encyclopedia against the desk with one hand, her long blonde hair falling over her teal sailor uniform. She looks over the page toward Rito, whose short spiky brown hair and white button-up stand out as he walks up the shaded aisle. Clear light rests on the open pages.",
+    "promptProse": "She leans softly against the warm wooden windowsill desk with her shoulders angled toward the light, cradling a thick hardcover volume securely between both palms while her serene, absorbed gaze travels across the printed pages. Tall oak bookshelves extend inward along the quiet reading room, filled with neatly aligned cloth spines and brass label holders. Slanted golden sunbeams cut through tall glass casements, revealing floating chalky dust motes drifting peacefully above polished parquet boards. Empty wooden reading tables sit lined in calm symmetry farther down the hall beside dark green glass banker lamps. Warm afternoon sunlight balances crisply against cool slate shadows between the stacks, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
+      "school library",
+      "window desk",
+      "thick hardcover book",
+      "leaning calmly",
+      "oak bookshelves",
+      "parquet floor",
+      "sunbeams",
+      "floating dust",
+      "banker lamp",
+      "quiet reading",
+      "serene focus",
+      "looking down",
+      "afternoon light",
+      "tall casement window",
+      "peaceful atmosphere",
       "1girl",
-      "1boy",
-      "encyclopedia",
-      "library",
-      "cowboy shot",
-      "reading",
-      "holding book",
-      "looking up",
-      "window light",
-      "yuuki rito"
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "library",
       "bookshelf",
@@ -46,9 +69,44 @@
     "timeOfDay": "午后",
     "title": "小暗 · 窗边书架的寂静阅读",
     "compositionIntent": "group",
-    "animaCaption": "Yami's ankle-length blonde hair hangs beside the desk while she props an encyclopedia against it. Short spiky-haired Rito approaches between the shelves in a boy's white school shirt and dark trousers.",
+    "animaCaption": "A woman leans calmly against a sunlit wooden desk beside tall library stacks, holding a thick open hardcover book steadily in both hands with quiet focus directed downward at the crisp pages. Rows of weathered oak bookshelves recede slowly along polished parquet floorboards glowing with slanted afternoon sunbeams. Floating dust motes drift gently through the still air past empty reading tables and green desk lamps. Warm honey daylight contrasts cleanly against cool shadowy library aisles in candid wide framing.",
     "characterTokens": [
       "yuuki rito"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall oak bookshelf lined with neat clothbound volumes",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a polished reading table with a green glass banker lamp",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a bright tall window transom framed by golden dust motes",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

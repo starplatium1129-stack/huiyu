@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_veranda_rain_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 708,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shu_arknights_veranda_rain_tea",
     "characterId": "shu_arknights",
     "title": "黍 · 檐廊听雨的温热茶盏",
     "description": "午后绵绵细雨落下，她安静坐在带顶棚的木质檐廊矮桌前，一手轻扶温热陶土茶杯，侧首望向檐外湿润的庭院绿意与滴滴落下的雨帘。",
     "category": "相伴日常",
-    "location": "家中带顶棚的檐廊",
-    "action": "坐在带顶棚的木质檐廊矮桌前，轻扶热茶杯望向檐外绵绵细雨",
+    "location": "家中带顶棚的木质檐廊矮桌前",
+    "action": "坐在木质檐廊矮桌前，轻扶热茶杯望向檐外绵绵细雨",
     "mood": "清幽、舒缓、听雨品茶的宁静",
     "lighting": "阴雨午后的清冷天光映亮湿润青石与绿叶，檐下暖茶与木色形成静谧对比",
     "timeOfDay": "下午",
-    "camera": "slightly elevated three-quarter candid wide shot framing rain curtain and garden",
+    "camera": "竖屏略高斜侧抓拍，借垂落雨帘与庭院纵深营造静谧茶韵",
     "outfitId": "evening_hanfu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rain",
       "table",
@@ -37,76 +37,86 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting cross-legged",
-      "looking out",
-      "looking sideways",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "veranda",
+      "low table",
       "holding teacup",
-      "clay teacup",
-      "rising steam",
-      "stoneware teapot",
-      "roasted chestnuts",
-      "linen cloth",
-      "low cedar table",
-      "covered veranda",
-      "woven mat",
-      "rain droplets",
+      "steam",
+      "looking away",
+      "rain",
+      "covered porch",
+      "garden view",
+      "wooden eaves",
       "rain chain",
-      "moss flecks",
-      "near her feet",
-      "hydrangeas",
-      "wet bamboo",
-      "garden stones",
-      "sliding wooden doors",
-      "falling drizzle",
-      "overcast rainlight",
-      "cool-warm contrast",
-      "quiet garden",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "cedar pillar",
+      "wet ferns",
+      "stepping stones",
+      "overcast sky",
+      "cool grey light",
+      "warm wood tones",
+      "shallow depth of field",
+      "soft bokeh",
+      "peaceful mood",
+      "quiet afternoon",
+      "traditional home",
+      "candid framing",
+      "raindrops",
+      "tranquil tea time"
     ],
-    "promptProse": "She sits cross-legged on a woven mat along a covered wooden veranda, gazing sideways out through falling drizzle while resting her fingertips around a warm clay teacup. On the low cedar table beside her sit a dark stoneware teapot, a small ceramic saucer of roasted chestnuts, and a folded damp linen cloth. Everyday veranda details include a few blown droplets speckling the outer plank edge, a ceramic rain chain dripping gently, and stray moss flecks near her feet. Rain-slicked garden stones, glossy green hydrangeas, and wet bamboo stalks anchor the left exterior, while dark sliding wooden doors and soft interior shadows line the right background. Cool silver rainlight contrasts softly with warm wood grain as fine steam rises into the damp air, framed from a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits comfortably at a low polished wooden table along the sheltered veranda, resting her fingertips softly against a steaming stoneware teacup while gazing calmly out into the steady silver drizzle drifting through the garden. Overhead, sweeping dark timber eaves project outward against soft grey skies as glistening raindrops trickle continuously down bronze chains. Flanking her left and right, weathered cedar porch posts frame lush damp garden ferns shining under calm overcast daylight. Beneath the low table base, warm smooth floorboards meet darkened wet stepping stones leading smoothly into misty garden foliage. Cool rainy grey light contrasts warmly against golden tea vapor and cedar wood in a peaceful vertical candid perspective with soft shallow depth of field.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a woven mat along a covered wooden veranda, gazing sideways at gentle rain while holding a warm clay teacup. A stoneware teapot, a saucer of chestnuts, and a damp linen cloth sit on the low table. Blown raindrops, a dripping rain chain, and moss flecks near her feet ground the scene. Wet garden stones and hydrangeas brighten the left while dark sliding doors rest right. Cool rainlight contrasts with warm wood and rising steam in a slightly elevated wide shot.",
+    "animaCaption": "She sits peacefully at a low wooden veranda table, touching a warm stoneware teacup gently while gazing calmly out past the covered porch into steady garden rain. Overhead, dark dripping eaves send fine vertical rain lines past cool grey sky tones. Aged timber columns frame bright wet green ferns above dark stepping stones bordering the porch edge. Cool misty rainlight blends warmly with smooth amber cedar in a restful vertical candid scene with gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.88,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "wet green hydrangeas and falling rain outside the wooden veranda",
+        "caption": "dripping dark timber porch eaves",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "a dark stoneware teapot and warm clay teacup on a low table",
+        "caption": "aged cedar veranda column",
         "bbox": [
-          0.58,
-          0.14,
-          0.88,
-          0.42
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "dark sliding wooden doors sheltering the quiet hallway",
+        "caption": "wet green garden fern",
         "bbox": [
-          0.1,
-          0.72,
-          0.74,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark damp stepping stone path",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

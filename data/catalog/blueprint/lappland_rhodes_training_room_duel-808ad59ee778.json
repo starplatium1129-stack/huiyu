@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lappland_rhodes_training_room_duel",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 671,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "蜷靠在阳光洒落的转角沙发上微眯双眼，神态放松惬意",
-    "camera": "soft diagonal lounge view emphasizing sunlight across sofa corner，宽画幅",
+    "camera": "柔和斜侧竖屏抓拍，突出午后阳光洒在转角沙发的层次",
     "category": "居家女友",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -20,38 +20,40 @@
     "mood": "治愈甜宠",
     "negativeTokens": [],
     "outfitId": "sfw_lounge_white_tee",
-    "promptProse": "Inside a bright lounge corner during a drowsy afternoon, she curls comfortably along the plush seat of a deep charcoal sofa bathed in diagonal sunlight. Her white wolf ears droop softly in contentment as her eyes narrow into a lazy, tranquil smile turned toward the warm beam drifting over the cushions. A small round side table holds a half-empty glass of iced tea, resting beside a neatly potted indoor ficus near the wide metal-framed window. Pale concrete panels and soft curtain folds bounce diffuse golden light throughout the modern resting area. Drifting dust specks glisten over the cozy fabric texture, capturing a rare pocket of peaceful stillness.",
+    "promptProse": "She curls peacefully into the corner of a plush lounge sofa with eyes half-closed in lazy contentment, resting her cheek loosely against a soft backrest cushion as she faces quiet sunlight off-camera. Above her stretches a smooth matte eggshell wall patterned with crisp slanted leaf shadows cast from tall windows. In the lower left rests a small round oak coffee table carrying a half-empty glass water tumbler in golden glow. Across the lower right ripple soft charcoal woven upholstery cushions warmed generously by broad pools of afternoon sun. Radiant amber afternoon warmth balances cool shadowed lounge corners in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "modern lounge corner",
-      "deep charcoal sofa",
-      "curled lounging pose",
-      "relaxed wolf ears",
-      "lazy contented smile",
-      "eyes half-closed",
-      "off-camera gaze",
-      "diagonal afternoon sunlight",
-      "metal-framed window",
-      "flowing sheer curtains",
-      "potted indoor plant",
-      "round side table",
-      "glass of iced tea",
-      "concrete wall panel",
-      "soft cushion folds",
-      "drifting dust motes",
-      "warm golden light",
-      "diffuse cool shadows",
-      "peaceful nap mood",
-      "soft diagonal angle",
-      "sci-fi base lounge",
-      "minimalist interior",
-      "tactile fabric detail",
-      "calm rare stillness",
-      "airy composition",
-      "natural bounce glow",
-      "cozy resting spot",
-      "solo composition"
+      "1girl",
+      "solo",
+      "curled up",
+      "half-closed eyes",
+      "resting cheek",
+      "relaxed expression",
+      "sunlit lounge",
+      "corner sofa",
+      "charcoal upholstery",
+      "soft cushions",
+      "leaf shadows",
+      "eggshell wall",
+      "round oak table",
+      "glass tumbler",
+      "afternoon sunlight",
+      "golden sun pool",
+      "cool shaded corner",
+      "quiet nap",
+      "cozy break",
+      "peaceful mood",
+      "warm ambient light",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural daylight",
+      "woven fabric texture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "lounge",
       "sofa",
@@ -80,39 +82,39 @@
       "arknights"
     ],
     "identityProseOverride": "Lappland from Arknights, a Lupo with long smooth silver-white hair worn loose, wolf ears, a bushy tail, grey eyes and sharp teeth.",
-    "animaCaption": "In a sunlit modern lounge corner, she curls comfortably against the corner of a deep charcoal sofa, basking in warm afternoon rays. Her relaxed white wolf ears droop gently as she squints contentedly toward the drifting window light. A round side table holding an iced drink stands beside soft flowing curtains and a potted green plant. Tall metal-framed windows pour soft golden brightness across smooth concrete walls and sofa cushions. Quiet dust motes and warm highlights give the scene a serene, lazy afternoon restfulness.",
+    "animaCaption": "Napping comfortably in the sunlit corner of a soft fabric lounge sofa, she rests with half-closed eyes and a relaxed peaceful expression bathed in afternoon light. Delicate slanted foliage shadows play across the smooth matte wall high overhead. A round oak side table with a glass tumbler anchors the lower left next to soft charcoal sofa cushions. Golden sunlight warms cool shaded interior tones inside a serene vertical candid view using gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep charcoal sofa",
+        "caption": "a matte eggshell wall patterned with crisp slanted foliage shadows",
         "bbox": [
-          0.44,
-          0.12,
-          0.94,
-          0.84
-        ]
-      },
-      {
-        "caption": "round side table",
-        "bbox": [
-          0.62,
-          0.72,
-          0.92,
-          0.92
-        ]
-      },
-      {
-        "caption": "tall lounge window",
-        "bbox": [
-          0.08,
-          0.56,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "a small round oak table holding a half-empty glass tumbler",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "woven charcoal sofa cushions bathed generously in warm afternoon sunlight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

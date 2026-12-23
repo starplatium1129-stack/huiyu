@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_sky_wings_watermelon_hug",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1208,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "轻盈悬浮在翻涌的云海上空，宽大洁白的羽翼舒展如帆，双臂紧紧搂住圆滚滚的翠绿大西瓜，神情纯真柔和。",
     "camera": "Expansive low-angle wide shot against colossal sunlit cumulus billows, luminous sky backlighting tracing translucent edges across her sweeping white wings.",
@@ -79,28 +79,28 @@
       {
         "caption": "green watermelon",
         "bbox": [
-          0.48,
-          0.36,
-          0.74,
-          0.62
+          0.57,
+          0.01,
+          0.97,
+          0.24
         ]
       },
       {
         "caption": "white feathered wings",
         "bbox": [
-          0.06,
-          0.04,
-          0.68,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "cumulus cloud sea",
         "bbox": [
-          0.68,
-          0.02,
-          0.96,
-          0.98
+          0.57,
+          0.76,
+          0.97,
+          0.99
         ]
       }
     ]

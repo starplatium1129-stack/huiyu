@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_gothic_window_huge_moon_passionate_entwine",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 2369,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kirie_gothic_window_huge_moon_passionate_entwine",
     "characterId": "kagari_no_kirie",
@@ -12,43 +12,49 @@
     "title": "篝之雾枝 · 月夜落地窗前的温柔相依",
     "category": "私密温存",
     "description": "巨大哥特式拱窗外是一轮硕大的圆月。真丝睡袍完全敞开滑落在脚踝处，雾枝双手环抱住对方的脖颈，双腿紧紧盘在腰间，眼底带着被彻底征服的迷离与无尽的依恋。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "巨型圆月映照的高塔石拱落地窗前",
-    "action": "倚坐在冰凉石窗台前相依相拥，双臂轻环身侧温热轮廓，目光微合沉浸在倾泻而下的磅礴月华与静谧夜风中。",
+    "action": "倚坐在冰凉的石质窗台边沿，双臂轻环膝前放松肩膀，微合双眸侧脸迎向倾泻而入的磅礴月华与静谧夜风",
     "timeOfDay": "night",
     "lighting": "magnificent silver full moon backlighting their intertwined silhouette with ethereal silver glow",
-    "camera": "breathtaking wide gothic silhouette framing centered on an enormous luminous full moon",
+    "camera": "竖屏远侧构图，冷冽满月逆光勾勒柔和轮廓，石廊深处点缀暖色壁灯，浅景深",
     "mood": "温存与神圣",
-    "promptProse": "She leans closely seated on the broad stone plinth before a monumental arched gothic window inside a cavernous midnight tower hall. Resting securely amid interwoven shadows, her arms drape softly upward around the companion silhouette in hushed nocturnal closeness. Her head tilts gently sideways with eyes half-closed, soaking in the immense silvery radiance of an enormous full moon filling the window frame. Gothic stone mullions, fluttering translucent drapery, and pale dust motes illuminate a polished marble floor stretching deep into quiet darkness. Crisp platinum moonlight and velvet indigo shadows craft breathtaking, tender cinematic stillness.",
+    "promptProse": "She sits perched along the cool carved stone window ledge wrapping her arms gently around her knees, closing her eyes softly into billowing moonlight. High above her, a monumental full moon dominates a soaring pointed stone arch overlooking drifting silver mist. Along the left edge, weathered gothic stone mullions rise sharply beside trailing dark velvet drapery. To the right, an ancient wrought-iron wall sconce radiates a tiny ember of warm amber light across deep masonry shadows. Cold pearlescent moonbeams balance faint golden indoor glow in a poetic vertical capture with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
-      "gothic tower",
-      "enormous full moon",
-      "arched stone window",
-      "seated embrace",
-      "intertwined silhouettes",
-      "half-closed eyes",
-      "off-camera gaze",
-      "stone mullions",
-      "sheer curtains",
-      "marble floor",
-      "silver moonlight",
-      "platinum rim light",
-      "velvet indigo",
-      "dramatic silhouette",
-      "wide framing",
-      "cavernous hall",
-      "dust motes",
-      "nocturnal intimacy",
-      "cinematic mood",
-      "tender stillness",
-      "grand architecture",
-      "crisp contrast",
-      "moonlit night",
-      "romantic glow",
-      "fantasy castle"
+      "1girl",
+      "solo",
+      "sitting",
+      "hugging knees",
+      "closed eyes",
+      "leaning",
+      "stone sill",
+      "arched window",
+      "gothic",
+      "tower",
+      "castle",
+      "giant moon",
+      "full moon",
+      "moonlight",
+      "backlight",
+      "night sky",
+      "clouds",
+      "wall sconce",
+      "velvet curtain",
+      "stone wall",
+      "night",
+      "wind",
+      "peaceful",
+      "cool lighting",
+      "silver glow",
+      "warm accent",
+      "shallow depth of field",
+      "cinematic",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits nestled warmly before a soaring stone gothic window framing an enormous radiant full moon. Her arms rest gently around the close silhouette beside her while her head tilts peacefully into the silver glow. Thick stone mullions, floating sheer curtains, and swirling night air define the towering chamber backdrop. Bright platinum moonlight pours across the wide marble floor, carving crisp silhouettes out of velvet indigo shadow. Grand architectural scale and serene intimacy create unforgettable midnight atmosphere.",
+    "animaCaption": "She leans calmly on the wide limestone ledge hugging her knees gently with closed eyes turned to pouring lunar glow. An enormous radiant full moon fills the pointed stone archway towering high above her. Dark vertical stone framing defines the left side while a dim glowing sconce softens shadows along the right tower wall. Pale moonlight pools across the carved sill floor below in an ethereal vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -64,6 +70,50 @@
       "legs wrapped around",
       "heavy blush"
     ],
-    "nsfwProse": "Her floor-length blood-red silk peignoir with black lace trim hangs completely open and slipped off her shoulders, leaving her breasts, back, and hips bare in the moonlight."
+    "nsfwProse": "Her floor-length blood-red silk peignoir with black lace trim hangs completely open and slipped off her shoulders, leaving her breasts, back, and hips bare in the moonlight.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "colossal luminous full moon filling a soaring pointed stone arch",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "weathered vertical stone window mullion draped by dark velvet",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "dim glowing wrought iron wall sconce mounted on masonry",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "cool carved limestone window ledge flooded with pale moonbeams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

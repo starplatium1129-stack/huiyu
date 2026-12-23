@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_village_visit",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 992,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "与村里的孩子们并肩坐在日晒温暖的木栏杆上，微倾身子看着孩子举起的手工草编小动物与野花束，气氛温暖融洽。",
-    "camera": "略低斜侧广角抓拍，将木栅栏、人物互动与起伏田野自然融合。",
+    "action": "轻松坐在晒得温热的粗木围栏横杆上微微前倾，双手轻捧一束野花置放膝前，温柔微笑望向远方翠绿起伏的田野。",
+    "camera": "宽幅乡村侧景，午后暖阳镀亮野草与木纹，远山带淡青空气透视，浅景深虚化。",
     "category": "温馨日常",
     "characterId": "krista_lenz",
     "compositionIntent": "group",
@@ -17,42 +17,42 @@
     "description": "阳光和煦的墙内乡间村落里，她与两名年幼的孩子并排坐在牧场旁的矮木栅栏上，侧头温柔倾听孩子手中的野花与草编玩具。",
     "id": "krista_lenz_village_visit",
     "lighting": "柔和明亮的午后阳光洒满草坡、木栅栏与远方茅顶农舍，阴影清浅通透。",
-    "location": "墙内村落",
+    "location": "阳光洒满的乡野木栏草坡村落小径",
     "mood": "温馨、淳朴、希望",
     "negativeTokens": [],
     "outfitId": "casual",
-    "promptProse": "She sits side by side with two young village children along a sun-warmed split-rail wooden fence, looking down warmly toward a small woven straw figurine held out in a child's hand. A woven wicker basket full of ripe apples, a small bunch of wildflowers, and a ceramic water jug rest on the grassy bank nearby. Scattered hay strands, worn wagon tracks, and blooming white clover dot the rustic village lane. A weathered timber barn sits along the left, rolling green pastures slope open to the right, and cottages under drifting clouds close the distant background. Clear golden afternoon sunlight softens cool tree shadows as gentle breeze bends tall grass across a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits warmly atop the sun-seasoned timber pasture fence rail, cradling a small tied bundle of wild meadow daisies steadily across her lap while smiling softly out across sweeping green fields. Weathered grain lines glow rich honey brown along sturdy wooden posts anchored beside curving dirt footpath grasses. Beyond the quiet meadow boundary, rustic stone cottages with sloped slate roofs cluster gently below softly rolling hills. Pale breezy cumulus clouds float casually across an expansive afternoon blue sky above the peaceful valley. Warm golden prairie sunlight meets cool distant ridge haze in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "group scene",
-      "sitting on fence",
-      "side by side",
-      "looking down",
-      "off-camera gaze",
+      "countryside village",
       "wooden fence",
-      "straw figurine",
-      "village children",
-      "wicker basket",
-      "ripe apples",
-      "wildflowers",
-      "ceramic water jug",
-      "hay strands",
-      "wagon tracks",
-      "white clover",
-      "timber barn",
-      "green pastures",
-      "countryside cottages",
-      "drifting clouds",
-      "open sky",
-      "golden afternoon",
-      "warm sunlight",
-      "soft shadows",
-      "gentle breeze",
-      "rustic village",
-      "low-angle wide shot",
-      "three-quarter view",
+      "meadow daisies",
+      "seated pose",
+      "wildflower bouquet",
+      "hands on lap",
+      "off-camera gaze",
+      "looking sideways",
+      "gentle smile",
+      "green pasture",
+      "weathered timber",
+      "stone cottages",
+      "rolling hills",
+      "afternoon sun",
+      "clear blue sky",
+      "cumulus clouds",
+      "dirt path",
+      "warm cool contrast",
+      "golden grass",
+      "cool distant haze",
+      "peaceful rural",
       "candid framing",
-      "depth of field",
-      "peaceful fantasy"
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "breezy day",
+      "rustic texture",
+      "high detail"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,6 +66,41 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 墙内村落的木栏午后",
-    "animaCaption": "Sitting side by side with two young village children on a wooden fence, she looks down warmly at a small straw figurine held between them. A wicker apple basket, wildflowers, and a ceramic jug rest on the grassy verge. Stray hay, dusty wheel tracks, and white clover scatter along the lane. A rustic barn sits on the left, green pastures expand to the right, and cottages dot the distant horizon. Warm afternoon daylight softens cool shade as grass sways in a low-angle candid wide shot."
+    "animaCaption": "She perches gently on a warm rustic wooden fence rail, holding a fresh bouquet of simple wildflowers steady on her lap while smiling warmly toward wide sunlit grassy green slopes. Golden afternoon light illuminates weathered timber grain and swaying pale meadow grasses. Charming stone farmhouses and soft blue distant hills fade gradually beneath drifting gentle bright clouds. Warm sunlit grass contrasts cool atmospheric blue hills inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a small handwoven reed basket resting securely on the mossy stone post",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a rustic carved wooden signpost leaning softly along the grassy lane",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a drifting white cumulus cloud hanging gently above the sunlit green ridge",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

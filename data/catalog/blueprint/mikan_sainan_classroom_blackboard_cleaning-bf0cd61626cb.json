@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_sainan_classroom_blackboard_cleaning",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1924,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mikan_sainan_classroom_blackboard_cleaning",
     "characterId": "yuuki_mikan",
@@ -76,28 +76,28 @@
       {
         "caption": "wide dark green chalkboard with chalk dust streaks",
         "bbox": [
-          0.06,
-          0.06,
-          0.56,
-          0.9
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
         "caption": "front wooden teacher lectern catching sunset light",
         "bbox": [
-          0.54,
-          0.18,
-          0.94,
-          0.62
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "rows of empty wooden student desks in soft focus",
         "bbox": [
-          0.58,
+          0.54,
           0.66,
-          0.98,
-          0.98
+          0.84,
+          0.99
         ]
       }
     ]

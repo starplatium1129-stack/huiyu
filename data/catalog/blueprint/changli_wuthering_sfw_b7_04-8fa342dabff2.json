@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1636,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_04",
     "title": "长离 · 山庭红绸间的清晨礼仪课",
@@ -80,28 +80,28 @@
       {
         "caption": "tall lacquered pavilion pillar draped with flowing crimson silk banners",
         "bbox": [
-          0.02,
-          0.06,
-          0.92,
+          0.18,
+          0.01,
+          0.56,
           0.28
         ]
       },
       {
         "caption": "carved wooden balustrade running along the sunlit corridor",
         "bbox": [
-          0.52,
-          0.14,
-          0.96,
-          0.88
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "distant misty mountain peaks visible beyond the upturned eaves",
         "bbox": [
-          0.08,
+          0.18,
           0.64,
           0.56,
-          0.98
+          0.99
         ]
       }
     ]

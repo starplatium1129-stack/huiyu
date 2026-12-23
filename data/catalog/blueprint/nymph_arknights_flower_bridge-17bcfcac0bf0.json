@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_flower_bridge",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2888,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nymph_arknights_flower_bridge",
     "characterId": "nymph_arknights",
@@ -77,27 +77,27 @@
         "caption": "blue wildflowers",
         "bbox": [
           0.6,
-          0.56,
-          0.88,
-          0.82
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wooden arched bridge",
         "bbox": [
-          0.14,
-          0.04,
+          0.2,
+          0.01,
           0.58,
-          0.6
+          0.22
         ]
       },
       {
         "caption": "sparkling stream",
         "bbox": [
-          0.48,
-          0.44,
-          0.72,
-          0.96
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_lab_desk_late_night_coffee",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2322,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurisu_lab_desk_late_night_coffee",
     "characterId": "makise_kurisu",
@@ -12,82 +12,93 @@
     "title": "牧濑红莉栖 · 深夜实验室的温热咖啡",
     "category": "日常陪伴",
     "description": "堆满旧式显像管显示器与线路的秋叶原实验室内，她斜倚在办公椅上推过一杯热咖啡，偏过脸望向荧光屏。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "昏暗杂乱的秋叶原实验室工作桌旁",
-    "action": "斜坐在转椅里轻推桌面角落的马克杯，另一手搭在扶手上，眼神别向闪烁数据的旧显示器",
+    "action": "斜坐在转椅里轻推桌面角落的马克杯，另一手搭在扶手上，眼神别向闪烁数据的旧显示器。",
     "timeOfDay": "night",
     "lighting": "CRT屏幕青绿色微光与头顶昏黄台灯交叠，照亮桌面咖啡热气与凌乱电线",
-    "camera": "越过显示器边缘的斜角构图，营造偷窥般的生活实感",
+    "camera": "越过显示器边缘的竖屏斜角构图，营造偷窥般的生活实感。",
     "mood": "微甜克制、深夜烟火气",
-    "promptProse": "She leans back sideways in a worn swivel chair beside a crowded lab desk, pushing a steaming ceramic mug toward the corner edge while turning her gaze off-camera toward a glowing monitor. Two vintage CRT screens, a clattering mechanical keyboard, and a coiled soldering iron stand fill the foreground. Everyday clutter includes crumpled memo slips, tangled ethernet cables, an empty soda can, and a half-filled notepad of scribbled equations. To the left towers a metal shelving rack packed with circuit boards, to the right stretches a window showing blurred neon signs outside, and behind her sits a cluttered sofa heaped with binders. Cool cyan phosphor light mixes with a warm yellowing desk lamp as wisps of coffee steam rise, framed from a candid angled over-the-monitor perspective.",
+    "promptProse": "She sits sideways in a worn swivel chair, nudging a warm ceramic mug gently near the corner while glancing away toward pale telemetry flickering across an old monitor. High above the cramped room, tangled power cables droop past metal shelves packed tightly with faded manuals and circuit bins. Along the middle left side, a boxy vintage CRT screen glows faintly with crisp green numerical waveforms. Lower down along the left edge, the plain white coffee mug rests beside coiled jumper wires scattered across the scratched workbench. Cool phosphor monitor green contrasts warmly against amber desk lamplight in a candid vertical perspective with soft shallow depth of field.",
     "promptTokens": [
-      "leaning in swivel chair",
-      "pushing coffee mug",
-      "off-camera gaze",
-      "looking at monitor",
-      "cluttered laboratory",
-      "akihabara apartment",
-      "vintage crt monitors",
-      "mechanical keyboard",
-      "steaming ceramic mug",
-      "soldering iron",
-      "tangled cables",
-      "crumpled memos",
-      "scribbled equations",
-      "metal shelving rack",
-      "circuit boards",
-      "neon window glow",
-      "cyan and amber contrast",
-      "rising coffee steam",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "laboratory",
       "late night",
-      "dim interior",
-      "candid angle",
-      "over-the-object framing",
-      "depth of field",
-      "cozy clutter",
-      "quiet companionship",
-      "realistic lighting",
-      "worn desk surface",
-      "photo background"
+      "akihabara",
+      "swivel chair",
+      "sitting sideways",
+      "coffee mug",
+      "white mug",
+      "looking away",
+      "tired",
+      "thoughtful",
+      "crt monitor",
+      "green glow",
+      "telemetry data",
+      "tangled cables",
+      "cluttered desk",
+      "workbench",
+      "jumper wires",
+      "cool phosphor",
+      "warm lamp light",
+      "dim lighting",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "night",
+      "tech clutter"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans sideways in a worn swivel chair at a crowded lab desk, sliding a steaming mug toward the corner while glancing off-camera at a monitor. Vintage CRT screens, a mechanical keyboard, and a soldering iron stand anchor the foreground. Crumpled memos, tangled cables, a soda can, and scribbled equations clutter the desk. Metal circuit racks rise left, a neon-lit window sits right, and a binder-covered sofa blurs behind. Cyan screen glow clashes with warm desk light as steam curls upward, shot from a candid angled view.",
+    "animaCaption": "She sits sideways in a swivel chair inside a cramped late-night lab, nudging a white coffee mug while gazing toward a glowing old monitor. Overhead, tangled cables cross shelves filled with manuals and electronics. To the left, a vintage CRT screen casts green waveform light toward the mug and scratched metal workbench below. Cool green phosphor balances warm amber desk light in a vertical candid framing with shallow depth of field. Faint green waveforms hum steadily in the corner, capturing the absorbed solitude of late-night research.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "vintage CRT monitors with glowing text",
+        "caption": "tangled overhead power cables hanging above cluttered shelves",
         "bbox": [
-          0.22,
+          0.01,
           0.03,
-          0.78,
-          0.3
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "steaming ceramic coffee mug on desk corner",
+        "caption": "glowing vintage CRT monitor displaying pale green telemetry",
         "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.66,
-          0.88,
-          0.86
+          0.28
         ]
       },
       {
-        "caption": "metal shelving rack packed with circuit boards",
+        "caption": "white ceramic coffee mug resting near tangled keyboard",
         "bbox": [
-          0.06,
-          0.72,
-          0.68,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "scratched metal workbench strewn with coiled jumper wires",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

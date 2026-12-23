@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_window_evening",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3095,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reed_arknights_window_evening",
     "characterId": "reed_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在雨夜休息室窗边扶手椅上轻捧温热陶杯望向窗外",
     "timeOfDay": "夜晚",
     "lighting": "遮光布艺琥珀台灯洒下暖橘光晕，与窗外深蓝雨夜柔美对比",
-    "camera": "略高斜侧广角抓拍，将雨痕玻璃、台灯与温热茶杯融为一体",
+    "camera": "略高斜侧竖屏抓拍，将雨痕玻璃、台灯与温热茶杯融为一体，浅景深",
     "mood": "安心慵懒，极具包裹感的晚安氛围",
     "sceneTags": [
       "holding warm drink",
@@ -28,42 +28,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "She curls comfortably into a deep cushioned armchair beside the rain-flecked evening window, looking out softly at the blurred night lights while cradling a warm speckled ceramic mug in both hands. A shaded amber table lamp, a folded hardcover book with a fabric bookmark, and a small carved coaster rest on the round walnut side table beside her. A loosely draped woven blanket edge, tiny faint moisture streaks on the sill, and a resting pair of reading glasses sit near her feet by the rug corner. Soft glowing amber light bathes the bookshelves and lamp corner to the left, while dark rain-streaked glass panes open toward distant cool-blue streetlamps on the right. Cozy tungsten warmth contrasts against chilly midnight rain outside as tiny droplets slide slowly down the pane in a slightly elevated three-quarter wide shot with depth of field.",
-    "animaCaption": "Curling into a cushioned armchair by the rain-flecked window, she gazes out softly while cradling a warm ceramic mug. A shaded amber lamp, a hardcover book, and a wooden coaster sit on the round walnut table. A woven blanket edge and reading glasses rest near her feet by the rug corner. Warm amber lamplight glows on the left bookshelves, while rain-streaked glass reveals blue streetlamps on the right. Cozy lamp warmth contrasts with cool midnight rain as droplets slide down in a slightly elevated wide shot.",
+    "promptProse": "She settles comfortably into the upholstered window armchair cradling a steaming ceramic mug in both hands while gazing calmly outward toward the rainy night pane. High above her, dark indigo sky presses against tall glass panes traced softly by glistening vertical rain streaks. Along the right edge, a pleated cream floor lamp glows warmly beside softly folded heavy charcoal window drapes. Across the lower foreground, plush fabric armrest cushions catch subtle amber highlights near a neat polished side table edge. Warm tungsten room glow offsets cool sapphire rainwater streaks in a restful vertical shot with shallow depth of field.",
+    "animaCaption": "She relaxes deeply inside the soft armchair cupping a warm clay mug as her gaze rests quietly on rain-streaked glass. Tall night panes streaked with glistening drops rise smoothly overhead in hushed evening shadows. A glowing cream lamp warms heavy drapes along the right side while cushioned armrest edges anchor the bottom frame. Cozy golden lamplight balances cool blue night rain in a tender vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
       "armchair",
-      "looking out",
-      "soft smile",
-      "dragon horns",
       "holding mug",
       "ceramic mug",
+      "steam",
+      "looking away",
       "rainy night",
-      "rain-flecked window",
-      "amber table lamp",
-      "walnut side table",
-      "hardcover book",
-      "bookmark",
-      "woven blanket",
-      "reading glasses",
-      "rug corner",
-      "bookshelf",
-      "blurred streetlamps",
+      "rain on window",
+      "window",
       "night",
-      "warm tungsten light",
-      "cool blue rain",
-      "cozy lounge",
+      "lounge",
+      "floor lamp",
+      "curtains",
+      "cozy",
+      "warm light",
+      "cool blue",
+      "indoor",
+      "quiet",
       "peaceful",
+      "evening",
+      "soft lighting",
+      "relaxed",
+      "shallow depth of field",
+      "candid",
+      "nighttime",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -71,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
+      0.19,
+      0.06,
       0.87,
-      0.62
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "shaded amber table lamp illuminating walnut side table",
+        "caption": "dark night window panes glistening softly with vertical rain streaks",
         "bbox": [
-          0.28,
-          0.04,
-          0.8,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "rain-flecked window overlooking blurred midnight streetlamps",
+        "caption": "warm pleated cream floor lamp glowing beside dark wooden frame",
         "bbox": [
-          0.06,
-          0.64,
+          0.21,
           0.72,
-          0.98
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "hardcover book with bookmark on side table",
+        "caption": "heavy charcoal fabric curtain draped cleanly down window corner",
         "bbox": [
-          0.58,
-          0.08,
-          0.78,
-          0.29
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush upholstered armchair edge beside smooth dark side table",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

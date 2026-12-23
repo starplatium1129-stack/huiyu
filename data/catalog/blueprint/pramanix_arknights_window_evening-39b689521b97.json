@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_window_evening",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2853,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pramanix_arknights_window_evening",
     "characterId": "pramanix_arknights",
@@ -16,7 +16,7 @@
     "action": "斜倚坐在窗边木质扶手椅上，一手轻搭扶手微微侧首，含笑望向身侧桌面微光",
     "timeOfDay": "夜晚",
     "lighting": "温暖烛火橘光与窗外清冽深蓝夜空形成安静舒适的冷暖层次",
-    "camera": "略微侧斜的广角构图，借窗光与椅背形成柔和包裹感",
+    "camera": "竖屏略微侧斜抓拍，借窗光与椅背形成柔和包裹感",
     "mood": "安详、温柔、适合低声夜话",
     "sceneTags": [
       "leaning against window",
@@ -27,40 +27,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "She settles diagonally into a cushioned oak armchair beside the lodge window, looking softly to the side toward the low table while resting one open hand lightly on the wooden armrest. A glass teapot glowing over a small tea warmer, two ceramic cups, and a folded linen napkin sit arranged neatly on the round side table. Subtle lived-in clutter adds intimacy through a brass candleholder with melted wax drips, a closed hardcover novel, and faint steam curling beside the frosted glass corner. On the left, dark carved wood beams and a woven wall tapestry frame the warm corner, while the right opens through tall paned windows onto moonlit snow ridges. Flickering amber candlelight contrasts gently with crisp cobalt nightlight outside, captured in a candid three-quarter wide shot with shallow depth of field.",
-    "animaCaption": "She leans back in a cushioned oak armchair by the window, looking softly sideways while resting one hand on the armrest. A glass teapot on a warmer, two ceramic cups, and a folded napkin sit on the round table. A brass candleholder, closed novel, and faint steam curl near the frosted glass. Carved wood beams and a tapestry line the left while moonlit snow ridges appear through the right window. Warm candlelight meets cobalt nightlight in a candid three-quarter wide shot.",
+    "promptProse": "She leans relaxed inside a sturdy wooden armchair near the window, resting one hand gently along the armrest while tilting her head with a soft smile toward the warm glowing table lamp. Far above, dark timber window frames overlook distant snow-covered alpine ridges sleeping calmly beneath deep midnight sky. Along the left side, a frosted glass wall sconce diffuses mellow golden glow softly above a small glowing table candle. Beneath her, smooth curved oak armrests absorb gentle reflections contrasting quiet cool window drafts drifting softly across. Warm honeyed inn lighting melts peacefully into crisp snowy twilight in a serene vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits comfortably inside a wooden lodge armchair beside a dark windowpane, resting one hand softly on the armrest while smiling gently toward glowing amber light on the side table. Snowy alpine ridges rest quietly beyond tall windows high overhead. A warm glass sconce and small candle frame the left flank above smooth curved oak armrests below. Cozy golden lodge tones soften crisp blue night air in a peaceful vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting in armchair",
-      "leaning back",
-      "looking to the side",
-      "off-camera gaze",
-      "oak armchair",
-      "mountain lodge window",
-      "glass teapot",
-      "tea warmer",
-      "ceramic teacups",
-      "folded linen napkin",
-      "brass candleholder",
-      "melted wax drips",
-      "closed hardcover novel",
-      "curling steam",
-      "frosted glass corner",
-      "carved wood beams",
-      "woven wall tapestry",
-      "moonlit snow ridges",
-      "warm candlelight",
-      "cobalt nightlight",
-      "cold warm contrast",
-      "cozy wood grain",
-      "quiet night atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "intimate warmth"
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "smiling",
+      "gentle",
+      "looking away",
+      "calm",
+      "indoor",
+      "mountain lodge",
+      "evening",
+      "night",
+      "winter",
+      "snowy peaks",
+      "dark window",
+      "wooden armchair",
+      "armrest",
+      "wall sconce",
+      "frosted glass",
+      "candlelight",
+      "side table",
+      "warm amber",
+      "indigo night",
+      "cozy",
+      "serene",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -68,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "round table with glass teapot and brass candleholder",
+        "caption": "deep indigo snowy mountain peaks framed cleanly beyond dark window mullions",
         "bbox": [
-          0.58,
-          0.56,
-          0.88,
-          0.88
-        ]
-      },
-      {
-        "caption": "paned lodge window overlooking moonlit snow ridges",
-        "bbox": [
-          0.1,
-          0.58,
-          0.54,
-          0.96
-        ]
-      },
-      {
-        "caption": "dark carved timber beams and wall tapestry",
-        "bbox": [
-          0.12,
+          0.01,
           0.03,
-          0.82,
-          0.25
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a warm glowing frosted glass wall sconce mounted beside dark timber",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a small wooden side table holding a delicate warm amber glass candle",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "curved dark oak armchair armrests gleaming smoothly under soft evening glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

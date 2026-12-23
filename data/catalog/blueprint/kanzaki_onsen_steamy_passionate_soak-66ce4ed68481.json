@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_onsen_steamy_passionate_soak",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2302,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kanzaki_onsen_steamy_passionate_soak",
     "characterId": "kanzaki_kaori",
     "outfitId": "summer_resort_crimson_bikini",
-    "title": "神裂火织 · 露天温泉水汽的成熟娇躯交缠",
+    "title": "神裂火织 · 露天温泉的星夜水汽",
     "category": "私密温存",
     "description": "岩石掩映的私密露天温泉中，红黑比基尼细带早已解开漂在水面。温热泉水浸湿了乌黑马尾，神裂火织跨坐在你的腿上，修长曼妙的圣人体魄紧密贴合，在滚烫水汽中发出甜腻喘息。",
-    "recommendedSize": "832x1216",
-    "location": "secluded outdoor natural stone hot spring under starry night sky",
-    "action": "跨坐在你的腿上，修长曼妙的圣人体魄紧密贴合，在滚烫水汽中发出甜腻喘息",
+    "recommendedSize": "1536x960",
+    "location": "星空下的天然岩石露天温泉",
+    "action": "安静坐在温泉池边光滑平坦的暖石上，双手轻撑身侧岩石表面，仰首偏侧凝望璀璨夜空星斗",
     "timeOfDay": "night",
     "lighting": "steamy lantern mist illuminated by warm underwater lamps",
-    "camera": "cowboy shot, eye level",
+    "camera": "微低角度宽画幅侧面取景，热雾星光虚化，浅景深",
     "mood": "柔媚与水光",
-    "promptProse": "Inside a secluded stone-ringed outdoor hot spring at night, Kaori sits astride her partner's thighs with water steaming around their waists. Warm lantern light shimmers across the ripples and catches her wet ponytail and flushed, breathless expression.",
+    "promptProse": "She sits serene on a flat heated granite boulder edging a secluded natural hot spring, bracing both palms lightly against damp mineral rock while tilting her face skyward toward glittering constellations. Billowing pale vapor curls gracefully above rippled amber-lit water framed by mossy river stones and fern tufts. Weathered cedar logs and a rustic iron lantern mark the quiet winding garden footpath behind the rocks. Far overhead, vast velvet skies sparkle brightly past jagged dark pine silhouettes along the mountain ridge. Warm golden lantern glow contrasts richly against crisp sapphire starlight in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "sitting on lap",
-      "hot spring",
-      "onsen",
-      "steam",
-      "wet hair",
-      "wet skin",
-      "heavy blush",
-      "lantern",
-      "warm lighting",
-      "cowboy shot"
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "low angle",
+      "sitting",
+      "on boulder",
+      "hands on rock",
+      "looking up",
+      "looking away",
+      "serene expression",
+      "side profile",
+      "outdoor onsen",
+      "natural rock",
+      "granite boulder",
+      "steaming water",
+      "white vapor",
+      "mossy stones",
+      "fern tufts",
+      "iron lantern",
+      "cedar log",
+      "pine ridge",
+      "starry sky",
+      "constellations",
+      "amber glow",
+      "sapphire night",
+      "warm cool contrast",
+      "secluded spring",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Straddling her partner's lap inside the steaming rocky outdoor hot spring under warm lantern light, she presses close with glistening wet skin and heavy blush while her untied crimson-and-black string bikini floats loose on the water.",
+    "animaCaption": "Seated calmly atop a flat warm boulder bordering a natural stone hot spring, she braces both palms gently on damp granite while gazing upward toward sparkling stars. Soft ribbons of steam drift across mossy rocks and delicate lakeside ferns lit faintly by a rustic iron lantern. Tall dark pine ridges silhouette quietly beneath a vast midnight sky glittering with constellations. Warm amber lantern reflections contrast crisply with cool sapphire night mist in a wide candid composition.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +70,41 @@
       "parted lips",
       "water"
     ],
-    "nsfwProse": "Her crimson-and-black string halterneck bikini has come untied and drifted away in the hot water, leaving her wet breasts and toned shoulders bare against her partner."
+    "nsfwProse": "Her crimson-and-black string halterneck bikini has come untied and drifted away in the hot water, leaving her wet breasts and toned shoulders bare against her partner.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "rustic iron lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "mossy river boulder",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dark pine ridge",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

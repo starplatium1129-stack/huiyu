@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "reze_night_school_pool_summer",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 424,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:48:55.068887900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "reze_night_school_pool_summer",
     "characterId": "reze_chainsaw",
-    "title": "蕾塞 · 深夜学校泳池·月下水波与轻盈出水",
+    "title": "蕾塞 · 深夜学校泳池的月下出水",
     "description": "夏夜万籁俱寂的学校露天泳池里，清澈的池水在月色下荡漾着粼粼波光。身穿深蓝连体死库水的蕾塞宛如美人鱼般破水而出，抹开脸上的水珠在月下仰起笑靥——「游泳一点都不难对吧？电次君，如果明天我们一起逃走……去一个没有人认识我们的地方生活，好不好？」",
     "outfitId": "sfw_navy_pool_team_swimsuit",
     "sceneTags": [
@@ -20,39 +20,90 @@
       "wet_hair",
       "holding_hand"
     ],
-    "promptProse": "Reze is midway up the steel ladder of the outdoor school pool, with one hand wrapped around its rail and one foot still on the last submerged rung. With the other hand she brushes water from her brow and laughs toward her companion. Broken moonlight flickers across the wet pool tiles and a line of glassy ripples trails back into the lane. Beyond the chain-link fence stand the dark windows of the classroom block. The three-quarter view faces her from the side of the steps so the entry rail, her hands and the waterline all fit.",
+    "promptProse": "Pausing on the wet concrete deck edge right beside the steel ladder, she steadies herself firmly gripping the chrome handrail with one hand while wiping a droplet from her brow with the other, smiling playfully sideways. Cool silver ripples expand brightly across the dark midnight pool mirroring the glowing moon. White lane lines and quiet metal starting blocks stretch cleanly along the peaceful right perimeter. Darkened schoolhouse windows silhouette neatly beneath warm distant security lamps and starry sky. Warm faint security lamp reflections contrast sharply with cool silver moonlight across dark water in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "wet hair",
-      "pool",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "stepping out",
       "pool ladder",
-      "poolside",
-      "wiping face",
-      "laughing",
-      "water drop",
+      "handrail",
+      "swimming pool",
+      "school pool",
+      "wet concrete",
+      "water droplets",
       "ripples",
-      "chain-link fence",
-      "school",
-      "night",
       "moonlight",
-      "three quarter view",
-      "wide shot"
+      "night",
+      "summer",
+      "stars",
+      "school building",
+      "outdoor",
+      "reflection",
+      "warm lamp",
+      "cool silver",
+      "looking away",
+      "playful smile",
+      "refreshing",
+      "quiet",
+      "nocturnal",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "深夜学校泳池",
-    "action": "扶住泳池扶梯迈出水面，一手抹去眉上的水珠，朝同行的人轻笑",
+    "location": "深夜月光洒满的学校露天泳池",
+    "action": "扶稳金属泳池扶梯迈出水面，一手轻抹眉上水珠，侧首朝同行方向露出明亮轻笑",
     "timeOfDay": "night",
     "lighting": "月光从泳池斜上方落下，水面反光轻轻照亮扶梯和瓷砖",
-    "camera": "three quarter view, wide shot",
+    "camera": "平视宽幅横构图，人物偏左，右侧铺展月光粼粼的深夜泳池与学校教学楼倒影",
     "mood": "宁静祥和",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand grips the steel pool ladder and her lower foot is still on a submerged rung. With her free hand she wipes droplets off her brow and laughs toward the side of the pool."
+    "animaCaption": "Resting poised on the edge of the midnight school pool beside a steel ladder, she holds the chrome handrail steadily with one hand while brushing a water droplet away from her forehead, smiling playfully off to the side. Shimmering silver ripples spread smoothly across the dark water surface under bright moonlight. Distant campus windows and metal starting blocks fade softly into the quiet summer night. Warm lamp glints contrast with cool moonlight blues in a candid wide horizontal view with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a chrome pool safety handrail",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a dark moonlit water ripple",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a distant lit school building roof",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

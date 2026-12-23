@@ -1,63 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kuroka_living_room_tail_wrap_cuddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2203,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kuroka_living_room_tail_wrap_cuddle",
     "characterId": "kuroka",
     "outfitId": "kotatsu_haori_loungewear",
-    "title": "黑歌 · 客厅暖桌的双尾纠缠",
+    "title": "黑歌 · 客厅暖桌的慵懒晚憩",
     "category": "日常约会",
     "description": "暖桌前两人并肩而坐，黑歌整个人靠在你的怀里。她两条毛茸茸的黑色长尾巴像手铐一样紧紧缠在你的手腕上，舒服地微闭双眼任你揉揉猫耳朵，发出呼噜呼噜声。",
     "recommendedSize": "1536x960",
-    "location": "摆放着温暖被炉的舒适客厅",
-    "action": "偎依在暖桌旁的同伴怀中，两条蓬松黑尾轻柔缠绕住手臂，露出慵懒满足的笑意",
+    "location": "摆放着温暖被炉的舒适日式客厅",
+    "action": "舒展地斜倚在暖桌旁的蓬松软垫上，双手轻捧温热圆润的陶瓷杯倚住桌沿，嘴角挂着慵懒满足的笑意望向室内暖灯。",
     "timeOfDay": "evening",
     "lighting": "warm cozy indoor domestic lamp glow contrasting with cold dusk outside",
-    "camera": "cozy low-angle wide shot beside the low heated kotatsu table, golden floor lamp light warming the woven tatami and quilted blanket",
+    "camera": "宽幅温馨侧景，客厅琥珀色吊灯与窗外夜色冷蓝形成温柔反差，浅景深虚化。",
     "mood": "温存与宁静",
-    "promptProse": "Inside a serene Japanese living room glowing softly during a chilly evening, she leans back contentedly against a companion beside a low wooden kotatsu table. Her twin fluffy dark tails curl playfully and snugly around the companion's resting wrist like soft velvet loops keeping them comfortably close. With heavy-lidded, teasing affection, she rests her cheek lightly near their shoulder, gazing sideways across the warm dim room with a purring smile. A small wooden plate of tangerines, steaming ceramic teacups, and folded throw cushions brighten the quilted kotatsu tabletop. Soft amber lantern light and deep blue evening shadows outside create a wonderfully snug, intimate winter hideaway.",
+    "promptProse": "She lounges comfortably back against soft stacked floor cushions beside the warm kotatsu table, cradling a round warm ceramic mug calmly with both hands against the timber rim while smiling lazily toward mellow lamp glow. Rich knitted quilt textures radiate inviting coziness over smooth woven straw mats across the quiet evening room. Beyond neat wooden coffee shelves, pale plaster walls soften smoothly behind muted framed botanical prints. Nighttime indigo shadows linger faintly outside a curtained garden glass door reflecting cozy interior amber. Warm domestic tungsten glow contrasts cool window evening blue in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "japanese living room",
-      "evening",
-      "two people",
+      "cozy living room",
       "kotatsu table",
-      "quilted blanket",
-      "leaning embrace",
-      "fluffy dark tails",
-      "tails wrapped wrist",
-      "orange tangerines",
-      "ceramic teacups",
-      "green tea",
-      "steaming cups",
-      "tatami floor",
-      "sliding screens",
-      "warm floor lamp",
-      "throw cushions",
-      "teasing smile",
+      "floor cushions",
+      "reclining pose",
+      "holding mug",
+      "hands on table",
       "off-camera gaze",
-      "sleepy affection",
-      "low-angle",
-      "wide shot",
+      "looking sideways",
+      "lazy smile",
+      "warm quilt",
+      "tatami mats",
+      "ceramic teapot",
+      "pendant lamp",
       "amber glow",
-      "soft shadows",
-      "winter evening",
-      "snug refuge",
-      "intimate warmth",
-      "depth of field",
-      "cozy atmosphere",
+      "curtained door",
+      "evening blue",
+      "warm cool contrast",
+      "cool night pane",
+      "domestic calm",
+      "quiet home",
+      "soft fabrics",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "soft bokeh",
+      "contented mood",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nestled comfortably beside a warm quilted kotatsu table in a quiet evening living room, she leans sideways into a companion's gentle embrace. Two plush dark tails wrap affectionately around the companion's arm while she wears a slow, teasingly satisfied smile. Ripe orange tangerines sit in a ceramic bowl alongside steaming cups of green tea atop the glowing low table. Warm indoor lamplight softens the sliding paper screens, potted plant, and woven tatami floor stretching quietly across the cozy space. The tranquil winter evening feels deeply indulgent, affectionate, and restful.",
+    "animaCaption": "She reclines blissfully against thick floor pillows beside a wooden kotatsu, cupping a warm ceramic mug gently on the tabletop as she gazes contentedly toward soft golden room light. Plush folded blankets and neat tatami straw weave enrich the unhurried evening living room. Distant curtained glass doors frame faint cool blue twilight beyond glowing wooden shelving. Cozy amber lamp tones contrast quiet indigo night glass inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glazed dark stoneware teapot resting cleanly upon a round bamboo trivet",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a soft folded charcoal wool throw blanket draped over the wooden floor rack",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a glowing frosted glass ceiling pendant warming the peaceful evening parlor",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

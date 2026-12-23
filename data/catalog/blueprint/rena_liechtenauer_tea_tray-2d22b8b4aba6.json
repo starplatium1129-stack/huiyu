@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_tea_tray",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2424,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rena_liechtenauer_tea_tray",
     "characterId": "rena_liechtenauer",
@@ -65,30 +65,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a rectangular wooden serving tray holding a teapot and steaming porcelain cup",
+        "caption": "a rectangular wooden serving tray holding a teapot",
         "bbox": [
-          0.46,
-          0.34,
-          0.72,
-          0.64
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "a tidy closed oak guestroom door marked by a small brass placard",
         "bbox": [
-          0.06,
+          0.18,
           0.64,
-          0.84,
-          0.98
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "sunlit wainscoted timber walls stretching down the woven corridor runner",
         "bbox": [
-          0.08,
-          0.04,
-          0.78,
-          0.32
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       }
     ]

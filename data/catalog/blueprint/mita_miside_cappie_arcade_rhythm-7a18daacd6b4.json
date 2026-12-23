@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_cappie_arcade_rhythm",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19133,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mita_miside_cappie_arcade_rhythm",
     "characterId": "mita_miside",
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "caption": "low table with open soda can and equalizer bar",
+        "caption": "low table with open soda can",
         "bbox": [
           0.56,
           0.66,

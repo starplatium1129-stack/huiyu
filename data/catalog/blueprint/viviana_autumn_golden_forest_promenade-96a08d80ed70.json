@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "viviana_autumn_golden_forest_promenade",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 684,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "漫步在枫林落叶小径上，单手伸手接住飘落的红枫，回眸温柔微笑",
-    "camera": "three quarter view, cowboy shot",
+    "action": "沿着落叶小径缓缓前行，俯身微侧，单手轻接飘落的红枫叶，视线温柔望向林间深处",
+    "camera": "横向宽幅自然跟拍，浅景深虚化前景枫叶与远处林冠，暖金午后光线与林荫冷色形成对比",
     "category": "漫步日常",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -20,25 +20,43 @@
     "mood": "温婉恬静",
     "negativeTokens": [],
     "outfitId": "autumn_stroll_casual",
-    "promptProse": "Strolling along a stone woodland path carpeted with crimson and amber leaves in her cropped camel wool coat, cream turtleneck, and houndstooth skirt, Viviana extends one open hand to catch a drifting red maple leaf. She pauses mid-step beneath the golden autumn canopy and turns partway toward the viewer with a poised, poetic smile. Warm dappled afternoon sunlight filters through the maple boughs, gilding the falling leaves and the soft wool of her coat.",
+    "promptProse": "She strolls unhurriedly along the curved path with a relaxed forward lean, extending one open palm to gently catch a drifting crimson maple leaf while turning her soft gaze away toward the deeper woods. Dense layers of golden and russet fallen leaves blanket the packed dirt trail, curling against mossy stone edging and exposed tree roots. Weathered trunks of mature maple trees rise along the left bank, their textured bark dappled with pale lichen and patches of late-day moss. Farther down the winding trail, misty golden foliage dissolves into layered silhouettes beneath an overarching canopy of amber branches. Warm afternoon sunlight slices diagonally across her face against cool blue-green woodland shadows, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "walking",
-      "outstretched arm",
-      "autumn leaves",
+      "autumn forest",
       "maple leaf",
       "falling leaves",
-      "looking back",
-      "gentle smile",
-      "forest",
-      "path",
-      "trees",
-      "outdoors",
-      "afternoon",
+      "dirt trail",
+      "mossy stones",
+      "golden foliage",
+      "tree trunks",
+      "warm afternoon light",
       "dappled sunlight",
-      "three quarter view",
-      "cowboy shot"
+      "gentle smile",
+      "walking slowly",
+      "outstretched hand",
+      "looking aside",
+      "woodland path",
+      "layered canopy",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "autumn",
       "fall_foliage",
@@ -54,7 +72,42 @@
     ],
     "timeOfDay": "午后暖阳",
     "title": "薇薇安娜 · 金秋枫林中的漫步沉思",
-    "animaCaption": "Walking down the leaf-strewn maple forest path in her camel wool coat, Viviana extends one hand to catch a falling red leaf and turns back with a gentle smile. Warm dappled afternoon sunlight filters through the golden canopy across her shoulders.",
-    "compositionIntent": "single"
+    "animaCaption": "A woman pauses mid-stride along a leaf-strewn woodland path, leaning slightly forward with one palm lifted to cradle a falling red maple leaf as she looks thoughtfully off to the side. Thick drifts of amber and crimson leaves cover the curving trail beside mossy borders and gnarled trunks. Tall maple branches arch overhead, filtering bright autumn sunbeams into soft pools across the forest floor. Warm golden highlights contrast gently with cool shaded foliage in the blurred distance, creating a calm candid wide scene.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a gnarled maple trunk covered in pale lichen",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a thick drift of crimson fallen leaves on mossy stones",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "an overarching canopy of golden autumn maple branches",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

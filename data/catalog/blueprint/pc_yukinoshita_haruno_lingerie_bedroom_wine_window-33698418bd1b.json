@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_yukinoshita_haruno_lingerie_bedroom_wine_window",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19082,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pc_yukinoshita_haruno_lingerie_bedroom_wine_window",
     "characterId": "yukinoshita_haruno",
     "outfitId": "sensual_black_lace_lingerie",
-    "title": "雪之下阳乃 · 暮夜窗畔的黑蕾丝试探",
+    "title": "雪之下阳乃 · 暮夜窗畔的戏谑微醺",
     "description": "都市高层公寓的落地窗外华灯流转，室内只亮着角落一盏暖暗壁灯。阳乃披着敞开的真丝晨袍斜倚在高背天鹅绒扶手椅扶手上，黑丝长腿优雅交叠，法式黑蕾丝套装与吊袜带在光影间若隐若现。她歪着头用指尖轻点唇边，带着一贯洞悉一切的戏谑浅笑反问「怎么，这就看呆了？」",
-    "location": "俯瞰都市夜色的高层公寓天鹅绒扶手椅旁",
-    "action": "斜倚高背扶手椅交叠黑丝长腿，指尖轻触唇角戏谑凝视",
+    "location": "俯瞰都市夜色的高层公寓高背扶手椅旁",
+    "action": "深夜高层室内，她慵懒斜倚在高背扶手椅中，纤细指尖轻点唇角，带着从容戏谑的微笑望向窗外遥远灯火",
     "timeOfDay": "深夜",
     "lighting": "室内暖暗壁灯与窗外柔和都市灯火交织出电影感明暗",
-    "camera": "四分之三中景，捕捉从容掌控感与成熟风韵",
+    "camera": "竖构图平视略仰侧拍，冷冽都市蓝光与微弱室内暖灯交错，浅景深",
     "mood": "成熟、戏谑、游刃有余的成人魅力",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "high_rise_apartment",
       "armchair",
@@ -33,19 +33,40 @@
       "indoors"
     ],
     "promptTokens": [
-      "high-rise apartment night",
-      "velvet armchair",
-      "leaning on armrest",
-      "crossed legs",
-      "finger touching lip",
-      "knowing teasing smile",
-      "city skyline bokeh",
-      "dim warm lamp",
-      "three-quarter view",
-      "indoors"
+      "1girl",
+      "solo",
+      "sitting",
+      "reclining",
+      "finger to lip",
+      "smirk",
+      "looking away",
+      "teasing",
+      "night",
+      "indoors",
+      "apartment",
+      "high-rise",
+      "armchair",
+      "window",
+      "city lights",
+      "bokeh",
+      "wine glass",
+      "side table",
+      "bronze lamp",
+      "curtains",
+      "warm light",
+      "cool blue",
+      "sophisticated",
+      "candid",
+      "shallow depth of field",
+      "cinematic",
+      "high contrast",
+      "quiet night",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Perched gracefully against the arm of a dark velvet chair overlooking the glittering city skyline, Haruno Yukinoshita crosses her long legs in sheer black thigh-high stockings and touches one fingertip lightly to her lip. Her open silk dressing gown parts over the black floral lace balconette bra and garter belt as she offers a poised, teasing smile.",
-    "animaCaption": "Leaning on a velvet armchair overlooking city lights, she crosses her legs and touches a finger to her lip with a teasing smile.",
+    "promptProse": "She settles gracefully askew inside the tall cushioned armchair resting one fingertip lightly near the corner of her smiling lips, her playful gaze drifting sideways across the distant glass. High above, expansive dark window panes frame glittering urban midnight lights dissolving into cool cerulean bokeh. At the lower left, a narrow round glass side table holds a clear wine goblet catching delicate amber gleams. At the lower right, a brushed bronze corner lamp glows quietly beside heavy pleated window drapery fading into shadow. Cool electric midnight window hues contrast warm subdued lamp glow in an elegant candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman leans gracefully sideways in a tall cushioned armchair at night, touching one fingertip lightly to her lip while smiling playfully toward the high window. Overhead, wide dark glass panes reveal shimmering blue city lights across the midnight horizon. Below, a wine goblet rests on a round glass side table opposite a dimly lit bronze lamp beside heavy curtains. Cool skyline blue contrasts warm indoor glow in a poised candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "black lace balconette bra",
@@ -57,6 +78,41 @@
     "nsfwProse": "The parted silk dressing gown reveals black French floral lace lingerie, garter straps, and sheer black thigh-high stockings in dim warm light.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "expansive dark glass window framing shimmering midnight skyline",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "slim round glass side table supporting a half-full wine goblet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "brushed bronze table lamp glowing dimly beside dark drapery",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

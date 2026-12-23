@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_river_walk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2993,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoshiguma_arknights_river_walk",
     "characterId": "hoshiguma_arknights",
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "chilled drink can and folded paper map",
+        "caption": "chilled drink can",
         "bbox": [
           0.6,
           0.6,

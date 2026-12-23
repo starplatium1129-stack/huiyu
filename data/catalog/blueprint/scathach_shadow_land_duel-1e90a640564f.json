@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_shadow_land_duel",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 242,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "scathach_shadow_land_duel",
     "title": "斯卡哈 · 影之国雾海的弑神双枪",
@@ -12,10 +12,10 @@
     "characterId": "scathach_fate",
     "description": "紫黑的雾气在裂谷间翻涌，身着紫色紧身衣的斯卡哈单膝微沉地立于黑岩之巅。双手的Gáe Bolg赤红双枪同时振起，枪尖撕裂雾海迸出猩红的光弧，银色护肩映着幽暗的冷光。赤红的眼眸俯瞰着来者，长发如夜旗狂舞——影之国的女王弹响了弑神的前奏。",
     "location": "影之国裂谷黑岩之巅",
-    "action": "单膝微沉双枪同时振起，赤红枪光撕裂雾海，长发狂舞俯瞰来者",
+    "action": "单膝稳稳微沉跪在裂谷黑岩边缘，双掌紧握插立岩缝的赤红长枪柄，冷峻侧眸望向翻涌雾海",
     "timeOfDay": "永暮",
     "lighting": "影之国紫暮残光与弑神红枪破晓锐芒",
-    "camera": "full-body low-angle horizontal shot, two spears and balanced stance visible",
+    "camera": "横向宽幅略低视角，人物居右展开左侧无尽黑岩裂谷与猩红雾海，浅景深虚化",
     "mood": "威压无双、弑神凛然",
     "sceneTags": [
       "shadow_realm_rift",
@@ -29,25 +29,43 @@
       "full_body",
       "low_angle"
     ],
-    "promptProse": "Scathach lowers her stance on the rift-side rock, a complete crimson spear in each hand; red spear-glow cuts through violet mist while a cold glint catches her silver shoulder guards.",
+    "promptProse": "She kneels low on one knee atop the jagged black basalt pinnacle, gripping the smooth shaft of a crimson spear planted firmly into cracked volcanic rock while looking intently sideways across the rolling canyon mist. Sharp obsidian ledges drop away steeply past glowing red fissure lines pulsing faintly through dry mineral dust. Dense layers of slate and violet vapor churn slowly across deep ravines spanning the shadowy horizon. Far above the chasm, bruised twilight clouds drift across sparse pale starlight without a hint of warmth. Striking crimson spear radiance contrasts fiercely against icy violet mist shadows in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "holding two red spears",
-      "fighting stance",
-      "black rocks",
-      "purple twilight",
-      "mist",
-      "glowing runes",
-      "flowing crimson cape",
-      "tight bodysuits",
-      "rim light",
-      "volumetric lighting",
-      "stormy sky",
-      "cliff"
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee",
+      "holding spear",
+      "planted spear",
+      "looking sideways",
+      "focused expression",
+      "twilight",
+      "shadow realm",
+      "basalt cliff",
+      "crimson spear",
+      "volcanic rock",
+      "rock fissures",
+      "violet mist",
+      "canyon fog",
+      "distant spires",
+      "bruised clouds",
+      "crimson glow",
+      "cool mist",
+      "warm-cool contrast",
+      "dramatic atmosphere",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [
       "cropped spears"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +76,41 @@
       "iconic",
       "signature"
     ],
-    "animaCaption": "Her twin scarlet spears flash with piercing magical brilliance against the mist-shrouded crags of the Land of Shadows."
+    "animaCaption": "She kneels poised on one knee over the dark basalt ledge, bracing her hands securely on a crimson spear planted solidly into jagged stone while watching the rolling fog off to the side. Volcanic fissures glow dimly beside steep cliff edges plunging straight into churning violet canyon mist. Towering distant rock spires fade quietly into dim twilight clouds across the vast shadowy expanse. Fierce crimson radiance slices against cool icy twilight tones, rendered in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing crimson runic spear shaft",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "jagged volcanic basalt cliff pinnacle",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "swirling violet twilight canyon mist",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

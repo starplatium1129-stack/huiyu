@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_menu",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2404,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_menu",
     "characterId": "bazett_fraga_mcremitz",
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "a frosted water glass and napkin dispenser on the table",
+        "caption": "a frosted water glass on the table",
         "bbox": [
           0.6,
           0.64,

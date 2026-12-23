@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_twilight_bistro_rendezvous",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1037,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kafka_twilight_bistro_rendezvous",
     "title": "卡芙卡 · 街角酒馆的黄昏邂逅",
@@ -12,10 +12,10 @@
     "characterId": "kafka",
     "description": "黄昏日落将欧式复古街角露天咖啡馆染成琥珀色，她从容倚坐在铸铁圆桌旁，双手交叉轻抵下颌，嘴角挂着淡然而神秘的笑意望向远方街景。",
     "location": "夕阳金红洒落的欧式复古街角露天酒馆",
-    "action": "优雅坐在露天铸铁圆桌旁的藤椅上，双手交叉轻抵下颌，目光悠然越过桌沿高脚杯望向夕阳西沉的街道。",
+    "action": "优雅坐在露天铸铁圆桌旁的藤椅上，双手交叉轻抵下颌，目光悠然越过桌沿高脚杯望向夕阳西沉的街道",
     "timeOfDay": "黄昏日落",
     "lighting": "浓烈绚烂的黄昏逆光给发梢与桌面镀上琥珀金边，店内暖灯刚刚亮起形成深邃冷暖层次",
-    "camera": "斜侧低视角电影感构图，以高脚杯折射与复古铁艺栏杆作前景引导",
+    "camera": "竖屏斜侧低视角电影感构图，以高脚杯折射与铁艺栏杆作前景引导",
     "mood": "成熟从容、浪漫神秘、暮色微醺的电影质感",
     "sceneTags": [
       "outdoor_bistro",
@@ -31,76 +31,87 @@
       "low_angle",
       "angled_composition"
     ],
-    "promptProse": "She sits poised in a woven bistro chair beside a small cast-iron terrace table, interlacing her fingers beneath her chin with a faint enigmatic smile while gazing off down the sunset-lit avenue. Nearby rest a stemmed crystal glass half-filled with deep burgundy wine, a slim brass candleholder beginning to flicker, and a dark bottle angled loosely inside a frosted glass bucket. Small details include a folded linen napkin, a cork resting near a ceramic olive dish, and a faint wine ring glistening on the damp tabletop. To the left, tall arched café windows glow with warm interior lamps; to the right, wrought-iron railings border cobblestone streets fading into rosy twilight fog. Deep golden sunset rays contrast cool amethyst dusk shadows as breeze nudges nearby hanging vines, in a candid angled low-side shot.",
+    "promptProse": "She sits poised on a woven bistro chair, resting her chin comfortably over lightly crossed fingers while gazing serenely past a wineglass toward the fading street horizon. High above, a classic striped canvas awning softens the deepening rose and indigo twilight sky. Along the right side, vintage wrought iron railings run across warm stone facades above a gleaming stemmed glass. Beneath her, a smooth round marble tabletop anchors the sidewalk patio resting over uneven evening cobblestones. Golden sunset warmth collides with cool lavender street shadows in a cinematic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting in bistro chair",
-      "hands laced under chin",
-      "enigmatic faint smile",
-      "looking down avenue",
-      "off-camera gaze",
-      "outdoor european bistro",
-      "cast-iron round table",
-      "burgundy wine glass",
-      "brass candleholder",
-      "wine bottle bucket",
-      "folded linen napkin",
-      "wine cork",
-      "ceramic olive dish",
-      "arched cafe windows",
-      "warm interior lamps",
-      "wrought-iron railings",
-      "cobblestone street",
-      "hanging vines",
-      "golden sunset rays",
-      "cool amethyst shadows",
-      "warm amber rim light",
-      "twilight haze",
-      "candid angled shot",
-      "slight low angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "outdoor",
+      "bistro",
+      "patio",
+      "twilight",
+      "sunset",
+      "dusk",
+      "wicker chair",
+      "marble table",
+      "wineglass",
+      "hands under chin",
+      "looking away",
+      "serene",
+      "poised",
+      "striped awning",
+      "wrought iron",
+      "european street",
+      "cobblestone",
+      "warm sunset",
+      "lavender sky",
+      "golden hour",
+      "cool shadow",
+      "cinematic",
       "shallow depth of field",
-      "cinematic romantic mood",
-      "mysterious calm vibe",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "casual_trench_coat",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits poised in a woven bistro chair at a cast-iron table, hands laced under her chin as she smiles faintly and gazes down the sunset avenue. A crystal glass of burgundy wine, a flickering brass candleholder, and a bottle in a chilled bucket anchor the table. A linen napkin, a loose cork, and a ceramic olive dish add subtle evening clutter. Glowing arched cafe windows line the left, while iron railings overlook twilight cobblestones rightward. Golden sunset light contrasts cool amethyst shadows in a candid angled low view.",
+    "animaCaption": "She sits gracefully at a European sidewalk bistro table, cupping her chin gently above crossed hands while watching sunset fade down the boulevard. A classic striped canvas awning neatly frames the glowing rose twilight sky high overhead. Black ironwork runs down the right edge beside a glittering wineglass above a round marble tabletop resting on cobblestone pavement. Amber sunset light contrasts cool dusk blue tones in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.89,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "crystal wine glass and brass candleholder on the cast-iron table",
+        "caption": "a striped canvas awning glowing beneath deep twilight sky",
         "bbox": [
-          0.54,
-          0.56,
-          0.84,
-          0.84
-        ]
-      },
-      {
-        "caption": "warm glowing arched cafe window along the left facade",
-        "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.62,
-          0.27
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "chilled wine bottle bucket resting near the table edge",
+        "caption": "an ornate black wrought iron balcony railing lining the facade",
         "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.14,
+          0.99
+        ]
+      },
+      {
+        "caption": "a slender stemmed wineglass catching golden sunset highlights",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a round marble bistro tabletop over cobblestone sidewalk edges",
+        "bbox": [
           0.88,
-          0.3
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

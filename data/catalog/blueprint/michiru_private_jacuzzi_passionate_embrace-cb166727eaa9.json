@@ -1,42 +1,61 @@
 {
   "kind": "blueprint",
   "id": "michiru_private_jacuzzi_passionate_embrace",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 2320,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "michiru_private_jacuzzi_passionate_embrace",
     "characterId": "hyoudou_michiru",
     "outfitId": "summer_resort_violet_bikini",
-    "title": "冰堂美智留 · 温泉浴池水汽的湿发热吻",
+    "title": "冰堂美智留 · 温泉石池的夜雾静享",
     "category": "私密温存",
     "description": "私密柏木温泉中水汽腾腾，深紫比基尼解开漂在水面。黑色短发湿漉漉地贴在修长颈项后，美智留紧紧将你按在浴池边缘，双手插进你的发丝中热烈拥吻，美妙娇躯在滚烫泉水中尽情索求。",
-    "recommendedSize": "832x1216",
-    "location": "secluded private ryokan onsen tub filled with steaming water",
-    "action": "黑色短发湿漉漉地贴在修长颈项后，美智留紧紧将你按在浴池边缘，双手插进你的发丝中热烈拥吻",
+    "recommendedSize": "1024x1536",
+    "location": "幽静私密的日式庭院温泉石池",
+    "action": "安静靠坐在温润青石池沿，轻拢湿发微仰面庞，沉浸在缭绕水汽中",
     "timeOfDay": "night",
     "lighting": "steamy lantern light reflecting off swirling hot spring water and wet skin",
-    "camera": "cowboy shot, eye level",
+    "camera": "竖屏略高俯拍抓拍，柔雾景深突出夜泉静谧层次",
     "mood": "柔媚与水光",
-    "promptProse": "Inside a steam-filled private cedar hot spring, Michiru pushes her partner against the wooden rim and tangles her fingers into his hair for a fervent kiss. Warm lantern light shimmers across the rising vapor and wet skin.",
+    "promptProse": "She reclines quietly against the smooth stone rim of the heated pool, lifting one hand to gather damp locks away from her cheek while gazing gently upward toward the rising night mist. Dark wooden eaves frame the upper sky, where pale bamboo fronds sway silently above drifting clouds of warm steam. Along the shadowed courtyard edge, a weathered granite lantern radiates a soft amber pool of light across wet garden leaves. Below her shoulders, rippling mineral water reflects tiny lantern sparks against dark mossy boulders lining the sunken basin. Warm lantern glow meets cool blue twilight mist in a vertical candid framing softened by shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "kissing",
-      "embracing",
-      "wet hair",
-      "wet skin",
-      "heavy blush",
+      "solo",
+      "vertical composition",
       "hot spring",
+      "stone pool",
+      "night",
       "steam",
-      "lantern",
-      "warm lighting",
-      "cowboy shot"
+      "mist",
+      "outdoor bath",
+      "japanese garden",
+      "bamboo",
+      "stone lantern",
+      "warm light",
+      "cool twilight",
+      "wet rock",
+      "water ripples",
+      "reclining",
+      "resting",
+      "hand in hair",
+      "damp hair",
+      "head tilted back",
+      "looking away",
+      "peaceful expression",
+      "serene",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "atmospheric lighting",
+      "dark eaves",
+      "mossy stones",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pressing her partner back against the steaming cedar hot-spring ledge, she threads both hands into his hair for a deep kiss while her untied violet string bikini slips loose into the water.",
+    "animaCaption": "She rests comfortably against the damp stone border of a private courtyard hot spring, gathering her hair softly with one hand while looking off toward the drifting evening vapor. Overhead, dark bamboo stalks arch beneath a quiet wooden awning against the night sky. Glowing amber light from a stone garden lantern warms the misty ripples below. Wet river rocks surround the calm steaming water in a serene vertical composition with soft focus background. Warm golden lantern light balances the cool indigo evening mist cleanly inside this candid vertical framing softened by shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +70,41 @@
       "cleavage",
       "water"
     ],
-    "nsfwProse": "Her deep-violet triangle bikini is untied and drifting loose in the hot water, leaving her wet chest and bare shoulders pressed directly against her partner."
+    "nsfwProse": "Her deep-violet triangle bikini is untied and drifting loose in the hot water, leaving her wet chest and bare shoulders pressed directly against her partner.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark wooden garden eaves beneath swaying bamboo",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "weathered granite lantern glowing warmly",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "rippling steaming mineral water over dark river stones",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

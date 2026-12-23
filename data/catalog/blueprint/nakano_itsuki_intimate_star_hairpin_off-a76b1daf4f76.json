@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_intimate_star_hairpin_off",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1975,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_itsuki_intimate_star_hairpin_off",
     "title": "中野五月 · 梳妆镜前的晚间轻解",
@@ -63,28 +63,28 @@
       {
         "caption": "beveled wooden vanity mirror illuminated by warm amber bulbs",
         "bbox": [
-          0.06,
-          0.14,
-          0.68,
-          0.72
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       },
       {
-        "caption": "glass perfume bottles and comb arranged on the vanity table",
+        "caption": "glass perfume bottles",
         "bbox": [
-          0.64,
-          0.08,
-          0.9,
-          0.42
+          0.6,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "cushioned wooden vanity stool supporting her seated pose",
         "bbox": [
-          0.68,
-          0.56,
-          0.98,
-          0.86
+          0.6,
+          0.7,
+          0.97,
+          0.99
         ]
       }
     ]

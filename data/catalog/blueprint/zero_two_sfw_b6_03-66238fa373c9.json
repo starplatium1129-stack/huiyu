@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_sfw_b6_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1575,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zero_two_sfw_b6_03",
     "title": "02 · 绘本的睡前重读",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_home",
     "description": "傍晚柔和的台灯点亮安静卧室角落，她舒适地蜷坐在软床垫上，指尖轻轻抚过破旧绘本的插图页面。",
     "location": "傍晚温暖安静的卧室绘本角落",
-    "action": "蜷坐在铺着厚毯的床角软垫上，双手摊开泛黄旧绘本，指尖轻抚彩绘插图，眼神柔软而沉浸。",
+    "action": "蜷坐在铺着厚毯的床角软垫上，双手摊开泛黄旧绘本，指尖轻抚彩绘插图，眼神柔软而沉浸",
     "timeOfDay": "傍晚或夜间",
     "lighting": "床头暖橘色小台灯在旧书页与织物褶皱上晕开柔和光圈，窗外渐暗的靛蓝暮色带来安静包围感。",
-    "camera": "斜侧贴近床沿的低机位抓拍，透过前景台灯灯罩与抱枕虚影营造私密温馨感。",
+    "camera": "竖屏贴近床沿低机位抓拍，透过台灯灯罩虚影营造私密温馨感",
     "mood": "柔软、怀旧、静谧、睡前温存",
     "sceneTags": [
       "picture_book",
@@ -30,37 +30,41 @@
       "night",
       "horizontal_composition"
     ],
-    "promptProse": "She curls comfortably among plush pillows in the quiet corner of a dim bedroom, leaning gently over a well-worn hardcover picture book while tracing the painted illustrations lightly with her fingertip. A small wooden bedside lamp, a half-empty glass of water, and a folded plaid throw blanket occupy the immediate foreground. Intimate lived-in details include frayed fabric book edges, a soft ribbon bookmark trailing over the sheets, and tiny shadows stretching across crumpled cotton covers. To the left tall dark-curtained windows show twilight deep blue sky, to the right stacked novels lean against a pale painted wall, and softly shadowed bookshelves anchor the cozy background. Warm amber bedside lamplight balances cool evening dusk spilling gently around the curtains, captured from a candid low bedside angle.",
+    "promptProse": "She curls softly upon a plush corner bed cushion, spreading an old picture book wide across her hands while brushing one fingertip tenderly over vivid painted illustrations with deeply softened eyes. High above, a warm fabric lampshade washes gentle honeyed amber down tranquil evening bedroom walls. At the lower left, weathered cream pages open peacefully showing delicate hand-drawn colors warmed steadily by golden lamplight. At the lower right, thick woven blankets gather snugly around soft velvet pillows cradling unhurried bedtime stillness. Rich golden lamp warmth softens cool evening room shadows in an intimate vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "curled on bed",
-      "reading picture book",
-      "off-camera gaze",
-      "tracing illustrations",
-      "cozy dim bedroom",
-      "plush pillows",
-      "worn hardcover book",
-      "wooden bedside lamp",
-      "water glass",
-      "plaid throw blanket",
-      "frayed book edges",
-      "bookmark",
-      "crumpled cotton sheets",
-      "dark-curtained window",
-      "deep twilight blue",
-      "stacked novels",
-      "shadowed bookshelves",
-      "warm amber lamplight",
-      "soft intimate shadows",
-      "nostalgic gentle mood",
-      "quiet bedtime atmosphere",
-      "candid low angle",
-      "foreground pillow bokeh",
+      "1girl",
+      "solo",
+      "curled up",
+      "sitting",
+      "reading",
+      "open book",
+      "storybook",
+      "touching page",
+      "looking down",
+      "gentle",
+      "immersed",
+      "indoor",
+      "bedroom",
+      "evening",
+      "bedtime",
+      "lampshade",
+      "warm amber",
+      "knitted throw",
+      "velvet cushion",
+      "watercolor",
+      "nostalgic",
+      "cozy",
+      "quiet",
+      "intimate",
+      "soft glow",
       "shallow depth of field",
-      "relaxed calm posture",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,39 +74,39 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She curls among plush pillows in a dim bedroom, leaning over a worn hardcover picture book while tracing illustrations with one fingertip. A wooden bedside lamp, water glass, and plaid throw fill the foreground. Frayed book edges, a bookmark, and crumpled cotton sheets add quiet warmth. Curtained dusk windows sit on the left, stacked novels lean on the right, and dark bookshelves fade behind. Warm amber lamplight meets twilight blue in a candid low angle.",
+    "animaCaption": "She sits curled comfortably in a quiet bedside corner at dusk, spreading a cherished old picture book open while tracing colorful illustrations softly with tender immersed focus. Warm glowing fabric lampshade light gently bathes quiet cozy evening bedroom walls high overhead. Open aged watercolor pages sit softly at bottom left beside thick knitted blankets on the right. Cozy amber lamplight offsets gentle dusk shadows in a heartwarming vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.89,
-      0.67
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden bedside lamp casting warm amber glow on the left",
+        "caption": "warm glowing fabric bedside lampshade casting golden pools down quiet walls",
         "bbox": [
-          0.24,
-          0.06,
-          0.68,
-          0.28
-        ]
-      },
-      {
-        "caption": "open worn picture book resting across folded cotton blankets",
-        "bbox": [
-          0.56,
-          0.36,
-          0.88,
-          0.68
-        ]
-      },
-      {
-        "caption": "stacked novels and shadowed bookshelves along the right wall",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.72,
-          0.78,
           0.96
+        ]
+      },
+      {
+        "caption": "an aged open storybook revealing delicate watercolor fairy illustrations",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick knitted cream bed throw tucked cozily beside plump velvet cushions",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

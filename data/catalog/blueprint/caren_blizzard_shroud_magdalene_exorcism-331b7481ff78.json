@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_blizzard_shroud_magdalene_exorcism",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 209,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "caren_blizzard_shroud_magdalene_exorcism",
     "title": "卡莲 · 暴雪教会的赤红圣骸布",
@@ -81,28 +81,28 @@
       {
         "caption": "crimson shroud arc",
         "bbox": [
-          0.08,
-          0.06,
-          0.56,
-          0.92
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       },
       {
         "caption": "old church facade",
         "bbox": [
-          0.04,
+          0.2,
+          0.7,
           0.58,
-          0.52,
-          0.96
+          0.99
         ]
       },
       {
         "caption": "snow-covered steps",
         "bbox": [
-          0.66,
-          0.04,
-          0.96,
-          0.96
+          0.6,
+          0.7,
+          0.97,
+          0.99
         ]
       }
     ]

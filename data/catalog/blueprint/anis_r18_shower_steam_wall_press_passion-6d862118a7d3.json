@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_shower_steam_wall_press_passion",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1902,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "anis_r18_shower_steam_wall_press_passion",
     "characterId": "anis_nikke",
@@ -16,9 +16,9 @@
     "mood": "热气蒸腾",
     "lighting": "淋浴间柔和顶灯与透过水雾的朦胧折射",
     "timeOfDay": "夜晚",
-    "camera": "wide moody glass-and-tile shower composition capturing thick illuminated steam plumes and gleaming water droplets",
+    "camera": "竖构图平视略俯的柔焦浴室视角，借瓷砖线条与水汽制造垂直景深，色调温润含蓄",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "shower",
       "steam",
@@ -34,36 +34,39 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "modern shower room",
+      "seated",
       "tiled bench",
-      "leaning on wall",
-      "hand on tile",
-      "eyes half-closed",
-      "peaceful relief",
-      "looking up",
-      "thick steam",
-      "falling droplets",
+      "leaning back",
+      "head tilted up",
+      "closed eyes",
+      "peaceful expression",
+      "rising steam",
+      "warm mist",
+      "shower room",
+      "night",
+      "rain showerhead",
+      "brushed chrome",
+      "water droplets",
+      "stoneware tile",
       "frosted glass",
-      "slate wall tiles",
-      "steel fixtures",
-      "wet floor reflections",
-      "recessed spotlight",
-      "amber rays",
-      "charcoal shadows",
-      "curling vapor",
-      "minimalist bath",
-      "wide shot",
-      "moody lighting",
-      "soothing calm",
-      "intimate warmth",
-      "crisp moisture",
-      "atmospheric haze",
-      "night sanctuary",
+      "slate ledge",
+      "running water",
+      "tile seams",
+      "quiet spa",
+      "diffused amber glow",
+      "cool blue tile",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "misty atmosphere",
       "soft bokeh",
-      "quiet respite"
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "She rests leaning smoothly back against a cool frosted ceramic wall inside a modern private shower room veiled in billowing warm steam. Seated calmly on a tiled corner bench, she raises one hand lightly along the wet masonry while her head tilts back softly into rising warmth. Her peaceful eyes drift half-closed toward recessed golden ceiling beams filtering dramatically through glistening falling water droplets and curling mist. Dark slate wall slabs, frosted glass partitions, and brushed steel fixtures glow with soft amber reflections shimmering across wet floor tiles. The generous horizontal composition balances tactile steamy realism with quiet soothing intimacy and calm post-duty decompression.",
-    "animaCaption": "She sits quietly back against a damp slate-tiled wall inside a dimly lit modern shower chamber filled with luminous swirling steam. One palm presses softly against the misty stone while her relaxed face tilts upward slightly, eyes half-closed in serene warm relief. Overhead spotlights slice softly through shimmering falling droplets and thick drifting vapor clouds along frosted glass panels. Sleek metallic fixtures and pooled floor reflections glint with understated amber warmth against cool charcoal shadows. Framed widely inside the enclosed space, the atmospheric scene radiates quiet stillness, heavy moisture texture, and peaceful calm.",
+    "promptProse": "She rests quietly seated upon a warm tiled shower bench with her back braced comfortably against glossy ceramic wall tile, tilting her head gently upward with softly closed eyes to enjoy the soothing drifting steam. Above her, a brushed chrome rain showerhead spreads fine glistening mist softly through clouds of warm rising vapor. Cool frosted glass panels and tall vertical stoneware tile seams enclose both sides of the calm enclosed sanctuary. Lower down, a smooth slate tile bench glistens cleanly with running water beside the translucent lower corner of a frosted glass partition. Soft amber light filtering through vapor contrasts with cool pale blue tile reflections in a serene vertical candid shot with shallow depth of field.",
+    "animaCaption": "Resting peacefully seated on a smooth tiled bench inside a quiet steam-filled shower room, she leans back gently against warm tile. Her head tilts softly upward with gently closed eyes, breathing calmly amid fine warm mist. High above gleams a brushed chrome overhead showerhead releasing soft glistening droplets through dense curling steam. At the bottom edge sit glistening slate bench tiles beside a soft frosted glass partition panel. Diffused warm amber light balances cool pale blue tile reflections in a tranquil vertical frame with shallow focus.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -76,37 +79,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wet slate ceramic shower wall gleaming behind dense luminous steam clouds",
+        "caption": "brushed chrome overhead rain showerhead releasing fine glistening streams through warm steam",
         "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.72,
-          0.44
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "frosted glass shower partition catching warm amber overhead light streaks",
+        "caption": "smooth glazed slate tile ledge shimmering softly with clear running water",
         "bbox": [
-          0.04,
-          0.64,
-          0.84,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "smooth tiled corner bench glistening with fresh pools of water droplets",
+        "caption": "frosted glass partition panel catching diffused amber glow from outside",
         "bbox": [
-          0.64,
-          0.14,
-          0.96,
-          0.74
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

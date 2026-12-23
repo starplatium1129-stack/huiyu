@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_rain_shelter",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3083,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "angelina_arknights_rain_shelter",
     "characterId": "angelina_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在干燥石阶上，低头整理收进帆布包旁的雨伞",
     "timeOfDay": "雨天",
     "lighting": "阴雨天冷青色天光映照湿润路面，身后小店玻璃窗透出柔和暖光",
-    "camera": "略高角度四分之三宽幅构图，强调屋檐遮蔽与街道雨幕，宽画幅",
+    "camera": "竖构图微俯的屋檐街景取景，主体偏右留出左侧雨滴与石柱纵深，浅景深凸显湿润质感",
     "mood": "柔和、宁静且富有日常气息",
     "sceneTags": [
       "standing",
@@ -27,40 +27,44 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "She sits on a dry concrete curb beneath a narrow tiled street overhang, looking down as her fingers fasten the clasp of a damp folded umbrella resting beside an open canvas messenger bag. A small matte thermos bottle stands on the ledge next to a damp paper transit map folded into quarters. Everyday rainy-day clutter includes wind-blown cherry petals stuck to dark asphalt, scattered raindrops along the gutter, and a tiny brass keychain resting on the bag strap. To the left, warm cafe window glass glows softly behind potted ferns; to the right, slick city pavement curves past blurred streetlamps and glistening crosswalk stripes. Cool silver rainlight contrasts with gentle amber interior glow as fine drizzle falls beyond the eaves, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
-    "animaCaption": "She sits on a dry curb beneath a narrow street overhang, looking down while clasping a damp umbrella beside a canvas bag. A matte thermos bottle rests near a folded paper transit map. Wet petals, gutter ripples, and a brass keychain add quiet rainy-day detail. Warm storefront glass glows behind ferns on the left, while wet asphalt curves past streetlamps on the right. Cool rainlight contrasts with amber window glow as drizzle falls past the eaves, framed in an elevated wide shot.",
+    "promptProse": "She sits quietly upon a dry granite storefront step tucked beneath shelter, hands resting steadily on the folded frame of a damp umbrella beside her tote as she gazes thoughtfully downward. Overhead, a dark painted timber eave projects across the upper frame with steady silver droplets trailing softly off its edge. To the left, a quiet wet cobblestone street shimmers faintly with muted overcast light bouncing across shallow puddles. Lower down, the dry smooth granite step meets glistening wet pavement right where a compact clear umbrella leans neatly against the stone riser. Soft warm shop glow behind her balances cool slate rainy daylight in a peaceful vertical candid perspective with shallow depth of field.",
+    "animaCaption": "Seated calmly on dry granite steps beneath a narrow storefront eave, she pauses from the light rain falling just outside. With her head tilted down, she carefully tidies a neatly folded umbrella resting beside her hand on the stone. Above hangs a dark timber overhang glistening with slow beads of rain against cool misty sky tones. Along the left gleams a wet cobblestone lane, anchored below by the sharp line between dry steps and damp pavement. Subtle warm interior glow contrasts with cool slate rainfall light under gentle shallow depth of field.",
     "promptTokens": [
-      "sitting on curb",
+      "1girl",
+      "solo",
+      "seated",
+      "stone steps",
+      "sheltering from rain",
+      "folded umbrella",
       "looking down",
-      "off-camera gaze",
-      "street overhang",
-      "tiled eaves",
-      "damp umbrella",
-      "canvas messenger bag",
-      "thermos bottle",
-      "paper transit map",
-      "brass keychain",
-      "wet petals",
-      "dark asphalt",
-      "rain gutter",
-      "storefront window",
-      "potted ferns",
-      "crosswalk stripes",
-      "streetlamps",
-      "fine drizzle",
-      "cool rainlight",
-      "amber window glow",
-      "warm and cool contrast",
-      "quiet street",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "calm expression",
+      "quiet rest",
+      "dry step",
+      "street corner",
+      "rainy day",
+      "timber eave",
+      "raindrops",
+      "wet street",
+      "cobblestone",
+      "puddle reflections",
+      "granite step",
+      "clear umbrella",
+      "damp pavement",
+      "overcast sky",
+      "warm shop glow",
+      "cool slate rain",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "peaceful rain",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "rainy day mood"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +72,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open canvas messenger bag with folded damp umbrella",
+        "caption": "dark painted timber eave dripping steady silver beads of rain downward",
         "bbox": [
-          0.58,
-          0.5,
-          0.88,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "warmly lit storefront window with potted ferns",
+        "caption": "blurred wet cobblestone lane shimmering under pale overcast street reflections",
         "bbox": [
-          0.16,
-          0.04,
-          0.72,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "wet asphalt road glistening with blurred streetlamp reflections",
+        "caption": "compact clear vinyl umbrella leaning folded securely against dry granite steps",
         "bbox": [
-          0.54,
-          0.72,
-          0.94,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth dry stone step edge bordering dark glistening wet pavement below",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

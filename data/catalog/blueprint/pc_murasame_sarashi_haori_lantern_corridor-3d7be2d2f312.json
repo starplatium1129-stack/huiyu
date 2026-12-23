@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_murasame_sarashi_haori_lantern_corridor",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19033,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_murasame_sarashi_haori_lantern_corridor",
     "characterId": "murasame",
@@ -81,28 +81,28 @@
       {
         "caption": "paper lantern",
         "bbox": [
-          0.42,
-          0.42,
-          0.68,
-          0.6
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "wooden corridor",
         "bbox": [
-          0.56,
-          0.04,
-          0.96,
-          0.96
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glass wind chime",
         "bbox": [
-          0.08,
-          0.72,
-          0.28,
-          0.84
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

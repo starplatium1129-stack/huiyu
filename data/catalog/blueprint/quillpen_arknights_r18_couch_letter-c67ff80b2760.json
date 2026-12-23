@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_couch_letter",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 624,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚在柔软深色皮质沙发上，一手轻持微泛暖光的信纸静静阅读，另一手轻搭柔软沙发靠垫",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "wide moody lounge-booth shot bathed in amber sconce light across the dark leather couch and glowing paper",
+    "camera": "竖屏昏暗暖调抓拍，突出深色皮沙发与微光信纸层次",
     "category": "成人",
     "characterId": "quillpen_arknights",
     "coverageTags": [
@@ -26,38 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "grey_jacket_skirt",
-    "promptProse": "She reclines diagonally against the supple cushions of a deep leather sofa tucked inside a private lounge booth late at night. One hand raises a softly creased sheet of cream stationery tilted toward the amber wall sconce while her quiet fingers read slowly down each inked sentence. Her other hand settles lazily atop a dark plush pillow resting right beside her side along the smooth couch seat. A low glass cocktail table mirrors tiny distant amber dots and a half-full chilled tumbler left neatly near the corner. Her hushed downward gaze softens into faint wistful warmth inside the velvet coastal nightlife calm.",
+    "promptProse": "She reclines gracefully across a deep tufted leather couch, holding a softly illuminated sheet of letter paper quietly in one hand while resting her free palm gently along the cushion edge. High above, smooth dark lounge walls absorb faint golden amber ribbons drifting down from recessed wall fixtures. At the lower left, textured cream stationery glows softly under focused reading warmth amid subtle evening gloom. At the lower right, glossy espresso leather upholstery ripples cleanly with muted reflections across plush seat folds. Warm amber neon accents balance deep cool midnight shadows in a moody vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "private bar booth",
-      "late night",
-      "dark leather sofa",
-      "reclining diagonal pose",
-      "handwritten letter",
-      "cream stationery paper",
-      "amber wall sconce",
-      "velvet cushion",
-      "resting hand",
-      "glass cocktail table",
-      "chilled amber tumbler",
-      "shuttered lounge window",
-      "distant city glow",
-      "downward wistful gaze",
-      "hushed calm",
-      "intimate atmosphere",
-      "warm amber lighting",
-      "deep cool shadows",
-      "wide moody shot",
+      "1girl",
+      "solo",
+      "reclining",
+      "reading",
+      "holding letter",
+      "letter paper",
+      "looking down",
+      "calm",
+      "relaxed",
+      "indoor",
+      "lounge booth",
+      "bar",
+      "night",
+      "leather couch",
+      "tufted leather",
+      "amber light",
+      "neon glow",
+      "dark wall",
+      "espresso tone",
+      "warm paper",
+      "moody lighting",
+      "deep shadow",
+      "intimate",
+      "serene",
+      "cozy",
       "shallow depth of field",
-      "supple leather texture",
-      "nightlife serenity",
-      "soft rim light",
-      "golden paper glow",
-      "tranquil poise",
-      "subtle bokeh dots",
-      "velvet shadows",
-      "coastal lounge"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "leather_sofa",
@@ -72,39 +74,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "羽毛笔 · 包厢微醺",
-    "animaCaption": "Reclining comfortably across a plush dark leather sofa inside a dim private bar booth late at night, she pauses over a handwritten letter. Holding the crisp cream paper tilted softly into warm amber sconce light, she traces every quiet line with calm downward eyes. Her free hand rests gently along a dark velvet cushion beside a glossy glass table holding a chilled amber drink. Soft coastal city glow filters dimly through distant shuttered lounge panes behind her. The wide moody framing captures hushed velvet intimacy, warm amber shadows, and tranquil late-night poise.",
+    "animaCaption": "She leans lazily across a dark leather lounge sofa inside a private booth, holding a softly glowing folded letter carefully while resting her other hand against plush cushions. Muted warm amber wall lights gently trace sleek dark textured lounge surfaces high overhead. The luminous cream letter anchors bottom left beside deep tufted espresso leather on the right. Warm amber glow balances cool shadowy evening tones in an intimate vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "handwritten letter",
+        "caption": "textured dark lounge walls bathed softly in warm amber neon rim light",
         "bbox": [
-          0.4,
-          0.42,
-          0.62,
-          0.64
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "chilled drink glass",
+        "caption": "a softly illuminated cream folded letter catching warm golden glow",
         "bbox": [
-          0.64,
-          0.72,
-          0.86,
-          0.86
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "amber wall sconce",
+        "caption": "plush tufted espresso leather couch cushions gleaming subtly in dim dusk",
         "bbox": [
-          0.12,
-          0.08,
-          0.44,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_r18_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1677,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yanami_anna_r18_b8_04",
     "title": "八奈见杏菜 · 深夜被单间的安静失眠",
@@ -15,7 +15,7 @@
     "action": "斜倚被褥抱紧玩偶抱枕，目光呆呆望向床头空罐。",
     "timeOfDay": "night",
     "lighting": "暖橙色床头小夜灯柔和照亮乱糟糟的被角，与窗外深蓝夜色呼应",
-    "camera": "略高斜侧广角构图，保留生活气息浓郁的卧室桌面与窗帘",
+    "camera": "竖屏居中低光夜拍，冷蓝夜光与微弱暖影衬托可爱失眠感",
     "mood": "微酸、呆萌、带着深夜失眠的真实少女感",
     "sceneTags": [
       "self_control",
@@ -30,40 +30,42 @@
       "large_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She leans back sideways against bunched pale pillows on a lived-in bedroom bed late at night, hugging a plump round plush cushion close while looking away toward an empty soda can resting quietly on the bedside shelf. A glowing warm moon-shaped night lamp, a half-eaten box of biscuit sticks, and a folded paper memo rest neatly on the cluttered wooden nightstand. Crumpled soft blankets fold irregularly across the mattress edge, a stray hair clip sparkles near the pillow crease, and a small charging cable coils off the lower drawer. On the left corkboards pinned with instant photo strips hang beside hanging greenery, while patterned curtains frame muted blue streetlights outside in the right background. Soft amber night-lamp warmth contrasts with cool slate window shadows as faint curtains ripple softly, framed in a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She reclines idly amid soft rumpled bedding hugging a plush pillow tightly against herself, wide quiet eyes staring blankly sideways toward an empty drink can resting silently on the nightstand. High above, matte plaster walls wash gently in cool indigo moonlight drifting softly from an unseen bedroom window. Peaceful nocturnal shadows wrap smoothly around both margins creating hushed stillness. Along the lower edge, crumpled pale cotton folds meet sleek metallic aluminum catching dim silver reflections atop dark wood grain. Cool sleepless midnight blue balances subtle soft bedside shadow in a relatable vertical perspective with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
       "photo background",
-      "reclining",
-      "on bed",
-      "hugging cushion",
-      "looking away",
-      "off-camera gaze",
-      "bedroom bed",
-      "plush cushion",
-      "soft blanket",
-      "soda can",
-      "moon night lamp",
-      "biscuit box",
-      "paper memo",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom",
+      "late night",
+      "plush pillow",
+      "rumpled bedsheets",
+      "empty drink can",
       "wooden nightstand",
-      "hair clip",
-      "charging cable",
-      "corkboard",
-      "photo strips",
-      "hanging greenery",
-      "patterned curtains",
-      "streetlights",
-      "slate night blue",
-      "amber warmth",
-      "cool shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "lived-in bedroom"
+      "matte wall",
+      "moonlight glow",
+      "indigo shadow",
+      "reclining",
+      "hugging pillow",
+      "blank stare",
+      "looking away",
+      "sleepless mood",
+      "cool blue night",
+      "soft shadow",
+      "shallow depth of field",
+      "quiet bedroom",
+      "relatable calm",
+      "candid angle",
+      "cotton texture",
+      "aluminum gleam",
+      "late hours",
+      "peaceful stillness",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -79,39 +81,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She leans against bunched pillows hugging a plump plush cushion, looking toward an empty soda can. A moon-shaped night lamp, biscuit sticks, and a paper memo sit on the wooden nightstand. Crumpled soft blankets, a stray hair clip, and a coiled cable add casual clutter. A photo corkboard hangs left, while patterned curtains frame muted blue streetlights rightward. Warm amber night-lamp light meets cool blue window shadows across bedding in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans sleeplessly inside plush rumpled sheets late at night, hugging a soft stuffed cushion closely while gazing blankly sideways at an empty drink can on the nightstand. Dim matte walls catch faint indigo moonlight glowing peacefully overhead. Soft cotton folds and the gleaming aluminum can anchor the lower foreground cleanly. Cool nocturnal blues soften quiet late-night shadows inside this cozy silent sleeping room late at night in a serene vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing moon night lamp and empty soda can on nightstand",
+        "caption": "dim bedroom wall washed softly by cool blue midnight window glow",
         "bbox": [
-          0.48,
-          0.66,
-          0.82,
-          0.9
-        ]
-      },
-      {
-        "caption": "corkboard pinned with instant photo strips on wall",
-        "bbox": [
-          0.12,
+          0.01,
           0.04,
-          0.48,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "patterned curtains framing muted blue night streetlights",
+        "caption": "fluffy white plush pillow squeezed tightly near rumpled sheets",
         "bbox": [
-          0.09,
-          0.68,
-          0.56,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "empty aluminum drink can resting quietly on wooden nightstand",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

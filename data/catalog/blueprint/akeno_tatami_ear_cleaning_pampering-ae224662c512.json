@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_tatami_ear_cleaning_pampering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1289,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "akeno_tatami_ear_cleaning_pampering",
     "title": "姬岛朱乃 · 和室榻榻米的午后清香",
@@ -82,28 +82,28 @@
       {
         "caption": "open wooden shoji screens overlooking sunny moss garden",
         "bbox": [
-          0.02,
-          0.56,
-          0.62,
-          0.98
+          0.22,
+          0.66,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "low timber tea table with ceramic cups on tatami",
         "bbox": [
-          0.58,
-          0.04,
-          0.92,
-          0.34
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "plump woven floor cushion beside kneeling spot",
         "bbox": [
-          0.62,
-          0.28,
-          0.92,
-          0.62
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

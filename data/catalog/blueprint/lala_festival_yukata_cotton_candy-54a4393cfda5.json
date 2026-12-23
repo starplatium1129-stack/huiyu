@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lala_festival_yukata_cotton_candy",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1236,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在街边长凳上挥舞巨型云朵棉花糖并轻牵同伴手腕，眼里映满灯火笑容灿烂",
-    "camera": "lively wide festival angle framing glowing rows of crimson paper lanterns receding into glittering summer night stall bokeh",
+    "action": "欢快坐在街边木质长凳上，双手举起如云朵般蓬松的大棉花糖轻置胸前，眉眼弯弯望向满街摇曳的温暖灯火。",
+    "camera": "宽幅夜市侧景，红纸灯笼暖光与夏夜深青天幕形成鲜明对比，浅景深虚化游街摊位。",
     "category": "夏夜漫游",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -16,42 +16,42 @@
     "description": "红灯笼下的祭典长街上，菈菈左手牵着并肩的梨斗，右手举着巨大的棉花糖。暖橙灯火映着她的笑脸，爱心尾巴在身后欢快摇摆。",
     "id": "lala_festival_yukata_cotton_candy",
     "lighting": "漫天红灯笼洒下的浓郁暖橙火光与摊位彩灯的缤纷倒影",
-    "location": "挂满红灯笼的夏日祭典小吃长街",
+    "location": "挂满暖红灯笼的夏日祭典小吃长街",
     "mood": "纯真欢愉",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Along a glowing summer festival street lined with vibrant wooden food stalls, she perches enthusiastically on a low side bench right beside her companion. One hand raises a huge fluffy cloud of spun pastel cotton candy skyward while the other tugs joyfully at her companion's wrist in shared excitement. Her sparkling eyes and beaming laugh shine brightly toward the glowing stalls and overhead paper lanterns rather than glancing away. Strings of radiant crimson and amber lanterns stretch overhead beneath the deep indigo night sky as distant sparklers and warm stall smoke drift softly. The magical summer night pulses with joyful energy, nostalgic sweetness, and radiant warmth.",
+    "promptProse": "She perches joyfully along a slatted wooden festival bench beside the bustling promenade, holding a giant paper cone piled high with fluffy pink cotton candy steadily in both hands while beaming sideways toward glowing lantern garlands. Rows of crimson paper chochin lanterns sway softly overhead casting warm honeyed sheen across worn stone pavement. Timber food stall awnings and drifting wisps of sweet grill smoke weave seamlessly through lively evening depth behind her. Deep sapphire summer skies crown quiet rooftop eaves twinkling warmly along the festive lane. Warm lantern crimson contrasts cool midnight-blue sky tones in a candid wide framing with shallow depth of field.",
     "promptTokens": [
       "summer festival",
-      "nighttime",
-      "two people",
-      "seated on bench",
+      "night market",
+      "wooden bench",
+      "seated pose",
       "cotton candy",
-      "giant fluffy sweet",
-      "holding hands",
-      "red paper lanterns",
-      "glowing food stalls",
-      "wooden booths",
-      "festival smoke",
-      "indigo night sky",
-      "amber reflections",
-      "golden bokeh",
-      "stone lane",
-      "sparkling eyes",
-      "beaming laugh",
+      "both hands holding",
       "off-camera gaze",
-      "energetic mood",
-      "wide angle",
-      "lively celebration",
-      "warm glow",
-      "vibrant colors",
-      "nostalgic night",
-      "soft depth",
-      "crowded bokeh",
-      "sweet excitement",
-      "lantern string",
+      "looking sideways",
+      "radiant smile",
+      "red lanterns",
+      "chochin lights",
+      "stone pavement",
+      "wooden stalls",
+      "warm smoke",
+      "indigo sky",
+      "rooftop eaves",
+      "warm cool contrast",
+      "crimson glow",
+      "cool night blue",
+      "festive evening",
+      "joyful mood",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "soft bokeh",
+      "summer night",
+      "warm ambiance",
+      "high detail"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -71,6 +71,41 @@
       "Rito Yuuki",
       "yuuki rito"
     ],
-    "animaCaption": "Seated eagerly beside a glowing summer festival stall with a companion right at her side, she holds up an oversized fluffy cloud of pastel cotton candy. Laughing brightly with sparkling eyes, she lightly clasps her companion's hand while pointing playfully toward the glittering food stalls ahead. Rows of glowing red paper lanterns sway gently above timber booths serving shaved ice and sizzling festival snacks. Warm amber reflections wash across the stone lane against a rich midnight blue sky filled with distant golden bokeh. The vibrant night celebration feels joyous, nostalgic, and effortlessly lively."
+    "animaCaption": "She sits brightly on a warm wooden bench along a lively night festival street, cradling a huge cloud of fluffy pastel cotton candy steadily in both hands while smiling brightly toward swaying red lanterns. Golden lantern light illuminates aged paving slabs and rustic wooden vendor stalls fading softly into cheerful depth. Deep indigo summer night spreads quietly above glowing hanging eaves overhead. Warm vermilion glow balances cool twilight shadows inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a hanging crimson paper lantern softly glowing with warm golden candlelight",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a wooden shaved-ice stall sign board painted gently in bright pastel hues",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a string of festival wire garlands stretched high across dark midnight sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

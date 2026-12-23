@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_garden_herb_labels",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3299,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "murasame_sfw_garden_herb_labels",
     "characterId": "murasame",
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "terracotta seedling pots and clay mortar",
+        "caption": "terracotta seedling pots",
         "bbox": [
           0.48,
           0.64,

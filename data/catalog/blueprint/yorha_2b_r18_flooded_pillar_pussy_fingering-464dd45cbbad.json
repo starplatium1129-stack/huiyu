@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_r18_flooded_pillar_pussy_fingering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1122,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yorha_2b_r18_flooded_pillar_pussy_fingering",
     "title": "2B · 水没都市断柱的黄昏静伫",
@@ -19,7 +19,7 @@
     "action": "背靠断裂大理石巨柱屈膝坐于高出浅水的石台边缘，指尖轻点水面倒影静望远方废墟",
     "timeOfDay": "黄昏",
     "lighting": "血金暮日斜照水没废墟与湿润石面，深邃阴影藏于断柱背风处",
-    "camera": "微低斜侧角广景深抓拍，前景积水倒影与漂浮芦苇虚化",
+    "camera": "竖屏高断柱倒影抓拍，暮色水面镜面反射苍凉废墟美感",
     "mood": "苍凉孤寂、史诗静美",
     "sceneTags": [
       "masturbation",
@@ -31,80 +31,89 @@
       "mole_under_mouth",
       "heavy_blush"
     ],
-    "promptProse": "Resting her back steadily against a weathered broken marble column rising above shallow flooded ruins, she sits atop a dry stone ledge and watches quiet golden ripples drift across the mirror-like water. Long slender blades of flooded grass sway gently beside fallen architectural carvings and dark mossy rubble half submerged near her feet. Scattered drifting leaves, faint oil-slick rainbow swirls, and crumbling white plaster flakes collect calmly along the calm stone edge. To the left, sinking crimson sunlight blazes across endless submerged towers and broken overpass spans, while towering shadowed concrete ruins retreat silently into dusk haze on the right background. Fiery evening backlight clashes cleanly with cool slate water shadows in a candid low-angle shot.",
+    "promptProse": "She rests calmly leaning back against a massive fractured marble column with knees tucked softly atop a low stone ledge, dipping fingertips delicately into mirror-like floodwater while gazing peacefully away toward distant ruins. High above, luminous coral and lavender sunset clouds stretch grandly across pale fading twilight sky. To the left, weathered mossy marble grooves catch gentle golden rim light, balanced on the right by endless glassy shallow water reflecting submerged concrete arches. Along the bottom foreground, damp stone edges ripple delicately around her touching fingertips. Soft melancholic amber dusk offsets cool slate aquatic reflections in a poignant vertical framing with shallow depth of field.",
     "promptTokens": [
-      "flooded ruined city",
-      "leaning back against pillar",
-      "off-camera gaze",
-      "watching water ripples",
-      "broken marble column",
-      "dry mossy stone ledge",
-      "mirror-like flood water",
-      "swaying tall grass",
-      "fallen carved masonry",
-      "half-submerged rubble",
-      "drifting fallen leaves",
-      "submerged distant towers",
-      "broken concrete overpass",
-      "towering shadowed ruins",
-      "crimson sunset sky",
-      "dusk atmospheric haze",
-      "fiery evening backlight",
-      "cool slate water shadows",
-      "shimmering reflections",
-      "melancholic epic mood",
-      "quiet post-apocalyptic calm",
-      "candid low angle",
-      "shallow depth of field",
-      "weathered stone textures",
-      "cinematic wide composition",
-      "gentle breeze motion",
-      "poetic solitude",
-      "high contrast twilight",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
       "outdoors",
-      "evening"
+      "flooded ruins",
+      "sunset",
+      "broken marble column",
+      "shallow water",
+      "water ripples",
+      "mirror reflection",
+      "coral clouds",
+      "stone ledge",
+      "mossy ruin",
+      "distant arches",
+      "leaning back",
+      "touching water",
+      "looking away",
+      "melancholic calm",
+      "warm sunset glow",
+      "cool water blue",
+      "shallow depth of field",
+      "vast solitude",
+      "soft shimmer",
+      "candid framing",
+      "weathered stone",
+      "quiet twilight",
+      "poetic ruin",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She rests her back against a weathered marble pillar above shallow flooded ruins, sitting on a dry ledge while gazing out over calm rippling sunset water. Swaying flooded grass borders fallen carved masonry and mossy concrete rubble beside the edge. Floating leaves and crumbled plaster specks drift lightly across the glistening water surface. Crimson dusk glows brightly behind submerged distant skyscrapers on the left while dark concrete arches recede into haze on the right. Warm sunset backlight contrasts sharply with cool slate water reflections in a candid low angled frame.",
+    "animaCaption": "She sits quietly leaning against a broken marble column amidst a flooded ruined city at sunset, dipping fingertips lightly into serene shallow water while gazing far toward distant twilight silhouettes. Dramatic coral clouds glow brightly overhead, echoed softly across mirror-like floodwaters spanning the right margin. Wet mossy marble and low stone ledges ground the bottom edge cleanly. Poignant golden dusk balances cool watery blues across the flooded silent ruined cityscape in a melancholic vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.9,
-      0.65
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "weathered broken marble column covered faintly in moss behind stone ledge",
+        "caption": "glowing amber sunset clouds reflected across towering flooded ruins",
         "bbox": [
-          0.06,
-          0.04,
-          0.86,
-          0.3
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "mirror-like floodwater reflecting crimson dusk sky around fallen masonry",
+        "caption": "massive fractured marble column stained softly with moss",
         "bbox": [
-          0.58,
-          0.56,
-          0.92,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "submerged distant skyscraper ruins silhouetted in hazy evening glow",
+        "caption": "vast mirror-like shallow floodwater reflecting pale dusk horizon",
         "bbox": [
-          0.08,
-          0.62,
-          0.44,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth damp stone ledge barely rising above rippling water",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

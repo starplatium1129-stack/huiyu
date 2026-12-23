@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_inn_bed_morning_sun",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2046,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "inn_soft_nightgown",
@@ -12,47 +12,48 @@
     "title": "法琳 · 冒险者旅店的初醒呢喃",
     "category": "私密温存",
     "description": "小镇冒险者旅店的二楼木屋里，晨光透过厚麻窗帘柔和地漫入。法琳刚从睡梦中醒来，身上穿着宽松软绵的居家睡衣。她侧卧在羽毛被褥中，金发蓬松地散在枕头两旁，半睁着惺忪的金瞳，下意识地朝身旁的身影缩了缩，发出含糊可爱的轻软呢喃。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "晨光洒满的朴实木屋冒险者旅店客房",
     "action": "侧卧于蓬松白被间轻揉微醒睡眼，金发散落枕畔望向窗棂倾洒的晨光",
     "timeOfDay": "morning",
     "lighting": "gentle morning sunlight through linen curtains",
-    "camera": "soft warm eye-level three-quarter shot framed across the sunlit inn pillow",
+    "camera": "竖构图平视略俯，人物侧卧中景蓬松白被间，上方木梁与晨光窗棂留白，前景枕角虚化",
     "mood": "温存与明媚",
-    "promptProse": "Waking gently inside a rustic wooden inn room, she lies curled sideways deep within a fluffy quilt beside a plump cream pillow. One hand rises lazily to rub the corner of her drowsy eye while loose strands of warm hair spill softly across the woven linen. Bright morning sunlight slips past open timber shutters, lighting dancing dust specks and casting golden stripes across the log walls. A crude wooden bedside stool holds an earthenware water mug and folded leather map resting peacefully in the corner. Soft cream highlights and honeyed timber shadows create an inviting, sleepy sense of morning calm.",
+    "promptProse": "She lies gently on her side nestled into a puffy white duvet, rubbing one sleepy eye softly with her curled knuckles while gazing peacefully toward golden morning sunbeams crossing the room. Overhead, weathered pine ceiling beams meet slatted timber wall panels illuminated warmly by bright pale-gold dawn light. Dust motes drift quietly through crisp diagonal sunbeams cast from a rustic wooden casement window framing cool morning blue air. Below, rumpled cream cotton bedding spreads softly over a carved wooden bed frame beside a simple bedside stool. Warm butter-gold sunrise light contrasts delicately against cool pale-slate wall shadows in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "lying on side",
       "rubbing eye",
-      "sleepy expression",
+      "sleepy",
+      "looking away",
       "off-camera gaze",
-      "waking up",
+      "morning",
       "rustic inn",
-      "morning sunlight",
-      "fluffy quilt",
-      "linen pillow",
-      "open shutters",
-      "timber wall",
-      "dust motes",
-      "wooden stool",
-      "earthenware mug",
-      "folded map",
-      "warm honey light",
-      "golden stripes",
-      "soft shadows",
-      "cozy bedroom",
-      "three-quarter shot",
+      "wooden room",
+      "white duvet",
+      "cotton bedding",
+      "feather pillow",
+      "pine ceiling beam",
+      "wooden window",
+      "sunbeam",
+      "floating dust",
+      "carved bedframe",
+      "bedside stool",
+      "warm sunlight",
+      "cool shadows",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
       "shallow depth of field",
-      "peaceful morning",
-      "warm palette",
-      "inviting mood",
-      "natural grain",
-      "calm atmosphere",
-      "fantasy slice of life"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests sideways beneath a fluffy cream quilt inside a cozy rustic inn bedroom bathed in fresh morning sun. Still half asleep, she raises one hand to rub her eye lightly while soft hair fans carelessly across the linen pillow. Warm golden sunbeams pour through open wooden window shutters, glowing softly against rough timber walls and plank floors. A small earthenware mug sits peacefully atop a weathered bedside stool beside the rumpled bed edge. This gentle three-quarter perspective radiates unhurried comfort and bright morning warmth.",
+    "animaCaption": "A drowsy young woman lies on her side nestled inside a puffy white duvet in a rustic wooden inn room, lightly rubbing one eye as she watches morning sunbeams stream through the window. Pine ceiling beams glow softly overhead beside drifting sunlit dust motes. Rumpled cream bedding drapes over a carved wooden bed frame near a simple stool below. Warm golden morning light balances cool pale shadows in a candid vertical slightly high angle with shallow bokeh.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -67,37 +68,37 @@
       "close_up"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fluffy cream quilt and rumpled linen pillow",
+        "caption": "weathered pine ceiling beam catching warm golden morning sunbeams",
         "bbox": [
-          0.46,
-          0.02,
-          0.99,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "earthenware water mug on weathered wooden stool",
+        "caption": "soft creased feather pillow corner dusted in bright dawn light",
         "bbox": [
-          0.44,
-          0.72,
-          0.76,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open timber window shutters glowing with morning sun",
+        "caption": "simple rustic wooden bedside stool holding a clay water pitcher",
         "bbox": [
-          0.02,
-          0.02,
-          0.48,
-          0.34
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

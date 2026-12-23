@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_pantyhose_tear",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1851,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_miku_r18_pantyhose_tear",
     "characterId": "nakano_miku",
@@ -21,35 +21,38 @@
     "timeOfDay": "黄昏",
     "mood": "羞耻沉沦",
     "lighting": "窗外斜照的浓郁金红夕阳残阳",
-    "camera": "warm nostalgic side angle across rows of wooden desks bathed in low amber sunset shafts",
+    "camera": "vertical nostalgic classroom angle sweeping along rows of amber sunlit desks toward glowing dusk panes",
     "promptTokens": [
-      "photo background",
-      "empty classroom dusk",
-      "perched on wooden desk",
-      "tall school windows",
-      "golden amber sunset",
-      "both palms bracing desk",
-      "eyes gently closed",
-      "tilted chin profile",
-      "sheer fluttering curtains",
-      "rows of vacant desks",
-      "stacked wooden chairs",
-      "floating chalk dust",
-      "elongated dusk shadows",
-      "violet shadow pools",
-      "scuffed pale floorboards",
-      "side nostalgic angle",
-      "warm tangerine glow",
-      "quiet after-school mood",
-      "weathered desk grain",
-      "shallow depth of field",
-      "bittersweet sunset calm",
-      "breezy open window",
-      "backlit golden rim",
-      "chalkboard far wall",
+      "1girl",
+      "solo",
+      "sitting on desk",
+      "closed eyes",
+      "head tilted up",
+      "hands on desk",
+      "empty classroom",
+      "wooden desks",
+      "chalkboard",
+      "sliding windows",
+      "golden sunset",
+      "amber sunbeams",
+      "long shadows",
+      "scuffed floor",
+      "after school",
+      "quiet breeze",
+      "nostalgic atmosphere",
+      "warm orange light",
+      "cool slate shadows",
       "peaceful solitude",
-      "cinematic school interior",
-      "soft dusk haze"
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "dusk glow",
+      "serene moment",
+      "high school",
+      "calm mood"
     ],
     "sceneTags": [
       "classroom",
@@ -64,45 +67,54 @@
       "heavy_blush",
       "teary_eyes"
     ],
-    "promptProse": "She perches quietly on the polished corner of a wooden classroom desk as deep amber sunset pours through tall bank windows. Both palms brace softly beside her on the scarred desktop while she tilts her chin slightly upward, eyes gently closed against the warm breeze drifting inward. Fine golden dust motes swirl lazily across empty rows of desks and stacked chairs along the back wall. Long elongated shadows stretch cleanly across the pale scuffed floorboards, dividing the tranquil room into luminous tangerine and soft violet pools. Her hushed off-camera profile embodies the bittersweet calm of an empty schoolhouse at dusk.",
+    "promptProse": "She perches quietly sideways atop the edge of a window-side wooden desk, steadying her weight with both palms flat along the surface while tilting her face gently up with closed eyes to hear fading playground breezes. Above her, tall sliding glass windows catch brilliant burnt-orange sunset light streaming warmly across pale ceiling tiles. To her right, a wide dark chalkboard sits calmly behind neat rows of empty student desks lit along their corners. Down along the bottom, worn timber floorboards stretch neatly under long diagonal dusk shadows. Warm amber sunset radiance offsets cool slate classroom shadows in a nostalgic vertical candid angle with soft shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Inside an empty high-school classroom at golden sunset, she sits perched along the edge of a weathered wooden student desk near tall open windows. Both hands rest firmly on the tabletop behind her as she leans slightly back, eyes gently closed in quiet reflection. Warm orange sunlight washes over her cheek and sweeps diagonally across rows of vacant wooden desks and chairs. Sheer white curtains flutter lightly inward on the dusk breeze against a glowing horizon outside. Deep violet dusk shadows mingle with bright amber beams and floating chalk dust for a nostalgic cinematic mood.",
+    "animaCaption": "She sits calmly sideways on an empty wooden school desk near the window, steadying herself with both hands while closing her eyes to enjoy quiet dusk breezes outside. Wide sunset windows shine golden amber light brightly overhead. A dusty green chalkboard and aligned empty wooden desks recede softly along the right frame. Rich orange sunlight contrasts cool evening shadows in a serene vertical composition with softly blurred classroom depth. Fading orange rays linger gently across quiet rows of empty wooden student desks.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.9,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "weathered wooden student desk bathed in warm amber sunset",
+        "caption": "tall sliding classroom windows lit brightly by low amber sunset clouds",
         "bbox": [
-          0.54,
-          0.14,
-          0.96,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall classroom windows with fluttering sheer white curtains",
+        "caption": "green chalkboard dusted faintly with faded white chalk smudges",
         "bbox": [
-          0.02,
-          0.04,
-          0.66,
-          0.34
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "rows of vacant desks and chairs receding into violet shadows",
+        "caption": "aligned empty wooden student desks gleaming softly in golden dusk",
         "bbox": [
-          0.42,
           0.66,
-          0.92,
-          0.98
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed pale wooden classroom floor crossed by long evening shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

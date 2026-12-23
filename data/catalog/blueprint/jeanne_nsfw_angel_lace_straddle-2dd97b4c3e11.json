@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_angel_lace_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 240,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "jeanne_nsfw_angel_lace_straddle",
-    "title": "圣女贞德 · 白蕾丝的反客为主主控骑乘",
+    "title": "圣女贞德 · 烛光卧房的安静守夜",
     "category": "主控骑乘",
     "characterId": "jeanne_d_arc",
     "description": "贞德处于画面的绝对主控中心正面跨坐，纯白的蕾丝内衣褪下一侧，白色吊袜带把修长大腿勒出柔嫩的肉感。她双手撑在自己膝头主动起伏腰肢，饱满的双乳随着律动轻颤，粉嫩小穴毫无保留地对准镜头。头纱般的金发垂落，双眸泛着动人水光与微笑，居高临下守护着你。",
-    "location": "烛光卧室大床",
-    "action": "正面主控骑乘机位，白蕾丝半褪露双乳，双手撑膝主动律动，修长双腿吊袜带紧绷",
+    "location": "摇曳烛光环绕的古典木质卧房",
+    "action": "屈膝端坐在厚实织毯覆盖的床沿一侧，双手轻合在胸前祈祷，侧脸柔和凝望桌上暖色烛焰",
     "timeOfDay": "深夜",
     "lighting": "烛光暖焰摇曳，蕾丝与肌肤泛着柔和高光",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "平视宽画幅侧面取景，前景光晕虚化，浅景深",
     "mood": "温柔主控、圣女反差",
     "sceneTags": [
       "nsfw",
@@ -28,25 +28,44 @@
       "exposed_pussy",
       "white_thighhighs"
     ],
-    "promptProse": "Viewed from a low first-person angle on a candlelit bed, Jeanne sits astride her partner's waist with both hands resting firmly on her knees and her long hair cascading forward. Warm candlelight softens her affectionate downward smile and glistening happy tears.",
+    "promptProse": "She sits serene and upright on a cushioned velvet stool near a tall candlelit sideboard, folding her hands gently together while turning her calm gaze sideways toward a softly glowing wax taper. Thick handwoven tapestry runners drape smoothly across dark oak paneling beside carved gothic chairbacks. A small silver tray supports melted ivory candles, dried lavender sprigs, and a thick linen-bound journal. Through tall lancet glass behind her, cool silver starlight filters gently over misted garden hedges. Rich golden candlelight meets quiet sapphire night tones in a candid wide horizontal view with shallow depth of field.",
     "nsfwProse": "Her white lace corset and sheer silk robe are pulled open and down from her chest to bare her breasts, while white garter straps fasten tightly to her white thigh-high stockings in a cowgirl position.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "pov",
-      "straddling",
-      "hands on knees",
-      "looking down",
-      "smile",
-      "happy tears",
-      "bed",
-      "candlelight",
-      "from below",
-      "cowboy shot"
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "hands clasped",
+      "upright posture",
+      "looking away",
+      "side profile",
+      "serene expression",
+      "peaceful mood",
+      "velvet stool",
+      "oak sideboard",
+      "tapestry runner",
+      "wax candle",
+      "silver tray",
+      "lavender sprig",
+      "linen journal",
+      "gothic paneling",
+      "lancet window",
+      "moonlit glass",
+      "garden hedge",
+      "starlight",
+      "amber flame",
+      "sapphire shadow",
+      "warm cool contrast",
+      "quiet night",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -58,7 +77,7 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Straddling her partner on the candlelit bed with both hands braced on her own knees, she smiles gently down through happy tears while her white lace corset slips off her bare breasts above taut garter straps and white thigh-high stockings.",
+    "animaCaption": "Seated gracefully beside a dark oak sideboard, she folds her hands calmly together and directs a soft sideways glance toward a glowing wax candle flame. A woven tapestry runner, dried lavender sprigs, and a small silver candle tray enrich the quiet gothic wooden chamber. Silver moonlight seeps gently through tall narrow window panes framing dark garden hedges outside. Warm amber candle radiance balances crisp indigo night shadows in a wide horizontal photograph with gentle background blur.",
     "nsfwTokens": [
       "white lingerie",
       "lace corset",
@@ -69,6 +88,41 @@
       "sex",
       "cowgirl position",
       "blush"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver candle tray",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "dried lavender sprig",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall lancet window",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

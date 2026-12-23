@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_10",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 973,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单膝蹲坐在浅水捞鱼池边缘，一手轻举装有红色金鱼的透明水袋，另一手捏着湿润的纸网，眉眼弯弯地看向水袋",
     "adult": false,
@@ -81,28 +81,28 @@
       {
         "caption": "clear plastic bag holding bright red goldfish",
         "bbox": [
-          0.32,
+          0.18,
+          0.66,
           0.56,
-          0.48,
-          0.68
+          0.99
         ]
       },
       {
-        "caption": "glowing red and cream paper festival lanterns",
+        "caption": "glowing red",
         "bbox": [
-          0.06,
-          0.04,
-          0.24,
-          0.88
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       },
       {
         "caption": "wooden goldfish-scooping trough with ripples",
         "bbox": [
-          0.68,
-          0.14,
-          0.92,
-          0.62
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       }
     ]

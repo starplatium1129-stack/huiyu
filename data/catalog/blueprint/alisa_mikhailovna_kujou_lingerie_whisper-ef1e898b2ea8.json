@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "alisa_mikhailovna_kujou_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3250,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alisa_mikhailovna_kujou_lingerie_whisper",
     "characterId": "alisa_mikhailovna_kujou",
-    "title": "艾莉莎 · 阳台微风中的俄语呢喃",
+    "title": "艾莉莎 · 阳台微风中的窗畔呢喃",
     "category": "私密内衣",
-    "action": "抱着双膝坐在卧室落地窗前的羊毛垫上，下巴搁在膝头，银发顺着睡裙边沿垂落，脸红如苹果地用极低的声音用俄语偷偷吐露心声",
+    "action": "抱着双膝蜷坐在落地窗前的厚羊毛垫上，下巴轻搁在膝头，脸颊微红地侧首轻声望向窗外静谧夜色",
     "location": "高级公寓独立卧室的夜景落地窗边",
     "timeOfDay": "午夜",
     "lighting": "落地窗外东京繁华灯海的远景冷光，与室内床头淡天蓝色柔光相映成趣",
-    "camera": "柔和近景微俯角，将少女娇羞通红的侧颜与夜景深度融合",
+    "camera": "竖幅微俯构图，浅景深虚化玻璃窗棂与远方城市光晕，冷蓝夜色与室内暖灯柔美对比",
     "mood": "极度娇羞、欲盖弥彰的傲娇与深藏的情愫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "公寓高层的寂静深夜。艾莉莎穿着银白与天蓝蕾丝拼接的真丝吊带裙，独自抱着双膝蜷坐在落地窗前的羊毛垫上。夜风透过微敞的窗缝吹乱银白长发，她把下巴深埋在膝头，脸颊滚烫通红，用只有自己能听懂的俄语飞快地自言自语——「……Я люблю тебя（我喜欢你）……笨蛋政近，反正你也听不懂，我才不会当面说第二次呢……」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,30 +37,88 @@
       "tsundere_pure"
     ],
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "solo",
+      "seated",
       "hugging knees",
-      "chin on knees",
-      "sky blue silk slip",
-      "lace trim",
-      "lingerie",
-      "bare shoulders",
-      "sheepskin rug",
-      "floor-to-ceiling window",
-      "city lights",
-      "heavy blush",
+      "wool cushion",
+      "chin on arms",
+      "soft blush",
       "looking away",
-      "midnight",
-      "soft lighting",
-      "high angle",
-      "three-quarter view"
+      "floor window",
+      "night sky",
+      "dark mullions",
+      "linen curtains",
+      "ash floorboards",
+      "indigo night",
+      "warm interior",
+      "quiet confession",
+      "tender mood",
+      "soft bokeh",
+      "city glow",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "gentle contrast",
+      "clean textures",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful night",
+      "cozy atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Alisa Mikhailovna Kujou sitting curled up upon a white sheepskin floor mat beside a panoramic city-view window late at night. She wears a delicate sky-blue and frosty lace silk chemise. Resting her chin bashfully upon drawn-up knees as her silver locks spill around her, she murmurs affectionate secrets in Russian with glowing ruby-red cheeks in the shimmering nocturnal panorama.",
-    "animaCaption": "Tucked on a sheepskin rug by the tall apartment window in an ice-blue lace silk slip, she rests her chin on her knees with crimson cheeks. Midnight city lights shimmer behind her softly lit silver hair.",
+    "promptProse": "She sits softly hugging both knees close on a plush cream wool floor cushion, resting her chin comfortably atop her crossed forearms while turning her blushing face gently aside toward the quiet starlit window. High above, tall dark aluminum window mullions frame sweeping indigo night skies tinted with faint horizon glow. Heavy neutral linen curtain folds gather neatly along the far left and right margins, catching faint ambient room warmth. Across the bottom edge, smooth pale ash floorboards meet the soft rounded fringe of the plush woven mat. Cool nocturnal indigo reflections soften warmly against dim ivory interior lamplight in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits curled comfortably hugging her knees on a thick wool window cushion, resting her chin softly on her folded arms while turning her slightly flushed face off toward the night glass. Overhead, slender dark mullions frame a vast deep-blue evening sky. Soft gathered linen curtains flank both left and right edges. Smooth pale ash floorboards anchor the lower edge. Cool twilight blue contrasts subtly with gentle warm room lamp glow in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "bare thighs",
       "collarbone"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark window mullion frame",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "gathered soft linen curtain",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "draped pale bedroom curtain",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth pale ash floorboard",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

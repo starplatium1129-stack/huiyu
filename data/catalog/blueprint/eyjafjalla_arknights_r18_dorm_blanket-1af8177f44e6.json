@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_dorm_blanket",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 553,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "蜷坐在宿舍床角，柔软薄毯搭在身旁，低眸望向抱枕与床头暖光",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高斜侧广角抓拍，前景书架角落微虚，氛围温馨细腻",
+    "camera": "竖构图平视略俯，人物蜷坐中景床角薄毯旁，上方串灯与木架留白，底部抱枕虚化",
     "category": "成人",
     "characterId": "eyjafjalla_arknights",
     "coverageTags": [
@@ -37,38 +37,40 @@
       "white socks"
     ],
     "outfitId": "soft_nightdress",
-    "promptProse": "She curls comfortably into the corner of a cozy dormitory bed, pulling a soft knitted blanket loosely across her lap and hugging a round cushion while looking down toward a tiny warm nightlight. Neat pastel pillows and a stacked fleece throw nestle beside the plain white wall behind her shoulders. Lived-in student clutter includes a small wooden clip-on shelf holding paperbacks, a ceramic mug with a tea bag string, and a framed postcard taped gently above the pillow. On the left soft indigo shadows drape over a compact study desk corner, while to the right dark blinds cover a window dotted with faint distant lights. Golden low-angle lamp light contrasts smoothly against cool room gloom as faint steam drifts from the mug in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She curls softly into the cozy corner of a tidy dorm bed with a lightweight woven throw resting beside her knees, looking gently downward toward a plush cushion illuminated by warm bedside light. Above her, pale matte wall space glows beneath a delicate string of warm micro-bulbs draped beside a compact timber wall shelf. Soft dusk shadows pool quietly along the plaster corner framing a peaceful restful retreat from the cool night outside. Below, rumpled cotton pillowcases tuck neatly beside a small ceramic nightlight sitting firmly on a bedside ledge. Warm golden nightlight balances cool lavender-blue room shadow in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
-      "curling on bed",
-      "hugging cushion",
+      "1girl",
+      "solo",
+      "curled up",
+      "sitting",
       "looking down",
-      "gazing aside",
-      "cozy dorm bed",
-      "soft knitted blanket",
-      "round cushion",
-      "pastel pillows",
-      "folded fleece throw",
-      "warm nightlight",
-      "clip-on shelf",
-      "paperback books",
-      "ceramic tea mug",
-      "taped postcard",
-      "study desk corner",
-      "dark window blinds",
-      "distant lights",
-      "golden lamp glow",
-      "indigo shadows",
-      "faint steam",
-      "lived-in bedroom",
-      "warm comforting mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "off-camera gaze",
+      "gentle expression",
+      "sleepy mood",
+      "cozy dorm",
+      "bed corner",
+      "woven throw",
+      "plush cushion",
+      "cotton pillow",
+      "string lights",
+      "timber shelf",
+      "ceramic nightlight",
+      "plaster wall",
       "night",
-      "photo background"
+      "indoor lighting",
+      "warm golden glow",
+      "cool lavender shadow",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "peaceful atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dorm",
@@ -79,40 +81,40 @@
     ],
     "timeOfDay": "夜晚",
     "title": "艾雅法拉 · 宿舍角落的薄毯暖眠",
-    "animaCaption": "She curls gently in the corner of a cozy dorm bed, resting beneath a soft knitted blanket while hugging a round cushion and looking toward a small warm nightlight. Pastel pillows and a folded throw line the white wall. Everyday details include a clip-on shelf of paperback books, a ceramic tea mug, and a taped postcard. Dim shadows fall over a study desk on the left, while dark blinds hush the window on the right. Warm golden nightlight softens cool indigo shadows as faint steam rises in a slightly elevated candid wide shot.",
+    "animaCaption": "A peaceful young woman curls into the cozy corner of a dorm bed at night, a woven throw resting softly beside her as she gazes downward toward a plush cushion bathed in warm light. Tiny warm string lights and a timber shelf decorate the pale wall above. Soft cotton pillows tuck beside a small glowing nightlight along the lower edge. Warm golden glow balances cool lavender night shadow in a candid vertical slightly high angle with shallow bokeh.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.26,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "clip-on wooden shelf with paperback books",
+        "caption": "delicate warm string lights draped loosely below compact wood shelf",
         "bbox": [
-          0.14,
-          0.68,
-          0.5,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "compact study desk corner in dim shadow",
+        "caption": "soft woven knit throw folded carelessly against mattress corner",
         "bbox": [
-          0.46,
-          0.02,
-          0.92,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "small warm nightlight and ceramic tea mug",
+        "caption": "small ceramic bedside nightlight radiating soft warm amber glow",
         "bbox": [
-          0.62,
-          0.68,
-          0.9,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

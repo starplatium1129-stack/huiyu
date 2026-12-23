@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3380,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kita_ikuyo_lingerie_whisper",
     "characterId": "kita_ikuyo",
@@ -14,7 +14,7 @@
     "location": "温馨明亮的卧室，木吉他斜倚墙角与米白羊毛地毯间",
     "timeOfDay": "清晨旭日初升",
     "lighting": "清晨金黄色阳光斜铺过窗户与地毯，整体明亮通透且层次柔和",
-    "camera": "微俯三分之二侧角广角构图，前景自然虚化散落的乐谱边缘",
+    "camera": "微俯三分之二竖屏抓拍，前景自然虚化散落的乐谱边缘，浅景深",
     "mood": "明亮、青春、温暖而充满活力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "清晨旭日初升的温馨卧室里，温暖阳光跳跃在米白地毯上，她盘腿坐在毛绒地毯中央环抱着柔软靠垫，低头望着散开的乐谱轻轻微笑。",
     "outfitId": "peach_knit_camisole_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,40 +43,41 @@
       "looking_up"
     ],
     "promptTokens": [
-      "sitting cross-legged",
-      "hugging cushion",
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "hugging",
+      "bear cushion",
+      "plush",
       "looking down",
-      "gentle smile",
-      "averted gaze",
-      "cream wool rug",
       "sheet music",
+      "guitar",
       "acoustic guitar",
-      "guitar stand",
-      "folded linen cloth",
-      "guitar picks",
-      "pencil case",
-      "tea mug",
-      "headphone cables",
-      "white shelf",
-      "potted succulents",
-      "framed polaroids",
-      "open curtains",
-      "wooden floor",
-      "tidy bed",
-      "golden morning sun",
-      "airy shadows",
-      "curtain fluttering",
+      "bedroom",
+      "rug",
+      "wool rug",
       "morning",
+      "sunlight",
+      "bright",
+      "cozy",
+      "music",
+      "practice",
+      "indoor",
+      "warm lighting",
+      "cool shadows",
+      "soft light",
+      "cheerful",
+      "shallow depth of field",
+      "natural light",
+      "candid",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "warm tones"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged on a plush cream wool rug inside a sunlit bedroom, hugging a plush bear cushion and looking down at spread sheet music. Nearby rest an acoustic wooden guitar on a stand and a folded pastel cloth. Clutter includes guitar picks, a pencil case, a tea mug, and coiled headphone cables. To the left stands a low white bedside shelf holding small potted succulents and framed Polaroids, to the right sunny open curtains allow crisp morning rays to stream across the wooden floor, and a neatly made bed fades into the background. Bright golden sunlight contrasts gently with airy pale shadows as sheer curtain edges flutter in the breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She sits cross-legged on a plush cream rug, hugging a soft bear cushion while looking down at open sheet music. An acoustic guitar on a stand and a folded pastel cloth rest in the midground. Clutter includes guitar picks, a pencil case, a tea mug, and tangled headphones. A white shelf with succulents sits on the left, sunlit curtains billow on the right, and a tidy bed sits behind her. Crisp golden sunbeams brighten airy shadows as curtains sway lightly, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She sits cross-legged upon the thick cream wool rug hugging a soft pale bear cushion while looking downward toward open sheet music pages. Above her, bright sunlit cream wallpaper rises neatly beneath a small framed poster bathed in clear morning glow. Along the right edge, a glossy sunburst acoustic guitar rests steadily upright against the smooth wooden baseboard corner. Down across the lower floor, crisp penciled sheet music pages scatter loosely across plush ivory carpet fibers. Cheerful honeyed morning sunshine softens gentle neutral room shadows in a cozy vertical portrait with shallow depth of field.",
+    "animaCaption": "She sits comfortably cross-legged on the fluffy rug hugging a cute bear pillow while studying scattered music sheets below. Sunlit pale walls climb neatly toward the bright ceiling above her cozy practice spot. An acoustic wooden guitar leans calmly along the right baseboard while penciled score sheets fan across the textured rug along the bottom. Warm morning light balances soft cool shadows in a sweet vertical frame with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "nsfwTokens": [
       "pink camisole",
       "knit top",
@@ -88,37 +89,46 @@
     "nsfwProse": "She wears a sweet peach-pink ribbed knit camisole trimmed with dainty scalloped ruffles along the neckline and hem, paired with matching ruffled sleep boy-shorts.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.72
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "an acoustic wooden guitar leaning against a padded stand",
+        "caption": "bright morning sunlight washing softly over pale bedroom wallpaper",
         "bbox": [
-          0.2,
-          0.04,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "wooden acoustic guitar leaning upright against smooth wall corner",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "compact dark fabric guitar pick pouch resting on baseboard",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scattered white sheet music pages across plush cream wool rug",
+        "bbox": [
           0.88,
-          0.25
-        ]
-      },
-      {
-        "caption": "scattered sheets of guitar music and colored picks on a cream rug",
-        "bbox": [
-          0.68,
-          0.3,
-          0.94,
-          0.68
-        ]
-      },
-      {
-        "caption": "open bedroom windows with sunlit sheer curtains swaying in the breeze",
-        "bbox": [
-          0.05,
-          0.74,
-          0.76,
-          0.98
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

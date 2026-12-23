@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3504,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arihara_nanami_lingerie_whisper",
     "characterId": "arihara_nanami",
@@ -14,7 +14,7 @@
     "location": "温馨公寓玄关走廊房门前",
     "timeOfDay": "睡前深夜",
     "lighting": "公寓走廊温暖的吸顶灯暖光，在粉色珊瑚绒睡衣的毛绒质感上打出蓬松可爱的微光",
-    "camera": "low hallway wide shot aligned along the warm wooden floorboard corridor, soft golden doorway crack light illuminating the steaming tea",
+    "camera": "竖构图平视略俯的门前走廊视角，凸显上方壁灯与下方木托盘层次，浅景深",
     "mood": "甜美狡黠、家庭温情与秘密特工的灵动亲昵",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜深的在原家公寓。在原七海洗漱完毕，换上了带猫爪刺绣的粉白珊瑚绒连帽睡衣套。她端着冒着香气的红茶托盘，用软绵绵的拖鞋踢开兄长的房门。猫耳兜帽歪向一侧，短发在灯下显得格外柔顺。她探进半个身子，笑盈盈地眨着眼——「欧尼酱，这么晚了还在忙吗？再不喝红茶就要凉了哦……要是感动的话，明天晚饭的洗碗工作就全包给你啦～」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,74 +42,76 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "apartment hallway",
-      "late night",
+      "1girl",
+      "solo",
       "crouching",
-      "closed wooden door",
-      "wooden tray",
-      "two steaming mugs",
-      "black tea",
-      "cookie dish",
-      "knocking on door",
-      "rising steam",
-      "wood floorboards",
-      "ceiling lamp",
-      "warm cream light",
-      "clean corridor",
+      "apartment door",
+      "knocking door",
+      "serving tray",
+      "steaming teapot",
       "cheeky smile",
-      "clever expression",
+      "looking away",
       "off-camera gaze",
-      "playful mood",
-      "low-angle",
-      "wide shot",
-      "soft shadows",
-      "intimate warmth",
-      "cozy visit",
-      "domestic calm",
-      "depth of field",
-      "modern interior",
-      "subtle glow",
-      "midnight snack",
+      "home corridor",
+      "late night",
+      "wall sconce",
+      "door molding",
+      "oak door",
+      "painted plaster",
+      "baseboard",
+      "ash floorboards",
+      "door threshold",
+      "midnight tea",
+      "cozy hallway",
+      "warm amber glow",
+      "cool evening shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "playful charm",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Late at night outside a closed bedroom door in a quiet apartment corridor, she crouches playfully on the polished wooden floorboards with a small lacquer tray balanced carefully in one hand. Two ceramic mugs steaming softly with fragrant midnight black tea sit alongside a tiny dish of butter cookies. With her free knuckles tapping lightly near the lower wooden door panel, she flashes a clever, affectionate smirk glancing toward the door gap off-camera. Warm overhead hallway sconces spill mellow cream light over the pale wallpaper, neatly aligned entryway wall frame, and soft floor shadow. The cozy late-night visit feels lively, intimate, and gently mischievous.",
-    "animaCaption": "Crouched neatly on the wood plank floor outside a quiet apartment room door at night, she balances a small wooden tray holding two steaming cups of hot tea. Raising one knuckle lightly toward the closed door panel, she wears a cheeky, endearing smile aimed toward the warm doorway gap. Fragrant curls of white steam drift into the soft ceiling lamp glow above the small porcelain saucer of cookies. Warm shadows lengthen softly down the clean modern corridor behind her silhouette. The playful midnight moment radiates cozy domestic mischief and affectionate warmth.",
+    "promptProse": "She crouches playfully near the wooden apartment door, keeping one steady hand braced gently on a pale serving tray holding hot tea while lifting the other hand lightly to tap the painted wood with a cheeky sweet smile. Above her, a warm hallway wall sconce radiates golden pools downward across crisp vertical door paneling and matte painted plaster. Clean baseboards and shadowed doorway framing bracket both vertical edges of the cozy residential corridor. Lower down, the light wooden tray rests solidly atop polished ash floorboards right beside the neat raised doorway threshold. Warm amber corridor light balances cool dusk stairwell shadows in a charming vertical candid angle with shallow depth of field.",
+    "animaCaption": "Crouched playfully beside a wooden apartment door late at night, she balances a pale serving tray holding steaming tea. One hand lightly taps the painted panel while a sly, sweet smile lights her face as she glances upward off-camera. Above glows a warm hallway wall sconce washing oak molding and matte plaster in soft golden light. Below sit the sturdy wooden tea tray and polished ash floorboards meeting the crisp doorway threshold. Honeyed corridor warmth contrasts nicely with cool evening shadows under shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.9,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden tea tray",
+        "caption": "warm hallway wall sconce illuminating painted oak apartment door molding",
         "bbox": [
-          0.54,
-          0.44,
-          0.74,
-          0.72
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "closed wooden door",
+        "caption": "light wooden serving tray holding a steaming teapot resting solidly on flooring",
         "bbox": [
-          0.04,
-          0.04,
-          0.94,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "cookie saucer",
+        "caption": "warm polished ash floorboards meeting a clean low doorway threshold",
         "bbox": [
-          0.56,
-          0.56,
-          0.68,
-          0.68
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

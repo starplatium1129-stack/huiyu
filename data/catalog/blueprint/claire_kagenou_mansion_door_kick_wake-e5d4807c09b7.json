@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_mansion_door_kick_wake",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2558,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "claire_kagenou_mansion_door_kick_wake",
     "title": "克莱尔 · 宅邸清晨的破门催促",
@@ -15,78 +15,90 @@
     "action": "前倾倚在敞开的木门框边，一手推着厚重门板，视线斜向屋内晨光洒满的桌面",
     "timeOfDay": "早晨",
     "lighting": "清亮金白晨光自屋内窗台倾泻而出，驱散走廊原有的凉意与长影",
-    "camera": "略高的侧面四分之三广角构图，串联明亮卧室与幽深走廊",
+    "camera": "竖构图左侧主体留出右侧晨光走廊与室内桌面纵深",
     "mood": "爽利、活跃、姐弟日常",
-    "promptProse": "She leans energetically against the open edge of a heavy country-mansion bedroom door, one hand planted firmly on the painted timber panel while looking sideways into the sunlit room toward a messy desk. Sunlight streaming across hardwood planks, a swaying sheer curtain, and a brass door latch anchor the foreground and midground. Morning clutter inside includes scattered parchment sheets, a tilted ceramic mug, and a folded soft blanket hanging near the bed edge. Panelled corridor walls line the left side, an open wooden bookshelf fills the right room corner, and golden morning meadows glow through the bright bedroom window behind. Crisp sunrise light slices brightly across dusty corridor air while breeze lifts white curtain hems, seen from a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She leans briskly forward against an open heavy timber doorway, pressing one palm firmly against the carved door panel while her bright morning gaze slants cleanly into the sunlit bedroom table beyond. Overhead, clean pale stucco hallway ceilings reflect crisp early golden sunbeams slanting steeply through open upper transoms. Along the right edge, soft white curtains ripple gently beside a sunlit corner bookshelf receding neatly into airy warmth. Below the thick timber threshold, bright morning rectangles illuminate rustic pine floorboards extending down to the bottom margin. Warm golden sunrise beams balance cool crisp shaded doorway wood at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "leaning on doorframe",
-      "pushing door open",
-      "looking away",
-      "wooden hallway",
-      "open bedroom door",
-      "brass latch",
-      "hardwood floor",
-      "sheer curtain",
-      "messy desk",
-      "scattered papers",
-      "ceramic mug",
-      "folded blanket",
-      "bookshelf",
-      "meadow window",
-      "country mansion",
-      "bright sunrise",
-      "cool hallway shadow",
-      "sunbeam dust",
-      "morning energy",
-      "lively moment",
-      "rustic wood",
-      "breezy room",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "architectural backdrop"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on doorway",
+      "pushing wooden door",
+      "palm on door",
+      "forward lean",
+      "off-camera gaze",
+      "looking inside",
+      "morning sunlight",
+      "mansion hallway",
+      "stucco ceiling",
+      "transom light",
+      "white curtains",
+      "corner bookshelf",
+      "pine floorboards",
+      "wooden threshold",
+      "warm sunrise beams",
+      "cool door shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "right open space",
+      "energetic morning",
+      "crisp daylight",
+      "country estate",
+      "natural wood",
+      "airy warmth",
+      "clean framing"
     ],
-    "animaCaption": "She leans energetically against an open painted oak bedroom door, looking sideways into the room toward a cluttered sunlit wooden desk. Streaming morning sunlight, a swaying sheer curtain, and a brass latch anchor the midground. Inside clutter includes scattered parchment papers, a tilted ceramic mug, and a folded soft blanket near the bed edge. Panelled corridor walls border the left, an open wooden bookshelf sits right, and bright green meadows glow beyond the window. Crisp morning rays cut cleanly into cool hallway shadows, in a candid wide shot.",
+    "animaCaption": "Leaning forward at an open heavy wooden doorway, she pushes the carved panel with one palm while glancing sharply into the bright sunlit room ahead. Above, bright crisp early morning sunbeams sweep across pale stucco ceiling trim. On the right margin, soft curtains sway beside a quiet corner bookshelf above sunlit pine planks. Warm golden daylight contrasts cleanly with cool doorway shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "heavy painted oak bedroom door swung wide into sunlit room",
+        "caption": "pale stucco hallway ceiling lit by slanted golden transom morning beams",
         "bbox": [
-          0.1,
-          0.04,
-          0.88,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sunlit wooden corner desk piled with parchment sheets and mug",
+        "caption": "light airy white cotton curtain swaying gently along the right doorway",
         "bbox": [
-          0.46,
+          0.21,
+          0.72,
           0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "low timber corner bookshelf softened neatly in bright room light",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.94
+          0.99
         ]
       },
       {
-        "caption": "bright bedroom window framing green morning meadows and curtain",
+        "caption": "rustic pine floorboards illuminated by bright morning light rectangles",
         "bbox": [
-          0.08,
-          0.64,
-          0.44,
-          0.92
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

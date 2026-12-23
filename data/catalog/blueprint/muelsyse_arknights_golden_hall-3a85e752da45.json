@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_golden_hall",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2885,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "muelsyse_arknights_golden_hall",
     "characterId": "muelsyse_arknights",
@@ -13,10 +13,10 @@
     "category": "亲密时刻",
     "description": "夜晚的金色大厅灯火辉煌，巨大水晶吊灯流光溢彩，她轻倚在汉白玉栏杆旁微偏头，手持细长香槟杯轻晃，目光含笑望向远处舞池光影。",
     "location": "夜晚灯火辉煌的金色大厅露台栏杆旁",
-    "action": "轻盈斜倚在大理石栏杆边，一手轻托水晶高脚杯，另一手轻搭栏面，侧首微笑着望向喧嚣华丽的舞池方向",
+    "action": "轻盈斜倚在大理石栏杆边，一手轻托水晶高脚杯，另一手轻搭栏面，侧首微笑着望向喧嚣华丽的舞池方向。",
     "timeOfDay": "夜晚",
     "lighting": "璀璨暖金吊灯与烛台映亮大理石柱与抛光地板，折射出梦幻般的柔焦光斑",
-    "camera": "略微抬高的四分之三角度广角，前景香槟塔与宏伟穹顶纵深尽展",
+    "camera": "竖构图略低斜侧角度，前景香槟塔与宏伟金色穹顶纵深尽展",
     "mood": "华丽、灵动、带着微醺俏皮的宴会松弛感",
     "sceneTags": [
       "holding skirt",
@@ -28,40 +28,42 @@
       "night",
       "medium shot"
     ],
-    "promptProse": "She leans lightly against the polished marble balustrade overlooking the grand golden ballroom, holding a slender crystal flute by its stem while looking away across the sparkling dance floor. Tiered champagne glasses shimmer beside tall gilded candelabra and overflowing white floral arrangements along the buffet ledge. Scattered faint gold confetti specks, folded embossed napkins, and a resting silver tasting spoon accent the smooth stone rim. On the left, towering Corinthian pillars soar toward vaulted gilded fresco ceilings; on the right, arched ballroom galleries glow warmly beneath dazzling crystal chandeliers trailing soft bokeh lights. Radiant golden reflections bounce vividly across mirrored flooring as distant shimmering curtains drift subtly in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
-    "animaCaption": "She leans against the marble balustrade overlooking the golden ballroom, holding a crystal flute while looking away at the dance floor. Tiered champagne glasses shimmer beside gilded candelabra and white flowers. Gold confetti, embossed napkins, and a silver spoon rest on the rim. Towering pillars rise on the left, while arched galleries glow under crystal chandeliers on the right. Warm golden reflections shimmer softly in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She leans lightly against the polished cream marble balcony balustrade overlooking the gala floor, cradling a delicate crystal stem glass calmly in one hand while resting her other hand softly on the stone rail as she turns smiling toward the warm ballroom glow. High above, a soaring gilded coffered dome arches magnificently over glittering crystal chandeliers pouring warm golden radiance into the grand hall. Along the left side, towering fluted marble columns frame ornate velvet drapes catching rich amber uplights beside recessed wall sconces. To the right flank, sparkling stacked crystal glasses gleam delicately along a gilded rail edge overlooking the softly blurred ballroom crowd below. Warm dazzling chandelier gold contrasts gracefully with deep velvet burgundy shadows, captured vertically from a slightly low candid angle with shallow depth of field.",
+    "animaCaption": "Resting gracefully beside a carved marble terrace balustrade above a grand evening ball, she gently cradles a crystal glass while smiling sideways toward the illuminated dance floor. A soaring gilded dome and sparkling crystal chandelier fill the majestic upper frame. Fluted marble columns rise along the left opposite glowing crystal glassware on the right over pale marble tiles. Brilliant golden chandelier radiance contrasts richly with deep velvet shadows in a vertical candid shot with gentle ambient bokeh and shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "leaning on balustrade",
-      "holding crystal flute",
-      "looking away",
-      "golden ballroom",
-      "marble balustrade",
-      "champagne tower",
-      "gilded candelabra",
-      "white floral arrangements",
-      "gold confetti",
-      "embossed napkins",
-      "silver spoon",
-      "corinthian pillars",
-      "gilded fresco ceiling",
-      "arched galleries",
-      "crystal chandeliers",
-      "mirrored floor",
-      "warm golden bokeh",
-      "radiant reflections",
-      "soft shadows",
-      "drifting curtains",
-      "grand gala",
-      "festive elegance",
-      "dreamy glow",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "dreamy depth of field",
-      "cinematic composition"
+      "holding crystal glass",
+      "looking to the side",
+      "gentle joyful smile",
+      "grand golden hall",
+      "marble balcony railing",
+      "gilded coffered dome",
+      "sparkling chandelier",
+      "fluted marble columns",
+      "ornate velvet drapes",
+      "amber uplights",
+      "wall sconces",
+      "stacked crystal glasses",
+      "blurred ballroom crowd",
+      "warm chandelier gold",
+      "deep burgundy shadows",
+      "opulent evening gala",
+      "radiant atmosphere",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "glittering bokeh",
+      "majestic depth",
+      "elegant poise",
+      "festive evening"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -69,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.35,
-      0.9,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tiered champagne glasses and white floral arrangement",
+        "caption": "soaring gilded coffered dome carrying sparkling crystal chandelier",
         "bbox": [
-          0.54,
-          0.1,
-          0.86,
-          0.34
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "dazzling crystal chandelier hanging in grand hall",
+        "caption": "towering fluted cream marble column beside velvet ballroom drape",
         "bbox": [
-          0.04,
-          0.56,
-          0.34,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "gilded candelabra burning warmly on marble rim",
+        "caption": "sparkling crystal glass tower glistening near gilded balcony corner",
         "bbox": [
-          0.46,
-          0.72,
-          0.82,
-          0.9
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished cream marble balcony floor reflecting warm golden radiance",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_museum_frame",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2949,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rosa_arknights_museum_frame",
     "characterId": "rosa_arknights",
@@ -78,28 +78,28 @@
       {
         "caption": "framed oil painting",
         "bbox": [
-          0.14,
-          0.52,
-          0.68,
-          0.9
+          0.22,
+          0.58,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "wooden gallery bench",
         "bbox": [
-          0.64,
-          0.16,
-          0.92,
-          0.64
+          0.61,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "track spotlight",
         "bbox": [
-          0.04,
-          0.58,
-          0.14,
-          0.78
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

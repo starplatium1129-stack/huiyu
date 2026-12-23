@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_vintage_shirt_open",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1843,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yamada_ryo_r18_vintage_shirt_open",
     "characterId": "yamada_ryo",
@@ -21,35 +21,38 @@
     "timeOfDay": "夜晚",
     "mood": "散漫妖娆",
     "lighting": "复古暖色落地纸灯与阴影边缘",
-    "camera": "moody low diagonal angle across the woven tatami mats, vintage stereo stack, and warm floor-lamp shadow pool",
+    "camera": "竖屏居中胶片暖暗抓拍，旧灯泡昏黄光影烘托复古独居松弛感",
     "promptTokens": [
+      "vertical composition",
       "photo background",
-      "vintage japanese apartment",
-      "woven tatami mats",
-      "reclining on cushion",
-      "palm braced on floor",
-      "cool aloof gaze",
-      "off-camera distant look",
-      "vinyl record crates",
-      "old stereo amplifier",
-      "coiled instrument cables",
-      "resting bass silhouette",
-      "paper floor lamp",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "vintage apartment",
+      "late night",
+      "tatami room",
+      "thin mattress",
+      "vinyl records",
+      "wooden crate",
+      "bare bulb",
+      "plaster wall",
+      "old stereo",
+      "reclining",
+      "braced arm",
+      "looking away",
+      "cool indifference",
+      "laid-back calm",
       "warm tungsten glow",
-      "dim amber shadows",
-      "textured plaster wall",
-      "low diagonal angle",
-      "indie late-night mood",
-      "compact cozy room",
+      "cool night shadow",
       "shallow depth of field",
-      "relaxed solitary pause",
-      "muted retro tones",
-      "soft evening hush",
-      "cluttered creative nook",
-      "wooden shelf racks",
-      "peaceful unhurried calm",
-      "ambient night shadow",
-      "subtle retro grain"
+      "nostalgic indie",
+      "soft grain",
+      "candid angle",
+      "woven straw",
+      "quiet solitude",
+      "minimal clutter",
+      "no text"
     ],
     "sceneTags": [
       "apartment",
@@ -63,45 +66,45 @@
       "mole_under_eye",
       "flushed"
     ],
-    "promptProse": "She lounges casually across worn woven tatami mats inside a compact, softly cluttered vintage apartment late at night. With one palm braced lazily against the floor cushion behind her, she rests her opposite hand calmly near her knee in unhurried solitude. Her cool, aloof gaze wanders off-camera toward neatly stacked vinyl record crates glowing softly in the amber corner. An old silver stereo amplifier, coiled instrument cables, and a resting bass guitar silhouette quietly against textured plastered walls. Dim warm tungsten light from a low paper floor lamp pools gently across the room, sculpting peaceful indie-night shadows.",
+    "promptProse": "She reclines lazily propped on one arm across a thin plain mattress laid over woven tatami straw, cool relaxed gaze wandering idly toward a corner crate stuffed with vintage vinyl record sleeves. High overhead, textured aged plaster apartment walls soak softly in dim honey light from a single bare warm filament bulb. Quiet cluttered vintage nostalgia wraps both sides smoothly into deep evening shadow. Along the lower edge, wooden record crates line worn straw mats beside neat stereo speaker corners. Warm tungsten nostalgia contrasts gently with cool slate midnight corners in a laid-back vertical framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Inside a dimly lit vintage Japanese apartment at night, she reclines lazily against a thin floor cushion across woven tatami mats. One hand props her posture easily against the floor while the other rests relaxed beside her drawn knee. Her composed, detached gaze drifts off-frame toward rows of vinyl sleeves and shadowed musical equipment against the wall. An old brushed-metal amplifier, tangled guitar cables, and wooden shelving softly absorb the warm tungsten glow. Intimate muted amber shadows fill the quiet compact room with calm late-night indie atmosphere.",
+    "animaCaption": "She lounges comfortably on a thin plain mat over tatami flooring inside a dim vintage apartment late at night, leaning softly on one palm while gazing indifferently toward stacked vinyl record crates. Aged plaster walls glow faintly overhead under a solitary warm bulb casting nostalgic amber shadows. Wooden crates packed with sleeves anchor the lower margin cleanly. Cozy muted tungsten light balances cool night shadows across this quiet vintage living space in a stylish vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing low paper floor lamp casting warm amber light",
+        "caption": "aged apartment wall lit faintly by warm vintage amber bulb",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.72,
-          0.64,
-          0.94
-        ]
-      },
-      {
-        "caption": "stacked vinyl record crates beside old silver stereo amplifier",
-        "bbox": [
-          0.26,
-          0.04,
-          0.76,
-          0.3
-        ]
-      },
-      {
-        "caption": "woven tatami floor mats with a soft dark cushion",
-        "bbox": [
-          0.64,
-          0.04,
-          0.98,
           0.96
+        ]
+      },
+      {
+        "caption": "wooden crate corner packed neatly with vintage vinyl records",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plain thin cotton mattress pad resting on woven tatami straw",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

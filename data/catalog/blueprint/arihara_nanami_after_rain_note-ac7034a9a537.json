@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_rain_note",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2506,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arihara_nanami_after_rain_note",
     "characterId": "arihara_nanami",
@@ -16,41 +16,45 @@
     "action": "坐在木质餐桌一侧微微前倾，指尖轻抚写好留言的便签纸边缘，偏头静静望向映着夜色与雨滴的阳台窗户。",
     "timeOfDay": "night",
     "lighting": "低垂暖黄餐桌吊灯柔和照亮桌面与茶具，窗外蓝黑色雨夜形成静谧对比",
-    "camera": "斜俯近景抓拍，以桌角热茶与玻璃雨滴作前后呼应",
+    "camera": "竖构图平视略俯的居家餐桌视角，突出上方吊灯与雨窗纵深，浅景深",
     "mood": "静谧安心、雨夜守候的细微温柔",
-    "promptProse": "She sits slightly leaned forward at a warm wooden dining table, smoothing the corner of a handwritten pale yellow note beneath a ceramic teacup while gazing toward rain streaks running down the dark window. Nearby rest a matching second empty mug waiting opposite her, a small glass teapot filled with amber brew, and a capped gel pen angled neatly beside the memo pad. Small details include a folded paper coaster, a tiny dish of wrapped mint candies, and a small house key placed near a wooden napkin holder. To the left, tall windowpanes glisten with drifting rain droplets; to the right, two cushioned dining chairs frame a dimly lit kitchen counter receding into the cozy background. Soft golden pendant lamplight casts gentle pools against cool indigo night reflections outside as rain slides softly down the glass, in a candid angled high-side view.",
+    "promptProse": "She sits calmly along one side of a warm wooden dining table and leans softly forward, fingertips resting gently on the corner of a small blank paper note while her thoughtful gaze turns toward rain-spotted glass. Overhead, a warm shaded pendant lamp casts soft honey radiance downward across the quiet evening dining corner. On the left softens a tall oak cabinet edge while a glazed ceramic mug rests neatly beside a folded cloth napkin on the right. Across the bottom edge stretches smooth honey-toned oak tabletop reflecting gentle warm lamplight near the resting paper note. Cozy amber indoor glow contrasts softly against cool rainy cobalt reflections outside in a tender vertical candid shot with shallow depth of field.",
     "promptTokens": [
-      "sitting at dining table",
-      "leaning slightly forward",
-      "touching handwritten note",
-      "looking out rainy window",
+      "1girl",
+      "solo",
+      "seated",
+      "dining table",
+      "leaning forward",
+      "touching note",
+      "paper note",
+      "looking away",
       "off-camera gaze",
-      "wooden dining table",
-      "ceramic teacup",
-      "empty second mug",
-      "glass teapot",
-      "amber tea",
-      "gel pen",
-      "memo pad",
-      "paper coaster",
-      "house key",
-      "napkin holder",
-      "rain streaks on glass",
-      "dark night window",
-      "cushioned dining chairs",
-      "dim kitchen counter",
-      "warm pendant light",
-      "cool indigo reflections",
+      "gentle expression",
+      "home dining",
+      "rainy night",
+      "pendant lamp",
+      "balcony door",
+      "rain streaks",
+      "wooden cabinet",
+      "ceramic mug",
+      "cloth napkin",
+      "oak tabletop",
+      "warm grain",
+      "quiet evening",
+      "warm amber glow",
+      "cool cobalt rain",
       "warm cool contrast",
-      "quiet rainy night",
-      "candid angled shot",
-      "slight high angle",
+      "candid portrait",
+      "slightly high angle",
       "shallow depth of field",
-      "gentle cozy mood",
-      "photo background"
+      "tender mood",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She sits leaned slightly forward at a wooden dining table, smoothing a handwritten yellow note beneath a teacup while gazing toward rain streaks on the window. A second empty mug, a glass teapot of amber tea, and a gel pen on a memo pad rest across the wood. A paper coaster, wrapped candies, and a house key sit beside a napkin holder. Rain-streaked glass shines on the left, while dining chairs and a dim kitchen counter fade rightward. Warm pendant lamplight contrasts cool blue night rain in a candid angled frame.",
-    "recommendedSize": "1536x960",
+    "animaCaption": "Seated gently at a cozy wooden dining table on a rainy night, she leans forward with relaxed grace. Her fingertips lightly touch the edge of a neat paper note while her quiet gaze drifts toward rain droplets on the balcony door. Above hangs a warm shaded pendant lamp casting gentle light across rain-streaked dark glass. Oak cabinetry softens the left, a ceramic mug sits right, and smooth golden tabletop grounds the lower foreground. Amber indoor warmth offsets cool stormy blue window reflections under shallow depth of field.",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -69,37 +73,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.3,
-      0.88,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "glass teapot and two ceramic mugs resting on the wooden table",
+        "caption": "warm shaded pendant lamp hovering gently above a rain-streaked glass balcony door",
         "bbox": [
-          0.56,
-          0.56,
-          0.82,
-          0.84
-        ]
-      },
-      {
-        "caption": "rain-streaked dark glass window along the left wall",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.66,
-          0.25
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden napkin holder and small house key near the table corner",
+        "caption": "blurred tall wooden kitchen cabinet edge catching faint amber evening highlights",
         "bbox": [
-          0.64,
-          0.16,
-          0.84,
-          0.32
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "ceramic mug of warm water resting cleanly beside a folded cloth napkin",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth honey-toned oak dining table surface cradling a small blank paper note",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

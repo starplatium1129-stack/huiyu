@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1604,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_02",
     "title": "毛利兰 · 事务所厨房的暖意晚餐",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_home_blue_apron",
     "description": "傍晚亮起暖灯的侦探事务所厨房里，她坐在餐桌旁微微弯身轻放冒着热气的味噌汤碗，神态娴熟而温柔。",
     "location": "散发饭菜香气的事务所居家厨房与餐桌",
-    "action": "微弯身体坐在或轻倚餐桌边，双手稳稳将热气腾腾的漆器味噌汤碗放在木质餐垫上，垂眼检查摆盘细节。",
+    "action": "微弯身体轻倚餐桌边，双手稳稳将热气腾腾的漆器味噌汤碗放在木质餐垫上，垂眼检查摆盘细节。",
     "timeOfDay": "傍晚或夜间",
     "lighting": "头顶暖黄吊灯照亮温热木餐桌与食物光泽，窗外渐暗成静谧暮蓝色",
-    "camera": "斜侧平视近景，借前景筷托与小菜碟营造家常温度",
+    "camera": "竖构图斜侧平视近景，借前景筷托与小菜碟营造家常温度",
     "mood": "踏实、温暖、熟悉如家般的烟火治愈感",
     "sceneTags": [
       "kitchen",
@@ -29,39 +29,41 @@
       "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "She leans forward over a wooden dining table from a chair, setting a steaming bowl of miso soup onto a placemat with her gaze lowered toward dinner. A porcelain plate of neatly arranged grilled fish, a small ceramic dish of pickled vegetables, and wooden chopsticks on porcelain holders fill the foreground. A stray rice grain beside a folded paper napkin, a soy sauce dispenser, a warm serving kettle, and subtle steam moisture along the table add lived-in realism. On the left a tidy compact kitchen counter sits beneath hanging utensils, on the right dark wood-framed windows look out onto dusk rooftops, and behind a glass doorway leads toward an office hall. Warm golden pendant lighting contrasts cleanly with cool twilight blue outside as gentle ribbons of soup steam rise into the air, captured from a candid angled view.",
+    "promptProse": "She leans gently forward beside the warm home dining table, steadying a steaming dark lacquer soup bowl neatly with both hands as she sets it onto a woven placemat while looking carefully downward at the dinner arrangement. High above, a glowing frosted glass pendant lamp hangs softly beneath quiet warm cream ceiling tiles brightening the cozy evening kitchen. Along the right flank, soft curling white steam rises gently above small ceramic side dishes arranged tidily beside wooden chopsticks on rests. Across the lower edge, smooth warm oak dining tabletop grain borders the sturdy curve of a simple wooden dining chair. Cozy golden tungsten kitchen lighting balances cool evening shadows near the hallway, captured vertically from an eye-level candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning over table",
-      "setting down soup bowl",
-      "looking at dinner",
-      "off-camera gaze",
-      "warm gentle smile",
-      "cozy home dining",
-      "wooden dining table",
-      "lacquered miso soup bowl",
+      "1girl",
+      "solo",
+      "leaning forward",
+      "setting soup bowl",
+      "lacquer miso bowl",
+      "rising white steam",
+      "looking down",
+      "gentle warm focus",
+      "cozy home kitchen",
+      "warm dining table",
       "woven placemat",
-      "grilled fish plate",
-      "pickled vegetables dish",
-      "wooden chopsticks",
-      "soy sauce dispenser",
-      "serving kettle",
-      "folded paper napkin",
-      "compact kitchen counter",
-      "hanging utensils",
-      "dusk window rooftops",
-      "glass hallway door",
-      "evening dinner time",
-      "warm pendant light",
-      "cool twilight contrast",
-      "rising soup steam",
-      "comforting homey mood",
-      "candid angled framing",
+      "frosted glass pendant",
+      "cream ceiling",
+      "ceramic side dishes",
+      "wooden chopstick rest",
+      "oak tabletop grain",
+      "wooden dining chair",
+      "golden tungsten light",
+      "cool hallway shadows",
+      "homely comfort mood",
+      "vertical composition",
+      "eye level angle",
+      "candid framing",
       "shallow depth of field",
-      "slice of life",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "warm food steam",
+      "soft bokeh",
+      "domestic warmth",
+      "evening meal"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,39 +71,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans forward gently over a wooden dining table, setting down a steaming bowl of miso soup onto a woven placemat with a calm downward gaze. A plate of grilled fish, pickled vegetables, and chopsticks on porcelain rests anchor the spread. A folded napkin, soy dispenser, serving kettle, and faint moisture rings add homey realism. A tidy kitchen counter sits left, dusk windows overlook rooftops right, and a glass doorway leads behind to the office hall. Warm pendant light meets cool twilight and rising steam from a candid angle.",
+    "animaCaption": "Preparing a comforting home dinner inside a cozy kitchen, she leans lightly forward setting a steaming lacquer miso soup bowl onto a woven placemat with quiet focus. A warm glowing pendant lamp hangs cleanly across the upper cream ceiling. To the right, delicate rising steam and tidy ceramic side dishes rest cleanly above warm oak table grain below. Golden tungsten warmth contrasts lightly with soft evening shadows in a vertical candid shot with gentle ambient bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "lacquered miso soup bowl beside grilled fish and chopsticks on the foreground table",
+        "caption": "warm frosted glass pendant lamp hanging beneath cream ceiling",
         "bbox": [
-          0.58,
-          0.24,
-          0.92,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "compact tidy kitchen counter and hanging utensils along the left background",
+        "caption": "small ceramic side dishes resting neatly beside chopstick holder",
         "bbox": [
-          0.12,
-          0.02,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "steaming dark lacquer bowl set cleanly on woven mat",
+        "bbox": [
           0.66,
-          0.28
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "dark wood-framed window overlooking evening blue rooftops on the right",
+        "caption": "smooth warm oak dining tabletop bordering wooden chair edge",
         "bbox": [
-          0.08,
-          0.68,
-          0.5,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

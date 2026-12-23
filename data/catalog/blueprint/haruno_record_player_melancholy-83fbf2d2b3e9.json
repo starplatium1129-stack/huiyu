@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_record_player_melancholy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 375,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "haruno_record_player_melancholy",
     "title": "雪之下阳乃 · 旧唱片机前的怀旧余韵",
@@ -16,7 +16,7 @@
     "action": "坐在地毯上微倾身，指尖轻停在唱臂抬杆旁，侧头望向缓缓旋转的黑色唱片",
     "timeOfDay": "深夜",
     "lighting": "矮几台灯洒下昏黄柔和光圈，将房间角落浸入微凉夜蓝",
-    "camera": "微俯斜三分之二广角构图，带前景唱片封套层次",
+    "camera": "竖构图低角度斜拍中近景，柔焦浅景深虚化木柜阴影与暖光壁灯，烘托怀旧胶片质感",
     "mood": "温柔、沉静而带着淡淡怀旧落寞的深夜",
     "sceneTags": [
       "record_player",
@@ -30,38 +30,41 @@
       "melancholy",
       "mature_female"
     ],
-    "promptProse": "She sits cross-legged on a patterned vintage rug beside a low walnut turntable cabinet, resting her fingertips lightly near the brass tonearm lever while looking sideways at the spinning vinyl disc. Nearby rest propped paper album covers, a half-full crystal tumbler, and a brass desk lamp casting a soft golden pool. Thin paper covers, a cork coaster, and stray ribbon bookmarks clutter the smooth wood floor near her knee. Tall dark wooden bookshelves fill the left wall, heavy pleated drapes frame the right night window, and quiet shadowed paneling recedes across the rear parlor. Warm amber lamplight clashes softly with deep midnight shadows as faint reflections turn on the record in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits gracefully angled on the patterned rug, leaning gently forward with fingertips poised calmly beside the tonearm cue lever while watching the spinning vinyl disc quietly sideways. Above her, warm dark timber wall paneling supports a small shaded wall sconce radiating soft amber glow. Along the mid-left edge, a vintage polished mahogany turntable cabinet gleams softly, while the lower left reveals neat rows of cardboard vinyl jackets stacked vertically inside. Across the bottom margin, the faded woven vintage rug grounds her quiet posture in intricate burgundy threads. Warm amber sconce lighting contrasts against cool shaded mahogany grain from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged",
-      "looking to the side",
-      "off-camera gaze",
-      "walnut turntable",
-      "vinyl record",
-      "tonearm lever",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
       "vintage rug",
-      "album covers",
-      "crystal tumbler",
-      "brass desk lamp",
-      "cork coaster",
-      "wooden floor",
-      "tall bookshelves",
-      "pleated drapes",
-      "night window",
-      "dark paneling",
-      "quiet parlor",
-      "warm lamplight",
-      "midnight shadows",
-      "warm cool contrast",
-      "nostalgic mood",
-      "subtle reflections",
-      "slightly elevated view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "touching lever",
+      "side glance",
+      "looking down",
+      "nostalgic",
+      "late night",
+      "music corner",
+      "wall sconce",
+      "timber paneling",
+      "turntable cabinet",
+      "vinyl record",
+      "vinyl jackets",
+      "mahogany wood",
+      "burgundy rug",
+      "warm amber light",
+      "cool wood shadows",
+      "quiet mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "fine grain",
+      "analog vibe",
+      "calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -73,39 +76,48 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits cross-legged on a vintage rug beside a walnut turntable, fingertips resting near the tonearm lever while looking sideways at the vinyl disc. Paper album covers, a crystal tumbler, and a brass lamp crowd the low cabinet. Thin paper covers, a cork coaster, and stray bookmarks scatter across the dark floor edge. Tall bookshelves line the left wall, pleated drapes cover the right window, and dark paneling fades behind. Warm lamplight meets cool midnight shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A nostalgic vertical composition captures her seated gently on a vintage woven rug, leaning slightly forward with fingertips resting near a turntable lever while watching a spinning vinyl record. A warm shaded wall sconce glows softly against dark timber paneling overhead. Along the left side, the polished mahogany cabinet drops toward vertically stacked cardboard vinyl jackets, while patterned rug fabric borders the bottom margin. Warm amber lamplight balances cool dark timber shadows, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
+      0.19,
+      0.3,
       0.87,
-      0.65
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "walnut turntable spinning vinyl record",
+        "caption": "warm wall sconce against timber paneling",
         "bbox": [
-          0.54,
-          0.08,
-          0.84,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall dark wooden bookshelves",
+        "caption": "polished mahogany vintage turntable cabinet edge",
         "bbox": [
-          0.08,
-          0.03,
-          0.52,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "heavy pleated night window drapes",
+        "caption": "stacked cardboard vinyl jackets inside shelf",
         "bbox": [
-          0.1,
-          0.72,
-          0.78,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "faded woven vintage burgundy rug edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1687,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_03",
     "title": "艾尔菲利亚 · 高塔窗边的晨光出神",
@@ -16,7 +16,7 @@
     "action": "安静地斜坐在高塔窗边的绒面软椅里，一手轻托窗棂，一手搭在扶手上，目光柔和地望向窗外云海",
     "timeOfDay": "morning",
     "lighting": "清亮晨光透过高耸彩色拱窗洒下，空气中浮现细小冰晶般的光斑",
-    "camera": "斜侧微仰构图，突出高塔石柱与云海的崇高宁静",
+    "camera": "竖幅居中构图，人物安坐雕花木椅，两侧由高窗石框与垂坠窗帘自然收拢，上方留出辽阔晨间云海，虚化前景木地板",
     "mood": "安静悠远、空灵柔和",
     "sceneTags": [
       "tower_window",
@@ -28,39 +28,41 @@
       "snowlight",
       "medium_shot"
     ],
-    "promptProse": "She sits softly angled in a plush velvet armchair tucked beneath a tall stone tower window, resting one cheek lightly near her palm while gazing off-camera across drifting morning clouds outside. A curved wooden sill, an ornate brass telescope resting sideways, and a small crystal paperweight anchor the foreground. Small quiet clutter includes an unrolled parchment scroll, a feather quill beside a dried inkwell, and a stray pale blue flower petal resting on the armrest. On the left tower massive arched limestone ribs lined with frost, on the right hangs a tall woven tapestry veiled in shadow, and behind her recede quiet shelves of thick leather grimoires. Cool icy blue daylight clashes warmly with soft golden dawn rays catching faint frost on the glass as dust sparkles slowly, framed from a candid low three-quarter angle.",
+    "promptProse": "She sits relaxed diagonally inside a cushioned carved wooden armchair, bracing one hand delicately against the pale stone window mullion while her opposite arm rests softly along the armrest as her dreamy gaze drifts past the glass toward sunlit clouds. High overhead spans a soaring arched stone window framing layered morning cloud banks glowing in soft gold. To the left hangs a heavy draped curtain gathered neatly against cool carved masonry. On the right stands a narrow stone ledge holding a delicate crystal paperweight. Across the bottom gleams pale waxed wood flooring warmed by slanted dawn light, shot from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting in armchair",
-      "resting chin lightly",
+      "relaxed posture",
+      "hand on window frame",
+      "dreamy gaze",
+      "looking away",
       "off-camera gaze",
-      "looking out window",
-      "tall stone tower",
-      "velvet armchair",
-      "arched limestone window",
-      "drifting clouds",
-      "brass telescope",
-      "crystal paperweight",
-      "parchment scroll",
-      "feather quill",
-      "dried inkwell",
-      "pale blue petal",
-      "woven tapestry",
-      "leather grimoires",
-      "frosted window panes",
-      "icy blue daylight",
-      "golden dawn rays",
-      "sparkling dust",
-      "quiet solitude",
-      "ethereal mood",
-      "low three-quarter angle",
-      "wide environmental framing",
-      "candid composition",
-      "depth of field",
-      "fantasy architecture",
-      "soft glow"
+      "carved armchair",
+      "cushioned seat",
+      "stone arch window",
+      "morning clouds",
+      "draped curtain",
+      "stone ledge",
+      "crystal sphere",
+      "wooden floor",
+      "morning",
+      "warm dawn light",
+      "cool stone shadows",
+      "tower room",
+      "indoors",
+      "centered vertical frame",
+      "peaceful mood",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "airy atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -68,39 +70,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits angled in a velvet armchair beside a tall stone tower window, gazing off-camera across drifting morning clouds. A curved wooden sill, brass telescope, and crystal paperweight anchor the foreground. An unrolled parchment, feather quill, dried inkwell, and pale petal add quiet detail. Frosted limestone arches rise left, a shadowed tapestry hangs right, and grimoire shelves recede behind. Cool blue daylight meets warm dawn rays catching window frost as dust drifts, shot from a low three-quarter angle.",
+    "animaCaption": "She sits angled softly inside a cushioned wooden armchair, resting one hand gently upon the stone window frame and the other on the armrest while gazing thoughtfully across sunlit morning clouds. Above her rises a tall gothic stone arch opening onto bright pale skies. Flanking the left falls a gathered heavy curtain, and on the right rests a small crystal sphere upon the stone sill. Pale wooden floorboards span the bottom beneath soft dawn shadows. Warm sunrise glow meets cool stone shadows in a vertical candid frame with shallow depth of field.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.24,
-      0.9,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall frosted arched limestone tower window",
+        "caption": "soaring arched stone window overlooking sunlit morning cloud bank",
         "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.72,
-          0.28
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "brass telescope and parchment on wooden sill",
+        "caption": "gathered heavy curtain draped beside carved stone wall",
         "bbox": [
-          0.56,
-          0.62,
-          0.88,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "shadowed shelves of thick leather grimoires",
+        "caption": "small crystal paperweight resting on narrow stone ledge",
         "bbox": [
-          0.1,
-          0.7,
-          0.6,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale waxed wood floorboards bathed in slanted dawn light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

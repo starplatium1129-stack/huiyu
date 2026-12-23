@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3407,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fujiwara_chika_swimsuit_allure",
     "characterId": "fujiwara_chika",
@@ -81,27 +81,27 @@
       {
         "caption": "giant bright yellow inflatable duck in surf",
         "bbox": [
-          0.3,
-          0.18,
-          0.88,
-          0.78
+          0.82,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "striped beach ball bobbing on shallow waves",
         "bbox": [
-          0.64,
-          0.76,
-          0.88,
-          0.96
+          0.51,
+          0.68,
+          0.8,
+          0.99
         ]
       },
       {
         "caption": "colorful umbrellas along the sandy shoreline",
         "bbox": [
-          0.1,
-          0.02,
-          0.44,
+          0.2,
+          0.01,
+          0.49,
           0.28
         ]
       }

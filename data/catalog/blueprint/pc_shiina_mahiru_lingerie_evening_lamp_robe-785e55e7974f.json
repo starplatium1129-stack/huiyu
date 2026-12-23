@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiina_mahiru_lingerie_evening_lamp_robe",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19057,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_shiina_mahiru_lingerie_evening_lamp_robe",
     "characterId": "shiina_mahiru",
@@ -86,28 +86,28 @@
       {
         "caption": "bedside lamp",
         "bbox": [
-          0.18,
-          0.68,
-          0.56,
-          0.88
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "ivory bed",
         "bbox": [
-          0.48,
-          0.08,
-          0.96,
-          0.86
+          0.57,
+          0.01,
+          0.97,
+          0.24
         ]
       },
       {
         "caption": "ceramic vase",
         "bbox": [
-          0.42,
-          0.78,
-          0.6,
-          0.9
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "murasame_hoori_town_summer_sundress_stroll",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1121,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
-    "action": "单手压草帽回眸张望，吊带裙摆随风摇曳，脸上带着探索小镇的好奇神采",
-    "camera": "cowboy shot, slight low angle, vibrant street depth",
+    "action": "上午阳光明媚，她坐在低矮石阶边缘，双手轻撑身旁石面微微回首，目光带着好奇望向街角远处",
+    "camera": "竖构图自然平视侧拍，树荫冷色与阳光暖石交融，浅景深虚化老街，电影景深",
     "category": "夏日悠游",
     "characterId": "murasame",
     "coverageTags": [
@@ -16,30 +16,45 @@
     "description": "温泉水汽袅袅的穗织古街石板路上，两旁是古色古香的和风旅馆与垂柳。丛雨换上一袭清凉的薄荷白吊带洋装，头戴系着红丝带的草帽。她轻快地单手压着草帽帽檐，另一只手在身边欢快摆动，好奇地打量着街边各式各样的小吃摊位，草绿色的长发在夏日微风中轻扬。",
     "id": "murasame_hoori_town_summer_sundress_stroll",
     "lighting": "明朗纯净的夏日山间阳光穿透柳树枝条的斑驳绿影",
-    "location": "穗织镇温泉老街石板路",
+    "location": "穗织镇温泉老街绿荫掩映的石阶路旁",
     "mood": "明媚活泼",
     "negativeTokens": [],
     "outfitId": "modern_dress",
-    "promptProse": "Captured in a breezy slightly low cowboy shot along the stone-paved main street of a mountain hot spring town, Murasame strolls past wooden inns and swaying willow trees, steadying her straw hat brim with one hand while looking curiously toward a street stall with a bright smile. Crisp summer morning sunlight filters through willow leaves, catching rising thermal steam.",
+    "promptProse": "She sits perched on a warm stone step with both palms braced lightly beside her hips, turning her curious face sideways toward the curving alley beyond. Overhead, a lush green maple branch stretches across bright summer sky, filtering clear daylight into dappled leaf shadows. Down at the bottom left, a weathered stone lantern pedestal sits tucked beside damp moss along the curb edge. Opposite it at the bottom right, a rounded terracotta pot holds cool blue summer hydrangeas resting squarely on worn grey flagstones. Golden morning sunlight contrasts crisp leafy shade in a lively candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "hot spring town",
-      "cobblestone street",
-      "traditional inns",
-      "willow trees",
-      "walking",
-      "holding hat brim",
-      "curious bright smile",
-      "looking to the side",
-      "windblown hair",
-      "hot spring steam",
-      "summer morning",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking back",
+      "looking away",
+      "curious expression",
+      "smile",
+      "summer",
+      "morning",
+      "outdoors",
+      "old town",
+      "stone steps",
+      "flagstone",
+      "maple tree",
       "dappled sunlight",
-      "fresh greenery",
-      "cowboy shot",
-      "slightly low angle",
-      "depth of field"
+      "green foliage",
+      "stone lantern",
+      "hydrangea",
+      "terracotta pot",
+      "moss",
+      "warm sunlight",
+      "cool shade",
+      "bright daylight",
+      "candid",
+      "shallow depth of field",
+      "nostalgic",
+      "peaceful mood",
+      "natural color",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "hot_spring_town",
       "cobblestone_street",
@@ -50,9 +65,44 @@
       "summer_breeze"
     ],
     "timeOfDay": "上午",
-    "title": "丛雨 · 穗织温泉街的薄荷洋装漫步",
+    "title": "丛雨 · 穗织老街的夏日石阶小憩",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a slightly low cowboy shot on a cobblestone hot spring street, she strolls past wooden inns and willows steadying her straw hat with a curious smile amid dappled summer sunlight and light steam."
+    "animaCaption": "A young woman sits comfortably on an old stone step along a sunny lane, bracing her hands on the ledge while looking curiously off to the side. Above, green maple branches stretch across bright sky and drop dappled shadows over the street. Below, a moss-rimmed stone lantern base anchors the left corner while a terracotta pot of blue hydrangeas sits on the right flagstones. Warm summer sunlight balances cool tree shade in a candid vertical photograph with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "lush green maple branch overhanging the sunlit street canopy",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "weathered stone lantern post beside dark mossy edging",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "terracotta flower pot holding blooming summer hydrangeas",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_flower_delivery",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3081,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "angelina_arknights_flower_delivery",
     "characterId": "angelina_arknights",
@@ -16,7 +16,7 @@
     "action": "安静坐在花店门前的矮木凳上，双手稳稳接住牛皮纸包裹的缤纷花束，低头轻嗅清新花香。",
     "timeOfDay": "下午",
     "lighting": "午后暖阳穿过条纹遮阳篷洒下明快阴影，各色花瓣在柔和光线里显得饱满通透。",
-    "camera": "斜侧贴近花架的自然抓拍，前景层叠绿植衬托出浓郁街头生活感。",
+    "camera": "竖构图平视略俯的午后街角取景，主体偏右留出左侧花桶与店檐层次，浅景深凸显花束质感",
     "mood": "轻快、欣喜、明朗、街角午后",
     "sceneTags": [
       "standing",
@@ -25,38 +25,44 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "She sits lightly on a small wooden bench tucked beneath the striped awning of a neighborhood flower shop, cradling a freshly wrapped kraft-paper bouquet in both arms while looking down happily at the bright blooms. Galvanized buckets packed with sunflowers, pale roses, and trailing ivy fill the foreground steps. Charming storefront clutter includes a hand-lettered chalkboard sign, a coiled green watering hose, and stray clipped stems scattered over damp cobblestones. To the left glass display windows mirror sunlit street trees, to the right wrought-iron planters cascade with lavender, and a quiet sunlit lane curves softly into the background. Warm afternoon sunlight dances beneath striped awning shadows as gentle breeze stirs the wrapping paper corners, captured from a candid angled view.",
-    "animaCaption": "She sits on a small bench under a flower shop awning, cradling a kraft-paper bouquet while smiling down at bright blooms. Buckets of sunflowers, pale roses, and ivy crowd the foreground. A chalkboard sign, coiled hose, and clipped stems rest on damp cobblestones. Display windows reflect trees on the left, iron planters hold lavender on the right, and a sunny lane curves behind. Afternoon sun meets awning shade amid fluttering paper in a candid angled shot.",
+    "promptProse": "She sits lightly on a low wooden stool under the corner storefront eaves, holding a kraft-wrapped bouquet of fresh blooms securely in both hands while lowering her face gently to breathe in the fragrance. Overhead, a striped canvas shop awning extends smoothly across wooden eaves and filters bright afternoon sun into soft scalloped shade. Along the left margin, a rustic galvanized flower bucket holds fresh pastel stems above a tidy cluster of terracotta pots resting firmly against painted brick. Beneath her stool, sun-warmed cobblestone paving stretches across the quiet walkway dotted cleanly with a few scattered fallen petals. Golden late-afternoon sunlight highlights the blossoms against cool awning shadows in a charming vertical candid angle with shallow depth of field.",
+    "animaCaption": "Resting quietly on a low wooden stool beneath a cozy flower shop awning, she cradles a kraft-paper bouquet safely in both hands. She tilts her head slightly down with closed happy eyes, enjoying the fresh scent of the colorful blossoms. Overhead hangs a striped canvas awning shading pale wooden eaves in soft dappled afternoon sunlight. To the left sit a metal bucket of fresh stems and terracotta pots above sun-warmed cobblestone pavement dotted with petals. Warm golden sunshine balances cool doorway shade in a candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden bench",
-      "cradling flower bouquet",
-      "off-camera gaze",
-      "looking down at blooms",
-      "neighborhood flower shop",
+      "1girl",
+      "solo",
+      "seated",
+      "wooden stool",
+      "holding bouquet",
+      "kraft paper",
+      "fresh flowers",
+      "smelling flowers",
+      "gentle smile",
+      "looking down",
+      "flower shop",
+      "afternoon",
       "striped awning",
-      "kraft-paper bouquet",
-      "galvanized buckets",
-      "bright sunflowers",
-      "pale roses",
-      "trailing ivy",
-      "chalkboard sign",
-      "coiled watering hose",
-      "clipped stems",
-      "damp cobblestones",
-      "glass display window",
-      "wrought-iron planters",
-      "blooming lavender",
-      "quiet sunny lane",
-      "afternoon sunlight",
-      "striped awning shadows",
-      "light street breeze",
-      "cheerful lively mood",
-      "candid angled framing",
+      "wooden eaves",
+      "galvanized bucket",
+      "eucalyptus stems",
+      "terracotta pots",
+      "brick storefront",
+      "cobblestone",
+      "fallen petals",
+      "street corner",
+      "golden sunlight",
+      "cool awning shade",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
       "shallow depth of field",
-      "photo background"
+      "lively afternoon",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -64,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "galvanized flower buckets filled with sunflowers and pale roses",
+        "caption": "striped canvas shop awning casting soft scalloped afternoon shade over wooden eaves",
         "bbox": [
-          0.54,
-          0.08,
-          0.92,
-          0.44
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hand-lettered chalkboard sign beside damp cobblestones on the right",
+        "caption": "rustic galvanized metal flower bucket brimming with fresh pastel eucalyptus stems",
         "bbox": [
-          0.46,
-          0.72,
-          0.9,
-          0.95
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "striped fabric shop awning casting afternoon shade overhead",
+        "caption": "stacked terracotta plant pots resting neatly against the painted brick storefront",
         "bbox": [
-          0.04,
-          0.08,
-          0.24,
-          0.92
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-warmed cobblestone sidewalk dusted with a few fallen flower petals",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_oversized_hoodie_morning_sofa",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2009,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iino_miko_oversized_hoodie_morning_sofa",
     "characterId": "iino_miko",
@@ -12,46 +12,47 @@
     "outfitId": "relaxed_hoodie_roomwear",
     "category": "私密温存",
     "description": "周末上午阳光透过大窗温柔洒入客厅，米白软沙发松软温暖，茶几上摆着热饮与文集。",
-    "recommendedSize": "1536x960",
-    "location": "周末阳光充沛的温馨客厅沙发。",
-    "action": "屈膝蜷坐在宽松软沙发角落，轻扶鼻梁上的细圆镜框，侧脸安静翻阅摊在膝头的厚实书籍。",
+    "recommendedSize": "1024x1536",
+    "location": "周末阳光充沛的温馨客厅沙发",
+    "action": "屈膝蜷坐在宽松软沙发角落，侧脸安静翻阅摊在膝头的厚实书籍。",
     "timeOfDay": "day",
     "lighting": "明亮清新的上午阳光斜穿薄纱窗帘，把客厅地板照出温暖金白反光。",
-    "camera": "斜侧微低抓拍，前景陶瓷马克杯虚化，书架与落地窗铺展在明亮后景。",
+    "camera": "竖构图侧面平拍，充足晨光斜洒沙发靠背，浅景深虚化客厅窗景。",
     "mood": "慵懒、明净、悠闲",
-    "promptProse": "She curls comfortably into the corner of a plush cream sofa on a sunny weekend morning, adjusting her round wire glasses lightly while turning her gaze off-camera across an open thick book. A light oak coffee table holds a pastel ceramic mug, a small glass plate with toast crumbs, and a neat coaster. Scattered sticky tabs, a pen, and a folded throw pillow add cozy lived-in clutter. A tidy potted plant and low wooden bookshelf sit along the left wall, while tall sheer-curtained windows on the right bathe the room in radiant morning glare. Crisp warm sunlight contrasts cleanly against soft cool wall shadows as tiny dust specks float lazily overhead, captured from a candid angled camera.",
+    "promptProse": "Curled comfortably in the sunny corner of a wide plush sofa, she holds a thick open hardcover book steadily across her lap while looking down intently in quiet weekend absorption. Rising above the sofa back, pale airy living room walls glow with soft morning window bounce light. Delicate floating dust motes drift gently across the warm diagonal shafts of sunlight. Along the lower left rests a plump woven cushion against the armrest, while the lower right shows a pale ceramic coffee cup perched neatly on a low wooden side table. Warm golden morning sunshine balances cool shaded sofa linen tones in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "curling on sofa",
-      "adjusting glasses",
-      "off-camera gaze",
-      "reading open book",
-      "sunny living room",
-      "weekend morning",
-      "cream plush sofa",
-      "oak coffee table",
-      "ceramic mug",
-      "small glass plate",
-      "wooden coaster",
-      "sticky tabs",
-      "gel pen",
-      "throw pillow",
-      "potted plant",
-      "low bookshelf",
-      "sheer curtains",
-      "tall windows",
-      "floating dust specks",
-      "warm sunlight",
-      "cool wall shadows",
-      "airy contrast",
-      "relaxed mood",
-      "cozy stillness",
-      "diagonal framing",
-      "candid angle",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "candid framing",
+      "eye level",
+      "curled on sofa",
+      "looking down",
+      "reading book",
+      "hardcover book",
+      "focused calm",
+      "relaxed pose",
+      "sunny living room",
+      "plush sofa",
+      "pale wall",
+      "morning sunbeams",
+      "dust motes",
+      "woven cushion",
+      "wooden side table",
+      "ceramic cup",
+      "warm morning gold",
+      "cool linen shade",
+      "weekend quiet",
+      "cozy warmth",
+      "soft contrast",
+      "natural daylight",
+      "peaceful break",
+      "candid mood"
     ],
-    "animaCaption": "She curls up inside a soft cream sofa on a bright weekend morning, steadying round glasses while reading an open book off-camera. An oak coffee table holds a ceramic mug, a small snack plate, and a coaster. Stray page tabs, a gel pen, and a rumpled cushion add gentle home clutter. A potted plant and bookshelf fill the left corner, while sunlit sheer curtains brighten the tall right windows. Warm morning beams balance clean cool wall shade as fine dust drifts softly in air, shot from a candid diagonal angle.",
+    "animaCaption": "She curls comfortably in the corner of a sunlit living room sofa, turning pages quietly in a thick hardcover book laid across her lap while keeping her gaze focused downward. Overhead, airy pale walls catch bright morning window light laced with soft floating dust. Calm weekend warmth fills the tidy room. A woven accent cushion rests at the lower left, opposite a ceramic cup perched neatly on a low wooden table at the lower right. Warm morning gold contrasts cool linen shade in a vertical candid shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -67,37 +68,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "light oak coffee table with ceramic mug and snack plate",
+        "caption": "Airy pale living room wall washed in morning sunlight",
         "bbox": [
-          0.62,
-          0.14,
-          0.92,
-          0.62
-        ]
-      },
-      {
-        "caption": "potted green plant beside low wooden bookshelf",
-        "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.7,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall sheer-curtained window glowing with bright morning sun",
+        "caption": "Plump woven linen cushion resting near the sofa arm",
         "bbox": [
-          0.08,
-          0.72,
-          0.76,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Pale ceramic coffee cup placed on a low wooden side table",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

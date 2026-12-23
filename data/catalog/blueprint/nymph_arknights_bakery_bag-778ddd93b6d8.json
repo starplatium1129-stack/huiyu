@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_bakery_bag",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2893,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nymph_arknights_bakery_bag",
     "characterId": "nymph_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在店外木长凳上微微前倾，双手轻护着刚出炉的牛皮纸面包袋，低头开心嗅着麦香",
     "timeOfDay": "清晨",
     "lighting": "清透晨光斜洒在石板路与牛皮纸袋上，暖金高光柔和明亮",
-    "camera": "街边斜侧广角拍摄，前景木牌与绿植增添生活感",
+    "camera": "竖屏偏左街景暖拍，清晨阳光穿透遮阳棚照亮面包纸袋",
     "mood": "轻快甜美、晨间欢喜、麦香温暖",
     "sceneTags": [
       "standing",
@@ -26,40 +26,43 @@
       "warm window light",
       "medium shot"
     ],
-    "promptProse": "She perches happily on a sunlit timber bench outside the neighborhood bakery, tilting her head downward away from the viewer as she hugs a crisp brown kraft paper bag filled with warm loaves. A chalkboard menu easel, a small wicker basket of rolls, and a glass milk bottle sit neatly beside the striped awning post. Scattered dry leaves, tiny sesame crumbs along the paper fold, and chalk smudges mark the weathered flagstones near her feet. A warm bakery display window glows gently on the left, potted rosemary tubs anchor the right corner, and quiet stone-paved alleyways recede into soft morning mist behind. Fresh golden morning light warms the timber bench against cool blue awning shadows as gentle breeze stirs the hanging sign, shot in a slightly low-angle three-quarter wide view with depth of field.",
-    "animaCaption": "She sits cheerfully on a wooden bench outside a cozy bakery, looking down while hugging a warm brown kraft paper bag of fresh bread. A chalkboard menu easel, a wicker roll basket, and a glass milk bottle rest nearby beside the awning post. Dry leaves, faint sesame crumbs, and chalk dust dot the worn paving stones near her feet. Glowing shop windows frame the left side, potted herbs sit right, and a sunlit stone lane fades gently behind. Crisp dawn light contrasts with soft blue awning shade as breeze rocks the sign, captured in a low-angle wide shot.",
+    "promptProse": "She sits leaning forward cheerfully on a weathered wooden bench outside a quiet bakery, cradling a warm kraft paper bread bag tenderly in both hands while lowering her face happily to savor the fresh toasted aroma. Overhead, a striped canvas storefront awning filters crisp golden morning light across brick shopfront masonry. To the right, gleaming display glass reveals stacked golden loaves arranged cleanly along warm timber shelving inside. Across the lower foreground, sunlit wooden bench slats ground the pavement tiles beside faint drifting shadows. Bright cheerful morning sunshine balances cool sidewalk shade in a crisp vertical framing with shallow depth of field.",
+    "animaCaption": "She leans eagerly forward on a wooden bench outside a neighborhood bakery in soft morning light, hugging a fresh kraft paper bag gently with both hands while inhaling the warm scent of baked bread. Overhead canvas awning fabric catches bright sunshine above glowing display glass showcasing golden loaves on the right. Sun-warmed wooden bench slats finish the lower edge cleanly. Cheerful golden rays meet cool street shade in a fresh vertical portrait with blurred background.",
     "promptTokens": [
-      "sitting on bench",
-      "leaning forward",
-      "looking down",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "bakery exterior",
+      "morning",
+      "wooden bench",
       "kraft paper bag",
-      "warm bread loaves",
-      "bakery bench",
-      "chalkboard menu",
-      "wicker basket",
-      "glass milk bottle",
-      "striped awning",
-      "stone flagstones",
-      "potted rosemary",
-      "glowing display window",
-      "sesame crumbs",
-      "dry leaves",
-      "morning mist",
-      "alleyway background",
-      "golden morning light",
-      "cool awning shadows",
-      "warm highlights",
-      "gentle breeze",
+      "fresh bread",
+      "canvas awning",
+      "display window",
+      "brick facade",
+      "golden loaves",
+      "sidewalk tile",
+      "leaning forward",
+      "holding bag",
+      "looking down",
+      "happy expression",
+      "smelling bread",
+      "warm morning sun",
+      "cool shade",
+      "shallow depth of field",
+      "cheerful mood",
+      "candid view",
       "wood grain",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "candid framing",
-      "cheerful dawn",
-      "cozy bakery"
+      "neighborhood street",
+      "soft glow",
+      "peaceful start",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "brown kraft paper bag filled with fresh loaves",
+        "caption": "striped canvas bakery awning glowing in crisp morning sun",
         "bbox": [
-          0.46,
-          0.38,
-          0.64,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden chalkboard menu easel beside the awning",
+        "caption": "warm bakery display glass lined with golden bread loaves",
         "bbox": [
-          0.36,
-          0.1,
-          0.82,
-          0.28
-        ]
-      },
-      {
-        "caption": "potted green herbs resting near the storefront",
-        "bbox": [
-          0.64,
+          0.21,
           0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "kraft paper bakery bag held softly near warm crust",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered wooden street bench slat bathed in bright rays",
+        "bbox": [
           0.88,
-          0.9
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

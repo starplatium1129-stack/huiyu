@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_10",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1410,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "斜倚在黑色铁栏杆边双手轻托黑咖啡杯，侧首远眺远方微暖灯影。",
+    "action": "斜倚在黑色铁栏杆边，双手轻托温热的黑咖啡杯，侧首远眺夜色灯影。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "略低角度斜侧广角，层次景深",
+    "camera": "竖构图低角度仰拍，纵向留出深邃夜空与阳台建筑线条，浅景深虚化远处光点。",
     "category": "日常生活",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -23,38 +23,40 @@
     "mood": "松弛、释然、宁静",
     "negativeTokens": [],
     "outfitId": "sfw_night",
-    "promptProse": "She leans calmly against the sleek black iron railing of a quiet mansion balcony at night, looking away toward warm distant lights across the manicured garden while cradling a dark ceramic mug of black coffee. On a small folding round patio table beside her rest a silver spoon saucer, a closed pocket notebook, and a small glass ashtray. Stray autumn leaves and faint dew droplets cling across the pale concrete balcony tiles near her feet. On the left, a sliding glass door casts muted amber interior light onto potted boxwood shrubs, while dark treetops frame glowing mansion windows beneath a deep navy sky on the right. Warm distant golden lights balance cool midnight air as faint steam curls upward in a candid low-angle wide shot, depth of field.",
+    "promptProse": "Leaning sideways against the matte black wrought-iron balcony railing, she cradles a warm ceramic mug of black coffee firmly with both hands while turning her head in profile to gaze past the rail. Above her, the tall overhang of the residence eaves meets a deep indigo night sky scattered with faint cloud streaks. To her left, tall sliding glass terrace doors glow with muted amber light from the interior room, balanced on the right by a dark stone balustrade pillar draped with climbing ivy. Along the bottom edge, cool slate balcony tiles catch subtle reflections from the rail shadows. Warm interior amber contrasts softly against cool midnight blue air, captured in a vertical candid upward angle with shallow depth of field.",
     "promptTokens": [
-      "leaning",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "profile view",
       "looking away",
-      "iron railing",
-      "night balcony",
-      "ceramic mug",
+      "leaning on railing",
+      "holding ceramic mug",
+      "two hands",
       "black coffee",
-      "rising steam",
-      "patio table",
-      "pocket notebook",
-      "glass ashtray",
-      "autumn leaves",
-      "dew droplets",
-      "concrete tiles",
+      "warm steam",
+      "balcony",
+      "wrought iron railing",
+      "night sky",
+      "overhanging eaves",
       "sliding glass door",
-      "potted shrubs",
-      "dark treetops",
-      "mansion windows",
-      "navy night sky",
-      "warm amber glow",
-      "cool blue shadows",
-      "quiet garden",
-      "late night",
-      "serene mood",
-      "breeze",
-      "depth of field",
-      "low-angle wide shot",
-      "candid angled framing",
-      "photo background"
+      "stone pillar",
+      "climbing ivy",
+      "slate tiles",
+      "warm indoor glow",
+      "cool night air",
+      "amber rim light",
+      "indigo shadows",
+      "calm atmosphere",
+      "quiet evening",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "hayasaka_ai",
@@ -75,39 +77,48 @@
     "title": "深夜阳台的黑咖啡",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans against a black iron balcony railing at night, looking away at distant garden lights while holding a mug of black coffee. A small patio table holds a saucer, pocket notebook, and glass ashtray. Autumn leaves and dew spot the concrete tiles. A glowing glass door sits beside potted shrubs on the left, while dark trees frame lit mansion windows on the right. Warm golden lights balance cool night air in a candid low-angle wide shot, depth of field.",
+    "animaCaption": "She leans sideways against a black wrought-iron balcony railing, cradling a ceramic mug of black coffee with both hands while turning her head away in calm profile. Overhead, the residence eaves frame a deep indigo night sky laced with faint drifting clouds. Tall glass doors glow softly along the left edge, opposite a weathered stone pillar wrapped in dark ivy on the right. Slate floor tiles anchor the lower frame with muted reflections. Warm amber light balances the cool midnight breeze in a vertical candid angle with gentle background blur.",
     "mossCharacterBox": [
-      0.18,
       0.28,
-      0.86,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "small patio table with saucer and notebook",
+        "caption": "Deep indigo night sky beneath dark residence eaves",
         "bbox": [
-          0.58,
-          0.64,
-          0.86,
-          0.86
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glowing glass door and potted shrub",
+        "caption": "Tall sliding glass terrace door glowing softly",
         "bbox": [
-          0.14,
-          0.04,
-          0.72,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "lit mansion windows beyond dark trees",
+        "caption": "Weathered stone balcony pillar with dark ivy",
         "bbox": [
-          0.18,
-          0.64,
-          0.5,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "Cool slate balcony floor tiles catching faint light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

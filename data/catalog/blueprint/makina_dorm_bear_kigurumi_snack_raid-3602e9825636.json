@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_dorm_bear_kigurumi_snack_raid",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1908,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makina_dorm_bear_kigurumi_snack_raid",
     "characterId": "irisu_makina",
@@ -76,30 +76,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open white refrigerator brightly lit inside with stacked jars and cartons",
+        "caption": "open white refrigerator brightly lit inside with stacked jars",
         "bbox": [
-          0.06,
-          0.56,
-          0.92,
-          0.96
+          0.24,
+          0.66,
+          0.6,
+          0.99
         ]
       },
       {
         "caption": "colorful foil snack bags clutched tightly inside her arms",
         "bbox": [
-          0.42,
-          0.36,
-          0.64,
-          0.56
+          0.24,
+          0.01,
+          0.6,
+          0.26
         ]
       },
       {
-        "caption": "dark kitchen countertop with stainless sink and silent kettle behind her",
+        "caption": "dark kitchen countertop with stainless sink",
         "bbox": [
-          0.34,
-          0.02,
-          0.72,
-          0.32
+          0.62,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

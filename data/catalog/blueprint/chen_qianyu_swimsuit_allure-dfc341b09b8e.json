@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3403,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chen_qianyu_swimsuit_allure",
     "characterId": "chen_qianyu",
@@ -80,28 +80,28 @@
       {
         "caption": "wet black basalt rocks washed by white seafoam",
         "bbox": [
-          0.64,
-          0.12,
-          0.94,
-          0.84
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "steep volcanic cliffs rising along left shoreline",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
         "caption": "glowing dawn horizon over ocean waves",
         "bbox": [
-          0.12,
-          0.64,
-          0.56,
-          0.98
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       }
     ]

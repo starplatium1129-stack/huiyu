@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "matou_sakura_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3256,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "matou_sakura_swimsuit_allure",
     "characterId": "matou_sakura",
@@ -82,28 +82,28 @@
       {
         "caption": "clear shallow turquoise surf curling over white sand",
         "bbox": [
-          0.54,
-          0,
-          1,
-          1
+          0.6,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "smooth pale coastal beach receding toward headland",
         "bbox": [
-          0.36,
-          0.56,
-          0.62,
-          1
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "bright blue sky dotted with soft cumulus clouds",
         "bbox": [
-          0,
-          0,
-          0.34,
-          1
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

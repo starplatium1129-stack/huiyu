@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3126,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoolheyak_arknights_swimsuit_allure",
     "characterId": "hoolheyak_arknights",
     "title": "霍尔海雅 · 潮汐神殿石阶的午后私语",
     "category": "夏日海滩",
-    "action": "单手支着下巴侧卧在没入浅水的古老白石阶梯上，另一手轻触清澈水面，侧眸望向远方海潮",
+    "action": "单手支着下巴侧卧在没入浅水的古老白石阶梯上，另一手轻触清澈水面，侧眸望向远方海潮。",
     "location": "临海半淹没的史前神庙白石祭坛与浅水交汇处",
     "timeOfDay": "午后",
     "lighting": "明澈午后日光穿透清浅海水投下闪烁焦散光斑，古石柱影与蔚蓝海面层次分明",
-    "camera": "略高斜侧宽景抓拍，将水面焦散波纹、遗迹石柱与海平线尽收眼底",
+    "camera": "竖构图低角度贴近水面拍摄，水波折射阳光向上铺陈，浅景深虚化古老石柱。",
     "mood": "神秘、慵懒、古韵清朗",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "临海半淹没的古老白石祭坛沐浴着午后阳光，她单手支颐侧卧于浅水石阶，悠然望向荡漾海波。",
     "outfitId": "kukulkan_plume_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,40 +37,43 @@
       "playful_smirk"
     ],
     "promptTokens": [
-      "reclining on stone step",
-      "propping chin",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "reclining on steps",
       "looking away",
-      "looking at ocean",
-      "ancient white stone",
-      "half-submerged temple",
-      "marble ruin columns",
-      "shallow turquoise water",
-      "water caustics",
-      "drifting ripples",
-      "wet seashells",
-      "sea glass",
-      "moss patches",
-      "eroded crevices",
-      "broken colonnade",
-      "fallen stone blocks",
-      "summer ocean horizon",
-      "pale clouds",
-      "bright afternoon sunlight",
-      "cool stone shadows",
-      "lapping waves",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "mythic serene mood",
-      "ancient ruins"
+      "chin on hand",
+      "touching water",
+      "serene gaze",
+      "graceful pose",
+      "coastal temple",
+      "white stone steps",
+      "shallow tidewater",
+      "ancient lintel",
+      "azure sky",
+      "limestone pillar",
+      "sea horizon",
+      "water ripples",
+      "golden caustics",
+      "sunlit ivory",
+      "turquoise water",
+      "afternoon breeze",
+      "clear water",
+      "luminous glow",
+      "coastal ruins",
+      "soft contrast"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She reclines gracefully on her side across a sun-warmed white stone step half-submerged in clear shallow surf, propping her chin on one palm while looking away across the sparkling horizon. Weathered marble ruin columns, gently lapping turquoise water, and delicate feather accents drifting on the tide frame the ancient altar. A few wet sea shells, a smooth piece of sea glass, and small moss patches cling to the eroded stone crevices beside her. Broken colonnade pillars rise along the left in golden sunlight, carved fallen stone blocks anchor the right edge, and vast shimmering ocean meets pale summer clouds in the background. Bright sunlight dances across rippling water caustics in contrast to cool stone column shadows as gentle waves lap the steps, framed in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
-    "animaCaption": "She reclines on a half-submerged white stone step, propping her chin lightly while gazing sideways toward the bright ocean horizon. Weathered ruin columns, shallow turquoise water, and drifting ripples surround the sunlit temple edge. Wet seashells, smooth sea glass, and tiny moss tufts rest inside carved stone crevices nearby. Tall broken pillars rise on the left, fallen masonry sits on the right, and calm sea stretches endlessly behind. Warm sunlight sparkles across moving caustics against cool pillar shadows, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Reclining gracefully on her side across a broad sun-warmed white stone step dipped in shallow tidewater, she props her chin on one hand while trailing her other fingertips gently over the clear rippling surface. Rising above the water, weathered ancient temple lintels cut against a brilliant azure afternoon sky with drifting cirrus clouds. Carved limestone pillars flank the left margin, mirrored by turquoise sea horizon foam curling quietly on the right. Along the lower edge, crystalline shallow water shimmers with rippling golden caustic lines over pale submerged stone. Warm sunlit ivory stone contrasts vividly with cool turquoise sea tones in a vertical candid low angle with shallow depth of field.",
+    "animaCaption": "She reclines gracefully on a wide white stone temple step washed by shallow tidewater, resting her chin lightly on one palm while brushing her other fingers through clear ripples. Above her, weathered ancient stone lintels rise against a crisp azure afternoon sky. Eroded limestone pillars frame the left side, opposite sparkling sea foam drifting along the right horizon. Golden caustic light dances over pale submerged stone along the bottom border. Warm sunlit ivory meets cool turquoise water in a vertical candid low-angle frame.",
     "nsfwTokens": [
       "blue swimsuit",
       "one-piece swimsuit",
@@ -84,37 +87,46 @@
     "nsfwProse": "She wears a fitted metallic peacock-blue cutout highleg monokini clasped with slender gold snake ornaments, draped with a translucent turquoise silk shawl across her bare arms.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.85,
-      0.72
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "weathered marble ruin column rising beside sunlit surf",
+        "caption": "Weathered ancient stone lintel against a bright azure sky",
         "bbox": [
-          0.06,
-          0.04,
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "Carved limestone pillar rising from shallow tidewater",
+        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.26
+          0.17
         ]
       },
       {
-        "caption": "carved fallen stone block with moss near water edge",
+        "caption": "Turquoise sea horizon with gentle white tide ripples",
         "bbox": [
-          0.46,
-          0.74,
-          0.88,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
         ]
       },
       {
-        "caption": "wet seashells and shimmering water caustics on step",
+        "caption": "Clear shallow water glowing with golden caustic ripples",
         "bbox": [
-          0.72,
-          0.16,
-          0.95,
-          0.42
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

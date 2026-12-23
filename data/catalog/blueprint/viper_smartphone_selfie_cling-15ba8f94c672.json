@@ -1,41 +1,60 @@
 {
   "kind": "blueprint",
   "id": "viper_smartphone_selfie_cling",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2166,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "viper_smartphone_selfie_cling",
     "characterId": "viper_nikke",
     "outfitId": "exotic_cropped_crop_top",
-    "title": "毒蛇 · 街头依偎的双人自拍",
+    "title": "毒蛇 · 午后商业街的轻松合影",
     "category": "日常约会",
     "description": "人流如织的购物街头，毒蛇双手紧紧挽住你的手臂，半个身子贴在怀里。她单手举起手机歪头眨眼比出剪刀手，甜美的大波浪卷发拂在你肩头，满脸幸福。",
-    "recommendedSize": "832x1216",
-    "location": "colorful trendy shopping avenue during the afternoon",
-    "action": "双手紧紧挽住你的手臂，半个身子贴在怀里，单手举起手机歪头眨眼比出剪刀手",
+    "recommendedSize": "1536x960",
+    "location": "午后色彩明快的潮流商业街人行道长椅旁",
+    "action": "坐在路边时尚长椅上微微歪头，一手轻比剪刀手靠在颊侧，一手稳稳高举智能手机朝向斜前方，眨眼浅笑",
     "timeOfDay": "afternoon",
     "lighting": "bright modern urban daylight with colorful storefront reflections",
-    "camera": "high angle, selfie pov, dutch angle, cowboy shot",
+    "camera": "侧面宽幅横构图，远处街道人流浅虚，暖日光与冷灰玻璃幕墙对照",
     "mood": "浪漫温存",
-    "promptProse": "Captured from an upbeat high-angle dutch-tilt smartphone selfie POV on a bustling city avenue, Viper leans sweetly against her partner's arm. Holding the camera aloft in one hand and flashing a peace sign with the other, she winks playfully as her wavy pink hair catches the afternoon sun.",
+    "promptProse": "She sits playfully angled on a sunlit modern wooden plaza bench, tilting her head gently while flashing a cheerful peace sign beside her cheek and lifting a sleek smartphone steadily at arm's length toward the upper side angle with a playful wink. Bright afternoon daylight glints along polished steel handrails, patterned terrazzo paving, and colorful hanging awning stripes lining the walkway. Boutique window displays, potted olive shrubs, and outdoor cafe umbrellas recede gracefully down the lively pedestrian avenue. Cool clear blue skies hover above contemporary glass facade panels reflecting soft drifting cumulus clouds. Warm sunlit awning colors contrast against cool shaded glass shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "city street",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on bench",
       "holding phone",
-      "taking selfie",
-      "clinging to arm",
+      "smartphone",
       "peace sign",
-      "winking",
-      "happy smile",
-      "sunlight",
-      "high angle",
-      "selfie pov",
-      "dutch angle",
-      "cowboy shot"
+      "wink",
+      "smile",
+      "looking away",
+      "shopping street",
+      "afternoon",
+      "daytime",
+      "awning",
+      "storefront",
+      "glass facade",
+      "cafe umbrella",
+      "potted plant",
+      "warm and cool contrast",
+      "outdoor",
+      "bright",
+      "cheerful",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a playful high-angle tilted selfie POV along a sunlit shopping avenue, Viper clings close while raising a smartphone, winking one emerald eye and flashing a cute peace sign.",
+    "animaCaption": "She sits cheerily on a modern wooden plaza bench, tilting her head softly while holding a sleek smartphone steady at arm's length toward the upper side angle and flashing a playful peace sign near her cheek. Colorful storefront awnings and green planters brighten the wide sunlit pedestrian shopping lane. Modern glass facades and distant outdoor cafe umbrellas fade gently into crisp afternoon depth. Warm afternoon sunbeams contrast against cool slate glass reflections in candid wide framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -50,6 +69,41 @@
       "pov",
       "dutch_angle",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "colorful striped cloth storefront awning",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "modern terracotta sidewalk olive planter",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "clean glass shopping plaza window wall",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

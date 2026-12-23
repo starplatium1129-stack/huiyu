@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1669,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:39.819766+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_06",
     "title": "八奈见杏菜 · 夏日祭的苹果糖与金鱼",
@@ -16,7 +16,7 @@
     "action": "坐在摊位前的小木凳上，一手拿着红色苹果糖一手提着金鱼水袋，左右打量面前的彩球水池露出一脸纠结微笑",
     "timeOfDay": "傍晚或夜间",
     "lighting": "摊位暖红纸灯笼照亮满池彩色水球与糖霜光泽，与后方幽暗夏夜林荫形成欢快反差",
-    "camera": "略微抬高的斜侧广角，自然带出满池水球、摊位灯帘与热闹祭典背景，横图构图",
+    "camera": "竖屏高灯笼夏祭抓拍，暖红灯笼与水面彩球映照欢快表情",
     "mood": "欢快、娇憨、充满甜香与热闹烟火气的夏祭夜晚",
     "sceneTags": [
       "festival",
@@ -31,39 +31,42 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She sits on a low wooden stool by a summer festival balloon booth, holding a red candied apple and a goldfish bag while looking down thoughtfully at the floating balloons. Directly ahead stretches a round plastic tub filled with colorful striped water balloons, wooden scoops along the rim, and a small coin tray weighted by glass marbles. Stall details include splashed water droplets glistening across damp tarps, folded cardboard boxes stacked behind the counter, and stray paper strips curling beneath the stool legs. To the left, warm paper lanterns dangle from timber beams above wooden signs; to the right, glowing food stalls bustle along the pebbled lane; behind, blurred festival crowds move under dark summer trees. Warm lantern orange clashes happily with cool indigo evening sky as gentle water ripples wobble beneath the bright bulbs, in a selevated three-quarter wide shot.",
+    "promptProse": "She perches playfully on a low wooden stall stool holding a glossy red candied apple in one hand and a clear water bag carrying a tiny goldfish in the other, glancing delightfully sideways across floating colorful balloons with an amused conflicted smile. Towering overhead, wooden festival booth eaves string glowing paper lanterns brightly into deep warm indigo summer sky. To the left, painted timber pillars soak up vibrant amber lantern spill, balanced on the right by rippling water basins glittering with bright balloon colors. Along the bottom foreground, worn stone pavement catches scattered warm festival reflections cleanly. Vivid amber festival warmth contrasts playfully with cool evening sky blue in a lively vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden stool",
-      "looking down thoughtfully",
-      "red candied apple",
-      "clear goldfish bag",
-      "summer festival booth",
-      "colorful water balloons",
-      "round plastic tub",
-      "wooden scoop sticks",
-      "coin tray",
-      "glass marbles",
-      "splashed water droplets",
-      "damp booth tarp",
-      "stacked cardboard boxes",
-      "curling paper strips",
-      "glowing paper lanterns",
-      "timber booth beams",
-      "pebbled festival lane",
-      "food stalls",
-      "blurred festival crowd",
-      "dark summer trees",
-      "warm orange lantern glow",
-      "cool indigo night sky",
-      "rippling tub water",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "summer festival",
+      "night",
+      "candied apple",
+      "goldfish bag",
+      "water balloons",
+      "wooden stool",
+      "paper lanterns",
+      "stall eaves",
+      "timber pillar",
+      "water basin",
+      "indigo sky",
+      "sitting",
+      "holding snacks",
+      "conflicted smile",
+      "looking away",
+      "festive warmth",
+      "cool night blue",
       "shallow depth of field",
-      "joyful festival atmosphere",
-      "photo background"
+      "lively booth",
+      "soft bokeh",
+      "candid framing",
+      "glossy sheen",
+      "summer night",
+      "joyful mood",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +74,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a low wooden stool by a festival water-balloon booth, holding a red candied apple and a goldfish bag while looking down at the floating balloons. A round tub of striped balloons, wooden scoops, and a coin tray sit before her. Damp tarp splashes, stacked boxes, and paper strips clutter the stall edge. Red lanterns hang left, bustling booths glow right, and blurred crowds pass beneath dark trees behind. Warm lantern light meets indigo night in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits joyfully on a small stool next to a summer festival game booth, cradling a glossy red candied apple and a clear goldfish bag while glancing indecisively toward colorful floating water balloons. Glowing paper lanterns line overhead wooden eaves beneath indigo night sky, framed by warm timber posts and sparkling booth basins. Low wooden seating and damp stone paving anchor the bottom margin cleanly. Festive warm lights mingle cheerfully with cool night shadows in a vivid vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.14,
       0.28,
-      0.88,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tub of colorful water balloons",
+        "caption": "wooden festival stall eaves hung brightly with glowing paper lanterns",
         "bbox": [
-          0.58,
-          0.56,
-          0.9,
-          0.92
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glowing red paper lanterns",
+        "caption": "warm timber booth pillar wrapped softly in amber festival light",
         "bbox": [
-          0.1,
-          0.08,
-          0.42,
-          0.34
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "glossy red candied apple",
+        "caption": "colorful floating water balloons shimmering inside shallow stall basin",
         "bbox": [
-          0.42,
-          0.24,
-          0.58,
-          0.38
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "low wooden festival stool beside damp stone courtyard ground",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

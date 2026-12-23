@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_magnolia_ink",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2930,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pozyomka_arknights_magnolia_ink",
     "characterId": "pozyomka_arknights",
@@ -16,7 +16,7 @@
     "action": "端坐在红木书案前，执起细毫毛笔在宣纸上临摹窗外盛放的洁白玉兰",
     "timeOfDay": "上午",
     "lighting": "纸窗柔光",
-    "camera": "poetic study-window framing pairing fresh inked parchment with blooming white magnolia branches just outside",
+    "camera": "竖屏清朗窗畔构图，映衬墨香宣纸与窗外绽放玉兰枝",
     "mood": "闲适",
     "sceneTags": [
       "sitting",
@@ -27,38 +27,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Crisp morning daylight pours through a carved circular moon window into a serene scholarly study overlooking white magnolia blossoms swaying outside. Seated gracefully behind a dark polished writing desk, she holds a slender bamboo calligraphy brush delicately over pale rice paper already showing soft gray ink washes of petals. Her calm attentive eyes travel quietly between the dark inkstone and the blooming boughs beyond the sill, never glancing toward the frame. Carved timber latticework, stacked scroll tubes, and a pale celadon brush washer craft timeless tranquil elegance. Balanced dark ink washes and sunlit spring blossoms honor the serene craft of a classical morning.",
-    "animaCaption": "She sits gracefully at a dark wooden writing desk beside an open circular study window overlooking blooming white magnolia branches. With poised delicate fingers, she sweeps a bamboo ink brush across textured rice paper to capture the fresh spring blossoms. Soft morning daylight highlights the glossy dark inkstone, celadon ceramic dish, and fine brush strokes. Her peaceful gaze shifts gently between her paper and the sunlit garden boughs. Crisp ivory petals and rich dark timber compose timeless scholarly stillness.",
+    "promptProse": "She sits composed before a sunlit mahogany writing desk, guiding a slender ink brush delicately across cream rice paper while pausing to admire blooming white flowers framed outside. Far overhead, crisp morning sky glows pale blue behind graceful magnolia limbs stretching peacefully across the tall open casement. Along the right side, glossy ivory blossom cups catch gentle spring breeze beside a carved slate inkstone resting quietly on the corner. Beneath her hands, textured parchment displays fresh wet brushstrokes drying cleanly under delicate diagonal morning light. Crisp spring daylight softens warm timber shadows in a lyrical vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits gracefully at a quiet study desk near an open morning window, holding a slender calligraphy brush gently above fresh ink sketches on cream rice paper. Graceful blooming white magnolia branches stretch across clear pale blue spring sky high overhead. Luminous blossom petals and a dark slate inkstone line the right side above textured parchment below. Clear airy spring sunlight balances soft dark wood shadows in a poetic vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "classical scholar study",
-      "seated at writing desk",
-      "bamboo calligraphy brush",
-      "textured rice paper scroll",
-      "white magnolia blossoms",
-      "circular moon window",
-      "dark carved inkstone",
-      "celadon brush washer",
-      "stacked paper scrolls",
-      "morning clear daylight",
-      "graceful focused gaze",
-      "soft gray ink washes",
-      "dark polished rosewood",
+      "1girl",
+      "solo",
+      "sitting",
+      "upright",
+      "calligraphy",
+      "holding brush",
+      "ink brush",
+      "rice paper",
+      "looking down",
+      "serene",
+      "poetic",
+      "indoor",
+      "study room",
+      "morning",
+      "open window",
+      "magnolia",
+      "white blossoms",
+      "blue sky",
+      "inkstone",
+      "mahogany desk",
+      "spring breeze",
+      "fresh ink",
+      "warm wood",
+      "airy light",
+      "peaceful",
       "shallow depth of field",
-      "peaceful artistic calm",
-      "spring breeze branches",
-      "ivory and ink palette",
-      "refined study interior",
-      "window-desk side framing",
-      "delicate poised fingers",
-      "subtle leafy shadows",
-      "quiet morning solitude",
-      "fine paper fiber detail",
-      "timeless scholarly grace",
-      "airy sunlit elegance",
-      "serene botanical study"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "rice paper scroll",
+        "caption": "clear pale spring morning sky framed softly by blooming white magnolia",
         "bbox": [
-          0.56,
-          0.3,
-          0.86,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "white magnolia branch",
+        "caption": "arching dark magnolia twigs heavy with luminous crisp ivory petals",
         "bbox": [
-          0.08,
-          0.62,
-          0.52,
-          0.96
-        ]
-      },
-      {
-        "caption": "dark inkstone dish",
-        "bbox": [
-          0.56,
-          0.14,
+          0.21,
           0.72,
-          0.28
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a carved dark slate inkstone gleaming quietly beside porcelain water cup",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth cream calligraphy rice paper brushed lightly with delicate wet ink",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

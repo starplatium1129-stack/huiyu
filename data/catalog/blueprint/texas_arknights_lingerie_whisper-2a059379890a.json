@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "texas_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3523,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "texas_arknights_lingerie_whisper",
     "characterId": "texas_arknights",
@@ -14,7 +14,7 @@
     "location": "荒芜公路旁的叙拉古郊外安全屋汽车旅馆窗边",
     "timeOfDay": "长途押运中途的子夜短歇",
     "lighting": "车旅店壁灯把旧地图和炭灰真丝染暖，午夜蓝光从推拉窗落在皮箱边缘",
-    "camera": "Over-the-shoulder three-quarter framing from inside the dim motel room, balancing her seated profile against the sliding glass window and distant twilight highway.",
+    "camera": "竖屏略低斜拍抓拍，玻璃窗景与远方暮色公路形成层次",
     "mood": "冷酷干练的信使私下流露的松弛与默契，烟火气与杀手气质的奇妙融合",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "叙拉古郊外安全屋汽车旅馆，推拉窗外是荒芜公路与远山连绵的夜色。坐在皮箱上，嘴里咬着半根细长巧克力棒，狼耳微动，单手插在睡袍口袋里，黑发垂肩，琥珀色眼眸带着叙拉古旧日风尘的沉静与对你的无声依赖。 她微微抬眸轻语——“……罗德岛的生活很平静，这样就好。博士……要分你半根巧克力吗？”",
     "outfitId": "charcoal_minimal_silk_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,42 +36,44 @@
       "night"
     ],
     "promptTokens": [
-      "safehouse motel room",
-      "midnight",
-      "perched on suitcase",
-      "leather luggage",
-      "sliding glass window",
-      "wolf ears",
-      "dark hair",
-      "amber eyes",
-      "chocolate biscuit stick",
-      "off-camera gaze",
-      "profile view",
-      "desert highway",
-      "distant mountains",
-      "bedside lamp",
-      "warm amber light",
-      "cool moonlight",
-      "faded wallpaper",
-      "wooden nightstand",
-      "folded maps",
-      "dim interior",
-      "quiet respite",
-      "neon glow outside",
-      "window condensation",
-      "over-the-shoulder framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "motel room",
+      "roadside",
+      "dusk",
+      "twilight",
+      "sitting",
+      "leather suitcase",
+      "knees drawn up",
+      "chocolate stick",
+      "pocky",
+      "looking out window",
+      "looking away",
+      "calm expression",
+      "sliding glass",
+      "distant highway",
+      "mountain silhouette",
+      "plaster ceiling",
+      "worn carpet",
+      "dusty blinds",
+      "brass latches",
+      "cool twilight",
+      "muted amber",
+      "nostalgic",
+      "solitary",
+      "candid",
       "shallow depth of field",
-      "shadowed corners",
-      "moody atmosphere",
-      "anime illustration"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless",
       "cityscape"
     ],
-    "promptProse": "Perched atop a scuffed vintage leather suitcase beside a half-open sliding glass window, she rests one elbow thoughtfully on her knee while dark hair tumbles loosely over her shoulder. A slender chocolate biscuit stick rests lightly between her lips as her pointed wolf ears twitch subtly at the sound of wind sweeping across the empty highway outside. Her calm amber gaze drifts past the rain-speckled window frame toward distant mountain ridges silhouetted beneath a pale midnight sky. Inside the dim safehouse room, a warm bedside lamp casts soft amber highlights across faded wallpaper, a scratched wooden nightstand, and stacked travel maps. The quiet contrast between neon road-sign glow and dim interior stillness evokes a fleeting respite on a long journey.",
-    "animaCaption": "Perched on a scuffed leather suitcase near a sliding motel window at midnight, she rests her elbow on her knee with dark hair falling over her shoulder. Holding a thin chocolate stick between her lips, her wolf ears tilt slightly toward the quiet wind outside. Her amber eyes gaze away across the empty desert highway and shadowed mountain ridges under a pale night sky. Inside the dim room, a warm bedside lamp highlights faded wallpaper, a nightstand, and folded maps. Over-the-shoulder three-quarter framing balances intimate quiet with vast nocturnal distance.",
+    "promptProse": "She sits casually with knees drawn up atop a scuffed leather suitcase, listening quietly to the wind outside with a chocolate stick held delicately at her lips while gazing toward dark distant hills. Overhead, faded plaster motel ceilings meet humming fluorescent trim dimmed deeply inside the quiet roadside hideout. To the right, wide sliding glass reveals a lonely twilight highway winding smoothly into dusky mountain silhouettes beneath pale fading orange horizon streaks. Beneath the sturdy brass luggage latches, worn geometric carpet absorbs faint amber street glow spilling past dusty window tracks. Cool twilight mountain blue balances muted motel amber in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests quietly atop a vintage leather suitcase beside a motel window, nibbling a chocolate stick calmly while gazing sideways out toward lonely dusk hills. Faded ceiling plaster softens dimly inside the hushed roadside room overhead. Beyond the right glass panes, an empty highway fades softly into twilight mountains. Worn carpet and dusty metal tracks rest neatly below where cool evening blue balances warm interior amber in a moody vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "black camisole",
       "black shorts",
@@ -80,37 +82,46 @@
     ],
     "nsfwProse": "She wears charcoal silk sleepwear with a narrow-strapped camisole, straight-cut tap shorts and a soft robe with pockets.",
     "mossCharacterBox": [
-      0.14,
-      0.32,
-      0.9,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "leather suitcase",
+        "caption": "faded motel plaster ceiling shadowed in dim evening light",
         "bbox": [
-          0.62,
-          0.34,
-          0.92,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sliding window",
+        "caption": "sliding glass window revealing a lonely twilight highway",
         "bbox": [
-          0.08,
-          0.04,
+          0.21,
           0.72,
-          0.42
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "bedside lamp",
+        "caption": "distant mountain ridge silhouetted under pale orange dusk",
         "bbox": [
-          0.34,
-          0.74,
-          0.68,
-          0.92
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn geometric motel carpet beside scuffed brass suitcase latches",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_shower_steam_nude",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 775,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rossy_arknights_r18_shower_steam_nude",
     "characterId": "rossy_arknights",
@@ -12,13 +12,13 @@
     "description": "夜晚工坊淋浴隔间内水汽氤氲，温水自金属喷头倾泻而下，她扶墙微微蹲身，闭目感受水流带来的松弛。",
     "category": "成人",
     "location": "工程兵团公共淋浴间隔断",
-    "action": "侧身轻靠在湿润的瓷砖隔墙旁，微微弯腰蹲坐于矮石凳上，一手轻触滴水龙头，垂眸看着水珠沿瓷砖滑落",
+    "action": "侧身轻靠在湿润的瓷砖隔墙旁，微微弯腰蹲坐于矮石凳上，一手轻触滴水龙头，垂眸看着水珠沿瓷砖滑落。",
     "mood": "安静、松弛、蒸腾着夜色暖意的独处时刻",
     "lighting": "顶灯透过厚重白雾形成暖黄光晕，与瓷砖上反射的冷蓝微光交错",
     "timeOfDay": "夜晚",
-    "camera": "稍高的三分之二侧面宽幅构图，雾气柔化前景景深，宽画幅",
+    "camera": "稍高的三分之二侧面竖屏构图，雾气柔化前景景深。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "shower_(place)",
       "water_stream",
@@ -28,38 +28,38 @@
       "soapy"
     ],
     "promptTokens": [
-      "tiled shower stall",
-      "perching",
-      "sitting",
-      "leaning on wall",
-      "looking down",
-      "warm water",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shower room",
       "steam",
+      "mist",
+      "tiled wall",
+      "stone bench",
+      "crouching",
+      "sitting",
+      "touching faucet",
+      "dripping water",
+      "looking down",
+      "quiet",
+      "relaxed",
+      "frosted glass",
+      "chrome faucet",
       "water droplets",
-      "brass showerhead",
-      "ceramic tiles",
-      "grout lines",
-      "stone stool",
-      "metal shelf",
-      "frosted bottles",
-      "folded linen cloth",
-      "wooden bath brush",
-      "fogged mirror",
-      "floor drain",
-      "ribbed glass partition",
-      "copper piping",
-      "brass valve",
-      "wooden mat",
-      "amber overhead light",
-      "cool shadows",
-      "misty atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "wet surface",
+      "cool slate",
+      "warm steam",
+      "soft light",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "dim lighting",
+      "tranquil"
     ],
-    "promptProse": "She perches on a low molded stone stool inside a narrow tiled shower stall, one hand bracing against the cool ceramic wall as she looks down at rippling warm water pooling around the floor drain. Overhead, a brushed brass showerhead sends a steady glistening curtain into rising mist, while a wall-mounted metal rack holds two frosted soap bottles and a folded linen cloth. Small everyday touches include a fogged circular mirror corner, a wooden bath brush with damp bristles, and droplets clinging tightly to dark grout lines. On the left, ribbed glass partitions soften glowing hallway lights, while on the right a slatted duckboard mat sits beside copper piping and a brass shutoff valve. Warm amber ceiling light diffuses through dense steam against slate tile shadows while water cascades steadily, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She rests slightly crouched upon a low stone bench leaning sideways against damp tiled partition walls, reaching one hand to touch a dripping chrome faucet while watching water droplets slide downward. High above the quiet stall, thick pale clouds of rising steam soften frosted glass panels illuminated weakly from overhead. Near the lower left edge, the wet grey stone bench glistens cleanly with scattered droplets catching faint metallic reflections. Beside the lower right corner, a brushed chrome wall faucet drips clear water beads onto pale ceramic floor tiles. Cool tiled slate tones soften under warm misty bath bulbs in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -72,39 +72,39 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She sits on a low stone stool inside a tiled shower stall, leaning one hand on the ceramic wall while looking down at warm water swirling near the drain. A brushed brass showerhead sprays steady streams above a metal shelf holding soap bottles and a folded linen cloth. A fogged mirror edge, damp wooden brush, and beaded tile grout line add quiet realism. Ribbed glass partitions glow on the left while copper pipes and a wooden mat run along the right. Warm lamp light diffuses through thick steam with falling droplets in a slightly elevated candid wide shot.",
+    "animaCaption": "She perches quietly on a low stone bench inside a steamy tiled shower stall, gently touching a dripping chrome faucet while watching water slide down the wall. Overhead, rising mist softens the frosted partition glass in dim light. Below, the damp grey bench sits opposite glistening droplets beneath the brushed metal fixture. Cool wet slate tones soften beneath warm foggy ceiling glow in a vertical candid angle with shallow depth of field. Rising vapor softens the hard edges around her, creating a hushed and restorative pause.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.88,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brushed brass showerhead spraying steady streams",
+        "caption": "clouded shower partition frosted thickly with rising steam",
         "bbox": [
-          0.1,
-          0.68,
-          0.34,
-          0.88
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wall-mounted metal rack with frosted bottles and folded linen cloth",
+        "caption": "low smooth grey stone bench wet with droplets",
         "bbox": [
-          0.42,
-          0.08,
-          0.62,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "slatted wooden bath mat beside copper pipe",
+        "caption": "brushed chrome wall faucet dripping clear water beads",
         "bbox": [
-          0.74,
-          0.72,
-          0.92,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_beach_parasol_swimsuit",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1971,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_itsuki_beach_parasol_swimsuit",
     "title": "中野五月 · 遮阳伞下的红颊冰淇淋",
@@ -66,28 +66,28 @@
       {
         "caption": "weathered timber beach cabana bench inside dappled canvas shade",
         "bbox": [
-          0.56,
-          0.14,
-          0.94,
-          0.86
+          0.61,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "waffle ice cream cone wrapped in a small white paper napkin",
         "bbox": [
-          0.4,
-          0.44,
-          0.58,
-          0.56
+          0.22,
+          0.7,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "sunlit turquoise ocean waves breaking along the sandy shore",
         "bbox": [
-          0.26,
-          0.02,
-          0.58,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

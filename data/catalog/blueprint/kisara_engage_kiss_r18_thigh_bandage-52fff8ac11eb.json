@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_r18_thigh_bandage",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 515,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kisara_engage_kiss_r18_thigh_bandage",
     "title": "木更 · 深夜公寓的月色与绷带",
@@ -12,10 +12,10 @@
     "characterId": "kisara_engage_kiss",
     "description": "深夜安静的契约者公寓卧室里，她安静坐在床沿软垫上，垂眼仔细整理桌上摆放的急救药盒与干净绷带。",
     "location": "深夜月光照入的公寓卧室床沿",
-    "action": "坐在月光照亮的卧室床沿上，微微前倾低头整理床头小桌上的急救盒与白色绷带卷，神情安静而温柔。",
+    "action": "坐在月光照亮的卧室床沿上，微微前倾低头整理床头小桌上的急救盒与白色绷带卷，神情安静而温柔",
     "timeOfDay": "深夜",
     "lighting": "清冷月色从窗口斜洒在床面与地毯上，床头小夜灯透出一点柔和暖橘微光，形成细腻对比。",
-    "camera": "斜侧低位安静抓拍，前景急救盒与玻璃水杯衬托出私密生活感。",
+    "camera": "斜侧低位安静竖屏抓拍，前景急救盒与玻璃水杯衬托私密生活感，浅景深",
     "mood": "静谧、细腻、关怀、深夜公寓",
     "sceneTags": [
       "bedroom",
@@ -25,37 +25,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She sits quietly along the edge of a soft bed inside a dim apartment bedroom, leaning slightly forward while carefully inspecting a small rolled white gauze bandage resting beside her hands with lowered eyes. An open plastic first-aid kit, a pair of small rounded scissors, and a frosted glass of water occupy the foreground wooden nightstand. Authentic late-night details include folded sterile foil packets, a tiny amber bottle tucked in the kit tray, and soft moonlit ripples cast across rumpled cotton sheets. To the left wide blinds slice crisp moonlight across the wall, to the right a minimalist wooden headboard glows dimly from a low nightlight, and tidy shelving recedes softly into the dark background. Cool silver moonlight contrasts tenderly with the small amber bedside glow as stillness hangs in the room, captured from a candid low bedside angle.",
+    "promptProse": "She sits quietly along the moonlit bed edge leaning gently forward to tidy a white gauze roll beside the first-aid box while gazing softly downward. Above her, cool pale moonlight slants past slatted blinds across muted gray apartment walls. At the lower left corner, a plastic white first-aid box rests open beside a clear glass cup of still water. Across the lower right foreground, soft crumpled cotton bedsheets catch faint silver window stripes along the mattress corner. Cool lunar silver balances muted warm hallway spillover in a calm vertical capture with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "holding gauze bandage",
-      "off-camera gaze",
-      "lowered eyes",
-      "dim apartment bedroom",
-      "open first-aid kit",
-      "small rounded scissors",
-      "frosted water glass",
-      "wooden nightstand",
-      "sterile foil packets",
-      "small amber bottle",
-      "rumpled cotton sheets",
-      "slatted window blinds",
-      "striped moonlight",
-      "minimalist headboard",
-      "warm low nightlight",
-      "dark wall shelving",
-      "cool silver moonlight",
-      "gentle amber glow",
-      "quiet tender mood",
-      "careful concentration",
-      "candid low angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "leaning forward",
+      "looking down",
+      "gentle",
+      "first aid box",
+      "bandage roll",
+      "gauze",
+      "apartment",
+      "bedroom",
+      "moonlight",
+      "blinds",
+      "water glass",
+      "bedsheet",
+      "night",
+      "late night",
+      "quiet",
+      "caring",
+      "indoor",
+      "cool lighting",
+      "soft shadows",
+      "minimalist",
+      "domestic",
       "shallow depth of field",
-      "intimate still night",
-      "authentic domestic scene",
-      "photo background"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -70,39 +74,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits along the edge of a soft bed at night, leaning forward to inspect a rolled white gauze bandage with lowered eyes. An open first-aid kit, small scissors, and frosted water glass sit on the foreground nightstand. Foil packets, an amber bottle, and moonlit sheet creases add quiet authenticity. Window blinds stripe moonlight on the left, a glowing headboard sits right, and shelves recede behind. Silver moonlight balances gentle amber nightlight in a candid low angle.",
+    "animaCaption": "She leans gently forward at the quiet bed edge neatly arranging a clean white bandage roll beside the small medical kit. Slatted moonlight filters downward across bare neutral bedroom walls overhead. On the lower left rests an open white first-aid kit near a water glass, while soft ruffled sheets fold across the lower right bed corner. Pale silver night light softens gentle interior warmth in a tender vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.89,
-      0.65
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open first-aid kit, scissors, and water glass on wooden nightstand",
+        "caption": "cool silver moonlight slanting across pale bedroom window blinds",
         "bbox": [
-          0.54,
-          0.14,
-          0.9,
-          0.44
-        ]
-      },
-      {
-        "caption": "slatted window blinds casting cool moonlight stripes on the left",
-        "bbox": [
-          0.06,
-          0.03,
-          0.56,
-          0.28
-        ]
-      },
-      {
-        "caption": "minimalist headboard glowing dimly from warm nightlight on right",
-        "bbox": [
-          0.22,
-          0.72,
-          0.78,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "open white plastic first-aid kit beside a clear water glass",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft crumpled pale blue cotton bedsheet along mattress edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

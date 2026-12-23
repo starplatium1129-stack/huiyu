@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asuna_lakeside_nap_lap_pillow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1364,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asuna_lakeside_nap_lap_pillow",
-    "title": "结城明日奈 · 湖畔微风下的草地膝枕",
+    "title": "结城明日奈 · 湖畔微风下的草地小憩",
     "category": "治愈温存",
     "characterId": "asuna_yuuki",
     "description": "22层湖畔的柳树筛下细碎光斑，亚丝娜坐在野餐布上，让你安静地枕着她的膝盖。她换了米白针织衫和柔软的藏青裙，一只手托着脸颊，另一手轻轻拨开你的额发。你从膝上睁开眼时，先看见她低头的笑脸，再看见她身后的柳叶和明亮湖水。树叶轻轻摇动，让光斑在她的笑脸旁缓缓移动。",
-    "location": "22层湖畔避世古树阴凉下的草坪",
-    "action": "坐在野餐布上提供膝枕，一手托腮，另一手轻拨视角额发，低头温柔微笑。",
+    "location": "22层湖畔避世古树阴凉下的青翠草坪",
+    "action": "侧坐在浅色野餐布上，一手柔和托腮支撑面颊，另一手轻搭身旁草地，低头温柔浅笑",
     "timeOfDay": "afternoon",
     "lighting": "dappled daylight through leaves",
-    "camera": "POV close-up from the resting lap, looking upward",
+    "camera": "竖幅偏右斜俯构图，左侧留出波光粼粼湖面与树阴，浅景深凸显阳光叶斑与草叶纹理",
     "mood": "岁月静好、极致安宁",
     "sceneTags": [
       "lakeside",
@@ -33,23 +33,41 @@
       "dappled_sunlight",
       "afternoon"
     ],
-    "promptProse": "From the viewer's resting place on her lap, she smiles downward and brushes their hair away with one hand, the other supporting her cheek. The viewer remains outside the frame; willow leaves filter moving patches of daylight across her face, with the bright lake visible beyond the leaves behind her.",
+    "promptProse": "She sits comfortably sideways on a woven cotton picnic blanket, propping her cheek softly upon one cupped palm while steadying her opposite hand firmly against the soft cloth and smiling gently downward into dappled shade. Overhead, sprawling ancient willow branches filter shimmering golden afternoon sunbeams across crisp pale summer sky. Along the upper left margin, a tranquil sunlit lake surface sparkles warmly beyond swaying emerald reed clusters; below it on the lower left side, a handcrafted wicker picnic basket rests securely in dappled grass shadow. Across the bottom border, fresh clover-studded green lawn blades border the neatly folded woven edge. Bright dappled golden sunshine balances cool leafy emerald shade in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "lakeside",
-      "lap pillow",
-      "willow",
-      "pov",
-      "from below",
-      "close-up",
-      "sitting",
+      "1girl",
+      "solo",
+      "seated",
+      "picnic blanket",
+      "cheek on hand",
+      "gentle smile",
       "looking down",
-      "smile",
-      "stroking hair",
+      "willow branches",
       "dappled sunlight",
-      "lake"
+      "sparkling lake",
+      "green reeds",
+      "wicker basket",
+      "emerald grass",
+      "clover blades",
+      "warm sunbeams",
+      "cool leaf shade",
+      "summer breeze",
+      "peaceful nap",
+      "tender mood",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "organic textures",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "serene lakeside",
+      "natural warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -61,6 +79,50 @@
       "healing"
     ],
     "compositionIntent": "single",
-    "animaCaption": "The viewer stays outside the frame, resting on her lap beneath the willow."
+    "animaCaption": "She sits serenely sideways on a soft woven picnic blanket, resting her cheek tenderly on one hand and steadying her other palm on the blanket while gazing softly downward with a warm affectionate smile. Overhead, arching green willow branches dapple crisp afternoon sunlight. Sparkling tranquil lake water shimmers along the upper left above a wicker picnic basket nestled in grass below. Soft emerald lawn grass borders the bottom edge. Golden sun patches balance cool leafy shade in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "arching green willow leaf bough",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sparkling sunlit lakeside water",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "handcrafted wicker picnic basket",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "soft emerald clover grass",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

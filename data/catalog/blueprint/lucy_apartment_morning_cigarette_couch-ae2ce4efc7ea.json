@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_apartment_morning_cigarette_couch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1098,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝蜷缩在深色旧皮沙发一角，手指夹着微燃香烟搭在膝侧，偏头凝视百叶窗外的城市天际",
     "camera": "偏低侧向宽幅构图，突出都市清晨的孤独疏离感",
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "glass ashtray and water glass on metal table",
+        "caption": "glass ashtray",
         "bbox": [
           0.64,
           0.56,

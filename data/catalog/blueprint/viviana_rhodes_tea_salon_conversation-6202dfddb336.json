@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_rhodes_tea_salon_conversation",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 685,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端坐在复古雕花木椅上微微倾身，稳稳执起白瓷茶壶向对面瓷杯缓缓注茶，唇边浮起温和恬静的浅笑。",
     "camera": "Over-the-table three-quarter framing capturing the graceful pouring arc of golden tea against warm sunlit velvet drapes and floral wallpaper.",
@@ -77,27 +77,27 @@
       {
         "caption": "porcelain teapot",
         "bbox": [
-          0.44,
-          0.34,
-          0.68,
-          0.54
+          0.51,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "pastry stand",
         "bbox": [
-          0.46,
-          0.68,
-          0.84,
-          0.9
+          0.51,
+          0.72,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "vase of roses",
         "bbox": [
-          0.34,
-          0.1,
-          0.68,
+          0.03,
+          0.01,
+          0.49,
           0.28
         ]
       }

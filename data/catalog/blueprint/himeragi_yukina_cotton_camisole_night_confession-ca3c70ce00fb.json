@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_cotton_camisole_night_confession",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2742,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "himeragi_yukina_cotton_camisole_night_confession",
     "characterId": "himeragi_yukina",
@@ -12,47 +12,48 @@
     "title": "姬柊雪菜 · 静夜床榻的枕畔私语",
     "category": "私密温存",
     "description": "静谧的深夜公寓卧室内，她坐在床畔怀抱柔软棉枕，微红脸颊侧首望向窗外静谧月色。",
-    "action": "盘坐在床头软垫上轻轻抱着白色棉枕，微微低头侧望窗外柔和的夜色与城市灯点",
-    "recommendedSize": "1536x960",
+    "action": "盘坐在床头软垫上轻轻抱着白色棉枕，微微低头侧望窗外柔和的夜色与城市灯点。",
+    "recommendedSize": "1024x1536",
     "location": "弦神岛公寓卧室床头",
     "timeOfDay": "静谧深夜",
     "lighting": "暖色床头小灯勾勒出棉枕边缘与柔白床单，与窗外青蓝夜空形成安静对比",
-    "camera": "略高斜侧广角抓拍，利用床头台灯与窗帘纵深营造私密静谧感",
+    "camera": "竖构图平视近景抓拍，上方留出素雅墙面与挂饰空间，前景床沿柔和虚化。",
     "mood": "温柔、含蓄、安心静谧",
-    "promptProse": "She sits tucked beside the headboard of a modest apartment bed, hugging a soft white cotton pillow closely to her chest while turning her gaze away toward the quiet night window. Folded cream blankets, a small wooden alarm clock, and a glowing warm bedside lamp frame the cozy sleeping area. A pocket paperback with a paper bookmark, a glass of water, and a slender hair ribbon rest casually on the small shelf nearby. Sheer drapes hang still beside distant city lights on the left, a narrow bookshelf filled with school binders rises on the right, and plain plaster walls form a calm background. Warm yellow lamp glow contrasts softly with cool indigo night air beyond the glass as curtain edges drift lightly, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Sitting cross-legged against the cushioned headboard, she hugs a soft white cotton pillow tightly to her chest while lowering her chin slightly to gaze sideways toward the dark window. Rising above the bed, the plaster bedroom wall holds a simple wooden shelf touched by dim moonlight filtering from off-frame. Beside her shoulder, pleated linen curtains hang in quiet vertical folds beside the tall glass pane. Along the lower corners, ruffled cream bedding spreads outward on the left while a small walnut nightstand supports a glowing bedside lamp on the right. Soft golden lamplight contrasts gently with cool slate-blue night air through a vertical candid frame and shallow depth of field.",
     "promptTokens": [
-      "sitting on bed",
-      "hugging pillow",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting cross-legged",
       "looking away",
-      "looking out window",
-      "quiet pose",
+      "hugging pillow",
       "white cotton pillow",
-      "cream blankets",
-      "wooden alarm clock",
-      "warm bedside lamp",
-      "paperback book",
-      "bookmark",
-      "water glass",
-      "slender ribbon",
-      "bedside shelf",
-      "sheer curtains",
-      "distant city lights",
-      "narrow bookshelf",
-      "paper binders",
-      "apartment bedroom",
+      "soft posture",
+      "relaxed shoulders",
+      "bedroom",
+      "padded headboard",
       "plaster wall",
-      "warm yellow light",
-      "indigo night glow",
-      "swaying drapes",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "gentle intimate mood",
-      "photo background"
+      "wooden shelf",
+      "linen curtains",
+      "night window",
+      "cream bedding",
+      "walnut nightstand",
+      "bedside lamp",
+      "warm amber glow",
+      "cool moonlight",
+      "midnight blue",
+      "quiet intimacy",
+      "gentle expression",
+      "soft shadows",
+      "interior light"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits near the headboard hugging a soft white pillow, turning her head away toward the dark night window. Layered cream blankets, a small wooden clock, and a warm bedside lamp frame the quiet bed corner. A bookmarked paperback, a clear water glass, and a thin ribbon clutter the narrow shelf next to her. City lights glimmer past sheer drapes on the left, a tidy bookshelf stands on the right, and calm walls enclose the rear. Soft amber lamplight meets cool indigo night shadows as curtains sway faintly, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits cross-legged against a padded headboard, hugging a soft white cotton pillow gently against herself with her head turned aside toward the night window. Above her, the calm plaster bedroom wall features a minimalist wooden shelf washed in faint moonlight. Soft linen drapes frame the side edge while ruffled cream bedding stretches toward the lower left corner. On the lower right, a walnut nightstand holds a warm glowing bedside lamp. Warm golden light meets cool midnight blue tones in a vertical candid frame with a softly blurred background.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -63,37 +64,37 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "warm bedside lamp and wooden clock on small shelf",
+        "caption": "Minimalist wooden wall shelf on quiet plaster wall",
         "bbox": [
-          0.38,
-          0.72,
-          0.82,
-          0.95
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "night window with sheer drapes and faint city lights",
+        "caption": "Ruffled cream bedding draped across the mattress",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.74,
-          0.26
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "folded cream blanket corner near bed edge",
+        "caption": "Walnut nightstand holding a warm glowing bedside lamp",
         "bbox": [
-          0.68,
-          0.14,
-          0.94,
-          0.38
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

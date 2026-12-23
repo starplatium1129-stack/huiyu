@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_water_moon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 197,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "morgan_le_fay_fate_r18_water_moon",
-    "title": "摩根 · 海滨阳台躺椅日光微敞",
+    "title": "摩根 · 海滨露台躺椅晨光",
     "category": "成人",
     "characterId": "morgan_le_fay_fate",
     "description": "海滨别墅阳光露台的躺椅上，摩根解开白色水妃泳衣系带侧卧微憩，海风吹拂银发，明媚日光照耀在凝脂般的雪肤与曼妙起伏的胸线上，冰蓝眼眸泛起罕见的温柔红晕。",
-    "location": "晨光水妃浅海露台",
-    "action": "海滨阳台躺椅上解开泳衣系带侧卧",
+    "location": "清晨薄雾轻浮的浅海海滨露台",
+    "action": "侧卧在露台木质躺椅软垫上，一手轻托下颌休憩，目光宁静地偏望远处海面微光",
     "timeOfDay": "清晨",
     "lighting": "海面朝阳金波与通透海天光",
-    "camera": "medium full shot, lounging on plush seaside terrace daybed under bright daylight",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展浅海波光与晨曦天际",
     "mood": "夏日热烈",
     "sceneTags": [
       "balcony",
@@ -34,32 +34,81 @@
       "lying",
       "daylight"
     ],
-    "promptProse": "Adult Morgan loosens her wet bikini halter with both hands while reclining on the terrace daybed, the top slipping below her chest. Bright morning daylight and golden sea reflections reach the daybed and her silver hair.",
+    "promptProse": "Reclining sideways on a cushioned wooden deck lounger, she props her chin lightly on one hand while her other arm rests across the armrest, gazing serenely toward the distant horizon off-frame. Salt-bleached teak decking extends along the open coastal terrace beside a white stone balustrade. Gentle translucent morning ripples shimmer across the calm shallow turquoise sea directly beyond the stone terrace edge. A sheer cream canopy flutters softly overhead against a pale morning sky tinted with peach. Warm early sunrise glow contrasts with cool sea-blue water reflections across a candid wide frame with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult Morgan",
-      "white bikini",
-      "untying",
-      "bare breasts",
+      "horizontal composition",
+      "wide shot",
+      "candid",
       "reclining",
-      "knee up",
+      "lounger",
+      "deck chair",
       "terrace",
-      "sea",
-      "silver clasp",
-      "adult",
-      "both hands",
-      "loosening halter",
-      "morning light",
-      "sea reflections"
+      "seaside",
+      "ocean",
+      "shallow water",
+      "balustrade",
+      "wooden deck",
+      "morning",
+      "sunrise",
+      "warm glow",
+      "cool blue",
+      "calm sea",
+      "ripples",
+      "horizon",
+      "breeze",
+      "outdoor",
+      "looking away",
+      "serene expression",
+      "peaceful",
+      "pastel sky",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "white_halter_bikini",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [],
-    "animaCaption": "Both hands loosen the wet halter above the terrace daybed."
+    "animaCaption": "Reclining peacefully sideways on a cushioned teak deck chair, she supports her chin gently on one hand while looking serenely across the bright water off-frame. Pale weathered wooden terrace planks meet a low white stone balustrade overlooking calm shallow turquoise waves. Soft morning breeze gently moves a light sheer canopy drape above the quiet sunlit seaside veranda. Warm golden dawn light contrasts cleanly with cool marine reflections in a candid wide horizontal frame with natural shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low stone coastal balustrade",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a round wooden side table",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a pale morning sky horizon",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

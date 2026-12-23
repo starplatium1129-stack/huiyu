@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_tangled_sheets_morning_passion",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2159,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "atago_tangled_sheets_morning_passion",
     "characterId": "atago_azur",
@@ -12,47 +12,47 @@
     "title": "爱宕 · 晨曦微澜的柔白床榻",
     "category": "私密温存",
     "description": "清透的晨光透过百叶与薄纱窗帘铺满整张白床，她俯身倚在松软的被褥间，单手轻托脸颊，侧目望向窗台玻璃花瓶与浮动的晨尘，嘴角浮现宁静放松的微微笑意。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "洒满晨光的明亮卧室与松软白色亚麻床褥",
     "action": "俯身倚在凌乱松软的白色被褥上轻托脸颊，侧目望向窗畔微光",
     "timeOfDay": "morning",
     "lighting": "明亮清新的清晨日光自左侧窗扇斜切入室，勾勒白色织物褶皱与光斑",
-    "camera": "略高于床面的侧向广角抓拍， foreground 枕角轻虚，浅景深",
+    "camera": "竖幅晨光人像构图，贴近床面的低角度柔和侧拍，以明朗日影与织物肌理勾勒通透浅景深。",
     "mood": "清爽明媚、柔软慵懒的清晨唤醒氛围",
-    "promptProse": "She reclines on her stomach across rumpled white bedding, resting her chin lightly on her folded hands while gazing sideways toward the bright morning window. Softly bunched linen sheets and plump down pillows form deep sunlit valleys around a woven bed tray resting near her feet. Cluttered morning details include a ceramic mug of cooled tea, a brass alarm clock tilted at an angle, and two open paperback volumes stacked on the wooden floor edge. On the left tall sheer drapes glow brilliantly in early sunlight, while to the right a minimalist bedside cabinet and framed botanical print anchor the calm bedroom wall. Crisp pale gold beams carve bright ridges against cool blue-white sheet shadows as faint dust motes drift across the frame in a slightly elevated angled candid wide shot.",
+    "promptProse": "She rests lazily propped forward amid soft tousled white linen bedding, gently cradling one cheek against her relaxed palm while her warm sideways gaze drifts off-camera toward luminous morning window light. High across the upper frame, wide open blinds admit bright crisp sunshine that paints diagonal golden bands neatly across smooth bedroom walls. Clean morning air carries gentle highlights along textured cotton threads and airy white drapery flanking the bright room. Near the lower corners, a rumpled white linen pillow sits snugly against the headboard frame to the left while luminous flowing sheet folds ripple calmly across the right foreground. Warm bright sunrise beams balance cool sky-blue linen shadows, captured from a candid low vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
-      "resting chin on hands",
+      "1girl",
+      "solo",
+      "resting on elbows",
+      "propping cheek",
       "looking sideways",
-      "gazing aside",
-      "white linen bedding",
-      "rumpled sheets",
-      "down pillows",
-      "woven bed tray",
-      "ceramic tea mug",
-      "brass alarm clock",
-      "paperback books",
-      "sheer curtains",
-      "morning sunlight",
-      "bedside cabinet",
-      "framed botanical print",
-      "wooden floor",
-      "dust motes",
-      "pale gold light",
-      "cool sheet shadows",
-      "bright bedroom",
-      "soft folds",
-      "natural texture",
-      "calm morning mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "off-camera gaze",
       "morning",
-      "photo background"
+      "bedroom",
+      "white linen",
+      "tousled bedding",
+      "open blinds",
+      "golden sunbeams",
+      "bright window",
+      "linen pillow",
+      "headboard",
+      "sheet folds",
+      "lazy comfort",
+      "warm sunrise light",
+      "cool blue shadows",
+      "low side angle",
+      "candid realism",
+      "portrait framing",
+      "airy brightness",
+      "soft fabric texture",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines on soft rumpled white bedding, chin resting on folded hands while looking sideways toward the sunlit window. Deep folds of white linen and plump pillows surround a small woven tray near the lower mattress. Everyday details include a ceramic tea mug, a brass alarm clock, and stacked paperback books near the bed edge. Glowing sheer drapes brighten the left side, while a wooden bedside cabinet and framed botanical print sit on the right. Crisp morning sunlight cuts soft blue shadows across the sheets as dust motes float in a slightly elevated candid wide shot.",
+    "animaCaption": "In a luminous vertical morning portrait, she rests comfortably on her elbows amid tousled white linen bedding, propping one cheek gently on her palm as her calm eyes look sideways off-camera toward bright window light. Open window blinds span the upper wall, pouring cheerful golden sunrise stripes cleanly across the tranquil room. Below, a plump rumpled pillow softens the left corner opposite flowing cotton folds bright with morning glow. Radiant sunrise warmth contrasts airily with cool sky-blue fabric shadows through a candid low side angle and shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -70,37 +70,37 @@
     ],
     "nsfwProse": "She wears a loose black silk peignoir trimmed with floral lace draped open over a sheer matching nightgown.",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall sunlit window with sheer drapes",
+        "caption": "bright morning sunlight streaming cleanly through wide open blinds",
         "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.68,
-          0.26
-        ]
-      },
-      {
-        "caption": "wooden bedside cabinet with ceramic mug",
-        "bbox": [
-          0.38,
-          0.74,
-          0.86,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "woven tray resting near mattress edge",
+        "caption": "crumpled pale white linen pillow nestling warmly against headboard",
         "bbox": [
-          0.74,
-          0.06,
-          0.96,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "airy sunlit dust motes glowing softly above draped sheet folds",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

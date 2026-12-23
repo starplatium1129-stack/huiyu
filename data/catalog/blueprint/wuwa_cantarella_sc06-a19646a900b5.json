@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc06",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3406,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安稳坐在花廊白色锻铁长椅上，肩侧轻靠雕花长柄遮阳伞，偏头静望紫藤垂穗后方的晴朗海岬",
     "adult": false,
@@ -85,28 +85,28 @@
       {
         "caption": "lace parasol canopy",
         "bbox": [
-          0.1,
-          0.14,
-          0.42,
-          0.56
+          0.03,
+          0.01,
+          0.49,
+          0.22
         ]
       },
       {
         "caption": "porcelain teapot on ceramic tray",
         "bbox": [
-          0.58,
-          0.64,
-          0.78,
-          0.86
+          0.51,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "cascading purple wisteria blossoms",
         "bbox": [
-          0.09,
-          0.6,
-          0.38,
-          0.94
+          0.03,
+          0.62,
+          0.49,
+          0.99
         ]
       }
     ]

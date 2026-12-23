@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1459,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "欢快地坐在长木凳上，面对面前叠成小塔的空瓷碗与冒着热气的大碗料理，双手合十望向热气腾腾的餐点露出满足笑容。",
+    "action": "欢快坐在长木凳上，面前摆着叠成小塔的空瓷碗与热气腾腾的大碗料理，双手合十望向眼前餐点露笑",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "沿长桌斜向取景的宽幅热闹构图，清晰呈现叠起的碗塔与四周用餐气氛。",
+    "camera": "平视偏侧宽画幅取景，窗外绿意虚化，浅景深",
     "category": "日常生活",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -19,41 +19,44 @@
     "id": "kanroji_mitsuri_sfw_b6_02",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "明亮清新的午后窗光斜铺整张长桌，瓷碗与汤汁泛着诱人暖光。",
-    "location": "日间阳光明媚的木造食堂长桌",
+    "location": "阳光明媚的木造食堂长桌",
     "mood": "元气、喜悦、充满烟火气与令人会心一笑的满足感。",
     "negativeTokens": [],
     "outfitId": "sfw_home",
-    "promptProse": "She sits happily perched on a long wooden bench inside a bustling sunlit dining hall during the day, pressing her palms together before a towering stack of empty porcelain bowls while gazing eagerly down at a fresh steaming platter. Spread across the wide scrubbed planks before her are wooden chopsticks resting neatly, a small ceramic teapot, and little side saucers holding pickles and dipping sauce. communal clutter fills the table, including stray sesame seeds near a bowl rim, drifting curls of savory steam, a spushed-back wooden tray, and faint sunlight reflections across glazed dishes. Left, sliding garden windows admit cheerful bright rays, right, other diners sit sblurred along neighboring tables, and behind, timber beams frame a busy serving counter. Crisp daytime warmth balances clean wood shadows as steam rises rapidly, in a candid angled perspective.",
+    "promptProse": "She sits brightly on a smooth cedar bench beside a sunlit wooden dining table, pressing both palms joyfully together while beaming downward at a steaming ceramic noodle bowl flanked by neat stacks of empty porcelain dishes. Wisps of fragrant steam curl upward over wooden chopsticks, lacquer trays, and delicate stoneware condiment jars. Warm slatted wooden walls and tall sliding shoji frames open peacefully toward sunlit veranda foliage outside. Cool morning garden light softly cools the shaded timber eaves across the airy communal dining hall. Golden sunlit table tones blend harmoniously against crisp jade outdoor shadows in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "wooden dining hall",
-      "daytime",
-      "long table",
-      "seated on bench",
-      "off-camera gaze",
-      "palms together",
-      "looking at food",
-      "towering bowl stack",
-      "empty porcelain bowls",
-      "steaming platter",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "on wooden bench",
+      "hands clasped",
+      "looking down",
+      "looking away",
+      "joyful smile",
+      "cheerful mood",
+      "dining hall",
+      "cedar table",
+      "noodle bowl",
+      "rising steam",
+      "empty bowls",
+      "porcelain stack",
       "wooden chopsticks",
-      "ceramic teapot",
-      "pickle saucers",
-      "savory steam",
-      "sesame seeds",
-      "shifted tray",
-      "garden windows",
-      "blurred diners",
-      "serving counter",
-      "timber beams",
-      "bright daylight",
-      "warm wood shadows",
-      "cheerful appetite",
-      "bustling mood",
-      "candid angled framing",
-      "wide view",
-      "natural clutter",
-      "joyful expression",
-      "lively atmosphere"
+      "lacquer tray",
+      "sliding door",
+      "garden foliage",
+      "shaded eaves",
+      "morning sunlight",
+      "warm wood",
+      "cool green",
+      "warm cool contrast",
+      "slice of life",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "SFW",
@@ -72,6 +75,41 @@
     "timeOfDay": "日间",
     "title": "甘露寺蜜璃 · 食堂的大盛纪录",
     "compositionIntent": "group",
-    "animaCaption": "She sits happily on a wooden bench in a sunlit dining hall, pressing her palms together before a towering stack of empty bowls while gazing down at a fresh steaming platter. Chopsticks, a ceramic teapot, and side saucers of pickles fill the table. Stray sesame seeds, rising steam, and shifted trays bring the meal alive. Bright garden windows line the left, blurred diners fill the right, and a busy counter recedes behind her. Cheerful daylight meets clean wood shadows in a candid angled shot."
+    "animaCaption": "Seated cheerily along a smooth cedar dining bench, she clasps her hands joyfully together while smiling down at a steaming ceramic bowl beside tall neat stacks of empty porcelain dishes. Warm wisps of vapor float above lacquered trays and wooden chopsticks on the bright sunlit tabletop. Open sliding timber doors frame sunlit green foliage under cool shaded eaves outside. Bright honey-colored daylight balances crisp garden shadows in a wide horizontal photograph with soft background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic bowl",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "stacked porcelain dishes",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "sliding timber door",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

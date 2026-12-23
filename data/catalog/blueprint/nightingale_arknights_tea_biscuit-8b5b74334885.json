@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_tea_biscuit",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3044,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nightingale_arknights_tea_biscuit",
     "characterId": "nightingale_arknights",
@@ -74,28 +74,28 @@
       {
         "caption": "biscuit porcelain plate",
         "bbox": [
-          0.6,
-          0.36,
-          0.82,
-          0.62
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glazed teapot",
         "bbox": [
-          0.46,
+          0.03,
           0.66,
-          0.74,
-          0.84
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "ceramic teacups",
         "bbox": [
-          0.62,
-          0.16,
-          0.8,
-          0.34
+          0.51,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

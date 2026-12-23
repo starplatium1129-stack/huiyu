@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_pajama_teddy_bear",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2031,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "pink_silk_sleepdress",
@@ -12,80 +12,83 @@
     "title": "藤原千花 · 软床大熊间的夜晚俏皮",
     "category": "私密温存",
     "description": "宽敞温馨的夜间卧室里，她蜷坐在蓬松大床上把巨型毛绒熊抱在怀里，从毛茸茸的熊耳朵后面悄悄探出半张带着笑意的脸。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "铺满蓬松被褥的豪华温馨夜间卧室大床",
-    "action": "屈腿坐在铺满软枕的豪华大床中央，双手把大号毛绒熊轻轻抱在胸前挡住半张脸，眉眼弯弯地看向床边跳动的台灯暖光。",
+    "action": "屈腿坐在铺满软枕的豪华大床中央，双手把大号毛绒熊轻轻抱在胸前，眉眼弯弯地看向床边跳动的台灯暖光",
     "timeOfDay": "night",
     "lighting": "床头水晶台灯洒下柔和粉暖光晕，窗外深蓝夜色让室内更显甜美安谧",
-    "camera": "斜侧微俯近景抓拍，以叠放的丝绒靠垫作前景层次",
+    "camera": "竖构图床尾平视微仰中近景，浅景深虚化床头软包与夜间壁纸纹理，营造温馨纵深",
     "mood": "天真俏皮、松软甜美、毫无防备的夜晚笑意",
-    "promptProse": "She curls playfully amid plush pillows on a wide cushioned bed, hugging an oversized brown teddy bear snug against her chest while peeking sideways past its fuzzy ear toward the glowing bedside lamp. Core foreground and midground props include a plump quilted duvet piled with cream cushions, an ornate brass nightstand lamp draped in soft light, and a crystal glass of water resting on a coaster. Everyday clutter brings warmth with a half-read magazine splayed open, a decorative hairbrush, and a small pastel ribbon curled carelessly across the blanket fold. To the left, tall draped curtains soften a dark starry window; to the right, a tufted headboard and framed pastel floral art anchor the quiet bedroom background. Warm rosy lamplight contrasts cool midnight blue shadows outside as dust drifts lazily in the beam, captured in a candid angled side perspective.",
+    "promptProse": "She sits tucked on the plush mattress with knees drawn up, cradling a giant fluffy stuffed bear snugly against herself with both arms while peering playfully toward the flickering warm lamp off to the side. Above her, a quilted cream headboard rises smoothly against soft patterned night-lit bedroom wallpaper. On the bottom left, thick ruffled duvet folds bunch across the mattress corner in deep cozy shadows. On the bottom right, a turned wooden nightstand supports a glowing fabric-shaded bedside lamp casting pools of amber light. Warm tungsten lamplight contrasts gently with cool blue twilight behind the curtains from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on wide bed",
-      "curled among pillows",
-      "hugging giant teddy bear",
-      "peeking past plush ear",
-      "off-camera gaze",
-      "luxurious bedroom",
-      "quilted duvet",
-      "cream cushions",
-      "brass bedside lamp",
-      "glass of water",
-      "open magazine",
-      "hairbrush",
-      "curled ribbon",
-      "draped curtains",
-      "dark night window",
-      "tufted headboard",
-      "pastel floral prints",
-      "warm rosy lamplight",
-      "cool midnight shadows",
-      "soft cozy glow",
-      "playful gentle smile",
-      "candid angled shot",
-      "slight high angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "hugging plush",
+      "teddy bear",
+      "knees up",
+      "playful expression",
+      "looking away",
+      "side glance",
+      "night",
+      "bedroom",
+      "quilted headboard",
+      "warm lamp",
+      "bedside table",
+      "rumpled duvet",
+      "plush pillows",
+      "cozy shadows",
+      "amber glow",
+      "cool twilight",
+      "soft textures",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "sweet whimsical mood",
-      "quiet night comfort",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "warm lighting",
+      "intimate room",
+      "soft bokeh",
+      "relaxed vibe"
     ],
     "negativeTokens": [],
-    "animaCaption": "She curls amid plush pillows on a wide bed, hugging an oversized teddy bear while peeking playfully past its ear toward the glowing lamp. A quilted duvet, cream cushions, a brass bedside lamp, and a glass of water on a coaster fill the foreground. An open magazine, a hairbrush, and a small curled ribbon clutter the blanket fold. Heavy draped curtains frame a dark window on the left, while a tufted headboard and floral prints sit rightward. Warm rosy lamplight contrasts cool night shadows in a candid angled frame.",
+    "animaCaption": "In a cozy vertical composition, she curls on a wide plush bed hugging a giant stuffed bear with both arms, peeking playfully toward a glowing bedside lamp nearby. A tall quilted headboard anchors the upper wall beneath soft dim shadows. Across the lower edge, heavily rumpled duvet folds fill the left while a warm fabric-shaded lamp glows on the right nightstand. Rich amber lamplight meets cool midnight shadows, captured from a candid vertical angle with a shallow blurred background.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.89,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "oversized brown plush teddy bear held snugly in front of her",
+        "caption": "quilted cream upholstered headboard against wallpaper",
         "bbox": [
-          0.42,
-          0.36,
-          0.82,
-          0.68
-        ]
-      },
-      {
-        "caption": "brass nightstand lamp casting warm light beside a water glass",
-        "bbox": [
-          0.22,
+          0.01,
           0.04,
-          0.68,
-          0.25
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "heavy draped curtains beside the dark bedroom window",
+        "caption": "thick rumpled duvet folded across mattress",
         "bbox": [
-          0.1,
-          0.74,
-          0.64,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "fabric shaded bedside lamp glowing warmly",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

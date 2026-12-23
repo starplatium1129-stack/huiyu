@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_gallery_notebook",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2013,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_gallery_notebook",
     "title": "英梨梨 · 美术馆长椅上的配色速记",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open spiral sketch notebook and wooden pencil",
+        "caption": "open spiral sketch notebook",
         "bbox": [
-          0.5,
-          0.4,
-          0.72,
-          0.64
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "long minimalist cream leather gallery bench",
         "bbox": [
-          0.58,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "large framed abstract painting on bright white gallery wall",
         "bbox": [
-          0.06,
-          0.66,
-          0.48,
-          0.96
+          0.16,
+          0.64,
+          0.55,
+          0.99
         ]
       }
     ]

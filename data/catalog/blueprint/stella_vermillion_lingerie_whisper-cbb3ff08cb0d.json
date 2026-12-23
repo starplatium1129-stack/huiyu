@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3455,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "stella_vermillion_lingerie_whisper",
     "characterId": "stella_vermillion",
-    "title": "合宿夜灯 · 骑士木桌旁的羞涩守夜",
+    "title": "史黛拉 · 合宿夜灯的安静守夜",
     "category": "私密内衣",
-    "action": "坐在双人床沿轻抱软枕，略微偏头望向书桌上的魔剑剑鞘与台灯",
-    "location": "合宿宿舍卧室，木桌陈列骑士资格证与魔剑剑鞘",
+    "action": "坐在双人床沿轻抱软枕，略微偏头望向书桌上的剑鞘与台灯",
+    "location": "合宿宿舍卧室，木桌陈列证书与剑鞘",
     "timeOfDay": "宿舍同居第一夜的熄灯时刻",
     "lighting": "书桌微弱暖黄小夜灯与窗外冷蓝星光形成安静对比",
-    "camera": "略高机位斜侧广角构图，幽静叙事景深",
+    "camera": "竖屏略高斜侧抓拍，幽静叙事浅景深突出暖灯与室内层次",
     "mood": "青涩傲娇、带着微弱紧张感的静谧熄灯时刻",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "熄灯后的学园合宿卧室内，她坐在双人床边沿，双手轻抱松软白枕靠在身前，侧转视线望向书桌边缘安静陈列的火系魔剑剑鞘与微光台灯。",
     "outfitId": "honeymoon_sheer_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,39 +40,40 @@
       "front_view"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "hugging pillow",
+      "bed edge",
+      "holding pillow",
       "looking away",
-      "off-camera gaze",
-      "academy bedroom",
-      "double bed",
-      "soft pillow",
-      "study desk",
-      "sword scabbard",
-      "ornate brass",
-      "knight certificate",
-      "water glass",
-      "folded linen cloth",
-      "desk clock",
-      "bronze paperweight",
-      "wooden wardrobe",
-      "casement window",
-      "academy spires",
-      "starlight",
-      "half-drawn curtains",
-      "wool rug",
-      "wooden floorboards",
-      "warm nightlamp",
-      "cool indigo shadows",
-      "quiet midnight",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "dormitory",
+      "night",
+      "desk lamp",
+      "warm amber light",
+      "dark scabbard",
+      "certificate folder",
+      "wooden bedframe",
+      "cream wall",
+      "cool midnight shadows",
+      "shallow depth of field",
+      "soft bokeh",
+      "quiet mood",
+      "thoughtful expression",
+      "candid framing",
+      "hushed room",
+      "soft focus",
+      "high angle",
+      "evening stillness",
+      "warm tones",
+      "modest interior",
+      "peaceful night"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits along the edge of a tidy double bed in a dim academy bedroom after lights out, holding a pillow while looking toward the desk sword scabbard. Beside the ornate crimson-and-brass scabbard lie an embossed knight certificate, a glass tumbler half filled with water, and a folded linen cloth draped over the chair back. A small desk clock ticks softly in faint amber glow, scattered notes sit clipped beneath a bronze paperweight, and a wool rug curls slightly near the bedpost. Left, a wardrobe sits in shadow; right, casement windows frame distant starlit spires. Warm tiny nightlamp rays intersect cool indigo moonlit tones across the floorboards in a slightly elevated candid wide shot with depth of field.",
-    "animaCaption": "She sits on the edge of a quiet academy bedroom bed after lights out, hugging a soft pillow while looking away toward the desk scabbard. An ornate sword scabbard, a knight certificate, and a water glass rest neatly on the dark wooden study table. A glowing desk clock sits beside pinned notes, a bronze paperweight anchors papers, and a rug corner curls gently. A wooden wardrobe rests shadowed on the left, while casement windows show distant academy spires under starlight on the right. Warm nightlamp glow meets cool indigo moonlight in a slightly elevated candid wide shot.",
+    "promptProse": "She sits quietly along the edge of the neat wooden bedframe, hugging a soft square pillow gently against her lap while tilting her head sideways toward a glowing brass desk lamp beside a dark resting scabbard on the study table. Above her, soft warm illumination washes upward across uncluttered cream plaster walls framed in hushed late-night shadow. Quiet restful stillness wraps around the modest shared lodge room steeped in calm resolve. Down along the lower timber perimeter sit the clean edge of a dark metal scabbard resting beside a neatly stacked hardcover certificate folder. Warm amber desk-lamp light balances cool slate midnight window shadows in a serene vertical candid perspective refined by gentle shallow depth of field.",
+    "animaCaption": "She perches softly on the edge of a quiet dormitory bed, cradling a plump throw pillow lightly as she turns her thoughtful gaze toward a warm glowing lamp on the wooden study desk. Warm lamp shadows spread gently across plain pale plaster walls overhead. Down near the lower tabletop edge rest a dark metal scabbard and a neat hardcover certificate folder. Warm golden desk light offsets cool midnight shadows in a hushed vertical candid scene shaped by gentle shallow depth of field.",
     "nsfwTokens": [
       "lingerie",
       "red bra",
@@ -85,37 +86,37 @@
     "nsfwProse": "She wears a royal crimson silk underwire bralette intricately embroidered with fine gold rose vines and scalloped lace borders.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.87,
-      0.69
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden study desk displaying an ornate sword scabbard, knight certificate, and small lamp",
+        "caption": "shadowed cream bedroom upper wall",
         "bbox": [
-          0.46,
-          0.72,
-          0.86,
-          0.95
-        ]
-      },
-      {
-        "caption": "tall wooden wardrobe resting deep in cool blue shadow on the left",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.84,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "casement window framing starlit distant academy spires and half-drawn drapes",
+        "caption": "dark polished metal sword scabbard",
         "bbox": [
-          0.06,
-          0.72,
-          0.42,
-          0.95
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "stacked hardcover certificate folder",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

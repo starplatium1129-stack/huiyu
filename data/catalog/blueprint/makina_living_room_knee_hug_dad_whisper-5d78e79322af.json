@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_living_room_knee_hug_dad_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1795,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makina_living_room_knee_hug_dad_whisper",
     "title": "入巢莳菜 · 客厅沙发晨曦里的安详假寐",
@@ -84,28 +84,28 @@
       {
         "caption": "plump sofa cushion",
         "bbox": [
-          0.34,
-          0.14,
-          0.76,
-          0.44
+          0.54,
+          0.01,
+          0.84,
+          0.22
         ]
       },
       {
         "caption": "ceramic teapot",
         "bbox": [
-          0.56,
+          0.54,
           0.74,
-          0.72,
-          0.88
+          0.84,
+          0.99
         ]
       },
       {
         "caption": "sheer white curtains",
         "bbox": [
-          0.04,
-          0.04,
-          0.7,
-          0.24
+          0.22,
+          0.01,
+          0.52,
+          0.22
         ]
       }
     ]

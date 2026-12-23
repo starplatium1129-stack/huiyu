@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "murasame_shrine_veranda_daifuku_treat",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1120,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "双膝并拢端坐在回廊坐垫上，双手轻捧一枚草莓大福小口品尝，神情惬意地望向庭院红叶与苔石。",
-    "camera": "warm horizontal framing along the polished wooden veranda, looking slightly toward the sunlit moss garden，宽画幅",
+    "camera": "vertical sunlit veranda framing extending along polished cypress boards toward autumn garden moss",
     "category": "日常甜美",
     "characterId": "murasame",
     "coverageTags": [
@@ -20,36 +20,40 @@
     "mood": "治愈甜美",
     "negativeTokens": [],
     "outfitId": "shrine_veranda_yukata",
-    "promptProse": "She sits upright with knees tucked neatly together on a plump fabric floor cushion along a polished cedar shrine veranda in mid-afternoon. Both hands delicately cup a soft round strawberry daifuku rice cake near her lips, a faint dusting of white sweet powder resting at the corner of her mouth. Her eyes half-close in pure contentment as she gazes off-camera across the tranquil moss courtyard and stepping stones. A small bamboo dish, a clay teapot, and freshly fallen maple leaves decorate the warm sunlit timber planks beside her. Dappled light slips through overarching garden branches, painting crisp amber patterns over the ancient eaves and quiet stone lantern.",
+    "promptProse": "She sits neatly upright with knees tucked together on a soft veranda cushion, holding a plump strawberry mochi sweet delicately in both hands while looking out toward autumn foliage. Overhead, sweeping dark shrine eaves shelter vibrant crimson maple boughs swaying lightly against crisp autumn air. To her left, a mossy granite garden lantern rises quietly beside winding stone stepping paths across damp soil. Beneath her cushion, long polished cypress planks gleam smoothly with dappled golden afternoon sunlight. Warm amber sunlight balances cool shaded moss greens in a peaceful vertical candid view with gentle shallow depth of field.",
     "promptTokens": [
-      "wooden shrine veranda",
-      "afternoon dappled sunlight",
-      "seated neatly on cushion",
-      "holding strawberry daifuku",
-      "sweet rice cake",
-      "powdered sugar dusting",
-      "content expression",
-      "off-camera gaze",
-      "gazing at moss garden",
-      "polished cedar planks",
-      "plump floor cushion",
-      "bamboo serving plate",
-      "earthenware teapot",
-      "fallen maple leaves",
-      "green courtyard moss",
-      "garden stepping stones",
-      "weathered stone lantern",
-      "traditional timber eaves",
-      "overhanging maple branches",
-      "warm golden sunlight",
-      "soft leaf shadows",
-      "peaceful rustic atmosphere",
-      "horizontal corridor perspective",
+      "1girl",
+      "solo",
+      "sitting",
+      "knees together",
+      "looking away",
+      "content smile",
+      "strawberry mochi",
+      "eating sweet",
+      "wooden veranda",
+      "engawa",
+      "shrine eaves",
+      "autumn maple",
+      "red leaves",
+      "moss garden",
+      "stone lantern",
+      "stepping stones",
+      "cypress wood",
+      "floor cushion",
+      "dappled sunlight",
+      "afternoon warmth",
+      "cool shade",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "tactile wood grain",
-      "calm afternoon treat"
+      "blurred background",
+      "photo background",
+      "peaceful break",
+      "soft focus",
+      "japanese garden",
+      "crisp autumn"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "veranda",
       "engawa",
@@ -65,39 +69,48 @@
     "title": "丛雨 · 神社回廊的草莓大福小憩",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits neatly on a thick floor cushion atop a sunlit cedar shrine veranda during a peaceful afternoon. Cupping a plump strawberry daifuku with both hands, she savors a small sweet bite with delighted half-closed eyes. Her gaze drifts happily off-camera toward the quiet green moss garden and weathered stone path below. A small bamboo serving plate and earthenware teapot rest close beside her on the smooth wood grain. Warm dappled sunlight filters through overhanging maple leaves, brightening the timber corridor and distant stone lantern.",
+    "animaCaption": "She rests politely upon a flat veranda cushion, cradling a soft strawberry mochi confection between both palms as she gazes peacefully toward autumn garden trees. Dark timber eaves hang above glowing crimson maple leaves along the upper frame. A moss-covered stone lantern and curved stepping stones populate the quiet left courtyard. Sunlit cypress wood anchors the bottom border in balanced natural warmth with a softly blurred vertical garden background. Crisp autumn air carries quiet leaf shadows across smooth warm cypress boards below her cushion.",
     "mossCharacterBox": [
-      0.16,
-      0.32,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "bamboo dish and clay teapot",
+        "caption": "overhanging dark shrine eaves framed by vibrant autumn maple branches",
         "bbox": [
-          0.6,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "weathered granite garden lantern nestled beside lush green moss",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.88,
-          0.86
+          0.28
         ]
       },
       {
-        "caption": "sunlit cedar veranda planks",
+        "caption": "small wooden garden stepping stones curving across damp earth",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
-        ]
-      },
-      {
-        "caption": "moss courtyard and stone lantern",
-        "bbox": [
-          0.1,
-          0.04,
           0.66,
-          0.32
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warmly polished cypress veranda planks bathed in dappled afternoon sun",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

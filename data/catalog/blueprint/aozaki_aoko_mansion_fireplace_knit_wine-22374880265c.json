@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_mansion_fireplace_knit_wine",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2679,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "aozaki_aoko_mansion_fireplace_knit_wine",
     "characterId": "aozaki_aoko",
@@ -78,26 +78,26 @@
         "bbox": [
           0.16,
           0.66,
-          0.78,
-          0.98
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "tufted leather armchair in left shadow",
         "bbox": [
-          0.34,
-          0.02,
-          0.88,
+          0.57,
+          0.01,
+          0.97,
           0.22
         ]
       },
       {
-        "caption": "wine bottle and brass candlestick on hearth",
+        "caption": "wine bottle",
         "bbox": [
-          0.1,
-          0.66,
-          0.34,
-          0.94
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

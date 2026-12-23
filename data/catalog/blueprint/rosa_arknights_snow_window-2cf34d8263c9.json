@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_snow_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2953,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rosa_arknights_snow_window",
     "characterId": "rosa_arknights",
@@ -16,7 +16,7 @@
     "action": "惬意屈膝坐在宽大软垫窗台上，双手环握温热陶瓷热饮杯，侧眸安静凝望窗外飘落的初雪",
     "timeOfDay": "清晨",
     "lighting": "室外清冷蓝白雪光与室内暖黄壁灯光晕柔和交融，玻璃角落凝着薄雾",
-    "camera": "略微侧后的宽幅室内构图，以木窗框框出漫天细碎初雪",
+    "camera": "略微侧后的室内竖屏抓拍，木窗框框出漫天细碎初雪，浅景深",
     "mood": "安详、温柔、充满初冬清晨的宁静",
     "sceneTags": [
       "standing",
@@ -26,40 +26,42 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "She sits cross-legged on the wide cushioned bay window seat beside gently draped pale curtains, looking out calmly as soft first snowflakes drift across the quiet garden outside. Cradled between her hands rests a warm speckled ceramic mug with curling wisps of steam, while a folded soft blanket pools warmly near her feet. Subtle indoor touches enrich the morning corner: a closed linen notebook resting beside a brass bookmark, faint condensation fogging the bottom corners of the glass, and a thin rim of fresh powder collecting along the outer sill. On the left, warm cream plaster walls hold a glowing antique sconce above stacked cushions, while the right opens through tall divided panes onto snow-dusted evergreen branches under pale blue dawn. Cool crisp winter daylight blends softly with gentle amber room lighting, captured in a candid three-quarter wide shot with serene depth of field.",
-    "animaCaption": "She sits cross-legged on the cushioned bay window seat, looking out calmly at drifting first snowflakes. She cradles a warm steaming ceramic mug while a soft blanket rests near her feet. A closed linen notebook, glass condensation, and outer sill snow add gentle realism. Cream plaster walls hold a warm sconce left while snow-dusted evergreens rest outside the tall right panes. Cool crisp winter daylight blends softly with gentle amber indoor warmth in a candid slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits comfortably with knees curled upon the wide cushioned window ledge cradling a warm ceramic mug while gazing quietly outward toward gentle falling snow. High overhead, airy white sheer curtains drape gracefully across tall wooden windows opening onto soft overcast morning skies. Along the right edge, crisp snowflakes drift serenely past frost-rimmed panes overlooking snowy garden evergreens. Across the lower foreground, plush cream upholstered bench cushions warm smoothly beside faint morning condensation edges. Cool crisp pale winter snowfall contrasts cozy indoor amber light in a tranquil vertical shot with shallow depth of field and delicate ambient textures across the surrounding scene.",
+    "animaCaption": "She curls happily on the cushioned window bench cradling a hot ceramic mug while admiring gentle morning snowfall outside. Delicate sheer curtains hang gracefully overhead framing soft bright winter clouds. Drifting snowflakes pass dark evergreen silhouettes down the right panes while soft cream cushions anchor the lower sill. Frosty winter daylight balances warm quiet room shadows in a peaceful vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "promptTokens": [
-      "sitting cross-legged",
-      "holding steaming mug",
-      "looking out window",
-      "off-camera gaze",
-      "bay window seat",
-      "first falling snow",
-      "soft blanket",
-      "near her feet",
-      "speckled ceramic mug",
-      "curling steam",
-      "linen notebook",
-      "brass bookmark",
-      "glass condensation",
-      "outer sill snow",
-      "cream plaster wall",
-      "antique wall sconce",
-      "stacked cushions",
-      "tall paned windows",
-      "snow-dusted evergreens",
-      "pale blue dawn",
-      "cool winter daylight",
-      "amber indoor glow",
-      "cold warm contrast",
-      "cozy lounge corner",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "sitting",
+      "knees up",
+      "window seat",
+      "holding mug",
+      "ceramic mug",
+      "looking away",
+      "snow",
+      "snowfall",
+      "winter",
+      "window",
+      "sheer curtains",
+      "evergreen",
+      "garden",
+      "morning",
+      "lounge",
+      "cozy",
+      "warm light",
+      "cool snow",
+      "indoor",
+      "peaceful",
+      "serene",
+      "quiet",
+      "soft light",
+      "shallow depth of field",
+      "natural light",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall divided window framing drifting snow and evergreens",
+        "caption": "airy pale sheer curtains framing bright overcast winter sky",
         "bbox": [
-          0.1,
-          0.56,
-          0.64,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "linen notebook and soft blanket on window seat",
+        "caption": "gentle white snowflakes drifting past frost-trimmed window pane",
         "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.54,
+          0.99
+        ]
+      },
+      {
+        "caption": "snow-dusted evergreen garden boughs visible outside clear glass",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush cream upholstered window seat cushion bathed in soft light",
+        "bbox": [
           0.88,
-          0.88
-        ]
-      },
-      {
-        "caption": "antique wall sconce glowing on cream plaster wall",
-        "bbox": [
-          0.16,
-          0.04,
-          0.58,
-          0.24
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

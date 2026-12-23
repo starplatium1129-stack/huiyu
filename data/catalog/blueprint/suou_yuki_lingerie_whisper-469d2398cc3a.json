@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3353,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "suou_yuki_lingerie_whisper",
     "characterId": "suou_yuki",
-    "title": "和风暗房 · 榻榻米凉席旁的深夜独阅",
+    "title": "榻榻米凉席旁的深夜独阅",
     "category": "私密内衣",
-    "action": "俯卧在铺着凉席的榻榻米上，低头翻看手中的轻小说书页",
+    "action": "俯卧在铺着凉席的榻榻米上，低头翻看手中的轻小说书页。",
     "location": "名门和风书房角落，屏风后藏有纸箱与暖黄阅读灯",
     "timeOfDay": "深宵躲开政近的阿宅鉴赏时刻",
     "lighting": "低矮和纸地灯投出温暖橘光，四周融入深沉木影",
-    "camera": "微高机位斜侧广角构图，生活化日常景深",
+    "camera": "竖屏略高斜侧抓拍，呈现生活化书房角落与暖黄阅读灯层次，浅景深。",
     "mood": "狡黠惬意、充满深夜偷偷放松趣味的私密氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜静谧的和风书房角落，她俯卧在铺着凉席的地板上，双手轻翻最新一期轻小说，屏风后隐约露出装满小众周边的纸箱与暖黄地灯。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,40 +40,40 @@
       "full_body"
     ],
     "promptTokens": [
-      "lying on stomach",
-      "propped on elbows",
-      "looking down",
-      "off-camera gaze",
-      "reading novel",
-      "woven rush mat",
-      "tatami floor",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "japanese study",
-      "washi floor lamp",
-      "iced green tea",
-      "cork coaster",
-      "cardboard box",
-      "wrapped magazines",
-      "bookmarks",
-      "snack wrapper",
-      "ceramic tray",
-      "hair clips",
+      "tatami mat",
+      "bamboo cooling mat",
+      "paperback novel",
+      "reading lamp",
       "folding screen",
-      "wooden bookshelves",
-      "cedar sliding doors",
-      "hanging scroll",
-      "warm orange light",
-      "deep wood shadows",
-      "cozy nook",
-      "late night",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "cardboard boxes",
+      "stacked books",
+      "warm light cone",
+      "straw border",
+      "lying on stomach",
+      "flipping page",
+      "downward focus",
+      "candid framing",
+      "amber glow",
+      "cedar shadow",
+      "late night reading",
+      "soft bokeh",
+      "cozy corner",
+      "quiet hobby",
+      "lived in charm",
+      "warm yellow",
+      "still evening",
+      "relaxed mood",
+      "woven texture",
+      "calm focus"
     ],
     "negativeTokens": [],
-    "promptProse": "She lies comfortably on her stomach across a woven rush mat on a quiet study tatami floor at night, resting her chin on her palm while reading a paperback novel. Nearby on the low mat sit a small square washi floor lamp, a glass bottle of iced green tea on a cork coaster, and a half-open cardboard box peeking out with colorful wrapped magazines. A pair of bookmarks lie fanned across the floor grain, a crumpled snack wrapper sits forgotten beside a small trash bin, and a ceramic tray holds two tiny hair clips. Left, a folding screen hides wooden bookshelves; right, closed cedar doors sit below a hanging scroll. Warm orange paper-lamp pools contrast nicely against cool deep wood shadows as subtle dust drifts low in a slightly elevated candid wide shot with depth of field.",
-    "animaCaption": "She lies on her stomach on a woven rush mat in a quiet Japanese study at night, looking down at an open paperback novel. A small washi floor lamp, a bottle of iced green tea, and a cardboard box holding wrapped magazines sit nearby. Paper bookmarks fan beside her hand, a snack wrapper rests near the bin, and hair clips lie on a small tray. A painted folding screen borders wooden bookshelves on the left, while shut cedar doors sit beneath a scroll on the right. Warm lamp pools contrast with deep wood shadows in a slightly elevated candid wide shot.",
+    "promptProse": "She lies relaxed on her stomach atop a woven bamboo cooling mat spread over tatami, turning the crisp page of a small paperback novel lightly while keeping her engrossed gaze lowered toward the text. High above, tall painted folding screen panels shield neat stacked cardboard hobby boxes tucked quietly inside dim warm shadow. Along the lower left corner, a compact wooden clip reading lamp projects a bright butter-yellow cone across pale straw matting. At the lower right edge, crisp edges of stacked paperback volumes rest beside a flat bamboo weave border. Cozy amber reading-lamp warmth offsets cool late-night cedar shadows in a vertical candid angle with playful shallow depth of field.",
+    "animaCaption": "Stretched comfortably across a cool woven mat over tatami, she flips a paperback page carefully with lowered focused eyes. A painted folding screen overhead partially conceals neatly stacked cardboard boxes in quiet shadow. A small warm reading lamp beams cozy golden light onto the lower left corner. Neatly stacked pocket paperback novels rest tidily beside straw borders at the lower right. Amber lamplight contrasts softly with cool quiet midnight room shadows in a vertical shot.",
     "nsfwTokens": [
       "black slip",
       "black lace",
@@ -85,37 +85,37 @@
     "nsfwProse": "She wears a smoky-charcoal sheer lace slip dress with tiny black velvet ribbon bows at the empire bustline and a semi-sheer layered hem revealing her bare shoulders and legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing square washi floor lamp illuminating the low woven tatami edge",
+        "caption": "tall painted folding screen partially shielding quiet stacked cardboard boxes",
         "bbox": [
-          0.46,
-          0.05,
-          0.84,
-          0.24
-        ]
-      },
-      {
-        "caption": "half-open cardboard box filled with wrapped magazines peeking behind a screen",
-        "bbox": [
-          0.44,
-          0.74,
-          0.84,
-          0.95
-        ]
-      },
-      {
-        "caption": "painted paper folding screen resting softly lit in the left study corner",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.44,
-          0.25
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "compact warm yellow reading lamp glowing across straw matting",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "neat stack of pocket paperback novels along bamboo mat edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

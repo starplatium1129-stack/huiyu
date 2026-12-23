@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_r18_b7_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1660,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shorekeeper_r18_b7_02",
     "title": "守岸人 · 寂静之海的黑石水镜",
@@ -12,10 +12,10 @@
     "characterId": "shorekeeper",
     "description": "无垠寂静的黑石水镜中央，她静静坐靠在光滑的浅水黑石台阶上，目光微垂注视水面荡开的星屑光晕与悬浮晶石。",
     "location": "如镜面般静止的深夜黑石海岸浅水区",
-    "action": "安静斜坐于浅水黑石平台上，指尖轻划过澄澈微凉的镜面海水，垂眸凝视闪烁微光的晶石",
+    "action": "安静斜坐于浅水黑石平台上，指尖轻划澄澈微凉镜面海水，垂眸凝视微光晶石",
     "timeOfDay": "night",
     "lighting": "穹顶星海与微光晶石洒下幽蓝银紫交错的冷冽微光，水面如玻璃般清晰倒映",
-    "camera": "极贴近水面的略高俯角斜侧广角，突出辽阔无边的镜面星光倒影",
+    "camera": "竖屏贴近水面略俯斜侧抓拍，突出辽阔镜面星光倒影",
     "mood": "神性、空灵、静谧而略带幽邃梦境感的星海之夜",
     "sceneTags": [
       "wet",
@@ -30,37 +30,41 @@
       "night",
       "crystals"
     ],
-    "promptProse": "Sitting serenely upon a submerged polished obsidian step inside a mirror-still black-stone sea, she looks down gently while trailing her fingertips through rippling reflections of floating luminescent crystals. Smooth geometric basalt slabs break slightly above the crystalline dark water immediately beside her hand. Ethereal shoreline details include clusters of tiny translucent glass stones, pale coral-like mineral shards glowing faintly, and concentric water rings expanding slowly across the obsidian sheen. To the left, vast calm waters stretch endlessly toward a distant star-filled horizon wrapped in silver mist, while to the right crystalline monolith pillars rise silently from the quiet depths beneath cosmic luminescence. Cool indigo starlight and soft cyan crystal glows reflect vividly off wet stone edges as faint luminous motes ascend into the night air, captured in a slightly elevated three-quarter candid wide shot with cinematic depth of field.",
+    "promptProse": "She sits sideways with serene grace atop a flat black basalt shoal, brushing one fingertip lightly across glassy shallow seawater to wake luminous circular ripples while gazing downward at a faintly glowing crystal resting nearby. Overhead, an infinite dark indigo sky brims with crisp silver starlight descending quietly toward a glassy unbroken horizon. To the left and right, jagged silhouettes of dark volcanic tide rocks emerge silently from hushed nocturnal mists. Below her resting palm, crystalline midnight water mirrors glittering pale stars alongside shimmering translucent blue droplets. Cool silvery starlight balances soft cyan crystal radiance in an expansive vertical candid composition refined with soft shallow depth of field.",
     "promptTokens": [
-      "black-stone sea",
-      "obsidian steps",
-      "mirror water",
-      "sitting in water",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "sideways",
+      "touching water",
       "looking down",
-      "warm water",
+      "glowing crystal",
+      "black stone",
+      "shallow sea",
+      "mirror water",
+      "starry sky",
+      "indigo night",
+      "volcanic rock",
       "water ripples",
-      "floating crystals",
-      "basalt slabs",
-      "glass stones",
-      "mineral shards",
-      "monolith pillars",
-      "star-filled horizon",
-      "silver mist",
-      "luminous motes",
-      "night",
-      "indigo starlight",
-      "cyan crystal glow",
-      "mirror reflections",
-      "wet stone",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "ethereal sci-fi",
-      "serene mood"
+      "silver starlight",
+      "cyan glow",
+      "cool tones",
+      "reflective surface",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "quiet coast",
+      "mystical night",
+      "candid framing",
+      "misty horizon",
+      "calm expression",
+      "ethereal atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -75,39 +79,48 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Sitting serenely on a submerged obsidian step inside a mirror-still black-stone sea, she looks down trailing her fingertips through rippling crystal reflections. Smooth basalt slabs emerge beside her hand above the dark water. Translucent glass stones, pale mineral shards, and slow concentric ripples decorate the surface. Calm waters stretch toward a star-filled horizon on the left, while crystalline monolith pillars rise silently on the right. Indigo starlight and cyan crystal glow shimmer across floating motes, framed in a slightly elevated candid wide shot.",
+    "animaCaption": "She sits calmly sideways on a smooth black stone tidal ledge, trailing her fingertips quietly through clear shallow seawater while gazing down toward a softly shining crystal. Above her stretches a vast indigo night sky glowing richly with mirrored starlight. Dark basalt sea rocks flank either edge over mirror-calm water shimmering with silver reflections below. Cool celestial blues weave around delicate cyan glow in an ethereal vertical candid view shaped by smooth shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.34,
-      0.8,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "glowing cyan floating crystal cluster",
+        "caption": "starlit indigo night sky",
         "bbox": [
-          0.4,
-          0.14,
-          0.66,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall crystalline monolith pillar in water",
+        "caption": "dark volcanic basalt rock",
         "bbox": [
-          0.06,
-          0.72,
-          0.76,
-          0.94
-        ]
-      },
-      {
-        "caption": "concentric water ripples reflecting starlight",
-        "bbox": [
-          0.68,
           0.28,
-          0.88,
-          0.64
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "distant misty sea horizon",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "star-mirroring shallow black water",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

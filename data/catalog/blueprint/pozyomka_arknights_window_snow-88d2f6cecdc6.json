@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_window_snow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2934,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pozyomka_arknights_window_snow",
     "characterId": "pozyomka_arknights",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "brass lamp and steaming mug on wooden side stool",
+        "caption": "brass lamp on wooden side stool",
         "bbox": [
           0.58,
           0.04,

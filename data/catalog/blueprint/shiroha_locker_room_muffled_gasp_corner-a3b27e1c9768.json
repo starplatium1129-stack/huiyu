@@ -1,57 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shiroha_locker_room_muffled_gasp_corner",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2338,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shiroha_locker_room_muffled_gasp_corner",
     "characterId": "naruse_shiroha",
     "outfitId": "torishiro_school_uniform",
-    "title": "鸣濑白羽 · 更衣室幽暗角落",
+    "title": "鸣濑白羽 · 更衣室幽暗角落的静听",
     "category": "私密温存",
     "description": "午后空旷更衣室的高大铁柜夹角，她蹲坐在长凳阴影里低头屏息，侧目望向门缝微光。",
     "recommendedSize": "1536x960",
-    "location": "空荡体育馆更衣室内高大钢制储物柜之间的幽暗角落",
+    "location": "空荡体育馆更衣室内高大储物柜旁",
     "action": "轻声蹲伏在金属储物柜旁的木质长凳角落，一手轻轻掩住唇边静听动静，垂眸望向门缝漏出的斜光",
     "timeOfDay": "afternoon",
     "lighting": "高窗斜光与门缝细芒刺破青灰阴影，在磨砂钢板与地板上拉出狭长亮线",
-    "camera": "微高俯角三分之二侧面宽幅构图，强调狭窄空间的纵深张力",
+    "camera": "横向宽幅平视偏低构图，人物居右留白左侧高大储物柜阵列与地面光束，浅景深虚化",
     "mood": "静谧、紧绷、屏息静听的幽暗午后角落",
-    "promptProse": "She crouches quietly tucked at the shadowed corner of a narrow locker room bench, one hand raised lightly near her lips looking down at a thin light shaft crossing the floor. Beside her lean two ajar steel lockers, a canvas duffel bag, and a folded linen cloth. Authentic gym clutter includes stray dust bunnies collected in corners, chalk residue rubbed along metal handles, and faint sneaker squeaks etched near her feet. On the left, tall rows of olive-grey lockers vanish into hushed dim recesses, while on the right a frosted high window leaks bright silver afternoon sun over peeling baseboard paint. Sharp golden daylight slashes cool slate interior shadows as fine dust floats motionless inside the narrow beam, captured in a slightly elevated three-quarter candid wide shot with atmospheric depth of field.",
+    "promptProse": "She crouches quietly beside the low slatted wooden bench tucked next to the locker corner, raising one hand gently near her chin while bracing the other palm on the cool plank edge as she watches a bright shaft of floor light. Tall matte steel storage lockers rise in tight parallel lines marked with narrow ventilation louvers casting crisp slatted shadows. Scuffed gray linoleum flooring reflects thin strips of dusty afternoon sunlight slipping through a slightly ajar exit doorway. Deep across the empty changing room, overhead fluorescent tubes stay unlit within calm dusty twilight stillness. Warm golden doorway sunbeams slice clearly against cool slate room shadows in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "locker room",
-      "afternoon",
+      "1girl",
+      "solo",
       "crouching",
+      "locker room",
+      "hand near chin",
+      "looking away",
       "looking down",
-      "wooden bench",
+      "quiet expression",
+      "afternoon",
+      "gym changing room",
       "steel lockers",
-      "ajar door",
-      "slatted vents",
-      "canvas duffel bag",
-      "folded linen cloth",
-      "dust",
-      "chalk residue",
-      "floor scuffs",
-      "frosted high window",
-      "light shaft",
-      "shadowed corner",
-      "peeling baseboard",
-      "floating dust",
-      "cool slate shadows",
-      "dramatic lighting",
-      "narrow space",
-      "quiet tension",
-      "slightly elevated angle",
-      "three-quarter view",
+      "wooden bench",
+      "doorway light",
+      "sunbeam",
+      "linoleum floor",
+      "slatted shadows",
+      "dust motes",
+      "empty room",
+      "warm light beam",
+      "cool gray shadow",
+      "warm-cool contrast",
+      "hushed atmosphere",
       "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "She crouches tucked at the end of a narrow locker room bench, hand resting near her lips while looking down at a bright line of floor light. Slightly ajar steel lockers, a canvas duffel bag, and a folded linen cloth sit in dim shade beside her. Corner dust, faint chalk smears, and floor scuffs add quiet realism. Tall grey lockers recede leftward while a high frosted window glows bright on the right. Crisp afternoon shafts cut deep interior shadows in a slightly elevated candid wide shot.",
+    "animaCaption": "She crouches softly beside the low slatted wooden bench tucked against the steel locker corner, bringing one hand gently near her chin while steadying her other palm on the wood edge and gazing toward floor sunlight. Tall rows of quiet steel lockers cast linear slatted shadows across scuffed gray linoleum flooring. A narrow bright wedge of golden afternoon sun streams cleanly through a partially open exit door. Warm stray daylight contrasts starkly with cool muted shadow tones, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,6 +70,41 @@
       "vaginal",
       "bare thighs"
     ],
-    "nsfwProse": "Her navy pleated sailor skirt is lifted up over her waist and her panties are pulled aside as her partner thrusts into her from behind against the narrow locker-room wall."
+    "nsfwProse": "Her navy pleated sailor skirt is lifted up over her waist and her panties are pulled aside as her partner thrusts into her from behind against the narrow locker-room wall.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of muted steel storage lockers",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "low slatted wooden changing bench",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "slanted bright doorway light beam",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

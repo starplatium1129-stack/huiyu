@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_cloud_peak",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 653,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜坐于绝顶青石边缘，单手轻撑石面，另一手缓缓抬向夜空虚揽流光，目光悠远地投向璀璨银河",
     "camera": "低角度广角斜拍，前景青石与松枝呼应远方无垠云海与星空",
@@ -71,7 +71,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "weathered ceramic wine gourd and jade cups",
+        "caption": "weathered ceramic wine gourd",
         "bbox": [
           0.64,
           0.16,

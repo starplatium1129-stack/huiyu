@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc09",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3209,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "斜坐在深红天鹅绒扶手椅上，手肘轻靠扶手并轻托下颌，目光转向矮桌上的水晶香槟杯与演出节目单",
     "adult": true,
-    "animaCaption": "She sits back in a tufted burgundy velvet armchair, resting her chin on her hand while looking down at an open opera program on the table. A mahogany side table holds a crystal champagne flute, a folding paper fan, and brass opera glasses. A stray ticket stub, faint glass condensation rings, and a small matchbook clutter the tabletop. Heavy gold-tasseled curtains frame the left beside dim theater tiers, a gilt mirror hangs on the right, and paneled walls fill the background. Warm amber sconce light cuts through deep velvet shadows as bubbles rise inside the flute in an elevated wide shot.",
-    "camera": "微俯拍斜侧面广角构图，利用门廊与帷幕营造私密纵深",
+    "animaCaption": "She lounges gracefully angled inside a plush crimson opera box armchair, resting her chin lightly upon one raised hand while turning softly toward a crystal flute on a nearby marble table. Rich gilded curtains frame warm chandelier sparkles high above her. Tufted velvet armrest folds and sparkling crystal glass anchor both bottom corners cleanly. Golden amber warmth contrasts dark midnight shadows in an elegant vertical composition featuring softly blurred lounge depth. Calm quiet aftermath lingers across the opulent private theatre box.",
+    "camera": "vertical private opera lounge angle framed neatly through plush dark curtains and crystal gleam",
     "category": "深层欢愉",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
@@ -34,36 +34,40 @@
       "spread legs"
     ],
     "outfitId": "unfastened_opera_gloves_r18",
-    "promptProse": "She settles back into a tufted burgundy velvet armchair, resting one elbow on the rolled arm and cupping her chin while looking down toward an open gilded opera program on the nearby table. On the polished mahogany side table stand a half-filled crystal champagne flute, a folded lace-edged paper fan, and an ornate brass opera glass resting on its dark velvet pouch. A discarded ticket stub, faint rings of condensation under the glass, and a small porcelain ashtray beside a matchbook add authentic post-performance clutter. Gold-tasseled curtains hang left beside balcony tiers, a gilt mirror reflects light right, and paneled walls recede behind. Soft amber sconce light contrasts with deep burgundy darkness as faint champagne bubbles rise inside the flute, framed from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits sideways comfortably inside a deep crimson velvet armchair, resting one elbow gracefully along the curved armrest while propping her chin softly and glancing toward a crystal flute and folded program on the low table. High above, heavy gilded drapery surrounds dimmed crystal chandelier bulbs casting warm golden shimmer across dark walls. Along the bottom left, smooth tufted velvet chair folds catch quiet satin reflections from ambient lounge lamps. To the lower right, a slender crystal glass sparkles faintly atop smooth cool white marble veining. Warm amber lounge glow offsets deep cool velvet shadows in a refined vertical candid framing with velvety shallow depth of field.",
     "promptTokens": [
-      "sitting in armchair",
-      "resting chin on hand",
-      "looking down",
-      "off-camera gaze",
-      "burgundy velvet armchair",
-      "mahogany side table",
-      "crystal champagne flute",
-      "opera program",
-      "folding paper fan",
-      "brass opera glasses",
-      "ticket stub",
-      "matchbook",
-      "gold-tasseled curtains",
-      "theater balcony",
-      "gilt mirror",
-      "wall sconce",
-      "wood paneling",
-      "rising bubbles",
-      "warm amber lighting",
-      "deep velvet shadows",
-      "reflected light",
-      "vintage opera house",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic mood"
+      "1girl",
+      "solo",
+      "sitting sideways",
+      "resting chin",
+      "looking away",
+      "poised gaze",
+      "opera lounge",
+      "velvet armchair",
+      "crimson velvet",
+      "crystal flute",
+      "marble table",
+      "gilded drapery",
+      "chandelier glow",
+      "warm amber light",
+      "cool dark shadow",
+      "refined luxury",
+      "after opera",
+      "satin sheen",
+      "quiet evening",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "elegant mood",
+      "opulent stillness",
+      "soft bokeh",
+      "delicate sparkle",
+      "evening rest"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -83,37 +87,37 @@
     "timeOfDay": "深夜",
     "title": "珂莱塔 · 歌剧院贵宾室的散场余音",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.68
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "mahogany table with champagne flute and opera glasses",
+        "caption": "gilded opera lounge drapery framing warm dimmed crystal chandelier bulbs",
         "bbox": [
-          0.5,
-          0.67,
-          0.86,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "gilt-framed wall mirror and glowing sconce",
+        "caption": "deep crimson plush velvet armchair curve catching warm amber highlights",
         "bbox": [
-          0.14,
-          0.72,
-          0.48,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "heavy gold-tasseled burgundy curtains",
+        "caption": "low marble side table holding a slender crystal champagne flute",
         "bbox": [
-          0.02,
-          0.02,
-          0.86,
-          0.22
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

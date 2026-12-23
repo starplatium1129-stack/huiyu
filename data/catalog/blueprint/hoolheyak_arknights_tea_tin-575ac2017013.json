@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_tea_tin",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2898,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoolheyak_arknights_tea_tin",
     "characterId": "hoolheyak_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "上午茶叶铺里茶香清冽，她斜倚在温润雪松木柜台边拿起一只金属茶罐，低头细细辨认贴纸上优雅的手写产地与年份。",
     "location": "木架环绕的上午茶叶铺雪松柜台前",
-    "action": "倚在雪松柜台边缘双手捧起圆柱形金属茶罐，低头仔细阅读纸质标签",
+    "action": "倚在雪松柜台边缘双手捧起圆柱形金属茶罐，低头仔细阅读纸质标签。",
     "timeOfDay": "上午",
     "lighting": "斜射上午阳光透过格子窗洒在锡罐表面与细小茶叶沫上",
-    "camera": "微俯斜三分之二广角构图，突出细腻包装文字与木纹",
+    "camera": "竖构图侧面平拍，右侧人物与左侧整墙茶架形成纵深平衡，自然晨光柔和洒落。",
     "mood": "雅致、从容而充满清香的上午时光",
     "sceneTags": [
       "standing",
@@ -26,37 +26,42 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "She leans one elbow casually on a warm cedar tea shop counter, lifting a matte cylindrical metal caddy while looking down to read its small cream paper label. Grouped neatly along the wood surface sit a bamboo tea scoop, stacked porcelain tasting cups, and a tiny brass balance scale. A few stray dried tea leaves, twine offcuts, and crumpled tissue scraps dot the counter edge near her wrist. Grid-shelved walls packed with painted canisters climb the left side, bright lattice windows frame the right street, and hanging paper scrolls soften the quiet rear alcove. Crisp morning sunbeams glint softly across satin metal tins against warm wood shadows in a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She leans an elbow on a cedar tea counter, lifting a matte metal tea caddy while looking down at its small paper label. A bamboo scoop, porcelain tasting cups, and a brass scale rest neatly beside her. Stray dried tea leaves and short twine snips dot the wooden ledge. Shelves of painted canisters rise left, lattice windows glow right, and hanging scrolls fill the rear. Crisp morning light catches satin metal surfaces in a slightly elevated three-quarter wide shot.",
+    "promptProse": "Leaning quietly against the polished cedar shop counter, she cradles a cylindrical matte metal tea tin with both hands while lowering her gaze attentively toward the weathered paper band around it. Above the displays, dark exposed wooden rafters cross beneath warm pendant glass lanterns suspended in quiet rows. To her left rise floor-to-ceiling cedar shelves stacked with neatly ordered canisters, above a brass weighing scale perched on the lower-left shelf ledge. Along the bottom margin, the warm oiled cedar countertop shows faint reflection from soft morning light. Warm amber shop tones contrast smoothly against crisp morning window daylight in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She leans calmly against a cedar counter, cupping a cylindrical metal tea canister carefully with both hands while reading its muted paper band with quiet curiosity. Overhead, dark timber rafters support warm pendant glass lamps hanging neatly in a row. Tall wooden shelves packed with tea tins rise along the mid-left, above a vintage brass scale resting on the lower-left ledge. Rich oiled cedar paneling spans the bottom border. Warm morning shop glow balances cool daylight in a vertical candid composition.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
       "leaning on counter",
       "looking down",
-      "off-camera gaze",
-      "metal tea caddy",
-      "paper label",
+      "holding tea tin",
+      "two hands",
+      "metal canister",
+      "curious expression",
+      "tea shop",
       "cedar counter",
-      "bamboo scoop",
-      "porcelain cups",
-      "brass balance scale",
-      "dried tea leaves",
-      "twine scraps",
-      "painted canisters",
-      "wooden shelves",
-      "lattice window",
-      "hanging scrolls",
-      "tea shop interior",
-      "morning sunbeams",
-      "satin reflections",
-      "warm wood tones",
-      "cool shadows",
-      "aromatic calm",
-      "slightly elevated view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "wooden rafters",
+      "pendant lantern",
+      "wall shelves",
+      "stacked canisters",
+      "brass scale",
+      "morning light",
+      "warm amber glow",
+      "cool window light",
+      "artisan interior",
+      "quiet morning",
+      "wood grain",
+      "nostalgic mood",
+      "soft contrast",
+      "delicate focus"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -65,36 +70,45 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,
-      0.34,
-      0.85,
-      0.65
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wall shelves packed with painted tea canisters",
+        "caption": "Dark wooden rafters holding warm pendant glass lamps",
         "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.72,
-          0.29
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bamboo scoop and porcelain cups on counter",
+        "caption": "Floor-to-ceiling cedar shelf lined with tea canisters",
         "bbox": [
-          0.58,
-          0.58,
-          0.82,
-          0.86
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "bright wooden lattice street window",
+        "caption": "Vintage brass tea weighing scale resting on the ledge",
         "bbox": [
-          0.12,
-          0.72,
-          0.54,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "Oiled cedar shop counter catching soft morning reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

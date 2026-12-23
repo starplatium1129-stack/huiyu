@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_window_lights",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2883,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "muelsyse_arknights_window_lights",
     "characterId": "muelsyse_arknights",
@@ -16,7 +16,7 @@
     "action": "屈膝坐在高层落地窗边软榻上指尖轻点玻璃倒影",
     "timeOfDay": "夜晚",
     "lighting": "室内琥珀色落地灯暖光与窗外青蓝都市霓虹形成强烈冷暖对冲",
-    "camera": "略高斜侧广角抓拍，利用玻璃双层倒影增强空间纵深",
+    "camera": "vertical nocturnal window framing using layered glass reflections for tall city depth",
     "mood": "静谧私密，略带清冷的温柔",
     "sceneTags": [
       "leaning toward viewer",
@@ -28,42 +28,42 @@
       "soft lamplight",
       "medium close-up"
     ],
-    "promptProse": "She sits with knees drawn up on the cushioned window bench beside the floor-to-ceiling glass, looking sideways at her faint reflection while one fingertip touches the cool pane. A small glass carafe of water, an open sketchbook with pencil strokes, and a tiny potted succulent rest beside her on the narrow walnut ledge. A crumpled sketching tissue, two scattered graphite pencils, and a soft folded throw pillow edge sit near her feet on the plush bench. Dark glass reflections of the amber floor lamp glow to the left, while a towering metropolis drenched in cyan and neon lights spreads far across the right window. Warm interior amber meets cold electric city blue as faint rain droplets slide down the glass in a slightly elevated three-quarter wide shot with depth of field.",
-    "animaCaption": "Sitting with knees drawn up on the window bench, she looks sideways while touching her faint reflection on the tall glass. A glass water carafe, an open sketchbook, and a potted succulent sit on the narrow walnut ledge. A crumpled tissue and scattered pencils rest near her feet on the cushioned seat. Warm amber lamp reflections shine on the left, while a cyan neon cityscape glows outside to the right. Cozy amber indoor light contrasts with cold city neon as droplets slip down in a slightly elevated wide shot.",
+    "promptProse": "She perches with drawn-up knees along the cushioned window ledge, pressing one fingertip softly against the cool glass pane while watching distant glowing reflections. High above, slim dark mullions divide towering floor-to-ceiling panes open to a deep midnight sky speckled with faint clouds. A sheer translucent curtain drapes gently along the left border while illuminated skyscraper towers sparkle across the dark horizon on the right. Along the bottom edge, soft cushions settle smoothly over the recessed timber window seat. Cool cobalt city twilight balances subtle amber interior bounce light in a delicate vertical candid view with creamy shallow depth of field.",
+    "animaCaption": "She rests curled gracefully on a padded high-rise window bench, touching a fingertip lightly to the reflective glass while gazing out toward distant city lights. Tall dark window frames climb toward a serene indigo night sky. Sheer drapery hangs softly on one side while glittering skyscrapers blur into round bokeh orbs beyond the glass. Muted amber room glow meets crisp blue twilight in a vertical composition with soft shallow focus. Layered reflections shimmer subtly along cool panes, framing the serene metropolitan night from high above.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "knees up",
-      "window bench",
-      "looking to the side",
-      "pointy ears",
-      "gentle expression",
+      "drawn up knees",
+      "looking away",
       "touching glass",
-      "floor-to-ceiling window",
+      "reflection",
+      "floor to ceiling window",
+      "window seat",
+      "cushions",
+      "high rise",
+      "night city",
+      "skyline",
       "city lights",
-      "neon metropolis",
-      "glass reflection",
-      "water carafe",
-      "open sketchbook",
-      "potted succulent",
-      "graphite pencils",
-      "walnut ledge",
-      "amber lamp",
-      "rain droplets",
-      "night",
-      "warm indoor light",
-      "cool neon glow",
-      "high-rise interior",
-      "intimate mood",
+      "bokeh",
+      "sheer curtain",
+      "glass pane",
+      "midnight blue",
+      "amber bounce light",
+      "cool twilight",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "tranquil mood",
+      "urban night",
+      "glass reflection",
+      "soft lighting",
+      "dreamy atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -71,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.86,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "panoramic window overlooking glowing neon city skyline",
+        "caption": "tall floor-to-ceiling window frame overlooking dark night sky",
         "bbox": [
-          0.06,
-          0.64,
-          0.8,
-          0.98
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glass water carafe and open sketchbook on walnut ledge",
+        "caption": "sheer pale curtain panel catching faint cool city reflections",
         "bbox": [
-          0.58,
-          0.06,
-          0.82,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "warm amber floor lamp illuminating left corner",
+        "caption": "glittering distant skyscraper facade illuminated by golden office windows",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.24
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush cushioned window ledge lined with soft woven throws",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

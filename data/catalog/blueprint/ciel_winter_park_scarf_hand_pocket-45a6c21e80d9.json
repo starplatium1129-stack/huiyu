@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_winter_park_scarf_hand_pocket",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1334,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "围着红围巾，将一只手伸进视角大衣口袋取暖，呼着热气侧首微笑",
-    "camera": "cowboy shot, slightly low-angle three-quarter side-walking view along the snowy park path",
+    "action": "她与身旁同伴并肩坐在积着薄雪的公园木长椅边，双手轻轻合拢捧着一只温热陶瓷保温杯取暖，呼着淡淡白气侧首望向雪地松影与同伴。",
+    "camera": "宽幅横向冬日黄昏，人物居于画面右侧，左侧铺展覆盖薄雪的小径、挂满霜雪的青松与昏黄复古路灯，浅景深冷暖动人。",
     "category": "冬日漫步",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -22,27 +22,41 @@
     "mood": "冬日纯爱",
     "negativeTokens": [],
     "outfitId": "sfw_winter_trench_red_scarf",
-    "promptProse": "Framed from a slightly low three-quarter side-walking perspective down the snow-dusted park path, Ciel strolls in her beige trench coat, glasses, and long red scarf beside a short dark-haired man in a charcoal wool coat. Her breath clouds in the chilly air as she tucks her hand into his coat pocket and laces their fingers together beneath newly lit streetlights.",
+    "promptProse": "She sits warmly beside a companion on the dry edge of a park bench cleared of fresh snow, cradling a matte ceramic travel mug between both hands as a faint plume of warm breath lifts toward the side while she smiles gently across the lane. Powdery white snow dusts the quiet curved footpath and clings brightly to dark cast-iron bench scrollwork. To the left, evergreen pine boughs droop calmly beneath fluffy snow caps flanking a glowing frosted glass park lamp. Fine drifting snowflakes blur across the dim twilight air above crisp pale footprints fading into distant trees. Warm amber lamppost glow contrasts vividly against frigid cerulean winter shadows, rendered in candid wide framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "couple",
-      "snowy park",
-      "snow",
-      "glasses",
-      "walking",
-      "holding hands",
-      "hand in pocket",
-      "steaming breath",
-      "happy smile",
-      "blush",
-      "dusk",
-      "warm street light",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated on bench",
+      "holding warm mug",
+      "looking sideways",
+      "gentle smile",
+      "warm breath",
+      "winter park",
+      "wooden bench",
+      "fresh snow",
+      "pine trees",
+      "park lamp",
+      "snowy path",
+      "falling snow",
+      "iron scrollwork",
+      "winter dusk",
+      "cold evening",
+      "outdoor",
+      "warm amber glow",
+      "cool cerulean shadow",
+      "crisp contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "powdery snow texture",
+      "natural grain",
+      "cozy winter"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "winter",
       "park",
@@ -58,8 +72,43 @@
       "side_angle"
     ],
     "timeOfDay": "冬日黄昏",
-    "title": "希耶尔 · 冬日公园的暖袋牵手",
+    "title": "希耶尔 · 冬日公园初雪的微暖黄昏",
     "compositionIntent": "group",
-    "animaCaption": "Strolling down the snowy park path in her trench coat and red scarf, she tucks her chilled hand into her dark-haired companion's coat pocket. Steaming breath curls in the dusk light as she turns with a blushing smile."
+    "animaCaption": "A candid wide horizontal winter photo captures her seated cozy beside a companion on a snow-dusted wooden bench, holding a warm ceramic mug securely in both hands while smiling gently off toward the snowy pine lane. A faint curl of warm breath lingers in crisp dusk air above untouched drifts lining the stone walkway. Snow-laden evergreens and a warm frosted glass park lamp illuminate the left half of the tranquil garden. Rich golden lamp light balances chilly cerulean snow shadows, creating cozy winter warmth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted glass vintage park lamp glowing warmly through light snowfall",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "matte ceramic insulated mug held steady beside dark wooden bench arm",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "heavy green pine bough bowed softly under fresh powdery white snow",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

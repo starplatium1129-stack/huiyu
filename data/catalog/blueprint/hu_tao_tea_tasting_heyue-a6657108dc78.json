@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_tea_tasting_heyue",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 26,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hu_tao_tea_tasting_heyue",
     "title": "胡桃 · 和裕茶馆的午后品茗",
@@ -15,7 +15,7 @@
     "action": "侧坐在雕花窗畔的红木圆凳上，一手轻托腮帮，另一手端起温润的青瓷茶盅缓缓吹气，视线俏皮地望向窗外繁华街景与茶汤水纹。",
     "timeOfDay": "午后",
     "lighting": "午后暖金阳光穿透雕花木格窗，在暗红茶桌与青瓷茶具上洒下细密光影",
-    "camera": "斜侧近景抓拍，以木格窗框与冒烟青瓷壶作前后呼应",
+    "camera": "竖构图侧面平拍，右侧人物与左侧雕花暖窗层次分明，浅景深虚化窗外街景。",
     "mood": "闲雅俏皮、古韵盎然、茶香四溢的午后惬意",
     "sceneTags": [
       "chinese_teahouse",
@@ -35,77 +35,89 @@
       "slightly_high_angle",
       "depth_of_field"
     ],
-    "promptProse": "She sits sideways on a carved timber stool beside an ornate lattice teahouse window, resting her chin lightly on one palm while lifting a pale celadon teacup to blow gently across the rising steam. Nearby rest a matching glazed teapot perched on a bamboo tray, a small dark dish holding delicate sesame pastries, and a folded painted silk fan laid beside her wrist. Small details include a fallen blossom petal near the lacquer coaster, a pinch of spilled tea leaves on the wood grain, and a brass incense holder trailing thin silver smoke. To the left, open lattice shutters overlook tiled rooftops bathed in warm haze; to the right, warm paper lanterns and timber pillars fade into the bustling teahouse background. Golden afternoon sunbeams carve bright patterns across cool interior shadows as steam and incense drift upward, in a candid angled side shot.",
+    "promptProse": "Seated playfully sideways on a round rosewood stool by the window, she rests one cheek lightly on her palm while lifting a delicate celadon teacup with her other hand to blow softly across the warm ripples, glancing merrily toward the sunlit view outside. Above her, ornate timber ceiling brackets meet warm amber paper lanterns suspended peacefully along the alcove. To her mid-left, open carved wooden window lattices frame golden afternoon haze, above a glazed porcelain teapot resting neatly on the lower-left tea tray. Along the bottom margin, the warm rosewood table edge gleams softly with afternoon window reflections. Warm golden afternoon sunshine balances cool celadon ceramic tones in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on carved stool",
-      "chin resting on palm",
-      "lifting celadon teacup",
-      "blowing tea steam",
-      "off-camera gaze",
-      "traditional teahouse",
-      "ornate lattice window",
-      "celadon teapot",
-      "bamboo tea tray",
-      "sesame pastries",
-      "folded painted fan",
-      "fallen blossom petal",
-      "lacquer coaster",
-      "brass incense holder",
-      "silver incense smoke",
-      "tiled rooftops outside",
-      "paper lanterns",
-      "timber pillars",
-      "golden afternoon sunbeams",
-      "patterned lattice shadows",
-      "cool interior shade",
-      "warm amber mood",
-      "candid angled shot",
-      "three-quarter side view",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "playful classical vibe",
-      "peaceful atmosphere"
+      "candid framing",
+      "eye level",
+      "sitting sideways",
+      "looking away",
+      "cheek on hand",
+      "holding teacup",
+      "celadon teacup",
+      "playful smile",
+      "traditional teahouse",
+      "wooden stool",
+      "carved lattice",
+      "paper lantern",
+      "porcelain teapot",
+      "bamboo tray",
+      "rosewood table",
+      "afternoon haze",
+      "warm sunshine",
+      "cool celadon",
+      "relaxed break",
+      "merry atmosphere",
+      "soft contrast",
+      "amber light",
+      "wood grain",
+      "candid moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "casual_liyue_street",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits sideways on a carved stool beside a lattice teahouse window, resting her chin on one palm while lifting a celadon teacup to blow away faint steam. A matching teapot on a bamboo tray, a dish of sesame pastries, and a folded painted fan sit on the table. A fallen petal, stray tea leaves, and a smoking brass incense holder scatter nearby. Lattice shutters overlook hazy rooftops on the left, while paper lanterns and timber pillars fade rightward. Golden afternoon light meets deep indoor shadows in a candid angled side view.",
+    "animaCaption": "She sits playfully sideways on a round rosewood stool beside a carved wooden teahouse window, resting her cheek softly on one hand while raising a delicate celadon teacup to blow gently across the tea surface, glancing cheerfully outward. Overhead, ornate wooden beams hold warm suspended lanterns. Open carved window lattices frame hazy afternoon sunlight along the mid-left, above a porcelain teapot perched on a lower-left tray. Gleaming rosewood tabletop grain lines the bottom border. Warm sunshine meets cool celadon highlights in a vertical candid shot.",
     "mossCharacterBox": [
-      0.16,
+      0.19,
       0.3,
-      0.89,
-      0.64
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "celadon teapot and bamboo tray beside sesame pastries",
+        "caption": "Ornate wooden ceiling brackets supporting warm hanging lanterns",
         "bbox": [
-          0.56,
-          0.56,
-          0.84,
-          0.88
-        ]
-      },
-      {
-        "caption": "ornate carved wooden lattice window overlooking rooftops",
-        "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.68,
-          0.27
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass incense holder trailing thin smoke near the table corner",
+        "caption": "Open carved timber window lattice framing sunlit haze",
         "bbox": [
-          0.36,
-          0.72,
-          0.56,
-          0.86
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "Glazed porcelain teapot resting neatly on a bamboo tray",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "Polished rosewood tabletop reflecting warm afternoon sunlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

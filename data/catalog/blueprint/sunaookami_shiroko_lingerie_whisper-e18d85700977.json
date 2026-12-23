@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3440,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sunaookami_shiroko_lingerie_whisper",
     "characterId": "sunaookami_shiroko",
-    "title": "砂狼白子 · 破晓骑行前的狼耳轻抖",
+    "title": "砂狼白子 · 破晓活动室的骑行前夕",
     "category": "私密内衣",
-    "action": "坐在床边弯腰系着运动短袜的脚踝带，白狼耳朵在银发间机敏地转动，单手拉了拉吊带，回头用毫无波澜却无比专注的浅蓝眼眸看着老师。",
-    "location": "阿拜多斯对策委员会活动室，靠墙停放着保养得一尘不染的公路自行车",
+    "action": "安静坐在矮凳上微低头整理身旁物品，抬眸时以清澈专注的视线望向窗外晨光。",
+    "location": "清晨五点微风初起的委员会活动室",
     "timeOfDay": "清晨五点沙漠晨风初起",
     "lighting": "阿拜多斯初升的沙漠晨曦穿透玻璃，将纯白银发与白皙肌肤照耀得如同初雪发亮",
-    "camera": "three quarter view, full body",
+    "camera": "竖幅居中构图，上方百叶晨曦与下方公路车轮影呼应，浅景深虚化背景。",
     "mood": "冷酷干练中带着极度直球的依恋，晨曦中健美无暇的少女身姿",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "阿拜多斯对策委员会活动室，靠墙停放着保养得一尘不染的公路自行车。坐在床边弯腰系着运动短袜的脚踝带，白狼耳朵在银发间机敏地转动，单手拉了拉吊带，回头用毫无波澜却无比专注的浅蓝眼眸看着老师。 她微微抬眸轻语——“老师，起得真早。今天的晨间骑行训练……要和我一起去吗？我会放慢速度等你的。”",
     "outfitId": "cyan_grey_racerback_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,25 +41,40 @@
       "full_body"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "bending forward",
-      "adjusting strap",
-      "looking back",
-      "calm",
-      "bicycle",
-      "clubroom",
-      "window",
-      "desert",
-      "indoors",
-      "dawn",
-      "sunrise",
-      "morning light",
-      "three quarter view",
-      "full body"
+      "wooden bench",
+      "hands on lap",
+      "calm expression",
+      "focused gaze",
+      "looking away",
+      "off-camera gaze",
+      "early morning",
+      "club room",
+      "dawn sky",
+      "window blinds",
+      "road bicycle",
+      "bicycle wheel",
+      "rubber mat",
+      "school floor",
+      "quiet morning",
+      "desert breeze",
+      "cool blue light",
+      "warm interior tint",
+      "warm cool contrast",
+      "crisp air",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside the Abydos Countermeasures Committee room at 5 AM with her spotless road bicycle leaning against the wall, Shiroko sits on the bench edge in her snug grey-and-cyan stretch athletic racerback camisole and boyleg workout shorts. Leaning slightly forward while adjusting a shoulder strap before her morning ride, she looks back toward the viewer with calm, focused eyes. Clear amber dawn light pours through the wide windows from the waking desert horizon.",
-    "animaCaption": "Seated inside the Abydos clubroom beside her road bicycle in a grey-and-cyan athletic racerback camisole and boyleg shorts, Shiroko tugs lightly at one strap and looks back calmly toward the viewer. Crisp golden dawn light floods in from the desert horizon.",
+    "promptProse": "She sits calmly on a low wooden bench in early dawn quiet, resting both forearms neatly on her thighs while turning her focused serene gaze off to the right toward rising morning light. High above, pale blue desert dawn sky slips past raised classroom blinds, brightening textured ceiling plaster. Lower left reveals the gleaming silver rim and thin tire of a road bicycle leaning steadily against the far wall. Lower right features a dark rubber training mat resting flat along cool pale school flooring in crisp shadow. Cool cerulean dawn air balances faint warm hallway amber in vertical candid framing with a shallow depth of field.",
+    "animaCaption": "She sits quietly on a low wooden bench inside an empty club room at early dawn, resting her hands calmly on her lap while looking steadily off to the side toward bright window light. Pale desert morning sky shines softly above classroom blinds. Along the lower left corner rests the crisp tire of a parked road bicycle beside a flat rubber mat on the right floor. Cool blue dawn tones contrast softly with faint warm interior shadows. Vertical candid framing with shallow depth of field and blurred background.",
     "nsfwTokens": [
       "athletic camisole",
       "grey tank top",
@@ -71,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a form-fitting light-grey and cyan-blue stretch athletic racerback camisole paired with snug boyleg workout shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "crisp dawn desert sky gleaming above classroom blinds",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "slender alloy road bicycle wheel propped near the wall",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "rubber floor mat resting cleanly beside the bench base",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

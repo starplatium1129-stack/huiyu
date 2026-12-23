@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3408,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_swimsuit_allure",
     "characterId": "sawamura_spencer_eriri",
@@ -81,28 +81,28 @@
       {
         "caption": "striped beach parasol",
         "bbox": [
-          0.02,
-          0.08,
-          0.28,
-          0.92
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "thick sketchbook",
         "bbox": [
-          0.46,
-          0.4,
-          0.72,
-          0.64
+          0.57,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "colored pencil tin",
         "bbox": [
-          0.68,
+          0.16,
           0.7,
-          0.84,
-          0.88
+          0.55,
+          0.99
         ]
       }
     ]

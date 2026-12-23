@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_village_inn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 478,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "稳稳坐在旅店厚实木凳上，微倾身子双手扶着陶碗与木勺，目光兴致勃勃地落在冒着热气的晚餐盘上。",
     "camera": "微斜侧角餐桌构图，前景陶壶与酒桶线条带出浓郁的冒险烟火气。",
@@ -73,29 +73,29 @@
     ],
     "mossObjects": [
       {
-        "caption": "steaming earthenware bowl of stew and rustic bread board",
+        "caption": "steaming earthenware bowl of stew",
         "bbox": [
-          0.6,
-          0.44,
-          0.84,
-          0.72
+          0.58,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "flickering brass oil lamp beside hammered pewter tankard",
         "bbox": [
-          0.46,
-          0.72,
-          0.78,
-          0.92
+          0.18,
+          0.68,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "warm stone hearth glowing behind dark iron grates",
         "bbox": [
           0.18,
-          0.04,
-          0.68,
+          0.01,
+          0.56,
           0.26
         ]
       }

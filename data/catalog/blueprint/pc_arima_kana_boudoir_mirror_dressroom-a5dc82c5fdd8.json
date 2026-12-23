@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arima_kana_boudoir_mirror_dressroom",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19022,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_arima_kana_boudoir_mirror_dressroom",
     "characterId": "arima_kana",
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "caption": "glass perfume bottles and brass hairpin tray",
+        "caption": "glass perfume bottles",
         "bbox": [
           0.56,
           0.62,

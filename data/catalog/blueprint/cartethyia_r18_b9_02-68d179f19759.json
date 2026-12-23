@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_02",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1664,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "cartethyia_r18_b9_02",
     "title": "卡提希娅 · 白玉圣泉的静夜水雾",
@@ -90,30 +90,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "silver pitcher and alabaster bowl on marble rim",
+        "caption": "silver pitcher",
         "bbox": [
-          0.46,
-          0.64,
-          0.84,
-          0.94
+          0.6,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "fluted white marble columns in mist",
         "bbox": [
-          0.06,
-          0.03,
-          0.72,
+          0.2,
+          0.01,
+          0.58,
           0.28
         ]
       },
       {
         "caption": "luminous swirling water surface",
         "bbox": [
-          0.66,
-          0.14,
-          0.96,
-          0.82
+          0.6,
+          0.01,
+          0.97,
+          0.28
         ]
       }
     ]

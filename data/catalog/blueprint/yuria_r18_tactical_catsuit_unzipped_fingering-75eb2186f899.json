@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuria_r18_tactical_catsuit_unzipped_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1211,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yuria_r18_tactical_catsuit_unzipped_fingering",
-    "title": "春寺由梨亚 · 特战紧身衣拉链大敞与摘镜情愫自抚",
+    "title": "春寺由梨亚 · 深夜休息区的金属长凳小憩",
     "category": "私密探索",
     "characterId": "harudera_yuria",
     "outfitId": "tactical_stealth",
@@ -15,11 +15,11 @@
       "solo_nsfw"
     ],
     "description": "隐秘装备库的休息长凳上，由梨亚身上贴身的哑光黑色特战紧身衣正面拉链被拉开至腹底，露出雪白丰满的高耸双乳与平坦紧致的马甲线小腹。红框眼镜已被她摘下放在一旁的长凳上。她单手托抚着自己发烫沉重的丰腴乳房，另一只手的手指轻柔探入湿润私处慢慢自我探索，黑色战术手套与白皙软肉形成强烈的视觉对比。在昏暗的战术灯光下，两颊染上羞涩热烈的酡红，嘴角溢出轻微的娇喘——「哈啊……明明是个冷静的监护官……私底下却这么渴望被彻底填满……」",
-    "location": "隐秘装备库休息长凳上昏暗灯光下",
-    "action": "摘掉眼镜靠在长凳上，紧身特战服拉链大敞露胸露腹，手指深层自抚私处，托乳娇喘",
+    "location": "灯光柔和的室内装备休息区深木色长凳上",
+    "action": "斜倚在长凳木质靠背上放松坐姿，右手稳稳扶住膝旁不锈钢保温杯杯身，左手自然垂在凳沿，目光安静望向侧方墙面",
     "timeOfDay": "深夜",
     "lighting": "装备库泛青的暗调冷光与柔和工作灯的冷暖交织",
-    "camera": "cowboy shot, slightly high-angle three-quarter armory-bench view in mixed cyan and warm work light",
+    "camera": "竖构图平视偏侧取景，顶部暖光与冷色调墙面形成明暗层次",
     "mood": "极乐沉沦",
     "sceneTags": [
       "armory",
@@ -37,27 +37,43 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Captured from a heated slightly high three-quarter perspective beside the dim armory bench where cool cyan light meets a warm work lamp, Yuria props one knee up without her glasses, her matte-black catsuit unzipped wide to bare her breasts and abs as her gloved hands cup her chest and touch between her thighs.",
+    "promptProse": "She sits angled against the smooth timber backrest of a bench, steadying a brushed steel thermos seated on the wooden slats beside her with one hand while her relaxed gaze turns off-camera toward the dim corridor. Matte concrete wall panels rise behind her, punctuated by clean brushed aluminum trim and recessed storage locker doors with no readable labels. Along the floor run scuffed dark slate tiles that softly reflect faint overhead illumination near her seat. Subtle vertical ductwork and acoustic ceiling slats form a quiet industrial upper frame above the resting bay. Warm amber utility sconce light contrasts with cool steel-blue corridor shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
       "sitting",
-      "bench",
-      "leg up",
-      "hand on chest",
-      "glasses on table",
-      "heavy blush",
-      "parted lips",
-      "armory",
-      "cyan lighting",
-      "work light",
+      "leaning back",
+      "wooden bench",
+      "thermos",
+      "looking away",
+      "off-camera gaze",
+      "relaxed",
+      "quiet room",
+      "concrete wall",
+      "locker doors",
+      "slate floor",
+      "indoor",
       "night",
-      "cowboy shot",
-      "slightly high angle",
-      "three-quarter view"
+      "amber light",
+      "cool shadows",
+      "steel blue",
+      "lighting contrast",
+      "industrial interior",
+      "minimalist",
+      "ceiling slats",
+      "soft shadows",
+      "candid",
+      "peaceful mood",
+      "calm",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -74,7 +90,42 @@
       "masturbation"
     ],
     "nsfwProse": "Her matte-black tactical catsuit is unzipped all the way down her torso to bare her breasts and toned abdomen while black fingerless tactical gloves contrast sharply against her pale skin as she cups her chest and touches herself.",
-    "animaCaption": "Viewed from an intimate slightly high three-quarter angle inside the dim equipment armory with her folded glasses resting beside her, Yuria leans back on the bench with one leg drawn up and her matte-black tactical catsuit unzipped to her navel exposing her bare breasts, nipples, and toned midriff. Cupping one breast with a fingerless-gloved hand, she slides the other between her thighs with parted lips and a heavy blush.",
-    "compositionIntent": "single"
+    "animaCaption": "Seated comfortably on a timber rest bench, she keeps one hand resting steadily against a brushed steel thermos on the wooden slats while looking peacefully off-camera. The quiet equipment bay combines matte concrete walls, clean aluminum trim, and closed unlabeled locker doors above dark slate floor tiles. Acoustic ceiling slats lend subtle geometric depth overhead. Warm amber wall lighting contrasts against cool steel-blue shadows throughout the room, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "an industrial acoustic ceiling slat panel",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "a brushed steel storage locker bank",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a matte rubber floor mat beside the bench",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

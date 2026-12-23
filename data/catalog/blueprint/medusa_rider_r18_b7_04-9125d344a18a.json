@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 304,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_04",
-    "title": "美杜莎 Rider · 深夜和室榻榻米的静谧书影",
+    "title": "深夜和室榻榻米的静谧书影",
     "category": "私密自持",
     "characterId": "medusa_rider",
     "description": "深夜幽暗的和室客房内，她侧身倚卧在厚软被褥与草席边沿，身旁摊开着一本旧书，目光穿过半开的纸门缝隙凝望庭院夜色。",
     "location": "深夜微光透入纸门的和室榻榻米客房",
-    "action": "侧卧倚靠在叠起的柔软枕边，一手轻压微卷书页，目光安静转向微亮障子门外庭院",
+    "action": "侧卧倚靠在叠起的柔软枕边，一手轻压微卷书页，目光安静转向微亮障子门外庭院。",
     "timeOfDay": "night",
     "lighting": "矮脚行灯晕开极淡暖橘光圈，庭院青灰月光透过障子纸映出竹叶剪影",
-    "camera": "略高侧角宽幅取景，借深邃榻榻米透视营造静谧夜意，宽画幅",
+    "camera": "竖屏略高斜侧抓拍，借深邃榻榻米透视营造静谧夜意，浅景深。",
     "mood": "沉静、幽雅、深夜和室的孤独与安宁",
     "sceneTags": [
       "self_control",
@@ -30,37 +30,41 @@
       "bare_breasts",
       "large_breasts"
     ],
-    "promptProse": "She reclines sideways over neatly laid futon bedding across quiet woven tatami mats in a traditional room at night, looking away toward translucent shoji sliding doors while resting one hand softly beside an open vintage book. A low wooden floor lantern glows gently beside a small lacquer tray holding a ceramic teacup and a folded cloth. A resting wooden bookmark, gentle bedding creases, and fine tatami weave lines add quiet texture around the dark floorboards. Shadowed bamboo silhouettes sway across the moonlit right paper screen, while a dark timber alcove holding a ceramic vase anchors the left corner. Warm amber lantern light balances cool silver moonlight filtering through paper as faint breeze stirs shadows, captured in a slightly elevated candid wide shot.",
+    "promptProse": "She reclines gracefully on her side against stacked soft linen pillows, anchoring the curling edge of an open paperback with one hand while turning her serene gaze toward faint pale glow beyond the sliding shoji door. High above, slender wooden ceiling battens run neatly over softly shadowed translucent paper panels. Along the lower left corner, open cream paper pages catch gentle pale light beside dark woven tatami edging. At the lower right margin, a low walnut tray holds a silent stoneware teacup resting beside folded cotton cloth. Cool lunar paper-door glow balances faint warm amber indoor shadow in a vertical candid angle with restful shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "lying sideways",
-      "looking away",
-      "off-camera gaze",
-      "futon bedding",
-      "woven tatami mats",
-      "shoji sliding doors",
-      "open vintage book",
-      "wooden floor lantern",
-      "lacquer tray",
-      "ceramic teacup",
-      "folded cloth",
-      "wooden bookmark",
-      "timber alcove",
-      "ceramic vase",
-      "bamboo silhouettes",
-      "warm amber lantern",
-      "cool silver moonlight",
-      "paper screen glow",
-      "gentle shadow sway",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "quiet traditional room",
-      "nocturnal serenity",
-      "soft contrast"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "tatami guestroom",
+      "linen pillows",
+      "open paperback",
+      "curling pages",
+      "shoji door",
+      "ceiling battens",
+      "woven edging",
+      "walnut tray",
+      "stoneware teacup",
+      "pale moonlight",
+      "quiet night",
+      "reclining posture",
+      "pressing page",
+      "side glance",
+      "candid framing",
+      "silver glow",
+      "warm timber",
+      "restful stillness",
+      "soft bokeh",
+      "japanese inn",
+      "minimalist calm",
+      "late reading",
+      "straw texture",
+      "deep shadow",
+      "peaceful solitude",
+      "serene night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,39 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines sideways on futon bedding over woven tatami mats in a quiet room at night, looking away toward shoji doors with one hand resting near an open vintage book. A low wooden floor lantern glows beside a lacquer tray with a ceramic teacup. A bookmark and gentle creases texture the futon near dark timber borders. Bamboo leaf shadows sway on the right paper screen while an alcove vase sits left. Warm amber lantern light meets cool silver moonlight through shoji paper, framed in an elevated candid wide shot.",
+    "animaCaption": "Lounging sideways on soft stacked pillows, she holds down a curling book page while looking calmly toward the softly glowing shoji door. Neat timber ceiling strips span overhead above hushed translucent wall screens. Pale open paperback pages catch quiet silver light along the lower left mat edge. A small ceramic teacup rests undisturbed upon a dark wooden tray on the lower right. Cool moonlight contrasts delicately with warm wood shadows in a tranquil vertical shot.",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low wooden floor lantern glowing warmly beside a lacquer tea tray",
+        "caption": "neat wooden ceiling battens hovering above glowing shoji paper screens",
         "bbox": [
-          0.56,
-          0.7,
-          0.86,
-          0.92
-        ]
-      },
-      {
-        "caption": "tall ceramic vase resting quietly inside a dark shadowed alcove",
-        "bbox": [
-          0.2,
+          0.01,
           0.04,
-          0.62,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "moonlit shoji paper door cast with delicate bamboo leaf silhouettes",
+        "caption": "open paperback book with curling cream pages on tatami mat",
         "bbox": [
-          0.1,
-          0.72,
-          0.56,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low dark walnut tray holding a quiet matte stoneware teacup",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

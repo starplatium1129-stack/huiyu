@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_shared_umbrella",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2854,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pramanix_arknights_shared_umbrella",
     "characterId": "pramanix_arknights",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "small brass handbell and ceramic tea cup on porch",
+        "caption": "small brass handbell on porch",
         "bbox": [
           0.58,
           0.12,

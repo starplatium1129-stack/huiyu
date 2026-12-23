@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_station",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2406,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_station",
     "characterId": "bazett_fraga_mcremitz",
@@ -16,78 +16,88 @@
     "action": "背靠金属候车柱侧身轻倚，指尖捏着纸质车票低头核对路线信息",
     "timeOfDay": "afternoon",
     "lighting": "午后天光透过玻璃雨棚柔和散落，金属导轨与地面黄线泛着微亮反光",
-    "camera": "低角度广角构图，侧后方四分之三视角，景深自然过渡",
+    "camera": "竖构图平视略偏，右置人物左留站台延伸纵深",
     "mood": "沉静、略带旅途停顿感",
-    "promptProse": "She leans casually against a painted steel canopy pillar on a sunlit train platform, looking down at a small printed paper ticket in her fingers. A backlit route board, a stainless trash bin, and a weathered wooden bench occupy the foreground and midground. Beside the bench lie a scuffed canvas satchel, a vending machine receipt fluttering near her feet, and an empty tin coffee can. Empty steel tracks recede along the left edge, glowing station signage stretches down the right side, and low urban apartment blocks sit in the hazy background. Warm afternoon light glints off overhead wires as faint breeze ripples the canopy shade, captured in a low-angle three-quarter candid wide shot with depth of field.",
+    "promptProse": "Resting her back comfortably against a painted steel platform pillar, she pinches a crisp paper rail ticket between her fingertips and tilts her head down to verify the printed route line. Above her stretches a ribbed steel station canopy supported by riveted trusses glowing under diffused afternoon skylight. Mid-left in the receding distance, an illuminated transit timetable board hangs softly blurred along the concrete platform. Lower-left, a sturdy dark green wooden platform bench rests solidly parallel to the brushed silver railing. Bottom framing traces yellow tactile paving blocks leading along clean platform concrete; warm afternoon sun meets cool canopy shade under shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
-      "looking down",
-      "holding paper ticket",
+      "1girl",
+      "solo",
+      "leaning",
+      "pillar",
       "train station",
-      "platform canopy",
-      "steel pillar",
-      "route map board",
+      "platform",
+      "holding ticket",
+      "paper ticket",
+      "looking down",
+      "focused",
+      "afternoon",
+      "station canopy",
+      "steel beams",
       "wooden bench",
-      "canvas satchel",
-      "paper receipt",
-      "coffee can",
-      "yellow tactile line",
-      "train tracks",
-      "overhead wires",
-      "station signage",
-      "vending machine",
-      "urban skyline",
-      "afternoon sunlight",
-      "glass roof",
-      "soft shadows",
-      "concrete platform",
-      "light breeze",
-      "travel pause",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "tactile paving",
+      "yellow line",
+      "concrete",
+      "sunlight",
+      "cool shade",
+      "transit",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "travel mood",
+      "detailed"
     ],
-    "animaCaption": "She leans casually against a painted steel platform pillar, looking down at a small printed paper ticket. A backlit route board, weathered wooden bench, and stainless bin anchor the midground. Everyday clutter includes a scuffed canvas satchel, a stray paper receipt, and an empty tin coffee can. Empty tracks recede on the left, glowing signage lines the right, and distant apartment blocks fill the hazy horizon. Warm afternoon sun filters beneath the canopy with gentle breeze, framed as a low-angle three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "Leaning comfortably back against a painted steel platform column, she holds a paper train ticket carefully between her fingertips. Her head tilts downward in quiet concentration as she double-checks the printed route details. Overhead, ribbed steel canopy beams catch soft afternoon daylight above the open tracks. To her left appear a softly blurred station board and green wooden bench above yellow tactile paving along the bottom. Warm slanted afternoon rays contrast with cool shaded steel in a crisp vertical composition with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.12,
+      0.19,
       0.3,
-      0.88,
-      0.56
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "illuminated route map board mounted on station frame",
+        "caption": "ribbed steel train station canopy truss under afternoon skylight",
         "bbox": [
-          0.16,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "blurred wall-mounted transit timetable board in the distance",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.56,
-          0.9
+          0.28
         ]
       },
       {
-        "caption": "weathered wooden station bench with canvas satchel resting beside it",
+        "caption": "dark green painted wooden platform bench beside concrete flooring",
         "bbox": [
-          0.58,
-          0.06,
+          0.66,
+          0.01,
           0.86,
-          0.32
+          0.28
         ]
       },
       {
-        "caption": "stainless steel platform bin near tactile strip",
+        "caption": "bright yellow tactile warning paving strip along gray platform stone",
         "bbox": [
-          0.56,
-          0.72,
           0.88,
-          0.86
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

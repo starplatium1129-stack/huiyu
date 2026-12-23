@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "taihou_tatami_bedroom_fan_dance",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1080,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "taihou_tatami_bedroom_fan_dance",
     "title": "金箔屏风前的红扇雅坐",
@@ -16,10 +16,10 @@
     ],
     "description": "华美和风寝殿的金箔屏风前，她轻跪坐在榻榻米边缘，双手舒展一柄绯红折扇微掩半面，侧眸望向摇曳烛光。",
     "location": "重樱华美寝殿金箔屏风前",
-    "action": "轻跪坐在榻榻米软垫上，双手轻举绯红折扇，侧脸望向廊下灯笼微光",
+    "action": "轻跪坐在榻榻米软垫上，双手轻举绯红折扇，侧脸望向廊下灯笼微光。",
     "timeOfDay": "夜晚",
     "lighting": "低矮蜡烛与和纸灯笼映亮金箔屏风，投下温润辉煌的暗金光晕",
-    "camera": "略高的斜侧三分之四广角抓拍，柔焦景深",
+    "camera": "竖屏略高斜侧抓拍，突出金箔屏风、绯红折扇与廊下灯笼微光，浅景深。",
     "mood": "华贵、典雅、韵味悠长的和风之夜",
     "sceneTags": [
       "tatami",
@@ -31,71 +31,74 @@
       "twintails",
       "graceful"
     ],
-    "promptProse": "She kneels poised on a dark woven tatami mat before a towering gilded folding screen, gently lifting a painted crimson folding fan while looking to the side toward the flickering candlelight. Gleaming gold leaf panels depict drifting pine branches behind a low lacquered table holding a ceramic incense burner and a pair of small sake cups. A folded pale linen cloth, a tiny scattered camellia blossom, and a spare closed fan rest neatly near the woven mat border. Tall vermilion timber columns and crimson silk cords frame the left alcove, while dimly lit veranda corridors open out to a tranquil night garden to the right. Warm amber candle reflections dance across the metallic screen against deep shadow tones as incense smoke curls slowly upward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She kneels gracefully atop a soft woven floor cushion before an expansive gilded folding screen, lifting a painted crimson folding fan lightly in both hands while turning her poised profile sideways toward soft corridor lantern glow. High above, shimmering gold-leaf screen panels painted with delicate dark pine branches gleam softly inside rich amber shadows. Along the lower left corner, neat woven green tatami mats meet dark painted wooden trim beneath quiet warm highlights. At the lower right margin, a low lacquered floor tray holds a tiny porcelain dish reflecting faint scarlet fan hues. Opulent gold-leaf warmth balances deep indigo corridor darkness in a vertical candid angle with refined shallow depth of field.",
     "promptTokens": [
-      "kneeling on tatami",
-      "holding crimson fan",
-      "looking to the side",
-      "graceful expression",
-      "japanese ornate chamber",
-      "gilded folding screen",
-      "gold leaf panels",
-      "low lacquered table",
-      "ceramic incense burner",
-      "curling smoke",
-      "small sake cups",
-      "folded linen cloth",
-      "camellia blossom",
-      "spare closed fan",
-      "vermilion timber columns",
-      "crimson silk cords",
-      "woven tatami mats",
-      "shadowed veranda",
-      "night garden",
-      "warm candlelight",
-      "deep golden shadows",
-      "traditional elegance",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "serene night"
+      "gold leaf screen",
+      "crimson fan",
+      "tatami room",
+      "floor cushion",
+      "pine motif",
+      "lantern glow",
+      "wooden trim",
+      "lacquer tray",
+      "porcelain dish",
+      "amber light",
+      "kneeling pose",
+      "raising fan",
+      "side profile",
+      "candid framing",
+      "gilded warmth",
+      "indigo shadow",
+      "opulent chamber",
+      "soft bokeh",
+      "refined grace",
+      "traditional art",
+      "rich crimson",
+      "quiet evening",
+      "still poise",
+      "woven straw",
+      "elegant mood",
+      "warm glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She kneels gracefully on tatami mats before a golden folding screen, holding an open crimson fan while looking to the side toward the warm candles. A low lacquered table with an incense burner and sake cups anchors the foreground. A spare closed fan, folded linen cloth, and fallen camellia rest near the mat border. Vermilion pillars stand left while a shadowed veranda overlooks a quiet night garden on the right. Warm amber candle glow illuminates metallic gold shadows in a slightly elevated three-quarter wide shot.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "Kneeling calmly before an ornate gold-leaf folding screen, she raises a crimson painted fan while turning softly toward glowing hallway lanterns. Shimmering gilded screen panels overhead display delicate brushed pine silhouettes in warm amber shade. Smooth woven tatami borders frame dark wooden trim cleanly at the lower left edge. A glossy dark lacquer tray reflects subtle scarlet hues along the lower right corner. Rich golden reflections enrich hushed dark temple shadows in a dignified vertical view.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.86,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open crimson painted folding fan held gently",
+        "caption": "shimmering gold-leaf folding screen painted with dark pine branches",
         "bbox": [
-          0.34,
-          0.44,
-          0.56,
-          0.64
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "gilded gold-leaf folding screen behind her",
+        "caption": "clean woven green tatami mat meeting dark painted timber trim",
         "bbox": [
-          0.06,
-          0.08,
-          0.72,
-          0.72
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "lacquered low table with ceramic incense burner",
+        "caption": "low dark lacquer floor tray holding tiny white porcelain dish",
         "bbox": [
-          0.62,
-          0.66,
-          0.9,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

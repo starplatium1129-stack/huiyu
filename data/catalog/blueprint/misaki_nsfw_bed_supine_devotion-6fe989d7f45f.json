@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_bed_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 410,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "侧卧于蓬松白床铺间，一手轻搭身侧软枕边缘，金发散落床单，星眸微垂凝望床前柔光",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "Soft elevated side composition framed by translucent canopy drapes",
+    "camera": "竖屏微俯斜角抓拍，半透床幔柔化寝室静谧夜光",
     "category": "单人成人",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -28,39 +28,39 @@
     ],
     "nsfwProse": "",
     "outfitId": "sfw_silk_dorm_robe",
-    "promptProse": "Late at night inside a quiet dormitory suite, she reclines sideways across crisp layered bedding beneath pale translucent drapes softly lit from above. One hand rests lightly against the indented pillow beside her while long flowing hair spreads across the rumpled cotton sheet like spilled gold. Her starry eyes look gently off toward the glowing bedside table rather than outward, framed by a serene and softly knowing smile. Warm champagne lamplight filters through etched glass shades, illuminating a delicate brass alarm clock and a tall glass vase of white lilies. Deep indigo moonlight touches the far window edge, balancing the bright cream sanctuary with quiet nighttime elegance.",
+    "promptProse": "She lies gracefully on her side nestled amid billowing white pillows, resting one hand gently along the plump cushion border while lowering her sparkling gaze calmly toward the soft glow beyond the bed. Overhead, sheer translucent canopy drapes gather gracefully from pale carved molding bathed in quiet golden evening haze. Soft shadows pool delicately across the hushed suite interior behind gently layered folds of gauzy tulle. Below her resting arm, deeply creased ivory sheets frame a compact cream nightstand holding a slender crystal lamp base. Warm amber haze contrasts cool ivory sheet folds in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
-      "lying on side",
-      "gentle smile",
-      "looking aside",
-      "off-camera gaze",
-      "long golden hair",
-      "starry eyes",
-      "plush bed",
-      "white bedding",
-      "layered pillows",
-      "sheer drapes",
-      "nightstand",
-      "glass lamp",
-      "brass clock",
-      "white lilies",
-      "vase",
-      "warm champagne light",
-      "moonlight",
+      "vertical composition",
+      "bedroom",
+      "canopy bed",
       "night",
-      "quiet bedroom",
-      "soft bokeh",
-      "intimate atmosphere",
-      "dreamy lighting",
-      "pastel shadows",
-      "elevated angle",
-      "refined interior",
-      "serene mood"
+      "lying on side",
+      "pillows",
+      "hand on pillow",
+      "lowered gaze",
+      "looking away",
+      "calm expression",
+      "sheer canopy",
+      "translucent drapes",
+      "white sheets",
+      "ivory bedding",
+      "cream nightstand",
+      "crystal lamp",
+      "golden haze",
+      "soft shadows",
+      "wrinkled sheets",
+      "elegant",
+      "peaceful",
+      "dreamy",
+      "candid",
+      "shallow depth of field",
+      "soft glow",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -75,49 +75,40 @@
     "timeOfDay": "深夜",
     "title": "食蜂操祈 · 星眸微垂的寝榻夜语",
     "nsfwTokens": [],
-    "animaCaption": "She reclines gracefully sideways on a wide white bed late at night, surrounded by soft layered pillows and drifting sheer drapes. Long golden locks fan across the cotton sheet as one hand rests gently beside a plush bolster and her starry gaze turns toward the warm bedside lamp. A subtle, serene smile softens her face in the hushed glow of the dormitory room. On the nearby nightstand sit an etched glass lamp, a small brass clock, and a vase of pale lilies. Cool moonlight brushes the distant curtain edge, creating an intimate and dreamy nocturnal atmosphere.",
+    "animaCaption": "She rests on her side among fluffy white pillows, placing one hand delicately along the cushion edge while gazing softly downward toward ambient bedroom light. Translucent canopy drapes billow softly across the quiet ceiling edge above. Layered ivory bedding stretches smoothly down beside a delicate cream bedside table. Gentle golden light fills this serene vertical night portrait with soft bokeh. Soft amber evening haze balances cool ivory sheet folds across the quiet suite in a serene vertical candid framing with shallow depth of field.",
     "adultArtistHint": "@hiten (hitenkei)",
     "mossCharacterBox": [
-      0.22,
-      0.2,
-      0.86,
-      0.74
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "etched glass bedside lamp with warm glow",
+        "caption": "translucent canopy drapes gathered smoothly below cream molding",
         "bbox": [
-          0.16,
-          0.74,
-          0.56,
-          0.94
-        ]
-      },
-      {
-        "caption": "white lily vase on wooden nightstand",
-        "bbox": [
-          0.4,
-          0.68,
-          0.62,
-          0.82
-        ]
-      },
-      {
-        "caption": "wide plush bed with layered white pillows",
-        "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "translucent canopy drapes catching moonlight",
+        "caption": "creased ivory bedsheets rippling softly near pillow edge",
         "bbox": [
-          0.02,
-          0.04,
-          0.54,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "slender crystal lamp base perched on a cream nightstand",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

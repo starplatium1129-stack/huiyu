@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_r18_b8_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1675,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yanami_anna_r18_b8_02",
     "title": "八奈见杏菜 · 怀旧钱汤黄昏的冰牛奶时刻",
@@ -15,7 +15,7 @@
     "action": "斜靠在木桶浴池边沿放松肩膀，一手轻握冰镇玻璃牛奶瓶，目光望向水面与瓶身。",
     "timeOfDay": "afternoon",
     "lighting": "夕阳余晖穿透高处磨砂气窗，在蒸腾水雾与木质墙壁间晕开琥珀色光柱",
-    "camera": "低角度斜侧构图，借木桶弧线与飘散水雾营造私密纵深",
+    "camera": "竖屏居中暖雾低光抓拍，冰镇牛奶瓶水珠对比温暖蒸汽木桶",
     "mood": "慵懒治愈、怀旧暖意、松弛宁静",
     "sceneTags": [
       "wet",
@@ -30,38 +30,42 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "She leans lazily against the smooth rim of a round cedar soaking tub, resting her chin near one hand while her eyes gaze softly toward a chilled glass milk bottle perched on the timber edge. Warm water ripples gently in the foreground around a floating wooden ladle and a neatly placed blue ceramic bath bucket. Fine condensation beads slide down the glass bottle beside a peeled paper bottle cap, while damp footprints darken the slatted cypress duckboard near the wall. Tiled mosaic walls and a row of brass faucets occupy the left recess, and misty high frosted windows on the right glow with amber sunset light above potted indoor ferns. Golden dusk shafts slice through drifting steam to meet cool tile shadows as ripples pulse softly, captured from a candid low diagonal angle.",
+    "promptProse": "She leans comfortably back against the smooth damp edge of a wooden bathhouse tub with relaxed shoulders, one hand lightly gripping a chilled glass milk bottle beaded with condensation while gazing softly down at water ripples. High overhead, vintage cypress wall boards dissolve gently behind golden evening light filtering softly through swirling vapor clouds. Nostalgic tiled murals fade quietly into warm hazy depth behind her. Along the lower edge, smooth dark timber rim meets cool beaded glass reflecting tiny amber points across shimmering bathwater. Cozy golden steam haze balances crisp cool milk glass condensation in a nostalgic vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against tub rim",
-      "off-camera gaze",
-      "looking at milk bottle",
-      "cedar soaking tub",
-      "retro Japanese bathhouse",
-      "chilled glass milk bottle",
-      "floating wooden ladle",
-      "ceramic bath bucket",
-      "peeled paper bottle cap",
-      "condensation droplets",
-      "cypress duckboard",
-      "mosaic tile wall",
-      "brass wall faucets",
-      "frosted high windows",
-      "rising warm steam",
-      "rippling bathwater",
-      "amber dusk sunlight",
-      "volumetric light shafts",
-      "cool tile shadows",
-      "nostalgic cozy mood",
-      "relaxed evening stillness",
-      "low diagonal angle",
-      "candid side framing",
-      "soft atmospheric depth",
+      "vertical composition",
       "photo background",
-      "warm steam haze",
-      "textured damp wood"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "public bathhouse",
+      "twilight",
+      "wooden tub",
+      "glass milk bottle",
+      "condensation",
+      "warm steam",
+      "cypress wall",
+      "water ripples",
+      "mist haze",
+      "tile mural",
+      "leaning",
+      "holding bottle",
+      "looking down",
+      "relaxed calm",
+      "warm amber steam",
+      "cool glass sheen",
+      "shallow depth of field",
+      "nostalgic mood",
+      "soft glow",
+      "candid framing",
+      "wood grain",
+      "retro bath",
+      "quiet evening",
+      "peaceful pause",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -74,39 +78,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She leans against the curved rim of a cedar soaking tub, looking softly toward a chilled glass milk bottle beside her. Warm bathwater ripples around a floating wooden ladle and a small ceramic bucket on the tiled floor. Condensation rolls down the bottle next to a peeled cap, and damp marks darken the wooden duckboard edge. Retro mosaic tiles and brass faucets fill the left while frosted high windows glow orange with dusk on the right. Warm sunset beams cut through rising steam against cool shadows as ripples shimmer, framed from a candid low oblique angle.",
+    "animaCaption": "She relaxes leaning against a classic wooden bathhouse tub edge at twilight, loosely holding a chilled glass milk bottle glistening with condensation while eyeing subtle ripples across the steaming pool. Aged cypress paneling softens gently behind golden swirling steam overhead. Damp wood grain and frosted glass anchor the lower margin cleanly. Warm amber vapor blends peacefully with cool evening reflections across the nostalgic wooden bathhouse room in a charming vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "chilled glass milk bottle with condensation droplets and peeled paper cap",
+        "caption": "aged cypress bathhouse wall softened by rising translucent steam",
         "bbox": [
-          0.44,
-          0.68,
-          0.72,
-          0.82
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "ceramic bath bucket resting on wet mosaic floor tiles",
+        "caption": "chilled glass milk bottle gleaming with crisp cool condensation",
         "bbox": [
-          0.68,
-          0.08,
-          0.94,
-          0.27
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "frosted high wooden window glowing with amber dusk light",
+        "caption": "warm cypress wooden tub rim dampened softly with clear ripples",
         "bbox": [
-          0.06,
-          0.64,
-          0.36,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

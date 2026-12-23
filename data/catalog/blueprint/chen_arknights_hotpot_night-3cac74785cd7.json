@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_hotpot_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 539,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "坐在靠窗的红色圆凳上微微前倾，握紧竹筷从滚沸的红汤铜锅中稳稳夹起鲜嫩青菜，神情松弛专注。",
-    "camera": "Diagonal waist-up framing across the bubbling copper pot, glowing street lanterns framed softly behind the steam-clouded diner window.",
+    "camera": "竖屏偏右纪实抓拍，红灯笼与沸腾热雾烘托市井烟火气息",
     "category": "泰拉日常",
     "characterId": "chen_arknights",
     "coverageTags": [
@@ -20,38 +20,41 @@
     "mood": "难得的放松",
     "negativeTokens": [],
     "outfitId": "street_gourmet_casual",
-    "promptProse": "Seated forward on a worn diner stool in a bustling night-side eatery, she leans toward the center of a scarred wooden table where a divided copper hotpot bubbles furiously. Holding bamboo chopsticks with steady practiced precision, she lifts crisp leafy greens dripping with aromatic crimson broth through dense ribbons of fragrant steam. Her dark dragon horns catch faint golden reflections from overhanging paper lanterns while her gaze remains fixed on the simmering pot. Surrounding ceramic dishes hold thinly sliced mushrooms, tofu cubes, dipping sauces, and tall tumblers of chilled tea sparkling under warm tungsten bulbs. Outside the fogged storefront glass, streaks of neon signage glow softly along the humid city lane.",
+    "promptProse": "She leans slightly forward on a red round stool gripping bamboo chopsticks with steady poise to lift crisp green vegetables from a bubbling broth, eyes focused calmly downward through drifting aromatic steam. High above, dark wooden awning rafters support glowing red paper lanterns casting crimson warmth across rain-damp eaves. Along the left side, steamed-up stall windows mirror hazy city signage glowing soft cyan and amber in the humid night. Across the bottom foreground, the wide rim of a hammered brass hotpot rests on a dark scarred table beside tiled pavement below. Rich scarlet lantern glow blends with cool midnight neon reflections in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
       "street eatery",
-      "nighttime",
-      "seated pose",
-      "leaning forward",
-      "divided hotpot",
-      "bubbling broth",
-      "rising steam",
+      "late night",
+      "hotpot",
+      "brass pot",
+      "red broth",
+      "steam",
       "bamboo chopsticks",
-      "dragon horns",
-      "downward gaze",
-      "focused expression",
-      "wooden table",
-      "ceramic plates",
-      "sliced mushrooms",
-      "tofu cubes",
-      "dipping sauce",
-      "iced tea glass",
+      "green vegetables",
+      "red stool",
       "paper lanterns",
-      "warm tungsten light",
-      "fogged window",
-      "neon street lights",
-      "cozy atmosphere",
-      "diagonal waist-up",
-      "rich steam diffusion",
-      "amber highlights",
-      "culinary scene",
+      "wooden awning",
+      "misty window",
+      "neon reflections",
+      "leaning forward",
+      "looking down",
+      "focused relaxed",
+      "warm red glow",
+      "cool cyan night",
       "shallow depth of field",
-      "anime illustration"
+      "lively mood",
+      "candid framing",
+      "scarred wood table",
+      "humid air",
+      "urban night",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "restaurant",
       "hotpot",
@@ -63,39 +66,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "陈 · 火锅小聚",
-    "animaCaption": "Seated forward at a scarred wooden table inside a lively late-night eatery, she leans over a bubbling divided copper hotpot. Using bamboo chopsticks, she lifts fresh greens from the steaming crimson broth as warm mist swirls upward. Her dragon horns gleam softly under hanging paper lanterns while her gaze stays focused downward on the simmering pot. Small ceramic plates of mushrooms, tofu, sauces, and chilled tea tumblers crowd the table. Neon lights blur behind fogged window glass in diagonal waist-up framing.",
+    "animaCaption": "She leans gently forward on a round red stool inside a lively late-night street eatery, using bamboo chopsticks to pull fresh greens from a simmering hotpot. Focused and relaxed, she looks downward through swirling clouds of warm steam. Glowing red paper lanterns hang under timber rafters above, and misty window glass reflects distant street lights along the left edge. The brass hotpot and dark wood table anchor the lower area. Warm scarlet lantern light meets cool night reflections in a vivid vertical shot with blurred background.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.86,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "copper hotpot",
+        "caption": "wooden awning rafters draped with glowing red paper lanterns",
         "bbox": [
-          0.56,
-          0.34,
-          0.88,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic side dishes",
+        "caption": "steaming night stall window reflecting neon street glow",
         "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.08,
-          0.86,
-          0.32
+          0.28
         ]
       },
       {
-        "caption": "hanging paper lantern",
+        "caption": "bubbling brass hotpot filled with rich crimson broth",
         "bbox": [
-          0.06,
-          0.76,
-          0.34,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn red plastic stool beside tiled street pavement",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

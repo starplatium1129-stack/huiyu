@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3384,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "nakano_miku_lingerie_whisper",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 战国书卷畔的耳机羞语",
+    "title": "中野三玖 · 战国书卷畔的静夜小憩",
     "category": "私密内衣",
-    "action": "抱着大抱枕把脸埋进半截，脖子上挂着大耳机，蓝绿发丝垂落在露出的洁白香肩上，暗蓝眼眸偷偷抬起看你。",
-    "location": "榻榻米地板上铺着软垫，四周散落着武田信玄与战国武将的历史图鉴",
+    "action": "静夜读史时，她跪坐在软垫上双手怀抱厚实抱枕，将半张绯红脸颊埋入枕边，眼神含蓄望向身侧摊开的古籍",
+    "location": "铺着软垫与摊开历史图鉴的和室榻榻米角落",
     "timeOfDay": "静夜读史的心动时分",
     "lighting": "桌面小阅读灯在书页与发丝上投下一圈温暖的橘黄光晕，其余环境柔和沉静",
-    "camera": "high angle, medium close-up",
+    "camera": "竖构图微俯侧拍，昏黄台灯暖光与青灰夜色交织，浅景深虚化书脊",
     "mood": "内向三妹的无声告白，温柔、克制而满怀深情",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "榻榻米地板上铺着软垫，四周散落着武田信玄与战国武将的历史图鉴。抱着大抱枕把脸埋进半截，脖子上挂着大耳机，蓝绿发丝垂落在露出的洁白香肩上，暗蓝眼眸偷偷抬起看你。 她微微抬眸轻语——“风太郎……今天我烤的抹茶饼干，有比上次稍微好吃一点点吗？……如果合格的话，就奖励你再多陪我一会儿。”",
     "outfitId": "mist_cable_knit_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,24 +36,41 @@
       "high_angle"
     ],
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "solo",
+      "kneeling",
       "hugging pillow",
-      "face partially hidden",
+      "pillow",
       "shy",
       "blush",
-      "looking up",
+      "looking away",
+      "night",
+      "indoors",
       "tatami",
       "japanese room",
-      "open books",
-      "reading lamp",
-      "warm lighting",
-      "night",
-      "high angle",
-      "medium close-up"
+      "cushion",
+      "open book",
+      "history book",
+      "teacup",
+      "wooden saucer",
+      "lattice window",
+      "indigo sky",
+      "warm lamp light",
+      "cool shadows",
+      "quiet atmosphere",
+      "cozy",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "peaceful",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated on a tatami cushion surrounded by open samurai history books at night, Miku Nakano wears a soft mist-blue cable-knit halter camisole slip leaving her shoulders bare beneath her neck-hung headphones. Pressing a large bolster pillow up to hide her lower face, she peers shyly upward in the warm orange glow of a small reading lamp.",
-    "animaCaption": "Seated on a tatami floor cushion amidst open Sengoku history books in a soft mist-blue cable-knit halter slip, she buries her lower face behind a large bolster pillow and peeks shyly up at the viewer. A small reading lamp casts a warm amber circle across the pages and her bare shoulders.",
+    "promptProse": "She kneels snugly on a padded floor cushion clutching a plush rectangular pillow against her chest, burying her lower face lightly while glancing sideways toward the open pages. Above her, a wooden lattice sliding window reveals deep indigo night tones framed by dark cedar trim. Down at the lower left, a thick hardcover history book lies open flat on the woven straw mat with crisp paper edges curled gently. At the lower right, a glazed ceramic teacup rests securely on a small round wooden saucer beside delicate woven stitching. Warm low desk lamp glow contrasts cool indigo window light in a quiet candid vertical composition with shallow depth of field.",
+    "animaCaption": "A young woman kneels on a soft floor cushion in a quiet tatami room, hugging a thick pillow close and peeking shyly over the edge toward an open book nearby. Overhead, wooden window lattice frames the dark indigo night air. Below, an open hardcover volume rests on the woven mat opposite a ceramic teacup seated on a small wooden saucer. Soft amber indoor glow meets cool night shadow in an intimate candid vertical frame with shallow depth of field.",
     "nsfwTokens": [
       "light blue halter slip",
       "cable-knit nightgown",
@@ -63,6 +80,41 @@
       "collarbone"
     ],
     "nsfwProse": "She wears a soft mist-blue cable-knit halter camisole slip dress with bare open shoulders and a relaxed ribbed hem.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden lattice sliding window revealing deep indigo night sky",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "open illustrated history volume resting flat on the tatami mat",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm ceramic teacup resting safely on a round wooden saucer",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

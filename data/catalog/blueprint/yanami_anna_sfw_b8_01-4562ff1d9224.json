@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_01",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 1664,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_01",
     "title": "八奈见杏菜 · 食堂大份定食的满足感",
@@ -12,11 +12,11 @@
     "characterId": "yanami_anna",
     "outfitId": "sfw_school",
     "description": "学校食堂，她面前摆着堆成小山的特大份定食，双手合十说出「我开动了」的瞬间眼睛亮得像星星；第一口下去后整个人散发出幸福气场，周围同学都侧目。",
-    "location": "日间采光极佳的校园食堂长桌，餐盘上堆满热气腾腾的炸物定食",
-    "action": "两人对坐在食堂木桌旁，她双手合十望着面前小山般的大份定食，双眸亮晶晶露出无比满足的灿烂笑容",
+    "location": "日间采光极佳的校园食堂长桌",
+    "action": "端坐在食堂木质长桌旁，双手开心合十望着面前冒着热气的大份炸物定食，双眸亮晶晶满脸灿烂笑意",
     "timeOfDay": "日间",
     "lighting": "daylight",
-    "camera": "cheerful wide dining-table framing across the towering lunch tray toward sunlit cafeteria windows",
+    "camera": "竖屏偏右明亮抓拍，充足日光展现炸物定食热气与灿烂笑容",
     "mood": "自然日常",
     "sceneTags": [
       "cafeteria",
@@ -31,39 +31,42 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Inside a bustling bright cafeteria flooded with crisp midday sunlight through sweeping glass windows, long pale wooden tables hold neat rows of lunch trays. Seated eagerly opposite a companion, she clasps both palms neatly together directly before an enormous heaped set meal overflowing with crispy golden cutlets and rice. Steam curls upward pleasantly past cabbage salad, miso soup bowls, and wooden chopsticks while her eyes sparkle with pure uncontainable joy. Bright afternoon rays reflect cleanly off stainless tray edges, chilled water cups, and distant cafeteria chairs receding smoothly into soft lively bokeh. The cheerful wide framing radiates hilarious gluttonous delight, warm friendship, and sparkling daytime energy.",
+    "promptProse": "She sits joyfully upright at a bright campus cafeteria table pressing both palms happily together in eager gratitude, sparkling eyes lowered warmly toward a generous steaming fried cutlet tray spread before her. High above, tall skylight beams flood spotless pale ceilings with crisp natural midday brightness. Along the left edge, expansive glass windows open onto bright green campus trees swaying cheerfully outside. Across the lower foreground, smooth light wood tables reflect bright sunshine beneath tidy rice bowls and ceramic miso dishes. Crisp radiant daylight balances soft gentle table shadows in a lively vertical framing with shallow depth of field.",
     "promptTokens": [
-      "bright cafeteria",
-      "long wooden dining table",
-      "overflowing lunch tray",
-      "golden fried cutlets",
-      "steaming rice bowl",
-      "miso soup bowl",
-      "shredded cabbage",
-      "wooden chopsticks",
-      "water cups",
-      "sweeping glass windows",
-      "midday sunlight",
-      "seated eager pose",
-      "hands clasped together",
-      "sparkling excited eyes",
-      "radiant joyful smile",
-      "in-scene gaze",
-      "rising food steam",
-      "lively daytime energy",
-      "stainless tray reflections",
-      "distant cafeteria chairs",
-      "cheerful atmosphere",
-      "wide dining framing",
-      "shallow depth of field",
-      "mouthwatering detail",
-      "vibrant natural light",
-      "soft background bokeh",
+      "vertical composition",
       "photo background",
-      "warm comedy"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "campus cafeteria",
+      "midday",
+      "fried cutlet",
+      "lunch tray",
+      "rice bowl",
+      "steam",
+      "wooden table",
+      "skylight panels",
+      "glass window",
+      "green trees",
+      "sitting",
+      "hands together",
+      "bright smile",
+      "looking down",
+      "eager joy",
+      "crisp daylight",
+      "soft shadow",
+      "shallow depth of field",
+      "cheerful lunch",
+      "candid view",
+      "wood grain",
+      "bright room",
+      "appetite mood",
+      "fresh color",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -73,6 +76,50 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits beaming across a long wooden cafeteria table from a companion, staring down at an overflowing mountain of hot lunch food. Clasping both hands gratefully together before the tray, her eyes shine brightly with unrestrained excitement and a radiant wide smile. Crispy golden fried cutlets, fluffy rice, miso soup, and shredded cabbage rise warmly beside wooden chopsticks and chilled water cups. Crisp midday daylight floods through large cafeteria windows, scattering lively reflections across clean glossy tables. The cheerful dining shot blends mouthwatering food detail, sunlit openness, and joyful everyday comedy."
+    "animaCaption": "She sits excitedly before a generous steaming lunch set inside a bright sunlit campus cafeteria, clapping both hands happily together with sparkling eyes and a radiant smile fixed on the crispy fried cutlet. Radiant skylight panels illuminate pale ceilings overhead while lush green trees brighten the left window. Smooth light wood tables and hearty dishes anchor the lower edge cleanly. Cheerful natural daylight creates lively crisp clarity in a joyful vertical portrait with blurred background.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright daylight cafeteria ceiling lit cleanly by tall skylight panels",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sunny cafeteria glass window framing lush green campus trees",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "steaming golden fried cutlet set resting cleanly on dark tray",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth light wood canteen tabletop gleaming in crisp sunlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

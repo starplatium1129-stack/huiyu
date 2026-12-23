@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_07",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 104,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_07",
     "title": "夜刀神十香 · 冬日暖桌的蜜柑分享",
@@ -16,7 +16,7 @@
     "action": "盘坐在冬日暖桌前双手认真剥开金黄蜜柑，低头看着果瓣",
     "timeOfDay": "傍晚或夜间",
     "lighting": "暖黄顶灯与暖桌温馨光影交融，窗外冬夜深蓝，室内暖意融融",
-    "camera": "略高角度四分之三侧拍，蜜柑果盘虚化",
+    "camera": "竖屏偏右温馨冬日抓拍，暖桌柔光凸显橘黄蜜柑与居家幸福感",
     "mood": "温馨、治愈、天真烂漫",
     "sceneTags": [
       "kotatsu",
@@ -31,41 +31,41 @@
       "lamplight",
       "night_light"
     ],
-    "promptProse": "She sits cross-legged tucked beside a warm quilted kotatsu table peeling a bright tangerine with both hands, looking down eagerly at the juicy orange segments. A shallow ceramic basket overflowing with fresh tangerines, two steaming mugs of roasted green tea, and a soft blanket drape neatly across the low table. Curled orange peel scraps, a folded paper napkin, and a small TV remote sit scattered casually across the warm wooden tabletop edge. Frosted dark sliding windows frame the chilly night garden along the left background, while a cozy shelving unit and warm floor lamp anchor the right side of the room. Toasty golden indoor lamplight contrasts softly against cold slate winter shadows as tea steam curls upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits comfortably cross-legged beside a cozy winter kotatsu peeling a bright golden tangerine carefully with both hands, eyes lowered happily over neat glistening citrus segments. High above, warm cedar ceiling boards frame a square hanging paper lamp casting honeyed stillness across peaceful walls. Along the left side, pale blue winter dusk presses quietly outside translucent shoji screens behind a woven bamboo basket brimming with ripe fruit. Across the lower foreground, thick quilted kotatsu bedding drapes softly over woven tatami straw warming the entire room. Cozy amber household light balances crisp wintry blue window tones in an inviting vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged",
-      "peeling tangerine",
-      "looking down",
-      "off-camera gaze",
+      "vertical composition",
       "photo background",
-      "winter living room",
-      "quilted kotatsu table",
-      "soft blanket",
-      "tangerine basket",
-      "orange peel scraps",
-      "steaming tea mugs",
-      "roasted green tea",
-      "paper napkin",
-      "small remote control",
-      "frosted night window",
-      "wooden shelving unit",
-      "warm floor lamp",
-      "amber indoor light",
-      "cold slate shadows",
-      "curling tea steam",
-      "cozy winter warmth",
-      "cheerful anticipation",
-      "home comfort",
-      "relaxed evening",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft glowing ambience",
-      "realistic interior"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "japanese living room",
+      "winter evening",
+      "kotatsu",
+      "quilted blanket",
+      "tangerine",
+      "bamboo basket",
+      "paper lamp",
+      "cedar ceiling",
+      "shoji screen",
+      "tatami mat",
+      "sitting cross-legged",
+      "peeling fruit",
+      "looking down",
+      "happy focus",
+      "warm amber glow",
+      "cool winter blue",
+      "shallow depth of field",
+      "cozy home",
+      "candid view",
+      "woven straw",
+      "citrus color",
+      "peaceful evening",
+      "warm comfort",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -73,38 +73,47 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits cross-legged beside a quilted winter kotatsu table peeling a bright orange tangerine with both hands, gazing down happily at the fruit. A ceramic basket piled with fresh tangerines, steaming mugs of green tea, and a thick soft blanket cover the low table. Torn orange peels, a paper napkin, and a small remote rest casually along the wooden surface. Dark frosted windows reveal the cold winter night on the left, while warm shelving and a floor lamp fill the right. Warm amber indoor light contrasts cozily against cool winter shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits cross-legged beside a heated wooden kotatsu inside a cozy Japanese living room during winter, carefully peeling a bright orange tangerine while gazing happily downward at the glistening fruit. Warm ceiling wood and a paper hanging lamp anchor the upper frame, while soft winter twilight filters through shoji screens along the left wall. A bamboo basket of tangerines and quilted bedding finish the lower margin cleanly. Cozy golden warmth offsets chilly winter blues in a heartwarming vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.18,
-      0.29,
-      0.89,
-      0.67
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "ceramic basket overflowing with bright orange tangerines",
+        "caption": "warm cedar living room ceiling softly lit by square paper lamp",
         "bbox": [
-          0.6,
-          0.04,
-          0.94,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sliding shoji window glowing calmly with pale winter twilight",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "dark frosted sliding window showing chilly winter night",
+        "caption": "woven bamboo basket piled brightly with ripe golden tangerines",
         "bbox": [
-          0.05,
-          0.02,
-          0.56,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "warm glowing floor lamp beside wooden shelves on right",
+        "caption": "thick quilted kotatsu blanket draping warmly across tatami floor",
         "bbox": [
-          0.08,
-          0.71,
-          0.82,
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

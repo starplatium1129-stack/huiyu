@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_rooftop_sunset_wind_golden_hair",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 940,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "倚靠在混凝土护栏边，侧首望向远方橘红色落日与翻涌晚霞。",
     "camera": "低角度仰拍斜侧广角，层次景深",
@@ -72,7 +72,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "canvas satchel and tea can by curb",
+        "caption": "canvas satchel",
         "bbox": [
           0.64,
           0.14,
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "sunset city skyline and glowing clouds",
+        "caption": "sunset city skyline",
         "bbox": [
           0.14,
           0.62,

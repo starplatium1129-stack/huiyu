@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kisara_r18_apartment",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 509,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kisara_r18_apartment",
-    "title": "木更 · 公寓深夜的静谧对望",
+    "title": "木更 · 公寓深夜的霓虹静望",
     "category": "成人",
     "characterId": "kisara_engage_kiss",
     "description": "深夜都市公寓卧室里，两人安静坐在微暗床沿与低矮沙发之间，窗外霓虹微光映照着杯盏与凌乱却温馨的角落。",
-    "location": "窗外透进霓虹微光的都市公寓卧室",
-    "action": "两人安静坐在床沿与沙发一侧相依放松，彼此目光避开正面转向窗外闪烁的都市夜灯。",
+    "location": "窗外透进都市微光的现代高层公寓客厅",
+    "action": "安静坐在低矮布艺沙发边沿，双臂舒展轻搭扶手靠垫，微偏脸颊凝望落地窗外缓缓流动的都市夜景。",
     "timeOfDay": "深夜",
     "lighting": "低矮暖橘床头灯勾勒室内轮廓，百叶窗缝隙透入冷粉与靛蓝城市夜光",
-    "camera": "略低斜侧中近景，借前景矮桌与窗帘构建私密夜色层次",
+    "camera": "宽幅侧景自然构图，室内台灯暖琥珀光与窗外冷青夜灯相互映衬，浅景深虚化。",
     "mood": "微醺、安静、喧嚣都市深夜里的私密安宁",
     "sceneTags": [
       "apartment_bedroom",
@@ -27,36 +27,38 @@
       "neon_light",
       "night"
     ],
-    "promptProse": "Two figures sit quietly close along the cushioned edge of a low apartment bed near a plush floor corner, pausing with softened gazes turned toward the glittering city window. A sleek wooden nightstand holding a dim amber bedside lamp, two half-empty ceramic tea mugs, and a small glass tray rest right beside the bed frame. A folded paper receipt, a scattered stack of magazines, a resting wall remote, and rumpled throw pillows bring intimate lived-in authenticity. On the left dark louvered blinds slice faint cyan and magenta city neon across bare wooden floorboards, on the right a low open wardrobe alcove stays tucked in deep shadow, and behind a dim hallway doorway melts into night gloom. Warm bedside tungsten glow contrasts cleanly with cool urban neon shafts as sheer curtains sway faintly beside the cracked window, captured from a candid angled viewpoint.",
+    "promptProse": "She sits comfortably along the edge of the low fabric sofa, draping both arms loosely across plush backrest cushions while gazing sideways past tall glass toward glittering night avenues. Soft pale sheen from city lights brushes neatly stacked magazines across the glass coffee table beside her. Sheer linen curtains sway imperceptibly near cool aluminum window frames overlooking glowing distant harbor towers. Across the quiet studio interior, pale oak floorboards absorb amber radiance from a shaded corner floor lamp. Warm interior lamp tones contrast cool metropolitan night glow in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "two figures sitting",
-      "sitting on bed edge",
-      "looking at window",
+      "modern apartment",
+      "night window",
+      "city skyline",
+      "fabric sofa",
+      "seated pose",
+      "relaxed posture",
+      "arm on cushion",
       "off-camera gaze",
-      "quiet intimate mood",
-      "modern city apartment",
-      "low wooden bed",
-      "wooden nightstand",
-      "dim amber bedside lamp",
-      "two ceramic mugs",
-      "small glass tray",
-      "stacked magazines",
-      "remote control",
-      "rumpled throw pillows",
-      "louvered window blinds",
-      "city neon shafts",
-      "cyan magenta light",
-      "wooden floorboards",
-      "sheer window curtains",
-      "late night atmosphere",
-      "warm tungsten contrast",
-      "cool urban night",
-      "deep soft shadows",
-      "swaying curtain hem",
-      "candid angled framing",
+      "looking outside",
+      "calm expression",
+      "sheer curtains",
+      "oak floorboards",
+      "glass coffee table",
+      "floor lamp",
+      "amber glow",
+      "cool night light",
+      "warm cool contrast",
+      "metropolitan view",
+      "quiet midnight",
+      "cozy room",
+      "soft shadows",
+      "candid framing",
+      "wide shot",
       "shallow depth of field",
-      "cinematic indoor",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "peaceful mood",
+      "subtle reflections",
+      "high detail"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -76,7 +78,42 @@
     "adultArtistHint": "@tsunako",
     "outfitId": "oversized_white_shirt",
     "sampleRating": "R15",
-    "animaCaption": "Two figures sit closely on a low apartment bed edge, looking softly away toward the glowing city window at night. A wooden nightstand holds a dim amber lamp, two ceramic mugs, and a small glass tray. Stacked magazines, a remote, receipt, and rumpled pillows add lived-in warmth. Louvered blinds cast cyan and magenta city light on the left floor, a dark alcove sits right, and a dim hallway doorway recedes behind. Warm lamp glow contrasts with cool urban neon and swaying curtains from a candid angle.",
-    "compositionIntent": "group"
+    "animaCaption": "She rests relaxed against plush sofa cushions by the living room window, leaning her arm lightly along the padded armrest while gazing peacefully out toward shimmering skyline lights. Cool nocturnal reflections brush across the low glass coffee table and smooth pale oak flooring. Behind sheer linen drapes, sprawling distant apartment towers sparkle against a deep slate-blue sky. Soft amber floor-lamp warmth balances crisp blue night light inside a calm candid wide frame with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a shaded fabric floor lamp emitting gentle amber light beside the wall",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a ceramic coffee mug resting quietly on the low glass table",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a soft pale linen curtain track spanning the tall window frame",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

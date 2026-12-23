@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_01",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1603,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_01",
     "title": "吹雪 · 总部高层深夜的沙发对酌",
     "category": "主控骑乘",
     "characterId": "fubuki_one_punch",
     "description": "地狱的吹雪展现成熟御姐的绝对支配。吹雪披着昂贵的白色毛领皮草大衣，内里墨绿色紧身晚礼服完全滑落至腰际，跨坐在你的腰间。成熟丰满、凹凸有致的完美肉体在壁炉火光下泛着诱人光泽，珍珠项链挂在傲人的巨乳深沟间，双手按住你的双肩主动沉腰研磨——「只要成为我的心腹……地狱的吹雪，就是属于你的所有物。」",
-    "location": "深夜城市灯火环绕的高层秘密会议室，宽大深色皮沙发泛着微光",
-    "action": "两人并肩坐在宽敞的皮沙发上，她优雅斜倚靠背单手轻握高脚杯，挑眉望向身旁同伴流露自信从容神采",
+    "location": "深夜城市灯火环绕的高层秘密会议室",
+    "action": "优雅斜倚在宽大深色软皮沙发靠背上，单手稳握透明高脚杯细柄轻晃，挑眉微侧流露自信浅笑",
     "timeOfDay": "night",
     "lighting": "暴风雪组顶层豪华会客室水晶吊灯暖光与窗外夜色",
-    "camera": "sophisticated wide nocturnal office shot looking past the glass coffee table toward dramatic panoramic skyline lights",
+    "camera": "横向宽幅夜景室内构图，暖橙落地灯与窗外冷蓝都市霓虹对撞，远景玻璃幕墙柔焦虚化",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,36 +30,39 @@
       "green_dress",
       "open_clothes"
     ],
-    "promptProse": "Inside an executive upper-floor lounge shrouded in midnight sophistication, panoramic glass panes frame glowing skyscraper silhouettes scattered across velvety darkness. Seated poised on a wide tufted leather sofa beside a companion, she angles gracefully backward with effortless commanding charm. Her manicured fingers hold a crystal stemware glass delicately near the glass table edge while her confident half-smile softens in dim warm light. Low architectural lamps cast soft golden highlights across marble walls, polished tabletops, and shadowed mahogany bookshelves lining the quiet room. The commanding wide framing blends high-altitude corporate luxury with intimate late-night poise and unspoken allure.",
+    "promptProse": "She leans effortlessly back into the tufted leather sofa cushions with one arm draped neatly over the armrest, cradling the slim stem of a clear wine glass delicately between her fingers while glancing sideways with a confident smirk off-frame. Polished dark mahogany flooring reflects soft amber highlights beneath a minimalist smoked-glass coffee table holding an unlabelled crystal decanter. Behind the seating area, dark fluted acoustic panels frame sleek metal shelving softened by warm recessed indirect lighting. Across the soaring panoramic curtain wall, cool electric blue night mist blankets sprawling skyscrapers glowing with tiny blurred street lights. Warm amber interior lamps balance crisply against cool midnight skyline tones, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "executive high-rise lounge",
-      "tufted leather sofa",
-      "panoramic night windows",
-      "glowing skyscrapers",
-      "crystal stemware glass",
-      "glass coffee table",
-      "dark marble paneling",
-      "indirect wall sconces",
-      "mahogany bookshelves",
-      "midnight luxury",
-      "reclining poised pose",
+      "1girl",
+      "solo",
+      "reclining",
+      "sitting on sofa",
       "holding wine glass",
-      "confident half-smile",
-      "off-camera gaze",
-      "commanding charm",
-      "intimate tension",
-      "velvety dark shadows",
-      "warm golden accents",
-      "glossy reflections",
-      "sleek modern architecture",
-      "sophisticated mood",
-      "wide cinematic framing",
+      "confident smile",
+      "looking away",
+      "looking to the side",
+      "gaze away",
+      "poised posture",
+      "luxury lounge",
+      "leather sofa",
+      "glass coffee table",
+      "crystal decanter",
+      "dark wood floor",
+      "fluted wall panel",
+      "panoramic window",
+      "city skyline",
+      "skyscrapers",
+      "nighttime",
+      "warm amber lighting",
+      "cool blue skyline",
+      "warm-cool contrast",
+      "executive mood",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "detailed cityscape",
-      "subtle rim light",
-      "rich contrast",
+      "blurred background",
       "photo background",
-      "calm elegance"
+      "urban bokeh"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -85,7 +88,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits poised on a wide tufted leather sofa beside a companion inside a dimly lit executive high-rise lounge at midnight. Leaning back effortlessly with refined confidence, she holds a crystal glass gently while turning her knowing gaze subtly toward the side. Panoramic office windows reveal sparkling distant skyscrapers suspended against deep navy night haze behind them. Warm indirect wall sconces catch soft glossy reflections across dark marble paneling and the polished glass table surface. The wide cinematic framing delivers commanding elegance, sleek nocturnal luxury, and poised intimate tension.",
-    "compositionIntent": "group"
+    "animaCaption": "She reclines gracefully along a plush dark leather sofa, gripping the slender stem of a clear glass calmly while casting a confident sideways smile off-frame. A low smoked-glass coffee table holds a clear crystal decanter atop polished dark wood floors. Sleek fluted wall panels glow softly with recessed amber accents across the quiet suite. Vast panoramic glass reveals misty cool blue city towers shimmering far below. Warm lounge light contrasts elegantly with cool urban night haze in candid horizontal framing with soft bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal decanter on smoked glass",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "fluted dark acoustic lounge wall",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "misty midnight skyscraper window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

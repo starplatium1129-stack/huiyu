@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_01",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1563,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_01",
     "title": "堀京子 · 深夜客厅的安静亲密",
     "category": "主控骑乘",
     "characterId": "hori_kyouko",
     "description": "创太终于睡熟。京子把宽大的居家T恤推到胸口以上，跨坐在你的腰间。她抓起你的领带缠在自己手腕上，那双琥珀色的眸子里闪烁着她特有的、只对宫村展露的轻度受虐欲望——「宫村……力气再大一点……掐住我的脖子……稍微粗暴一点也可以哦……」",
-    "location": "客厅地毯与沙发旁·深夜",
-    "action": "斜倚在温暖的客厅编织地毯与低矮沙发靠垫旁，微侧脸庞望向微弱台灯光晕，神情柔和亲近",
+    "location": "深夜微光温柔的客厅编织地毯与低矮沙发旁",
+    "action": "斜倚在温暖的客厅编织地毯与沙发靠垫旁，指尖轻抚软垫绒边，微侧脸庞望向微弱台灯光晕",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "intimate low-angle framing across the soft woven rug and low sofa edge, warm amber floor lamp sculpting tranquil late-night shadows",
+    "camera": "横向宽幅柔暗居家构图，暖橙落地台灯与深蓝窗外夜影对比，家居角落柔焦虚化",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,35 +30,39 @@
       "bare_breasts",
       "bouncing_breasts"
     ],
-    "promptProse": "Deep midnight quiet settles over a tidy family living room long after the rest of the household has gone to sleep. Seated comfortably against plush corduroy cushions propped along the lower edge of the sofa, she leans subtly closer into the hushed amber pool cast by a shaded corner lamp. Her gaze stays angled thoughtfully downward and sideways toward the soft shadows rippling across the low wooden coffee table, her expression warm and softly expectant. Two ceramic mugs, a folded TV remote, and a loosely tucked fleece throw sit undisturbed along the edge of the thick woven rug. Cool streetlight filters faintly through drawn lace curtains, weaving delicate contrast into the cozy nocturnal stillness.",
+    "promptProse": "She sits comfortably sideways against the low cushioned sofa base atop a thick braided floor rug, trailing relaxed fingertips across a soft knit throw while casting a tender pensive gaze sideways toward gentle lamplight off-frame. Smooth low oak coffee tables hold a pair of ceramic mugs beside tidy stacked magazines dusted with dim golden reflections. Behind the peaceful living area, clean plaster walls frame quiet potted indoor plants catching muted amber highlights from a corner shade lamp. Across the distant curtained balcony door, deep midnight blue rests calmly behind softly gathered sheer linen folds. Warm amber home glow softens her tranquil profile against cool slate shadows, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "modern living room",
-      "midnight quiet",
-      "woven area rug",
-      "low sofa edge",
-      "plush corduroy cushions",
-      "leaning relaxed",
-      "off-camera gaze",
-      "warm intimate smile",
-      "shaded floor lamp",
-      "amber pool light",
-      "low coffee table",
+      "1girl",
+      "solo",
+      "sitting on rug",
+      "leaning on sofa",
+      "relaxed posture",
+      "looking away",
+      "gaze away",
+      "tender expression",
+      "quiet smile",
+      "living room",
+      "woven rug",
+      "low cushioned sofa",
+      "oak coffee table",
       "ceramic mugs",
-      "drawn lace curtains",
-      "subtle streetlight",
-      "hardwood floorboards",
-      "low angle framing",
-      "soft shadows",
-      "cozy household",
-      "warm cool contrast",
-      "quiet intimacy",
+      "potted indoor plant",
+      "corner shade lamp",
+      "plaster wall",
+      "sheer linen curtain",
+      "night window",
+      "late night",
+      "warm amber glow",
+      "cool slate shadows",
+      "warm-cool contrast",
+      "cozy intimacy",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "tactile rug texture",
-      "domestic serenity",
-      "anime illustration",
-      "refined linework",
-      "rich warm tones",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft bokeh"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -83,7 +87,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She leans relaxed against the soft front edge of a living room sofa atop a thick woven rug late at night. Settling comfortably into plush cushions, she tilts her head slightly away with quiet warmth flickering in her expression. Soft amber lamplight pools delicately across the low wooden table, ceramic mugs, and smooth hardwood boards nearby. Drawn lace curtains reveal muted traces of sleeping suburban streetlights glowing faintly in the background. Quiet shadows wrap the tidy room in tender, unhurried intimacy without breaking the calm household stillness.",
-    "compositionIntent": "group"
+    "animaCaption": "She leans peacefully along the base of a low cushioned sofa on a thick woven rug, brushing her fingertips gently across soft knit fabric while looking calmly sideways off-frame. A compact oak coffee table holds two ceramic mugs catching faint golden lamplight. Smooth plaster walls sit quietly beside leafy potted plants in the cozy living room. Sheer linen curtains soften the calm midnight blue glowing beyond the balcony door. Warm amber home lighting balances cool night shadows in candid horizontal framing with soft bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm corner fabric shade lamp",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "two ceramic mugs on oak table",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "leafy potted indoor corner plant",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_library_bookstack_tease",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2472,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "beta_library_bookstack_tease",
     "characterId": "beta_shadow",
@@ -12,84 +12,91 @@
     "title": "贝塔 · 王都书库梯畔阅读",
     "category": "知性风采",
     "description": "阳光斜穿高耸入顶的王都大书库彩窗，贝塔半坐于滑动木梯的宽踏板上，怀抱摊开的皮革古籍，低头专注翻阅泛黄书页。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "高耸书架林立的宏伟王都大书库",
     "action": "稳坐于木质滑动书梯中段踏板，怀抱厚重皮革古籍低头翻阅",
     "timeOfDay": "day",
     "lighting": "斜射午后阳光透过高窗形成明亮光束，照亮悬浮书尘与深木书脊",
-    "camera": "略低三四分广角构图，仰视书架纵深与木梯线条，横图构图",
+    "camera": "竖构图略仰视，突出高耸书墙与木梯纵向延伸感",
     "mood": "知性、沉静、微带书卷气",
-    "promptProse": "Beta perches comfortably on the lower wide step of a brass-railed rolling wooden ladder inside the royal archive, cradling an open leather-bound volume in her lap while looking down at the faded illustrations. Two stacked folios tied with twine, a brass magnifying glass, and a glass inkwell sit balanced on the reading stool near her feet. Crumpled parchment bookmarks poke unevenly from neighboring shelves, fine dust drifts in bright ridges along the carved dado molding, and a spare quill lies slightly crooked in a wooden tray. Floor-to-ceiling oak bookshelves recede into warm gloom to the left, while tall arched clerestory windows pour golden daylight down a polished aisle on the right. Crisp afternoon light beams carve rich depth against dark wood shadows as dust motes float through a slightly low three-quarter candid wide shot.",
+    "promptProse": "Seated securely on the wide middle step of a sturdy wooden library ladder, she balances a heavy leather-bound tome across her lap with both hands while flipping a gilded page carefully, her absorbed gaze lowered toward the open spread. High above her, ornate vaulted stone galleries and warm brass hanging lanterns disappear upward into shadowed library rafters. Along the left side, an immense carved mahogany bookcase ascends vertically crowded with antique gilt-spined volumes. Along the right side, an identical vertical column of leather bindings recedes toward soft golden lantern bokeh. Along the bottom, polished brass ladder rail hardware gleams softly against worn oak rungs; warm lantern glow offsets cool high-ceiling depth under shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "pointy ears",
       "sitting",
-      "rolling wooden ladder",
+      "wooden ladder",
+      "library ladder",
+      "reading",
+      "heavy book",
+      "leather tome",
       "looking down",
-      "reading book",
-      "open leather book",
-      "royal library",
-      "towering bookshelves",
-      "stacked folios",
-      "magnifying glass",
-      "glass inkwell",
-      "quill pen",
-      "reading stool",
-      "paper bookmarks",
-      "brass rail",
-      "oak shelves",
-      "polished floor",
-      "clerestory windows",
-      "golden light beams",
-      "floating dust motes",
-      "warm daylight",
-      "deep wood shadows",
-      "scholarly mood",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "cinematic light"
+      "grand library",
+      "mahogany bookcase",
+      "antique books",
+      "brass lantern",
+      "vaulted ceiling",
+      "brass hardware",
+      "warm lantern",
+      "cool shadows",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "royal archive",
+      "detailed wood",
+      "peaceful"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beta perches on a wide step of a rolling wooden ladder in the royal archive, holding an open leather volume while looking down at the pages. Stacked folios, a brass magnifying glass, and an inkwell rest on a stool near her feet. Bookmarks stick out from shelves beside dusty molding and a stray quill in a tray. Tall oak bookshelves recede into gloom to the left, while arched windows spill daylight down the aisle on the right. Warm light beams cut dark wood shadows as dust drifts in a low three-quarter wide shot.",
+    "animaCaption": "Seated steadily on the middle rung of a wooden sliding ladder, she balances a thick leather tome open across her lap. Her absorbed gaze stays lowered toward the crisp cream pages as her fingers turn one corner. Overhead, vaulted stone galleries and hanging brass lanterns rise high into the dim royal archive. Tall mahogany bookshelves flank both sides vertically above gleaming brass ladder hardware at the bottom edge. Warm golden lantern light balances cool upper shadows in a grand vertical frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.88,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open thick leather-bound ancient volume across lap",
+        "caption": "ornate hanging brass library lantern glowing beneath vaulted rafters",
         "bbox": [
-          0.5,
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "towering mahogany bookcase packed with gilt-spined antique volumes",
+        "bbox": [
           0.28,
-          0.68,
-          0.56
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "reading stool holding stacked folios and brass magnifier",
+        "caption": "vertical stack of worn leather-bound archive books receding backward",
         "bbox": [
-          0.66,
-          0.66,
-          0.92,
-          0.9
+          0.28,
+          0.85,
+          0.76,
+          0.99
         ]
       },
       {
-        "caption": "towering wooden rolling ladder brass rail",
+        "caption": "polished brass sliding-ladder bracket bolted onto a worn oak rung",
         "bbox": [
-          0.06,
-          0.08,
-          0.88,
-          0.28
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

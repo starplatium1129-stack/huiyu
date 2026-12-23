@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1373,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_01",
     "title": "朝田诗乃 · 雨天图书馆内侧角落",
@@ -16,7 +16,7 @@
     "action": "坐在图书馆内侧木桌前低头专注阅读厚重书籍，手指轻按页脚",
     "timeOfDay": "日间",
     "lighting": "阴雨天柔和清冷天光与绿色阅览台灯暖光形成宁静对比",
-    "camera": "略高斜侧广角，高耸书架构成纵深",
+    "camera": "竖幅书香人像构图，略偏左侧的平视中近景，借雨窗漫射光与纵深书架营造沉静浅景深。",
     "mood": "静谧专注",
     "sceneTags": [
       "library",
@@ -31,37 +31,40 @@
       "overcast_light",
       "medium_shot"
     ],
-    "promptProse": "She sits quietly in the tucked-away corner of a calm public library on a rainy afternoon, looking down intently at an open thick hardcover chronicle spread across the aged oak reading table. In the foreground sit a brass-base reading lamp casting soft amber light, a closed paperback stacked beside a notebook, and a capped black pen resting diagonally. Realistic study clutter includes a small laminated bookmark peeking from the page, faint dust streaks across sunlit shelf trim, and raindrops sliding slowly down the nearby window glass. Towering dark wood bookshelves lined with multicolored spines rise tightly along the left, while damp green courtyard trees blur softly beyond the right background window. Cool overcast daylight balances gentle warm desk light in quiet harmony, framed in a slightly elevated three-quarter candid wide shot with soft layered depth of field.",
+    "promptProse": "She sits quietly upright at a secluded wooden library table with one slender fingertip pressing down the corner of a cream paper page, her head bowed deeply as her focused gaze scans dense lines off-camera. Across the upper frame, tall rain-streaked glass panes diffuse soft overcast daylight into cool misty luminance across quiet interior columns. To the right, a floor-to-ceiling oak bookshelf stretches upward packed with muted hardcover volumes above a glowing brass desk lamp casting gentle warmth onto neatly stacked notebooks. Along the bottom edge, the smooth walnut tabletop anchors the foreground beneath the open spine of the thick textbook. Cool rainy window light contrasts softly with warm golden desk-lamp radiance, captured from a candid slightly oblique vertical angle with shallow depth of field.",
     "promptTokens": [
-      "sitting at desk",
+      "1girl",
+      "solo",
+      "sitting",
+      "reading",
       "looking down",
-      "reading book",
-      "public library",
-      "oak reading table",
-      "open hardcover book",
-      "brass reading lamp",
-      "stacked paperbacks",
-      "notebook",
-      "black pen",
-      "bookmark",
-      "wooden bookshelves",
-      "colorful book spines",
-      "rainy window glass",
-      "sliding raindrops",
-      "courtyard trees",
-      "cool overcast daylight",
-      "warm desk lamp glow",
-      "quiet color contrast",
-      "wood grain",
-      "dust particles",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful study mood",
-      "photo background"
+      "off-camera gaze",
+      "library",
+      "rainy day",
+      "wooden desk",
+      "thick book",
+      "open page",
+      "rain-streaked window",
+      "overcast daylight",
+      "oak bookshelf",
+      "hardcover books",
+      "brass desk lamp",
+      "stacked notebooks",
+      "walnut table",
+      "quiet study",
+      "cool window light",
+      "warm amber glow",
+      "oblique angle",
+      "candid realism",
+      "portrait framing",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,39 +73,48 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She sits in a tucked-away library corner on a rainy afternoon, looking down intently at an open hardcover book. A brass reading lamp, stacked paperbacks, and a black pen sit cleanly across the aged oak foreground table. A laminated bookmark, subtle dust along shelf ledges, and glass raindrops enrich the calm study atmosphere. Tall wooden bookshelves anchor the left, while damp green trees blur softly outside the right background window. Cool rainy daylight meets warm amber lamp light in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "In a serene vertical portrait, she sits at an inner corner wooden desk inside a quiet rainy-day library, fingertips steadying a book page as her eyes remain lowered in focused reading off-camera. Tall rain-streaked glass windows span the upper wall, filtering cool overcast daylight across matte plaster beams. Along the right flank, towering oak bookshelves rise above a warm brass desk lamp illuminating muted notebook edges. Smooth walnut grain grounds the lower frame beside the thick open book, contrasting cool rainy blue tones against cozy amber lamplight with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a tall dark wooden bookshelf packed with colorful book spines",
+        "caption": "tall rain-streaked glass window panes softening overcast daylight",
         "bbox": [
-          0.04,
-          0.02,
-          0.78,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "an open thick hardcover book beside a brass reading lamp",
+        "caption": "floor-to-ceiling oak bookshelf packed tightly with worn hardcover spines",
         "bbox": [
-          0.58,
-          0.42,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm brass desk lamp glowing calmly beside stacked notebooks",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth walnut reading table surface displaying open thick textbook",
+        "bbox": [
           0.88,
-          0.74
-        ]
-      },
-      {
-        "caption": "raindrops trailing down a window overlooking damp green trees",
-        "bbox": [
-          0.06,
-          0.68,
-          0.6,
-          0.98
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

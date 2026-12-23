@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_evening_shrine_prayer",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 187,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakura_evening_shrine_prayer",
     "title": "间桐樱 · 郊外神社祈愿",
@@ -14,10 +14,10 @@
     "adult": false,
     "description": "黄昏石阶尽头的静谧小神社，她俯身轻靠绘马架旁系好红绳，垂眸默念心愿。",
     "location": "冬木近郊的虚构小神社绘马架",
-    "action": "微微俯身倚靠在木质绘马架侧栏旁，一手托着木质绘马牌，另一手细致系紧红绳，垂眼安静祈愿",
+    "action": "微微俯身倚靠在木质绘马架侧栏旁，一手托着木质绘马牌，另一手细致系紧红绳，垂眼安静祈愿。",
     "timeOfDay": "evening",
     "lighting": "纸灯笼暖光与暮蓝天色相互映衬，在木纹绘马与石灯上洒下柔和金辉",
-    "camera": "稍斜的三分之二宽幅构图，石阶与古树形成框景",
+    "camera": "稍斜的三分之二竖屏构图，石阶与古树形成框景。",
     "mood": "虔诚、柔和、带着黄昏微凉空气的温情",
     "sceneTags": [
       "imagined_shrine",
@@ -31,77 +31,88 @@
       "sunset_light",
       "medium_shot"
     ],
-    "promptProse": "She leans lightly beside the low wooden votive plaque rack at a quiet hillside shrine, steadying a cedar plaque while tying its crimson cord and looking down at ink script. Rows of hanging plaques clack nearby beside a brass bell rope and a mossy stone basin. Everyday details include damp stone paving seams, scattered camellia petals near the rack base, and a few curled fallen maple leaves resting near her feet. On the left, a painted vermilion pillar glows beside warm paper lanterns, while on the right worn stone steps descend beneath arching cedar boughs toward a dim blue town horizon. Warm amber lantern light contrasts twilight indigo shadows as a cool breeze sways hanging plaques gently, captured in a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "promptProse": "She leans gently forward beside the wooden shrine rack, cradling a small wooden prayer plaque in one palm while carefully tying its red cord with lowered eyes in quiet wish. High overhead, ancient dark cedar boughs weave a quiet silhouette across fading amber twilight streaks in the evening sky. Flanking her left side, worn mossy stone steps ascend calmly between dim traditional pillars into shadowed sanctuary grounds. Opposite on the right, neat rows of painted wooden plaques flutter softly above damp gravel and cool stone flags below. Warm lingering dusk gold blends peacefully with cool deep cedar shadows in a quiet vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "small shrine",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shrine",
+      "evening",
+      "twilight",
       "ema rack",
+      "prayer plaque",
       "leaning",
-      "looking down",
-      "wooden plaques",
+      "tying cord",
       "red cord",
-      "cedar wood",
-      "paper lanterns",
-      "vermilion pillar",
-      "stone basin",
-      "bamboo ladle",
-      "mossy stone",
-      "stone steps",
-      "camellia petals",
-      "maple leaves",
-      "braided bell rope",
+      "looking down",
+      "praying",
+      "quiet",
+      "serene",
       "cedar trees",
-      "twilight sky",
-      "amber lantern light",
-      "cool indigo shadows",
-      "gentle breeze",
-      "swaying plaques",
-      "dusk atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
+      "stone stairs",
+      "mossy stone",
+      "gravel path",
+      "warm dusk",
+      "cool shadows",
+      "traditional",
+      "peaceful",
       "candid",
-      "depth of field"
+      "shallow depth of field",
+      "outdoors",
+      "autumn",
+      "solitude"
     ],
     "negativeTokens": [
       "readable writing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans beside a wooden votive plaque rack at a quiet shrine, holding a cedar plaque while tying its red cord and looking down softly. Rows of hanging plaques, a braided bell rope, and a mossy stone basin with bamboo ladle sit nearby. Damp seams, camellia petals, and fallen maple leaves scatter near her feet. A vermilion pillar and glowing lanterns frame the left while stone steps descend under cedars toward twilight blue hills on the right. Warm lantern glow contrasts cool dusk shadows in a slightly elevated candid wide shot.",
+    "animaCaption": "She leans gently beside a wooden prayer rack at a quiet suburban shrine, holding a small wooden plaque while tying its red cord with lowered eyes. Overhead, dense ancient cedar branches arch beneath soft fading twilight sky. On both sides, weathered stone stairs and rows of prayer plaques frame the mossy path below. Warm dusk gold balances cool evening forest shadows in a vertical candid angle with shallow depth of field. Soft evening stillness hangs gently around the hanging wooden tags, capturing a sincere and private moment of prayer.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rows of hanging cedar votive plaques tied with red cords",
+        "caption": "dense ancient cedar canopy silhouetted against twilight sky",
         "bbox": [
-          0.22,
-          0.08,
-          0.56,
-          0.32
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "mossy stone water basin with bamboo ladle",
+        "caption": "weathered stone shrine staircase ascending quiet hillside",
         "bbox": [
-          0.58,
-          0.66,
-          0.84,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "warm glowing paper lantern hanging near vermilion pillar",
+        "caption": "tiered wooden ema plaque rack filled with prayer tags",
         "bbox": [
-          0.12,
-          0.04,
-          0.32,
-          0.18
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp mossy stone shrine path brushed by dusk breeze",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

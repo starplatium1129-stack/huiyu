@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_comms",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2442,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arihara_nanami_comms",
     "characterId": "arihara_nanami",
@@ -16,43 +16,46 @@
     "action": "斜靠在走廊墙边的窗台矮棱上，一手轻触耳际通讯耳机倾听重新接通的信号，另一手缓缓放下记录本，目光沉静地望向走廊深处",
     "timeOfDay": "night",
     "lighting": "corridor light",
-    "camera": "quiet linear perspective framing down a dimly lit nocturnal office corridor",
+    "camera": "竖构图平视略偏右的走廊夜景取景，左侧留出纵深灯光与玻璃窗影，浅景深",
     "mood": "警觉",
-    "promptProse": "Along a hushed concrete office corridor late at night, she leans calmly against the low sill of a tall stairwell window, resting most of her weight comfortably on one hip. Her left fingertips steady lightly near her ear as faint static clears into a crisp returning signal, while her right hand lowers an open spiral notepad toward her knee in quiet relief. Her serene gaze traces thoughtfully down the long fluorescent-lit hallway instead of turning toward the stairwell doors. Muted cool shadows pool between numbered doors, emergency exit signage casting a soft emerald tint across the polished linoleum floor. Subtle blue moonlight slipping past the blinds balances sterile overhead illumination, capturing focused nocturnal teamwork.",
+    "promptProse": "She leans sideways against a narrow corridor windowsill, lifting one hand calmly toward a compact wireless receiver tucked against her ear while her other hand lowers a slim notepad steadily against her lap as her quiet gaze follows the empty hallway. High overhead, linear recessed ceiling fixtures stretch backward in crisp parallel rows casting muted cool light down the quiet corridor. On the left, dark tall window glass reflects sparse distant city lights against smooth matte plaster partitions. Underfoot, polished gray vinyl flooring carries clean elongated reflections fading calmly into distant shadow. Cool fluorescent hallway illumination contrasts subtly against faint warm distant stairwell glow in a crisp vertical candid view with shallow depth of field.",
     "promptTokens": [
-      "solo",
       "1girl",
+      "solo",
       "leaning",
-      "window sill",
-      "listening",
+      "windowsill",
       "hand near ear",
+      "audio receiver",
       "holding notepad",
+      "calm gaze",
       "looking away",
-      "relieved expression",
-      "calm mood",
+      "off-camera gaze",
       "office corridor",
-      "hallway",
-      "concrete wall",
-      "closed doors",
-      "linoleum floor",
-      "exit sign",
-      "stairwell window",
-      "venetian blinds",
-      "spiral notebook",
-      "pen",
-      "night",
-      "fluorescent light",
-      "green tint",
-      "cool shadows",
-      "minimalist interior",
-      "quiet atmosphere",
-      "linear perspective",
-      "depth of field",
-      "photo background"
+      "late night",
+      "ceiling fixtures",
+      "linear lights",
+      "dark window",
+      "city reflections",
+      "plaster wall",
+      "gray floor",
+      "vinyl flooring",
+      "hallway depth",
+      "quiet focus",
+      "cool corridor light",
+      "warm stairwell glow",
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "composed night",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She leans calmly against the window sill of a quiet concrete hallway late at night, pausing as a communication link reconnects. One hand lifts lightly near her ear while the other lowers a small open notepad with visible quiet relief. Her eyes rest steadily down the empty corridor lined with closed doors and subtle green exit light. Cool nocturnal reflections streak across the polished linoleum floor beneath soft humming overhead fixtures. Restrained blue-gray shadows and clean fluorescent highlights build a composed, focused evening mood.",
+    "animaCaption": "Leaning calmly against a low windowsill along an empty office corridor late at night, she listens intently. One hand lightly touches a compact wireless audio receiver while the other lowers a neat notepad steadily. Above recede parallel rows of muted ceiling lights flanked on the left by tall dark reflective corridor glass. Below gleams polished gray flooring patterned with crisp elongated nighttime glare. Cool blue-white office glow offsets faint warm stairwell tones under shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -69,37 +72,46 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a small open spiral notepad lowered steadily in her hand",
+        "caption": "linear recessed ceiling fluorescent fixtures receding down a quiet office corridor",
         "bbox": [
-          0.56,
-          0.46,
-          0.78,
-          0.64
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a glowing emerald exit sign above closed hallway doors",
+        "caption": "tall dark corridor window pane reflecting faint cool city lights outside",
         "bbox": [
-          0.08,
-          0.62,
-          0.3,
-          0.82
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "a dimly lit stairwell window with venetian blinds casting cool blue shadows",
+        "caption": "compact matte black notepad lowered steadily against her resting thigh",
         "bbox": [
-          0.1,
-          0.04,
-          0.74,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished gray vinyl corridor floor stretching smoothly beneath soft night glare",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

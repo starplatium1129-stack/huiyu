@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_library_page",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2947,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rosa_arknights_library_page",
     "characterId": "rosa_arknights",
@@ -12,11 +12,11 @@
     "title": "早露 · 夹在书里的书签",
     "category": "泰拉日常",
     "description": "她翻到上次停下的那一页，书签却夹在了前一章。早露低头确认了一会儿，才重新开始读。",
-    "location": "图书馆",
-    "action": "从书中取出书签",
+    "location": "上午光线清朗的古典木质图书馆靠窗席",
+    "action": "上午阳光里，她端坐于深木靠背椅上，轻捏一枚精致压花书签从厚书中取出，目光柔和低看书页之间",
     "timeOfDay": "上午",
     "lighting": "书架间柔光",
-    "camera": "中近景，打开的书位于前景",
+    "camera": "竖构图平视略俯，窗外清亮晨光与深胡桃木架交映，浅景深",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -27,32 +27,92 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "Seated at an oversized oak library table surrounded by mountains of open reference books, Rosa turns a delicate, yellowed page of an ancient manuscript with utmost care. The room is filled with the scent of old paper, while warm, focused light from a desk lamp illuminates the intricate handwritten notes, ink-stained parchment, and her thoughtful, absorbed expression.",
-    "animaCaption": "Lifting a misplaced bookmark from an open volume among stacked reference books, she checks where her last chapter ended. Soft morning light and a warm desk lamp illuminate the yellowed pages.",
+    "promptProse": "She sits gracefully upright at the polished reading table drawing a delicate pressed-flower bookmark carefully from between heavy open pages, her calm aristocratic gaze resting softly downward. High overhead, tall arched library panes filter cool crisp morning light softly across upper stone trim. Along the left side rises a rich walnut bookcase filled with timeless cloth bindings beside a glossy ceramic paperweight parked squarely on the side corner. Across the lower surface, warm oak tabletop grain reflects clean rectangular bands of clear morning sunlight. Crisp morning window brightness contrasts deep cool bookshelf shadows in a refined candid vertical composition with shallow depth of field.",
+    "animaCaption": "A young woman sits gracefully at a quiet wooden library table in morning sunlight, gently lifting a delicate bookmark from a thick open book while looking peacefully down at the page. Overhead, tall arched windows bathe the room in clear pale light. Dark walnut bookshelves stand along the left edge near a smooth ceramic paperweight resting on the desk corner. Warm sunlight streaks polished wood grain against cool shelf shadows in an elegant candid vertical frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "library",
-      "wooden table",
-      "open book",
-      "bookmark",
       "holding bookmark",
-      "stack of books",
+      "open book",
       "looking down",
-      "focused",
-      "indoors",
+      "gentle smile",
+      "graceful",
       "morning",
-      "soft lighting",
-      "lamplight",
-      "upper body",
-      "from above"
+      "indoors",
+      "library",
+      "reading desk",
+      "bookshelf",
+      "classic books",
+      "arched window",
+      "paperweight",
+      "sunbeam",
+      "wood grain",
+      "warm sunlight",
+      "cool shadows",
+      "quiet morning",
+      "literary",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "peaceful",
+      "natural light",
+      "elegant",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched library window glazing bright with pale morning light",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark walnut bookshelf packed tightly with tall classic bindings",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small ceramic paperweight resting neatly beside an inkwell",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished reading desk surface catching soft rectangular sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

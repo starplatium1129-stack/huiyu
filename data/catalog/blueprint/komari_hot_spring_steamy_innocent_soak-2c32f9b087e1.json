@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "komari_hot_spring_steamy_innocent_soak",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 2284,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "komari_hot_spring_steamy_innocent_soak",
     "characterId": "komari_chika",
     "outfitId": "modest_pastel_mint_swimsuit",
-    "title": "小鞠知花 · 温泉暖雾中的羞涩娇小依偎",
+    "title": "小鞠知花 · 桧木汤屋的暖雾小憩",
     "category": "私密温存",
     "description": "私密家庭温泉浴池内水汽袅袅，薄荷色连体泳衣已被解开。知花浑身肌肤被热水蒸得泛粉，娇小的身躯几乎整个人缩在你的怀中，在心跳如雷中羞怯地承受着温柔的抚弄。",
-    "recommendedSize": "832x1216",
-    "location": "steamy private indoor cedar hot spring bath",
-    "action": "知花浑身肌肤被热水蒸得泛粉，娇小的身躯几乎整个人缩在你的怀中",
+    "recommendedSize": "1024x1536",
+    "location": "热气缭绕的私密室内桧木温泉池畔",
+    "action": "安心倚坐在光滑湿润的桧木池沿矮台旁，双手轻掬清澈温热的泉水，双眸微垂静听细水潺潺。",
     "timeOfDay": "night",
     "lighting": "warm amber water lamps shining through thick steamy mist",
-    "camera": "cowboy shot, eye level",
+    "camera": "竖屏静谧侧景构图，暖黄纸灯笼透过蒸汽柔和扩散，冷色夜庭竹影衬托，浅景深虚化。",
     "mood": "温存与动情",
-    "promptProse": "Inside a mist-filled private cedar hot spring glowing under warm lanterns, Chika curls closely into her partner's embrace with her wet hair clinging to her shoulders and her cheeks steamed bright pink.",
+    "promptProse": "She leans serenely against the smooth damp hinoki ledge, cupping clear warm spring water in both palms while lowering her gaze softly toward the gentle ripples. High above the misty bathhouse, a glowing paper lantern radiates soft golden light through curling wisps of rising steam. Down along the lower left edge, wet hinoki grain reflects delicate shimmer lines beside translucent spring water. At the lower right corner, a round wooden bath bucket rests beside dark slate tiles near faint bamboo silhouettes outside the frosted window. Warm lantern glow melts against cool blue night air in a tranquil vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "hug",
-      "clinging",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "hot spring",
       "onsen",
+      "hinoki bath",
       "steam",
-      "wet hair",
-      "wet skin",
-      "heavy blush",
-      "lantern",
-      "warm lighting",
-      "cowboy shot"
+      "mist",
+      "cupping water",
+      "rippling water",
+      "looking down",
+      "serene",
+      "relaxed",
+      "paper lantern",
+      "warm glow",
+      "cool night",
+      "bamboo shadow",
+      "wooden bucket",
+      "damp wood",
+      "cedar",
+      "indoor bath",
+      "tranquil",
+      "night",
+      "soft light",
+      "candid",
+      "shallow depth of field",
+      "natural mood",
+      "quiet"
     ],
     "negativeTokens": [],
-    "animaCaption": "Tucked shyly against her partner's chest inside the steaming private family hot spring under warm lantern light, she hides her deeply flushed face against him with damp hair and her ruffled pastel-mint swimsuit slipped loose off her shoulders.",
+    "animaCaption": "She rests calmly beside a damp hinoki bath ledge, cupping warm spring water in her hands with eyes lowered toward the surface. Overhead, a warm paper lantern diffuses softly through rising wisps of steam. Below, wet cedar decking meets a simple wooden bath bucket along the misty water edge. Warm yellow light balances cool night garden shadows in a quiet vertical candid framing with shallow depth of field. Gentle steam softens the dark timber silhouettes behind her, emphasizing the tranquil rhythm of the private bath.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +68,41 @@
       "bare shoulders",
       "water"
     ],
-    "nsfwProse": "Her ruffled pastel-mint one-piece swimsuit has been loosened off her bare shoulders in the warm water while steam swirls around their embrace."
+    "nsfwProse": "Her ruffled pastel-mint one-piece swimsuit has been loosened off her bare shoulders in the warm water while steam swirls around their embrace.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing paper lantern diffused through rising steam",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "smooth damp hinoki wood ledge beside rippling water",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wooden bath bucket floating near misty cedar edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

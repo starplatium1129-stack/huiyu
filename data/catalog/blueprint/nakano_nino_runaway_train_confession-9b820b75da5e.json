@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_runaway_train_confession",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1855,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_nino_runaway_train_confession",
     "characterId": "nakano_nino",
@@ -76,28 +76,28 @@
       {
         "caption": "woven tote bag resting beside the concrete curb",
         "bbox": [
-          0.68,
-          0.22,
-          0.88,
-          0.38
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "chilled glass tea bottle beaded with condensation",
         "bbox": [
+          0.57,
           0.66,
-          0.64,
-          0.8,
-          0.72
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "white painted metal guardrail along the slope",
         "bbox": [
-          0.46,
-          0.04,
-          0.64,
-          0.94
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       }
     ]

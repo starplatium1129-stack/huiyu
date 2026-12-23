@@ -1,53 +1,55 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_practice_pad",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ijichi_nijika_daily_practice_pad",
     "title": "伊地知虹夏 · 先把这一拍敲稳",
     "description": "虹夏没有开整套架子鼓，只把练习垫搬到窗边。她握着鼓棒重复一小节，听见节拍器响起才轻轻点头。",
     "promptTokens": [
-      "rehearsal room",
-      "window light",
-      "seated on stool",
-      "rubber practice pad",
-      "wooden drumsticks",
-      "metronome",
-      "guitar amplifier",
-      "acoustic foam wall",
-      "music stand",
-      "coiled cables",
-      "flight case",
-      "wood floor",
-      "afternoon daylight",
-      "off-camera gaze",
-      "focused expression",
-      "natural posture",
-      "tripod stand",
-      "soft shadows",
-      "dust motes",
-      "warm interior",
-      "clean composition",
-      "three-quarter angle",
-      "anime illustration",
-      "crisp linework",
-      "depth of field",
-      "lived-in studio",
-      "muted tones",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting on stool",
+      "looking down",
+      "holding drumsticks",
+      "practice pad",
+      "focused gaze",
+      "steady posture",
+      "rehearsal studio",
+      "folding stool",
+      "acoustic panels",
+      "track lighting",
+      "studio window",
+      "wooden metronome",
+      "dark flooring",
+      "warm wood tone",
+      "cool window light",
+      "afternoon practice",
+      "quiet focus",
+      "soft contrast",
+      "crisp daylight",
+      "diligent mood",
+      "natural light",
+      "candid moment"
     ],
-    "promptProse": "Bright afternoon light filters through tall aluminum-framed windows into a compact soundproofed rehearsal room lined with acoustic foam panels. Seated forward on a tubular metal stool, she leans over a round rubber practice pad mounted on a tripod stand, both wooden drumsticks poised cleanly above the dark surface. Her gaze stays fixed on the swinging brass arm of a compact metronome resting on a nearby amplifier cabinet. Coiled instrument cables, a scuffed music stand, and stacked flight cases ground the right side of the frame in lived-in warmth. Soft bounce light reflects off the pale wood floor, leaving crisp shadows under the tripod legs and subtle grain along the taped baseboard.",
-    "animaCaption": "She sits forward on a low stool beside the sunlit window of a small band rehearsal room. Both hands grip slender wooden drumsticks lightly as she taps a steady rhythm onto a black rubber practice pad. Her eyes track the ticking pendulum of a metronome perched on a dark guitar amplifier. Acoustic wall tiles, coiled cables, and a folded music stand fill the quiet background with authentic studio texture. Warm late-morning sunlight cuts softly across the polished wood floor, highlighting floating dust motes and crisp contact shadows.",
-    "camera": "three-quarter side framing from beside the rehearsal window, gentle daylight raking across the practice stool，宽画幅",
-    "recommendedSize": "1536x960",
+    "promptProse": "Seated steadily on a compact folding stool, she leans slightly forward to tap a pair of wooden drumsticks lightly against a rubber practice pad while keeping her focused gaze downward on the steady rhythm. Above her, acoustic foam ceiling panels meet warm recessed track spotlights illuminating the practice room. To the mid-left, tall vertical studio windows diffuse bright afternoon sky light, above a small wooden metronome perched on the lower-left shelf ledge. Along the bottom margin, scuffed dark studio flooring catches muted daylight streaks. Warm honey drumstick and wood tones balance crisp cool window daylight in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits steadily on a folding studio stool, leaning forward to tap wooden drumsticks cleanly onto a rubber practice pad while focusing intently downward. Overhead, acoustic foam tiles meet warm recessed studio spotlights. Tall studio windows bathe the mid-left wall in diffused afternoon daylight, above a compact wooden metronome resting neatly on the lower-left ledge. Scuffed dark rehearsal floorboards line the bottom border. Warm wood highlights balance cool window daylight in a vertical candid shot.",
+    "camera": "竖构图侧面平拍，右侧专注身影与左侧隔音墙窗景形成舒适平衡，自然光柔和洒落。",
+    "recommendedSize": "1024x1536",
     "lighting": "rehearsal room daylight",
     "location": "排练室窗边",
     "characterId": "ijichi_nijika",
     "outfitId": "rehearsal_sport",
-    "action": "坐在折叠凳上俯身轻敲橡胶练习垫，目光专注地落在节拍器指针与鼓槌落点之间",
+    "action": "坐在折叠凳上俯身轻敲橡胶练习垫，目光专注地落在节拍器指针与鼓槌落点之间。",
     "timeOfDay": "白天",
     "mood": "踏实专注",
     "category": "日常相处",
@@ -68,37 +70,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "rubber practice pad",
+        "caption": "Acoustic foam ceiling tiles lit by warm recessed track lamps",
         "bbox": [
-          0.46,
-          0.48,
-          0.78,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "metronome",
+        "caption": "Tall vertical rehearsal studio window pouring diffused daylight",
         "bbox": [
-          0.34,
-          0.72,
-          0.56,
-          0.84
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "rehearsal window",
+        "caption": "Compact wooden metronome resting on a studio shelf ledge",
         "bbox": [
-          0.08,
-          0.04,
-          0.7,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "Scuffed dark studio floorboards catching faint daylight streaks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1375,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_03",
     "title": "朝田诗乃 · 杂志页间的熟悉名字",
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open glossy magazine and chilled drink can on counter",
+        "caption": "open glossy magazine on counter",
         "bbox": [
-          0.54,
-          0.42,
-          0.78,
-          0.72
+          0.58,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "metal rack packed with colorful magazine spines",
         "bbox": [
-          0.36,
-          0.68,
-          0.9,
-          0.94
+          0.18,
+          0.62,
+          0.56,
+          0.99
         ]
       },
       {
-        "caption": "bright convenience store window showing bicycles and trees",
+        "caption": "bright convenience store window showing bicycles",
         "bbox": [
-          0.1,
-          0.04,
+          0.18,
+          0.01,
           0.56,
-          0.28
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3502,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alpha_shadow_lingerie_whisper",
     "characterId": "alpha_shadow",
@@ -14,7 +14,7 @@
     "location": "隐秘古雅的地下书房套间",
     "timeOfDay": "深夜",
     "lighting": "黄铜台灯与烛火照亮桌面羊皮卷，高耸书架隐没在深沉阴影中",
-    "camera": "略低视角的斜侧广角构图，突出纵深书架与桌前人物剪影，宽画幅",
+    "camera": "竖构图微侧俯拍，串连高耸书柜暖影、高背软椅与桌案烛火密函",
     "mood": "沉稳、专注、古典而克制的深夜静谧感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "隐秘书房里灯火幽微，她优雅地端坐在天鹅绒高背椅上，低头专注翻阅摊开的古老羊皮卷轴，耳廓在烛光下泛着微芒。",
     "outfitId": "shadow_first_halter_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,73 +37,79 @@
       "aristocratic"
     ],
     "promptTokens": [
-      "sitting in armchair",
-      "looking down",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "secret study",
+      "underground library",
+      "late night",
+      "high-back chair",
+      "seated upright",
+      "fingertips on paper",
+      "parchment sheet",
+      "downcast gaze",
       "off-camera gaze",
-      "velvet armchair",
+      "oak bookshelves",
       "mahogany desk",
-      "parchment scroll",
       "brass desk lamp",
-      "inkwell",
-      "folded linen cloth",
-      "leather ledgers",
-      "wax seal stamp",
-      "quill shavings",
-      "porcelain teacup",
-      "desk blotter",
-      "tall bookshelves",
-      "stone arches",
-      "spiral staircase",
-      "amber lamplight",
+      "golden light pool",
       "slate shadows",
-      "lighting contrast",
-      "swirling dust",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "secret study"
+      "bound books",
+      "paneled walls",
+      "scholarly calm",
+      "focused reading",
+      "aged paper",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "rich wood grain",
+      "warm-cool contrast",
+      "classic interior",
+      "quiet study",
+      "nocturnal focus",
+      "intimate warmth",
+      "cinematic indoor"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits upright in a tufted dark velvet armchair before the mahogany desk, looking down intently at an unrolled parchment scroll pinned beneath her fingertips. A heavy brass desk lamp illuminates an inkwell beside a folded linen cloth and a stack of leather-bound ledgers. A wax seal stamp, scattered quill shavings, and a cooled porcelain teacup clutter the corner of the desk blotter. On the left, towering floor-to-ceiling bookshelves disappear into darkness, while on the right tall stone arches reveal a dimly lit spiral staircase in the background. Warm amber lamplight carves sharp highlights against deep slate shadows as dust swirls gently above the pages, captured from a slightly low three-quarter wide view.",
-    "animaCaption": "She sits in a dark velvet armchair before the mahogany desk, looking down at an unrolled parchment scroll. A brass desk lamp illuminates an inkwell beside a folded linen cloth and leather-bound ledgers. A wax seal stamp, quill shavings, and a cooled teacup add realistic clutter to the desk blotter. Floor-to-ceiling bookshelves rise on the left, while stone arches frame a dim spiral staircase in the right background. Warm lamplight contrasts with deep slate shadows as dust drifts above pages in a slightly low three-quarter wide shot.",
+    "promptProse": "She sits upright in a cushioned high-back study chair resting her fingertips gently along the corner of an aged parchment sheet supported flat on the desk, reading carefully with lowered eyes. Above her, towering dark oak bookshelves filled with bound volumes melt smoothly into shadowed upper alcoves of the secret study. Classic paneled walls and muted candle bounce frame both quiet flanks with serene scholarly gravity. Along the bottom foreground, polished mahogany desk grain frames the curled aged page opposite a brass desk lamp radiating warm amber glow. Warm golden lamp illumination offsets cool deep slate library shadows in a candid vertical perspective with shallow depth of field.",
+    "animaCaption": "A hushed late-night vertical portrait captures her seated upright in a high-back study chair inside a hidden wooden library. Her fingertips steady the corner of an aged parchment sheet spread flat across the desk as her downcast gaze reads intently. Tall dark oak bookshelves filled with bound volumes rise smoothly overhead into quiet amber-tinted ceiling shadows. A gleaming brass desk lamp pours golden warmth across the mahogany desk foreground against cool slate library shadows under shallow depth of field.",
     "nsfwTokens": [
       "cleavage",
       "high slit"
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.86,
-      0.66
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass desk lamp and stack of leather ledgers",
+        "caption": "tall dark oak bookshelves rising softly into warm amber shadow",
         "bbox": [
-          0.42,
-          0.68,
-          0.78,
-          0.94
-        ]
-      },
-      {
-        "caption": "towering floor-to-ceiling bookshelves on the left",
-        "bbox": [
-          0.06,
-          0.02,
-          0.9,
-          0.24
-        ]
-      },
-      {
-        "caption": "stone arch revealing dim spiral staircase",
-        "bbox": [
-          0.08,
-          0.68,
-          0.44,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "carved mahogany study desk edge supporting unrolled aged papers",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "ornate brass desk lamp casting a focused warm golden pool",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

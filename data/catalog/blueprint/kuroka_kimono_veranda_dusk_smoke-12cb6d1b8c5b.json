@@ -1,44 +1,106 @@
 {
   "kind": "blueprint",
   "id": "kuroka_kimono_veranda_dusk_smoke",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2749,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kuroka_kimono_veranda_dusk_smoke",
     "characterId": "kuroka",
     "outfitId": "loose_black_kimono",
-    "title": "黑歌 · 暮色缘侧的和服青烟微醺",
+    "title": "黑歌 · 暮色缘侧木廊的落枫小坐",
     "category": "High School DxD",
     "description": "落日余晖洒满日式回廊，黑歌半倚缘侧立柱，黑底金纹宽松和服滑落半肩，指尖细长烟管吐出淡淡青烟。",
-    "recommendedSize": "832x1216",
-    "location": "日式庭院木质缘侧",
-    "action": "半倚木柱侧坐，手持长柄铜烟管轻吐薄雾，眼神迷离注视庭前落枫",
+    "recommendedSize": "1024x1536",
+    "location": "黄昏暖红余晖斜照的日式庭院木质缘侧",
+    "action": "侧身半倚在温润旧木柱旁屈起单膝，右手轻扶放在地板上的素陶小盏，眼神慵懒凝望庭前飘落红枫",
     "timeOfDay": "黄昏傍晚",
     "lighting": "温暖如蜜的夕阳橙红光芒斜照，长长阴影与薄烟微光交织",
-    "camera": "中景侧平视，捕捉和服褶皱与侧颜轮廓",
+    "camera": "竖构图偏左平视微侧，右侧保留庭院枫叶与灯笼暖光，浅景深虚化远林",
     "mood": "静谧沉静，妖冶风情",
-    "promptProse": "Kuroka relaxes on the wooden engawa veranda of a traditional Japanese estate at dusk, gazing out over a peaceful garden of scarlet maples. Her loose black silk kimono patterned with golden ripples slips casually off one porcelain shoulder, revealing delicate lace beneath. Holding an ornate brass kiseru pipe to her lips, she exhales a thin spiral of pale smoke that drifts through the warm sunset air.",
+    "promptProse": "She sits relaxed against a weathered cedar veranda pillar with one knee raised, resting her right fingers lightly beside a small matte ceramic cup placed on the wooden planks while gazing lazily out toward falling autumn leaves. High overhead, deep dark cedar eaves overhang soft warm amber twilight fading into dusky slate clouds. Along the right garden opening, delicate crimson maple branches frame a quiet moss-covered stone lantern. Beneath her, smooth aged cypress veranda floorboards gleam softly with warm evening reflections. Warm sunset amber tones contrast cleanly with cool misty garden greens in unhurried vertical framing with shallow depth of field.",
     "promptTokens": [
-      "loose black kimono",
-      "gold sash",
-      "open collar",
-      "bare shoulder",
-      "holding kiseru pipe",
-      "smoking pipe",
-      "wisp of smoke",
-      "sitting on engawa veranda",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "veranda",
       "japanese garden",
-      "autumn dusk",
-      "golden hour glow",
-      "seductive gaze"
+      "dusk light",
+      "autumn maple",
+      "ceramic cup",
+      "off-camera gaze",
+      "relaxed smile",
+      "warm twilight",
+      "cool mossy shadow",
+      "outdoor",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting upon the twilight veranda with her kimono slipping off one shoulder, Kuroka gently exhales a wisp of pipe smoke.",
+    "animaCaption": "Along a peaceful wooden veranda at dusk, she leans comfortably against an aged cedar pillar, resting one hand lightly near a small ceramic teacup on the polished wood planks while gazing out at drifting maple leaves. Dark timber roof eaves frame the upper sky cleanly. To the right, soft crimson maple foliage glows gently beside a mossy garden stone lantern above worn cypress flooring below. Warm sunset glow blends with cool twilight garden shadows in candid vertical framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep aged cedar roof eaves framing twilight sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "delicate autumn maple branch with crimson leaves",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "moss-covered stone garden lantern glowing softly",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth weathered cypress veranda planks catching evening glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

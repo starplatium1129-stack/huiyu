@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_r18_b7_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 305,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chloe_von_einzbern_r18_b7_01",
-    "title": "古堡卧房的烛影休憩",
+    "title": "克洛伊 · 古堡卧房的烛影休憩",
     "category": "主控骑乘",
     "characterId": "chloe_von_einzbern",
     "description": "深夜古老城堡的石造卧房中，她轻坐在厚实天鹅绒扶手床榻边缘，侧身撑着靠枕望向壁炉跳动的微弱火光。",
@@ -15,7 +15,7 @@
     "action": "斜坐在古堡雕花床榻边缘，微倾上身轻扶软枕，侧首注视壁炉跃动的橙光。",
     "timeOfDay": "night",
     "lighting": "壁炉暖红火光跳跃在石墙与木梁上，与窗外寒夜蓝色雪影交相映照。",
-    "camera": "略低斜侧广角构图，深沉景深",
+    "camera": "竖构图侧拍微仰，拉升古堡石墙拱顶与壁炉暖橙光影",
     "mood": "静谧、暖融、复古",
     "sceneTags": [
       "cowgirl",
@@ -29,38 +29,41 @@
       "pink_hair",
       "long_hair"
     ],
-    "promptProse": "She perches lazily across the tufted edge of a grand carved castle bed draped with deep plum blankets, looking away toward the flickering hearth across the dimly lit stone chamber. Beside the bedpost rests a gilt-edged side table holding a heavy brass candlestick, a crystal goblet, and a small velvet jewelry box left open. A stray gold key, two fallen wax drips, and a folded linen cloth cluster near the carved rug fringe. On the left, heavy brocade curtains frame tall arched stone windows dusted with winter frost, while glowing embers crackle warmly inside a dark stone fireplace on the right. Amber firelight contrasts dramatically with cool indigo window shadows as sparks curl up in a candid low-angle wide shot, depth of field.",
+    "promptProse": "She sits lightly tilted along the edge of a carved wooden castle bed, leaning forward gently with one hand resting on a plump velvet pillow while turning her head quietly toward the dancing orange glow of the hearth. High overhead, arched stone ceiling ribs absorb flickering golden light against cool damp mortar joints. Tall carved oak bedposts rise smoothly out of focus along the shadowy stone masonry rear wall. Below the drooping edge of the heavy woven bedcover, flagstone castle floors gleam faintly in flickering warmth beside an iron candlestick holder anchored on the corner stone. Warm flickering hearth amber contrasts dramatically with cool charcoal stone shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "perching",
-      "sitting",
-      "looking away",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "seated obliquely",
       "carved castle bed",
-      "plum blanket",
-      "gilt side table",
-      "brass candlestick",
-      "crystal goblet",
-      "jewelry box",
-      "gold key",
-      "wax drips",
-      "folded linen cloth",
-      "patterned rug",
-      "brocade curtains",
-      "frosted windows",
-      "arched stone",
-      "stone fireplace",
-      "glowing embers",
-      "rising sparks",
-      "amber firelight",
-      "indigo shadows",
-      "gothic chamber",
-      "late night",
-      "ancient masonry",
-      "depth of field",
-      "low-angle wide shot",
-      "candid angled framing"
+      "hand on pillow",
+      "velvet cushion",
+      "looking sideways",
+      "off-camera gaze",
+      "fireplace glow",
+      "stone bedroom",
+      "nighttime",
+      "arched stone vault",
+      "mortar joints",
+      "oak bedpost",
+      "woven bedcover",
+      "flagstone floor",
+      "iron candleholder",
+      "warm hearth amber",
+      "cool charcoal stone",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly low angle",
+      "historic charm",
+      "flickering shadows",
+      "quiet rest",
+      "rich textures",
+      "dramatic contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -73,39 +76,39 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She perches on a carved castle bed draped with plum blankets, looking away at a flickering hearth. A gilt side table holds a brass candlestick, crystal goblet, and open jewelry box. A gold key, wax drips, and folded linen cloth rest near the rug fringe. Brocade curtains frame frosty arched windows on the left, while embers glow in a stone fireplace on the right. Warm firelight meets cool indigo shadows in a candid low-angle wide shot, depth of field.",
+    "animaCaption": "Seated obliquely on the edge of a carved castle bed, she steadies herself lightly on a soft velvet pillow while watching lively hearth firelight off to the side. Above, arched stone vaulting reflects warm flickering glow across cool mortar lines. At the bottom floor, worn stone slabs support a wrought-iron floor candleholder near the woven blanket hem. Warm firelight amber contrasts boldly with cool stone shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "gilt side table with candlestick and goblet",
+        "caption": "arched castle stone ceiling ribs illuminated by flickering orange glow",
         "bbox": [
-          0.5,
-          0.12,
-          0.84,
-          0.34
-        ]
-      },
-      {
-        "caption": "glowing stone fireplace hearth on right",
-        "bbox": [
-          0.36,
-          0.68,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "frosty arched stone window with curtains",
+        "caption": "wrought-iron floor candleholder resting securely on castle flagstones",
         "bbox": [
-          0.1,
-          0.04,
-          0.48,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "heavy woven bedcover edge draped over the dark carved bed rail",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

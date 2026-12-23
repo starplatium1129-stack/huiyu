@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_white_bed_supine_intertwined",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1318,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "侧卧在松软纯白床榻上，长发散落枕畔，目光越过床沿望向窗外夜空",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高侧后方三分之二广角，前景纱帘边微虚，景深柔美",
+    "camera": "竖构图微俯平视，柔和白纱帘与月色铺陈纵向层次",
     "category": "私密温存",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -24,38 +24,38 @@
     "negativeTokens": [],
     "nsfwProse": "Unclothed beneath the loosely drawn white silk sheet, her bare shoulders, collarbone, smooth back, and slender legs catch the cool silver moonlight.",
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines peacefully on her side across a wide white bed, long hair fanned over plump linen pillows as her gaze drifts calmly toward the moonlit window. Gently rumpled white sheets and a plush folded duvet surround her waist across the minimalist upholstered frame. Quiet bedside details include a sleek glass lamp with a warm dimmer, a ceramic saucer holding a tiny silver ring, and a thin glass vase containing a single white lily. On the left pale plaster walls hold soft shadow gradients, while to the right floor-length sheer drapes glow softly against a midnight sky. Cool silvery moonbeams mingle with subdued amber lamp light as breeze nudges the curtain edge in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Resting serenely on her side across crisp white bedding, she tucks one soft forearm loosely beneath her cheek while her hair fans across the plump pillow, her distant gaze wandering over the bed edge toward the night sky off-frame. Upper framing shows translucent billowing white sheer drapes glowing dimly beneath pale indigo moonlight. Below at the lower left, a sculpted white porcelain bedside carafe sits solidly atop a smooth pale marble top. Below at the lower right, crisp ruffled linen duvet folds ripple delicately into cool silver midnight shadows. Soft warm hallway glow far behind meets expansive cool moonlight in a hushed vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
-      "long hair on pillow",
-      "looking out window",
-      "gazing aside",
-      "wide white bed",
-      "linen pillows",
-      "rumpled white sheets",
-      "folded duvet",
-      "upholstered headboard",
-      "glass dimmer lamp",
-      "ceramic saucer",
-      "slender glass vase",
-      "single white lily",
-      "sheer curtains",
-      "moonlit window",
-      "plaster walls",
-      "cool silver moonlight",
-      "warm amber light",
-      "soft shadow gradient",
-      "minimalist bedroom",
-      "serene intimate mood",
-      "subtle breeze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "late night",
-      "photo background"
+      "1girl",
+      "solo",
+      "lying on side",
+      "on bed",
+      "white bedding",
+      "hair spread",
+      "looking away",
+      "night",
+      "moonlight",
+      "bedroom",
+      "sheer curtain",
+      "porcelain carafe",
+      "marble table",
+      "linen duvet",
+      "cool silver light",
+      "soft warm accent",
+      "contemplative",
+      "quiet mood",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "airy",
+      "minimal"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -80,40 +80,40 @@
       "collarbone",
       "bare legs"
     ],
-    "animaCaption": "She reclines sideways across a wide white bed, hair scattered over linen pillows while gazing calmly toward the moonlit window. Soft rumpled sheets and a folded white duvet frame the upholstered bed. Everyday details include a glass dimmer lamp, a tiny ceramic saucer, and a slender vase with a white lily. Quiet plaster walls sit in shadow on the left, while translucent sheer drapes glow against the night sky on the right. Cool moonlight softens into muted amber warmth as the curtain moves slightly in a slightly elevated candid wide shot.",
+    "animaCaption": "Resting peacefully on her side across a wide white bed, she lets her hair spill softly across the plump pillow. Her contemplative gaze drifts steadily across the edge of the mattress toward the pale moonlit sky off-frame. Above her glow tall sheer white window drapes bathed quietly in cool indigo midnight light. At the lower left rests a porcelain water carafe beside rippled white linen duvet folds on the lower right. Subtle distant warm highlights offset radiant cool moonlight in a serene vertical composition with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.2,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall window with glowing sheer curtains",
+        "caption": "tall translucent white sheer curtain glowing under pale indigo moonlight",
         "bbox": [
-          0.06,
-          0.74,
-          0.74,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "glass dimmer lamp on nightstand",
+        "caption": "white porcelain bedside carafe resting firmly on pale veined marble",
         "bbox": [
-          0.4,
+          0.83,
           0.03,
-          0.86,
-          0.2
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "slender vase holding single white lily",
+        "caption": "rippled crisp white linen duvet corner shaded in silver moonlight",
         "bbox": [
-          0.58,
-          0.72,
-          0.88,
-          0.86
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

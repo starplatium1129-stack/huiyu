@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "murasame_spooky_scare_clinging_hug",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1125,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "吓得扑抱进对方怀中，双手紧抓胸口衣襟，眼含泪花脸埋肩膀，呆毛剧颤",
-    "camera": "medium close-up, three-quarter side view, both people and the grip on Masaomi’s shirt visible",
+    "action": "在暮色石阶旁微微缩肩蹲低，双手轻掩胸前紧握木护符，眼波微颤地警觉偏望身侧树影",
+    "camera": "微高机位宽幅横构图，人物偏右，左侧延伸幽暗石阶与黄昏橙紫树影",
     "category": "萌趣反差",
     "characterId": "murasame",
     "compositionIntent": "group",
@@ -21,25 +21,40 @@
     "mood": "反差娇羞",
     "negativeTokens": [],
     "outfitId": "spirit_kimono",
-    "promptProse": "Startled by tree shadows, Murasame in her frilled spirit kimono grabs Masaomi's cream shirt with both hands and hides against his shoulder. Her long green hair and red ribbons fall across his chest. He turns toward her in profile, his short dark hair lit along the edge by the stone lantern.",
+    "promptProse": "Crouching low beside the mossy stone steps, she draws her shoulders inward while holding a small wooden charm tightly against her chest with both hands, glancing nervously sideways into the twilight shadows. Uneven weathered granite stairs curve upward through fallen cedar needles and damp moss. Gnarled ancient tree trunks crowd the left slope, silhouetted deeply against the fading dusk sky. A distant stone lantern begins to cast a faint warm flicker along the quiet hillside bend. Warm fading amber sunset contrasts with cool violet dusk shadows in a candid wide frame with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hug",
-      "grabbing shirt",
-      "scared",
-      "teary eyes",
-      "mountain path",
-      "stone lantern",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "crouching",
+      "talisman",
+      "wooden charm",
+      "stone steps",
+      "shrine path",
+      "ancient trees",
       "dusk",
-      "holding shirt",
-      "both hands",
-      "hiding face",
-      "startled",
-      "lantern light",
-      "arichi masaomi"
+      "twilight",
+      "sunset",
+      "shadows",
+      "stone lantern",
+      "moss",
+      "cedar",
+      "hillside",
+      "outdoor",
+      "nervous expression",
+      "looking away",
+      "shy",
+      "warm amber",
+      "cool purple",
+      "quiet",
+      "atmosphere",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "mountain_path",
       "scared",
@@ -51,12 +66,47 @@
       "lantern"
     ],
     "timeOfDay": "黄昏",
-    "title": "丛雨 · 怕鬼刀灵的投怀送抱",
+    "title": "丛雨 · 黄昏石阶的小小受惊",
     "nsfwTokens": [],
     "nsfwProse": "",
     "characterTokens": [
       "arichi masaomi"
     ],
-    "animaCaption": "Murasame presses her green-haired head into Masaomi's shoulder, clutching his shirt with both hands. His short dark hair and plain cream shirt show in three-quarter profile as he catches her beside the lantern."
+    "animaCaption": "Crouching shyly beside weathered stone shrine steps, she pulls her shoulders slightly in while clutching a small wooden talisman tightly with both hands, glancing warily off toward the darkening trees. Weathered granite stairs wind upward beneath tangled cedar roots and damp moss patches. Deep evening shadows lengthen across the hillside as a distant stone lantern glows faintly. Warm amber dusk light balances cool purple twilight in a candid horizontal wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered granite stone step",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing distant stone lantern",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a gnarled twilight cedar branch",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

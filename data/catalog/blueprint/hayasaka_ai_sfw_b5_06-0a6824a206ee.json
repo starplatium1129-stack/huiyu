@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_06",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1409,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端坐在美发沙龙座椅上，安静望向侧前镜面与台面落发",
     "adult": false,
@@ -80,7 +80,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "silver styling shears and a glass spray bottle on marble",
+        "caption": "silver styling shears",
         "bbox": [
           0.58,
           0.14,

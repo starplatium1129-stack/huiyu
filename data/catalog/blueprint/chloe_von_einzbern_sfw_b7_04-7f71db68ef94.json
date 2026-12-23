@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 286,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_04",
     "title": "克洛伊 · 雪原庄园的糖果花束",
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "playful bouquet made of colorful candies and paper blooms",
+        "caption": "playful bouquet made of colorful candies",
         "bbox": [
-          0.47,
-          0.36,
-          0.64,
-          0.56
+          0.23,
+          0.01,
+          0.59,
+          0.29
         ]
       },
       {
         "caption": "carved white stone gallery bench",
         "bbox": [
-          0.64,
-          0.14,
-          0.94,
-          0.84
+          0.61,
+          0.01,
+          0.97,
+          0.29
         ]
       },
       {
         "caption": "tall arched glass panes overlooking snowy evergreen pines",
         "bbox": [
-          0.04,
-          0.04,
-          0.64,
-          0.96
+          0.01,
+          0.03,
+          0.21,
+          0.97
         ]
       }
     ]

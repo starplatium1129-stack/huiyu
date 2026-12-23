@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_flower_press",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2882,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "muelsyse_arknights_flower_press",
     "characterId": "muelsyse_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "她小心抚平花瓣，将它夹进两页吸水纸之间。册子合上前，缪尔赛思想起还没写地点，又重新翻开。",
     "location": "傍晚金光洒落的安静植物工作室",
-    "action": "坐于原木工作台前微微低首，指尖轻捏一朵小花平稳放置于敞开的压花册棉纸之上",
+    "action": "坐于原木工作台前微微低首，指尖轻捏一朵小花平稳放置于敞开的压花册棉纸之上。",
     "timeOfDay": "傍晚",
     "lighting": "窗边金色余光",
-    "camera": "wide warm sunset studio shot angled across the wooden workbench, specimen books, and glass jars",
+    "camera": "竖构图斜侧近景，傍晚金光掠过原木工作台、标本册与玻璃标本罐",
     "mood": "温柔",
     "sceneTags": [
       "sitting",
@@ -26,40 +26,42 @@
       "golden hour light",
       "medium close-up"
     ],
-    "promptProse": "She sits gently hunched forward at a sunlit oak workbench inside a tranquil botanical studio bathed in warm golden evening light. Pinching the slender stem of a tiny white wildflower lightly between her fingers, she positions it carefully flat atop crisp cream cotton pages inside an open flower press album. Glass specimen jars, slender brass tweezers, dried fern fronds, and coiled twine crowd neatly along the warm wood surface. Slanting amber sunset beams stream through tall paned windows behind her, illuminating tiny swirling dust motes and hanging herb bundles. Her affectionate downward gaze lingers gently on the delicate blossom preserved between timeless pages.",
-    "animaCaption": "Seated gracefully before a sunlit wooden workbench in a cozy botanical studio at sunset, she leans closely over an open specimen book. Her fingertips delicately lay a fresh miniature blossom onto smooth textured cotton paper beside older pressed leaves. Glass jars of dried herbs, small brass tweezers, and neat stacks of kraft notebooks fill the warm tabletop. Amber evening light pours softly through high arched windows across hanging plant sprigs behind her. She gazes peacefully downward with a gentle, satisfied smile inside wide warm framing.",
+    "promptProse": "She sits calmly at the sunlit timber botanical workbench bending her head slightly downward, steadying a delicate pressed wildflower cleanly with her fingertips onto an open cotton sheet inside a heavy specimen press book. High above, tall greenhouse window panes glow richly with late afternoon amber sunlight filtering cleanly behind trailing green potted vines. Along the left side, orderly amber glass apothecary jars catch golden rim light neatly above dried lavender bundles hung lightly beside wooden shelves. Across the lower edge, warm scarred pine tabletop grain frames stray pale flower petals resting calmly beside brass tweezers. Warm sunset studio radiance contrasts softly with cool shaded green botanical shelves, captured vertically from an oblique candid angle with shallow depth of field.",
+    "animaCaption": "Working quietly inside a sunlit botanical studio at dusk, she lowers her head gently to place a tiny delicate blossom cleanly onto cotton paper inside an open flower press. Tall glowing window panes lined with trailing vines brighten the upper frame. To the left, amber glass jars and dried herbs rest neatly above warm pine tabletop grain below. Golden sunset light contrasts softly with cool leafy shadows in a vertical candid shot with airy soft bokeh and shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "seated",
+      "leaning slightly forward",
+      "placing small flower",
+      "flower press book",
+      "cotton paper sheet",
+      "looking down",
+      "gentle calm focus",
       "botanical studio",
-      "evening sunset",
-      "oak workbench",
-      "seated leaning pose",
-      "open flower press book",
-      "tiny white wildflower",
-      "cream cotton pages",
-      "glass specimen jars",
+      "sunset golden light",
+      "greenhouse windows",
+      "trailing green vines",
+      "amber glass jars",
+      "dried herb bundles",
+      "scarred pine table",
+      "stray flower petals",
       "brass tweezers",
-      "dried fern fronds",
-      "hanging herb bundles",
-      "arched paned windows",
-      "amber sunbeams",
-      "floating dust motes",
-      "downward smile",
-      "gentle preservation",
-      "warm natural tones",
-      "wide studio framing",
+      "warm amber radiance",
+      "cool green shadows",
+      "vertical composition",
+      "oblique candid angle",
       "shallow depth of field",
-      "cozy workshop",
-      "tactile paper texture",
-      "delicate nature",
-      "soft evening shadows",
-      "peaceful stillness",
-      "rich wood grain",
-      "warm highlights",
-      "curated clutter",
-      "serene craft"
+      "blurred background",
+      "photo background",
+      "soft sunset bokeh",
+      "delicate nature craft",
+      "earthy cozy studio",
+      "natural grain",
+      "peaceful dusk"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.26,
-      0.84,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "flower press album",
+        "caption": "tall greenhouse window panes glowing brightly with sunset gold",
         "bbox": [
-          0.62,
-          0.3,
-          0.9,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "specimen jars",
+        "caption": "orderly row of amber glass apothecary jars catching rim light",
         "bbox": [
-          0.38,
-          0.7,
-          0.76,
-          0.94
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "hanging herb bundles",
+        "caption": "bundle of dried pale lavender resting beside specimen book",
         "bbox": [
-          0.08,
-          0.06,
-          0.42,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm scarred pine tabletop edge scattered with tiny petals",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

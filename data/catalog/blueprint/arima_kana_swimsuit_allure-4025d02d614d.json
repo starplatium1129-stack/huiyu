@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3328,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arima_kana_swimsuit_allure",
     "characterId": "arima_kana",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "crimson_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -26,7 +26,7 @@
     "location": "充满生活气息的小镇木质渔港与海鸥码头",
     "timeOfDay": "傍晚",
     "lighting": "低垂的琥珀色夕照斜掠海面，在旧木板与麻绳纹理间镀上温暖金边",
-    "camera": "略低斜侧构图，沿着木栈道透视延伸向远处海平面",
+    "camera": "竖幅海港人像构图，略偏低角度侧拍，凸显夕阳海面延伸感与前景木桩质感，背景柔和虚化。",
     "mood": "海风轻拂、青春怀旧、自在明朗",
     "description": "充满生活气息的小镇木质渔港里，她坐在旧缆绳系船柱上晃动视线，望向夕阳下的海鸥与归港波纹。",
     "sceneTags": [
@@ -40,68 +40,79 @@
       "pout"
     ],
     "promptTokens": [
-      "sitting on mooring bollard",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking sideways",
       "off-camera gaze",
-      "looking at sunset horizon",
-      "wooden harbor pier",
-      "coiled hemp ropes",
-      "aluminum fishing bucket",
-      "weathered dock lantern",
-      "rusted iron bolts",
-      "paper ferry stub",
-      "bobbing wooden dinghies",
-      "coastal hillside silhouette",
-      "distant red lighthouse",
-      "circling sea gulls",
-      "shimmering harbor water",
-      "warm amber sunset",
-      "cool steel-blue shadows",
-      "golden rim lighting",
-      "gentle sea breeze",
-      "rippling ocean surface",
-      "nostalgic coastal mood",
-      "candid low side angle",
-      "leading lines pier",
+      "harbor pier",
+      "wooden bollard",
+      "sunset",
+      "twilight sky",
+      "peach clouds",
+      "calm sea",
+      "distant lighthouse",
+      "coiled hemp rope",
+      "weathered timber",
+      "pier planks",
+      "iron bolts",
+      "sea breeze",
+      "coastal town",
+      "golden rim light",
+      "cool ocean shadows",
+      "slightly low angle",
+      "candid realism",
+      "portrait framing",
+      "natural light",
       "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "cinematic dusk palette",
-      "textured driftwood grain",
-      "open sky horizon"
+      "vertical composition"
     ],
-    "promptProse": "She sits balanced atop a weathered timber mooring bollard along the wooden harbor pier, braced lightly by both palms while her eyes drift across the shimmering sunset horizon toward circling gulls. Coiled hemp mooring ropes slump beside an aluminum fishing bucket and a worn portable lantern resting on the sun-bleached planks. Dried sea salt streaks the grain near iron bolt heads, a fluttering paper ferry stub sits tucked under a cleat, and tiny pebbles gather between deck seams. Anchored wooden dinghies bob lazily against rusted tires on the left side, while the right background opens onto a sparkling bay rimmed by distant coastal hills and a tiny red lighthouse. Amber evening light glints across moving harbor ripples against cool steel-blue shadows as gulls glide past, framed from a candid low angled view.",
-    "animaCaption": "She sits on a weathered wooden mooring bollard on the pier, looking out calmly toward the sunset horizon and circling gulls. Coiled hemp ropes, an aluminum bucket, and a worn lantern rest across the sun-bleached dock planks. Salt streaks mark rusted bolts, a paper ferry stub lies under a cleat, and gravel settles inside deck cracks. Small boats bob along the left edge while a bright bay and distant red lighthouse unfold across the right background. Warm golden dusk highlights meet cool blue shadows as breeze ripples the harbor, shot from a candid low side angle.",
+    "promptProse": "She perches casually atop a weathered wooden mooring bollard along the harbor pier, both palms braced firmly against the rough timber rim as she turns her head sideways off-camera toward the glowing dusk horizon. Overhead, a broad twilight sky blooms in layered ribbons of soft peach, muted coral, and cooling slate blue clouds. To the right side, calm harbor water sparkles gently toward a distant breakwater lighthouse while thick coiled hemp rope rests naturally beside weathered pier planks below. Along the bottom edge, sun-bleached timber decking marked with oxidized iron bolts anchors the coastal foreground cleanly beneath the breeze. Warm sunset rim light balances cool maritime blue shadows across the wood grain, shot from a candid slightly low vertical angle with shallow depth of field.",
+    "animaCaption": "In a vertical seaside composition, she sits poised atop a weathered wooden mooring bollard, hands steadying herself against the timber rim while gazing sideways off-camera toward the sunset water. A soft twilight sky stretches across the top frame with peach-tinted clouds fading into cooling dusk blue. Along the right flank, shimmering harbor waves lead toward a distant breakwater lighthouse above neatly coiled hemp rope resting on aged decking. Sun-bleached pier planks and rusted iron bolts ground the lower border, illuminated by warm golden rim light against cool ocean shadows with a slightly low candid angle and shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "thick coiled hemp mooring ropes beside an aluminum bucket",
+        "caption": "warm twilight sky streaked with soft peach clouds",
         "bbox": [
-          0.64,
-          0.08,
-          0.94,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "small wooden harbor boat bobbing against the left pier edge",
+        "caption": "distant harbor breakwater lighthouse glowing faintly across calm water",
         "bbox": [
-          0.42,
-          0.02,
-          0.66,
-          0.28
-        ]
-      },
-      {
-        "caption": "distant red lighthouse at the tip of the rocky coastal breakwater",
-        "bbox": [
-          0.24,
+          0.21,
           0.72,
-          0.44,
-          0.86
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "coiled hemp mooring rope resting along weathered pier planks",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sun-bleached wooden pier decking lined with iron bolts",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

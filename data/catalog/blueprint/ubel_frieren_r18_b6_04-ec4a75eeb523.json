@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_r18_b6_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 136,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ubel_frieren_r18_b6_04",
     "title": "尤贝尔 · 迷宫营帐里的烛火夜色",
@@ -15,7 +15,7 @@
     "action": "微仰斜倚毛毯与行囊，指尖轻拽毛毯边缘，目光偏望摇曳灯火。",
     "timeOfDay": "night",
     "lighting": "帐内单盏黄铜提灯投出摇晃暖影，帐帘缝隙渗入幽暗石窟冷光。",
-    "camera": "略低角度四分之三广角抓拍，帆布褶皱与灯影强化密闭感。，宽画幅",
+    "camera": "竖构图略低角度斜侧近景，帆布褶皱与灯影强化密闭静谧感",
     "mood": "松弛、幽暗、带着些许危险而静谧的迷宫夜息。",
     "sceneTags": [
       "self_control",
@@ -30,39 +30,41 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She reclines loosely on a thick woven travel blanket inside a quiet dungeon canvas tent, curling one hand into the blanket edge while looking sideways toward a flickering brass lantern. On the uneven stone floor beside her lie a rolled parchment map pinned by pebbles, a leather pouch, and a dented tin canteen catching the amber flame. Authentic camping clutter populates the ground, including a folded linen cloth near her feet, charred incense ash on a flat slate, and stray dry moss blown under the tent flap. To the left hang dark tied canvas flaps parting slightly to reveal damp cavern masonry, while wooden support poles and stacked supply packs recede into shadows across the background right. Flickering golden lantern warmth fights dungeon gloom as warm air drifts past the hanging lamp, captured in a low-angle three-quarter view, candid shot with depth of field.",
+    "promptProse": "She reclines lazily back against a rugged travel pack layered with thick camp blankets inside the quiet dungeon tent, tugging gently at the woven blanket rim with her fingertips while glancing sideways toward the flickering lantern flame. Overhead, slanted cream canvas tent panels droop softly beneath a taut rope ridge illuminated dimly in warm wavering amber shadows. Along the flanks, heavy stitched leather luggage rests neatly beside a small brass oil lantern casting soft rippling light across damp fabric seams. Across the lower corners, folded rough wool camping blankets drape casually over smooth cold stone dungeon flagstones edging the tent floor. Flickering golden lantern warmth contrasts sharply with deep cool subterranean shadows, framed vertically from a low candid angle with shallow depth of field.",
     "promptTokens": [
-      "canvas dungeon tent",
-      "woven travel blanket",
-      "reclining on blanket",
+      "1girl",
+      "solo",
+      "reclining back",
+      "leaning on pack",
+      "touching blanket edge",
       "looking to the side",
+      "relaxed sly gaze",
+      "dungeon camp tent",
+      "slanted canvas ceiling",
+      "taut rope ridge",
       "brass oil lantern",
-      "parchment map",
-      "stone paperweights",
-      "leather pouch",
-      "tin canteen",
-      "folded linen cloth",
-      "incense ash",
-      "cave moss",
-      "tent flap",
-      "damp cavern wall",
-      "wooden tent poles",
-      "stacked supply packs",
-      "flickering amber light",
-      "cool cavern shadows",
-      "chiaroscuro",
+      "flickering amber flame",
+      "rough wool blanket",
+      "leather travel pack",
+      "stitched canvas seams",
+      "cold stone flagstones",
+      "subterranean shadows",
+      "warm lantern glow",
+      "intimate shelter mood",
+      "quiet campsite night",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft flame bokeh",
       "rugged texture",
-      "fantasy expedition",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "quiet tension",
-      "warm flame glow",
-      "underground gloom",
-      "natural stone"
+      "restful pause",
+      "natural realism",
+      "calm evening"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,39 +80,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines on a woven travel blanket inside a canvas dungeon tent, looking sideways at a flickering brass lantern. A rolled parchment map, a leather pouch, and a dented tin canteen rest across the uneven stone floor. A folded linen cloth near her feet, incense ash, and stray cave moss add rugged camp clutter. Parted tent flaps show damp cavern stone on the left, while support poles and packs fill background right. Warm lantern glow clashes with deep cool gloom, framed as a low-angle three-quarter candid wide shot.",
+    "animaCaption": "Lounging calmly against soft travel packs inside a quiet canvas tent deep in a stone labyrinth, she pulls lightly at the blanket corner while watching a flickering brass lantern. Slanted canvas walls droop softly under dim warm lantern shadows high overhead. Lower corners reveal rough wool camping blankets resting cleanly above cold stone dungeon tiles. Warm amber flame light balances deep cool shadows in a low vertical candid shot with soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.26,
-      0.87,
-      0.58
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "flickering brass oil lantern glowing on uneven dungeon stone",
+        "caption": "slanted canvas tent roof glowing softly under warm shadows",
         "bbox": [
-          0.46,
-          0.64,
-          0.76,
-          0.82
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "rolled parchment map pinned down with smooth cave pebbles",
+        "caption": "rough woven wool camp blanket piled beside stitched pack",
         "bbox": [
-          0.64,
-          0.12,
-          0.82,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden tent support pole beside stacked canvas supply packs",
+        "caption": "cold stone dungeon flagstones glowing faintly near brass lantern",
         "bbox": [
-          0.12,
-          0.68,
-          0.56,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_breakroom_magazine_nap",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3102,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "platinum_breakroom_magazine_nap",
     "characterId": "platinum_arknights",
@@ -12,11 +12,11 @@
     "title": "白金 · 休息室的偷懒午后",
     "category": "基地日常",
     "description": "【罗德岛生活区干员休息室·午后】阳光斜斜落在米色软皮沙发上，白金慵懒地蜷着腿靠在抱枕堆里，手里翻着刚到的卡西米尔潮流时尚杂志，桌上摆着吃了一半的蓝莓慕斯蛋糕，神情惬意自得。",
-    "location": "罗德岛干员休息室",
-    "action": "侧卧沙发翻看时尚杂志",
+    "location": "温暖午后阳光斜射的罗德岛干员休息室软沙发",
+    "action": "温暖午后，她惬意侧卧在宽大软沙发上，单手撑着面颊，另一手轻轻翻开铺在身侧的彩色杂志，神情慵懒微眯双眸",
     "timeOfDay": "温暖午后",
     "lighting": "百叶窗倾泻而下的柔和自然光斑",
-    "camera": "俯角中景，完整收纳沙发与茶几甜点",
+    "camera": "竖构图平视略近，柔和午后暖阳与清新白墙阴影交融，浅景深",
     "mood": "慵懒惬意",
     "sceneTags": [
       "reclining",
@@ -27,29 +27,83 @@
       "sunlight",
       "relaxed"
     ],
-    "promptProse": "In a bright modern lounge bathed in golden afternoon sunlight, Platinum reclines sideways on a plush leather sofa surrounded by cushions. She lazily flips through an open glossy magazine while nibbling on a slice of blueberry cheesecake. Warm sunbeams cast soft window shadows across her relaxed posture and soft white hair.",
-    "animaCaption": "Reclining sideways on a plush leather lounge sofa amid cushions, she lazily flips through an open magazine with a slice of cake waiting on the table. Golden afternoon sunlight streams across the cozy room.",
+    "promptProse": "She lounges comfortably on her side across the wide cushioned breakroom sofa, propping her chin lazily in one palm while turning a crisp glossy magazine page resting against the cushion with her free fingers, eyes squinting playfully off to the side. High overhead, tilted horizontal window blinds slice bright afternoon sun into soft parallel golden bands across pale wall plaster. At the lower left, a low pale oak coffee table corner holds a plain white ceramic mug settled firmly atop wood grain. At the lower right, a plump cream backrest cushion compresses gently beside the padded curved sofa edge. Warm bright afternoon glare balances cool light indoor shadows in a relaxed candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman lies lazily on her side on a soft breakroom sofa in warm afternoon sun, resting her chin in one palm while turning a glossy magazine page spread nearby. Overhead, slanted window blinds throw soft parallel daylight stripes across pale walls. Below, a white mug sits on a low wooden coffee table corner opposite a plush cream sofa cushion. Warm golden sunshine balances soft cool shadows in a cozy candid vertical photograph with shallow depth of field.",
     "promptTokens": [
+      "1girl",
       "solo",
-      "reclining",
-      "on couch",
-      "reading magazine",
-      "cake on table",
-      "lounge",
-      "sunlight through window",
-      "cozy atmosphere",
+      "lying",
+      "on side",
+      "reading",
+      "magazine",
+      "half-closed eyes",
+      "relaxed",
+      "lazy",
+      "looking away",
+      "afternoon",
+      "indoors",
+      "breakroom",
+      "sofa",
+      "cushion",
+      "window blinds",
+      "sunlight",
+      "stripes",
+      "coffee table",
+      "ceramic mug",
+      "warm afternoon",
+      "cool shadows",
+      "cozy",
+      "everyday life",
+      "candid",
+      "shallow depth of field",
       "peaceful",
-      "relaxed expression",
-      "interior",
-      "afternoon"
+      "bright daylight",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright wide window blinds casting parallel warm stripes upward",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "low timber coffee table corner holding a white ceramic mug",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush cream sofa cushion indented softly beneath the armrest",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

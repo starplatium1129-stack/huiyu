@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_steamy_bathroom_mirror",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3107,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "platinum_steamy_bathroom_mirror",
     "characterId": "platinum_arknights",
@@ -16,7 +16,7 @@
     "action": "斜坐在梳妆矮凳上，手执折叠亚麻巾轻拂耳畔湿发，视线低垂望向镜台倒影",
     "timeOfDay": "深夜沐浴后",
     "lighting": "镜前暖黄壁灯穿透轻薄水汽，映亮大理石纹理与玻璃瓶光泽",
-    "camera": "侧前方微斜的宽幅环境构图，借镜面反射延伸空间层次",
+    "camera": "竖屏侧前方微斜构图，借镜面反射与水雾延伸层次",
     "mood": "静谧、温柔、私密舒缓",
     "sceneTags": [
       "bathroom",
@@ -27,41 +27,42 @@
       "blush",
       "mirror reflection"
     ],
-    "promptProse": "She perches sideways on a low padded vanity stool before the steamed marble mirror, looking down to the side while dabbing damp strands near her ear with a folded linen cloth. Along the veined stone countertop sit a glowing glass scent diffuser, amber skincare bottles, and a small brass tray holding silver hairpins. Everyday clutter adds warmth through a coiled hair dryer cord tucked by the wall outlet, a half-open ceramic jar, and condensation beads tracking slowly down the glass. On the left, ribbed ceramic wall tiles meet a brushed brass sconce, while the right frames the wide misted mirror and a frosted glass shower door behind. Soft amber lamp light diffuses evenly through lingering vapor haze, captured in a candid three-quarter wide shot with shallow depth of field.",
-    "animaCaption": "She sits sideways on a low vanity stool by the misted marble mirror, looking down sideways while holding a folded linen cloth near her ear. A scent diffuser, amber glass bottles, and a brass tray with hairpins line the stone counter. A coiled cord, ceramic jar, and water beads rest nearby. Ribbed tiles and a brass sconce anchor the left while the fogged mirror reflects warm light on the right. Amber lamp glow softens rising steam in a candid three-quarter wide shot.",
+    "promptProse": "She sits sideways upon a smooth vanity stool, holding a folded linen towel gently near her ear while lowering her eyes quietly toward her faint reflection in the fogged mirror. Above her, soft clouds of bath steam drift across a tall beveled glass mirror warmed subtly by antique brass wall sconces. At the lower left, crisp folded linen cloth rests calmly beside faint shimmering moisture beading along the ledge. At the lower right, glossy veined cream marble reflects serene warm metallic highlights across clean geometric stone edges. Diffused warm brass illumination softens cool misty stone tones in a tranquil vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She perches sideways on a quiet vanity stool inside a steam-filled marble bath, gently dabbing dampness beside her ear with a folded linen towel while gazing down at soft mirror reflections. Glowing brass sconces illuminate drifting pale vapor across the tall glass mirror overhead. Folded linen anchors bottom left beside polished veined marble vanity stone on the right. Soft misty amber highlights balance cool pale stone shadows in a calm vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
+      "1girl",
+      "solo",
+      "sitting",
+      "vanity stool",
+      "holding towel",
+      "linen towel",
       "looking down",
-      "looking to the side",
-      "off-camera gaze",
-      "marble vanity counter",
-      "steamed bathroom mirror",
-      "folded linen cloth",
-      "scent diffuser",
-      "amber glass bottles",
-      "brass trinket tray",
-      "silver hairpins",
-      "ceramic jar",
-      "coiled appliance cord",
-      "water droplets",
-      "ribbed wall tiles",
-      "brushed brass sconce",
-      "frosted shower door",
-      "condensation haze",
-      "warm amber lighting",
-      "soft reflections",
-      "veined marble texture",
-      "lingering steam",
-      "photo background",
-      "modern bathroom interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "intimate calm mood"
+      "serene",
+      "relaxed",
+      "indoor",
+      "marble bathroom",
+      "steam",
+      "mist",
+      "fogged mirror",
+      "brass sconce",
+      "veined marble",
+      "vanity counter",
+      "condensation",
+      "soft reflection",
+      "warm brass",
+      "cool stone",
+      "evening",
+      "quiet",
+      "minimalist",
+      "airy",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R18",
     "coverageTags": [
@@ -79,37 +80,37 @@
     ],
     "nsfwProse": "She wears only a fluffy white bath towel tucked snugly above her bust, her bare shoulders and collarbone glistening with warm droplets.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.9,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "amber glass bottles and scent diffuser on counter",
+        "caption": "a large steamed marble bathroom mirror glowing softly beneath brass sconces",
         "bbox": [
-          0.58,
-          0.62,
-          0.84,
-          0.92
-        ]
-      },
-      {
-        "caption": "wide steamed mirror reflecting warm sconce glow",
-        "bbox": [
-          0.1,
-          0.56,
-          0.54,
-          0.94
-        ]
-      },
-      {
-        "caption": "ribbed wall tile and brushed brass sconce",
-        "bbox": [
-          0.18,
+          0.01,
           0.04,
-          0.58,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "a folded pale linen hand towel resting near damp cream stone",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished veined marble vanity countertop reflecting warm muted brass sheen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

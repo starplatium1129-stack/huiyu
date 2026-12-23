@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_map_table",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2441,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "arihara_nanami_map_table",
     "characterId": "arihara_nanami",
@@ -78,28 +78,28 @@
       {
         "caption": "spread paper city map weighted flat by metal blocks",
         "bbox": [
-          0.58,
-          0.36,
-          0.88,
-          0.84
+          0.57,
+          0.67,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glowing brass desk task lamp illuminating the table edge",
         "bbox": [
           0.16,
-          0.04,
-          0.56,
-          0.24
+          0.01,
+          0.55,
+          0.28
         ]
       },
       {
-        "caption": "archival binders and cork bulletin board in background",
+        "caption": "archival binders in background",
         "bbox": [
-          0.14,
-          0.72,
-          0.52,
-          0.96
+          0.16,
+          0.67,
+          0.55,
+          0.99
         ]
       }
     ]

@@ -1,37 +1,55 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_river_photo",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2021,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "saten_ruiko_daily_river_photo",
     "title": "佐天泪子 · 快看水面上的倒影",
     "description": "河边的栏杆上落着一只小鸟。泪子蹲下把手机放低，对准鸟和水里的倒影，怕惊动它，连呼吸都放轻了。",
     "promptTokens": [
-      "safe",
       "1girl",
       "solo",
       "crouching",
+      "riverfront walkway",
+      "holding smartphone",
+      "looking away",
+      "cheerful smile",
+      "late afternoon",
       "riverside",
-      "bird",
-      "railing",
-      "reflection",
-      "smartphone",
-      "taking photo",
-      "focused",
-      "soft sunlight"
+      "steel railing",
+      "small sparrow",
+      "water reflections",
+      "river ripples",
+      "apricot clouds",
+      "distant bridge",
+      "willow branches",
+      "paved path",
+      "golden hour",
+      "warm sunlight",
+      "cool water",
+      "warm-cool contrast",
+      "breezy atmosphere",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
-    "promptProse": "Ruiko crouches beside a riverside railing in a lemon windbreaker and navy shorts. She holds her phone low to photograph a small bird perched on the rail and its reflection in the water. Gentle late-afternoon sunlight reaches the quiet path.",
-    "animaCaption": "Both hands steady the phone below the perched bird, without touching the railing.",
-    "camera": "cowboy shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "She crouches balanced on the sun-warmed riverfront pavement, cradling a compact smartphone firmly between both hands near chest height while smiling sideways toward a tiny sparrow perched on the metal rail. Scuffed gray steel railings run parallel to the concrete promenade beside tufts of wild clover pushing through narrow stone seams. Below the embankment, calm river currents mirror sweeping ribbons of apricot clouds and dark steel truss bridges downstream. Along the opposite bank, low apartment silhouettes and riverside willow branches blur gently in the softening evening breeze. Warm golden late-day sunlight contrasts smoothly with cool slate river shadows in this candid wide shot with shallow depth of field.",
+    "animaCaption": "She crouches lightly along the paved riverside walkway, steadying a smartphone between both hands as she looks sideways with a cheerful expression toward a small bird resting on the railing. Worn steel guardrails stretch beside tufts of green riverside grass toward the sparkling water below. Calm river ripples reflect golden apricot clouds and the distant silhouette of a steel bridge at dusk. Warm sunset radiance contrasts softly against cool blue-gray water tones, captured in candid wide framing with shallow depth of field and softly blurred background.",
+    "camera": "横向宽幅微低视角，人物居左展开右侧宽广河面与倒影霞光，浅景深虚化",
+    "recommendedSize": "1536x960",
     "lighting": "gentle late afternoon sunlight",
-    "location": "河滨步道",
+    "location": "傍晚前微风拂过的河滨步道",
     "characterId": "saten_ruiko",
     "outfitId": "riverside_parka",
-    "action": "蹲低手机，拍下栏杆小鸟与倒影",
+    "action": "稳稳蹲在河岸石板步道上，双手横托智能手机稳住取景角度，侧眸笑着望向栏杆上的小鸟",
     "timeOfDay": "傍晚前",
     "mood": "小心翼翼的好奇",
     "category": "日常相处",
@@ -52,6 +70,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact smartphone held in hands",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered steel riverfront guard railing",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "golden sunset cloud sky reflection",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

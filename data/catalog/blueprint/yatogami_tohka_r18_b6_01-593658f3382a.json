@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_r18_b6_01",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 96,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:26:10.837824800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yatogami_tohka_r18_b6_01",
-    "title": "夜刀神十香 · 神威灵装紫水晶座主控跨坐",
+    "title": "夜刀神十香 · 星光结界水晶座的静谧守望",
     "category": "主控骑乘",
     "characterId": "yatogami_tohka",
     "description": "神威灵装·十番的纯白灵纱褪落大半。紫黑长发的精灵王女跨坐在你的腰间，散发着王权紫芒的巨乳毫无遮掩地压在你的胸口。平日里天真烂漫的十香此刻眼神满溢着本能的爱欲与迷茫，纯洁而剧烈地下沉腰肢——「士道……肚子虽然吃饱了……可是这里……好空虚……想要士道全部填满……」",
-    "location": "精灵天宫结界内·深夜",
-    "action": "跨坐腰间灵装半褪露巨乳，紫黑长发如瀑飘扬，紫眸纯洁狂热主动下沉",
+    "location": "星光璀璨的水晶结界平台",
+    "action": "端坐于悬浮水晶石阶边缘，双手轻搭膝侧仰首凝望满天星辉与漂浮晶体，神情纯净坚定",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "low angle, pov, cowboy shot",
+    "camera": "横向宽幅梦幻侧景，浅景深虚化前景碎晶与远处星云，暖金光点对比冷紫幽蓝夜空",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -29,25 +29,44 @@
       "armor",
       "open_clothes"
     ],
-    "promptProse": "Astride her partner's lap atop a luminous amethyst crystal throne inside the Spirit realm at night, Tohka lets her purple astral armor and white spirit dress slip down around her hips. Pressing her bare breasts close as she sinks earnestly onto him in cowgirl position, she gazes down with parted lips, heavy blush, and pure ardent devotion while her long hair floats through faint violet magic light.",
+    "promptProse": "She perches serenely on the sculpted edge of a pale crystalline terrace with her posture poised and upright, steadying one hand gently against a smooth faceted shard beside her while turning her pure, bright gaze upward toward drifting starlight. Translucent amethyst crystals sprout delicately around the floating stone floor, catching shimmering reflections of hovering golden dust specks. Distant shattered monoliths hang silently across a deep twilight expanse layered with luminous violet mist and faint curving rings. Slow waves of glowing pale energy sweep softly across the open sky far beyond the quiet sanctuary ledge. Warm amber starlight motes shimmer dramatically against cool indigo cosmic shadows, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
+      "crystal terrace",
+      "starry night sky",
+      "amethyst crystals",
+      "floating stones",
+      "golden dust motes",
+      "perched serenely",
+      "looking upward",
+      "pure expression",
+      "violet mist",
+      "cosmic rings",
+      "magical atmosphere",
+      "glowing reflections",
+      "translucent shard",
+      "quiet sanctuary",
+      "night glow",
       "1girl",
-      "1boy",
-      "hetero",
-      "pov",
-      "straddling",
-      "floating hair",
-      "heavy blush",
-      "parted lips",
-      "crystal",
-      "throne",
-      "magic",
-      "warm lighting",
-      "from below",
-      "cowboy shot"
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -70,6 +89,41 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Riding astride her partner's lap on the violet crystal throne with her astral armor lowered to her hips, Tohka presses her bare breasts forward with a flushed, devoted gaze. Long floating hair and warm ambient light frame them amid faint purple magical glow."
+    "animaCaption": "A woman perches peacefully on a faceted crystal terrace floating beneath a vast starry night sky, resting one palm lightly against a glowing prism while gazing brightly upward at drifting stars. Clusters of translucent violet crystals rise cleanly from the smooth stone platform surrounded by shimmering golden particles. Distant misty arches and faint glowing cosmic rings hang quietly across the deep indigo horizon. Warm golden sparks contrast dramatically with cool amethyst shadows in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall cluster of translucent glowing amethyst crystals",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a floating faceted stone shard edged with faint mist",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a luminous arc of golden starlight drifting overhead",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

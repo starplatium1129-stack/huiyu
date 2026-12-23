@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_desk_corner_seduction",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2151,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "prinz_eugen_desk_corner_seduction",
     "characterId": "prinz_eugen",
@@ -12,46 +12,48 @@
     "title": "欧根亲王 · 夜间办公室桌沿的微风小憩",
     "category": "私密温存",
     "description": "门扉紧锁、俯瞰城市夜灯的私密办公室内，她斜倚在宽大红木办公桌边沿，单手轻触文件封皮，侧首望向落地窗外霓虹。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "晚间城市灯火映窗的私密红木指挥办公室",
     "action": "优雅斜倚红木办公桌边沿，指尖轻搭摊开的文件夹，侧眸淡然望向窗外层叠夜灯",
     "timeOfDay": "night",
     "lighting": "黄铜台灯在桌面投出暖金光晕，落地窗外冷蓝都市光影洒满木质地板",
-    "camera": "微低斜侧广角构图，透过前景皮质转椅靠背与钢笔虚化取景",
+    "camera": "竖屏微低斜侧抓拍，透过前景皮质转椅靠背柔和虚化取景",
     "mood": "从容、私密、成熟、都市夜色",
-    "promptProse": "She perches against the corner of a polished mahogany office desk beside a dark leather blotter, looking calmly sideways toward shimmering evening city lights outside tall windows. On the foreground desk sit a glowing brass banker lamp, a crystal whiskey tumbler with melting ice, and clipped dossiers beside a fountain pen. Grounded office clutter gathers around the edges with a forgotten ceramic coffee mug, a brass paperweight, and a rolled map tube leaning near her feet. To the left spans a wide glass curtain wall revealing blurred indigo towers, while tall dark bookcases and a locked oak door anchor the right background. Warm amber tungsten meets cool cityscape reflections as dust drifts through the beam from a low-angle three-quarter wide shot.",
+    "promptProse": "She leans effortlessly sideways along the corner of a mahogany office desk, resting her fingertips lightly atop an open paper folder while glancing coolly aside toward layered city lights outside. High above, tall dark windows overlook glittering high-rise skylines suspended softly beneath midnight navy sky. Along the right flank, crisp dark blinds hang neatly beside reflective window glass overlooking glowing distant tower lights. Beneath her hand, polished deep mahogany tabletop wood captures muted amber reflections beside sleek brass stationery. Cool midnight skyline blue offsets warm restrained desk-lamp tones in a poised vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "perching on desk",
-      "looking sideways",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "leaning",
+      "desk edge",
+      "touching folder",
+      "looking away",
+      "poised",
+      "calm",
+      "indoor",
+      "office",
+      "executive desk",
+      "night",
+      "late night",
       "mahogany desk",
-      "leather blotter",
-      "brass banker lamp",
-      "whiskey tumbler",
-      "melting ice",
-      "clipped dossiers",
-      "fountain pen",
-      "coffee mug",
-      "brass paperweight",
-      "rolled map tube",
-      "glass curtain wall",
-      "city lights",
-      "indigo dusk",
-      "dark bookcases",
-      "oak door",
-      "amber tungsten",
-      "slate reflections",
-      "private office",
-      "polished wood",
-      "night atmosphere",
-      "depth of field",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "panoramic window",
+      "city skyline",
+      "midnight lights",
+      "charcoal blinds",
+      "document folder",
+      "brass pen",
+      "reflections",
+      "cool blue",
+      "warm lamp",
+      "elegant",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She perches against a polished mahogany desk corner beside a dark leather blotter, looking sideways at evening city lights outside tall windows. A brass banker lamp, a crystal whiskey tumbler with ice, and clipped dossiers sit on the desk. A forgotten coffee mug, a brass paperweight, and a rolled map tube near her feet add natural clutter. Blurred indigo skyscrapers fill the left window while dark bookcases and an oak door anchor the right background. Warm tungsten light meets cool cityscape reflections in a low-angle three-quarter wide shot.",
+    "animaCaption": "She rests gracefully against the edge of a polished mahogany desk late at night, lightly touching an open document folder while turning her gaze serenely toward glittering city lights outside. Panoramic dark windows display distant skyline towers high overhead. Charcoal blinds and crisp open papers line the right edge above gleaming dark mahogany wood below. Cool nocturnal city glow balances subtle warm lamp accents in a composed vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +71,46 @@
     ],
     "nsfwProse": "With her black-and-red officer jacket draped aside, she wears a fitted white shirt unbuttoned wide at the collar above sleek black thighhighs.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
+      0.19,
+      0.06,
+      0.87,
       0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall window overlooking blurred city night lights",
+        "caption": "tall floor-to-ceiling office windows framing glittering midnight skyline towers",
         "bbox": [
-          0.04,
-          0.02,
-          0.68,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass banker lamp and whiskey tumbler on desk",
+        "caption": "sheer charcoal blinds drawn partially beside reflective dark glass panes",
         "bbox": [
-          0.5,
+          0.21,
           0.72,
-          0.84,
-          0.94
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "rolled map tube and clipped dossiers",
+        "caption": "an open cream document folder resting cleanly near a brass pen",
         "bbox": [
-          0.68,
-          0.06,
-          0.9,
-          0.26
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a polished deep mahogany executive desk glowing softly with city bokeh",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

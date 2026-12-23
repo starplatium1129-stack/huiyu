@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kaoruko_nsfw_bedroom_pantyhose_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1516,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kaoruko_nsfw_bedroom_pantyhose_solo",
     "title": "和栗薰子 · 深夜卧室的静谧独处",
     "category": "私密自持",
     "characterId": "waguri_kaoruko",
     "description": "柔和夜灯笼罩的私人卧房内，她半靠在松软床褥与靠枕间，手捧温热的洋甘菊花茶杯，微垂眼眸望向床头微光与窗外深蓝夜色。",
-    "location": "cozy softly lit private bedroom at late night",
-    "action": "斜靠在铺满淡粉软毯与靠枕的大床上，双手轻捧一只温热陶瓷茶杯，目光安静垂向杯口袅袅热气与窗外夜色。",
+    "location": "灯光柔和温暖的深夜私密卧室",
+    "action": "斜靠在铺满淡粉软毯与靠枕的大床上，双手轻捧一只温热陶瓷茶杯，目光安静垂向杯口袅袅热气与窗外夜色",
     "timeOfDay": "深夜",
     "lighting": "暖琥珀色床头小灯铺满床褥与木质家具，与窗外微弱冷蓝月光形成温柔对比。",
-    "camera": "略高斜侧广角构图，兼顾床头小物、软毯层次与夜窗剪影。",
+    "camera": "略高斜侧竖屏抓拍，兼顾床头小物、软毯层次与夜窗剪影，浅景深",
     "mood": "柔谧、安心、温暖",
     "sceneTags": [
       "indoors",
@@ -25,42 +25,44 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "She reclines softly against stacked pillows and a plush pastel blanket on a cozy bedroom bed at night, looking down toward wisps of steam rising from a warm ceramic teacup held in both hands. A linen-shaded bedside lamp, a small open hardcover book, and a glass vase holding dried chamomile rest on the smooth wooden nightstand. A soft bookmark ribbon, folded paper tissue, and a coiled phone charger add quiet everyday realism beside the lamp base. Sheer curtains flutter lightly by the left window, upholstered headboard panels frame the right, and a tidy wall shelf with framed prints recedes into the shadowed background. Warm amber lamplight pools across cool bluish moonlight shadows in a slightly elevated three-quarter candid wide shot, depth of field.",
+    "promptProse": "She reclines against stacked soft pillows on the large bed, holding a warm ceramic teacup gently in both hands while gazing down at the drifting steam. Above her, deep blue midnight sky glimmers past a dark framed bedroom window draped with pale linen curtains. At the lower left corner, a petite wooden nightstand supports a warm glowing pleated table lamp casting golden pools. Across the lower right foreground, layered pastel blush throw blankets fold softly across crisp quilted bedding. Cozy tungsten lamp glow balances cool indigo window shadows in a serene vertical view with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
       "reclining",
-      "leaning on pillows",
+      "on bed",
       "looking down",
-      "off-camera gaze",
-      "ceramic teacup",
-      "soft blanket",
-      "plush pillows",
-      "wooden nightstand",
-      "bedside lamp",
-      "open book",
-      "dried chamomile",
-      "glass vase",
-      "bookmark ribbon",
-      "phone charger",
-      "sheer curtains",
-      "night window",
-      "headboard",
-      "framed prints",
-      "cozy bedroom",
-      "warm amber light",
-      "cool moonlight",
-      "lighting contrast",
-      "rising steam",
-      "late night quiet",
+      "holding teacup",
+      "ceramic cup",
+      "steam",
+      "bedroom",
+      "bed",
+      "pillows",
+      "blanket",
+      "pastel pink",
+      "nightstand",
+      "table lamp",
+      "window",
+      "night sky",
+      "curtains",
+      "night",
+      "late night",
+      "cozy",
+      "warm lighting",
+      "cool shadows",
+      "indoor",
+      "quiet",
+      "shallow depth of field",
+      "soft light",
+      "candid",
+      "blurred background",
       "photo background",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft interior"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -71,39 +73,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Reclining comfortably against stacked pillows and a soft blanket, she looks down at faint steam from a warm ceramic teacup in her hands. A fabric-shaded lamp, an open book, and a vase of dried flowers sit on the wooden nightstand. A bookmark ribbon, coiled charger cord, and small ceramic dish add gentle lived-in clutter. Curtained windows line the left wall, the padded headboard anchors the right, and quiet shelves recede behind. Amber bedside glow balances cool moonlight shadows in a candid elevated wide shot.",
+    "animaCaption": "She leans casually against plush cushions clutching a steaming ceramic teacup while looking quietly downward. Dark evening sky shows outside the tall curtained window towering above the headboard. On the lower left rests a small nightstand lamp radiating honey warmth, balanced by rippled blush blankets across the lower right bed edge. Soft amber light plays against cool midnight blue in a tranquil vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.23,
-      0.3,
-      0.87,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "linen-shaded bedside lamp and dried chamomile vase on nightstand",
+        "caption": "dark blue night bedroom window framed by pale linen curtains",
         "bbox": [
-          0.42,
-          0.05,
-          0.84,
-          0.25
-        ]
-      },
-      {
-        "caption": "open hardcover book resting beside a ribbon on the soft blanket",
-        "bbox": [
-          0.68,
-          0.66,
-          0.88,
-          0.88
-        ]
-      },
-      {
-        "caption": "sheer white curtains softly lit by blue night window glow",
-        "bbox": [
-          0.04,
           0.01,
-          0.44,
-          0.2
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "pleated warm table lamp glowing on a wooden nightstand",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded blush pink knit blanket spread over soft pillows",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_laces_before_run",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2016,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shirai_kuroko_daily_laces_before_run",
     "title": "白井黑子 · 出发前再检查一遍",
@@ -76,30 +76,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a compact metal stopwatch and insulated water bottle on the concrete step",
+        "caption": "a compact metal stopwatch",
         "bbox": [
-          0.56,
-          0.34,
-          0.82,
-          0.66
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tiered concrete stadium bleachers lined with clean morning shadows",
         "bbox": [
-          0.06,
-          0.02,
-          0.92,
-          0.34
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
         "caption": "a bright green athletic field softened by faint morning mist",
         "bbox": [
-          0.14,
-          0.62,
+          0.18,
           0.66,
-          0.98
+          0.56,
+          0.99
         ]
       }
     ]

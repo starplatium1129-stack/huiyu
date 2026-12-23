@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_dreamscape_carnival_masks",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1042,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sparkle_dreamscape_carnival_masks",
     "title": "花火 · 匹诺康尼梦境的千面狂欢",
     "category": "身份高光",
     "characterId": "sparkle_hsr",
     "description": "匹诺康尼黄金时刻的璀璨钟表广场上，五彩斑斓的狂欢纸屑如雨纷落。花火漂浮在半空中，指尖轻勾着半掩面容的华丽狐狸面具，身后幻化出无数个戏谑冷笑的虚幻分身与红色金鱼游弋在夜空。她俯瞰着整座梦境之城，眼中闪烁着狂热的戏剧之光——「舞台已经搭好，演员也全部就位……那么，今天陪我演一出颠覆世界的荒诞剧如何？」",
-    "location": "匹诺康尼「黄金的时刻」霓虹钟表广场高空",
-    "action": "悬浮在漫天狂欢纸屑中，单手轻托狐狸面具斜挂额侧，嘴角扬起恶作剧般的戏谑坏笑",
+    "location": "霓虹钟表广场高空雕花栏杆旁",
+    "action": "俏皮坐在高空观景台宽阔大理石栏杆上，单手轻托精巧狐狸面具置于额侧，嘴角扬起恶作剧般的坏笑",
     "timeOfDay": "永夜繁华",
     "lighting": "霓虹灯光海与空中漂浮的红色梦境符文",
-    "camera": "cowboy shot, low angle, dynamic theatrical view",
+    "camera": "横向宽幅微低仰角，人物居右留白左侧璀璨霓虹钟表塔与漫天纸屑，浅景深虚化",
     "mood": "戏弄狂气",
     "sceneTags": [
       "penacony",
@@ -29,21 +29,41 @@
       "smirk",
       "playful"
     ],
-    "promptProse": "Sparkle holds her fox mask beside her forehead, smiling down over the neon clock plaza. Translucent copies and red dream goldfish drift behind her through the falling carnival confetti.",
+    "promptProse": "She perches playfully sideways upon the broad marble balustrade of the high terrace, bracing one palm securely on cool stone while holding a delicate painted fox mask tilted near her brow with a mischievous grin directed off into the lights. Glittering ribbons of golden paper confetti tumble continuously across gleaming brass railings and velvet carnival banners. Far beyond the terrace, towering ornate clock towers pulse steadily with magenta, gold, and cyan neon projections soaring into deep night clouds. Floating luminous lanterns and layered dreamscape arches curve infinitely out across the bustling sky plaza below. Warm dazzling gold carnival lights collide brilliantly against cool electric violet sky shadows in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "illusion doubles",
-      "goldfish",
-      "floating",
-      "confetti",
+      "1girl",
+      "solo",
+      "sitting",
+      "marble balustrade",
+      "holding fox mask",
+      "looking away",
+      "mischievous smile",
       "night",
-      "cowboy shot",
-      "low angle",
-      "holding mask",
-      "smirk",
-      "neon lights"
+      "neon plaza",
+      "clock tower",
+      "golden confetti",
+      "fox mask",
+      "brass railing",
+      "dreamscape city",
+      "lantern lights",
+      "neon magenta",
+      "electric cyan",
+      "violet sky",
+      "warm gold",
+      "cool neon",
+      "warm-cool contrast",
+      "carnival energy",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_kimono_dress",
     "coverageTags": [
       "iconic",
@@ -51,6 +71,41 @@
     ],
     "compositionIntent": "group",
     "allowRepeatedSubject": true,
-    "animaCaption": "She holds the fox mask beside her forehead, translucent copies and dream goldfish behind her."
+    "animaCaption": "She sits playfully along a wide marble balcony rail, steadying one palm on smooth stone while raising a painted fox mask beside her temple with a cheeky grin directed off toward glowing towers. Swirling golden confetti drifts through vibrant neon beams reflecting off ornate brass balustrades and gleaming glass spires. Massive luminous clock towers soar into swirling deep violet dreamscape skies across the dazzling festival plaza. Warm radiant amber highlights contrast vibrantly with cool electric cyan shadows, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "painted white ceramic fox mask",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing neon clock tower facade",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "drifting golden confetti paper flakes",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

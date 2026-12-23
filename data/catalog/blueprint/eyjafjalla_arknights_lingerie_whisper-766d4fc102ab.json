@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3235,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eyjafjalla_arknights_lingerie_whisper",
     "characterId": "eyjafjalla_arknights",
@@ -14,7 +14,7 @@
     "location": "医疗观测区单人病房的整洁床榻旁",
     "timeOfDay": "睡前",
     "lighting": "床头阅读灯散发出温润柔和的米白光晕，与窗外夜色形成宁静反差",
-    "camera": "略高侧向三分之二广角，前景医疗推车一角微虚，景深清晰",
+    "camera": "竖构图平视斜拍，人物坐于中景洁白床沿，上方柔和帘幕与壁灯留白，底部床头桌角虚化",
     "mood": "令人怜惜、专注温婉又安心的睡前静谧氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "安静整洁的医疗观测区单人病房里，床头柔光灯照亮淡白色床榻。她坐在床沿把身体微微前倾，一只小手轻拢在耳畔，温柔专注的目光安静停留在近旁桌面的手写便签与笔记本上。",
     "outfitId": "soft_nightdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,38 +37,40 @@
       "heartwarming_gentle"
     ],
     "promptTokens": [
-      "sitting on bed",
+      "1girl",
+      "solo",
+      "sitting",
       "leaning forward",
       "hand near ear",
-      "looking down",
-      "gazing aside",
-      "single room bed",
+      "looking away",
+      "off-camera gaze",
+      "gentle expression",
+      "quiet room",
+      "single bed",
       "white sheets",
-      "folded knit blanket",
-      "rolling tray table",
-      "open notepad",
-      "lidded ceramic mug",
-      "dried wildflowers",
-      "glass jar",
-      "pen pouch",
-      "wall reading lamp",
-      "beige paneling",
-      "closed window blinds",
-      "compact shelf",
-      "warm reading light",
-      "cool slate shadows",
-      "clean medical room",
-      "gentle attentive mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "bedtime",
-      "photo background"
+      "privacy curtain",
+      "bedside table",
+      "ceramic teacup",
+      "handwritten note",
+      "diffused light",
+      "ceiling track",
+      "matte wall",
+      "indoor lighting",
+      "evening",
+      "warm glow",
+      "cool blue shadow",
+      "warm-cool contrast",
+      "eye-level angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits perched gently near the side of a tidy single medical room bed, leaning slightly forward with one hand cupped delicately behind her ear while looking down thoughtfully at an open handwritten notepad on the rolling tray. Crisp white sheets and a neatly folded pale knit blanket rest smoothly behind her against the quiet padded headboard. Realistic room details include a lidded ceramic mug, a small glass jar holding dried wildflowers, and a soft fabric pen pouch. On the left a soft-shaded wall lamp warms pale beige paneling, while to the right closed blinds cover a dark evening window beside a compact monitoring shelf. Gentle warm bedside illumination softens cool slate shadows across the clean floor as a single notepad page turns slightly in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She sits gently on the edge of a tidy single bed, leaning forward with one hand cupped near her ear while gazing at an open notepad on the rolling tray. Crisp white bedding and a folded pale blanket line the headboard. Everyday details include a lidded ceramic mug, dried wildflowers in a glass jar, and a pen pouch. A warm wall lamp lights beige paneling on the left, while closed blinds and a small shelf rest on the right. Soft warm reading light contrasts with quiet slate shadows as a notebook page lifts gently in a slightly elevated candid wide shot.",
+    "promptProse": "She sits lightly on the tidy edge of a white observation bed, leaning forward slightly with one hand raised gently near her ear while gazing softly toward a handwritten note resting on the table beside her. Overhead, soft cream privacy curtains glide along a curved ceiling track beneath gentle diffused linear lighting casting calm warmth. Surrounding walls carry pale clean matte paint touched lightly by faint cool blue moonlight filtering across the room. Below, smooth cotton bedsheets crease neatly over a clean white side cabinet holding a ceramic teacup on a coaster. Warm bedside glow balances cool slate twilight tones in a candid vertical eye-level angle with shallow depth of field.",
+    "animaCaption": "A soft-spoken young woman sits gently on the edge of a tidy single-room bed, leaning forward slightly with one hand tucked near her ear as she watches a handwritten note on the bedside table. Pale privacy curtains and diffused ceiling lights soften the upper frame. Crisp white cotton sheets edge down beside a clean side cabinet holding a ceramic teacup below. Warm interior light balances cool evening shadows in a candid vertical eye-level angle with shallow bokeh.",
     "nsfwTokens": [
       "pastel pink knit cardigan",
       "white cotton slip",
@@ -78,37 +80,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.26,
-      0.9,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "rolling tray table with notepad and mug",
+        "caption": "pale cream privacy curtain hung softly along curved ceiling track",
         "bbox": [
-          0.54,
-          0.64,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "warm-shaded wall reading lamp",
-        "bbox": [
-          0.12,
+          0.01,
           0.04,
-          0.44,
-          0.22
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "closed blinds and compact room shelf",
+        "caption": "smooth crisp white cotton sheet folded along mattress edge",
         "bbox": [
-          0.1,
-          0.72,
-          0.48,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "white wooden bedside cabinet holding a small ceramic teacup",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

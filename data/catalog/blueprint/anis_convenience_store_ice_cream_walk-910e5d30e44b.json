@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_convenience_store_ice_cream_walk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1906,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "anis_convenience_store_ice_cream_walk",
     "characterId": "anis_nikke",
@@ -77,37 +77,37 @@
       {
         "caption": "wooden sidewalk bench along storefront wall",
         "bbox": [
-          0.62,
-          0.04,
-          0.94,
-          0.94
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glowing convenience store glass window behind",
         "bbox": [
-          0.04,
-          0.04,
-          0.6,
-          0.68
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "illuminated blue vending machine near doorway",
         "bbox": [
           0.16,
-          0.72,
           0.66,
-          0.96
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "crisp waffle ice cream cone held in hand",
         "bbox": [
-          0.46,
-          0.48,
-          0.62,
-          0.6
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "alya_library_study_glance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 776,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "怀抱精装书倚坐书架旁的矮木梯上，侧目查看书脊标签",
-    "camera": "低角度沿走廊斜向宽拍，书架纵深虚化",
+    "camera": "竖构图居中偏低侧拍，高耸木质书架走廊向两侧与上方层层收敛",
     "category": "现代日常",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
@@ -20,40 +20,42 @@
     "mood": "知性、安静、专注",
     "negativeTokens": [],
     "outfitId": "seirei_uniform",
-    "promptProse": "She perches on the second step of a sturdy wooden library stool clutching a clothbound hardcover book, looking sideways at the spine labels along the shelf. Stacked reference volumes, a brass bookend, and a sleek wooden index card tray occupy the shelf directly beside her shoulder. A thin bookmark slip, a dropped yellow pencil, and a slightly askew paperback rest on the lower step near her feet. Towering oak bookshelves stretch along the left wall and narrow into the distant sunlit aisle, while a quiet reading table sits in the right background. Cool diffused afternoon daylight filters between rich timber shadows as faint dust swirls in a low-angle candid wide shot with deep perspective.",
+    "promptProse": "She sits poised atop a low wooden library step stool hugging a thick hardcover book securely against her torso, turning her eyes sideways to scan quiet shelf spines nearby. High above, towering oak bookcases rise neatly in vertical rhythm toward soft recessed ceiling fixtures diffusing gentle afternoon brightness. Warm rows of neatly aligned hardcover books crowd the left aisle cleanly, balanced against an airy quiet walkway along the right. Along the bottom foreground, the sturdy timber step stool sits solidly atop polished parquet flooring grazed by soft window sunbeams. Warm honeyed wood tones counter crisp cool daylight shafts in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "perching on stool",
-      "holding hardcover book",
-      "looking sideways",
-      "off-camera gaze",
+      "vertical composition",
+      "blurred background",
       "photo background",
       "school library",
-      "tall oak bookshelves",
-      "wooden step stool",
-      "book spine labels",
-      "reference volumes",
-      "brass bookend",
-      "index card tray",
-      "bookmark slip",
-      "yellow pencil",
-      "askew paperback",
-      "quiet reading table",
-      "library aisle",
-      "distant high window",
-      "diffused daylight",
-      "warm timber shadows",
-      "floating dust",
-      "calm atmosphere",
-      "academic quiet",
-      "polished wood floor",
-      "low-angle wide shot",
-      "corridor perspective",
-      "candid composition",
-      "depth of field",
-      "natural lighting",
-      "realistic interior"
+      "afternoon sunlight",
+      "book aisle",
+      "step stool",
+      "seated",
+      "holding hardcover book",
+      "hugging book",
+      "side glance",
+      "off-camera gaze",
+      "oak bookshelves",
+      "aligned books",
+      "parquet floor",
+      "ceiling fixtures",
+      "sunbeams",
+      "warm wood tones",
+      "cool window light",
+      "quiet study",
+      "academic calm",
+      "vertical aisle",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "textured wood",
+      "warm-cool contrast",
+      "peaceful afternoon",
+      "natural daylight",
+      "focused glance",
+      "tidy library",
+      "cinematic indoor"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "library",
       "bookshelves",
@@ -65,39 +67,48 @@
     "timeOfDay": "午后",
     "title": "艾莉莎·米哈伊洛夫娜·九条 · 图书馆书架午后",
     "compositionIntent": "single",
-    "animaCaption": "She perches on a wooden library step stool holding a clothbound hardcover book, looking sideways at the labeled book spines. Tall stacked reference volumes and a brass bookend fill the adjacent shelf beside a wooden card tray. A bookmark slip, a wooden pencil, and an angled paperback rest on the lower step near her feet. Soaring oak bookshelves line the left aisle toward a bright distant window, while a quiet reading table sits on the right. Diffused afternoon light cuts softly through warm timber shadows in a low-angle candid wide shot with deep corridor depth.",
+    "animaCaption": "A peaceful afternoon vertical portrait places her perched gracefully on a low wooden step stool inside a sunlit school library aisle. She holds a hardcover book steadily against herself while glancing sideways off-camera along rows of shelf spines. Tall oak library bookshelves lined with neat hardcover spines tower symmetrically overhead, bathed softly in calm afternoon daylight. Polished parquet flooring and the sturdy wooden step stool anchor the lower plane under honeyed afternoon warmth and soft shallow focus.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.31,
-      0.89,
-      0.67
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall oak bookshelf packed with labeled hardcover books",
+        "caption": "tall sunlit oak library bookshelves reaching toward soft ceiling lights",
         "bbox": [
-          0.04,
-          0.02,
-          0.92,
-          0.29
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "quiet wooden reading table with open pages in right background",
+        "caption": "stacked hardcover textbook spines bathed evenly in warm afternoon glow",
         "bbox": [
-          0.44,
-          0.7,
-          0.9,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "wooden step stool edge holding bookmark and stray pencil",
+        "caption": "narrow wooden aisle walkway reflecting quiet pale window daylight",
         "bbox": [
-          0.74,
-          0.7,
-          0.95,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "low rolling wooden step stool resting flat on polished parquet",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

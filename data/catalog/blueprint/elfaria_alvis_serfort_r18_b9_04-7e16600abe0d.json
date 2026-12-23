@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1698,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_04",
     "title": "至高塔顶的雪夜微眠",
@@ -15,7 +15,7 @@
     "action": "半倚在蓬松纯白羽绒软枕间，侧首静看高窗外纷飞雪影，神情纯净安宁。",
     "timeOfDay": "night",
     "lighting": "冰蓝色极夜星月光芒洒满床榻，与案头水晶夜灯柔和的浅白微光交织。",
-    "camera": "略高俯拍斜侧广角，通透浅景深",
+    "camera": "竖幅微俯近景构图，沿纯白软枕纵轴捕捉人物静看窗雪的纯净侧颜，虚化上方高窗落雪与下方暗色床柱，呈现静谧冬夜",
     "mood": "纯净、清冷、梦幻",
     "sceneTags": [
       "self_control",
@@ -30,38 +30,41 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines softly among fluffy white down pillows on a broad elevated bed inside a soaring crystal tower bedroom, looking away toward silent snowflakes spiraling past tall frosted lancet windows. A slender silver bedside table holds a glowing frost-crystal lamp, a closed embossed spellbook, and a translucent glass goblet. Tiny glittering frost crystals, fallen silver petals, and a folded soft blanket cluster neatly near the curved bed rail. On the left, pale carved ice pillars shimmer faintly beside drifting blue drapes, while star-strewn night sky and distant snow peaks glow outside the panoramic arch on the right. Soft white lamp radiance contrasts gently with deep glacial blue moonlight as icy motes float through a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She reclines semi-upright among plump white down pillows, turning her head quietly to one side while her calm unhurried gaze follows gentle snow drifting past high window glass off-camera. Above her stretches a tall dark-framed lancet window glowing with swirling winter snowfall against deep indigo sky. Down at the lower left sits a glowing pale glass nightlight resting securely on a frosted wooden stand. Near the lower right edge piles plush white quilt fabric folded softly beside the bed post. Soft cool moonlight contrasts delicately against warm cream bedside glow, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "looking away",
-      "looking out window",
-      "down pillows",
-      "elevated bed",
-      "crystal tower",
-      "frosted windows",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "semi-reclining",
+      "leaning on pillows",
+      "head turned",
+      "serene expression",
+      "looking sideways",
+      "off-camera gaze",
+      "white pillows",
+      "folded quilt",
+      "lancet window",
       "falling snow",
-      "silver table",
-      "crystal lamp",
-      "spellbook",
-      "glass goblet",
-      "frost crystals",
-      "silver petals",
-      "folded blanket",
-      "ice pillars",
-      "blue drapes",
-      "starry sky",
-      "snow peaks",
-      "glacial moonlight",
-      "soft white glow",
-      "floating motes",
-      "winter night",
-      "serene fantasy",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "night sky",
+      "glass nightlight",
+      "wooden stand",
+      "tower bedchamber",
+      "night",
+      "winter mood",
+      "cool blue moonlight",
+      "warm cream lamp",
+      "indoors",
+      "pure atmosphere",
+      "quiet scene",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "peaceful night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -81,39 +84,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines among white down pillows on an elevated tower bed, looking away at snowflakes drifting past frosted lancet windows. A silver table holds a glowing crystal lamp, embossed spellbook, and glass goblet. Frost crystals, pale petals, and a folded blanket gather near the bed rail. Carved ice pillars glow beside blue drapes on the left, while snowy peaks shine under stars on the right. Soft lamp light meets glacial moonlight in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She rests quietly propped against plump white pillows, angling her face sideways toward soft snow swirling past tall tower glass in serene silence. Overhead, a narrow arched window glows cool blue against dark winter night. Below on the left sits a small warm glass lamp on a wooden nightstand, and on the right soft folded quilt fabric gathers beside the bed frame. Cool snowy indigo meets faint warm bedside light in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "silver bedside table with glowing crystal lamp",
+        "caption": "tall arched lancet window glowing with drifting night snow",
         "bbox": [
-          0.46,
-          0.68,
-          0.78,
-          0.9
-        ]
-      },
-      {
-        "caption": "tall frosted lancet window showing snowy peaks",
-        "bbox": [
-          0.1,
-          0.66,
-          0.48,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "carved ice pillar and flowing blue drape",
+        "caption": "pale glass nightlight resting securely on wooden stand",
         "bbox": [
-          0.1,
-          0.04,
-          0.78,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded white down quilt gathered beside carved bedpost",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

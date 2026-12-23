@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_lab_self_experiment",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2843,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eta_shadow_r18_lab_self_experiment",
     "characterId": "eta_shadow",
@@ -12,12 +12,12 @@
     "title": "埃塔 · 地下实验室的深夜记录",
     "category": "私密自持",
     "description": "《实验记录·第玖拾柒号：自体愉悦反应测定》。埃塔赤裸着躺在实验台上，白大褂垫在身下，双腿在无影灯下分开，指尖有条不紊地碾磨着自己，另一只手还举着秒表。她盯着天花板面无表情地读数：「心率一百三十二……分泌量，超出预期……结论——」笔尖顿了顿，「……暗影的智慧，果然什么都包括。」",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阴影庭园地下实验室·深夜",
     "action": "斜倚在宽大的实验台边缘，手持怀表与羽毛笔静静核对深夜观测数据",
     "timeOfDay": "深夜",
     "lighting": "shadowless surgical lamp over the lab table",
-    "camera": "high-angle oblique wide shot over the cluttered stone workbench, cool moonlight spilling across glassware while a warm desk lamp anchors her figure",
+    "camera": "竖幅微侧近景构图，沿实验台面纵线切入人物核对数据的安静身影，虚化上方吊架仪器与下方笔记墨瓶，营造深夜研究氛围",
     "mood": "平淡疯狂",
     "sceneTags": [
       "laboratory",
@@ -30,38 +30,38 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Late at night inside a secluded subterranean laboratory, she reclines sideways along a padded dark table framed by brass instruments and glass coils. One hand raises a ticking silver pocket stopwatch close to her narrowed, sleepy eyes while the other rests beside an open leather-bound ledger. Amber candlelight from a clamped swing lamp contrasts sharply with the cool cerulean glow pulsing inside tall liquid-filled cylinders behind her. Scattered parchment charts, calibrated vials, and chalk diagrams crowd the weathered slate desk below. The silent underground chamber hums faintly with clockwork energy, capturing her quiet, absorbed nocturnal focus.",
+    "promptProse": "She leans calmly sideways along the thick edge of a wide stone workbench, balancing an open brass pocket watch firmly in one palm while holding a feather quill gently near her notes and gazing downward quietly. Overhead hang dark iron instrument racks catching dim amber reflections beneath arched cellar masonry. At the lower left rests an open leather field journal weighted flat across the bench edge. Down at the lower right sits a faceted glass inkwell gleaming quietly beside scattered brass fittings. Warm desk lamp radiance contrasts smoothly against cool deep slate basement shadows, photographed from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "underground lab",
-      "midnight",
-      "reclining",
-      "laboratory table",
-      "brass stopwatch",
-      "glass flasks",
-      "reagent cylinders",
-      "glowing liquid",
-      "leather ledger",
-      "parchment charts",
-      "chalk diagrams",
-      "desk lamp",
-      "amber light",
-      "cool shadows",
-      "blue glow",
-      "vaulted stone",
-      "sleepy gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on table",
+      "holding pocket watch",
+      "holding quill",
+      "downcast gaze",
       "focused expression",
       "off-camera gaze",
-      "brass instruments",
-      "slate workbench",
-      "clockwork mood",
-      "high-angle",
-      "wide shot",
-      "quiet solitude",
-      "chiaroscuro",
-      "dramatic lighting",
-      "dark interior",
-      "mysterious atmosphere",
-      "anime illustration"
+      "stone workbench",
+      "iron ceiling racks",
+      "arched masonry",
+      "leather journal",
+      "glass inkwell",
+      "brass fittings",
+      "underground lab",
+      "midnight",
+      "warm lamplight",
+      "cool slate shadows",
+      "indoors",
+      "quiet research",
+      "late night",
+      "moody lighting",
+      "antique gear",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene scene"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -75,39 +75,39 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She leans back comfortably against the cushioned edge of a wide laboratory table during a quiet midnight experiment. Holding a small brass stopwatch up in the warm lamplight, she studies its moving second hand with drowsy concentration. Rows of glass flasks, glowing reagent tubes, and neatly stacked research journals stretch across the surrounding dark stone benches. Cool blue shadows pool in the vaulted stone corners while a single golden lamp carves soft highlights along her profile and fingers. The hushed subterranean study radiates mysterious calm and scholarly solitude.",
+    "animaCaption": "She rests diagonally against a broad stone laboratory table, cradling an open brass pocket watch securely in one hand while steadying a feather quill over silent notes with calm lowered eyes. Above her loom dark iron ceiling racks silhouetted against arched cellar stone. Below on the left lies a worn leather journal opened flat, while on the right stands a square glass ink bottle beside metal weights. Warm golden lamplight meets cool subterranean shadows in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.26,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "laboratory table",
+        "caption": "dark iron ceiling instrument rack under arched stone masonry",
         "bbox": [
-          0.48,
-          0.08,
-          0.94,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "brass stopwatch",
+        "caption": "open leather field journal lying flat on stone workbench",
         "bbox": [
-          0.3,
-          0.56,
-          0.42,
-          0.66
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "glowing cylinders",
+        "caption": "faceted glass ink bottle resting firmly on bench corner",
         "bbox": [
-          0.14,
-          0.72,
-          0.64,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

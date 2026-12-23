@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_winter_park_bench_thermos_tea_care",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2610,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "itsuwa_winter_park_bench_thermos_tea_care",
     "title": "五和 · 冬日雪园长椅的热茶斟注",
@@ -77,28 +77,28 @@
       {
         "caption": "brushed stainless thermos flask pouring steaming amber tea",
         "bbox": [
-          0.44,
-          0.5,
-          0.68,
-          0.72
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "snow-dusted weathered wooden park bench",
         "bbox": [
-          0.6,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "bare winter tree trunks dusted with fresh white snow",
         "bbox": [
-          0.02,
-          0.62,
-          0.58,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

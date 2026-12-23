@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_motorcycle_helmet",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2987,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoshiguma_arknights_motorcycle_helmet",
     "characterId": "hoshiguma_arknights",
@@ -73,28 +73,28 @@
       {
         "caption": "glossy dark motorcycle helmet with stickers",
         "bbox": [
-          0.46,
-          0.5,
-          0.72,
-          0.72
+          0.22,
+          0.67,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "corrugated steel garage bay door",
         "bbox": [
-          0.06,
-          0.03,
-          0.62,
-          0.28
+          0.22,
+          0.01,
+          0.59,
+          0.32
         ]
       },
       {
-        "caption": "coiled orange air hose and wrench",
+        "caption": "coiled orange air hose",
         "bbox": [
-          0.68,
-          0.68,
-          0.9,
-          0.9
+          0.61,
+          0.67,
+          0.97,
+          0.99
         ]
       }
     ]

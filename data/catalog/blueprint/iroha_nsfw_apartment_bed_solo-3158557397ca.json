@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_nsfw_apartment_bed_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 368,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iroha_nsfw_apartment_bed_solo",
     "title": "客房被褥间的深夜静思",
@@ -12,10 +12,10 @@
     "characterId": "isshiki_iroha",
     "description": "深夜安静的公寓客房内，她半倚在松软蓬松的棉被软枕间，怀中抱着浅色抱枕，低眸静看窗帘缝隙透入的微光。",
     "location": "深夜公寓安静客房床榻",
-    "action": "半倚在柔软棉被与抱枕间，侧首静看墙面柔和的夜灯倒影。",
+    "action": "半倚在柔软棉被与抱枕间，侧首静看墙面柔和的夜灯倒影",
     "timeOfDay": "深夜",
     "lighting": "走廊外微弱暖光从半掩门缝渗入，与窗外冷淡街灯在素白被褥上交织。",
-    "camera": "略高俯拍斜侧广角，柔和浅景深，宽画幅",
+    "camera": "竖构图侧面微俯拍柔和取景，上方纳入墙面光斑阴影，下方带出蓬松棉被与床沿层次",
     "mood": "安静、松软、微醺",
     "sceneTags": [
       "apartment",
@@ -25,40 +25,42 @@
       "hugging_pillow",
       "cowboy_shot"
     ],
-    "promptProse": "She reclines gently against stacked pale cushions on a snug apartment guest bed, looking down softly to the side while hugging a plump linen throw pillow against her chest. On a compact wooden bedside stool sit a round ceramic alarm clock, a glass of water, and a folded paper memo pad beside a small capped pen. A soft folded blanket drapes smoothly off the footboard near a stray charging cord and a pair of small glasses. On the left, pale wallpaper catches warm amber light spilling faintly around a slightly ajar doorway, while thin blue-gray curtains filter cool streetlamp glow through the window on the right. Soft warm doorway light contrasts with quiet slate shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "Half-reclining quietly among plump pillows and folded soft blankets, she rests one palm lightly across the bedding surface while turning her head softly aside off-camera to watch faint nightlight reflections ripple on the wall. Above her, matte plaster apartment wall surfaces softly cradle blurred amber light patches reaching up toward dim ceiling molding. Along the side edges, quiet shadowy curtains and minimal wood shelving blur softly into nocturnal serenity. Beneath her, gently creased cream cotton quilting folds over a sturdy pale timber bedframe corner. Warm amber nightlight glow contrasts calmly with cool slate midnight shadows pooling nearby in a vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "vertical composition",
+      "1girl",
+      "solo",
       "reclining",
-      "looking down",
-      "looking to the side",
-      "pale cushions",
-      "guest bed",
-      "linen throw pillow",
-      "wooden stool",
-      "alarm clock",
-      "glass of water",
-      "memo pad",
-      "capped pen",
-      "folded blanket",
-      "charging cord",
-      "eyeglasses",
-      "pale wallpaper",
-      "ajar doorway",
-      "sheer curtains",
-      "streetlamp glow",
-      "warm amber light",
-      "slate shadows",
-      "quiet apartment",
+      "soft pillows",
+      "head turned",
+      "quiet thought",
+      "hand on blanket",
+      "calm expression",
+      "off-camera gaze",
+      "guest room",
+      "cream cotton quilt",
+      "matte wall",
+      "timber bedframe",
+      "light reflection",
       "late night",
-      "soft bedding",
-      "calm stillness",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "quiet apartment",
+      "warm amber glow",
+      "cool slate shadow",
+      "warm-cool contrast",
+      "restful mood",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "intimate stillness",
+      "soft fabric",
+      "gentle lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -69,39 +71,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She reclines against pale cushions on a snug guest bed, looking down softly while cradling a linen throw pillow. A wooden stool holds a ceramic alarm clock, glass of water, memo pad, and pen. A folded blanket drapes off the bed near a charging cord. Pale walls catch warm light from an ajar door on the left, while curtains filter cool streetlamp glow on the right. Soft amber light meets quiet shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "In a quiet vertical night view, she reclines lightly against soft pillows with one hand resting on the folded blanket, turning her head sideways off-camera toward soft wall reflections. Overhead, matte plaster walls catch gentle amber spots fading into dim shadow. Along the lower frame rest creased cotton quilting and a pale timber bedframe corner. Warm nightlight glow balances cool midnight shadows under shallow depth of field. Soft diffused shadows and fine ambient grain preserve the quiet restful nocturnal mood.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden stool with alarm clock and water glass",
+        "caption": "matte bedroom plaster wall dappled with soft nightlight patches",
         "bbox": [
-          0.48,
-          0.68,
-          0.78,
-          0.9
-        ]
-      },
-      {
-        "caption": "ajar doorway spilling soft warm light",
-        "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.8,
-          0.22
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "window curtains glowing with cool streetlamp light",
+        "caption": "creased soft cream cotton quilting resting along bed edge",
         "bbox": [
-          0.1,
-          0.68,
-          0.46,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "pale natural timber bedframe corner beside dark flooring",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

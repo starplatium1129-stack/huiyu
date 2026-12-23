@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_stray_cat_shelter_gentle_smile",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1253,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "蹲在避雨纸箱前单手轻抚小花猫下巴，目光极尽温柔地注视着蜷缩的幼猫。",
     "camera": "低角度平视斜拍，贴近地面与小猫同高视角捕捉细腻互动",
@@ -74,28 +74,28 @@
       {
         "caption": "tiny calico kitten curled peacefully inside an open cardboard shelter box",
         "bbox": [
-          0.58,
-          0.56,
-          0.9,
-          0.86
+          0.61,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "clear folded umbrella leaning against the wet cedar fence slats",
         "bbox": [
-          0.26,
-          0.06,
-          0.84,
-          0.24
+          0.22,
+          0.01,
+          0.59,
+          0.26
         ]
       },
       {
         "caption": "shallow rain puddle reflecting warm sky light on dark flagstones",
         "bbox": [
-          0.76,
-          0.66,
-          0.96,
-          0.94
+          0.22,
+          0.64,
+          0.59,
+          0.99
         ]
       }
     ]

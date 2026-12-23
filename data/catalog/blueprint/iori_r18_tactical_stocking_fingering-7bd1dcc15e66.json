@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_r18_tactical_stocking_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 937,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "紧贴集装箱铁壁蹲伏，一手轻按冰冷金属墙面稳住身形，偏头警觉望向通道深处",
     "adult": true,
@@ -81,7 +81,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "dented aluminum supply crate and coiled cable",
+        "caption": "dented aluminum supply crate",
         "bbox": [
           0.7,
           0.06,

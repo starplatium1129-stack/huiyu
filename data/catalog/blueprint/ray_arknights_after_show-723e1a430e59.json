@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_after_show",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2915,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ray_arknights_after_show",
     "characterId": "ray_arknights",
@@ -79,10 +79,10 @@
       {
         "caption": "curled printed sheet music papers scattered with bright glossy guitar picks",
         "bbox": [
-          0.64,
-          0.36,
-          0.86,
-          0.64
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
@@ -90,16 +90,16 @@
         "bbox": [
           0.16,
           0.68,
-          0.78,
-          0.88
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "rows of empty dark theater seats receding into soft shadowed gloom",
         "bbox": [
-          0.4,
-          0.04,
-          0.88,
+          0.57,
+          0.01,
+          0.97,
           0.28
         ]
       }

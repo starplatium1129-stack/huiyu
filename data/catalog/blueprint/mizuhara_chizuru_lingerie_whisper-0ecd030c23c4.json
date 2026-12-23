@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mizuhara_chizuru_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3389,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mizuhara_chizuru_lingerie_whisper",
     "characterId": "mizuhara_chizuru",
     "title": "水原千鹤 · 暮色阳台的真挚侧颜",
     "category": "私密内衣",
-    "action": "轻倚在阳台金属栏杆与隔板旁，一手拢起刚干爽的长发，另一手指尖拈着发夹，偏头望向隔壁阳台方向",
+    "action": "轻倚在阳台金属栏杆与隔板旁，一手拢起刚干爽的长发，另一手指尖轻抚鬓边发丝，偏头望向隔壁阳台方向。",
     "location": "黄昏橙金余晖中的相连公寓阳台",
     "timeOfDay": "黄昏收衣服的私密时刻",
     "lighting": "温暖低垂的橘金落日横扫阳台与晾衣杆，将墙面与栏杆染作蜂蜜般柔暖",
-    "camera": "略微侧后的四分之三角度广角，前景晾晒织物虚化营造生活私密感",
+    "camera": "竖构图略微侧后四分之三角度，前景柔和虚化营造暮色生活私密感",
     "mood": "温柔、松弛、卸下营业感后的真实动人",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄昏收衣时的相连公寓阳台被夕阳染上橙金暖晕，她轻倚在隔断护栏边，单手拢起乌黑长发指尖轻拈发夹，转头望向隔壁阳台，神色真挚动人。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,38 +36,40 @@
       "medium_close_up"
     ],
     "promptTokens": [
-      "leaning against partition",
-      "clipping hair",
+      "1girl",
+      "solo",
+      "leaning on railing",
+      "touching hair",
       "looking to the side",
+      "earnest expression",
       "apartment balcony",
-      "drying pole",
-      "billowing white sheets",
-      "laundry basket",
-      "folded linens",
-      "potted geraniums",
-      "wooden clothespins",
-      "ceramic saucer",
-      "small hand mirror",
-      "concrete ledge",
-      "metal railing",
-      "neighboring terrace",
-      "urban apartment blocks",
-      "amber haze",
-      "rosy dusk sky",
-      "golden hour sunlight",
-      "warm rim light",
-      "soft shadows",
-      "gentle breeze",
-      "everyday intimacy",
-      "three-quarter view",
-      "candid wide shot",
-      "warm depth of field",
-      "natural tone",
-      "photo background"
+      "dusk twilight",
+      "orange sunset clouds",
+      "lavender sky",
+      "concrete eaves",
+      "metal balcony railing",
+      "frosted partition panel",
+      "white wall tiles",
+      "potted green herb",
+      "sliding glass track",
+      "concrete balcony floor",
+      "golden dusk light",
+      "cool violet shadows",
+      "intimate everyday mood",
+      "vertical composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "warm highlights",
+      "soft bokeh",
+      "breezy evening",
+      "natural realism",
+      "calm moment"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans softly beside the narrow balcony partition at golden hour, sweeping dry dark hair behind one ear with a slender clip while looking to the side toward the neighboring terrace. A plastic laundry basket filled with folded white linens rests on the concrete ledge beside two potted geraniums. Scattered wooden clothespins, a damp ceramic saucer, and a small hand mirror sit along the railing shelf. On the left, clean billowing white sheets hang gently across the warm sunlit drying pole; on the right, distant urban apartment blocks fade into soft amber haze beneath a rosy dusk sky. Luminous sunset rays skim across fluttering fabrics and stray hair strands in a candid three-quarter wide shot with warm depth of field.",
-    "animaCaption": "She leans beside the balcony partition at dusk, sweeping dry hair behind one ear with a clip while looking to the side toward the next terrace. A laundry basket of folded linens sits beside potted geraniums. Wooden clothespins, a damp saucer, and a small mirror rest along the shelf. White sheets flutter on the drying pole on the left, while urban apartments fade into amber haze on the right. Sunset rays warm the drifting fabric in a candid three-quarter wide shot with depth of field.",
+    "promptProse": "She leans lightly against the painted metal balcony railing beside the frosted partition panel, gathering her loose hair softly with one hand while brushing stray wisps gently back with her other fingertips as she glances toward the neighboring balcony. High above, warm amber twilight clouds drift across a soft lavender sky framed by apartment concrete eaves and narrow utility pipes. Down the left side, textured white ceramic wall tiles reflect golden sunset light above a potted herb cluster perched quietly near the doorway frame. At the bottom edge, clean gray concrete balcony flooring glows with oblique sunset stripes leading calmly toward the sliding glass door track. Golden dusk warmth contrasts gracefully with cool violet evening shadows, captured in a vertical candid perspective with soft natural depth and shallow depth of field.",
+    "animaCaption": "During golden hour on a quiet apartment balcony, she rests against the metal railing brushing her loose hair gently aside while looking thoughtfully toward the adjoining terrace. Warm apricot clouds stretch across the pale twilight sky beneath upper concrete eaves. To the left, tiled apartment siding and a potted green herb sit cleanly above the sunlit gray concrete deck. Rich sunset warmth balances cool lavender evening tones in a vertical candid frame with shallow depth of field.",
     "nsfwTokens": [
       "orange silk slip dress",
       "terracotta nightgown",
@@ -80,37 +82,46 @@
     "nsfwProse": "She wears an understated terracotta-orange silk slip dress with fine accordion pleats across the bust, beige lace trim, and delicate spaghetti straps.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.35,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "white sheets billowing along sunlit balcony drying pole",
+        "caption": "warm orange twilight clouds beneath concrete balcony eaves",
         "bbox": [
-          0.06,
-          0.04,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "textured white ceramic apartment wall tiles glowing amber",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
           0.28
         ]
       },
       {
-        "caption": "plastic laundry basket holding folded white linens",
+        "caption": "terracotta potted green herb beside sliding door frame",
         "bbox": [
-          0.64,
-          0.12,
-          0.9,
-          0.34
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "potted geraniums beside sunlit railing shelf",
+        "caption": "gray concrete balcony floor striped with oblique sunset",
         "bbox": [
-          0.58,
-          0.7,
           0.88,
-          0.92
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

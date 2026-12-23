@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_library_tiptoe_bookshelf_help",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2281,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "komari_library_tiptoe_bookshelf_help",
     "characterId": "komari_chika",
@@ -12,82 +12,96 @@
     "title": "小鞠知花 · 图书馆书架间微光",
     "category": "校园日常",
     "description": "安静狭长的木质图书馆书架通道内，她踩着低矮木脚凳微微仰头，低声望向高处排列整齐的旧书书脊。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "高耸木质书架夹道的安静图书馆过道",
-    "action": "安静坐在过道低矮木脚凳上，轻抚书脊侧头望向高处书格",
+    "action": "安静坐在过道低矮木脚凳上，轻抚书脊侧头望向高处书格。",
     "timeOfDay": "afternoon",
     "lighting": "柔和午后天光自走廊高窗洒入，木架之间明暗层次温柔",
-    "camera": "略低斜侧广角，两侧高架形成引导透视",
+    "camera": "略低斜侧竖屏构图，两侧高架形成垂直引导透视。",
     "mood": "腼腆宁静",
-    "promptProse": "She perches carefully on a small wooden library step stool inside a narrow aisle framed by towering bookshelves, looking up sideways toward a neat row of cloth-bound novels resting just overhead. On the aged wooden parquet floor sit two stacked hardcovers, a scuffed brass bookend, and a small cream canvas notebook opened halfway beside her stool. Quiet library clutter includes colorful call-number sticker tabs peeking out unevenly, tiny dust motes suspended in a warm sunbeam, and a slightly crooked paper bookmark resting on the ledge. Dense rows of timber shelves climb steeply along the left edge, while sunlit frosted corridor windows illuminate distant aisle arches across the right background. Golden afternoon rays balance soft cool shelf shadows as subtle breeze flutters one hanging aisle placard, captured in a slightly low three-quarter candid wide shot with cozy depth of field.",
+    "promptProse": "She sits quietly on a low wooden step stool between towering shelves, resting her fingertips lightly against a book spine while tilting her head upward toward the upper rows. High overhead, a recessed ceiling fixture glows steadily above the dark timber rafters lining the silent aisle. Flanking her left side, a tall oak bookcase rises packed with clothbound volumes labeled in faded ink. Opposite on the right, a parallel shelving column rises with thick encyclopedias while polished parquet planks gleam softly along the lower floor. Warm ceiling amber softens cool shadowed shelf recesses in a slightly low vertical candid framing with delicate shallow depth of field.",
     "promptTokens": [
-      "perching on stool",
-      "looking away",
-      "narrow library aisle",
-      "wooden step stool",
-      "towering bookshelves",
-      "cloth-bound novels",
-      "stacked hardcovers",
-      "brass bookend",
-      "canvas notebook",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "library",
+      "aisle",
+      "bookshelf",
+      "tall shelves",
+      "wooden stool",
+      "sitting",
+      "touching book",
+      "looking up",
+      "tilted head",
+      "quiet",
+      "ceiling light",
+      "hardcover books",
+      "encyclopedias",
       "parquet floor",
-      "call-number tabs",
-      "paper bookmark",
-      "dust motes",
-      "sunbeam shaft",
-      "frosted corridor windows",
-      "distant arches",
-      "hanging aisle sign",
-      "golden afternoon rays",
-      "cool timber shadows",
-      "warm cozy contrast",
-      "slightly low three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "shy peaceful mood",
-      "photo background"
+      "soft reflection",
+      "oak wood",
+      "warm light",
+      "cool shadows",
+      "low angle",
+      "vertical depth",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "daytime"
     ],
     "negativeTokens": [
       "duplicate person",
       "multiple girls"
     ],
-    "animaCaption": "She perches on a wooden step stool in a narrow library aisle, looking up sideways at high cloth-bound novels. Stacked hardcovers, a brass bookend, and an open canvas notebook rest neatly along the foreground parquet floor. Call-number tabs, suspended dust motes, and a crooked bookmark enrich the lived-in study aisle. Towering timber shelves line the left wall, while bright corridor windows illuminate arches in the right background. Golden afternoon rays meet cool shelf shadows in a slightly low three-quarter candid wide shot.",
+    "animaCaption": "She sits on a low wooden stool in a quiet library aisle, touching a book spine while glancing upward toward higher shelves. Overhead, soft recessed ceiling lights illuminate tall oak timber. On both sides, dense wooden bookcases frame the narrow polished parquet walkway below. Warm indoor amber blends with cool shelf shadows in a slightly low vertical candid perspective with shallow depth of field. Quiet symmetry along the towering shelves draws the eye gently upward into the dimly illuminated ceiling rafters.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering wooden bookshelves tightly packed with old books",
+        "caption": "recessed ceiling lamp glowing above tall oak bookshelves",
         "bbox": [
-          0.04,
-          0.02,
-          0.84,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "stacked hardcover books and brass bookend on parquet floor",
+        "caption": "tall oak bookcase lined with clothbound library volumes",
         "bbox": [
-          0.68,
-          0.44,
-          0.94,
-          0.78
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "sunlit frosted windows closing the distant right aisle",
+        "caption": "parallel wooden shelving column filled with thick encyclopedias",
         "bbox": [
-          0.08,
-          0.7,
-          0.56,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished parquet aisle floor reflecting soft overhead light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_sfw_b6_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1566,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "raphtalia_sfw_b6_04",
     "title": "拉芙塔莉雅 · 边境小镇的白誓约",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_bridal",
     "description": "旅途暂歇，她换上简洁的象牙白婚纱，浣熊耳朵紧张地竖起，双手捧着野花束走过彩窗下的长椅；尾巴小心收在裙后，听见钟声时终于露出可靠又羞涩的笑。",
     "location": "边境小镇石砌小礼拜堂彩绘窗前",
-    "action": "安静跪坐在彩绘玻璃洒落柔光的石砌教堂木椅前，双手轻捧纯白野花束低眉回眸，耳朵微竖露出可靠温柔浅笑",
+    "action": "安静跪坐在彩绘玻璃洒落柔光的石砌教堂木椅前，双手轻捧纯白野花束低眉回眸，露出可靠温柔浅笑",
     "timeOfDay": "午后",
     "lighting": "warm afternoon rays through stained glass",
-    "camera": "warm intimate afternoon chapel shot framed by rough carved stone arches and wildflower hues",
+    "camera": "温暖柔和的竖屏抓拍，石砌尖拱与彩绘玻璃映出花束柔光，浅景深",
     "mood": "旅途后的可靠幸福",
     "sceneTags": [
       "wedding_dress",
@@ -30,38 +30,41 @@
       "blush",
       "walking"
     ],
-    "promptProse": "She kneels gently beside a worn wooden pew inside a humble stone chapel tucked beside a quiet frontier town bathed in mellow afternoon sunshine. Both hands cradle a simple hand-tied bouquet of fresh white daisies and pale blue wildflowers freshly gathered from surrounding meadows. With rounded ears perked attentively and fluffy tail curled neatly behind her on the flagstones, she glances sideways with a steady, trustworthy shy smile glowing in warm amber light. Thick rough-hewn limestone walls, slender rustic stained glass windows, and tiny brass taper holders bring heartfelt modest warmth to the peaceful chamber. Clean soft sunlight highlights floating dust motes, framing sincere affection and comforting frontier charm.",
+    "promptProse": "She kneels quietly before a weathered oak pew cradling a bouquet of white wildflowers in both hands while offering a gentle smiling glance away toward stained glass light. High above her, towering carved limestone arches enclose glowing arched stained-glass panes pouring tinted afternoon rays downward. Along the left edge, cool weathered ashlar masonry rises cleanly past iron wall candle sconces. To the right, smooth aged oak pew ends reflect warm golden dust drifting quietly across the chapel aisle. Radiant afternoon stained glass balances cool stone shade in an uplifting vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "stone frontier chapel",
-      "rough limestone walls",
-      "worn wooden pew",
-      "kneeling gently",
-      "wildflower bouquet",
-      "white meadow daisies",
-      "stained glass window",
-      "mellow afternoon light",
-      "perked animal ears",
-      "fluffy curved tail",
-      "trustworthy shy smile",
-      "sideways warm gaze",
-      "amber sunlight shafts",
-      "floating dust motes",
-      "flagstone floor",
-      "beeswax taper candles",
-      "rustic wooden rafters",
-      "colored light patches",
-      "modest heartfelt charm",
-      "humble sanctuary",
-      "sincere warmth",
-      "warm natural palette",
-      "soft background blur",
-      "quiet devotion",
-      "tactile stone texture",
-      "peaceful atmosphere",
-      "gentle rim light"
+      "1girl",
+      "solo",
+      "kneeling",
+      "holding flowers",
+      "wildflowers",
+      "white flowers",
+      "gentle smile",
+      "looking away",
+      "chapel",
+      "church",
+      "stained glass",
+      "stone arch",
+      "pew",
+      "wooden bench",
+      "limestone",
+      "sunlight",
+      "afternoon",
+      "dust motes",
+      "candle sconce",
+      "peaceful",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "sacred",
+      "quiet",
+      "shallow depth of field",
+      "natural light",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -73,39 +76,48 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Inside a charming stone frontier chapel lit by mellow afternoon light, she kneels quietly beside a rustic carved wooden pew. Holding a fresh hand-tied bouquet of white meadow wildflowers gently against her chest, she offers a heartfelt reliable smile tinted softly with modest shyness. Her perked ears and neatly curled tail rest smoothly against warm sunlit flagstones patterned by gentle colored glass reflections. Rough masonry arches, simple wooden rafters, and flickering beeswax candles fill the serene humble interior. Warm balanced framing captures genuine devotion, tactile rustic simplicity, and peaceful golden calm.",
+    "animaCaption": "She kneels serenely against the wooden chapel bench holding crisp white wildflowers with a warm gentle smile angled aside. Tall carved stone arches frame glowing stained-glass windows high above the secluded stone sanctuary. Cool gray masonry borders the left side while worn oak pew ends catch golden light on the right. Polished flagstone flooring anchors the bottom frame in a tender vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.89,
-      0.67
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "hand-tied bouquet of white daisies and pale wildflowers",
+        "caption": "tall arched stained-glass chapel window glowing in warm sunlight",
         "bbox": [
-          0.48,
-          0.39,
-          0.66,
-          0.59
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "worn carved wooden chapel pew along sunlit flagstones",
+        "caption": "cool carved limestone chapel wall beside an iron sconce",
         "bbox": [
-          0.58,
-          0.04,
-          0.94,
-          0.34
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "rustic stained glass window glowing warmly in stone arch",
+        "caption": "aged polished oak church pew end catching golden rays",
         "bbox": [
-          0.06,
-          0.68,
-          0.56,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered stone chapel flagstone floor washed in soft color",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

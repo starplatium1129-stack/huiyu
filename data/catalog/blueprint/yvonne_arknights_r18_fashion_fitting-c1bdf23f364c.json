@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_fashion_fitting",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 744,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在试衣间丝绒圆凳上，对着落地全身镜低头仔细挑选摆放整齐的耳饰与手袋",
     "adult": true,
@@ -98,7 +98,7 @@
         ]
       },
       {
-        "caption": "marble side table holding leather handbag and calla lily vase",
+        "caption": "marble side table holding leather handbag",
         "bbox": [
           0.42,
           0.04,

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3392,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-07T07:35:00.000000000+00:00",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
     "id": "nakano_itsuki_lingerie_whisper",
     "characterId": "nakano_itsuki",
-    "title": "中野五月 · 午夜厨房的肉包秘辛",
+    "title": "中野五月 · 午夜厨房的小点心秘密",
     "category": "私密内衣",
-    "action": "坐在餐椅上，手里还捏着半个小肉包，嘴里塞得鼓鼓囊囊像仓鼠，面对突然开灯的家教，红透耳根慌乱咽下。",
-    "location": "中野家宽敞明亮的现代开放式厨房，蒸锅上方正冒着最后一缕香甜水汽",
+    "action": "凌晨一点，她坐在餐椅上双手捧着温热的白色小肉包，脸颊鼓鼓囊囊泛着红晕，眼神慌张地偏望厨房门口",
+    "location": "凌晨亮着柔和暖灯的现代开放式厨房餐桌旁",
     "timeOfDay": "凌晨一点的秘密能量补充时刻",
     "lighting": "突兀按开的厨房顶灯白光，照亮了餐桌上的蒸笼与少女通红的双颊",
-    "camera": "front view, eye level, close-up",
+    "camera": "竖构图平视近距侧拍，暖黄台灯与冷蓝夜窗形成鲜明反差，浅景深，电影景深",
     "mood": "五妹特有的贪吃反差萌与认真被撞破时的极致羞涩",
     "adult": true,
     "sampleRating": "R15",
@@ -22,13 +22,15 @@
     "adultArtistHint": "",
     "description": "中野家宽敞明亮的现代开放式厨房，蒸锅上方正冒着最后一缕香甜水汽。坐在餐椅上，手里还捏着半个小肉包，嘴里塞得鼓鼓囊囊像仓鼠，面对突然开灯的家教，红透耳根慌乱咽下。 她微微抬眸轻语——“上、上杉同学？！我绝对没有半夜偷吃夜宵！这只是……夜间脑力消耗的必要能量补充！”",
     "outfitId": "ruffled_cotton_nightgown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
     "sceneTags": [
       "kitchen",
       "counter",
+      "morning",
+      "sunlight",
       "dim_lighting",
       "sitting",
       "close_up",
@@ -36,24 +38,41 @@
       "front_view"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "dining chair",
-      "eating",
-      "holding meat bun",
+      "holding food",
+      "steamed bun",
       "puffed cheeks",
+      "blush",
       "surprised",
-      "heavy blush",
-      "modern kitchen",
-      "steamer pot",
-      "overhead white light",
+      "looking away",
       "night",
-      "front view",
-      "eye level",
-      "close-up"
+      "indoors",
+      "kitchen",
+      "dining chair",
+      "countertop",
+      "pendant lamp",
+      "bamboo steamer",
+      "steam",
+      "glass of milk",
+      "cork coaster",
+      "warm light",
+      "cool shadows",
+      "dim lighting",
+      "cute",
+      "candid",
+      "shallow depth of field",
+      "cozy",
+      "late night",
+      "natural grain",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Caught red-handed at the dining table of a bright modern kitchen at one in the morning, Itsuki Nakano sits in a scarlet-red cotton button-front camisole nightdress with tiny gold star embroidery. Holding half a warm meat bun with puffed cheeks and wide, violently blushing eyes, she freezes beneath the sudden overhead white kitchen lamp.",
-    "animaCaption": "Caught at the midnight kitchen table in a scarlet star-embroidered cotton button-front camisole slip, she freezes mid-bite with a steamed meat bun in hand, cheeks stuffed and blushing crimson. Sudden bright overhead kitchen light exposes the steaming pot behind her.",
+    "promptProse": "She sits upright on the cushioned dining chair holding a warm fluffy steamed bun in both hands, her cheeks puffed slightly as her flushed gaze flicks nervously toward the side doorway. High overhead, a minimalist matte pendant lamp casts a soft circular amber glow down over the darkened kitchen ceiling. Near the lower left corner, a round bamboo steamer sits on the counter corner releasing a single faint wisp of curling white steam. To the lower right, a plain clear glass filled with warm milk rests squarely on a round cork coaster atop smooth stone. Warm kitchen illumination contrasts cool midnight window shadows in a playful candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits on a kitchen chair late at night, holding a warm steamed bun between both hands with puffed cheeks and a surprised glance toward the doorway. Above her hangs a simple matte pendant lamp spreading warm golden light across the upper counter. In the lower corners, a bamboo steamer trails thin vapor on the left while a glass of milk rests on a cork coaster on the right. Warm amber lighting contrasts cool night shadows in a candid vertical photograph with shallow depth of field.",
     "nsfwTokens": [
       "red cotton camisole",
       "buttoned nightgown",
@@ -63,6 +82,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a cozy scarlet-red cotton button-front camisole nightdress embroidered with tiny golden stars along the neckline and fastened with pearl buttons.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimalist matte pendant lamp glowing softly above the counter",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic bamboo steamer releasing a thin wisp of white steam",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glass cup of warm milk resting squarely on a cork coaster",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

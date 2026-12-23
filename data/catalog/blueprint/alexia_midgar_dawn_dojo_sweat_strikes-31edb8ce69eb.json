@@ -1,45 +1,58 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_dawn_dojo_sweat_strikes",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2540,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alexia_midgar_dawn_dojo_sweat_strikes",
-    "title": "阿蕾克希亚 · 剑道馆长椅的递水温情",
+    "title": "阿蕾克希亚 · 剑道馆长椅的晨间休憩",
     "category": "剑道切磋",
     "outfitId": "fencing_training_gear",
     "description": "晨曦洒满整洁的道场木地板。练习间隙，阿蕾克希亚坐在道场长椅上，单手拿着白色毛巾擦拭微汗的白皙侧颈，另一手有些害羞地递过一瓶冰镇矿泉水。",
-    "location": "peaceful sunlit wooden dojo training hall with bench",
-    "action": "坐在道场长椅上，单手拿着白色毛巾擦拭微汗的白皙侧颈，另一手有些害羞地递过一瓶冰镇矿泉水",
+    "location": "清晨阳光通透的木质剑道馆休息长椅旁",
+    "action": "端坐在光亮木质长椅上，左手自然搭在身旁木凳面，右手轻握一瓶放在膝畔的冰镇矿泉水瓶身，目光安静偏望窗外晨光",
     "timeOfDay": "morning",
     "lighting": "clear morning sunlight streaming horizontally through wide paper shoji windows",
-    "camera": "slightly high three-quarter bench-side angle in sunlit morning dojo, handing water bottle forward, cowboy shot",
+    "camera": "横构图平视柔和取景，清晨浅金日光洒在光洁杉木地板上",
     "mood": "浪漫温存",
-    "promptProse": "Viewed from a warm, slightly elevated three-quarter angle beside the wooden dojo bench after dawn practice, Alexia Midgar dabs sweat with her towel while shyly extending a chilled water bottle in slanted morning sunbeams.",
+    "promptProse": "She sits relaxed on a polished timber bench along the wall of a sunlit training hall, resting one hand steadily against the cool bottle of clear water resting beside her thigh while gazing quietly off-camera toward the morning light. Gleaming wide cedar floorboards stretch horizontally across the uncluttered dojo interior, catching crisp long reflections from open sliding screens. Unpainted pale timber pillars and horizontal wall paneling create clean, disciplined architectural lines behind her seat. A rack of smooth wooden practice swords rests far down the side wall out of focus. Warm golden dawn sunlight contrasts crisply with cool pale blue morning shadows, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dojo",
-      "wooden floor",
-      "wooden bench",
       "sitting",
-      "towel around neck",
-      "wiping sweat",
-      "handing over cold water bottle",
-      "flushed face",
-      "shy smile",
-      "morning sunbeams",
-      "window light",
-      "slightly high angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "wooden bench",
+      "water bottle",
+      "relaxed pose",
+      "looking away",
+      "off-camera gaze",
+      "calm expression",
+      "dojo",
+      "cedar floor",
+      "timber pillar",
+      "sliding door",
+      "morning",
+      "dawn",
+      "sunlight",
+      "indoor",
+      "clean interior",
+      "practice swords",
+      "minimalist",
+      "warm dawn light",
+      "cool blue shadows",
+      "lighting contrast",
+      "reflections",
+      "wood grain",
+      "candid",
+      "peaceful",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "animaCaption": "Viewed from a warm slightly elevated three-quarter angle beside the dojo bench, she wipes sweat with her towel and shyly hands over a cold water bottle in morning sunbeams.",
+    "animaCaption": "Seated calmly on a smooth timber bench inside a quiet dojo, she steadies a clear water bottle resting on the bench beside her while glancing peacefully off-camera toward the open garden. Wide polished cedar floorboards reflect bright stripes of morning sunlight entering through open sliding doors. Clean pale timber pillars and a distant rack of wooden practice swords line the airy room. Warm dawn light balances cool morning shadows across the wood grain, photographed candidly with shallow depth of field.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -56,6 +69,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall open sliding timber garden screen",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a neat rack holding smooth wooden practice swords",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a folded white cotton hand towel resting on a bench",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

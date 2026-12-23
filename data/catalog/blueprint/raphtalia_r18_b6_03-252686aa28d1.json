@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_r18_b6_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1575,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "raphtalia_r18_b6_03",
     "title": "拉芙塔莉雅 · 武器店木桌的午后整备",
@@ -15,7 +15,7 @@
     "action": "双手轻撑橡木工作台边缘，微俯身子侧首望向墙面木架上的保养油壶与羊皮图纸",
     "timeOfDay": "afternoon",
     "lighting": "午后斜阳从木格高窗透入，照亮桌面金属部件与空气中浮动的木屑",
-    "camera": "斜侧角低景深抓拍，前景油布与金属搭扣自然虚化",
+    "camera": "斜侧角低景深竖屏抓拍，前景油布与金属搭扣自然虚化，浅景深",
     "mood": "朴实专注、温暖奇幻",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,41 +30,41 @@
       "clothes_pull",
       "animal_ears"
     ],
-    "promptProse": "Leaning forward with both palms braced firmly on the scarred oak fitting table, she turns her head slightly sideways to inspect a pinned parchment schematic hanging across the timber wall. A neat canvas tool roll spreads open on the tabletop beside a small brass oil can, coiled copper wire, and a smooth whetstone soaking in a shallow bowl. Workshop clutter includes scattered wooden pegs, a tiny ink-stained measuring tape, and a small iron lantern resting unlit near the corner. To the left, bright amber daylight pours cleanly through high slatted shop windows, while racks of wooden practice poles and hanging pouches recede quietly into shadow along the right background. Warm sunlit grain contrasts with rich cedar shadows as fine dust drifts slowly in a candid angled shot.",
+    "promptProse": "She leans gently forward bracing both palms along the oak workbench edge, turning her head calmly toward shelves holding oil jars and rolled parchment diagrams. High overhead, rustic cedar rafters cross aged plaster walls bathed in soft amber afternoon sunbeams. Along the left side, sturdy timber wall racks display small glass maintenance oil bottles beside hanging leather work straps. Across the lower foreground, a broad scratched oak bench surface holds folded oiled canvas beside polished brass clasps. Warm golden workshop light balances cool timber shadows in a natural vertical perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "rustic weapon shop room",
-      "leaning hands on oak table",
-      "off-camera gaze",
-      "inspecting wall schematic",
-      "scarred oak workbench",
-      "pinned parchment schematic",
-      "open canvas tool roll",
-      "brass oil can",
-      "coiled copper wire",
-      "soaking whetstone bowl",
-      "wooden pegs",
-      "measuring tape",
-      "unlit iron lantern",
-      "slatted wooden high windows",
-      "racks of wooden poles",
-      "timber interior walls",
-      "warm afternoon sunbeams",
-      "floating dust motes",
-      "rich cedar shadows",
-      "warm-dark contrast",
-      "focused craftsman mood",
-      "cozy fantasy atmosphere",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "leaning",
+      "workbench",
+      "looking away",
+      "wooden table",
+      "workshop",
+      "blacksmith",
+      "oil bottle",
+      "parchment",
+      "scroll",
+      "wooden shelf",
+      "brass clasp",
+      "oiled cloth",
+      "afternoon",
+      "sunbeams",
+      "warm light",
+      "cool shadows",
+      "rustic",
+      "indoor",
+      "timber beams",
+      "quiet",
+      "focused",
+      "natural light",
       "shallow depth of field",
-      "authentic workshop clutter",
-      "weathered wood grain",
-      "tactile metallic details",
-      "quiet afternoon light",
-      "indoors",
-      "afternoon"
+      "candid",
+      "craft room",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -77,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans forward with both hands braced on a scarred oak table inside the quiet shop room, turning her head sideways to inspect a hanging parchment schematic. An open canvas tool roll sits beside a brass oil can, coiled copper wire, and a soaking whetstone. Wooden pegs, a measuring tape, and an unlit iron lantern add authentic workshop clutter. Afternoon daylight spills through high slatted windows on the left while wooden racks recede softly into deep shadows along the right background. Warm sunlight highlights drifting dust motes against dark cedar walls in a candid angled frame.",
+    "animaCaption": "She braces lightly against the worn oak table gazing sideways toward neatly arranged oil bottles and parchment scrolls. Dark rustic roof beams span overhead across warm plaster walls inside the quiet craft alcove. Timber wall racks crowd the left edge with glass maintenance jars while oiled canvas spreads across the lower bench edge. Honeyed afternoon light softens cool interior wood shadows in a calm vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open canvas tool roll, brass oil can, and soaking whetstone on oak table",
+        "caption": "rustic dark cedar ceiling beams lit softly by afternoon sun",
         "bbox": [
-          0.56,
-          0.5,
-          0.88,
-          0.84
-        ]
-      },
-      {
-        "caption": "pinned parchment schematic diagram hanging against dark timber shop wall",
-        "bbox": [
-          0.08,
-          0.66,
-          0.48,
-          0.94
-        ]
-      },
-      {
-        "caption": "warm afternoon sunbeams streaming through high slatted wooden windows",
-        "bbox": [
-          0.05,
+          0.01,
           0.03,
-          0.52,
-          0.26
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sturdy timber wall shelf holding small glass oil bottles",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "rolled tan parchment blueprints resting on a wooden peg",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "scratched solid oak workbench edge covered by oiled canvas",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

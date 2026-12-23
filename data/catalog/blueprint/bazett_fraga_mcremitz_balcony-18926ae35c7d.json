@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_balcony",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2405,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_balcony",
     "characterId": "bazett_fraga_mcremitz",
@@ -16,78 +16,88 @@
     "action": "屈膝蹲在阳台的陶土盆栽旁，低头认真给绿植浇水",
     "timeOfDay": "morning",
     "lighting": "清爽柔和的金色晨光穿过护栏缝隙，在水珠与叶片上折射出通透微光",
-    "camera": "略高角度四分之三宽幅构图，自然呈现阳台植物与远景",
+    "camera": "竖构图微俯斜侧，展现纵向阳光栏杆与地面盆栽",
     "mood": "平静、踏实而富有晨间生活气息",
-    "promptProse": "She crouches carefully beside a tidy row of weathered terracotta plant pots along a sunny apartment balcony ledge, looking down intently as she tilts a matte green watering can until the dark soil turns evenly damp. Fresh basil, trailing ivy, and small leafy geraniums thrive across wooden plant stands beside a pair of small steel pruning shears. Everyday balcony clutter includes a folded linen cloth resting on a metal stool, scattered dry soil pellets, and glistening water puddles forming under ceramic saucers. To the left, clear sliding balcony doors reflect soft kitchen morning light; to the right, painted iron railings frame bright neighboring rooftops beneath pale blue dawn skies. Warm crisp morning sunlight contrasts cleanly with cool tiled floor shadows as tiny water drops shimmer on green leaves, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "Crouching beside a cluster of clay planters on the terrace floor, she steadies a steel watering can with both hands and pours a thin arc of water onto dark soil, her focused gaze angled downward at the leaves. Above her, brushed aluminum balcony railing bars frame bright morning sky and distant pastel apartment facades. Along the left edge, a tall weathered terracotta column planter rises vertically filled with trailing green ivy vines. Along the right edge, clean white frosted balcony privacy glass reflects golden slanted sunlight across its matte surface. Along the bottom, damp speckled concrete patio tiles gleam around fallen leaf droplets; crisp morning sun meets cool shaded masonry under shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "crouching",
+      "balcony",
+      "watering plants",
+      "watering can",
       "looking down",
-      "off-camera gaze",
-      "apartment balcony",
-      "terracotta pots",
-      "green watering can",
-      "damp soil",
-      "fresh basil",
-      "trailing ivy",
-      "geraniums",
-      "wooden plant stand",
-      "pruning shears",
-      "folded linen cloth",
-      "metal stool",
-      "ceramic saucers",
+      "focused",
+      "morning",
+      "sunlight",
+      "terracotta planter",
+      "green ivy",
+      "frosted glass",
+      "aluminum railing",
+      "concrete tile",
       "water droplets",
-      "sliding glass doors",
-      "iron railings",
-      "neighboring rooftops",
-      "pale blue sky",
-      "morning sunlight",
-      "cool tile shadow",
-      "sparkling water",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "apartment terrace",
+      "warm sunlight",
+      "cool shadows",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "slice of life",
+      "detailed plants"
     ],
-    "animaCaption": "She crouches beside a row of terracotta pots on a sunny apartment balcony, looking down while pouring water from a matte green can. Basil, trailing ivy, and leafy geraniums fill wooden stands beside steel pruning shears. A folded linen cloth, dry soil specks, and saucer puddles clutter the tiles. Sliding glass doors reflect soft indoor light left, while iron railings overlook sunlit rooftops right. Morning sunlight contrasts with cool floor shadows as droplets sparkle in an elevated three-quarter wide shot.",
+    "animaCaption": "Crouching beside balcony planters, she tilts a metal watering can steadily with both hands to hydrate the potted soil. Her focused eyes stay directed downward at the glossy green foliage as clear water droplets glisten. Overhead, slim aluminum railing bars open toward a pale morning sky and soft distant rooftops. Flanking her are a tall terracotta ivy planter on the left and frosted balcony glass on the right above damp concrete tiles. Diagonal golden sunrise warms the cool blue terrace shadows in a natural vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
       0.28,
-      0.88,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "row of terracotta pots filled with basil and geraniums",
+        "caption": "brushed aluminum balcony railing bar against a bright morning sky",
         "bbox": [
-          0.54,
-          0.48,
-          0.88,
-          0.9
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "matte green watering can pouring onto damp potting soil",
+        "caption": "tall weathered terracotta planter brimming with trailing green ivy",
         "bbox": [
-          0.46,
-          0.42,
-          0.72,
-          0.64
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "iron balcony railing overlooking sunlit morning rooftops",
+        "caption": "matte frosted balcony glass panel catching slanted morning sunlight",
         "bbox": [
-          0.12,
-          0.66,
-          0.5,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp speckled concrete terrace tile glistening with water droplets",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

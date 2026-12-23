@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_engawa_chilled_watermelon_gao_yawn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2354,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "misuzu_engawa_chilled_watermelon_gao_yawn",
     "characterId": "kamio_misuzu",
@@ -12,71 +12,94 @@
     "title": "神尾观铃 · 风铃回廊下的西瓜午后",
     "category": "日常陪伴",
     "description": "夏日下午的海边日式木回廊上，她抱膝安静坐在阴凉木地板上，目光惬意垂落在面前瓷盘里切得鲜红冰凉的西瓜上，微风吹响头顶玻璃风铃。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "海边日式木造回廊阴凉处",
     "action": "抱膝坐在平滑的木质檐廊上，手肘轻搭膝盖，低头望着瓷盘里的红西瓜轻打哈欠",
     "timeOfDay": "afternoon",
     "lighting": "盛夏烈日被深邃屋檐切开，庭院碧绿强光与室内清凉木影形成生动反差",
-    "camera": "微侧四分之三宽幅构图，留出绿意庭院与远处蓝色天空",
+    "camera": "竖屏微侧斜拍抓拍，留出绿意庭院与远处蓝色天空",
     "mood": "慵懒、清爽、充满夏日怀旧感",
-    "promptProse": "She sits relaxed with her knees hugged close upon the shady wooden veranda of a traditional coastal home, looking down sleepily at bright red slices of chilled watermelon resting on a pale ceramic plate. A glass wind chime suspended under the eaves, a small wooden tray, and a tall tumbler of iced barley tea sit nearby. Scattered tiny black watermelon seeds, cool condensation rings, and a curled bamboo fan clutter the warm plank surface. On the left, lush sunlit garden shrubs shimmer beside stepping stones, while on the right, dark open sliding doors reveal quiet tatami room shadows inside. Bright summer glare contrasts sharply with cool porch shade as translucent wind-chime ribbons sway in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits sleepily hugging her knees along the shaded timber veranda, resting her elbows gently atop her folded legs while yawning softly downward at a chilled slice of red watermelon on a ceramic plate. Overhead, deep cedar eaves cast cool refreshing afternoon shade beneath bright dangling glass chimes fluttering faintly. To the right, lush sunlit garden shrubs glow brightly against vibrant blue coastal sky piled softly with summer clouds. Beneath the wooden porch boards, smooth stepping stones border warm dry gravel glistening sharply outside the crisp shade line. Cool timber shadow balances radiant midsummer green and sky blue in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "engawa",
+      "japanese porch",
+      "summer",
+      "afternoon",
+      "daylight",
       "sitting",
       "hugging knees",
+      "yawning",
+      "sleepy expression",
       "looking down",
-      "wooden veranda",
-      "sliced watermelon",
+      "looking away",
+      "watermelon slice",
       "ceramic plate",
+      "wooden veranda",
+      "cedar eaves",
       "glass wind chime",
-      "iced barley tea",
-      "watermelon seeds",
-      "condensation rings",
-      "bamboo fan",
-      "garden shrubs",
+      "green garden",
+      "coastal sky",
+      "summer clouds",
       "stepping stones",
-      "sliding doors",
-      "tatami shadow",
-      "summer sunlight",
-      "cool porch shade",
-      "swaying chimes",
-      "coastal home",
-      "traditional japan",
-      "sleepy nostalgia",
-      "lazy afternoon",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
+      "sunlit gravel",
+      "cool shade",
+      "warm sunlight",
+      "nostalgic",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits hugging her knees along a shady wooden veranda, looking down sleepily at chilled red watermelon slices on a ceramic plate. A glass wind chime, small tray, and iced barley tea sit nearby. Watermelon seeds, wet rings, and a bamboo fan clutter the planks. Bright garden shrubs border stepping stones on the left, while open doors reveal cool tatami shadow rightward. Harsh summer glare meets refreshing porch shade as wind chimes sway in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She curls lazily on a shaded wooden porch, leaning her elbows comfortably over her knees while glancing sleepily down at a cold slice of watermelon resting on ceramic dishware. Deep cedar eaves shelter a hanging glass chime overhead. Sunny green foliage and bright coastal clouds sparkle smoothly along the right garden view. Stepping stones and bright gravel stretch underneath in a nostalgic vertical summer shot. Cool shaded veranda timber contrasts bright midsummer garden greenery and clear sky blue in a nostalgic vertical candid framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Ceramic plate of red watermelon slices and iced barley tea",
+        "caption": "deep wooden cedar eaves sheltering a fluttering glass chime",
         "bbox": [
-          0.58,
-          0.56,
-          0.84,
-          0.82
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Sunlit lush garden shrubs and stepping stones beside veranda",
+        "caption": "lush sunlit garden shrubs rising against bright summer clouds",
         "bbox": [
-          0.22,
-          0.04,
-          0.78,
-          0.28
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "chilled red watermelon slice resting on a ceramic plate",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth garden stepping stones set inside bright sunlit gravel",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

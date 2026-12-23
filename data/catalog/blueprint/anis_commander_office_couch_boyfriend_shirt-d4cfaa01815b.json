@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_commander_office_couch_boyfriend_shirt",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1821,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "anis_commander_office_couch_boyfriend_shirt",
     "title": "阿尼斯 · 指挥官室沙发上的晨光小憩",
@@ -17,9 +17,9 @@
     "action": "蜷缩侧卧在柔软皮质沙发上怀抱靠枕，抬眸向窗外晨光方向露出慵懒轻笑",
     "timeOfDay": "清晨",
     "lighting": "百叶窗透入的柔和晨曦条纹光影与室内静谧暖光",
-    "camera": "wide lounge composition across the sleek low coffee table, soft sunrise stripes glowing through tall office blinds onto the dark leather sofa",
+    "camera": "竖构图平视略俯的室内人像视角，借窗帘光影与茶几建立垂直层次，浅景深",
     "mood": "慵懒暧昧",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "cozy",
       "sensual",
@@ -38,73 +38,76 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "private office",
-      "early morning",
+      "1girl",
+      "solo",
+      "curled up",
+      "lying on side",
       "leather sofa",
-      "curled sideways",
       "hugging pillow",
-      "glass coffee table",
-      "soda can",
-      "folder stack",
-      "ceramic mug",
-      "window blinds",
-      "sunrise stripes",
-      "golden dawn",
-      "plush rug",
-      "desk terminal",
-      "sleepy smile",
+      "lazy smile",
+      "looking away",
       "off-camera gaze",
-      "playful warmth",
-      "relaxed posture",
-      "wide shot",
-      "lounge angle",
-      "warm shadows",
-      "sleek interior",
-      "cozy hideaway",
-      "soft contrast",
-      "natural light",
-      "depth of field",
-      "quiet workspace",
-      "morning calm",
-      "anime illustration"
+      "morning rest",
+      "private office",
+      "morning",
+      "window blinds",
+      "striped sunlight",
+      "concrete wall",
+      "vertical drapery",
+      "wool rug",
+      "sofa legs",
+      "glass coffee table",
+      "travel tumbler",
+      "cozy corner",
+      "golden sunlight",
+      "cool office shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "relaxed atmosphere",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Inside a quiet private office bathed in soft early sunrise light, she curls comfortably sideways along a broad dark leather couch. Both arms hug a plump textured throw pillow loosely against her chest while her shoulders sink relaxed into the supple cushions. With playful warmth, she lifts her sleepy gaze slightly off-camera toward the bright window blinds, a lazy knowing smile touching her lips. On the low glass table nearby sit two cold soda cans, a neat folder stack, and an unplugged desk terminal glowing faintly. Golden dawn stripes stretch smoothly across the plush rug, softening the sleek workspace into an intimate morning hideaway.",
+    "promptProse": "She curls comfortably on her side along a plush leather office sofa, arms wrapped loosely around a soft square pillow while her sleepy gaze lifts warmly toward bright morning sun near the window. Above her, partially open horizontal blinds slice crisp golden sunbeams across muted concrete wall panels and subtle framed trim. Clean architectural pilasters and tall vertical drapery flank both edges without crowding the quiet private lounge corner. Lower down, a thick woven wool rug grounds the dark sofa legs beside a low glass-topped coffee table supporting a sleek lidded tumbler. Warm morning sunshine cuts cleanly across cool office shadows in a relaxed candid vertical view with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She rests curled sideways on a roomy leather office sofa during the quiet first light of morning, hugging a soft cushion comfortably in her arms. Looking gently off toward the sunlit louvered window blinds, she wears a drowsy, playful smile full of easy familiarity. A sleek low glass table in front holds a soda can, stacked mission folders, and a small warm ceramic mug. Long horizontal bands of amber sunlight slice across the dark couch and pale floor carpet, warming the whole room. The tranquil dawn office feels relaxed, cozy, and quietly affectionate.",
+    "animaCaption": "Curled leisurely on her side atop a soft leather sofa in a private office, she hugs a plump cushion comfortably. A lazy morning smile appears as her gaze lifts softly off-camera toward warm daylight pouring across the room. Overhead, horizontal window blinds stripe muted office walls with bright morning sunbeams. At the bottom edge sit a thick wool rug and a low glass coffee table supporting a lidded travel tumbler. Golden sunlight offsets cool crisp room shadows in a relaxed vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
       0.18,
-      0.8,
-      0.72
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "leather sofa",
+        "caption": "partially open horizontal window blinds casting crisp striped morning beams overhead",
         "bbox": [
-          0.3,
+          0.01,
           0.04,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "throw pillow",
-        "bbox": [
-          0.42,
-          0.32,
-          0.7,
-          0.56
-        ]
-      },
-      {
-        "caption": "glass coffee table",
-        "bbox": [
-          0.66,
-          0.58,
-          0.96,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "thick woven wool rug resting cleanly beneath the dark wood sofa feet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low glass-topped office coffee table holding a lidded travel tumbler",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_clubroom_desk_pinned_tsundere",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1277,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "rias_clubroom_desk_pinned_tsundere",
-    "title": "莉雅丝 · 部长室桌沿的越界反制",
+    "title": "莉雅丝 · 部长室桌沿的暮色微醺",
     "category": "反差娇羞",
     "characterId": "rias_gremory",
     "description": "黄昏时分的神秘学研究部部长室内，金红色的夕阳斜照在沉重的大理石办公桌上。莉雅丝被你反客为主轻揽住纤腰按靠在桌沿边，手中原本批改的公文散落一旁。她平日里统御公爵领地的沉稳从容瞬间瓦解，双手抵在你的胸前，耳根红透，眼神飘忽慌乱却不曾推开——「等等……这可是在部室里……要是被朱乃她们看到……」",
-    "location": "神秘学研究部奢华部长办公室桌沿",
-    "action": "背靠大理石办公桌沿，双手轻抵对方胸膛，面色潮红、耳根红透，眼神微颤害羞注视",
+    "location": "神秘学研究部木质长桌边缘",
+    "action": "斜倚在厚重雕花办公桌沿，一手轻按桌边摊开的古籍书页，微垂眼帘望向窗外斜阳",
     "timeOfDay": "黄昏逢魔时刻",
     "lighting": "夕阳熔金般的暖橙侧逆光",
-    "camera": "cowboy two-shot, eye level",
+    "camera": "横向宽幅侧面构图，人物居左对应右侧书架与落地窗暮色，浅景深虚化",
     "mood": "心跳加速",
     "sceneTags": [
       "office",
@@ -28,25 +28,41 @@
       "parted_lips",
       "sunset_light"
     ],
-    "promptProse": "Rias stands at the left edge of the marble desk, her waist-length crimson hair and flushed ears lit amber. At the right, her short brown-haired companion in a dark button-front jacket puts one hand at her waist while both her palms rest on his chest. Low sunset reaches the scattered documents.",
+    "promptProse": "She leans sideways against the carved mahogany desk edge with one palm steadying the open pages of a heavy hardcover book resting flat beside her, averting her eyes downward toward the warm sunlit floorboards. Towering arched bookshelves packed with weathered spines line the quiet study wall behind brass desk lamps and stacked parchment folios. Dust motes drift lazily across polished herringbone wood panels between tall draped window mullions glowing at dusk. Across the room, carved wainscoting and framed botanical plates retreat softly beneath a gilded brass chandelier suspended from dark plaster beams. Rich golden sunset light contrasts with deep indigo room shadows in a candid wide horizontal frame featuring shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hand on another's chest",
-      "holding waist",
-      "blush",
-      "desk",
-      "clubroom",
-      "sunset",
-      "leaning against desk",
-      "shy",
-      "blushing ears",
-      "side lighting",
-      "backlighting",
-      "cowboy two-shot"
+      "solo",
+      "leaning",
+      "desk edge",
+      "looking down",
+      "looking away",
+      "hand on book",
+      "soft blush",
+      "shy expression",
+      "twilight",
+      "clubroom study",
+      "mahogany desk",
+      "open hardcover book",
+      "arched bookshelf",
+      "brass chandelier",
+      "herringbone floor",
+      "dust motes",
+      "window mullions",
+      "amber light",
+      "indigo shadows",
+      "warm-cool contrast",
+      "antique interior",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_kuoh_uniform",
     "coverageTags": [
       "gap_moe",
@@ -56,6 +72,41 @@
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Crimson-haired Rias leans back against the marble desk on the left. A short brown-haired man in a dark button-front jacket holds her waist from the right while she rests both hands against his chest."
+    "animaCaption": "She leans lightly along the carved mahogany desk edge, one hand resting flat upon an open hardcover book while her gaze drifts down toward the sunlit timber floor. Tall arched bookshelves filled with aged volumes rise beside stacked parchment folios and polished brass desk fixtures. Floating dust motes catch the slant of twilight filtering past tall wooden window mullions. Warm amber dusk glows against cool indigo shadows beneath the ceiling chandelier, rendered in candid wide framing with shallow depth of field and softly blurred background details.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched mahogany library bookshelf",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "open leatherbound hardcover book on desk",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "gilded brass ceiling chandelier fixture",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

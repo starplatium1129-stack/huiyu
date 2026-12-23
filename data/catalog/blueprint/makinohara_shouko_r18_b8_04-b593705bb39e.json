@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 67,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_04",
     "title": "牧之原翔子 · 深夜静室的月光守望",
@@ -12,10 +12,10 @@
     "characterId": "makinohara_shouko",
     "description": "安静柔和的深夜病房内，她半靠在摇起的洁白病床软枕上，双手安静搭在叠好的薄毯边缘，目光平和地望向窗外静静飘浮的夜云与远方灯火。",
     "location": "深夜月光透入的安静简洁单人病房",
-    "action": "半靠软枕安静坐在洁白床铺上，目光望向夜窗外的灯火。",
+    "action": "半靠软枕安静坐在洁白床铺上，目光望向夜窗外的灯火",
     "timeOfDay": "night",
     "lighting": "窗外冷青色月光与走廊门缝洒入的微暖夜灯交织，室内色调宁静柔和",
-    "camera": "略高斜侧广角构图，舒展呈现窗景、床头柜与微光玻璃瓶",
+    "camera": "竖屏略高斜侧抓拍，舒展呈现夜窗、床头柜与微光玻璃瓶",
     "mood": "平和、温柔、透着深沉的生命韧性与宁静",
     "sceneTags": [
       "self_control",
@@ -30,40 +30,41 @@
       "open_clothes",
       "bare_breasts"
     ],
-    "promptProse": "She leans back calmly against propped white pillows on a quiet single hospital bed late at night, resting both hands lightly over a neatly folded soft blanket while looking out toward pale night clouds past the glass. A clear glass vase holding two fresh white freesias, a ceramic water carafe with a tumbler, and a small framed sky photograph sit neatly along the laminate bedside cabinet. Thin privacy curtain pleats drape softly near the wall rail, a folded paper crane rests beside the carafe base, and a faint digital monitor beep indicator glows dim green. On the left a paneled door lets through warm hallway light, while wide windows overlook coastal lights under indigo sky in the right background. Cool moonlight bathes pale bedding beside amber accents as curtains sway softly, framed in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits propped quietly against plump white pillows on the tidy single bed, resting her relaxed hands neatly atop the folded sheet while her gentle gaze turns calmly outward toward distant twinkling lights beyond the night window. High above, tall pale curtains frame a serene indigo night sky glowing softly with silvery lunar haze. Clean matte white walls echo the hushed tranquil atmosphere of the late-hour room. At the lower edge beside the mattress sit a simple white nightstand holding a clear glass flower vase and a small round digital clock. Cool silver moonlight balances faint warm amber hallway glow in a quiet vertical candid perspective accented by tender shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "reclining",
-      "on bed",
-      "looking out window",
-      "off-camera gaze",
-      "hospital bed",
-      "white pillows",
-      "soft blanket",
-      "glass vase",
-      "white freesias",
-      "water carafe",
-      "framed photograph",
-      "bedside cabinet",
-      "privacy curtain",
-      "paper crane",
-      "indicator light",
-      "paneled door",
-      "hallway light",
-      "wide window",
-      "coastal lights",
-      "night clouds",
+      "sitting",
+      "propped on pillows",
+      "white bed",
+      "looking away",
+      "night",
+      "quiet room",
+      "moonlight",
+      "tall window",
+      "pale curtain",
+      "city lights",
       "indigo sky",
-      "silver moonlight",
-      "amber accent",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "quiet night"
+      "glass vase",
+      "bedside clock",
+      "nightstand",
+      "calm expression",
+      "cool silver light",
+      "warm shadow accent",
+      "shallow depth of field",
+      "soft bokeh",
+      "peaceful mood",
+      "hushed stillness",
+      "clean interior",
+      "candid framing",
+      "soft focus",
+      "gentle light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,39 +77,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She leans back against white pillows on a quiet hospital bed, looking out at night clouds. A vase of white freesias, a water carafe, and a framed photo rest on the cabinet. Soft curtain pleats, a small paper crane, and a dim indicator light dot the calm room. A half-closed door leaks hallway light left, while wide windows show coastal lights rightward. Cool moonlight bathes pale bedding beside amber accents in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests propped comfortably against soft white pillows in a serene single room at midnight, hands calm atop the sheet as she gazes peacefully toward glowing city lights outside. Tall airy curtains rise above toward deep indigo sky softly brightened by cool moonlight. Near the lower bed edge rest a small clear glass vase holding a single pale bloom and a quiet bedside clock. Cool blue lunar tones harmonize with faint warm shadow light in a tender vertical candid scene with smooth shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "vase of white freesias and carafe on bedside cabinet",
+        "caption": "moonlit tall room window",
         "bbox": [
-          0.54,
-          0.64,
-          0.84,
-          0.88
-        ]
-      },
-      {
-        "caption": "wide window overlooking calm coastal night lights",
-        "bbox": [
-          0.09,
-          0.64,
-          0.5,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "half-closed paneled door glowing with hallway light",
+        "caption": "clear glass flower vase",
         "bbox": [
-          0.12,
-          0.02,
-          0.78,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small quiet bedside clock",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

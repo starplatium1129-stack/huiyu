@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_morning_porch_tea_peace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2706,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "scarlet_nikke_morning_porch_tea_peace",
     "characterId": "scarlet_nikke",
@@ -12,84 +12,94 @@
     "title": "红莲 · 晨光檐廊的清茶独坐",
     "category": "日常约会",
     "description": "清晨山间木屋檐廊静谧安详，远方山谷笼罩在淡白晨雾中。她盘腿坐在檐廊边双手捧着粗陶茶碗慢啜，安静望向雾中远山。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "俯瞰晨雾山谷的静谧山间木屋檐廊",
-    "action": "盘腿坐在晨雾山谷前的木质檐廊边，双手捧着粗陶茶碗慢啜望向远山",
+    "action": "盘腿坐在晨雾山谷前的木质檐廊边，双手捧着粗陶茶碗慢啜望向远山。",
     "timeOfDay": "morning",
     "lighting": "柔和清凉的清晨散射天光与暖金斜阳初绽",
-    "camera": "略低斜侧檐廊广角，雾谷群山层叠延展",
+    "camera": "略低斜侧檐廊竖屏构图，雾谷群山层叠延展。",
     "mood": "超然澄澈、静心悠远",
-    "promptProse": "She sits cross-legged calmly at the weathered edge of an elevated timber cottage veranda, cupping a chunky dark stoneware tea bowl between both palms while gazing out quietly across a misty green mountain valley. A small matte iron kettle rests quietly atop a woven straw trivet beside a smooth river stone paperweight on the worn cedar boards. Faint morning dew beads, three curled dry bamboo leaves, and a slim wooden tea scoop dot the quiet sunlit deck edge. On the left, translucent ribbons of dawn fog weave gently through layered cedar ridges beneath pale apricot skies, while on the right shadowed sliding lattice doors lead inward to dim rustic rooms. Soft pearly morning light brushes warm cedar grain against cool misty slate blues as delicate tea steam rises upward, photographed from a slightly low candid wide angle.",
+    "promptProse": "She sits cross-legged along the open wooden porch overlooking a foggy valley, cupping a rough stoneware teacup warmly with both palms while gazing peacefully toward distant mountain peaks. High overhead across the crisp highland morning, pale blue skies brighten slowly over layered misty ridges tinted faintly rose by dawn. Along the middle right distance, a calm white sea of morning valley fog drifts lazily beneath dark pine foothills. Lower down near the right corner, sun-warmed rustic cedar planks absorb soft golden beams along their smooth worn grain below. Fresh cool mountain air balances gentle warm morning timber glow in a slightly low vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged",
-      "wooden porch edge",
-      "holding stoneware teacup",
-      "looking at mountains",
-      "off-camera gaze",
-      "rough ceramic tea bowl",
-      "rising tea steam",
-      "matte iron kettle",
-      "woven straw trivet",
-      "wooden tea scoop",
-      "river stone weight",
-      "weathered cedar veranda",
-      "morning dew droplets",
-      "dry bamboo leaves",
-      "mist-veiled valley",
-      "layered mountain ridges",
-      "soft dawn fog",
-      "pale apricot sky",
-      "rustic sliding lattice doors",
-      "mountain cottage",
-      "cool morning mist",
-      "gentle golden sunrise",
-      "warm wood grain",
-      "zen peaceful atmosphere",
-      "slightly low angle",
-      "oblique wide shot",
-      "candid framing",
-      "depth of field",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "mountain porch",
+      "veranda",
+      "morning",
+      "sunrise",
+      "misty mountains",
+      "sea of clouds",
+      "foggy valley",
+      "cross-legged",
+      "holding teacup",
+      "stoneware cup",
+      "looking away",
+      "peaceful",
+      "serene",
+      "cedar planks",
+      "rustic wood",
+      "cool mist",
+      "warm sunlight",
+      "highland",
+      "low angle",
+      "open air",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "dawn",
+      "quiet"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits cross-legged calmly along a rustic wooden mountain veranda, cradling a rough dark stoneware teacup with both hands while gazing serenely away toward fog-veiled valleys. A classic cast-iron kettle and bamboo coaster sit quietly beside her on the smooth sunlit cedar planks. Glistening morning dew drops, tiny fallen bamboo leaves, and a delicate wooden scoop rest near the porch lip. On the left, soft white mist curls silently over layered blue-green mountain ridges, while dim wooden lattice doors frame cozy shadow to the right. Gentle dawn sunlight washes across cool pale fog as delicate steam drifts slowly, framed from a low candid wide angle.",
+    "animaCaption": "She sits cross-legged on a rustic mountain porch overlooking a quiet valley, holding a stoneware teacup warmly in both palms while gazing toward misty peaks. Overhead, layered mountain ridges emerge smoothly into bright pale dawn sky. To the right, drifting white morning fog fills the valley above warm cedar deck planks below. Cool highland mist contrasts peacefully with gentle morning sunshine in a low vertical candid angle with shallow depth of field. Crisp open mountain air makes the quiet morning tea feel vast, restorative, and deeply calm.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.34,
+      0.19,
+      0.06,
       0.87,
-      0.68
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "matte black cast-iron kettle resting beside woven trivet on cedar planks",
+        "caption": "layered misty mountain peaks emerging into pale dawn sky",
         "bbox": [
-          0.6,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rolling white sea of morning fog filling quiet valley",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "coarse stoneware teacup cradled warmly near wooden edge",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.86
+          0.99
         ]
       },
       {
-        "caption": "translucent dawn fog drifting gently across layered blue-green mountain ridges",
+        "caption": "sun-warmed rustic cedar porch planks facing open air",
         "bbox": [
-          0.1,
-          0.04,
-          0.64,
-          0.32
-        ]
-      },
-      {
-        "caption": "tiny curled bamboo leaves and dew beads resting on weathered wooden edge",
-        "bbox": [
-          0.76,
-          0.14,
-          0.94,
-          0.42
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

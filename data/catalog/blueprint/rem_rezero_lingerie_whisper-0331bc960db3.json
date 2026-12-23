@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3221,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rem_rezero_lingerie_whisper",
     "characterId": "rem_rezero",
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "caption": "ceramic water pitcher and match saucer",
+        "caption": "ceramic water pitcher",
         "bbox": [
           0.64,
           0.72,

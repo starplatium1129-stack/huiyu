@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3512,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "gamma_shadow_swimsuit_allure",
     "characterId": "gamma_shadow",
@@ -80,28 +80,28 @@
       {
         "caption": "vibrant citrus cocktail glass held carefully upright",
         "bbox": [
-          0.06,
-          0.56,
-          0.25,
-          0.7
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       },
       {
         "caption": "wet glistening teak boardwalk decking beside pool",
         "bbox": [
-          0.64,
-          0.04,
-          0.98,
-          0.96
+          0.62,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "panoramic cliffside infinity pool overlooking azure ocean",
         "bbox": [
-          0.16,
-          0.04,
-          0.56,
-          0.34
+          0.24,
+          0.01,
+          0.6,
+          0.28
         ]
       }
     ]

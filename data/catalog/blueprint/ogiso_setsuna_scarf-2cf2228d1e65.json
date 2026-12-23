@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_scarf",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2371,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ogiso_setsuna_scarf",
     "characterId": "ogiso_setsuna",
@@ -66,28 +66,28 @@
       {
         "caption": "dark painted pedestrian barrier along the street curb",
         "bbox": [
-          0.54,
-          0.06,
-          0.72,
-          0.9
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "leafless winter tree trunk rising on the right edge",
         "bbox": [
-          0.06,
-          0.72,
-          0.86,
-          0.92
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "glowing street corner convenience store window",
         "bbox": [
-          0.22,
-          0.04,
+          0.18,
+          0.01,
           0.56,
-          0.28
+          0.32
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasumigaoka_utaha_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3198,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kasumigaoka_utaha_lingerie_whisper",
     "characterId": "kasumigaoka_utaha",
@@ -14,7 +14,7 @@
     "location": "精品酒店商务套房的写字台与旋转皮椅旁",
     "timeOfDay": "深夜",
     "lighting": "写字台暖黄灯罩洒下集中光圈，窗外夜色城市霓虹在玻璃上泛起微弱冷光",
-    "camera": "微俯斜侧广角构图，浅景深自然虚化前景咖啡杯",
+    "camera": "微俯斜侧竖屏抓拍，前景自然虚化桌面咖啡杯与暖灯，浅景深",
     "mood": "知性、微倦、沉静而带有夜晚私语感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜安静的酒店商务套房内，她侧坐在宽大的皮革旋转椅上，单手轻抵下巴，另一手拨弄钢笔帽，目光沉静地望向桌面手稿。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,74 +37,84 @@
       "femme_fatale_author"
     ],
     "promptTokens": [
-      "sitting sideways",
-      "leaning on armrest",
+      "1girl",
+      "solo",
+      "sitting",
+      "swivel chair",
+      "looking away",
       "looking down",
-      "holding fountain pen",
-      "averted gaze",
-      "leather swivel chair",
-      "wooden writing desk",
-      "open manuscript",
-      "brass desk lamp",
-      "espresso cup",
-      "ceramic saucer",
-      "folded linen cloth",
-      "crumpled paper",
-      "sparkling water glass",
-      "dimmed laptop",
-      "paneled wall",
-      "abstract print",
-      "sheer curtains",
-      "city bokeh",
-      "night window",
-      "warm lamplight",
-      "cool neon reflection",
-      "coffee steam",
+      "holding pen",
+      "fountain pen",
+      "notebook",
+      "manuscript",
+      "desk",
+      "hotel room",
+      "suite",
+      "desk lamp",
+      "coffee cup",
+      "wooden wall",
+      "books",
+      "late night",
       "night",
+      "indoor",
+      "warm lighting",
+      "cool shadows",
+      "refined",
+      "quiet",
+      "focused",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet mood"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits sideways in a leather swivel desk chair beside a wide wooden writing table, leaning her elbow on the armrest holding a fountain pen and looking down at an open manuscript. Nearby sit a ceramic espresso cup on a saucer, a brass desk lamp, and a folded dark linen cloth draped near her feet on the ottoman edge. Clutter includes crumpled drafts beside a wastebasket, a glass of sparkling water, and a dimmed laptop. To the left stretches a tall paneled wall with a framed abstract print, to the right floor-to-ceiling sheer drapes frame faint city bokeh through dark glass, and a narrow suite entrance recedes behind her. Warm desk lamplight contrasts with cool ambient neon reflections as faint coffee steam curls upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She sits sideways on a leather swivel chair, resting her elbow on the armrest and looking down at an open manuscript. A brass desk lamp, an espresso cup, and a folded dark linen cloth rest nearby. Clutter includes crumpled paper drafts, a glass of sparkling water, and a dimmed laptop. Paneled walls anchor the left side, city lights glow dimly through right-side curtains, and the suite doorway fades behind her. Warm desk glow meets cool night neon as faint steam rises, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She sits sideways in a dark leather swivel chair resting lightly on the armrest, twirling a sleek fountain pen along the desk edge while gazing toward her open notebook. Overhead, subtle recessed ceiling downlights illuminate sleek walnut wall paneling across the quiet hotel suite. Along the left edge, an angled brass desk lamp casts focused warm beams beside stacked hardcover reference books. Down on the lower left, a ceramic espresso cup sits atop a dark coaster beside scattered handwritten draft pages. Warm amber lamp light balances cool blue city dusk outside in a poised vertical perspective with shallow depth of field.",
+    "animaCaption": "She lounges sideways on the black swivel chair rotating a fountain pen while studying open manuscript sheets. Warm ceiling recesses highlight refined timber wall panels above the boutique suite desk. A slender brass desk lamp brightens thick notebooks on the left edge beside a small ceramic coffee cup on the lower table corner. Golden desk warmth meets cool slate evening shadow in an elegant vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.72
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a wooden desk with a glowing brass lamp, espresso cup, and open manuscript",
+        "caption": "warm recessed ceiling lights glowing against dark walnut wall paneling",
         "bbox": [
-          0.42,
-          0.04,
-          0.9,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall windows with sheer drapes showing blurred night city lights",
+        "caption": "minimalist brass desk lamp illuminating crisp lined writing paper",
         "bbox": [
-          0.06,
-          0.74,
-          0.8,
-          0.98
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "a dimmed laptop resting beside a half-empty glass of water",
+        "caption": "white ceramic coffee cup resting on a dark leather desk blotter",
         "bbox": [
-          0.6,
-          0.68,
-          0.92,
-          0.92
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "open hardcover notebook filled with neat handwritten manuscript lines",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

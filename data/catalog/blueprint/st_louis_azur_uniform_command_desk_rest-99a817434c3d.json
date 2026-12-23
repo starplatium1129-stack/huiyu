@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_uniform_command_desk_rest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2722,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "st_louis_azur_uniform_command_desk_rest",
     "characterId": "st_louis_azur",
@@ -13,84 +13,93 @@
     "category": "职场日常",
     "description": "午后斜阳洒进宽敞的海军指挥室，落地窗外港口水面波光粼粼。她端坐在厚重实木办公桌边沿短暂休息，指尖轻按眉心，侧首望向远处的港湾与吊机。",
     "action": "端坐于指挥室办公桌边沿，指尖轻按眉心侧望落地窗外海港",
-    "recommendedSize": "1536x960",
-    "location": "grand maritime command office with floor-to-ceiling windows overlooking naval harbor",
+    "recommendedSize": "1024x1536",
+    "location": "俯瞰海港落地大窗的宏伟海事指挥室",
     "timeOfDay": "afternoon",
     "lighting": "warm late afternoon sunlight pouring through tall glass panes against cool shadowed wood paneling",
-    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "camera": "竖屏略高斜侧抓拍，人物居右休憩，左侧巨窗海港与桌案纵深分明",
     "mood": "calm, unhurried, reflective",
-    "promptProse": "She sits perched along the edge of a heavy mahogany command desk, gently pressing her fingertips to her temple while gazing sideways toward the sunlit harbor beyond the glass. A brass-rimmed nautical chart, an open leather ledger, and a porcelain espresso cup rest directly beside her on the polished surface. Everyday desk clutter includes scattered paperclips, a capped fountain pen, a pair of folded reading glasses, and a stack of stamped dispatch folders near a brass lamp. To the left, tall wooden bookshelves hold bound maritime logs; to the right, floor-to-ceiling windows frame distant harbor cranes, piers, and shimmering blue water. Warm golden afternoon shafts contrast with cool shaded paneling as faint dust motes drift across a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits gracefully along the smooth front edge of the command office desk, pressing cool fingertips lightly against her temple while turning her calm gaze sideways toward bright afternoon sunlight shimmering across the distant naval harbor. High above, towering floor-to-ceiling window mullions frame crisp white cumulus clouds gliding slowly across a vibrant azure coastal sky. Along the left side, orderly brass nautical charts and sleek glass paperweights glint softly atop polished mahogany beside bright blue sea reflections. Down across the wide hall floor, mirror-polished stone tiles absorb crisp diagonal bands of bright afternoon sunshine. Warm polished timber tones balance cool expansive ocean daylight in an authoritative vertical candid perspective defined by refined shallow depth of field.",
     "promptTokens": [
-      "sitting on desk edge",
-      "hand on temple",
-      "looking sideways",
-      "off-camera gaze",
-      "mahogany desk",
-      "maritime command office",
-      "floor-to-ceiling windows",
-      "naval harbor view",
-      "nautical chart",
-      "leather ledger",
-      "espresso cup",
-      "brass desk lamp",
-      "fountain pen",
-      "reading glasses",
-      "dispatch folders",
-      "paperclips",
-      "wooden bookshelves",
-      "harbor cranes",
-      "shimmering water",
-      "golden afternoon sunlight",
-      "dust motes",
-      "wood paneling",
-      "warm cool contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "polished wood grain",
-      "calm atmosphere"
+      "sitting",
+      "desk edge",
+      "hand to temple",
+      "looking away",
+      "command office",
+      "harbor view",
+      "tall window",
+      "afternoon light",
+      "azure sky",
+      "nautical chart",
+      "mahogany desk",
+      "stone floor",
+      "bright sunlight",
+      "cool sea blue",
+      "shallow depth of field",
+      "soft bokeh",
+      "composed mood",
+      "calm pause",
+      "high rise",
+      "candid framing",
+      "clean interior",
+      "grand architecture",
+      "warm wood tones",
+      "peaceful rest",
+      "crisp daylight"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on the edge of a mahogany command desk, fingers resting lightly against her temple as she gazes sideways out toward the naval harbor. A brass-rimmed chart, an open ledger, and a white espresso cup sit nearby. Small paperclips, a fountain pen, folded glasses, and stamped folders clutter the desk corner. Tall bookshelves stand on the left, while panoramic glass windows on the right reveal cranes and sparkling sea water. Warm afternoon sunlight cuts through cool interior shadows, catching floating dust motes in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She pauses calmly on the corner of a wide mahogany office desk inside a bright maritime headquarters, lightly pressing her fingertips near her brow while glancing sideways out at the sunlit harbor. Soaring glass windows reveal crisp azure afternoon skies above distant calm ocean waves. To the left rest neat rolled nautical charts above gleaming pale stone flooring lined with bright sunbeams. Warm timber reflections offset cool crisp sea daylight in a poised vertical candid scene with gentle shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.9,
-      0.58
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "mahogany desk corner with nautical chart, ledger, and espresso cup",
+        "caption": "soaring harbor-view glass window",
         "bbox": [
-          0.56,
+          0.01,
           0.03,
-          0.96,
-          0.3
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall wooden bookshelves lined with maritime logbooks",
+        "caption": "distant sunlit naval harbor",
         "bbox": [
-          0.05,
-          0,
-          0.54,
-          0.23
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "floor-to-ceiling windows overlooking harbor cranes and water",
+        "caption": "rolled brass-weighted nautical chart",
         "bbox": [
-          0.04,
-          0.6,
-          0.74,
-          0.99
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "gleaming sunlit stone floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

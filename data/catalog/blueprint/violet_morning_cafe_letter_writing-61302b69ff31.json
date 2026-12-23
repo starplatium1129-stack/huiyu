@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_morning_cafe_letter_writing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1384,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在白色铁艺椅上微倾身体，指尖轻抚刚从复古打字机卷出的信纸边缘，目光低垂专注审阅纸上的字迹。",
     "adult": false,
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "steaming porcelain teacup and saucer beside cream stationery",
+        "caption": "steaming porcelain teacup",
         "bbox": [
           0.6,
           0.14,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_mirror_reflection_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1769,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "haruna_r18_mirror_reflection_blush",
     "title": "西连寺春菜 · 穿衣镜前的微红侧影",
@@ -12,13 +12,13 @@
     "outfitId": "tender_lingerie",
     "adult": true,
     "category": "镜前心动",
-    "action": "跪坐在镜前编织地毯上，一手轻抚耳后短发，微侧过头避开镜中倒影",
-    "camera": "微俯斜角广角构图，巧妙纳入镜框侧面层次",
+    "action": "跪坐在镜前编织地毯上，一手轻抚耳后发丝，微侧过头避开镜中倒影",
+    "camera": "竖构图镜侧斜拍中近景，柔焦浅景深虚化木框椭圆镜与黄昏窗光，烘托柔和黄昏色调",
     "lighting": "夕阳从侧面百叶窗透入暖金光条，在镜面与木地板上折射柔辉",
     "location": "铺着编织地毯的卧室木框椭圆落地镜前",
     "mood": "含蓄、柔软而略带心动的黄昏卧室",
     "timeOfDay": "黄昏",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "full_length_mirror",
@@ -34,35 +34,38 @@
     ],
     "description": "黄昏暖光洒满卧室角落，她轻跪在椭圆形木框落地穿衣镜前的编织地毯上，指尖轻拢耳后碎发，羞怯地微微侧开视线。",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
+      "woven rug",
+      "touching hair",
+      "shy glance",
       "looking away",
-      "off-camera gaze",
-      "oval floor mirror",
+      "gentle blush",
+      "dusk",
+      "sunset",
+      "bedroom",
+      "oval mirror",
+      "oak frame",
+      "plaster wall",
       "braided rug",
-      "tucking hair",
-      "wooden stool",
-      "perfume bottle",
-      "wooden hairbrush",
-      "ceramic dish",
-      "hairpins",
-      "paper bookmarks",
-      "warm floorboards",
-      "slatted blinds",
-      "bedroom desk",
-      "cozy bedroom",
-      "dusk light",
-      "amber sunset bands",
-      "cool room shade",
-      "floating dust",
-      "soft reflections",
-      "gentle mood",
-      "slightly elevated view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "wooden stand",
+      "apricot light",
+      "cool lavender",
+      "warm dusk glow",
+      "quiet room",
+      "soft texture",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "delicate mood",
+      "fine grain",
+      "calm"
     ],
-    "promptProse": "She kneels softly on a round braided cotton rug beside a tall oval wooden floor mirror, tucking a loose lock behind her ear while looking shyly away toward the shadowed doorway. On the low oak vanity stool nearby sit a glass perfume bottle, a wooden hairbrush, and a small ceramic trinket dish. Folded paper bookmarks, scattered hairpins, and soft slatted window shadows rest across the warm floorboards near her feet. The tilted oval mirror catches golden dusk light on the left, cream slatted window blinds brighten the right, and a neat wooden desk sits softly blurred behind her. Warm amber sunset bands clash gently with cool evening corners as dust floats idly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels calmly upright on the woven rug, lifting one hand lightly to tuck a stray strand behind her ear while turning her face shyly aside away from the tall oval mirror glass. Above her, a gracefully arched oak mirror frame leans steadily against soft plaster walls tinted with fading twilight. On the bottom left, braided neutral fibers of the round woven area rug show crisp handmade texture across floorboards. On the bottom right, a low wooden mirror stand leg supports the upright oak frame in warm golden sunset glow. Warm apricot dusk rays contrast gently with cool lavender wall shadows from a vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "light blue lingerie",
@@ -74,41 +77,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears delicate pale-blue cotton-and-lace lingerie accented with dainty ribbon bows on the bra and matching panties, standing barefoot before the glass.",
-    "animaCaption": "She kneels on a braided rug beside an oval wooden floor mirror, tucking hair behind her ear while looking shyly toward the side. A glass perfume bottle, wooden brush, and ceramic dish rest on a low stool nearby. Scattered hairpins, paper bookmarks, and window light stripes cover the warm floorboards. The tilted mirror anchors the left, slatted blinds brighten the right, and a wooden desk blurs behind. Golden sunset light contrasts with cool room shade in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A soft vertical composition catches her kneeling gracefully on a woven rug, tucking a gentle strand behind her ear while turning her head shyly aside from the full-length oval mirror. An arched oak mirror frame fills the upper edge against twilight-tinted plaster. Along the bottom foreground, textured braided rug fibers span the left while a warm timber mirror stand anchors the right corner. Warm dusk apricot light meets cool pale lavender shadows, rendered from a candid vertical angle with a softly blurred background.",
     "sampleRating": "R15",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.35,
-      0.87,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall oval wooden frame floor mirror",
+        "caption": "arched oak frame of oval mirror",
         "bbox": [
-          0.1,
-          0.06,
-          0.84,
-          0.32
-        ]
-      },
-      {
-        "caption": "wooden stool with perfume bottle and brush",
-        "bbox": [
-          0.58,
-          0.68,
-          0.84,
-          0.88
-        ]
-      },
-      {
-        "caption": "warm sunlit slatted window blinds",
-        "bbox": [
-          0.12,
-          0.72,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "textured braided fibers of woven rug",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wooden support leg of oval mirror",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

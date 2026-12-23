@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_snowy_park_chick_warming",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1214,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐于铺满新雪的木长椅上，双手轻捧一只毛茸茸的小黄鸡哈气取暖，巨大白羽翼温柔向前环抱挡风",
     "camera": "wide gentle winter park shot framed by soft falling snow and frosted evergreen branches",
@@ -81,28 +81,28 @@
       {
         "caption": "tiny fluffy yellow chick nestled gently inside cupped palms",
         "bbox": [
-          0.46,
-          0.44,
-          0.58,
-          0.56
+          0.18,
+          0.01,
+          0.56,
+          0.22
         ]
       },
       {
         "caption": "weathered wooden park bench piled with fresh morning snow",
         "bbox": [
-          0.6,
-          0.06,
-          0.96,
-          0.94
+          0.58,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "frosted evergreen pine branches beneath drifting flakes",
         "bbox": [
-          0.02,
-          0.02,
-          0.44,
-          0.28
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

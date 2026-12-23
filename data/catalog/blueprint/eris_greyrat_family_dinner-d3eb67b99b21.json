@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_family_dinner",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 479,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "端坐于晚宴席间",
-    "camera": "full body",
+    "action": "端坐于高背木餐椅上微倾身子，双手轻握银质餐叉柄端置于瓷盘旁，神情矜持微侧望向席间",
+    "camera": "横向宽幅室内构图，吊灯暖黄烛光映照深木餐桌，背景石墙挂毯柔焦虚化",
     "category": "中世纪奇幻",
     "characterId": "eris_greyrat",
     "coverageTags": [
@@ -16,26 +16,46 @@
     "description": "格雷拉特家的长桌上烛火摇曳，换上贵族裙装的艾莉丝端坐席间，明明穿着最规矩的礼服，眼神却早就飘向了窗外——「宴会礼仪？那也要等我先去练完今天的剑再说。」",
     "id": "eris_greyrat_family_dinner",
     "lighting": "烛光摇曳",
-    "location": "格雷拉特府邸餐厅",
+    "location": "中世纪风格的格雷拉特府邸餐厅",
     "mood": "拘束又跃动",
     "negativeTokens": [],
     "outfitId": "noble_child",
-    "promptProse": "She sits upright at the Greyrat banquet with her hands composed in her lap, but her gaze has wandered to the window. Candlelight glints in the crystal along the formal table.",
+    "promptProse": "She sits upright in a tall carved oak dining chair with her fingers poised calmly around the chilled handle of a silver fork beside a white porcelain plate, turning her spirited gaze slightly sideways across the table off-frame. A heavy crisp linen runner spans the wide polished walnut table crowded with shallow glazed ceramic bowls, crystal water goblets, and warm crusty bread loaves. Overhead across the timbered ceiling, a wrought-iron chandelier glows with steady beeswax tapers casting layered warm reflections across brass sconces along the stone wall. Distant leaded glass casements reveal cool twilight blue pressing softly against the heavy woven tapestry panels of the banquet hall. Warm golden candle glow balances crisp indigo window shadows, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "bored",
-      "dinner",
-      "dining table",
-      "crystal",
-      "candlelight",
-      "full body",
-      "hands in lap",
+      "upright posture",
+      "holding fork",
       "looking away",
-      "window"
+      "looking across table",
+      "composed expression",
+      "dining hall",
+      "medieval manor",
+      "walnut dining table",
+      "carved wooden chair",
+      "porcelain plate",
+      "crystal goblet",
+      "linen runner",
+      "silver cutlery",
+      "iron chandelier",
+      "beeswax candles",
+      "stone wall",
+      "leaded window",
+      "evening",
+      "twilight",
+      "warm candlelight",
+      "cool blue shadows",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cozy atmosphere"
     ],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "banquet",
       "candlelight",
@@ -61,6 +81,41 @@
       "curly_hair"
     ],
     "identityProseOverride": "Adult Eris Greyrat from Mushoku Tensei, with long wavy crimson hair, red eyes, thick eyebrows, a headband and a small ahoge.",
-    "animaCaption": "Her composed hands remain in her lap while her gaze wanders toward the window."
+    "animaCaption": "She sits neatly on a tall carved wooden chair, holding a slender silver fork beside her porcelain plate while glancing across the table away from the frame. The long polished walnut table stretches horizontally beneath white linen runners, glazed bowls, and clear crystal goblets. A hanging wrought-iron chandelier bathes the dining hall in soft amber candlelight against dark stone walls. Through distant leaded windows, cool blue twilight softens the heavy banquet backdrop. Warm-cool evening lighting frames the candid wide composition with gentle background bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron candle chandelier",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "crystal table water goblet",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant leaded twilight window",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

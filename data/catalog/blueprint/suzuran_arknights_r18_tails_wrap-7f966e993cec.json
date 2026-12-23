@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_tails_wrap",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 643,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧卧蜷缩在松软床铺一角，指尖轻搭在蓬松抱枕边缘，眼神柔和安静地望向床头微亮的夜灯。",
     "adult": false,
@@ -85,7 +85,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand holding glowing mushroom nightlight and storybook",
+        "caption": "wooden nightstand holding glowing mushroom nightlight",
         "bbox": [
           0.46,
           0.72,

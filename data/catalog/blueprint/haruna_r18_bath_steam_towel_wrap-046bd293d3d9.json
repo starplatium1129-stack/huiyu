@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_bath_steam_towel_wrap",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1768,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "haruna_r18_bath_steam_towel_wrap",
     "title": "西连寺春菜 · 雾气沐浴后的静谧微歇",
@@ -13,12 +13,12 @@
     "adult": true,
     "category": "水汽氤氲",
     "action": "安静坐在温暖水汽氤氲的木质长凳上，轻闭双眸享受沐浴后的柔和热气",
-    "camera": "soft high-angle wide framing across the damp cedar bench, thick luminous steam softening the frosted glass bath door behind",
+    "camera": "竖屏居中暖雾低光抓拍，水汽柔化桧木纹理与光线边界",
     "lighting": "透过磨砂玻璃的暖黄壁灯在腾起的水雾中漫射",
     "location": "沐浴后暖雾缭绕的日式更衣间木质长凳",
     "mood": "温存羞涩",
     "timeOfDay": "夜晚",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bathroom",
       "wooden_bench",
@@ -34,75 +34,76 @@
     ],
     "description": "刚沐浴完的更衣间里暖汽氤氲。春菜坐在光滑的杉木长凳上，身上紧紧裹着洁白的纯棉大毛巾。她一手稳稳拢住胸前的毛巾折口，一手拿着小干毛巾细细擦拭微湿的发梢，水汽模糊了四周镜面，双颊因热气泛起动人的红晕。",
     "promptTokens": [
-      "japanese bathhouse",
-      "evening",
-      "seated on bench",
-      "hinoki wooden bench",
-      "warm steam",
-      "rising mist",
-      "frosted glass door",
-      "wooden lattice",
-      "amber globe lamp",
-      "bamboo basket",
-      "wooden bath pail",
-      "slatted floor",
-      "water droplets",
-      "rosy cheeks",
-      "relaxed posture",
-      "downward gaze",
-      "serene expression",
-      "hushed warmth",
-      "soft diffusion",
-      "high-angle",
-      "wide shot",
-      "misty atmosphere",
-      "muted wood tones",
-      "glowing vapor",
-      "quiet retreat",
-      "intimate calm",
-      "natural textures",
-      "peaceful mood",
+      "vertical composition",
       "photo background",
-      "anime illustration"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bathhouse",
+      "evening",
+      "wooden bench",
+      "cypress paneling",
+      "warm steam",
+      "mist haze",
+      "wooden bucket",
+      "frosted floor lamp",
+      "folded linen",
+      "stone tile",
+      "frosted window",
+      "sitting",
+      "eyes closed",
+      "relaxed posture",
+      "serene expression",
+      "warm amber haze",
+      "cool evening blue",
+      "shallow depth of field",
+      "intimate warmth",
+      "quiet retreat",
+      "soft glow",
+      "candid framing",
+      "wood grain",
+      "peaceful calm",
+      "no text"
     ],
-    "promptProse": "Inside a tranquil Japanese bath changing room thick with lingering warm steam, she sits quietly on a smooth weathered hinoki wooden bench. Her posture relaxes gently forward with hands folded peacefully near her side, savoring the comforting warmth after a long evening soak. A soft rosy warmth tints her cheeks as her gaze drops shyly downward toward fine droplets pooling along the slatted cedar floor. Diffused amber light from a frosted wall globe glows softly through curling mist rising past the sliding wooden lattice door. A neatly woven bamboo basket, small wooden bucket, and ceramic flask rest calmly beside her, completing the hushed restorative retreat.",
+    "promptProse": "She sits peacefully upright on a warm cypress wooden bench with her eyes gently closed and relaxed shoulders easing into drifting curls of warm steam, savoring the hushed stillness after a bath. High above, pale honeyed cypress wall slats vanish softly behind glowing ribbons of translucent vapor catching amber light. Soft frosted window glass along the rear wall deepens slightly into cool dusky blue behind thick mist. Below, the smooth slatted bench meets a neat wooden bucket on the left and a frosted floor lamp on the right over pale stone tile. Soft golden steam haze balances cool evening air in an intimate vertical perspective with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She rests seated on a smooth cypress bench inside a misty Japanese bath anteroom bathed in soft amber evening light. With relaxed shoulders and a gentle flushed smile, she tilts her head slightly downward while enjoying the soothing steam drifting around her. Thick luminous vapor blurs the frosted glass sliding door and warm wooden lattice wall softly into the background. A woven bamboo basket and traditional wooden bath pail sit tidy on the slatted plank floor next to the bench. The tranquil post-bath sanctuary feels deeply serene, warm, and softly intimate.",
+    "animaCaption": "She rests calmly on a smooth wooden bench inside a steamy Japanese bathhouse dressing room, eyes peacefully shut as warm mist curls softly around her. Honeyed cypress wall panels fade into soft vapor overhead, lit gently by muted amber warmth. Cool evening light presses softly behind frosted glass farther back. A wooden bucket and a low glowing ceramic lamp sit neatly along the bottom edge. Warm hazy glow blends effortlessly with cool tiled stillness in a serene vertical portrait with blurred background.",
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden bench",
+        "caption": "warm cypress wall paneling softened by rising pale steam",
         "bbox": [
-          0.56,
-          0.14,
-          0.88,
-          0.86
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "bamboo basket",
+        "caption": "wooden bath bucket resting neatly beside folded linen",
         "bbox": [
-          0.62,
-          0.72,
-          0.92,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "frosted glass door",
+        "caption": "frosted ceramic floor lamp casting soft amber haze",
         "bbox": [
-          0.06,
-          0.06,
+          0.83,
           0.52,
-          0.54
+          0.99,
+          0.97
         ]
       }
     ]

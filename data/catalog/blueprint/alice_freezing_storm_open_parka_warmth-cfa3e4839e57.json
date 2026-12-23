@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "alice_freezing_storm_open_parka_warmth",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1808,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alice_freezing_storm_open_parka_warmth",
-    "title": "爱丽丝 · 冰封雪洞中的羽绒服拥抱取暖",
+    "title": "爱丽丝 · 冰封雪洞中的营火温存",
     "category": "羁绊温存",
     "characterId": "alice_nikke",
     "outfitId": "wonderland_puffy_down_jacket",
     "adult": false,
     "description": "避难的冰川雪洞深处，洞外是呼啸的暴风雪，洞内生着一堆噼啪作响的简易营火。爱丽丝身上裹着大号粉色羽绒服，但由于机体高热散热需求，她敞开羽绒服将冻僵的指挥官紧紧抱入怀中。紧身衣散发出的灼热体温与少女温软甜香将指挥官包围，爱丽丝将小脸贴在指挥官颈侧，呼出带着甜香的白气轻声安慰：「兔子先生冷吗？爱丽丝身上很烫哦，快到爱丽丝怀里暖和暖和吧！」",
     "location": "幽蓝冰晶闪烁、阻隔暴风雪的避难冰洞营火旁",
-    "action": "敞开羽绒服抱住指挥官，脸颊贴着指挥官面颊取暖，目光温柔关切",
+    "action": "屈膝盘坐在温暖毛毯边，双手捧着冒着白气的金属保温杯轻捧心口，目光柔和望向跳动的营火",
     "timeOfDay": "暴雪夜",
     "lighting": "营火微光暖橙色与冰洞幽蓝背景形成的极具戏剧性的冷暖交融光影",
-    "camera": "intimate medium close-up, focusing on their touching faces and warm body language",
+    "camera": "竖幅偏左构图，右侧留出冰晶洞壁与篝火光影，幽蓝冰冷与橙黄火光强烈交融",
     "mood": "依恋温暖",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -39,25 +39,85 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "ice cave",
-      "campfire",
-      "crackling fire",
-      "open parka",
-      "hugging viewer",
-      "cheek to cheek",
-      "blush",
-      "warm smile",
-      "frost crystals",
-      "snowstorm",
-      "firelight",
-      "rim light",
-      "medium close-up",
-      "eye level"
+      "1girl",
+      "solo",
+      "seated",
+      "glacial cave",
+      "metal mug",
+      "steam",
+      "looking away",
+      "gentle smile",
+      "ice arch",
+      "icicles",
+      "campfire stones",
+      "warm embers",
+      "wool blanket",
+      "packed snow",
+      "cyan ice",
+      "orange firelight",
+      "dramatic contrast",
+      "cozy shelter",
+      "winter storm",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "crystalline texture",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful warmth",
+      "glowing reflections"
     ],
-    "promptProse": "Inside a crystalline ice cavern sheltered from a raging blizzard around a small crackling campfire, Alice wraps an open puffy pink down parka around the shivering Commander, pulling him into her soft embrace. Her thermal bodysuit radiates gentle heat as she nuzzles close with flushed cheeks and tender blue eyes.",
+    "promptProse": "She sits tucked warmly beside a glowing shelter rock, cupping a steaming brushed-metal mug tightly between both hands resting against her knees while directing a tender reassuring gaze off toward the flickering campfire. Overhead, jagged translucent glacial ice arches glimmer faintly with deep cyan frost reflected from rising ember heat. Along the upper right margin, tall crystalline ice stalactites catch dancing ripples of bright amber firelight; below them on the lower right side, stacked weathered river stones encircle crackling embers on a flat hearth bed. Across the bottom border, a thick folded wool blanket anchors the sheltered patch of packed frozen snow. Rich amber campfire radiance contrasts dramatically against freezing cobalt ice tones in vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Opening her puffy pink parka beside the crackling campfire, she pulls the viewer close until their cheeks touch in a warm embrace. Amber firelight flickers against the frosted blue ice cavern walls."
+    "animaCaption": "She sits nestled securely beside a low stone hearth inside a glacial cavern, cradling a steaming metal cup steadily in both hands as she gazes warmly off toward the flickering flames. High overhead, translucent jagged ice vaults shimmer in cool cyan tones. Sparkling icicle formations border the upper right wall above a circle of dark campfire stones. A thick folded wool blanket lies along the bottom edge. Warm orange firelight counters chilly cobalt blue ice in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent jagged glacial ice vault",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "glowing crystalline ice stalactite",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "stacked dark hearth stones",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "folded thick wool blanket",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

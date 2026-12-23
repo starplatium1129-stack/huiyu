@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_office_unbutton",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 887,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在办公椅中，双腿优雅交叠在桌侧，头顶悬浮微光光环，视线望向落地窗外沉睡的城市夜景",
     "adult": true,
@@ -80,7 +80,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Polished walnut desk corner with laptop and espresso cup",
+        "caption": "Polished walnut desk corner with laptop",
         "bbox": [
           0.54,
           0.04,
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "Glass display cabinet and potted indoor greenery",
+        "caption": "Glass display cabinet",
         "bbox": [
           0.08,
           0.02,

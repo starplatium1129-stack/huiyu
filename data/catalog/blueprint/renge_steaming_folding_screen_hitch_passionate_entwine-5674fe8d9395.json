@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_steaming_folding_screen_hitch_passionate_entwine",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2363,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "renge_steaming_folding_screen_hitch_passionate_entwine",
     "characterId": "renge_mangekyou",
@@ -14,42 +14,46 @@
     "description": "更衣间绘有百鬼夜行的屏风背后，潮湿的浴衣被撩至腰腹。莲华被反扣着双手抵在温热的木屏上，纤细的小腿紧紧缠上对方的腰身，任由最深沉的爱欲将彼此彻底吞没。",
     "recommendedSize": "1536x960",
     "location": "雾气缭绕的雪松浴堂古漆屏风后方阴影处",
-    "action": "在弥漫水汽的木质屏风后与伴侣紧紧相依，背靠温热漆木屏面，微喘泛红地把脸颊轻轻埋向对方肩窝。",
+    "action": "安静倚坐在古漆木屏风前，背靠温热漆木屏面，指尖轻抵身旁木地板，微红着脸温柔望向弥漫水汽",
     "timeOfDay": "night",
     "lighting": "dim steamy glow from warm onsen lanterns filtering through cedar lattice",
-    "camera": "atmospheric low horizontal framing beside an antique lacquered folding screen glowing through dense bathhouse steam",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展水汽弥漫的古漆屏风折面与暖灯木影",
     "mood": "温存与水光",
-    "promptProse": "She leans seated close against her partner within the warm shadowed alcove directly behind an antique lacquered folding screen inside a steaming cedar bathhouse at night. Her back brushes gently against the polished dark screen panels while her arms rest softly around his shoulders in deep trusting closeness. With flushed cheeks and quiet tenderness, she tucks her face slightly sideways off-camera into the soft drifting warmth of rising steam. Pale curling mist softens gilded screen silhouettes, wet cedar floorboards, and flickering orange lantern rays spilling through narrow partition gaps. Lush amber shadow and dense soothing vapor conceal their shared sanctuary, creating a profoundly intimate, hushed evening refuge.",
+    "promptProse": "Seated peacefully with her back resting lightly against the warm lacquered folding screen, she braces one palm gently upon the damp cedar plank beside her while gazing tenderly sideways through drifting vapor. Fine translucent wisps of warm steam swirl smoothly past painted dark timber panels catching amber glow. Glistening hinoki floorboards recede quietly leftward toward a dim glowing stone water basin. Cool evening blue light filters softly past high wooden louvers creating calm atmospheric depth. Warm amber screen reflections contrast softly with cool misty twilight air in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "steaming cedar bathhouse",
-      "antique lacquered folding screen",
-      "late night steamy hush",
-      "seated close behind screen",
-      "leaning against wooden panel",
-      "arms resting close",
-      "soft flushed cheeks",
-      "half-closed tender gaze",
-      "off-camera gaze",
-      "two-person intimate composition",
-      "thick curling white vapor",
-      "gilded dark screen panels",
-      "wet cedar floorboards",
-      "warm amber lantern glow",
-      "slits of golden light",
-      "deep steamy shadows",
-      "soothing warm sanctuary",
-      "profound quiet closeness",
-      "horizontal alcove framing",
-      "shallow depth of field",
-      "misty light diffusion",
-      "tactile lacquered wood",
-      "rich amber indigo contrast",
-      "hushed evening refuge",
-      "soft glowing bokeh",
-      "poetic atmospheric warmth"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "leaning back",
+      "folding screen",
+      "lacquer wood",
+      "bathhouse",
+      "cedar",
+      "steam",
+      "mist",
+      "water vapor",
+      "wooden floor",
+      "stone basin",
+      "night",
+      "lantern",
+      "indoor",
+      "warm glow",
+      "cool mist",
+      "looking away",
+      "blush",
+      "gentle smile",
+      "serene",
+      "traditional",
+      "atmospheric",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits nestled close with her partner in the steamy shadow behind a tall antique folding screen inside a wooden bathhouse at night. Leaning softly against the smooth dark lacquer panels, she draws near with quiet affectionate trust and warm flushed cheeks. Her eyes rest half-closed off-camera toward warm lantern light filtering hazily through drifting white bath mist. Faint gilded floral designs on the wooden screen and glistening wet floor planks fade softly into deep vapor. Glowing amber light pierces thick rising steam, enclosing the pair in warm poetic silence and hushed intimacy.",
+    "animaCaption": "Seated calmly leaning back against a dark lacquered folding screen inside a steamy cedar bathhouse, she rests one palm lightly on the warm wet floorboards while gazing softly sideways through curling mist. Translucent plumes of aromatic vapor drift gently across painted wooden panels catching soft lantern light. Distant stone water basins glimmer weakly beneath dim cool twilight coming through high louvers. Warm amber reflections balance cool blue mist in a candid wide horizontal view with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -66,6 +70,41 @@
       "sex",
       "vaginal"
     ],
-    "nsfwProse": "Her damp pale-blue ryokan yukata is hiked high around her waist and parted at the collar as she is pinned back against the folding screen with her bare legs locked tightly around her partner's waist during standing intercourse."
+    "nsfwProse": "Her damp pale-blue ryokan yukata is hiked high around her waist and parted at the collar as she is pinned back against the folding screen with her bare legs locked tightly around her partner's waist during standing intercourse.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a lacquered wooden folding screen panel",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dim stone water basin",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a wooden ventilation louver beam",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

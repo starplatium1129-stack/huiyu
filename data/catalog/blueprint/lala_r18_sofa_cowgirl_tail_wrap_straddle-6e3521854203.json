@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lala_r18_sofa_cowgirl_tail_wrap_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1243,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "盘坐在宽大真皮沙发靠垫上，一手轻握自己摇晃的细长尾巴，明朗纯真地偏头微笑",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "wide bright living-room shot framing the supple leather sofa, playful colorful cushions, and glowing evening window",
+    "camera": "明亮客厅斜侧竖屏抓拍，柔软真皮沙发与傍晚窗景自然分层",
     "category": "深层欢愉",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -33,39 +33,40 @@
       "masturbation"
     ],
     "outfitId": "white_science_coat",
-    "promptProse": "She sits cheerfully cross-legged right in the middle of a generous tan leather sofa inside a cozy modern living room late in the evening. One hand playfully cradles the delicate spade-shaped tip of her swaying slender tail while her opposite arm braces lightly behind her on the cushion. A bright guileless smile lights her expression as she tilts her head sideways toward warm twinkling string lights draped along a bookshelf. Bright throw pillows, a ceramic teacup on the low coffee table, and soft blue twilight windows frame the inviting space. The expansive wide shot radiates energetic warmth, genuine affection, and clean playful comfort.",
+    "promptProse": "She sits cross-legged atop deep supple sofa cushions, holding the tip of her swaying slender tail lightly in one hand while tilting her head aside with an innocent bright smile off-camera. High above stretches a clean cream living-room wall decorated with warm golden evening light spilling softly across frames. In the lower left nestle two plump mustard-yellow accent cushions angled playfully against the rounded leather armrest. Across the lower right gleams the broad caramel leather seat cushion catching cool twilight reflections from a nearby window. Warm golden floor-lamp glow contrasts softly with cool dusk window air in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
+      "sitting cross-legged",
+      "holding tail",
+      "head tilt",
+      "bright smile",
       "living room",
       "leather sofa",
-      "cross-legged",
-      "holding own tail",
-      "slender tail",
-      "bright smile",
-      "looking sideways",
-      "colorful cushions",
-      "wooden coffee table",
-      "ceramic cup",
-      "string lights",
-      "bookshelf",
-      "sheer curtains",
-      "twilight window",
-      "warm indoor lamp",
-      "violet evening sky",
-      "tan leather",
+      "caramel leather",
+      "mustard cushions",
+      "cream wall",
+      "evening window",
+      "golden floor lamp",
+      "soft reflections",
       "cozy home",
-      "wide shot",
-      "sofa level",
-      "playful energy",
-      "innocent charm",
-      "soft shadows",
-      "clean composition",
-      "tactile surfaces",
-      "warm glow",
-      "photo background"
+      "innocent expression",
+      "playful mood",
+      "warm evening glow",
+      "cool twilight blue",
+      "rounded armrest",
+      "supple texture",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural lighting",
+      "ambient warmth",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -78,40 +79,40 @@
     ],
     "timeOfDay": "深夜",
     "title": "菈菈 · 客厅沙发上的尾巴轻摇与天真笑意",
-    "animaCaption": "She perches brightly cross-legged atop soft cushions on a wide leather living-room sofa during a cozy twilight evening. Gently holding the slender curving tip of her dark tail with one hand, she leans casually sideways with an innocent joyful grin. Warm indoor lamps brighten colorful throw pillows, a polished wooden coffee table, and twinkling string lights cascading off a nearby shelf. Behind the sofa, sheer curtains diffuse cool violet evening skies over quiet distant rooftops. Composed widely at sofa level, the charming domestic scene combines lively sci-fi whimsy with effortless homey warmth.",
+    "animaCaption": "Seated cross-legged on a cozy caramel leather sofa in a warm living room, she holds her swaying tail playfully while smiling brightly toward the evening light off-camera. Soft cream wall tones glow warmly above her from a nearby floor lamp. Plump mustard accent cushions rest at the lower left beside smooth sunlit leather cushions tinged with twilight blue. Cheerful golden warmth balances cool evening window reflections inside a vertical candid framing with soft shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wide tan leather living-room sofa dotted with bright colorful cushions",
+        "caption": "a smooth cream living-room wall bathed in soft golden evening glow",
         "bbox": [
-          0.38,
+          0.01,
           0.04,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "wooden bookshelf draped with twinkling warm white fairy string lights",
-        "bbox": [
-          0.06,
-          0.02,
-          0.54,
-          0.28
-        ]
-      },
-      {
-        "caption": "low polished coffee table holding a small ceramic teacup",
-        "bbox": [
-          0.68,
-          0.64,
-          0.96,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "plump mustard-yellow accent cushions leaning against a leather armrest",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "supple caramel leather seat cushions reflecting cool dusk window light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

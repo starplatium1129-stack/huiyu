@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kurisu_storage_room_pinned_kiss_intimacy",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2325,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kurisu_storage_room_pinned_kiss_intimacy",
     "characterId": "makise_kurisu",
     "outfitId": "summer_lab_camisole",
-    "title": "牧濑红莉栖 · 开发室里的突发吻痕",
+    "title": "牧濑红莉栖 · 器材储藏室的深夜检索",
     "category": "私密温存",
     "description": "狭窄的元器件储物间内，呼吸交叠得毫无缝隙。红莉栖被抵在木质货架旁，双手下意识攥紧对方的衣角，半咬着下唇承受着滚烫的吻，眼角泛起失控的水汽。",
-    "recommendedSize": "832x1216",
-    "location": "narrow secluded parts storage closet between tall wooden shelving units",
-    "action": "红莉栖被抵在木质货架旁，双手下意识攥紧对方的衣角，半咬着下唇承受着滚烫的吻",
+    "recommendedSize": "1536x960",
+    "location": "木质货架林立的安静深夜器材储藏室",
+    "action": "斜倚在狭窄安静的木质零件货架旁，双手稳稳托住贴有标签的元件收纳盒，微垂眼帘专注核对内部精密零件。",
     "timeOfDay": "night",
     "lighting": "dim amber light filtering under door crack illuminating flushed damp skin",
-    "camera": "close-up, eye level",
+    "camera": "宽幅紧凑侧景，顶灯暖黄光晕洒在货架木纹间，幽深角落呈冷灰影调，浅景深虚化。",
     "mood": "温存与柔媚",
-    "promptProse": "Inside a narrow, dimly lit component storage room lined with wooden shelves, Kurisu is backed close against the shelving gripping her partner's clothes tightly as tears shimmer at the corners of her flushed eyes.",
+    "promptProse": "She leans softly sideways beside tall pine storage shelving inside the quiet equipment closet, cradling a sturdy translucent parts box steadily in both hands while peering down intently at tiny arranged components. Rows of labeled cardboard bins and coiled copper cables fill neat wooden tiers stretching high into dim ceiling rafters. A single warm overhead bulb casts gentle golden pools against cool dusty concrete flooring tucked between narrow aisles. Muted metallic reflections gleam calmly from stacked oscilloscope casings resting far inside shadowed recesses. Warm tungsten bulb illumination contrasts cool steel-gray alcove tones in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "hetero",
-      "pinned against wall",
-      "kissing",
-      "grabbing clothes",
-      "biting lip",
-      "teary eyes",
-      "heavy blush",
-      "storage room",
-      "shelf",
-      "warm lighting",
-      "close-up"
+      "storage closet",
+      "wooden shelving",
+      "parts organizer",
+      "leaning pose",
+      "holding box",
+      "off-camera gaze",
+      "looking down",
+      "focused expression",
+      "coiled cables",
+      "cardboard bins",
+      "pine wood grain",
+      "tungsten bulb",
+      "warm light pool",
+      "concrete floor",
+      "oscilloscope rack",
+      "quiet night",
+      "warm cool contrast",
+      "cool gray shadow",
+      "narrow aisle",
+      "lab archive",
+      "subtle dust",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "calm focus",
+      "utilitarian texture",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pressed back against a wooden storage-room shelf with both hands clutching her partner's shirt hem, she bites her lip through glistening tears during a heated kiss as her white ribbed halter camisole slips slightly off her flushed shoulder.",
+    "animaCaption": "She rests sideways against sturdy wooden storage shelves inside a quiet parts room, holding a clear plastic organizer tray steadily in both palms while scanning neat electronic components below. Warm incandescent bulb light softens stacked cardboard bins, coiled wire spools, and aged pine grain. Dim dusty concrete aisles and distant metal instrument racks melt softly into quiet shadow. Warm amber overhead glow offsets cool slate shadows inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +69,41 @@
       "denim shorts",
       "cleavage"
     ],
-    "nsfwProse": "Her minimalist white ribbed halter camisole sits slightly skewed over her bare flushed shoulders and collarbone above frayed high-waisted denim shorts."
+    "nsfwProse": "Her minimalist white ribbed halter camisole sits slightly skewed over her bare flushed shoulders and collarbone above frayed high-waisted denim shorts.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a neatly coiled roll of insulated copper wire resting on the timber shelf",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a stack of matte brown cardboard storage boxes angled softly along the rack",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "an exposed warm glass tungsten bulb hanging inside a wire cage overhead",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

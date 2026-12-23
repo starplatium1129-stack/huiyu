@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_classroom_nap_afternoon",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 830,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "趴伏在靠窗木质课桌上熟睡，脸侧向一旁背离门边，呼吸轻匀",
     "adult": false,
@@ -73,7 +73,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open spiral notebook and small clear pencil case on wood desk",
+        "caption": "open spiral notebook on wood desk",
         "bbox": [
           0.56,
           0.58,

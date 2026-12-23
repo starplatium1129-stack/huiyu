@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "scathach_night_shrine_lantern_talk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 247,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "scathach_night_shrine_lantern_talk",
-    "title": "斯卡哈 · 灯笼夜祠的师匠嘱托",
+    "title": "斯卡哈 · 灯笼夜祠的静谧嘱托",
     "category": "专属羁绊",
     "characterId": "scathach_fate",
     "description": "参道两侧的石灯笼一路亮到祠前，斯卡哈与你并肩坐在石阶上。旅装的外套盖住了你的膝盖，她远眺着山下的万家灯火，声音难得地放软——「我活得太久了……久到忘了『明天』是什么滋味。是你让我又想起了它。所以明天的战斗，我要你活着回来，这是师匠的命令，也是……女人的请求。」",
-    "location": "古祠参道石阶",
-    "action": "与穿着完整的同行者并肩坐石阶，脱下的长外套盖在对方膝上，一同望向山下灯火",
+    "location": "古祠参道青石长阶",
+    "action": "安静坐在古祠冰凉石阶上，双手安稳按在身侧粗糙石沿，微微偏首远眺山下万家灯火",
     "timeOfDay": "夜晚",
     "lighting": "石灯笼暖黄光带与月光冷辉交映",
-    "camera": "wide three-quarter rear two-shot, both seated figures and lantern approach visible",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧石灯笼队列与山下夜景，浅景深虚化",
     "mood": "深情嘱托、静谧心动",
     "sceneTags": [
       "shrine_steps",
@@ -29,25 +29,41 @@
       "moonlight",
       "wide_two_shot"
     ],
-    "promptProse": "A man with a short black buzz cut and broad shoulders in a cream cable-knit sweater sits on the right side of the shrine steps. At his left, Scathach's very long purple hair falls behind her as she shares her coat across their knees. The shot looks down the stone steps from behind them toward the lanterns and the town below.",
+    "promptProse": "She sits composedly along the broad granite steps of the mountain shrine with both palms resting steadily on the cool stone edge beside her, turning her face away toward the glowing valley lights far below. Mossy carved stone lanterns flank the winding stairway, casting flickering amber triangles over damp fallen cedar needles. Thick ancient tree trunks rise into deep indigo darkness beyond worn wooden railings bordered by glistening night ferns. Far beyond the lower ridge, scattered amber town lights shimmer faintly across a misty coastal plain. Warm glowing lantern fire offsets crisp silver-blue mountain night air in this candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
+      "solo",
       "sitting",
-      "shoulder to shoulder",
       "stone steps",
-      "shrine",
-      "stone lantern",
-      "shared coat",
+      "braced palms",
+      "looking away",
+      "calm expression",
       "night",
-      "lantern light",
-      "moonlight",
-      "from behind",
+      "mountain shrine",
+      "stone lantern",
+      "mossy granite",
+      "cedar needles",
+      "ancient trees",
+      "valley lights",
+      "misty night",
+      "wooden railing",
+      "ferns",
+      "amber glow",
+      "indigo sky",
+      "warm-cool contrast",
+      "quiet solitude",
+      "reverent mood",
       "wide shot",
-      "three-quarter view"
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -59,6 +75,41 @@
       "romance"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Seated shoulder to shoulder on the shrine steps with her coat draped across their knees, Scathach and her companion gaze toward the distant town lights. Warm stone lanterns and moonlight frame them from behind."
+    "animaCaption": "She sits serenely upon broad stone steps leading down from the ancient shrine, steadying both palms along the cool granite slab while gazing far off toward distant valley lights. Mossy stone lanterns cast soft flickering amber light across damp fallen cedar needles beside the weathered balustrade. Dark forest canopies dissolve gracefully into misty indigo night above shimmering coastal town reflections. Warm lantern glow contrasts delicately with cool mountain moonlight, composed in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "mossy stone shrine lantern toro",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered granite shrine stairway step",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant valley city light cluster",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

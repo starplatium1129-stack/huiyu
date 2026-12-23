@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_r18_b5_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1525,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiina_mashiro_r18_b5_03",
     "title": "椎名真白 · 清晨画桌边的安静整理",
@@ -15,7 +15,7 @@
     "action": "坐在画室书桌前低头翻看散落素描纸，神情呆萌安静",
     "timeOfDay": "dawn",
     "lighting": "清冷破晓蓝光与暖金晨曦交错落在木桌与画具上",
-    "camera": "略高斜侧广角，前景画具丰富",
+    "camera": "略高斜侧竖屏抓拍，前景画具丰富",
     "mood": "静谧纯真",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,39 +30,41 @@
       "panties_pull",
       "stuck_clothes"
     ],
-    "promptProse": "She sits quietly on a low wooden stool beside a paint-spotted desk in a cozy bedroom studio at dawn, looking down to the side at a curled sketchbook page resting beneath her fingertips. In the foreground, squeezed tubes of oil pigment, a chipped ceramic mug holding soaking brushes, and a folded soft blanket draped over the bed corner catch pale morning light. Authentic studio clutter includes scattered graphite pencils, a wooden palette speckled with dried pastel smears, and two empty glass milk bottles tucked beside the desk leg. Stacked canvas frames lean neatly against the left plaster wall, while sheer curtains frame cool blue dawn buildings across the right background window. Soft pearly sunrise clashes with lingering indigo corner shadows as faint dust motes float upward, captured in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
+    "promptProse": "She sits quietly before a cluttered wooden drawing desk, flipping gently through loose hand-drawn graphite sketch sheets with her pale fingertips while her blank serene gaze rests downward off-camera. Overhead hang soft translucent white curtains glowing brightly with crisp pale-gold early sunrise light. Along the left side stand wooden pencil cups overflowing with sharpened charcoal sticks and slender brushed brass drafting rulers. Beneath her spread pale maple desk planks layered casually with cream sketchbooks catching cool morning window shadows. Soft golden dawn brightness balances cool pale room shade in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
+      "1girl",
+      "solo",
+      "sitting",
+      "flipping sketch paper",
       "looking down",
-      "looking to the side",
-      "wooden desk",
-      "open sketchbook",
-      "oil paint tubes",
-      "ceramic mug",
-      "paintbrushes",
-      "folded soft blanket",
-      "graphite pencils",
-      "wooden palette",
-      "glass milk bottles",
-      "leaning canvases",
-      "plaster wall",
-      "sheer window curtains",
-      "dawn light",
-      "distant rooftops",
-      "floating dust motes",
-      "pearly sunrise",
-      "indigo shadows",
-      "soft natural contrast",
-      "wood texture",
-      "cozy art studio",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "serene morning mood",
-      "photo background"
+      "blank serene expression",
+      "art desk",
+      "morning studio",
+      "loose sketches",
+      "charcoal pencils",
+      "wooden pencil cup",
+      "brass ruler",
+      "cream sketchbooks",
+      "maple desk surface",
+      "white curtains",
+      "early dawn light",
+      "pale gold rays",
+      "cool room shade",
+      "creative mess",
+      "quiet morning",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural daylight",
+      "paper texture",
+      "high detail",
+      "ambient glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on a wooden stool beside a paint-spotted desk at dawn, looking down sideways at a curled sketchbook. Tubes of oil pigment, a mug of soaking brushes, and a soft folded blanket occupy the foreground. Scattered graphite pencils, a smeared wooden palette, and two glass milk bottles add lived-in studio clutter. Leaning canvas frames fill the left wall, while sheer curtains glow softly over dawn rooftops in the right background. Pearly morning light meets cool indoor shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated calmly beside a cluttered art desk in soft morning light, she sorts gently through loose sketch pages with a quiet attentive expression. Pale white window curtains glow brightly with crisp early dawn rays overhead. Wooden cups holding charcoal pencils border the left above maple desk planks strewn with cream paper sheets. Gentle golden sunrise tones offset cool interior shadows inside a peaceful vertical candid framing with shallow depth of field across the natural vertical frame.",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden canvas frames leaning against the left plaster wall",
+        "caption": "translucent white curtains glowing softly with pale early sunrise rays",
         "bbox": [
-          0.18,
-          0.04,
-          0.82,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "wooden desk cups overflowing with sharpened graphite sketching pencils",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "an open sketchbook and oil paint tubes on the desk",
+        "caption": "a brass drafting ruler resting neatly beside a kneaded eraser",
         "bbox": [
-          0.58,
-          0.5,
+          0.66,
+          0.01,
           0.86,
-          0.86
+          0.28
         ]
       },
       {
-        "caption": "sheer curtains glowing with pale dawn sky light",
+        "caption": "pale maple desk planks scattered softly with cream sketch sheets",
         "bbox": [
-          0.06,
-          0.68,
-          0.58,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

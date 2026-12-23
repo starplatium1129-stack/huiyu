@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_cathedral_balcony_coronation_wave",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2522,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rose_cathedral_balcony_coronation_wave",
     "characterId": "rose_oriana",
@@ -13,79 +13,92 @@
     "category": "加冕登基",
     "description": "奥利安娜王宫宏伟的圣殿露台上。晨钟回荡，千万白鸽飞跃王都。萝丝头戴金冠，一手按在胸前，向广阔广场上的臣民俯身致敬，曾经的迷茫退去，眼眸中闪烁着斩断苦难的坚毅王者威光。",
     "recommendedSize": "1024x1536",
-    "location": "晨钟回荡、彩旗飘扬且群鸽掠空的宏伟王宫圣殿露台",
-    "action": "优雅倚靠在宽阔大理石露台栏杆上，一手轻按胸前心口，侧首望向沐浴晨光的广袤王都广场与飞翔白鸽",
+    "location": "晨钟回荡、长旗飘扬的宏伟王宫圣殿大理石露台",
+    "action": "优雅斜倚在宽阔大理石露台栏杆上，一手轻按心口，另一手扶稳冰凉栏沿，侧首望向沐浴晨光的远方石柱穹顶",
     "timeOfDay": "morning",
     "lighting": "brilliant morning sunlight bathing the palace white marble and golden ornaments",
-    "camera": "majestic vertical low-angle view capturing the towering stone colonnade, sunlit fluttering banners, and soaring white doves",
+    "camera": "竖幅低机位斜侧构图，浅景深虚化前景栏杆与后方圣殿拱顶，暖金晨光与冷灰石影形成层次",
     "mood": "典雅端庄",
-    "promptProse": "She rests poised against the wide sculpted marble balustrade of a towering royal cathedral balcony high above a sunlit fantasy capital. One hand rests solemnly over her heart while her other fingers brush the cool carved ledge beside sunlit crimson banners rippling in the brisk morning wind. Turning her resolute gaze out off-camera across the vast crowded plaza below, she wears a calm, noble expression filled with quiet resolve. Dozens of soaring white doves burst upward past monumental stone arches into radiant golden morning skies. Crisp sunlight gilds the towering cathedral spires, fluttering pennants, and drifting feathery clouds into a triumphant vertical panorama.",
+    "promptProse": "She leans gracefully against the broad carved stone ledge, resting one hand over her heart and anchoring her other palm firmly along the flat marble coping while turning her head aside to gaze off toward the sunlit eastern ridge. Far overhead, soaring sandstone arches and trailing crimson pennants frame a crisp pale blue morning sky across the upper edge. Tall fluted limestone columns rise symmetrically along the outer left and right margins, catching faint slanted sunlight across their weathered bevels. Beneath her, wide pale travertine flagstones bordered by fallen ivory petals anchor the lower edge of the balcony floor. Warm golden dawn rays sweep gently against cool shaded stone shadows in vertical candid framing with a soft shallow depth of field.",
     "promptTokens": [
-      "royal cathedral balcony",
-      "towering stone arches",
-      "vertical majestic view",
-      "leaning on marble parapet",
-      "hand pressed near heart",
-      "resolute off-camera gaze",
-      "noble calm expression",
-      "soaring white doves",
-      "fluttering royal banners",
-      "grand fantasy plaza",
-      "golden morning sunrise",
-      "sculpted stone balustrade",
-      "monumental colonnade scale",
-      "drifting morning clouds",
-      "crisp sunlit spires",
-      "brisk highland wind",
-      "triumphant ceremonial mood",
-      "low angle composition",
-      "radiant sky backdrop",
-      "warm gilded limestone",
-      "luminous feathered wings",
-      "clear azure horizon",
-      "regal timeless dignity",
-      "dramatic sunlit depth",
-      "historic kingdom vista",
-      "clean architectural lines"
+      "1girl",
+      "solo",
+      "leaning",
+      "marble balcony",
+      "stone balustrade",
+      "hand on chest",
+      "looking away",
+      "profile view",
+      "palace arches",
+      "morning sky",
+      "fluted columns",
+      "festive banners",
+      "travertine floor",
+      "fallen petals",
+      "warm sunlight",
+      "cool shadows",
+      "golden hour",
+      "gentle smile",
+      "serene mood",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "detailed stonework",
+      "soft bokeh",
+      "architectural depth",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "natural expression"
     ],
     "negativeTokens": [],
-    "animaCaption": "On an elevated marble balcony overlooking a grand fantasy kingdom square, she leans solemnly against the carved stone parapet during golden dawn. With one hand pressed gently near her heart, she looks resolutely off-frame across fluttering royal banners and soaring flocks of white doves. Monumental arched colonnades frame the vertical skyline rising high behind her shoulders into luminous blue morning skies. Warm sunrise rays illuminate drifting cloud edges, gleaming stone carvings, and bright feathered wings beating through crisp air. Majestic architectural scale and quiet poise define the historic morning ceremony.",
+    "animaCaption": "She leans calmly against a carved marble parapet in angled profile, one hand gently over her heart and the other braced on the smooth stone rail, gazing off into the bright morning distance. Overhead, tall palace arches and fluttering festival banners cut against a pale blue sky. Fluted limestone pillars border both outer edges with warm gilded highlights. Pale travertine tiles scattered with ivory petals lie beneath. Warm sunrise light balances cool stone shade in vertical candid framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.34,
       0.28,
-      0.86,
-      0.68
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "sculpted marble balcony parapet overlooking the sunlit royal square",
+        "caption": "soaring carved palace stone archway",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "flock of soaring white doves ascending past golden stone arches",
+        "caption": "fluted weathered limestone pillar",
         "bbox": [
-          0.06,
-          0.08,
-          0.42,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "fluttering crimson royal banners mounted to tall marble columns",
+        "caption": "tall gilded stone column",
         "bbox": [
-          0.02,
-          0.72,
-          0.74,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale travertine flagstone floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

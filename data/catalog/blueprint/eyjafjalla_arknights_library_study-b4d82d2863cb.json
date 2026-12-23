@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_library_study",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 548,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "安静坐在阳光洒满的靠窗木椅上，双手轻抱着厚重的地质典籍贴近身前，柔和眼眸专注凝望书页与浮动的阳光微尘。",
-    "camera": "serene horizontal framing down a tall sunlit library aisle beside arched glass windows and wooden study desks",
+    "camera": "竖构图偏左构图，人物安坐左侧靠窗木椅，右侧展现高耸书架纵深，底部木桌与光尘虚化",
     "category": "泰拉日常",
     "characterId": "eyjafjalla_arknights",
     "coverageTags": [
@@ -20,36 +20,41 @@
     "mood": "恬静好学",
     "negativeTokens": [],
     "outfitId": "leithanien_volcanology_lab_coat",
-    "promptProse": "She sits quietly curled on a sturdy cushioned reading chair tucked beside a soaring arched window inside a peaceful research library in mid-afternoon. Both gentle arms cradle a heavy leather-bound geology tome firmly against herself as a slender brass bookmark peeks from between cream pages. Her warm focused eyes stay directed softly off-camera toward warm slanted beams catching sparkling dust motes above the oak desk. Towering shelves packed neatly with indexed journals, a green glass reading lamp, and rolled geological maps frame the calm scholarly refuge. Bright afternoon sun streams cleanly across polished wood grain, wrapping earnest quiet curiosity in serene golden stillness.",
+    "promptProse": "She sits peacefully in a carved wooden reading chair near the window, cradling an open heavy geology volume firmly against her lap with both hands while gazing softly down at the pages. High above, tall arched mullioned windows let slanting streams of golden afternoon daylight illuminate drifting motes of quiet dust. To the right, dark oak bookcases packed densely with aged leather spines climb upward into soft shadowed warmth. Below, polished parquet flooring holds sun-warmed woodgrain patterns next to a sturdy stack of closed hardcover volumes. Warm honeyed sunlight contrasts softly against cool deep-blue indoor shadows in a candid vertical off-center angle with shallow depth of field.",
     "promptTokens": [
-      "soaring research library",
-      "tall arched glass window",
-      "mid-afternoon golden sunlight",
-      "seated on cushioned chair",
-      "hugging thick geology tome",
-      "slender brass bookmark",
-      "warm focused gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding book",
+      "reading",
+      "looking down",
       "off-camera gaze",
-      "gazing at sunlit dust motes",
-      "oak wooden study desk",
-      "towering timber bookcases",
-      "indexed leather journals",
-      "rolled geological maps",
-      "green glass reading lamp",
-      "slanted golden sunbeams",
-      "sparkling floating dust",
-      "polished wood grain",
-      "calm scholarly refuge",
-      "earnest quiet curiosity",
-      "horizontal aisle framing",
+      "gentle expression",
+      "library",
+      "reading corner",
+      "wooden chair",
+      "open hardcover",
+      "tall arched window",
+      "sunbeam",
+      "floating dust",
+      "oak bookshelf",
+      "leather spines",
+      "parquet floor",
+      "stacked books",
+      "afternoon",
+      "daylight",
+      "warm sunlight",
+      "cool shadow",
+      "warm-cool contrast",
+      "candid angle",
       "shallow depth of field",
-      "tactile leather bindings",
-      "warm airy daylight",
-      "serene library stillness",
-      "peaceful golden palette",
-      "natural cozy posture"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "library",
       "book",
@@ -59,31 +64,49 @@
     ],
     "timeOfDay": "午后",
     "title": "艾雅法拉 · 图书馆研读",
-    "animaCaption": "She rests seated comfortably inside a wooden library chair right next to a tall arched window bathed in afternoon light. Holding a thick leather-bound reference book snugly in both arms, she pauses thoughtfully amid quiet scholarly research. Her gentle focused gaze lingers off-camera across golden sunbeams illuminating floating dust above the polished study desk. Rolled maps, indexed journal stacks, and towering timber bookcases stretch peacefully along the sunlit aisle behind her. Warm natural daylight pours across oak tables and worn spines, filling the serene study sanctuary with calm wonder.",
+    "animaCaption": "A gentle young woman sits in a sunlit wooden chair beside a tall arched library window, holding a heavy open geology book carefully against her lap while gazing warmly down at its pages. Slanted golden afternoon beams shine through drifting dust motes overhead. Tall dark oak bookshelves line the right side above a polished wood floor and a stack of hardcover books below. Warm sunlit honey tones contrast with cool indoor shadows in a candid vertical angle with shallow bokeh.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall arched library window",
+        "caption": "tall arched mullioned window pouring warm golden afternoon sunbeams",
         "bbox": [
-          0.04,
-          0.04,
-          0.78,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "oak desk with rolled maps",
+        "caption": "dark oak bookshelf filled neatly with aged leather-bound volumes",
         "bbox": [
-          0.56,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "brass reading lamp base gleaming softly against oak woodwork",
+        "bbox": [
           0.66,
-          0.92,
-          0.96
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished parquet floor supporting a neat stack of hardcover books",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

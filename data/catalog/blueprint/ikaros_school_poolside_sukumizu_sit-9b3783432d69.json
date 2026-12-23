@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_school_poolside_sukumizu_sit",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1212,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在泳池浅水蓝砖台阶边，双手轻搂着浸在凉水里的大西瓜，垂眼好奇地注视水面荡开的波纹。",
     "camera": "低角度斜侧近景，前景西瓜表面水珠与浅波清晰，池水与看台虚化在后。",
@@ -81,27 +81,27 @@
         "caption": "large striped watermelon glistening inside cool shallow water",
         "bbox": [
           0.58,
-          0.24,
-          0.88,
-          0.56
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
-        "caption": "bright floating kickboard and small plastic bucket on deck",
+        "caption": "bright floating kickboard",
         "bbox": [
-          0.6,
-          0.72,
-          0.86,
-          0.94
+          0.58,
+          0.74,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "blue pool lane dividers stretching toward shaded stands",
         "bbox": [
-          0.12,
-          0.04,
-          0.52,
-          0.32
+          0.18,
+          0.01,
+          0.56,
+          0.28
         ]
       }
     ]

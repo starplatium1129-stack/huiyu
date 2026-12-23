@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_r18_tatami_bed_nude_sensual_embrace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1914,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "michiru_r18_tatami_bed_nude_sensual_embrace",
     "characterId": "matsushima_michiru",
@@ -16,9 +16,9 @@
     "mood": "春心荡漾",
     "lighting": "床头小夜灯泛出的柔和鹅黄色温润微光",
     "timeOfDay": "深夜",
-    "camera": "soft elevated wide bedroom shot framing the quilted bed, warm bedside lamp glow, and moonlit wooden window blinds",
+    "camera": "竖屏微俯斜角抓拍，柔光浅景深呈现宁静寝室夜感",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -36,36 +36,37 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "dorm bedroom",
-      "soft bed",
+      "vertical composition",
+      "bedroom",
+      "dorm room",
+      "night",
       "lying on side",
-      "fluffy pillows",
-      "holding blanket edge",
-      "shy blush",
-      "soft smile",
-      "looking sideways",
-      "ceramic bedside lamp",
-      "warm honey glow",
-      "quilted comforter",
-      "wooden headboard",
-      "digital clock",
-      "paperback books",
-      "water glass",
-      "moonlit blinds",
-      "indigo shadows",
-      "elevated angle",
-      "wide framing",
-      "cozy bedtime",
-      "intimate calm",
-      "tactile linens",
-      "gentle lighting",
-      "quiet serenity",
-      "slice of life",
-      "soft depth",
+      "bed",
+      "pillows",
+      "quilt",
+      "holding blanket",
+      "blush",
+      "shy expression",
+      "looking away",
+      "bedside lamp",
+      "warm amber light",
+      "moonlight",
+      "wooden blinds",
+      "timber ceiling",
+      "nightstand",
+      "ceramic mug",
+      "wrinkled sheets",
+      "soft shadows",
+      "quiet atmosphere",
+      "candid",
+      "shallow depth of field",
+      "dreamy",
+      "intimate",
+      "blurred background",
       "photo background"
     ],
-    "promptProse": "She rests curled comfortably on her side across a mountain of fluffy white bedding inside a hushed student dormitory room at night. Her fingers lightly hug the folded edge of a thick quilted blanket tucked beneath her chin while a soft shy blush warms her cheeks. Her eyes flick timidly sideways toward a glowing ceramic bedside lamp radiating gentle honey tones across the pale sheets and wooden headboard. A small alarm clock, stacked paperback books, and quiet moonlight filtering through narrow window slats ground the intimate bedroom stillness. The gentle elevated perspective balances cozy tactile comfort with understated warmth and late-night serenity.",
-    "animaCaption": "She lies peacefully on her side nestled into thick fluffy pillows on a cozy single dorm bed bathed in low golden lamp light. Holding the soft quilted corner of the comforter near her chin, she wears a faintly bashful smile as she gazes sideways at the warm nightlight. Pale linen folds glow gently against deep indigo shadows stretching quietly toward the wooden desk and closet door. A neat bedside stand holds a small glowing digital clock and an open storybook waiting patiently beside her glass of water. Framed widely from above, the restful night interior exudes soft domestic warmth, quiet embarrassment, and gentle slumber calm.",
+    "promptProse": "She lies on her side nestled between plump pillows, drawing the fluffy quilt corner softly close while turning her flushed face away toward the glowing bedside lamp. Overhead, pale timber beams cross the shadowy bedroom ceiling above half-drawn wooden window blinds tinted with cool moonlight. Soft wall paneling and quiet framed sketches frame the dim sleeping alcove around her resting silhouette. Beneath her elbow, deeply wrinkled cream bedsheets drape gracefully beside a small walnut nightstand holding a ceramic mug. Soft golden lamp glow meets silver lunar rays in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests on her side among plump pillows, gently holding the corner of a thick quilt while glancing shyly toward a warm lamp beside the bed. Dim wooden ceiling beams and moonlit blinds hover softly across the upper background. Creased pale bedding spreads cleanly underneath toward a compact nightstand. Warm amber light balances cool midnight shadows in a tender vertical portrait with delicate bokeh. Warm amber lamplight meets pale silver lunar rays across the sleeping alcove in a serene vertical candid framing with soft shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -78,37 +79,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.24,
-      0.2,
+      0.18,
+      0.14,
       0.82,
-      0.72
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fluffy white quilted bed pillows stacked against the warm wooden headboard",
+        "caption": "pale wooden ceiling beams above moonlit blinds",
         "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.72,
-          0.56
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing ceramic bedside lamp beside a small clock and water glass",
+        "caption": "walnut bedside nightstand with a ceramic mug",
         "bbox": [
-          0.2,
-          0.7,
-          0.58,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden window slats filtering pale blue midnight light across the wall",
+        "caption": "deeply wrinkled cream quilt draped softly across mattress",
         "bbox": [
-          0.02,
-          0.58,
-          0.34,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

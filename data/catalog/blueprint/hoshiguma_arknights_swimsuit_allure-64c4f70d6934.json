@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3143,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hoshiguma_arknights_swimsuit_allure",
     "characterId": "hoshiguma_arknights",
-    "title": "星熊 · 巨浪拍岸时的单手扛板入海",
+    "title": "星熊 · 巨浪拍岸前的从容扛板",
     "category": "夏日海滩",
-    "action": "单手轻松将超重型加厚碳纤维冲浪板扛在宽阔健美的肩膀上，赤足大步踏入齐膝白浪，爽朗大笑回望",
-    "location": "惊涛骇浪卷起数米高巨浪的极限冲浪海滩",
+    "action": "爽朗大方地单膝跪坐在湿润金色沙滩上，一手稳稳按住斜倚在肩侧的重型黑色碳纤维冲浪板，回头朝着湛蓝海天放声大笑",
+    "location": "海浪拍岸的阳光开阔沙滩边",
     "timeOfDay": "上午盛夏",
     "lighting": "强劲透亮的高明度盛夏阳光照耀着飞溅的碎浪，在古铜微汗的结实腹肌与结实肩背上勾出饱满高光",
-    "camera": "low angle, full body",
+    "camera": "竖幅张力阳光构图，盛夏炽热金阳与飞溅碧蓝白浪形成强烈对比，浅景深虚化",
     "mood": "豪迈不羁、可靠至极与如山岳般让人安心的巨大包容感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "三米多高的巨型海浪在远海隆隆卷起，其他游客早已纷纷退避，星熊却单手拎着定制的防暴重型冲浪板，大步踏进了翻滚的白色激浪中。墨绿色的及腰长发被海风刮得肆意翻飞，单只鬼角在阳光下威严挺立。她转过身冲岸边站着的你豪爽地挥了挥巨掌，笑声压过了奔涌的浪鸣——「哈哈！这才叫真正的大浪嘛！老陈那家伙说什么也不肯下水，博士，你就在岸边找个阴凉地看好了！等我把前面那道浪头切个粉碎再回来陪你喝酒！」",
     "outfitId": "oni_wave_rashguard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,41 @@
       "boisterous_laugh"
     ],
     "promptTokens": [
-      "wading",
-      "carrying surfboard",
-      "surfboard on shoulder",
-      "looking back",
-      "laughing",
-      "open mouth",
-      "giant waves",
-      "splashing",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "kneeling",
+      "carbon surfboard",
+      "hearty laugh",
+      "confident pose",
+      "off-frame gaze",
+      "summer sky",
+      "ocean wave",
+      "white sea foam",
+      "wet sand",
       "beach",
-      "ocean",
-      "wind",
-      "bright sunlight",
-      "low angle",
-      "full body"
+      "morning sunlight",
+      "turquoise water",
+      "warm-cool contrast",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "energetic mood",
+      "sea spray",
+      "athletic vibe",
+      "bright daylight",
+      "summer breeze",
+      "vivid colors",
+      "dynamic coast",
+      "sparkling foam",
+      "free spirit",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Hoshiguma strides fearlessly into rolling white ocean breakers in a forest-green and charcoal athletic bikini with reinforced straps, effortlessly balancing a heavy surfboard across one broad shoulder. Turning back with a roaring, cheerful laugh as sea wind whips her long green hair, she shines under intense summer sunlight and exploding surf.",
-    "animaCaption": "Striding barefoot into knee-deep crashing breakers in a forest-green athletic bikini, she balances a heavy carbon-fiber surfboard effortlessly on one shoulder and turns back with a booming laugh. Bright summer sun catches droplets along her tall, toned shoulders and towering waves.",
+    "promptProse": "She kneels confidently on one knee across the wet shore sand, steadying a heavy matte black carbon surfboard effortlessly along her shoulder with one firm arm while laughing heartily sideways off-frame. High overhead, a vivid cerulean summer sky blazes crisply with bright sunlit cumulus clouds drifting offshore. Along the right flank, a towering turquoise ocean wave curls white foam directly behind the gleaming dark edge of the leaning surfboard. Beneath her braced knee, wet golden sand glistens with lacy receding sea foam reflecting sparkling blue sky highlights. Radiant honey-gold summer sun clashes gloriously against cool electric turquoise ocean spray, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She kneels vigorously on wet golden sand along a breezy summer beach, resting a sturdy black carbon surfboard confidently against her shoulder while grinning wide sideways off-frame. Overhead shines a vivid cerulean summer sky. To the right, a huge turquoise ocean wave breaks into bright white foam beside the dark surfboard edge. Wet shimmering sand and lacy foam fill the bottom edge, balancing blazing sunlight with cool ocean spray in vertical candid framing and softly blurred background details.",
     "nsfwTokens": [
       "green bikini",
       "sports bikini",
@@ -64,6 +81,50 @@
       "muscular female",
       "barefoot"
     ],
-    "nsfwProse": "She wears a forest-green and charcoal athletic two-piece bikini with reinforced elastic straps designed for heavy surf."
+    "nsfwProse": "She wears a forest-green and charcoal athletic two-piece bikini with reinforced elastic straps designed for heavy surf.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "vivid cerulean summer sky with bright sunbeams",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "towering foaming turquoise ocean wave cresting high",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "sleek matte black carbon surfboard leaning firmly",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "wet golden beach sand glistening with sea foam",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

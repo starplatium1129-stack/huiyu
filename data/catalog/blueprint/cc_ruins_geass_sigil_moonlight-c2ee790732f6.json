@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_ruins_geass_sigil_moonlight",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1307,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "斜坐倚靠钟楼破损石垛，指尖轻绕碎石旁银链，侧眸远眺深夜月光",
-    "camera": "略低三四分广角构图，凸显高耸残垣与悬月空间感，横图构图",
+    "camera": "竖构图微仰视，强化残破钟楼石垣与高悬满月纵深",
     "category": "身份高光",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -21,40 +21,39 @@
     "mood": "神秘、疏离、孤傲",
     "negativeTokens": [],
     "outfitId": "official_straitjacket",
-    "promptProse": "C.C. sits leaning casually against a crumbling gothic stone merlon atop the ruined clock tower, trailing her fingers near a weathered iron lantern while looking out sideways across the moonlit clouds. A shattered copper gear wheel, a cracked slate gargoyle fragment, and stray masonry chunks lie resting near her feet on the narrow rampart. Tattered ivy vines cling desperately to damp limestone seams, dry pigeon feathers catch in deep rubble cracks, and moss streaks stain the weathered coping edge. The jagged hollow arch of the collapsed bell frame looms starkly to the left, while distant dark hills dissolve beneath a luminous full moon on the right. Stark silver moonlight contrasts sharply with deep obsidian shadows and a faint crimson shimmer near her brow as wind whips loose dust in a low-angle three-quarter wide shot.",
+    "promptProse": "Seated casually sideways against a weathered jagged battlement wall, she winds a slender silver chain softly around her fingertips beside mossy rubble while turning her cool aloof gaze out toward the bright midnight horizon off-frame. High overhead, a full luminous ivory moon rides brightly amid wispy silver clouds above broken Gothic belltower spires. Along the left side, a crumbling carved limestone turret pier climbs sharply into the cold night wind. Along the right side, silent iron clockwork silhouette framing hovers softly blurred beneath drifting lunar mist. Along the bottom, shattered masonry edges gleam silver in cool night light; faint distant city warmth contrasts below crisp lunar blues under shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "leaning against stone wall",
-      "looking to the side",
-      "clock tower ruins",
-      "gothic architecture",
-      "broken parapet",
-      "iron lantern",
-      "copper gear wheel",
-      "stone rubble",
-      "gargoyle fragment",
-      "ivy vines",
-      "moss stains",
-      "dry feathers",
-      "collapsed bell arch",
+      "sideways",
+      "ruined wall",
+      "silver chain",
+      "looking away",
+      "profile",
+      "aloof",
+      "clocktower",
+      "ruins",
+      "midnight",
       "full moon",
-      "night sky",
-      "drifting clouds",
-      "distant hills",
+      "gothic spire",
+      "limestone pier",
+      "iron clockwork",
+      "rubble",
       "silver moonlight",
-      "crimson glow",
-      "obsidian shadows",
-      "high contrast",
-      "windblown dust",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "mysterious mood"
+      "cool night",
+      "distant amber",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "atmospheric"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "ruins",
       "clock_tower",
@@ -69,39 +68,48 @@
     ],
     "timeOfDay": "月明深夜",
     "title": "C.C. · 钟楼残垣月下小憩",
-    "animaCaption": "C.C. sits leaning against a crumbling gothic merlon atop the clock tower, trailing fingers near an iron lantern while looking sideways at moonlit clouds. A broken copper gear and a cracked stone fragment rest near her feet. Tattered ivy clings to damp seams beside dry feathers and moss-stained coping. A jagged collapsed bell arch looms to the left, while distant hills fade under the full moon on the right. Silver moonlight meets obsidian shadows and a faint crimson glow in a low-angle wide shot.",
+    "animaCaption": "Seated calmly sideways against a broken stone battlement, she loops a fine silver chain lightly around her fingertips. Her serene aloof gaze drifts across the night sky toward the distant horizon beyond the ruined spire. High above shines a bright full ivory moon framed by delicate clouds and broken Gothic stonework. Crumbled limestone piers and iron clockwork flank both sides above jagged rubble resting at the bottom edge. Crisp silver moonlight contrasts with faint distant amber warmth in a dramatic vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.88,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "shattered copper clock gear resting among stone rubble",
+        "caption": "bright full ivory moon glowing beside thin silver midnight clouds",
         "bbox": [
-          0.68,
-          0.66,
-          0.92,
-          0.92
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "weathered iron lantern on narrow rampart ledge",
+        "caption": "crumbling carved limestone turret pier silhouetted against night sky",
         "bbox": [
-          0.54,
-          0.14,
-          0.78,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "luminous full moon framed beside jagged clock tower arch",
+        "caption": "weathered wrought-iron clockframe truss fading into soft lunar mist",
         "bbox": [
-          0.08,
-          0.68,
-          0.36,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "jagged fallen stone masonry edge catching crisp silver lunar light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

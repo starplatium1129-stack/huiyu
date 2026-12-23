@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_r18_b9_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1760,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "togawa_sakiko_r18_b9_03",
     "title": "丰川祥子 · 深夜员工室的短暂喘息",
@@ -15,7 +15,7 @@
     "action": "背脊轻靠着微凉的灰绿金属更衣柜门，微屈双膝坐在矮塑料圆凳上，一手轻按额角，另一手搭在膝旁折好的排班表上，神色疲倦地看着地面光斑。",
     "timeOfDay": "night",
     "lighting": "头顶冷白荧光灯斜照出清晰阴影，与半掩门外走廊透进的暖黄微光形成冷暖反差。",
-    "camera": "略低斜侧窄角构图，借两排金属柜门的夹缝增强空间局促与私密感。",
+    "camera": "竖屏略低斜拍抓拍，两排金属柜夹缝凸显局促与疲惫",
     "mood": "深夜疲惫、安静克制、独自消化、写实日常",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,40 +30,39 @@
       "black_pantyhose",
       "skirt_lift"
     ],
-    "promptProse": "She sits slumped on a stool in a cramped staff room, leaning her shoulder against a row of brushed steel lockers while pressing two fingers thoughtfully to her temple, her tired gaze lowered toward the scuffed linoleum floor. Beside her rests an open canvas satchel packed with a coiled headset, a crumpled paper shift schedule, and a lukewarm canned coffee with condensation rings. Clutter collects athe shelf, including spare wooden clips, a corkboard pinned with safety memos, and a plastic tray of unclaimed ballpoint pens. On the left painted cinderblock walls hold a humming vending timer and wall clock, while on the right a door opens to a lit corridor, and numbered lockers enclose the back wall. Cool overhead fluorescent light casts soft shadows against a sliver of hallway gas the wall clock ticks silently, captured from a candid angled view.",
+    "promptProse": "She leans her weary shoulders softly against the cool sage-green metal locker door while sitting on a low plastic stool, pressing one palm lightly to her temple and resting the other against a folded shift schedule as she gazes quietly down at floor light specks. Overhead, humming fluorescent strip fixtures wash pale cream drop-ceiling panels inside the narrow staff break alcove. Along both tight flanks, towering rows of louvered steel locker doors reflect stark cool ceiling glare sharply down narrow seams. Beneath her stool legs, scuffed pale vinyl flooring gathers faint dusty shadows along silent aisle corners. Cool greenish fluorescent glare contrasts muted tired shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "staff break room",
-      "sitting on metal stool",
-      "leaning on steel lockers",
-      "off-camera gaze",
-      "pressing fingers to temple",
-      "downcast tired gaze",
-      "scuffed linoleum floor",
-      "open canvas satchel",
-      "coiled headset",
-      "paper shift schedule",
-      "canned coffee",
-      "condensation rings",
-      "wooden clips",
-      "corkboard with memos",
-      "ballpoint pen tray",
-      "cinderblock wall",
-      "analog wall clock",
-      "frosted corridor door",
-      "numbered locker row",
-      "cool fluorescent lighting",
-      "warm hallway sliver",
-      "warm cool contrast",
-      "late night fatigue",
-      "quiet restrained mood",
-      "candid angled framing",
-      "cramped corridor depth",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "locker room",
+      "staff room",
+      "night",
+      "sitting",
+      "plastic stool",
+      "leaning on locker",
+      "hand on temple",
+      "folded schedule",
+      "tired expression",
+      "looking down",
+      "looking away",
+      "metal lockers",
+      "sage-green steel",
+      "fluorescent light",
+      "drop ceiling",
+      "vinyl floor",
+      "scuffed tiles",
+      "narrow aisle",
+      "cool greenish tint",
+      "solitary",
+      "quiet break",
+      "candid",
       "shallow depth of field",
-      "photo background",
-      "realistic industrial texture"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -76,39 +75,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on a low metal stool inside a cramped staff break room, leaning her shoulder against steel lockers while pressing fingers to her temple and looking down at the scuffed floor. Nearby sit an open canvas satchel, a coiled headset, a crumpled shift schedule, and canned coffee. Clutter includes wooden clips, a corkboard with memos, and a tray of ballpoint pens. Cinderblock walls and a clock sit left, a frosted corridor door opens right, and numbered lockers fill the background. Cool fluorescent light contrasts warm hallway glow in a candid angled shot.",
+    "animaCaption": "She rests quietly against cool metal locker doors on a tiny plastic stool, touching her temple gently while holding a folded paper schedule and looking tiredly down toward the floor. Long fluorescent tube lighting illuminates stark ceiling tiles cleanly overhead. Parallel rows of sage-green steel lockers enclose both tight sides symmetrically. Pale scuffed vinyl floor tiles run down the empty narrow aisle below inside this honest vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.9,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open canvas satchel and canned coffee on stool",
+        "caption": "humming fluorescent strip lights illuminating pale drop ceiling",
         "bbox": [
-          0.56,
-          0.54,
-          0.92,
-          0.88
-        ]
-      },
-      {
-        "caption": "row of tall numbered steel lockers",
-        "bbox": [
-          0.06,
-          0.04,
-          0.72,
-          0.32
-        ]
-      },
-      {
-        "caption": "frosted door with warm hallway glow",
-        "bbox": [
-          0.1,
-          0.72,
-          0.78,
+          0.01,
+          0.03,
+          0.26,
           0.97
+        ]
+      },
+      {
+        "caption": "tall sage-green metal locker doors lined with narrow vents",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "parallel steel locker row reflecting stark cool aisle light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed pale vinyl flooring marked by faint dusty shadows",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1685,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_01",
     "title": "艾尔菲利亚 · 高塔观测水晶的晨曦俯瞰",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_tower",
     "description": "清晨云雾缭绕的魔法高塔顶层，她轻靠在巨大观测水晶的石座旁，低头静看水晶中映出的学院全景。",
     "location": "高塔顶层开放式观测台，巨大的透明魔导水晶悬浮于石座之上",
-    "action": "轻倚高塔观测水晶旁的白石栏杆，指尖轻触冰凉水晶边沿，目光垂向下方学院云海",
+    "action": "斜倚高塔观测台的白石栏杆，指尖轻扶冰凉的透明水晶边沿，目光柔和垂向下方云海",
     "timeOfDay": "清晨",
     "lighting": "淡金色晨曦穿透高空薄雾，在透明水晶内部折射出梦幻棱光",
-    "camera": "略高的四分之三广角取景，凸显高空云海、悬浮水晶与学院尖塔纵深",
+    "camera": "横向宽幅环境近景，暖金晨曦与微凉高空蓝光交错，背景云海柔焦虚化",
     "mood": "空灵、清澈、宏大而宁静的晨间",
     "sceneTags": [
       "tower",
@@ -29,33 +29,39 @@
       "cool_morning_light",
       "medium_shot"
     ],
-    "promptProse": "She leans gently beside the carved alabaster pedestal of a towering observation crystal atop a high magic spire, trailing her fingertips across the cool glass rim while looking down at the distant academy spires through the mist. Slender brass astrolabe rings hover slowly around the crystal's base above open leather star charts weighted down by smooth stones. Scattered frost motes, a slender quill, and a small glass ink bottle sit neatly on the stone railing nearby. Tall arched marble openings and drifting pale clouds frame the left edge, while sunlit academy roofs and misty valley ridges stretch endlessly across the right background. Crisp morning gold contrasts warmly with icy pale prism refractions as faint cloud wisps glide past in a slightly elevated three-quarter candid wide shot with expansive depth of field.",
+    "promptProse": "She leans softly against the carved white stone balustrade with one forearm resting on the ledge, her other fingertips touching the cool beveled edge of a floating translucent crystal while her gaze drifts peacefully downward off-frame. Nearby on the broad circular terrace, weathered marble floor slabs catch faint frost reflections beside shallow engraved geometric grooves. Beyond the open stone parapet, pale ivory pillars rise cleanly against drifting morning mist that curls gently around the high tower perimeter. Far below across the expansive horizon, layered clouds stretch silently beneath a bright cerulean sky fading into soft peach tints near the rim. Warm golden dawn sunlight washes across her cheek against crisp high-altitude blue shadow, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "leaning against rail",
+      "1girl",
+      "solo",
+      "leaning",
+      "resting arm",
+      "touching crystal",
       "looking down",
-      "off-camera gaze",
-      "magic observation tower",
-      "giant floating crystal",
-      "brass astrolabe rings",
-      "star charts",
-      "stone pedestal",
-      "quill pen",
-      "glass ink bottle",
-      "frost motes",
-      "carved marble arches",
-      "open balcony",
-      "drifting clouds",
-      "distant academy spires",
-      "misty valley",
-      "prism refractions",
-      "golden morning light",
-      "cool cyan glow",
-      "high altitude",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "fantasy architecture"
+      "looking away",
+      "gaze away",
+      "gentle expression",
+      "relaxed posture",
+      "high tower",
+      "observation deck",
+      "floating crystal",
+      "stone balustrade",
+      "marble floor",
+      "white pillars",
+      "cloud sea",
+      "morning mist",
+      "dawn sky",
+      "early morning",
+      "warm sunlight",
+      "cool shadows",
+      "warm-cool contrast",
+      "translucent refraction",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "atmospheric lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -68,6 +74,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She leans lightly beside a giant floating observation crystal atop a stone tower, looking down over distant misty rooftops. Rotating brass astrolabe rings surround open star charts pinned with small stones at the pedestal base. A feathered quill, ink bottle, and frost crystals rest quietly along the white ledge. Towering marble arches open onto drifting clouds on the left while sunlit academy towers spread across the right valley. Cool prism light refracts through golden morning haze in a slightly elevated three-quarter candid wide shot."
+    "animaCaption": "She rests softly against a pale stone balustrade with her fingertips poised on the cool edge of a suspended transparent crystal, looking gently downward away from the frame. The open high-tower observation deck spans laterally with textured marble flagstones and slender carved pillars marking the terrace rim. Layered morning clouds drift steadily below the open parapet while soft mist softens the distant horizon. Warm amber dawn light contrasts gracefully against cool azure air across the crystalline surface. Captured in candid horizontal framing, the airy expanse falls into gentle bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating translucent arcane crystal prism",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "pale ivory carved tower pillar",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "drifting morning cloudbank horizon",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

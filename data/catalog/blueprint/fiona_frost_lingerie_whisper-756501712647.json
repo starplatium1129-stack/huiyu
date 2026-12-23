@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3363,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "fiona_frost_lingerie_whisper",
     "characterId": "fiona_frost",
-    "title": "菲奥娜 · 面无表情下的内心疯狂呐喊",
+    "title": "菲奥娜 · 端坐茶杯前的冰冷反差",
     "category": "私密内衣",
-    "action": "坐在单人沙发上面无表情、坐姿笔直如铁，手里端着红茶杯，内心却在大声狂呼“前辈好帅我好喜欢前辈！”",
-    "location": "WISE情报局隐蔽安全屋单人公寓沙发前",
+    "action": "腰背笔直如铁端坐在深色单人沙发上，双手稳稳托住精致白瓷红茶杯托，冷淡锐利的目光静静移向侧方茶几，反差感十足",
+    "location": "隐蔽整洁的单人安全屋客厅沙发前",
     "timeOfDay": "深夜",
     "lighting": "百叶窗透入的城市冷灰月光，在墨灰色莫代尔修身吊带裙上勾勒出冷酷特工的高冷线条",
-    "camera": "冷面杀手特写的半身平视，强烈的扑克脸与内心世界形成极致的反差幽默",
+    "camera": "竖幅克制冷峻构图，室内清冷蓝灰日光与红茶暖琥珀反光对照，浅景深虚化",
     "mood": "扑克脸冷面、内心狂热痴情、极致反差的单相思特工",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "WISE东国据点的地下安全屋。代号‘夜帷’的顶级特工菲奥娜·弗罗斯特换上一袭极简的墨灰色莫代尔修身细带吊带裙，银白色的短发整齐垂在侧脸。她坐在单人皮革沙发上，腰杆挺得笔直，面庞冰冷如戴着铁面具，两手极其稳健地端着茶杯。然而在那双毫无波澜的紫色眼眸深处，脑海里正排山倒海般回放着与黄昏前辈的合影并疯狂尖叫——『……（黄昏前辈……！刚才在走廊擦肩而过的眼神太帅了！好想成为前辈的合法妻子！好想和前辈一起吃早餐！）……咳，联络员，有何贵干？』",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,21 +37,77 @@
       "stoic_spy"
     ],
     "promptTokens": [
-      "charcoal slip dress",
-      "sitting rigid in armchair",
-      "holding teacup",
-      "silver bob hair",
-      "poker face",
-      "hidden passion",
-      "safehouse",
-      "moonlight",
-      "window light",
-      "dim lighting"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting upright",
+      "stoic expression",
+      "off-frame gaze",
+      "rigid posture",
+      "white teacup",
+      "porcelain saucer",
+      "amber tea",
+      "dark armchair",
+      "grey wall",
+      "black glass table",
+      "minimalist room",
+      "evening",
+      "cool slate light",
+      "warm tea glow",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "quiet tension",
+      "clean lines",
+      "subtle steam",
+      "composed mood",
+      "refined hands",
+      "modern interior",
+      "crisp shadows",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Fiona Frost maintaining an impenetrable poker face inside a quiet spy safehouse late at night. Clothed in a streamlined charcoal-grey modal slip chemise with ultra-thin straps, she sits with rigid, flawless posture in a leather chair holding a teacup. Behind her frozen, deadpan exterior, her intense violet eyes burn with unhinged, suppressed infatuation for Twilight. Cold urban moonlight filters through half-closed window blinds, etching crisp silver highlights across her fitted charcoal slip and composed demeanor.",
-    "animaCaption": "Fiona sits rigidly in a leather armchair, holding a teacup steady in the quiet safehouse. Cold urban moonlight filters through half-closed window blinds, etching crisp silver highlights across her fitted charcoal slip and composed demeanor.",
+    "promptProse": "She sits rigidly upright on the firm dark armchair, holding a delicate white porcelain teacup steadily above its matching saucer while fixing an impassive cool gaze toward an empty point off-frame. Above her, a minimal cool grey plaster wall sits impeccably uncluttered inside quiet diffuse daylight shadows. At the lower left, a sleek black glass side table catches crisp razor-sharp slate highlights fading into neat corners. At the lower right, steam coils subtly upward from rich amber tea nestled neatly inside smooth glossy porcelain. Chilly slate-blue interior light balances the quiet golden warmth glowing inside the teacup, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits remarkably straight and poised in a dark armchair inside a minimalist apartment, cradling a white porcelain teacup steadily on its saucer while casting a cool stoic gaze off-frame. Smooth grey walls remain impeccably clean overhead. Below left gleams a sleek black glass table; below right, faint steam rises from warm amber tea inside porcelain. Crisp cool room tones balance subtle golden warmth in vertical candid framing with shallow depth of field and softly blurred background details.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimal cool grey plaster wall in crisp shadow",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "sleek black glass side table gleaming cleanly",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "white porcelain saucer holding warm amber teacup",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

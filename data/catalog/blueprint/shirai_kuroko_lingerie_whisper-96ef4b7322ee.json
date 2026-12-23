@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3413,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shirai_kuroko_lingerie_whisper",
     "characterId": "shirai_kuroko",
@@ -14,7 +14,7 @@
     "location": "常盘台女子宿舍双人间，书桌与床头贴着装饰海报并放着绿色青蛙抱枕",
     "timeOfDay": "深夜实施“姐姐大人攻略作战”前夕",
     "lighting": "书桌台灯洒出清晰偏暖的局部光束，床角与窗外校园夜景浸在微凉的蓝灰夜影中",
-    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景青蛙抱枕与散落小件增添生动生活气息",
+    "camera": "略高三分之二斜侧竖屏抓拍，前景青蛙抱枕与散落小件增添生活气息",
     "mood": "俏皮、慌张、充满少女宿舍烟火气的深夜小插曲",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜常盘台宿舍双人间内，她略显慌乱地半跪在柔软床垫边缘，双手匆忙将散落桌边的道具与折好的布巾收拢，偏头望向紧闭的宿舍门方向。",
     "outfitId": "crimson_garter_lace_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,38 +38,40 @@
       "medium_close_up"
     ],
     "promptTokens": [
-      "kneeling on bed edge",
-      "glancing sideways",
-      "off-camera gaze",
-      "holding metal canister",
-      "folded linen cloth",
-      "neat dormitory bed",
-      "wooden study desk",
-      "green frog plush",
-      "flexible desk lamp",
-      "stationery caddy",
-      "open weekly planner",
-      "coiled earbud cords",
-      "ceramic mug",
-      "pastel alarm clock",
-      "pinned bulletin board",
-      "cream bedroom wall",
-      "framed wall posters",
-      "closed wooden door",
-      "curtained night window",
-      "courtyard lights",
-      "warm focused lamplight",
-      "cool night shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "playful dorm atmosphere",
-      "photo background"
+      "1girl",
+      "solo",
+      "half-kneeling",
+      "gathering items",
+      "metal canister",
+      "folded cloth",
+      "looking sideways",
+      "alert expression",
+      "dorm bedroom",
+      "twin room",
+      "wall posters",
+      "student desk",
+      "tidy binders",
+      "white bedsheets",
+      "green frog plushie",
+      "ceiling light",
+      "wooden door hint",
+      "late night",
+      "lived-in room",
+      "warm amber glow",
+      "cool night shadow",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "candid panic",
+      "high detail"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels hurriedly on the edge of a neat dormitory bed, gathering a small brushed aluminum canister and a neatly folded linen cloth together with both hands while glancing sideways nervously toward the closed hallway door. On the nearby wooden study desk sit a bright green frog-shaped plush cushion, a glowing flexible desk lamp, and a small plastic storage caddy filled with stationery. Clutter includes an open planner, coiled earbuds, a ceramic mug, and a pastel clock. Posters and a bulletin board fill the left wall; dark windows frame courtyard lights right. Focused warm desk-lamp glow contrasts briskly with cool evening shadows across the room as stray notes curl at the desk edge, captured in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
-    "animaCaption": "She kneels on the edge of a dorm bed, hurriedly holding a small metal canister and folded linen cloth while glancing toward the door. A green frog plush, flexible desk lamp, and plastic stationery caddy sit on the nearby desk. An open planner, tangled earbuds, ceramic mug, and pastel clock clutter the corner. Posters and a pinned board line the cream wall on the left, while dark windows overlook distant courtyard lights in the right background. Warm focused lamp glow meets cool evening shadows, framed in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She half-kneels hurriedly along the edge of her dormitory mattress, gathering a compact metal spray canister neatly against a folded cloth with both hands while glancing alertly sideways toward the wooden door off-camera. Overhead rise pale cream dorm walls taped casually with colorful pop posters glowing dimly beneath warm ceiling fixtures. Along the left side waits a neat polished student desk stacked with tidy binders glowing softly in lamp light. Beneath her sit fluffy white cotton sheets beside a bright cheerful green frog plushie tilted playfully near the corner. Warm amber dorm lighting balances cool late-night doorway shadows in a vertical candid angle using shallow depth of field.",
+    "animaCaption": "Half-kneeling hurriedly at the edge of her dorm bed late at night, she gathers a small metal canister with a folded towel while glancing nervously toward the door. Poster-covered cream walls glow warmly below ceiling fixtures high overhead. A tidy student desk anchors the left side above crisp white sheets beside a cheerful green frog plushie. Cozy amber indoor glow contrasts with cool shadowed corners inside a lively vertical candid framing using shallow focus across the natural vertical frame.",
     "nsfwTokens": [
       "lingerie",
       "red bra",
@@ -83,37 +85,46 @@
     "nsfwProse": "She wears a crimson sheer lace underwire bra set paired with intricate black garter belt straps and lace-topped stockings.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.1,
-      0.28,
+      0.19,
+      0.3,
       0.87,
-      0.64
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "green frog plush resting beside glowing flexible desk lamp",
+        "caption": "pale cream dormitory walls taped with colorful decorative posters",
         "bbox": [
-          0.46,
-          0.68,
-          0.84,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open weekly planner and ceramic mug on wooden desk",
+        "caption": "a polished wooden student desk holding tidy rows of binders",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a cheerful green frog plushie resting playfully beside white bedding",
         "bbox": [
           0.66,
-          0.62,
-          0.9,
-          0.86
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "pinned bulletin board with small notes on cream wall",
+        "caption": "crumpled white cotton dormitory sheets lit softly by amber fixtures",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.22
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

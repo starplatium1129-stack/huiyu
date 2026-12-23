@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_halo_street_evening",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 631,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "倚靠在夜市灯柱旁轻踢路边石子，侧头望向霓虹街巷",
-    "camera": "low-angle three-quarter candid wide shot down the market alley, shallow depth of field",
+    "camera": "竖构图偏右微低仰拍，人物倚靠右侧灯柱，左侧延伸夜市灯影与霓虹虚化，底部石砖清晰",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "description": "夜晚的龙门夜市口华灯初上，街道洋溢着热闹烟火气。她倚靠在金属灯柱旁，轻踢着路边小石子，偏头望向霓虹交织的街巷。",
@@ -17,38 +17,42 @@
     "mood": "lively, casual, urban",
     "negativeTokens": [],
     "outfitId": "midnight_courier",
-    "promptProse": "Leaning one shoulder lazily against a painted steel lamppost at the entrance of a bustling night market, she looks sideways down the neon alley while nudging a tiny pebble across the pavement. A glowing red paper lantern cluster, a metal street bollard, and a wooden crate stacked with fresh citrus sit near the curb beside her. Crushed drink cans, damp asphalt puddles reflecting signage, and stray fallen skewers litter the shadowed gutter edge. Food stall awnings draped with warm bulbs line the left lane, layered vertical neon signs crowd the right facades, and steam drifts across distant shoppers in the background. Magenta and amber neon light splashes across cool blue-black asphalt shadows as rising stall steam curls upward, framed in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She leans lazily against a painted streetlamp post with her foot nudging a loose pebble beside the curb, tilting her head sideways toward the glowing lane away from the lens. Overhead, crisscrossing utility cables and warm glowing paper lanterns span beneath deep navy evening sky fading into city haze. Along the left side, blurred neon light tubes stack upward beside damp tiled walls and soft amber reflections. Below, rain-dampened brick pavement shimmers with fragmented magenta and gold puddles along the quiet curbstone. Warm amber lantern glow contrasts against electric cyan street bounce in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [
-      "leaning on lamppost",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "leaning",
+      "head tilt",
+      "looking away",
       "off-camera gaze",
-      "painted steel lamppost",
-      "kicking small pebble",
-      "red paper lanterns",
-      "metal bollard",
-      "wooden crate",
-      "fresh oranges",
-      "damp asphalt",
-      "puddle reflections",
-      "crushed soda can",
-      "paper wrappers",
-      "food stall awnings",
-      "warm string bulbs",
-      "vertical neon signs",
-      "night market alley",
-      "rising steam",
-      "blurred crowd",
-      "magenta neon glow",
-      "warm amber light",
-      "cool asphalt shadows",
-      "urban night scene",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
+      "side gaze",
+      "playful mood",
+      "night market",
+      "streetlamp",
+      "pebble",
+      "city alley",
+      "evening",
+      "deep navy sky",
+      "paper lantern",
+      "utility cables",
+      "neon glow",
+      "brick pavement",
+      "wet street",
+      "puddle reflection",
+      "curbstone",
+      "warm amber",
+      "electric cyan",
+      "magenta bounce",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "night_market",
       "lantern",
@@ -62,39 +66,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "能天使 · 华灯初上",
-    "animaCaption": "She leans her shoulder against a steel lamppost at a night market corner, gazing sideways down the neon alley while nudging a pebble on the ground. Clustered red paper lanterns, a metal bollard, and a wooden crate of oranges sit near the curb beside her. Damp pavement puddles, a crushed soda can, and scattered paper wrappers rest along the shadowed gutter. Canvas food awnings line the left alley, glowing vertical signs crowd the right buildings, and hazy steam blurs the crowd behind. Vibrant magenta and amber neon hits cool dark asphalt shadows as rising steam swirls in a low-angle candid wide shot.",
+    "animaCaption": "A lively young woman leans comfortably against a night-market streetlamp post, nudging a small pebble beside the curb while glancing sideways toward glowing neon alley lanes. Overhead, crisscrossing utility wires and warm glowing paper lanterns hang beneath a deep navy sky. Blurred neon glow streaks down the left side beside rain-dampened brick pavement reflecting amber and magenta puddle light below. Warm lantern glow contrasts with cool electric cyan shadows in a candid vertical low angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.91,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden crate filled with fresh oranges beside metal street bollard",
+        "caption": "warm glowing paper lantern strung along crisscrossing utility wires",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "blurred vertical neon glass tube humming against tiled wall",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.08,
-          0.92,
-          0.3
+          0.28
         ]
       },
       {
-        "caption": "glowing vertical neon signs stacked on right alley facade",
+        "caption": "painted steel bollard catching soft magenta street reflections",
         "bbox": [
-          0.06,
-          0.68,
-          0.6,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "cluster of red paper lanterns hanging under market awning",
+        "caption": "rain-dampened brick sidewalk reflecting fragmented golden street light",
         "bbox": [
-          0.04,
-          0.04,
-          0.34,
-          0.27
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

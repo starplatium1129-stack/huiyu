@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_taisho_library_high_ladder_scroll",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2588,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "renge_taisho_library_high_ladder_scroll",
     "title": "莲华 · 大正洋风文库的高梯秘卷",
@@ -15,38 +15,41 @@
     "action": "稳稳栖坐在高耸木梯横阶上微侧身倚住书柜，双手轻展古旧卷轴，垂眸细读文字",
     "timeOfDay": "下午",
     "lighting": "午后彩绘拱窗斜洒瑰丽柔光切开书脊，层叠红木阴影深邃沉静",
-    "camera": "略低仰角竖幅广角取景，凸显高耸书墙与彩色光尘",
+    "camera": "低角度竖幅仰拍，挑高彩绘玻璃拱窗洒下暖金下午光辉，红木书架层叠虚化",
     "mood": "雅致、博闻、时光沉淀的知性秘境",
-    "promptProse": "She perches carefully seated across an upper rung of a tall rolling mahogany library ladder against towering bookshelves, looking downward with an amused smile as she unrolls an aged parchment scroll held gently between both hands. Stacks of leatherbound volumes lean snugly beside an open brass shelf label and a hanging velvet-corded bookmark. Faint dust flecks, worn ladder brass rails, and a stray dropped paper slip add realistic detail along the dark timber ledges. Arched stained-glass windows flood pale amber and teal shafts down the left balcony, while endless vertical rows of antique spines vanish upward into shadow on the right. Warm glowing window beams slice through deep cool library gloom as dust motes drift slowly, captured in a low-angle candid vertical wide shot.",
+    "promptProse": "She sits neatly balanced on a tall rolling ladder step, bracing one side casually against carved rosewood molding while unfurling a fragile antique scroll across both palms to read carefully downward. High overhead, an arched amber stained-glass window fills the soaring archive with gentle honeyed afternoon sunbeams. Along the left edge, polished dark rosewood shelves brim tightly with vintage bindings, complemented on the right by the soft emerald glint of a classic desk lamp tucked far below. Across the distant herringbone oak floor, crisp warm patches of amber sunlight contrast gently against deep cool wood shadows. Glowing golden window light pairs gracefully with cool muted green-shadow accents in nostalgic vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "perching",
-      "sitting on ladder",
+      "1girl",
+      "solo",
+      "sitting",
+      "rolling ladder",
+      "holding scroll",
+      "antique scroll",
+      "reading",
       "looking down",
-      "off-camera gaze",
-      "rolling mahogany ladder",
-      "parchment scroll",
-      "towering bookshelves",
-      "leatherbound volumes",
-      "brass shelf label",
-      "paper slip",
-      "stained-glass arched window",
-      "upper balcony",
-      "antique book spines",
-      "dark timber ledges",
-      "brass rail",
-      "floating dust motes",
-      "warm amber beam",
-      "cool deep shadows",
-      "library gloom",
-      "low-angle view",
-      "vertical wide shot",
+      "gentle focus",
+      "vintage archive",
+      "rosewood bookshelf",
+      "stained glass",
+      "arched window",
+      "afternoon light",
+      "amber glow",
+      "vintage volumes",
+      "green glass lamp",
+      "herringbone floor",
+      "oak wood",
+      "dust motes",
+      "warm sunlight",
+      "cool shadows",
+      "taisho aesthetic",
+      "classic library",
       "candid framing",
-      "depth of field",
-      "classical archive",
-      "intellectual atmosphere",
-      "rich wood tones"
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She perches seated on an upper rung of a rolling mahogany library ladder, looking down with a quiet smile while unrolling an aged parchment scroll. Leatherbound books lean beside a brass shelf label and hanging bookmark. Fine dust, brass ladder rails, and a stray paper slip dot dark timber ledges. Arched stained-glass windows shine left while towering antique bookshelves climb right. Warm stained-glass light beams cut deep library gloom through floating dust, shot from a low-angle vertical wide view.",
+    "animaCaption": "She sits poised atop a high ladder step, leaning softly beside rich carved rosewood shelving while unrolling an old parchment scroll gently between both hands to read downward. Overhead, an arched amber stained-glass window bathes the soaring room in gentle golden rays. Packed rosewood bookshelves line the left side, a tiny glowing green glass desk lamp glints right, and polished herringbone oak floors rest below. Warm amber afternoon light balances cool deep wood shadows inside an atmospheric vertical portrait with shallow depth of field.",
     "characterId": "renge_mangekyou",
     "recommendedSize": "1024x1536",
     "negativeTokens": [
@@ -58,37 +61,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.34,
-      0.24,
-      0.86,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall arched stained-glass window pouring warm amber and teal rays",
+        "caption": "arched amber stained glass window radiating warm afternoon light",
         "bbox": [
-          0.09,
-          0.04,
-          0.56,
-          0.3
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "row of aged leatherbound antique volumes with brass shelf labels",
+        "caption": "carved dark rosewood bookshelf packed neatly with vintage volumes",
         "bbox": [
-          0.34,
-          0.72,
-          0.78,
-          0.96
-        ]
-      },
-      {
-        "caption": "worn rolling brass rail securing the mahogany ladder to shelving",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.64,
-          0.92,
-          0.9
+          0.17
+        ]
+      },
+      {
+        "caption": "vintage green glass banker lamp glowing quietly on lower desk corner",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished dark herringbone oak floor dappled with warm sun patches",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

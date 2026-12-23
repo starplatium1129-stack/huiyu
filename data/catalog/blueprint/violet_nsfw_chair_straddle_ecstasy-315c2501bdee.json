@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_nsfw_chair_straddle_ecstasy",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1397,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端坐在高背红丝绒扶手椅上，双手轻扶两侧木质扶手微微前倾，视线望向一旁壁炉中明亮跳动的炭火",
     "adult": true,
@@ -105,7 +105,7 @@
         ]
       },
       {
-        "caption": "Round mahogany table with porcelain teacup and taper",
+        "caption": "Round mahogany table with porcelain teacup",
         "bbox": [
           0.52,
           0.74,

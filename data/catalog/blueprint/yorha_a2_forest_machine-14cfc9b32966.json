@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_forest_machine",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2079,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yorha_a2_forest_machine",
     "title": "A2 · 林间的旧机器",
@@ -65,19 +65,19 @@
       {
         "caption": "moss-covered machine wreck",
         "bbox": [
-          0.14,
-          0.46,
-          0.88,
-          0.96
+          0.22,
+          0.58,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "dense woodland bracken bed",
         "bbox": [
-          0.62,
-          0.04,
-          0.96,
-          0.44
+          0.61,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

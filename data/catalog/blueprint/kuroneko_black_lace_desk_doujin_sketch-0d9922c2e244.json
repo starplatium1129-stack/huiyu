@@ -1,43 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_black_lace_desk_doujin_sketch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2790,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:25:44.132Z",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kuroneko_black_lace_desk_doujin_sketch",
     "characterId": "kuroneko",
     "outfitId": "sheer_black_lace_babydoll",
-    "title": "五更琉璃 · 暖光书桌黑色蕾丝睡衣的执笔私密",
+    "title": "五更琉璃 · 深夜书桌暖光下的专注勾线",
     "category": "Oreimo",
     "description": "深夜五更家卧室内，琉璃身着半透明黑色蕾丝吊带娃娃装睡裙，蜷坐在转椅上握笔绘制同人本原稿，神情极度专注而又带着私密性感。",
-    "recommendedSize": "832x1216",
-    "location": "个人卧室书桌前",
-    "action": "单膝屈起踩在电脑转椅上，一手握数位笔在画板上描线，黑色蕾丝睡裙滑过白皙双膝，专注的神态别具动人风情",
+    "recommendedSize": "1024x1536",
+    "location": "深夜安静卧室暖光台灯照亮的个人木质书桌",
+    "action": "屈起单膝轻坐于柔软转椅上微微前倾，右手握住细长数位笔在固定画板上专注勾线，双眸紧盯屏幕光影",
     "timeOfDay": "深夜两点",
     "lighting": "桌面绘图台灯的聚光暖白光，电脑显示屏泛出微弱冷光",
-    "camera": "近景侧向机位，展现少女独处创作时的私密松弛状态",
+    "camera": "竖构图略偏侧微俯，暖黄台灯与冷白画板光形成柔和对比，浅景深虚化书堆",
     "mood": "专注私密，暗黑诱人",
-    "promptProse": "Kuroneko works passionately late into the night at her cluttered wooden bedroom desk, preparing manuscript pages for an upcoming doujinshi convention. Dressed in a sheer black lace babydoll nightgown that slips gracefully over her raised knee, she grips a digital stylus, sketching intricate lines upon a glowing graphics tablet. The warm cone of light from her brass desk lamp casts a sanctuary of creative solitude.",
+    "promptProse": "She sits curled in a padded swivel chair leaning intently toward her desk, gripping a sleek matte stylus firmly with her right hand as the nib traces across a stationary drawing tablet while her focused gaze tracks the linework. Overhead, neat wall shelving lines the dark plaster wall behind a softly glowing string of muted fairy dots. Warm diffused spill from a flexible desk lamp softens stacked sketchbook spines into rich muted umber. Below on the smooth oak desk margin, a quiet ceramic mug rests beside stray graphite pencils in crisp shadow. Warm amber desk lamp glow contrasts sharply with cool pale tablet screen light in focused vertical framing with shallow depth of field.",
     "promptTokens": [
-      "black lace babydoll",
-      "translucent hem",
-      "one knee raised on chair",
-      "holding stylus pen",
-      "drawing on graphics tablet",
-      "manuscript papers",
-      "desk lamp pool of light",
-      "dark bedroom",
-      "intense focused gaze",
-      "hime cut black hair"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "drawing tablet",
+      "holding stylus",
+      "desk lamp",
+      "late night",
+      "focused expression",
+      "off-camera gaze",
+      "warm lamp glow",
+      "cool screen light",
+      "indoor",
+      "quiet study",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "A focused cone of desk lamp light illuminates Kuroneko's sketches as she draws intently in her sheer black lace nightgown.",
+    "animaCaption": "Inside a cozy bedroom late at night, she sits focused on a padded desk chair leaning forward, drawing steadily with a dark stylus upon a flat graphics tablet resting securely on the desk while watching her work intently. Simple wooden wall shelves span cleanly across the top edge. Below, a small matte ceramic mug rests neatly on the left desk edge beside a tidy sketchbook corner on the right. Warm amber lamp light balances cool pale screen glow in candid vertical framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "simple dark wooden wall shelf casting soft shadow",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plain matte ceramic mug resting on oak desk",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "corner of a closed spiral sketchbook lying flat",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

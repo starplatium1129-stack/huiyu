@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_street_cafe_crepe_date_tease",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2305,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "frenda_street_cafe_crepe_date_tease",
     "characterId": "frenda_seivelun",
@@ -64,7 +64,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "round marble cafe table with glass water carafe and potted succulent",
+        "caption": "round marble cafe table with glass water carafe",
         "bbox": [
           0.58,
           0.14,

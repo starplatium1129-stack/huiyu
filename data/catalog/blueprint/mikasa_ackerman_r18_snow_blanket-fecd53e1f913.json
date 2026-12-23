@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_snow_blanket",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 991,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "静坐温水池边平整岩石上，目光低垂看着水面飘散的热雾与浮冰。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略微抬高的四分之三广角抓拍，远山雪林与蒸汽形成层次分明的景深。",
+    "camera": "竖屏微俯斜角抓拍，远山雪林与蒸汽形成层次分明的景深",
     "category": "成人",
     "characterId": "mikasa_ackerman",
     "coverageTags": [
@@ -25,38 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_towel",
-    "promptProse": "She sits peacefully along a dark boulder at the rim of a steaming stone thermal pool, dipping her fingertips toward the warm water while looking down at the rippling surface. Nearby rest a cedar wooden bucket, a folded linen cloth stacked on a dry flat rock, and a bamboo water ladle laid across a mossy curb stone. Natural winter details gather close by, including glistening patches of fresh snow, wet stone droplets darkening the rim, and a stray fallen pine needle floating across the pool. To the left extends a rustic bamboo privacy fence capped with thick powder snow, while snow-laden cedar branches and distant sunlit mountain peaks rise in the right background. Crisp morning sun cuts through rising thermal vapor to create blue snow shadows against golden steam highlights, captured in a slightly elevated three-quarter view, candid shot with soft depth of field.",
+    "promptProse": "She sits quietly upon a flat snow-cleared boulder at the edge of the steaming rock pool, lowering her gaze calmly toward drifting vapor and tiny ice fragments floating across the calm surface. High above the horizon, crisp evergreen pines heavy with fresh powder rise sharply against a radiant clear winter blue sky. Soft wisps of white mineral steam curl gently over frosted boulder clusters along the quiet shoreline. Below her knees, clear turquoise thermal water mirrors sunlit snow peaks beside smooth wet slate edges lined with delicate icicles. Warm mineral steam contrasts crisp icy sky light in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "outdoor stone pool",
-      "thermal spring",
-      "snowy morning",
-      "sitting on boulder",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "outdoor hot spring",
+      "snow",
+      "winter",
+      "clear sky",
+      "sunny",
+      "sitting",
+      "flat boulder",
+      "rock pool",
       "looking down",
-      "warm water",
+      "looking away",
+      "calm expression",
       "rising steam",
-      "cedar wooden bucket",
-      "folded linen cloth",
-      "bamboo ladle",
-      "fresh snow",
-      "wet dark stone",
-      "pine needles",
-      "bamboo fence",
-      "snow-laden cedars",
-      "distant mountain peaks",
-      "clear winter sky",
-      "cool blue shadows",
-      "golden steam light",
-      "water ripples",
-      "tranquil winter mood",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural rock texture",
-      "photo background",
-      "crisp morning air",
-      "steam haze"
+      "snow-covered pines",
+      "mountain forest",
+      "ice fragments",
+      "turquoise water",
+      "wet slate",
+      "icicles",
+      "powder snow",
+      "crisp sunlight",
+      "cool winter air",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "natural light",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -73,39 +75,39 @@
     ],
     "timeOfDay": "清晨",
     "title": "三笠 · 雪霁晴空的露天岩池",
-    "animaCaption": "She sits on a dark boulder beside a steaming outdoor stone pool, looking down as her fingers trace warm ripples. A cedar bucket, a folded linen cloth on a flat rock, and a bamboo ladle sit cleanly nearby. Fresh snow patches, wet stone droplets, and drifting pine needles bring winter texture to the pool rim. A snow-capped bamboo fence anchors the left, while cedar branches and bright mountain peaks rise across the background right. Morning sun illuminates rising steam against cool blue snow shadows, shot as a slightly elevated three-quarter candid wide frame.",
+    "animaCaption": "She perches calmly on a flat boulder bordering an open-air mountain hot spring, gazing quietly downward at swirling steam and floating frost across the water. Snow-laden pine trees silhouette crisply beneath a clear blue sky overhead. Wet dark slate rocks dusted with powder frame the steaming turquoise pool below. Crisp winter sunlight balances soft rising vapor in a serene vertical composition. Warm rising mineral steam balances crisp icy blue sky light across the snowbound boulders in a vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.27,
-      0.87,
-      0.56
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cedar wooden bucket with bamboo ladle on flat rock",
+        "caption": "snow-laden evergreen pines silhouetted beneath clear winter sky",
         "bbox": [
-          0.58,
-          0.62,
-          0.78,
-          0.8
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded linen cloth resting on snow-dusted boulder",
+        "caption": "clear steaming turquoise water carrying tiny ice fragments",
         "bbox": [
-          0.64,
-          0.12,
-          0.76,
-          0.25
-        ]
-      },
-      {
-        "caption": "snow-capped rustic bamboo privacy fence",
-        "bbox": [
-          0.14,
+          0.83,
           0.03,
-          0.54,
-          0.19
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wet slate boulders dusted lightly with fresh powder snow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

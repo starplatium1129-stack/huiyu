@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_home_evening_wine_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2008,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "iino_miko_home_evening_wine_blush",
     "characterId": "iino_miko",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "ceramic sake carafe and petite cups resting on the weathered cedar table",
+        "caption": "ceramic sake carafe resting on the weathered cedar table",
         "bbox": [
-          0.58,
-          0.34,
           0.86,
-          0.68
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "hanging glowing washi paper lantern casting amber light overhead",
         "bbox": [
-          0.02,
-          0.56,
-          0.28,
-          0.82
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       },
       {
         "caption": "half-parted dark indigo linen noren curtains framing the private booth",
         "bbox": [
-          0.08,
-          0.02,
-          0.68,
-          0.28
+          0.2,
+          0.01,
+          0.51,
+          0.26
         ]
       }
     ]

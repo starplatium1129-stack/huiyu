@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "belfast_azur_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3206,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "belfast_azur_lingerie_whisper",
     "characterId": "belfast_azur",
-    "title": "贝尔法斯特 · 壁炉前银茶壶的侍奉间隙",
+    "title": "贝尔法斯特 · 壁炉前银茶壶的静谧间隙",
     "category": "私密内衣",
-    "action": "侧身优雅端坐在丝绒扶手椅边，单手托着银质托盘，修长双腿斜向优雅并拢，即使在就寝前的私密时刻也保持着无可挑剔的皇室女仆仪态",
-    "location": "皇家指挥官官邸壁炉前休息角",
+    "action": "侧身优雅端坐在丝绒扶手椅边缘，一手稳托银质茶盘搁于膝侧，双腿斜向并拢，神情从容端庄望向炉火",
+    "location": "皇家指挥官官邸壁炉前温暖休息角",
     "timeOfDay": "深夜",
     "lighting": "壁炉内熊熊炭火投射出的暖红火光，在深蓝高开叉真丝衬裙与银发上激荡出奢华的金色光芒",
-    "camera": "贵族古典油画感的中景全身像，完美勾勒出皇家女仆长的极致丰腴与优雅曲线",
+    "camera": "竖幅平视偏低构图，浅景深凸显银器高光与壁炉火影，暖橙炉火与深蓝夜色交织",
     "mood": "优雅端庄、忠诚奉献、无可挑剔的英伦皇家魅力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜的指挥官书房。壁炉中的木柴噼啪作响，皇家女仆长贝尔法斯特褪去日间严整的女仆长裙，换上了一件皇家深蓝蕾丝高开叉真丝衬裙。尽管已至就寝时分，她依然笔直优雅地坐在天鹅绒软椅边，银白长发梳理得丝毫不乱，纤手托着银茶壶注满温热的舒缓花茶。她迎着你走来，嘴角浮现出完美的微笑——「主人，深夜批阅公文辛苦了。这是贝尔法斯特为您调制的洋甘菊安神茶……请允许我在此陪伴您，直到您安然入睡。」",
     "outfitId": "royal_navy_chantilly_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,21 +37,76 @@
       "perfect_maid"
     ],
     "promptTokens": [
-      "navy blue silk slip",
-      "high slit",
-      "silver hair",
-      "maid band",
-      "sitting",
-      "crossed ankles",
-      "armchair",
-      "pouring tea",
-      "fireplace",
+      "1girl",
+      "solo",
+      "seated",
+      "velvet armchair",
+      "silver tray",
+      "dignified smile",
+      "looking away",
+      "oak mantel",
+      "hearth fire",
+      "stacked firewood",
+      "brass fender",
+      "woven rug",
+      "warm orange light",
+      "cool charcoal shade",
+      "royal parlor",
+      "evening calm",
+      "refined grace",
+      "silver highlights",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "rich textures",
+      "cozy warmth",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful night",
       "elegant poise"
     ],
     "negativeTokens": [],
-    "promptProse": "Belfast attending to her Master late at night before the glowing embers of a hearth. Clad in a luxurious royal navy-blue silk slip dress framed by white French lace with a high side slit, she sits with immaculate posture upon a velvet armchair. Pouring chamomile tea from an ornate silver teapot, her gentle blue eyes reflect unshakeable loyalty and refined royal grace.",
-    "animaCaption": "Belfast sits with her ankles crossed in a velvet armchair, pouring tea in the warmth of the fireplace.",
+    "promptProse": "She sits impeccably angled upon the velvet cushion of a carved armchair, steadying a gleaming silver tea tray supported squarely atop her lap with both hands while directing her serene dignified gaze aside toward the crackling hearth. High above, dark carved oak mantel paneling surrounds a classic framed landscape washed in dim amber evening warmth. At the bottom-left corner, a stack of thick bound hearth logs sits neatly beside the stone curb. At the bottom-right corner, a gleaming antique brass fender reflects dancing orange firelight along the rug. Warm hearth firelight balances cool shadowed velvet folds in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits gracefully angled on a plush velvet armchair, steadying a polished silver tea tray squarely across both hands on her lap while looking softly aside toward warm hearth flames with composed elegance. High overhead, carved dark oak mantel paneling absorbs dim evening glow. Stacked seasoned firewood rests neat at bottom-left opposite a gleaming brass fireplace fender at bottom-right. Golden firelight contrasts smoothly against cool deep charcoal shadows in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved dark oak fireplace mantel",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked dry birch firewood",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "gleaming antique brass fender",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

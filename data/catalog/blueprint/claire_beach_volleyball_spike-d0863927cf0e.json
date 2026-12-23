@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_beach_volleyball_spike",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2525,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "claire_beach_volleyball_spike",
     "characterId": "claire_kagenou",
@@ -64,7 +64,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "cooler box with folded cloth and cold bottles",
+        "caption": "cooler box with folded cloth",
         "bbox": [
           0.6,
           0.62,
@@ -73,7 +73,7 @@
         ]
       },
       {
-        "caption": "stretched white volleyball net and palm trees",
+        "caption": "stretched white volleyball net",
         "bbox": [
           0.12,
           0.04,
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "turquoise ocean waves and white foam",
+        "caption": "turquoise ocean waves",
         "bbox": [
           0.22,
           0.64,

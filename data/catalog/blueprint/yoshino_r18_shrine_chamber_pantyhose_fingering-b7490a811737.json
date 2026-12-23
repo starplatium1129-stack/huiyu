@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yoshino_r18_shrine_chamber_pantyhose_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1155,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "靠坐在光滑长木凳边缘，一手轻托发热脸颊，垂眸静望地面木纹",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高的斜侧三分之四广角抓拍，静谧浅景深",
+    "camera": "竖屏略高斜侧抓拍，静谧浅景深",
     "category": "私密探索",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
@@ -25,37 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "shrine_changing_layers",
-    "promptProse": "She sits quietly along a smooth cedar bench inside a secluded shrine dressing chamber, resting one palm lightly against her warm cheek while looking down shyly at the polished floor grain. A wooden storage cabinet stands open slightly beside her shoulder next to a folded pale linen cloth and a tiny lacquered comb box. Scattered ceramic hairpins, a small brass mirror, and a silk ribbon rest quietly near the end of the long bench. Traditional wooden lattice partitions painted with muted cranes line the left wall, while high papered windows frame the pale glow of midnight pines to the right. Soft amber lantern light contrasts delicately against cool slate shadows as quiet dust motes drift slowly, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits resting lightly against the smooth edge of a long wooden bench, cradling one warm cheek gently in her palm while lowering her calm gaze toward the quiet floor grain. Above her, aged cedar ceiling beams recede peacefully beneath muted nocturnal glow radiating from traditional chamber lighting. Along the left flank, pale shoji paper lattice doors softly diffuse cool midnight air near the polished timber bench corner. Beneath her, worn hinoki floorboards trace delicate warm wood shadows across tranquil undisturbed stillness. Warm interior amber balances cool midnight shadows in a hushed vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden bench",
-      "hand on cheek",
+      "1girl",
+      "solo",
+      "sitting",
+      "resting chin",
       "looking down",
-      "shy expression",
-      "shrine dressing chamber",
-      "smooth cedar bench",
-      "wooden storage cabinet",
-      "folded linen cloth",
-      "lacquered comb box",
-      "ceramic hairpins",
-      "small brass mirror",
-      "silk ribbon",
-      "polished floor",
-      "lattice partitions",
-      "papered windows",
-      "moonlit pines",
-      "paper lantern",
-      "warm amber glow",
-      "cool slate shadows",
-      "floating dust",
-      "quiet midnight",
-      "traditional interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "calm",
+      "quiet",
+      "indoor",
+      "shrine",
+      "changing room",
+      "night",
+      "wooden bench",
+      "cedar beams",
+      "shoji screen",
+      "hinoki floor",
+      "amber glow",
+      "cool shadow",
+      "japanese room",
+      "traditional",
+      "serene",
+      "soft lighting",
+      "minimalist",
+      "nocturnal",
+      "wood grain",
+      "peaceful",
       "shallow depth of field",
-      "serene calm"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -68,39 +71,48 @@
     ],
     "timeOfDay": "深夜",
     "title": "内殿更衣木凳的深夜静坐",
-    "animaCaption": "She sits on a smooth cedar bench in a quiet shrine chamber, holding one palm against her cheek while looking down shyly at the timber floor. A wooden cabinet, folded linen cloth, and lacquered comb box anchor the foreground bench. Small ceramic hairpins, a brass mirror, and a ribbon rest neatly beside her. Painted lattice panels close the left wall while tall papered windows reveal moonlit pines to the right. Soft amber lantern light balances cool blue shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests calmly upon a smooth wooden bench inside a quiet shrine changing room late at night, cradling one cheek softly while gazing down at aged floor grain. Dark cedar ceiling rafters glow faintly beneath muted warm illumination high overhead. Shoji lattice screens and polished bench edges frame the left side above worn hinoki floorboards below. Soft golden amber tones soften cool nocturnal shadows in a serene vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.86,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "folded linen cloth and lacquered box on bench",
+        "caption": "dark cedar shrine ceiling beams glowing faintly under warm lantern light",
         "bbox": [
-          0.6,
-          0.64,
-          0.88,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hanging paper lantern glowing softly",
+        "caption": "sliding white paper shoji lattice panels framing midnight stillness",
         "bbox": [
-          0.06,
-          0.12,
-          0.38,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "tall papered window with shadowy pine silhouettes",
+        "caption": "a polished wooden bench edge catching subtle amber sheen",
         "bbox": [
-          0.08,
-          0.68,
-          0.56,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth aged hinoki floorboards lined with crisp shadow patterns",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

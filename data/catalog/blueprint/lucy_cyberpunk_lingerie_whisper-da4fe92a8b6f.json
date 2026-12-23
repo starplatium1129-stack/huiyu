@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_cyberpunk_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3196,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "lucy_cyberpunk_lingerie_whisper",
     "characterId": "lucy_cyberpunk",
@@ -14,7 +14,7 @@
     "location": "高耸入云的未来都市顶层落地飘窗前，窗外是无边赛博霓虹灯海",
     "timeOfDay": "凌晨四点的电子霓虹深处",
     "lighting": "窗外品红与青蓝色的巨幅全息霓虹广告，将冰冷反光切进室内黑暗中",
-    "camera": "tall vertical architectural framing emphasizing the soaring panoramic window and neon city abyss below",
+    "camera": "低角度竖幅偏侧构图，巨大落地玻璃框出深蓝圆月与霓虹流光，前景窗台柔化虚化",
     "mood": "赛博朋克的末世孤寂与属于两人的纯净浪漫",
     "adult": true,
     "sampleRating": "R15",
@@ -40,42 +40,42 @@
       "low_angle"
     ],
     "promptTokens": [
-      "cyberpunk penthouse",
+      "1girl",
+      "solo",
+      "sitting",
+      "hugging knees",
+      "looking away",
+      "side profile",
+      "melancholic gaze",
+      "penthouse",
       "panoramic window",
-      "neon city skyline",
-      "holographic billboards",
-      "floating traffic trails",
-      "cushioned window sill",
-      "curled seated pose",
-      "knees drawn up",
-      "pale full moon",
-      "pre-dawn night sky",
-      "magenta cyan glow",
-      "window reflections",
-      "dark polished floor",
-      "towering spires",
-      "urban mist",
-      "quiet solitude",
-      "profile view",
-      "off-camera gaze",
-      "melancholic atmosphere",
-      "high altitude view",
-      "minimalist interior",
-      "dramatic rim light",
-      "indigo shadows",
-      "vertical framing",
-      "deep perspective",
-      "sci-fi aesthetic",
-      "detailed cityscape",
-      "atmospheric lighting",
-      "1girl"
+      "glass curtain wall",
+      "full moon",
+      "midnight sky",
+      "cyberpunk city",
+      "neon bokeh",
+      "magenta glow",
+      "cyan reflections",
+      "window cushion",
+      "charcoal fabric",
+      "high altitude",
+      "atmospheric haze",
+      "warm neon accent",
+      "cool moonlight",
+      "dreamy mood",
+      "solitude",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "High above a sprawling futuristic metropolis at pre-dawn, colossal glass windowpanes overlook an endless abyss of holographic billboards and drifting sky-lane traffic. She sits curled on the wide cushioned sill with both knees drawn gently close, resting one cheek lightly against her folded forearm. Iridescent cyan and magenta neon reflections glide across the dark flooring and trace the soft contours of her profile. Far above the towering spires and misted haze, a crisp pale moon hangs suspended in the deep indigo night sky. The towering vertical framing isolates her quiet silhouette in melancholy stillness against the luminous cybernetic skyline.",
-    "animaCaption": "She sits curled on a cushioned panoramic window sill high inside a darkened futuristic penthouse at four in the morning. Drawing her knees loosely near her chest, she rests her side profile quietly while gazing outward toward the distant pale moon. Endless neon city towers, holographic haze, and streaking traffic lights glow far below the towering floor-to-ceiling glass. Soft magenta and cyan light washes thinly over the window frame and dark polished flooring around her. The vertical architectural composition captures vast urban scale paired with tender nocturnal solitude.",
+    "promptProse": "She sits curled comfortably with arms wrapped gently around her tucked knees, resting her cheek softly aside to watch pale moonlight and sweeping city trails beyond the expansive glass. High overhead, towering floor-to-ceiling window mullions frame a crisp distant full moon suspended above hazy midnight smog. Along the lower left sill, a plush charcoal cushion catches faint icy cyan bounce across soft shadowed folds. On the lower right glass plane, distant vertical magenta neon glints scatter softly through faint atmospheric mist. Electric neon rose highlights counterbalance cool sapphire moonlight in dreamy vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits quietly hugging her knees atop a wide high-rise window ledge, leaning her head sideways to gaze out at the luminous full moon and distant city lights. Above her, sleek dark mullions frame a vast panoramic midnight sky. A soft charcoal cushion anchors the lower left sill in faint cyan light, while blurred magenta neon streaks shimmer across the lower right pane. Cool lunar silver contrasts warmly against subtle rose neon highlights inside a nostalgic vertical portrait with shallow depth of field.",
     "nsfwTokens": [
       "bodysuit",
       "iridescent",
@@ -89,37 +89,37 @@
     "nsfwProse": "She wears a holographic iridescent sheer monokini bodysuit with bold geometric waist and back cutouts and a high-cut leg line shimmering under the neon skyline.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.42,
-      0.24,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "panoramic window",
+        "caption": "huge glass curtain wall framing pale full moon in midnight haze",
         "bbox": [
+          0.01,
           0.04,
-          0.04,
-          0.78,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "window sill cushion",
+        "caption": "plush charcoal window cushion dimly lit by cool cyan reflections",
         "bbox": [
-          0.72,
-          0.1,
-          0.94,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "full moon",
+        "caption": "distant vertical neon spire strip glowing soft magenta through glass",
         "bbox": [
-          0.1,
-          0.62,
-          0.26,
-          0.84
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

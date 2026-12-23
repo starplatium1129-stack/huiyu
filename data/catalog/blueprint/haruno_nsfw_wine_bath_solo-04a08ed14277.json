@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_wine_bath_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 377,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "haruno_nsfw_wine_bath_solo",
     "title": "雪之下阳乃 · 凌晨大理石浴缸的红酒夜色",
@@ -15,7 +15,7 @@
     "action": "斜靠在温热大理石浴缸内沿，手肘搭着干爽浴边，侧眸静静望向微光透入的雾面玻璃",
     "timeOfDay": "深夜",
     "lighting": "低矮香薰烛光与暗暖壁灯在荡漾水面拉出琥珀波光，窗外夜色冷青深邃",
-    "camera": "略高斜角宽幅取景，水雾与倒影层层叠合营造沉静氛围",
+    "camera": "竖构图浴缸侧前方平视微俯中近景，柔焦浅景深虚化水雾玻璃与大理石纹理，营造安静优雅夜氛围",
     "mood": "慵懒、微醺、深夜卸下防备后的静谧奢雅",
     "sceneTags": [
       "apartment",
@@ -25,39 +25,42 @@
       "cowboy_shot",
       "eye_level"
     ],
-    "promptProse": "She leans back resting comfortably along the curved rim of a deep marble bathtub filled with steaming warm water, looking away toward a fogged dark window while resting one hand lightly near a stemmed glass of dark red wine. A narrow wooden bath caddy holds a glowing cream pillar candle, a small glass jar of bath salts, and a folded linen cloth. Wet footprints, scattered water droplets, and tiny floating condensation beads cover the polished stone ledge beside the brass faucet. Sleek tiled walls and hanging greenery frame the left alcove, while blurred night city lights twinkle faintly through steamed glass on the right. Warm amber candlelight flickers gently across cool slate marble shadows as thin steam curls steadily upward, framed in a slightly elevated candid wide shot.",
+    "promptProse": "She leans effortlessly back against the smooth curved inner wall of the deep tub, propping one elbow safely onto the dry marble rim while casting a tranquil sideways glance toward softly glowing frosted glass. Above her, rising bath steam drifts lazily past dark veined marble panels and dim recessed ceiling light. On the bottom left, rippling warm bathwater catches faint amber reflections beside thin wisps of drifting mist. On the bottom right, a small wooden bath caddy holds a stemmed wine glass resting upright and steady. Warm amber overhead glow contrasts against cool silver-blue frosted glass from a vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "leaning on tub rim",
+      "bathtub",
+      "elbow on rim",
+      "side glance",
       "looking away",
-      "looking out window",
-      "off-camera gaze",
-      "marble bathtub",
-      "steaming warm water",
-      "red wine glass",
-      "wooden bath caddy",
-      "pillar candle",
-      "bath salt jar",
-      "folded linen cloth",
-      "brass faucet",
-      "water droplets",
-      "dark tiled wall",
-      "indoor greenery",
-      "fogged glass window",
-      "blurred city lights",
-      "amber candlelight",
-      "cool slate marble",
+      "calm expression",
+      "late night",
+      "master bath",
+      "marble wall",
       "rising steam",
-      "soft reflections",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "quiet night interior",
-      "photo background"
+      "frosted glass",
+      "warm water",
+      "water ripples",
+      "wooden caddy",
+      "wine glass",
+      "warm amber glow",
+      "cool frosted blue",
+      "luxury quiet",
+      "serene",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "fine grain",
+      "refined mood",
+      "misty"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -68,39 +71,39 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She leans back along the curved rim of a deep marble tub filled with steaming warm water, looking away toward a fogged window beside a stemmed glass of red wine. A wooden bath caddy holds a lit pillar candle, bath salt jar, and folded linen cloth. Water droplets and faint condensation beads cover the polished ledge near the brass faucet. Dark tiled walls frame the left alcove while distant city lights shimmer through steamed glass right. Warm amber candlelight contrasts cool slate marble shadows through drifting steam, captured in an elevated candid wide shot.",
+    "animaCaption": "In a calm vertical composition, she reclines relaxed inside a deep marble bathtub, resting one elbow comfortably along the dry rim while looking sideways toward glowing frosted glass. Gentle steam drifts past dark veined marble walls across the upper frame. At the bottom edge, warm shimmering bathwater fills the left while a steady stemmed wine glass sits upright on a wooden caddy on the right. Warm golden reflections meet cool frosted midnight glass tones, rendered from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "stemmed glass of dark red wine beside a glowing pillar candle",
+        "caption": "veined marble wall lit through steam",
         "bbox": [
-          0.54,
-          0.66,
-          0.82,
-          0.9
-        ]
-      },
-      {
-        "caption": "folded soft linen cloth resting on the polished marble tub ledge",
-        "bbox": [
-          0.64,
-          0.08,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "steam-fogged dark bathroom window revealing distant city bokeh",
-        "bbox": [
-          0.1,
-          0.72,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "rippling warm bathwater reflecting amber light",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "wooden bath caddy holding wine glass",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

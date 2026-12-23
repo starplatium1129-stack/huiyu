@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_market_bread",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2847,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pramanix_arknights_market_bread",
     "characterId": "pramanix_arknights",
@@ -16,7 +16,7 @@
     "action": "轻倚在温热的木质柜台边缘，微微俯身垂眸挑选竹篮中刚出炉的面包",
     "timeOfDay": "上午",
     "lighting": "结霜橱窗透入清冷上午天光，与店内烘焙炉暖橙光线柔和相融",
-    "camera": "沿柜台斜向推进的略高广角构图，留出货架与热气纵深",
+    "camera": "竖屏沿柜台斜向推进略高视角，留出货架与热气纵深",
     "mood": "质朴、温暖、充满烟火气息",
     "sceneTags": [
       "standing",
@@ -27,40 +27,42 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "She leans gently against the scarred oak bakery counter, looking down with quiet focus as she inspects golden crusty loaves nestled inside a lined wicker basket. Brass serving tongs, a stack of waxed paper bags, and small slate price tags sit arranged along the glass-fronted display tray right beside her hands. Lived-in traces fill the space, including stray flour dust across the counter edge, a cooling wire rack of cinnamon rolls, and a ceramic jar holding wooden stirring spoons. On the left, rustic stone shelving holds glass grain canisters and glowing amber hanging lamps, while the right frames the frosted street window overlooking snowy mountain eaves. Crisp morning daylight blends with warm oven glow and faint rising steam, captured in a candid slightly elevated three-quarter wide shot with soft depth of field.",
-    "animaCaption": "She leans against the oak bakery counter, looking down at fresh golden loaves resting in a wicker basket. Brass tongs, waxed paper bags, and slate price tags line the display tray. Stray flour dust, a cooling rack of rolls, and a spoon jar sit nearby. Stone shelves with grain canisters and warm lamps anchor the left while a frosted window shows snowy eaves on the right. Morning daylight blends with warm oven glow in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans lightly along a warm oak bakery counter, dipping forward slightly with gentle lowered eyes to inspect golden freshly baked loaves nestled neatly inside wicker baskets. Above her, soft hanging pendant lamps warm sturdy timber wall shelves lined peacefully with rustic ceramic jars. Along the right edge, frosted winter windowpanes glint cleanly with lacy ice crystals beside fresh crusty sourdough loaves. Beneath her, smooth golden oak counter planks carry faint dustings of flour illuminated warmly by soft shop glow. Cozy honeyed bakery light offsets icy cool window frost in a welcoming vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She rests casually leaning against a warm oak counter inside a snowy village bakery, looking gently downward to select fresh golden loaves resting inside woven baskets. Warm glowing glass pendant lamps gently illuminate sturdy rustic timber shelves high overhead. Frosted winter windows frame the right side beside overflowing wicker bread baskets above smooth oak planks below. Cozy amber shop tones counter chilly blue frost outside in a charming vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against counter",
+      "1girl",
+      "solo",
+      "leaning",
+      "bending slightly",
       "looking down",
-      "off-camera gaze",
-      "inspecting bread",
-      "oak bakery counter",
-      "wicker bread basket",
-      "crusty loaves",
-      "brass serving tongs",
-      "waxed paper bags",
-      "slate price tags",
-      "glass display tray",
-      "flour dust",
-      "wire cooling rack",
-      "cinnamon rolls",
-      "ceramic spoon jar",
-      "stone shelving",
-      "grain canisters",
-      "amber hanging lamps",
+      "gentle",
+      "calm",
+      "indoor",
+      "bakery",
+      "winter",
+      "snowy town",
+      "oak counter",
+      "wicker basket",
+      "fresh bread",
+      "golden loaves",
       "frosted window",
-      "snowy mountain eaves",
-      "rising steam",
-      "cool warm lighting",
-      "rustic bakery interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cozy morning mood"
+      "ice crystals",
+      "pendant lamp",
+      "wooden shelves",
+      "flour dust",
+      "cozy",
+      "rustic",
+      "warm amber",
+      "cool frost",
+      "welcoming",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wicker basket filled with fresh golden loaves",
+        "caption": "warm rustic wooden bakery shelves lit gently by pendant glass lamps",
         "bbox": [
-          0.58,
-          0.56,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "stone wall shelves with glass grain canisters",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.72,
-          0.25
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "frosted bakery window showing snowy eaves",
+        "caption": "frosted glass display windows dusted thinly with crisp snowy crystals",
         "bbox": [
-          0.12,
+          0.21,
+          0.72,
           0.64,
-          0.5,
-          0.96
+          0.99
+        ]
+      },
+      {
+        "caption": "woven wicker baskets overflowing cleanly with crusty golden loaves",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth sunlit oak counter planks scattered lightly with fine flour",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

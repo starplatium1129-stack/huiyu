@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1153,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在布艺沙发上双手捧着智能手机，微微低头认真辨认屏幕。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "略高侧向广角构图，清爽浅景深",
+    "camera": "竖构图微俯近拍，将上方休息室日间窗光收拢至沙发织物与掌中手机",
     "category": "日常生活",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -23,38 +23,42 @@
     "mood": "认真、笨拙、温暖",
     "negativeTokens": [],
     "outfitId": "sfw_break",
-    "promptProse": "She sits slightly forward on a plush olive fabric sofa in a cozy break room, looking down intently as she holds a glowing smartphone carefully with both hands. A low birch coffee table holds a small ceramic mug, a tiny printed manual folded open, and a plate with two butter cookies. Beside the sofa armrest rests a neat wicker basket of spare cloths, a clipped clipboard, and a small ballpoint pen near her feet. On the left, slatted blinds cast soft parallel bands across cream plaster walls, while a cork noticeboard and potted monstera frame the doorway on the right. Bright filtered daylight meets gentle shadowed corners as steam curls from the mug in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits slightly hunched forward on a fabric lounge sofa cradling a dark smartphone carefully between both hands, lowering her focused gaze straight onto the glowing screen. Overhead, a neat cork wall panel catches soft afternoon daylight angled cleanly from a high frosted break-room window. Neutral plaster corners and warm wooden wall shelves fade softly into tidy domestic background blur along both flanks. At the bottom edge, woven oatmeal sofa fabric creases naturally beneath her knees as subtle screen light kisses her fingertips. Soft cool daylight mingles gently with gentle warm wooden tones in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "looking down",
-      "fabric sofa",
-      "smartphone",
-      "coffee table",
-      "ceramic mug",
-      "rising steam",
-      "printed manual",
-      "butter cookies",
-      "ceramic plate",
-      "wicker basket",
-      "clipboard",
-      "ballpoint pen",
-      "slatted blinds",
-      "cream wall",
-      "cork noticeboard",
-      "potted monstera",
-      "break room",
-      "wood grain",
-      "filtered daylight",
-      "light stripes",
-      "soft shadows",
-      "cozy interior",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "cafe break room",
       "daytime",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "fabric sofa",
+      "seated",
+      "holding smartphone",
+      "two-handed grip",
+      "focused gaze",
+      "looking down",
+      "off-camera gaze",
+      "cork wall",
+      "frosted window light",
+      "oatmeal cushion",
+      "wooden shelf",
+      "diffused daylight",
+      "warm wood accents",
+      "casual moment",
+      "concentrated",
+      "cozy lounge",
+      "soft shadows",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "natural textures",
+      "clean lighting",
+      "warm-cool balance",
+      "everyday scene",
+      "relaxed break",
+      "indoor daylight",
+      "intimate framing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "break_room",
@@ -70,39 +74,39 @@
     ],
     "timeOfDay": "日间",
     "title": "休息室沙发上的手机苦战",
-    "animaCaption": "She sits slightly forward on an olive fabric sofa, looking down carefully while holding a glowing smartphone with both hands. A birch coffee table holds a ceramic mug, open manual, and two butter cookies. A wicker basket, clipped clipboard, and ballpoint pen rest nearby. Slatted blinds stripe the left wall, while a corkboard and potted monstera stand on the right. Bright filtered daylight illuminates rising mug steam in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "A relatable daytime vertical portrait captures her seated on a cozy cafe break-room sofa, carefully holding a smartphone with both hands. Her head tilts down slightly in quiet concentration as she peers closely at the bright display. Diffused afternoon daylight washes softly over the textured cork bulletin wall and neat wooden shelves behind her. Woven oatmeal cushion creases, soft wall shadows, and her poised hands frame the lower edge under calm indoor daylight and crisp shallow focus.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "birch coffee table with mug and cookies",
+        "caption": "framed cork bulletin wall bathed in diffused afternoon window light",
         "bbox": [
-          0.6,
-          0.56,
-          0.86,
-          0.88
-        ]
-      },
-      {
-        "caption": "cork noticeboard and potted monstera",
-        "bbox": [
-          0.14,
-          0.72,
-          0.64,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "slatted window blinds casting light stripes",
+        "caption": "textured oatmeal fabric sofa cushion softly creased under daylight",
         "bbox": [
-          0.1,
-          0.04,
-          0.58,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "sleek dark smartphone cradled securely in both hands",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

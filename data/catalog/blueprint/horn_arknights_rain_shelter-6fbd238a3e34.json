@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_rain_shelter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3004,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "horn_arknights_rain_shelter",
     "characterId": "horn_arknights",
@@ -13,10 +13,10 @@
     "category": "亲密时刻",
     "description": "傍晚暴雨倾盆的街边精品店帆布雨棚下，她微靠木质橱窗边框蹲坐低凳，凝望屋檐垂落的密集雨帘。",
     "location": "傍晚暴雨中的街边精品店帆布屋檐下",
-    "action": "坐于店门木质长凳微前倾，手扶折叠雨伞柄，注视檐下坠落雨线",
+    "action": "坐于店门木质长凳微前倾，手扶折叠雨伞柄，注视檐下坠落雨线。",
     "timeOfDay": "雨天",
     "lighting": "暖黄橱窗灯光斜照湿滑石板路，与街道冷青雨雾形成鲜明对比",
-    "camera": "微低三分之二宽广侧角抓拍，雨丝动态拉长增强临场感",
+    "camera": "竖构图侧面平拍，左侧人物与右侧暴雨街角形成纵向层次，柔和景深虚化街灯。",
     "mood": "微凉、沉静、雨中暂歇的庇护感",
     "sceneTags": [
       "standing",
@@ -28,44 +28,42 @@
       "soft overcast light",
       "medium close-up"
     ],
-    "promptProse": "Sitting quietly on a narrow weathered wooden bench tucked beneath a dark canvas boutique awning, she rests both hands atop a closed dark-handled umbrella leaning against her knee while looking out past the dripping eaves into the pouring evening rain. A small galvanized metal umbrella rack and a damp kraft paper shopping bag sit beside the storefront door in the foreground. Wind-blown wet leaves, splattered rain streaks, and tiny spreading puddles cling to the dark cobblestone pavement near her feet. Warm amber display windows glow behind fogged glass to the left, while rain-slicked streets reflecting cool cyan streetlamps fade into misty twilight on the right. Cozy storefront glow cuts cleanly across cold slate rain shadows as water cascades rapidly off the awning edge, captured in a slightly low-angle three-quarter candid wide shot.",
-    "animaCaption": "She sits on a narrow wooden bench under a dark canvas awning, hands resting on a closed umbrella while looking out at heavy rain. A metal umbrella rack and a damp paper bag sit beside the shop door ahead. Wet leaves, rain splashes, and small puddles collect on the cobblestone floor near her feet. Warm fogged display windows glow to the left, while rain-slicked streets reflect cyan lamps on the right. Warm shop light contrasts cool rain shadows as water streams off the awning in a slightly low wide candid shot.",
+    "promptProse": "Seated on the damp-edged wooden storefront bench, she leans forward gently while resting both hands atop the upright handle of a closed folding umbrella, gazing steadily at the silver rain curtain beyond. Above her, the taut dark canvas awning sheds continuous ribbons of rainwater lit softly from underneath. To the mid-right, rain-streaked glass window panes mirror blurry evening traffic reflections, above a glistening wet cast-iron gutter pipe down the lower right. Along the bottom margin, rain-darkened cobblestone pavement glimmers with muted amber reflections. Warm interior amber light contrasts vividly against cool evening slate-blue rain in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits leaning slightly forward on a wooden storefront bench under shelter, bracing both hands neatly over the handle of a closed folding umbrella while gazing quietly at falling rain. Overhead, a dark canvas awning sheds steady silver streams of rainwater against the dusk sky. Rain-slicked shop windows glow gently on the mid-right, above a dark wet gutter pipe on the lower right. Damp cobblestone pavement reflects muted street glow along the bottom edge. Warm amber meets cool rain-washed blue in a vertical candid composition.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "wooden bench",
-      "looking out",
-      "side view",
-      "wolf ears",
-      "curved horn",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "sitting on bench",
+      "looking away",
+      "leaning forward",
+      "holding umbrella",
+      "folded umbrella",
+      "calm patience",
+      "rainy evening",
       "canvas awning",
-      "boutique storefront",
-      "closed umbrella",
-      "umbrella rack",
-      "kraft paper bag",
-      "wet leaves",
-      "cobblestone",
-      "rain puddles",
-      "fogged glass",
-      "display window",
-      "rain-slicked street",
-      "cyan streetlamps",
-      "heavy rain",
+      "storefront bench",
       "falling rain",
-      "downpour",
+      "rain curtain",
+      "shop window",
+      "wet gutter pipe",
+      "damp cobblestone",
+      "street reflections",
       "warm amber glow",
-      "cool slate shadows",
-      "dripping eaves",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "cool slate blue",
+      "evening storm",
+      "quiet wait",
+      "soft bokeh",
+      "atmospheric light",
+      "candid calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -73,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "metal umbrella rack and damp kraft paper bag",
+        "caption": "Dark canvas storefront awning dripping silver rainwater",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "Rain-streaked glass pane mirroring muted evening lights",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.08,
-          0.92,
-          0.28
+          0.99
         ]
       },
       {
-        "caption": "warm glowing fogged glass display window",
+        "caption": "Glistening wet cast-iron gutter pipe beside the doorway",
         "bbox": [
-          0.1,
-          0.02,
-          0.56,
-          0.24
-        ]
-      },
-      {
-        "caption": "cascading rain curtain dripping from dark canvas awning",
-        "bbox": [
-          0.02,
           0.66,
           0.72,
-          0.98
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "Rain-darkened cobblestone pavement reflecting soft amber light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

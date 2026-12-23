@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_camisole_night_moonlight_stretch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2703,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "scarlet_nikke_camisole_night_moonlight_stretch",
     "characterId": "scarlet_nikke",
@@ -12,83 +12,94 @@
     "title": "红莲 · 旅栈月窗旁的深夜舒展",
     "category": "私密温存",
     "description": "宁静的传统木造旅栈内，她侧坐在靠窗的榻榻米边缘，单手轻轻撑在微凉的草席上舒展肩背，偏头安静眺望滑开木窗外的夜庭月色。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "传统木造旅栈房间，半开的推拉木窗外是沐浴月光的宁静庭院",
-    "action": "侧坐在榻榻米边缘轻轻舒展手臂，一手撑于草席稳住重心，侧头望向半开木窗外的月夜庭院",
+    "action": "侧坐在榻榻米边缘轻轻舒展手臂，一手撑于草席稳住重心，侧头望向半开木窗外的月夜庭院。",
     "timeOfDay": "night",
     "lighting": "清亮月光如水银般倾泻在窗边草席上，室内深木墙面与远角行灯散发沉稳暖影",
-    "camera": "略低角度的四分之三斜侧广角视角，借由木窗框与庭院树影营造深邃画面感",
+    "camera": "略低角度的四分之三斜侧竖屏视角，借由木窗框与庭院树影营造深邃画面感。",
     "mood": "松弛、惬意、古朴旅栈里的月下清风",
-    "promptProse": "She sits sideways along the woven tatami edge beside an open sliding window, bracing one palm gently on the cool straw mat while stretching slightly and looking out toward the moonlit inn garden. On the low wooden sill rest a ceramic teacup, an iron teapot, and a folded linen cloth. Nearby sit an open leather pouch, a wooden hairpin, and a worn notebook beside a cushion. To the left, warm wooden lattice walls retreat toward a softly lit paper floor lamp, while the wide open window on the right frames mossy garden stones and rustling maple branches in the cool night background. Bright silver moonlight contrasts delicately with warm amber interior wood as cool air drifts indoors, shot from a low-angle three-quarter candid wide perspective with lush depth of field.",
+    "promptProse": "She sits sideways along the cool tatami mat edge stretching one arm gently upward, bracing her free palm softly against the straw weave while gazing out toward the moonlit courtyard. High above the wooden inn room, a half-open sliding cedar window reveals pale clouds drifting lazily around crisp silver moonlight. Along the middle right side, dark courtyard maple boughs sway softly casting lacy silver shadows against dim wooden shutters. Lower down near the right corner, smooth dark timber tracks separate the crisp woven mat catching luminous pale moonlight pools below. Crisp silver moonlight contrasts gracefully with deep warm cedar shadows in a slightly low vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on tatami",
-      "stretching slightly",
-      "looking out window",
-      "off-camera gaze",
-      "hand on straw mat",
-      "woven tatami edge",
-      "sliding wooden window",
-      "moonlit inn garden",
-      "ceramic teacup",
-      "iron teapot",
-      "folded linen cloth",
-      "lacquer box",
-      "small leather pouch",
-      "wooden hairpin",
-      "travel notebook",
-      "floor cushion",
-      "paper floor lamp",
-      "wooden lattice wall",
-      "mossy garden stones",
-      "maple tree branches",
-      "silver moonlight",
-      "warm amber wood glow",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful inn night",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "traditional inn",
+      "tatami room",
+      "night",
+      "moonlight",
+      "open window",
+      "sitting",
+      "stretching",
+      "palm on mat",
+      "looking away",
+      "relaxed",
+      "serene",
+      "cedar window",
+      "courtyard trees",
+      "maple shadow",
+      "wood track",
+      "woven straw",
+      "silver light",
+      "warm cedar",
+      "low angle",
+      "breezy",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "quiet",
+      "peaceful"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits sideways on a tatami mat near an open wooden window, resting one palm down while looking out at the moonlit garden. A ceramic teacup, iron teapot, and folded linen cloth rest along the smooth sill. An open leather pouch, wooden hairpin, and worn notebook clutter the quiet corner. Warm wood paneling frames the left toward a glowing floor lamp, while mossy stones and maple branches fill the right night background. Cool silver moonlight meets warm amber shadow as gentle breeze moves the branches, seen in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "She sits casually near a half-open wooden window in a traditional inn room, stretching one arm gently while looking out toward the moonlit courtyard garden. Overhead, sliding cedar frames reveal quiet clouds drifting softly across pale night sky. To the right, swaying dark tree branches cast lacy shadows beside smooth wooden tracks above cool tatami below. Crisp silver moonlight balances muted warm wood tones in a low vertical candid angle with shallow depth of field. Subtle cool breezes keep the late-night wooden chamber airy, serene, and timeless.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.1,
-      0.24,
+      0.19,
+      0.06,
       0.87,
-      0.62
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "iron teapot and dark ceramic teacup on wooden sill",
+        "caption": "half-open cedar sliding window framing pale silver moonlit sky",
         "bbox": [
-          0.6,
-          0.66,
-          0.86,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing square paper floor lamp beside lattice wall",
+        "caption": "shadowed courtyard maple boughs swaying softly in night breeze",
         "bbox": [
-          0.34,
-          0.04,
-          0.78,
-          0.22
-        ]
-      },
-      {
-        "caption": "open wooden window framing mossy moonlit garden stones",
-        "bbox": [
-          0.06,
+          0.21,
+          0.72,
           0.64,
-          0.68,
-          0.98
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth dark wood window track edging woven tatami mat",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "cool straw tatami flooring bathed in crisp silver sheen",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

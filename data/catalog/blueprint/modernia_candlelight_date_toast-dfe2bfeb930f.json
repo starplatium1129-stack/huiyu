@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_candlelight_date_toast",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2132,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "modernia_candlelight_date_toast",
     "characterId": "modernia",
@@ -12,82 +12,93 @@
     "title": "星空露台的烛光举杯",
     "category": "浪漫约会",
     "description": "繁星闪烁的高层露台餐厅里，她坐在铺着素净桌布的圆桌旁，一手轻托下巴，另一手举起高脚杯静望远处城市霓虹。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "高层露天花园餐厅露台",
-    "action": "坐在露台餐椅上轻托下巴，举起高脚杯微斜，视线投向远方都市灯海",
+    "action": "坐在露台餐椅上轻托下巴，举起高脚杯微斜，视线投向远方都市灯海。",
     "timeOfDay": "night",
     "lighting": "桌心烛火摇曳暖金微光，背景城市天际线泛着深蓝与紫金光晕",
-    "camera": "斜侧三分之四角度，广角自然抓拍，柔和虚化景深",
+    "camera": "竖构图斜侧自然抓拍，前景烛光与远方都市灯海柔和虚化",
     "mood": "浪漫、优雅、静谧微醺的都市夜晚",
-    "promptProse": "She sits comfortably at a round candlelit terrace table high above the glittering city, resting one cheek lightly on her knuckles while lifting a slender crystal goblet and looking away toward the distant skyline. Flickering amber tapers inside glass votives illuminate folded cream napkins and small porcelain dessert plates across the crisp linen tabletop. A tiny silver fork, a chilled glass water carafe, and two scattered rose petals rest quietly beside her elbow. Potted olive trees and warm string lights line the left parapet wall, while towering illuminated skyscrapers glow across the soft night haze in the right background. Intimate golden candlelight contrasts warmly against cool sapphire urban bokeh as breeze flickers the flames, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits gracefully in a cushioned terrace dining chair, resting her chin lightly on one hand while raising a tilted crystal stem glass and gazing outward toward the distant glowing city lights. Overhead, delicate warm string lights arch across a velvety indigo night sky dotted with faint stars above trimmed terrace greenery. Along the right edge, a small brass candle holder flickers softly on the linen-covered table corner near a slender stone balustrade column. Across the lower frame, pale slate patio stones absorb subtle amber candle glow beside the wrought iron frame of a cafe chair. Warm candlelight contrasts beautifully with cool sapphire urban twilight, captured vertically at a candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting at terrace table",
-      "resting chin on hand",
-      "lifting crystal goblet",
-      "looking away",
+      "1girl",
+      "solo",
+      "seated",
+      "chin on hand",
+      "holding wine glass",
+      "crystal stemware",
+      "looking outward",
       "gentle smile",
-      "rooftop garden restaurant",
-      "round linen table",
-      "flickering candles",
-      "glass votives",
-      "folded napkins",
-      "porcelain dessert plates",
-      "silver fork",
-      "water carafe",
-      "rose petals",
-      "potted olive trees",
-      "warm string lights",
-      "parapet railing",
-      "city skyline",
-      "night skyscraper bokeh",
-      "sapphire evening sky",
-      "warm candle glow",
-      "gentle breeze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "rooftop garden terrace",
+      "starry night sky",
+      "overhead string lights",
+      "distant city skyline",
+      "glowing cityscape",
+      "linen dining table",
+      "flickering candle holder",
+      "stone balustrade column",
+      "slate patio tiles",
+      "wrought iron chair",
+      "warm candlelight",
+      "cool sapphire night",
+      "vertical composition",
+      "candid framing",
       "shallow depth of field",
+      "blurred background",
       "photo background",
-      "romantic night"
+      "city bokeh",
+      "romantic evening mood",
+      "quiet elegance",
+      "soft shadows",
+      "clear night"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits at a candlelit rooftop table with one hand resting under her chin, holding up a crystal goblet while looking away toward the city lights. Glass votive candles, folded napkins, and porcelain plates anchor the foreground linen tabletop. A silver fork, water carafe, and rose petals sit lightly beside her arm. Potted trees and string lights edge the left railing while glowing skyscrapers fade into the right background. Warm candlelight contrasts with cool city bokeh in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated at an elevated rooftop garden terrace at night, she gently tilts a crystal glass while resting her chin calmly and gazing out over the glittering city skyline. Warm festoon lights glow overhead against a deep indigo starry sky. On the right, a flickering brass candle rests on the table edge beside carved stone railing above smooth slate patio tiles. Amber candle warmth balances cool sapphire urban glow in a vertical candid perspective with soft natural depth and shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "flickering glass votive candle on white table",
+        "caption": "warm string lights stretching across deep starry night sky",
         "bbox": [
-          0.54,
-          0.42,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "flickering brass candle holder resting on terrace table",
+        "bbox": [
+          0.21,
           0.72,
-          0.56
-        ]
-      },
-      {
-        "caption": "crystal goblet lifted near the table edge",
-        "bbox": [
-          0.34,
-          0.56,
-          0.54,
-          0.68
-        ]
-      },
-      {
-        "caption": "glowing night skyline seen beyond the parapet",
-        "bbox": [
-          0.1,
-          0.68,
           0.64,
-          0.98
+          0.99
+        ]
+      },
+      {
+        "caption": "carved stone terrace balustrade overlooking city lights",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale slate patio stones catching soft amber candle glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

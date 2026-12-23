@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_toolbox_sort",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3009,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "blemishine_arknights_toolbox_sort",
     "characterId": "blemishine_arknights",
@@ -78,28 +78,28 @@
       {
         "caption": "metal toolbox",
         "bbox": [
-          0.54,
-          0.36,
-          0.88,
-          0.78
+          0.51,
+          0.58,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "steel wrenches",
         "bbox": [
-          0.6,
-          0.42,
-          0.82,
-          0.74
+          0.51,
+          0.01,
+          0.97,
+          0.2
         ]
       },
       {
         "caption": "timber workbench",
         "bbox": [
-          0.5,
-          0.14,
-          0.96,
-          0.96
+          0.03,
+          0.58,
+          0.49,
+          0.99
         ]
       }
     ]

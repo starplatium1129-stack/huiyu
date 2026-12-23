@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 788,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在海边祭典摊位木凳上举起刚捞到的星星面具，侧头迎着海风端详",
     "adult": false,
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "wooden stall counter with coin box and soda bottle",
+        "caption": "wooden stall counter with coin box",
         "bbox": [
           0.56,
           0.56,

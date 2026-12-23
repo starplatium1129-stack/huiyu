@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_sfw_b7_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 298,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kama_fate_sfw_b7_04",
     "title": "迦摩 · 金莲宫殿的星形花束",
@@ -12,11 +12,11 @@
     "characterId": "kama_fate",
     "outfitId": "sfw_bridal",
     "description": "瑰丽的大奥金莲宫殿在黄昏玫瑰金余晖中泛光，她轻坐于金色莲台边缘慢转手中星形捧花，垂眸脸颊泛起柔和微红。",
-    "location": "celestial lotus palace in the Ooku",
+    "location": "大奥金色莲花宫殿露台",
     "action": "坐在金色莲台边缘轻转星形捧花，垂眸在玫瑰金夕照下泛起微红",
     "timeOfDay": "黄昏",
     "lighting": "浓郁玫瑰金黄昏天光笼罩朱金宫阙，水面反射柔和浮光与淡淡暖红霞彩",
-    "camera": "slightly low three-quarter view, candid wide shot, depth of field",
+    "camera": "竖屏略低斜侧视角，烘托宏伟莲瓣穹顶与晚霞景深",
     "mood": "华美、微醺、玫瑰金夕照里的柔情余韵",
     "sceneTags": [
       "wedding_dress",
@@ -30,37 +30,41 @@
       "reluctant_blush",
       "twilight"
     ],
-    "promptProse": "She sits gracefully on the carved edge of a floating gilded lotus dais inside a celestial palace, slowly turning a star-shaped bouquet while casting her eyes downward with a soft rose-gold blush. Translucent glass petals shimmer around the dais beside lacquered red pillars inlaid with swirling gold leaf. Loose sparkling pollen motes, drifted cream petals, and quiet water ripples gather smoothly around the lotus base near her feet. On the left, curving palace corridors reflect brightly across a mirror-still pool; on the right, floating paper lanterns hover above arched bridges; far in the background, layered dark eaves dissolve into rose-gold sunset clouds. Lush amber-rose twilight warms lacquered gold against deep plum shadows as drifting petals glide downward, captured from a slightly low three-quarter wide shot with soft depth of field.",
+    "promptProse": "She perches delicately along the sculpted rim of a golden lotus dais, gently rotating a star-shaped bouquet while lowering her gaze beneath luminous rose-gold twilight light. Far overhead, soaring gilded palace arches curve grandly against a radiant sunset sky brushed with soft peach clouds. To her left, tall lacquered pillars glint cleanly with delicate inlaid motifs rising into calm dusk air. To her right, airy pink petals drift gracefully above curved golden terrace petals glistening below. Opulent rose-gold warmth balances cool violet horizon mist in a luminous vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on lotus dais",
-      "looking down softly blushing",
-      "turning star-shaped bouquet",
-      "celestial lotus palace",
-      "gilded lotus pedestal",
-      "lacquered red pillars",
-      "gold leaf inlay",
-      "shallow mirror pool",
-      "floating paper lanterns",
-      "delicate arched bridges",
-      "drifting cream petals",
-      "sparkling pollen motes",
-      "quiet water ripples",
-      "near her feet",
-      "layered palace eaves",
-      "rose-gold sunset clouds",
-      "amber-rose twilight",
-      "deep plum shadows",
-      "glossy lacquer reflections",
-      "dreamy floating petals",
-      "opulent eastern fantasy",
-      "slightly low angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "mythic gilded sanctuary"
+      "1girl",
+      "solo",
+      "sitting",
+      "perched",
+      "holding bouquet",
+      "star bouquet",
+      "looking down",
+      "gentle",
+      "serene",
+      "outdoor",
+      "celestial palace",
+      "lotus terrace",
+      "golden dais",
+      "sunset",
+      "rose gold",
+      "gilded arches",
+      "dome",
+      "lacquered pillars",
+      "floating petals",
+      "peach clouds",
+      "violet mist",
+      "opulent",
+      "luminous",
+      "dreamy",
+      "warm light",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -70,39 +74,48 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She sits on the curved rim of a floating golden lotus pedestal inside an ornate celestial palace, turning a star-shaped flower bouquet while looking down with faint blushing cheeks. Lacquered red columns with gold trim rise close beside shimmering translucent lotus petals. Loose glowing petals and delicate ripples scatter across the shallow mirror pool near her feet. Curving gilded corridors reflect left, glowing floating lanterns hover near bridges right, and layered palace roofs fade into rose-gold clouds behind. Warm rose twilight contrasts deep plum shadows as drifting petals float past in a slightly low wide shot.",
+    "animaCaption": "She sits lightly on the edge of an ornate golden lotus platform, turning a star-shaped bouquet softly in her hands with lowered eyes illuminated by sunset glow. Grand gilded arches frame a bright rose-gold evening sky overhead. Tall lacquered pillars anchor the left side while drifting blossom petals float along the right above gleaming golden terrace stones below. Luminous warm peach light offsets cool dusk violet in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.31,
-      0.87,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a star-shaped bouquet of pale blossoms held softly",
+        "caption": "soaring gilded lotus dome arches bathed in rose-gold sunset sky",
         "bbox": [
-          0.54,
-          0.44,
-          0.72,
-          0.62
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "glowing floating lanterns hovering above a shallow pool",
+        "caption": "tall lacquered celestial pillars glowing softly with golden inlays",
         "bbox": [
-          0.22,
-          0.72,
-          0.56,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "a lacquered red column inlaid with swirling gold leaf",
+        "caption": "drifting translucent pink ribbon petals floating across open air",
         "bbox": [
-          0.06,
-          0.06,
-          0.84,
-          0.24
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "curved golden lotus terrace petals gleaming over mirror-like mist",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

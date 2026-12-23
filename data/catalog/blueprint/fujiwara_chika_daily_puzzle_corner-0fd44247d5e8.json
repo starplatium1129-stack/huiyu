@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_puzzle_corner",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2008,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fujiwara_chika_daily_puzzle_corner",
     "title": "藤原千花 · 最后一块在这里",
@@ -78,28 +78,28 @@
       {
         "caption": "nearly finished jigsaw puzzle on cork mat with open box lid",
         "bbox": [
-          0.6,
-          0.16,
-          0.88,
-          0.5
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "tall wooden bookstore shelves filled with colorful boxed games",
         "bbox": [
-          0.04,
-          0.02,
-          0.72,
-          0.25
+          0.15,
+          0.01,
+          0.55,
+          0.28
         ]
       },
       {
         "caption": "potted green ficus plant beside window on the right",
         "bbox": [
-          0.22,
-          0.74,
-          0.84,
-          0.96
+          0.15,
+          0.7,
+          0.55,
+          0.99
         ]
       }
     ]

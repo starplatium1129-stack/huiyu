@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1634,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_02",
-    "title": "长离 · 庭院里的授课",
+    "title": "长离 · 庭院石桌旁的茶烟清谈",
     "category": "日常生活",
     "characterId": "changli_wuthering",
     "outfitId": "sfw_garden",
     "description": "庭院石桌，她与今汐对坐授课，一边沏茶一边以眼前事物借题发挥；温柔耐心的语调里藏着层层引导——好老师的课从不让人察觉在被教。",
-    "location": "日间日光通透的古风庭院石桌茶席",
-    "action": "两人在庭院石桌前对坐，她一边优雅倾壶沏茶，一边低头望向茶烟与面前摊开的竹简细声讲解",
+    "location": "日光通透的古风庭院石桌茶席",
+    "action": "她端坐在庭院青石圆凳上，倾身双手稳稳托握陶土茶壶向对面瓷杯注入清茶，低眸注视着袅袅升起的白雾与石桌上摊开的古老竹简。",
     "timeOfDay": "日间",
     "lighting": "dappled_light",
-    "camera": "wide serene courtyard framing angled over the carved stone tea table beneath overhanging maple branches",
+    "camera": "宽幅横向日间庭院构图，人物居于画面左侧，右侧铺展青苔石灯笼、红叶枫枝与静谧池塘，浅景深层次分明。",
     "mood": "自然日常",
     "sceneTags": [
       "garden",
@@ -30,37 +30,39 @@
       "dappled_light",
       "medium_shot"
     ],
-    "promptProse": "Beneath dappled sunlight filtering through crimson-tipped courtyard maples, two figures sit facing one another across a weathered carved stone tea table. She tilts a delicate clay teapot gracefully, pouring a steaming arc of amber tea into a pale celadon cup while guiding the conversation calmly with her lowered gaze fixed on the tabletop. Her poised counterpart leans slightly forward in attentive silence beside an unfurled bamboo scroll and a shallow porcelain saucer. Raked courtyard gravel, mossy stone lanterns, and sweeping curved timber eaves frame the tranquil sunlit sanctuary behind them. Translucent curls of tea steam glowing against dark garden shade capture the refined harmony of quiet mentorship and afternoon serenity.",
+    "promptProse": "She sits upright on a smooth carved garden stool, steadying both hands on a matte clay teapot to pour steaming amber tea neatly into a small porcelain cup while her calm gaze rests downward on the unrolled bamboo scroll beside the tray. Fine white steam curls lazily upward across the circular granite table textured with soft lichen spots. Opposite her seat, a moss-covered stone lantern anchors the curving gravel pathway winding past shallow koi water. Crimson maple leaves and slender pale bamboo culms frame the sunlit courtyard wall in layered stillness. Warm golden morning light filters through leafy canopy gaps onto cool gray granite shadows, captured in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "two people",
-      "seated across table",
-      "stone tea table",
-      "pouring tea",
-      "clay teapot",
-      "celadon teacup",
-      "rising steam",
-      "amber tea",
-      "open scroll",
-      "calm expression",
-      "looking down",
-      "courtyard garden",
-      "maple branches",
-      "dappled sunlight",
-      "stone lantern",
-      "raked gravel",
-      "curved eaves",
-      "wooden pavilion",
-      "mossy stones",
-      "daytime",
+      "1girl",
+      "horizontal composition",
       "wide angle",
-      "depth of field",
-      "high detail",
-      "serene atmosphere",
-      "warm shadows",
-      "refined composition",
-      "traditional architecture",
-      "natural light",
-      "tranquil mood"
+      "candid",
+      "off-center",
+      "seated at table",
+      "pouring tea",
+      "looking down",
+      "gentle expression",
+      "calm poise",
+      "granite table",
+      "clay teapot",
+      "porcelain cup",
+      "bamboo scroll",
+      "tea steam",
+      "stone lantern",
+      "gravel path",
+      "maple leaves",
+      "bamboo grove",
+      "courtyard wall",
+      "daytime",
+      "outdoor",
+      "warm filtered sun",
+      "cool stone shadow",
+      "natural contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "mossy texture",
+      "airy clarity"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -75,6 +77,41 @@
     "characterTokens": [
       "Jinhsi"
     ],
-    "animaCaption": "Seated across a carved stone table inside a peaceful sunlit courtyard, two companions share an unhurried tea lesson beneath swaying maple leaves. She gracefully pours a thin steaming stream of amber tea from a clay teapot into a delicate celadon cup, watching the rising vapor with calm composure. Her seated listener leans attentively near an open scroll resting along the smooth granite surface. Moss-covered lanterns, pale gravel paths, and curved wooden pavilion eaves enrich the layered traditional garden behind them. Dappled daylight and warm rising steam evoke effortless poise and timeless serenity."
+    "animaCaption": "In a wide horizontal daylight photograph, she sits gracefully at a round granite garden table, guiding a matte clay teapot with both hands to pour clear amber tea while looking gently down toward an unrolled bamboo scroll. Thin wisps of steam rise beside delicate ceramic cups on the weathered stone tabletop. Across the sunlit courtyard, a mossy stone lantern, raked gravel path, and slender bamboo stalks enclose a quiet garden wall. Warm filtered sunlight meets cool shaded stone hues, preserving peaceful clarity and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "moss-covered carved stone garden lantern positioned beside raked gravel",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "unrolled ancient bamboo scroll resting flat near ceramic tea cups",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "slender cluster of bright crimson maple leaves framing sunlit eaves",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

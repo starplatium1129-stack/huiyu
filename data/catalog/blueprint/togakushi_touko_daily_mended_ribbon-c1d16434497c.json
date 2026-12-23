@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_mended_ribbon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1986,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "togakushi_touko_daily_mended_ribbon",
-    "title": "户隐憧子 · 把缎带缝好再睡",
+    "title": "户隐憧子 · 桌灯下的夜色缝补",
     "description": "桌灯下，憧子把松开的发饰摊在掌心，低头穿过最后一针。线轴滚到桌沿，她伸出小指轻轻拦住。",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
       "sitting",
+      "at desk",
       "sewing",
-      "holding needle",
-      "needle and thread",
-      "hair ribbon",
+      "ribbon",
+      "needle",
       "thread spool",
       "looking down",
       "focused",
-      "desk",
-      "indoors",
-      "night",
       "desk lamp",
-      "warm lighting",
-      "close-up",
-      "high angle"
+      "warm light",
+      "bedroom",
+      "window",
+      "night",
+      "indoor",
+      "cozy",
+      "quiet",
+      "warm and cool contrast",
+      "scissors",
+      "wooden chair",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
-    "promptProse": "Touko sits at a small desk in a plum cotton lounge dress and cream shawl. She sews the loose seam of a hair ribbon, holding the fabric over her palm while a spool rests near the desk edge. A warm lamp lights the needlework and her lowered gaze.",
-    "animaCaption": "Hunched over her small bedroom desk, she guides a needle through a detached hair ribbon resting in her palm beside a stray spool. Warm desk lamplight illuminates her steady fingers and lowered gaze.",
-    "camera": "close-up",
-    "recommendedSize": "1216x832",
+    "promptProse": "She sits slightly leaned forward on a wooden desk chair, steadying a delicate curled satin ribbon flat against a stitched cloth mat with one hand while guiding a slender sewing needle carefully with the other, eyes focused downward. Warm amber illumination from a brass gooseneck lamp pools over wooden thread spools, matte scissors, and folded linen squares. A quiet bedroom window above the desk frames dark blue evening sky speckled faintly with distant rooftop lights. Stacked hardcover notebooks and a tiny ceramic trinket tray retreat gently into velvety charcoal shadows beside the plaster wall. Warm golden desk-lamp pools contrast against cool midnight window blue in candid wide horizontal framing with shallow depth of field.",
+    "animaCaption": "She sits calmly leaning over a tidy wooden desk, flattening a smooth satin ribbon on a small sewing pad with one hand while guiding a fine needle carefully with the other, gazing downward. Golden light from a small brass desk lamp warms wooden thread spools and neatly arranged scissors. Deep indigo night air rests peacefully outside the quiet bedroom window above the tabletop. Warm amber lamp glow balances cool blue midnight shadows in candid wide framing with shallow depth of field.",
+    "camera": "侧面宽幅横构图，暖黄台灯柔化四周，冷蓝夜窗作背景反差",
+    "recommendedSize": "1536x960",
     "lighting": "warm desk lamp",
-    "location": "卧室的小书桌",
+    "location": "夜晚静谧温暖的卧室靠窗小书桌",
     "characterId": "togakushi_touko",
     "outfitId": "evening_robe",
-    "action": "在桌灯下缝好脱线的发饰",
+    "action": "端坐在铺有软垫的木椅上微前倾，一手轻捏光滑缎带铺在桌垫上，一手持针细致缝补，低眸专注",
     "timeOfDay": "夜晚",
     "mood": "细致耐心",
     "category": "日常相处",
@@ -55,6 +70,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm brass gooseneck bedroom desk lamp",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden spool of pale sewing thread",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dark night bedroom glass window pane",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

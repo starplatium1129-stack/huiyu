@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_clock_repair",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3006,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "blemishine_arknights_clock_repair",
     "characterId": "blemishine_arknights",
     "outfitId": "standard",
-    "title": "瑕光 · 停下的闹钟",
+    "title": "瑕光 · 维修台前的专注修表",
     "category": "泰拉日常",
     "description": "闹钟的指针停在八点。她打开后盖检查齿轮，找到卡住的小螺丝后，松了口气。",
-    "location": "维修台",
-    "action": "用小螺丝刀修理闹钟",
+    "location": "阳光柔和、摆满工具的精致木质维修台",
+    "action": "端坐在木凳上身体微倾，一手稳按固定于台面的黄铜闹钟，一手握着精细小螺丝刀专注拧动齿轮，神情认真微笑",
     "timeOfDay": "上午",
     "lighting": "工作台日光",
-    "camera": "中近景，闹钟与工具清晰",
+    "camera": "竖幅偏左斜俯构图，右侧留出工具挂板与阳光窗框，浅景深凸显金属齿轮光泽",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,91 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "At a cluttered wooden workbench strewn with miniature gears and brass springs, Blemishine leans in with intense focus, wielding a precision screwdriver inside an opened retro alarm clock. Sunlight cuts across the workshop, illuminating floating brass dust, blueprint sketches pinned to the wall, and glass jars of clockwork components.",
-    "animaCaption": "Leaning over the cluttered workbench, she guides a tiny screwdriver into an opened alarm clock amid scattered brass gears. Crisp morning sunlight catches the metal tools and her absorbed expression.",
+    "promptProse": "She sits leaning steadily forward at a sunlit oak workbench, bracing a compact brass alarm clock firmly on the flat wooden mat with one hand while turning a tiny steel screwdriver delicately against its rear panel with focused delight. Overhead, tidy wooden wall shelves lined softly with glass jars catch bright morning sunbeams filtering down through dusty air. Along the upper right margin, a dark pegboard organizes gleaming steel wrenches neatly against warm plaster; below it on the lower right side, a brass magnifying lens on a weighted base catches crisp pale daylight highlights. Across the bottom border, a worn dark oak workbench surface scattered lightly with tiny brass springs anchors the frame. Warm golden window sun illuminates cool brushed steel tool reflections in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She leans intently over a sturdy oak workbench, holding a brass alarm clock firmly anchored against the table mat with one hand while adjusting a delicate gear using a fine steel screwdriver with a pleased concentrated smile. Overhead, neat timber shelves catch bright morning sunbeams. A neat workshop pegboard fills the upper right above a weighted brass magnifying glass below. Scattered tiny springs rest along the worn workbench bottom. Warm sunlit wood balances cool metallic steel glints in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "workshop",
+      "1girl",
+      "solo",
+      "seated",
       "workbench",
-      "sitting",
-      "leaning forward",
-      "holding screwdriver",
-      "alarm clock",
-      "clockwork gears",
-      "blueprints",
-      "glass jars",
-      "focused",
+      "brass clock",
+      "screwdriver",
+      "focused smile",
       "looking down",
-      "morning sunlight",
-      "slightly high angle",
-      "upper body"
+      "wooden shelves",
+      "glass jars",
+      "morning sun",
+      "tool pegboard",
+      "magnifying lens",
+      "oak table",
+      "tiny springs",
+      "warm daylight",
+      "cool steel glow",
+      "craftsman mood",
+      "quiet workshop",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed gears",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "delicate work",
+      "natural warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit wooden workshop shelf",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "organized steel tool pegboard",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weighted brass magnifying glass",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn dark oak workbench",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

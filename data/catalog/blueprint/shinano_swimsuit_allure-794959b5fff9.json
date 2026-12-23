@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shinano_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3444,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shinano_swimsuit_allure",
     "characterId": "shinano",
     "title": "信浓 · 胧月夜下的梦境潮汐",
     "category": "夏日海滩",
-    "action": "慵懒侧倚在半浸入温凉海水的平整岩礁上，九条毛茸茸的深蓝狐尾自然散在水面随波轻漾，单手微抬如梦似幻地掩着薄纱衣襟，银紫眼眸半阖凝视",
-    "location": "浮樱神社旁的静谧私享夜海浅礁",
+    "action": "慵懒侧倚在半浸入微凉海水的平整黑礁上，单手轻抵平滑湿石稳住身形，半阖眼眸望向远方月影",
+    "location": "静谧海湾平整夜礁石台",
     "timeOfDay": "深夜",
     "lighting": "清冷银白月光洒在肩头与水面，海水泛着幽蓝生物荧光",
-    "camera": "广角高机位俯视斜角（wide-angle, high angle from above, three-quarter view），九尾与微澜荧光水面展开水墨构图",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧辽阔夜海与胧月倒影，浅景深虚化",
     "mood": "朦胧空灵、如梦似幻、清雅沉静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜半潮平，海月清辉。信浓身着月华幽夜薄纱和风裹体连身泳装，侧卧在微浸潮水的海礁上。九条华美的狐尾在泛着微光的波纹中舒展，她似醒非醒地抬起眼睫，低声呢喃着关于梦境与重逢的絮语，幽邃而温柔。",
     "outfitId": "indigo_starlight_wrap_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,24 +41,76 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "fox ears",
-      "nine tails",
-      "kimono wrap swimsuit",
-      "sheer chiffon",
+      "1girl",
+      "solo",
       "reclining",
-      "reef rock",
-      "night beach",
-      "moon",
-      "glowing water",
-      "high angle",
-      "from above",
-      "wide-angle",
-      "three-quarter view"
+      "side profile",
+      "coastal reef",
+      "braced palm",
+      "looking away",
+      "dreamy expression",
+      "night",
+      "ocean bay",
+      "basalt rock",
+      "full moon",
+      "moon aura",
+      "silver reflections",
+      "gentle waves",
+      "sea foam",
+      "distant headland",
+      "indigo sky",
+      "wispy clouds",
+      "cool moonlight",
+      "distant lantern",
+      "warm-cool contrast",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from an expansive wide-angle high perspective looking down upon a moonlit coastal reef, Shinano reclines serenely in an indigo kimono-inspired wrap monokini draped in star-patterned sheer chiffon. Her nine huge fluffy fox tails spread like ink clouds across calm nighttime water shimmering with soft blue bioluminescence as she gazes upward under silver moonlight.",
-    "animaCaption": "Captured from a sweeping wide-angle high perspective looking down over the moonlit ocean reef, Shinano reclines gracefully in her midnight indigo kimono-wrap swimsuit and sheer chiffon drapes. Her nine vast fox tails fan lazily across calm water sparkling with soft blue bioluminescence.",
+    "promptProse": "She reclines gracefully sideways atop the flat wave-smoothed reef stone, bracing one palm securely on cool damp basalt while turning her drowsy half-lidded gaze toward the glowing moon hovering low above the sea. Silky dark tidewater laps gently across polished rock shelves, tracing lacy filaments of faint silver foam around submerged pebbles. Out across the wide tranquil bay, shimmering moonlight lays a broken trail of liquid silver spanning toward shadowy island headlands. Overhead, wispy drifting clouds frame a luminous pearlescent full moon suspended inside a deep star-dusted indigo sky. Cool silver-blue lunar reflections balance smoothly against subtle warm lantern glow far along the distant shore in this candid wide shot with shallow depth of field.",
+    "animaCaption": "She leans lazily sideways along a smooth dark reef stone, steadying one palm against damp rock while looking softly sideways toward the glowing moon over tranquil dark waves. Gentle tidal foam curls around submerged basalt edges reflecting broken trails of silver moonlight across the quiet bay. Wispy translucent clouds drift peacefully around a pearlescent full moon above shadowy distant island silhouettes. Cool lunar silver highlights contrast subtly with faint amber coastal glow, rendered in candid wide horizontal framing with shallow depth of field and softly blurred background.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver full moon glowing aura",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "smooth wet black basalt boulder",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "soft glowing foamy ocean ripple",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

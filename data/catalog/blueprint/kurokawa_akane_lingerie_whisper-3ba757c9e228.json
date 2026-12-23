@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3275,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurokawa_akane_lingerie_whisper",
     "characterId": "kurokawa_akane",
@@ -14,7 +14,7 @@
     "location": "整洁温馨的现代公寓卧室，床头散落着彩色标记的厚厚剧本",
     "timeOfDay": "夜深研读台词时分",
     "lighting": "床头柔和阅读灯集中照亮剧本纸页与枕面，周围夜色温馨静谧",
-    "camera": "微俯三分之二侧角广角构图，前景自然虚化荧光笔盒",
+    "camera": "微俯三分之二侧角竖屏抓拍，前景自然虚化荧光笔盒",
     "mood": "沉浸、细腻、柔和而充满专注魅力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "整洁温馨的现代公寓卧室里，床头铺满用荧光笔仔细标记的厚厚剧本，她俯卧在绵软大床上，指尖停顿在翻开的台词页上，垂眸沉浸。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,43 +42,43 @@
       "full_body"
     ],
     "promptTokens": [
-      "lying on stomach",
-      "resting chin on pillow",
+      "1girl",
+      "solo",
+      "lying prone",
+      "chin on pillow",
       "looking down",
-      "reading script",
-      "averted gaze",
-      "cream bed",
-      "plump pillow",
-      "annotated script",
-      "highlighter markers",
-      "spiral notebook",
-      "folded linen cloth",
-      "tea mug",
-      "coaster",
-      "clipped paper stacks",
-      "reading glasses",
-      "light-wood nightstand",
-      "reading lamp",
-      "gray curtains",
-      "tidy bookshelf",
-      "handwritten notes",
-      "warm focused light",
-      "cool night shadows",
-      "gentle breeze",
-      "late night",
+      "open script",
+      "reading lines",
+      "pointing at page",
+      "focused expression",
+      "modern bedroom",
+      "soft mattress",
+      "ivory linen sheets",
+      "plush pillow",
+      "pastel highlighters",
+      "stationery box",
+      "wall sconce",
+      "matte wall",
+      "midnight blue light",
+      "warm amber glow",
+      "quiet apartment",
+      "late night study",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet focus"
+      "blurred background",
+      "cozy mood",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She lies on her stomach across a soft cream bed inside a tidy modern apartment, resting her chin on a pillow while looking down at an annotated script page. Nearby rest yellow and pink highlighters, a spiral notebook, and a folded pale linen cloth. Clutter includes a ceramic tea mug beside a coaster, clipped script stacks, and reading glasses by the lamp. To the left stands a light-wood nightstand with a warm articulated reading lamp, to the right drawn gray curtains soften faint city glow outside the window, and a tidy bookshelf fades gently into the background. Warm focused reading light contrasts with cool muted night shadows as paper edges lift slightly in the breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She lies on her stomach on a soft cream bed, resting her chin on a pillow and looking down at an annotated script. Colorful highlighters, a spiral notebook, and a folded pale linen cloth rest in the midground. Clutter includes a tea mug, clipped script stacks, and reading glasses. A light-wood nightstand with a reading lamp sits on the left, gray curtains cover the right window, and a tidy bookshelf fades behind her. Warm task light meets cool quiet night shadows, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She lies prone across soft piled bedding with her chin propped gently against a plush pillow, one fingertip pausing along an open script page as her gaze studies the text intently off-camera. Above her stretches a smooth matte bedroom wall washed in soft amber glow from a warm wall sconce. Toward the lower left rests an open plastic stationery box filled with pastel highlighter markers beside crumpled sticky notes. Across the lower right spread textured ivory linen sheets softened by cool blue moonlight filtering past closed blinds. Warm desk-lamp amber balances crisp midnight blue shadow in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Stretched comfortably on her stomach across a plush mattress, she rests her chin on a soft pillow with one fingertip marking a line inside a thick open script resting across soft folds. A soft warm wall sconce lights the pale bedroom wall high overhead. Pastel highlighters sit near the lower foreground beside rumpled ivory bedsheets brushed by faint cool window light. Warm reading glow plays against quiet night shadows in a vertical candid framing rendered with shallow focus.",
     "nsfwTokens": [
       "purple nightgown",
       "silk",
@@ -93,35 +93,35 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.86,
-      0.74
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a light-wood nightstand with a warm reading lamp and resting glasses",
+        "caption": "a minimal matte bedroom wall illuminated by warm sconce light",
         "bbox": [
-          0.22,
+          0.01,
           0.04,
-          0.84,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "an open annotated script stack accompanied by colorful highlighter markers",
+        "caption": "an open plastic stationery case holding pastel highlighter markers",
         "bbox": [
-          0.64,
-          0.3,
-          0.94,
-          0.68
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "drawn gray apartment curtains blocking soft night city light",
+        "caption": "rumpled ivory linen sheets brushed with faint cool night shadow",
         "bbox": [
-          0.06,
-          0.74,
-          0.76,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

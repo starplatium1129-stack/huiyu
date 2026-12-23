@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_bath_steam",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2054,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ram_bath_steam",
     "title": "拉姆 · 浴后的水汽",
@@ -15,41 +15,44 @@
     "action": "端坐在浴室圆木凳边缘，抬手轻轻拨理湿发，视线低垂落在凝着水雾的镜台边缘",
     "timeOfDay": "夜晚",
     "lighting": "温暖黄铜壁灯透过轻薄水汽漫射，与石台冷白高光形成细腻过渡",
-    "camera": "侧前方略高的环境广角构图，借圆镜与水雾营造层次感",
+    "camera": "竖屏侧前方略高构图，借圆镜与水雾营造层次感",
     "mood": "静谧、清爽、微带慵懒的夜间松弛",
-    "promptProse": "She sits neatly on a round painted wooden stool before the misted brass-framed mirror, looking down to the side while smoothing damp strands with one hand. Along the cream marble sink ledge rest a folded soft linen cloth, a glass decanter of bath oil, and a small porcelain soap dish. Everyday traces complete the room: fine condensation droplets running down the mirror frame, a wooden hairbrush angled beside a ceramic cup, and warm wisps of steam drifting upward from a nearby wooden tub rim. On the left, scalloped cream wall tiles hold twin vintage brass hanging hooks and a glowing wall sconce, while the right frames the oval fogged mirror reflecting soft candlelight beyond. Diffused warm tungsten light softens sharp edges through rising vapor haze, captured in a slightly elevated three-quarter wide shot with gentle depth of field.",
+    "promptProse": "She sits composed upon the edge of a round wooden stool, lifting one hand gracefully to smooth damp stray strands while lowering her calm eyes toward the misted vanity edge. High above, a vintage circular brass mirror hangs veiled softly inside swirling ribbons of warm translucent steam. At the lower left, crisp glazed ivory wall tiles sparkle gently beside antique brass fixtures beaded with clear condensation. At the lower right, smooth warm wood grain absorbs gentle golden reflections filtering down through humid evening stillness. Warm amber sconce lighting balances cool misty ivory steam in a tranquil vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
+      "1girl",
+      "solo",
+      "sitting",
+      "round stool",
+      "touching hair",
+      "damp hair",
       "looking down",
-      "looking to the side",
-      "off-camera gaze",
-      "brass framed mirror",
-      "steamed bathroom",
-      "marble sink ledge",
-      "folded linen cloth",
-      "glass oil decanter",
-      "porcelain soap dish",
-      "wooden hairbrush",
-      "ceramic cup",
-      "condensation droplets",
-      "rising steam",
-      "wooden tub rim",
-      "scalloped wall tiles",
-      "brass wall sconce",
-      "vintage manor interior",
-      "warm tungsten light",
-      "soft vapor haze",
-      "gentle reflections",
-      "calm night mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "classical European decor"
+      "calm",
+      "serene",
+      "indoor",
+      "classical bathroom",
+      "steam",
+      "mist",
+      "circular mirror",
+      "brass frame",
+      "fogged mirror",
+      "ivory tiles",
+      "condensation",
+      "wooden stool",
+      "warm sconce",
+      "cool steam",
+      "evening",
+      "quiet",
+      "refined",
+      "soft glow",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "animaCaption": "She sits on a round wooden stool before the fogged brass mirror, looking down sideways while smoothing damp hair. A folded linen cloth, glass oil decanter, and porcelain soap dish sit on the marble ledge. Mirror droplets, a wooden brush, and rising tub steam add warmth. Scalloped wall tiles and a warm sconce line the left while the misted mirror reflects soft light on the right. Warm tungsten glow diffuses through vapor in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She perches neatly on a round wooden stool inside a steamy classical bath, brushing damp strands softly aside while lowering her gaze calmly toward the misted mirror ledge. A circular brass-framed mirror glows faintly behind dense warm vapor overhead. Glazed ivory tiles glisten softly at bottom left beside the smooth wooden stool edge on the right. Gentle golden bathroom lighting softens cool pale steam in a serene vertical candid framing with shallow depth of field.",
     "characterId": "ram",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -57,37 +60,37 @@
     "mature": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.9,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass oil decanter and folded cloth on marble ledge",
+        "caption": "a circular brass-framed bathroom mirror fogged heavily by rising bath vapor",
         "bbox": [
-          0.58,
-          0.62,
-          0.84,
-          0.9
-        ]
-      },
-      {
-        "caption": "oval brass mirror lightly clouded with steam",
-        "bbox": [
-          0.1,
-          0.56,
-          0.54,
-          0.92
-        ]
-      },
-      {
-        "caption": "scalloped ceramic tiles and glowing brass sconce",
-        "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.6,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "pale glazed ceramic tiles glistening softly beside delicate brass faucet fittings",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a sturdy round wooden stool edge warmed faintly by humid lantern light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

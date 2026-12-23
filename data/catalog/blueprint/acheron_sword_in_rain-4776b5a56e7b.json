@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_sword_in_rain",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2061,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "acheron_sword_in_rain",
     "title": "黄泉 · 雨幕中的刀鞘",
@@ -15,79 +15,92 @@
     "action": "斜倚潮湿廊柱，低头端详按在漆面刀鞘上的手",
     "timeOfDay": "夜晚",
     "lighting": "冷青色雨夜天光与远处纸灯笼的琥珀色倒影在积水上形成强烈冷暖对比",
-    "camera": "低角度四分之三宽幅构图，景深清晰突出雨丝与水波",
+    "camera": "竖构图偏左构图近侧拍，右侧展开旧街雨帘与暖黄檐灯纵深",
     "mood": "冷峻、沉静且带着雨夜张力",
-    "promptProse": "She leans her shoulder against a damp dark timber pillar beneath narrow eaves, looking down at her hand resting on a black lacquered scabbard beside her hip. Raindrops stream off curved clay roof tiles into a deep puddle scattered with bruised camellia petals and wet fallen leaves. A rusted iron lantern hook, chipped curb stones, and a discarded bamboo twig clutter the slick pavement near her feet. On the left, shuttered wooden facades recede into blue mist; on the right, a wide flooded alley mirrors distant amber lantern glow under heavy storm clouds. Cold slate rainlight clashes with warm rippling reflections as raindrops break the water surface, shot from a low-angle three-quarter wide view with shallow depth of field.",
+    "promptProse": "She leans obliquely against a damp timber veranda pillar with her head lowered, studying her fingers resting steadily along the smooth curve of a dark lacquered scabbard braced on the ground. Above her, dark clay roof tiles and aged wooden eaves release glistening threads of rainwater across the misty night opening. To the right, a warm paper lantern hovers softly amid heavy drizzle, illuminating wet wooden shutters along the quiet empty alleyway. Down along the bottom, slick dark cobblestones and narrow mossy puddles ripple continuously beneath falling drops, multiplying every amber flicker. Rich amber lantern glow slices through slate-blue storm shadows in a vertical candid angle shaped by shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "old street",
+      "covered walkway",
+      "rainy night",
+      "leaning on pillar",
+      "wooden pillar",
+      "lacquered scabbard",
+      "hand detail",
       "looking down",
       "off-camera gaze",
-      "black lacquered scabbard",
-      "dark timber pillar",
-      "narrow eaves",
-      "clay roof tiles",
-      "heavy rain",
-      "falling raindrops",
-      "deep puddle",
-      "water ripples",
-      "camellia petals",
+      "clay roof eaves",
+      "dripping rain",
+      "paper lantern",
+      "warm amber glow",
       "wet cobblestones",
-      "rusted iron hook",
-      "shuttered facade",
-      "flooded alley",
-      "amber lantern glow",
-      "blue mist",
-      "water reflection",
-      "stormy night",
-      "cold slate light",
-      "warm reflection contrast",
-      "damp wood texture",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic atmosphere"
+      "alley puddle",
+      "mossy cracks",
+      "dense drizzle",
+      "night mist",
+      "slate blue shadows",
+      "amber reflections",
+      "shallow depth of field",
+      "candid vertical",
+      "cinematic mood",
+      "traditional street",
+      "quiet evening",
+      "layered depth",
+      "soft bokeh",
+      "textured wood",
+      "atmospheric rain"
     ],
-    "animaCaption": "She leans against a damp dark timber pillar under narrow eaves, looking down at her hand resting on a black lacquered scabbard. Rain pours from curved clay tiles into a wide puddle holding fallen petals and dark leaves. Chipped curb stones, a rusted iron hook, and wet twigs clutter the slick ground near her feet. Shuttered wooden walls vanish into mist on the left, while flooded cobblestones mirror distant amber lanterns on the right. Cold rainlight contrasts with warm water reflections as raindrops ripple the puddle, framed in a low-angle three-quarter wide shot.",
+    "animaCaption": "Framed cleanly on the left side of a vertical composition, she leans against a damp wooden pillar beneath old street eaves during a steady downpour. Her eyes stay lowered off-camera on her hand poised calmly along a grounded lacquered scabbard. Above, wet dark roof tiles shed steady rain ribbons, while a glowing paper lantern on the right pierces the misty alley. Moss-lined cobblestones and shimmering puddles fill the lower plane under warm-cool contrast and soft shallow focus.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
-      0.22,
-      0.89,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "black lacquered scabbard resting beside damp timber pillar",
+        "caption": "dark tiled wooden eaves dripping continuous threads of rainwater",
         "bbox": [
-          0.46,
-          0.34,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "warm paper alley lantern glowing softly through dense rain",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-rippled stone alley puddle mirroring golden lantern light",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.58
+          0.99
         ]
       },
       {
-        "caption": "wide rain puddle reflecting distant amber lantern light",
+        "caption": "damp worn cobblestone walkway edged with mossy cracks",
         "bbox": [
-          0.68,
-          0.48,
-          0.96,
-          0.94
-        ]
-      },
-      {
-        "caption": "wet clay roof eaves dripping heavy rain",
-        "bbox": [
-          0.09,
-          0.04,
-          0.28,
-          0.72
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

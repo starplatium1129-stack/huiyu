@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "utaha_winter_streets_novelist",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1430,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "utaha_winter_streets_novelist",
-    "title": "霞之丘诗羽 · 冬街路灯下的牵手",
+    "title": "霞之丘诗羽 · 冬街路灯下的静夜侧影",
     "category": "街头约会",
     "characterId": "kasumigaoka_utaha",
     "description": "截稿日的深夜，诗羽难得心情大好，黑呢大衣配酒红围巾地陪你走过冬夜的街。路灯下她忽然伸出手，指尖冻得微红却语气如常——「手冷的话……借你一次也没关系。啊，别误会，这是作家调研——把心动写进书里的、宝贵的取材素材。」",
-    "location": "冬夜商业街路灯长椅旁",
-    "action": "微倚在街灯柱旁与同伴轻牵着手，偏头望向对面橱窗淡笑",
+    "location": "冬夜暖灯洒满的商业街路灯长椅旁",
+    "action": "安坐于街灯旁的深色木条长椅上，双手交叠轻靠膝头，偏头微笑望向对面泛着暖光的玻璃橱窗",
     "timeOfDay": "冬夜",
     "lighting": "路灯暖黄与雪夜冷蓝",
-    "camera": "cinematic wide angle along glowing winter shopping avenue",
+    "camera": "侧面宽幅横构图，远处街景光斑散落，暖金灯柱与冷蓝夜风对比",
     "mood": "毒舌温柔、取材借口",
     "sceneTags": [
       "winter",
@@ -27,38 +27,38 @@
       "smile",
       "date"
     ],
-    "promptProse": "On a crisp winter evening along a quiet commercial street, she leans her shoulder lightly against an ornate iron lamppost while her fingers stay intertwined with a companion's hand. Cool night air tints her fingertips pale rose as she turns her gaze sideways toward a warm illuminated bookstore window rather than the camera. Tall glass storefronts spill golden light over dark asphalt dusted with a thin sheen of frost and scattered fallen leaves. String bulbs twinkle overhead between bare tree branches, casting crisp elongated shadows beneath the streetlamp globe. Distant headlights melt into amber and crimson bokeh down the avenue, sealing the intimate cold-weather hush between them.",
+    "promptProse": "She sits poised upon a dark wooden street bench beside an iron lamppost, folding her hands calmly over her knees while turning her face sideways with a knowing gentle smile toward the glowing storefront across the lane. Warm amber streetlamp glow paints crisp highlights across frost-silvered brick paving and curled dry winter leaves. Shopfront panes gleam brightly along the quiet evening promenade, reflecting pale garlands strung between leafless avenue trees. Cool midnight blue settles between dark roofline silhouettes high above the hushed winter shopping street. Warm golden lantern pools contrast against cool navy night shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "winter evening",
-      "commercial street",
-      "ornate iron lamppost",
-      "leaning pose",
-      "linked hands",
-      "two people",
-      "off-camera gaze",
-      "bookstore window",
-      "frosted asphalt",
-      "bare tree branches",
-      "twinkling string lights",
-      "warm storefront glow",
-      "cool night air",
-      "pale rose fingertips",
-      "fallen leaves",
-      "elongated shadows",
-      "distant bokeh headlights",
-      "amber streetlamp",
-      "crimson taillight blur",
-      "cinematic wide angle",
-      "intimate winter mood",
-      "crisp depth",
-      "quiet night walk",
-      "subtle breath mist",
-      "glass reflections",
-      "urban dusk",
-      "balanced warm cool palette",
-      "detailed streetscape",
-      "soft contrast",
-      "photo background"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on bench",
+      "folded hands",
+      "gentle smile",
+      "looking away",
+      "side view",
+      "winter",
+      "night",
+      "streetlamp",
+      "city street",
+      "storefront",
+      "window light",
+      "bare trees",
+      "garland",
+      "bokeh",
+      "warm and cool contrast",
+      "outdoor",
+      "peaceful",
+      "romantic",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -73,6 +73,41 @@
       "girlfriend"
     ],
     "compositionIntent": "group",
-    "animaCaption": "On a cold winter night avenue, she leans lightly beside an iron streetlamp with her hand softly linked to a companion's. Her sideways glance lingers on a glowing shopfront display while her posture stays poised and unhurried. Golden window light spills over frosted dark pavement lined with bare trees and twinkling fairy bulbs. Elongated evening shadows stretch beneath vintage streetlamps across the quiet walkway. Distant traffic melts into warm bokeh, balancing crisp winter chill with calm intimacy."
+    "animaCaption": "She sits comfortably on a dark wooden bench next to a glowing iron lamppost, hands folded peacefully across her lap while smiling faintly sideways toward the lit display window. Frost-bright pavement reflects warm golden light below delicate winter garlands strung across bare branches. Quiet brick storefronts and glowing distant street bokeh recede gracefully into the winter night. Warm amber streetlight balances cool deep blue evening air in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate dark cast-iron glowing lamppost",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm illuminated glass shopfront window",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "leafless winter tree strung with bulbs",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

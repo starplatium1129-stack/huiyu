@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_unit02_standby",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1020,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "单手叉腰昂首挺胸，傲气十足指向上方",
-    "camera": "dynamic low angle, from below, cowboy shot",
+    "action": "单膝轻靠在钢铁护栏台座上，一手稳撑扶手，一手自信指向上方穹顶，昂首侧望绽放傲气笑容",
+    "camera": "竖幅偏左低机位仰拍构图，右侧留出红色装甲剪影与升降钢梁，炽红暖光与冷钢蓝影激烈对比",
     "category": "科幻机甲",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -20,25 +20,40 @@
     "mood": "骄傲霸气",
     "negativeTokens": [],
     "outfitId": "plugsuit_red",
-    "promptProse": "Captured from a heroic dynamic low angle looking up at the rising launch pad, Asuka stands in her red plugsuit with one hand on her hip and the other pointing upward, chin raised in fierce pride. Brilliant floodlights and red searchlight beams cut across the towering armor of Unit-02 behind her.",
+    "promptProse": "She leans confidently against the sturdy yellow-striped steel gantry rail, steadying one palm securely on the heavy beam while pointing sharply upward with her opposite hand and grinning proudly off toward the vaulted bay ceiling. Overhead, monumental riveted hangar crane girders frame intense vertical floodlight beams piercing rising coolant mist. Along the upper right margin, a colossal crimson mecha hulled shoulder plating towers faintly in dramatic blurred relief; below it on the lower right side, heavy hydraulic steel anchor cables descend tightly past steam vents. Across the bottom border, perforated industrial catwalk grating glows dimly with faint amber warning lights. Hot crimson floodlight accents slice dramatically against cold slate steel shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "red plugsuit",
-      "eva unit 02 in background",
-      "hangar",
-      "launch platform",
-      "industrial scaffolding",
-      "floodlights",
-      "dramatic side lighting",
-      "metal catwalk",
-      "hand on hip",
+      "1girl",
+      "solo",
+      "leaning",
+      "steel gantry",
       "pointing up",
-      "confident smirk",
-      "volumetric light beams",
-      "dynamic low angle",
-      "from below",
-      "cowboy shot"
+      "proud grin",
+      "looking away",
+      "hangar bay",
+      "overhead girders",
+      "floodlight",
+      "rising mist",
+      "crimson mecha hull",
+      "steel cables",
+      "metal grating",
+      "amber warning",
+      "cool steel blue",
+      "dramatic scale",
+      "energetic mood",
+      "sci-fi hangar",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "industrial texture",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "heroic poise",
+      "crisp contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "mecha_hangar",
       "launch_pad",
@@ -52,7 +67,51 @@
       "cowboy_shot"
     ],
     "timeOfDay": "白天",
-    "title": "惣流·明日香 · 红色二号机出击",
-    "animaCaption": "Shot from a dramatic low angle from below on the NERV launch lift, Asuka plants one hand on her hip and points skyward in her red plugsuit with a triumphant smirk as spotlights sculpt Unit-02 towering behind her."
+    "title": "惣流·明日香 · 红色二号机出击前夕",
+    "animaCaption": "She leans confidently sideways against a rugged steel launch gantry rail, bracing one hand solidly on the metal bar while pointing boldly upward with a proud spirited grin aimed off-frame. Overhead, massive hangar steel girders frame blazing floodlights cutting through wispy mist. Monumental crimson mecha hull silhouettes loom across the upper right above taut hydraulic cables below. Industrial grated catwalk panels line the bottom edge. Warm amber-red hangar glow offsets chilly blue steel shadows in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive steel hangar crane girder",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "colossal crimson mecha hulled plating",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "taut hydraulic steel cable",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "perforated industrial metal grating",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

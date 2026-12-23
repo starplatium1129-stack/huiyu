@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_classroom_sunset",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1011,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧坐在靠窗的木质课桌旁，单手轻轻托着脸颊，另一手平静搭在桌沿上，出神地凝视窗外被夕阳染红的云层与电线",
     "camera": "quiet horizontal side-profile framing silhouetted gently against blazing amber windows",
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "tall classroom windows glowing fiercely with crimson sunset clouds and power lines",
+        "caption": "tall classroom windows glowing fiercely with crimson sunset clouds",
         "bbox": [
-          0.04,
-          0.56,
-          0.68,
-          0.98
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "a wooden student desk holding a closed plain notebook in warm amber light",
         "bbox": [
-          0.56,
-          0.14,
-          0.94,
-          0.64
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "rows of empty wooden chairs casting long parallel sunset shadows",
         "bbox": [
-          0.46,
-          0.02,
-          0.92,
-          0.28
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       }
     ]

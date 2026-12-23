@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_riverbank_sunset_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2041,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "riverside_parka",
@@ -63,28 +63,28 @@
       {
         "caption": "weathered wooden park bench overlooking the river slope",
         "bbox": [
-          0.58,
-          0.08,
-          0.94,
-          0.88
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "tall swaying riverside grass glowing in sunset light",
         "bbox": [
-          0.46,
+          0.6,
           0.68,
-          0.96,
-          0.98
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "distant steel truss bridge over the sunlit river",
         "bbox": [
-          0.24,
-          0.04,
-          0.44,
-          0.44
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_gehenna_night_stealth_infiltration",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 928,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "在钢架阴影中单膝蹲伏潜伏，一手轻扶战术探测仪侧边，细长尾巴紧贴冷硬钢梁，警惕扫视下方灯火交错的工厂大厅",
     "camera": "dramatic high-angle steel catwalk perspective descending into glowing factory depths",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "riveted steel catwalk railing and grated walkway",
+        "caption": "riveted steel catwalk railing",
         "bbox": [
-          0.58,
-          0.04,
-          0.96,
-          0.88
+          0.62,
+          0.01,
+          0.97,
+          0.23
         ]
       },
       {
-        "caption": "distant cargo cranes and glowing factory searchlights",
+        "caption": "distant cargo cranes",
         "bbox": [
-          0.2,
-          0.56,
-          0.78,
-          0.96
+          0.24,
+          0.64,
+          0.6,
+          0.99
         ]
       },
       {
-        "caption": "overhead steel conduits and heavy ventilation ducts",
+        "caption": "overhead steel conduits",
         "bbox": [
-          0.02,
-          0.04,
-          0.34,
-          0.76
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3204,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "优雅坐于铺满深色天鹅绒的贡多拉船座前倾身子，指尖轻柔触碰荡漾的运河水面，眸中倒映水灯微光。",
     "adult": false,
-    "animaCaption": "Seated across plush dark velvet cushions in a lacquered gondola gliding down a nocturnal stone canal, she leans softly over the curved wooden side. Slender fingertips trail gently across the mirror-dark water, spinning delicate glowing ripples through reflected lantern light. Her soft smile gazes downward toward floating paper water lanterns drifting past carved brass bow lamps. Historic marble facades, stone arches, and glowing balconies frame the winding waterway under calm silver moonlight. Low waterline three-quarter framing captures serene nocturnal elegance and shimmering reflections.",
-    "camera": "Low waterline three-quarter framing drifting beside the lacquered gondola bow, trailing ripples mirroring golden lantern light and arched stone bridges.",
+    "animaCaption": "She rests poised inside a plush dark gondola seat drifting along a quiet night canal, leaning gently forward to brush fingertips through shimmering dark water reflecting lantern glow. Arched stone bridges lit warmly by evening lamps span clear indigo skies overhead. Historic canal walls flank bright golden reflections dancing cleanly across gentle water ripples. Rich amber warmth meets cool midnight blue in a tranquil vertical composition featuring softly blurred canal depth. Sleek lacquered boat rims skim peacefully along the glowing moonlit waterway.",
+    "camera": "vertical waterline canal framing gliding beside lacquered gondola bow toward glowing arched stone bridges",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
@@ -29,38 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gondola_cashmere_shawl",
-    "promptProse": "Seated gracefully across the curved dark velvet cushion of a sleek lacquered gondola gliding through a moonlit stone canal, she leans gently over the gilded wooden gunwale. Her slender fingertips dip barely beneath the glassy dark surface, sending luminous concentric ripples shimmering outward across reflected golden lanterns and marble arches. Soft evening wind brushes loose silver-pink hair lightly across her cheek as she watches the dancing water glow with a serene affectionate smile. Carved brass bow lamps burn steadily beside drifting lotus paper lanterns floating smoothly down the historic waterway. Beyond shadowed stone facades and wrought-iron balconies, glowing pale moonlight bathes every rippling canal arc in dreamy quiet romance.",
+    "promptProse": "She sits gracefully on plush dark cushions inside a gliding gondola, leaning smoothly forward to trail delicate fingertips through rippling canal water reflecting floating warm lanterns. High above, arched stone canal bridges sparkle warmly with strung amber lights framed against deep indigo night sky. On her left, historic limestone palace facades rise gently from quiet water while golden streaks shimmer softly across dark ripples on the right. Down along the bottom, glossy black lacquered boat trim cuts quietly past delicate silver water swells. Warm amber canal reflections counterbalance crisp midnight water blues in a romantic vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "moonlit canal",
-      "gondola boat",
-      "nighttime",
-      "seated on velvet cushion",
-      "leaning over gunwale",
-      "fingertips touching water",
-      "water ripples",
-      "floating paper lanterns",
-      "brass bow lamp",
-      "downward gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "touching water",
       "gentle smile",
-      "silver-pink hair",
-      "stone arches",
-      "marble facades",
-      "wrought-iron balconies",
-      "golden reflections",
-      "silver moonlight",
-      "deep indigo water",
-      "lacquered wood",
-      "dreamy atmosphere",
-      "low waterline angle",
-      "three-quarter framing",
+      "gondola",
+      "night canal",
+      "stone bridge",
+      "lantern reflection",
+      "rippling water",
+      "lacquered boat",
+      "limestone palace",
+      "indigo night sky",
+      "warm amber glow",
+      "cool midnight blue",
+      "romantic night",
+      "waterline angle",
+      "floating lanterns",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "warm cool contrast",
-      "historic city",
-      "romantic calm",
-      "shimmering light",
-      "anime illustration"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "dreamy reflection",
+      "quiet glide",
+      "serene evening",
+      "historic canal",
+      "soft bokeh"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -77,37 +79,46 @@
     "timeOfDay": "夜晚",
     "title": "珂莱塔 · 拉古那夜航贡多拉船头水灯",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.88,
-      0.68
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "floating water lanterns",
+        "caption": "distant arched stone canal bridge glowing warmly with string lanterns",
         "bbox": [
-          0.66,
-          0.1,
-          0.9,
-          0.56
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "brass bow lamp",
+        "caption": "aged riverside stone palace wall rising softly above dark canal mist",
         "bbox": [
-          0.34,
-          0.72,
-          0.68,
-          0.9
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "stone canal arch",
+        "caption": "glimmering golden canal lantern reflection rippling across dark night water",
         "bbox": [
-          0.06,
-          0.06,
-          0.44,
-          0.84
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sleek dark lacquered gondola gunwale skimming gently past silver ripples",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

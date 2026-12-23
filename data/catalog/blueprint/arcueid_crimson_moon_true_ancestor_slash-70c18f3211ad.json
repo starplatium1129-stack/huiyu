@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_crimson_moon_true_ancestor_slash",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1318,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "半蹲在高楼天台水泥女儿墙上，侧望夜空血月挥出金色光弧",
-    "camera": "低角度斜侧广角，突显宏伟血月压迫感",
+    "camera": "竖构图低角度仰拍的夜景高光取景，拉开绯红血月与都市灯海纵深，浅景深凸显动势",
     "category": "身份高光",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -21,35 +21,42 @@
     "mood": "神秘磅礴",
     "negativeTokens": [],
     "outfitId": "archetype_earth_regal_gown",
-    "promptProse": "She perches in a low crouch atop the broad concrete parapet of a skyscraper rooftop under a colossal crimson moon, looking away toward the glowing night horizon as a slender golden crescent arc sweeps outward. Sharp moonlight illuminates cracked rooftop concrete, weathered steel vent ducts, and bright golden sparks trailing gracefully across the cool midnight air in the foreground. Authentic rooftop details include puddles reflecting faint red skies, a tilted rusted warning plate near the ledge, and dry windswept dust drifting across expansion seams. Industrial water tanks and wire safety railings anchor the left edge, while a sprawling sea of dark skyscrapers glows faintly across the right background beneath crimson clouds. Intense ruby moonlight clashes dramatically against radiant gold highlights as night wind sweeps high overhead, captured in a dynamic low-angle candid wide shot with sweeping depth of field.",
+    "promptProse": "She crouches poised atop a high concrete rooftop parapet with one palm steadied firmly against the stone ledge, sweeping her free hand smoothly through night air to trace a brief golden arc while gazing sideways toward the moon. High overhead, a colossal crimson full moon burns intensely through thin drifting charcoal clouds filling the vertical night sky. To the left rises a blurred glowing skyscraper spire bathed in red haze while faint shimmering embers of golden light trail upward along the right edge. Underfoot, weathered reinforced concrete parapet edges catch crisp rim highlights along sleek dark metal flashing. Radiant golden energy and crimson moonlight clash dramatically against deep obsidian urban shadows in a dynamic vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "crouching",
-      "perching on ledge",
+      "rooftop parapet",
+      "hand on ledge",
+      "dynamic pose",
+      "golden arc",
       "looking away",
+      "off-camera gaze",
+      "fierce calm",
       "skyscraper rooftop",
+      "blood moon",
+      "crimson moon",
+      "midnight clouds",
+      "city spire",
+      "red haze",
+      "energy trail",
       "concrete parapet",
-      "giant crimson moon",
-      "golden crescent arc",
-      "flying sparks",
-      "steel vent ducts",
-      "red puddle reflections",
-      "rusted warning plate",
-      "drifting dust",
-      "rooftop water tank",
-      "safety railings",
-      "dark city skyline",
-      "crimson clouds",
-      "night wind",
-      "intense ruby moonlight",
-      "radiant gold contrast",
-      "dramatic silhouette",
-      "low-angle wide shot",
-      "candid framing",
-      "sweeping depth of field",
-      "fantasy night sky",
-      "epic mysterious mood"
+      "metal flashing",
+      "urban night",
+      "dramatic sky",
+      "fiery crimson glow",
+      "deep obsidian shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "low angle",
+      "shallow depth of field",
+      "cinematic action",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rooftop",
       "red_moon",
@@ -62,39 +69,48 @@
     ],
     "timeOfDay": "血月深夜",
     "title": "爱尔奎特 · 绯红血月天台夜风",
-    "animaCaption": "She crouches on a skyscraper rooftop parapet under a huge crimson moon, looking away beside a golden crescent arc. Cracked concrete ledges, steel vent ducts, and trailing golden sparks highlight the sweeping foreground. Red-tinted puddles, a rusted warning plate, and drifting dust ground the high-altitude rooftop. Water tanks and safety railings frame the left, while dark skyscrapers vanish beneath crimson clouds in the right background. Ruby moonlight meets bright gold sparks in a dramatic low-angle candid wide shot with deep focus.",
+    "animaCaption": "Crouched effortlessly atop a tall rooftop concrete parapet, she balances gracefully with one hand braced cleanly on the ledge. Her free hand sweeps cleanly sideways tracing a glowing golden arc as she looks off-camera toward the crimson sky. Overhead burns an enormous crimson full moon surrounded by drifting dark midnight clouds. A shadowed skyscraper spire frames the left, shimmering golden light fades right, and raw concrete parapet anchors below. Dramatic fiery red and gold glow contrasts fiercely with deep indigo city night shadows under shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
       0.28,
-      0.86,
-      0.56
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a colossal crimson blood moon glowing above night clouds",
+        "caption": "colossal crimson full moon glowing fiercely through swirling dark midnight clouds",
         "bbox": [
-          0.04,
-          0.52,
-          0.56,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "industrial steel vent ducts and water tank on the left",
+        "caption": "blurred glowing skyscraper spire silhouetted against faint red nocturnal haze",
         "bbox": [
-          0.2,
-          0.02,
-          0.78,
-          0.26
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "a sharp golden crescent light arc trailing sparks",
+        "caption": "sweeping golden energy arc fading cleanly upward into dark night air",
         "bbox": [
-          0.42,
-          0.5,
-          0.78,
-          0.9
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered reinforced concrete rooftop parapet edged with faint metal flashing",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

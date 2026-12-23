@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "jeanne_orleans_countryside_stroll",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 233,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
     "id": "jeanne_orleans_countryside_stroll",
-    "title": "圣女贞德 · 奥尔良乡野的草帽散步",
+    "title": "圣女贞德 · 奥尔良乡野的麦田小憩",
     "category": "乡野日常",
     "characterId": "jeanne_d_arc",
     "description": "卸下圣装的贞德换上白衬衫与宝蓝色长裙，头顶系带的麦秆草帽。她提着藤篮走在麦浪间的小径上，白皙的手指偶尔拂过麦穗尖端，被路过的农妇塞了一束雏菊便笑得眉眼弯弯。风吹起帽带与裙摆，那个背负法兰西的圣女，此刻只是一个在故乡阳光里散步的姑娘。",
-    "location": "奥尔良乡间麦田小径",
-    "action": "一臂提稳装着雏菊的藤篮，另一手拂过麦穗，沿小径微笑行走",
+    "location": "奥尔良乡间金黄麦田小径",
+    "action": "屈膝坐在田埂边干燥的石砌矮墙上，一手稳挽装满雏菊的藤篮，另一手轻抚身边微摆的麦穗",
     "timeOfDay": "午后",
     "lighting": "温暖通透的夏日午后阳光，麦浪反光柔和",
-    "camera": "breezy three-quarter full-body shot along sunlit Orleans wheat-field lane",
+    "camera": "平视偏低宽画幅侧面取景，前景麦芒虚化，浅景深，电影景深",
     "mood": "田园治愈、笑容烂漫",
     "sceneTags": [
       "orleans_wheat_lane",
@@ -29,27 +29,43 @@
       "afternoon_light",
       "medium_full_shot"
     ],
-    "promptProse": "Framed horizontally in a breezy three-quarter full-body shot along a narrow lane winding through golden Orleans wheat fields in the afternoon, Jeanne walks with a wicker basket brimming with white daisies looped over one arm while her free hand lightly brushes the sunlit wheat tips, smiling warmly. Clear summer sunlight and gentle wind ripple across the grain.",
+    "promptProse": "She sits happily on a low sun-warmed stone wall bordering a quiet country lane, cradling a woven willow basket brimming with fresh white daisies in one arm while brushing tall golden wheat stalks with her fingertips. Winding packed earth curves gracefully between swaying amber fields dotted with small crimson poppies. Weathered wooden fence posts and ancient elm trees cast cool leafy pools along the shaded hedgerow. Far beyond the rolling hillside, quaint slate-roofed cottages sit peacefully beneath puffy summer clouds. Honey-colored afternoon sunshine offsets crisp cerulean sky tones in a candid wide horizontal frame with shallow depth of field.",
     "promptTokens": [
-      "countryside lane",
-      "golden wheat field",
-      "walking",
-      "wicker basket on arm",
-      "fresh daisies",
-      "hand brushing wheat tips",
-      "looking to the side",
-      "warm gentle smile",
-      "summer breeze",
-      "fluttering ribbons",
-      "afternoon",
-      "warm clear sunlight",
-      "golden wheat reflections",
-      "full body",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "on stone wall",
+      "holding basket",
+      "touching wheat",
+      "looking away",
+      "gentle smile",
+      "peaceful mood",
+      "country lane",
+      "wheat field",
+      "white daisies",
+      "willow basket",
+      "crimson poppy",
+      "wooden fence",
+      "elm tree",
+      "hedgerow",
+      "rolling hills",
+      "stone cottage",
+      "summer clouds",
+      "cerulean sky",
+      "golden hour",
+      "leafy shade",
+      "warm cool contrast",
+      "pastoral",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -59,6 +75,41 @@
       "daily",
       "girlfriend"
     ],
-    "animaCaption": "In a breezy horizontal full-body shot on a sunlit wheat-field lane, she walks carrying a wicker basket of daisies on one arm while brushing wheat tips with a warm smile in golden afternoon sunlight."
+    "animaCaption": "Seated relaxed atop a low stone field wall, she holds a willow basket filled with white daisies securely with one arm while trailing her fingertips gently across golden wheat ears. A dusty country path winds past wooden fence posts and shaded elm hedges overlooking rolling amber farmland. Distant stone cottages nestle quietly beneath drifting white clouds across a bright cerulean afternoon sky. Warm golden sunshine contrasts cleanly with cool meadow shade in a wide candid composition with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven willow basket",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered fence post",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant stone cottage",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

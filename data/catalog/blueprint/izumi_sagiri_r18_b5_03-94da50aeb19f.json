@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1535,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_03",
     "title": "和泉纱雾 · 数位屏前的深夜赶稿",
@@ -15,7 +15,7 @@
     "action": "坐在书桌转椅上单肘撑住数位板边框，偏头微蹙眉梢看着屏幕发光的绘图画布",
     "timeOfDay": "night",
     "lighting": "数位屏散发清冷青白主光，与桌面暖橘小台灯形成冷暖交错",
-    "camera": "斜侧角低景深抓拍，前景彩笔筒与马克杯边缘自然虚化",
+    "camera": "竖屏斜侧低景深抓拍，前景彩笔筒与马克杯边缘自然虚化",
     "mood": "焦急专注、深夜独处",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,41 +30,41 @@
       "entangled",
       "clothes_pull"
     ],
-    "promptProse": "Sitting curled slightly on a cushioned swivel chair before the cluttered desk, she leans forward with one elbow braced near the glowing drawing display and stares down anxiously at her unfinished canvas. Her free hand grips a slender stylus hovering above the screen while a compact macro keypad and ceramic pen cup sit beside the tilted stand. Nearby clutter includes a half-empty carton of juice, crumpled sticky notes, and a small framed cat illustration leaning against the desk shelf. To the left, bright cyan monitor light illuminates stacked sketchbooks across the corner wall, while shaded bookshelves and dark drawn curtains fill the quiet right background. Cool screen luminescence contrasts with a faint warm desk lamp as faint cooling-fan motion stirs a hanging paper charm in a candid angled shot.",
+    "promptProse": "She sits on a swivel chair leaning one elbow against the frame of a glowing drawing tablet, her head tilted aside with slightly furrowed brows focused on the digital canvas. Above her head, the dark bedroom ceiling features muted acoustic panels catching faint blue spill from the workspace. Along the left side, a tall black shelf holds stacked illustration books beside a ceramic mug on the desk corner. Below, the smooth wooden tabletop reflects crisp cool highlights around scattered stylus nibs and a soft desk mat. Cool cyan monitor glow meets warm amber lamp shadow in an intimate vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "modern artist bedroom",
-      "photo background",
-      "sitting on swivel chair",
-      "off-camera gaze",
-      "looking at drawing screen",
-      "glowing pen display",
-      "digital stylus",
-      "compact macro keypad",
-      "ceramic pen cup",
-      "stacked sketchbooks",
-      "juice carton",
-      "crumpled sticky notes",
-      "framed cat illustration",
-      "desk clutter",
-      "shaded bookshelf",
-      "dark closed curtains",
-      "cyan monitor luminescence",
-      "warm small desk lamp",
-      "cool-warm lighting contrast",
-      "late night workspace",
-      "focused anxious mood",
-      "solitary creative atmosphere",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "indoor",
+      "bedroom",
+      "desk",
+      "night",
+      "late night",
+      "drawing tablet",
+      "glowing screen",
+      "stylus",
+      "swivel chair",
+      "artbooks",
+      "bookshelf",
+      "ceramic mug",
+      "wooden tabletop",
+      "focused expression",
+      "furrowed brow",
+      "head tilt",
+      "looking away",
+      "looking at screen",
+      "cool lighting",
+      "blue glow",
+      "ambient light",
+      "warm shadow",
       "shallow depth of field",
-      "authentic messy desk",
-      "subtle screen reflections",
-      "quiet room ambience",
-      "crisp digital highlights",
-      "indoors",
-      "night"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -77,39 +77,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits slightly hunched on a swivel chair at the drawing desk, bracing one elbow beside the glowing pen display while focusing intently on her digital canvas. A stylus rests lightly in her other hand near a compact keypad and ceramic pen cup. A juice carton, crumpled sticky notes, and small framed illustration scatter across the desk surface. Bright cyan display light washes stacked sketchbooks on the left while shadowed shelves and closed curtains anchor the right background. Cool monitor glow clashes with a soft warm desk lamp in a candid angled frame.",
+    "animaCaption": "She sits at a late-night illustration desk, resting her elbow along a luminous drawing tablet edge while turning her gaze thoughtfully toward the glowing canvas. Upper acoustic ceiling panels absorb the quiet gloom above the workspace. A tall bookshelf packed with art volumes and a ceramic mug frame the left side beside the cluttered tabletop below. Cool blue display radiance balances warm dim room shadows in a vertical candid perspective with soft foreground blur and shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing digital pen display angled on desk stand with compact keypad",
+        "caption": "a dark bedroom ceiling lined with subtle acoustic foam panels",
         "bbox": [
-          0.36,
-          0.56,
-          0.78,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic pen cup, juice carton, and crumpled sticky notes on cluttered desk",
+        "caption": "a tall black shelving unit stacked with illustration artbooks",
         "bbox": [
-          0.58,
-          0.08,
-          0.86,
-          0.3
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "dark closed window curtains and shadowy wooden bookshelf in background",
+        "caption": "a ceramic mug resting near a cluttered desk edge",
         "bbox": [
-          0.06,
           0.66,
-          0.44,
-          0.96
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a wooden desktop surface bathed in pale monitor reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

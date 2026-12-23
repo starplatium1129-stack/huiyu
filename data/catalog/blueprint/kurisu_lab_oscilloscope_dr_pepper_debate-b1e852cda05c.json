@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_lab_oscilloscope_dr_pepper_debate",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2563,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurisu_lab_oscilloscope_dr_pepper_debate",
     "title": "牧濑红莉栖 · 实验室屏幕前的夜间思考",
@@ -12,80 +12,93 @@
     "outfitId": "lab_coat_classic",
     "description": "夜晚的秋叶原狭窄实验室里荧光闪烁，她坐在转椅上单手托着微凉的碳酸饮料罐，身体微倾低头盯着示波器上跳动的绿色波形。",
     "location": "堆满旧显示器与线缆的深夜实验室",
-    "action": "坐在旋转办公椅上身体微前倾，一手轻握冰镇红罐碳酸饮料，低头专注注视示波器绿色波形",
+    "action": "坐在旋转办公椅上身体微前倾，一手轻握冰镇红罐碳酸饮料，低头专注注视示波器绿色波形。",
     "timeOfDay": "夜晚",
     "lighting": "老式显像管屏幕与绿色示波器发出幽冷微光，与桌角暖黄台灯交织出浓厚极客氛围",
-    "camera": "略微侧后的斜向广角抓拍，将杂乱而充满故事感的实验桌面层次展现无遗",
+    "camera": "略微侧后的斜向竖屏抓拍，将杂乱而充满故事感的实验桌面层次展现无遗。",
     "mood": "理智专注、深夜极客、怀旧科幻",
-    "promptProse": "She sits forward on a swivel lab chair beside a glowing workbench, looking intently at flickering green sine waves on an oscilloscope while holding a chilled red soda can. Foreground details feature stacked CRT monitors, tangled rubber coaxial cables, and a scratched steel soldering stand. Authentic lab clutter crowds the surface with yellowed spiral notebooks, loose microchips in plastic trays, and crumpled snack wrappers. Heavy metal storage shelves jammed with spare parts anchor the left wall while a dark shuttered window reflects amber street glare in the right background. Cool phosphor screen light clashes vividly against a warm desk lamp pool as dust drifts gently above warm vents, captured in a candid three-quarter wide shot.",
+    "promptProse": "She sits leaning slightly forward in the rolling office chair, gripping a chilled red aluminum soda can gently while concentrating downward on glowing waveforms flickering across the oscilloscope. Above the dense workbench, a flickering fluorescent strip casts soft cool light across towering aluminum racks full of coiled adapters. Along the middle right side, the compact oscilloscope screen displays a crisp emerald sine wave buzzing steadily in the dark. Lower down near the right corner, a spiral notebook lies flat beside loose test leads draped across the cluttered timber tabletop. Cool emerald signal light balances muted warm indoor reflections in a vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on swivel chair",
-      "looking down",
-      "cluttered lab",
-      "oscilloscope waves",
-      "green phosphor glow",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "laboratory",
+      "night",
+      "oscilloscope",
+      "sine wave",
+      "green waveform",
+      "office chair",
+      "leaning forward",
       "red soda can",
-      "crt monitors",
-      "coaxial cables",
-      "soldering stand",
-      "spiral notebooks",
-      "microchip trays",
-      "snack wrappers",
-      "metal shelves",
-      "spare electronics",
-      "shuttered window",
-      "warm desk lamp",
-      "amber street glare",
-      "dust motes",
-      "night research",
-      "geek atmosphere",
-      "candid wide shot",
-      "three-quarter view",
-      "depth of field",
-      "film grain",
-      "retro sci-fi",
-      "photo background"
+      "holding can",
+      "looking down",
+      "focused",
+      "absorbed",
+      "equipment rack",
+      "test leads",
+      "spiral notebook",
+      "cluttered desk",
+      "wooden tabletop",
+      "fluorescent light",
+      "cool green",
+      "warm shadows",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "late night",
+      "quiet"
     ],
-    "animaCaption": "She sits on a swivel chair before a cluttered lab bench, looking intently at glowing green oscilloscope waves while holding a red soda can. CRT monitors, coaxial cables, and a soldering stand occupy the foreground. Spiral notebooks, microchip trays, and snack wrappers crowd the desk. Packed metal shelves line the left while dark window glass reflects street glare on the right. Cool screen glow mixes with warm desk light, framed in a candid three-quarter wide shot.",
+    "animaCaption": "She leans slightly forward in a rolling chair inside a busy late-night lab, holding a chilled red soda can while studying green waves on an oscilloscope. Overhead, fluorescent bulbs illuminate crowded metal equipment racks. To the right, the analog oscilloscope glows bright emerald above a spiral notebook and loose test leads on the wooden tabletop. Cool green light contrasts softly with warm desk shadows in a vertical candid angle with shallow depth of field. Cluttered cables and smooth timber reflections establish an authentic, lived-in rhythm around the late-night workspace.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "glowing green oscilloscope screen on bench",
+        "caption": "fluorescent strip light casting hazy glow across equipment rack",
         "bbox": [
-          0.36,
-          0.56,
-          0.64,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "stacked CRT monitors and tangled cables",
+        "caption": "analog oscilloscope box glowing with steady green sine wave",
         "bbox": [
-          0.16,
-          0.04,
-          0.7,
-          0.32
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "yellowed notebooks and soldering stand",
+        "caption": "chilled red aluminum soda can resting beside spiral notebook",
         "bbox": [
-          0.68,
-          0.64,
-          0.94,
-          0.92
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "cluttered wooden lab tabletop covered in loose test leads",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_rehearsal_room",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 949,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "屈膝坐在整面落地练舞镜前的木地板上，一手轻撑地板微微侧首，望着镜中折射的明亮顶灯露出闪耀笑颜",
-    "camera": "wide studio angle across the polished hardwood floor and expansive wall mirror",
+    "action": "屈膝坐在整面落地练舞镜前的木地板上，一手轻撑地板微微侧首，望着镜中折射的明亮顶灯露出闪耀笑颜。",
+    "camera": "竖构图低角度微仰拍，顶灯与镜面形成通透纵深，浅景深虚化练舞室背景。",
     "category": "音乐日常",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -20,37 +20,40 @@
     "mood": "专注自律",
     "negativeTokens": [],
     "outfitId": "rehearsal_casual",
-    "promptProse": "Inside a spacious bright rehearsal studio during daytime, crisp overhead panels illuminate long walls of seamless floor-to-ceiling practice mirrors. She rests seated lightly on the gleaming honey-oak dance floor with one palm braced comfortably behind her, turning sideways to gaze toward her distant reflection. A sparkling, confident smile lights her face while bright recessed ceiling lamps shimmer across the smooth glass behind her. A black portable Bluetooth speaker, coiled mic cables, and neatly placed bottled water sit near the far stainless ballet barre. Clean sunlit energy and airy geometric reflections infuse the practice hall with vibrant starlike warmth.",
+    "promptProse": "Seated with one knee folded casually on the pale hardwood studio floor, she braces one palm lightly on the glossy planks while turning her head upward toward the mirrored reflection with a radiant bright smile. High above, bright linear studio ceiling fixtures reflect cleanly across the wide mirrored wall. Minimalist pale plaster walls and soft daytime bounce light make the tall rehearsal space feel crisp and open. Along the lower left sits a matte metal water bottle resting beside the mirror base, while the lower right shows a neatly rolled pale towel placed on the floorboards. Warm honey wood tones balance crisp cool overhead studio daylight in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "rehearsal studio",
-      "wall-to-wall mirror",
-      "polished oak floor",
-      "seated pose",
-      "hand on floor",
-      "sparkling smile",
-      "off-camera gaze",
-      "bright overhead lights",
-      "ballet barre",
-      "portable speaker",
-      "water bottle",
-      "mirror reflections",
-      "daytime brightness",
-      "wide studio framing",
-      "airy open space",
-      "clean geometry",
-      "warm oak tones",
-      "crisp shadows",
-      "shallow depth of field",
-      "lively energy",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "detailed reflections",
-      "natural clarity",
-      "vibrant mood",
-      "neat studio",
-      "starlike warmth",
-      "modern interior"
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "sitting on floor",
+      "looking away",
+      "bent knee",
+      "palm on floor",
+      "radiant smile",
+      "bright energy",
+      "rehearsal room",
+      "wall mirror",
+      "ceiling lights",
+      "hardwood floor",
+      "plaster wall",
+      "metal bottle",
+      "rolled towel",
+      "warm wood tone",
+      "cool studio light",
+      "daytime studio",
+      "airy depth",
+      "soft reflections",
+      "cheerful mood",
+      "crisp light",
+      "quiet break",
+      "candid frame"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rehearsal",
       "mirror",
@@ -66,39 +69,39 @@
     "allowRepeatedSubject": true,
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Bright overhead lights reflect sharply across tall wall-to-wall mirrors inside a spotless dance rehearsal studio. She sits cheerfully on the polished oak floor, bracing one palm gently behind her as she turns sideways toward the mirror. A dazzling, radiant smile illuminates her expression in the crisp clear studio daylight. A sleek ballet barre, water bottle, and compact portable speaker rest neatly along the far baseboard. Crisp wooden reflections, airy open space, and lively brightness capture authentic rehearsal-room magic.",
+    "animaCaption": "She sits comfortably with one knee bent on the glossy pale wood floor of a bright rehearsal room, steadying one palm against the planks while looking sideways with a sparkling cheerful smile toward the wall mirror. Overhead, bright studio ceiling lamps cast crisp linear reflections down the glass. Airy plaster walls surround the spacious quiet room. A matte metal bottle sits upright on the lower left, opposite a neat rolled pale towel on the lower right. Warm wood reflects cool studio light in a vertical candid low-angle view.",
     "mossCharacterBox": [
-      0.24,
-      0.34,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall seamless practice mirror reflecting studio lights",
+        "caption": "Linear overhead studio light fixtures reflecting in the mirror",
         "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.72,
-          0.56
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "stainless steel ballet barre mounted along right wall",
+        "caption": "Matte metal water bottle resting beside the mirror trim",
         "bbox": [
-          0.42,
-          0.62,
-          0.72,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "compact black speaker and water bottle on oak floor",
+        "caption": "Neatly rolled pale cotton towel laid on glossy floorboards",
         "bbox": [
-          0.64,
-          0.7,
-          0.88,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

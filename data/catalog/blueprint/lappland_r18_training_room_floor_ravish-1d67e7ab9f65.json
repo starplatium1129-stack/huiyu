@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_training_room_floor_ravish",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 677,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "单膝屈起斜倚在厚实木质训练长凳上，一手撑住凳沿，另一手轻抚额前碎发，侧首扬起桀骜不羁的冷笑",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "dramatic low side perspective across the scuffed gym bench with stark moonlight and overhead fluorescent bars",
+    "camera": "戏剧性低机位侧斜竖屏抓拍，冷月光与顶灯金属杆纵向切分",
     "category": "深层欢愉",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -26,36 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "standard_mercenary",
-    "promptProse": "She reclines sharply along a scuffed heavy timber training bench inside a locked, silent sparring hall late at night. With one knee drawn up tightly against the grain and one palm braced solidly against the bench edge, she leans back with coiled athletic tension. Her other hand sweeps loosely near her temple as her head angles off-camera toward the tall barred clerestory windows, curving into a wild, fearless smirk. Stark cool blue light cuts diagonally from above, throwing crisp dramatic shadows across concrete walls and rubber floor mats. Muted dust motes hover in the chilled air, echoing the restless energy of an empty midnight arena.",
+    "promptProse": "She leans back along a scarred heavy wooden gym bench with one knee bent upward, bracing one hand on the timber edge while brushing stray hair with the other and turning sideways with a defiant smirk off-camera. Overhead hang steel truss beams mounting long flickering cool-white fluorescent tubes deep in the high dark ceiling. Along the left side stand tall caged clerestory windows pouring crisp angled bands of silvery moonlight across dust motes. Beneath her lie scuffed matte grey rubber gym mats streaked with pale chalk dust and stark diagonal shadow bars. Cold sterile fluorescent blue meets warm scuffed timber tones in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "empty training hall",
-      "midnight locked room",
-      "heavy wooden bench",
-      "reclining athletic pose",
-      "one knee drawn up",
-      "palm gripping bench",
-      "wild fearless smirk",
-      "sharp off-camera gaze",
-      "concrete wall texture",
-      "high clerestory windows",
-      "diagonal cool moonlight",
-      "rubber floor mats",
-      "steel-blue shadows",
-      "high contrast lighting",
-      "muted dust motes",
-      "metal gear rack",
-      "low side perspective",
-      "restless intense mood",
-      "dramatic rim highlights",
-      "weathered timber grain",
-      "solitary sparring room",
-      "overhead light bar",
-      "charcoal shadow depth",
-      "coiled tense posture",
-      "cinematic gritty tone",
-      "crisp geometric shadows"
+      "1girl",
+      "solo",
+      "leaning back",
+      "one knee up",
+      "brushing hair",
+      "defiant smirk",
+      "looking sideways",
+      "empty training room",
+      "wooden gym bench",
+      "steel ceiling beams",
+      "fluorescent tubes",
+      "clerestory windows",
+      "silvery moonlight",
+      "dust motes",
+      "grey rubber mats",
+      "chalk dust",
+      "diagonal shadows",
+      "cold fluorescent light",
+      "warm timber tones",
+      "late night",
+      "dramatic mood",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "industrial grit",
+      "natural grain",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "training_room",
@@ -75,39 +79,48 @@
     ],
     "timeOfDay": "深夜",
     "title": "拉普兰德 · 深夜训练室长凳的狂气独处",
-    "animaCaption": "Inside an empty locked training room late at night, she sits angled back on a sturdy worn wooden bench with one knee bent upward. One hand grips the bench edge firmly while her other arm rises loosely near her brow in a confident, restless posture. Looking sharply off-frame toward the dark concrete corridor, she carries an untamed, exhilarated smirk. Pale overhead light strips and cool moonlight from high windows cast harsh graphic shadows across scuffed floor mats and metal racks. High contrast steel-blue and charcoal tones evoke fierce solitary tension and quiet midnight focus.",
+    "animaCaption": "Reclining boldly on a scuffed wooden training bench with one knee pulled up, she brushes back loose strands while flashing a sharp defiant smirk sideways into the dim room. Long overhead steel beams carry cool-white fluorescent bars high above her. Tall moonlight-washed windows border the left flank above dusty grey gym mats crossed by crisp diagonal shadows. Icy moonlight contrasts against warm weathered wood grain inside a dramatic vertical candid angle with crisp shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "scuffed heavy wooden training bench angled across floor mats",
+        "caption": "overhead steel truss beams holding flickering cool-white fluorescent tubes",
         "bbox": [
-          0.56,
-          0.08,
-          0.96,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "high barred clerestory windows casting pale cool moonlight",
+        "caption": "tall caged clerestory windows streaming crisp silvery moonlight beams",
         "bbox": [
-          0.02,
-          0.14,
-          0.26,
-          0.82
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "shadowed metal equipment rack against bare concrete wall",
+        "caption": "scuffed iron weight racks shadowed quietly along a concrete wall",
         "bbox": [
-          0.24,
-          0.74,
-          0.78,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "matte grey rubber gym mats lightly streaked with pale chalk dust",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

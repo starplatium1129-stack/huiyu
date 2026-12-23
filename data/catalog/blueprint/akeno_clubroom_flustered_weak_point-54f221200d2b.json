@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "akeno_clubroom_flustered_weak_point",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1287,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "akeno_clubroom_flustered_weak_point",
-    "title": "姬岛朱乃 · 触碰软肋的破防娇羞",
+    "title": "姬岛朱乃 · 黄昏书架夹道的温柔回盼",
     "category": "反差娇羞",
     "characterId": "akeno_himejima",
     "description": "部室书架角落，朱乃平日里游刃有余的“啊啦啊啦”防线彻底崩溃。因为被你轻轻从背后挽住纤腰、指尖轻抚过她最敏感的耳垂与侧颈，她原本挂着的戏谑笑容僵住，整张俏脸瞬间涨得通红，两只手下意识紧紧揪住你的衣襟，身体微微发软颤抖——「等等……啊……不要揉那里……太狡猾了……这样子……我就没办法欺负你了啊……」",
-    "location": "黄昏暖光斜照的神秘学研究部书架夹道",
-    "action": "后背微倚高大木质书架，因同伴轻触耳际而双颊通红，眼神羞怯微偏却满是温柔依恋",
+    "location": "黄昏暖光斜照的活动室高大木质书架夹道",
+    "action": "轻倚在高大木质书架旁的软垫方凳上，双手轻捧一本合拢的布面旧书搁在膝上，双颊微泛浅红，目光羞怯偏望窗侧余晖",
     "timeOfDay": "黄昏",
     "lighting": "书架阴影与窗口透入的金色斜阳",
-    "camera": "intimate twilight clubroom aisle framing catching warm window shafts between tall shadowed bookshelves",
+    "camera": "横构图侧向平视取景，夕阳斜射形成修长暖色光带与柔和暗部",
     "mood": "反差羞耻",
     "sceneTags": [
       "bookshelves",
@@ -34,34 +34,38 @@
       "side_profile",
       "depth_of_field"
     ],
-    "promptProse": "Amber late-afternoon sunlight cuts through heavy arched clubroom windows into a quiet shadowed aisle flanked by towering wooden bookcases. Leaning softly back against the dark oak shelves beside her close companion, she breaks into a sudden vivid blush from ear to cheek as they lean warmly near her side. Her flustered shy eyes dart sideways away from the bright window beam while her hands settle lightly against her companion's shoulders for gentle support. Dusty gold sunbeams, stacked antique volumes, and velvety dusk shadows turn the narrow alcove into a charmingly tender secret moment. Soft dusk dust motes and warm oak depth wrap the shy private moment in tender charm.",
+    "promptProse": "She rests seated on a cushioned timber bench beside a tall bookcase, holding a closed clothbound book firmly in her lap while her faintly flushed gaze drifts shyly off-camera toward the golden window light. Towering mahogany shelving filled with unlabeled leather-bound volumes rises beside her in neat, dusty rows. Smooth oak floorboards polished by years of footsteps stretch down the narrow reading aisle. Near the far window frame, thin sheer curtains filter the low afternoon sun into broad diagonal shafts of light. Warm amber dusk highlights contrast softly with cool violet-tinted shadows along the shelves, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "dim sunset clubroom aisle",
-      "two figures close together",
-      "leaning against tall bookshelf",
-      "bright rosy flustered blush",
-      "bashful sideways gaze",
-      "hands resting on shoulders",
-      "diagonal amber sunbeams",
-      "floating dust motes",
-      "towering oak bookcases",
-      "antique leather volumes",
-      "velvety dusk shadows",
-      "narrow intimate alcove",
-      "warm late-afternoon light",
+      "sitting",
+      "wooden bench",
+      "closed book",
+      "clothbound book",
+      "blush",
+      "shy smile",
+      "looking away",
+      "off-camera gaze",
+      "bookshelf",
+      "mahogany shelf",
+      "reading room",
+      "oak floor",
+      "sheer curtain",
+      "dusk",
+      "sunset light",
+      "diagonal light",
+      "warm amber",
+      "cool violet",
+      "lighting contrast",
+      "indoor",
+      "dust motes",
+      "quiet mood",
+      "candid",
+      "soft shadows",
       "shallow depth of field",
-      "affectionate playful mood",
-      "rich mahogany and gold",
-      "clubroom aisle framing",
-      "soft golden rim light",
-      "gentle romantic tension",
-      "quiet after-school hush",
-      "classic study shelving",
-      "warm glowing highlights",
-      "tender close companionship",
-      "subtle chiaroscuro depth",
-      "charming shy expression",
-      "cozy twilight corner"
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo",
+      "calm"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -72,6 +76,41 @@
       "sweet"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She leans gently back against tall dark bookshelves inside a dim sunset-lit clubroom aisle beside a close companion. A bright rosy blush rushes warmly across her cheeks as her bashful eyes flick gently sideways in playful shyness. Both hands rest lightly near her companion's shoulders while diagonal amber shafts illuminate floating dust motes between the stacked leather volumes. Deep velvety shadows wrap both figures inside a snug private corner. Warm dusk tones capture tender surprise and affectionate warmth."
+    "animaCaption": "Seated on a cushioned bench along a wooden bookcase, she rests a closed clothbound book securely on her lap while looking shyly off-camera toward the sunset light. Tall mahogany shelves stocked with unlabeled volumes frame the narrow reading aisle above polished oak floorboards. Sheer curtains soften the low afternoon rays entering from the far window. Warm golden highlights balance cool shaded violet corners, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall mahogany bookcase filled with unlabeled volumes",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a brass banker lamp resting on a reading table",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a stack of linen-bound notebooks on a side stool",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

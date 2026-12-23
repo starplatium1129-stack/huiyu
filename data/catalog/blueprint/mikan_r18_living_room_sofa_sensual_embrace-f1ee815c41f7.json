@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_living_room_sofa_sensual_embrace",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1927,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mikan_r18_living_room_sofa_sensual_embrace",
     "characterId": "yuuki_mikan",
@@ -81,28 +81,28 @@
       {
         "caption": "a plush woven throw pillow held softly against the cream fabric sofa",
         "bbox": [
-          0.46,
-          0.36,
-          0.72,
-          0.6
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "a low wooden coffee table holding a sunlit glass of iced barley tea",
         "bbox": [
+          0.6,
           0.66,
-          0.56,
-          0.96,
-          0.92
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sheer ivory window curtains glowing richly with orange sunset rays",
         "bbox": [
-          0.04,
-          0.02,
-          0.64,
-          0.32
+          0.2,
+          0.01,
+          0.58,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_hat_mirror",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3017,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "entelechia_arknights_hat_mirror",
     "characterId": "entelechia_arknights",
@@ -16,7 +16,7 @@
     "action": "轻坐于圆形木凳上，单手轻触雕花落地镜边框，视线斜向镜面折射出的窗景",
     "timeOfDay": "白日",
     "lighting": "明亮白日天光自侧窗温柔洒入，在镀金镜框与抛光地板上映出洁净反光",
-    "camera": "略高的侧面四分之三广角构图，借由镜面拓宽空间纵深",
+    "camera": "竖幅微侧近景构图，沿落地镜雕花边柱斜切人物侧颜与折射光影，虚化上方窗帘柔光与下方木地板花瓶，突出安静午后感",
     "mood": "冷静、精致、优雅从容",
     "sceneTags": [
       "standing",
@@ -25,39 +25,42 @@
       "vanity lights",
       "medium shot"
     ],
-    "promptProse": "She sits neatly on a cushioned round oak stool angled beside a tall arched floor mirror, resting one fingertip gently on the antique brass frame while looking away toward sunlit reflections inside the glass. A small side table holding a ceramic vase, a coiled pearl-toned cord, and a polished wood comb occupy the foreground and midground. Everyday room details include a folded white linen cloth, a tiny glass perfume tray, and soft dust motes catching side light. Billowing sheer curtains frame the left window opening, pale plaster walls line the right corner, and a quiet sunlit armchair rests in the deep background. Clear neutral daylight balances soft cool shadows across warm oak grain, captured in a slightly elevated three-quarter candid wide shot with calm depth of field.",
-    "animaCaption": "She sits on a round oak stool beside a tall arched floor mirror, looking sideways at reflections in the glass. A side table with a ceramic vase, folded linen cloth, and wood comb anchor the midground. Small items include a glass perfume tray and delicate dust motes. Sheer curtains line the left window, pale walls frame the right, and an armchair sits behind. Soft daylight balances cool shadows on warm oak, in a candid wide shot.",
+    "promptProse": "She sits lightly poised on a round wooden stool, resting two fingertips gently against the ornate carved edge of a tall floor mirror while her quiet gaze drifts sideways toward reflected daylight off to the side. Overhead hang soft cream plaster moldings crossed by gentle golden window beams. At the lower left rests a smooth ceramic vase containing a dried branch seated solidly on the floor. Down at the lower right gleams dark waxed parquet flooring reflecting soft muted highlights. Warm sunlit cream tones balance cool shaded slate reflections inside the beveled glass, captured from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She sits relaxed on a turned wooden stool, touching her fingertips lightly along the sculpted frame of a tall floor mirror as her calm gaze wanders sideways toward reflected window light. Above her stretch clean plaster walls brushed with warm afternoon beams. Below on the left sits a minimalist ceramic vase holding a dried twig, while on the right polished wooden parquet catches soft shadows. Warm afternoon glare balances cool glass reflections in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting on stool",
-      "looking away",
-      "floor mirror",
-      "brass frame",
-      "arched mirror",
+      "touching mirror frame",
+      "calm expression",
+      "looking sideways",
+      "off-camera gaze",
+      "round wooden stool",
+      "carved floor mirror",
+      "beveled glass",
+      "plaster wall",
+      "window sunlight",
       "ceramic vase",
-      "wooden comb",
-      "folded linen cloth",
-      "perfume tray",
-      "side table",
-      "sheer curtain",
-      "side window",
-      "pale plaster wall",
-      "sunlit armchair",
-      "oak floor",
-      "daylight",
-      "soft shadows",
-      "dust motes",
-      "clean reflection",
-      "elegant calm",
+      "dried branch",
+      "parquet floor",
+      "daytime",
+      "afternoon",
+      "warm cream tones",
+      "cool glass shadows",
       "minimalist room",
-      "refined interior",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "indoors",
+      "quiet mood",
+      "natural light",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -65,37 +68,37 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.56
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall arched floor mirror framed in antique brushed brass",
+        "caption": "cream plaster wall washed with warm slanted afternoon rays",
         "bbox": [
-          0.08,
-          0.62,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "small wooden side table holding ceramic vase and glass perfume tray",
-        "bbox": [
-          0.56,
-          0.06,
-          0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "sunlit tall window draped softly in pale sheer curtains",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.48,
-          0.22
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "minimalist ceramic vase resting firmly on parquet floor",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "waxed wood parquet floor reflecting soft diffused shadows",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

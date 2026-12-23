@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_kamijou_dorm_steamy_towel_maid_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2608,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "itsuwa_kamijou_dorm_steamy_towel_maid_blush",
     "title": "五和 · 榻榻米小屋的温热茶水",
@@ -12,45 +12,47 @@
     "outfitId": "devoted_towel_maid_apron",
     "description": "略显拥挤却温馨的榻榻米宿舍里，她红着脸跪坐在矮木茶几旁，小心翼翼地端起冒热气的木托盘与温热茶盏。",
     "location": "温馨杂乱的榻榻米宿舍茶几旁",
-    "action": "端正跪坐在铺满草席的矮木茶几前，双手小心捧着盛有热茶与温热布帕的木质托盘，脸颊微红地垂眸专注看着托盘边缘。",
+    "action": "端正跪坐在铺满草席的矮木茶几前，双手小心捧着盛有热茶与温热折布的木质托盘，脸颊微红垂眸看着托盘边缘",
     "timeOfDay": "下午",
     "lighting": "柔和午后阳光透过障子纸拉门洒满榻榻米，茶盏升起的白雾在暖光中显得格外温柔。",
-    "camera": "微高斜侧构图，呈现满满当当的生活细节与她紧张又认真的姿态。",
+    "camera": "竖构图偏左坐姿取景，右侧安排暖色窗光与和室壁柜层次，下方带出草席与矮茶几边沿",
     "mood": "害羞紧张、温馨烟火、日系居家、午后暖意",
-    "promptProse": "She kneels beside a wooden chabudai table in a cluttered tatami room, offering a small lacquered tray with both careful hands holding a steaming clay mug and a folded warm cotton washcloth, her blushing downcast gaze focused on the rising steam. The worn tabletop carries a glazed teapot, a stack of mismatched ceramic saucers, and an open textbook held flat by a rubber eraser. Clutter crowds the corners, including piled manga volumes leaning against the wall, a humming electric kettle beside instant tea packets, and a tangled charging cord near a floor cushion. On the left glowing shoji paper sliding screens diffuse pale afternoon sunlight, while on the right a wooden bookshelf overflows with paperbacks and snack tins, and a folded futon stack anchors the far shadowy wall. Soft diffused daylight illuminates delicate steam wisps against cool recessed shadows, from a candid elevated angle.",
+    "promptProse": "Kneeling neatly on the tatami mat before a low wooden table, she carries a lacquered serving tray holding a steaming ceramic teacup and a folded warm cloth steadily in both palms, blushing gently with eyes lowered off-camera toward the tray rim. Above her, soft afternoon bounce light grazes textured neutral ceiling panels inside the compact homey dorm room. Along the right flank, pale translucent sliding window panels brighten gently above a modest wooden low cabinet holding a resting teapot. Beneath her, tightly woven straw tatami mats meet the smooth chamfered edge of a dark timber coffee table. Warm amber afternoon light mixes gently with cool shaded closet corners in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "cozy student tatami room",
-      "kneeling by low table",
-      "chabudai wooden table",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
+      "two hands holding",
+      "serving tray",
+      "steaming teacup",
+      "folded warm cloth",
+      "soft blush",
+      "downcast gaze",
       "off-camera gaze",
-      "blushing downcast expression",
-      "lacquered serving tray",
-      "steaming clay mug",
-      "warm folded washcloth",
-      "glazed teapot",
-      "mismatched saucers",
-      "open textbook",
-      "rubber eraser",
-      "stacked manga volumes",
-      "electric kettle",
-      "instant tea packets",
-      "tangled charging cord",
-      "floor cushion",
-      "shoji sliding screens",
-      "overflowing bookshelf",
-      "snack tins",
-      "folded futon stack",
-      "rising gentle steam",
-      "diffused afternoon light",
-      "cool recessed shadows",
-      "warm cozy clutter",
-      "candid elevated angle",
+      "gentle expression",
+      "tatami room",
+      "dormitory",
+      "low wood table",
+      "sliding window",
+      "ceramic teapot",
+      "straw tatami",
+      "warm afternoon light",
+      "cool indoor shadow",
+      "warm-cool contrast",
+      "cozy care",
       "shallow depth of field",
-      "photo background"
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "homey mood",
+      "rising steam"
     ],
-    "animaCaption": "She kneels beside a low wooden table in a cluttered student tatami room, carefully holding a tray with a steaming mug and warm folded washcloth while looking shyly down at the steam. The table holds a glazed teapot, mismatched saucers, and an open textbook. Clutter includes stacked manga, an electric kettle, tea packets, and a tangled cord. Shoji paper screens glow left, an overflowing bookshelf sits right, and a folded futon rests behind her. Soft diffused daylight illuminates steam against cool room shadows in a candid angled shot.",
+    "animaCaption": "Placed softly left in a cozy vertical view, she kneels politely before a low wood table carrying a serving tray with a steaming teacup and folded warm cloth in both hands, blushing lightly as she looks down. Overhead glow muted ceiling panels under soft afternoon bounce light. To the right shine bright translucent sliding windows above a small resting teapot, over woven straw tatami mats below. Warm afternoon tones contrast gently against cool interior shade under shallow depth of field.",
     "characterId": "itsuwa",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -69,36 +71,45 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "shoji sliding screens diffusing sunlight",
+        "caption": "textured pale room ceiling catching gentle afternoon bounce light",
         "bbox": [
-          0.06,
-          0.02,
-          0.64,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "cluttered wooden table with teapot and textbook",
+        "caption": "translucent sliding paper window glowing with soft daylight",
         "bbox": [
-          0.56,
-          0.14,
-          0.92,
-          0.64
-        ]
-      },
-      {
-        "caption": "overflowing bookshelf with paperbacks and tins",
-        "bbox": [
-          0.12,
+          0.21,
           0.72,
-          0.74,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "round ceramic teapot resting quietly atop low wood cabinet",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "woven rush tatami mat bordering dark wooden table edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

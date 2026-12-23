@@ -1,55 +1,57 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_blood_lances_abyssal_smirk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2561,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aurora_shadow_blood_lances_abyssal_smirk",
     "title": "奥萝拉 · 血月封印渊薮的千刃齐发",
     "category": "魔女降临",
     "outfitId": "witch_crimson_dress",
     "description": "巨大绯红血月笼罩的熔岩深渊上空，她斜坐于悬浮黑曜石残柱之上，单手操控环绕周身的血色魔力长枪，冷冽俯瞰深渊裂谷。",
-    "location": "vast volcanic abyss beneath a gigantic looming crimson blood moon",
+    "location": "巨大绯红血月悬照的广袤火山渊薮",
     "action": "斜坐于悬浮黑曜石残柱之上，单手操控血红魔力长枪俯瞰深渊",
     "timeOfDay": "夜晚",
     "lighting": "ominous crimson blood-moon backlight, incandescent magma rim glow, deep obsidian shadows",
-    "camera": "low-angle dynamic wide shot, dramatic atmospheric perspective，宽画幅",
+    "camera": "竖幅史诗人像构图，略偏低角度仰拍侧角，借巨型血月与悬浮石柱纵深打造震撼浅景深。",
     "mood": "commanding, ominous, apocalyptic tension",
-    "promptProse": "She sits perched diagonally atop a jagged floating obsidian pillar, gesturing calmly with one raised hand to align hovering crimson energy lances while looking downward over the volcanic chasm. Dozens of translucent ruby spears, shattered basalt spires, and glowing ember chains suspend around the dark rock ridge in tense formation. Fissured glass shards, scorched iron shackles, and swirling ash flakes accumulate across the cracked pillar edge beneath her. A gigantic blood-red moon dominates the hazy left sky while roaring rivers of orange magma snake through deep abyssal canyons on the right. Harsh scarlet backlight slices through smoky black shadows as glowing embers stream past, captured from a dramatic low-angle wide shot.",
+    "promptProse": "She perches imperiously sideways upon a jagged floating obsidian pillar, lifting one poised hand slightly to guide a humming crimson energy lance floating beside her while her cool sideways smirk drifts off-camera down into the misty abyss. High across the upper frame, an immense crimson blood moon looms majestically behind dark drifting volcanic ash clouds. Along the right flank, razor-sharp hovering lances catch fiery reflections above steep jagged basalt spires plunging steeply into glowing canyon fog. Across the lower foreground, fractured black obsidian stone veined with faint molten orange fissures anchors the dramatic vertical descent cleanly. Fierce crimson moon glow clashes sharply with deep obsidian violet shadows, captured from a candid slightly low vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "smirk",
+      "off-camera gaze",
+      "crimson lance",
+      "floating obsidian",
       "volcanic abyss",
-      "gigantic blood moon",
-      "dark fantasy battlefield",
-      "perched on obsidian pillar",
-      "guiding energy lances",
-      "looking downward",
-      "cold gaze",
-      "floating obsidian rock",
-      "crimson energy spears",
-      "translucent ruby lances",
-      "shattered basalt spires",
-      "glowing ember chains",
-      "scorched iron shackles",
-      "cracked stone shards",
-      "swirling ash flakes",
-      "crimson mist sky",
-      "molten magma rivers",
-      "abyssal canyon cliffs",
-      "rising glowing embers",
-      "ominous red backlight",
-      "incandescent rim glow",
-      "deep obsidian shadows",
-      "atmospheric smoke",
-      "low-angle shot",
-      "dynamic wide shot",
-      "dramatic perspective",
-      "apocalyptic tension"
+      "blood moon",
+      "night",
+      "smoky sky",
+      "drifting embers",
+      "ash clouds",
+      "basalt spires",
+      "misty chasm",
+      "molten cracks",
+      "obsidian slab",
+      "epic fantasy",
+      "crimson moonlight",
+      "deep violet shadows",
+      "slightly low angle",
+      "candid realism",
+      "portrait framing",
+      "high contrast",
+      "shallow depth of field",
+      "cinematic mood",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She perches diagonally on a jagged obsidian pillar, guiding hovering crimson energy lances with one hand while gazing downward into the volcanic abyss. Translucent ruby spears, fractured basalt spires, and glowing chains float around her rocky seat. Cracked glass shards, scorched iron rings, and swirling ash specks scatter over the dark stone ledge. A massive crimson blood moon fills the misty left sky while glowing magma cracks wind through deep cliffs on the right. Harsh scarlet rim light burns against obsidian shadows as embers drift upward, framed in a low-angle dynamic wide shot.",
+    "animaCaption": "In a dramatic vertical fantasy portrait, she sits sideways atop a floating obsidian shard above a vast volcanic abyss, lifting one hand gracefully to direct a glowing crimson lance while glancing downward off-camera with a poised smirk. A gigantic crimson blood moon fills the smoky upper sky behind drifting embers. To the right, hovering scarlet blades glint sharply above steep jagged basalt spires veiled in mist. Cracked volcanic stone veined with warm amber glow grounds the bottom edge, colliding fierce red radiance against deep violet shadows with shallow depth of field.",
     "characterId": "aurora_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -59,37 +61,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "giant crimson blood moon glowing behind dark volcanic haze",
+        "caption": "gigantic crimson blood moon hanging ominously across smoky sky",
         "bbox": [
-          0.04,
-          0.02,
-          0.48,
-          0.3
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hovering crimson energy lances angled above abyssal canyon",
+        "caption": "floating crystalline crimson lance hovering sharply amid ash embers",
         "bbox": [
-          0.16,
-          0.7,
-          0.74,
-          0.96
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "glowing magma fissure winding beneath basalt spires",
+        "caption": "jagged volcanic basalt spire rising steeply from misty chasm",
         "bbox": [
-          0.68,
-          0.04,
-          0.96,
-          0.32
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "fractured floating obsidian slab glowing faintly with ember cracks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

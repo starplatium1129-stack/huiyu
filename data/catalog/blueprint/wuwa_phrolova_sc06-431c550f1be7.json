@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc06",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3506,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "蜷坐天鹅绒扶手椅双手捧红茶杯，闭目聆听黄铜留声机旋律",
     "adult": false,
-    "animaCaption": "She curls back in a deep velvet armchair cupping a warm porcelain teacup, eyes closed and head tilted sideways toward a spinning brass gramophone. An antique brass-horn phonograph rests on a carved walnut cabinet beside a round table holding a silver teapot. Black vinyl records, a lace doily, and a tiny silver spoon sit scattered casually near the cup saucer. Tall mahogany bookshelves fill the left wall, while heavy dusk drapes frame an evening window on the right. Soft amber sunset light balances deep plum shadows as tea steam curls in a slightly elevated candid wide shot.",
-    "camera": "斜侧略高宽景，留声机与书墙层次",
+    "animaCaption": "She nestles quietly inside a velvet armchair within an antique private study at twilight, holding a warm ceramic teacup gently with closed eyes while soaking in gentle gramophone music. Tall wooden bookcases fade dimly into warm shadow overhead across calm wood-paneled walls. A polished brass gramophone horn and steaming saucer ground the lower foreground cleanly. Rich amber evening glow balances cool dark study corners across this calm vintage room in a tranquil vertical portrait with gentle blurred background.",
+    "camera": "竖屏居中暖暗抓拍，晚霞与台灯柔光勾勒黄铜喇叭光泽",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
@@ -28,40 +28,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "crimson_silk_lounging_kimono",
-    "promptProse": "She curls comfortably inside a deep plum velvet armchair cradling a steaming porcelain teacup in both hands, her eyes gently closed and head tilted sideways toward a spinning phonograph. A gleaming antique brass-horn gramophone sits on a carved walnut cabinet next to a small round tea table holding a matching silver teapot. Stacked black vinyl records, a folded lace doily, and a slender silver teaspoon clutter the lower tabletop edge casually. Floor-to-ceiling mahogany bookshelves anchor the left background wall, while heavy parted crimson drapes frame a glowing dusk window on the right. Warm amber evening rays contrast softly against velvety plum shadows as delicate tea steam rises upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She curls gracefully inside a plush velvet armchair cradling a warm porcelain teacup gently in both hands, eyes softly shut with a serene slight smile while listening deeply to mellow acoustic melody. Overhead, tall antique mahogany bookshelves recede quietly into warm amber dusk shadow glowing dimly across framed paper spines. Rich quiet wood paneling encloses both sides softly creating intimate listening depth. Along the lower edge, the curved gleaming brass gramophone horn rests peacefully beside the delicate steaming cup on a carved tray. Cozy golden evening warmth contrasts against deep walnut study shadows in a nostalgic vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "curling in armchair",
-      "closed eyes",
-      "holding teacup",
-      "off-camera gaze",
-      "vintage private study",
-      "plum velvet armchair",
-      "brass-horn gramophone",
-      "spinning vinyl record",
-      "walnut cabinet",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "vintage study",
+      "twilight",
+      "velvet armchair",
+      "brass gramophone",
       "porcelain teacup",
-      "curling tea steam",
-      "silver teapot",
-      "round tea table",
-      "lace doily",
-      "silver teaspoon",
-      "mahogany bookshelves",
-      "heavy dusk drapes",
-      "evening window",
-      "amber sunset light",
-      "velvety plum shadows",
-      "antique elegance",
-      "peaceful listening",
-      "classic warmth",
-      "quiet luxury",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft glowing highlights",
-      "nostalgic interior"
+      "steam",
+      "mahogany bookshelf",
+      "antique books",
+      "carved tray",
+      "wood paneling",
+      "curled sitting",
+      "eyes closed",
+      "holding teacup",
+      "serene listening",
+      "warm amber light",
+      "cool walnut shadow",
+      "shallow depth of field",
+      "nostalgic mood",
+      "intimate quiet",
+      "soft glow",
+      "candid framing",
+      "brass shimmer",
+      "velvet texture",
+      "peaceful evening",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -79,36 +80,36 @@
     "title": "弗洛洛 · 黄铜留声机旁的暮色茶歇",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.89,
-      0.67
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "antique brass-horn gramophone resting on walnut cabinet",
+        "caption": "aged mahogany study bookshelves framed in soft evening shadow",
         "bbox": [
-          0.22,
-          0.68,
-          0.84,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "floor-to-ceiling mahogany bookshelves lining left wall",
+        "caption": "gleaming antique brass gramophone horn catching warm dusk",
         "bbox": [
-          0.05,
-          0.02,
-          0.86,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "silver teapot and black vinyl records on lower foreground",
+        "caption": "delicate porcelain teacup steaming softly on carved saucer",
         "bbox": [
-          0.68,
-          0.7,
-          0.95,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

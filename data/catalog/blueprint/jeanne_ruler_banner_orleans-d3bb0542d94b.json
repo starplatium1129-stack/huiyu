@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_ruler_banner_orleans",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 231,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "jeanne_ruler_banner_orleans",
     "title": "圣女贞德 · 奥尔良山岗的圣旗展开",
@@ -81,28 +81,28 @@
       {
         "caption": "tall wooden staff with billowing standard",
         "bbox": [
-          0.09,
-          0.58,
-          0.88,
-          0.92
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       },
       {
-        "caption": "limestone pebbles and flattened ridge grass",
+        "caption": "limestone pebbles",
         "bbox": [
-          0.74,
-          0.06,
-          0.95,
-          0.38
+          0.51,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "distant misty city towers on horizon",
         "bbox": [
-          0.3,
-          0.72,
-          0.52,
-          0.96
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

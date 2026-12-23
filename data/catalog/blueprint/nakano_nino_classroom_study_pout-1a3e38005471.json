@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_classroom_study_pout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1860,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_nino_classroom_study_pout",
     "characterId": "nakano_nino",
@@ -17,34 +17,38 @@
     "timeOfDay": "傍晚",
     "mood": "倔强、生动、略恼、青春黄昏",
     "lighting": "傍晚金橙色夕阳透过一整排长窗斜洒入室，在桌面试卷与空中粉笔灰上镀上一层温暖琥珀色。",
-    "camera": "略带俯角的斜侧桌边抓拍，前景虚化文具盒与堆积参考书。",
+    "camera": "vertical angled desk-side candid shot peeking softly past stacked reference textbooks and stationery",
     "promptTokens": [
-      "slumping at desk",
-      "chewing pencil end",
-      "off-camera gaze",
-      "glaring at exam paper",
-      "after-school classroom",
-      "wooden school desk",
-      "red-marked worksheet",
-      "open workbooks",
-      "canvas pencil case",
-      "juice box",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "pouting",
+      "looking down",
+      "biting pencil",
+      "exam paper",
+      "classroom",
+      "wooden desk",
+      "stacked textbooks",
       "eraser shavings",
-      "highlighter markers",
-      "sticky notes",
-      "tall sliding windows",
-      "golden sunset glare",
-      "billowing curtains",
-      "empty desk rows",
-      "green chalkboard",
-      "floating chalk dust",
-      "warm amber lighting",
-      "long evening shadows",
-      "pouty expression",
-      "relatable student mood",
-      "candid angled framing",
+      "red ink notes",
+      "sliding windows",
+      "afternoon clouds",
+      "after school",
+      "study session",
+      "warm sunlight",
+      "cool muted shadow",
+      "frustrated focus",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "expressive face",
+      "natural light",
+      "school mood",
+      "wooden texture"
     ],
     "sceneTags": [
       "classroom",
@@ -56,45 +60,54 @@
       "sunset",
       "cute_glare"
     ],
-    "promptProse": "She slumps forward over a scratched wooden classroom desk after school, resting her chin near one hand while lightly chewing the wooden end of a pencil and glaring down at a red-marked exam sheet. Open study workbooks, a soft canvas pencil case, and a half-empty peach juice box crowd the foreground desk. Lively student clutter includes crumpled eraser shavings, colorful highlighter caps left uncapped, and curled sticky notes flagging tough pages. To the left tall sliding windows flood the rows with golden sunset glare, to the right empty steel-legged desks march neatly across the room, and a dusty green chalkboard spans the background. Rich amber dusk rays slice through drifting chalk dust as curtains billow softly near the frame, captured from a candid angled desk view.",
+    "promptProse": "She hunches briskly forward at a window-side wooden desk, holding the wooden end of a pencil lightly between her lips with one hand while pressing down a heavily marked exam paper with the other and pouting intently downward. High above, tall classroom windowpanes frame drifting cotton clouds flushed gently with late-afternoon amber haze. To her right, thick stacked reference books sit closely behind open paper sheets dappled with scattered red ink marks. Down along the bottom, worn light wood desktop surfaces hold faint specks of pink eraser shavings catching warm highlights. Golden slanted daylight contrasts cool muted shadow corners in a playful vertical candid angle with soft shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She slumps over a scratched wooden classroom desk, chewing a pencil end while glaring down at a red-marked exam sheet. Open workbooks, a canvas pencil case, and a juice box fill the foreground. Eraser shavings, uncapped highlighters, and sticky notes scatter casually across the paper. Tall sunset windows glow on the left, empty desks line the right, and a green chalkboard spans behind. Amber dusk light hits floating chalk dust in a candid angled shot.",
+    "animaCaption": "She sits leaning over her wooden school desk after class, biting softly on a pencil end while holding down an annotated test sheet and staring downward in frustrated concentration. Bright late-day clouds float softly across high classroom windows overhead. Stacks of thick textbooks and marked exam papers fill the right side neatly. Warm amber sunbeams balance cool shaded corners in an expressive vertical composition featuring softly blurred classroom depth. Crisp slanted rays highlight scattered eraser flecks across the quiet afternoon study desktop.",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.89,
-      0.67
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open workbooks, pencil case, and marked exam paper on desk",
+        "caption": "wide classroom windows filled with glowing late-afternoon sky clouds",
         "bbox": [
-          0.56,
-          0.14,
-          0.92,
-          0.72
-        ]
-      },
-      {
-        "caption": "tall sunlit classroom windows with billowing curtains on the left",
-        "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.62,
-          0.28
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "dusty green chalkboard across the rear wall on the right",
+        "caption": "neatly stacked thick study textbooks framing cluttered pencil notes",
         "bbox": [
-          0.14,
-          0.7,
-          0.56,
-          0.96
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "open paper exam sheet covered in bright red checkmarks",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm wooden student desktop scattered lightly with pink eraser shavings",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

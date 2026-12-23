@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_entry_plug",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1009,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静端坐在人体工学驾驶舱座椅上，双手轻扶身侧平滑的控制杆，微微仰面闭目或平视前方缓缓流动的橙红全息数据波形，神色空灵平静。",
     "camera": "略低斜侧窄角构图，借圆柱形金属舱壁与弧形控制面板营造包裹感与科幻孤寂。",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "twin control yokes and amber readout console",
+        "caption": "twin control yokes",
         "bbox": [
-          0.56,
-          0.14,
-          0.94,
-          0.84
+          0.58,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "ribbed bulkhead wall with cyan LED strips",
         "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.28
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
         "caption": "sealed circular hatch in dim cockpit rear",
         "bbox": [
-          0.08,
+          0.18,
           0.68,
-          0.66,
-          0.97
+          0.56,
+          0.99
         ]
       }
     ]

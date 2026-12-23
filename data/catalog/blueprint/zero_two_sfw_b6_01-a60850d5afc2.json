@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_sfw_b6_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1573,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "zero_two_sfw_b6_01",
     "title": "02 · 食堂餐桌的蜂蜜狂欢",
@@ -12,11 +12,11 @@
     "characterId": "zero_two",
     "outfitId": "sfw_uniform",
     "description": "明亮宽敞的基地食堂长桌前，她坐着豪爽地把整瓶金色蜂蜜淋在餐盘食物上，低头满足大笑，邻座同伴震惊侧目。",
-    "location": "基地食堂餐桌",
-    "action": "坐在基地食堂长桌前豪爽地把整瓶蜂蜜浇在饭菜上，低头满足大笑，邻座同伴目瞪口呆",
+    "location": "基地食堂长桌",
+    "action": "豪爽坐在基地食堂长桌前微微前倾，双手高举玻璃蜂蜜瓶把金黄蜂蜜慷慨淋在饭菜上，低头满足大笑",
     "timeOfDay": "日间",
     "lighting": "日间明亮均匀的工业天窗日光洒满长桌，蜂蜜金浆泛出晶莹诱人高光",
-    "camera": "略高角度四分之三宽景，群像食堂纵深",
+    "camera": "横向宽幅明快侧拍，浅景深虚化前景水杯与餐盘边缘，暖金蜂蜜光泽对比食堂冷白顶灯",
     "mood": "豪爽、欢快、闹腾日常",
     "sceneTags": [
       "cafeteria",
@@ -31,38 +31,41 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "She sits leaning playfully over a long stainless-trimmed cafeteria table pouring a thick golden stream from a glass honey jar directly onto her lunch tray, looking down with a delighted laugh. Two astonished dining companions sit beside her along the bench, freezing with chopsticks raised over full rice bowls and miso soup cups. Scattered paper napkin dispensers, a stray wooden chopstick wrapper, and small sauce bottles clutter the bright laminate tabletop casually between trays. Bright communal cafeteria tables stretch away down the left aisle, while sleek steel serving counters and overhead skylights frame the right background. Crisp daytime overhead skylight contrasts softly with warm honey reflections as the golden drizzle coils cleanly in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She leans gleefully over the long dining table while seated straight on the smooth bench, tilting a thick glass honey jar confidently with both hands to pour a shining golden ribbon over her warm plate while laughing joyfully downward. Rich glossy pools of amber honey glisten atop steamed meat, crisp toast slices, and pale ceramic bowl rims beside clean metal cutlery. Clean laminate tabletops stretch backward across the sunlit mess hall lined with simple plastic stools and tidy tray return shelves. Wide square windows along the far stone wall pour bright midday daylight over polished cream floor tiles reflecting cheerful glints. Warm amber honey highlights sparkle brightly against cool crisp interior whites, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting at cafeteria table",
-      "pouring honey jar",
-      "looking down laughing",
+      "mess hall",
+      "honey jar",
+      "pouring honey",
+      "lunch plate",
+      "bright laugh",
+      "glossy amber",
+      "dining table",
+      "ceramic plate",
+      "metal cutlery",
+      "looking down",
+      "tall windows",
+      "daylight room",
+      "cheerful meal",
+      "golden drizzle",
+      "candid humor",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
       "off-camera gaze",
-      "group dining scene",
-      "astonished companions",
-      "raised chopsticks",
-      "communal bench",
-      "lunch tray",
-      "golden honey drizzle",
-      "glass honey jar",
-      "rice bowls",
-      "miso soup cups",
-      "napkin dispenser",
-      "chopstick wrapper",
-      "condiment bottles",
-      "stainless serving counter",
-      "overhead skylights",
-      "laminate tabletop",
-      "sci-fi cafeteria",
-      "bright daytime light",
-      "cool gray shadows",
-      "glossy honey glaze",
-      "chaotic humor",
-      "lively atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "group interaction"
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -77,6 +80,41 @@
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits eagerly at a long communal cafeteria table pouring thick golden honey directly over her lunch tray, laughing happily downward at the glistening mound. Startled companions seated beside her pause with chopsticks suspended above their own full trays of rice and warm soup. Napkin dispensers, stray paper wrappers, and small condiment bottles scatter naturally across the bright tabletop. Rows of communal tables stretch into the left distance, while shiny steel serving counters sit under skylights on the right. Clean daytime overhead lighting highlights bright golden honey against cool cafeteria shadows in a slightly elevated three-quarter candid wide shot."
+    "animaCaption": "A woman leans excitedly over a bright cafeteria table, tilting a clear glass honey jar generously with both hands to drizzle a golden ribbon over her lunch while laughing happily downward. Glossy pools of honey shimmer across warm dishes beside tidy steel cutlery and clean white ceramic plates. Bright square windows illuminate neat dining benches and pale tiled floors receding into clean daylight blur. Warm glowing honey tones contrast joyfully with cool crisp hall lighting in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wide cafeteria window flooding bright midday daylight",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a clear water glass beside folded napkins on laminate wood",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a clean row of bright white overhead linear light fixtures",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

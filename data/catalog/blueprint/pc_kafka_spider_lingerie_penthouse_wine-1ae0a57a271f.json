@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_kafka_spider_lingerie_penthouse_wine",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19032,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pc_kafka_spider_lingerie_penthouse_wine",
     "characterId": "kafka",
     "outfitId": "seductive_spider_lingerie",
-    "title": "卡芙卡 · 霓虹套房的红酒与丝带",
+    "title": "卡芙卡 · 霓虹套房的夜饮微醺",
     "description": "云端酒店套房的弧形落地窗外是流动的星港灯海，卡芙卡慵懒地斜靠在暗红天鹅绒贵妃榻上，指尖轻摇着一只高脚红酒杯。绯黑丝绒束腰与吊袜带在昏暖壁灯下泛着危险而华丽的光泽，她垂眼轻笑，仿佛早已算定你会在这一刻推门而入。",
-    "location": "俯瞰星港灯海的高空奢华套房贵妃榻",
-    "action": "斜倚丝绒贵妃榻轻摇红酒杯，双腿交叠含笑凝视来人",
+    "location": "俯瞰璀璨城市灯海的高空套房窗畔软榻",
+    "action": "深夜高空套房内，她惬意斜倚在深色高背软榻上，手指轻捏晶莹红酒杯茎缓缓晃动，微笑着望向窗外遥远流光",
     "timeOfDay": "深夜",
     "lighting": "套房暖金壁灯侧映与窗外紫蓝星港夜景冷暖交错",
-    "camera": "微俯四分之三身，凸显高贵优雅与致命压迫感",
+    "camera": "竖构图平视微侧，窗外冷蓝霓虹虚斑与室内暖黄壁灯交错，浅景深",
     "mood": "慵懒、掌控、危险而醉人的诱惑",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "chaise_lounge",
       "wine_glass",
@@ -33,19 +33,40 @@
       "luxury_suite"
     ],
     "promptTokens": [
-      "luxury penthouse suite",
-      "velvet chaise lounge",
+      "1girl",
+      "solo",
       "reclining",
-      "crossed legs",
       "holding wine glass",
-      "seductive smile",
-      "night skyline window",
-      "warm wall sconces",
-      "three-quarter view",
-      "indoors"
+      "wine glass",
+      "looking away",
+      "smirk",
+      "relaxed",
+      "night",
+      "indoors",
+      "penthouse",
+      "city lights",
+      "skyline",
+      "bokeh",
+      "window",
+      "sofa",
+      "marble table",
+      "decanter",
+      "brass lamp",
+      "warm indoor light",
+      "cool neon glow",
+      "sophisticated",
+      "moody",
+      "candid",
+      "shallow depth of field",
+      "cinematic",
+      "high contrast",
+      "quiet luxury",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Reclining effortlessly on a deep velvet chaise lounge overlooking a glittering night skyline, Kafka swirls a stemmed glass of red wine between slender fingers. Warm golden sconces gleam across her crimson velvet bustier corset, suspender straps, and sheer mesh thigh-highs as she watches the viewer with an unhurried, knowing smile.",
-    "animaCaption": "Reclining on a velvet chaise overlooking the night skyline, she swirls a wine glass with a knowing smile.",
+    "promptProse": "She reclines poised sideways against the curved backrest of the plush lounge sofa, gently swirling a slender stemmed wine glass between two fingertips while gazing off with an amused smile toward the shimmering horizon. High above, tall dark glass window mullions frame a deep midnight skyline scattered with hazy turquoise and rose light bokeh. Down at the lower left, a polished dark marble side table supports a weighted glass wine decanter catching thin neon reflections. At the lower right, a brushed brass floor lamp stands squarely beside the sofa corner, casting warm amber highlights over soft cushions. Cool electric skyline blues balance warm indoor lamplight in a sleek candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman reclines gracefully on a plush dark sofa inside a high-rise suite at night, gently swirling a wine glass by its stem while glancing knowingly toward the city lights outside. Overhead, tall dark window frames reveal soft midnight skyline bokeh. Below, a glass decanter rests on a dark marble side table opposite the glowing base of a brass floor lamp. Cool blue city glow contrasts warm amber room light in a moody candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "velvet corset",
@@ -57,6 +78,41 @@
     "nsfwProse": "Ribbon-laced crimson velvet, matching silk briefs, and sculpted suspender straps accentuate her curves across the dark sofa.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "floor-to-ceiling glass frame overlooking distant bokeh city skyline",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark marble side table holding a crystalline wine decanter",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft glowing brass floor lamp angled neatly beside the armrest",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

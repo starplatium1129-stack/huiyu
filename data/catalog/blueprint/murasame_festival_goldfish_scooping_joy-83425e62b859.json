@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_festival_goldfish_scooping_joy",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1123,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "蹲在木质水池摊前双手稳握纸网小心追逐红金鱼，眉头微蹙满脸认真执着",
     "camera": "elevated close-environmental framing, glowing crimson lantern light",
@@ -76,28 +76,28 @@
       {
         "caption": "cypress goldfish scooping trough filled with darting fish",
         "bbox": [
-          0.54,
-          0.12,
-          0.98,
-          0.88
+          0.57,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "overhead row of glowing crimson paper lanterns",
         "bbox": [
-          0,
-          0,
-          0.28,
-          1
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "thin paper scoop hovering over rippling water",
         "bbox": [
-          0.52,
-          0.44,
-          0.66,
-          0.6
+          0.16,
+          0.62,
+          0.55,
+          0.99
         ]
       }
     ]

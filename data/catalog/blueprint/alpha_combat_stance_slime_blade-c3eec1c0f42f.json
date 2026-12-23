@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_combat_stance_slime_blade",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2469,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alpha_combat_stance_slime_blade",
     "characterId": "alpha_shadow",
@@ -12,82 +12,95 @@
     "title": "阿尔法 · 晨光窗台的静谧时刻",
     "category": "日常温情",
     "description": "阳光洒满的高层套房窗边，她坐在铺着浅色靠垫的宽大飘窗上，侧头望向薄纱窗帘外微亮的城市天际线。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "晨光通透的落地窗与白纱窗帘套房",
     "action": "坐在飘窗软垫上，侧头静望窗外晨光与城市天际",
     "timeOfDay": "morning",
     "lighting": "明亮清透的清晨阳光透过薄纱帘，在地毯与木地板上留下柔和光影",
-    "camera": "略高角度四分之三宽幅取景，薄纱微风轻拂形成自然前景",
+    "camera": "竖构图居中偏低侧拍，白纱窗帘与高层天际晨光沿纵向自然舒展",
     "mood": "柔和、清澈而宁静",
-    "promptProse": "She perches quietly on the wide upholstered window seat beside tall floor-to-ceiling panes, looking out through billowing sheer white curtains toward the morning sky. A small white porcelain teacup rests on a round oak side table beside an open hardcover book and a slender glass vase holding two eucalyptus stems. Subtle lived-in details include a folded soft blanket across the cushion corner, a brass reading lamp, and a sleek wooden bookmark. To the left, soft cream drapery catches warm backlight; to the right, plush neutral carpet leads past a carved armchair into a bright sunlit suite interior. Diffused golden daylight contrasts gently with cool window glass reflections as breeze stirs the sheer fabric, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits poised atop a padded bay-window bench with hands folded calmly beside her lap, turning her quiet profile off-camera toward radiant morning light over the city skyline. High above, tall sheer white curtains billow gently as bright sunrise washes cleanly across the serene upper window expanse. Clean dark window mullions frame distant misty skyscrapers along the left, while textured cream cushions soften the calm right edge. Along the bottom foreground, smooth light-oak window decking glows warmly beneath delicate striped morning shadows. Warm amber morning rays contrast crisply against cool cerulean skyline haze in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "perching on window seat",
-      "looking out window",
-      "off-camera gaze",
-      "tall glass window",
-      "sheer white curtains",
-      "porcelain teacup",
-      "round oak table",
-      "open hardcover book",
-      "glass vase",
-      "eucalyptus stems",
-      "soft blanket",
-      "brass reading lamp",
-      "wooden bookmark",
-      "plush carpet",
-      "carved armchair",
-      "sunlit suite",
-      "morning sky",
-      "warm backlight",
-      "cool glass reflection",
-      "diffused daylight",
-      "billowing fabric",
-      "soft shadow",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "serene interior"
+      "high-rise suite",
+      "bay window",
+      "morning sunlight",
+      "seated",
+      "folded hands",
+      "side profile",
+      "off-camera gaze",
+      "sheer white curtain",
+      "city skyline",
+      "cream cushion",
+      "light-oak deck",
+      "sunbeams",
+      "window mullions",
+      "cerulean haze",
+      "warm sunrise",
+      "calm serenity",
+      "airy interior",
+      "minimal elegance",
+      "quiet dawn",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "clean geometry",
+      "warm-cool contrast",
+      "bright morning",
+      "soft shadows",
+      "tranquil poise",
+      "modern room",
+      "cinematic morning"
     ],
     "negativeTokens": [],
-    "animaCaption": "She perches on a wide upholstered window seat beside tall panes, looking out through sheer white curtains toward morning light. A porcelain teacup sits on a round oak table beside an open book and a vase with eucalyptus stems. A folded soft blanket, brass lamp, and wooden bookmark add quiet everyday texture. Cream drapery glows on the left, while neutral carpet leads toward an armchair inside on the right. Warm backlight contrasts with cool glass reflections as breeze ripples the curtains, captured in an elevated three-quarter wide shot.",
+    "animaCaption": "A serene morning vertical portrait places her seated comfortably on a cushioned bay window overlooking a pale sunlit city skyline. With hands resting calmly near her lap, she gazes sideways off-camera into crisp gentle early sunlight. Tall billowing sheer white curtains catch crisp golden morning warmth overhead while clean dark-framed window glass spans the left. Warm light-oak window decking and soft cream cushions anchor the lower edge beneath fresh golden morning rays and bright shallow focus.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.24,
-      0.84,
-      0.56
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "round oak side table with teacup and open book",
+        "caption": "billowing sheer white curtain panels catching crisp golden morning light",
         "bbox": [
-          0.54,
-          0.58,
-          0.86,
-          0.82
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "billowing sheer white curtains glowing in morning light",
+        "caption": "tall floor-to-ceiling window frame overlooking distant pale skyline",
         "bbox": [
-          0.09,
-          0.04,
-          0.72,
-          0.26
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "glass vase with fresh eucalyptus stems",
+        "caption": "soft cream bouclé bay-window cushion resting neatly against glass",
         "bbox": [
-          0.36,
-          0.64,
-          0.58,
-          0.76
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm light-oak bay-window deck washed cleanly by soft sunbeams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

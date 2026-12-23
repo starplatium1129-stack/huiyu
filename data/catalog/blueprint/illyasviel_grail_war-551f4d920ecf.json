@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_grail_war",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 160,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "illyasviel_grail_war",
-    "title": "伊莉雅丝菲尔 · 圣杯战争",
+    "title": "伊莉雅丝菲尔 · 冬木夜幕余烬",
     "category": "现代魔术",
     "characterId": "illyasviel_von_einzbern",
     "description": "烈火燃烧的废墟战场上，娇小的伊莉雅傲然端坐在庞大如巨山的狂战士（Berserker）肩头，狂风肆虐吹乱她的银白长发。她俯视着战场发出银铃般清脆的笑声——「Berserker，把阻挡在大哥哥面前的敌对从者全部碾碎！这就是爱因兹贝伦的力量！」",
-    "location": "冬木市燃烧的街道废墟",
-    "action": "端坐在Berserker肩头向前发令",
+    "location": "冬木市火光映照的石阶废墟",
+    "action": "屈膝坐在高处断裂石台边缘，双手交叠轻按膝前，侧脸冷峻望向远处烟火弥漫的街巷",
     "timeOfDay": "夜晚",
     "lighting": "战火与月色",
-    "camera": "wide shot, low angle",
+    "camera": "微仰角宽画幅侧面取景，飘散火星虚化，浅景深",
     "mood": "压迫反转",
     "sceneTags": [
       "night",
@@ -28,25 +28,46 @@
       "two_characters",
       "low_angle"
     ],
-    "promptProse": "Illyasviel, her long white hair spilling over a fur-trimmed purple coat, points ahead from Berserker's shoulder. The wild-haired giant carries her high above the ground, his massive chest and thick forearms outlined against the fires. A low, wide view holds them both from the girl's pointing hand down to his feet on the broken paving.",
+    "promptProse": "She sits composed atop a raised slab of cracked concrete rubble, clasping her fingers gently over her lap while directing a calm sideways glance across the ruined intersection. Chipped asphalt, fallen masonry blocks, and curled iron rods clutter the shadowed street below her ledge. Distant streetlamps flicker softly amidst drifting plumes of gray smoke and rising sparks along battered building facades. Dense night clouds glow muted orange above the dark urban skyline stretching toward the river. Warm smoldering firelight cuts against icy midnight blue shadows in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "berserker",
-      "shoulder ride",
-      "pointing",
-      "ruins",
-      "firelight",
-      "moonlight",
+      "solo",
+      "horizontal composition",
       "wide shot",
-      "from below",
-      "broken paving"
+      "low angle",
+      "sitting",
+      "perched",
+      "hands clasped",
+      "looking away",
+      "side profile",
+      "calm expression",
+      "composed posture",
+      "concrete rubble",
+      "broken asphalt",
+      "brick facade",
+      "iron streetlamp",
+      "rising sparks",
+      "drifting ash",
+      "gray smoke",
+      "ruined street",
+      "urban night",
+      "glowing clouds",
+      "amber glow",
+      "midnight blue",
+      "warm cool contrast",
+      "dramatic lighting",
+      "moody atmosphere",
+      "cinematic",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "injuries",
       "cropped berserker"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "winter_coat",
     "coverageTags": [
       "iconic"
@@ -57,6 +78,41 @@
     "characterTokens": [
       "berserker"
     ],
-    "animaCaption": "White-haired Illyasviel points from one shoulder of Berserker, a towering, broad-chested giant with wild charcoal hair and thick forearms. His feet brace against the broken paving below her."
+    "animaCaption": "Seated calmly upon a raised concrete block amid urban rubble, she folds her hands softly on her lap and looks sideways toward the distant hazy street intersection. Broken pavement and drifting ash cover the empty roadway beneath scarred brick storefronts and iron lamps. Warm sparks drift upward slowly through smoky air while muted blue darkness settles between narrow alleys. Glowing amber embers balance cold night shadows cleanly in a wide horizontal composition with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering iron streetlamp",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "cracked masonry rubble",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "smoky night skyline",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

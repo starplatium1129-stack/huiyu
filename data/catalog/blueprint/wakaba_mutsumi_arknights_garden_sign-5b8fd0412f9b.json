@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_garden_sign",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2975,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_garden_sign",
     "characterId": "wakaba_mutsumi_arknights",
@@ -80,28 +80,28 @@
       {
         "caption": "terracotta planter",
         "bbox": [
-          0.56,
-          0.44,
-          0.88,
-          0.72
+          0.61,
+          0.6,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wooden sign",
         "bbox": [
-          0.46,
-          0.48,
-          0.62,
-          0.6
+          0.22,
+          0.6,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "watering can",
         "bbox": [
-          0.48,
-          0.72,
-          0.8,
-          0.94
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3431,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "amau_ako_lingerie_whisper",
     "characterId": "amau_ako",
-    "title": "天雨亚子 · 办公室折叠床前的疲惫抱怨",
+    "title": "天雨亚子 · 执勤起居室的短暂休憩",
     "category": "私密内衣",
-    "action": "刚刚脱下正装外套换上吊带睡衣，赤足坐在沙发上揉着酸痛的脚踝，颈间的项圈式细带格外显眼，微撅着嘴向老师抱怨繁重的工作",
+    "action": "坐在宽大沙发边缘，双手轻轻托住搁在茶几边的水杯歇息，微微偏头望着角落文件架轻轻叹息",
     "location": "格黑娜风纪委员会本部的值班起居套间",
     "timeOfDay": "凌晨",
     "lighting": "办公室内仅留一盏绿罩复古台灯与走廊漏入的幽暗微光，投下长长的影子",
-    "camera": "生活化近景平视，捕捉摘下严肃面具后、只在信任之人面前流露的小任性",
+    "camera": "竖幅平视偏低构图，浅景深虚化百叶窗与堆叠文档，微暖台灯光与凌晨冷蓝窗光相衬",
     "mood": "傲娇疲惫、小声抱怨、难以掩饰的依赖感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "处理完最后一份违规违纪处分报告，格黑娜风纪委员会的值班室终于归于寂静。亚子褪去平日严苛的制服，换上一件午夜深蓝丝绒吊带短裙，颈上仍保留着标志性的皮质项圈细带。她揉着穿高跟鞋站了一整天的酸痛小腿，看见老师走进来，脸颊泛红地鼓起腮帮——「真是的……老师！为什么您总是要挑这种时候过来视察？……不过，如果您能帮我倒杯水的话，我倒是不介意让您坐在这儿陪我一会儿。」",
     "outfitId": "midnight_velvet_keyhole_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,76 @@
       "exhausted_tsundere"
     ],
     "promptTokens": [
-      "horns",
-      "halo",
-      "choker",
-      "blue velvet slip dress",
-      "rubbing ankle",
-      "couch",
-      "pouting blush",
-      "cyan hair",
-      "midnight",
-      "desk lamp",
-      "glow",
-      "dim lighting"
+      "1girl",
+      "solo",
+      "seated",
+      "leather sofa",
+      "water glass",
+      "looking away",
+      "tired sigh",
+      "office lounge",
+      "venetian blinds",
+      "predawn light",
+      "paper folders",
+      "steel thermos",
+      "mahogany table",
+      "warm desk lamp",
+      "cool blue glow",
+      "quiet break",
+      "late night",
+      "relaxed pose",
+      "subtle emotion",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed textures",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful pause",
+      "balanced tone"
     ],
     "negativeTokens": [],
-    "promptProse": "Ako Amau unwinding late at night inside the Prefect Team office after hours of paperwork. She wears a midnight-blue velvet cutout slip dress paired with her signature leather choker collar. Perched on a leather couch rubbing a sore ankle with bare feet on the rug, her demonic horns catch the desk lamp light as she pouts with flustered, tsundere exhaustion at the viewer.",
-    "animaCaption": "Ako Amau unwinding late at night inside the Prefect Team office after hours of paperwork. She wears a midnight-blue velvet cutout slip dress paired with her signature leather choker collar.",
+    "promptProse": "She sits relaxed near the cushioned edge of a leather sofa, cupping a cool glass of water resting steadily on her knee with both hands while turning her tired face aside with a faint sigh toward the quiet office corner. Overhead, recessed office ceiling panels glow dimly beside half-drawn window blinds showing pale blue predawn darkness. Along the bottom-left corner, a neat stack of bound paper folders rests squarely atop a dark mahogany table. At the bottom-right corner, a brushed steel thermos sits upright calmly beside the sofa arm. Muted amber desk lamp light counters crisp cool predawn blue shadows in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits comfortably along the edge of a soft dark sofa, resting a clear glass of water securely between both hands on her lap while looking aside with a weary gentle sigh. High overhead, dim ceiling recesses meet cool blue light leaking through venetian blinds. Stacked office folders sit neatly on the bottom-left corner opposite an upright steel thermos on the bottom-right. Warm late-night desk light balances chilly dawn window tones in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "half-drawn aluminum window blind",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly stacked paper folder",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "brushed steel thermos flask",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

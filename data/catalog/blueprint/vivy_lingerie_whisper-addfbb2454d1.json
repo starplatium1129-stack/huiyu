@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "vivy_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3356,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vivy_lingerie_whisper",
     "characterId": "vivy",
     "title": "Vivy · 巡演后台的音符静思",
     "category": "私密内衣",
-    "action": "端坐在简洁金属梳妆凳上，一手轻按心口位置，视线偏往镜台旁缓缓起伏的淡蓝全息音律波形",
+    "action": "端坐在简洁金属梳妆凳上，一手轻按心口位置，视线偏往镜台旁缓缓起伏的淡蓝全息音律波形。",
     "location": "近未来主题公园巨蛋后台更衣室，发光梳妆镜、全息音符波形发生器",
     "timeOfDay": "百年巡演终幕后台",
     "lighting": "全息青蓝光波与环形梳妆灯的柔和暖白光交织出梦幻舞台后台感",
-    "camera": "略高角度四分之三广角取景，细腻科技感浅景深",
+    "camera": "竖构图略高斜侧近景，细腻科技感浅景深突出全息波形光影",
     "mood": "纯净、震颤、梦幻、安宁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "百年巡演落幕后的近未来巨蛋后台，她安静坐在梳妆圆凳上，轻按胸前微光，静望漂浮的淡蓝音律波形。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,35 +39,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting upright",
-      "vanity stool",
-      "hand on chest",
+      "1girl",
+      "solo",
+      "seated",
+      "metal vanity stool",
+      "hand over heart",
       "looking to the side",
-      "backstage room",
-      "holographic soundwaves",
-      "cyan holograms",
-      "illuminated mirror",
-      "vanity counter",
-      "crystal vase",
-      "white rose",
-      "glass carafe",
-      "folded linen cloth",
-      "musical score sheets",
-      "coiled headset",
-      "metal tray",
-      "acoustic panels",
-      "glass partition",
-      "dim corridor",
-      "warm pearl lighting",
-      "floating particles",
-      "futuristic interior",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "serene contemplative gaze",
+      "futuristic dressing room",
+      "holographic waveform",
+      "cyan glowing projection",
+      "illuminated vanity mirror",
+      "curved composite panels",
+      "recessed led strips",
+      "pale gray resin floor",
+      "minimalist sci fi",
+      "cool cyan highlights",
+      "soft white vanity glow",
+      "clean modern interior",
+      "quiet backstage pause",
+      "delicate reflections",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "smooth light bokeh",
+      "futuristic calm",
+      "sleek geometry",
+      "crisp clarity"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits upright on a padded brushed-steel vanity stool inside a quiet backstage suite, resting one hand gently over her heart while looking off to the side at glowing cyan soundwave holograms drifting above the console. A sleek illuminated vanity counter holds a clear crystal vase holding a single white rose, an ornate glass carafe, and a neatly folded linen cloth. A scattered sheet of handwritten musical scores, a compact headset resting coiled near the mirror rim, and a small aluminum tray clutter the polished edge. Softly glowing halo mirror lights anchor the left wall beside acoustic paneling, while translucent glass partition walls reveal dimmed auditorium corridors across the right background. Warm pearl vanity lights balance shimmering cyan holographic ripples as faint particles float past in a slightly elevated three-quarter view, candid wide shot, depth of field.",
-    "animaCaption": "She sits on a steel vanity stool backstage, resting a hand over her heart while looking aside at cyan holograms. An illuminated counter holds a crystal vase with one white rose, a glass carafe, and a folded linen cloth. Musical score sheets, a coiled headset, and a small metal tray clutter the mirror edge. Glowing vanity lights line the left wall, while glass partitions show dim corridors across the right background. Warm pearl light meets shimmering cyan ripples as particles drift in a slightly elevated three-quarter view, candid wide shot.",
+    "promptProse": "She sits poised on a minimalist brushed-metal vanity stool inside the futuristic dome dressing room, resting one hand lightly near her heart while turning her serene gaze sideways toward a softly pulsing cyan holographic waveform rising beside the mirror. High above, smooth white curved composite panels meet glowing linear recessed LED strips brightening the clean quiet backstage room. Along the right flank, translucent floating musical wave projections ripple delicately beside a sleek illuminated vanity mirror frame. Across the lower edge, seamless matte pale-gray resin flooring reflects faint icy cyan glow cleanly around the minimalist metal stool base. Cool luminous holographic cyan balances warm subtle vanity edge lighting, shot from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seated gracefully on a sleek metal stool inside a futuristic concert dressing room, she rests one hand gently over her heart watching a pulsing cyan holographic sound wave beside the mirror. Smooth curved white panels glow under clean linear lighting high overhead. To the right, floating translucent waveform light shimmers cleanly over pale resin flooring below. Cool digital cyan balances soft white vanity light in a slightly elevated vertical candid shot with clean bokeh and shallow depth of field.",
     "nsfwTokens": [
       "cyan bodysuit",
       "sheer bodysuit",
@@ -79,37 +84,46 @@
     "nsfwProse": "She wears a futuristic crystalline-cyan sheer lace and mesh teddy bodysuit traced along the waist with glowing fiber-optic soundwave piping.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.25,
+      0.19,
+      0.06,
       0.87,
-      0.72
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Glowing vanity mirror counter with white rose in crystal vase",
+        "caption": "curved white composite backstage ceiling lit by sleek linear strips",
         "bbox": [
-          0.22,
+          0.01,
           0.03,
-          0.8,
-          0.25
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Floating cyan holographic soundwave ribbons in mid-air",
+        "caption": "translucent pulsing cyan holographic musical waveform beside mirror",
         "bbox": [
-          0.14,
-          0.73,
-          0.48,
-          0.94
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "Glass partition revealing softly lit backstage corridor",
+        "caption": "sleek illuminated vanity mirror edge reflecting faint cool glow",
         "bbox": [
-          0.52,
-          0.75,
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "seamless matte gray resin floor reflecting soft cyan light",
+        "bbox": [
           0.88,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

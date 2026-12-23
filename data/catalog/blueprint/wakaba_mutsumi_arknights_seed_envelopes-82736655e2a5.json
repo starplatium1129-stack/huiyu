@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_seed_envelopes",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2968,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_seed_envelopes",
     "characterId": "wakaba_mutsumi_arknights",
@@ -80,28 +80,28 @@
       {
         "caption": "paper seed envelopes",
         "bbox": [
-          0.62,
-          0.34,
-          0.9,
-          0.72
+          0.84,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "glass seed jars",
         "bbox": [
-          0.44,
-          0.74,
-          0.7,
-          0.92
+          0.51,
+          0.64,
+          0.82,
+          0.99
         ]
       },
       {
         "caption": "botanical sketchbook",
         "bbox": [
-          0.56,
-          0.08,
-          0.84,
-          0.3
+          0.51,
+          0.01,
+          0.82,
+          0.26
         ]
       }
     ]

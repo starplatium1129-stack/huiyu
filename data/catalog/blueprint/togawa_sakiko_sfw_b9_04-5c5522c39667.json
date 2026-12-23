@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1751,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_04",
     "title": "丰川祥子 · 后台钢琴旁的静夜旋律",
@@ -84,7 +84,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "polished black grand piano with sheet music and white roses",
+        "caption": "polished black grand piano with sheet music",
         "bbox": [
           0.34,
           0.52,
@@ -102,7 +102,7 @@
         ]
       },
       {
-        "caption": "shadowed paneling and slightly ajar backstage corridor door",
+        "caption": "shadowed paneling",
         "bbox": [
           0.12,
           0.72,

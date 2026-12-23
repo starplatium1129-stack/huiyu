@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_intimate_motorcycle_stargazing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2023,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "characterId": "chen_qianyu",
     "outfitId": "trail_windbreaker",
@@ -12,36 +12,87 @@
     "title": "陈千语 · 荒原星空下的机车并肩",
     "category": "私密温存",
     "description": "在塔卫二寂静无垠的高原绝壁边，重型全地形机车的车灯照亮了脚下嶙峋的岩石。千语脱下防风外套披在对方肩上，两人并排坐在宽阔的车座上仰望浩瀚的异星双月。冷冽的夜风被彼此的体温阻隔，千语转过脸，目光中盛满了无声的守护。",
-    "recommendedSize": "832x1216",
-    "location": "alien plateau cliff under twin moons",
-    "action": "冷冽的夜风被彼此的体温阻隔，千语转过脸，目光中盛满了无声的守护",
+    "recommendedSize": "1536x960",
+    "location": "双月悬空的静谧异星高原悬崖",
+    "action": "她与身旁同伴并肩靠坐在停稳的哑光黑色机车座椅与岩石边缘，一手轻扶冰冷车把，微转过脸颊，眼神温柔坚定地望向身旁的同伴与满天星河。",
     "timeOfDay": "night",
     "lighting": "异星荒原断崖双月银白月华与机车前大灯锐芒",
-    "camera": "full_body",
+    "camera": "宽幅横向星空夜景，人物居于画面左侧，右侧铺展停靠的流线机车轮廓、辽阔高原悬崖与悬于天际的双月星穹，浅景深诗意辽阔。",
     "mood": "温存与独处",
-    "promptProse": "Qianyu sits toward the handlebars, her long dark hair, red ribbons and dragon tail silhouetted against two alien moons. Beside her on the motorcycle seat, the short silver-haired Endministrator wears Qianyu's teal windbreaker draped over a dark outfit. The headlamp illuminates the stones below their boots.",
+    "promptProse": "She leans softly beside a companion against the curved edge of a parked matte motorcycle on the rocky cliff plateau, resting one steady hand near the dark handlebar while turning her serene gaze sideways with quiet devotion. Coarse basalt gravel crunches beneath the wide rubber tires resting solidly along the high stony ridge. Beyond the cliff drop, vast misty plains stretch silently beneath twin pale moons suspended above distant jagged peaks. Cool starlight dusts the sculpted metal fuel tank and glints faintly along the chrome exhaust pipe. Cool indigo starlight contrasts against the warm ember glow of the motorcycle's dim amber parking bulb, framed candidly wide with a shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "motorcycle",
-      "sitting",
-      "cliff",
-      "alien plateau",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "leaning together",
+      "resting on handlebar",
+      "looking sideways",
+      "gentle gaze",
+      "quiet intimacy",
+      "parked motorcycle",
+      "rocky plateau",
+      "cliff edge",
       "twin moons",
-      "night sky",
-      "stars",
-      "headlight beam",
-      "bright moonlight",
-      "volumetric light",
-      "looking at another",
-      "three-quarter view",
-      "full body"
+      "starry sky",
+      "distant valley",
+      "basalt gravel",
+      "chrome exhaust",
+      "night",
+      "open highland",
+      "cool starlight",
+      "warm amber lamp",
+      "subtle contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "metallic sheen",
+      "stone texture",
+      "natural grain",
+      "vast atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated beside the silver-haired Endministrator draped in her windbreaker on the cliffside motorcycle, she turns toward them with quiet devotion. Twin moons silver the plateau while the headlamp lights the rocks below.",
+    "animaCaption": "In a wide horizontal night photograph, she sits close beside a companion leaning lightly on a parked touring motorcycle atop a remote rocky plateau, keeping one hand calm on the handlebar while looking gently sideways away from frame. The matte frame and wide tires stand firmly against rugged highland stone overlooking misty valleys below. Twin luminous moons hang cleanly inside a starry indigo expanse stretching above shadowed mountain silhouettes. Cool celestial moonlight balances subtle warm glow from the dim amber parking lamp, ending in a softly blurred background.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "sculpted matte motorcycle tire planted firmly on rough basalt gravel",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing small amber parking lamp shining softly near chrome mirror",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "twin pale moons floating cleanly above jagged dark mountain peaks",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

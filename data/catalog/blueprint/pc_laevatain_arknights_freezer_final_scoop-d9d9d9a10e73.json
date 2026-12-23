@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_laevatain_arknights_freezer_final_scoop",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3926,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_laevatain_arknights_freezer_final_scoop",
     "characterId": "laevatain_arknights",
@@ -78,28 +78,28 @@
       {
         "caption": "frosty paper ice cream pint held with silver spoon",
         "bbox": [
-          0.48,
-          0.42,
-          0.68,
-          0.58
+          0.58,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "ajar galley refrigerator casting cool cyan light",
         "bbox": [
-          0.06,
-          0.66,
-          0.72,
-          0.98
+          0.18,
+          0.62,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "cushioned lounge chair inside dim communal cabin",
         "bbox": [
-          0.36,
-          0.08,
-          0.96,
-          0.64
+          0.58,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

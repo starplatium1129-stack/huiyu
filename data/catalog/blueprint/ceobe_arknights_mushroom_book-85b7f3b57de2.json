@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_mushroom_book",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3057,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ceobe_arknights_mushroom_book",
     "characterId": "ceobe_arknights",
@@ -16,7 +16,7 @@
     "action": "趴伏在阅览桌前瞪圆眼睛翻看蘑菇图鉴，指尖惊喜指着彩色插画",
     "timeOfDay": "上午",
     "lighting": "书架柔光",
-    "camera": "diagonal table view capturing tall sunny shelves and open picture book",
+    "camera": "竖构图平视略俯，左置人物右留阳光木窗与书架层次",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -25,40 +25,41 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "Inside a sunlit wooden library during bright morning hours, she perches eagerly forward on a wide chair across from a giant open encyclopedia filled with colorful wild mushroom paintings. Her fingertips point enthusiastically right onto a spotted red illustration as her bright sparkling eyes stay glued happily to the thick printed page. Stacked reference volumes, a small wooden bookmark, and scattered color pencils clutter the warm oak desktop comfortably beside her elbows. Tall windows between towering bookshelves wash crisp beams of morning sun across dark floor planks and floating paper dust. Cheerful curiosity radiates cleanly through the bright scholarly corner, turning quiet reading into a spirited treasure hunt.",
-    "animaCaption": "In a bright wooden library by morning, she leans eagerly over a wide reading table flipping through an oversized picture encyclopedia of mushrooms. Her fingertip taps excitedly on a colorful illustration while her bright curious gaze stays glued to the page. Tall stacked volumes, wooden bookmarks, and scattered pencils rest casually along the sunlit oak desk. Sunbeams pour through high windows between dark towering bookshelves, lighting dust motes in the warm air. Lively curiosity and bright amber tones give the fantasy reading room cheerful charm.",
+    "promptProse": "Leaning her forearms flat across the sunlit oak reading table, she points one excited fingertip squarely onto a vivid mushroom illustration inside an open field guide, her wide delighted eyes locked downward on the colorful drawing. Upper framing shows warm sunlit library beams illuminating floating dust specks beneath high pale cream plaster. Mid-right beside the tall arched window, golden mid-morning sun pours warmly across wooden reading shelves. Lower-right, a small linen bookmark cord curls neatly beside a compact wooden magnifying glass resting firmly flat. Soft bottom framing displays thick cream textured paper margins over glowing oak grain; warm daylight meets cool shelf shade under shallow depth of field.",
+    "animaCaption": "Leaning enthusiastically across a sunny oak library desk, she points happily at a mushroom illustration inside an open guide. Her wide curious eyes gleam with excitement fixed downward toward the colorful botanical plate. Above her glow timber ceiling beams floating quietly with warm specks of morning dust. To her right gleam sunlit shelves and a magnifying glass resting cleanly above textured paper pages along the bottom. Warm mid-morning sunlight contrasts gently with cool indoor wood shade in a lively vertical frame with shallow depth of field.",
     "promptTokens": [
-      "sunlit wooden library",
-      "bright morning light",
-      "wide oak reading table",
-      "leaning eagerly pose",
-      "oversized mushroom book",
-      "colorful fungi illustrations",
-      "pointing at page",
-      "bright curious eyes",
-      "off-camera downward gaze",
-      "stacked reference books",
-      "wooden bookmark",
-      "scattered pencils",
-      "towering dark bookshelves",
-      "tall arched windows",
-      "crisp morning sunbeams",
-      "floating dust motes",
-      "diagonal table angle",
-      "cheerful treasure hunt",
-      "warm amber wood tones",
-      "spirited reading mood",
-      "detailed printed pages",
-      "rich shadow depth",
-      "fantasy library",
-      "natural bounce glow",
-      "cozy scholarly clutter",
-      "tactile paper grain",
-      "airy daylight room",
-      "solo composition"
+      "1girl",
+      "solo",
+      "leaning on table",
+      "reading",
+      "pointing",
+      "open book",
+      "mushroom illustration",
+      "looking down",
+      "excited",
+      "wide eyes",
+      "library",
+      "morning",
+      "sunlight",
+      "oak desk",
+      "bookshelf",
+      "magnifying glass",
+      "dust motes",
+      "warm daylight",
+      "cool shade",
+      "cheerful",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "detailed"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +67,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.86,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open mushroom encyclopedia",
+        "caption": "warm sunlit timber library beam crossed by floating morning dust",
         "bbox": [
-          0.6,
-          0.36,
-          0.9,
-          0.76
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall sunlit window",
+        "caption": "tall wooden library bookshelf illuminated by bright morning sunlight",
         "bbox": [
-          0.08,
+          0.21,
           0.72,
-          0.58,
-          0.96
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "stacked reference books",
+        "caption": "compact brass-rimmed magnifying glass resting flat on oak timber",
         "bbox": [
-          0.5,
-          0.08,
-          0.84,
-          0.28
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "thick cream botanical guide page spread cleanly across glowing wood",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

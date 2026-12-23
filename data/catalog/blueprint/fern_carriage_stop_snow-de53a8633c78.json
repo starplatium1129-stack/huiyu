@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_carriage_stop_snow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 125,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fern_carriage_stop_snow",
     "title": "菲伦 · 雪中驿站的温热汤罐",
@@ -17,7 +17,7 @@
     "action": "安静坐于木质长凳上，双手拢着冒热气的陶罐望向檐外飘雪。",
     "timeOfDay": "day",
     "lighting": "驿站门灯暖黄光芒映照飞雪，与外面冷蓝雪原形成柔和暖意。",
-    "camera": "略低角度四分之三广角抓拍，马车与雪松隐入风雪远景。",
+    "camera": "竖构图偏右平拍，人物安坐右侧木质长凳，左侧留出雪景屋檐与飘雪层次，底部雪地虚化",
     "mood": "沉静、温馨、冬日旅途中的片刻慰藉。",
     "sceneTags": [
       "carriage_stop",
@@ -34,71 +34,83 @@
       "warm_lantern",
       "medium_shot"
     ],
-    "promptProse": "She sits composed on a thick timber bench beneath the eaves of a snowy waystation, cradling a steaming earthenware soup pot with both hands while looking out at drifting winter flakes. On the weathered plank seat beside her rest a wooden ladle, a folded linen cloth, and a dark travel pack dusted with fresh powder. Realistic winter travel details gather close by, including wet damp prints melting near the porch step, hanging icicles along the shingle rim, and wisps of fragrant steam curling upward. To the left sits a flickering wrought-iron porch lantern warming piled firewood, while snow-covered evergreen pines and a halted wooden carriage fade into white flurry across the background right. Golden lantern glow clashes warmly against blue snow shadows as wind swirls loose snowflakes across the eaves, captured in a low-angle three-quarter view, candid shot with atmospheric depth of field.",
+    "promptProse": "She sits quietly on a sturdy weathered wooden bench beneath the eaves, cupping both palms securely around a steaming clay soup pot resting in her lap while gazing peacefully out toward falling snow. Above her, frosted timber rafters and heavy slate roof tiles carry soft white drifts glowing subtly beneath pale overcast winter sky. To the left, drifting snowflakes tumble past a warm brass post lantern suspended beside snow-dusted evergreen boughs. Below, compacted snowy gravel borders dark wet timber porch boards near a pair of neatly rested wooden crates. Warm amber lantern glow contrasts crisply against icy pale-blue snowfall in a candid vertical off-center angle with shallow depth of field.",
     "promptTokens": [
-      "snowy waystation",
-      "timber bench",
-      "sitting calmly",
-      "looking out at snow",
-      "earthenware soup pot",
-      "rising soup steam",
-      "wooden ladle",
-      "folded linen cloth",
-      "travel pack",
-      "hanging icicles",
-      "melting porch water",
-      "stacked firewood",
-      "iron porch lantern",
-      "snow-covered pines",
-      "wooden carriage",
-      "drifting snowflakes",
-      "golden lantern glow",
-      "cool blue snow shadows",
-      "winter travel mood",
-      "fantasy roadside",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "cozy warmth",
-      "warm cool contrast",
-      "natural wood grain",
-      "soft snowfall"
+      "1girl",
+      "solo",
+      "sitting",
+      "holding clay pot",
+      "cupping hands",
+      "looking away",
+      "off-camera gaze",
+      "calm expression",
+      "winter",
+      "snowing",
+      "wooden waystation",
+      "wooden bench",
+      "steaming pot",
+      "clay pot",
+      "timber eaves",
+      "slate roof",
+      "brass lantern",
+      "evergreen bough",
+      "porch boards",
+      "snow drift",
+      "warm amber glow",
+      "icy blue snow",
+      "warm-cool contrast",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She sits calmly on a timber bench beneath snowy waystation eaves, holding a warm soup pot while watching drifting snow. A wooden ladle, a folded linen cloth, and a powder-dusted travel pack sit cleanly beside her. Wet porch prints, hanging icicles, and warm soup steam lend crisp authentic winter realism. A glowing iron lantern warms stacked firewood left, while snow-covered pines and a wooden carriage fade right. Golden lantern warmth balances cool blue snow shadows in swirling flakes, shot in a low-angle candid wide angle.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "A quiet young woman sits on a wooden bench beneath a snowy inn roof, cupping both hands firmly around a steaming clay soup pot while gazing calmly out at falling snow. Frosted timber rafters and white roof drifts hang overhead. A warm brass lantern hangs on the left beside drifting snow over damp porch boards and packed snow below. Warm amber lantern light contrasts crisply with icy blue winter air in a candid vertical angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.17,
-      0.27,
-      0.88,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "flickering wrought-iron porch lantern warming stacked firewood",
+        "caption": "frosted timber roof eaves heavy with freshly fallen winter snow",
         "bbox": [
-          0.24,
-          0.04,
-          0.62,
-          0.22
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "halted wooden carriage parked softly amidst snowy pines",
+        "caption": "warm hanging brass lantern glowing faintly against falling snow",
         "bbox": [
-          0.34,
+          0.21,
+          0.01,
           0.64,
-          0.68,
-          0.92
+          0.28
         ]
       },
       {
-        "caption": "folded linen cloth and wooden ladle resting on timber bench",
+        "caption": "snow-dusted wooden post flanking blurred winter pine foliage",
         "bbox": [
-          0.64,
-          0.58,
-          0.8,
-          0.78
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "damp wooden porch planks meeting compacted snow-covered gravel",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_stream_barefoot_water_ripple",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2631,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "faln_stream_barefoot_water_ripple",
     "characterId": "faln_touden",
@@ -79,27 +79,27 @@
         "caption": "crystal-clear stream with expanding water ripples",
         "bbox": [
           0.6,
-          0.02,
-          0.99,
-          0.98
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glowing turquoise moss covering limestone cavern bank",
         "bbox": [
-          0.26,
-          0.68,
-          0.72,
-          0.98
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "damp arched cavern stalactites overhead",
         "bbox": [
-          0,
-          0.04,
-          0.34,
-          0.62
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

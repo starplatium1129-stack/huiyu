@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_catpajamas_morning_stretch",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19019,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_arihara_nanami_catpajamas_morning_stretch",
     "characterId": "arihara_nanami",
@@ -15,13 +15,13 @@
     "action": "坐在床沿舒展双臂高高伸懒腰，微微仰起头眯眼迎着斜照进来的晨光轻笑。",
     "timeOfDay": "假日清晨",
     "lighting": "清透的金色晨光穿过窗帘缝隙洒满被褥与木地板，空气明亮轻盈",
-    "camera": "微低斜侧全景感近景，呈现床边日常细节与光线斜角",
+    "camera": "竖屏居中通透逆光抓拍，高调晨光营造假日慵懒活力感",
     "mood": "慵懒、明快、充满希望的假日早晨",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -37,38 +37,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting on bed edge",
-      "arms raised stretching",
-      "morning stretch",
-      "drowsy smile",
-      "off-camera gaze",
-      "looking toward window",
-      "unmade cozy bed",
-      "rumpled duvet",
-      "pale oak nightstand",
-      "round alarm clock",
-      "ceramic mug",
-      "potted succulent",
-      "paperback magazine",
-      "woven floor rug",
-      "parted cotton curtains",
-      "casement window",
-      "study desk",
-      "closed laptop",
-      "wooden floorboards",
-      "bright morning",
-      "golden sunlight beams",
-      "soft lavender shadows",
-      "floating dust motes",
-      "airy light mood",
-      "candid angled framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom",
+      "morning",
+      "bed edge",
+      "cream bedsheets",
+      "sheer curtains",
+      "morning window",
+      "sunbeams",
+      "oak stool",
+      "glass carafe",
+      "pastel wall",
+      "sitting",
+      "stretching arms",
+      "squinting smile",
+      "looking up",
+      "carefree joy",
+      "bright morning sun",
+      "airy warmth",
       "shallow depth of field",
-      "slice of life",
-      "refreshing morning",
-      "photo background"
+      "high-key tone",
+      "weekend mood",
+      "candid framing",
+      "cotton texture",
+      "fresh start",
+      "soft glow",
+      "no text"
     ],
-    "promptProse": "She sits on the soft edge of an unmade bed with both arms lifted overhead in a slow morning stretch, squinting cheerfully toward the sunlit window off-camera with a drowsy smile. A small round alarm clock perched on a pale oak nightstand, a half-full ceramic mug, and a folded throw across the rumpled duvet define the foreground. A potted succulent, magazine, hair tie, and askew woven rug scatter warmth around the bed. To the left wide casement windows spill pale gold rays through parted cotton curtains, to the right a tidy desk holds a closed laptop and stack of notebooks, and in the background a simple doorway opens to a bright hall. Crisp morning sunlight contrasts with gentle lavender shadows across the wooden planks as tiny dust motes float through bright beams, framed from a candid angled viewpoint.",
-    "animaCaption": "She sits along the edge of an unmade bed stretching both arms overhead, smiling drowsily toward the sunlit window. A round alarm clock on a pale oak nightstand, a ceramic mug, and a folded throw across the duvet ground the foreground. A potted succulent, a magazine, a hair tie, and a slightly skewed rug add natural morning clutter. Parted curtains frame wide windows on the left, a desk with a closed laptop sits on the right, and a bright hallway recedes behind. Golden morning rays meet soft lavender shadows and floating dust motes from a candid angled perspective.",
+    "promptProse": "She sits comfortably along the edge of a soft bed stretching both arms happily high overhead, face lifted gently with squinting eyes and a bright carefree smile greeting angled morning sunbeams. High above, sheer white curtains glow luminous against clear pale blue sky flooding the cozy ceiling with airy warmth. Soft plastered walls fade gently into bright pastel shadow free of heavy clutter. Along the lower edge, tousled cream sheets pool beside a pale oak stool carrying a clear glass carafe. Cheerful golden morning sunshine balances soft pale interior creases in a lively high-key vertical framing with shallow depth of field.",
+    "animaCaption": "She sits refreshed on the edge of a bright cozy bed during a weekend morning, raising both arms high in a joyful stretch while smiling with squinting eyes into warm sunbeams. Sheer translucent curtains glow brightly overhead against clean morning sky light. Tousled cream bedding and a simple wooden bedside stool ground the lower foreground. Airy golden light softens pale bedroom shadows across the peaceful morning room in a refreshing vertical portrait with gentle blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
@@ -76,37 +78,37 @@
       "daily"
     ],
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.9,
-      0.68
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "pale oak nightstand holding a round alarm clock and ceramic mug on the left",
+        "caption": "sheer white bedroom curtains glowing brightly with morning sunshine",
         "bbox": [
-          0.5,
+          0.01,
           0.04,
-          0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "wide casement window with parted cotton curtains spilling golden morning light",
-        "bbox": [
-          0.06,
-          0.03,
-          0.56,
-          0.3
-        ]
-      },
-      {
-        "caption": "tidy wooden study desk with a closed laptop and stacked notebooks on the right",
-        "bbox": [
-          0.38,
-          0.72,
-          0.84,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "tousled cream bedsheet folds warmed cleanly by sunlight",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "pale oak bedside stool holding a small glass water carafe",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

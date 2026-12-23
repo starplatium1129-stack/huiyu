@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1164,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "双手轻撑在木质休息长椅边缘放松肩膀，微垂视线望向矮桌上的温热杯盏与手写排班本。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略低斜侧构图，借前景圆凳与挂墙黑板菜单营造幕后温馨感",
+    "camera": "竖构图微侧拍，将休息室吊灯暖光、木质长椅与矮桌器皿串连纵深",
     "category": "更衣事故",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -27,37 +27,42 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_maid_uniform",
-    "promptProse": "She leans forward resting both hands along a cushioned wooden breakroom bench after closing, tilting her head sideways as her quiet tired gaze rests upon a ceramic mug of herbal tea sitting on a side table. A spiral-bound cafe shift ledger lies flat beside a stainless steel milk pitcher and a glass bowl containing two wrapped butter cookies. Faint coffee-ring stains mark the wiped tabletop, a folded chalkboard menu card leans against the wall molding, and a capped ballpoint pen rests diagonally across scribbled closing notes. Small wooden employee cubbies and a hanging brass bell span the left wall in mocha shadow, while a frosted half-glass service door on the right glows with dim lighting from the empty cafe beyond. Intimate amber pendant glow melts smoothly into quiet dark shadows as tea steam dissolves slowly, captured from a candid low oblique angle.",
+    "promptProse": "She sits comfortably along a wooden break-room bench with both palms braced lightly beside her hips to ease her shoulders, gazing quietly downward toward a warm mug and open notebook. Overhead, a brass cone pendant lamp casts a calm circle of amber light downward across dark plaster walls after closing hours. Stacked cardboard boxes, a muted wall clock, and shadowed wall hooks recede softly into the dim quietness along both sides. Along the bottom edge, the smooth walnut bench lip meets a low side table holding a warm ceramic mug next to an open handwritten paper notebook. Warm amber pendant lighting contrasts subtly with cool bluish shadows from the street outside in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning on wooden bench",
-      "off-camera gaze",
-      "looking at tea mug",
-      "cushioned breakroom bench",
-      "low wooden side table",
-      "ceramic herbal tea mug",
-      "spiral shift ledger",
-      "steel milk pitcher",
-      "glass cookie bowl",
-      "faint coffee-ring stain",
-      "chalkboard menu card",
-      "ballpoint pen notes",
-      "wooden employee cubbies",
-      "hanging brass bell",
-      "frosted service door",
-      "dim empty cafe glow",
-      "warm amber pendant light",
-      "deep mocha shadows",
-      "subtle rising steam",
-      "quiet after-hours mood",
-      "gentle tired relief",
-      "low oblique angle",
-      "candid interior framing",
-      "shallow depth of field",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "cozy backstage atmosphere",
-      "rich timber patina"
+      "cafe break room",
+      "after hours",
+      "late night",
+      "wooden bench",
+      "seated",
+      "hands braced",
+      "relaxed shoulders",
+      "downcast gaze",
+      "off-camera gaze",
+      "brass pendant lamp",
+      "ceramic mug",
+      "paper notebook",
+      "low table",
+      "dark plaster wall",
+      "quiet fatigue",
+      "warm amber pool",
+      "cool night shadows",
+      "wood grain",
+      "intimate rest",
+      "closing time",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "cozy backroom",
+      "warm-cool contrast",
+      "muted tones",
+      "calm silence",
+      "textured wood",
+      "cinematic indoor"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -74,39 +79,39 @@
     ],
     "timeOfDay": "night",
     "title": "明月栞那 · 咖啡馆打烊后的休息室小憩",
-    "animaCaption": "She leans quietly on both hands along a cushioned cafe breakroom bench, gazing down softly at herbal tea on a side table. A spiral shift ledger, steel milk pitcher, and glass bowl of wrapped butter cookies rest across the compact surface. Faint coffee rings mark old wood, a chalkboard card leans against trim, and a pen crosses handwritten closing notes. Wooden employee cubbies anchor left shadow while a frosted service door glows dimly with empty cafe light right. Soft amber pendant light blends calmly into deep mocha shadows as subtle steam rises, shot from a candid low angle.",
+    "animaCaption": "A quiet after-hours vertical portrait shows her seated on a wooden cafe break-room bench, hands resting flat on the edge to relax her shoulders. Her downcast eyes linger thoughtfully off-camera toward a warm ceramic mug and an open paper notebook on the low table nearby. Above her, a brass pendant lamp throws gentle amber illumination against dim evening walls. Warm walnut bench grain and soft table clutter ground the lower edge under shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden employee cubbies and brass bell lining the left cafe wall",
+        "caption": "warm brass cone pendant lamp glowing softly against dark plaster",
         "bbox": [
-          0.08,
-          0.02,
-          0.78,
-          0.26
-        ]
-      },
-      {
-        "caption": "low wooden side table holding tea mug, ledger, and milk pitcher",
-        "bbox": [
-          0.58,
-          0.56,
-          0.88,
-          0.86
-        ]
-      },
-      {
-        "caption": "frosted half-glass service door glowing dimly toward the empty cafe",
-        "bbox": [
-          0.1,
-          0.7,
-          0.62,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "smoothed walnut bench edge resting neatly against quiet floorboards",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "open paper schedule notebook beside a warm ceramic mug",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_sword_honing",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 540,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端正坐在训练室长凳上，将长剑平稳横置膝头，双手轻拭剑身，借格窗清冷晨光专注察看刃口。",
     "camera": "crisp horizontal framing across the minimalist training hall toward tall lattice windows and cool dawn beams",
@@ -73,19 +73,19 @@
       {
         "caption": "polished crimson-hilted sword",
         "bbox": [
-          0.56,
-          0.22,
-          0.68,
-          0.78
+          0.57,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall lattice morning window",
         "bbox": [
-          0.04,
-          0.04,
-          0.78,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3231,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eunectes_arknights_lingerie_whisper",
     "characterId": "eunectes_arknights",
@@ -14,7 +14,7 @@
     "location": "深夜灯火低垂的重工业整备间机甲脚掌旁",
     "timeOfDay": "深夜",
     "lighting": "整备架高悬的工业射灯光芒从机甲钢铁骨架缝隙穿透，在热带蛇纹抹胸与结实腹肌上投下硬朗暗影",
-    "camera": "wide dramatic low-angle hangar shot emphasizing the colossal weathered steel mech foot rising beside her seated silhouette",
+    "camera": "竖构图低位平拍，人物倚坐中景金属履带旁，上方垂落悬臂灯与管线，底部工具与油渍虚化",
     "mood": "专注执着、热带野性、醉心钢铁巨兽的纯粹少女心",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛地下重型机甲整备库。来自萨尔贡雨林的森蚺祖玛玛，在检修‘大丑’机甲直到深夜。她只穿了一套墨绿蛇纹抹胸与不对称系带短裙，身上还留有干爽的机油香气。她随性地靠坐在钢铁巨兽的脚掌旁，纤手里握着重型套筒扳手，绿宝石般的眼眸中倒映着机甲电路的指示灯光。看见博士提着工具箱走近，她抹了抹脸颊上的油污，眼神发亮地招手——「博士！快看，大丑的左腿液压轴承改装完成了！听听这声音……多么美妙的钢铁心脏啊！」",
     "outfitId": "emerald_python_bandeau_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,38 +38,41 @@
     ],
     "promptTokens": [
       "1girl",
-      "seated on floor",
-      "leaning on mech",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "leaning back",
       "holding wrench",
-      "heavy wrench",
+      "looking down",
+      "off-camera gaze",
       "focused expression",
-      "looking up",
-      "grease smudge",
-      "giant mech foot",
-      "steel treads",
-      "hydraulic pistons",
-      "riveted metal",
-      "coiled hoses",
+      "heavy wrench",
       "industrial hangar",
       "maintenance bay",
-      "rolling tool cart",
+      "steel tread",
+      "riveted metal",
+      "hydraulic hose",
+      "cage lamp",
+      "gantry cable",
+      "steel rafters",
+      "wooden crate",
       "concrete floor",
-      "diagnostic screen",
-      "warm floodlights",
-      "amber glow",
-      "cool shadows",
-      "low angle",
-      "wide framing",
-      "depth of field",
-      "high detail",
-      "dramatic scale",
-      "oiled steel",
+      "oil stain",
+      "socket tray",
       "late night",
-      "quiet atmosphere"
+      "amber light",
+      "cool blue shadow",
+      "warm-cool contrast",
+      "low angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a cavernous industrial hangar bathed in late-night tungsten light, she rests seated squarely against the massive riveted foot and tread housing of a towering mech unit. A faint smudge of dark grease marks her cheek while one hand cradles a heavy steel wrench across her knee and her emerald-bright gaze studies the hydraulic linkage overhead. Warm overhead floodlights carve gleaming specular ridges across oil-stained pistons, coiled hoses, and scarred concrete floor plates. An open rolling tool cart, spare steel bolts, and glowing diagnostic screens dot the misty lower shadows of the maintenance bay. Immense architectural scale juxtaposed with quiet human focus creates a grounded, atmospheric sanctuary of heavy engineering.",
-    "animaCaption": "Seated on the concrete floor leaning back against the towering steel foot of a massive industrial mech, she pauses briefly during late-night maintenance. Holding a heavy metal wrench calmly near her lap, she tilts her head slightly upward to inspect the intricate hydraulic joints with a focused expression. Warm amber bay lamps cut through cool steel hangar shadows, glinting off oiled cables, rivets, and metallic treads. A rolling tool cart and small diagnostic monitor glow softly beside scattered bolts across the foreground floor. Dramatic scale and crisp industrial textures create a quiet, tactile engineering mood.",
+    "promptProse": "She sits cross-legged on the concrete floor leaning against a massive steel tread, gripping a heavy wrench firmly in both hands while gazing intently downward at an open mechanical assembly resting on a wooden crate before her. High overhead, suspended gantry cables and low-hung industrial cage lamps cast pools of warm tungsten glow beneath steel rafters. Surrounding the bay, riveted hull plates and dark hydraulic hoses rise upward into deep slate shadows smelling faintly of coolant. Across the lower floor, oil-stained concrete holds neat socket trays alongside a coiled rubber air hose. Warm amber work-lamp light contrasts sharply with cool blue hangar shadow in a candid vertical low angle with shallow depth of field.",
+    "animaCaption": "A focused young woman sits on concrete leaning against a massive steel tread inside a quiet late-night maintenance bay, gripping a heavy wrench while gazing down at an open mechanical assembly on a wooden crate. Suspended cables and low cage lamps hang from dark steel rafters above. Oil-stained concrete, metal socket trays, and a coiled air hose occupy the lower frame beside cool hangar shadows. Warm amber task lighting contrasts with deep blue industrial dusk in a vertical low angle with shallow bokeh.",
     "nsfwTokens": [
       "green bandeau",
       "snakeskin print",
@@ -82,37 +85,37 @@
     "nsfwProse": "She wears a supportive deep-green python-scaled stretch bandeau top and a side-tie wrap micro skirt fitted around her toned waist and snake tail.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.34,
-      0.32,
-      0.88,
-      0.56
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "mech foot",
+        "caption": "low-hung industrial cage lamp glowing beneath dark steel rafters",
         "bbox": [
-          0.06,
-          0.08,
-          0.9,
-          0.72
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "heavy wrench",
+        "caption": "metal socket tray resting on oil-stained hangar concrete",
         "bbox": [
-          0.62,
-          0.42,
-          0.74,
-          0.6
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tool cart",
+        "caption": "heavy coiled black rubber air hose on concrete",
         "bbox": [
-          0.48,
-          0.68,
-          0.92,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

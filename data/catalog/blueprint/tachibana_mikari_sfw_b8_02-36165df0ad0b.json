@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1676,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_02",
-    "title": "橘美花莉 · 放学天台的独占视线",
+    "title": "橘美花莉 · 放学天台的晚霞微风",
     "category": "日常生活",
     "characterId": "tachibana_mikari",
     "outfitId": "sfw_craft",
     "description": "放学后的夕阳天台铁丝网旁，美花莉身着薰衣草色薄针织开衫与俏丽短裙，微卷的栗棕长发被黄昏暖风吹拂，两侧小巧的粉色蝴蝶结发带随风轻晃。她将一罐冰凉的红茶轻贴在奥村脸上，鼓起腮帮娇嗔抱怨他放学又打算直奔漫研社，夕阳余晖为她傲娇又深情的侧颜镀上一层浓郁的暖金光芒。",
     "location": "黄昏夕阳洒满的学校教学楼天台铁丝网旁",
-    "action": "微风中倚靠着天台栏杆，将冰红茶罐轻贴身旁伙伴脸颊，偏头轻哼，目光斜睨着远处的橘色晚霞",
+    "action": "安坐于天台水泥矮台边缘，一手轻握冰镇红茶易拉罐贴靠膝侧，一手扶着边沿，偏头望向橘色晚霞",
     "timeOfDay": "黄昏",
     "lighting": "sunset",
-    "camera": "wide sunset rooftop framing angled along the chain-link fence with warm backlighting and fluttering dust motes",
+    "camera": "侧面宽幅横构图，铁丝网斜线延伸，晚霞橘红与暗蓝天空对比",
     "mood": "自然日常",
     "sceneTags": [
       "rooftop",
@@ -33,37 +33,38 @@
       "pouting",
       "medium_shot"
     ],
-    "promptProse": "On a sun-drenched school rooftop beside the weathered chain-link fence, two students linger together against the brilliant gold of late afternoon. She leans her hip comfortably against the metal rail, playfully pressing a chilled canned iced tea against her companion's cheek while her own gaze flits sideways toward the glowing horizon. A faint flush warms her expression as the evening breeze lifts loose strands of hair across her face in shimmering rim light. Weathered concrete paving, a distant cityscape etched in violet haze, and billowing peach-tinted clouds stretch across the expansive sky. Long diagonal shadows from the fence diamonds sweep across the rooftop floor, lending the shared moment vivid nostalgic warmth.",
+    "promptProse": "She sits perched on the low concrete curb beside the rooftop chain-link fence, cradling a chilled aluminum tea can against her knee with one hand while bracing her opposite palm on the ledge, gazing sideways at the glowing clouds. Amber late-afternoon sun washes across rusted fence posts, weathered waterproof floor paint, and warm steel stair-house doors. Long shadows stretch over athletic fields and low residential tile roofs nestled across the quiet valley below. Layers of vivid tangerine and soft coral clouds drift horizontally beneath a cooling slate-blue upper sky. Warm golden sunset rim light contrasts against cool twilight rooftop shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "school rooftop",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on curb",
+      "holding can",
+      "drink can",
+      "looking away",
+      "looking at sky",
+      "rooftop",
       "chain-link fence",
-      "two people",
-      "leaning on railing",
-      "canned iced tea",
-      "playful mood",
-      "looking sideways",
-      "sunset light",
-      "golden hour",
-      "backlighting",
-      "warm rim light",
-      "peach clouds",
-      "violet haze",
-      "distant cityscape",
-      "concrete floor",
-      "diagonal shadows",
-      "evening breeze",
-      "soft blush",
-      "wide angle",
-      "candid framing",
-      "depth of field",
-      "high detail",
-      "nostalgic atmosphere",
-      "warm palette",
+      "school rooftop",
+      "sunset",
+      "evening",
+      "orange sky",
+      "clouds",
+      "town view",
+      "warm and cool contrast",
+      "outdoor",
+      "breeze",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "nostalgic",
+      "peaceful",
+      "blurred background",
       "photo background",
-      "open sky",
-      "afternoon glow",
-      "lens warmth",
-      "natural texture"
+      "detailed background"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -78,6 +79,41 @@
     "characterTokens": [
       "Okumura"
     ],
-    "animaCaption": "Beside a chain-link fence on a school rooftop at sunset, she leans lightly against the steel railing next to her seated companion. Holding a chilled canned tea, she playfully presses its cool side against the companion's cheek while glancing sideways toward the amber clouds. Warm golden backlighting outlines loose strands of hair lifted by the gentle evening breeze. Concrete tiles, diamond-patterned fence shadows, and a hazy distant city skyline fill the sweeping wide backdrop. Rich sunset hues and natural candid movement capture a lively, affectionate after-school moment."
+    "animaCaption": "She sits along the concrete rooftop curb next to the wire fence, holding a chilled tea can steadied near her knee while turning her face peacefully toward the sunset clouds. Chain-link fencing casts crisp geometric shadows across weathered gray rooftop paving in the golden breeze. Distant town rooftops and hillside trees soften gently beneath glowing orange ribbons of dusk light. Warm tangerine evening light balances cool twilight blue shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted steel chain-link fence post",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant orange sunset cloud ribbon",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "weathered rooftop concrete stairwell door",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

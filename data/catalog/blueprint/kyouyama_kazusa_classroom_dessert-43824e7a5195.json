@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_classroom_dessert",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 869,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "优雅坐在木桌边缘轻舀小盘里的奶油蛋糕，微红着脸把目光轻柔移向洒满晚霞的窗外",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "intimate afternoon side framing across the desk showing the strawberry cream dessert, warm sunset rays, and quiet room",
+    "camera": "午后斜侧竖屏抓拍，越过木桌呈现草莓奶油蛋糕与晚霞光线",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,36 +26,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Warm late-afternoon sunlight floods through tall windows into a hushed private studio long after the bustle fades. Perched comfortably along the polished corner of a sturdy wooden desk, she holds a small porcelain dessert saucer containing a delicate slice of cream cake topped with bright berries. Lifting a silver fork playfully toward her lips, she turns her slightly bashful profile sideways toward golden clouds glowing beyond the glass, keeping her eyes completely off-camera. Stacks of quiet sketchbooks, a clear iced tea glass, and long amber shadows anchor the cozy secret treat. Soft sunset warmth and sweet porcelain detail lend cozy playful charm to the hushed private studio.",
+    "promptProse": "She perches gracefully beside a warm timber table, dipping a silver fork delicately into a small cream cake as her slightly flushed gaze drifts softly off-camera toward the glowing sunset window. Overhead spans a smooth pale ceiling brushed with rosy apricot reflections bouncing off the glass panes. Along the right flank stands a tall studio window revealing fiery golden clouds fading above quiet silhouettes. Beneath her rests a sturdy oak desk surface holding a tiny ceramic dessert plate beside a neat glass carafe. Warm amber dusk rays meet cool shadowed wood grain in a vertical candid angle shaped by shallow depth of field.",
     "promptTokens": [
-      "sunlit private studio",
-      "perched on wooden desk",
-      "holding cream cake plate",
-      "small silver dessert fork",
-      "bright red berries cake",
-      "clear iced tea glass",
-      "tall afternoon windows",
-      "long golden sunset shadows",
-      "slightly bashful profile",
-      "off-camera sideways gaze",
-      "stacked studio notebooks",
-      "warm honey sunlight",
-      "quiet after-school calm",
+      "1girl",
+      "solo",
+      "perched",
+      "holding fork",
+      "cream cake",
+      "looking away",
+      "gentle blush",
+      "quiet studio",
+      "wooden table",
+      "dessert plate",
+      "glass carafe",
+      "tall window",
+      "sunset clouds",
+      "golden dusk rays",
+      "apricot reflections",
+      "oak wood grain",
+      "after school",
+      "warm amber glow",
+      "cool interior shade",
+      "calm mood",
+      "soft expression",
+      "vertical composition",
+      "candid framing",
       "shallow depth of field",
-      "cozy intimate break",
-      "polished wood desk edge",
-      "relaxed poised posture",
-      "soft glowing window light",
-      "amber and cream palette",
-      "side studio framing",
-      "delicate porcelain saucer",
-      "peaceful secret treat",
-      "warm dusty sunbeams",
-      "subtle shadow gradients",
-      "charming quiet solitude",
-      "sweet afternoon stillness"
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural lighting",
+      "cozy atmosphere",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -71,39 +75,48 @@
     ],
     "timeOfDay": "放学后",
     "title": "杏山和纱 · 放学后的私密甜点时光",
-    "animaCaption": "She sits casually on the edge of a sturdy wooden desk inside a quiet sunlit studio after school hours. Cradling a small porcelain plate holding a delicate cream cake slice, she pauses with a tiny silver fork poised near her lips. Long golden sunset beams pour across the floor and tidy studio shelves while her shy gaze wanders toward the bright window. A chilled glass of amber tea rests nearby among stacked notebooks. Warm dusky honey light gives the private dessert break sweet intimate charm.",
+    "animaCaption": "Seated gracefully beside a warm wooden studio table at dusk, she lifts a tiny fork toward a slice of cream cake while glancing softly toward glowing amber sunset clouds drifting quietly off-camera. Rosy apricot light brushes across the smooth ceiling overhead. A tall glowing window anchors the right flank above an oak tabletop bearing a delicate dessert plate. Radiant evening warmth balances cool shaded interior corners in a vertical candid frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "cream cake saucer",
+        "caption": "a smooth pale ceiling washed in rosy apricot sunset reflections",
         "bbox": [
-          0.44,
-          0.34,
-          0.62,
-          0.54
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "iced tea glass",
+        "caption": "a tall studio window framing fiery golden evening clouds",
         "bbox": [
-          0.52,
-          0.68,
-          0.76,
-          0.8
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "wooden studio desk",
+        "caption": "a clear glass water carafe resting cleanly inside warm dusk glow",
         "bbox": [
-          0.56,
-          0.1,
-          0.94,
-          0.9
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a smooth oak tabletop holding a ceramic dessert plate",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

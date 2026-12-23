@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_hot_spring_nude_steam_intimacy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1910,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "makina_r18_hot_spring_nude_steam_intimacy",
     "characterId": "irisu_makina",
-    "title": "入巢莳菜 · 露天温泉微雾岩石畔的娇羞依偎",
+    "title": "入巢莳菜 · 山间露天温泉岩畔的微雾夜晚",
     "description": "美浜合宿山间的露天温泉中，水汽袅袅升腾。莳菜不着一物浸在温热的泉水边，双臂抱胸靠在光滑的暖石旁。系着蓝丝带的浅棕双马尾微微沾湿垂在肩颈间，蒸腾热气将她整个人蒸得粉嫩通红，睫毛挂着晶莹水汽，羞怯而依赖地侧目凝视。",
     "category": "成人",
-    "location": "山间旅馆私人露天温泉池畔",
-    "action": "半浸温泉靠在岩石旁，手臂遮胸，羞怯侧眸凝望",
+    "location": "山间旅馆白雾缭绕的私人露天天然岩泉",
+    "action": "端坐在平滑干燥的温热岩块边缘微微侧身，右手轻放于膝畔湿润石面，含羞微垂双眸望向飘散水汽",
     "mood": "温泉温存",
     "lighting": "温泉水面波光与竹林幽静月色",
     "timeOfDay": "夜晚",
-    "camera": "slightly high angle, three-quarter cowboy shot",
+    "camera": "竖构图平视略偏侧，水汽柔化山林轮廓，暖黄地灯映衬冷色夜雾",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "hot_spring",
       "onsen",
@@ -36,27 +36,39 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "outdoor onsen",
-      "hot spring rocks",
-      "steam rising",
-      "nude",
-      "submerged to chest",
-      "arms crossed modestly",
-      "bare shoulders",
-      "wet skin",
-      "water droplets",
-      "damp light brown twintails",
-      "heavy blush",
-      "steamy air",
-      "lantern light",
-      "night bamboo background",
-      "looking up",
-      "slightly high angle",
-      "three-quarter view",
-      "cowboy shot"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "hot spring",
+      "steam",
+      "mountain night",
+      "stone ledge",
+      "off-camera gaze",
+      "shy expression",
+      "warm lantern glow",
+      "cool night mist",
+      "outdoor",
+      "serene mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "promptProse": "Captured from a soft slightly high three-quarter angle beside steaming outdoor hot-spring stones framed by night bamboo, unclothed Makina rests submerged to her chest with arms folded shyly across herself. Warm lantern light gleams on her wet flushed shoulders and damp light brown pigtails as she looks over with timid affection.",
-    "animaCaption": "Viewed from a tender slightly high three-quarter angle through rising steam in a lantern-lit mountain hot spring at night, nude Makina leans against smooth warm rocks submerged to her chest with arms crossed modestly, damp light brown twintails clinging to her flushed shoulders as she glances shyly upward.",
+    "promptProse": "She sits calmly upon a smooth warm ledge rock beside steaming water, resting her right palm steadily against the damp stone edge while lowering her shy gaze gently sideways toward rising wisps of white vapor. High above, dark slender pine boughs frame a cool misty midnight sky dusted with faint silver glow. Soft mossy stone walls surround the intimate corner, absorbing muted amber ripples bouncing off curling mist. Below in shallow emerald thermal ripples, gentle circular rings mirror soft flickering stone lantern warmth. Warm amber garden lantern glow contrasts peacefully with cool misty indigo night air in tender vertical framing with shallow depth of field.",
+    "animaCaption": "Beside a secluded mountain hot spring late at night, she sits quietly along a broad flat rock step, resting one hand gently on the smooth stone edge while looking shyly aside into drifting warm steam. Dark pine branches arch gracefully across the upper night sky. Below, a neatly folded cream cotton towel rests on a flat stone left corner beside a smooth wooden ladle on the right. Soft warm lantern glow blends with cool misty shadows in candid vertical framing with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -66,6 +78,41 @@
     "nsfwTokens": [
       "nipples"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark pine boughs framing cool misty night sky",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly folded pale cotton towel on smooth rock",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small wooden cedar ladle resting along stone edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

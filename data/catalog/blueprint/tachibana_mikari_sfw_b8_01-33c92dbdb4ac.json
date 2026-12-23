@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1675,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_01",
-    "title": "橘美花莉 · 摄影棚收工的三秒",
+    "title": "橘美花莉 · 摄影棚收工的小憩",
     "category": "日常生活",
     "characterId": "tachibana_mikari",
     "outfitId": "sfw_studio",
     "description": "日间的摄影棚闪光灯刚停，她坐在折叠高凳上轻轻吐气，双手交叠垂在膝前，偏过头望向一旁的反光板与忙碌的工作人员。",
-    "location": "明亮整洁的商业摄影棚白色背景旁",
-    "action": "坐在摄影棚折叠凳上短暂松弛歇息，侧首望向灯光器材区",
+    "location": "明亮整洁的商业摄影棚白色背景幕旁",
+    "action": "安静坐在黑色折叠圆凳上双肩舒展，双手自然交叠放在膝头，侧首望向一旁的灯光器材区",
     "timeOfDay": "日间",
     "lighting": "顶置柔光箱余辉与棚内工作灯交融，白色背景纸过渡出柔和灰影",
-    "camera": "稍低的侧面广角构图，收入灯架、反光板与一旁收工的助理身影",
+    "camera": "宽幅横构图，柔光箱反光均匀，暖钨丝与冷白幕布形成层次",
     "mood": "真实、轻松、反差感十足",
     "sceneTags": [
       "photo_studio",
@@ -34,35 +34,38 @@
       "studio_light",
       "medium_shot"
     ],
-    "promptProse": "She sits relaxed on a padded folding studio stool beside a seamless white paper backdrop, exhaling gently while looking off to the side toward the busy crew area. A tall black tripod strobe light stands near a tilted white reflector panel and a rolling equipment cart crowded with plastic water bottles. Coiled extension cables, strips of neon gaffer tape, and a clipped call sheet litter the scuffed studio floor. Dark studio curtains and hanging power boxes anchor the left edge while bright diffused softboxes and moving assistants recede along the right background. Lingering cool flash glow mixes with warm practical work lights in a low-angle three-quarter candid wide shot with crisp depth of field.",
+    "promptProse": "She sits comfortably on a minimalist metal studio stool, relaxing her shoulders with folded hands resting gently across her knees while turning her head softly toward the lighting rig off to the side. Curved seamless white backdrop paper sweeps smoothly from the back wall down onto the scuffed concrete floor beneath diffused softboxes. Coiled black power cables snake across yellow gaffer tape markers beside aluminum studio tripods, folded reflectors, and rolling equipment carts. High exposed steel ceiling trusses hold dormant tungsten fixtures silhouetted gently against quiet cool-gray studio rafters. Warm softbox key highlights contrast against cool neutral studio shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
-      "looking to the side",
-      "photo studio",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "on stool",
+      "folded hands",
+      "relaxed",
+      "looking away",
+      "side view",
+      "studio",
       "white backdrop",
-      "tripod strobe",
-      "reflector panel",
-      "equipment cart",
-      "water bottles",
-      "coiled cables",
-      "gaffer tape",
-      "call sheet",
-      "scuffed floor",
-      "studio curtains",
-      "softbox light",
-      "crew silhouettes",
-      "relaxing moment",
-      "behind the scenes",
-      "cool white light",
-      "warm practical light",
-      "soft shadows",
-      "modern interior",
-      "candid atmosphere",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "photo background"
+      "softbox",
+      "light stand",
+      "cables",
+      "concrete floor",
+      "ceiling truss",
+      "indoor",
+      "daytime",
+      "warm and cool contrast",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "quiet",
+      "break time",
+      "calm expression",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -75,6 +78,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits on a folding studio stool beside a white backdrop, exhaling softly while looking aside toward crew members. A tripod strobe light, a tilted reflector, and a rolling cart with water bottles stand close by. Coiled cables, gaffer tape strips, and a call sheet clutter the scuffed floor. Dark curtains frame the left side, while glowing softboxes and assistants fill the right. Cool flash ambiance meets warm work lights in a low-angle three-quarter candid wide shot."
+    "animaCaption": "She sits relaxed on a black studio folding stool, hands resting loosely together on her lap as she looks sideways toward the studio lighting area. A curved seamless white paper sweep rises cleanly behind her across the matte concrete floor. Aluminum studio tripods, coiled black cables, and folded diffusers soften gently inside the bright open workspace. Warm diffused softbox glow contrasts against cool gray steel rafters in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall aluminum studio light stand",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "coiled black power cable on floor",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "exposed overhead steel ceiling truss",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

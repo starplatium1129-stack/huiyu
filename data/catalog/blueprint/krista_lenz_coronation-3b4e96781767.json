@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_coronation",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 988,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "加冕礼上接过王冠",
-    "camera": "cowboy shot",
+    "action": "安静跪坐于铺着深红绒毯的石阶礼台前，双手轻拢膝上微仰起脸庞，目光柔和望向彩色玻璃窗投射的金色光柱。",
+    "camera": "竖屏庄严侧景，彩窗暖金光柱穿透微尘与冷灰石柱对比鲜明，浅景深虚化幽深长廊。",
     "category": "女王加冕",
     "characterId": "krista_lenz",
     "coverageTags": [
@@ -16,24 +16,44 @@
     "description": "大教堂的加冕礼上，希斯特里亚接过王冠的瞬间抬起头，白色礼服与金色长发在大教堂的光柱中熠熠生辉，她深吸一口气——「从今天起，我不再是任何人手中的棋子。」",
     "id": "krista_lenz_coronation",
     "lighting": "大教堂光柱",
-    "location": "王都大教堂",
+    "location": "高耸庄严的王都石砌大教堂礼台前",
     "mood": "神圣决意",
     "negativeTokens": [],
     "outfitId": "coronation_investiture",
-    "promptProse": "Historia lifts her hands before the throne, her long blonde hair and white coronation gown lit by shafts of cathedral daylight. To her right, the silver-haired attendant in a dark burgundy ceremonial coat bends to lower the crown, his trimmed beard visible in profile.",
+    "promptProse": "She kneels serenely before the stone dais with her hands resting softly together on her lap, lifting her calm face upward into warm golden beams from the stained glass. High overhead, soaring vaulted arches frame luminous stained glass pouring radiant amber shafts filled with drifting dust motes. Flanking her left side, a towering carved limestone column rises cleanly out of deep slate cathedral shadows. Opposite on the right, a parallel stone pillar frames the deep crimson velvet runner draping worn pale marble steps below. Radiant golden morning light contrasts starkly with cool grey stone grandeur in a majestic vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "crown",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "cathedral",
-      "coronation",
-      "cowboy shot",
-      "hands raised",
+      "sanctuary",
+      "stained glass",
+      "sunbeams",
+      "dust motes",
+      "kneeling",
       "looking up",
-      "throne",
-      "daylight"
+      "serene",
+      "solemn",
+      "peaceful",
+      "stone pillars",
+      "vaulted ceiling",
+      "marble steps",
+      "crimson carpet",
+      "royal mood",
+      "golden light",
+      "cool grey stone",
+      "dramatic light",
+      "majestic",
+      "tall architecture",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "morning",
+      "quiet"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "coronation",
       "crown",
@@ -44,8 +64,52 @@
       "light_beam"
     ],
     "timeOfDay": "白天",
-    "title": "希斯特里亚 · 女王加冕",
+    "title": "希斯特里亚 · 圣殿穹顶的晨光加冕",
     "compositionIntent": "group",
-    "animaCaption": "Long-haired blonde Historia raises both hands before the throne in a white coronation gown. A gray-haired attendant with a trimmed beard and a dark burgundy ceremonial coat lowers the crown from the right, his profile visible."
+    "animaCaption": "She kneels calmly on a crimson-carpeted dais inside a soaring stone cathedral, lifting her face toward golden sunbeams streaming from high stained glass. Overhead, vaulted arches illuminate drifting dust motes across the vast sanctuary. On both sides, towering grey limestone columns frame the plush crimson runner laid over marble steps below. Warm golden light meets cool cathedral stone in a vertical candid angle with shallow depth of field. Drifting motes catch the slanted beams across the stone steps, preserving the solemn grace of the sanctuary.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "soaring vaulted stained glass window pouring golden sunbeams",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "towering carved grey limestone cathedral pillar in shadow",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "parallel vaulted stone column draped in crimson banner",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush deep crimson runner lining worn marble steps",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_morning_tousled_bed_pout",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1997,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "power_morning_tousled_bed_pout",
     "characterId": "power",
@@ -12,80 +12,83 @@
     "outfitId": "fleece_cat_hoodie_pajamas",
     "category": "私密温存",
     "description": "阳光洒满凌乱温馨的卧室，她坐在软绵绵的枕头堆与被窝里噘嘴伸手，困倦却不甘心地瞪着窗边空空的早餐托盘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "清晨阳光杂乱的温馨卧室床榻",
-    "action": "坐在凌乱蓬松的床铺被窝中央微鼓脸颊，伸出一手指向窗边矮桌方向，目光赌气般望向斜侧。",
+    "action": "坐在凌乱蓬松的床铺被窝中央微鼓脸颊，伸出一手指向窗边矮桌方向，目光赌气般望向斜侧",
     "timeOfDay": "day",
     "lighting": "明亮暖金的上午阳光穿过半拉窗帘，在凌乱白色被单上铺开耀眼亮斑",
-    "camera": "略高斜侧构图，借蓬松枕头边缘与洒落地面的书本营造日常混乱感",
+    "camera": "竖屏略高斜侧抓拍，借蓬松枕头边缘营造日常松弛感",
     "mood": "鲜活吵闹、赖床任性、暖阳喜剧",
-    "promptProse": "She sits upright tangled among rumpled pillows and puffed white duvets across a wide messy bed, puffing her cheeks in a playful morning pout while gesturing sideways toward an empty wooden tray perched near the sunny window. A small alarm clock rings tilted on the nightstand beside a half-empty carton of orange juice and a plush toy flopped awkwardly sideways. Crumpled comic magazines sprawl across the patterned floor rug, a stray ribbon lies knotted near the bedpost, and golden sunlight illuminates floating specks of bedroom lint. A cluttered bookshelf stacked loosely with paperbacks and potted vines leans against the left wall, while bright open curtains on the right flood the room with pale blue sky light and warm sunlit neighbor rooftops. Sharp morning sunbeams cut diagonally across cozy lavender shadows as curtains drift lazily, captured from a candid slightly elevated side angle.",
+    "promptProse": "She sits right inside a tangled nest of morning quilts, puffing her cheeks stubbornly while pointing one hand toward a distant low table and turning a sulky gaze off sideways. Above her, dazzling pale morning sunlight slices briskly through gently fluttering white window curtains framing the clear sky. At the lower left, fluffy crumpled sky-blue blankets heap softly into deep shadowed valleys illuminated along crisp sunlit crests. At the lower right, scattered paperback volumes lie carelessly near a pale timber bedside table warmed by early beams. Crisp cool morning brightness offsets cozy golden shadow folds in a spirited vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on messy bed",
-      "off-camera gaze",
-      "looking toward side tray",
-      "playful morning pout",
-      "rumpled white pillows",
-      "puffed cotton duvet",
-      "empty wooden tray",
-      "tilted alarm clock",
-      "orange juice carton",
-      "floppy plush toy",
-      "sprawled comic magazines",
-      "patterned bedroom rug",
-      "cluttered paperback shelf",
-      "potted trailing vines",
-      "wide open curtains",
-      "sunlit neighbor rooftops",
-      "floating bedroom lint",
-      "bright morning sunbeams",
-      "cozy lavender shadows",
-      "gentle curtain breeze",
-      "lively chaotic mood",
-      "lazy morning humor",
-      "elevated oblique angle",
-      "candid bedroom framing",
+      "1girl",
+      "solo",
+      "sitting",
+      "pointing",
+      "pouting",
+      "puffed cheeks",
+      "sulky",
+      "looking away",
+      "indoor",
+      "bedroom",
+      "morning",
+      "morning light",
+      "sunbeams",
+      "white curtains",
+      "messy bed",
+      "blue quilt",
+      "fluffy blanket",
+      "paperback books",
+      "nightstand",
+      "casual",
+      "slice of life",
+      "warm daylight",
+      "cool shadow",
+      "lively",
+      "bright room",
       "shallow depth of field",
-      "photo background",
-      "warm sunlit clutter"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "animaCaption": "She sits tangled in rumpled pillows on a messy bed, pouting playfully while pointing sideways toward an empty breakfast tray. A tilted alarm clock, orange juice carton, and floppy plush toy rest casually around the sunlit bedside space. Open comic magazines scatter across the rug, a stray cord curls near the bedpost, and lint floats in sunbeams. A crowded bookshelf lines the left wall while wide open curtains glow brightly over morning rooftops on the right. Warm crisp daylight contrasts softly with cozy bedroom shadows as curtains drift lightly, shot from a candid elevated angle.",
+    "animaCaption": "She sits stubbornly amidst messy rumpled bedding on a bright morning, puffing her cheeks while pointing off sideways toward a bedside table in playful annoyance. Vibrant morning sunlight cuts brightly through sheer white curtains across the upper background. Piled sky-blue quilts fill bottom left beside scattered paperback books near a pale wood nightstand on the right. Fresh golden daylight plays across cool bedroom shadows in a lively vertical candid angle with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "negativeTokens": [],
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tilted alarm clock and orange juice carton resting on the nightstand",
+        "caption": "bright morning sunbeams pouring diagonally through crisp white bedroom curtains",
         "bbox": [
-          0.46,
-          0.06,
-          0.78,
-          0.26
-        ]
-      },
-      {
-        "caption": "sprawled comic magazines scattered across the patterned floor rug",
-        "bbox": [
-          0.76,
-          0.56,
-          0.96,
-          0.88
-        ]
-      },
-      {
-        "caption": "bright sunlit open curtains revealing morning rooftops outside",
-        "bbox": [
-          0.06,
-          0.68,
-          0.54,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "rumpled plush sky-blue cotton quilts piled loosely across the wide bed",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "scattered paperback books resting messily beside a sunlit wooden nightstand",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

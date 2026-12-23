@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "texas_winter_street_snow_messenger",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 663,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "倚靠覆雪铁艺邮筒低头核对物流快递单，指尖呼出淡淡白雾",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "camera": "竖屏略高斜拍抓拍，红砖雪街与邮筒构筑冬日叙事纵深",
     "category": "冬日日常",
     "characterId": "texas_arknights",
     "coverageTags": [
@@ -20,40 +20,40 @@
     "mood": "微寒雪夜里的从容与片刻暖意",
     "negativeTokens": [],
     "outfitId": "willpower_winter",
-    "promptProse": "She leans one shoulder against a snow-dusted cast-iron pillar mailbox at a red-brick street corner, looking down calmly as she flips through a sheaf of stamped delivery slips while cradling a steaming paper coffee cup in her other hand. Resting atop the curved mailbox lid sit a thin cap of fresh snow and a half-opened cardboard box of chocolate biscuit sticks. beside her feet on the salted stone curb rest a worn leather messenger satchel stuffed with kraft envelopes, a folded compact umbrella, and a crumpled paper receipt. Warm amber streetlamps and blurred headlights line the snowy avenue to the left, while the steamed-up glass window of a corner bakery glows softly behind her on the right. Falling snowflakes catch the golden streetlamp glow against the deep cobalt winter dusk; shot from a slightly elevated three-quarter candid wide angle.",
+    "promptProse": "She leans lightly against the snow-dusted cast-iron mailbox at the quiet brick corner, holding a folded paper delivery manifest calmly while gazing downward as faint frosty breath curls into cold air. Overhead, dense dark tree branches heavy with fresh snow drift beneath swirling winter flakes against pale overcast daylight. To the right, vintage red-brick shopfronts glow warmly from amber glass windows lining the hushed cobblestone lane. Beneath her resting elbow, glistening slushy pavement gathers damp footprints and bright pale snowdrifts packed snugly against dark iron curbs. Warm shopfront amber contrasts crisp cool snowy gray in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning against mailbox",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "winter street",
+      "snowing",
+      "daytime",
+      "red brick",
+      "mailbox",
+      "iron postbox",
+      "leaning",
+      "holding paper",
+      "delivery slip",
       "looking down",
-      "reading paper",
-      "holding paper cup",
-      "coffee cup",
-      "steam",
-      "breath vapor",
-      "cast-iron mailbox",
-      "leather messenger bag",
-      "kraft envelopes",
-      "snack box",
-      "folded umbrella",
-      "snowflakes",
+      "looking away",
+      "frost breath",
+      "snowy branches",
       "falling snow",
-      "snowy street",
-      "red brick wall",
-      "streetlamp",
-      "bakery window",
-      "city street",
-      "winter",
-      "outdoors",
-      "dusk",
+      "shopfront window",
       "amber glow",
-      "warm and cool contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "cobblestone street",
+      "slush",
+      "snowdrift",
+      "overcast",
+      "cool gray light",
+      "nostalgic",
+      "candid",
+      "shallow depth of field",
+      "outdoor",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "snow",
       "winter",
@@ -69,39 +69,48 @@
     ],
     "timeOfDay": "傍晚黄昏",
     "title": "德克萨斯 · 冬日落雪街角的信使小憩",
-    "animaCaption": "Leaning one shoulder against a snow-dusted iron mailbox at a brick corner, she looks down quietly while checking stamped delivery slips with a steaming paper coffee cup in her other hand. A small box of chocolate biscuit sticks rests on the snowy mailbox top, and a stuffed leather messenger bag with kraft envelopes sits on the curb near a folded umbrella. Glowing amber streetlamps illuminate the snowy avenue to the left while a warm bakery window shines behind her on the right. Drifting snowflakes and faint breath vapor catch the warm-cool winter twilight contrast, framed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "She leans comfortably against a snowy iron street mailbox, checking a folded paper manifest intently downward while pale frosty breath drifts upward into winter air. Snow-laden branches rise calmly across soft gray clouds overhead. Warm vintage shop lights glow brightly along red-brick walls down the right lane. Slushy cobblestones dusted in fresh snow stretch cleanly below where cozy amber windows meet cold winter gray in a crisp vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.09,
-      0.44,
-      0.98,
-      0.84
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Snow-dusted cast-iron street mailbox with a small opened snack box resting on its curved top.",
+        "caption": "snow-laden bare tree branches beneath soft swirling flakes",
         "bbox": [
-          0.38,
-          0.16,
-          0.98,
-          0.44
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Worn brown leather messenger satchel overflowing with kraft envelopes resting on the snowy stone curb.",
+        "caption": "vintage red-brick shopfront glowing warmly through frosted glass",
         "bbox": [
-          0.7,
-          0.66,
-          0.99,
-          0.96
-        ]
-      },
-      {
-        "caption": "Steamed-up warm yellow bakery shopfront window glowing through falling snow on the right.",
-        "bbox": [
-          0.12,
+          0.21,
           0.72,
           0.64,
           0.99
+        ]
+      },
+      {
+        "caption": "dark wrought-iron streetlamp standing above piled snowdrifts",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp cobblestone lane patterned cleanly with fresh snow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

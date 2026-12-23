@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_sfw_lamplight_shadow_play",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3527,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sparkle_hsr_sfw_lamplight_shadow_play",
     "characterId": "sparkle_hsr",
@@ -12,11 +12,11 @@
     "title": "花火 · 灯下给结尾加一只兔子",
     "category": "夜间排演",
     "description": "花火坐在桌边，把几张画了动作的小纸卡摊成一排。她抬起手对着台灯，让墙上的影子竖起两只兔耳，又转了转手腕给影子补了一次鞠躬。暗红真丝睡裙软软落在椅边，手和影子都在灯的光圈里。",
-    "location": "旅店起居室，桌灯侧面的浅色墙边",
-    "action": "坐着抬手对灯做兔子手影",
+    "location": "旅店起居室桌灯侧面的浅色墙边",
+    "action": "坐于靠墙矮凳上，轻抬双手对着台灯暖光比出兔子手影，俏皮望向墙上晃动的剪影。",
     "timeOfDay": "夜里",
     "lighting": "桌灯暖光投出单一清晰的手影，室内其余部分在暗处",
-    "camera": "侧面中景，同时框住手和墙上的影子",
+    "camera": "竖幅抓拍构图，人物偏右，左侧浅墙与兔子剪影留出呼吸空间，浅景深虚化背景。",
     "mood": "一人玩得起劲",
     "sceneTags": [
       "nightgown",
@@ -32,33 +32,93 @@
       "from_side",
       "upper_body"
     ],
-    "promptProse": "Sparkle sits at the table in her fully opaque crimson silk nightgown, arranging small cards showing poses in a row. She raises a hand into the desk lamp beam until its shadow grows two rabbit ears on the wall, then tips her wrist and gives the shadow a tiny bow.",
-    "animaCaption": "The hand shadow has clear rabbit ears and her other hand rests on the spread of cards.",
+    "promptProse": "She sits perched lightly on a low cushioned stool, raising both hands gracefully in front of her to form a crisp rabbit hand shadow while smiling playfully off to the left at the wall. Along the top, smooth painted plaster cornice molding catches gentle upward warmth from the cozy hotel room. To the mid-left, a crisp rabbit shadow dances across blank cream wall space glowing amber near the lamp. Lower left reveals the sturdy brass lamp stand resting atop warm chevron wood flooring stretching forward. Golden incandescent lamplight contrasts with cool violet night corners in vertical candid framing with a shallow depth of field.",
+    "animaCaption": "She sits on a low cushioned stool in a quiet hotel room at night, lifting both hands playfully to cast a lively rabbit shadow onto the blank wall beside her while grinning sideways at the silhouette. Soft warm glow climbs the upper plaster cornice. On the left, a brass table lamp casts golden light across the wall and parquet flooring below. Warm amber radiance balances cool night shadows in the corners. Vertical candid framing with shallow depth of field and softly blurred background.",
     "promptTokens": [
       "1girl",
       "solo",
-      "nightgown",
-      "sleepwear",
-      "red dress",
       "sitting",
-      "hand up",
-      "card",
-      "desk lamp",
-      "shadow",
-      "indoors",
+      "stool",
+      "shadow puppet",
+      "rabbit shadow",
+      "hand gesture",
+      "playful smile",
+      "looking away",
+      "off-camera gaze",
+      "hotel room",
       "night",
-      "from side",
-      "upper body"
+      "plaster wall",
+      "brass lamp",
+      "side stand",
+      "parquet floor",
+      "warm lamp",
+      "wall shadow",
+      "cozy interior",
+      "amber glow",
+      "cool night shadows",
+      "warm cool contrast",
+      "whimsical",
+      "storytelling",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft warm ceiling cornice shadowing the hotel wall",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "playful rabbit shadow silhouette cast onto pale plaster",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass base table lamp resting on a wooden side stand",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished parquet floor strips beneath the glowing edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "momo_r18_desk_tail_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1252,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "优雅斜倚在落地窗前的天鹅绒软榻上，纤细长尾轻绕软垫边缘，单手轻支面颊微偏头望向窗外璀璨夜景，眉眼灵动微弯",
+    "action": "优雅斜倚在落地窗前的天鹅绒软榻上，纤细长尾轻绕软垫边缘，单手轻支面颊微偏头望向窗外璀璨夜景，眉眼灵动微弯。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "atmospheric nocturnal side framing along the plush chaise lounge toward sweeping floor-to-ceiling city night glass",
+    "camera": "竖构图沿天鹅绒软榻斜侧取景，高空落地窗城市霓虹尽展纵深",
     "category": "深层欢愉",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -33,38 +33,40 @@
       "masturbation"
     ],
     "outfitId": "harem_negligee",
-    "promptProse": "She reclines gracefully sideways along a deep velvet chaise lounge positioned beside a towering floor-to-ceiling window late at night. One arm props her cheek playfully while her opposite hand trails softly along the smooth cushion edge beside her gently curled tail. With a clever, serene little smile and relaxed posture, she gazes sideways through the dark glass at the shimmering carpet of city lights below. Minimalist dark curtains, a small round glass side table, and glowing urban skyscrapers stretching across the pane anchor the refined suite. Soft violet twilight and cool cyan window glow blend smoothly with warm amber room highlights tracing the edges of her hair.",
+    "promptProse": "She reclines gracefully across the plush velvet chaise lounge before the floor-to-ceiling glass, resting her cheek softly on one hand while her slender tail curls quietly along the cushion edge as she gazes out toward twinkling city lights with a gentle smile. Overhead, tall dark window mullions soar past high glossy panes reflecting cool sapphire twilight and faint drifting midnight clouds. Along the flanks, shimmering distant tower beacons paint soft magenta and cyan bokeh across the curved velvet backrest. Across the lower corners, dark polished walnut floorboards gleam faintly beside a low brass side table holding a stemmed crystal glass. Cool neon urban twilight contrasts delicately with warm recessed lounge lighting, composed from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining on lounge",
-      "propping cheek",
-      "demon tail",
-      "slight smile",
-      "playful expression",
+      "reclining",
+      "velvet chaise lounge",
+      "cheek on hand",
+      "gentle smile",
       "looking out window",
-      "side view",
-      "night",
-      "high-rise suite",
-      "floor-to-ceiling window",
-      "velvet chaise",
-      "plush cushions",
-      "glass side table",
-      "dark curtains",
-      "city skyline",
-      "city bokeh",
-      "violet twilight",
-      "cyan glow",
-      "warm rim light",
-      "deep shadows",
-      "intimate calm",
-      "moody atmosphere",
-      "wide shot",
+      "tall window glass",
+      "midnight cityscape",
+      "twinkling skyscrapers",
+      "black window mullions",
+      "sapphire night sky",
+      "neon city bokeh",
+      "recessed lounge lighting",
+      "polished walnut floor",
+      "brass side table",
+      "crystal glass",
+      "high rise apartment",
+      "quiet luxury mood",
+      "cool cyan highlights",
+      "vertical composition",
+      "candid framing",
       "shallow depth of field",
-      "sophisticated mood",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "subtle warm glow",
+      "urban night view",
+      "elegant atmosphere",
+      "soft reflections",
+      "serene night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -82,40 +84,40 @@
     ],
     "timeOfDay": "深夜",
     "title": "梦梦 · 深夜落地窗软榻的静夜浅笑",
-    "animaCaption": "Late at night beside a vast floor-to-ceiling window, she lounges gracefully on a plush velvet chaise while propping her cheek on one hand. Her slim tail curls playfully along the cushion edge as she looks sideways at the glittering city skyline below. A subtle, mischievous smile curves her lips inside the hushed darkness of the elevated room. Sleek dark drapes and a small glass side table frame the broad panoramic night view. Cool violet and cyan urban glow meets soft warm indoor shadows along her poised silhouette.",
+    "animaCaption": "Reclining calmly on a plush velvet chaise lounge overlooking the midnight city, she props her cheek gently while looking past the tall floor-to-ceiling glass toward glowing skyscrapers. Soaring window mullions frame the deep sapphire night sky and drifting clouds above. Below, dark walnut floorboards reflect soft ambient light beside a small brass side table. Cool urban neon tones blend smoothly with subtle warm interior glow in a vertical candid shot with airy soft bokeh and shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.8,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plush velvet chaise lounge and cushions",
+        "caption": "tall floor-to-ceiling window mullions framing starry midnight sky",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.96,
-          0.92
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "floor-to-ceiling window with glittering city skyline",
+        "caption": "dark polished walnut floorboards catching soft window glow",
         "bbox": [
-          0.02,
-          0.02,
-          0.54,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "small round glass side table",
+        "caption": "low brass side table holding clear crystal glass",
         "bbox": [
-          0.64,
-          0.74,
-          0.94,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

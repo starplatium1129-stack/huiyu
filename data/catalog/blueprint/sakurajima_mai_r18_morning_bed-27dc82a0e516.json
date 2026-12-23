@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_r18_morning_bed",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 50,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakurajima_mai_r18_morning_bed",
     "title": "樱岛麻衣 · 清晨枕堆间的慵懒晨曦",
@@ -12,10 +12,10 @@
     "characterId": "sakurajima_mai",
     "description": "明朗的清晨阳光穿过落地纱帘洒满卧室大床，她惬意地抱膝坐在松软枕堆间，单手轻揉惺忪睡眼，偏头望向窗边微微晃动的浅白窗帘。",
     "location": "峰之原市公寓卧室，宽大窗前阳光铺满白色枕堆与浅木地板",
-    "action": "抱膝坐在洒满晨光的松软枕堆间，单手轻揉微倦的眼角，侧头安静望向窗外柔和的清晨光线",
+    "action": "抱膝坐在洒满晨光的松软枕堆间，单手轻揉微倦的眼角，侧头安静望向窗外柔和的清晨光线。",
     "timeOfDay": "清晨",
     "lighting": "清透柔软的晨曦逆光穿透白纱帘，在床褥皱褶与空气微尘中铺开干净明亮的高调光影",
-    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景蓬松被角营造自然温柔的景深虚化",
+    "camera": "略高角度的四分之三斜侧竖屏抓拍，利用前景蓬松被角营造自然温柔的景深虚化。",
     "mood": "慵懒、纯净、令人安心的清晨公寓日常",
     "sceneTags": [
       "bedroom",
@@ -26,42 +26,45 @@
       "sleepy",
       "facing_viewer"
     ],
-    "promptProse": "She sits curled comfortably among soft white pillows on a sunlit bed, drawing her knees up loosely while rubbing one sleepy eye and looking away toward the glowing morning curtains. On the nightstand sit a digital alarm clock, a glass of water, and a folded linen cloth. Natural everyday clutter includes a sleek paperback book left face down on the duvet, two delicate hair clips placed in a shallow dish, and a small potted succulent near the windowsill. To the left, rumpled white blankets form soft ridges across the wide mattress, while floor-to-ceiling sheer curtains on the right diffuse bright pale skyline light across the background wall. Airy golden-white dawn light softens cool bedroom corners as sheer fabric sways gently in a quiet breeze, captured from a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
+    "promptProse": "She sits curled with knees tucked amid soft sunlit pillows, gently rubbing the corner of one sleepy eye while turning her calm face toward bright morning window light. High across the airy bedroom, wide window glass floods pure golden dawn beams gently across clean pale walls and airy curtain edges. Near the lower left edge, plump white cotton pillows gather natural soft folds brimming with warm crisp sunrise highlights. Beside the lower right corner, smooth pale oak floorboards gleam softly below the overhanging sheet rim in serene morning calm. Fresh golden sunrise warmth balances soft cool linen shadows inside a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting curled on bed",
-      "rubbing sleepy eye",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bedroom",
+      "morning",
+      "sunrise",
+      "bright window",
+      "sunlight",
+      "knees up",
+      "on bed",
+      "white pillows",
+      "rubbing eyes",
+      "sleepy",
       "looking away",
-      "off-camera gaze",
-      "soft white pillows",
-      "rumpled white blankets",
-      "sunlit apartment bed",
-      "pale wooden nightstand",
-      "digital alarm clock",
-      "glass of water",
-      "folded linen cloth",
-      "open paperback book",
-      "shallow ceramic dish",
-      "potted succulent",
-      "floor-to-ceiling curtains",
-      "sheer white fabric",
-      "bright morning skyline",
-      "golden dawn light",
-      "airy high-key shadows",
-      "swaying curtains",
-      "quiet morning breeze",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful cozy atmosphere",
-      "photo background"
+      "relaxed",
+      "calm",
+      "cotton sheets",
+      "wooden floor",
+      "pale oak",
+      "warm sunlight",
+      "cool shadows",
+      "airy",
+      "fresh",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "daytime"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -70,42 +73,42 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "white_sleep_shirt",
     "sampleRating": "R15",
-    "animaCaption": "She sits curled among soft white pillows, rubbing one sleepy eye lightly while gazing away toward sunlit morning curtains. A digital alarm clock, water glass, and folded linen cloth rest on the pale wooden nightstand. An open paperback, two hair clips in a dish, and a tiny potted succulent add gentle morning clutter. Rumpled blankets stretch across the left, while tall sheer curtains diffuse bright dawn light from the right background. Soft golden-white sunlight lifts gentle dust motes as curtains sway slightly, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits relaxed with knees tucked amid fluffy white pillows inside a sunlit apartment bedroom, rubbing one sleepy eye softly while turning toward bright dawn light. Overhead, clear glass floods warm morning beams smoothly across the clean wall. Below, soft stacked pillows meet pale gleaming wooden floorboards glowing warmly in sun. Crisp sunrise gold balances delicate linen shadows in a vertical candid angle with shallow depth of field. Soft morning dust sparkles gently along the duvet rim, keeping the early wake-up airy and peaceful.",
     "coverageTags": [
       "iconic"
     ],
     "mossCharacterBox": [
-      0.1,
-      0.28,
-      0.87,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "digital alarm clock and water glass on pale nightstand",
+        "caption": "bright clear bedroom window flooding golden morning light",
         "bbox": [
-          0.56,
-          0.72,
-          0.86,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall sheer white curtains diffusing bright morning sunlight",
+        "caption": "stacked plump white cotton pillows bathed in sunlight",
         "bbox": [
-          0.06,
-          0.74,
-          0.82,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open paperback book resting on rumpled white blanket",
+        "caption": "smooth pale wooden floorboards glowing warmly near bed",
         "bbox": [
-          0.72,
-          0.12,
-          0.92,
-          0.32
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

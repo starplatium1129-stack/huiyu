@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_balcony_note",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3104,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "virtuosa_arknights_balcony_note",
     "characterId": "virtuosa_arknights",
@@ -13,10 +13,10 @@
     "category": "亲密时刻",
     "description": "她在露台回眸招手，等你走近才说起刚才那段旋律，声音像刻意留给你一个人。",
     "location": "华灯微明的古典音乐厅石雕露台",
-    "action": "斜倚大理石栏杆轻俯望向夜风，指尖轻抬仿佛拨动无形旋律侧首微笑",
+    "action": "斜倚大理石栏杆轻俯望向夜风，指尖轻抬仿佛拨动无形旋律侧首微笑。",
     "timeOfDay": "夜晚",
     "lighting": "城市灯光",
-    "camera": "elegant low-angle three-quarter shot framed along the classical stone terrace",
+    "camera": "竖构图微低角度斜拍，古典石雕露台与璀璨夜色纵深舒展",
     "mood": "亲密",
     "sceneTags": [
       "leaning on railing",
@@ -28,41 +28,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Leaning effortlessly against a carved marble balustrade on a classical concert hall balcony at night, she settles her elbow lightly atop the cool stone ledge. Her free hand curves delicately in the evening breeze as though tracing an invisible melody drifting from warm chandelier doors behind her. She angles her serene, knowing gaze sideways off-camera into the deep indigo skyline studded with golden riverfront reflections. Tall fluted stone columns and glowing arched windows frame the quiet overlook with timeless architectural poise. Soft warm rim light blends gracefully into cool lunar air for a poised, enchanting nocturnal interlude.",
-    "animaCaption": "She leans gracefully along a carved marble balustrade outside a grand classical concert hall balcony under the night sky. One hand lifts softly into the cool evening air with elegant poise while her calm smile drifts sideways off-camera. Golden light spills warmly from tall arched hall windows behind her across fluted stone columns and polished terrace tiles. Distant city lamps shimmer gently along the river horizon wrapped in deep twilight indigo. A refined low-angle three-quarter framing captures melodic stillness and quiet aristocratic charm.",
+    "promptProse": "She leans gracefully against the carved classical marble balustrade of the concert hall terrace, lifting one hand slightly with poised fingertips as though plucking an invisible note while smiling softly sideways into the cool evening breeze. High above, ornate arched neoclassical cornices and towering limestone columns frame glowing golden hall windows rising into a deep indigo night sky. Along the left side, sculpted stone urns draped in pale night blossoms gleam softly beneath warm architectural wall sconces. To the right flank, distant warm city streetlamps shimmer smoothly below the sweeping curved terrace parapet edge. Below, inlaid cream-and-charcoal marble terrace tiles catch soft golden window reflections, framed vertically from a low oblique candid angle with shallow depth of field.",
+    "animaCaption": "Resting with poise along the carved marble balustrade of a classical concert hall balcony at night, she lifts her fingertips gently with a serene smile toward the evening breeze. Grand limestone columns rise overhead beneath a deep indigo sky. Ornate glowing stone sconces anchor the left flank opposite shimmering night city lights on the right. Warm golden hall radiance contrasts gracefully with cool sapphire evening shadows in a low vertical candid shot with soft bokeh and shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning on railing",
-      "graceful hand gesture",
-      "off-camera gaze",
-      "knowing smile",
-      "concert hall",
-      "marble balustrade",
-      "stone column",
-      "arched window",
-      "warm hall light",
-      "night balcony",
-      "indigo skyline",
-      "river reflections",
-      "evening breeze",
-      "cool moonlight",
-      "mixed lighting",
-      "classical architecture",
-      "soft bokeh",
-      "serene poise",
-      "low-angle three-quarter shot",
+      "leaning on balustrade",
+      "poised lifted hand",
+      "gentle serene smile",
+      "looking to the side",
+      "classical concert hall",
+      "stone terrace balcony",
+      "carved marble railing",
+      "limestone columns",
+      "arched classical cornice",
+      "glowing hall windows",
+      "indigo night sky",
+      "sculpted stone urn",
+      "pale night blossoms",
+      "wall sconces",
+      "distant city lamps",
+      "inlaid marble tiles",
+      "warm golden light",
+      "cool sapphire night",
+      "vertical composition",
+      "low oblique angle",
+      "candid framing",
       "shallow depth of field",
-      "elegant atmosphere",
-      "balanced framing",
-      "melodic mood",
-      "golden rim light",
-      "quiet interlude",
-      "refined palette",
-      "timeless night"
+      "blurred background",
+      "photo background",
+      "soft night bokeh",
+      "refined poetic mood",
+      "majestic depth",
+      "evening breeze"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -70,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "carved marble balustrade overlooking riverfront city lights",
+        "caption": "ornate classical stone cornice rising into deep indigo night sky",
         "bbox": [
-          0.56,
-          0.02,
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "sculpted limestone column beside glowing architectural wall sconce",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "distant shimmering city lights twinkling far below terrace edge",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "inlaid cream marble terrace tiles reflecting warm golden hall light",
+        "bbox": [
+          0.93,
+          0.05,
           0.99,
-          0.98
-        ]
-      },
-      {
-        "caption": "tall glowing arched concert hall window spilling gold light",
-        "bbox": [
-          0.02,
-          0.02,
-          0.56,
-          0.34
-        ]
-      },
-      {
-        "caption": "fluted classical limestone column catching warm rim light",
-        "bbox": [
-          0,
-          0.72,
-          0.64,
-          0.96
+          0.95
         ]
       }
     ]

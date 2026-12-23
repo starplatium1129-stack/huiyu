@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_tennis_court_drive",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 816,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "fiona_frost_tennis_court_drive",
     "characterId": "fiona_frost",
@@ -13,10 +13,10 @@
     "outfitId": "tennis_sportswear",
     "category": "名场面",
     "location": "霓虹灯管与铁网环绕的地下室内网球赛场",
-    "action": "屈膝压低重心斜身全力挥动球拍抽击来球，目光死死锁定飞来的黄绿网球",
+    "action": "屈膝压低重心斜身全力挥动球拍抽击来球，双手顺势稳稳带动拍柄发力，目光死死锁定飞来的网球",
     "timeOfDay": "夜晚",
     "lighting": "顶棚惨白泛光灯直打绿地赛场，汗珠与扬起的球场灰尘在暗处看台前清晰定格",
-    "camera": "略低侧斜广角动态取景，展现球网纵深与双方对峙张力",
+    "camera": "横向宽幅高速抓拍感构图，冷青霓虹与暖白顶灯交错，飞驰网球与背景铁网动态虚化",
     "mood": "凌厉、紧绷、地下竞技场一触即发的爆发力",
     "sceneTags": [
       "tennis_court",
@@ -28,36 +28,39 @@
       "dynamic_motion",
       "intense_gaze"
     ],
-    "promptProse": "She lunges low with bent knees across the painted underground tennis court, looking sharply sideways at a blurred yellow tennis ball as she drives her racket forward into a fierce swing. An opponent braces crouched on the far side of the taut white net while a stone-faced line umpire sits rigidly atop a tall folding chair. Scuffed rubber court marks, a rolling spare ball, and a tipped plastic water bottle clutter the damp concrete baseline edge. Dimly lit concrete spectator bleachers crowded with silhouettes pack the left wall, while rusted steel chain-link fencing and scoreboards line the right side. Harsh overhead fluorescent stadium lights carve bright crisp highlights against deep charcoal rafters as fine dust bursts from sliding steps, captured in a low-angle candid wide shot.",
+    "promptProse": "She drops low into an athletic lunge with bent knees and twisted shoulders, swinging her graphite tennis racket decisively forward with firm wrist control while locking her intense gaze onto a fast yellow-green ball off-frame. Scuffed concrete court panels gleam softly underfoot, etched with sharp pale boundary tape across the expansive indoor playing lane. Behind the active baseline, heavy dark steel mesh cages frame industrial concrete support columns wrapped with horizontal glowing light tubes. Far across the dim underground vault, cool electric shadows soften faint distant bleachers fading into atmospheric mist. Crisp cyan neon accents clash dynamically with warm overhead halogen glare, framed as a candid wide shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "crouching",
       "lunging",
-      "bent knees",
-      "swings racket",
-      "looking to the side",
-      "off-camera gaze",
-      "underground tennis court",
-      "white tennis net",
-      "yellow tennis ball",
-      "tennis racket",
-      "opponent crouched",
-      "umpire chair",
-      "spare ball",
-      "scuffed court lines",
-      "water bottle",
-      "concrete bleachers",
-      "spectator silhouettes",
-      "chain-link fence",
-      "scoreboard",
-      "overhead floodlights",
-      "harsh white light",
-      "dark steel rafters",
-      "dust burst",
-      "motion blur",
-      "low-angle view",
-      "candid wide shot",
-      "depth of field",
-      "competitive tension",
-      "photo background"
+      "dynamic pose",
+      "swinging tennis racket",
+      "intense gaze",
+      "looking away",
+      "looking at ball",
+      "focused expression",
+      "underground court",
+      "indoor tennis court",
+      "tennis ball",
+      "graphite racket",
+      "scuffed concrete",
+      "court lines",
+      "steel mesh fence",
+      "concrete pillars",
+      "neon light tubes",
+      "night",
+      "electric cyan",
+      "warm halogen glow",
+      "warm-cool contrast",
+      "kinetic energy",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "athletic action"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -66,6 +69,41 @@
       "iconic"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She lunges low across an underground tennis court with bent knees, looking sideways at a fast yellow ball while swinging her racket forward. An opponent crouches behind the taut white net as an umpire watches from a high chair. Scuffed court marks, a spare ball, and a tipped bottle clutter the baseline edge. Shadowed spectator bleachers line the left wall while steel fencing and scoreboards sit right. Harsh overhead stadium lamps contrast dark rafters through kicked-up court dust, framed in a low-angle candid wide shot."
+    "animaCaption": "She leans sharply into a low athletic swing, driving a graphite tennis racket forward with tense focus while tracking an incoming yellow-green ball off-frame. Scuffed indoor concrete spans smoothly across crisp painted court lines underneath her dynamic stride. Heavy steel mesh barriers surround stark concrete pillars lined with bright glowing light strips. Cool ambient darkness softens the far underground wall into muted industrial depth. Electric cyan reflections balance warm overhead glare in candid horizontal framing with crisp motion bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing horizontal neon light tube",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "heavy dark steel mesh barrier",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "raw concrete structural support pillar",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

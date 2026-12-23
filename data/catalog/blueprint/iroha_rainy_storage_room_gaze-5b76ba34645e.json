@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_rainy_storage_room_gaze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 361,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "iroha_rainy_storage_room_gaze",
     "title": "一色彩羽 · 雨天收好的活动横幅",
@@ -79,28 +79,28 @@
       {
         "caption": "rolled canvas banner",
         "bbox": [
-          0.42,
-          0.36,
-          0.72,
-          0.62
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "high transom window",
         "bbox": [
-          0.06,
-          0.04,
-          0.38,
-          0.32
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "metal shelving rack",
         "bbox": [
-          0.12,
-          0.7,
-          0.88,
-          0.96
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

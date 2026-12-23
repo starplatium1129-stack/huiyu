@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3142,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fiammetta_arknights_lingerie_whisper",
     "characterId": "fiammetta_arknights",
@@ -14,7 +14,7 @@
     "location": "罗德岛后勤甲板通风走廊金属阳台",
     "timeOfDay": "晚间",
     "lighting": "走廊门缝透出暖黄灯光，与外侧高空深蓝夜风形成冷暖对比",
-    "camera": "略低斜三分之二广角构图，突出甲板远景纵深",
+    "camera": "竖构图偏斜微低拍，人物倚靠中景金属栏杆，上方甲板顶棚与夜空留白，底部防滑钢板虚化",
     "mood": "微凉、松弛、口嫌体正直般的晚间放空",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "晚间通风走廊外的金属阳台上，她双肘支在冰凉铁质栏杆上，一手握着挂满水珠的琥珀色玻璃瓶，侧头望向灯火渐亮的夜空。",
     "outfitId": "suffering_tactical_cami",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,37 +37,40 @@
       "fiery_phoenix"
     ],
     "promptTokens": [
-      "leaning on railing",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "leaning",
+      "holding bottle",
+      "glass bottle",
+      "condensation",
+      "looking away",
       "off-camera gaze",
-      "steel railing",
-      "amber bottle",
-      "condensation beads",
-      "bottle cap",
-      "folded napkin",
-      "bulkhead lamp",
-      "frosted glass",
-      "steel grates",
-      "deck ledge",
-      "ventilation louvers",
-      "metal balcony",
-      "distant towers",
-      "night clouds",
-      "corridor light",
-      "midnight blue",
-      "warm cool contrast",
+      "relaxed brow",
       "evening breeze",
-      "industrial deck",
-      "quiet mood",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "cinematic lighting"
+      "metal balcony",
+      "steel railing",
+      "deck girder",
+      "corridor lamp",
+      "night sky",
+      "indigo night",
+      "diamond-plate steel",
+      "ventilation louvers",
+      "painted bollard",
+      "amber glow",
+      "cool night blue",
+      "warm-cool contrast",
+      "slightly low angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans both forearms against a cool painted steel balcony railing, holding a condensation-beaded amber glass bottle while looking sideways into the open night sky. On the narrow deck ledge sit a round metal cap, a folded cotton napkin, and a dim bulkhead cage lamp glowing behind frosted glass. Light dust drifts along bolted steel grates, and a faint wet ring forms under the chilled bottle near her hand. Heavy ventilation louvers line the left deck wall, distant glowing superstructure towers stretch right, and faint amber cloud banks drift across the far horizon. Warm corridor light spills outward against crisp midnight blue breeze in a low-angle candid wide shot.",
-    "animaCaption": "She leans her forearms on a cool steel balcony railing, holding a chilled amber bottle while looking sideways into the night breeze. A metal bottle cap, folded napkin, and dim bulkhead lamp rest along the deck ledge. Bolted steel grates show faint wear and a small wet ring beneath the glass. Ventilation louvers wall the left, lit deck towers span the right, and dark clouds cross the horizon. Warm doorway glow contrasts with crisp midnight air in a low-angle three-quarter wide shot.",
+    "promptProse": "She leans comfortably back against a cool tubular steel balcony railing, holding a condensation-beaded chilled glass soda bottle securely in one hand while tilting her face sideways into the evening breeze. Overhead, painted industrial deck girders frame recessed corridor lamps glowing warm amber beneath a broad deep-indigo night sky. Brushed metallic bulkheads and quiet ventilation louvers absorb faint drifting harbor lights scattered far across the horizon. Below, matte diamond-plate steel decking holds clean night shadows beside a small painted bollard anchor. Cool electric evening breeze blues balance soft amber deck lamp warmth in a candid vertical slightly low angle with shallow depth of field.",
+    "animaCaption": "A relaxed young woman leans against a steel deck balcony railing at night, gripping a frosted glass soda bottle in one hand while turning her face sideways into the cool breeze. Painted industrial deck girders and recessed warm amber corridor lamps glow overhead against deep indigo night sky. Diamond-plate steel decking carries soft shadows beneath the railing below. Cool night blue air balances warm amber deck light in a candid vertical slightly low angle with shallow bokeh.",
     "nsfwTokens": [
       "red camisole",
       "strappy top",
@@ -78,37 +81,37 @@
     ],
     "nsfwProse": "She wears a fiery crimson athletic camisole with metal D-ring strap hardware paired with fitted black compression sleep shorts.",
     "mossCharacterBox": [
-      0.19,
-      0.34,
-      0.85,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "amber glass bottle with condensation",
+        "caption": "painted steel overhead girder holding a recessed warm amber deck lamp",
         "bbox": [
-          0.46,
-          0.56,
-          0.66,
-          0.68
-        ]
-      },
-      {
-        "caption": "industrial steel ventilation louvers",
-        "bbox": [
-          0.1,
-          0.03,
-          0.72,
-          0.28
-        ]
-      },
-      {
-        "caption": "lit deck superstructure at night",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.7,
-          0.64,
           0.96
+        ]
+      },
+      {
+        "caption": "matte gray diamond-plate deck steel catching soft corridor glow",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "tubular painted railing corner welded firmly into deck plate",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

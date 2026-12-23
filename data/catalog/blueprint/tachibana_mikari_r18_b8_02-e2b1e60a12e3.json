@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1686,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_02",
-    "title": "橘美花莉 · 顶层无边泳池的夜色水光",
+    "title": "顶层无边泳池的夜色水光",
     "category": "水光湿身",
     "characterId": "tachibana_mikari",
     "description": "深夜闭馆后的酒店顶楼静谧无声，无边泳池的水面倒映着远方都市灯海，她斜倚在温热池畔石沿，指尖轻划过泛起微澜的水面。",
     "location": "酒店顶层无边泳池畔",
-    "action": "斜倚在无边泳池冰凉光滑的深灰石沿边，双臂交叠枕在池壁上，侧头望向城市远处流动的霓虹光晕，发梢微微滴着水珠。",
+    "action": "斜倚在无边泳池冰凉光滑的深灰石沿边，双臂交叠枕在池壁上，侧头望向城市远处流动的霓虹光晕。",
     "timeOfDay": "night",
     "lighting": "池底幽蓝水灯映照水波与她的侧脸，与远方城市暖金灯火及深邃夜空交相辉映。",
-    "camera": "低角度斜侧水贴近构图，利用波光倒影拉出纵深城市夜景。",
+    "camera": "竖屏略低斜侧贴水抓拍，利用波光倒影拉出纵深城市夜景，浅景深。",
     "mood": "静谧奢华、水波微凉、都市夜色、放松微醺",
     "sceneTags": [
       "wet",
@@ -32,40 +32,41 @@
       "brown_hair",
       "pink_eyes"
     ],
-    "promptProse": "She leans athe smooth dark basalt coping of a rooftop infinity pool after closing hours, resting her forearms on the wet ledge as her fingertips brush through glassy water, her serene gaze drifting out toward distant shimmering city lights. The pool edge holds two crystal flutes of sparkling mineral water, a tray of chilled citrus slices, and a waterproof deck lantern glowing beside wet flagstones. Clutter sits nearby, including a folded canvas lounge cushion, a pair of tinted sunglasses resting, and water droplets beading astainless deck drainage grates. On the left glass windbreak panels catch reflections of skyline towers, while on the right minimalist stone planters frame swaying ornamental grasses, and a vast nocturnal cityscape stretches across the horizon behind her. Cool cyan underwater lighting shimmers against warm golden urban gas gentle ripples move across the surface, from a candid water-level angle.",
+    "promptProse": "She leans softly against the cool smooth dark-gray stone lip of a rooftop infinity pool, crossing both forearms casually atop the wet ledge while gazing sideways toward glowing distant neon lights streaking across the city. High above, dark midnight skies frame glowing high-rise rooftops punctuated by distant white aviation beacons. Along the lower left corner, shimmering dark turquoise pool water breaks smoothly into ripples catching vivid magenta and gold reflections. At the lower right margin, damp matte granite coping stones mirror stray amber light glowing softly from recessed underwater lamps. Electric city neon reflections dance cleanly across cool slate water in a vertical candid angle with atmospheric shallow depth of field.",
     "promptTokens": [
-      "rooftop infinity pool",
-      "leaning on stone coping",
-      "wet basalt ledge",
-      "off-camera gaze",
-      "looking at city skyline",
-      "crystal glasses",
-      "sparkling mineral water",
-      "chilled citrus slices",
-      "waterproof deck lantern",
-      "wet flagstones",
-      "folded lounge cushion",
-      "tinted sunglasses",
-      "water droplets",
-      "glass windbreak panels",
-      "stone planters",
-      "ornamental grasses",
-      "nocturnal cityscape",
-      "horizon skyline lights",
-      "cyan underwater lighting",
-      "warm golden city glow",
-      "warm cool contrast",
-      "gentle water ripples",
-      "water surface reflections",
-      "after-hours serenity",
-      "candid low angle",
-      "water-level perspective",
-      "shallow depth of field",
+      "vertical composition",
       "photo background",
-      "cinematic night photography"
+      "blurred background",
+      "shallow depth of field",
+      "infinity pool",
+      "rooftop night",
+      "dark stone rim",
+      "neon skyline",
+      "midnight sky",
+      "turquoise ripples",
+      "granite coping",
+      "underwater glow",
+      "distant beacons",
+      "high rise view",
+      "leaning posture",
+      "folded arms",
+      "side glance",
+      "candid framing",
+      "neon reflection",
+      "cool water",
+      "luxury rooftop",
+      "soft bokeh",
+      "wet stone",
+      "night breeze",
+      "urban shimmer",
+      "tranquil pause",
+      "rippling surface",
+      "dramatic night",
+      "glossy edge",
+      "serene horizon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,39 +79,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She leans along the dark basalt edge of a quiet rooftop infinity pool at night, forearms resting on the wet ledge as she gazes toward distant city lights. Beside her sit two crystal glasses of sparkling water, chilled citrus slices, and a glowing deck lantern. Poolside clutter includes a folded cushion, resting tinted sunglasses, and beaded droplets on stone grates. Glass windbreaks reflect towers on the left, stone planters sit right, and a wide night skyline fills the background. Cool cyan underwater light contrasts warm urban glow across rippling water in a candid low angle.",
+    "animaCaption": "Leaning gracefully along a cool dark stone infinity pool rim, she rests her folded arms while watching glowing distant city horizons. Dark skyscraper towers overhead pierce tranquil midnight air dotted with faint lights. Shimmering deep turquoise ripples reflect golden and neon streaks across the lower left corner. Damp gray stone pool edging gleams softly beside underwater glow at the lower right. Vibrant urban night reflections contrast crisply with cool slate water in a vertical shot.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "crystal glasses and deck lantern on pool edge",
+        "caption": "dark midnight sky framing glowing distant metropolitan high-rise rooftops",
         "bbox": [
-          0.46,
-          0.58,
-          0.88,
-          0.92
-        ]
-      },
-      {
-        "caption": "shimmering nocturnal city skyline",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.44,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "stone planter with ornamental grasses",
+        "caption": "rippling dark turquoise infinity pool mirroring vivid neon light",
         "bbox": [
-          0.3,
-          0.02,
-          0.78,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "damp matte gray granite pool coping gleaming with soft glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

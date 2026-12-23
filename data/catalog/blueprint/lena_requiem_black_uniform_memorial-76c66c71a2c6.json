@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_requiem_black_uniform_memorial",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1352,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "庄重地单膝跪在黑色石砖前，一束素洁白花已整齐置放在墙脚，双手合拢垂首默祷静听晚风",
     "adult": false,
@@ -79,28 +79,28 @@
       {
         "caption": "towering dark granite memorial wall etched with carved names",
         "bbox": [
-          0.02,
-          0.04,
-          0.72,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
         "caption": "fresh bouquet of pure white lilies resting at the wall base",
         "bbox": [
           0.64,
-          0.56,
-          0.88,
-          0.8
+          0.58,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "smooth dark granite plaza flagstones catching low sunset glow",
         "bbox": [
-          0.74,
-          0.02,
-          0.99,
-          0.98
+          0.64,
+          0.01,
+          0.97,
+          0.22
         ]
       }
     ]

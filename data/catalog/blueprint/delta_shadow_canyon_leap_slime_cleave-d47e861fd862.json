@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_canyon_leap_slime_cleave",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2543,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "delta_shadow_canyon_leap_slime_cleave",
     "title": "德尔塔 · 暖冬午后的绒毯惬意",
@@ -63,7 +63,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "crackling brick fireplace with burning logs and glowing embers",
+        "caption": "crackling brick fireplace with burning logs",
         "bbox": [
           0.16,
           0.02,

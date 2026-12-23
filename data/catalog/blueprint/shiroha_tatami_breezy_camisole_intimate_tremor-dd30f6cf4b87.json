@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_tatami_breezy_camisole_intimate_tremor",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2337,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shiroha_tatami_breezy_camisole_intimate_tremor",
     "characterId": "naruse_shiroha",
@@ -13,44 +13,47 @@
     "category": "私密温存",
     "description": "海岛老屋面向晚庭的榻榻米室内，她安静地侧卧在微凉草席与薄棉垫上，身旁同伴轻声守护在侧，她微垂眼眸望向敞开拉门外随风摇曳的夏夜草木。",
     "recommendedSize": "1536x960",
-    "location": "面向夏夜庭院、拉门敞开的传统海边老屋榻榻米房间",
-    "action": "安静侧卧在微凉的榻榻米草席上，指尖轻攥着身旁的软被边缘，偏头望向敞开拉门外被晚风吹拂的庭院萤影",
+    "location": "面向夏夜庭院敞开拉门的传统海边老屋",
+    "action": "安静侧卧在微凉的榻榻米草席上，指尖轻攥着身旁的软被边缘，偏头望向庭院晚风拂动的树影",
     "timeOfDay": "night",
     "lighting": "室内暖黄旧灯与庭院清冷月色在门槛交汇，晚风拂过悬挂的玻璃风铃泛出细碎反光",
-    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景竹帘与远方庭院夜色塑造宁静而真实的夏日余韵",
+    "camera": "横向宽幅平视构图，人物居右展开左侧敞开拉门与夏夜微光萤影，浅景深虚化",
     "mood": "纤细、温柔、满溢海岛夏夜微风与青涩陪伴感",
-    "promptProse": "She reclines softly on her side across a cool woven tatami mat beside an open veranda doorway, curling her fingers lightly against a folded soft blanket while gazing away toward evening foliage swaying outside. Nearby sit a quiet companion silhouette resting along the edge of the floor cushion, a glass wind chime dangling from the wooden eaves, and a ceramic mosquito-coil dish trailing delicate smoke. Nearby rest a bamboo hand fan, two iced barley teas, and a folded linen cloth. Timber posts frame a warm alcove left, while sliding doors show shrubs and fireflies right. Cool evening breeze light mixes gently with muted golden indoor warmth as thin smoke drifts sideways, captured in a slightly elevated three-quarter candid wide shot with soft nostalgic depth of field.",
+    "promptProse": "She lies comfortably on her side across the cool woven tatami floor with her fingers resting lightly along the corner edge of a folded cotton quilt, gazing quietly sideways toward breezy garden silhouettes outside. Broad sliding wooden doors stand wide open to the quiet seaside yard where dark pine needles whisper gently over mossy stones. Tiny golden fireflies drift sporadically above low damp fern fronds glowing faintly against shadowed cedar fencing. Far beyond the garden wall, faint slate blue waves shimmer softly under sparse late-summer stars. Warm faint indoor floor-lamp light contrasts tenderly against cool cobalt night breezes in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "reclining on tatami",
-      "looking away outside",
-      "off-camera gaze",
-      "hand on soft blanket",
-      "cool woven tatami",
-      "open veranda doorway",
-      "glass wind chime",
-      "ceramic coil dish",
-      "thin trailing smoke",
-      "bamboo hand fan",
-      "iced barley tea",
-      "melting ice glasses",
-      "folded linen cloth",
-      "quiet companion nearby",
-      "weathered timber posts",
-      "old pendant bulb",
-      "twilight garden shrubs",
-      "faint distant fireflies",
-      "cool evening breeze",
-      "muted amber warmth",
-      "summer island house",
-      "nostalgic quiet mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "1girl",
+      "solo",
+      "lying on side",
+      "resting",
+      "tatami mat",
+      "looking away",
+      "calm expression",
+      "summer night",
+      "seaside house",
+      "open sliding door",
+      "cotton quilt",
+      "fireflies",
+      "pine silhouettes",
+      "garden ferns",
+      "mossy stones",
+      "cedar fence",
+      "starry night",
+      "amber lamp",
+      "cobalt night",
+      "warm-cool contrast",
+      "nostalgic atmosphere",
+      "breezy night",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lies on her side on a cool tatami mat near open veranda doors, fingers resting on a soft blanket while looking out at swaying greenery. A companion sits quietly beside her edge near a glass wind chime and a smoking ceramic coil dish. A bamboo hand fan, two glasses of iced barley tea, and a folded linen cloth rest nearby. Weathered timber posts frame a warmly lit alcove on the left, while wide doors open right toward twilight shrubs and faint fireflies. Cool evening breeze merges with gentle indoor amber warmth, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She rests peacefully on her side atop the cool woven tatami mat, fingers touching lightly along the folded edge of a soft cotton quilt as she gazes calmly toward the dark summer garden. Wide open wooden sliding doors frame whispering pine silhouettes and mossy courtyard stones bathed in gentle evening air. Tiny warm glowing fireflies float sparsely above damp garden ferns against deep indigo shadows. Soft amber room light balances tenderly with cool coastal night tones, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,6 +71,41 @@
       "bare shoulders",
       "hands on waist"
     ],
-    "nsfwProse": "Her semi-sheer white cotton-gauze sleep camisole is pushed up toward her chest above frilled sleep shorts, leaving her shoulders and trembling midriff bare beneath her partner's caressing hands."
+    "nsfwProse": "Her semi-sheer white cotton-gauze sleep camisole is pushed up toward her chest above frilled sleep shorts, leaving her shoulders and trembling midriff bare beneath her partner's caressing hands.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wooden veranda sliding door",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing tiny summer firefly light",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "folded soft woven cotton quilt",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

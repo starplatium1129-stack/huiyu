@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_morning_bed_ear_touch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2678,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sunaookami_shiroko_morning_bed_ear_touch",
     "characterId": "sunaookami_shiroko",
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "a wooden nightstand with an analog alarm clock and mug",
+        "caption": "a wooden nightstand with an analog alarm clock",
         "bbox": [
           0.54,
           0.7,
@@ -97,7 +97,7 @@
         ]
       },
       {
-        "caption": "dappled sunlight and leaf shadows on the bedroom wall",
+        "caption": "dappled sunlight",
         "bbox": [
           0.08,
           0.6,

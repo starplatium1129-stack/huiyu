@@ -1,43 +1,98 @@
 {
   "kind": "blueprint",
   "id": "ayase_studio_model_spotlight_pose",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2783,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ayase_studio_model_spotlight_pose",
     "characterId": "ayase_aragaki",
     "outfitId": "fashion_model_elegant_off_shoulder",
-    "title": "新垣绫濑 · 摄影棚聚光灯下露肩洋装的超模气场",
+    "title": "新垣绫濑 · 摄影棚聚光灯下的从容凝视",
     "category": "Oreimo",
     "description": "专业时尚摄影棚内，作为人气现役模特的绫濑身着墨绿修身露肩高定洋装，亭亭玉立于聚光灯下，展现顶级美少女模特的无可挑剔优雅。",
-    "recommendedSize": "832x1216",
-    "location": "专业时尚摄影棚无影背景前",
-    "action": "单手叉腰侧身而立，黑长直秀发自然垂于单侧胸前，眼神专注自信，嘴角挂着职业又迷人的微笑",
+    "recommendedSize": "1536x960",
+    "location": "专业时尚摄影棚的弧形无影幕布前",
+    "action": "她斜倚在白色几何木质高凳边缘，一手自然轻扶凳面保持平衡，微微侧转肩头，眼神专注自信地望向画外一侧的柔和反光板。",
     "timeOfDay": "室内影棚",
     "lighting": "多角度专业柔光箱与强轮廓聚光灯，雕刻出精致立体的五官与肩颈线条",
-    "camera": "全身侧立三分视角，符合高端时尚杂志封面构图",
+    "camera": "宽幅横向影棚抓拍构图，人物位于画面左侧，右侧展示三脚架灯具、柔光箱与反光伞，浅景深虚化器材轮廓。",
     "mood": "高贵典雅，光芒四射",
-    "promptProse": "Ayase Aragaki commands the center of a high-end photography studio, showcasing her professional modeling grace under powerful studio strobes. Dressed in a sophisticated emerald-green off-the-shoulder couture gown that hugs her slender silhouette, she stands with one hand resting poised on her hip. Rim lighting carves out her refined jawline and porcelain collarbones, her dark gaze projecting confident elegance.",
+    "promptProse": "She perches casually against the corner of a matte white wooden studio block, bracing one palm flat on the clean edge while turning her shoulder slightly to look off-frame toward a soft diffuser panel with composed confidence. Seamless curved cyclorama flooring sweeps smoothly beneath the plinth, marked only by faint scuff lines and soft feathered shadows. To the side, a tall steel C-stand supports a silver parabolic reflector alongside neatly coiled black power cables on the concrete. Back along the dark studio perimeter, heavy acoustic curtains and racked lighting trusses frame the open shooting bay. Crisp cool daylight from the key softbox contrasts gently with a warm tungsten rim kicker, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "off-shoulder evening gown",
-      "emerald green dress",
-      "form-fitting dress",
-      "hand on hip",
-      "confident posture",
-      "straight black hair",
-      "professional studio",
-      "softbox lighting",
-      "spotlight rim",
-      "fashion model",
-      "poised smile"
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on plinth",
+      "hand on wooden block",
+      "looking off-frame",
+      "confident expression",
+      "side pose",
+      "photography studio",
+      "white cyclorama",
+      "lighting truss",
+      "softbox",
+      "light stand",
+      "reflector panel",
+      "coiled cable",
+      "acoustic curtain",
+      "matte floor",
+      "studio prop",
+      "indoor",
+      "cool key light",
+      "warm rim light",
+      "clean contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "crisp shadows",
+      "smooth gradient",
+      "editorial tone"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing poised under the studio spotlights in an emerald off-shoulder dress, Ayase radiates refined supermodel charisma.",
+    "animaCaption": "In a wide horizontal studio photograph, she leans gracefully against a matte white wooden plinth, steadying one hand along the top edge while gazing calmly off-frame toward a diffused light panel. The seamless curved floor extends cleanly across the shooting space with soft gradient shadows beneath her seat. On the opposite side, a rolling light stand, large octagonal softbox, and coiled floor cables reveal the working photography bay. Cool balanced key illumination pairs with a gentle warm rim highlight from behind, creating crisp editorial separation and a softly blurred background.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "large octagonal softbox mounted on a heavy wheeled metal stand",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "coiled black power cable resting flat on light concrete floor",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "overhead black aluminum lighting truss holding two compact barn-door lamps",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

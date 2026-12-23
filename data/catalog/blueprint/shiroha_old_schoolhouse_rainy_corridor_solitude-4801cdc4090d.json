@@ -1,95 +1,104 @@
 {
   "kind": "blueprint",
   "id": "shiroha_old_schoolhouse_rainy_corridor_solitude",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2574,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiroha_old_schoolhouse_rainy_corridor_solitude",
     "title": "鸣濑白羽 · 旧校舍走廊的抱膝听雨",
     "category": "日常陪伴",
     "outfitId": "torishiro_school_uniform",
     "description": "细雨绵绵的午后，她抱着双膝安静坐在老旧木造校舍的廊窗下，下巴轻搁在膝头，静静凝望窗外顺着木檐连绵落下的雨线。",
-    "location": "rustic wooden hallway of an abandoned island elementary school on a rainy afternoon",
-    "action": "抱膝坐在旧校舍走廊靠窗的木地板上，下巴轻抵在膝盖上，目光沉静地望向窗玻璃上缓缓滑落的雨滴与外头灰蒙蒙的雨幕。",
+    "location": "雨天午后安静的离岛旧校舍木质走廊",
+    "action": "抱膝坐在旧校舍走廊靠窗的木地板上，下巴轻抵在膝盖上，目光沉静地望向窗玻璃上缓缓滑落的雨滴与外头灰蒙蒙的雨幕",
     "timeOfDay": "下午",
     "lighting": "阴雨天清冷的灰蓝漫射光自长排木窗渗入，在老旧木纹地板上映出湿润柔亮的倒影。",
-    "camera": "略低斜侧广角构图，沿着木廊透视延伸出寂静雨意。",
+    "camera": "略低斜侧竖屏抓拍，沿着木廊纵深透视延伸出寂静雨意",
     "mood": "静谧、微凉、怀旧",
-    "promptProse": "She sits hugging her knees against the worn wooden floor beneath a long window ledge in an old island schoolhouse corridor, resting her chin lightly on her knees while looking out at steady afternoon rain. A small canvas satchel, a closed wooden window latch, and a neatly folded linen cloth rest cleanly along the dusty sill beside her. Faint water drips near the cracked pane, dry curled leaves blown under the frame, and smooth scuffs line the dark aged floorboards. Rain-beaded timber windows stretch down the left wall, pale peeling plaster classrooms border the right, and dim stairs fade into the quiet background. Soft overcast blue-gray daylight glints across damp floor reflections as falling rain blurs the outside trees in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits hugging her knees closely against the weathered wooden corridor floor, resting her chin softly atop her knee while her tranquil gaze watches sliding raindrops trickle down glass off-camera. Above her stretch aged dark timber rafters darkened evenly by overcast slate-grey sky light filtering quietly indoors. Along the left side run tall wooden-framed school windows streaked continuously with shimmering silver rain trails. Beneath her extend long creaking worn oak floorboards mirroring pale grey reflections along polished wood knots. Cool overcast slate rainlight balances warm aged cedar tones in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting hugging knees",
-      "chin on knees",
-      "looking out window",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "hugging knees",
+      "chin on knee",
+      "looking away",
+      "calm solitude",
       "old schoolhouse",
-      "wooden corridor",
-      "rain-streaked windows",
-      "canvas satchel",
-      "folded linen cloth",
-      "window latch",
-      "aged floorboards",
-      "dry leaves",
-      "water drips",
-      "classroom doors",
-      "peeling plaster",
+      "wooden hallway",
       "rainy afternoon",
-      "falling rain",
-      "overcast daylight",
-      "blue-gray tones",
-      "wet reflections",
-      "nostalgic mood",
-      "quiet solitude",
+      "rain-streaked windows",
+      "sliding raindrops",
+      "overcast sky",
+      "aged timber rafters",
+      "worn oak floor",
+      "pale reflections",
       "island school",
+      "slate grey light",
+      "warm aged wood",
+      "quiet melancholy",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
       "photo background",
-      "realistic wood",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "cinematic rain"
+      "blurred background",
+      "natural daylight",
+      "wood texture",
+      "nostalgic mood",
+      "high detail"
     ],
-    "animaCaption": "Sitting with knees hugged tight on an old wooden schoolhouse floor, she rests her chin down while looking out through rain-streaked corridor windows. A canvas satchel, a rusty latch, and a folded linen cloth sit on the dusty wooden sill. Tiny rain leaks, stray leaves, and scuffed timber grain add nostalgic detail. Long wet windows line the left, muted classroom doors border the right, and dim shadows recede behind. Overcast gray daylight softens reflections in a quiet low-angle candid wide shot.",
+    "animaCaption": "Sitting alone with knees hugged close along an old wooden school hallway, she rests her chin quietly while watching raindrops slide down tall windowpanes. Overcast slate sky light darkens aged timber rafters high overhead. Long rain-streaked wooden windows line the left side above worn oak floorboards reflecting dim silver light. Cool rainy grey tones offset warm weathered wood grain inside a poignant vertical candid view using shallow focus across the natural vertical frame with balanced soft tones.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.24,
+      0.19,
       0.3,
-      0.89,
-      0.61
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "long rain-beaded wooden corridor windows overlooking misty trees",
+        "caption": "aged dark timber corridor rafters dimmed evenly by overcast sky light",
         "bbox": [
-          0.06,
           0.01,
-          0.66,
-          0.25
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "small canvas satchel resting against worn wooden window ledge",
+        "caption": "tall wooden-framed school windows streaked thickly with sliding silver raindrops",
         "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.63,
-          0.89,
-          0.84
+          0.28
         ]
       },
       {
-        "caption": "sliding classroom doors with aged plaster along right hallway",
+        "caption": "a weathered pale wooden windowsill dampened slightly near window edges",
         "bbox": [
-          0.14,
-          0.72,
-          0.76,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn creaking oak floorboards reflecting muted grey rainy sky light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

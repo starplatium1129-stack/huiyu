@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_rooftop_soda_night_sky",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1046,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "sparkle_rooftop_soda_night_sky",
-    "title": "花火 · 梦境天台的汽水与私语",
+    "title": "花火 · 梦境天台的汽水与夜风",
     "category": "温柔陪伴",
     "characterId": "sparkle_hsr",
     "description": "匹诺康尼最高摩天大楼的天台边缘，脚下是万家灯火汇聚的流光银河。花火身穿私服短裙并肩坐在你身旁，双腿悬空轻轻摇晃，手里握着一瓶喝了一半的苏乐达汽水。夜晚的微风吹散了白天的喧嚣，她转过头，难得收起了恶作剧的假面，眼神纯净而安静地望着你——「这个世界全都是虚妄的梦呢……不过，坐在这里吹着风、看着你在我身边的样子……好像还不赖嘛。」",
-    "location": "匹诺康尼顶层天台金属护栏边缘",
-    "action": "并肩坐在天台边缘晃腿，手中握着玻璃汽水瓶，侧过头温柔安静地凝视视角",
+    "location": "夜色霓虹映照的顶层天台金属护栏边缘",
+    "action": "坐在天台水泥矮墙边缘，双手稳稳握住冰镇玻璃汽水瓶靠在膝前，侧首望向远方夜空",
     "timeOfDay": "深夜微风",
     "lighting": "脚下整座繁华大都会的金色夜景地平线",
-    "camera": "wide shot, slightly high angle, three-quarter view",
+    "camera": "侧面宽幅横构图，城市虚化光斑铺展，冷蓝夜色与暖霓虹交映",
     "mood": "难得宁静",
     "sceneTags": [
       "rooftop",
@@ -27,21 +27,41 @@
       "slightly_high_angle",
       "wide_shot"
     ],
-    "promptProse": "Framed from a serene slightly high wide angle along a dreamscape rooftop ledge above glittering city lights, Sparkle sits on the left in her crimson nightgown with ribboned dark twintails stirring beside a half-finished glass soda bottle. Her short silver-gray-haired companion in a teal windbreaker sits beside her with dangling feet as Sparkle turns with a soft smile in cool rim light.",
+    "promptProse": "She sits perched on the wide concrete parapet edge, cradling a chilled glass soda bottle firmly with both hands resting against her knees while glancing sideways toward the night horizon. Cool breeze drifts across the rooftop deck, leaving condensation droplets glistening along the ribbed green glass cylinder and her fingertips. Painted steel safety railings stretch across the ledge beside weathered rooftop tiles, ventilation ducts, and softly humming neon fixtures. Far beyond the parapet, layered skyscraper silhouettes dissolve into shimmering pools of turquoise, violet, and warm gold city bokeh. Warm magenta storefront bounce contrasts against deep cobalt night sky in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "soda",
-      "companion",
-      "rooftop",
-      "night",
+      "1girl",
+      "solo",
+      "horizontal composition",
       "wide shot",
       "sitting",
-      "gentle smile",
-      "rim light",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting on ledge",
+      "holding bottle",
+      "soda bottle",
+      "glass bottle",
+      "looking away",
+      "looking at horizon",
+      "rooftop",
+      "railing",
+      "city lights",
+      "night sky",
+      "bokeh",
+      "neon lights",
+      "condensation",
+      "cool breeze",
+      "warm and cool contrast",
+      "night",
+      "outdoor",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "peaceful",
+      "side view",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "playful_nightgown",
     "coverageTags": [
       "healing",
@@ -49,6 +69,41 @@
       "romantic"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Viewed from a slightly high wide angle along a glowing skyscraper rooftop edge at night, Sparkle sits on the left in her crimson slip holding a glass soda bottle beside a cropped silver-gray-haired companion in a loose teal windbreaker. Both dangle their feet over the neon skyline as Sparkle glances over with a quiet smile."
+    "animaCaption": "She perches comfortably along the concrete rooftop ledge, both hands steadying a condensation-beaded glass soda bottle against her lap while her gaze drifts quietly off to the side. Brushed steel guardrails and dark rooftop concrete frame her posture against the open evening air. Distant city towers blur into layered ribbons of cyan, amber, and violet lights across the wide horizon. Warm neon bounce meets cool midnight blue sky in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "distant glowing city skyline tower",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "metal rooftop safety railing section",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "open starry midnight sky expanse",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

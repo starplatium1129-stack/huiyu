@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_goldfish_scoop_matsuri_joy",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2544,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "delta_shadow_goldfish_scoop_matsuri_joy",
     "title": "祭典水盆前的扑鱼雀跃",
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "plastic scoop bowl and spare paper nets",
+        "caption": "plastic scoop bowl",
         "bbox": [
           0.48,
           0.14,

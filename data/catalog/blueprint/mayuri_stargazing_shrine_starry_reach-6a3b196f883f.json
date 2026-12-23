@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mayuri_stargazing_shrine_starry_reach",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2567,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mayuri_stargazing_shrine_starry_reach",
-    "title": "椎名真由理 · 神社高阶的星河仰望",
+    "title": "神社高阶的星河仰望",
     "category": "日常陪伴",
     "outfitId": "pale_blue_sundress",
     "description": "静谧夏夜的神社高处石阶平台上，她并膝坐在冰凉青石台阶上，微微仰起侧脸，朝着繁星闪烁的银河轻抬指尖，神情纯净而充满憧憬。",
@@ -15,44 +15,44 @@
     "action": "并膝坐在高处石阶平台的边缘，侧身微微抬手朝向璀璨银河，静静凝望深邃夜空与远处闪烁的山脚灯火。",
     "timeOfDay": "夜晚",
     "lighting": "璀璨清冷的银河星光与石阶两侧暖橙石灯笼辉映，在青苔石面与木质鸟居边勾出细腻轮廓。",
-    "camera": "略低斜侧广角构图，将辽阔星河、高耸石阶与神社灯影融为一体。",
+    "camera": "竖屏略低斜侧抓拍，将辽阔星河、高耸石阶与神社灯影融为一体，浅景深。",
     "mood": "纯净、梦幻、辽阔",
-    "promptProse": "She sits quietly upon the weathered stone landing at the top of a high shrine staircase, looking upward and to the side toward a bright sweeping galaxy while gently lifting one hand toward the night sky. A small painted paper lantern, a tiny wooden charm box, and a folded linen cloth rest neatly on the step beside her. Fallen cedar needles, damp moss patches, and faint rainwater pools dot the worn edges of the ancient stone slabs. A mossy stone lantern glows warmly along the left, a dark vermilion torii gate frames the right, and layered mountain silhouettes rest beneath dense stars in the distant background. Soft amber lantern light balances cool silvery starlight as fireflies drift lazily past a low-angle three-quarter candid wide shot.",
+    "promptProse": "She sits with knees tucked neatly on the upper stone landing edge, lifting one slender hand lightly toward the glittering galaxy while gazing calmly upward into the vast night sky. High above, a sweeping band of silver stars arcs vividly across deep indigo heavens between silhouetted shrine eaves. To the left side, a towering weathered stone pillar and hanging lantern frame cool shadows along the descending walkway. Along the right margin and bottom edge, worn mossy granite steps drop away above flickering amber town lights far below. Cool celestial starlight contrasts gently with distant golden city shimmer in a vertical candid angle with expansive shallow depth of field.",
     "promptTokens": [
-      "sitting on steps",
-      "looking up",
-      "looking to the side",
-      "off-camera gaze",
-      "raised hand",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "shrine staircase",
       "stone landing",
-      "paper lantern",
-      "wooden charm box",
-      "folded linen cloth",
-      "cedar needles",
-      "mossy stone",
-      "stone lantern",
-      "torii gate",
-      "starry galaxy",
+      "starry sky",
       "milky way",
-      "mountain silhouettes",
-      "night sky",
-      "amber lantern light",
-      "silvery starlight",
-      "warm and cool contrast",
-      "fireflies",
-      "summer night",
-      "magic shrine atmosphere",
-      "low-angle wide shot",
-      "three-quarter view",
+      "indigo night",
+      "stone lantern",
+      "cedar branches",
+      "granite steps",
+      "distant city lights",
+      "night breeze",
+      "seated pose",
+      "raised hand",
+      "upward gaze",
       "candid framing",
-      "depth of field",
+      "silver starlight",
+      "amber town glow",
+      "high elevation",
+      "quiet night",
+      "soft bokeh",
+      "weathered stone",
+      "vast heavens",
       "peaceful wonder",
-      "detailed stonework"
+      "cool air",
+      "celestial view",
+      "mossy edges",
+      "serene horizon"
     ],
-    "animaCaption": "Sitting on a high shrine stone staircase landing, she looks up to the side toward a starry galaxy while gently raising one hand. A paper lantern, a wooden charm box, and a folded cloth sit beside her on the steps. Cedar needles, moss patches, and worn stone seams mark the ancient stairs. A glowing stone lantern anchors the left, a torii pillar frames the right, and dark mountains stretch beneath stars behind. Warm amber glow meets silvery starlight as fireflies drift in a low-angle candid wide shot.",
+    "animaCaption": "Seated calmly on a lofty stone shrine step, she raises one hand softly toward the shimmering star band filling the wide night sky. Brilliant dense stars arc vividly across deep indigo heavens far overhead between silhouetted shrine eaves. A tall weathered stone lantern pillar rises along the left beside dark overhanging cedar branches. Worn granite steps and distant golden city lights anchor the lower frame edges. Crisp cool starlight blends poetically with faint amber glow in a vertical night scene.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -62,37 +62,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.23,
-      0.31,
-      0.89,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "mossy carved stone lantern emitting warm amber glow on left",
+        "caption": "sweeping indigo night sky blazing with dense silver galaxy stars",
         "bbox": [
-          0.36,
-          0.04,
-          0.86,
-          0.25
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "small painted paper lantern and wooden charm box on stone step",
+        "caption": "tall weathered stone shrine lantern silhouetted against dark pines",
         "bbox": [
-          0.64,
-          0.63,
-          0.87,
-          0.82
-        ]
-      },
-      {
-        "caption": "vermilion wooden torii pillar framing the far right stairs",
-        "bbox": [
-          0.02,
-          0.78,
+          0.28,
+          0.01,
           0.76,
-          0.96
+          0.17
+        ]
+      },
+      {
+        "caption": "cluster of flickering warm city lights far down hillside",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn mossy granite step edge framing the steep staircase",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

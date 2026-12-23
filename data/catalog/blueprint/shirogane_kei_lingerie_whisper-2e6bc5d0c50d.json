@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3350,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shirogane_kei_lingerie_whisper",
     "characterId": "shirogane_kei",
@@ -14,7 +14,7 @@
     "location": "挂着闲人免进木牌的老旧公寓卧室床边",
     "timeOfDay": "晚饭后的叛逆少女时间",
     "lighting": "小书桌台灯柔和的白光打在银发与侧脸轮廓上，照亮泛红的脸颊与白皙双肩",
-    "camera": "Three-quarter candid interior frame from a low bedside angle, soft shallow depth of field isolating her profile beside the warm lamp.",
+    "camera": "低机位床畔三分之二斜侧竖屏抓拍，柔和浅景深突出侧颜与台灯",
     "mood": "青春期叛逆妹妹的极致傲娇与笨拙的爱意，让人心生怜爱",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "白银家老旧公寓小卧室，门口挂着“闲人免进”的可爱挂牌。坐在床边双臂环抱，银灰短发微晃，鼓着腮帮子偏过脸不看人，脚尖踩在白毛毯上无意识地来回蹭着，耳根通红地小声抗议。 她微微抬眸轻语——“……都说了敲门要等我回答再进来啊！笨蛋老哥……还有你！到底要把人家当小孩子看到什么时候？！”",
     "outfitId": "ice_grey_ribbed_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,68 +39,72 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "seated",
-      "bed edge",
-      "arms crossed",
+      "sitting",
+      "crossed arms",
       "puffed cheeks",
-      "blushing ears",
       "looking away",
-      "profile",
-      "apartment bedroom",
-      "single bed",
-      "white blanket",
-      "bedside lamp",
-      "warm amber light",
-      "wooden door",
-      "hanging plaque",
-      "study desk",
-      "notebooks",
-      "alarm clock",
-      "curtained window",
-      "evening",
-      "indoor",
-      "quiet atmosphere",
+      "flushed ears",
+      "pouting",
+      "modest bedroom",
+      "apartment bed",
+      "cream cotton sheets",
+      "frosted bedside lamp",
+      "textured wallpaper",
+      "quiet bookshelf",
+      "warm amber glow",
+      "cool dusk shadow",
+      "evening breeze",
+      "everyday slice",
+      "shy mood",
+      "vertical composition",
+      "low candid angle",
       "shallow depth of field",
-      "warm palette",
-      "photo background"
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "natural grain",
+      "lived-in room",
+      "cozy atmosphere",
+      "high detail"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits on the edge of a tidy single bed inside a cramped, lived-in apartment bedroom, arms crossed loosely over her torso as she puffs her cheeks and turns her head sharply away toward the curtained window. Warm amber light from a small bedside lamp softens the pale plaster wall and brushes across the folded white blanket beneath her. A wooden keep-out plaque hangs softly out of focus on the closed bedroom door behind her. Her brow is slightly knitted and a faint blush lingers across her ears in the quiet evening hush. A modest study desk cluttered with notebooks and a ticking alarm clock anchors the dim background corner.",
-    "animaCaption": "Inside a cozy old apartment bedroom at night, she sits perched on the edge of a rumpled bed with arms folded loosely and cheeks puffed in shy annoyance. She turns her face away toward the pale window curtain, refusing to glance forward as a warm flush tints her ears. A small bedside lamp casts golden glow across the white woven blanket, plaster wall, and wooden door plaque hanging behind her. Stacked textbooks and a tiny desk clock sit quietly on the wooden desk in soft shadow. Intimate slice-of-life mood, muted warm palette, realistic domestic texture, shallow focus.",
+    "promptProse": "She sits stubbornly along the edge of her modest apartment bed with arms crossed neatly, puffing her cheeks slightly and glancing away toward the window with flushed ears off-camera. Overhead spans pale textured apartment wallpaper softened by faint dusk shadows drifting toward a quiet bookshelf. In the lower left glows a small frosted glass bedside lamp warming nearby wooden desk corners softly. Across the lower right ripple simple cream cotton bedsheets brushed gently by cool twilight window breezes. Cozy warm amber lamp glow offsets crisp blue evening shadows in a vertical candid angle using shallow depth of field.",
+    "animaCaption": "Seated stubbornly on the edge of a modest apartment bed, she crosses her arms with lightly puffed cheeks and turns her flushed face away toward the window. Pale textured bedroom wallpaper recedes quietly into soft evening shadow overhead. A small glowing bedside lamp anchors the lower left beside simple cream cotton bedsheets bathed in cool dusk air. Warm amber lamp light balances subtle blue shadows inside a candid vertical perspective using shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.9,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "small wooden bedside lamp casting warm amber glow",
+        "caption": "pale textured apartment wallpaper shaded softly into quiet evening gloom",
         "bbox": [
-          0.35,
-          0.08,
-          0.68,
-          0.25
-        ]
-      },
-      {
-        "caption": "closed bedroom door with a hanging wooden plaque",
-        "bbox": [
-          0.06,
-          0.72,
-          0.85,
-          0.95
-        ]
-      },
-      {
-        "caption": "folded white blanket spread across the single bed mattress",
-        "bbox": [
-          0.64,
+          0.01,
+          0.04,
           0.16,
-          0.98,
-          0.82
+          0.96
+        ]
+      },
+      {
+        "caption": "a small frosted glass bedside lamp glowing warmly on wood",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "simple cream cotton bedsheets brushed faintly by cool twilight air",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

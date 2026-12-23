@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_snowy_cemetery_sword_vow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2542,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alexia_midgar_snowy_cemetery_sword_vow",
     "title": "阿蕾克希亚 · 冬日屋檐下的热饮微暖",
@@ -15,41 +15,46 @@
     "action": "坐于避雪的木檐下低石阶上，双手捧着冒出暖雾的热可可纸杯，脸颊微红望向缓缓飘落的雪花",
     "timeOfDay": "afternoon",
     "lighting": "soft diffuse winter daylight with warm lantern glow from shop window",
-    "camera": "wide cozy winter street corner shot sheltered beneath the snow-capped wooden awning",
+    "camera": "竖构图偏右坐姿侧拍，左侧延展纷飞雪花、木檐冰霜与街角积雪",
     "mood": "傲娇与温存",
-    "promptProse": "Beneath a heavy snow-laden wooden awning on a quiet winter town corner, soft fat snowflakes descend steadily across glowing lantern-lit cobblestones. She rests seated on a sheltered low stone stoop beside a timber wall, cupping a steaming paper mug of hot cocoa tightly between both hands. With delicate pink warmth rising across her cheeks, her quiet sideways gaze follows the swirling white flurries drifting past the eaves. Warm frosted café panes, hanging brass signage, and distant timber rooftops soften behind a translucent curtain of falling snow. Crisp wintry blues balance cozy amber doorway light, evoking gentle seasonal tenderness.",
+    "promptProse": "She sits tucked on a dry low stone step beneath overhanging eaves, warming both hands firmly around a steaming paper cup of hot cocoa while watching falling snowflakes with faintly flushed cheeks. Above her, aged cedar roof boards bear a smooth blanket of fresh snow against crisp pale winter sky peeking downward. To the left, unhurried snowflakes drift through chilly cobalt afternoon air beside a soft snowbank piled smoothly along the corner masonry. Along the bottom foreground, weathered dry granite steps shelter her quiet pause from the surrounding pale winter hush. Warm curling cocoa steam counters crisp icy blue snow shadows in a candid vertical perspective rendered with shallow depth of field.",
     "promptTokens": [
-      "snowy street corner",
-      "wooden awning",
-      "winter afternoon",
-      "stone stoop",
-      "seated pose",
-      "hot cocoa cup",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "snowy afternoon",
+      "wooden eaves",
+      "stone step",
+      "seated",
+      "holding cocoa cup",
+      "paper cup",
+      "two-handed grip",
       "rising steam",
-      "soft blush",
+      "flushed cheeks",
       "off-camera gaze",
       "falling snowflakes",
-      "lantern-lit cobblestones",
-      "frosted window",
-      "hanging brass sign",
-      "timber rooftops",
-      "warm amber glow",
-      "slate winter blue",
-      "wide street framing",
-      "sheltered nook",
-      "soft bokeh snow",
-      "crisp cold air",
-      "cozy warmth",
-      "detailed woodwork",
+      "snow-dusted roof",
+      "snowbank",
+      "dry granite step",
+      "cool winter blue",
+      "warm cocoa mist",
+      "sheltered corner",
+      "quiet winter",
+      "crisp air",
       "shallow depth of field",
-      "nostalgic mood",
-      "seasonal charm",
-      "fantasy town",
-      "gentle lighting"
+      "candid vertical",
+      "soft bokeh",
+      "textured wood",
+      "warm-cool contrast",
+      "soft daylight",
+      "cozy warmth",
+      "peaceful snow",
+      "winter pause",
+      "cinematic snow"
     ],
-    "animaCaption": "Gentle snowfall drifts past a snow-dusted wooden awning on a charming winter street corner. She sits quietly on a sheltered stone step, cradling a steaming paper cup of hot cocoa with faint blush warming her cheeks. Looking softly away into the falling white flakes, her expression holds shy warmth against the crisp afternoon cold. Glowing shop windows, hanging lanterns, and frosted cobblestones form a serene snowy town backdrop. Muted slate winter tones balanced with warm doorway amber create a sweet nostalgic holiday mood.",
+    "animaCaption": "A crisp winter vertical portrait captures her seated beneath snow-dusted wooden eaves, cradling a warm paper cup of hot cocoa in both hands. With gently flushed cheeks, she gazes sideways off-camera toward snowflakes drifting calmly through the afternoon chill. Snow-laden cedar rafters rise quietly overhead while soft banks pile neatly along the left masonry. Dry weathered granite steps ground the lower space beneath crisp blue winter shadows and warm cocoa mist in soft shallow focus.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -68,37 +73,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "snow-capped wooden awning sheltering the street corner",
+        "caption": "aged cedar wooden eaves dusted smoothly with fresh white snow",
         "bbox": [
-          0.02,
-          0.04,
-          0.28,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "steaming paper cup of hot cocoa cradled closely",
+        "caption": "drifting winter snowflakes silhouetted against cool blue afternoon air",
         "bbox": [
-          0.46,
-          0.4,
-          0.58,
-          0.52
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "glowing frosted shop window behind swirling snowflakes",
+        "caption": "soft snowbank resting quietly along the corner stone plinth",
         "bbox": [
-          0.24,
-          0.04,
-          0.68,
-          0.34
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered dry gray stone step sheltered cleanly beneath the eaves",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

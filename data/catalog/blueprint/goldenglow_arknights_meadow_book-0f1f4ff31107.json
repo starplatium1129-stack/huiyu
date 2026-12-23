@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_meadow_book",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 598,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在柔软开花的草地上，双手轻捧着展开的家信与设计手记，微风翻动纸角，神情温柔愉快地凝视字里行间",
     "camera": "bright wide pastoral framing amidst sweeping sunlit meadow wildflowers",
@@ -70,28 +70,28 @@
       {
         "caption": "an open design sketchbook layered with fluttering cream letters",
         "bbox": [
-          0.54,
-          0.34,
-          0.78,
-          0.62
+          0.62,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
-        "caption": "clusters of tiny white and golden wildflowers in the swaying meadow grass",
+        "caption": "clusters of tiny white",
         "bbox": [
-          0.64,
-          0.04,
-          0.96,
-          0.4
+          0.24,
+          0.01,
+          0.6,
+          0.26
         ]
       },
       {
         "caption": "sweeping sunlit green hills beneath towering summer cumulus clouds",
         "bbox": [
-          0.04,
-          0.56,
-          0.48,
-          0.98
+          0.24,
+          0.66,
+          0.6,
+          0.99
         ]
       }
     ]

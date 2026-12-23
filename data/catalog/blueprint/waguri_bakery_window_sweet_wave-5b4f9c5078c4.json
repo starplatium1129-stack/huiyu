@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_bakery_window_sweet_wave",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1502,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "waguri_bakery_window_sweet_wave",
     "title": "和栗薰子 · 烘焙教室午后饼干",
@@ -16,7 +16,7 @@
     "action": "坐在窗边高脚木凳上低头轻捧牛皮纸饼干袋，嘴角泛起甜美笑意",
     "timeOfDay": "afternoon",
     "lighting": "午后晴朗日光穿过明亮窗玻璃，照亮木质台面与浅金糕点",
-    "camera": "略高斜侧广角，前景饼干袋与烘焙器具清晰",
+    "camera": "vertical sunlit baking classroom angle framing kraft cookie bag and bright glass street panes",
     "mood": "甜美温暖",
     "sceneTags": [
       "baking_classroom",
@@ -30,40 +30,43 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "She perches happily on a wooden stool beside the sunlit counter of a neighborhood baking classroom, looking down with a gentle smile while holding a tied kraft paper bag filled with freshly baked golden cookies. Across the flour-dusted wood counter sit a wire cooling rack, a glass jar of brown sugar, and a small brass bell beside a neatly folded linen cloth. Warm workshop clutter includes a stray dusting of white flour near the corner, a stainless whisk resting on a ceramic plate, and handwritten recipe cards clipped beside a timer. Warm tiled walls and hanging copper pans fill the left side, while clear street-facing glass windows reveal sunlit tree branches across the right background. Bright honey afternoon sun balances cool indoor shadows as faint warmth rises from the pastries, framed in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "promptProse": "She perches happily on a tall wooden stool beside the sunlit studio window, cradling a crisp kraft paper bag filled with freshly baked cookies in both hands while smiling warmly downward. High above, tall glass panes admit abundant afternoon daylight brightening clean white studio beams. To her right, a cooling rack holds golden biscuits arranged neatly behind ceramic mixing bowls resting softly along the oak workbench. Down along the bottom, cream ceramic floor tiles reflect gentle sunlit streaks beside smooth wooden stool rungs. Warm buttery bakery sunlight offsets crisp cool window shadows in a cheerful vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "perching on stool",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding paper bag",
+      "sweet smile",
       "looking down",
       "baking classroom",
-      "wooden counter",
-      "kraft paper bag",
-      "baked golden cookies",
-      "wire cooling rack",
-      "glass sugar jar",
-      "folded linen cloth",
-      "flour dusting",
-      "stainless whisk",
-      "ceramic plate",
-      "recipe cards",
-      "kitchen timer",
-      "copper pans",
-      "tiled kitchen wall",
-      "street window",
-      "sunlit tree branches",
-      "warm honey sunlight",
-      "soft room shadows",
-      "wood grain",
-      "cozy bakery atmosphere",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "sweet warm mood",
-      "photo background"
+      "cookies",
+      "kraft bag",
+      "tall window",
+      "cooling rack",
+      "golden biscuits",
+      "mixing bowls",
+      "wooden stool",
+      "oak workbench",
+      "cream tile floor",
+      "afternoon sun",
+      "warm light",
+      "cool window shadow",
+      "cheerful mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "bright daylight",
+      "cozy bakery",
+      "fresh baked",
+      "gentle warmth"
     ],
     "negativeTokens": [
       "bakery cashier counter"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +74,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She perches on a wooden stool beside a sunlit baking counter, looking down smiling at a paper cookie bag. A wire cooling rack, a glass sugar jar, and a folded linen cloth rest on the flour-dusted foreground table. A stray patch of flour, a stainless whisk, and clipped handwritten recipe cards add realistic kitchen detail. Hanging copper pans mark the left wall, while bright street windows show sunlit trees in the right background. Warm honey sunlight meets soft interior shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits brightly on a high wooden stool near a sunlit street window, holding a crisp kraft paper cookie bag gently in both hands with a sweet downward smile. Bright natural afternoon light pours softly through high glass panes overhead. A cooling rack of golden biscuits and pale ceramic mixing bowls rest neatly along the right worktable. Warm golden tones contrast airy cool window shadows in a charming vertical composition featuring softly blurred studio depth. Clean cream floor tiles catch bright sunlight across the cheerful baking classroom.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a tied kraft paper bag of golden cookies near a cooling rack",
+        "caption": "tall street-facing glass studio window glowing softly with afternoon sun",
         "bbox": [
-          0.56,
-          0.16,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "stainless baking rack holding neat rows of cooling golden biscuits",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm timber workbench scattered lightly with pale ceramic mixing bowls",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth wooden kitchen stool base grounded over bright cream tile flooring",
+        "bbox": [
           0.88,
-          0.44
-        ]
-      },
-      {
-        "caption": "copper pans hanging along a warm tiled left wall",
-        "bbox": [
-          0.06,
-          0.02,
-          0.52,
-          0.24
-        ]
-      },
-      {
-        "caption": "bright street-facing windows showing sunlit tree branches",
-        "bbox": [
-          0.06,
-          0.68,
-          0.6,
-          0.98
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

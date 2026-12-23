@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_comiket_booth_cold_drink_wipe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2311,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "izumi_comiket_booth_cold_drink_wipe",
     "characterId": "hashima_izumi",
@@ -67,7 +67,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "stacks of illustrated booklets with laminated price cards and open metal cash box",
+        "caption": "stacks of illustrated booklets with laminated price cards",
         "bbox": [
           0.54,
           0.14,

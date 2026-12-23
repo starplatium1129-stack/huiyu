@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 230,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
     "title": "黑呆 · 新宿黄昏巷隅的冷傲回眸",
@@ -12,10 +12,10 @@
     "characterId": "artoria_pendragon_alter",
     "description": "新宿热闹商场的更衣室内，试衣镜映照出冷峻而诱人的身形。阿尔托莉雅[Alter]身着一身帅气的黑色皮夹克，内衬紧身黑色无袖抹胸与深色牛仔短裤，修长结实的双腿与纤细腰线尽显无遗。她单手将皮夹克利落地甩在单肩上，另一手拿着刚买的快餐汉堡纸袋，金色眼眸带着居高临下的傲然与一丝冷艳审视，嘴角勾起不羁的弧度——「怎么，连试衣间都要跟进来巡视吗？……站好了，陪我把这顿快餐吃完再走。」",
     "location": "新宿街头傍晚余晖映照的窄静砖墙角落",
-    "action": "斜倚砖墙坐在低矮水泥花坛边，手握温热快餐纸袋冷淡望向街口车流",
+    "action": "斜倚砖墙坐在低矮水泥花坛边，手握温热快餐纸袋冷淡望向街口车流。",
     "timeOfDay": "傍晚",
     "lighting": "试衣间明亮顶灯与镜面反射微光",
-    "camera": "candid urban three-quarter shot along the dusk-lit Shinjuku alleyway",
+    "camera": "黄昏都市街巷斜侧竖屏抓拍。",
     "mood": "街头恶霸女帝的冷艳霸道与反差魅力",
     "sceneTags": [
       "fitting_room",
@@ -28,45 +28,45 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seated atop a low concrete planter ledge beside a quiet Shinjuku brick wall at dusk, she leans one shoulder back with composed indifference. Her fingers grip the folded top of a crisp brown takeout paper bag resting lightly beside her thigh. She glances sideways and off-camera toward the passing evening avenue where neon kanji signs begin glowing against deep violet clouds. Last golden sunset streaks skim the damp asphalt while cool cyan reflections glimmer across shuttered metal storefronts opposite her. The grounded street-level perspective blends sharp urban grit with quiet, unhurried evening poise.",
+    "promptProse": "She sits poised sideways upon the low concrete planter ledge leaning against rough brick, holding a warm brown paper takeout bag loosely while looking coolly toward distant street traffic. High overhead above the narrow Shinjuku alley, a deep twilight sky softens past glowing apartment rooftops into cool violet dusk. Along the middle left edge, weathered red brick masonry catches faint lingering sunset warmth beside vertical utility cables. Lower down near the left curb, grey asphalt pavement glints thinly with scattered amber and cyan light trails from distant vehicles. Warm sunset remnants clash sharply against cool urban twilight in a candid vertical perspective with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated on ledge",
-      "leaning against wall",
-      "holding paper bag",
-      "takeout bag",
-      "off-camera gaze",
-      "aloof expression",
-      "shinjuku alley",
-      "brick wall",
-      "concrete planter",
-      "dusk light",
-      "neon signs",
-      "violet sky",
-      "metal shutters",
-      "damp asphalt",
-      "city intersection",
-      "golden hour",
-      "cyan shadows",
-      "mixed urban light",
-      "street photography",
-      "three-quarter shot",
-      "shallow depth of field",
-      "calm posture",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shinjuku",
+      "tokyo",
+      "back alley",
+      "dusk",
       "twilight",
-      "urban texture",
-      "evening breeze",
-      "candid composition",
-      "grounded mood",
-      "photo background"
+      "brick wall",
+      "concrete ledge",
+      "sitting",
+      "paper bag",
+      "looking away",
+      "cool expression",
+      "calm",
+      "city rooftops",
+      "street lights",
+      "neon streaks",
+      "grey pavement",
+      "warm dusk",
+      "cool blue",
+      "urban",
+      "solitude",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "evening",
+      "city street"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -77,40 +77,49 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits sideways on a low concrete planter ledge against a weathered Shinjuku brick wall during early evening dusk. One hand holds a folded brown paper takeout bag resting casually next to her on the concrete edge. Her sharp, aloof gaze sweeps off-camera toward the busy intersection glowing softly with awakening neon signs. Warm sunset light clashes gently with cool blue street shadows across damp asphalt and metal shutters. A candid urban three-quarter shot captures her calm, detached presence amidst the twilight city.",
+    "animaCaption": "She sits coolly on a low concrete planter ledge beside a brick wall in a quiet Shinjuku alley at dusk, holding a warm paper takeout bag while gazing off toward street traffic. Overhead, deep violet twilight fades across distant city rooftops. To the left, weathered brick masonry drops toward grey pavement gleaming faintly with urban neon reflections below. Warm dusk amber contrasts with cool city blues in a vertical candid angle with shallow depth of field. Crisp street textures lend the quiet corner a grounded, cinematic solitude.",
     "adultArtistHint": "",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.9,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "folded brown takeout paper bag on concrete ledge",
+        "caption": "deep twilight sky fading above glowing city rooftops",
         "bbox": [
-          0.56,
-          0.5,
-          0.78,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "weathered brick wall and low concrete planter",
+        "caption": "weathered red brick alley wall washed in dusk amber",
         "bbox": [
-          0.02,
-          0,
-          0.98,
-          0.44
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "glowing neon street signs down the dusk alley",
+        "caption": "crumpled brown paper takeout bag held near concrete ledge",
         "bbox": [
-          0.08,
-          0.68,
-          0.56,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "scuffed grey pavement curb catching distant neon streaks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

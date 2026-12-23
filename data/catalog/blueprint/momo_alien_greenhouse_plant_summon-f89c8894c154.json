@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_alien_greenhouse_plant_summon",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1243,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "优雅栖坐于温室中央圆形石质花台边，单手轻抬指尖引导发光翠绿与粉紫异星藤蔓盘旋身周，神态神秘而优雅",
     "camera": "enchanted wide botanical interior shot surrounded by bioluminescent alien flora",
@@ -72,30 +72,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "glowing bioluminescent emerald and violet alien vines",
+        "caption": "glowing bioluminescent emerald",
         "bbox": [
-          0.18,
-          0.14,
-          0.68,
-          0.84
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
         "caption": "curved moss-rimmed circular stone planter base",
         "bbox": [
-          0.64,
-          0.08,
-          0.96,
-          0.92
+          0.61,
+          0.69,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "fogged arched steel greenhouse glass ceiling",
         "bbox": [
-          0.02,
-          0.04,
-          0.38,
-          0.96
+          0.22,
+          0.69,
+          0.59,
+          0.99
         ]
       }
     ]

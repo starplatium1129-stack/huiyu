@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_hot_spring",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 387,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "elaina_r18_hot_spring",
     "title": "伊雷娜 · 黄昏山间露天温泉",
@@ -15,7 +15,7 @@
     "action": "安静坐浸在温热露天温泉浅处，双肘轻搭光滑石沿，微偏脸颊眺望山谷外渐次亮起的晚霞余晖。",
     "timeOfDay": "黄昏",
     "lighting": "天边橘紫暮色洒向热雾缭绕的池面，石灯笼微弱暖光点亮近处湿石。",
-    "camera": "低机位斜侧构图，近处湿润青石与水雾轻虚，远山晚霞层叠展开。",
+    "camera": "竖幅斜俯近景构图，贴近温泉水面向山谷晚霞纵深延伸，虚化上方松枝红云与前景湿润鹅卵石，保留宁静雾气层次",
     "mood": "悠闲、惬意、辽阔",
     "sceneTags": [
       "open-air_hot_spring",
@@ -25,37 +25,41 @@
       "dusk",
       "intimate"
     ],
-    "promptProse": "She rests peacefully inside an outdoor hot spring pool carved into natural rock, leaning both forearms lightly on a smooth stone ledge while gazing off-camera across glowing twilight valleys. A small hinoki bucket, a wooden tray holding a ceramic cup, and a carved stone lantern sit cleanly beside the rim. Scattered pine needles, damp moss patches, and glistening water beads enrich the dark rock edge. Weathered cedar privacy screens border the left foreground, while sweeping layered mountain ridges fade beneath amber and violet dusk clouds behind her on the right. Rich warm sunset reflections mingle smoothly with cool rising steam as pale mist drifts upward, photographed from a candid low angled perspective.",
+    "promptProse": "She rests calmly seated in shallow steaming water, both elbows supported comfortably along a smooth wet rim stone while her head tilts sideways toward glowing twilight light beyond the valley. High above stretches a twilight sky streaked with apricot sunset clouds behind silhouetted pine boughs. At the lower left sits a neatly folded wooden bath bucket resting firmly on flat mossy stone. Down at the lower right ripples steaming turquoise mineral water lapping gently against rounded boulders. Warm coral sunset glow contrasts beautifully with cool slate blue steam shadows, photographed from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "leaning on stone ledge",
-      "soaking in hot spring",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting in water",
+      "elbows on stone",
+      "relaxed expression",
+      "looking sideways",
       "off-camera gaze",
-      "looking at sunset",
-      "outdoor onsen",
-      "dusk mountains",
-      "hinoki bucket",
-      "wooden tray",
-      "ceramic cup",
-      "stone lantern",
-      "pine needles",
-      "damp moss",
-      "water beads",
-      "cedar privacy screen",
-      "layered mountain ridges",
-      "twilight clouds",
-      "rising steam",
-      "amber dusk light",
-      "violet sky",
-      "cool mist contrast",
+      "hot spring",
+      "steaming water",
+      "smooth rock rim",
+      "twilight sky",
+      "sunset clouds",
+      "pine silhouettes",
+      "wooden bath bucket",
+      "mossy stone",
+      "water ripples",
+      "twilight",
+      "warm coral light",
+      "cool slate steam",
+      "outdoors",
+      "mountain valley",
       "serene mood",
-      "travel stillness",
-      "low angle",
-      "candid framing",
+      "natural light",
+      "candid angle",
       "shallow depth of field",
-      "cinematic lighting"
+      "soft bokeh",
+      "misty air"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -64,39 +68,39 @@
     "adultArtistHint": "@anmi",
     "outfitId": "white_travel_camisole",
     "sampleRating": "R15",
-    "animaCaption": "She relaxes in a natural stone outdoor bath, resting her forearms on the wet rim while looking off-camera toward glowing mountain dusk. A hinoki bucket, a wooden tray with a ceramic cup, and a stone lantern sit nearby. Fallen pine needles and mossy damp cracks add authentic outdoor texture. Cedar screening lines the left side, while misty mountain ridges stretch under amber-violet evening clouds on the right. Warm dusk glow blends gently with cool white steam as delicate vapor floats upward, captured from a candid low angle.",
+    "animaCaption": "She relaxes seated in shallow steaming spring water, forearms balanced comfortably on a smooth dark rock rim as her face turns sideways toward fading sunset hues over the valley. Above her, layered pine silhouettes frame soft coral and violet twilight clouds. Below on the left sits a slatted cypress bath bucket on mossy stone, while on the right gentle ripples stir warm steaming water. Warm sunset reflection meets cool misty blue in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "carved stone lantern glowing softly beside mossy rocks",
+        "caption": "twilight sky filled with apricot clouds behind pine silhouettes",
         "bbox": [
-          0.24,
+          0.01,
           0.04,
-          0.68,
-          0.26
-        ]
-      },
-      {
-        "caption": "hinoki wooden bucket and small tray resting on stone rim",
-        "bbox": [
-          0.64,
-          0.68,
-          0.9,
-          0.94
-        ]
-      },
-      {
-        "caption": "distant mountain ridges beneath amber and violet dusk clouds",
-        "bbox": [
-          0.06,
-          0.56,
-          0.42,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "slatted wooden bath bucket resting on mossy stone rim",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "steaming mineral water rippling against rounded dark boulder",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

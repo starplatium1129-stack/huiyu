@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_snowy_shrine_shiromuku_vow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1291,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "akeno_snowy_shrine_shiromuku_vow",
     "title": "姬岛朱乃 · 雪后古庭的静谧祈愿",
@@ -80,28 +80,28 @@
       {
         "caption": "polished wooden shrine veranda overlooking fresh white snow",
         "bbox": [
-          0.62,
-          0.04,
-          0.98,
-          0.96
+          0.6,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "weathered stone lantern heavily capped with fresh morning snow",
         "bbox": [
-          0.24,
-          0.68,
-          0.72,
-          0.92
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "frosted cedar branches framing gently falling snowflakes",
         "bbox": [
-          0.02,
-          0.04,
-          0.38,
-          0.56
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

@@ -1,95 +1,104 @@
 {
   "kind": "blueprint",
   "id": "shiroha_shrine_festival_fried_rice_steam",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2572,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiroha_shrine_festival_fried_rice_steam",
     "title": "鸣濑白羽 · 祭典摊前的炒饭烟火",
     "category": "校园日常",
     "outfitId": "torishiro_school_uniform",
     "description": "红灯笼高挂的夏夜神社祭典院落里，她坐在灶台旁的小木凳上稍作前倾，手里稳稳握着铁铲轻拌铁板上滋滋作响的金黄炒饭，热气蒸腾。",
-    "location": "night festival food stall courtyard beneath strung red paper lanterns and maple trees",
-    "action": "坐在祭典铁板摊后的矮木凳上微微前倾，双手握住扁平铁铲认真翻拌金黄米饭，侧目注视着热气升腾的铁板与红色灯影。",
+    "location": "红灯笼与枫树掩映的夜间神社祭典小吃摊庭院",
+    "action": "坐在祭典铁板摊后的矮木凳上微微前倾，双手握住扁平铁铲认真翻拌金黄米饭，侧目注视着热气升腾的铁板与红色灯影",
     "timeOfDay": "夜晚",
     "lighting": "头顶连串朱红纸灯笼与灶台暖橙火焰照亮升腾蒸汽，与深靛色夜空及枫树暗影相映。",
-    "camera": "略高斜侧广角抓拍，将蒸汽铁板、红灯笼串与热闹祭典夜色收入画幅。",
+    "camera": "略高斜侧竖屏抓拍，将蒸汽铁板、红灯笼串与热闹祭典夜色收入画幅",
     "mood": "热闹、温暖、烟火",
-    "promptProse": "She sits forward on a low wooden stool behind a glowing festival food stall counter, looking down with quiet focus while turning golden fried rice across a wide iron griddle using flat metal spatulas. Glass sauce bottles, stacked paper takeout boats, and a ceramic bowl of chopped green scallions line the narrow timber shelf beside the sizzling plate. Scattered grains of rice, stray droplets of oil, and rising plumes of fragrant steam soften the weathered stall edge. Strings of red paper lanterns glow brightly along the left eaves, dark maple branches overhang the right courtyard, and misty shrine stairs vanish into the night crowd behind. Rich warm lantern fire meets deep indigo summer night air as glowing steam drifts past a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits leaning forward on a low wooden stool behind the festival griddle, gripping a flat metal spatula steadily with both hands to stir golden fried rice while glancing sideways at rising steam off-camera. High above sway warm strung red paper lanterns glowing brightly beneath dark crimson autumn maple branches. Along the left side hovers a sizzling flat steel teppan releasing thick golden-lit clouds of savory cooking steam. Beneath her extend dark worn stone courtyard flagstones illuminated warmly by lively overlapping festival lantern reflections. Vibrant red-amber lantern warmth contrasts starkly against deep midnight blue sky in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
+      "1girl",
+      "solo",
+      "sitting",
       "leaning forward",
-      "looking down",
-      "off-camera gaze",
-      "metal spatulas",
-      "iron griddle",
-      "fried rice",
-      "cooking steam",
-      "food stall",
-      "sauce bottles",
-      "paper boats",
-      "chopped scallions",
-      "timber counter",
-      "red paper lanterns",
-      "maple branches",
-      "shrine courtyard",
+      "holding metal spatula",
+      "stirring fried rice",
+      "looking sideways",
+      "focused expression",
       "night festival",
-      "crowd silhouettes",
+      "shrine courtyard",
+      "red paper lanterns",
+      "autumn maple trees",
+      "sizzling griddle",
+      "cooking steam",
+      "golden rice",
+      "stone flagstones",
+      "lantern reflections",
+      "festive atmosphere",
       "warm amber glow",
-      "indigo night sky",
-      "warm and cool contrast",
-      "drifting smoke",
-      "lively atmosphere",
-      "summer night",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "festive lighting",
-      "detailed props"
+      "midnight blue sky",
+      "lively night",
+      "vertical composition",
+      "high candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural grain",
+      "ambient light",
+      "high detail"
     ],
-    "animaCaption": "Sitting on a low stool behind a night festival stall, she looks down intently while turning golden fried rice on a hot iron griddle with metal spatulas. Sauce bottles, stacked paper boats, and chopped scallions crowd the narrow timber counter. Warm plumes of cooking steam and tiny rice specks detail the busy prep edge. Red paper lanterns glow across the left, maple branches hang right, and misty shrine grounds fill the rear. Warm amber glow clashes cool night sky in a candid elevated wide shot.",
+    "animaCaption": "Leaning forward over a sizzling night-festival griddle, she holds a flat steel spatula carefully to stir golden rice while glancing toward glowing red lanterns through rising steam. Strung crimson paper lanterns glow warmly beneath dark maple trees overhead. Thick fragrant cooking steam curls along the left side above dark stone courtyard tiles bathed in amber light. Lively red-gold warmth contrasts against deep midnight shadows inside a festive vertical candid view using shallow focus across the natural vertical frame.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
-      0.29,
-      0.88,
-      0.61
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "sizzling iron griddle covered in golden fried rice and rising steam",
+        "caption": "strung red paper festival lanterns glowing warmly beneath dark maple trees",
         "bbox": [
-          0.56,
-          0.56,
-          0.88,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "string of glowing vermilion festival paper lanterns along left eaves",
+        "caption": "a sizzling flat steel griddle releasing bright clouds of cooking steam",
         "bbox": [
-          0.04,
-          0.02,
-          0.36,
-          0.3
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "glass sauce bottles and stacked paper takeout boats on wooden shelf",
+        "caption": "wooden condiment bottles lined cleanly along a worn stall counter",
         "bbox": [
-          0.58,
-          0.06,
+          0.66,
+          0.01,
           0.86,
-          0.26
+          0.28
+        ]
+      },
+      {
+        "caption": "dark stone courtyard flagstones lit warmly by overlapping red lantern reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

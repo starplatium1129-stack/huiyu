@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3436,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sunohara_shun_swimsuit_allure",
     "characterId": "sunohara_shun",
     "title": "春原瞬 · 竹影海阁的温存茶叙",
     "category": "夏日海滩",
-    "action": "侧身优雅斜倚在铺着凉席的竹榻上，丰腴修长的双腿自然交叠，玉手轻摇檀香折扇送来微风，温润成熟的美目流转，带着包容一切的宠溺浅笑",
-    "location": "山海经风情海滨茶阁的回廊竹榻上",
+    "action": "优雅斜倚在铺着凉席的竹榻上，一手轻摇檀香折扇，温润浅笑望向廊外竹影。",
+    "location": "午后山海经风情海滨茶阁的回廊竹榻上",
     "timeOfDay": "午后",
     "lighting": "过滤竹帘的柔和斜光与茶室内部阴影",
-    "camera": "温情中景微俯视，旗袍泳衣曲线与竹帘阴影勾勒出极致成熟美",
+    "camera": "竖幅抓拍构图，人物偏左，右侧竹帘茶几与海风绿影形成层次，浅景深虚化背景。",
     "mood": "丰腴成熟、温柔包容、知性优雅",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海滨中式茶阁午后的清凉回廊。春原瞬身着玄色墨翠高叉旗袍风连身泳装，侧卧在竹榻凉席之上。折扇轻摇，送来带有檀木清香的徐徐凉风。她眉眼弯弯地凝望着满头大汗的你，语气中尽是教官独有的体贴与如水般的包容宠溺。",
     "outfitId": "emerald_cheongsam_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -37,22 +37,85 @@
       "luxurious"
     ],
     "promptTokens": [
-      "halo",
-      "cheongsam monokini",
-      "high slit",
-      "folding fan",
-      "reclining on bamboo couch",
-      "mature",
+      "1girl",
+      "solo",
+      "reclining",
+      "bamboo bed",
+      "holding fan",
       "gentle smile",
-      "shade",
-      "sunlight",
-      "shadow",
-      "soft lighting"
+      "looking away",
+      "off-camera gaze",
+      "afternoon",
+      "tea pavilion",
+      "coastal breeze",
+      "wooden eaves",
+      "bamboo blinds",
+      "bamboo stalks",
+      "clay teapot",
+      "wooden tray",
+      "reed mat",
+      "serene",
+      "elegant",
+      "warm sunlight",
+      "cool green shade",
+      "warm cool contrast",
+      "peaceful",
+      "traditional",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Shun Sunohara resting luxuriously on a bamboo lounge couch within an open-air seaside pavilion. She wears a tailored emerald-green and sheer-black cheongsam monokini featuring an ornate mandarin collar and an alluring high side slit. Gently fanning a fragrant sandalwood folding fan, her mature eyes beam with nurturing fondness through the soft slatted sunlight of the bamboo blinds.",
-    "animaCaption": "Shun Sunohara resting luxuriously on a bamboo lounge couch within an open-air seaside pavilion. She wears a tailored emerald-green and sheer-black cheongsam monokini featuring an ornate mandarin collar and an alluring high side slit.",
+    "promptProse": "She reclines gracefully sideways atop a cool bamboo lounge bed, supporting one elbow softly against the woven mat while fanning gently with a carved wooden fan held near her chin, smiling off to the right. Above her, dark lacquered pavilion eaves shade rolled bamboo blinds drifting gently in warm afternoon sea air. To the mid-right, tall green bamboo stalks blur softly beyond the veranda overlooking bright coastal haze. Lower right features a small clay teapot resting on a circular timber tray above crisp woven reed matting. Golden coastal afternoon sunlight contrasts with cool bamboo-green shade in vertical candid framing with a shallow depth of field.",
+    "animaCaption": "She reclines elegantly sideways on a cool bamboo daybed inside a breezy coastal tea pavilion, propping one elbow against the woven mat while holding an ornate wooden fan lazily with a warm smile turned sideways. Dark carved eaves shade rolled bamboo blinds overhead. To the right, emerald bamboo stalks frame a small clay teapot resting on a timber tray above crisp woven reed flooring. Warm afternoon sea light meets cool verdant shade. Vertical candid framing with shallow depth of field and blurred background.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved dark wooden eaves shadowing woven bamboo blinds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "slender bamboo stalks swaying beyond the veranda railing",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "clay kyusu teapot resting on a round wooden tray",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "woven reed mat texture glistening softly along the deck",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

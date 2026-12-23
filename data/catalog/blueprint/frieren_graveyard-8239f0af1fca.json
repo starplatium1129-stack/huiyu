@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_graveyard",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 108,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "frieren_graveyard",
     "title": "芙莉莲 · 晨雾墓园的静默追思",
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "pale blue wildflowers and worn brass lantern resting on the grass",
+        "caption": "pale blue wildflowers resting on the grass",
         "bbox": [
           0.68,
           0.24,

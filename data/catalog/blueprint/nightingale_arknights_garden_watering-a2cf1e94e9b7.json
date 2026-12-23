@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_garden_watering",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3037,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nightingale_arknights_garden_watering",
     "characterId": "nightingale_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在石砌花坛边缘轻轻倾身，双手稳住铜质浇水壶向盆花洒水，低头静静注视水面波纹",
     "timeOfDay": "上午",
     "lighting": "柔和上午日光透过枝叶洒落碎光，湿润叶面泛出清透晶芒",
-    "camera": "斜侧低角度广角拍摄，纳入花坛曲线与柔和远景拱廊",
+    "camera": "vertical sunlit courtyard framing curving past stone flowerbeds toward distant ivy garden arches",
     "mood": "安宁治愈、轻柔细致、宁静平和",
     "sceneTags": [
       "standing",
@@ -27,40 +27,42 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "She sits gracefully on the low limestone curb of a blooming garden bed, looking softly downward as both hands tilt a slender brass watering can to pour a fine arc over pale potted blooms. Clusters of terracotta flower pots, a woven hand basket, and neatly trimmed herb planters line the mossy stone border beside her. Water beads shimmer along fallen white petals, a small hand trowel, and damp earth specks pressed into the pebble path. Overhanging climbing roses arch across the left trellis, manicured hedges border the right walkway, and pale stone garden arches recede gently into the bright background. Soft late-morning sunlight filters through drifting leaves against cool stone shadows as shimmering water arcs through the air, captured in a low-angle three-quarter wide shot with depth of field.",
-    "animaCaption": "She sits on the low stone edge of a garden bed, gazing softly downward while tilting a slender brass watering can over delicate potted flowers. Terracotta planters, a woven basket, and fresh herb pots rest along the mossy curb beside her. Wet pebbles, fallen white petals, and a small garden trowel lie scattered near the path. Climbing rose trellises curve on the left, trimmed hedges border the right, and pale stone arches fade into the rear light. Filtered morning rays brighten falling water drops against cool foliage shadows, framed in a candid low-angle wide shot.",
+    "promptProse": "She sits gently perched along a weathered stone flowerbed rim, leaning slightly forward to guide a polished copper watering can steady in both hands while watching silver droplets ripple softly into potted blossoms. High above, tall arched limestone courtyard gates drape lushly with trailing green ivy sparkling softly in morning sun. On her left, a mossy terracotta planter blooms with delicate pale petals contrasting warm limestone shadows along the right garden wall. Along the bottom edge, low carved stone borders curve neatly past damp dark soil speckled with fallen leaf bits. Warm crisp garden sunlight balances cool ivy shade in a serene vertical candid view with soft shallow depth of field.",
+    "animaCaption": "She rests seated on the stone ledge of a sunlit garden bed, tilting a classic copper watering can carefully with both hands while watching sparkling water droplets fall gently onto blooming flowers. A tall stone archway draped in climbing ivy frames pale blue sky overhead. Terracotta planters and sunlit limestone walls rise serenely along both sides of the courtyard. Golden morning rays contrast cool shaded foliage in a tranquil vertical composition featuring softly blurred garden depth. Sparkling water droplets catch crisp golden sunlight while soft leaf shadows sway across old limestone.",
     "promptTokens": [
-      "sitting on stone ledge",
+      "1girl",
+      "solo",
+      "sitting",
       "leaning forward",
       "looking down",
-      "brass watering can",
-      "pouring water",
-      "potted flowers",
-      "garden bed",
-      "limestone curb",
-      "terracotta pots",
-      "woven basket",
-      "hand trowel",
-      "fallen petals",
-      "pebble path",
-      "mossy stone",
-      "rose trellis",
-      "trimmed hedges",
-      "stone arches",
+      "gentle focus",
+      "watering flowers",
+      "copper watering can",
       "water droplets",
-      "filtered sunlight",
-      "dappled shadows",
-      "soft morning light",
-      "gentle shimmer",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "candid framing",
-      "serene garden",
-      "calm mood"
+      "stone flowerbed",
+      "courtyard garden",
+      "ivy archway",
+      "climbing ivy",
+      "terracotta planter",
+      "pale blooms",
+      "limestone wall",
+      "leaf shadows",
+      "damp soil",
+      "morning sunlight",
+      "cool ivy shade",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "peaceful garden",
+      "serene mood",
+      "sunlit courtyard",
+      "delicate ripples"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "slender brass watering can pouring a thin stream",
+        "caption": "tall curved stone courtyard archway draped gently with climbing green ivy",
         "bbox": [
-          0.54,
-          0.22,
-          0.74,
-          0.38
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "terracotta flower pots lined along the stone curb",
+        "caption": "aged terracotta rose planter overflowing softly with pale blooming petals",
         "bbox": [
-          0.58,
-          0.62,
-          0.84,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "woven garden basket resting beside fallen petals",
+        "caption": "sunlit weathered limestone garden wall dappled with warm leaf shadows",
         "bbox": [
-          0.68,
-          0.1,
-          0.88,
-          0.26
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "curved stone flowerbed border dusted quietly with fine dark soil",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

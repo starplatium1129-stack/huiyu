@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_throne_supine_devotion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 260,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ishtar_nsfw_throne_supine_devotion",
     "title": "伊什塔尔 · 星辉神座下的静夜憩息",
@@ -12,10 +12,10 @@
     "characterId": "ishtar_fate",
     "description": "女神在圣座上仰起头，婚纱般的薄纱散落在台阶上。动情的欢愉让她的十指扣紧了王座扶手，金环耳饰在散发间摇晃，红瞳里泛起诸神都不曾见过的泪光——「哈啊……这里、这里可是本女神的圣座……要、要对圣座温柔一点……凡、凡人的大胆……也太越权了……」",
     "location": "铺满金色星纹大理石的宏伟神殿圣座台阶",
-    "action": "仰倚在凉滑的深色大理石圣座台阶上，单手轻抬指尖仿佛触碰高空垂落的星光，双眸微阖神情恍惚宁静。",
+    "action": "仰倚在凉滑的深色大理石圣座台阶上，单手轻抬指尖仿佛触碰高空垂落的星光，双眸微阖神情恍惚宁静",
     "timeOfDay": "深夜",
     "lighting": "圣座烛台的暖光与金饰反光",
-    "camera": "Elevated sweeping high-angle shot framing her reclining form diagonally across glowing gilded steps bathed in cool midnight moonlight.，宽画幅",
+    "camera": "竖构图微俯拍纵向取景，上方纳入高空星辉与深邃穹顶，下方呈现金纹深色大理石台阶",
     "mood": "女神失守、越权甜蜜",
     "sceneTags": [
       "nsfw",
@@ -27,40 +27,42 @@
       "tears",
       "jewelry"
     ],
-    "promptProse": "Reclining gracefully along the wide sweeping curves of dark veined marble steps directly beneath an imposing celestial throne, she lets her long dark hair fan softly across the smooth gilded inlay. One arm rests lightly along her side while the other lifts lazily upward toward silver moonbeams pouring straight through an open starry dome overhead. Delicate brass floor lanterns flicker faintly along the lower landing, painting warm amber halos that mingle quietly with crisp cerulean starlight. Fine golden leaf patterns trace intricate constellations across every polished stair riser. Her half-lidded crimson gaze drifts serenely upward into infinite night sky, enveloped in hushed sacred grandeur.",
+    "promptProse": "Reclining serenely back against smooth dark marble throne steps, she raises one delicate hand slightly upward as if reaching toward drifting silver starlight while her half-closed eyes rest calmly off-camera in quiet reverie. Above her, monumental gilded sanctuary ceilings open onto a vast glittering cosmos gleaming with faint golden star-dust streaks. Along the side edges, towering carved pillars vanish upward into deep sapphire nocturnal stillness out of focus. Beneath her, cool polished obsidian marble steps display inlaid gold star motifs reflecting subtle ambient twilight. Cool silvery celestial glow contrasts warmly with low amber brazier reflections skirting the distant steps in a vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "temple throne steps",
-      "midnight",
-      "reclining pose",
-      "dark marble stairs",
-      "gold constellation inlay",
-      "long dark hair",
-      "raised slender hand",
-      "half-lidded gaze",
-      "looking upward",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "reclining",
+      "marble steps",
+      "hand raised",
+      "reaching upward",
+      "eyes half-closed",
+      "peaceful reverie",
       "off-camera gaze",
-      "silver moonbeams",
-      "open starry dome",
-      "sapphire starlight",
-      "brass floor lanterns",
-      "amber halos",
-      "polished stone",
-      "celestial throne",
-      "sacred grandeur",
-      "quiet atmosphere",
-      "high-angle shot",
-      "diagonal composition",
-      "warm cool contrast",
-      "glowing dust",
-      "opulent temple",
+      "dark marble",
+      "gold star inlay",
+      "temple throne",
+      "starry cosmos",
+      "sapphire night",
+      "tall pillars",
+      "gilded ceiling",
+      "cool silver starlight",
+      "warm amber bounce",
+      "warm-cool contrast",
+      "late night",
+      "serene majesty",
       "shallow depth of field",
-      "dreamy mood",
-      "crisp reflections",
-      "anime illustration"
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "polished stone",
+      "dreamy mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -82,39 +84,39 @@
       "red_eyes"
     ],
     "identityProseOverride": "Ishtar from Fate/Grand Order, a goddess with loose black hair and red eyes.",
-    "animaCaption": "Reclining gracefully along broad dark marble steps beneath a towering celestial temple throne, she spreads her long dark hair across shimmering gold constellation inlays. One slender hand rises gently toward silver moonbeams streaming through an open starry oculus far overhead. Flickering brass lanterns along the landing cast warm amber glows that soften cool sapphire starlight across the stone. Her half-lidded gaze rests dreamily upward toward the quiet night zenith. Elevated high-angle framing blends hushed reverence with radiant nocturnal elegance.",
+    "animaCaption": "In a majestic vertical night frame, she reclines calmly across smooth dark marble steps, lifting one hand lightly upward toward sparkling starlight while her eyes remain softly half-closed off-camera. Overhead rise tall gilded sanctuary walls fading into a deep starry dome. Below shine polished dark marble steps etched with delicate golden star inlays. Cool silvery starlight balances faint warm amber reflections under shallow depth of field. Fine cosmic bokeh and luminous stone sheen enrich the hushed majestic nocturnal rest.",
     "mossCharacterBox": [
-      0.28,
-      0.24,
-      0.86,
-      0.76
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "celestial throne",
+        "caption": "deep starry sapphire night sky above gilded temple ceiling",
         "bbox": [
+          0.01,
           0.04,
-          0.3,
-          0.38,
-          0.7
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "brass floor lantern",
+        "caption": "polished dark obsidian marble step inlaid with gold star",
         "bbox": [
-          0.44,
-          0.08,
-          0.78,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "gold inlay steps",
+        "caption": "smooth carved stone riser reflecting faint warm brazier light",
         "bbox": [
-          0.62,
-          0.14,
-          0.96,
-          0.9
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

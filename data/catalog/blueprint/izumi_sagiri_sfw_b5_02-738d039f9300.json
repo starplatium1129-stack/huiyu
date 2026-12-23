@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1524,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_02",
     "title": "和泉纱雾 · 绘图桌前的挥手练习",
@@ -78,7 +78,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "slanted drawing tablet with stylus and overflowing marker cups on the foreground desk",
+        "caption": "slanted drawing tablet with stylus on the foreground desk",
         "bbox": [
           0.58,
           0.04,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "corkboard pinned with pastel color swatches and sketches on the right wall",
+        "caption": "corkboard pinned with pastel color swatches on the right wall",
         "bbox": [
           0.1,
           0.68,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_lunar_tear_field_blindfold_touch",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1114,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:46.290049700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yorha_2b_lunar_tear_field_blindfold_touch",
     "title": "2B · 月之泪花海的微风轻拂",
@@ -76,27 +76,27 @@
         "caption": "white flower meadow",
         "bbox": [
           0.62,
-          0.04,
-          0.98,
-          0.96
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "overhead cave skylight",
         "bbox": [
-          0.02,
-          0.34,
-          0.28,
-          0.68
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       },
       {
         "caption": "weathered stone ruin",
         "bbox": [
           0.24,
-          0.06,
-          0.66,
-          0.26
+          0.01,
+          0.6,
+          0.28
         ]
       }
     ]

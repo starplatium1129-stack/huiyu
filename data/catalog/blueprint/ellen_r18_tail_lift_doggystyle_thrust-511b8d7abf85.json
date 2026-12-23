@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_tail_lift_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1064,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "斜坐于皮质长椅上嘴叼彩色棒棒糖，鲨尾轻摆懒散偏头望向窗边绿植",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "relaxed low-angle three-quarter shot framed along the cushioned lounge bench",
+    "camera": "竖幅偏右构图，将人物沿右侧皮质长椅纵向安放，左侧留出落地绿植与茶几矮柜，微低角度虚化上方吊灯暖光与前景长椅皮面",
     "category": "深层欢愉",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -34,39 +34,40 @@
       "masturbation"
     ],
     "outfitId": "maid_uniform",
-    "promptProse": "Slouched lazily across a deep espresso leather lounge bench during a quiet afternoon break, she props one forearm loosely along the rolled backrest. A small colorful lollipop stick tilts playfully from the corner of her mouth while her sleek dark shark tail curves gracefully past the cushioned edge. Her half-lidded, unbothered eyes drift sideways off-camera toward sunlit fern leaves swaying softly beside tall arched panes. Warm afternoon bounce light highlights polished brass side tables, wainscot paneling, and neat ceramic teacups resting in quiet symmetry. The effortless blend of sleepy poise and refined interior detail gives the scene crisp everyday charm.",
+    "promptProse": "She lounges diagonally across a deep leather lounge sofa, resting one arm lazily over the bolster while holding a colorful lollipop stick against her lips and tilting her sleepy gaze sideways toward bright window greenery. High above hangs a warm brass pendant lamp framed against muted paneled cream plaster walls. On the middle left stands a potted indoor fern overflowing softly inside a matte ceramic planter, beside a wooden coffee table holding a glazed ceramic mug firmly on a coaster. Across the bottom gleams polished dark leather upholstery creased softly along the seat cushion. Warm afternoon window light contrasts against cool shaded mahogany corners, shot from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "slouched on bench",
-      "leaning on armrest",
-      "lollipop in mouth",
-      "shark tail",
-      "off-camera gaze",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "lounging on sofa",
+      "holding lollipop",
       "sleepy expression",
-      "leather bench",
-      "victorian lounge",
-      "arched windows",
-      "potted ferns",
-      "wainscot wall",
-      "brass side table",
-      "afternoon light",
-      "warm bounce light",
-      "deep shadows",
-      "relaxed break",
-      "cool poise",
-      "tufted leather",
-      "low-angle three-quarter shot",
+      "looking sideways",
+      "off-camera gaze",
+      "leather sofa",
+      "bolster cushion",
+      "brass pendant lamp",
+      "paneled wall",
+      "potted fern",
+      "ceramic planter",
+      "coffee table",
+      "ceramic mug",
+      "afternoon",
+      "warm sunlight",
+      "cool wood shadows",
+      "cozy lounge",
+      "indoors",
+      "right-weighted frame",
+      "relaxed mood",
+      "candid angle",
       "shallow depth of field",
-      "refined interior",
-      "quiet charm",
-      "muted warm palette",
-      "unbothered mood",
-      "glossy highlights",
-      "crisp wood detail",
-      "cozy corner"
+      "soft bokeh",
+      "natural light",
+      "quiet break"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -85,40 +86,49 @@
     ],
     "timeOfDay": "下午",
     "title": "艾莲·乔 · 休息室皮椅上的午后小憩",
-    "animaCaption": "She reclines lazily across a tufted dark leather lounge bench inside a calm Victorian sitting room during afternoon sunlight. A small lollipop rests casually between her lips while her sleek dark shark tail curls along the cushioned side edge. Looking off-camera with sleepy, relaxed indifference, she watches leafy potted ferns glow near tall arched windows. Wainscot wood paneling and a tiny brass side table frame the polished room in crisp warm shadows. A low-angle three-quarter view highlights cool lounge attitude and refined afternoon warmth.",
+    "animaCaption": "She reclines lazily across a smooth dark leather sofa, holding a bright lollipop stick gently at her lips while glancing sideways with relaxed drowsiness toward sunlit indoor plants. Above her glows a simple brass pendant lamp beneath paneled cream walls. Along the left side sits a potted green fern beside a compact wooden side table holding a ceramic mug. Smooth creased leather stretches across the lower frame. Warm afternoon light balances cool wood shadows in a vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.9,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tufted espresso leather lounge bench with rolled backrest",
+        "caption": "warm brass pendant lamp hanging against cream paneled wall",
         "bbox": [
-          0.46,
-          0.04,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "potted indoor green fern resting in matte ceramic planter",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "glazed ceramic mug resting securely on wooden coffee table",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth dark leather sofa seat creased softly along edge",
+        "bbox": [
+          0.88,
+          0.03,
           0.99,
-          0.92
-        ]
-      },
-      {
-        "caption": "small gleaming brass side table with neat teacup",
-        "bbox": [
-          0.48,
-          0.72,
-          0.8,
-          0.96
-        ]
-      },
-      {
-        "caption": "tall arched window illuminating lush potted ferns",
-        "bbox": [
-          0.02,
-          0.02,
-          0.56,
-          0.3
+          0.97
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1471,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "安静斜靠在松软软垫与被褥旁，低头轻看落在指尖附近的粉白樱瓣",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高斜侧广角，前景花瓣与茶具柔和虚化，宽画幅",
+    "camera": "竖屏略高斜侧视角，前景花瓣与茶具柔和虚化浅景深",
     "category": "私密自持",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -30,36 +30,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She reclines gently against plush pillows on a tidy tatami mat on a spring night, looking down as pink cherry blossom petals settle across the folded blanket beside her. On a low cedar tray sit a stoneware teapot, two glazed ceramic cups, and a glowing paper lantern. Seasonal details include damp petals along the wooden threshold, fresh woven straw matting, and a hanging wind chime. Open shoji screens reveal night cherry blossom branches along the left, while timber pillars and garden stones deepen the right background. Amber lantern glow meets pale silver moonlight as petals drift indoors, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She reclines softly against plush cushions beside neat bedding, tilting her face gently downward to admire a delicate blossom petal resting right near her fingertips. High above, slid-open wooden veranda doors frame glowing spring cherry branches floating quietly against deep evening air. At the lower left, a lone pale pink petal sits softly next to a glazed earthenware teacup catching faint room light. At the lower right, airy ivory cotton bedding layers neatly across woven pale tatami mats in tranquil stillness. Warm interior lamp glow softens cool spring night shadows in a tender vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "leaning against pillows",
+      "resting",
       "looking down",
-      "tatami room",
-      "cherry blossom petals",
-      "folded soft blanket",
-      "stoneware teapot",
-      "ceramic cups",
-      "paper lantern",
-      "cedar tray",
-      "wooden veranda",
-      "woven straw matting",
-      "wind chime",
-      "open shoji screens",
-      "night cherry blossom branches",
-      "timber pillars",
-      "garden stepping stones",
-      "drifting petals",
-      "amber lantern glow",
-      "silver moonlight",
-      "gentle warm contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "tender spring mood",
+      "gentle",
+      "serene",
+      "indoor",
+      "japanese room",
+      "tatami",
+      "spring night",
+      "night",
+      "veranda door",
+      "cherry blossoms",
+      "sakura petal",
+      "teacup",
+      "ceramic cup",
+      "futon",
+      "ivory bedding",
+      "plush cushions",
+      "warm lamp",
+      "cool night",
+      "peaceful",
+      "romantic",
+      "soft texture",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "self_control",
@@ -76,39 +80,39 @@
     ],
     "timeOfDay": "night",
     "title": "甘露寺蜜璃 · 春夜樱下和室静憩",
-    "animaCaption": "She reclines against plush pillows on a tatami mat, looking down at pink cherry petals on a soft blanket. A stoneware teapot, glazed ceramic cups, and a glowing paper lantern rest neatly on the foreground tray. Scattered petals on the wooden threshold, woven straw textures, and a swaying wind chime enrich the scene. Open sliding screens reveal night cherry blossom branches on the left, while dark garden stones fill the right background. Warm lantern glow blends against silver moonlight in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans back gently beside soft cushions and folded futon bedding during a quiet spring night, gazing fondly down at a drifting cherry petal near her fingers. Open veranda doors reveal blooming sakura silhouettes across the upper dark backdrop. A small ceramic teacup anchors bottom left beside plush ivory bedding laid over tatami at bottom right. Soft amber room light balances cool midnight air in a restful vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a glowing paper lantern beside a stoneware teapot tray",
+        "caption": "partially open wooden veranda doors revealing blossoming night cherry trees",
         "bbox": [
-          0.56,
-          0.14,
-          0.86,
-          0.4
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "blooming night cherry blossom branches framing open left sliding doors",
+        "caption": "a pale pink sakura petal resting near a glazed ceramic teacup",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "pink cherry blossom petals scattered over dark wooden veranda",
+        "caption": "fluffy ivory cotton floor futon layered smoothly over tatami weave",
         "bbox": [
-          0.64,
-          0.62,
-          0.92,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_shrine_steps_sunset_patrol",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1256,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜坐在石阶旁的宽阔石栏边缘，一手轻扶腿上笔记本，侧身望向夕阳笼罩的城镇远景",
     "camera": "略低角度的斜侧广角视角，顺着层叠石阶向朱红鸟居门框层层推进",
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "mossy stone balustrade and steps",
+        "caption": "mossy stone balustrade",
         "bbox": [
           0.68,
           0.58,

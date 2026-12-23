@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_rainy_cabin_fireplace_warmth",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1388,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "蜷坐在壁炉前的厚实毛毯软垫上，双手轻抱温热陶杯靠在膝侧，神情宁静而带一丝依恋。",
     "adult": false,
     "animaStyleHint": "anime_warm_domestic",
-    "camera": "略低斜侧构图，透过壁炉火星与雨滴模糊的窗格营造史诗级温馨感",
+    "camera": "竖构图略低斜侧近景，壁炉火星与雨滴模糊窗格营造温馨氛围",
     "category": "深情依恋",
     "characterId": "violet_evergarden",
     "compositionIntent": "single",
@@ -33,36 +33,40 @@
       "skin hand"
     ],
     "outfitId": "charming_nightgown_slip",
-    "promptProse": "She curls sideways atop a plush folded wool blanket spread directly beside a crackling stone cabin hearth, cupping a stoneware mug between her hands while her tender serene eyes watch glowing orange flames flicker across burning pine logs. A antique brass kettle steams on the iron grate beside a stacked basket of split firewood and a resting oil lantern turned low. Faint wood ash dusts the flat hearthstone, tiny pine needles cling near the wet timber door, and glistening raindrops race down the dark glass windowpanes. Rough-hewn dark pine log walls anchor the left recess in rich amber bounce light, while the storm-lashed mullioned window on the right reveals blurred silhouettes of wind-bent evergreens beneath bruised midnight rainclouds. Lush warm firelight embraces the quiet shelter against chilly blue storm shadows as glowing embers float upward, framed from a candid low diagonal angle.",
+    "promptProse": "She curls peacefully onto a thick padded cushion draped with heavy wool blankets before the roaring pine-cabin hearth, hugging a warm stoneware mug steadily near her knees while looking softly sideways with serene quiet warmth toward the fire. High above, dark rough-hewn pine rafters span rustic stone chimney masonry catching bright dancing amber reflections from the hearth below. Along the flanks, heavy rain streaks down a small timber-framed storm window blurred darkly into cool midnight slate outside. Across the lower corners, bright glowing fireplace embers flicker beside thick handwoven rug edges spread warmly over aged cabin planks. Rich golden firelight contrasts dramatically with cool stormy rain shadows beyond the glass, shot vertically from a slightly low candid angle with shallow depth of field.",
     "promptTokens": [
-      "curling by fireplace",
-      "off-camera gaze",
-      "looking at crackling flames",
+      "1girl",
+      "solo",
+      "curled on cushion",
+      "holding stoneware mug",
+      "looking at fire",
+      "serene warm gaze",
+      "mountain storm cabin",
+      "rainy night storm",
+      "stone hearth fireplace",
+      "dancing amber flames",
+      "glowing wood embers",
+      "rough pine rafters",
+      "rustic stone chimney",
+      "rain streaked window",
       "thick wool blanket",
-      "warm stoneware mug",
-      "stone cabin fireplace",
-      "burning pine logs",
-      "steaming brass kettle",
-      "stacked firewood basket",
-      "glowing oil lantern",
-      "dusted wood ash",
-      "rain-streaked windowpane",
-      "rough pine log walls",
-      "wind-bent evergreens",
-      "midnight storm clouds",
-      "amber firelight glow",
-      "cold blue storm shadows",
-      "floating orange embers",
-      "sheltered intimate mood",
-      "tender quiet warmth",
-      "low diagonal angle",
-      "candid hearth framing",
+      "handwoven floor rug",
+      "aged cabin planks",
+      "golden firelight glow",
+      "cool stormy night",
+      "safe cozy shelter",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
       "shallow depth of field",
-      "cinematic storm contrast",
-      "rustic timber texture",
-      "peaceful rainy night"
+      "blurred background",
+      "photo background",
+      "soft ember bokeh",
+      "intimate warmth",
+      "natural texture",
+      "peaceful refuge"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "log_cabin",
@@ -76,39 +80,39 @@
     ],
     "timeOfDay": "暴雨夜",
     "title": "薇尔莉特 · 暴风雨木屋的壁炉守候",
-    "animaCaption": "She curls gently on a thick wool blanket beside a stone hearth, holding a warm stoneware mug while gazing softly at crackling flames. A brass kettle steams on the iron grate beside a stacked firewood basket and a softly glowing oil lantern. Fine ash dusts the flat hearthstone, damp pine needles rest near the door, and raindrops streak dark glass panes. Rough pine log walls shadow the left while a storm-swept window shows wind-bent evergreens under midnight clouds right. Rich orange firelight balances cold blue rain shadows as sparks drift upward, shot from a candid low side angle.",
+    "animaCaption": "Curled calmly on a soft blanket-draped cushion before a warm mountain cabin fireplace during a storm, she holds a stoneware mug close gazing gently toward flickering flames. Rough pine rafters cross stone masonry glowing warmly high overhead. Lower corners frame bright orange hearth embers opposite woven rug borders over rustic wooden planks. Golden firelight contrasts richly with cool stormy window shadows in a slightly low vertical candid shot with soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "crackling stone fireplace burning pine logs with a steaming brass kettle",
+        "caption": "rough pine cabin rafters illuminated dimly by hearth firelight",
         "bbox": [
-          0.18,
-          0.02,
-          0.82,
-          0.28
-        ]
-      },
-      {
-        "caption": "stacked wooden basket of split firewood beside a glowing oil lantern",
-        "bbox": [
-          0.64,
-          0.58,
-          0.94,
-          0.86
-        ]
-      },
-      {
-        "caption": "storm-lashed mullioned window streaked with heavy night raindrops",
-        "bbox": [
-          0.06,
-          0.68,
-          0.54,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "bright glowing orange embers inside rustic stacked stone fireplace",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "heavy handwoven wool rug edge resting on aged pine planks",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

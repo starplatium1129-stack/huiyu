@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_bedroom_soles_tights_peel",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 179,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakura_r18_bedroom_soles_tights_peel",
     "characterId": "matou_sakura",
@@ -20,34 +20,38 @@
       "tights",
       "window"
     ],
-    "promptProse": "Pale silver moonlight pours through slid-open wooden shoji screens into a hushed traditional bedroom steeped in quiet nocturnal stillness. Seated gracefully sideways along the soft folded edge of dark indigo bedding, she lets one hand trail lightly across a luminous band of moonlight illuminating the woven tatami mat while her other palm supports her gentle posture behind. Her composed, wistful profile gazes quietly outward toward distant garden shadows bathed in cool night mist, completely off-camera. Crisp paper latticework and dark polished cedar columns frame the poetic interplay of tender warmth and deep shadow. Pale silver highlights and deep cedar shadows balance delicate longing with calm nocturnal poise.",
+    "promptProse": "She sits sideways along the soft futon edge beside the window, resting her fingertips lightly within a bright patch of silver moonlight while gazing serenely out toward the quiet garden. High across the traditional bedroom wall, a wooden casement stands ajar revealing faint midnight clouds hovering silently over dark foliage. Near the lower left edge, gentle folded bedding creases settle cleanly against woven straw mats tinted deep slate blue. Beside the lower right corner, the smooth cedar windowsill gleams crisply with silver glow contrasting dark timber corners. Cool liquid moonlight slices cleanly through muted warm wood shadows in a poetic vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "moonlit traditional bedroom",
-      "seated on folded bedding",
-      "open wooden shoji screens",
-      "silver moonlight beams",
-      "woven tatami floor mat",
-      "dark cedar pillars",
-      "misty night garden",
-      "trailing hand in moonlight",
-      "wistful side profile",
-      "off-camera serene gaze",
-      "indigo nocturnal shadows",
-      "paper lattice shadows",
-      "low-key poetic lighting",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "japanese bedroom",
+      "tatami",
+      "night",
+      "moonlight",
+      "futon",
+      "sitting on edge",
+      "touching light",
+      "looking away",
+      "serene",
+      "quiet",
+      "wooden window",
+      "garden night",
+      "cedar sill",
+      "silver light",
+      "straw mat",
+      "soft bedding",
+      "cool moonlight",
+      "warm wood",
+      "poetic",
+      "solitude",
+      "candid",
       "shallow depth of field",
-      "quiet solitary grace",
-      "rich dark wood grain",
-      "soft luminous contrast",
-      "peaceful night reflection",
-      "wooden veranda edge",
-      "gentle resting posture",
-      "muted silver and indigo",
-      "atmospheric quiet hush",
-      "low-key side framing",
-      "delicate moonlight sheen",
-      "serene private sanctuary",
-      "tender nocturnal calm"
+      "indoors",
+      "dim lighting",
+      "peaceful"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -60,51 +64,51 @@
     "nsfwProse": "",
     "category": "私密写真",
     "location": "月光如水的日式卧房榻榻米与木窗畔",
-    "action": "侧坐在柔和被褥边缘，指尖轻抚窗台洒落的银白月辉，目光沉静望向庭院夜色",
+    "action": "侧坐在柔和被褥边缘，指尖轻抚窗台洒落的银白月辉，目光沉静望向庭院夜色。",
     "timeOfDay": "月夜",
     "lighting": "cold silver moonlight, soft violet shadows, gentle window glow",
-    "camera": "poetic low-key bedroom framing splitting cool silver moonlight against warm interior timber shadows",
+    "camera": "诗意低光竖屏构图，冷银月光与温润木质阴影交织。",
     "mood": "温柔幽深",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits quietly along the folded edge of soft bedding in a moonlit traditional bedroom, framed by dark cedar posts and open paper screens. One hand rests lightly near a bright band of silver moonlight spilled across the woven tatami floor. Her serene wistful profile stays turned outward toward misty garden shadows beyond the veranda. Rich cool indigo darkness contrasts poetically against pale luminous beams and soft bedding folds. The tranquil framing emphasizes quiet grace, solitude, and tender night reflection.",
+    "animaCaption": "She sits calmly at the edge of a soft futon in a quiet moonlit Japanese bedroom, tracing silver moonlight across the wooden sill while looking toward the dark garden. Overhead, the wooden window frames faint night clouds above shadowed trees. Below, folded cotton bedding rests on woven tatami beside the bright cedar windowsill. Crisp silver moonlight contrasts gently against dark timber warmth in a vertical candid angle with shallow depth of field. Hushed stillness fills the traditional room, turning the late hour into a tender and reflective pause.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "moonlit tatami mat",
+        "caption": "half-open wooden bedroom window bathed in silver moonlight",
         "bbox": [
-          0.66,
-          0.12,
-          0.96,
-          0.88
-        ]
-      },
-      {
-        "caption": "open shoji screen",
-        "bbox": [
-          0.06,
-          0.6,
-          0.72,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "folded indigo bedding",
+        "caption": "soft pale futon corner resting on woven tatami",
         "bbox": [
-          0.48,
-          0.14,
-          0.88,
-          0.68
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth cedar windowsill streaked with cool moonlight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

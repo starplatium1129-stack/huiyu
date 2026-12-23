@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kaoruko_nsfw_apron_tie_malfunction",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1515,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kaoruko_nsfw_apron_tie_malfunction",
-    "title": "和栗薰子 · 后厨真空围裙系带松脱事故",
+    "title": "和栗薰子 · 打烊后蛋糕房的烘焙整理",
     "category": "更衣事故",
     "characterId": "waguri_kaoruko",
     "description": "帮工做蛋糕时不小心被面粉扑了一身。薰子撑在不锈钢操作台上，身后系带意外崩开，白色烘焙围裙从胸前滑脱，雪白的大白兔被面粉与香草糖浆沾染，分外诱人。她慌乱回头，小手护在胸口前——「呜……围裙解开了……凛太郎别光顾着擦桌子……快帮我把后背的带子系上啦……」",
-    "location": "蛋糕房操作间·打烊后",
-    "action": "撑操作台塌腰回眸围裙滑脱侧乳微露，面粉沾染雪肤，羞急跺脚咬唇",
+    "location": "打烊后温馨明亮的蛋糕房操作间",
+    "action": "微倾靠在不锈钢烘焙操作台前，双手轻稳端住盛满面粉的陶瓷大碗，偏首查看一旁烤盘上的甜点",
     "timeOfDay": "深夜",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "wide shot, first-person view, from behind",
+    "camera": "平视偏侧宽画幅取景，灯影麦尘柔化，浅景深",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -25,29 +25,44 @@
       "blush",
       "wide_shot"
     ],
-    "promptProse": "Adult Kaoruko steadies herself on the bakery prep table with one hand and holds the slipped apron at her chest with the other, looking back for help with its loosened ties.",
+    "promptProse": "She leans calmly forward beside a broad brushed-steel pastry counter, cradling a heavy glazed mixing bowl securely in both hands while glancing sideways toward golden sponge cakes cooling quietly on wire racks. Fine dustings of pale flour speckle the smooth granite slab beside wooden rolling pins and brass measuring spoons. Warm tungsten pendant bulbs illuminate tidy tiled walls, hanging copper whisks, and neatly stacked baking tins. Through the dark storefront window at the rear, cool slate streetlamps gleam softly along the quiet rain-washed lane. Cozy golden bakery glow balances crisp indigo evening shadows in a candid wide horizontal shot with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "horizontal composition",
       "wide shot",
-      "indoors",
-      "night",
-      "warm lighting",
-      "blush",
-      "white apron",
-      "navy skirt",
-      "untied apron straps",
-      "breast slip",
-      "bent over",
-      "looking back",
-      "bakery kitchen",
-      "adult",
-      "hand on table",
-      "holding apron",
-      "flustered",
-      "soft lighting"
+      "eye level",
+      "leaning forward",
+      "holding bowl",
+      "both hands",
+      "looking away",
+      "side glance",
+      "focused expression",
+      "baking",
+      "pastry counter",
+      "mixing bowl",
+      "flour dust",
+      "rolling pin",
+      "wire rack",
+      "sponge cake",
+      "copper whisk",
+      "baking tins",
+      "tiled wall",
+      "pendant light",
+      "storefront window",
+      "night street",
+      "warm amber",
+      "slate blue",
+      "warm cool contrast",
+      "cozy bakery",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -58,6 +73,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "One hand braces on the prep table while the other secures the slipped apron."
+    "animaCaption": "Leaning forward calmly along a wide pastry workbench, she holds a sturdy glazed mixing bowl securely in both hands and glances sideways toward cooling wire racks. Lightly dusted flour covers the smooth counter beside wooden rolling pins and shining copper whisks under warm pendant lights. Cool evening blue settles beyond dark glass storefronts overlooking quiet silent streets outside. Golden bakery warmth contrasts softly against slate-blue night shadows in a wide horizontal photograph with gentle background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden rolling pin",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "cooling wire rack",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "copper kitchen whisk",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

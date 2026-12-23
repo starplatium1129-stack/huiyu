@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_faculty_room_night_coffee",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2775,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shizuka_faculty_room_night_coffee",
     "characterId": "shizuka_hiratsuka",
@@ -12,84 +12,93 @@
     "title": "平冢静 · 深夜职员室的咖啡余温",
     "category": "Oregairu",
     "description": "深夜空无一人的教员室只留下一盏台灯，她靠坐在转椅上微微仰背放松，单手端着热腾腾的马克杯吹开热气，目光越过办公桌望向窗外静谧夜色。",
-    "recommendedSize": "1536x960",
-    "location": "总武高中夜晚空无一人的教员室",
-    "action": "靠坐在教员室转椅上微仰靠背，单手端着马克杯吹开热气望向窗外夜色",
+    "recommendedSize": "1024x1536",
+    "location": "夜晚空无一人的高中教员室",
+    "action": "靠坐在转椅上微仰靠背，单手端着马克杯吹开热气望向窗外夜色",
     "timeOfDay": "深夜加班",
     "lighting": "温暖台灯光圈照亮批改试卷与咖啡杯，周围整间办公室沉入静谧青蓝夜影",
-    "camera": "diagonal three-quarter candid wide shot across stacked desks，宽画幅",
+    "camera": "竖屏办公桌斜侧抓拍，人物居左倚椅望夜，右侧叠放教案与窗影层次分明",
     "mood": "疲惫却温柔、深夜独处的沉静余温",
-    "promptProse": "She reclines gently in a wheeled mesh office chair, looking off to the side toward the dark window while holding a steaming ceramic coffee mug close to blow across its surface. A warm articulated desk lamp illuminates stacked grading folders, a red marking pen, and an open spiral planner on the metal desk. Realistic clutter includes crumpled sticky notes, a half-empty tin of throat lozenges, and tangled charger cables snaking behind a closed laptop. Rows of empty shadowed desks and upright file trays fill the left foreground, while wide dark windows overlooking distant city streetlights span the right background. Warm amber desk light contrasts sharply with cool midnight blue as delicate steam curls upward, framed from a diagonal three-quarter candid wide shot.",
+    "promptProse": "She leans back comfortably in a cushioned swivel chair inside the empty faculty office, holding a warm ceramic coffee mug near her chin while blowing gently across rising steam as her tired gaze drifts out the dark window. High above, slim ceiling fluorescent tubes cast muted cool light across pale acoustic ceiling tiles hushed in midnight silence. Along the right flank, orderly stacks of graded exam folders and resting desk trays crowd the broad office table under quiet shadow. Down beneath the desk edge, scuffed linoleum floorboards reflect soft amber pools radiating faintly from an aging desk lamp. Warm coffee-cup lamp glow balances cold nocturnal window glass in a quiet vertical candid perspective softened by shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "leaning back",
       "swivel chair",
-      "looking out window",
+      "holding mug",
+      "steam",
       "looking away",
-      "ceramic coffee mug",
-      "rising steam",
+      "faculty room",
+      "night",
+      "office",
+      "coffee mug",
+      "exam stacks",
       "desk lamp",
-      "grading folders",
-      "red pen",
-      "spiral planner",
-      "metal office desk",
-      "sticky notes",
-      "lozenge tin",
-      "charger cables",
-      "closed laptop",
-      "empty desks",
-      "file trays",
+      "fluorescent light",
       "dark window",
-      "city streetlights",
-      "night office",
-      "amber glow",
-      "midnight blue shadow",
-      "warm-cool contrast",
-      "late night",
-      "diagonal view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "linoleum floor",
+      "warm amber light",
+      "cool night blue",
+      "shallow depth of field",
+      "soft bokeh",
+      "relaxed mood",
+      "quiet evening",
+      "empty office",
+      "candid framing",
+      "tired expression",
+      "domestic stillness",
+      "late night"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans back in a swivel office chair, gazing sideways toward the dark window while gently blowing steam from a ceramic mug. A desk lamp lights stacked grading folders, a red pen, and an open planner. Crumpled notes, a lozenge tin, and laptop cables clutter the desk surface. Empty shadowed desks anchor the left while dark windows and distant city lights stretch across the right. Warm amber glow contrasts against cool blue night shadow in a diagonal three-quarter wide shot.",
+    "animaCaption": "She relaxes back in a swivel office chair during a quiet late night, cradling a steaming ceramic mug while blowing softly across the rim and looking out toward the dark window. Pale ceiling fixtures cast soft muted illumination over the silent school faculty room above. To the right sit tall neat stacks of paperwork folders above worn pale linoleum office flooring. Warm desk lamp light contrasts cool blue night glass in a restful vertical candid view with gentle shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a warm articulated desk lamp illuminating stacked grading folders and a laptop",
+        "caption": "muted office ceiling fixture",
         "bbox": [
-          0.42,
-          0.1,
-          0.88,
-          0.38
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "empty shadowed desks and metal file trays in the dark office",
+        "caption": "stacked paper exam folder",
         "bbox": [
-          0.36,
-          0.02,
+          0.21,
           0.72,
-          0.18
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "tall dark windows overlooking faint distant city streetlights",
+        "caption": "dark wooden desk tray",
         "bbox": [
-          0.06,
-          0.7,
-          0.58,
-          0.98
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed pale linoleum floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

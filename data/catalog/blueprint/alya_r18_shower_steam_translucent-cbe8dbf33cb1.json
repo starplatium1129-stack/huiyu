@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_shower_steam_translucent",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 785,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在湿润的瓷砖矮凳上，低头静看落在手心的温热水珠",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高角度四分之三宽幅取景，前景水雾与玻璃水珠虚化",
+    "camera": "竖构图微俯侧拍，收拢高处雾气瓷砖、暖色防潮顶灯与手心水珠",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
     "description": "夜晚充满水汽的现代浴室里，她坐在磨砂玻璃门旁的温润瓷砖长凳上，低头看着指尖接住的温热细水珠。",
@@ -26,38 +26,42 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits quietly on a smooth built-in ceramic shower bench beside the foggy glass partition, looking down as warm water droplets collect along her upturned palm. A brushed steel rain showerhead arcs overhead above matte slate wall tiles glistening with fine condensation streams. Everyday bathroom clutter includes two ceramic dispenser bottles in a recessed niche, a folded linen cloth resting on a dry teak shelf outside the glass, and faint soap bubbles draining slowly. To the left, frosted glass doors diffuse cool amber corridor light; to the right, a slatted floor drain collects steady rivulets below rising ribbons of steam. Soft warm overhead lighting contrasts with cool damp tile reflections as steam curls continuously upward, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits quietly on a low tiled bath stool holding one palm open before her lap, lowering her serene gaze gently to watch warm glistening water droplets pool smoothly across her hand. Above her, a warm recessed ceiling lamp glows softly through drifting plumes of translucent steam filling the modern tiled space. Fogged glass partition walls and damp matte gray tiles wrap both sides quietly, softening stray reflections into gentle ambient shimmer. Along the bottom foreground, wet ceramic tile seams sparkle cleanly with warm condensation beads around the sleek bench corner. Warm amber lamp mist counters cool blue-gray wet tile shadows in a candid vertical perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "looking down",
-      "off-camera gaze",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "modern bathroom",
-      "shower room",
-      "foggy glass partition",
-      "warm water",
+      "steamy shower",
+      "nighttime",
+      "tiled stool",
+      "seated",
+      "open palm",
       "water droplets",
-      "ceramic bench",
-      "slate wall tiles",
-      "brushed steel showerhead",
-      "condensation",
-      "recessed wall niche",
-      "ceramic dispenser bottles",
-      "folded linen cloth",
-      "teak shelf",
-      "slatted floor drain",
-      "rising steam",
-      "water vapor",
-      "soft overhead light",
-      "damp tile reflection",
-      "warm and cool contrast",
-      "tranquil atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "downcast gaze",
+      "off-camera gaze",
+      "dense steam",
+      "recessed ceiling lamp",
+      "matte gray tile",
+      "fogged glass",
+      "condensation beads",
+      "warm amber mist",
+      "cool blue tile",
+      "quiet pause",
+      "serene mood",
+      "wet surface",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "atmospheric vapor",
+      "warm-cool contrast",
+      "minimalist tiles",
+      "soft reflection",
+      "gentle light",
+      "peaceful calm",
+      "cinematic mist"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "shower",
@@ -70,39 +74,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "艾莉莎 · 浴室水汽与暖灯",
-    "animaCaption": "She sits on a built-in ceramic bench beside a foggy glass partition, looking down at warm water droplets pooling on her palm. A brushed steel showerhead rises above glistening slate wall tiles. Ceramic dispenser bottles fill a wall niche, and a folded linen cloth rests on a dry teak shelf. Frosted glass glows dimly on the left, while a slatted drain gathers water rivulets on the right. Warm overhead light contrasts with cool damp tile reflections as steam drifts upward, captured in an elevated wide shot.",
+    "animaCaption": "A quiet vertical portrait captures her seated calmly on a low damp tiled stool inside a steam-filled modern shower room. Her serene downcast eyes rest softly on warm glistening water droplets gathering quietly across her relaxed open palm. Warm recessed shower ceiling light diffuses serenely through dense drifting white mist and quiet tiled walls overhead. Fogged shower glass and condensation-beaded matte gray tiles anchor the lower frame under warm amber mist and gentle shallow focus.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "foggy glass shower partition covered in condensation streaks",
+        "caption": "warm recessed shower ceiling lamp shining softly through dense mist",
         "bbox": [
-          0.12,
+          0.01,
           0.04,
-          0.88,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "recessed tile niche holding two ceramic dispenser bottles",
+        "caption": "matte gray ceramic tile bench beaded with sparkling droplets",
         "bbox": [
-          0.28,
-          0.68,
-          0.56,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "folded linen cloth resting on dry teak shelf",
+        "caption": "glass shower enclosure corner fogged gently by rising steam",
         "bbox": [
-          0.62,
-          0.7,
-          0.82,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

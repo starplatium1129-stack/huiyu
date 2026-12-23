@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_kimono_slip",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 642,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "安静跪坐在平整的榻榻米草席上，双手轻轻交叠在漆木矮桌边缘，侧首望向柔和纸灯微笑。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "略低斜侧近景，借矮几茶碗与纸灯层次展现温婉安宁",
+    "camera": "竖屏略低斜侧抓拍，借矮几茶碗与纸灯层次展现温婉安宁，浅景深。",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
     "description": "夜晚温暖宁静的宿舍和室里，她乖巧跪坐在清香榻榻米草席上，轻手抚平桌旁和纸茶托，抬头望向纸窗微光露出甜笑。",
@@ -23,37 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "small_kimono",
-    "promptProse": "She kneels neatly on woven tatami mats inside a peaceful traditional room, resting both hands on a low cedar table while smiling toward the glowing paper lantern. A small round clay teapot, two delicate painted teacups, and a tiny wooden dish of sugar candies anchor the serene table arrangement. An origami crane, woven mat seam, coaster, and faint rings enrich the calm space. On the left soft glowing shoji panels reveal faint silhouettes of bamboo leaves outside, on the right a low wooden shelf holds tidy folded scrolls and ceramic vases, and in the background a simple painted folding screen softens the dim corner. Warm amber paper-lantern glow contrasts delicately with cool indigo night accents as gentle shadows fall across the woven reeds, captured from a candid angled perspective.",
+    "promptProse": "She kneels peacefully on neatly woven green tatami mats, resting both hands overlapping gently along the smooth rim of a low lacquered table while turning sideways with a quiet warm smile toward a glowing paper lamp. High above, slender dark cedar wall rails divide pale cream plaster panels bathed in calm amber evening light. Along the lower left corner, a round glazed ceramic teacup rests calmly atop dark polished lacquer beside a wooden coaster. At the lower right margin, a low square bamboo-framed paper floor lantern radiates honey-yellow warmth across pale straw weave. Cozy amber lamp illumination balances warm timber shadow lines in a vertical candid angle with serene shallow depth of field.",
     "promptTokens": [
-      "kneeling on tatami",
-      "hands on low table",
-      "gentle bright smile",
-      "looking sideways",
-      "off-camera gaze",
-      "peaceful tatami room",
-      "woven tatami mats",
-      "low cedar table",
-      "glowing paper lantern",
-      "small clay teapot",
-      "painted ceramic teacups",
-      "sugar candies dish",
-      "paper origami crane",
-      "wooden coaster",
-      "shoji sliding panels",
-      "bamboo leaf shadows",
-      "low wooden shelf",
-      "ceramic flower vases",
-      "painted folding screen",
-      "quiet night atmosphere",
-      "warm amber lighting",
-      "cool indigo accents",
-      "soft woven shadows",
-      "gentle cozy mood",
-      "candid angled framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "fantasy dorm room"
+      "tatami room",
+      "low lacquer table",
+      "paper lantern",
+      "ceramic teacup",
+      "wooden coaster",
+      "cedar trim",
+      "cream plaster",
+      "straw weave",
+      "bamboo frame",
+      "warm light",
+      "kneeling pose",
+      "overlapping hands",
+      "gentle smile",
+      "side glance",
+      "candid framing",
+      "amber glow",
+      "timber shadow",
+      "cozy evening",
+      "soft bokeh",
+      "peaceful interior",
+      "quiet charm",
+      "japanese dorm",
+      "honey yellow",
+      "still night",
+      "serene mood",
+      "warm comfort"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "white_kimono",
@@ -68,44 +71,44 @@
       "looking_up"
     ],
     "timeOfDay": "夜晚",
-    "title": "铃兰 · 和室草席的暖灯小憩",
+    "title": "和室草席的暖灯小憩",
     "coverageTags": [
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "She kneels neatly on woven tatami mats, hands resting lightly along a low cedar table while smiling softly toward a glowing paper lantern. A clay teapot, two painted teacups, and dish of sugar candies anchor the tabletop. An origami crane, woven mat seams, coaster, and faint rings add quiet charm. Shoji panels show bamboo shadows on the left, a scroll shelf sits right, and a folding screen softens the background corner. Warm amber lamplight contrasts with cool night shadows from a candid angled view.",
+    "animaCaption": "Kneeling gently on flat woven tatami, she places both hands along a low dark lacquer table while smiling warmly toward a paper lantern. Clean cream plaster walls framed by slim cedar trim glow calmly overhead under warm light. A rounded ceramic teacup sits silently upon dark glossy lacquer at the lower left edge. A glowing square bamboo paper lantern radiates soft golden warmth from the lower right corner. Mellow amber shadows envelop the quiet room in a serene vertical composition.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing low paper lantern casting warm amber light across the left tatami mat",
+        "caption": "cream plaster wall crossed by slim dark cedar trim rails",
         "bbox": [
-          0.36,
+          0.01,
           0.04,
-          0.82,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "small clay teapot, painted teacups, and sugar candy dish on the low cedar table",
+        "caption": "round glazed ceramic teacup resting on polished black lacquer",
         "bbox": [
-          0.6,
-          0.56,
-          0.92,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "shoji sliding panels etched with soft bamboo leaf shadows along the upper left",
+        "caption": "glowing square bamboo-framed paper floor lantern radiating warm light",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.36
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

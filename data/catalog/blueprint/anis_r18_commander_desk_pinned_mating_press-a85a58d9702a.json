@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_commander_desk_pinned_mating_press",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1822,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "anis_r18_commander_desk_pinned_mating_press",
     "title": "阿尼斯 · 深夜办公室红木桌畔的松弛独处",
@@ -13,11 +13,11 @@
     "outfitId": "nsfw_nude",
     "adult": true,
     "description": "深夜的私人办公室一片静谧，她斜倚在红木办公桌边沿，单手托腮望向台灯与散落的文件，神色放松而带点倦意。",
-    "location": "深夜反锁的指挥官私人办公室红木办公桌旁",
-    "action": "斜倚红木办公桌边沿放松坐姿，指尖轻敲桌面咖啡杯，垂眸看着未读的夜班简报。",
+    "location": "深夜安静的私人办公室宽大红木办公桌旁",
+    "action": "斜倚坐在红木办公桌边沿的软皮座椅上，指尖轻敲搁在桌面的陶瓷咖啡杯杯壁，垂眸安静望向未翻开的浅色文件夹",
     "timeOfDay": "深夜",
     "lighting": "绿色玻璃罩台灯倾泻局部暖黄光圈，窗外都市微蓝霓虹映亮墙面百叶",
-    "camera": "斜俯侧拍视角，以桌角文件与台灯构成前景框景，景深克制",
+    "camera": "横构图平视略偏侧取景，桌面暖黄台灯与窗外深蓝夜城辉光交错",
     "mood": "静谧私密、深夜疲惫、温和松弛",
     "recommendedSize": "1536x960",
     "coverageTags": [
@@ -44,35 +44,38 @@
       "dim_lighting"
     ],
     "promptTokens": [
-      "perching on desk edge",
+      "sitting",
+      "office desk",
+      "mahogany",
+      "coffee mug",
+      "folder",
+      "relaxed pose",
+      "looking away",
       "off-camera gaze",
-      "looking at briefing folder",
-      "dark mahogany desk",
-      "brass banker lamp",
-      "open manila folder",
-      "ceramic coffee mug",
-      "stacked digital tablets",
-      "curled sticky notes",
-      "fountain pen on paper",
-      "coiled desk cable",
-      "tall wooden bookshelves",
+      "calm expression",
+      "banker lamp",
       "venetian blinds",
-      "blue night skyline",
-      "late night office",
-      "warm tungsten light",
-      "indigo ambient shadows",
-      "floating dust motes",
-      "quiet intimate mood",
-      "tired calm atmosphere",
-      "elevated side angle",
-      "candid oblique framing",
+      "leather binder",
+      "indoor",
+      "night",
+      "after hours",
+      "warm amber",
+      "cool slate shadows",
+      "lighting contrast",
+      "quiet office",
+      "wood grain",
+      "minimalist",
+      "candid",
+      "soft shadows",
+      "serene",
+      "polished surface",
       "shallow depth of field",
-      "cinematic lighting",
-      "polished wood reflections",
-      "rich shadow contrast",
-      "narrative stillness"
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "promptProse": "She perches comfortably along the corner edge of a dark mahogany desk, leaning sideways on one palm while her gaze lingers thoughtfully on an open manila briefing folder bathed in lamplight. A brass banker lamp glows warmly beside a ceramic coffee mug and a pair of stacked mission tablets waiting at the desk center. Sticky notes curl against the monitor bezel, a capped fountain pen lies diagonally across scribbled margins, and a coiled desk cable trails off the polished edge. Tall shadowed bookshelves and locked wooden cabinetry line the left wall, while venetian blinds on the right filter faint blue skyline lights from the quiet night district outside. Warm tungsten radiance carves crisp highlights against deep indigo room shadows as dust motes drift slowly, shot from a candid slightly elevated side angle.",
+    "promptProse": "She sits relaxed angled against the smooth curve of a mahogany office desk, tapping one fingertip gently against a warm ceramic coffee mug resting solidly beside a closed pale folder as her calm gaze lowers off-camera. Rich wood grain across the desk surface mirrors subtle golden halos from a shaded brass banker lamp. Unlabeled leather binders and tidy wooden pen trays occupy the opposite corner of the tidy workspace. Behind her, dark Venetian blinds filter cool midnight skyline glows across textured matte plaster walls. Warm amber desk lamplight contrasts smoothly with cool midnight slate shadows, captured in candid framing with shallow depth of field.",
     "negativeTokens": [
       "tangled limbs",
       "tangled legs",
@@ -87,7 +90,42 @@
       "blush"
     ],
     "nsfwProse": "Unclothed from the waist up in a close embrace atop the wooden desk, her flushed skin gleams warmly with clean natural upper-body alignment.",
-    "animaCaption": "She perches along the edge of a dark mahogany desk, gazing thoughtfully toward an open briefing folder lit by a warm lamp. A brass banker lamp, a ceramic coffee mug, and stacked digital tablets sit across the wide desktop. Curled sticky notes cling near a monitor, a fountain pen rests on notes, and a coiled cable hangs beside the blotter. Shadowed bookshelves fill the left wall while right-side venetian blinds reveal cool blue night city glow outside. Warm lamp glow contrasts sharply with midnight indigo shadows as faint dust floats, captured from a candid angled viewpoint.",
-    "compositionIntent": "group"
+    "animaCaption": "Seated relaxed beside a broad mahogany desk, she touches the rim of a warm ceramic coffee mug next to a closed pale folder while gazing calmly off-camera. Shaded brass lamplight illuminates the smooth wood grain, tidy pen tray, and unlabeled leather binders along the desktop. Dark Venetian blinds admit faint cool city light from the night window. Warm amber desk light balances cool slate midnight shadows, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a shaded brass banker desk lamp glowing warmly",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a row of dark matte Venetian window blinds",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a neat stack of unlabeled leather office binders",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

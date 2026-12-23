@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc09",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3909,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "端正跪坐在柔和的榻榻米垫上，双手轻扶身前尚带余温的陶土茶碗，低眉看着碗面漂浮的抹茶泡沫与窗外斜阳",
     "adult": true,
-    "animaCaption": "She kneels on a floor cushion on the tatami mat, cradling a stoneware teacup while looking down at the matcha foam inside. A cedar tray holds a cast-iron kettle, a bamboo whisk, and a small dish of pale sweets. A folded linen cloth near her knees, an open notebook, and faint water droplets sit near the tray edge. Glowing shoji screens line the left, an alcove with a flower vase sits on the right, and wood paneling fills the background. Golden sunset light cuts lattice shadows as warm steam curls upward in a slightly elevated three-quarter wide shot.",
-    "camera": "微俯拍斜侧面广角构图，突出木质和室的对称与光影线条",
+    "animaCaption": "She sits politely upright on her knees inside the school tea room at sunset, resting both hands lightly around a warm earthenware bowl while gazing peacefully downward at green matcha foam. Golden dusk light floods tall shoji paper grids overhead across clean dark beams. Textured ceramic stoneware and sun-striped tatami mats frame the lower corners symmetrically. Warm burnt-amber sunlight contrasts cool quiet wood shadows in a contemplative vertical composition featuring softly blurred room depth. After-school stillness wraps softly around the sunlit traditional sanctuary.",
+    "camera": "vertical symmetric dusk tea room framing emphasizing slanted amber sunlight lines across tatami",
     "category": "深层欢愉",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
@@ -34,38 +34,40 @@
       "spread legs"
     ],
     "outfitId": "unbuttoned_sailor_uniform_r18",
-    "promptProse": "She kneels gently on a woven floor cushion across the tatami mat, cradling a warm stoneware teacup with both hands while looking down at the delicate matcha foam swirling inside. Set before her on a low cedar tray sit a cast-iron kettle, a bamboo whisk resting on its ceramic holder, and a small lacquered dish holding two pale sweet confections. A folded linen cloth near her knees, a slightly open notebook with pencil notes tucked beside the tray edge, and faint tea water splashes lend honest after-school detail. Amber shoji screens line the left, an alcove vase and scroll rest right, and cedar paneling recedes behind. Golden sunset light casts crisp lattice shadows across the straw mats as soft steam curls upward, framed from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels neatly upright across soft woven tatami mats after school, steadying a warm earthenware tea bowl gently in front of her with both hands while gazing calmly downward at delicate green foam. High above, tall paper shoji grids glow brilliantly with burnt-amber sunset rays slicing warmly across dark timber lintels. Along the bottom left, earthy stoneware textures radiate subtle heat beside soft pale wisps of fragrant tea steam. To the lower right, crisp diagonal evening shadows divide warm golden patches across braided straw weave. Rich amber sunset light balances cool shadowed wood corners in a serene vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "kneeling on cushion",
+      "1girl",
+      "solo",
+      "kneeling",
       "looking down",
-      "off-camera gaze",
-      "holding teacup",
-      "tatami mat",
-      "stoneware teacup",
+      "cupping bowl",
+      "earthenware bowl",
       "matcha foam",
-      "cedar tray",
-      "cast-iron kettle",
-      "bamboo whisk",
-      "lacquered dish",
-      "wagashi sweets",
-      "folded linen cloth",
-      "open notebook",
-      "shoji paper screens",
-      "alcove vase",
-      "hanging scroll",
-      "cedar paneling",
-      "golden sunset light",
-      "lattice shadows",
-      "rising steam",
-      "dust motes",
-      "Japanese tea room",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "warm dusk atmosphere",
-      "photo background"
+      "tea room",
+      "tatami floor",
+      "shoji screen",
+      "golden sunset",
+      "diagonal sunbeam",
+      "amber light",
+      "cool wood shadow",
+      "after school",
+      "symmetric lines",
+      "woven straw",
+      "calm expression",
+      "quiet stillness",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "nostalgic dusk",
+      "traditional room",
+      "gentle steam",
+      "peaceful pause",
+      "warm glow"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -86,37 +88,37 @@
     "timeOfDay": "黄昏",
     "title": "千咲 · 放学后茶道和室的黄昏余光",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cedar tea tray with iron kettle and whisk",
+        "caption": "warm amber sunset shoji grid glowing brightly above dark cedar lintels",
         "bbox": [
-          0.58,
-          0.38,
-          0.86,
-          0.68
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing shoji screen with sunset lattice",
+        "caption": "earthenware ceramic matcha bowl steaming softly with green tea foam",
         "bbox": [
-          0.08,
-          0.02,
-          0.78,
-          0.25
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "alcove scroll and single ceramic flower vase",
+        "caption": "woven tatami mat floor striped cleanly by warm diagonal dusk light",
         "bbox": [
-          0.14,
-          0.72,
-          0.68,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

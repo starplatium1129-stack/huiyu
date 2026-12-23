@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_tatami_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1491,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "chitanda_nsfw_tatami_straddle",
     "title": "千反田爱瑠 · 深夜和室的灯影微澜",
@@ -12,10 +12,10 @@
     "characterId": "chitanda_eru",
     "description": "深夜幽静的日式和室中，纸门拉窗滤过清浅月光，她端跪在草席软垫上微微前倾，好奇清亮的眼神映着低矮地灯的暖光。",
     "location": "深夜幽静的传统大宅和室",
-    "action": "安静跪坐在草席中央的坐垫上，双手轻交叠在身前，微微歪头专注打量低矮木几上摇曳的暖色行灯。",
+    "action": "她安静跪坐在草席中央的素色坐垫上，双手轻轻交叠在身前榻面，微微歪头专注打量低矮木几上摇曳的暖色和纸行灯。",
     "timeOfDay": "深夜",
     "lighting": "地面和纸行灯发出温润橘黄微光，透过障子门洒入的冷白月色在草席上拉出修长影子",
-    "camera": "斜侧低视角近景构图，以障子门格栅与低矮茶几营造东方韵味",
+    "camera": "宽幅横向室内夜景，人物居于画面左侧，右侧铺展格栅障子门、摇曳行灯与映出庭院月光的深廊，浅景深沉静雅致。",
     "mood": "雅致静谧、夜色和室的朦胧诗意",
     "sceneTags": [
       "tatami",
@@ -26,36 +26,40 @@
       "blush",
       "medium_shot"
     ],
-    "promptProse": "She kneels calmly on a thick woven floor cushion inside a quiet traditional tatami room, leaning slightly forward with hands loosely folded as her curious gaze rests on a glowing paper floor lantern. Nearby rest a low dark timber tea table, a cast-iron teapot paired with two handleless ceramic cups, and a painted folding screen tucked behind the seating area. Small details include a folded paper fan, a small lacquer sweet dish holding two seasonal confections, and a neatly rolled linen scroll resting beside the tray. To the left, translucent shoji sliding doors filter pale moonlit garden shadows; to the right, a recessed alcove displays a hanging calligraphy scroll and a ceramic vase in the room background. Warm amber lantern glow meets cool silver moonlight across textured tatami mats as shadows waver gently, in a candid angled low perspective.",
+    "promptProse": "She kneels gracefully upon a flat woven cushion in the middle of the quiet tatami room, folding her hands softly in front of her knees while tilting her head sideways with calm curiosity toward the glowing paper floor lantern. Tightly bound rush mats run in crisp geometric lines toward recessed dark wood baseboards. To the right, a low lacquered cedar table supports a slender timber-framed lamp radiating warm honey light across delicate shoji screen paper. Through the narrow cracked veranda shutter, cool moonlight glints silently off dark garden stones outside. Warm amber lantern glow contrasts peacefully with frigid blue night shadows across the wood panels, framed candidly wide with a shallow depth of field.",
     "nsfwProse": "Her white cotton yukata printed with purple hydrangeas hangs open off both shoulders to bare her breasts completely as she lowers herself in a cowgirl position.",
     "promptTokens": [
-      "kneeling on tatami cushion",
-      "leaning slightly forward",
-      "hands loosely folded",
-      "looking at lantern",
-      "off-camera gaze",
-      "traditional tatami room",
-      "paper floor lantern",
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "kneeling on cushion",
+      "hands folded",
+      "looking sideways",
+      "curious tilt",
+      "serene mood",
+      "tatami room",
+      "paper lantern",
+      "shoji screen",
+      "lacquered table",
+      "rush matting",
+      "wood lattice",
+      "veranda shutter",
+      "garden moonlight",
+      "night",
+      "traditional house",
+      "indoor",
       "warm amber glow",
-      "low timber table",
-      "cast-iron teapot",
-      "ceramic teacups",
-      "painted folding screen",
-      "folded paper fan",
-      "lacquer sweet dish",
-      "rolled scroll",
-      "shoji sliding doors",
-      "moonlit garden shadows",
-      "recessed alcove",
-      "hanging calligraphy scroll",
-      "ceramic vase",
-      "cool silver moonlight",
-      "warm cool contrast",
-      "quiet midnight mood",
-      "candid angled shot",
-      "low perspective view",
+      "cool blue shadow",
+      "peaceful contrast",
       "shallow depth of field",
-      "poetic serene atmosphere"
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "woven straw texture",
+      "quiet stillness",
+      "film grain"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -77,7 +81,42 @@
       "sex",
       "cowgirl position"
     ],
-    "animaCaption": "She kneels on a woven cushion in a quiet tatami room, leaning forward with folded hands while gazing curiously at a glowing paper floor lantern. A low dark timber table holds a cast-iron teapot, ceramic cups, and a painted folding screen rests behind. A folded paper fan, a lacquer dish of sweets, and a rolled scroll sit nearby. Translucent shoji doors filter moonlight on the left, while a recessed alcove with hanging calligraphy recedes rightward. Warm lantern amber contrasts cool moonlit shadows across textured tatami in a candid angled low shot.",
-    "compositionIntent": "group"
+    "animaCaption": "In a wide horizontal night interior, she kneels poised on a woven floor cushion across smooth tatami matting, resting her hands neatly ahead of her while gazing gently sideways at a glowing paper floor lantern. Crisp wooden lattice shoji doors line the quiet wall beside a low lacquered tea table. Through a narrow opening along the corridor, cool silver moonlight hints at dark silent garden stones outside. Warm golden lantern glow contrasts gracefully against cool midnight shadows, ending in tranquil texture and a softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender timber-framed paper floor lantern glowing warm honey amber",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "low lacquered cedar tea table resting cleanly on woven rush mat",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "crisp geometric shoji lattice wall framing faint cool moonlight seam",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

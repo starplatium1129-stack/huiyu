@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "renge_tatami_unfolded_kimono_broken_composure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2362,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "renge_tatami_unfolded_kimono_broken_composure",
     "characterId": "renge_mangekyou",
     "outfitId": "vermilion_mangekyou_kimono",
-    "title": "莲华 · 散落和服下的初次解禁",
+    "title": "莲华 · 金屏和室的微醺柔情",
     "category": "私密温存",
     "description": "华贵的金丝腰带被彻底扯开，层叠的绯红和服在榻榻米上铺散成一朵盛开的彼岸花。一贯从容优雅的引路人此刻双颊绯红，十指死死抓紧席面，在狂乱的侵入下彻底融化。",
-    "recommendedSize": "832x1216",
-    "location": "grand traditional tatami suite with gold leaf painted screens and unrolled futon",
-    "action": "一贯从容优雅的引路人此刻双颊绯红，十指死死抓紧席面，在狂乱的侵入下彻底融化",
+    "recommendedSize": "1024x1536",
+    "location": "铺展软垫与绘金屏风掩映的华丽深夜和室",
+    "action": "深夜和室内，她微斜靠坐在柔软榻榻米被褥边缘，双颊泛起淡淡绯红，十指轻攥身旁席面纹理，眼眸水润偏望屏风金光",
     "timeOfDay": "night",
     "lighting": "warm floor lantern illuminating flush across bare collarbones and silky raven hair spread wide",
-    "camera": "high angle, cowboy shot",
+    "camera": "竖构图微俯侧拍，昏黄地灯暖金与深邃夜影对比鲜明，浅景深",
     "mood": "傲娇与柔媚",
-    "promptProse": "Sprawled across a grand tatami suite framed by gold-leaf folding screens at night, Renge lies amidst the unfolded crimson silk and untied gold-brocade obi of her floral kimono, chest and thighs laid bare. Clutching the woven straw mat as her cool poise melts into heavy blush and breathless parted lips, she glows in warm floor-lantern light.",
+    "promptProse": "She leans softly curled against the edge of the folded cushioned bedding, fingers curling gently into the cool woven border beside her hip as her flushed eyes turn timidly sideways toward the warm screen glow. High overhead, aged dark cedar ceiling beams absorb mellow indirect golden hues rising softly across the quiet suite. At the lower left, an exquisite gold-leaf folding screen panel shimmers gently with subtle textured brushwork along deep shadows. At the lower right, a round paper floor lantern sits securely atop dark tatami trim casting steady amber radiance. Warm honeyed lamplight contrasts deep cool evening shadows in a poised candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "lying",
-      "on back",
-      "spread legs",
-      "gripping floor",
-      "heavy blush",
-      "parted lips",
-      "teary eyes",
-      "tatami",
-      "gold screen",
-      "floor lantern",
-      "warm lighting",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "hand on tatami",
+      "blush",
+      "shy",
+      "looking away",
       "night",
-      "high angle",
-      "cowboy shot"
+      "indoors",
+      "tatami",
+      "japanese suite",
+      "folding screen",
+      "gold leaf",
+      "paper lantern",
+      "cedar ceiling",
+      "futon",
+      "warm amber light",
+      "cool shadows",
+      "dim lighting",
+      "intimate mood",
+      "traditional architecture",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "high contrast",
+      "quiet night",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sprawled back on the tatami amidst the unfolded vermilion silk and untied gold obi of her spider-lily kimono, she grips the woven mat with trembling fingers, heavily flushed and gasping through parted lips. Warm floor-lantern light glows against the painted gold-leaf screens.",
+    "animaCaption": "A young woman sits softly leaning against folded bedding inside a grand tatami suite at night, fingers resting lightly on the woven mat border as her flushed face turns shyly sideways. Overhead, dark cedar ceiling beams catch soft golden reflections. Below, an ornate gold-leaf folding screen glows along the left corner opposite a round paper floor lantern shining softly on the right. Warm amber lantern glow balances deep cool night shadows in an intimate candid vertical photograph with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -54,6 +71,41 @@
       "bare stomach",
       "barefoot"
     ],
-    "nsfwProse": "Her opulent vermilion spider-lily silk kimono and gold-brocade obi are untied and spread wide open across the tatami, baring her chest, stomach, and thighs."
+    "nsfwProse": "Her opulent vermilion spider-lily silk kimono and gold-brocade obi are untied and spread wide open across the tatami, baring her chest, stomach, and thighs.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm dark cedar ceiling beam lit softly by golden reflection",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "ornate gold-leaf painted folding screen corner glowing warmly",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round paper floor lantern resting squarely on woven tatami edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

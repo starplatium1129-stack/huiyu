@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_candlelight_record_reading",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2651,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ushio_noa_candlelight_record_reading",
     "characterId": "ushio_noa",
@@ -12,82 +12,85 @@
     "title": "生盐诺亚 · 烛光寝榻的备忘手记",
     "category": "私密温存",
     "description": "柔和烛光照亮的卧房床边，她单手托腮斜倚在丝绒靠枕旁，头顶微光光环轻浮，安静翻阅纸质备忘手记。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "温馨微暗现代主卧，丝绒靠枕、原木床头柜与暖色烛火",
-    "action": "斜倚在床边丝绒靠枕上，单手托腮，另一手轻翻摊开的纸质备忘手记，视线专注落向字迹",
+    "action": "斜倚在床边丝绒靠枕上，单手托腮，另一手轻翻摊开的纸质备忘手记，视线专注落向字迹。",
     "timeOfDay": "night",
     "lighting": "暖色烛焰映亮书页与枕面，周围房间沉入柔和深灰暗影",
-    "camera": "略高角度四分之三广角取景，柔焦浅景深",
+    "camera": "竖构图略高斜侧近景，柔焦浅景深烘托暖色烛火与私密书香",
     "mood": "温润、静谧、知性、柔和",
-    "promptProse": "She leans sideways against stacked velvet pillows beside a soft blanket on a dim bed with a delicate glowing halo poised above her hair, looking down at an open paper notebook held steady with one hand. A dark walnut bedside table holds a thick pillar candle inside a clear hurricane glass, a silver fountain pen, and a folded linen cloth. Two narrow sticky note flags marking pages, a ceramic cup of chamomile tea, and a compact bookmark ribbon sit clustered along the tabletop edge. Long soft drapes hang down the left wall by a darkened window overlooking faint city lights, while a minimalist bookshelf and low armchair recede into the right background. Warm amber candlelight flickers across crisp white paper against cool evening shadows as thin wax smoke curls upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She reclines gracefully against plush velvet pillows along the quiet dim bedroom headboard, resting her chin delicately on one hand while turning the crisp page of an open paper notebook with her other fingers in calm focus. Overhead, minimalist warm cream plaster panels blend softly upward into quiet shadows tinted faintly amber by flickering candle glow. Along the flanks, an oak nightstand holds a small glowing glass pillar candle casting rippling golden highlights across soft draped cotton bedding. Across the lower corners, neat layered bedsheets rest smoothly beside dark hardwood bedroom flooring bathed gently in warm evening shadow. Intimate golden candlelight contrasts gracefully with deep cool nocturnal bedroom tones, shot from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning sideways",
+      "1girl",
+      "solo",
+      "reclining",
       "velvet pillows",
-      "soft blanket",
-      "delicate halo",
-      "looking down",
-      "open notebook",
-      "bedroom",
-      "walnut nightstand",
-      "pillar candle",
-      "hurricane glass",
-      "fountain pen",
-      "folded linen cloth",
-      "sticky notes",
-      "ceramic teacup",
-      "ribbon bookmark",
-      "drapes",
-      "night window",
-      "distant city lights",
-      "bookshelf",
-      "armchair",
-      "warm candlelight",
-      "cool shadows",
-      "rising smoke",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "chin on hand",
+      "reading open notebook",
+      "turning crisp page",
+      "focused calm gaze",
+      "dim master bedroom",
+      "candlelight glow",
+      "glass pillar candle",
+      "oak wooden nightstand",
+      "cream plaster wall",
+      "cotton bedsheets",
+      "layered bedding",
+      "dark hardwood floor",
+      "warm amber highlights",
+      "cool night shadows",
+      "intimate quiet reading",
+      "serene evening mood",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft candle bokeh",
+      "refined atmosphere",
+      "gentle shadows",
+      "restful night"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans sideways against velvet pillows and a soft blanket with a halo overhead, looking down at an open notebook. A walnut nightstand holds a candle in glass, a silver fountain pen, and a folded linen cloth. Page markers, a ceramic teacup, and a silk ribbon bookmark rest along the table edge. Long drapes frame faint night lights on the left, while a bookshelf and chair sit in the right background. Warm candlelight touches paper against cool shadows as smoke rises in a slightly elevated three-quarter view, candid wide shot.",
+    "animaCaption": "Lounging serenely against velvet pillows inside a softly candlelit master bedroom, she rests her chin thoughtfully on one hand while turning a page of her open paper notebook. Minimalist cream paneling rises quietly into amber-tinted upper shadow. Lower corners frame soft cotton bedding opposite a solid oak nightstand glowing beside a glass candle. Warm flickering candlelight balances cool evening hues in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.87,
-      0.74
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Pillar candle inside clear hurricane glass on nightstand",
+        "caption": "warm cream plaster bedroom wall softly lit by candle haze",
         "bbox": [
-          0.42,
-          0.05,
-          0.76,
-          0.23
-        ]
-      },
-      {
-        "caption": "Long curtains flanking dark window with distant lights",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.42,
-          0.21
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Low bookshelf and armchair in softly blurred background",
+        "caption": "crisp folded cotton bedsheets draped along velvet pillow edge",
         "bbox": [
-          0.24,
-          0.76,
-          0.78,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "solid oak nightstand corner holding glowing glass pillar candle",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_backstage",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 321,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hatsune_miku_r18_backstage",
     "title": "初音未来 · 演唱会后台的静谧休憩",
@@ -15,7 +15,7 @@
     "action": "坐在化妆台前的软垫凳上微微后靠，一手轻扶桌面边缘，目光温柔地望向一旁粉丝送来的花束",
     "timeOfDay": "夜晚",
     "lighting": "镜框暖白灯泡与走廊漏入的青色舞台余光交织，营造演出落幕后的温情氛围",
-    "camera": "略高斜侧广角抓拍，将镜前花束、杂物与半掩门缝的自然景深收入画中",
+    "camera": "竖构图镜侧斜拍中近景，柔焦浅景深虚化暖黄灯泡与鲜花前景，凸显演后宁静放松氛围",
     "mood": "释然、温暖、安静回味",
     "sceneTags": [
       "dressing_room",
@@ -25,40 +25,41 @@
       "warm_bulbs",
       "intimate"
     ],
-    "promptProse": "She sits sideways on a padded stool before a backstage vanity, resting one hand gently along the countertop while gazing away toward a wrapped bouquet of pale lilies and teal blooms. Bright vanity bulbs border a wide mirror reflecting scattered water bottles and a glowing handheld microphone placed carefully on a foam cradle. Sticky notes, a half-peeled energy bar wrapper, and an open spiral setlist notebook clutter the cluttered edge beside her elbow. A slightly ajar steel door leaks cool stage light along the left wall, a rolling equipment flight case sits on the right, and taped backstage posters line the background plaster. Warm mirror bulbs contrast with faint cool cyan hallway spill as confetti specks settle silently on the dark floor, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She leans gently backward on the cushioned stool, anchoring one palm lightly against the smooth countertop edge while turning a soft, grateful gaze sideways toward fresh wrapped blooms resting nearby. Above her, a neat strip of frosted dressing-room bulbs paints warm cream light across pale acoustic wall panels. On the bottom left, a bright mixed bouquet of pale roses rests safely inside a clear glass pitcher filled with water. On the bottom right, a compact matte aluminum water flask sits upright beside a folded white hand towel. Warm theatrical mirror bulbs balance cool teal reflections along the metallic trim from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting sideways",
-      "resting on stool",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning back",
+      "padded stool",
+      "hand on table",
+      "gentle smile",
+      "side glance",
       "looking away",
-      "relaxed pose",
-      "hand on counter",
-      "backstage vanity",
-      "round mirror bulbs",
-      "wide mirror",
-      "flower bouquet",
-      "water bottles",
-      "handheld microphone",
-      "foam cradle",
-      "sticky notes",
-      "spiral notebook",
-      "setlist pages",
-      "metal flight case",
-      "ajar steel door",
-      "taped posters",
-      "dark tiled floor",
-      "confetti specks",
-      "warm bulb lighting",
-      "cool cyan spill",
-      "warm and cool contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet aftershow mood",
-      "photo background"
+      "night",
+      "backstage",
+      "dressing room",
+      "frosted bulbs",
+      "acoustic wall",
+      "rose bouquet",
+      "glass pitcher",
+      "metal flask",
+      "folded towel",
+      "warm golden light",
+      "cool teal glint",
+      "quiet relief",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "intimate pause",
+      "fine grain",
+      "calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -76,39 +77,39 @@
     "adultArtistHint": "@rella",
     "outfitId": "backstage_zip_top",
     "sampleRating": "R15",
-    "animaCaption": "She sits sideways on a cushioned backstage stool, one hand resting on the table while looking away toward a bouquet of pale blooms. Round vanity bulbs frame a broad mirror near water bottles and a microphone resting on foam. Sticky notes, a folded wrapper, and an open spiral setlist notebook clutter the wooden edge beside her. A half-open door glows cyan on the left, a metal flight case sits on the right, and backstage posters fill the back wall. Warm vanity glow meets cool stage light as tiny confetti flecks settle downward, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "In a calm vertical composition, she relaxes slightly backward on a padded backstage stool, steadying one palm along the vanity edge while smiling softly sideways toward a bouquet of fresh roses. Warm frosted mirror bulbs illuminate pale acoustic wall panels across the upper edge. Along the bottom foreground, a glass pitcher holding pale flowers rests on the left while a matte metal flask stands beside a folded cloth on the right. Warm golden light contrasts gently with cool metallic reflections, rendered from a candid vertical angle with a blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wrapped flower bouquet and microphone cradle on vanity",
+        "caption": "row of frosted dressing room bulbs",
         "bbox": [
-          0.42,
+          0.01,
           0.04,
-          0.84,
-          0.28
-        ]
-      },
-      {
-        "caption": "metal rolling flight case beside backstage wall",
-        "bbox": [
-          0.36,
-          0.72,
-          0.9,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "ajar steel door casting cool cyan corridor light",
+        "caption": "glass pitcher holding pale rose bouquet",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "matte metal flask beside folded cloth",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

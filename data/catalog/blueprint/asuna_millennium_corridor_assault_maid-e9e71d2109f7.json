@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuna_millennium_corridor_assault_maid",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 936,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "单膝跪靠在合金护栏掩体旁，一手稳托战术步枪护木，视线望向前方回廊尽头",
-    "camera": "略低的四分之三广角取景，利用走廊透视线条强化纵深与动感",
+    "camera": "竖幅科技回廊人像构图，略偏低角度侧拍，借巨幅落地窗晚霞与纵深合金结构打造锐利浅景深。",
     "category": "战斗特勤",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -20,35 +20,39 @@
     "mood": "利落、警觉、充满未来学园都市张力",
     "negativeTokens": [],
     "outfitId": "cleaning_maid",
-    "promptProse": "She kneels swiftly behind a sleek low alloy barrier inside a suspended glass skybridge corridor, bracing a compact tactical rifle steadily while looking sideways down the sunlit walkway. A metallic magazine case and a glowing translucent status tablet sit neatly beside a sleek polymer utility pack resting on the grated floor. Subtle floor scuffs, stray brass casing reflections, and a thin cable strip run along the edge of the glass balustrade. Sweeping steel trusses and cool blue floor guide strips line the left side, while vast panoramic windows reveal glowing amber sunset towers across the right background. Warm evening sun clashes dramatically with crisp cyan corridor lights as dust glints along polished steel in a slightly low three-quarter candid wide shot with sharp depth of field.",
+    "promptProse": "She kneels steadily on one knee behind a sturdy alloy corridor barrier, one hand gripping the textured handguard of a tactical carbine securely resting against her shoulder while her alert gaze sweeps off-camera down the distant walkway. Overhead, sweeping white alloy ceiling arches curve smoothly beneath coral sunset reflections pouring across the elevated skybridge. Along the right flank, immense floor-to-ceiling glass walls reveal a glowing twilight skyline above sleek steel handrails lining the clean geometric balustrade. Across the lower foreground, mirror-smooth composite corridor flooring reflects long ribbons of warm amber dusk light beneath crisp structural shadows. Vibrant coral sunset highlights contrast sharply with cool cobalt alloy shadows, shot from a candid slightly low vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "crouching",
-      "looking to the side",
+      "tactical carbine",
+      "looking sideways",
       "off-camera gaze",
-      "alloy barrier",
-      "tactical rifle",
-      "suspended corridor",
-      "panoramic glass windows",
-      "magazine case",
-      "translucent tablet",
-      "utility pack",
-      "grated metal floor",
-      "steel trusses",
-      "cyan guide lights",
-      "glass balustrade",
-      "cable strip",
-      "sunset city skyline",
-      "amber dusk light",
-      "cool futuristic lighting",
-      "metal reflections",
-      "high contrast",
+      "futuristic corridor",
+      "skybridge",
+      "sunset",
+      "dusk skyline",
+      "alloy ceiling",
+      "curved struts",
+      "glass curtain wall",
+      "steel handrail",
+      "balustrade",
+      "composite floor",
+      "light reflections",
+      "focused poise",
+      "warm coral sunset",
+      "cool cobalt shadows",
       "slightly low angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "candid realism",
+      "portrait framing",
+      "sharp details",
+      "shallow depth of field",
+      "cinematic framing",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "corridor",
       "futuristic_hallway",
@@ -61,39 +65,48 @@
     ],
     "timeOfDay": "傍晚",
     "title": "一之濑明日奈 · 千年回廊的战术整备",
-    "animaCaption": "She kneels behind a sleek alloy barrier along a suspended glass corridor, steadying a compact tactical rifle while looking sideways down the hall. A metal magazine case, glowing status tablet, and dark utility pack rest neatly on the grated floor beside her. Subtle cable strips and scuff marks trace the edge of the clean glass rail. Angled steel trusses and cyan floor guides line the left while huge windows display sunset city towers on the right. Fierce amber dusk light contrasts with cool corridor LEDs in a slightly low three-quarter candid wide shot.",
+    "animaCaption": "Framed vertically along an elevated futuristic skybridge, she kneels steadily on one knee beside a steel railing, one hand supporting a tactical carbine handguard securely while her sharp eyes focus off-camera down the corridor. Curved alloy ceiling struts span the upper frame, catching soft coral reflections from the dusk sky. To the right, massive floor-to-ceiling windows reveal a glowing city skyline above crisp geometric steel handrails. Smooth polished flooring below mirrors ribbons of twilight color, pitting vivid sunset warmth against cool cobalt metal shadows with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "angled steel trusses lining futuristic corridor",
+        "caption": "arched futuristic alloy ceiling struts catching coral sunset sheen",
         "bbox": [
-          0.09,
-          0.04,
-          0.64,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "magazine case and glowing tablet on metal floor",
+        "caption": "floor-to-ceiling glass curtain wall framing glowing dusk skyline",
         "bbox": [
+          0.21,
+          0.72,
           0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "sleek steel handrail anchoring clean geometric balustrade edge",
+        "bbox": [
           0.66,
-          0.88,
-          0.9
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "sunset skyscrapers glowing beyond tall windows",
+        "caption": "polished composite corridor flooring reflecting warm twilight stripes",
         "bbox": [
-          0.12,
-          0.68,
-          0.5,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

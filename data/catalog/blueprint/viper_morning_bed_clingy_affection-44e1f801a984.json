@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_morning_bed_clingy_affection",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2171,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "viper_morning_bed_clingy_affection",
     "characterId": "viper_nikke",
@@ -12,48 +12,48 @@
     "title": "毒蛇 · 晨曦床榻的慵懒小憩",
     "category": "私密温存",
     "description": "晨光透过百叶窗在洁白被单上拉出斑驳的光栅。毒蛇身穿粉色蕾丝吊带丝绸睡裙抱着大号羽绒枕，波浪长发蓬松铺展。她睡眼惺忪地微微仰起脸颊，泛着淡淡红晕，向镜头伸出一只纤白的手掌，软糯的唇角噙着清晨醒来时最毫无防备的黏人甜意。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "洒满晨光与褶皱白床单的卧室床榻",
-    "action": "抱着大号羽绒枕窝在松软床单里，睡眼惺忪地微微仰起脸望向窗光",
+    "action": "抱着大号羽绒枕窝在松软床单里，睡眼惺忪地微微仰起脸望向窗光。",
     "timeOfDay": "morning",
     "lighting": "bright morning sunlight filtering softly through wooden window blinds",
-    "camera": "soft low-angle wide shot skimming across the sunlit ruffled bedsheets, glowing morning haze softening the bedroom walls behind",
+    "camera": "竖构图低角度掠过晨光白床单，暖雾柔化背景墙面",
     "mood": "浪漫温存",
-    "promptProse": "Waking slowly in a sunlit morning bedroom filled with rumpled white sheets, she lies nestled snugly sideways while hugging a plump feather pillow close. Her soft cheek sinks into the cool cotton casing as drowsy, half-lidded eyes tilt languidly toward the bright morning window off to the side. Pale golden sunlight cascades through fluttering sheer curtains, catching soft creases across the fluffy duvet and warm headboard. A small glass carafe, a ceramic trinket dish, and a blooming morning stem rest neatly along the uncluttered nightstand beside her. The hazy golden-hour glow fills the quiet bedroom with dreamy softness, lingering warmth, and playful laziness.",
+    "promptProse": "She nestles lazily deep among rumpled sunlit white bedsheets, hugging an oversized plump down pillow close before her while lifting her sleepy face softly upward toward warm golden morning light pouring from the window. High above, hazy morning glare washes softly across a smooth blush-toned plaster wall framed beside drifting sheer white window curtains. Along the flanks, luminous golden dust motes float peacefully across airy pastel sunlight pooling over soft linen folds. Down at the lower corners, crisp bright rumpled cotton sheet ridges glow warmly opposite muted cool dawn shadows tucked beneath the pillow corner. Honey-warm morning haze balances gentle cool linen undertones across the cozy bed, captured vertically from a low candid angle with shallow depth of field.",
     "promptTokens": [
-      "morning bedroom",
-      "sunlit bed",
-      "reclining sideways",
-      "hugging pillow",
-      "oversized pillow",
-      "rumpled sheets",
-      "white duvet",
-      "sheer curtains",
-      "golden morning light",
-      "floating dust",
-      "wooden nightstand",
-      "glass carafe",
-      "bud vase",
-      "trinket dish",
-      "sleepy gaze",
-      "half-lidded eyes",
-      "off-camera gaze",
-      "soft smile",
-      "languid posture",
-      "low-angle",
-      "wide shot",
-      "morning haze",
-      "soft focus",
-      "warm cream tones",
-      "dreamy mood",
-      "gentle shadows",
-      "cozy stillness",
-      "natural light",
+      "1girl",
+      "solo",
+      "lying on bed",
+      "hugging down pillow",
+      "sleepy gentle gaze",
+      "looking toward window",
+      "sunlit morning bedroom",
+      "rumpled white bedsheets",
+      "oversized fluffy pillow",
+      "sheer white curtains",
+      "golden morning haze",
+      "floating dust motes",
+      "pale plaster wall",
+      "bright cotton folds",
+      "pastel sunrise light",
+      "soft linen shadows",
+      "honey warm glow",
+      "lazy restful morning",
+      "airy cozy mood",
+      "delicate highlights",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "soft dreamy bokeh",
+      "bright clean palette",
+      "peaceful awakening",
+      "natural light",
+      "intimate warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests curled lazily among rumpled white bedsheets on a bright sunlit morning, wrapping both arms snugly around an oversized feather pillow. Half-awake and smiling softly, she tilts her face slightly toward the warm sunlit window off-camera with sleepy charm. Soft waves of translucent morning light illuminate floating dust motes, deep quilt folds, and the pale wooden nightstand beside the bed. A slender bud vase and small glass water tumbler catch crisp highlights in the quiet, dreamy room. The entire morning scene feels tender, languid, and bathed in soft radiance.",
+    "animaCaption": "Nested lazily inside bright ruffled white bedsheets on a sunny morning, she hugs a fluffy down pillow close looking sleepily upward toward glowing window sunshine. Sheer white curtains diffuse soft golden haze across the pale upper wall. Below, rumpled cotton sheet folds shimmer brightly alongside soft muted pillow shadows. Warm honey morning light balances cool pastel linen shadows in a low vertical candid shot framed softly with bright airy bokeh and shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -70,37 +70,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "feather pillow",
+        "caption": "billowing sheer white curtains bathed in warm golden morning haze",
         "bbox": [
-          0.44,
-          0.36,
-          0.76,
-          0.62
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sunlit curtains",
+        "caption": "bright sunlit rumpled white cotton bedsheets gathered across bed",
         "bbox": [
-          0.04,
-          0.68,
-          0.56,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden nightstand",
+        "caption": "plush corner of oversized down pillow in soft shadow",
         "bbox": [
-          0.42,
-          0.04,
-          0.78,
-          0.22
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 40,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yae_miko_r18_b7_03",
     "title": "八重神子 · 神社内殿更衣室黄昏丝带",
@@ -15,7 +15,7 @@
     "action": "斜坐在梳妆台前矮垫上，双手轻撑朱漆台沿，略显无奈地偏头看向身后被狐尾缠成一团的朱红丝带",
     "timeOfDay": "afternoon",
     "lighting": "夕阳斜照穿透纸障子格子门，在深色榻榻米与朱漆木面上洒下温暖琥珀金辉与幽深紫影",
-    "camera": "略微抬高的斜侧广角，自然带出纸门光格、梳妆镜台与室内安静层次",
+    "camera": "竖屏偏右黄昏暖拍，朱漆妆台与暮光格子窗铺陈古雅氛围",
     "mood": "慵懒、俏皮、带着神社黄昏幽静气息的小插曲",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,35 +30,39 @@
       "fox_ears",
       "fox_tail"
     ],
-    "promptProse": "She sits sideways on a low woven cushion beside a lacquered wooden vanity, bracing both hands along the table edge while looking over her shoulder at a crimson silk cord tangled around her fox tails. Arranged across the polished surface sit a round bronze mirror, a smoking ceramic incense burner, and a carved wooden hair comb on a tray. Everyday shrine details include a folded linen cloth resting near the corner, scattered dried cherry petals tucked against the floorboard groove, and a paper charm near the mirror. To the left, warm backlit shoji lattice doors glow with amber dusk; to the right, a dark wooden folding screen divides the inner chamber; behind, quiet tatami mats recede toward recessed alcove shelves. Rich golden sunset rays contrast against cool plum-tinted indoor shadows as delicate incense smoke curls lazily upward, in a selevated three-quarter wide shot.",
+    "promptProse": "She sits diagonally on a low floor cushion bracing both palms gently against a red lacquered vanity edge, tilting her head sideways with amused mild exasperation toward a tangled crimson silk cord behind her. High overhead, intricate cedar lattice transoms glow warmly with soft golden sunset rays seeping silently inside the quiet chamber. Along the left side, an ornate brass-rimmed vanity mirror catches muted amber glow from flanking paper lamps. Across the lower foreground, glossy vermilion tabletop lacquer holds small wooden combs neatly beside folded silk cord coils. Rich amber twilight light balances warm crimson interior shadows in a lively vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on woven cushion",
-      "hands bracing table",
-      "looking over shoulder",
-      "bushy fox tails",
-      "tangled crimson silk cord",
-      "lacquered wooden vanity",
-      "round bronze mirror",
-      "ceramic incense burner",
-      "rising incense smoke",
-      "carved wooden comb",
-      "folded linen cloth",
-      "dried cherry petals",
-      "small paper charm",
-      "backlit shoji doors",
-      "lattice wooden frame",
-      "dark folding screen",
-      "woven tatami mats",
-      "recessed alcove shelves",
-      "shrine inner chamber",
-      "golden sunset light",
-      "plum indoor shadows",
-      "warm cool contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "shrine chamber",
+      "sunset",
+      "vermilion vanity",
+      "floor cushion",
+      "brass mirror",
+      "wooden combs",
+      "crimson silk cord",
+      "lattice transom",
+      "paper lamp",
+      "cedar wood",
+      "sitting sideways",
+      "braced hands",
+      "looking back",
+      "amused expression",
+      "warm sunset light",
+      "rich crimson shadow",
       "shallow depth of field",
-      "playful quiet mood",
-      "traditional wood architecture"
+      "traditional charm",
+      "soft glow",
+      "candid view",
+      "lacquer texture",
+      "quiet room",
+      "evening warmth",
+      "playful moment",
+      "no text"
     ],
     "negativeTokens": [
       "extra tail",
@@ -66,7 +70,7 @@
       "floating cords",
       "extra arms"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -82,40 +86,49 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She sits sideways on a low cushion at a lacquered vanity, hands braced on the edge while looking sideways at a crimson cord tangled near her fox tails. A round bronze mirror, a smoking incense burner, and a wooden comb sit on the table. A folded linen cloth, stray dried petals, and a paper charm clutter the corner. Backlit shoji doors glow left, a dark folding screen rests right, and tatami mats recede into dusk behind. Amber sunset meets cool plum shadows as incense drifts in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits perched sideways on a cushion before a red lacquered vanity table inside a quiet shrine room at sunset, palms braced lightly as she glances amusedly over her shoulder at a tangled crimson cord. Carved wooden transoms filter golden dusk warmth overhead, illuminating a glowing mirror along the left wall. Glossy vermilion lacquer and small wooden combs anchor the bottom edge cleanly. Warm sunset amber contrasts richly with deep red shadows in a charming vertical portrait with blurred background.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "round bronze vanity mirror",
+        "caption": "wooden shrine lattice transom catching soft glowing sunset light",
         "bbox": [
-          0.16,
-          0.12,
-          0.56,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic incense burner with smoke",
+        "caption": "carved vermilion vanity mirror framed by soft amber lamps",
         "bbox": [
-          0.54,
-          0.18,
-          0.72,
-          0.32
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "dark wooden folding screen",
+        "caption": "tangled crimson silk cord coiled lightly across woven straw",
         "bbox": [
-          0.18,
-          0.74,
-          0.82,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth red lacquered dressing table edge holding small combs",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

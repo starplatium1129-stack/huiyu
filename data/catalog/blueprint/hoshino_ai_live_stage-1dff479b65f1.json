@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_live_stage",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 948,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "舞台上高唱登场",
-    "camera": "low angle, from below, dynamic full body",
+    "action": "弓步前倾驰骋于广阔舞台中央，单手握紧无线麦克风手柄高歌，另一手向斜上方远方星海挥动致意",
+    "camera": "横向宽幅舞台广角构图，暖粉金追光与冷蓝荧光海强烈对撞，后台光束柔焦虚化",
     "category": "舞台演出",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -16,28 +16,44 @@
     "description": "万人场馆的聚光灯下，星野爱跃上舞台最高点，粉裙与兔耳发饰在光柱中飞扬，星形瞳孔倒映着整片应援海——「把爱送给大家！今天也要好好应援哦！」",
     "id": "hoshino_ai_live_stage",
     "lighting": "巨蛋演唱会炫目光束与粉紫舞台聚光灯交织",
-    "location": "万人演唱会舞台",
+    "location": "夜间万人沸腾的演唱会主舞台",
     "mood": "偶像闪耀",
     "negativeTokens": [],
     "outfitId": "main_look",
-    "promptProse": "Captured from a dazzling low angle from below the arena stage, Hoshino Ai springs onto the highest riser holding her microphone in her pink idol dress. Sweeping pink and violet stadium spotlights and glowing crowd lightsticks frame her triumphant star-pupiled smile.",
+    "promptProse": "She leans energetically forward into a dynamic stage stride, gripping a sleek wireless microphone firmly near her smile in one hand while raising her other arm high toward distant stadium lights off-frame. Glossy black stage panels gleam underfoot, reflecting bright magenta lasers and crisp white rim spotlights amid drifting theatrical haze. Massive angled steel trusses frame soaring background screens dissolving smoothly into shimmering geometric bokeh behind her figure. Across the expansive darkened arena floor beyond the stage lip, dense glowing oceans of tiny cool cyan lightsticks ripple joyfully into darkness. Warm golden stage spotlights collide boldly with vivid cyan arena glare, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "idol performance",
-      "concert stage",
+      "1girl",
+      "solo",
+      "dynamic pose",
+      "leaning forward",
       "holding microphone",
-      "stage spotlights",
-      "pink and purple laser lights",
-      "star eyes",
-      "radiant smile",
-      "volumetric lights",
-      "glow sticks in crowd",
-      "sparkles",
-      "low angle",
-      "from below",
-      "dynamic angle",
-      "full body"
+      "raised arm",
+      "joyful smile",
+      "singing",
+      "looking away",
+      "gaze away",
+      "concert stage",
+      "reflective black floor",
+      "magenta laser beams",
+      "stage smoke",
+      "steel light truss",
+      "cyan lightsticks",
+      "arena crowd blur",
+      "nighttime",
+      "live concert",
+      "warm golden spotlight",
+      "cool cyan arena light",
+      "warm-cool contrast",
+      "electrifying mood",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "stage bokeh"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "concert",
       "stage",
@@ -55,6 +71,41 @@
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from an electrifying low angle looking up at the concert stage riser, Ai leaps forward with microphone at her lips in her pink idol dress as stadium spotlights and violet lasers blaze behind her sparkling star-eyed smile."
+    "animaCaption": "She leans dynamically forward on a grand concert stage, lifting a wireless microphone cleanly toward her joyful smile while gesturing energetically upward off-frame. Reflective dark stage decking mirrors sweeping magenta beams and bright white spotlight halos. Towering steel light trusses span cleanly across hazy atmospheric concert smoke. Countless blurred cyan lightsticks shimmer brightly across the distant darkened arena floor. Warm spotlight brilliance clashes boldly against cool neon waves in candid horizontal framing with vivid bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering overhead steel lighting truss",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "sweeping magenta concert laser beam",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "ocean of blurred cyan lightsticks",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

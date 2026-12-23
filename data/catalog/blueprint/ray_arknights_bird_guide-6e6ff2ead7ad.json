@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_bird_guide",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2907,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ray_arknights_bird_guide",
     "characterId": "ray_arknights",
@@ -12,11 +12,11 @@
     "title": "莱伊 · 图鉴里的羽兽",
     "category": "泰拉日常",
     "description": "她把图鉴翻到做了标记的那页，指着翅膀的花纹，告诉你这种羽兽和另一种最容易认错的地方。",
-    "location": "图书室",
-    "action": "翻开羽兽图鉴指向插图",
+    "location": "下午阳光斜洒的安静木质图书室阅读桌",
+    "action": "下午晴朗光线里，她坐在木椅上微俯身躯，一手翻开厚重羽兽图鉴，指尖轻点彩绘插图，眼神发亮专注低看",
     "timeOfDay": "下午",
     "lighting": "窗边日光",
-    "camera": "中近景，图鉴插图清晰",
+    "camera": "竖构图平视略俯，窗光暖金与书架冷影和谐交映，浅景深虚化背景",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -27,31 +27,92 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "Seated at an oversized oak study desk in a nature reserve library, Ray points with a finger at a vivid hand-colored illustration of a desert sand-grouse in an open wildlife compendium. Sunlight streams through tall arched windows, illuminating floating dust specks, bird skulls, and specimen feather jars in a rich natural history setting.",
-    "animaCaption": "Opening a marked wildlife compendium at the sunlit library desk, she points intently to the wing patterns of a desert bird illustration. Warm afternoon sunbeams drift across specimen feather jars beside her.",
+    "promptProse": "She leans slightly forward in her sturdy reading chair guiding one curious fingertip delicately onto a painted bird illustration across the wide open hardcover guide, smiling softly downward at the page. High overhead, tall oak-framed library windows bathe the quiet upper ceiling in crisp angled afternoon sun. Along the right edge, neatly piled reference volumes stand beside a slim brass bookmark resting flat near a leather-bound notebook. Across the lower surface, pale smooth tabletop wood carries crisp diagonal bands of bright natural window light. Warm bright sunlight offsets cool recessed library shadows in a lively candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman sits leaning eagerly over a sunny library reading table, pointing gently at a colorful bird illustration inside an open hardcover field guide with a bright downward gaze. Overhead, tall oak-framed windows illuminate the calm upper room. Along the right side sit neat stacks of thick reference books beside a gleaming brass bookmark. Warm sunlight streaks pale wood table grain against cool shelf shadows in a candid vertical photograph with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "wooden desk",
-      "open book",
+      "leaning forward",
       "pointing",
-      "bird illustration",
-      "feather",
-      "library",
-      "arched window",
-      "indoors",
+      "open book",
+      "field guide",
+      "illustration",
+      "looking down",
+      "curious",
+      "slight smile",
       "afternoon",
+      "indoors",
+      "library",
+      "reading table",
+      "bookshelf",
+      "bookmark",
       "window light",
       "sunbeam",
-      "upper body",
-      "from above"
+      "wood grain",
+      "warm sunlight",
+      "cool shadows",
+      "peaceful",
+      "literary",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "bright day",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit library transom glass framed by pale oak trim",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "neatly stacked hardcover reference volumes along the edge",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small brass bookmark resting straight beside closed notebook",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth pale wood reading table showing faint sunlit grain",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

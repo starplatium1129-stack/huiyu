@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "mako_r18_tatami_solo_fingering_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1144,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "屈腿侧坐在铺着柔软坐垫的榻榻米边缘，一手轻扶低矮光滑的漆木扶手，另一手自然搭在折起的信笺上，微微偏头望着障子纸上晃动的竹影。",
+    "action": "屈腿侧坐在铺着柔软坐垫的榻榻米边缘，一手轻扶低矮光滑的漆木扶手，另一手轻搭折起的信笺上，微微偏头望着障子纸上晃动的竹影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "微低斜侧水平视角，借前景矮几边角虚化增强私密静谧感。",
+    "camera": "竖屏微低斜侧水平视角抓拍，借前景矮几边角虚化增强私密静谧感",
     "category": "私密探索",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -31,38 +31,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "private_robe",
-    "promptProse": "She sits angled on a thick floor cushion beside a folded futon in a tatami room, one palm against an armrest the other holding a folded cream letter, her shy flushed gaze resting on bamboo shadows projected across the paper sliding door. On the tray stand a square paper lantern, a teacup holding cooling roasted tea, and a hair ornament placed on silk paper. Clutter stays sparse, including an open poetry pocketbook, a folded paper crane resting near the tray corner, and wax pooling inside a saucer. On the left glowing shoji screens filter faint bluish moonlight through delicate garden silhouettes, while on the right a recessed alcove displays a hanging scroll and vase, and woven reed mats stretch into quiet background darkness. Soft amber lantern gwarms cool indigo moon shadows as faint evening breezes stir the outdoor bamboo, from a candid angle.",
+    "promptProse": "She sits sideways with tucked knees on a plump square floor cushion beside the woven tatami border, resting one hand gently upon a smooth lacquered armrest while her free palm lies softly over a folded paper letter, glancing sideways at swaying bamboo shadows across the shoji screen. Above her, soft dark cedar rafters glow faintly in the quiet amber halo radiating from a tall wooden paper lantern. Across the delicate vertical shoji panels, translucent washi paper transforms midnight moonlight into poetic drifting foliage silhouettes. Down beside the low polished table corner sit a solitary folded envelope and a small dark stoneware teacup resting over golden woven straw mats. Warm amber lantern glow contrasts cool pale moonlight shadows in an intimate vertical candid composition rendered with soft shallow depth of field.",
     "promptTokens": [
-      "quiet night tatami room",
-      "sitting on floor cushion",
-      "leaning on wooden armrest",
-      "off-camera gaze",
-      "watching bamboo shadows",
-      "folded cream letter",
-      "square paper lantern",
-      "ceramic teacup",
-      "roasted tea",
-      "wooden hair ornament",
-      "poetry pocketbook",
-      "folded paper crane",
-      "brass saucer",
-      "folded futon edge",
-      "shoji sliding screens",
-      "recessed tokonoma alcove",
-      "narrow hanging scroll",
-      "ceramic flower vase",
-      "woven reed mats",
-      "swaying bamboo silhouettes",
-      "soft amber lantern glow",
-      "cool indigo moonlight",
-      "warm cool contrast",
-      "shy quiet mood",
-      "candid low angle",
-      "three-quarter perspective",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "tatami",
+      "floor cushion",
+      "looking away",
+      "shoji screen",
+      "bamboo shadow",
+      "japanese room",
+      "night",
+      "paper lantern",
+      "warm amber light",
+      "cool moonlight",
+      "lacquered armrest",
+      "folded letter",
+      "stoneware teacup",
+      "cedar ceiling",
+      "washi paper",
       "shallow depth of field",
-      "cinematic interior lighting"
+      "soft bokeh",
+      "quiet evening",
+      "intimate mood",
+      "traditional interior",
+      "candid framing",
+      "soft shadows",
+      "woven straw mat",
+      "peaceful moment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "masturbation",
@@ -75,40 +77,40 @@
     ],
     "timeOfDay": "深夜",
     "title": "常陆茉子 · 和室深夜的灯影心事",
-    "animaCaption": "She sits on a floor cushion beside a folded futon in a quiet night tatami room, resting one palm on a low wooden armrest while holding a folded letter and watching swaying bamboo shadows. The tray beside her holds a square paper lantern, a ceramic teacup, and a wooden hair ornament. Clutter includes a poetry pocketbook, a paper crane, and a brass wax saucer. Moonlit shoji screens stand left, an alcove scroll hangs right, and reed mats recede into shadow. Warm lantern light softens cool indigo moonlight from a candid low angle.",
+    "animaCaption": "She sits softly tucked sideways on a thick floor cushion atop woven tatami mats, one hand lightly steadying a low lacquered armrest and the other touching a folded letter as she gazes toward shifting bamboo shadows on the paper screen. Overhead, quiet cedar beams catch gentle amber warmth from a tall wooden paper lantern. Down near the woven mat border rest a folded paper envelope and a modest dark stoneware teacup. Warm interior lamp glow meets cool lunar silhouettes in a serene vertical candid view framed with delicate shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing square paper lantern and teacup tray",
+        "caption": "shadowed bamboo-patterned shoji screen",
         "bbox": [
-          0.5,
+          0.01,
           0.04,
-          0.88,
-          0.34
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "shoji screen with swaying bamboo moonlight shadows",
+        "caption": "folded cream paper envelope",
         "bbox": [
-          0.06,
-          0.64,
-          0.66,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark stoneware ceramic teacup",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
-        ]
-      },
-      {
-        "caption": "tokonoma alcove with hanging scroll and vase",
-        "bbox": [
-          0.06,
-          0.04,
-          0.46,
-          0.28
         ]
       }
     ]

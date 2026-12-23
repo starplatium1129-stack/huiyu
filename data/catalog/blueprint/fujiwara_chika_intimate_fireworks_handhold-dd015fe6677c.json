@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_fireworks_handhold",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2029,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "weekend_parka",
@@ -12,79 +12,83 @@
     "title": "藤原千花 · 烟花祭散场后的灯笼石阶",
     "category": "私密温存",
     "description": "在人海如潮的夏夜花火大会走散后，少年终于在神社鸟居旁的石灯笼下找到了眼眶泛红的千花。看到熟悉身影的瞬间，千花立刻扑上前去，紧紧攥住少年的衣袖不肯松手。烟花在她身后次第盛放，她吸了吸小鼻子，眼里满是委屈又庆幸的泪花。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "夜空绽放烟花的神社石灯笼参道阶梯旁",
     "action": "坐在青苔石阶上轻揉眼角，仰望身后次第盛放的金色烟花，眼眶微润露出释然笑意",
     "timeOfDay": "night",
     "lighting": "explosions of colorful fireworks illuminating tears",
-    "camera": "Atmospheric wide night shot placing her on the lantern-lit stone steps while colorful fireworks bloom high overhead.",
+    "camera": "竖构图低角度微仰拍中近景，柔焦浅景深拉开夜空烟花与参道石阶的纵深比例",
     "mood": "娇羞动情",
-    "promptProse": "She perches gently on a weathered stone step along a quiet shrine pathway bordered by glowing paper lanterns as festival crowds drift away. One hand softly dabs the corner of her slightly glistening eye while she turns her face toward the night sky, wearing a fragile, relieved smile. High above the dark cedar treetops, vibrant bursts of gold and rose fireworks blossom vividly across the velvet indigo horizon. Warm orange lantern glow washes across worn cobblestones and highlights fallen blossom petals gathered along the curb. The lingering festival night balances fleeting spectacle with quiet, heartfelt tenderness.",
+    "promptProse": "She sits relaxed on the cool stone step, lifting one hand to dab lightly near the corner of her eye while gazing upward toward the side sky with a tender, relieved smile. High above, blooming golden fireworks sparkle across the deep indigo night sky behind silhouettes of dark cedar branches. On the bottom left, a weathered granite shrine lantern glows softly with a tiny amber flame inside its carved lattice. On the bottom right, a mossy stone step edge holds a scattering of fallen dry leaves under the night dew. Warm gold firework bursts contrast cleanly with cool blue midnight air from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated",
+      "sitting",
       "stone steps",
-      "shrine pathway",
-      "wiping eye",
-      "relieved smile",
-      "looking up",
+      "shrine",
+      "night",
       "fireworks",
-      "night sky",
-      "paper lanterns",
-      "cedar trees",
-      "glowing path",
       "golden sparks",
-      "pink fireworks",
-      "cobblestones",
-      "festival night",
-      "outdoor",
-      "warm lantern glow",
+      "looking up",
+      "looking away",
+      "gentle smile",
+      "touching eye",
       "indigo sky",
-      "color contrast",
-      "nostalgic mood",
-      "emotional atmosphere",
-      "bokeh",
-      "wide framing",
-      "photo background"
+      "cedar branches",
+      "stone lantern",
+      "amber flame",
+      "mossy stone",
+      "fallen leaves",
+      "summer night",
+      "festival aftermath",
+      "warm cool contrast",
+      "night bokeh",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft glow",
+      "tranquil mood",
+      "outdoors"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated on aged stone steps beside glowing shrine lanterns, she turns slightly sideways as glittering fireworks burst across the dark sky behind her. She lightly wipes a tear of relief from her cheek, her gentle smile reflecting warm golden sparks overhead. Rows of softly lit wooden lanterns guide the narrow pathway upward beneath towering silhouettes of cedar trees. Deep indigo twilight contrasts richly with bright peony blooms of amber, pink, and crimson fireworks. Emotional festival ending, shimmering bokeh, warm and cool color balance, heartfelt nostalgic mood.",
+    "animaCaption": "A nostalgic vertical composition shows her seated on a mossy stone step, dabbing gently near her eye as she gazes up toward distant fireworks with a relieved smile. Gold chrysanthemum bursts bloom high across the deep indigo sky framed by dark cedar boughs. Along the bottom edge, a carved granite lantern radiates warm amber light on the left while damp mossy steps anchor the right corner. Warm lantern and firework glow contrasts against cool night blue, rendered with a candid vertical angle and blurred background.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.28,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing shrine paper lanterns lining the stone pathway",
+        "caption": "golden fireworks blooming across indigo night sky",
         "bbox": [
-          0.36,
-          0.06,
-          0.84,
-          0.26
-        ]
-      },
-      {
-        "caption": "vibrant golden and pink fireworks blooming in the night sky",
-        "bbox": [
-          0.02,
-          0.42,
-          0.44,
-          0.94
-        ]
-      },
-      {
-        "caption": "weathered stone shrine steps beneath cedar silhouettes",
-        "bbox": [
-          0.68,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "weathered granite shrine lantern glowing warmly",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "mossy stone step edged with fallen leaves",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

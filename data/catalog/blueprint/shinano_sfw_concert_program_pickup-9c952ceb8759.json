@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_sfw_concert_program_pickup",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3447,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "shinano_sfw_concert_program_pickup",
     "characterId": "shinano",
@@ -12,11 +12,11 @@
     "title": "信浓 · 空音乐厅捡回一张节目单",
     "category": "音乐会散场",
     "description": "散场后的音乐厅只剩台边一排地灯。信浓沿着红绒座椅慢慢走，把夹在扶手与椅背之间的节目单抽了出来。她起身时，深紫丝绒鱼尾礼服下摆顺过台阶，银星项链借到一小块暖光。",
-    "location": "音乐厅侧过道与散场后的观众席",
-    "action": "弯身从座椅扶手旁抽出遗漏的节目单",
+    "location": "散场后的安静音乐厅侧过道座席旁",
+    "action": "屈膝蹲在座椅扶手旁，一手轻扶扶手，另一手小心抽回遗落的纸质节目单。",
     "timeOfDay": "夜晚散场",
     "lighting": "台边低矮引导灯照出紫丝绒和地面台阶，厅顶在暗处",
-    "camera": "观众席侧面全身，沿过道取纵深",
+    "camera": "竖幅抓拍构图，人物偏右，左侧阶梯座席与顶部暖灯呼应，浅景深虚化背景。",
     "mood": "收好纪念物的安静",
     "sceneTags": [
       "evening_gown",
@@ -34,35 +34,93 @@
       "from_side",
       "full_body"
     ],
-    "promptProse": "After the concert, Shinano stops by a row of velvet seats and draws a paper program out from beside an armrest. Her deep-purple strapless velvet evening gown trails along the aisle in a mermaid flare. A low aisle light catches the small silver star on her necklace as she straightens up.",
-    "animaCaption": "The program comes loose between her fingers while the hem follows the line of the aisle steps.",
+    "promptProse": "She kneels gently beside a curved wooden seat armrest in the quiet aisle, steadying herself with one hand while her other fingers slide a folded cream program free, eyes fixed softly downward on the paper. High overhead, rows of warm recessed acoustic ceiling lights glow softly above pale curved balcony panels. To the mid-left, empty velvet auditorium seats climb upward in rhythmic twilight shadows. Below on the lower left, a faint brass floor strip edges deep crimson aisle carpet stretching forward. Soft golden stage glow contrasts against cool indigo seat shadows in vertical candid framing with a shallow depth of field.",
+    "animaCaption": "She crouches gently beside an aisle armrest in an empty concert hall after the performance, bracing one hand on the wood while picking up a dropped paper program with calm focus. Warm ceiling lamps glimmer high above curved balcony railings. On the left, neat rows of velvet seats recede into quiet shadow above deep crimson aisle carpeting edged with brass. Warm golden reflections balance cool shadowy seating. Vertical candid framing with shallow depth of field and softly blurred background.",
     "promptTokens": [
       "1girl",
       "solo",
-      "evening gown",
-      "purple dress",
-      "strapless",
-      "necklace",
-      "high heels",
-      "leaning forward",
-      "holding",
-      "paper",
-      "chair",
-      "stairs",
-      "indoors",
+      "crouching",
+      "kneeling",
+      "picking up paper",
+      "hand on armrest",
+      "looking down",
+      "off-camera gaze",
+      "gentle expression",
+      "concert hall",
+      "empty seats",
       "night",
-      "from side",
-      "full body"
+      "aisle",
+      "folded paper",
+      "velvet seats",
+      "balcony lights",
+      "crimson carpet",
+      "brass strip",
+      "quiet venue",
+      "warm ceiling light",
+      "cool shadows",
+      "warm cool contrast",
+      "after hours",
+      "tranquil",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "dim warm acoustic chandelier hanging across the high balcony",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "row of velvet auditorium seats receding up the aisle",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass aisle floor marker embedded beside the carpet stair",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "plush crimson carpeted aisle steps fading forward",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_morning_white_shirt_coffee",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2640,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "inaba_meguru_morning_white_shirt_coffee",
     "characterId": "inaba_meguru",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "sunny breakfast counter with toast plate and honey jar",
+        "caption": "sunny breakfast counter with toast plate",
         "bbox": [
           0.48,
           0.04,
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "white tiled cabinetry and steaming kettle on rear stove",
+        "caption": "white tiled cabinetry",
         "bbox": [
           0.18,
           0.72,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_intimate_morning_sunlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2093,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ushio_noa_intimate_morning_sunlight",
     "characterId": "ushio_noa",
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "caption": "a low wooden bed tray holding a ceramic mug and glass chamomile bud vase",
+        "caption": "a low wooden bed tray holding a ceramic mug",
         "bbox": [
           0.58,
           0.72,

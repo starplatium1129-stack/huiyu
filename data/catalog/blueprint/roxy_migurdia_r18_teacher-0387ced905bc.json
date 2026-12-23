@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_teacher",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 456,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静侧卧在软垫床榻上，脸颊贴近摊开的皮面魔导书边缘，偏头望向桌角微弱摇曳的油灯火光",
     "adult": true,
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "brass astrolabe and wax-sealed letters beside notebook",
+        "caption": "brass astrolabe",
         "bbox": [
           0.62,
           0.68,
@@ -98,7 +98,7 @@
         ]
       },
       {
-        "caption": "tall wooden shelf lined with aged books and glass jars",
+        "caption": "tall wooden shelf lined with aged books",
         "bbox": [
           0.06,
           0.02,

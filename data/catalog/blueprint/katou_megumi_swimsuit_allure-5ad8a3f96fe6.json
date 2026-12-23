@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "katou_megumi_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3312,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "katou_megumi_swimsuit_allure",
     "characterId": "katou_megumi",
@@ -80,7 +80,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "cluster of pale blue and lavender hydrangeas in soft light",
+        "caption": "cluster of pale blue",
         "bbox": [
           0.28,
           0.04,
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "small woven basket and sparkling water bottle on wooden slats",
+        "caption": "small woven basket on wooden slats",
         "bbox": [
           0.58,
           0.69,

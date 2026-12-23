@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3341,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "medusa_rider_lingerie_whisper",
     "characterId": "medusa_rider",
-    "title": "美杜莎 · 落地镜畔的深夜静谧",
+    "title": "落地镜畔的深夜静谧",
     "category": "私密内衣",
-    "action": "席地倚靠在无框落地镜边缘，双腿自然斜伸，视线侧移望向一旁地灯",
-    "location": "现代极简风格公寓室内，宽大无框落地镜映出微光与木纹地板",
+    "action": "席地倚靠在无框落地镜边缘，双腿自然斜伸，视线侧移望向一旁地灯。",
+    "location": "现代极简公寓室内，无框落地镜映出微光与木纹地板",
     "timeOfDay": "深夜沐浴后放松之时",
     "lighting": "暖黄落地灯在地板上晕开柔光，与窗外清冷夜色形成明暗对比",
-    "camera": "略低视角的四分之三广角取景，兼顾镜面空间延展与木地板质感",
+    "camera": "竖屏略低斜侧抓拍，兼顾镜面空间延展与木地板质感，浅景深。",
     "mood": "静谧、温柔、放松而私密的深夜",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "深夜极简公寓室内，她席地倚靠在无框落地镜旁，神情宁静地侧眸望向一旁温暖的落地灯。",
     "outfitId": "obsidian_strappy_silk_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,70 +39,74 @@
       "full_body"
     ],
     "promptTokens": [
-      "sitting on floor",
-      "leaning against mirror",
-      "looking to the side",
-      "off-camera gaze",
-      "frameless mirror",
-      "warm oak floor",
-      "rimless eyeglasses",
-      "ceramic teacup",
-      "hardcover book",
-      "low wooden stool",
-      "soft blanket",
-      "folded linen cloth",
-      "glowing floor lamp",
-      "plaster wall",
-      "sheer curtains",
-      "night window twilight",
-      "amber lamplight",
-      "cool blue shadows",
-      "mirror reflection",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
       "minimalist apartment",
-      "slightly low angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet late night",
-      "photo background"
+      "frameless mirror",
+      "floor lamp",
+      "cream shade",
+      "oak flooring",
+      "wide planks",
+      "plaster wall",
+      "dark ceiling trim",
+      "subtle reflection",
+      "warm light pool",
+      "cool shadows",
+      "seated pose",
+      "leaning back",
+      "side glance",
+      "candid framing",
+      "amber glow",
+      "slate darkness",
+      "late night",
+      "soft bokeh",
+      "sleek interior",
+      "quiet solitude",
+      "poised calm",
+      "modern space",
+      "wood texture",
+      "dim ambiance",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits resting sideways on a warm oak floor beside a tall frameless floor mirror, leaning lightly back against the glass edge while looking sideways toward a glowing floor lamp. Thin rimless spectacles rest safely atop a low wooden stool alongside a ceramic teacup and a closed hardcover book. A folded linen cloth, a soft knitted blanket edge, and stray bookmark ribbons trail softly across the polished wood planks. Clean plaster walls and a slender curtain rail anchor the left background, while the broad mirror surface reflects dimmed room shadows and distant night lights on the right. Soft amber lamplight clashes gently with cool blue window twilight as gentle dust floats in a slightly low three-quarter candid wide shot with creamy depth of field.",
-    "animaCaption": "She sits resting against the side of a tall frameless mirror on warm oak flooring, looking sideways toward a quiet lamp. Rimless glasses, a ceramic teacup, and a closed book sit neatly on a low wooden stool nearby. A soft blanket corner and folded linen cloth rest along the smooth floorboards. Minimal plaster walls and tall curtains line the left side while the mirror catches subtle blue night reflections on the right. Warm amber lamplight contrasts with cool twilight shadows across a slightly low three-quarter candid wide shot with soft bokeh.",
+    "promptProse": "She sits relaxed on pale hardwood planks leaning back softly against the edge of a tall frameless floor mirror, extending her legs diagonally while shifting her calm gaze sideways toward a low floor lamp. High above, smooth matte plaster walls meet crisp dark ceiling trim reflected subtly inside the towering clear glass pane. Along the lower left corner, minimalist wide-plank oak flooring catches delicate elongated reflections of dim ambient room light. At the lower right edge, a slender brushed-metal floor lamp with a cream drum shade casts a warm golden pool downward. Soft amber floor-lamp light balances cool slate apartment shadows in a vertical candid angle with hushed shallow depth of field.",
+    "animaCaption": "Seated calmly beside a tall frameless glass mirror, she leans gently back with her quiet gaze resting sideways toward a low glowing lamp. Smooth dark-trimmed minimalist plaster walls rise smoothly overhead inside the sleek mirrored glass reflection. Wide-plank pale oak flooring gleams softly along the lower left margin in dim diffused light. A slender brushed-metal floor lamp throws warm golden glow from the lower right corner. Subtle amber warmth offsets cool minimalist shadows in a poised vertical composition.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall frameless mirror reflecting soft twilight",
+        "caption": "tall frameless glass mirror reflecting dark trimmed plaster ceiling",
         "bbox": [
-          0.09,
-          0.62,
-          0.86,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "low wooden stool with teacup and glasses",
+        "caption": "pale wide-plank oak wood floor catching dim mirrored light",
         "bbox": [
-          0.58,
-          0.08,
-          0.84,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "warm glowing floor lamp casting soft aura",
+        "caption": "slender brushed-metal floor lamp glowing beneath cream drum shade",
         "bbox": [
-          0.14,
-          0.08,
-          0.56,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

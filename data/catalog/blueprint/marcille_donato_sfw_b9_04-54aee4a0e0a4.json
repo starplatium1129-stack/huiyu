@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1719,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_04",
     "title": "玛露希尔 · 迷宫营地的暮光仪式",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "open leather grimoire resting beside luminous wild blossoms and chalk bowl",
+        "caption": "open leather grimoire resting beside luminous wild blossoms",
         "bbox": [
           0.46,
           0.08,
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "caption": "crackling amber campfire ringed with flat stones and a sooty iron kettle",
+        "caption": "crackling amber campfire ringed with flat stones",
         "bbox": [
           0.42,
           0.68,

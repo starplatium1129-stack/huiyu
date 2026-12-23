@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_crimson_butterfly_battle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 27,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "hu_tao_crimson_butterfly_battle",
-    "title": "胡桃 · 蝶引来生烈焰长枪",
+    "title": "胡桃 · 蝶引来生烈焰祭坛",
     "category": "战斗觉醒",
     "characterId": "hu_tao",
     "description": "炽热火光与阴阳符文交织的古战场上，护摩之杖通体迸发出灼热的赤红烈焰。胡桃压低重心单膝微蹲，双手紧握长枪破空挥斩，无数由纯净火元素凝结而成的火蝶在周身盘旋翻飞——「受命于天，既寿永昌！蝶引来生，火化九幽！」",
-    "location": "烈焰环绕的荒古祭坛",
-    "action": "侧身压低重心单膝微蹲，双手紧握护摩之杖，周身火蝶飞舞烈焰升腾",
+    "location": "余烬环绕的荒古石坛",
+    "action": "压低重心单膝蹲伏在裂纹石板上，双手稳握长柄火杖，侧首凝视身前跃动的赤色火蝶",
     "timeOfDay": "昏暗战局",
     "lighting": "护摩之杖炽烈赤红火光与周身火蝶辉光",
-    "camera": "full-body shot, dynamic low angle, both hands and full polearm visible",
+    "camera": "低角度宽画幅侧面取景，前景火光虚化，浅景深",
     "mood": "英姿飒爽",
     "sceneTags": [
       "cracked_altar",
@@ -30,31 +30,86 @@
       "low_angle",
       "full_body"
     ],
-    "promptProse": "From a low crouch, she sweeps the full Staff of Homa diagonally across the frame with both hands; its red flame and circling fire butterflies light her face and coat against the ruined battlefield.",
+    "promptProse": "She crouches low on one knee with her weight braced securely, gripping a tall dark-wood polearm firmly in both hands while her gaze follows a drifting ember beside her. Weathered stone slabs split by ancient hairline cracks spread across the ritual terrace, scattered with glowing ash and dark basalt chips. Carved obsidian pillars ring the midground behind curling ribbons of orange flame and rising sparks. Far beyond the terrace rim, ragged mountain silhouettes vanish into smoky indigo twilight. Blazing amber firelight contrasts sharply against cool slate shadows in a candid wide composition rendered with shallow depth of field.",
     "promptTokens": [
-      "polearm",
-      "holding weapon",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "low angle",
       "crouching",
-      "fire",
-      "butterfly",
-      "ruins",
-      "full body",
-      "from below",
-      "holding polearm with both hands",
-      "focused",
-      "red firelight",
-      "bent knees"
+      "kneeling",
+      "one knee down",
+      "side profile",
+      "looking away",
+      "holding polearm",
+      "both hands",
+      "focused expression",
+      "dynamic pose",
+      "ancient altar",
+      "cracked stone",
+      "stone pillar",
+      "glowing embers",
+      "orange flames",
+      "floating sparks",
+      "crimson butterfly",
+      "basalt rocks",
+      "twilight",
+      "smoky air",
+      "mountain silhouette",
+      "warm cool contrast",
+      "firelight",
+      "dramatic lighting",
+      "cinematic",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "cropped weapon"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "official_funeral_director",
     "coverageTags": [
       "iconic"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands guide the full polearm diagonally across the frame from her low crouch."
+    "animaCaption": "Crouching low on one knee atop cracked flagstones, she grips a tall polearm firmly in both hands and glances sideways toward a hovering crimson spark. Flickering ribbons of bright orange fire curl gracefully past scarred stone columns across the quiet ancient terrace. Cool twilight mist gathers softly between distant basalt ridges beneath a hazy charcoal sky stretching overhead. Warm ember illumination plays richly against deep slate-blue shadows in a wide horizontal frame with soft background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved basalt pillar",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing stone brazier",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "smoky twilight sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

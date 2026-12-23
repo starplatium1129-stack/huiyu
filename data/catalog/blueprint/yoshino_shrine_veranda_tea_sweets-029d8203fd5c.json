@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yoshino_shrine_veranda_tea_sweets",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1142,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端正跪坐在铺有锦纹软垫的回廊边，双手轻捧一块切好的红豆金锷烧细细品尝，侧首安静望向阳光穿透的庭院红叶。",
     "camera": "略低斜侧广角构图，透过木廊立柱自然延伸向静谧庭院。",
@@ -78,7 +78,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "small wooden lacquer tray holding ceramic teacup and linen napkin",
+        "caption": "small wooden lacquer tray holding ceramic teacup",
         "bbox": [
           0.6,
           0.63,

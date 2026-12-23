@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_library_closeness",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2905,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoolheyak_arknights_library_closeness",
     "characterId": "hoolheyak_arknights",
@@ -76,28 +76,28 @@
       {
         "caption": "a brass banker lamp with a green glass shade",
         "bbox": [
-          0.34,
-          0.12,
-          0.62,
+          0.16,
+          0.01,
+          0.55,
           0.28
         ]
       },
       {
         "caption": "an open gilt-edged antique book on the walnut desk",
         "bbox": [
-          0.64,
-          0.35,
-          0.84,
-          0.6
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "tall mahogany bookshelves with a rolling wooden ladder",
         "bbox": [
-          0.06,
-          0.66,
-          0.64,
-          0.94
+          0.16,
+          0.65,
+          0.55,
+          0.99
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc08",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3408,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "坐于天鹅绒梳妆凳上微倾身体，对着暖灯镜面轻戴珍珠耳坠",
+    "action": "坐于天鹅绒梳妆凳上微倾身体，对着暖灯镜面轻抚垂落珍珠链",
     "adult": false,
-    "animaCaption": "She sits on a plush velvet stool before a shimmering mother-of-pearl vanity table, leaning slightly forward to fasten a pearl drop earring while gazing into the softly lit mirror. Faceted crystal perfume flasks, an open velvet trinket tray, and a slim brass taper candle line the tabletop. A wooden hairbrush, a small glass dropper vial, and a coiled pearl strand add lived-in realism. Shadowed night curtains drape the left wall, while the gilded mirror reflects glowing vanity lights across the right. Warm golden illumination plays over pearlescent wood and cut crystal in a slightly elevated three-quarter wide view.",
-    "camera": "slightly elevated three-quarter oblique wide shot, mirror-depth shallow focus",
+    "animaCaption": "She perches serenely at an inlaid mother-of-pearl vanity table, leaning forward slightly while touching a delicate pearl strand calmly in soft warm mirror light. An ornate oval mirror glows softly under warm paired lamps high overhead. Iridescent shell inlay grain and plush vanity cushions anchor both bottom corners smoothly. Warm amber glow balances cool pearlescent shadows in an elegant vertical composition featuring softly blurred mirror depth. Soft highlights glint peacefully across refined bedroom textures throughout the quiet evening.",
+    "camera": "vertical refined vanity mirror angle capturing mother-of-pearl inlay sheen and warm glowing bulbs",
     "category": "索拉里斯私密",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
@@ -29,36 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "pearl_straps_boudoir_set_r15",
-    "promptProse": "She sits poised on a cushioned velvet stool before an inlaid mother-of-pearl vanity, leaning slightly forward as both hands delicately adjust a pearl drop earring while looking sideways into the glowing mirror reflection. Across the iridescent tabletop stand faceted crystal perfume bottles, a tiny velvet ring tray, and a delicate brass candlestick casting warm beads of light. Realistic dressing clutter lies neatly scattered, including a wooden bristle hairbrush, a glass hair-oil vial, and a single coiled pearl strand resting near the tray edge. To the left, deep indigo curtains hide the quiet night garden behind glass, while the right centers on the ornate gilded mirror frame glowing softly with pearlescent reflections and faint candle warmth. Soft golden vanity illumination glints sharply off crystal stoppers and mirror bevels from a slightly elevated three-quarter oblique wide shot.",
+    "promptProse": "She sits gracefully leaning lightly forward on a cushioned vanity stool, brushing gentle fingertips along a slender pearl strand resting before her while gazing calmly into soft warm mirror reflection. High above, an ornate oval mirror frame gleams quietly beneath warm glowing side sconces diffusing gentle ivory light. Along the bottom left, smooth inlaid mother-of-pearl vanity wood shimmers subtly with iridescent pastel highlights. To the lower right, deep plush stool cushions anchor the foreground neatly against quiet bedroom shadows. Warm golden vanity illumination balances cool pale pearlescent tones in a refined vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on velvet stool",
+      "1girl",
+      "solo",
+      "sitting",
       "leaning forward",
-      "looking in mirror",
-      "adjusting pearl earring",
-      "mother-of-pearl vanity",
-      "gilded beveled mirror",
       "mirror reflection",
-      "crystal perfume bottles",
-      "velvet trinket tray",
-      "pearl strand",
-      "wooden bristle brush",
-      "glass oil vial",
-      "slim brass candlestick",
-      "warm vanity lights",
-      "deep indigo curtains",
-      "dark bedroom shadows",
+      "touching pearl",
+      "vanity table",
+      "mother of pearl",
+      "oval mirror",
+      "warm lamps",
+      "velvet stool",
+      "bedroom",
       "iridescent sheen",
-      "golden candlelight",
-      "crystal refraction",
-      "intimate evening mood",
-      "slightly elevated angle",
-      "oblique composition",
-      "three-quarter view",
-      "candid wide shot",
+      "warm ivory glow",
+      "cool pastel shadow",
+      "refined interior",
+      "quiet evening",
+      "soft lighting",
+      "elegant mood",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "soft bokeh"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm gaze",
+      "polished surface",
+      "gentle warmth",
+      "delicate glow",
+      "peaceful room"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting",
@@ -73,39 +77,39 @@
       "medium shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "坎特蕾拉 · 贝母梳妆台前的耳坠佩戴",
+    "title": "坎特蕾拉 · 贝母梳妆台前的晨夜微光",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.9,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "an ornate gilded mirror framed by warm glowing vanity lights",
+        "caption": "carved oval vanity mirror framed cleanly by warm glowing bedside lamps",
         "bbox": [
-          0.08,
-          0.56,
-          0.62,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "faceted crystal perfume bottles and a coiled pearl strand on mother-of-pearl",
+        "caption": "inlaid mother-of-pearl dressing table surface reflecting soft warm ivory glow",
         "bbox": [
-          0.58,
-          0.62,
-          0.78,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "heavy indigo bedroom curtains descending along the quiet shadowed wall",
+        "caption": "plush velvet vanity stool edge cushioned smoothly beside dark wood",
         "bbox": [
-          0.06,
-          0.02,
-          0.8,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

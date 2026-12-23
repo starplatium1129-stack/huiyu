@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_midnight_piano_backstage_sheet",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19071,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "pc_sorasaki_hina_midnight_piano_backstage_sheet",
     "characterId": "sorasaki_hina",
@@ -12,16 +12,16 @@
     "title": "空崎日奈 · 幕后候场区的乐谱温习",
     "description": "音乐厅厚重天鹅绒帷幕后的候场区一片沉静，只有走廊壁灯投下柔和暖光。日奈换上深紫垂缎露背独奏礼服，背对半掩的舞台光隙轻轻展开手写标注的钢琴乐谱，指尖在纸页边缘无声模拟着开场和弦。银质腰饰微闪，她侧首朝身旁的你露出沉静笃定的微笑。",
     "location": "音乐厅天鹅绒幕布后的安静后台候场走廊",
-    "action": "立于后台手持钢琴乐谱轻点指节温习和弦，侧首沉静微笑",
+    "action": "静坐在后台软垫木椅上，双手稳托摊开的钢琴乐谱，指尖轻点纸页边缘，侧首沉静微笑",
     "timeOfDay": "演出前夜",
     "lighting": "后台柔暖壁灯与幕缝透出的冷白舞台光交界",
-    "camera": "侧后四分之三中景，既呈现露背垂缎线条又收进专注侧颜",
+    "camera": "平视宽幅横构图，人物偏右，左侧展现厚重天鹅绒幕布与温暖壁灯映亮的木地板",
     "mood": "专注、优雅、静水深流般的自信",
     "category": "礼服华章",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "backstage",
       "sheet_music",
@@ -33,23 +33,79 @@
       "indoors"
     ],
     "promptTokens": [
-      "concert hall backstage",
-      "heavy velvet curtains",
-      "holding sheet music",
-      "glancing back over shoulder",
-      "calm confident smile",
-      "warm backstage sconce",
-      "cool stage light rim",
-      "three-quarter view",
-      "indoors"
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "chair",
+      "sheet music",
+      "music binder",
+      "backstage",
+      "velvet curtain",
+      "wooden floor",
+      "wall sconce",
+      "concert hall",
+      "corridor",
+      "evening",
+      "night",
+      "indoor",
+      "quiet",
+      "warm light",
+      "cool shadows",
+      "looking away",
+      "calm smile",
+      "thoughtful",
+      "elegant",
+      "soft glow",
+      "atmosphere",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Waiting in the hushed corridor behind the heavy velvet stage curtains, Hina holds her annotated piano score and softly taps the opening chord against the paper edge. Warm sconce light glides down the open draped back of her deep-violet satin recital gown as she glances over her shoulder with serene poise.",
-    "animaCaption": "Standing backstage by the velvet curtain with sheet music in hand, she glances over her shoulder with serene poise.",
+    "promptProse": "Seated calmly on a cushioned wooden backstage chair, she supports an open sheet music binder securely on her lap with one hand while lightly tracing the page margin with the other, showing a quiet thoughtful smile off-frame. Heavy pleated crimson velvet stage curtains cascade gracefully down the far left edge in deep shadow. Polished dark floorboards catch soft amber reflections from brass wall sconces along the quiet corridor. A distant closed timber doorway sits peacefully beyond neat coils of dark stage lighting cable. Warm golden sconce lighting balances cool deep midnight blue velvet shadows in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Seated serenely on a cushioned timber chair in the quiet backstage wing, she rests an open music folio across her lap while lightly tapping the margin with her fingertips, smiling softly away from the center. Deep pleated velvet curtains fall smoothly beside polished dark wood flooring. Warm brass wall sconces cast glowing halos down the silent waiting corridor before the performance. Golden interior light contrasts with cool dark backstage shadows in a candid wide horizontal view with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "formal"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a heavy crimson velvet curtain",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a coiled dark lighting cable",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a warm brass wall sconce",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

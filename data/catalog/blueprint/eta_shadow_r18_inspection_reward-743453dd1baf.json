@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_inspection_reward",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2844,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eta_shadow_r18_inspection_reward",
     "characterId": "eta_shadow",
@@ -12,12 +12,12 @@
     "title": "埃塔 · 深夜实验后的纸堆小憩",
     "category": "私密休憩",
     "description": "实验室只亮着一盏灯。埃塔趴在图纸上睡了一会儿，醒来时睡衣已滑落在桌边。她揉揉眼睛，睡眼朦胧地靠着实验台，让手指缓缓探向腿间，决定先给自己一点奖励。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阴影庭园地下实验室·深夜",
     "action": "独自倚靠堆满图纸的实验台边沿，睡眼朦胧地轻伏在卷起的羊皮纸卷旁，目光呆萌地望向微弱台灯",
     "timeOfDay": "深夜",
     "lighting": "single lab lamp and sleeping monitors glow",
-    "camera": "wide low-lit underground workshop shot showing cluttered blueprint tables, glass alchemical flasks, and warm brass desk lamp",
+    "camera": "竖幅斜俯近景构图，沿堆满纸卷的实验台边缘斜向捕捉人物朦胧侧颜，虚化上方暗石穹顶与下方玻璃烧杯，凸显幽静深夜",
     "mood": "困倦索求",
     "sceneTags": [
       "laboratory",
@@ -29,37 +29,38 @@
       "three_quarter_view",
       "from_above"
     ],
-    "promptProse": "She rests semi-reclined against the sturdy edge of a crowded timber drafting table deep inside a hushed underground workshop long past midnight. One sleepy cheek leans against her folded forearm over spread parchment blueprints while her free hand loosely holds a rolled schematic scroll. Her drowsy half-lidded eyes blink softly toward the warm amber filament of a gooseneck brass desk lamp casting intimate pools of gold. Across the stone workbench gleam glass alchemical flasks, coiled copper wiring, ink bottles, and neatly cataloged leather journals retreating into vault shadows. The generous wide composition pairs tactile nocturnal inventiveness with quiet cozy exhaustion bathed in gentle low-key lamplight.",
+    "promptProse": "She leans drowsily forward against the sturdy rim of a crowded wooden workbench, resting her cheek lightly beside a rolled parchment tube while her sleepy unfocused eyes stare sideways toward dim lamp glow. High above stretch rough underground stone vaults darkened deeply behind slender brass conduit pipes. At the lower left rests a round glass boiling flask placed firmly atop a cork ring stand. Down at the lower right corner sits a compact ticking brass lamp throwing gentle golden glare across ink smudges. Warm amber flame warmth balances cool slate subterranean shadows, shot from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "underground laboratory",
-      "drafting table",
-      "leaning on desk",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on bench",
       "sleepy expression",
-      "half-lidded eyes",
-      "cheek on arm",
-      "rolled blueprint",
-      "parchment sheets",
-      "brass desk lamp",
-      "amber lamplight",
-      "glass flasks",
-      "copper wiring",
-      "ink bottles",
-      "brass calipers",
-      "stone shelving",
-      "leather journals",
-      "timber workbench",
-      "midnight workshop",
-      "wide shot",
-      "low-key lighting",
-      "warm shadows",
-      "quiet exhaustion",
-      "fantasy science",
-      "intricate clutter",
-      "deep atmosphere",
+      "drowsy gaze",
+      "looking sideways",
+      "off-camera gaze",
+      "wooden workbench",
+      "rolled parchment",
+      "stone vault",
+      "brass conduit pipes",
+      "glass flask",
+      "cork ring stand",
+      "brass oil lamp",
+      "underground lab",
+      "midnight",
+      "warm amber light",
+      "cool slate shadows",
+      "indoors",
+      "quiet atmosphere",
+      "late night",
+      "cluttered bench",
+      "cozy glow",
+      "candid angle",
+      "shallow depth of field",
       "soft bokeh",
-      "cozy gloom"
+      "intimate frame"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -76,40 +77,40 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She slumps drowsily against the cluttered edge of an old drafting bench inside a shadowy underground laboratory late at night. Her cheek cushions softly on her forearm amid curled blueprint scrolls while half-open sleepy eyes linger calmly on a nearby glowing desk lamp. Amber lamplight picks out polished brass calipers, glass distillation flasks, and ink stains scattered over dark timber grain. Tall stone shelving packed with bound ledgers and wooden instrument cases recedes gently into cool subterranean gloom. Framed widely along the workbench, the atmospheric scene radiates quiet midnight weariness and intricate workshop charm.",
+    "animaCaption": "She slumps sleepily against the solid edge of a cluttered lab bench, cheek propped near rolled parchment tubes while her hazy eyes stare lazily sideways into dim golden light. Overhead arch dark subterranean stone ceilings lined neatly with slender pipes. Below on the left sits a clear glass flask nested upon a cork ring, and on the right glows a small brass oil lamp. Warm golden glow balances cool stone shadows in a vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cluttered wooden drafting table spread with curled parchment blueprints",
+        "caption": "underground stone ceiling vault lined with dark brass pipes",
         "bbox": [
-          0.54,
+          0.01,
           0.04,
-          0.96,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "warm gooseneck brass desk lamp glowing over glass alchemical flasks",
+        "caption": "clear glass boiling flask resting securely on cork ring",
         "bbox": [
-          0.16,
-          0.66,
-          0.56,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall stone wall shelf lined with bound ledgers and wooden instrument boxes",
+        "caption": "compact brass oil lamp glowing softly across wooden desk",
         "bbox": [
-          0.04,
-          0.02,
+          0.83,
           0.52,
-          0.34
+          0.99,
+          0.97
         ]
       }
     ]

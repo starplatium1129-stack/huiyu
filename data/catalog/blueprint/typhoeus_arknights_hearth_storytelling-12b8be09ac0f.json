@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_hearth_storytelling",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19087,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "typhoeus_arknights_hearth_storytelling",
     "characterId": "typhoeus_arknights",
-    "title": "提弗洛斯 · 壁炉软毯边轻述萨米旧事",
+    "title": "提弗洛斯 · 壁炉软毯边轻述旧事",
     "category": "相伴日常",
-    "action": "盘腿坐在壁炉前编织毯上，低头翻开膝头的旧野外笔记本",
+    "action": "盘腿坐在壁炉前编织毯上，低头翻开膝头的旧野外笔记本。",
     "location": "前哨木屋壁炉休息室",
     "timeOfDay": "夜晚",
     "lighting": "warm crackling fireplace glow balanced by cool blue night shadow along the log walls",
-    "camera": "low-angle three-quarter wide shot, intimate depth of field",
+    "camera": "竖构图低角度斜侧近景，壁炉暖火与木屋编织毯营造私密温馨感",
     "mood": "nostalgic, snug, fireside quiet",
     "description": "夜晚的前哨木屋壁炉休息室被跳动柴火染上琥珀暖光。她盘腿坐在壁炉前的厚实编织毯上，低头翻开膝头微微泛黄的旧野外笔记本，安静回味过往见闻。",
     "outfitId": "hearth_cable_knit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily",
       "story"
@@ -32,71 +32,74 @@
       "storytelling"
     ],
     "promptTokens": [
-      "photo background",
-      "sitting cross-legged",
+      "1girl",
+      "solo",
+      "cross legged",
+      "seated on rug",
+      "holding field notebook",
+      "turning worn pages",
       "looking down",
-      "reading notebook",
-      "weathered field journal",
-      "stone fireplace",
-      "crackling embers",
-      "iron grate",
+      "warm quiet gaze",
+      "rustic log cabin",
+      "stone hearth fireplace",
+      "crackling orange firelight",
+      "stacked firewood niche",
+      "dark timber beams",
       "woven wool rug",
-      "enamel kettle",
-      "brass compass",
-      "ceramic tea mug",
-      "split firewood logs",
-      "log cabin interior",
-      "wooden bookshelf",
-      "woolen cushion",
-      "frosted night window",
-      "warm firelight",
-      "cool indigo shadows",
-      "floating ash motes",
-      "flickering glow",
-      "cozy cabin atmosphere",
-      "low-angle shot",
-      "three-quarter view",
-      "candid wide shot",
+      "fringed rug edge",
+      "wide pine floorboards",
+      "amber ember glow",
+      "cool cabin shadows",
+      "cozy outpost lounge",
+      "nostalgic storytelling mood",
+      "vertical composition",
+      "low candid angle",
       "shallow depth of field",
-      "natural film grain"
+      "blurred background",
+      "photo background",
+      "soft fire bokeh",
+      "rich wood grain",
+      "peaceful winter evening",
+      "natural warmth",
+      "intimate interior"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits cross-legged on a thick woven rug before a stone hearth, angling her head downward as her fingers turn the yellowed pages of a weathered field notebook resting in her lap. Directly beside her sit a tin enamel kettle, a battered brass compass, and a ceramic mug of cooling tea. Scattered around the floor lie two stacked pine logs, a coiled hemp cord, and a tucked woolen cushion crumpled from use. On the left the broad fieldstone fireplace radiates orange embers behind an iron grate, while the right reveals dark timber walls, a low bookshelf, and a frosted cabin window fading into night. Flickering firelight carves warm highlights against deep indigo room shadows as fine ash specks drift upward in a low-angle three-quarter wide shot.",
-    "animaCaption": "She sits cross-legged on a thick woven rug in front of a stone fireplace, looking down to turn the pages of a worn field notebook in her lap. An enamel kettle, a small brass compass, and a steaming tea mug rest on the rug beside her knee. Nearby lie split firewood logs, a folded woolen cushion, and a short stub pencil. The glowing hearth anchors the left frame, while log cabin shelves and a dark snowy window recede to the right. Warm orange embers contrast with cool night shadows in a low-angle three-quarter wide view.",
+    "promptProse": "She sits cross-legged on a thick woven wool rug before the crackling hearth, turning the worn pages of an old field notebook resting across her lap with both hands while gazing warmly downward in quiet reminiscence. Overhead, rugged dark log cabin beams interlock neatly above a tall stacked-stone chimney rising into dim timber shadow. Along the flanks, flickering orange firelight dances across stacked firewood tucked quietly inside a recessed hearth alcove beside iron tongs. Down across the lower corners, fringed handwoven rug patterns frame weathered wide pine floorboards glowing brightly under amber embers. Cozy golden fireplace warmth balances deep cool winter cabin shadows, composed vertically from a low candid perspective with shallow depth of field.",
+    "animaCaption": "Sitting cross-legged on a woven rug inside a rustic timber outpost lounge, she gently opens an old worn field notebook on her lap while reading beside a warm hearth. Dark log beams cross a rugged stacked-stone chimney high overhead. Below, fringed rug patterns border pine floorboards illuminated softly by flickering golden embers. Warm orange firelight contrasts deeply with cool wooden cabin shadows in a low vertical candid shot with soft bokeh and shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.9,
-      0.68
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a stone fieldstone fireplace with glowing logs and embers behind an iron grate",
+        "caption": "rugged stacked stone chimney meeting dark log cabin rafters",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "fringed handwoven wool rug resting warmly on pine floor",
+        "bbox": [
+          0.83,
           0.03,
-          0.8,
-          0.31
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "an open yellowed field notebook with handwritten sketches and notes",
+        "caption": "neatly stacked dry firewood glowing softly under amber firelight",
         "bbox": [
-          0.6,
-          0.42,
-          0.78,
-          0.61
-        ]
-      },
-      {
-        "caption": "a tin enamel kettle and ceramic mug resting on the woven rug",
-        "bbox": [
-          0.64,
-          0.69,
-          0.84,
-          0.86
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

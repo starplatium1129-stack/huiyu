@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_after_school_crepe_date",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1365,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "asuna_after_school_crepe_date",
     "title": "结城明日奈 · 涩谷街角的草莓可丽饼小憩",
@@ -85,30 +85,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "fresh strawberry and whipped cream crepe wrapped in a paper cone",
+        "caption": "fresh strawberry",
         "bbox": [
-          0.46,
-          0.54,
-          0.68,
-          0.69
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "warm wooden service counter with glass topping display case",
         "bbox": [
-          0.58,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
-        "caption": "glowing evening menu chalkboard and hanging awning bulbs",
+        "caption": "glowing evening menu chalkboard",
         "bbox": [
-          0.05,
-          0.05,
-          0.36,
-          0.44
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

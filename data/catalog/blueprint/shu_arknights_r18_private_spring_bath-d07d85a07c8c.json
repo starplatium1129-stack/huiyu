@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_private_spring_bath",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 712,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shu_arknights_r18_private_spring_bath",
     "characterId": "shu_arknights",
@@ -12,13 +12,13 @@
     "description": "炎国庭院内的独立画室晨光融融，她侧坐在低木台上静享微风，转头望向窗外青翠竹影。",
     "category": "人体艺术",
     "location": "炎国庭院中的独立画室",
-    "action": "安静侧坐在铺着软垫的低木台上，双手轻搭膝侧，微微转头望向窗外婆娑摇曳的翠绿竹林",
+    "action": "安静侧坐在铺着软垫的低木台上，双手轻搭膝侧，微微转头望向窗外摇曳竹林",
     "mood": "宁静、温雅、充满东方美学韵味与生机的清晨",
     "lighting": "温润清晨日光穿过镂空木格窗洒满画室，尘埃与画布纹理在金光中清晰显现",
     "timeOfDay": "早晨",
-    "camera": "略低的斜侧三分之二宽幅构图，画架与窗景构成和谐平衡",
+    "camera": "竖屏略低斜侧抓拍，人物居右倚台望竹，左侧画架与窗景构成和谐平衡",
     "outfitId": "grey_stockings",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "figure_study",
       "art_studio",
@@ -34,39 +34,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "art studio",
-      "morning",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "looking out window",
-      "looking away",
+      "sideways",
       "wooden platform",
-      "soft blanket",
+      "looking away",
+      "bamboo grove",
+      "art studio",
+      "morning light",
       "wooden easel",
-      "ink landscape",
-      "porcelain washer",
-      "paint brushes",
-      "pigment stones",
-      "rice paper",
-      "woven mat",
-      "bamboo leaves",
-      "lattice window",
-      "green bamboo",
-      "pond ripples",
-      "cedar shelves",
-      "rolled scrolls",
-      "scroll tassels",
-      "golden sunlight",
-      "geometric shadows",
-      "gentle breeze",
-      "oriental aesthetic",
+      "brush holder",
+      "inkstone",
+      "courtyard window",
+      "open transom",
+      "pale wood floor",
+      "warm sunlight",
+      "cool green shade",
+      "shallow depth of field",
+      "soft bokeh",
       "serene mood",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "calm expression",
+      "traditional studio",
+      "candid framing",
+      "creative space",
+      "quiet morning",
+      "natural light",
+      "balanced composition"
     ],
-    "promptProse": "She sits gracefully sideways on a low polished timber platform inside an airy courtyard studio, hands resting loosely beside a soft blanket edge gazing out toward sunlit green bamboo. Nearby sit a wooden easel with an unfinished ink landscape, a porcelain brush washer, and a tray of pigment stones. Everyday studio clutter includes curled rice paper scraps resting on low stools, faint ink smudges along woven reed mats, and stray bamboo leaves blown onto the threshold near her feet. On the left, carved lattice windows open directly onto warm sunlit pond ripples, while on the right tall cedar shelves hold rolled parchment scrolls fading softly into cool interior shade. Golden morning sunlight carves warm geometric patterns against deep calm wood shadows as delicate breeze stirs hanging scroll tassels, captured in a slightly low three-quarter candid wide shot with serene depth of field.",
+    "promptProse": "She sits sideways calmly on a cushioned low timber dais inside the quiet courtyard studio, resting both hands lightly near her lap while turning her head softly toward green bamboo groves swaying outside the open window. Above her, tall open wooden transoms bathe the clean pale rafters in crisp gentle morning sunshine filtered cleanly through delicate foliage. To the left, a sturdy wooden easel holds a half-finished ink landscape scroll beside neatly arranged ceramic brush holders. Down along the foreground floorboards sit a small wooden palette dish and a smooth inkstone gleaming faintly in pale daylight. Warm honeyed morning sunbeams mingle with cool jade bamboo shade in a tranquil vertical candid perspective defined by gentle shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -80,39 +79,48 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She sits sideways on a low timber platform inside a sunlit studio, resting beside a soft blanket edge while gazing out at green bamboo. A wooden easel with an unfinished landscape, porcelain brush washer, and mineral pigment tray sit nearby. Curled paper scraps, faint ink smudges, and a stray leaf appear near her feet. Carved lattice windows glow above pond ripples on the left while cedar shelves of rolled scrolls sit in shade on the right. Warm morning light contrasts calm wood shadows in a slightly low candid wide shot.",
+    "animaCaption": "She perches quietly sideways on a padded wooden studio platform, resting her hands calmly as she turns toward sunlit green bamboo swaying outside the window. Open timber rafters overhead catch bright crisp morning rays filtering through delicate courtyard leaves. At left stand a wooden painting easel and ceramic brush pots above pale floorboards holding a smooth dark inkstone. Warm morning sunlight balances cool bamboo shade in a peaceful vertical candid scene softened by delicate shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden studio easel holding unfinished ink landscape",
+        "caption": "open sunlit wooden studio window",
         "bbox": [
-          0.16,
-          0.66,
-          0.78,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "porcelain brush washer and pigment tray on low stool",
+        "caption": "sturdy wooden painting easel",
         "bbox": [
-          0.58,
-          0.1,
-          0.8,
-          0.3
-        ]
-      },
-      {
-        "caption": "carved wooden lattice window framing sunlit green bamboo",
-        "bbox": [
-          0.1,
-          0.04,
-          0.42,
+          0.21,
+          0.01,
+          0.64,
           0.28
+        ]
+      },
+      {
+        "caption": "ceramic brush holder pot",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth dark stone inkstone",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

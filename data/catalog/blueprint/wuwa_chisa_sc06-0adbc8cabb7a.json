@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc06",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3906,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "微微俯身靠在园艺木桌前，低头手持银色花剪专注修剪陶盆红玫瑰枝叶",
     "adult": false,
@@ -79,35 +79,35 @@
     "title": "千咲 · 植物标本温室俯案修剪红玫瑰",
     "mossCharacterBox": [
       0.08,
-      0.48,
+      0.46,
       0.97,
-      0.9
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Blooming crimson rose in a weathered terracotta pot beside a brass watering can and snipped leaves on a wooden bench.",
+        "caption": "Blooming crimson rose in a weathered terracotta pot beside a brass watering can.",
         "bbox": [
-          0.46,
-          0.14,
-          0.94,
-          0.52
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Open botanical pressed-flower specimen book, spool of twine, wooden plant tags, and hand trowel near the table edge.",
+        "caption": "Open botanical pressed-flower specimen book near the table edge.",
         "bbox": [
-          0.66,
-          0.02,
-          0.96,
-          0.34
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
-        "caption": "Tiered iron greenhouse shelves densely arranged with lush green ferns and potted succulents.",
+        "caption": "Tiered iron greenhouse shelves densely arranged with lush green ferns.",
         "bbox": [
-          0.1,
-          0.78,
-          0.78,
+          0.03,
+          0.8,
+          0.49,
           0.99
         ]
       }

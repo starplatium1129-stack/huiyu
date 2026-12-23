@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3216,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yukinoshita_yukino_swimsuit_allure",
     "characterId": "yukinoshita_yukino",
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "bamboo stool with chilled water bottle and glass",
+        "caption": "bamboo stool with chilled water bottle",
         "bbox": [
           0.54,
           0.66,

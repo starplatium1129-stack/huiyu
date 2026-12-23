@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yoshino_school_classroom_window_gaze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1144,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端坐在靠窗课桌前，侧首望向窗外远山，指尖轻搭在摊开的书页边缘。",
     "camera": "略高斜侧广角构图，自然景深",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open notebook and stacked textbooks on desk",
+        "caption": "open notebook on desk",
         "bbox": [
           0.54,
           0.44,
@@ -84,7 +84,7 @@
         ]
       },
       {
-        "caption": "empty wooden desks and green chalkboard",
+        "caption": "empty wooden desks",
         "bbox": [
           0.18,
           0.04,

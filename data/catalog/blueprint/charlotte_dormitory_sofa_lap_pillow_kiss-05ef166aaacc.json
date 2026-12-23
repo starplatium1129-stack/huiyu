@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dormitory_sofa_lap_pillow_kiss",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2181,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "charlotte_dormitory_sofa_lap_pillow_kiss",
     "characterId": "charlotte_dunois",
@@ -12,46 +12,48 @@
     "title": "夏洛特 · 宿舍沙发的暖夜娇羞",
     "category": "私密温存",
     "description": "学园宿舍温暖的客厅内，夏洛特侧坐在毛绒地毯与沙发旁。米白色的法式针织衫松垮落肩，浅金色的长马尾垂落在雪白锁骨间。平时温和体贴的法国少女此刻双颊泛起动人红晕，双手轻轻交叠在胸前，微低着头抬眸凝望，眼神中溢满了初恋般的青涩悸动与私密期待。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "灯光柔和的温馨学生宿舍客厅",
     "action": "侧坐在毛绒地毯与沙发边缘之间，轻倚蓬松坐垫，指尖微收泛起羞赧红晕，眼神柔柔避开",
     "timeOfDay": "night",
     "lighting": "warm interior chandelier glow creating cozy golden reflections",
-    "camera": "wide warm low-angle dormitory shot across the plush rug, fabric sofa, and amber table lamp",
+    "camera": "竖构图低角度近景，柔和暖灯烘托人物与上下层次",
     "mood": "浪漫温存",
-    "promptProse": "She sits tucked sideways against the cushioned corner between a plush cream rug and a cozy fabric sofa inside a dim student dormitory living room at night. Resting one forearm softly atop the quilted armrest, she bows her head slightly with rosy bashful blush blooming across both cheeks. Warm amber glow from a small shaded table lamp washes softly over paperback books, ceramic mugs, and knit cushions scattered around the low table. Soft window blinds behind the sofa hold faint cool city glow against the snug nocturnal haven. The gentle indoor composition radiates intimate domestic warmth, quiet affection, and tender youthful shyness.",
+    "promptProse": "She sits sideways between a plush rug and the sofa edge, leaning gently against a soft cushion with her fingers lightly curled and a shy blush across her cheeks, her gaze drifting softly off to the side. Overhead, a warm fabric pendant lamp casts gentle amber rings across the quiet cream ceiling plaster. Along the upper wall behind the seating, pinned blank corkboard squares and soft plaster shadows rise cleanly in vertical layers. Below her knees, a thick woven wool rug meets the lower cushion corner on polished timber floorboards. Warm golden lamplight contrasts with cool twilight shadows at a candid vertical portrait angle with shallow depth of field.",
     "promptTokens": [
-      "student dormitory",
-      "night living room",
-      "fabric sofa",
-      "plush cream rug",
-      "seated side pose",
-      "leaning on armrest",
-      "quilted cushions",
-      "shaded table lamp",
-      "amber lighting",
-      "paperback books",
-      "ceramic mug",
-      "low wooden table",
-      "window blinds",
-      "rosy blush",
-      "shy downward gaze",
-      "intimate warmth",
-      "cozy haven",
-      "soft throw blanket",
-      "wide low-angle shot",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "seated",
+      "sofa edge",
+      "leaning on cushion",
+      "shy blush",
+      "off-camera gaze",
+      "looking away",
+      "dormitory living room",
+      "nighttime",
+      "pendant lamp",
+      "cream ceiling",
+      "plush rug",
+      "woven texture",
+      "wooden floor",
+      "warm amber light",
+      "cool shadow",
       "shallow depth of field",
-      "gentle shadows",
-      "warm cool contrast",
-      "youthful shyness",
-      "domestic calm",
-      "quiet evening",
-      "tactile fabrics",
-      "soft ambient glow",
-      "photo background"
+      "candid portrait",
+      "low angle",
+      "soft lighting",
+      "cozy atmosphere",
+      "gentle expression",
+      "intimate warmth",
+      "clean vertical layers",
+      "natural texture",
+      "relaxed posture"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated snugly along the edge of a soft fabric sofa resting on a plush cream carpet, she leans comfortably against thick cushions late at night. Warm golden light from a shaded bedside lamp softens scattered paperbacks, a quiet mug, and cozy room corners. With soft rosy blush warming her cheeks, she lowers her gaze shyly sideways toward the folded throw beside her. Muted dormitory details and closed window blinds fade smoothly into peaceful evening shadow behind her. The wide intimate framing celebrates cozy comfort, tender shyness, and gentle nighttime calm.",
+    "animaCaption": "Seated sideways beside a sofa edge on a thick floor rug, she rests gently against a plump cushion while her fingers curl inward with a delicate blush and her gaze drifts calmly away. Above, a warm fabric pendant light glows beneath the cream ceiling. Along the lower frame, a textured woven rug borders the cushioned sofa base over timber planks. Warm interior lamp tones balance cool evening shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +71,37 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fabric sofa",
+        "caption": "warm fabric pendant lamp hanging from the cream dormitory ceiling",
         "bbox": [
-          0.24,
-          0.08,
-          0.78,
-          0.72
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "shaded table lamp",
+        "caption": "thick woven wool rug resting on timber floorboards",
         "bbox": [
-          0.22,
-          0.74,
-          0.58,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "plush cream rug",
+        "caption": "plush corner cushion resting against the low sofa base",
         "bbox": [
-          0.68,
-          0.06,
-          0.96,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

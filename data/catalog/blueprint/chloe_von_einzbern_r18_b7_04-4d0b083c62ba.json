@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_r18_b7_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 308,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chloe_von_einzbern_r18_b7_04",
     "title": "克洛伊 · 城堡天鹅绒床畔的夜歇",
@@ -15,7 +15,7 @@
     "action": "斜靠大床软枕堆间安静休憩，目光侧望高窗夜月。",
     "timeOfDay": "night",
     "lighting": "暖金烛火在酒红天鹅绒褶皱间起伏，与高窗漏下的银白月光相映",
-    "camera": "略高斜侧广角构图，舒展呈现四柱木床与古典石室景深",
+    "camera": "竖构图微俯床畔近景，凸显天鹅绒枕堆与高窗月影纵深",
     "mood": "慵懒、华贵、带着深夜静谧的微热",
     "sceneTags": [
       "self_control",
@@ -30,39 +30,41 @@
       "pink_hair",
       "completely_nude"
     ],
-    "promptProse": "She reclines against layered velvet cushions atop a wide carved four-poster bed, resting one hand lightly across the soft quilt edge while looking away toward tall arched castle windows. A silver bedside candelabra, a half-full crystal water goblet, and a small velvet jewelry box rest neatly on a scalloped walnut nightstand. Creased soft blankets ripple across the mattress corner, a dropped bookmark peeks from a closed leather folio, and dried rose petals gather beside the brass lamp base. On the left heavy crimson bed curtains drape past rough-hewn stone wall panels, while gothic window mullions frame faint moonlight clouds and distant pine peaks in the right background. Warm golden candle glow balances cool silver moonlight over textured velvet as fine dust drifts softly upward, framed in a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She reclines peacefully against a generous mound of plush velvet pillows across the wide castle bed, letting her hands rest effortlessly on the embroidered throw while her quiet gaze drifts sideways toward cool silver moonlight at the high gothic window. Overhead, deep carved oak beams cross shadowed stone ceiling coffers touched faintly by distant hearth warmth. Tall velvet canopy drapery descends softly down the rear stone wall out of focus. Below the overhanging mattress base, polished dark walnut floorboards catch faint silver gleams beside a low silver bedside table edge holding a dormant glass goblet. Cool silver moonbeams contrast harmoniously with warm deep burgundy velvet shadows at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "on bed",
-      "looking away",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "reclining on bed",
+      "velvet pillows",
+      "relaxed posture",
+      "looking sideways",
       "off-camera gaze",
-      "four-poster bed",
-      "velvet cushions",
-      "soft blanket",
-      "silver candelabra",
-      "crystal goblet",
-      "walnut nightstand",
-      "jewelry box",
-      "leather folio",
-      "bookmark",
-      "dried petals",
-      "brass lamp",
-      "crimson curtains",
-      "stone wall",
       "gothic window",
-      "moonlit clouds",
-      "pine peaks",
-      "warm candle glow",
-      "cool moonlight",
-      "dust motes",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "castle bedroom"
+      "moonlight night",
+      "castle bedroom",
+      "oak ceiling beams",
+      "stone coffers",
+      "velvet drapery",
+      "embroidered throw",
+      "walnut floor",
+      "silver bedside table",
+      "glass goblet",
+      "cool silver moonbeam",
+      "warm burgundy shadow",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "quiet luxury",
+      "peaceful rest",
+      "historic mood",
+      "rich drapery",
+      "soft contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -75,39 +77,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines against velvet cushions on a four-poster bed, looking away toward arched castle windows. A silver candelabra, a crystal goblet, and a velvet box sit on the walnut nightstand. Creased soft blankets, a closed folio, and stray dried petals mark the bedside corner. Heavy crimson curtains drape left, while gothic windows frame moonlit peaks rightward. Warm golden candle glow meets cool silver moonlight across textured velvet as fine dust drifts in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Resting peacefully among plush velvet pillows on a wide castle bed, she keeps her hands relaxed atop the coverlet while glancing calmly toward moonlight through the tall gothic window. Above, dark carved oak beams cross shadowed ceiling stone. Near the bottom floor, polished walnut planks border a low ornate table edge with a glass goblet. Cool window moonlight balances warm velvet shadows through candid vertical portrait framing and softly blurred background depth with delicate tonal contrast.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "silver candelabra and crystal goblet on nightstand",
+        "caption": "dark carved oak ceiling beams crossing shadowed stone castle coffers",
         "bbox": [
-          0.46,
-          0.68,
-          0.78,
-          0.9
-        ]
-      },
-      {
-        "caption": "heavy crimson bed curtain framing stone wall",
-        "bbox": [
-          0.09,
-          0.02,
-          0.82,
-          0.26
-        ]
-      },
-      {
-        "caption": "tall arched gothic window showing moonlit clouds",
-        "bbox": [
-          0.1,
-          0.68,
-          0.44,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "ornate low silver side table corner resting on dark walnut floorboards",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "empty crystal glass goblet resting steadily on the bedside table corner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_aesc_forest",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 191,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "negativeTokens": [],
     "id": "morgan_le_fay_fate_aesc_forest",
@@ -12,11 +12,11 @@
     "category": "奇幻",
     "characterId": "morgan_le_fay_fate",
     "description": "细雨初歇的妖精森林里，年轻的梣披着蓝袍提着法杖走过湿润的苔径，兜帽下的银发沾着水珠，眼神温柔而辽远——「雨会停，而路还很长。」",
-    "location": "妖精森林",
-    "action": "雨停后披蓝色兜帽袍持木杖走过湿苔路径，另一手提稳袍摆",
+    "location": "雨后湿润的妖精森林苔藓小径",
+    "action": "雨后沿湿苔小径轻步缓行，双手稳握木杖支撑前行，目光静谧地望向林间深处。",
     "timeOfDay": "白天",
     "lighting": "雨后柔光",
-    "camera": "full-body side view, walking boots and wet moss path visible",
+    "camera": "竖构图平视自然抓拍，高耸古树树冠与雾气缭绕的林景纵深舒展",
     "mood": "静谧悠远",
     "sceneTags": [
       "faerie_forest",
@@ -30,30 +30,86 @@
       "after_rain_light",
       "full_body"
     ],
-    "promptProse": "Framed in a tranquil side-view full-body shot along a damp mossy path through the rain-washed faerie forest, young Aesc walks quietly in her blue hooded travel robe, gripping her wooden staff in one hand while lifting her robe hem clear of the wet moss with the other, wearing a gentle, far-seeing gaze. Soft post-rain light catches fine droplets on her silver hair and leaves.",
+    "promptProse": "She walks softly forward along the damp mossy forest trail after rainfall, steadying her stride with both hands wrapped smoothly around a carved wooden staff while gazing serenely deeper into the misty grove. High overhead, towering ancient cedar canopies interlock smoothly through translucent ribbons of cool silver mist glowing with pale filtered sky light. Along the left side, massive moss-draped tree trunks rise upward amid delicate glistening ferns clinging quietly to damp bark ridges. To the right flank, winding woodland fog parts lightly around distant wet stone cairns nestled deeply inside pale green foliage. Below, rain-slicked earth and lush emerald moss cushion scattered wet pebbles along the narrow trail, framed vertically with candid shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "faerie forest",
-      "wet moss path",
-      "after rain",
-      "walking",
+      "walking slowly",
       "holding wooden staff",
-      "lifting robe hem",
-      "hood up",
-      "glistening water droplets",
-      "gentle distant gaze",
-      "tall mossy trees",
-      "daytime",
-      "soft post-rain daylight",
-      "misty forest light",
-      "full body",
-      "from side",
-      "depth of field"
+      "looking forward",
+      "serene calm gaze",
+      "fairy forest",
+      "after rain",
+      "damp mossy trail",
+      "towering ancient trees",
+      "interlocking canopy",
+      "cool silver mist",
+      "filtered pale sky",
+      "moss draped trunks",
+      "glistening wet ferns",
+      "wet stone cairn",
+      "pale green foliage",
+      "rain slicked pebbles",
+      "emerald moss floor",
+      "mystical quiet mood",
+      "vertical composition",
+      "eye level angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cool overcast light",
+      "soft mist bokeh",
+      "damp earth texture",
+      "ethereal forest"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "outfitId": "aesc_hooded_travel",
     "coverageTags": [],
-    "animaCaption": "In a side-view full-body shot on a wet mossy forest path after rain, she walks in a hooded robe gripping her wooden staff in one hand and lifting her hem with the other in soft misted daylight."
+    "animaCaption": "Moving calmly along a damp woodland path after a soft rain, she steadies her pace with both hands on a smooth wooden staff looking serenely toward the misty forest interior. Towering ancient canopies arch high overhead veiled in soft silver fog. Moss-covered tree trunks frame the left side opposite glistening ferns along the right trail edge. Cool misty overcast light enhances deep emerald foliage in a vertical candid shot with airy soft bokeh and shallow depth of field.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering ancient cedar canopy veiled in cool silver mist",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "massive moss draped tree trunk beside glistening ferns",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "distant wet stone cairn tucked into pale misty foliage",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp mossy forest path lined with rain slicked pebbles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

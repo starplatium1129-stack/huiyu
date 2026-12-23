@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_hospital_room_apple_peeling",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2293,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "itsuwa_hospital_room_apple_peeling",
     "characterId": "itsuwa",
@@ -12,48 +12,48 @@
     "title": "五和 · 病房床畔的小兔苹果雕刻",
     "category": "现代日常",
     "description": "午后晴朗的单人病房内，她坐在床畔圆凳上低头专注地把苹果削成小兔子形状，桌边白瓷盘与玻璃水杯沐浴在柔和窗光中。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "窗帘透光的整洁现代医院病房",
-    "action": "坐在床畔专注地将苹果削成小兔子形状，低头看着手中果皮与果盘",
+    "action": "坐在床畔圆凳上专注地将苹果削成小兔子形状，低头看着手中果皮与果盘",
     "timeOfDay": "afternoon",
     "lighting": "午后温暖自然窗光与室内柔和漫射光交织",
-    "camera": "斜侧角近中景抓拍，浅景深虚化窗帘与病床背景",
+    "camera": "竖构图侧面微俯柔和取景，上方纳入透光洁白窗帘，下方带出白瓷果盘与床沿木纹",
     "mood": "宁静温柔、细腻关怀",
-    "promptProse": "Seated on a padded round stool beside a crisp white bed, she leans forward gently with her gaze lowered on the peeled apple turning between her careful hands. A small paring knife glides steadily beside a ceramic saucer holding freshly carved apple slices and a neat coil of pale skin. Across the bedside cabinet sit a clear water pitcher, a half-full glass tumbler, a small tissue box, and a folded paper memo. To the left, tall window blinds filter bright afternoon sun over sheer curtains, while on the right the adjustable bed rail frames the quiet room background. Warm daylight contrasts with cool pale-green wall shadows as a faint breeze sways the curtain edge in a candid side-angle frame.",
+    "promptProse": "Sitting gently upright on a bedside stool, she holds a crisp red apple steadily in one palm while guiding a small paring knife delicately with the other to carve rabbit-ear shapes, eyes lowered off-camera in warm concentration. Above her, soft white pleated hospital curtains diffuse bright afternoon daylight smoothly across pale clean plaster walls. Along the flanking margins, faint metal curtain tracks and pale bedside table edges recede gently into calm softness. Beneath her, a clean white ceramic dish resting on the overbed tray collects a curling strip of red apple peel neatly. Cool clean window daylight blends harmoniously with warm sunlight tinting her quiet caring profile in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "modern hospital room",
-      "photo background",
-      "seated on stool",
-      "off-camera gaze",
-      "looking down at hands",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "bedside stool",
       "peeling apple",
-      "carved apple slices",
       "small paring knife",
-      "white ceramic plate",
-      "curled apple peel",
-      "bedside cabinet",
-      "glass water pitcher",
-      "clear tumbler",
-      "tissue box",
-      "paper memo",
-      "hospital bed rail",
-      "sunlit sheer curtains",
-      "window blinds",
-      "pale green wall",
-      "afternoon sunlight",
-      "soft diffused lighting",
-      "cool indoor shadows",
-      "warm daylight contrast",
-      "gentle breeze",
-      "candid side angle",
+      "focused expression",
+      "downcast gaze",
+      "off-camera gaze",
+      "gentle care",
+      "hospital room",
+      "white curtains",
+      "ceramic plate",
+      "apple peel",
+      "wooden tray",
+      "afternoon daylight",
+      "clean interior",
+      "cool window light",
+      "warm soft tone",
+      "warm-cool contrast",
+      "peaceful visit",
       "shallow depth of field",
-      "naturalistic detail",
-      "quiet caring mood",
-      "peaceful atmosphere",
-      "indoors"
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "calm atmosphere",
+      "realistic fruit"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on a round stool beside the bed, looking down intently as she carves an apple into small rabbit shapes in her hands. A small knife rests beside a white ceramic plate lined with fresh apple pieces and curled peel. A glass pitcher, water tumbler, and tissue box clutter the compact bedside table. Sunlit window curtains brighten the left side while the adjustable bed frame stretches quietly across the right background. Soft afternoon light meets cool wall shadows as curtain edges stir slightly from a candid angled viewpoint.",
+    "animaCaption": "In a gentle vertical afternoon scene, she sits beside a hospital bed holding a red apple in one hand while carefully guiding a small paring knife with the other to shape delicate rabbit ears. Overhead, bright pleated white curtains diffuse crisp daylight across clean pale walls. Below sit a smooth white ceramic fruit plate holding curled red peel and a pale wooden tray edge. Cool soft window light meets gentle warm afternoon glow under shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -72,37 +72,37 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "white ceramic plate holding carved apple slices and curled peel on bedside cabinet",
+        "caption": "bright pleated white window curtains diffusing clean afternoon light",
         "bbox": [
-          0.58,
-          0.56,
-          0.78,
-          0.8
-        ]
-      },
-      {
-        "caption": "glass water pitcher and clear tumbler beside a small tissue box",
-        "bbox": [
-          0.46,
-          0.68,
-          0.64,
-          0.9
-        ]
-      },
-      {
-        "caption": "sunlit sheer window curtains with bright afternoon light streaming through",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.72,
-          0.26
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "white ceramic fruit dish holding curled red apple peel",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "pale laminated wooden bedside table edge catching window glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

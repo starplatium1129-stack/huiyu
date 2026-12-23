@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_alter_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3255,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "jeanne_alter_lingerie_whisper",
     "characterId": "jeanne_alter",
@@ -91,28 +91,28 @@
       {
         "caption": "crumpled romance paperback comic clutched tightly in both hands",
         "bbox": [
-          0.48,
-          0.4,
+          0.58,
           0.68,
-          0.6
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "small crackling burst of dark-violet magical flame sparks",
         "bbox": [
           0.18,
-          0.64,
-          0.46,
-          0.84
+          0.68,
+          0.56,
+          0.99
         ]
       },
       {
-        "caption": "fluffy rumpled bed blankets and dark stacked pillows",
+        "caption": "fluffy rumpled bed blankets",
         "bbox": [
-          0.36,
-          0.04,
-          0.98,
-          0.94
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

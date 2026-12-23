@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_bedroom_soles_foreshortening",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 783,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "半坐倚靠于床头软枕，指尖轻绕发梢，目光微微低垂落向床头台灯与闹钟",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "",
-    "camera": "微俯角斜侧广角构图，浅景深凸显针织毯纹理与极简家具线条",
+    "camera": "竖构图微侧平拍，引出浅木北欧墙面、蓬松软枕与暖光台灯层次",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
@@ -34,36 +34,42 @@
       "barefoot"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She leans back half-seated against stacked gray pillows on the minimalist Nordic bed, looking off to the side toward a frosted glass bedside lamp. A chunky knit throw blanket pools across crisp cotton bedding beside a pale oak nightstand and a small ceramic dish. An open paperback novel, a pair of resting earbuds, and a half-empty glass of water add realistic nightly clutter. On the left, a matte white wardrobe borders a framed botanical print, while on the right tall triple-pane windows show drifting snow outside in the blue background. Warm cream lamplight clashes softly with cool winter moonlight as snowflakes descend past the glass, framed in a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She sits propped comfortably against plump bed pillows lightly twirling a loose strand of hair around her fingertip, her downcast gaze resting quietly on a warm bedside lamp and small alarm clock. Above her, pale birch wall paneling and clean minimalist framing glow softly in gentle indirect evening warmth. Muted beige curtains and calm shadowed corners flank both sides of the tidy Nordic bedroom smoothly. Along the bottom edge, soft white cotton duvet layers lie beside a compact wooden nightstand holding a matte lamp and quiet round analog clock. Warm amber lamp glow balances cool night shadows from the window in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning back",
-      "sitting on bed",
-      "looking to the side",
-      "off-camera gaze",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "nordic bedroom",
-      "gray pillows",
-      "chunky knit blanket",
-      "cotton bedding",
-      "oak nightstand",
-      "frosted lamp",
-      "ceramic dish",
-      "paperback novel",
-      "earbuds",
-      "water glass",
-      "white wardrobe",
-      "botanical print",
-      "tall windows",
-      "falling snow",
-      "cream lamplight",
-      "winter moonlight",
-      "lighting contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "late night",
+      "propped on pillows",
+      "seated on bed",
+      "twirling hair",
+      "downcast gaze",
+      "off-camera gaze",
+      "birch wall panel",
+      "white cotton duvet",
+      "bedside lamp",
+      "analog clock",
+      "wooden nightstand",
+      "minimalist interior",
+      "warm amber glow",
+      "cool night shadows",
+      "beige curtains",
+      "quiet intimacy",
+      "relaxed posture",
+      "calm mood",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "soft fabrics",
+      "warm-cool contrast",
+      "tidy space",
+      "gentle shadows",
+      "peaceful night",
+      "scandinavian style",
+      "cinematic indoor"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "bed",
@@ -88,40 +94,40 @@
       "hair_down"
     ],
     "identityProseOverride": "Alisa Mikhailovna Kujou (Alya) from Alya Sometimes Hides Her Feelings in Russian, with loose long silver hair, blue eyes and no hair ribbons.",
-    "animaCaption": "She leans half-seated against gray pillows on the Nordic bed, looking aside toward a frosted bedside lamp. A chunky knit blanket pools across cotton bedding beside a pale oak nightstand and ceramic dish. An open paperback, resting earbuds, and a half-empty water glass clutter the nightstand naturally. A white wardrobe borders a botanical print on the left, while tall windows show falling snow in the right background. Warm cream light contrasts with cool winter glow as snow falls past the glass in a slightly elevated wide shot.",
+    "animaCaption": "A serene Nordic vertical portrait frames her propped casually against soft pillows on a pale-wood bedroom bed during late evening. One fingertip curls loosely through a strand of hair as her calm eyes drop quietly toward a bedside lamp and alarm clock. Minimalist birch wall panels glow smoothly overhead inside the tidy hushed room. Soft white cotton duvet folds and warm amber lamp glow anchor the lower margin against cool window shadows in delicate shallow focus.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "frosted glass lamp and water glass on oak nightstand",
+        "caption": "minimalist light-birch paneled bedroom wall lit softly from below",
         "bbox": [
-          0.46,
-          0.66,
-          0.82,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "matte white wardrobe and botanical print on left",
+        "caption": "soft white cotton duvet bunched smoothly beneath resting knees",
         "bbox": [
-          0.1,
-          0.02,
-          0.88,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall window showing drifting snow at night",
+        "caption": "round matte desk lamp glowing warmly beside an analog clock",
         "bbox": [
-          0.06,
-          0.68,
-          0.46,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

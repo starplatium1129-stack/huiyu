@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_wuhwang_hotspring_intercourse",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 29,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hu_tao_r18_wuhwang_hotspring_intercourse",
     "title": "胡桃 · 秘境温泉落月幽光",
@@ -12,10 +12,10 @@
     "characterId": "hu_tao",
     "description": "夜色苍茫，无妄坡秘境温泉水汽升腾。胡桃惬意地靠在温润平整的岩台边，白皙纤细的身姿裹着一条洁白柔软的纯棉浴巾。双马尾发梢沾着晶莹的水汽，一只幽蓝闪烁的蝶火莲灯悬浮在她指尖上方，将微澜水面照映出梦幻的幽蓝与暖光。她歪头露出招牌式的坏笑，梅花明眸在月色下宛如宝石生辉。",
     "location": "无妄坡隐秘地热温泉池",
-    "action": "倚靠天然温泉岩壁，单手托起幽蓝蝶火莲花灯，水波轻漾，俏皮微笑望向飘浮的水灯",
+    "action": "倚靠天然温泉岩壁，单手托起幽蓝蝶火莲花灯，水波轻漾，俏皮微笑望向飘浮的水灯。",
     "timeOfDay": "夜晚",
     "lighting": "幽蓝蝶火微光、浮水烛光与月色柔光",
-    "camera": "wide nocturnal hot-spring landscape framing mossy volcanic rocks, luminous rising steam, and floating lotus lanterns",
+    "camera": "竖构图低角度贴水拍摄，高空幽月与水面莲灯上下呼应，浅景深虚化岩壁雾气。",
     "mood": "神秘秘境温泉里的灵动与超脱风趣",
     "sceneTags": [
       "hot_spring",
@@ -29,44 +29,45 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "She rests comfortably against a smooth warm ledge of volcanic stone inside a secluded mountain hot spring veiled in silvery night mist. One hand cradles a delicate glowing blue lotus lantern shaped like drifting butterflies just above the rippling mineral water. Her playful grin softens under the eerie azure glow as her bright gaze follows tiny drifting embers floating across the steamy pool surface. Ancient mossy boulders, bamboo pipes pouring steaming spring water, and flowering night shrubs frame the water against a luminous full moon. The expansive wide framing merges glowing cool cyan firelight with swirling pale vapor, creating a poetic nocturnal fantasy sanctuary.",
+    "promptProse": "Leaning comfortably against a smooth mossy rock wall inside the tranquil hot spring pool, she lifts a glowing blue lotus water lantern gently in one palm while smiling playfully sideways toward the drifting reflection. High above the misty gorge, a crisp silver moon shines faintly between twisted pine branches against a dark midnight sky. Warm geothermal steam billows gently across shadowed stone cliffs behind her, softening every jagged edge. Along the lower left drifts a small glowing blue lantern floating softly on dark water, while the lower right frames smooth wet river boulders washed in pale ripples. Cool ethereal lantern blue contrasts softly with warm misty rock highlights in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "hot spring",
-      "volcanic rock ledge",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
       "leaning on rock",
-      "holding lotus lantern",
-      "blue butterfly fire",
+      "looking away",
+      "holding water lantern",
+      "lotus lantern",
       "playful smile",
-      "looking at lantern",
-      "glowing ripples",
+      "serene night",
+      "hidden hot spring",
       "rising steam",
-      "geothermal mist",
-      "mossy boulders",
-      "bamboo spout",
-      "crescent moon",
-      "night mountains",
-      "cyan glow",
-      "silver mist",
-      "floating embers",
-      "dark mineral water",
-      "wide shot",
-      "water level",
-      "mystical fantasy",
-      "nocturnal serenity",
-      "rich reflections",
-      "atmospheric depth",
-      "cool warm contrast",
-      "poetic night",
-      "quiet sanctuary"
+      "mossy cliff",
+      "pine branches",
+      "silver moon",
+      "midnight sky",
+      "floating lantern",
+      "wet boulder",
+      "water ripples",
+      "ethereal blue glow",
+      "warm mist tones",
+      "mystic atmosphere",
+      "soft contrast",
+      "quiet pool",
+      "night reflections",
+      "candid moment"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -78,39 +79,39 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She leans leisurely against wet mossy rock ledges along the rim of a quiet geothermal pool beneath misty mountain peaks. Raising one open palm above the rippling water, she balances a softly glowing azure lotus lantern casting butterfly-shaped sparks upward. Smiling playfully, she watches luminous ripples bounce gently across pale vapor curling over the warm dark spring. Carved bamboo spouts, jagged mossy boulders, and silver-rimmed autumn leaves circle the water beneath a radiant crescent moon. Composed widely at water level, the mystical fantasy scene harmonizes cool cyan lantern light with tranquil nocturnal steam.",
+    "animaCaption": "She leans playfully against a smooth natural rock face inside a secluded hot spring pool, cradling a softly glowing blue lotus lantern in one hand while smiling sideways at the rippling reflections. Overhead, twisted mountain pine branches silhouette against a crisp silver moon and indigo sky. Swirling thermal steam softens the shadowed cliffs behind her. A floating blue water lantern drifts across the lower left surface, opposite wet mossy boulders on the lower right. Ethereal blue lantern glow balances warm steam highlights in a vertical candid shot.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing azure lotus lantern emitting tiny drifting blue sparks over water",
+        "caption": "Twisted pine branches silhouetted against a silver moonlit sky",
         "bbox": [
-          0.38,
-          0.48,
-          0.56,
-          0.62
-        ]
-      },
-      {
-        "caption": "mossy volcanic boulders lining the misty edge of the geothermal pool",
-        "bbox": [
-          0.46,
-          0.02,
-          0.94,
-          0.44
-        ]
-      },
-      {
-        "caption": "carved bamboo water spout pouring steaming mineral water into the spring",
-        "bbox": [
-          0.36,
-          0.72,
-          0.74,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "Glowing pale blue lotus lantern floating on dark ripples",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Smooth wet river boulder resting beside swirling warm steam",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

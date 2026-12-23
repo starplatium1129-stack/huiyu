@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_silk_nightgown_moonlight_balcony",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2691,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alice_sao_silk_nightgown_moonlight_balcony",
     "characterId": "alice_sao",
@@ -13,81 +13,85 @@
     "category": "私密温存",
     "description": "星辉与银月铺满高空云海，她斜倚在中央圣堂大理石露台栏杆旁，静静远望无垠夜空。",
     "action": "斜倚大理石露台栏杆侧望星辉云海与远空微风",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "中央圣堂高空大理石露台",
     "timeOfDay": "night",
     "lighting": "清冷银白月光勾勒石栏轮廓，远方廊柱壁灯洒出微弱暖金光晕",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，开阔纵深景深",
+    "camera": "竖构图微微仰拍，让浩瀚星辉云海与高耸白玉栏柱纵向铺展",
     "mood": "高洁悠远、静谧微凉、如梦云海",
-    "promptProse": "She leans sideways with one elbow resting comfortably on a carved white marble balcony balustrade high above the clouds, looking outward toward the starlit horizon as night air brushes her hair. On the broad stone ledge near her hand sit a small brass hurricane lantern and a porcelain teacup cooling quietly. Stray wisps of silver cloud mist clinging to lower columns, fallen pale blossom petals on the terrace floor, and fine frost shimmer along the rail add atmospheric stillness. A tall fluted stone cathedral archway frames the recessed doorway to the left, while an endless sea of moonlit clouds stretches below the balustrade on the right. Crisp silver moonlight contrasts gently against the faint amber glow of the brass lantern as drifting cloud ribbons glide past in a slightly elevated three-quarter candid wide shot with expansive depth of field.",
+    "promptProse": "She leans gently angled beside a pale marble terrace rail with both hands resting calmly against the cool stone top, gazing silently out across sweeping starlit clouds and night breeze. High above, immense indigo heavens scattered with crisp stars open cleanly above billowing pearl-toned cloud ridges illuminated by full moonlight. Slender stone terrace edges recede gracefully into cool airy height on both sides, enhancing the lofty sense of quiet elevation. Along the bottom foreground, carved alabaster balustrade moldings catch luminous silver highlights above the drifting nocturnal sea of clouds. Cool silvery moonlight blends delicately with faint pale horizon warmth in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "high balcony",
+      "marble terrace",
+      "late night",
       "leaning on rail",
-      "looking away",
-      "marble balcony",
-      "carved balustrade",
-      "sea of clouds",
-      "starlit sky",
+      "hands resting",
+      "off-camera gaze",
+      "starry sky",
+      "cloud sea",
       "full moonlight",
-      "brass lantern",
-      "porcelain teacup",
-      "cathedral archway",
-      "fluted stone columns",
-      "fallen petals",
-      "night mist",
-      "high altitude",
-      "cloud ribbons",
+      "alabaster railing",
+      "indigo heavens",
+      "pearl clouds",
       "silver highlights",
-      "warm lantern glow",
-      "cool night breeze",
-      "expansive horizon",
-      "fantasy architecture",
-      "calm atmosphere",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "night breeze",
+      "lofty height",
+      "quiet serenity",
+      "grand solitude",
+      "ethereal glow",
+      "cool moonlight",
+      "pale horizon",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "smooth marble",
+      "vast atmosphere",
+      "celestial night",
+      "calm poise",
+      "crisp stars",
+      "cinematic sky"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans sideways against a carved marble balcony balustrade high above the clouds, looking out toward the starlit horizon. A brass hurricane lantern and a cooling porcelain teacup sit on the broad stone ledge. Clinging cloud mist, stray pale petals, and faint evening frost lend high-altitude serenity. A tall cathedral archway stands in shadow to the left, while a vast sea of moonlit clouds unfolds to the right. Cool silver moonlight balances the soft amber lantern glow as drifting cloud wisps glide by in a slightly elevated three-quarter candid wide shot with wide depth of field.",
+    "animaCaption": "A breathtaking vertical night portrait captures her leaning gently along a high marble cathedral terrace, hands resting calmly on the cool balustrade. Her serene gaze turns off-camera toward luminous cloud ridges floating far beneath a vast star-filled sky. Deep starry indigo heavens and gleaming pale moonlight span effortlessly across the expansive upper composition. Carved alabaster railing edges and luminous distant clouds anchor the lower plane in crisp nocturnal focus and gentle shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.87,
-      0.56
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall fluted stone cathedral archway framing doorway",
+        "caption": "vast starry indigo night sky arching above luminous cloud banks",
         "bbox": [
+          0.01,
           0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved alabaster terrace railing illuminated by crisp moonlight",
+        "bbox": [
+          0.83,
           0.03,
-          0.88,
-          0.24
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "brass hurricane lantern glowing softly on marble balustrade",
+        "caption": "distant glowing silver cloud sea drifting silently beneath stars",
         "bbox": [
-          0.54,
-          0.54,
-          0.78,
-          0.7
-        ]
-      },
-      {
-        "caption": "vast moonlit sea of starlit clouds stretching to horizon",
-        "bbox": [
-          0.08,
-          0.62,
-          0.62,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

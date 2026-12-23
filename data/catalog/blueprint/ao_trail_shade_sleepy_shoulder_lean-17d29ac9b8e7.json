@@ -1,46 +1,98 @@
 {
   "kind": "blueprint",
   "id": "ao_trail_shade_sleepy_shoulder_lean",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2342,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ao_trail_shade_sleepy_shoulder_lean",
     "characterId": "sorakado_ao",
     "outfitId": "torishiro_casual_vest",
-    "title": "空门苍 · 后山树荫下的肩膀借宿",
+    "title": "空门苍 · 后山树荫下的微风小憩",
     "category": "假日出行",
     "description": "漫步在前往灯塔的林荫小道上，走着走着苍的步调就慢了下来。她自然而然地靠上身旁人的肩膀，微热的脸颊贴着衣料，任由海风撩起校服的领结。",
-    "recommendedSize": "832x1216",
-    "location": "narrow cobblestone island path through lush coastal forest toward lighthouse",
-    "action": "她自然而然地靠上身旁人的肩膀，微热的脸颊贴着衣料，任由海风撩起校服的领结",
+    "recommendedSize": "1536x960",
+    "location": "午后葱郁海岛林间通往灯塔的鹅卵石古道石阶旁",
+    "action": "困倦放松地坐在青苔点缀的古老石阶上，一手轻托腮边倚靠身旁树干侧旁，双目微眯含笑，安静聆听海风穿过林梢",
     "timeOfDay": "afternoon",
     "lighting": "soft sea breeze rustling green leaves casting moving shadows over school sweater vest",
-    "camera": "cowboy_shot",
+    "camera": "横构图平视略偏侧取景，浓密树荫筛落清凉绿意与跳跃日光斑点",
     "mood": "温存与宁静",
-    "promptProse": "Ao's sky-blue hair and red clip rest against the sleeve of a boy walking next to her on the tree-lined island path. He has short chestnut hair, a stone-blue overshirt and straight dark trousers. Her sailor collar and tie sway as they walk slowly through dappled sunlight.",
+    "promptProse": "She sits drowsily on a smooth moss-edged cobblestone step, resting her cheek gently against her cupped hand while her other palm steadies lightly on the warm stone beside her, eyes softly squinted off-camera in quiet contentment. A curving narrow island path paved in weathered rounded stones winds upward through dappled green forest shade. Dense camphor and cedar branches arch gracefully overhead, filtering bright summer sunshine into dancing silver-gold leaf patterns. Glimpses of sunlit coastal blue shimmer faintly far down through the distant hillside trunks. Warm sunlit dappled flecks contrast softly with cool mossy forest shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "walking",
-      "forest path",
-      "trees",
-      "leaning on shoulder",
-      "half-closed eyes",
-      "gentle smile",
-      "wind",
+      "sitting",
+      "stone step",
+      "hand on cheek",
+      "relaxed",
+      "sleepy smile",
+      "looking away",
+      "off-camera gaze",
+      "cobblestone path",
+      "forest trail",
+      "moss",
+      "tree canopy",
+      "ferns",
+      "island",
       "afternoon",
+      "daytime",
       "dappled sunlight",
-      "cowboy shot",
-      "three-quarter view"
+      "breeze",
+      "warm gold",
+      "cool green shadows",
+      "lighting contrast",
+      "outdoor",
+      "nature",
+      "peaceful",
+      "candid",
+      "nostalgic",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "animaCaption": "Walking slowly down the wooded island trail beside a chestnut-haired boy in a stone-blue overshirt, she leans her warm cheek onto his shoulder with half-closed eyes. Dappled sunlight and sea breeze stir her sailor tie.",
+    "animaCaption": "Seated drowsily on a moss-edged cobblestone step, she rests her cheek lightly in one hand while steadying the other against the warm stone, eyes softly relaxed off-camera. A winding island stone path climbs gently through lush emerald forest canopy toward distant coastal brightness. Dappled afternoon sunlight scatters softly over ferns and gnarled roots. Warm golden flecks balance cool shaded forest greens, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a mossy gnarled forest tree trunk along the path",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a lush arching cluster of emerald island ferns",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sun-dappled stretch of worn rounded cobblestones",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

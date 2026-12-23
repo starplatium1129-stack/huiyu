@@ -1,44 +1,60 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_venice_canal_speedboat_lance_strike",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2609,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "itsuwa_venice_canal_speedboat_lance_strike",
-    "title": "五和 · 亚得里亚海快艇的破浪御敌",
+    "title": "五和 · 亚得里亚海快艇的破浪行舟",
     "category": "假日出行",
     "outfitId": "amakusa_combat_casual_attire",
     "description": "意大利威尼斯运河飞驰的快艇甲板上，浪花如雪飞溅。五和双手横持长枪稳稳立在船头抵御魔术冲击，水手短裙被烈风卷起，阳光在水面折射出绚烂彩虹，英勇无畏。",
-    "location": "wooden speedboat cutting through turquoise canal waters past ancient Venetian architecture",
-    "action": "双手横持长枪稳稳立在船头抵御魔术冲击，水手短裙被烈风卷起，阳光在水面折射出绚烂彩虹",
+    "location": "威尼斯古老石桥间的碧绿运河木质快艇",
+    "action": "屈膝蹲稳在快艇木质船头甲板上，双手紧握长枪横护身前，偏首警惕注视前方掀起的浪花",
     "timeOfDay": "白天",
     "lighting": "地中海耀眼艳阳与水花漫天耀斑",
-    "camera": "dynamic low water-level three-quarter bow shot with foreshortened lance and rainbow sea spray, wide landscape",
+    "camera": "低角度宽画幅侧面取景，飞溅水珠虚化，浅景深",
     "mood": "英勇无畏",
-    "promptProse": "Shot from a dynamic, water-skimming low tilted wide angle off the speeding boat bow in the Venetian lagoon, Itsuwa braces her naval lance two-handed with dramatic foreshortening as turquoise spray bursts into sunlit rainbows.",
+    "promptProse": "She braces low on one knee atop the varnished mahogany deck of a speeding wooden launch, holding a polished steel spear firmly across her body with both hands while eyeing the churning wake ahead. Crisp white spray arcs upward from the pointed bow as turquoise canal water slices past weathered mooring poles. Historic terracotta facades, arched stone balconies, and shuttered windows glide rapidly along the sunny embankment. Bright Mediterranean clouds sweep across an azure sky stretching high over distant tiled bell towers. Warm afternoon sunlight glints brightly against cool emerald water ripples in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "speedboat bow",
-      "Venetian lagoon",
-      "historic canal architecture",
-      "crashing turquoise waves",
-      "water spray rainbow",
-      "standing resolute",
-      "two-handed lance grip",
-      "bright Mediterranean sunlight",
-      "from below",
-      "low angle",
-      "dutch angle",
-      "foreshortening",
+      "horizontal composition",
       "wide shot",
-      "horizontal composition"
+      "low angle",
+      "crouching",
+      "kneeling",
+      "holding spear",
+      "both hands",
+      "looking away",
+      "alert expression",
+      "dynamic pose",
+      "wooden speedboat",
+      "mahogany deck",
+      "white spray",
+      "turquoise canal",
+      "water wake",
+      "mooring pole",
+      "venetian facade",
+      "stone balcony",
+      "terracotta roof",
+      "bell tower",
+      "azure sky",
+      "bright clouds",
+      "afternoon sun",
+      "emerald water",
+      "warm cool contrast",
+      "action scene",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "animaCaption": "Shot from a dynamic water-skimming low tilted bow angle as sea spray arcs into a rainbow, she stands resolute bracing her lance across the speeding Venetian lagoon.",
+    "animaCaption": "Crouching securely on one knee across a varnished wooden boat bow, she grips a gleaming spear firmly in both hands while watching brisk turquoise waves ahead. Frothy white spray splashes around striped mooring poles gliding beneath historic ochre stone buildings along the sunny canal. Bright summer clouds drift above red tiled rooftops and a slender distant bell tower. Warm sunlit plaster tones balance cool emerald water reflections in a wide candid frame with shallow depth of field.",
     "characterId": "itsuwa",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -56,6 +72,41 @@
       "dutch_angle",
       "wide_shot",
       "horizontal_composition"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "striped mooring pole",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "arched stone balcony",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "tiled bell tower",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

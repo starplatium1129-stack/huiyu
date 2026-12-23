@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_home_tea_morning",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 245,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "scathach_home_tea_morning",
     "title": "斯卡哈 · 晨间茶室的师匠点茶",
@@ -12,10 +12,10 @@
     "characterId": "scathach_fate",
     "description": "清晨柔和斜光穿透障子纸，她在和风茶室矮桌前跪坐，放好竹制茶筅后双手专注转正温热的青瓷茶碗，茶烟在安静空气中缓缓升起。",
     "location": "和风茶室矮桌旁",
-    "action": "跪坐于和风茶室矮桌前，放好茶筅并双手专注转正青瓷茶碗，垂眸凝视茶汤",
+    "action": "跪坐于和风茶室矮桌前，放好茶筅并双手专注转正青瓷茶碗，垂眸凝视茶汤。",
     "timeOfDay": "清晨",
     "lighting": "清晨透过障子纸的柔和侧逆光，暖金色光斑与榻榻米阴影形成安静层次",
-    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field，宽画幅",
+    "camera": "略高四分之三斜侧竖屏构图，自然浅景深。",
     "mood": "静谧、克制、富有晨间仪式感",
     "sceneTags": [
       "tatami_tea_room",
@@ -29,43 +29,43 @@
       "morning_screen_light",
       "medium_shot"
     ],
-    "promptProse": "She kneels on a woven tatami cushion beside a low dark-wood table, gazing down intently as both hands rotate a warm celadon tea bowl. A bamboo whisk rests neatly on a ceramic holder, paired with a cast-iron kettle and a small porcelain caddy holding fine matcha powder. Beside the tray sit a folded linen cloth, a tiny wooden scoop dusted with green powder, and a stray ceramic coaster slightly askew. On the left, translucent shoji sliding panels filter pale morning light across the floorboards, while a minimalist alcove with a hanging scroll anchors the distant right background. Warm diagonal sunbeams contrast against cool shaded corners as delicate steam curls upward, framed from a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She kneels poised upright before the low wooden tea table, resting a bamboo whisk aside while carefully turning a celadon porcelain bowl with both hands and watching the tea surface. High across the serene Japanese tearoom, translucent shoji window panels glow softly with pure golden daylight filtering smoothly through morning air. Near the lower left edge, the delicate carved bamboo whisk rests neatly on a clean dark lacquered tray over fine tatami weave. Beside the lower right corner, bright emerald matcha foams softly inside the celadon glaze catching crisp natural morning sheen. Crisp golden dawn light balances calm sage tatami shadows in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "tearoom",
+      "tatami room",
+      "morning",
+      "tea ceremony",
+      "matcha",
       "kneeling",
       "seiza",
-      "looking down",
-      "focused on hands",
-      "celadon tea bowl",
+      "celadon bowl",
       "bamboo whisk",
-      "cast-iron kettle",
-      "matcha caddy",
-      "low wooden table",
-      "tatami mat",
-      "woven cushion",
-      "folded linen cloth",
-      "wooden scoop",
-      "ceramic coaster",
-      "shoji screen",
-      "hanging scroll",
-      "tea alcove",
-      "rising steam",
-      "matcha powder",
-      "morning sunlight",
-      "warm shadows",
-      "soft contrast",
-      "serene interior",
-      "traditional tea room",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural grain",
-      "photo background"
+      "holding bowl",
+      "looking down",
+      "focused",
+      "poised",
+      "shoji window",
+      "low table",
+      "lacquered tray",
+      "warm sunlight",
+      "sage green",
+      "minimal",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "daytime",
+      "serene"
     ],
     "negativeTokens": [
       "whisk in hands"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -76,39 +76,39 @@
       "girlfriend",
       "morning"
     ],
-    "animaCaption": "She kneels on a tatami cushion beside a low wooden table, looking down as her hands turn a celadon tea bowl. A bamboo whisk, cast-iron kettle, and porcelain matcha caddy rest across the dark tabletop. Nearby lie a folded linen cloth, a dusted wooden scoop, and an unaligned ceramic coaster. Translucent shoji screens glow on the left while a shadowed alcove and scroll recede on the right. Soft morning rays cut through rising tea steam from a slightly elevated three-quarter candid wide view.",
+    "animaCaption": "She kneels gracefully before a low table inside a bright Japanese tearoom, setting aside a bamboo whisk while carefully rotating a celadon bowl filled with green matcha. Overhead, translucent shoji screens diffuse warm morning sunlight peacefully across the quiet room. Below, the bamboo whisk sits neatly opposite the celadon bowl across smooth dark lacquer. Pure morning glow softens calm sage tatami tones in a vertical candid angle with shallow depth of field. Clean minimal lines keep the quiet morning tea ritual deeply focused and serene.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.34,
-      0.88,
-      0.68
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a low dark-wood tea table holding a cast-iron kettle and bamboo whisk",
+        "caption": "soft morning sunlight glowing across translucent shoji window",
         "bbox": [
-          0.56,
-          0.14,
-          0.9,
-          0.44
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "translucent shoji sliding panels glowing with morning sunlight",
+        "caption": "bamboo tea whisk resting neatly beside low lacquered table",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a hanging calligraphy scroll inside a quiet wall alcove",
+        "caption": "celadon porcelain tea bowl cradling bright green matcha",
         "bbox": [
-          0.1,
-          0.72,
-          0.6,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

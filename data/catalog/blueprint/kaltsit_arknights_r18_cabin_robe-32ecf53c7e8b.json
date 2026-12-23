@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_cabin_robe",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 532,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "端坐在柔软床边微微低头，一手平托手腕，一手轻划发光的便携诊断平板核查监测数值。",
     "adult": true,
@@ -88,28 +88,28 @@
       {
         "caption": "diagnostic tablet",
         "bbox": [
-          0.52,
-          0.36,
-          0.74,
-          0.62
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "water carafe",
         "bbox": [
-          0.44,
-          0.74,
+          0.57,
           0.72,
-          0.88
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "headboard lamp",
         "bbox": [
-          0.12,
-          0.14,
-          0.34,
-          0.4
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_guitar_practice",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2910,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ray_arknights_guitar_practice",
     "characterId": "ray_arknights",
@@ -76,27 +76,27 @@
       {
         "caption": "electric guitar",
         "bbox": [
-          0.44,
-          0.3,
-          0.78,
-          0.66
+          0.51,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "practice amplifier",
         "bbox": [
-          0.56,
-          0.7,
-          0.92,
-          0.94
+          0.51,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "music stand",
         "bbox": [
-          0.26,
-          0.06,
-          0.78,
+          0.03,
+          0.01,
+          0.49,
           0.26
         ]
       }

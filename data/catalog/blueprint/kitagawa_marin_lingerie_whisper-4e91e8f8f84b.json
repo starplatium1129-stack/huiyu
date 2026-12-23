@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3180,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kitagawa_marin_lingerie_whisper",
     "characterId": "kitagawa_marin",
@@ -14,7 +14,7 @@
     "location": "堆满彩妆盘与手作工具的卧室梳妆台前",
     "timeOfDay": "深夜试装时刻",
     "lighting": "环形补光灯散发清亮柔白光晕，与房间角落暗暖台灯形成生动立体感",
-    "camera": "微俯斜侧广角构图，前景自然虚化化妆刷筒与镜边小灯",
+    "camera": "微俯斜侧竖屏抓拍，前景自然虚化化妆刷筒与镜边小灯，浅景深",
     "mood": "明快、俏皮、放松而富有生活烟火气",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜柔和的环形灯流光下，摆满彩妆盘与手作配饰的梳妆台前，她反跨坐在软包化妆椅上，下巴轻垫手背，侧眸看着台面上的彩妆工具。",
     "outfitId": "sheer_bathrobe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,40 +38,40 @@
       "angled_composition"
     ],
     "promptTokens": [
-      "sitting on chair",
-      "resting chin on hands",
-      "looking to the side",
-      "averted gaze",
-      "vanity chair",
-      "vanity mirror",
-      "ring light",
-      "eyeshadow palette",
+      "1girl",
+      "solo",
+      "sitting",
+      "facing backward",
+      "chin rest",
+      "smiling",
+      "looking away",
+      "vanity",
+      "mirror",
+      "mirror bulbs",
+      "makeup",
       "makeup brushes",
-      "glass jar",
-      "folded linen cloth",
-      "footstool",
-      "ribbon spools",
-      "iced drink cup",
-      "sticky notes",
-      "rolling storage cart",
-      "sketchbooks",
-      "blackout curtains",
-      "poster wall",
-      "acrylic tray",
-      "cool crisp light",
-      "warm amber shadows",
-      "lighting contrast",
+      "palette",
+      "craft tools",
+      "bedroom",
+      "warm lighting",
+      "night",
       "late night",
+      "cozy",
+      "cluttered",
+      "bright",
+      "cool shadows",
+      "indoor",
+      "playful",
+      "modern",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "lively mood"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits straddled backward on a cushioned vanity chair before a bright mirror table, resting her chin on folded hands and glancing sideways at an eyeshadow palette. Nearby stand a glowing circular ring light, a jar of makeup brushes, and a folded pale cloth on a footstool. Clutter includes ribbon spools, an iced drink cup, and sticky tabs around the mirror. To the left rests a rolling storage cart brimming with craft fabric rolls and sketchbooks, to the right a large bedroom window hides behind drawn blackout curtains, and a poster-covered wall fades into the background. Cool crisp ring-light glow contrasts with cozy amber ambient shadows as faint sparkle dust settles on the acrylic tray, in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She sits backward on a padded vanity chair, resting her chin on her folded hands and looking sideways at an open makeup palette. A glowing ring light, a jar of brushes, and a folded linen cloth sit in the midground. Clutter includes craft spools, an iced drink cup, and sticky notes around the mirror. A storage cart stands on the left, dark curtains cover the right window, and a poster wall recedes behind her. Bright ring-light illumination meets soft amber shadows, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She sits facing backward on the padded vanity stool resting her chin comfortably atop crossed hands along the chair back while smiling toward tabletop palettes. Overhead, round glowing Hollywood mirror bulbs cast warm luminous halos around pale framed vanity glass. At the lower left corner, a ceramic cup packed with soft wooden makeup brushes sits neatly beside scattered lip palettes. Across the lower right foreground, small pastel storage trays hold tiny silver craft scissors beside thread spools. Radiant warm vanity light counters cool blue evening room shadows in a vibrant vertical view with shallow depth of field.",
+    "animaCaption": "She lounges playfully across the cushioned vanity chair propping her chin on stacked hands as she smiles toward cosmetic palettes. Bright round vanity mirror bulbs glow cheerfully above the cluttered tabletop space. Ceramic brush holders rest cleanly at lower left while small craft trays sit arranged neatly along lower right. Luminous golden mirror lighting pairs crisply with muted evening shadows in a lively vertical shot with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "leopard print",
       "black lace",
@@ -84,37 +84,37 @@
     "nsfwProse": "She wears a trendy leopard-print and sheer black lace underwire crop bustier with criss-cross straps, a narrow black ribbon choker, and matching cheeky low-rise briefs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.27,
-      0.88,
-      0.72
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a glowing circular ring light placed beside an open makeup palette",
+        "caption": "warm round Hollywood vanity mirror bulbs glowing along pale frame",
         "bbox": [
-          0.12,
-          0.7,
-          0.74,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "a rolling craft storage cart filled with sketchbooks and colorful spools",
+        "caption": "white ceramic cup filled with soft wooden makeup brushes",
         "bbox": [
-          0.36,
+          0.83,
           0.03,
-          0.92,
-          0.24
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a glass jar packed with makeup brushes beside an iced drink cup",
+        "caption": "pastel plastic desk tray holding small silver craft scissors",
         "bbox": [
-          0.64,
-          0.68,
-          0.94,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

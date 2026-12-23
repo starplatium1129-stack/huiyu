@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_sanctuary_stained_glass_shaft",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2534,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alpha_shadow_sanctuary_stained_glass_shaft",
     "title": "阿尔法 · 圣域彩窗下的月华",
@@ -15,40 +15,42 @@
     "action": "坐在橡木长椅边缘，侧头静望彩窗透入的皎洁月光",
     "timeOfDay": "夜晚",
     "lighting": "高位彩绘玻璃倾泻的冷青银色月光柱切开深沉阴影，石柱泛起幽光",
-    "camera": "竖幅低角度广角构图，凸显高耸拱顶与垂直光柱",
+    "camera": "竖幅中远景拉近至人物端坐姿态，高耸彩绘拱窗占据上方视觉焦点，景深柔美",
     "mood": "神圣、肃穆且空灵",
-    "promptProse": "She sits quietly near the aisle end of a dark carved oak pew, looking up and to the side toward a towering arched stained glass window flooding the nave with silver moonlight. Polished marble floor tiles mirror vivid sapphire and ruby panes beside a tall wrought-iron candelabrum bearing half-melted tallow candles. Fine stone dust settles along column bases, accompanied by a closed leather-bound hymnbook and a brass offering plate resting on the worn wooden bench. To the left, fluted limestone pillars soar into shadowed ribbed vaulting; to the right, rows of empty pews recede symmetrically toward the distant altar steps. Cool lunar light shafts cut sharply through warm candle flicker as dust motes drift slowly upward, framed in a low-angle vertical wide shot with dramatic depth of field.",
+    "promptProse": "She sits poised along the edge of a weathered oak bench, hands resting neatly in her lap while turning her profile aside to watch silver moonlight drifting across the nave. High overhead, a towering arched stained-glass window filters cool lunar radiance into delicate jewel-toned haze. On the left edge, polished dark wood curves along the carved bench rail, mirrored on the right by a fluted marble column steeped in quiet blue shade. Beneath her seat, checkered aged stone tiles catch crisp diagonal ribbons of pale moonlight. Soft sapphire beams meet warm amber candle residue from the distant aisle in composed vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on pew",
-      "looking up",
-      "looking to the side",
-      "off-camera gaze",
-      "stained glass window",
-      "gothic cathedral",
-      "carved oak pew",
-      "marble floor",
-      "wrought-iron candelabrum",
-      "tallow candles",
-      "leather hymnbook",
-      "brass plate",
-      "fluted limestone pillars",
-      "ribbed vaulting",
-      "altar steps",
-      "silver moonlight",
+      "1girl",
+      "solo",
+      "sitting",
+      "side profile",
+      "looking away",
+      "calm expression",
+      "folded hands",
+      "sanctuary",
+      "cathedral nave",
+      "stained glass",
+      "arched window",
+      "moonlight",
       "light shaft",
-      "dust motes",
-      "jewel-toned reflection",
-      "deep shadows",
-      "candlelight contrast",
-      "tall architecture",
-      "reverent atmosphere",
-      "low-angle view",
-      "vertical framing",
-      "candid wide shot",
-      "depth of field",
-      "ancient stonework"
+      "night",
+      "oak bench",
+      "carved wood",
+      "marble column",
+      "fluted pillar",
+      "checkered floor",
+      "reflective stone",
+      "cobalt blue",
+      "silver light",
+      "cool lighting",
+      "soft warm undertone",
+      "quiet atmosphere",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She sits on the end of a carved oak pew, looking up and to the side at a towering stained glass window glowing with moonlight. Polished marble tiles reflect jewel-toned panes beside a tall iron candelabrum. A closed leather hymnbook, brass plate, and fine stone dust clutter the bench edge. Fluted limestone pillars soar upward on the left, while empty pews recede toward the altar on the right. Silver lunar shafts pierce warm candle shadows as dust motes rise, captured in a low-angle vertical wide shot.",
+    "animaCaption": "She sits gracefully on the edge of a carved oak bench, her hands folded quietly as she turns her head toward a bright stream of moonlight. Above her rises a grand arched stained-glass window glowing cool silver and deep cobalt against the night sky. Polished wooden armrests frame the left side, a fluted marble pillar recedes on the right, and checkered stone tiles gleam softly beneath her. Crisp lunar highlights contrast with muted warm interior shadows inside a vertical candid portrait featuring shallow depth of field.",
     "characterId": "alpha_shadow",
     "recommendedSize": "1024x1536",
     "negativeTokens": [],
@@ -57,37 +59,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.46,
-      0.24,
-      0.88,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering arched stained glass window streaming silver moonlight",
+        "caption": "tall arched stained glass window glowing with silver moonlight",
         "bbox": [
-          0.09,
-          0.24,
-          0.42,
-          0.78
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall wrought-iron candelabrum with lit candles",
+        "caption": "carved dark oak pew armrest polished by age",
         "bbox": [
-          0.48,
-          0.68,
-          0.86,
-          0.9
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "closed leather-bound hymnbook resting on oak pew",
+        "caption": "fluted marble nave column bathed in muted cobalt glow",
         "bbox": [
-          0.66,
-          0.08,
-          0.84,
-          0.26
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "checkered aged marble floor reflecting pale diagonal moonbeam stripes",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

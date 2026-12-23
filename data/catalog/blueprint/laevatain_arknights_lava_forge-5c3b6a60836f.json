@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_lava_forge",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 723,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单肘倚靠厚重铸铁砧边缘，掌心轻搭剑柄末端，侧目凝望地槽中翻涌的熔岩流光",
     "camera": "微低斜侧角广感构图，前景铁屑与火花虚化飘散",
@@ -73,7 +73,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "scarred cast-iron anvil with heavy hammer and notched forging tongs",
+        "caption": "scarred cast-iron anvil with heavy hammer",
         "bbox": [
           0.54,
           0.56,
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "industrial steel cooling pipes and metal crate stacked with raw ingots",
+        "caption": "industrial steel cooling pipes",
         "bbox": [
           0.06,
           0.68,

@@ -1,55 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_training_grounds",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 980,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "单膝跪在训练操场边缘木箱旁低头系紧立体机动装置扣带，身后列队新兵正在训练",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "action": "单膝稳跪在操场边缘木箱旁，低头双手细致检查金属装备扣件",
+    "camera": "横向广角晨景，人物居右低姿整备，左侧开阔沙土操场与远山木栅舒展",
     "category": "战斗前线",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
     "description": "阳光洒满的训练兵团土石操场边缘，她单膝跪在粗糙木箱旁低头系紧立体机动装置的金属扣带，身后列队新兵正专注进行操练。",
     "id": "mikasa_ackerman_training_grounds",
     "lighting": "明亮的正午日光与木棚投影交错，空气中漂浮着被操练扬起的细微尘土",
-    "location": "训练兵团操场",
+    "location": "宽阔沙土的训练兵团操场边缘",
     "mood": "冷静、专注、充满临战前的紧绷张力",
     "negativeTokens": [],
     "outfitId": "training_corps",
-    "promptProse": "She kneels on one knee beside a weathered wooden supply crate at the edge of the dirt training field, looking down intently as she tightens the steel buckle of an omnidirectional gear strap. Near her feet rest coiled gas canisters, a scratched metal toolbox, and a folded linen cloth draped across the crate corner. Dust streaks mark the dry packed earth around spare leather harnesses, chalk-dusted wooden practice blades, and a dented tin canteen lying half in shadow. To the left sits a row of timber weapon racks, to the right stretches a sun-bleached fence, and in the wide background ranks of recruits drill in loose formation beneath towering stone barracks and drifting clouds. Crisp midday sunlight cuts hard shadows beside the wooden awning while kicked-up dust drifts lazily across a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She kneels firmly on one bent knee beside the heavy slatted supply crate at the field edge, holding a brushed metal grapple reel steady atop the flat wood surface with both capable hands while focusing downward in calm preparation. Packed ochre dirt across the broad drill ground bears faint scuffed ruts and tidy white yard markers. Wooden barracks roofs and weathered fence rails border the far side beneath bright clear morning air. Soft mist clings thinly around layered green mountain ridges rising past the distant treeline. Warm golden morning rays contrast crisply with cool slate mountain shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "kneeling on one knee",
+      "training ground",
+      "kneeling",
+      "wooden crate",
+      "metal mechanism",
+      "checking gear",
+      "dirt field",
+      "timber fence",
+      "barracks roof",
+      "misty hills",
+      "focused expression",
       "looking down",
-      "focused on hands",
-      "dirt training ground",
-      "weathered wooden crate",
-      "metal gear buckle",
-      "gas canisters",
-      "steel toolbox",
-      "folded linen cloth",
-      "practice wooden blades",
-      "dented tin canteen",
-      "leather straps",
-      "weapon rack",
-      "wooden fence",
-      "stone barracks",
-      "distant recruits drilling",
-      "floating dust motes",
-      "midday sunlight",
-      "hard awning shadows",
-      "warm earth tones",
-      "packed dirt texture",
-      "drifting clouds",
-      "open sky",
-      "slightly elevated angle",
-      "three-quarter view",
+      "morning air",
+      "dusty ground",
+      "calm discipline",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
       "candid wide shot",
-      "depth of field",
-      "cinematic framing",
-      "high detail",
-      "natural atmosphere"
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -63,6 +65,41 @@
     "timeOfDay": "白天",
     "title": "三笠 · 训练兵团操场整备",
     "compositionIntent": "group",
-    "animaCaption": "She kneels on one knee beside a weathered wooden supply crate, looking down carefully while fastening a heavy metal gear buckle. Coiled gas canisters, a scratched toolbox, and a folded linen cloth sit on the worn timber nearby. Dry dust covers spare practice blades, scattered straps, and a dented tin canteen resting along the dirt edge. Timber weapon racks frame the left, a weathered wooden fence runs along the right, and distant recruits drill behind her near stone barracks. Harsh midday sunlight contrasts with awning shadows as floating dust drifts through a slightly elevated three-quarter wide shot."
+    "animaCaption": "A disciplined woman kneels steadily on one knee beside a wooden supply crate at the border of a wide training field, examining a brushed metal mechanism firmly rested on the crate while looking down attentively. Broad packed-earth drill grounds and weathered wooden fencing extend cleanly across the left side of the horizontal vista. Low barracks rooflines silhouette gently against distant misty green hills beneath pale morning sky. Warm angled daylight contrasts clearly with cool shaded wood and natural shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "sturdy slatted wooden supply crate resting on packed pale training dirt",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "weathered timber fence line edging a broad dusty parade ground",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant misty green hills rising cleanly beneath a bright pale morning sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

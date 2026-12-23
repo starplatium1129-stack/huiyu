@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_kitchen_apron_baking_fresh_bread",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1929,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "talulah_kitchen_apron_baking_fresh_bread",
     "characterId": "talulah_arknights",
@@ -83,28 +83,28 @@
       {
         "caption": "a wooden tray holding golden crusty sourdough loaves steaming warmly",
         "bbox": [
-          0.46,
-          0.34,
-          0.76,
-          0.68
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "a flour-dusted marble island lined with stoneware jars and rolling pin",
+        "caption": "a flour-dusted marble island lined with stoneware jars",
         "bbox": [
-          0.62,
-          0.04,
-          0.96,
-          0.42
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "a bright kitchen window streaming morning gold past hanging dried herbs",
         "bbox": [
-          0.04,
-          0.62,
+          0.18,
+          0.64,
           0.56,
-          0.98
+          0.99
         ]
       }
     ]

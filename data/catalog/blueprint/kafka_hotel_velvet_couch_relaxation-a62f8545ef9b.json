@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_hotel_velvet_couch_relaxation",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1034,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kafka_hotel_velvet_couch_relaxation",
     "title": "卡芙卡 · 午夜奢华套房丝绒小憩",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "marble coffee table with silver ice bucket and bottle",
+        "caption": "marble coffee table with silver ice bucket",
         "bbox": [
-          0.62,
-          0.14,
-          0.92,
-          0.56
+          0.61,
+          0.01,
+          0.97,
+          0.24
         ]
       },
       {
         "caption": "warm fluted brass wall sconce on dark walnut panel",
         "bbox": [
-          0.12,
-          0.04,
-          0.48,
-          0.22
+          0.22,
+          0.01,
+          0.59,
+          0.24
         ]
       },
       {
         "caption": "tall glass window revealing midnight city skyscrapers",
         "bbox": [
-          0.08,
-          0.72,
-          0.76,
-          0.96
+          0.22,
+          0.74,
+          0.59,
+          0.99
         ]
       }
     ]

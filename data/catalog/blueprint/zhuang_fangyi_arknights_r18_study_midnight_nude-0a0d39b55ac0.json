@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_study_midnight_nude",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 767,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_study_midnight_nude",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,9 +16,9 @@
     "mood": "沉静、典雅、幽微、墨香",
     "lighting": "案头黄铜烛台跃动的暖橙烛光，与木格窗外深青色夜色形成典雅明暗对比",
     "timeOfDay": "夜晚",
-    "camera": "略高角度四分之三侧视，古典宽幅暗调景深镜头",
+    "camera": "竖屏略高斜侧视角，呈现古典暗调书斋静谧纵深",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "indoors",
       "study",
@@ -38,38 +38,35 @@
       "1girl",
       "solo",
       "sitting",
-      "looking down",
-      "eastern dragon horns",
-      "branching dark red horns",
-      "pointy ears",
-      "inkstick",
-      "inkstone",
+      "upright",
       "grinding ink",
-      "rosewood desk",
-      "calligraphy brush",
-      "celadon water dropper",
-      "rice paper",
-      "brass paperweight",
-      "parchment scrolls",
-      "linen cloth",
+      "inkstone",
+      "inkstick",
+      "looking down",
+      "serene",
+      "focused",
+      "indoor",
+      "classical study",
+      "night",
+      "late night",
+      "mahogany desk",
+      "bookshelf",
+      "scrolls",
       "candlelight",
-      "brass candlestick",
-      "bookshelves",
-      "thread-bound books",
-      "lattice window",
-      "bamboo silhouettes",
-      "incense smoke",
-      "ancient study",
-      "midnight",
-      "warm amber light",
-      "indigo shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "brass holder",
+      "black ink",
+      "amber glow",
+      "cool shadow",
+      "scholarly",
+      "eastern aesthetic",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She sits composed behind a polished dark rosewood desk inside a hushed midnight study, looking down calmly while grinding an inkstick in slow circles across a carved stone inkstone. Calligraphy brushes on a bamboo rest, a celadon water dropper, and weighted rice paper occupy the glowing desk surface. Rolled parchment scrolls, a folded pale linen cloth, and faint wet ink traces ground the scholarly room in quiet habit. Tall shelves packed with thread-bound books rise into shadow to the left, while a lattice window veiled by dark bamboo frames the indigo night on the right. Flickering amber candlelight dances against deep midnight shadows as pale incense smoke spirals upward, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "promptProse": "She sits upright and poised before a dark mahogany scholar desk late at night, holding a matte inkstick smoothly in one hand to grind slow circles across a carved slate inkstone with lowered serene focus. Far overhead, towering wooden study shelves filled with neatly rolled scrolls fade quietly into velvety nocturnal gloom. Along the left flank, a glowing brass taper candle casts warm flickering halos gently across glossy black ink pooling cleanly inside the stone well. Beneath her wrists, polished deep mahogany tabletop wood mirrors soft golden candle reflections across undisturbed scholarly peace. Rich amber candlelight balances cool midnight ink shadows in a contemplative vertical candid perspective with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -86,39 +83,48 @@
       "pussy"
     ],
     "nsfwProse": "Completely unclad, her slender jade-smooth porcelain skin is softly bathed in warm candlelight as she faces forward.",
-    "animaCaption": "She sits quietly behind a dark rosewood desk in a midnight study, looking down while grinding an inkstick across a carved inkstone. Calligraphy brushes, a celadon water dropper, and weighted rice paper rest nearby. Parchment scrolls, a folded linen cloth, and faint ink traces add scholarly clutter. Tall bookshelves filled with thread-bound books rise to the left, while a lattice window showing bamboo opens on the right. Amber candlelight contrasts with indigo shadows as incense smoke rises, in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits composed before a classical mahogany desk inside a quiet midnight study, slowly grinding an inkstick across a dark carved slate inkstone with tranquil lowered eyes. Towering ancient wooden bookshelves stacked with scroll cases vanish quietly into dim midnight darkness overhead. A flickering brass candle and glossy inkstone anchor the left flank above polished mahogany grain below. Warm trembling candle gold offsets deep nocturnal study shadows in a serene vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.27,
+      0.19,
+      0.3,
       0.87,
-      0.56
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden bookshelves lined with thread-bound books and scrolls",
+        "caption": "tall ancient dark timber study bookshelves rising quietly into midnight shadow",
         "bbox": [
-          0.04,
-          0.02,
-          0.82,
-          0.25
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass candlestick illuminating inkstone and weighted rice paper",
+        "caption": "a slender antique brass candleholder glowing steadily beside stacked scroll tubes",
         "bbox": [
-          0.6,
-          0.58,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a carved dark slate inkstone filled smoothly with glossy black liquid ink",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a polished deep mahogany scholar desk reflecting warm trembling candle light",
+        "bbox": [
           0.88,
-          0.84
-        ]
-      },
-      {
-        "caption": "tall wooden lattice window showing dark bamboo silhouettes",
-        "bbox": [
-          0.08,
-          0.68,
-          0.58,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

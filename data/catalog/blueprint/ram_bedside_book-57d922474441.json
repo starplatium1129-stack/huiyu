@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_bedside_book",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2055,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ram_bedside_book",
     "title": "拉姆 · 床边的书",
@@ -68,28 +68,28 @@
       {
         "caption": "warm fabric-shaded bedside lamp glowing on a dark walnut nightstand",
         "bbox": [
-          0.22,
-          0.68,
-          0.64,
-          0.9
+          0.15,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "half-open clothbound hardcover book with slim page marker resting on soft blanket",
         "bbox": [
-          0.58,
-          0.34,
-          0.8,
-          0.6
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "small round analog alarm clock beside tiny glass vase on wooden surface",
         "bbox": [
-          0.58,
+          0.57,
           0.66,
-          0.8,
-          0.82
+          0.97,
+          0.99
         ]
       }
     ]

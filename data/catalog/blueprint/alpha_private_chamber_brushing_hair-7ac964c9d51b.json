@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_private_chamber_brushing_hair",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2509,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alpha_private_chamber_brushing_hair",
     "characterId": "alpha_shadow",
@@ -65,28 +65,28 @@
       {
         "caption": "tarnished brass candelabra holding lit dripping cream candles",
         "bbox": [
-          0.3,
-          0.14,
-          0.62,
-          0.3
+          0.18,
+          0.01,
+          0.56,
+          0.32
         ]
       },
       {
-        "caption": "crystal scent bottle and open carved wooden box on dark wood",
+        "caption": "crystal scent bottle",
         "bbox": [
           0.58,
-          0.68,
-          0.78,
-          0.86
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "antique framed mirror reflecting soft amber candle glow",
         "bbox": [
-          0.12,
+          0.01,
+          0.03,
           0.16,
-          0.56,
-          0.42
+          0.97
         ]
       }
     ]

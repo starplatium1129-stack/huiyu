@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_garden_linen_greenhouse_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2650,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "togakushi_touko_garden_linen_greenhouse_tea",
     "characterId": "togakushi_touko",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "white iron table with glass teapot and sketchbook",
+        "caption": "white iron table with glass teapot",
         "bbox": [
           0.54,
           0.56,
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "caption": "potted ferns and wooden shelving along left glass wall",
+        "caption": "potted ferns along left glass wall",
         "bbox": [
           0.06,
           0,

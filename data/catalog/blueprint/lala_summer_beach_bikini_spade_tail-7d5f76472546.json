@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_summer_beach_bikini_spade_tail",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1233,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "蹲在清澈浅浪边缘捧起水花，侧首望向水珠欢笑",
     "camera": "略低角度斜侧宽景抓拍，冻结飞扬水花与开阔海平线",
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "caption": "sun-bleached palm trees curving above pale tropical sand and boulders",
+        "caption": "sun-bleached palm trees curving above pale tropical sand",
         "bbox": [
           0.06,
           0.02,

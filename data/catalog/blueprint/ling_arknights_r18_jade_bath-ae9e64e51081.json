@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_jade_bath",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 656,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "慵懒地斜倚在温润白玉池沿，一手轻稳住石台上的青瓷酒杯，另一手指尖轻拨漂浮的花瓣，眼波安静随花影流动。",
+    "action": "慵懒地斜倚在温润白玉池沿，一手轻稳住石台上的青瓷酒杯，另一手指尖轻拨漂浮花瓣，眼波安静随花影流动",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "贴近水面的斜侧低角度，花瓣与青瓷杯置于前景，雕花屏风与月窗虚化在后。",
+    "camera": "竖屏贴近水面斜侧低视角抓拍，前景青瓷杯与花瓣虚实交错",
     "category": "成人",
     "characterId": "ling_arknights",
     "description": "夜间古风白玉汤池热气袅袅，水面漂着零星粉白桃花瓣，窗棂外透进清冽月光。",
     "id": "ling_arknights_r18_jade_bath",
     "kreaStyleHint": "",
     "lighting": "柔和宫灯暖黄微光与木格窗棂透入的银白月辉交错在水面。",
-    "location": "静谧典雅的古风白玉汤室。",
+    "location": "静谧典雅的古风白玉汤室",
     "mood": "诗意、悠远、微醺",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -25,37 +25,40 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines gracefully along the smooth carved rim of a white jade thermal pool, resting one hand near a celadon cup on the ledge while brushing floating peach blossoms across gentle ripples off-camera. A small low lacquered stand, a matching celadon wine pot, and a brass incense burner anchor the poolside edge. Drifting pink petals, soft condensation beads, and faint steam streaks scatter delicate stillness across the stone. An inked folding screen rises along the shadowed left alcove, while intricate wooden lattice windows on the right reveal pale moonlight filtering through courtyard branches. Warm lantern amber mingles softly with silvery lunar highlights as fine vapor spirals upward, captured from a candid low angled camera.",
+    "promptProse": "She reclines gracefully along the smooth rim of a pale jade soaking pool, steadying a celadon cup on the carved stone ledge while her opposite fingertips drift lazily among floating blossoms, eyes following their quiet ripples. Above her, a circular lattice moon window reveals silvery night mist hovering over distant swaying bamboo silhouettes. Veils of aromatic steam curl lazily across finely carved dark wood folding screens along the chamber back. Along the water edge below, scattered pale petals float gently beside a warm stone lantern perched on damp slate. Golden candlelight caresses cool translucent jade tones in an atmospheric vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "reclining in thermal pool",
-      "leaning on jade rim",
-      "brushing flower petals",
-      "off-camera gaze",
-      "looking at water surface",
-      "white jade bathhouse",
-      "ancient courtyard aesthetic",
-      "rising steam",
-      "celadon wine cup",
-      "celadon wine pot",
-      "lacquered tray",
-      "brass incense burner",
-      "floating peach blossoms",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "reclining",
+      "jade bath",
+      "looking down",
+      "floating petals",
+      "celadon cup",
+      "steam",
+      "traditional bathhouse",
+      "moon window",
+      "bamboo silhouette",
+      "night mist",
+      "carved screen",
+      "stone lantern",
+      "warm candlelight",
+      "cool jade tones",
       "water ripples",
-      "condensation beads",
-      "folding ink screen",
-      "wooden lattice window",
-      "moonlit branches",
-      "lantern glow",
-      "silver moonlight",
-      "warm and cool contrast",
-      "serene mood",
-      "poetic atmosphere",
+      "tranquil mood",
+      "shallow depth of field",
+      "soft bokeh",
+      "classical interior",
+      "damp slate",
+      "relaxed pose",
       "low angle",
       "candid framing",
-      "shallow depth of field",
-      "cinematic lighting"
+      "serene atmosphere",
+      "soft glow"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -69,39 +72,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "令 · 白玉汤室夜话",
-    "animaCaption": "She leans against the curved white jade rim of a steaming bath, steadying a celadon cup while guiding floating blossoms off-camera. A low lacquered tray, a celadon wine pot, and a bronze incense burner rest beside her. Scattered petals and moisture beads dot the pale stone edge. A painted folding screen anchors the left alcove, while lattice windows on the right frame moonlit courtyard branches. Warm lantern glow blends with cool silver moonlight as translucent steam curls slowly, shot from a candid low angle.",
+    "animaCaption": "She leans lazily against the smooth rim of a pale jade soaking pool, steadying a celadon cup on the stone slab while gently brushing drifting flower petals across the steaming water. High above, a round moon window frames cool night mist and delicate bamboo silhouettes. Near the lower stone terrace sit floating blossoms beside a warmly glowing low stone lantern. Soft amber candlelight balances cool jade stone hues in a tranquil vertical candid scene with gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "celadon wine pot and cup on low lacquered stand",
+        "caption": "round carved lattice moon window",
         "bbox": [
-          0.58,
-          0.12,
-          0.86,
-          0.42
-        ]
-      },
-      {
-        "caption": "painted folding screen inside shadowed stone alcove",
-        "bbox": [
-          0.12,
+          0.01,
           0.04,
-          0.56,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "carved wooden lattice window revealing moonlit branches",
+        "caption": "floating pale flower petal",
         "bbox": [
-          0.08,
-          0.72,
-          0.68,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low carved stone lantern",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

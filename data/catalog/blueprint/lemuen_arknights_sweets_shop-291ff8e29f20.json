@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_sweets_shop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 559,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐于靠窗木桌旁的轮椅上，一手轻托玻璃高脚草莓圣代杯，另一手执小银勺舀起一勺冰淇淋轻递向桌面侧方",
     "camera": "wide bright patisserie window view capturing the sunlit display counter and cozy wheelchair nook",
@@ -72,28 +72,28 @@
       {
         "caption": "tall frosty glass strawberry sundae on marble table",
         "bbox": [
-          0.46,
-          0.5,
-          0.72,
-          0.68
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "sleek silver wheelchair positioned beside round café table",
         "bbox": [
-          0.44,
-          0.24,
-          0.94,
-          0.62
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "illuminated glass pastry counter displaying berry tarts",
         "bbox": [
-          0.16,
-          0.02,
-          0.64,
-          0.34
+          0.22,
+          0.01,
+          0.59,
+          0.32
         ]
       }
     ]

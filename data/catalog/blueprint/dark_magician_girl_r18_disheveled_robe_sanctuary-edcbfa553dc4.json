@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_r18_disheveled_robe_sanctuary",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19113,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dark_magician_girl_r18_disheveled_robe_sanctuary",
     "characterId": "dark_magician_girl",
@@ -91,30 +91,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "iridescent crystal orb and parchment scrolls",
+        "caption": "iridescent crystal orb",
         "bbox": [
-          0.56,
-          0.62,
-          0.84,
-          0.9
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "obsidian pillar and stained glass rosette",
+        "caption": "obsidian pillar",
         "bbox": [
-          0.06,
           0.03,
-          0.68,
-          0.25
+          0.01,
+          0.49,
+          0.26
         ]
       },
       {
-        "caption": "violet candles and brass astrolabe on shelf",
+        "caption": "violet candles on shelf",
         "bbox": [
-          0.34,
-          0.72,
-          0.88,
-          0.96
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       }
     ]

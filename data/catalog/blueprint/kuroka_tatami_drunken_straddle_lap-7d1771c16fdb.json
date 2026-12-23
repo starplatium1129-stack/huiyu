@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_tatami_drunken_straddle_lap",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2205,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kuroka_tatami_drunken_straddle_lap",
     "characterId": "kuroka",
@@ -12,51 +12,51 @@
     "title": "黑歌 · 榻榻米间的微醺夜酌与纸灯笼",
     "category": "私密温存",
     "description": "私密安静的和室榻榻米上，翻倒的小酒杯滚落在漆盘旁，她微斜靠着矮木茶几坐卧，单手托腮，目光微醺地落在摇曳的纸灯笼光影上。",
-    "recommendedSize": "1536x960",
-    "location": "私密和室榻榻米房间，矮几旁散落着倾倒的清酒小杯",
+    "recommendedSize": "1024x1536",
+    "location": "私密和室榻榻米房间，矮几旁摆放着清酒器皿",
     "action": "侧倚在榻榻米矮木茶几旁，单手支颐放松坐卧，微垂目光望着漆盘旁的清酒杯与暖光",
     "timeOfDay": "night",
     "lighting": "和纸落地灯散发低暖橘黄微光，推拉障子门外透入清幽的青蓝色夜色",
-    "camera": "略微低仰的三分之二侧角广角构图，前景自然虚化清酒壶",
+    "camera": "略微低仰的三分之二侧角竖屏抓拍，前景轻柔虚化清酒壶",
     "mood": "微醺、慵懒、古雅而带着柔和醉意",
-    "promptProse": "She lounges sideways beside a low dark-wood table on woven tatami mats inside a quiet Japanese room, resting her chin on one hand and looking down at a tipped sake cup. Nearby sit a glossy black lacquer tray holding a slender porcelain sake bottle and a folded cream linen cloth near her feet. Clutter includes a bamboo coaster, a damp reflection, and a fan beside a cushion. To the left stands a soft glowing washi paper floor lantern throwing warm amber gradients across the plaster wall, to the right translucent shoji sliding screens show faint bamboo silhouettes bathed in blue moonlight, and a shadowed tokonoma alcove recedes into the background. Warm lantern light contrasts deeply with cool indigo night tones as thin steam curls faintly from the ceramic flask, in a low-angle three-quarter candid wide shot with depth of field.",
+    "promptProse": "She lounges sideways beside a low dark timber tea table with one cheek cushioned on her palm, her relaxed gaze drifting downward toward a ceramic sake cup resting off-camera. Overhead hangs a warm glowing paper lantern suspended below dark cedar ceiling rafters inside the quiet traditional room. To the lower left stands a pale sliding shoji screen faintly brushed by deep indigo garden shadows from outside. Across the lower right lie woven straw tatami mats framing a lacquered serving tray carrying a glazed ceramic flask. Amber paper-lantern warmth balances cool midnight shadow in a vertical candid angle shaped by shallow depth of field.",
     "promptTokens": [
-      "lounging sideways",
-      "resting chin",
+      "1girl",
+      "solo",
+      "lounging",
+      "cheek on palm",
       "looking down",
-      "averted gaze",
+      "relaxed pose",
+      "japanese room",
       "tatami mats",
-      "low wood table",
-      "lacquer tray",
-      "porcelain sake bottle",
-      "tipped sake cup",
-      "folded linen cloth",
-      "bamboo coaster",
-      "open wooden fan",
-      "floor cushion",
-      "washi paper lantern",
-      "plaster wall",
-      "shoji sliding screens",
-      "bamboo silhouettes",
-      "tokonoma alcove",
-      "spilled reflection",
-      "warm steam",
-      "warm amber light",
-      "cool indigo moonlight",
-      "deep contrast",
-      "night",
-      "japanese interior",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "tipsy calm",
-      "cinematic"
+      "low wooden table",
+      "paper lantern",
+      "cedar rafters",
+      "shoji screen",
+      "lacquered tray",
+      "ceramic sake flask",
+      "warm amber glow",
+      "indigo night shadow",
+      "traditional interior",
+      "quiet evening",
+      "soft expression",
+      "wood grain",
+      "woven straw",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "foreground blur",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "cozy atmosphere",
+      "high detail"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "animaCaption": "She lounges sideways on woven tatami mats beside a low wooden table, resting her chin on one hand and looking down at a tipped sake cup. A black lacquer tray holds a porcelain sake bottle and a folded linen cloth near her feet. Clutter includes a bamboo coaster, an open fan, and a small damp reflection on the tray. A glowing washi lantern sits on the left, moonlit shoji screens line the right, and a dark alcove recedes behind her. Warm amber lantern glow meets cool indigo moonlight, framed in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "Lounging comfortably beside a low wooden table inside a quiet Japanese room, she props her cheek on one palm with her eyes lowered toward a small ceramic cup on a lacquered tray. A soft glowing paper lantern hangs from dark cedar rafters overhead. Woven tatami flooring meets a pale sliding shoji door softly tinted by cool night air outside. Rich golden warmth contrasts with deep indigo shadows in a gentle vertical candid view using shallow focus.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -75,36 +75,36 @@
     ],
     "nsfwProse": "She lounges barefoot in a loosely draped black-and-gold silk kimono whose wide collar slips open across her pale bare shoulders, collarbone, and generous cleavage.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a low lacquer tray holding a porcelain sake bottle and tipped ceramic cup",
+        "caption": "a round glowing paper lantern hanging below dark cedar rafters",
         "bbox": [
-          0.6,
-          0.56,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "a glowing washi paper floor lantern casting warm light on plaster walls",
-        "bbox": [
-          0.22,
+          0.01,
           0.04,
-          0.86,
-          0.22
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "translucent shoji sliding screens revealing faint bamboo shadows in blue moonlight",
+        "caption": "a pale sliding shoji screen tinted with cool night shadow",
         "bbox": [
-          0.06,
-          0.74,
-          0.64,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a glazed ceramic flask sitting on a lacquered serving tray",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

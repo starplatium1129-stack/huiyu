@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_royal_gown_candelabra_balcony",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2735,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "stella_vermillion_royal_gown_candelabra_balcony",
     "characterId": "stella_vermillion",
@@ -65,30 +65,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "tall gilded candelabra with flickering ivory tapers and melted wax pools",
+        "caption": "tall gilded candelabra with flickering ivory tapers",
         "bbox": [
-          0.28,
-          0.14,
-          0.82,
-          0.28
+          0.51,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "small stone side table with a crystal goblet and folded parchment letter",
+        "caption": "small stone side table with a crystal goblet",
         "bbox": [
-          0.58,
-          0.66,
-          0.88,
-          0.84
+          0.51,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "carved marble balustrade overlooking distant illuminated kingdom spires",
         "bbox": [
-          0.48,
-          0.02,
-          0.92,
-          0.98
+          0.03,
+          0.64,
+          0.49,
+          0.99
         ]
       }
     ]

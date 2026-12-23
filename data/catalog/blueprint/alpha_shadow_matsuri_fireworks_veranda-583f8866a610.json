@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_matsuri_fireworks_veranda",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2532,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alpha_shadow_matsuri_fireworks_veranda",
     "title": "阿尔法 · 庭院木廊的暗夜花火",
@@ -15,79 +15,92 @@
     "action": "斜倚木质栏杆，仰头静望远处夜空散开的花火光芒",
     "timeOfDay": "夜晚",
     "lighting": "红纸灯笼散发的暖红光线与高空花火瞬间照亮夜空的冷暖光辉交映",
-    "camera": "略低角度四分之三宽幅构图，囊括檐下灯笼与远空花火",
+    "camera": "竖构图低机位仰拍，绽放的夜空花火自上方垂直洒向传统木廊与栏杆",
     "mood": "华美、静谧而带盛典余韵",
-    "promptProse": "She leans calmly against the weathered cedar railing of an elevated wooden veranda, looking away and upward toward bright fireworks blooming across the dark garden sky. Red paper lanterns sway beneath the dark tiled eaves beside a low bamboo tray holding two ceramic cups and a folded paper fan. Realistic veranda clutter includes dark wooden grain seams, a small ceramic incense dish, and stray moth silhouettes orbiting the lantern glow near her feet. To the left, sliding shoji screens cast soft amber light over polished floorboards; to the right, stepping stones and dark pine silhouettes surround a reflecting pond below. Warm crimson lantern glow contrasts with vivid gold and indigo firework light as smoke drifts across the stars, framed in a low-angle three-quarter wide shot with deep atmospheric depth.",
+    "promptProse": "She leans softly angled against a smooth wooden veranda railing with hands resting quietly atop the balustrade, tilting her face upward to watch distant fireworks blossom silently across the night sky. High above, brilliant starbursts of golden and pale rose fireworks expand gracefully against expansive velvet-indigo heavens. A dark cedar corner post grounds the left side cleanly, while silhouetted garden pines catch drifting ember sparkle off to the right. Along the bottom foreground, aged wooden railing grain warms delicately beneath subtle shimmering reflections from overhead sparks. Radiant golden firework glow contrasts vividly against deep cobalt night shadows in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against railing",
-      "looking away",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "wooden veranda",
+      "festival night",
+      "fireworks",
+      "leaning on rail",
       "looking up",
       "off-camera gaze",
-      "wooden veranda",
-      "cedar railing",
-      "fireworks",
-      "night sky",
-      "red paper lanterns",
-      "tiled eaves",
-      "bamboo tray",
-      "ceramic cups",
-      "folded paper fan",
-      "incense dish",
-      "shoji screens",
-      "polished floorboards",
-      "stepping stones",
-      "dark pine trees",
-      "reflecting pond",
-      "drifting smoke",
-      "crimson lantern glow",
-      "golden sparks",
-      "indigo night",
-      "warm and cool contrast",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "hands resting",
+      "indigo night sky",
+      "golden starbursts",
+      "cedar post",
+      "silhouetted pines",
+      "wood railing",
+      "ember reflections",
+      "warm spark glow",
+      "cobalt shadows",
+      "summer night",
+      "quiet wonder",
+      "traditional balcony",
+      "distant festival",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "vivid fireworks",
+      "warm-cool contrast",
+      "serene profile",
+      "nocturnal magic",
+      "layered depth",
+      "peaceful viewing",
+      "cinematic night"
     ],
-    "animaCaption": "She leans against the cedar railing of a wooden veranda, looking away and upward at fireworks blooming over a dark garden. Red paper lanterns hang beneath eaves beside a bamboo tray holding ceramic cups and a paper fan. Polished wood seams, a small incense dish, and fluttering moths clutter the veranda edge. Warm shoji screens glow on the left, while dark pines surround a reflecting pond below on the right. Crimson lantern light meets golden firework sparks as smoke drifts past stars, captured in a low-angle wide shot.",
+    "animaCaption": "A luminous summer-night vertical portrait captures her leaning comfortably against a wooden veranda railing, face lifted gently toward blooming fireworks. Her calm hands rest along the polished balustrade as sparks radiate brightly across her serene upward profile. Brilliant golden festival starbursts fill the deep indigo sky above a weathered cedar veranda post and distant garden pines. Warm amber ember sheen washes smoothly across the aged lower wood rail against cool cobalt darkness in crisp shallow focus.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.2,
       0.28,
-      0.88,
-      0.58
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "red paper lantern swaying beneath wooden eaves",
+        "caption": "golden festival fireworks blooming brightly across an indigo night sky",
         "bbox": [
-          0.1,
-          0.1,
-          0.36,
-          0.26
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "bamboo tray with ceramic cups and folded paper fan",
+        "caption": "dark weathered cedar veranda post edged in warm spark glow",
         "bbox": [
-          0.64,
-          0.58,
-          0.88,
-          0.84
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "blooming golden fireworks reflected in garden pond",
+        "caption": "distant silhouetted pine canopy illuminated from above by embers",
         "bbox": [
-          0.12,
-          0.62,
-          0.52,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth wooden balcony railing reflecting soft flickering amber light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

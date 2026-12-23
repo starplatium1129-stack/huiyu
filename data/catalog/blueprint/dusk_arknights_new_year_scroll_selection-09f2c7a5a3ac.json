@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_new_year_scroll_selection",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 693,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "dusk_arknights",
     "outfitId": "dying_dust",
@@ -100,7 +100,7 @@
         ]
       },
       {
-        "caption": "low wooden side table with brass pipe, ceramic tray, and scroll tubes",
+        "caption": "low wooden side table with brass pipe, ceramic tray",
         "bbox": [
           0.62,
           0.66,

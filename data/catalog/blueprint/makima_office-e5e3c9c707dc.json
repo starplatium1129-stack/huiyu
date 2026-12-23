@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_office",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 413,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makima_office",
     "title": "玛奇玛 · 公安办公室的午后案卷",
@@ -70,30 +70,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "mahogany desk surface with manila folders, pen, and teacup",
+        "caption": "mahogany desk surface with manila folders, pen",
         "bbox": [
-          0.58,
-          0.24,
-          0.94,
-          0.88
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "brass desk lamp glowing softly beside filing cabinets",
         "bbox": [
-          0.22,
-          0.7,
-          0.64,
-          0.94
+          0.15,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "wide office window blinds framing bright overcast skyline",
         "bbox": [
-          0.06,
-          0.02,
-          0.64,
-          0.26
+          0.15,
+          0.01,
+          0.55,
+          0.28
         ]
       }
     ]

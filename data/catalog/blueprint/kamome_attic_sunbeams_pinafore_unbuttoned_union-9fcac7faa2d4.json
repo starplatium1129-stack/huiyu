@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_attic_sunbeams_pinafore_unbuttoned_union",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2351,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kamome_attic_sunbeams_pinafore_unbuttoned_union",
     "characterId": "kushima_kamome",
@@ -12,48 +12,48 @@
     "title": "久岛鸥 · 阁楼木地板上的晨光与旧日宝藏",
     "category": "私密温存",
     "description": "高高的木质阁楼内，圆形彩绘玻璃窗洒下斑驳光柱，她跪坐在温暖的雪松木地板上，双手轻抚身前打开的旧木箱，目光柔和垂落。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "高挑的阁楼空间，圆形彩绘玻璃窗与温暖雪松木地板",
     "action": "跪坐在温暖的木地板上微微前倾，指尖轻触敞开的旧木箱与泛黄地图边缘，低头安静凝视",
     "timeOfDay": "morning",
     "lighting": "斜射晨光穿过圆形彩绘玻璃窗，在空气浮尘与木纹间投射出清透暖光柱",
-    "camera": "微俯斜侧广角取景，柔化前景木箱边角与梁柱暗部",
+    "camera": "竖屏微俯斜侧抓拍，柔化前景木箱边角与高耸梁柱",
     "mood": "怀旧、纯净、温暖而充满故事感",
-    "promptProse": "She kneels gently on warm cedar floorboards inside a sunlit attic loft, leaning forward to rest her fingertips along the rim of an open wooden treasure chest while looking down at a faded paper map inside. Nearby rest a folded cream blanket near her feet, a weathered brass compass, and a jar of sea stones. Clutter includes tied bundles of yellowed letters, a wooden stool supporting an old lantern, and curled parchment scrolls leaning against the chest. To the left rise slanted timber rafters lined with stacked cardboard boxes, to the right a large circular stained-glass window casts colorful sunbeams across the grain of the floor, and a narrow trapdoor ladder recedes into the background. Bright golden shafts of light cut through soft attic shadows as dust motes float steadily across the beams, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She kneels gently forward across warm attic floorboards, touching the crisp edge of a yellowed map inside an open vintage chest while gazing quietly downward in discovery. Far overhead, steep vaulted cedar rafters climb upward toward a circular stained glass window glowing softly with morning sun. To her left, stacked wooden crates sit neatly under sloped eaves balanced by diagonal sunbeams sparkling with drifting dust motes to her right. Below her, wide polished timber planks cradle the weathered trunk brimming softly with faded parchment corners. Golden amber sunbeams warm the cool shadowed attic rafters in a nostalgic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
       "leaning forward",
+      "touching map",
+      "old map",
       "looking down",
-      "averted gaze",
-      "wooden treasure chest",
-      "faded map",
-      "cedar floorboards",
-      "folded cream blanket",
-      "brass compass",
-      "glass jar",
-      "sea stones",
-      "tied letters",
-      "vintage lantern",
-      "wooden stool",
-      "parchment scrolls",
-      "timber rafters",
-      "cardboard boxes",
-      "stained glass window",
-      "sunbeams",
-      "attic ladder",
-      "golden light shafts",
-      "floating dust motes",
-      "warm shadows",
+      "curious",
+      "nostalgic",
+      "indoor",
+      "attic",
       "morning",
-      "nostalgic atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic"
+      "sunbeams",
+      "dust motes",
+      "circular window",
+      "stained glass",
+      "cedar rafters",
+      "wooden floor",
+      "open trunk",
+      "vintage chest",
+      "wooden crates",
+      "sloped roof",
+      "warm amber",
+      "cool shadow",
+      "cozy",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels on warm cedar floorboards in a bright attic, resting her fingers on an open wooden chest while looking down at a faded map. A folded cream blanket, a brass compass, and a jar of sea stones sit nearby. Clutter includes tied letters, an old lantern on a stool, and curled scrolls. Slanted timber beams and stacked boxes line the left, a circular stained-glass window glows on the right, and a narrow attic ladder recedes behind her. Golden sunbeams contrast with soft shadows as dust motes drift across the light, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She kneels peacefully on sunlit wooden boards inside a cozy high attic, touching the edge of an old yellowed map tucked inside an open vintage trunk. A circular stained glass window illuminates steep vaulted timber rafters high above. Stacked crates line the left side while bright dusty sunbeams angle across the right above polished cedar planks below. Warm nostalgic sunlight counters cool eaves shadows in a gentle vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -71,37 +71,46 @@
     ],
     "nsfwProse": "Her dark forest-green pinafore dress and ivory puff-sleeve blouse are fully unbuttoned and parted open at the front, baring her shoulders and chest above white knee-high socks.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.87,
-      0.72
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "an open weathered wooden chest holding a faded paper map and curled scrolls",
+        "caption": "a tall vaulted cedar attic roof lit by a circular stained window",
         "bbox": [
-          0.58,
-          0.3,
-          0.94,
-          0.66
-        ]
-      },
-      {
-        "caption": "a large circular stained-glass window casting golden sunbeams",
-        "bbox": [
-          0.06,
-          0.72,
-          0.62,
+          0.01,
+          0.03,
+          0.26,
           0.97
         ]
       },
       {
-        "caption": "a wooden stool holding an antique metal lantern beside stacked boxes",
+        "caption": "stacked vintage wooden crates resting along angled timber eaves",
         "bbox": [
-          0.46,
-          0.04,
-          0.88,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "dusty diagonal sunbeams slicing brightly across rough timber beams",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm cedar floorboards cradling an open trunk lined with old maps",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

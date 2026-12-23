@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_christmas_gift_snowdate",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1397,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "坐在雪夜街头长椅上低头轻抚丝带包装的圣诞礼盒",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "微俯斜侧宽景抓拍，前景雪花与背景光斑自然散景虚化",
+    "camera": "竖屏微俯斜侧抓拍，前景雪花与背景灯饰光斑自然散景虚化",
     "category": "街头约会",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -25,41 +25,40 @@
     "mood": "浪漫、微羞、冬夜期盼",
     "negativeTokens": [],
     "outfitId": "winter_shuchiin_uniform",
-    "promptProse": "Sitting poised on a frosted wooden park bench beside the boulevard, she cradles a crimson-ribboned gift box on her lap while looking down carefully at the neatly tied bow. A small paper shopping bag with gilded cord handles sits beside her, and melting snowflakes bead across the lacquered box lid in the foreground. Slushy tire tracks along the granite curb, salt crystals dusting the bench slats, and a discarded pine sprig near her feet ground the festive street scene. Illuminated boutique windows and golden garlanded streetlamps glow warmly to the left, while a towering blue-lit evergreen tree and blurred evening pedestrians stretch down the avenue on the right. Amber shopfront radiance collides with crisp cobalt snowlight, fresh flakes drift lazily through the air, photographed from a slightly elevated three-quarter candid wide angle with rich bokeh depth of field.",
+    "promptProse": "She sits quietly upon a snowy street bench, gently smoothing a satin wrapping cord tied around a neat gift box while looking downward in shy anticipation. Overhead, sparkling golden holiday lights drape softly through drifting flakes against the deep navy winter sky. Along the right flank, frosted boutique windows emit gentle honey light framed by evergreen wreaths beside the bright wrapped parcel. Beneath her, fine powdery snow settles softly along slatted timber slats and damp winter flagstones. Warm twinkling boulevard gold balances crisp icy blue snowfall in a romantic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "looking down",
-      "gentle smile",
-      "wooden bench",
-      "gift box",
-      "ribbon bow",
-      "shopping bag",
-      "ginza",
-      "christmas lights",
-      "falling snow",
-      "snowflake bokeh",
-      "pine sprig",
-      "granite curb",
-      "wet pavement",
-      "boutique window",
-      "streetlamps",
-      "garland",
-      "christmas tree",
-      "blurred pedestrians",
+      "outdoor",
       "night",
       "winter",
-      "gold and blue lighting",
-      "warm and cool contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
+      "snow",
+      "falling snow",
+      "wooden bench",
+      "gift box",
+      "touching gift wrap",
+      "looking down",
+      "gentle",
+      "shy",
+      "christmas lights",
+      "illuminations",
+      "golden bokeh",
+      "shop window",
+      "holiday wreath",
+      "ginza",
+      "city street",
+      "snow-dusted",
+      "warm gold",
+      "cool blue",
+      "romantic",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "christmas",
@@ -74,39 +73,48 @@
     ],
     "timeOfDay": "圣诞夜",
     "title": "四宫辉夜 · 银座圣诞雪夜的礼盒",
-    "animaCaption": "Seated neatly on a snow-dusted wooden bench, she rests a ribbon-wrapped gift box on her lap and looks down at the delicate bow. A glossy shopping bag with gold cords sits beside her as snowflakes melt along the box lid. Granite curb slush, bench salt specks, and a stray pine sprig near her feet add winter realism. Warmly lit boutique windows shine to the left, while a blue-illuminated evergreen and blurred pedestrians extend on the right. Golden lamp light contrasts with cobalt snowlight amid drifting flakes, captured in a slightly elevated candid wide shot.",
+    "animaCaption": "She sits gently on a snow-dusted wooden bench in a decorated city avenue, lightly tracing the smooth wrapping cord of a wrapped holiday present with lowered gaze. Shimmering golden winter holiday lights hang gracefully high across the dark snowy night sky. Glowing frosted shop windows line the right side beside the festive bench and dusted stone sidewalk below. Golden illumination bokeh offsets frosty cool twilight hues in a gentle vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.15,
-      0.34,
-      0.85,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "ribbon-wrapped gift box glistening with melting snowflakes on the bench",
+        "caption": "golden winter street illuminations twinkling through soft falling snow",
         "bbox": [
-          0.48,
-          0.56,
-          0.72,
-          0.76
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "frosted boutique shopfront window strung with warm golden holiday garlands",
+        "caption": "a frosted glass storefront glowing softly with warm holiday wreaths",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
-          0.28
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "tall glowing evergreen tree framed against deep blue snowy night sky",
+        "caption": "a neatly wrapped red gift box resting beside gloved stillness",
         "bbox": [
-          0.08,
-          0.72,
           0.66,
-          0.96
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a snow-dusted wooden park bench bordered by slushy stone pavement",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

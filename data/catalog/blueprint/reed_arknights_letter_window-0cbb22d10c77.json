@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_letter_window",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3092,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "reed_arknights_letter_window",
     "characterId": "reed_arknights",
@@ -78,27 +78,27 @@
         "caption": "carved wooden desk with folded cream letter",
         "bbox": [
           0.58,
-          0.14,
-          0.96,
-          0.9
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "brass inkwell, quill, and sealing wax stick",
+        "caption": "brass inkwell",
         "bbox": [
-          0.6,
-          0.64,
-          0.82,
-          0.88
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "arched open window framing sunlit meadows",
         "bbox": [
-          0.04,
-          0.04,
-          0.6,
-          0.36
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       }
     ]

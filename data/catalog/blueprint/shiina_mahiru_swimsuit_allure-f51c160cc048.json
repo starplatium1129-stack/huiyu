@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mahiru_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3314,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiina_mahiru_swimsuit_allure",
     "characterId": "shiina_mahiru",
@@ -93,28 +93,28 @@
       {
         "caption": "woven straw basket resting on pale sand near chair",
         "bbox": [
-          0.68,
-          0.08,
-          0.92,
+          0.51,
+          0.01,
+          0.97,
           0.26
         ]
       },
       {
         "caption": "wide white canvas parasol casting cool summer shade",
         "bbox": [
-          0.02,
-          0.04,
-          0.26,
-          0.66
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       },
       {
         "caption": "folded linen cloth draped over adjacent lounger arm",
         "bbox": [
-          0.62,
-          0.72,
-          0.88,
-          0.94
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

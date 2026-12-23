@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_r18_window_sill_solo_fingering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1178,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kazuki_r18_window_sill_solo_fingering",
     "title": "风见一姬 · 月夜落地窗台的静思",
@@ -16,10 +16,10 @@
     ],
     "description": "深夜清澈月光铺满落地窗台软垫，她舒适地斜靠在窗边厚垫上，微侧头安静凝望窗外深邃夜空与银色星海。",
     "location": "深夜月光照耀的落地窗台软垫角落",
-    "action": "斜靠在铺满绒垫的落地窗台边，一手轻触微凉玻璃窗面，神情冷静深邃地仰望夜空明月与城市微光。",
+    "action": "斜靠在铺满绒垫的落地窗台边，一手轻触微凉玻璃窗面，神情冷静深邃地仰望夜空明月与城市微光",
     "timeOfDay": "深夜",
     "lighting": "清冷银白月光透过整面落地玻璃倾泻室内，将窗边软垫与地面切割出极具电影感的明暗边界。",
-    "camera": "斜侧低位安静抓拍，借用落地窗棂与垂落帘幕构建深邃幽静空间。",
+    "camera": "斜侧低位安静竖屏抓拍，借用落地窗棂与垂落帘幕构建深邃幽静空间，浅景深",
     "mood": "冷静、深邃、私密、静夜月华",
     "sceneTags": [
       "masturbation",
@@ -31,76 +31,89 @@
       "red_eyes",
       "heavy_blush"
     ],
-    "promptProse": "She leans back calmly against deep velvet cushions along a wide floor-to-ceiling window sill, resting one hand gently on the cool pane while gazing out off-camera into the silent starry night sky. A small dark ceramic teacup, an open leather-bound journal, and a slender brass bookmark sit neatly beside her on the sill ledge. Quiet midnight details include delicate condensation near the metal window frame, silver moonlight reflected along brushed floorboards, and tiny glittering street lights far below. To the left vast panoramic glass reveals hazy night clouds drifting past a crescent moon, to the right heavy shadowed drapes frame the dimmer bedroom wall, and a sleek low reading shelf rests faintly in the background. Icy lunar blues carve sharp edges across deep velvety shadows as faint night breeze barely moves the curtain hem, captured from a candid low interior angle.",
+    "promptProse": "She leans back against velvet sill cushions, pressing one fingertip softly against the cool window glass while gazing upward toward the bright moonlit skyline. High above her, expansive glass panes reveal a crisp full moon glowing amid scattered wispy midnight clouds. Along the left edge, heavy slate-blue floor curtains fall cleanly in deep vertical pleats beside narrow dark mullions. To the right, slender metallic window frames divide distant amber city bokeh drifting across dark horizons. Cool sapphire moonlight counters warm distant pinpricks in a contemplative vertical frame with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
-      "leaning on window sill",
-      "hand on cool glass",
-      "off-camera gaze",
-      "watching night sky",
-      "floor-to-ceiling window",
-      "deep velvet cushions",
-      "ceramic teacup",
-      "open leather journal",
-      "brass bookmark",
-      "crescent moon",
-      "hazy night clouds",
-      "starry midnight sky",
-      "distant street lights",
-      "frame condensation",
-      "brushed wood floor",
-      "moonlight reflections",
-      "heavy shadowed drapes",
-      "low reading shelf",
-      "icy lunar blue",
-      "deep velvet shadows",
-      "serene solitude",
-      "contemplative poise",
-      "candid low angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "looking up",
+      "touching glass",
+      "window sill",
+      "floor to ceiling window",
+      "moonlight",
+      "full moon",
+      "night sky",
+      "clouds",
+      "city lights",
+      "bokeh",
+      "velvet cushion",
+      "curtains",
+      "window frame",
+      "night",
+      "late night",
+      "quiet",
+      "contemplative",
+      "cool lighting",
+      "blue tones",
+      "indoor",
+      "serene",
       "shallow depth of field",
-      "quiet night interior",
-      "photo background"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans back against velvet cushions on a wide window sill, hand resting on cool glass while gazing into the starry night sky. A dark ceramic teacup, open leather journal, and brass bookmark sit neatly nearby. Window frame condensation, moonlight floor reflections, and distant street lights add quiet depth. Panoramic glass shows clouds and crescent moon left, dark drapes frame the right, and a low shelf fades behind. Lunar blue light cuts across deep shadows in a candid low angle.",
+    "animaCaption": "She leans serenely on the padded window sill touching cool glass as her eyes lift toward the moonlit sky. Tall vertical panes frame the luminous night sky soaring far above the quiet corner. Deep pleated drapery frames the left side while distant city lights glimmer through crisp dark mullions on the right. Soft velvet cushions anchor the lower sill beneath cool blue glow in a hushed vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.89,
-      0.65
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "panoramic glass window framing crescent moon and clouds left",
+        "caption": "bright full moon shining behind wispy night clouds through tall glass",
         "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.72,
-          0.34
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "open leather journal, dark teacup, and bookmark on the sill",
+        "caption": "heavy slate-blue floor curtains hanging in deep vertical folds",
         "bbox": [
-          0.6,
-          0.38,
-          0.9,
-          0.72
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "heavy shadowed drapes and low reading shelf along the right",
+        "caption": "distant glowing city lights seen through dark metal window mullions",
         "bbox": [
-          0.12,
-          0.72,
-          0.84,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush dark velvet seat cushion running along the wide window sill",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

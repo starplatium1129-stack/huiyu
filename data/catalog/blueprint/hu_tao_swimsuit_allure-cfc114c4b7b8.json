@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3284,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hu_tao_swimsuit_allure",
     "characterId": "hu_tao",
@@ -84,28 +84,28 @@
       {
         "caption": "cute translucent floating water wisps bobbing above surf",
         "bbox": [
-          0.16,
-          0.08,
-          0.54,
-          0.36
+          0.24,
+          0.01,
+          0.6,
+          0.32
         ]
       },
       {
         "caption": "pale limestone boulders lining bright emerald reef shallows",
         "bbox": [
-          0.46,
+          0.62,
           0.66,
-          0.86,
-          0.98
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sparkling burst of splashed shallow water droplets",
         "bbox": [
-          0.64,
-          0.14,
-          0.98,
-          0.72
+          0.62,
+          0.01,
+          0.97,
+          0.32
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_locker_mirror",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 857,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在储物柜前的木质长椅上，一手轻搭身旁铁柜边缘，神色放松地垂眼望向夕阳拉长的地面光斑。",
     "adult": true,
@@ -81,28 +81,28 @@
       {
         "caption": "tall steel locker doors running down the left aisle",
         "bbox": [
-          0.08,
-          0.03,
-          0.88,
-          0.3
+          0.18,
+          0.01,
+          0.56,
+          0.32
         ]
       },
       {
-        "caption": "wooden bench with canvas bag, water bottle, and clipboard",
+        "caption": "wooden bench with canvas bag, water bottle",
         "bbox": [
-          0.62,
-          0.36,
-          0.94,
-          0.82
+          0.58,
+          0.67,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall framed mirror reflecting amber light on the right wall",
         "bbox": [
-          0.14,
-          0.72,
-          0.72,
-          0.96
+          0.18,
+          0.67,
+          0.56,
+          0.99
         ]
       }
     ]

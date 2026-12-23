@@ -1,41 +1,96 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_rident_wheatfield_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2000,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alice_sao_rident_wheatfield_breeze",
     "characterId": "alice_sao",
-    "title": "爱丽丝 · 卢利特金黄麦浪中的驻足",
+    "title": "爱丽丝 · 卢利特金黄麦浪中的黄昏",
     "outfitId": "rident_village_apron_dress",
     "category": "故土回忆",
     "description": "故乡卢利特村广袤无垠的秋日金黄麦田里，爱丽丝身穿天蓝亚麻朴素便裙配白围裙，麦穗在风中起伏如波浪，少女轻抚麦浪回望，眼神清澈而温柔。",
-    "recommendedSize": "1216x832",
-    "location": "golden rural wheatfield",
-    "action": "身穿天蓝亚麻朴素便裙配白围裙，麦穗在风中起伏如波浪，少女轻抚麦浪回望，眼神清澈而温柔",
+    "recommendedSize": "1536x960",
+    "location": "夕阳金光铺满的辽阔乡村金黄麦田小径旁",
+    "action": "坐在麦田边矮木栅栏旁的青草土埂上，一手轻撑身旁草地，另一手轻抚随风起伏的金色麦穗，侧头回望眼神清澈温柔",
     "timeOfDay": "dusk",
     "lighting": "radiant harvest sunset casting long golden shadows over crops",
-    "camera": "wide_shot",
+    "camera": "横构图平视略宽视角，落日余晖将麦田染成温暖琥珀金色",
     "mood": "宁静与田园",
-    "promptProse": "Walking gently through shimmering golden wheatfields near her rural homeland in a simple country dress and apron, Alice brushes her fingertips across the ripening ears as the warm evening wind catches her blonde braid.",
+    "promptProse": "She sits peacefully on a grassy embankment beside a rustic wooden fence, resting one palm against the warm earth while her fingertips brush gently over tall swaying stalks of ripe golden wheat beside her, looking off-camera with a clear, tender gaze. Rolling waves of sunlit grain stretch across the open hillside under a gentle late-afternoon breeze. Weathered split-rail fencing traces the curving dirt lane receding softly toward distant village rooftops. Fluffy dusk clouds streaked in pale peach and lavender drift slowly overhead. Warm amber sunset light contrasts softly with cool slate-blue shadows tucked deep inside the wheat stems, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "braid",
-      "wheat field",
-      "field",
-      "sunset",
+      "sitting",
+      "grassy bank",
+      "wheatfield",
+      "touching wheat",
+      "golden wheat",
+      "gentle smile",
+      "looking away",
+      "off-camera gaze",
+      "wooden fence",
+      "dirt path",
+      "rolling hills",
+      "rural",
       "dusk",
-      "wind",
-      "wide shot"
+      "sunset",
+      "breeze",
+      "peach clouds",
+      "warm amber",
+      "cool blue shadows",
+      "lighting contrast",
+      "outdoor",
+      "nature",
+      "scenic",
+      "nostalgic",
+      "candid",
+      "peaceful",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "animaCaption": "Alice smiling gently while strolling through golden sunset wheat fields.",
+    "animaCaption": "Seated on a grassy bank next to a rustic wooden fence, she steadies one hand on the ground while brushing ripe golden wheat stalks with her fingertips and glancing tenderly off-camera. Endless waves of sunlit grain ripple gently across the rural hillside toward distant rooftops. Soft clouds tinted peach and lavender stretch along the evening horizon. Warm sunset amber contrasts gently with cool blue shadows beneath the stalks, captured candidly with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered split-rail wooden farm fence",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cluster of tall sunlit golden wheat stalks",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a drifting peach-tinted evening cloud bank",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

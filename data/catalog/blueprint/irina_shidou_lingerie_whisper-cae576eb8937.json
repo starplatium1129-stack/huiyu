@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_shidou_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3462,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "irina_shidou_lingerie_whisper",
     "characterId": "irina_shidou",
@@ -14,7 +14,7 @@
     "location": "温馨客房单人软床前的被褥上",
     "timeOfDay": "深夜",
     "lighting": "床畔暖黄小灯柔柔洒落在发梢与被褥褶皱上，远端窗外泛着静谧深蓝月光",
-    "camera": "略高斜侧广角抓拍，将暖色床灯、窗帘与房间纵深安静呈现",
+    "camera": "竖构图侧面微俯取景，上方纳入温暖夜灯壁光，下方呈现柔软棉被与木质地板纹理",
     "mood": "纯真、虔诚、安静温柔",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜客房安静祥和，她跪坐在柔软被褥前手握光之十字架贴在心口，低头闭目虔诚祈祷。",
     "outfitId": "pure_white_saint_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,71 +37,74 @@
       "holy_sword_maiden"
     ],
     "promptTokens": [
-      "kneeling on blanket",
-      "clasping cross pendant",
-      "eyes closed",
-      "looking down",
-      "serene pose",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
+      "head bowed",
+      "hands clasped",
       "silver cross pendant",
-      "soft folded blanket",
-      "cotton sheets",
-      "cream pillows",
-      "warm bedside lamp",
-      "leather-bound book",
-      "wooden box",
-      "water glass",
-      "nightstand",
-      "drawn curtains",
-      "framed print",
-      "wooden wall trim",
+      "devout expression",
+      "eyes lowered",
+      "off-camera gaze",
+      "peaceful mood",
       "guest bedroom",
-      "amber bedside light",
-      "slate-blue shadows",
-      "quiet night atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "gentle peaceful mood",
-      "photo background"
+      "cream plaster wall",
+      "wooden bedpost",
+      "folded bedding",
+      "oak floorboards",
+      "warm amber glow",
+      "cool blue shadow",
+      "warm-cool contrast",
+      "late night",
+      "quiet prayer",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "soft shadows",
+      "intimate calm",
+      "fine metal shine"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels serenely on a soft folded blanket beside a tidy guest bed, holding a small gleaming cross pendant gently over her heart while bowing her head downward with eyes softly closed. Smooth cotton sheets, stacked cream pillows, and a small glowing warm bedside lamp frame the quiet evening nook. A leather-bound devotional book, a neat wooden rosary box, and a half-full glass of water rest carefully on the compact nightstand. Dark drawn curtains conceal faint night light along the left wall, a framed landscape print hangs on the right, and warm wood trim encloses the calm background. Soft amber bedside light contrasts gently with cool slate-blue shadows across the floor as quiet air settles around the bed, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She kneels calmly on a soft blanket beside the bed, clasping a tiny glowing cross pendant against her heart while looking gently downward. Smooth cotton sheets, stacked pillows, and a warm bedside lamp frame the quiet evening space. A leather-bound book, a small wooden box, and a glass of water sit neatly on the nightstand. Drawn curtains line the left wall, a landscape print hangs right, and wooden trim borders the rear. Warm amber glow contrasts softly with cool blue room shadows, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Kneeling quietly beside a soft single bed with her head bowed peacefully, she cradles a small silver cross pendant firmly in both clasped hands against her chest, gazing gently downward off-camera in sincere devotion. Above her, soft cream bedroom walls catch a subtle halo of warm golden glow from a dim bedside sconce. To either side, cozy shadowed drapes and smooth wooden bedpost curves blur gracefully into late-night stillness. Beneath her, plush folded cotton bedding spills softly beside warm honey-toned oak floorboards. Warm amber lamplight meets cool midnight blue shadow creeping from the window margin in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "In a serene vertical night view, she kneels peacefully before a soft bed, head gently bowed as both hands clasp a small silver cross pendant resting over her chest. Overhead, smooth cream walls hold a soft amber halo of evening light. Along the bottom edge rest thick folded cotton bedding and polished oak floor planks. Warm golden sconce glow balances cool midnight shadows with shallow depth of field. Soft glowing shadows and quiet wood texture emphasize the heartfelt peaceful evening prayer.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "compact nightstand holding warm lamp and leather book",
+        "caption": "soft cream bedroom wall illuminated by warm golden halo",
         "bbox": [
-          0.44,
-          0.72,
-          0.88,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "drawn window curtains along shadowed left wall",
+        "caption": "thick folded pale cotton bedding resting beside mattress",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.78,
-          0.24
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "stacked cream pillows on tidy guest bed corner",
+        "caption": "polished honey oak floorboards stretching cleanly below",
         "bbox": [
-          0.58,
-          0.14,
-          0.9,
-          0.36
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

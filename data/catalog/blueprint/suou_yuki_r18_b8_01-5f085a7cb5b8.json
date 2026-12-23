@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_r18_b8_01",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 800,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "跨坐在画面外同伴腰间，身体微前倾，双手捧住自己的脸颊，带着坏笑看向对方。",
+    "action": "安坐于铺有软垫的木质长箱边缘，双手轻捧脸颊两侧肘部稳撑膝上，微侧首带着俏皮神色望向一旁",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "three-quarter view, cowboy shot",
+    "camera": "低机位宽幅横构图，柔光门缝映出立体明暗，浅景深",
     "category": "主控骑乘",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "suou_yuki_r18_b8_01",
     "kreaStyleHint": "",
     "lighting": "warm_cinematic_lighting",
-    "location": "成年同事会器材备品室·锁门后",
+    "location": "夜晚灯光低垂的室内活动器材储藏室",
     "mood": "主动亲密与失神",
     "negativeTokens": [
       "mangled anatomy",
@@ -39,23 +39,40 @@
       "cowgirl position"
     ],
     "outfitId": "council_blazer_skirt",
-    "promptProse": "Inside the locked council storeroom on stacked floor cushions at night, Yuki lets her tailored navy blazer hang open over her bare breasts and lifts her pleated miniskirt high above her torn sheer black pantyhose. Straddling her partner's lap in cowgirl position, she leans forward with both hands playfully cupping her own cheeks and gives him a wicked, flushed smirk in dim warm room light.",
+    "promptProse": "She sits poised along the padded edge of a sturdy storage bench, propping both elbows firmly on her knees while cupping her cheeks gently in her palms, glancing sideways with a playful quiet smile. Narrow bands of cool corridor light slip beneath the heavy timber door, grazing dusty floorboards and brushed metal shelf uprights. Cardboard archive cartons and coiled stage cables stack neatly on industrial steel racks along the dim plaster perimeter. A compact amber emergency desk lamp glows softly from an upper shelf, catching faint dust motes suspended in the still night air. Warm amber shelf glow contrasts against cool blue hallway shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "leaning forward",
-      "hands on shoulders",
-      "smirk",
-      "blush",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "hands on cheeks",
+      "elbows on knees",
+      "playful smile",
+      "looking away",
       "storage room",
-      "cushion",
-      "warm lighting",
-      "three-quarter view",
-      "cowboy shot"
+      "shelves",
+      "wooden bench",
+      "cardboard boxes",
+      "desk lamp",
+      "dim lighting",
+      "night",
+      "indoor",
+      "dust motes",
+      "warm and cool contrast",
+      "quiet",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "soft shadows",
+      "side view",
+      "calm",
+      "cozy",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
@@ -70,8 +87,43 @@
       "black_pantyhose"
     ],
     "timeOfDay": "night",
-    "title": "周防有希 · 成年同事会备用品室暗处的制服主控诱惑",
-    "animaCaption": "Seen from a three-quarter angle on the cushions inside the dim storeroom, Yuki straddles her male partner with both hands placed neatly on his shoulders, her navy blazer hanging open with a playful flushed smirk.",
-    "compositionIntent": "group"
+    "title": "周防有希 · 夜间活动室的静谧微光",
+    "animaCaption": "She sits lightly on the edge of a padded wooden storage chest, elbows braced firmly against her knees while her hands gently cup her cheeks as she looks playfully off to the side. Dim steel shelving holding neat archive boxes rises behind her inside the quiet room. A small warm desk lamp illuminates floating dust against cool night shadows from the doorway. Warm amber glow balances cool slate darkness in candid wide framing with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "stacked cardboard archive storage box",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "industrial gray metal shelving rack",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "small glowing amber shelf desk lamp",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3245,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "surtr_arknights_swimsuit_allure",
     "characterId": "surtr_arknights",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "a chilled glass soda bottle and sunglasses case on a woven mat",
+        "caption": "a chilled glass soda bottle",
         "bbox": [
           0.68,
           0.64,

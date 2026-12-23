@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc02",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3302,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "坐在管风琴木质长凳上微倾身体，一手轻抚象牙琴键，一手轻翻泛金边的乐谱，侧颜柔和微笑。",
+    "action": "端坐在管风琴木质长凳上身体微倾，一手轻抚象牙琴键，一手轻翻摊开在谱架上的泛金边乐谱，侧颜柔和微笑",
     "adult": false,
-    "animaCaption": "She sits gracefully on a carved pipe-organ bench, gliding one hand over ivory keys while smiling softly at a gold-leaf hymnal. A glowing brass candlestick, velvet bookmark, and polished organ stop knobs line the ornate wooden console. Golden dust sparkles inside tall sunbeams, aged gilt glints along trim, and handwritten notes fill curled parchment pages. Towering rows of brass organ pipes soar left while a tall stained-glass window casts amber and blue rays right. Bright sacred shafts contrast richly with deep oak shadows, shot from a candid low upward oblique angle.",
-    "camera": "略低斜侧构图，沿着金色管风琴垂直阵列抬头营造宏大纵深",
+    "animaCaption": "She sits gently poised on a dark wooden organ bench, one hand touching smooth ivory keys while the other turns a page of an open music score resting firmly on the carved wooden rack, smiling softly aside. Above, sunlit arched choir ceilings hold drifting golden dust. Vertical rows of gleaming brass organ pipes line the upper left margin above carved oak paneling. Smooth wooden organ pedals and warm floorboards anchor the bottom. Honeyed afternoon sunbeams contrast with cool shaded recesses in vertical candid framing with shallow depth of field.",
+    "camera": "竖幅偏右斜侧构图，左侧留出金色管风琴音管，浅景深凸显琴键与午后光束",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
@@ -28,34 +28,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "stained_glass_choir_robe",
-    "promptProse": "She sits serenely upright on a carved pipe-organ bench beneath soaring gilded pipes, letting one hand glide across smooth ivory keys while her joyful downcast gaze studies an illuminated gold-leaf hymnal resting open on the angled music stand. A brass candlestick glows beside the wooden console beside a velvet-lined bookmark and numbered brass organ stop knobs. Fine golden dust motes shimmer through high sunbeams, flecks of aged gilt catch warm bounce light along curved molding, and scurled parchment edges frame handwritten notes. Massive ascending rows of burnished brass organ pipes dominate the upper left and rear sanctuary wall, while a towering stained-glass lancet window on the right floods the lofty choir loft with glowing shafts of amber and sapphire daylight. Radiant sacred light contrasts gently against deep shadowed oak woodwork as dust floats slowly, captured from a candid low angled upward perspective.",
+    "promptProse": "She sits slightly forward upon a polished walnut organ bench, resting one hand gently across smooth ivory keys while lifting the edge of an open sheet-music volume supported squarely on the wooden desk with a soft sideways smile. Overhead, lofty plaster choir arches trap slanting shafts of warm afternoon daylight drifting through faint dust. Gleaming vertical rows of brushed brass organ pipes fill the upper left margin with rhythmic cylindrical shadows; beneath them along the lower left side, carved dark oak choir paneling reflects quiet golden highlights. Across the bottom edge, smooth polished wooden pedals and warm honeyed floorboards ground the sunlit loft. Warm amber sunbeams balance cool stone choir shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on organ bench",
-      "off-camera gaze",
-      "looking at gold hymnal",
-      "ornate pipe organ",
-      "soaring gilded pipes",
-      "smooth ivory keys",
-      "gold-leaf hymnal",
-      "angled wooden stand",
-      "brass candlestick glow",
-      "organ stop knobs",
-      "velvet bookmark",
-      "floating golden dust",
-      "carved oak sanctuary",
-      "stained-glass lancet window",
-      "amber sapphire rays",
-      "deep oak shadows",
-      "sacred serene mood",
-      "gentle joyful calm",
-      "vertical loft scale",
-      "low upward oblique angle",
-      "candid side framing",
+      "1girl",
+      "solo",
+      "seated",
+      "organ bench",
+      "ivory keys",
+      "turning page",
+      "open music score",
+      "gentle smile",
+      "looking away",
+      "pipe organ",
+      "brass pipes",
+      "choir loft",
+      "sunbeam",
+      "dust motes",
+      "carved oak",
+      "warm daylight",
+      "cool shadows",
+      "peaceful atmosphere",
+      "musical moment",
+      "candid portrait",
       "shallow depth of field",
-      "volumetric light beams",
-      "cinematic baroque light",
-      "burnished brass reflections",
-      "historic cathedral atmosphere"
+      "cinematic lighting",
+      "soft bokeh",
+      "polished wood",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "afternoon glow",
+      "serene mood"
     ],
     "recommendedSize": "1024x1536",
     "sampleRating": "All",
@@ -73,37 +77,46 @@
     "timeOfDay": "下午",
     "title": "菲比 · 管风琴圣咏台翻阅金色乐谱",
     "mossCharacterBox": [
-      0.42,
-      0.28,
-      0.84,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "massive towering rows of burnished brass pipe-organ pipes overhead",
+        "caption": "sunlit arched plaster choir ceiling",
         "bbox": [
-          0.02,
-          0.04,
-          0.48,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "illuminated gold-leaf hymnal open on the angled wooden music stand",
+        "caption": "gleaming brass organ pipe array",
         "bbox": [
-          0.46,
-          0.56,
-          0.68,
-          0.82
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall stained-glass lancet window glowing with amber and sapphire daylight",
+        "caption": "carved dark oak choir panel",
         "bbox": [
-          0.04,
-          0.72,
-          0.54,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished honeyed wooden floorboard",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

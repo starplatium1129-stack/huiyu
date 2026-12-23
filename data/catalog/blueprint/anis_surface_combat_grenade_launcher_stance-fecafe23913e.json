@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "anis_surface_combat_grenade_launcher_stance",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1818,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "anis_surface_combat_grenade_launcher_stance",
-    "title": "阿尼斯 · 瓦砾阵地的重炮轰击经典战姿",
+    "title": "阿尼斯 · 瓦砾阵地的重炮战姿",
     "category": "核心标志",
     "characterId": "anis_nikke",
     "outfitId": "counters_tactical_uniform",
     "adult": false,
     "description": "硝烟弥漫的地表废土工事前，残垣断壁在战火中燃烧。阿尼斯单膝跪地半蹲在掩体后方，背对镜头微侧过身，双手稳稳扛着巨大的黄色反器材榴弹发射器瞄准前方袭来的莱彻大军。战术夹克下露出的黄灰短裤将丰满浑圆的翘臀与肉感十足的大腿弧度勾勒得极为惹眼，灰色贝雷帽在风中微扬。随着重炮开火，刺眼的橙红爆风与浓烟喷薄而出，阿尼斯嘴角扬起自信从容的爽朗笑容，黄铜弹壳沉重坠地。",
-    "location": "地表战火纷飞的废弃工事与碎石掩体",
-    "action": "单膝跪姿背身据炮射击，侧脸自信微笑，重炮火光喷涌，弹壳抛飞",
+    "location": "地表黄昏硝烟弥漫的废弃工事与碎石掩体",
+    "action": "单膝稳跪在碎石掩体后，双臂沉稳托稳重型发射器枪身瞄准远方，侧脸露出自信坚毅的微笑",
     "timeOfDay": "傍晚",
     "lighting": "夕阳暗红余晖与重型榴弹发射器喷涌的橙金烈焰高光",
-    "camera": "from behind, rear three-quarter low angle, cowboy shot",
+    "camera": "竖幅偏右低机位构图，左侧留出夕阳硝烟与崩塌水泥墙，橙红火光与冷灰废墟形成强烈反差",
     "mood": "热血爽朗",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "iconic",
       "action",
@@ -40,31 +40,83 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "post-apocalyptic ruins",
-      "concrete rubble",
-      "smoke",
-      "fire",
-      "crouching",
-      "holding grenade launcher",
-      "heavy weapon",
-      "muzzle flash",
-      "beret",
+      "kneeling",
+      "heavy launcher",
+      "aiming",
       "confident smile",
-      "tactical jacket",
-      "curvy",
-      "plump thighs",
-      "wide hips",
+      "looking away",
+      "concrete barrier",
+      "sunset clouds",
+      "drifting smoke",
+      "blast wall",
+      "brass casings",
+      "rubble slabs",
+      "dusk light",
+      "cool grey ash",
+      "orange highlights",
+      "tactical cover",
+      "battlefield ruins",
+      "intense mood",
+      "candid portrait",
+      "shallow depth of field",
       "cinematic lighting",
-      "fortification",
-      "from behind",
-      "three-quarter rear view",
-      "looking back",
-      "low angle"
+      "soft bokeh",
+      "gritty texture",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "dynamic energy",
+      "sharp focus"
     ],
-    "promptProse": "Framed from a dynamic low rear three-quarter combat angle among rubble and drifting smoke, Anis crouches behind a broken concrete fortification hefting her massive yellow grenade launcher. Her tactical uniform accentuates her curvy hips and thighs as she looks back with an fearless sunny grin lit by orange blast fire.",
+    "promptProse": "She kneels steadily on one knee behind a chipped concrete barrier, anchoring a heavy matte-steel launcher solidly against her shoulder and both forearms while sighting fiercely off-frame with a confident slight grin. Overhead, swirling dusk smoke drifts smoothly across dramatic bruised-amber clouds fading toward cool twilight slate. A jagged reinforced concrete blast wall anchors the upper left margin, scarred subtly by weathered rebar shadows; below it along the lower left side, scattered empty brass shell casings gleam warmly across dry cracked gravel. Across the bottom border, rough dusty rubble slabs littered with pebbles ground the fortified position. Warm orange dusk glare cuts sharply through cool ash-grey ruin shadows in vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from an iconic low rear three-quarter angle amid smoking concrete ruins, Anis crouches behind cover gripping her heavy yellow grenade launcher in her tactical jacket and shorts, glancing back over her shoulder with a bold grin amid orange muzzle flash."
+    "animaCaption": "She kneels firmly on one knee behind crumbling concrete cover, steadying a hefty steel launcher securely across her shoulder and both hands while sighting off toward the horizon with a resolute confident smile. Overhead, twilight smoke drifts past dramatic amber sunset clouds. A scarred concrete blast wall fills the upper left above gleaming spent brass casings below. Dusty broken rubble slabs anchor the lower edge. Hot amber sunset glare opposes cool grey dust shadows in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "drifting dusk smoke cloud",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "scarred reinforced concrete wall",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "scattered brass shell casing",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "dusty broken concrete rubble",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

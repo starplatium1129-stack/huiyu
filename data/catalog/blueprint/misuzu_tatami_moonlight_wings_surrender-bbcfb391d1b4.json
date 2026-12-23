@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_tatami_moonlight_wings_surrender",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2356,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "misuzu_tatami_moonlight_wings_surrender",
     "characterId": "kamio_misuzu",
@@ -80,28 +80,28 @@
       {
         "caption": "open sliding wooden screen framing moonlit ocean horizon",
         "bbox": [
-          0.02,
-          0.56,
-          0.72,
+          0.22,
+          0.68,
+          0.59,
           0.99
         ]
       },
       {
         "caption": "floating pale white feathers drifting across woven tatami",
         "bbox": [
-          0.58,
-          0.04,
-          0.98,
-          0.74
+          0.61,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "weathered cedar pillar silhouetted in silver night light",
         "bbox": [
-          0,
-          0.02,
-          0.84,
-          0.24
+          0.22,
+          0.01,
+          0.59,
+          0.22
         ]
       }
     ]

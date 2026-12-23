@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_commander_shirt_desk_intimacy",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1917,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rapi_r18_commander_shirt_desk_intimacy",
     "characterId": "rapi_nikke",
@@ -16,9 +16,9 @@
     "mood": "深情忠诚",
     "lighting": "桌角绿色复古银行台灯散发的温暖暖绿光芒",
     "timeOfDay": "深夜",
-    "camera": "Dignified horizontal study composition across warm mahogany desk",
+    "camera": "庄重柔和的竖屏侧拍，跨越暖光红木桌面收拢夜景层次，浅景深",
     "outfitId": "commander_private_office_shirt",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "office",
       "desk",
@@ -36,36 +36,38 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "seated",
-      "desk edge",
-      "hands on desk",
-      "looking aside",
-      "off-camera gaze",
-      "gentle expression",
+      "sitting",
+      "desk",
       "mahogany desk",
-      "green banker lamp",
-      "amber light",
-      "private study",
-      "leather books",
-      "document folders",
-      "ceramic cup",
-      "fountain pen",
-      "bookshelves",
-      "curtained window",
-      "city lights",
-      "midnight sky",
+      "looking away",
+      "calm",
+      "gentle",
+      "study",
+      "office",
+      "desk lamp",
+      "amber lamp",
+      "wooden paneling",
+      "notebook",
+      "pen holder",
       "night",
-      "warm wood tones",
-      "cool blue shadows",
-      "intimate stillness",
-      "horizontal framing",
+      "late night",
+      "window",
+      "indoor",
+      "warm lighting",
+      "cool shadows",
+      "quiet",
+      "dignified",
+      "elegant",
+      "peaceful",
       "shallow depth of field",
       "cinematic lighting",
-      "refined interior",
-      "loyal warmth"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Inside a hushed private study late at night, she sits poised along the polished edge of a broad mahogany desk with both palms resting lightly beside neat paper folders. Leaning subtly forward in the calm glow, she turns her steady, tender gaze sideways toward a warm banker lamp casting crisp amber light over the smooth wood grain. Leather-bound volumes, a brushed metal fountain pen, and a cooling ceramic coffee cup sit unhurriedly within the golden pool nearby. Beyond tall curtained windows behind the bookshelf wall, distant outpost lights glimmer softly beneath an indigo midnight sky. Rich walnut shadows and quiet focus linger evenly across the room, framing steadfast devotion in a moment of late-night peace.",
-    "animaCaption": "She sits composed on the polished corner of a wide mahogany desk inside a quiet private office late at night. Resting both hands smoothly on the desktop beside neat document folders, she turns a gentle, loyal gaze toward the green-shaded amber lamp glowing beside her. Leather-bound books, a cooling coffee cup, and a sleek pen stand inside the warm light pool across the rich timber surface. Tall paneled bookshelves and dark window drapes frame faint blue city lights shimmering far beyond the glass. Deep evening shadows settle gracefully around the desk, capturing tranquil trust and quiet nocturnal warmth.",
+    "promptProse": "She sits calmly upon the wide mahogany desk edge bracing both hands softly along the smooth rim while glancing sideways toward the glowing lamp and night window. Overhead, dark walnut paneling rises beneath soft cornice moldings illuminated softly by indirect evening warmth. Along the left side, an amber glass desk lamp casts comforting honey light beside a sleek fountain pen holder and closed notebook. Across the lower foreground, polished crimson-brown mahogany grain reflects subtle golden streaks along the quiet desk front. Warm amber radiance counters cool indigo night panes in a dignified vertical view with shallow depth of field.",
+    "animaCaption": "She perches serenely along the smooth mahogany desk turning gently toward glowing amber lamplight and deep evening stillness. Dark wood paneling stretches neatly toward the ceiling inside the hushed private study. A warm amber lamp highlights the left edge beside tidy desktop stationery, while deep polished mahogany sweeps across the bottom foreground. Rich golden glow softens cool midnight tones in a graceful vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -75,46 +77,46 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "broad polished mahogany desk with neat folders",
+        "caption": "dark walnut office wall paneling beneath soft ceiling cornice",
         "bbox": [
-          0.6,
-          0.04,
-          0.98,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing green-shaded brass banker lamp",
+        "caption": "warm glowing amber glass desk lamp casting golden pools",
         "bbox": [
-          0.22,
-          0.68,
-          0.6,
-          0.92
-        ]
-      },
-      {
-        "caption": "tall wooden bookshelf lined with leather volumes",
-        "bbox": [
-          0.04,
-          0.04,
+          0.21,
+          0.01,
           0.64,
           0.28
         ]
       },
       {
-        "caption": "curtained window showing distant night lights",
+        "caption": "closed hardcover leather notebook beside a brass pen cup",
         "bbox": [
-          0.04,
-          0.64,
-          0.42,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished reddish mahogany desk edge reflecting subtle golden glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

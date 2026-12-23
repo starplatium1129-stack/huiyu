@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_r18_navel",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 337,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yuzuriha_inori_r18_navel",
     "title": "楪祈 · 晨光中的避难所静隅",
@@ -15,7 +15,7 @@
     "action": "安静跪坐在柔和床褥边缘，微仰起肩背轻轻倚向软枕，目光低垂望向洒落床单的淡蓝晨光",
     "timeOfDay": "清晨",
     "lighting": "清冷破晓天光从高窗穿透尘雾，在灰白墙壁与柔和床单上形成圣洁微光反差",
-    "camera": "略高角度的斜侧广角抓拍，呈现废土都市外景与室内微弱生机的对比",
+    "camera": "竖屏略高斜侧抓拍，呈现静谧室内与柔和晨曦层次",
     "mood": "脆弱、空灵且带着静谧救赎感的末世清晨",
     "sceneTags": [
       "bedroom",
@@ -26,37 +26,41 @@
       "curtains",
       "intimate"
     ],
-    "promptProse": "Kneeling gently atop a modest cotton mattress inside a quiet shelter apartment bedroom, she looks down softly while resting one hand lightly against the folded edge of a soft blanket. Pale morning sunlight spills directly across the weathered white wall behind her, mingling with faint drifting dust motes. Everyday survival clutter includes a scuffed metal radio set silently on a wooden crate, two small glass water bottles, and a folded linen cloth stacked neatly beside an unlit lantern. To the left, tall window panes crossed with faint dust streaks look out over hazy distant city ruins at dawn, while to the right peeling plaster walls reveal a quiet doorway leading into a shadowed hallway. Cool silver sunrise contrasts with warm rose hues across bedding folds as motes glide upward, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She kneels serenely along the soft edge of a quiet bed, leaning her shoulders lightly against plump pillows while lowering her peaceful gaze toward pale blue morning light sweeping across smooth sheets. Above her, slightly parted faded drapes frame slender openings letting quiet dawn brightness filter gracefully into shadowed stillness. At the lower left, crisp rumpled linens catch delicate pale azure highlights painting serene morning geometry. At the lower right, plush muted cream pillows rest comfortably soaking up cool tranquil twilight shadows fading smoothly into daylight. Cool azure dawn light softens warm quiet bedroom tones in a tender vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "shelter apartment",
-      "cotton mattress",
+      "1girl",
+      "solo",
       "kneeling",
+      "leaning",
       "looking down",
-      "soft blanket",
-      "metal radio",
-      "wooden crate",
-      "water bottles",
-      "folded linen cloth",
-      "unlit lantern",
-      "dusty window",
-      "city ruins",
-      "peeling plaster",
-      "shadowed hallway",
-      "dawn light",
-      "silver sunrise",
-      "rose highlights",
-      "dust motes",
-      "muted palette",
-      "quiet interior",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "sci-fi mood",
-      "ethereal stillness"
+      "serene",
+      "quiet",
+      "calm",
+      "indoor",
+      "apartment",
+      "bedroom",
+      "morning",
+      "dawn",
+      "pale blue light",
+      "curtains",
+      "parted drapes",
+      "white sheets",
+      "cream pillows",
+      "soft light",
+      "cool azure",
+      "minimalist",
+      "tender",
+      "peaceful",
+      "sunbeams",
+      "subtle shadow",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -68,39 +72,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Kneeling gently atop a cotton mattress in a quiet shelter bedroom, she looks down softly with one hand on a folded soft blanket. Pale morning light spills across the weathered white wall behind her. A scuffed metal radio on a crate, glass water bottles, and a folded linen cloth sit beside an unlit lantern. Dusty window panes overlook hazy city ruins at dawn on the left, while peeling walls border a shadowed hallway on the right. Cool silver dawn light meets delicate rose hues across the sheets, framed in a slightly elevated candid wide shot.",
+    "animaCaption": "She kneels calmly beside soft pillows at the edge of a quiet apartment bed, letting her gaze drop gently toward pale blue morning rays shining softly across the sheets. Slightly parted faded apartment curtains release crisp pale blue dawn light across quiet upper walls overhead. Smooth pale linens fill bottom left beside muted cream pillows on the right. Cool morning blue softens quiet indoor shadows in a poetic vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
+      0.18,
+      0.14,
       0.82,
-      0.64
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "scuffed metal radio and lantern on crate",
+        "caption": "weathered apartment drapes parting narrowly to let pale blue dawn stream inside",
         "bbox": [
-          0.58,
-          0.7,
-          0.86,
-          0.88
-        ]
-      },
-      {
-        "caption": "dusty window overlooking hazy dawn ruins",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.56,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "folded linen cloth beside soft blanket",
+        "caption": "smooth pale cotton bed sheets washed cleanly with soft diagonal sunrise streaks",
         "bbox": [
-          0.68,
-          0.18,
-          0.84,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush muted cream pillows catching quiet blue-silver early morning shadows",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3172,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "roxy_migurdia_lingerie_whisper",
     "characterId": "roxy_migurdia",
     "title": "洛琪希 · 法杖余温与微漾水纹",
     "category": "私密内衣",
-    "action": "怀抱大号水纹木质魔杖安静坐在木床沿，蓝色麻花双马尾垂落肩前，微红着脸低头凝望床畔木纹与柔暖烛光。",
+    "action": "怀抱水纹木质魔杖安静坐在木床沿，微红着脸低头凝望床畔木纹与柔暖烛光。",
     "location": "石造公寓卧室，书桌上堆满了古老魔法典籍",
     "timeOfDay": "深夜魔术研习结束时",
     "lighting": "悬浮在空中的温和水系照明光球，散发着如水波般轻柔晃动的海蓝光晕",
-    "camera": "warm horizontal framing beside the rustic stone bedroom window toward cluttered arcane bookstacks and candlelight",
+    "camera": "竖屏暖调近景构图，旁侧石墙窗框与古老魔法典籍营造静谧氛围。",
     "mood": "老师身份与娇小体型的反差萌，害羞、认真又透着深切爱意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "拉诺亚魔法大学附近的石造公寓卧室，书桌上堆满了古老魔法典籍。怀抱大号水神级魔杖坐在木床沿，尖顶法师帽放在枕边，蓝色麻花双马尾垂在胸前，微红着脸低头，小脚趾局促地蜷起在羊毛毯上。 她微微抬眸轻语——“鲁迪……虽然我是你的师父，但偶尔……也想在你面前表现得像个普通的女孩子呢。”",
     "outfitId": "lingerie_only",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,42 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "stone scholarly apartment",
-      "late night magic study",
-      "seated on wooden bed edge",
-      "holding carved wooden staff",
-      "faint glowing water orb",
-      "blue braided twintails",
-      "shy rosy cheeks",
-      "downward gentle gaze",
-      "off-camera gaze",
-      "thick wool bedside rug",
-      "tall leather grimoire stacks",
-      "rustic wooden study desk",
-      "rolled parchment scrolls",
-      "glass ink bottles",
-      "warm flickering candlelight",
-      "rough pale stone walls",
-      "subtle blue magic shimmer",
-      "endearing cozy pause",
-      "quiet academy atmosphere",
-      "horizontal bedroom framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "stone bedroom",
+      "fantasy room",
+      "night",
+      "bed edge",
+      "sitting",
+      "holding staff",
+      "wooden staff",
+      "looking down",
+      "blush",
+      "shy",
+      "stone wall",
+      "arcane books",
+      "stacked books",
+      "wax taper",
+      "warm flame",
+      "amber glow",
+      "cool stone",
+      "wood grain",
+      "cozy",
+      "quiet",
+      "candid",
       "shallow depth of field",
-      "tactile wood and parchment",
-      "warm cool light contrast",
-      "peaceful nocturnal mood",
-      "gentle amber glow",
-      "grounded calm posture"
+      "indoors",
+      "dim lighting",
+      "mysterious"
     ],
     "negativeTokens": [
       "long ears"
     ],
-    "promptProse": "She sits quietly perched upon the sturdy wooden edge of her bed inside a cozy stone-walled scholarly apartment late at night. Both hands cradle a tall polished wooden magic staff diagonally across her lap as tiny soothing blue water ripples shimmer faintly near its orb. Her neatly braided blue twintails drape forward while her slightly flushed face tilts shyly downward, gazing off-camera at the warm wool rug. Tall uneven towers of leather-bound grimoires, glass ink bottles, and rolled parchment crowd the rustic study desk behind her. Soft amber candlelight glows gently against rough pale masonry, giving her late-night study pause an endearing, peaceful warmth.",
-    "animaCaption": "She sits calmly along the edge of a cozy wooden bed in a cramped stone-walled magic academy room at night. Holding a tall carved wooden staff gently against herself, she watches faint calming water sparks glimmer near its crystal tip. Long blue braided twintails rest softly forward while shy rosy cheeks tilt slightly downward toward the thick wool carpet. Cluttered desk stacks of ancient leather books, wax candles, and parchment scrolls fill the background alcove. Warm flickering golden light softens the pale stone walls, blending quiet magic with sweet sleepy intimacy.",
+    "promptProse": "She sits quietly along the wooden bed edge hugging a polished wooden staff close against her side, flushing faintly as she lowers her gaze toward warm taper light over the wood grain. High above her peaceful chamber, rough-cut stone walls frame muted twilight shadows rising toward dark timber ceiling beams. Near the lower left edge, stacked leather arcane tomes rest heavily atop a worn desk edge catching faint golden rim sheen. Beside the lower right corner, a glowing wax taper casts soft rippling amber warmth across smooth floor planks. Warm flickering golden flame contrasts richly against cool stone shadows in a gentle vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She sits calmly on the edge of a wooden bed holding a smooth wooden staff, looking down shyly toward warm taper glow against dark wood grain. Overhead, rough stone bedroom walls hold quiet midnight shadows beneath timber beams. Below, stacked antique leather books sit opposite a glowing cream wax taper casting warm amber light. Golden flame balances cool stone blues in a vertical candid angle with shallow depth of field. Subtle reflections glint along the carved wood grain, keeping the study bedroom cozy and mysterious.",
     "nsfwTokens": [
       "blue nightgown",
       "camisole",
@@ -85,37 +89,37 @@
     "nsfwProse": "She wears an ocean-blue double-layered sheer chiffon camisole slip with fine accordion pleats, tiny white ribbon bows, and a scalloped hem, barefoot on the wool rug.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall carved wooden staff",
+        "caption": "rough-cut stone bedroom wall lit faintly by moonlight",
         "bbox": [
-          0.14,
-          0.42,
-          0.88,
-          0.62
-        ]
-      },
-      {
-        "caption": "cluttered grimoire study desk",
-        "bbox": [
-          0.3,
+          0.01,
           0.04,
-          0.86,
-          0.32
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "flickering bedside candle",
+        "caption": "stacked antique leather arcane tomes atop wooden desk",
         "bbox": [
-          0.44,
-          0.72,
-          0.74,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glowing cream wax taper casting soft golden pool",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

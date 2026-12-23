@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_phrase_notes",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2427,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rena_liechtenauer_phrase_notes",
     "characterId": "rena_liechtenauer",
@@ -63,21 +63,21 @@
     ],
     "mossObjects": [
       {
-        "caption": "Open spiral notebook, fountain pen, and pocket dictionary on table",
+        "caption": "Open spiral notebook on table",
         "bbox": [
-          0.56,
-          0.24,
           0.86,
-          0.58
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
-        "caption": "Sunlit cafe panes overlooking morning awnings and planters",
+        "caption": "Sunlit cafe panes overlooking morning awnings",
         "bbox": [
-          0.1,
-          0.04,
-          0.6,
-          0.26
+          0.24,
+          0.01,
+          0.53,
+          0.28
         ]
       }
     ]

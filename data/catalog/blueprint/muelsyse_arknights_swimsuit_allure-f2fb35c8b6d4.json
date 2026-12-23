@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3122,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "muelsyse_arknights_swimsuit_allure",
     "characterId": "muelsyse_arknights",
-    "title": "缪尔赛思 · 泳池中央召唤水人偶的水花恶作剧",
+    "title": "缪尔赛思 · 温室水池的水花嬉戏",
     "category": "夏日海滩",
-    "action": "半身浸在温热澄澈的度假泳池中，双手在水面上轻轻一扬，数枚透明水球伴随水花腾空旋转，笑眼盈盈地泼洒向镜头",
+    "action": "半身浸在澄澈温热的温室水池中，双手轻托水面激起晶莹水球，笑眼盈盈地偏望水珠飞溅方向",
     "location": "生态温室穹顶下的热带水生植物花园无边泳池",
     "timeOfDay": "上午艳阳",
     "lighting": "透过温室玻璃穹顶的明澈阳光在清澈泳池中打出无数道跳跃的波光光网，水珠在空气中如钻石般耀眼",
-    "camera": "eye level, cowboy shot",
+    "camera": "平视宽幅横构图，人物偏右，左侧展现碧绿热带植物与明亮玻璃穹顶",
     "mood": "灵动俏皮、水波烂漫与不羁的亲近依恋",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "澄澈池水在她的掌控下欢快起伏。缪尔赛思精灵般的尖耳微动，金发被水汽浸得微贴在娇艳脸颊上，双手轻巧地一挥，池水立刻化作几只圆滚滚的小水球在半空中滴溜溜打转，猝不及防地朝你溅来几滴清凉的水珠。她歪头眨了眨绿眸，促狭地笑出声来——「哇，全中！被水精灵偷袭的感觉怎么样？莱茵生命的水质测试合格啦，接下来……要不要下来和我比比谁游得更快？」",
     "outfitId": "aquatic_dewdrop_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,24 +39,40 @@
       "greenhouse"
     ],
     "promptTokens": [
-      "wading",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
       "in water",
-      "splashing",
-      "water orb",
-      "water drop",
-      "wink",
-      "playful",
-      "wet hair",
-      "swimming pool",
+      "pool",
+      "water droplets",
+      "water ripple",
+      "splash",
       "greenhouse",
-      "sunbeams",
+      "glass dome",
+      "tropical plants",
+      "lily pad",
+      "stone edge",
       "morning",
-      "eye level",
-      "cowboy shot"
+      "sunlight",
+      "caustics",
+      "bright lighting",
+      "indoor",
+      "warm sun",
+      "cool water",
+      "looking away",
+      "happy smile",
+      "playful",
+      "reflections",
+      "botanical garden",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Muelsyse wades waist-deep through a tropical greenhouse infinity pool in her gradient cyan halter bikini trimmed with glass beads and a translucent pareo. Flicking both hands across the water to spin clear orbs and spray droplets toward the viewer, she tilts her head with a teasing wink beneath bright morning sunbeams.",
-    "animaCaption": "Waist-deep in the sunlit greenhouse pool in her shimmering cyan halter bikini, she flicks clear water orbs into the air and splashes toward the camera with a mischievous wink. Morning beams through the glass dome sparkle across every floating droplet.",
+    "promptProse": "Immersed waist-deep in the calm sunlit pool water, she cups both hands just above the surface to lift shimmering droplets into floating water spheres, smiling brightly toward the splashing arc off-frame. Wide concentric ripples expand smoothly across crystal-clear aqua water dotted with floating pale green lily pads. Lush broad tropical foliage arches gracefully along the wet carved stone rim beneath tall curved glass panes. Bright morning sunlight refracts through the soaring greenhouse dome, scattering dancing caustics across the tiles. Warm tropical sunbeams contrast with cool turquoise pool reflections in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Submerged waist-deep inside a bright conservatory pool, she gently lifts shimmering water droplets between her open palms to form floating clear spheres, smiling playfully sideways toward the splashing water. Clear aqua ripples spread past floating lily pads toward broad tropical leaves lining the stone edge. Sunlight filters down through a towering curved glass dome, casting rippling light reflections over wet stone. Warm sunbeams balance cool turquoise tones in a candid wide horizontal view with shallow depth of field.",
     "nsfwTokens": [
       "cyan bikini",
       "halterneck",
@@ -66,6 +82,41 @@
       "wet skin",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a shimmering gradient cyan sheer-layered halter bikini trimmed with dewdrop glass beads and a translucent floating pareo."
+    "nsfwProse": "She wears a shimmering gradient cyan sheer-layered halter bikini trimmed with dewdrop glass beads and a translucent floating pareo.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a broad tropical monstera leaf",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a floating pale lily pad",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a curved glass dome arch",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

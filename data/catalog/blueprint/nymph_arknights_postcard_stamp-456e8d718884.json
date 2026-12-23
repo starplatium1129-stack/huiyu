@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_postcard_stamp",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2889,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "nymph_arknights_postcard_stamp",
     "characterId": "nymph_arknights",
@@ -12,11 +12,11 @@
     "title": "妮芙 · 贴歪的邮票",
     "category": "泰拉日常",
     "description": "邮票贴得有一点歪，她盯着看了看，决定保留它。妮芙又在明信片空白处画了一朵小花。",
-    "location": "书桌旁",
-    "action": "给明信片贴邮票",
+    "location": "午后斜阳洒满纸面的原木书桌旁",
+    "action": "午后阳光里，她坐在木椅上微微俯身，指尖小心翼翼把一枚小邮票按在桌面明信片角落，神情认真略带俏皮",
     "timeOfDay": "午后",
     "lighting": "书桌侧窗日光",
-    "camera": "近景，明信片与邮票清晰",
+    "camera": "竖构图微俯平拍，温暖窗光与柔和室内阴影交融，浅景深虚化桌角",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,92 @@
       "window light",
       "close-up"
     ],
-    "promptProse": "Sitting at a cozy wooden desk, Nymph sticks out her tongue in concentration as she presses a colorful collectible bird stamp onto a postcard, deliberately tilting it at a funny, jaunty angle. Ink stamp pads, souvenir stickers, and scattered postcards surround her hands, illuminated by cheerful morning window sunshine.",
-    "animaCaption": "At the wooden desk, she pokes her tongue out in playful focus while pressing a crooked bird stamp onto a postcard. Warm afternoon side-window light falls across scattered postcards, stickers, and ink pads.",
+    "promptProse": "She leans gently forward from her wooden chair, pressing one fingertip neatly onto a small square stamp anchored to a thick postcard on the desk while looking intently downward. Overhead, a pale linen curtain stirs faintly beside clear afternoon window glass filled with bright golden sun. Along the right edge, a glazed ceramic cup holds wooden pencils upright above a small brass magnifier resting flat atop stacked envelopes. Across the lower surface, warm oak tabletop grain displays faint pencil marks alongside crisp pale paper corners. Golden window daylight balances cool dusty shadows inside a cozy candid vertical composition with shallow depth of field.",
+    "animaCaption": "A young woman sits leaning gently over a sunny wooden desk, pressing a tiny stamp onto a postcard corner with focused fingers and a playful downward gaze. High above, pale curtains sway subtly beside bright afternoon window light. To the right sits a ceramic holder full of pencils near a small brass magnifier resting on clean paper sheets. Warm oak desk grain spreads along the lower edge with sunlit highlights contrasting cool corner shadows in a candid vertical frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "desk",
-      "postcard",
-      "postage stamp",
-      "stickers",
-      "tongue out",
-      "playful",
+      "leaning forward",
+      "looking down",
       "focused",
-      "indoors",
+      "slight smile",
       "afternoon",
+      "indoors",
+      "wooden desk",
+      "postcard",
+      "stamp",
+      "stationery",
+      "pencil holder",
+      "magnifying glass",
+      "curtain",
       "window light",
-      "sunlight",
-      "slightly high angle",
-      "three-quarter view",
-      "close-up"
+      "sunbeam",
+      "wood grain",
+      "warm sunlight",
+      "cool shadows",
+      "cozy",
+      "everyday life",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "peaceful mood",
+      "natural color",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream linen curtain fluttering softly beside a sunlit window pane",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "ceramic pencil holder holding wooden colored pencils upright",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small brass magnifying glass lying flat on stacked paper",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm oak desk surface scattered with blank paper corner edges",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

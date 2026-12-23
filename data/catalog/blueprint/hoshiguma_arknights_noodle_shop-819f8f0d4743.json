@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_noodle_shop",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2986,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoshiguma_arknights_noodle_shop",
     "characterId": "hoshiguma_arknights",
@@ -76,28 +76,28 @@
       {
         "caption": "steaming ceramic noodle bowl with porcelain spoon",
         "bbox": [
-          0.6,
-          0.16,
-          0.9,
-          0.56
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "handwritten wooden menu plaques mounted on aged wall",
         "bbox": [
-          0.1,
-          0.04,
-          0.52,
-          0.26
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       },
       {
-        "caption": "glass condiment jars of chili oil and vinegar",
+        "caption": "glass condiment jars of chili oil",
         "bbox": [
-          0.64,
-          0.7,
-          0.88,
-          0.92
+          0.57,
+          0.74,
+          0.97,
+          0.99
         ]
       }
     ]

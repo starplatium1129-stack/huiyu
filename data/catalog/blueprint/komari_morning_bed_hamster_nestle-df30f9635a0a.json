@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "komari_morning_bed_hamster_nestle",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2285,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "komari_morning_bed_hamster_nestle",
     "characterId": "komari_chika",
     "outfitId": "pure_cotton_lace_camisole_nightwear",
-    "title": "小鞠知花 · 晨光棉被里的仓鼠式甜梦",
+    "title": "小鞠知花 · 晨光软被的慵懒小憩",
     "category": "私密温存",
     "description": "早晨的阳光穿透窗纱洒在白被单上。像只小仓鼠一样整个人蜷缩在你怀里的知花，小脸贴着你的锁骨，双手死死攥着你的衣襟，嘴角挂着安心甜笑，发出软绵绵的梦呓。",
-    "recommendedSize": "832x1216",
-    "location": "bright warm morning bedroom with rumpled white duvet",
-    "action": "像只小仓鼠一样整个人蜷缩在你怀里的知花，小脸贴着你的锁骨，双手死死攥着你的衣襟",
+    "recommendedSize": "1536x960",
+    "location": "晨光轻洒的温馨卧室柔软白被床榻",
+    "action": "蜷缩侧卧在蓬松温软的白色羽绒被窝中，双手轻抱软绵绵的方形靠枕贴近颊侧，睡眼惺忪望向窗帘缝隙洒入的微光。",
     "timeOfDay": "morning",
     "lighting": "radiant golden morning sunbeams pouring across white bedspread",
-    "camera": "close-up, eye level",
+    "camera": "宽幅平视侧景，暖金晨阳照亮棉织纹理，背光处透着柔和淡蓝，浅景深虚化卧室。",
     "mood": "温存与宁静",
-    "promptProse": "Washed in gentle morning sunlight through sheer bedroom curtains, Chika tucks her face peacefully against her partner's collarbone with both small hands gripping his shirt hem in a contented morning doze.",
+    "promptProse": "She curls cozily sideways among rumpled white down comforters, hugging a soft plump pillow snugly beside her cheek while gazing sleepily toward bright morning light leaking past sheer curtains. Soft cotton folds catch warm golden stripes slicing smoothly across the wide smooth cream linen mattress. Beside the low wooden headboard, quiet pale plaster walls reflect gentle dusty radiance over simple pale minimalist wooden shelving. Cool pale-blue shadows collect peacefully in the recessed corners of the unhurried bedroom. Warm sunrise gold balances crisp morning shadow tones in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "hetero",
-      "lying",
-      "hug",
-      "cuddling",
-      "closed eyes",
-      "gentle smile",
-      "bedroom",
-      "white sheets",
-      "morning",
-      "sunlight",
-      "close-up"
+      "morning bedroom",
+      "white duvet",
+      "soft pillow",
+      "curled sideways",
+      "hugging pillow",
+      "sleepy expression",
+      "off-camera gaze",
+      "looking sideways",
+      "sheer curtains",
+      "golden sunbeams",
+      "rumpled linen",
+      "wooden headboard",
+      "plaster wall",
+      "bedside lamp",
+      "morning light",
+      "warm cool contrast",
+      "cool blue shadow",
+      "cozy nest",
+      "peaceful waking",
+      "airy room",
+      "soft fabrics",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "serene morning",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "Curled snugly like a sleepy hamster against her partner's collarbone across the sunlit white bedsheets, she clutches his shirt fabric with both hands and smiles serenely in her pastel-pink lace-trimmed cotton camisole and soft lounge shorts.",
+    "animaCaption": "She nestles sideways into a fluffy white duvet, holding a soft plush pillow closely beside her cheek with drowsy eyes turned toward golden sunlight drifting through sheer drapes. Delicate morning rays trace crisp highlights over crinkled linen sheets and warm pale headboard grain. Quiet cream bedroom walls and simple wooden bedside trim retreat into gentle blurred depth. Warm sunrise illumination contrasts cool morning blues inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +68,41 @@
       "bare shoulders",
       "bare legs"
     ],
-    "nsfwProse": "She wears a delicate pastel-pink cotton camisole with thin spaghetti straps and scalloped lace trim over matching soft lounge shorts beneath the rumpled white sheets."
+    "nsfwProse": "She wears a delicate pastel-pink cotton camisole with thin spaghetti straps and scalloped lace trim over matching soft lounge shorts beneath the rumpled white sheets.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a small ceramic bedside table lamp shaded in soft woven linen",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "an analog round wooden alarm clock ticking calmly on the nightstand",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sheer white curtain rod filtering bright morning sunbeams overhead",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

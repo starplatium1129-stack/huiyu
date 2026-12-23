@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_briefing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 866,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "微微俯身单手撑在玻璃战术桌边，低头滑控悬浮的全息建筑任务简报",
     "adult": false,
@@ -68,35 +68,35 @@
     "animaCaption": "Leaning forward with one hand braced on a glass tactical table inside a dim operations room, she looks down calmly while manipulating a glowing cyan holographic blueprint with her other hand. An encrypted tablet, compact tactical headset, stainless tumbler, security keycards, and folded checklist sit along the smooth tabletop. Floating blue wireframe floorplans brighten the left side of the desk while multi-screen monitors and dark steel gear lockers fill the shadowed right wall. Cool cyan holographic light highlights her fingers against dim metallic surfaces, framed from a slightly elevated three-quarter candid wide angle.",
     "mossCharacterBox": [
       0.09,
-      0.5,
+      0.46,
       0.98,
-      0.92
+      0.78
     ],
     "mossObjects": [
       {
         "caption": "Glowing translucent cyan 3D holographic building wireframe blueprint floating above a sleek glass tactical table.",
         "bbox": [
-          0.36,
-          0.08,
-          0.86,
-          0.52
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Encrypted rugged tablet, tactical headset, stainless tumbler, and plastic security keycards on the table corner.",
+        "caption": "Encrypted rugged tablet on the table corner.",
         "bbox": [
-          0.68,
-          0.04,
-          0.96,
-          0.36
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
-        "caption": "Wall of softly glowing tactical data monitors and dark steel equipment lockers on the right.",
+        "caption": "Wall of softly glowing tactical data monitors on the right.",
         "bbox": [
-          0.1,
-          0.78,
-          0.7,
+          0.03,
+          0.8,
+          0.49,
           0.99
         ]
       }

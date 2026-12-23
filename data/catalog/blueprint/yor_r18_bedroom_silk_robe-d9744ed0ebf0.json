@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_bedroom_silk_robe",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 817,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yor_r18_bedroom_silk_robe",
     "title": "约尔·福杰 · 夜色床畔微光",
@@ -17,7 +17,7 @@
     "action": "放松斜坐在床沿软垫与薄被之间，一手轻托床头木柜上的温热陶瓷杯，偏头安静望向微暗的百叶窗外",
     "timeOfDay": "night",
     "lighting": "床头布艺台灯洒下柔和暖琥珀微光，与窗缝透入的清冷月蓝色调在墙面形成静谧层次",
-    "camera": "略微抬高的斜侧广角，自然带出床铺纹理、床头小桌与安静私密的夜间空间",
+    "camera": "竖屏居中低光暖拍，百叶窗微光与床头陶瓷杯营造温柔夜意",
     "mood": "放松、柔谧、卸下一整天疲惫后的温暖夜晚",
     "sceneTags": [
       "bedroom",
@@ -29,37 +29,42 @@
       "night",
       "soft_glow"
     ],
-    "promptProse": "She sits relaxed against the corner of a made bed, resting one hand near a warm ceramic mug on the wooden nightstand while looking away toward the curtained bedroom window. Across the mattress drape a folded linen cloth, two plush pillows with subtle creases, and a warm throw blanket pooled near her feet. Details include a small glass water carafe, an open paperback resting face-down on the wood, and faint warm reflections gleaming on the brass lamp base. To the left, heavy sheer curtains sway beside shadowed wall framing; to the right, a quiet walnut wardrobe sits dimly in warm dusk tone; behind, a subtle framed landscape print hangs above the headboard. Warm amber bedside lamplight contrasts against cool moonlight edging the window slats as gentle night air shifts the curtain hem, in a selevated three-quarter wide shot.",
+    "promptProse": "She sits relaxed diagonally along the soft bed edge resting one hand lightly against a warm ceramic cup perched on the wooden nightstand, head turned peacefully toward darkened slatted blinds. High above, horizontal window louvers filter faint cool moonlight gently across smooth cream plaster walls soaked in dim golden lamp haze. Quiet domestic privacy envelops both sides cleanly without clutter. Along the lower edge, soft ivory bedding folds meet smooth dark walnut wood grain warming subtly under amber bedside radiance. Cozy golden lamplight contrasts softly against cool nocturnal window tones in a serene vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
-      "looking away at window",
-      "hand near ceramic mug",
-      "warm bedside lamp",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "master bedroom",
+      "late night",
+      "bed edge",
+      "ivory bedding",
+      "ceramic cup",
       "wooden nightstand",
-      "folded linen cloth",
-      "plush pillows",
-      "soft throw blanket",
-      "glass water carafe",
-      "open paperback book",
-      "brass lamp base",
-      "sheer window curtains",
-      "walnut wooden wardrobe",
-      "framed landscape print",
-      "quiet bedroom interior",
-      "wooden headboard",
-      "amber lamplight",
-      "cool moonlight slats",
-      "warm cool contrast",
-      "swaying curtain hem",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
+      "window blinds",
+      "cream wall",
+      "bedside glow",
+      "dark headboard",
+      "sitting sideways",
+      "touching cup",
+      "looking away",
+      "gentle calm",
+      "warm amber light",
+      "cool night blue",
       "shallow depth of field",
-      "peaceful night mood",
-      "soft fabric textures",
-      "photo background"
+      "intimate serenity",
+      "quiet home",
+      "soft shadow",
+      "candid framing",
+      "wood grain",
+      "restful mood",
+      "peaceful night",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
@@ -68,39 +73,39 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "She sits relaxed along the edge of a quiet bed, hand resting near a warm ceramic mug while gazing toward the curtained window. A folded linen cloth, creased pillows, and a soft throw blanket rest across the mattress. A glass carafe, a face-down book, and a brass lamp base fill the nightstand. Sheer curtains stir left, a walnut wardrobe sits in shade right, and a framed print hangs behind. Amber lamplight meets cool moonlight edges in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests comfortably on the side of a soft bed inside a quiet master bedroom late at night, one hand steadying a warm ceramic cup on the wooden nightstand while glancing peacefully toward dim window blinds. Slatted wooden louvers cast soft night stripes faintly across pale plaster above. Gentle ivory bedding and dark nightstand wood ground the lower margin cleanly. Warm amber glow balances cool nocturnal shadows in a tranquil vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "bedside lamp on nightstand",
+        "caption": "slatted wooden bedroom blinds filtering dim midnight street shadow",
         "bbox": [
-          0.22,
-          0.66,
-          0.64,
-          0.88
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glass water carafe and mug",
+        "caption": "wooden nightstand edge holding a warm ceramic bedside cup",
         "bbox": [
-          0.54,
-          0.56,
-          0.72,
-          0.7
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "swaying sheer bedroom curtains",
+        "caption": "soft ivory bedding folds nestled gently against dark headboard",
         "bbox": [
-          0.1,
-          0.08,
-          0.78,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

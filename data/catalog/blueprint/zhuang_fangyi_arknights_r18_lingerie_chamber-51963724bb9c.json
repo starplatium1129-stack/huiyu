@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_lingerie_chamber",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 765,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_lingerie_chamber",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,9 +16,9 @@
     "mood": "羞涩魅惑",
     "lighting": "罗帷内暖黄宫灯与柔和烛光",
     "timeOfDay": "夜晚",
-    "camera": "Soft horizontal composition framed through sheer layered drapes, warm lantern glow washing gently over carved wood.",
+    "camera": "竖屏柔和构图，透过层叠轻纱垂幔捕捉暖灯照亮的雕花木榻",
     "outfitId": "lingerie_silk_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "canopy_bed",
@@ -35,31 +35,35 @@
       "1girl",
       "solo",
       "reclining",
-      "carved daybed",
-      "silk drapes",
-      "bolster pillow",
-      "jade teacup",
-      "blushing cheeks",
+      "holding teacup",
+      "jade cup",
+      "blushing",
       "looking away",
-      "lattice window",
-      "bamboo shadows",
-      "brass incense burner",
-      "rising smoke",
-      "amber lantern",
-      "traditional chamber",
-      "warm interior",
-      "cool night outside",
+      "gentle",
       "indoor",
-      "night",
-      "serene mood",
-      "poetic atmosphere",
-      "layered framing",
-      "soft focus",
-      "carved wood",
-      "elegant composition",
-      "warm shadows"
+      "private chamber",
+      "daybed",
+      "evening",
+      "sheer drapes",
+      "gauze curtains",
+      "carved rosewood",
+      "bamboo shadow",
+      "warm lantern",
+      "amber wash",
+      "soft pillows",
+      "eastern aesthetic",
+      "intimate",
+      "refined",
+      "quiet",
+      "serene",
+      "elegant",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She reclines gracefully against embroidered bolsters on an intricately carved wooden daybed inside a tranquil private chamber veiled by flowing silk drapes. One hand rests delicately beside a warm jade teacup placed on a low tray while she turns her slightly flushed face toward the shadowed lattice window outside. Outside, slender bamboo stalks sway softly in the cool night breeze, casting delicate ink-like silhouettes across the translucent paper panes. A dim brass incense burner sends a pale thread of fragrant smoke drifting lazily past the layered curtains. Muted amber lantern light wraps the carved headrest and polished floor in serene, poetic intimacy.",
+    "promptProse": "She leans gently halfway back across soft cushions upon a carved rosewood daybed, lifting a translucent pale jade teacup lightly in one hand while blushing softly and whispering toward swaying bamboo shadows beyond sheer gauze drapes. High above, flowing translucent curtains soften muted golden lantern light pouring peacefully across the ornate private sanctuary. At the lower left, delicate pale jade ceramic catches gentle amber luminescence shimmering calmly against quiet wood shadows. At the lower right, sculpted dark timber lattice edges frame lush soft bedding glowing quietly in evening calm. Warm honeyed lantern radiance blends softly with cool twilight shadows in a refined vertical candid perspective with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -71,39 +75,39 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Inside a serene traditional chamber draped with sheer hanging curtains, she rests half-reclined against plush bolsters atop a carved wooden daybed. Her fingers rest gently near a small jade teacup as she turns her softly flushed profile toward the moonlit bamboo shadows along the lattice window. Amber lantern glow filters through translucent fabric, illuminating fine wood carvings and wisps of pale incense smoke rising from a brass burner. Cool nocturnal blues press softly against the outer panes in balanced contrast with the warm room interior. Poetic quiet elegance, layered depth, atmospheric eastern interior, gentle painterly lighting.",
+    "animaCaption": "She reclines gracefully amid soft pillows on a carved rosewood daybed, holding a pale jade teacup delicately while glancing softly with slightly blushing cheeks toward bamboo silhouettes beyond sheer gauze curtains. Layered translucent drapes glow gently under warm lantern wash high overhead. The pale jade cup anchors bottom left beside carved dark wood framing on the right. Warm golden lamplight softens quiet evening shadows in an intimate vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "translucent flowing curtains framing the carved wooden daybed",
+        "caption": "sheer layered pale gauze chamber drapes glowing softly with warm lantern wash",
         "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.86,
-          0.26
-        ]
-      },
-      {
-        "caption": "lattice window silhouetted with swaying bamboo stalks",
-        "bbox": [
-          0.08,
-          0.66,
-          0.58,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "small jade teacup beside a brass incense burner",
+        "caption": "a translucent pale jade teacup cradled lightly near warm carved armrests",
         "bbox": [
-          0.62,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "intricately carved dark rosewood daybed rails cushioned with soft pale pillows",
+        "bbox": [
+          0.83,
           0.52,
-          0.84,
-          0.74
+          0.99,
+          0.97
         ]
       }
     ]

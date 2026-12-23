@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_silk_slip_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 769,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "administrator_arknights_r18_silk_slip_night",
     "characterId": "administrator_arknights",
@@ -16,9 +16,9 @@
     "mood": "私密、沉静、微醺般的深夜松弛感",
     "lighting": "暖色床头壁灯与舷窗外冷青色星港微光交织，形成柔和明暗过渡",
     "timeOfDay": "夜晚",
-    "camera": "微俯角四分之三侧景广角构图，浅景深自然虚化前景金属边框",
+    "camera": "竖构图微侧俯拍，串连弧形木质天花板、舷窗夜色与床畔器皿层次",
     "outfitId": "silk_nightgown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -33,35 +33,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "reclining on bed",
-      "looking down",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "private cabin",
+      "nighttime",
+      "curved wood wall",
+      "panoramic window",
+      "reclining",
+      "edge of bed",
+      "fingertips on sheet",
       "off-camera gaze",
-      "platform bed",
-      "stacked pillows",
-      "folded linen blanket",
-      "ceramic mug",
-      "brushed-brass lamp",
-      "recessed control panel",
+      "walnut paneling",
+      "linear strip light",
+      "indigo night sky",
+      "horizon bokeh",
+      "cream bedding",
+      "folded sheet",
       "glass carafe",
-      "crumpled napkin",
-      "timepiece tray",
-      "wood-paneled wall",
-      "panoramic viewport",
-      "orbital lights",
-      "darkened corridor",
-      "amber lamplight",
-      "cool blue window light",
-      "lighting contrast",
-      "floating dust motes",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid framing",
-      "night cabin interior",
-      "quiet atmosphere"
+      "wooden shelf",
+      "warm cabin light",
+      "cool moonlight",
+      "quiet serenity",
+      "minimal luxury",
+      "shallow depth of field",
+      "candid vertical",
+      "soft shadows",
+      "wood grain texture",
+      "calm atmosphere",
+      "warm-cool contrast",
+      "intimate space",
+      "nocturnal hush",
+      "cinematic interior"
     ],
-    "promptProse": "She reclines against stacked pillows along the edge of the wide platform bed, turning her gaze downward toward a warm ceramic mug resting near her hand. A recessed control panel glows softly beside a folded linen blanket and a brushed-brass reading lamp on the low bedside shelf. A half-open glass carafe, a crumpled paper napkin, and a small glass tray holding a timepiece add lived-in evening clutter. On the left, curved wood-paneled cabinetry leads toward a darkened corridor, while on the right a panoramic viewport overlooks distant orbital lights in the background. Amber bedside lamps clash gently with cool blue window light as faint dust drifts through the air, captured from a slightly elevated three-quarter wide-angle view.",
+    "promptProse": "She reclines gently against the padded edge of a wide berth, fingertips pressed lightly into soft folded bedding while her gaze rests quietly toward distant window glow. Overhead, curved walnut wood paneling arches softly across the upper cabin with a recessed warm filament strip illuminating fine wood grain. Beside her, a tall panoramic cabin window reveals deep indigo night skies dotted with blurred amber horizon lights far below. Along the bottom foreground, smooth cream bedding folds meet a slender timber shelf holding a clear glass carafe catching pale rim light. Warm amber cabin wood contrasts smoothly with cool midnight window blue in a vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -73,39 +78,39 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She reclines against pillows along the platform bed, looking down at a warm ceramic mug near her hand. A glowing recessed panel sits beside a folded linen blanket and a brushed-brass lamp on the bedside shelf. A glass carafe, a crumpled napkin, and a small timepiece tray scatter realistic clutter across the surface. Curved wood cabinetry occupies the left, while a panoramic viewport opens to distant orbital lights on the right background. Warm amber lamplight meets cool blue window glow with drifting dust motes in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "A peaceful midnight vertical portrait places her reclining lightly against the edge of a private cabin berth, fingertips resting on softly creased bedding. Her gaze drifts quietly off-camera toward faint city shimmer outside the tall panoramic window. Above her, curved walnut cabin paneling glows softly under a hidden linear warm light strip against night shadows. Pale folded bedding and a clear glass water carafe on the smooth timber shelf anchor the lower frame in gentle warm-cool shallow focus.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ceramic mug and brushed-brass lamp on bedside shelf",
+        "caption": "curved walnut cabin ceiling panel inlaid with dim warm light strip",
         "bbox": [
-          0.54,
-          0.68,
-          0.84,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "curved wood-paneled cabinetry on the left wall",
+        "caption": "crisp pleated cream bed sheet corner catching faint moonlight",
         "bbox": [
-          0.12,
-          0.02,
-          0.88,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "panoramic viewport showing distant orbital lights",
+        "caption": "round glass bedside carafe resting on a built-in wooden shelf",
         "bbox": [
-          0.08,
-          0.66,
-          0.48,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

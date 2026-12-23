@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_hollow_archive_riddle",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19142,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "remielle_dan_hollow_archive_riddle",
     "characterId": "remielle_dan",
@@ -84,28 +84,28 @@
       {
         "caption": "translucent holographic celestial astrolabe rotating softly above brass rings",
         "bbox": [
-          0.12,
-          0.56,
-          0.46,
-          0.88
+          0.03,
+          0.64,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "inlaid stone chess board beside rolled parchment scrolls sealed with red wax",
         "bbox": [
-          0.6,
-          0.34,
-          0.88,
-          0.68
+          0.51,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "soaring arched stone window framing dusty violet evening light across marble pillar",
         "bbox": [
-          0.06,
-          0.04,
-          0.72,
-          0.26
+          0.03,
+          0.01,
+          0.49,
+          0.24
         ]
       }
     ]

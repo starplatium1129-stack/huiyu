@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3469,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kuroneko_swimsuit_allure",
     "characterId": "kuroneko",
@@ -79,28 +79,28 @@
       {
         "caption": "towering dark hexagonal basalt cliff columns framing cove",
         "bbox": [
-          0.02,
-          0.02,
-          0.68,
-          0.34
+          0.24,
+          0.01,
+          0.6,
+          0.32
         ]
       },
       {
         "caption": "flat jagged volcanic rock ledge overlooking moonlit sea",
         "bbox": [
-          0.56,
-          0.14,
-          0.96,
-          0.78
+          0.62,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "foaming silver ocean ripples reflecting pale midnight sky",
         "bbox": [
-          0.46,
           0.62,
-          0.96,
-          0.98
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

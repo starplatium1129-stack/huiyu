@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3302,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "cc_code_geass_swimsuit_allure",
     "characterId": "cc_code_geass",
@@ -85,28 +85,28 @@
       {
         "caption": "rugged limestone cave walls curving into shade",
         "bbox": [
-          0.02,
-          0.02,
-          0.9,
-          0.28
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
-        "caption": "sunlit turquoise surf and distant rocky islets",
+        "caption": "sunlit turquoise surf",
         "bbox": [
-          0.16,
-          0.64,
-          0.78,
-          0.98
+          0.18,
+          0.7,
+          0.56,
+          0.99
         ]
       },
       {
-        "caption": "a frosted pitcher and ceramic plate on a woven mat",
+        "caption": "a frosted pitcher",
         "bbox": [
-          0.62,
-          0.44,
-          0.9,
-          0.68
+          0.58,
+          0.7,
+          0.97,
+          0.99
         ]
       }
     ]

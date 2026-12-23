@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "elaina_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3219,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "elaina_lingerie_whisper",
     "characterId": "elaina",
-    "title": "伊雷娜 · 日记本前的自恋傻笑",
+    "title": "伊雷娜 · 日记本前的得意微笑",
     "category": "私密内衣",
-    "action": "趴在旅馆小书桌前，一手托腮一手转着羽毛笔，看着日记本上自己今天的美照忍不住笑出声，紫眸明亮狡黠",
-    "location": "异国旅社阁楼小套房木质书桌前",
+    "action": "俯趴在温馨小木桌旁，一手托腮支撑下颌，另一手轻执洁白羽毛笔轻点打开的空白日记本页边，嘴角扬起狡黠得意的笑意",
+    "location": "异国旅社阁楼小套房木书桌前",
     "timeOfDay": "深夜",
     "lighting": "桌上一盏铜油灯投射出温暖跳跃的金黄火苗，映照着灰白长发与薰衣草紫真丝吊带裙",
-    "camera": "活泼逗趣的侧面特写，生动捕捉灰之魔女标志性的极度自恋与少女心",
+    "camera": "竖幅贴近温暖视角，暖橙小桌灯与阁楼斜窗清蓝夜色对照，浅景深虚化",
     "mood": "自恋机灵、俏皮活泼、无拘无束的旅人日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "周游世界途中的某座边境小镇旅馆。灰之魔女伊雷娜换上一件剪裁轻盈的薰衣草紫真丝吊带睡裙，胸前缀着她标志性的魔女帽蝴蝶结。她趴在老旧的书桌前，一手撑着下巴，另一手得意地翻看着今天旅行日记里夹着的自画像，嘴里忍不住发出傻笑——「唔呼呼……这位在月光下美得像精灵一样的美少女究竟是谁呢？没错，就是我伊雷娜！……哎呀，你什么时候站在那里的？！不、不准偷看我的旅行日记啦！」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,29 +37,81 @@
       "witch_traveler"
     ],
     "promptTokens": [
-      "inn room",
-      "wooden desk",
-      "sitting",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "leaning forward",
-      "chin on hand",
-      "open book",
-      "quill pen",
-      "smug",
-      "giggling",
-      "night",
-      "oil lamp",
-      "warm lamp light",
-      "from side",
-      "upper body"
+      "hand under chin",
+      "smug smile",
+      "off-frame gaze",
+      "feather quill",
+      "open diary",
+      "blank pages",
+      "attic desk",
+      "timber beams",
+      "brass desk lamp",
+      "glass inkwell",
+      "midnight",
+      "warm amber glow",
+      "cool slate shadows",
+      "warm-cool contrast",
+      "cozy room",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "playful mood",
+      "wood grain",
+      "traveler vibe",
+      "soft glow",
+      "detailed hands",
+      "peaceful night",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Elaina admiring her own travel diary by the light of a brass oil lamp in a quaint traveler's inn. Clothed in a charming lavender-purple silk slip dress adorned with whimsical lace and a witch-hat ribbon accent, she rests her cheek upon her hand while spinning a feather quill. Giggling with unabashed self-admiration at her adventures, her amethyst eyes shine with brilliant wanderlust.",
-    "animaCaption": "Leaning over the wooden inn desk in a lacy lavender silk slip, she rests her chin on one hand and twirls a quill while giggling smugly over her travel diary. Warm brass oil-lamp light glows across her shoulders.",
+    "promptProse": "She lounges cheerfully forward at the compact wooden desk, propping her chin on one palm while poised fingertips twirl a fluffy white feather quill gently over an open blank diary with a smug sideward smile. Overhead, slanted dark timber attic rafters slope gently above hushed midnight shadows tinted softly slate-blue. At the lower left, a small brass desk lamp casts a cozy golden pool directly across smooth honey wood grain. At the lower right, a rounded glass inkwell gleams softly beside the open blank page edges free of any clutter. Warm amber lamp radiance balances crisp cool twilight spilling down from an unseen skylight, framed vertically with candid shallow depth of field.",
+    "animaCaption": "She leans playfully across a small wooden attic desk late at night, resting her chin in one palm while turning a crisp white feather quill over an open blank diary with a cheeky off-frame smile. Slanted timber ceiling beams rise overhead in cool midnight shadow. Below left, a brass desk lamp shines warmly; below right, a round glass inkwell catches amber glints. Golden light meets cool skylight tones in vertical candid framing with shallow depth of field and softly blurred background details.",
     "nsfwTokens": [
       "lavender silk slip",
       "lace trim",
       "bare shoulders"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "slanted dark timber attic ceiling beams in shadow",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small brass desk lamp casting golden amber pool",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round glass inkwell resting neatly beside paper",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

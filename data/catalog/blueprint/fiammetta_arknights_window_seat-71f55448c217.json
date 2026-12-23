@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_window_seat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2983,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fiammetta_arknights_window_seat",
     "characterId": "fiammetta_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在夕阳靠窗座位双手捧杯，侧颜望向窗外晚霞",
     "timeOfDay": "傍晚",
     "lighting": "warm sunset amber streaming through window against cool shaded cafe interior",
-    "camera": "slightly angled side three-quarter candid wide shot, shallow depth of field",
+    "camera": "竖构图平视斜拍，人物坐于中景靠窗座位，上方木格窗与晚霞留白，左右绿植与桌角收边",
     "mood": "calm, golden, reflective",
     "sceneTags": [
       "sitting",
@@ -28,40 +28,44 @@
       "sunset light",
       "medium close-up"
     ],
-    "promptProse": "Sitting quietly on a curved cushioned chair beside a tall cafe window, she cradles a warm ceramic mug with both hands and gazes sideways out toward the glowing sunset clouds. A small matte saucer, a glass tumbler of amber iced water, and a folded linen cloth rest smoothly on the sunlit walnut tabletop. A tiny silver spoon, a brown sugar packet, and faint circular cup rings sit casually near the window sill. Sheer pale curtains billow faintly along the left window frame, bookshelves and green potted ferns fill the right wall, and glowing amber rooftops fade into the dusk background. Rich golden-orange sunset rays slash across cool muted interior shadows while delicate steam wisps curl from the mug, captured in a slightly angled three-quarter candid wide shot.",
-    "animaCaption": "She sits on a cushioned cafe chair beside a tall window, cradling a ceramic mug in both hands while gazing sideways at sunset clouds. On the sunlit walnut table sit a matte saucer, a glass of water, and a folded linen cloth. A small silver spoon, a sugar packet, and faint cup rings mark the wooden edge near the sill. Sheer curtains sway along the left glass, bookshelves and potted ferns line the right wall, and warm rooftops glow faintly beyond. Orange sunset beams cut through cool shadowed interiors as thin steam lifts in a slightly angled three-quarter candid wide shot.",
+    "promptProse": "She sits calmly at a cozy window booth holding a warm ceramic coffee cup securely with both palms, turning her face quietly in profile toward glowing sunset clouds beyond the glass. Above her, tall matte-black window mullions frame soft apricot and violet evening sky melting over blurred rooftop silhouettes. On either side, trailing potted ivy vines softly frame warm wood paneling opposite delicate hanging pendant lamp reflections. Below, smooth dark-walnut tabletop catches gentle golden glare beside a small ceramic saucer resting steadily flat. Warm golden sunset light contrasts smoothly against cool indigo dusk shadows in a candid vertical eye-level angle with shallow depth of field.",
+    "animaCaption": "A serene young woman sits in a cafe window seat at sunset, cupping a warm ceramic mug firmly with both hands while turning her face in profile toward the glowing evening sky. Tall dark mullions frame apricot clouds overhead. Trailing green ivy and warm wood trim flank both sides above a dark walnut table and saucer below. Warm golden sunset light contrasts gently with cool dusk shadows in a candid vertical eye-level angle with shallow bokeh.",
     "promptTokens": [
-      "sitting by window",
-      "cupping mug",
-      "looking out window",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding mug",
+      "cupping hands",
+      "profile view",
+      "looking away",
       "off-camera gaze",
-      "side profile",
-      "ceramic coffee mug",
-      "rising steam",
-      "matte saucer",
-      "glass water tumbler",
-      "folded linen cloth",
+      "calm expression",
+      "cafe",
+      "window seat",
+      "ceramic mug",
+      "coffee cup",
+      "tall window",
+      "sunset",
+      "evening sky",
+      "apricot cloud",
+      "potted ivy",
+      "wood paneling",
       "walnut table",
-      "silver spoon",
-      "sugar packet",
-      "sheer curtains",
-      "tall cafe window",
-      "wooden bookshelves",
-      "potted ferns",
-      "sunset clouds",
-      "amber rooftops",
-      "golden hour rays",
-      "cool interior shadows",
-      "curtain motion",
-      "cozy cafe",
-      "slightly angled view",
-      "three-quarter view",
-      "candid wide shot",
+      "ceramic saucer",
+      "warm sunset light",
+      "cool dusk shadow",
+      "warm-cool contrast",
+      "eye-level angle",
+      "candid angle",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -69,37 +73,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.36,
-      0.9,
-      0.72
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall cafe window with sheer curtains glowing in golden sunset",
+        "caption": "dark metal window mullion framing soft apricot-violet sunset sky",
         "bbox": [
-          0.05,
-          0.02,
-          0.76,
-          0.32
-        ]
-      },
-      {
-        "caption": "glass tumbler, matte saucer, and linen cloth on walnut table",
-        "bbox": [
-          0.6,
-          0.16,
-          0.88,
-          0.44
-        ]
-      },
-      {
-        "caption": "wooden bookshelf with potted green ferns along right wall",
-        "bbox": [
-          0.1,
-          0.74,
-          0.68,
+          0.01,
+          0.03,
+          0.26,
           0.97
+        ]
+      },
+      {
+        "caption": "trailing green potted ivy hanging softly along warm wooden trim",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "blurred glowing glass pendant lamp suspended quietly above wood booth",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth dark walnut cafe tabletop gleaming beneath small ceramic saucer",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

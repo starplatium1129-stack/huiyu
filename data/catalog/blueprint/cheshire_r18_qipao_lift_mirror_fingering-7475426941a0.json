@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_qipao_lift_mirror_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1100,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cheshire_r18_qipao_lift_mirror_fingering",
     "title": "柴郡 · 雕花落地镜前的夜色柔光",
@@ -19,7 +19,7 @@
     "action": "单膝轻倚雕花软凳微仰头望向古铜落地镜，指尖轻抚镜框雕花，唇角扬起灵动娇俏浅笑",
     "timeOfDay": "夜间",
     "lighting": "镜前两侧复古壁灯映射的柔和香槟金色光晕",
-    "camera": "Refined vertical-framed parlor corner anchored by antique carved mirror",
+    "camera": "竖构图低角度侧拍，拉升古铜镜框与柔和夜灯层次",
     "mood": "极乐沉沦",
     "sceneTags": [
       "masturbation",
@@ -31,79 +31,80 @@
       "fake_hair_ornament",
       "heavy_blush"
     ],
-    "promptProse": "Inside an opulent vintage parlor bedroom at night, she perches playfully on a tufted velvet footstool positioned before a towering gilded floor mirror. With one fingertip tracing delicately along the ornate floral carving of the brass frame, she gazes sideways into the warm shadowed reflection with a bright, mischievous smile. Flickering taper candles perched on nearby marble mantels scatter glistening champagne sparks across deep mahogany paneling and dark patterned rugs. Heavy silk wall drapes frame faint blue moonlight filtering softly from a recessed bay window across the quiet suite. Layered reflections and hushed golden warmth blend effortless whimsy with an intimate, storied parlor elegance.",
+    "promptProse": "She rests one knee delicately on a carved upholstered footstool beside a grand antique floor mirror, tilting her chin upward with a lively gentle smile while her fingertips brush softly against the sculpted bronze mirror frame. Overhead, the arched bronze crest of the tall framed mirror glass reaches upward beneath a warm softly glowing sconce on damask wallpaper. Delicate carved scrollwork trails vertically down the reflective glass border in muted amber highlights. Below the footstool cushion, gilded curved wooden stool legs stand squarely atop a woven muted medallion rug. Warm brass candlelight tones balance cool shadowy mirror reflections at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "perched",
-      "velvet footstool",
-      "touching frame",
-      "playful smile",
-      "mischievous expression",
-      "looking aside",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "one knee on stool",
+      "carved footstool",
+      "touching mirror frame",
+      "looking up",
       "off-camera gaze",
-      "gilded floor mirror",
-      "carved brass frame",
-      "vintage parlor",
-      "candlelight",
-      "taper candles",
-      "mahogany paneling",
-      "patterned rug",
-      "silk drapes",
-      "bay window",
-      "moonlight",
-      "night",
-      "champagne glow",
-      "warm reflections",
-      "intimate mood",
-      "horizontal framing",
+      "gentle smile",
+      "antique mirror",
+      "bronze crest",
+      "carved scrollwork",
+      "wall sconce",
+      "damask wallpaper",
+      "nighttime glow",
+      "gilded stool legs",
+      "medallion rug",
+      "warm brass light",
+      "cool mirror shadow",
       "shallow depth of field",
-      "fantasy interior",
-      "ornate textures",
-      "deep shadows",
-      "charming elegance"
+      "candid portrait",
+      "low angle",
+      "playful mood",
+      "classic elegance",
+      "ornate details",
+      "soft lighting",
+      "clean framing",
+      "rich textures"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She perches playfully along a plush velvet footstool beside a tall ornate gilded floor mirror inside a quiet vintage bedroom at night. Resting one delicate fingertip against the carved brass mirror frame, she glances sideways into the dusky glass with an affectionate, mischievous grin. Warm candlelight from nearby marble sconces shimmers over dark walnut wall paneling, velvet drapes, and patterned woven carpets. Pale blue moonlight touches the far window edge softly, anchoring the intimate gold reflections in rich evening contrast. Ornate textures and cozy candlelit haze lend the chamber a charming, atmospheric theatrical grace.",
+    "animaCaption": "Resting one knee lightly on a carved upholstered stool, she leans slightly toward an antique bronze floor mirror, fingers grazing the ornate frame with a soft bright smile aimed at the glass. Overhead, the tall arched mirror crown meets warm sconce light against pale wallpaper. Below, gilded curved stool legs rest securely on a woven medallion rug. Warm amber highlights contrast with cool reflective glass tones in a candid vertical portrait frame with softly blurred background depth and crisp tonal balance.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall gilded carved floor mirror reflecting candlelight",
+        "caption": "arched antique bronze mirror crest glowing beneath a warm wall sconce",
         "bbox": [
-          0.02,
-          0.62,
-          0.94,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "tufted velvet footstool beside patterned rug",
+        "caption": "curved gilded wooden footstool leg resting on a woven floor rug",
         "bbox": [
-          0.64,
-          0.22,
-          0.96,
-          0.62
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "candlelit marble sconce on dark walnut wall",
+        "caption": "muted medallion rug corner lying flat over dark timber planks",
         "bbox": [
-          0.1,
-          0.08,
-          0.46,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

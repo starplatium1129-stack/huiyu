@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruna_hallway_accidental_trip",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1764,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "haruna_hallway_accidental_trip",
-    "title": "西连寺春菜 · 学园楼梯转角的神摔失重跌坐",
+    "title": "西连寺春菜 · 转角失衡的慌忙跌坐",
     "characterId": "sairenji_haruna",
     "outfitId": "sainan_uniform",
     "category": "经典意外",
-    "action": "楼梯转角失衡跌坐，双手撑在木地板上，课本作业散落一地，满脸通红羞愤泪目",
-    "camera": "three-quarter view, floor-level perspective, focus on blushing face and tumbled posture",
+    "action": "不小心失衡跌坐在光洁木质地板上，双手慌忙撑在身后稳住重心，脸颊通红羞赧地望向散落一旁的合拢课本",
+    "camera": "竖幅贴近自然抓拍，午后明亮夕阳与走廊清冷蓝影交织，浅景深虚化",
     "lighting": "走廊高窗洒入的明亮午后阳光与光滑木质地板上的漫反射",
-    "location": "彩南高校教学楼二楼转角走廊木质地板",
+    "location": "彩南高校教学楼二楼木地板转角",
     "mood": "慌乱羞涩",
     "timeOfDay": "下午",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "school_hallway",
       "stairs",
@@ -34,29 +34,89 @@
     ],
     "description": "彩南高校转角楼梯口，春菜不慎踩空，跌坐在明亮的木地板上。她双手撑住身前地面稳住身体，课本和讲义散落在身旁。午后的阳光从高窗洒进走廊，她抬头望向画外赶来的梨斗，脸颊通红，眼里还带着慌乱的泪光。",
     "promptTokens": [
-      "school hallway",
-      "wooden floor",
-      "staircase",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "sitting on floor",
-      "hands on ground",
-      "scattered books",
-      "scattered papers",
-      "short hair",
-      "two hair clips",
-      "heavy blush",
-      "tears in eyes",
+      "hands bracing",
+      "flushed cheeks",
       "embarrassed",
-      "window light",
-      "looking up",
-      "afternoon light"
+      "off-frame gaze",
+      "hallway floor",
+      "wooden handrail",
+      "closed notebook",
+      "sunlit wall",
+      "school corridor",
+      "afternoon",
+      "warm sunset",
+      "cool shade",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "accidental stumble",
+      "polished wood",
+      "natural reaction",
+      "dynamic moment",
+      "soft light",
+      "quiet corner",
+      "crisp shadows",
+      "expressive",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "promptProse": "Having stumbled at the school staircase landing, Haruna sits on the polished wooden floor with both palms planted in front of her to steady herself. Textbooks and loose worksheets lie scattered beside her. Flushed and teary-eyed from the mishap, she looks up toward Rito just outside the frame, while afternoon light from the corridor windows falls across the boards.",
+    "promptProse": "She sits tumbled upon the smooth wooden hallway floor, bracing both palms backward to catch her balance while turning her flushed embarrassed gaze downward off-frame toward scattered closed books. Above her, sunlit cream plaster corridor walls catch long slanted streaks of warm late-afternoon amber. Along the left margin, a sturdy wooden stairwell handrail rises cleanly across soft cool interior blue shadows. To the right lies a closed plain notebook skewed lightly on the floor, while polished honey hardwood planks stretch seamlessly below. Golden afternoon window rays contrast lively against cool shaded hallway tones, captured in vertical candid framing with shallow depth of field.",
     "negativeTokens": [
       "nsfw",
       "nude"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both palms steady her on the floor as she looks toward Rito outside the frame."
+    "animaCaption": "She sits unexpectedly tumbled on polished wooden hallway planks after a stumble, planting both hands firmly behind her while looking flushed and embarrassed downward off-frame toward a fallen closed notebook. Warm sunlit plaster walls rise above. To the left stands a sturdy wooden handrail; to the right lies a plain closed notebook resting quietly on honey wood floors. Warm sunset rays balance cool shaded blues in vertical candid framing with shallow depth of field and softly blurred background details.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm sunlit plaster corridor wall curving upward",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall wooden stairwell handrail post catching light",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "closed plain notebook lying tilted beside baseboard",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished honey hardwood hallway planks glowing warmly",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

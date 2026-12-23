@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3379,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kita_ikuyo_swimsuit_allure",
     "characterId": "kita_ikuyo",
@@ -85,28 +85,28 @@
       {
         "caption": "exploding glittering arcs of splashed seawater droplets",
         "bbox": [
-          0.16,
-          0.14,
-          0.68,
-          0.44
+          0.24,
+          0.01,
+          0.6,
+          0.28
         ]
       },
       {
         "caption": "foaming turquoise ocean surf rushing across bright sand",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
+          0.62,
+          0.69,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "distant colorful beach umbrellas along sunlit shore",
         "bbox": [
-          0.28,
-          0.68,
-          0.56,
-          0.96
+          0.24,
+          0.69,
+          0.6,
+          0.99
         ]
       }
     ]

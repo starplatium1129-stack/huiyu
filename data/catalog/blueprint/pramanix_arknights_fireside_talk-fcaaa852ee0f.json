@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_fireside_talk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2855,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pramanix_arknights_fireside_talk",
     "characterId": "pramanix_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在壁炉前厚羊毛毯上双手捧着热香料饮，静静凝望跳动的壁炉火苗",
     "timeOfDay": "夜晚",
     "lighting": "跳动炉火的琥珀橙光与木屋深处冷蓝夜影",
-    "camera": "略低侧后方三分之二广角，炉火柔和溢光",
+    "camera": "竖屏略低侧角抓拍，炉火柔和溢光暖化浅景深",
     "mood": "安详温暖、神圣静谧",
     "sceneTags": [
       "sitting",
@@ -29,41 +29,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "She sits cross-legged on a thick cream woven wool rug before a crackling stone hearth, cupping a steaming earthenware mug of spiced drink in both hands while gazing steadily into the dancing orange flames. A small silver bell rests quietly on a carved cedar side stool, and a shallow basket of split birch logs sits near the soot-darkened hearth edge. Scattered pine cones, fine pale ash flecks on dark slate tiles, and a folded plaid blanket trail softly behind her knees. On the left, rough granite fireplace stones glow vividly under stacked embers, while on the right timber wall beams and a frosted mullioned window frame pale snowy night outside. Flickering amber firelight carves crisp highlights across deep indigo shadows as drifting embers curl upward, captured from a slightly low three-quarter candid wide view.",
-    "animaCaption": "She sits comfortably on a thick wool rug before a roaring stone fireplace, cradling a warm ceramic mug with both hands while gazing softly at the flickering flames. A wicker basket of split firewood and a small brass bell sit neatly beside the slate hearth. Dry pine cones, faint ash specks, and a soft folded blanket scatter gently across the rug edge. On the left, rough hearth stones shine orange beneath glowing logs, while frosted wooden windowpanes reveal dark winter night to the right. Dancing firelight contrasts deeply with chilly blue shadows as tiny sparks float upward, framed from a low candid wide angle.",
+    "promptProse": "She sits peacefully atop a thick wool rug before the crackling hearth, cradling a steaming ceramic mug gently in both hands while gazing calmly into dancing orange firelight. High above, heavy rustic log ceiling beams absorb soft warm reflections climbing slowly across dark timber walls. Along the left side, rough fieldstone masonry encloses bright glowing embers crackling warmly behind slender forged iron bars. Beneath her, textured braided cream wool fibers soak up sweeping amber shadows stretching softly across smooth cabin boards. Rich golden hearth glow counters chilly blue mountain night shadows in a comforting vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits quietly upon a plush braided rug beside a roaring mountain fireplace, warming both hands around a steaming mug of spiced drink while watching dancing flames softly. Heavy dark timber log beams arch quietly high overhead in warm muted cabin gloom. Glowing hearth logs and forged ironwork frame the left flank above thick wool carpet below. Deep amber firelight offsets cool alpine night shadows in a peaceful vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on wool rug",
-      "cross-legged pose",
-      "holding warm mug",
-      "gazing at fire",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding mug",
+      "warm drink",
+      "steam",
+      "looking away",
+      "calm",
+      "serene",
+      "cozy",
+      "indoor",
+      "mountain cabin",
+      "fireplace",
+      "hearth",
+      "night",
+      "winter",
+      "log beams",
       "stone fireplace",
-      "crackling firewood",
-      "orange flames",
-      "drifting sparks",
-      "earthenware mug",
-      "rising steam",
-      "spiced hot drink",
-      "birch firewood basket",
-      "dark slate hearth",
-      "small brass bell",
-      "soft blanket",
-      "pine cones",
-      "timber cabin interior",
-      "frosted windowpane",
-      "winter night outside",
-      "warm firelight",
-      "indigo shadow contrast",
-      "cozy hearth glow",
-      "rustic wood texture",
-      "slightly low angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "firewood",
+      "amber flames",
+      "iron grate",
+      "wool rug",
+      "warm light",
+      "cool shadow",
+      "peaceful",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -71,37 +72,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.7
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "rough stone fireplace hearth with glowing orange wood logs and rising sparks",
+        "caption": "heavy rustic timber cabin rafters shadowed gently above glowing hearth walls",
         "bbox": [
-          0.16,
-          0.04,
-          0.84,
-          0.36
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wicker basket overflowing with split birch firewood logs beside dark slate tile",
+        "caption": "stacked split firewood logs arranged cleanly inside a stone fireplace hearth",
         "bbox": [
-          0.6,
-          0.72,
-          0.89,
-          0.94
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "handcrafted earthenware mug radiating faint steam between cupped palms",
+        "caption": "dancing bright amber hearth flames glowing brightly behind iron grates",
         "bbox": [
-          0.46,
-          0.38,
-          0.62,
-          0.5
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a thick braided cream wool rug absorbing cozy golden firelight warmth",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

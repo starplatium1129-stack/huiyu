@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_rainy_window_slip_morning",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2652,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ushio_noa_rainy_window_slip_morning",
     "characterId": "ushio_noa",
@@ -12,87 +12,94 @@
     "title": "生盐诺亚 · 晨雨落地窗边的咖啡与笔记",
     "category": "私密温存",
     "description": "绵绵晨雨滑落落地窗的安静现代公寓里，她屈膝坐在窗边矮榻上双手轻捧温热咖啡杯，低头浏览摊开的晨间笔记，清冷雨光与暖杯热气构成极致的静谧知性美。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "现代公寓卧室雨幕落地窗旁的窗边矮榻",
-    "action": "屈膝坐在雨滴滑落的落地窗边矮榻上，轻捧热咖啡杯低头阅读摊开的晨间笔记",
+    "action": "屈膝坐在雨滴滑落的落地窗边矮榻上，轻捧热咖啡杯低头阅读摊开的晨间笔记。",
     "timeOfDay": "morning",
     "lighting": "窗外阴雨清晨的冷灰柔光透过水痕玻璃洒入，与台角暖白阅读灯形成温和反差",
-    "camera": "略高角度四分之三侧视，清冷通透宽幅景深镜头",
+    "camera": "竖构图略高斜侧近景，清冷雨窗通透质感与浅景深层次分明",
     "mood": "知性、静谧、微凉、惬意",
-    "promptProse": "She sits with knees drawn on a low cushioned bench beside a rain-streaked floor-to-ceiling window, looking down while holding a warm coffee mug over an open notebook. A fountain pen rests beside a steel coaster and a glass carafe of water along the wide wooden sill. Page marker tabs, a folded linen cloth near her feet, and reading glasses beside an alarm clock soften the minimalist room. Sheer curtains and a low wooden bookshelf fill the calm interior wall to the left, while silver rain streaks blur misty trees outside on the right. Cool overcast morning light softens cream shadows as delicate steam rises off the coffee, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "promptProse": "She sits comfortably with bent knees on the cushioned window bench beside the rain-streaked glass, holding a warm ceramic coffee cup gently in one hand while reading calmly down through an open morning notebook resting near her lap. High above, overcast silver morning clouds press softly beyond tall floor-to-ceiling panes beaded neatly with clear descending rain droplets. Along the left side, blurred pastel city rooftops shimmer softly through wet glass beside a sheer ivory curtain pulled tidily to the frame edge. Down across the bottom edge, smooth pale oak flooring borders the neat built-in storage base beneath the soft padded bench cushion. Cool crisp rainy morning daylight softens warm golden steam and beige notebook pages, shot from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "knees up",
-      "looking down",
-      "halo",
-      "coffee mug",
-      "open notebook",
-      "fountain pen",
-      "reading glasses",
-      "water carafe",
-      "sticky notes",
-      "linen cloth",
+      "seated",
+      "bent knees",
       "window bench",
-      "floor-to-ceiling window",
-      "raindrops on window",
-      "rainy morning",
-      "sheer curtains",
-      "wooden bookshelf",
-      "alarm clock",
-      "city trees",
-      "overcast light",
-      "cool gray tones",
-      "steam",
-      "modern apartment",
-      "quiet atmosphere",
-      "photo background",
+      "holding coffee cup",
+      "reading open notebook",
+      "looking down",
+      "calm morning gaze",
+      "rainy morning apartment",
+      "raindrops on glass",
+      "floor to ceiling window",
+      "overcast silver sky",
+      "blurred city rooftops",
+      "sheer ivory curtain",
+      "padded bench cushion",
+      "pale oak floorboards",
+      "warm ceramic cup",
+      "cool rainy daylight",
+      "quiet morning routine",
+      "vertical composition",
       "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "clean glass bokeh",
+      "soft diffused light",
+      "serene rainy day",
+      "airy interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits with knees drawn by a rain-streaked floor-to-ceiling window, looking down while holding a warm coffee mug over an open notebook. A fountain pen, steel coaster, and glass carafe rest on the windowsill. Marker tabs, a linen cloth near her feet, and reading glasses beside a clock add quiet warmth. Sheer curtains and a low bookshelf line the left wall, while misty rain-blurred trees show outside on the right. Cool overcast light softens shadows as gentle steam rises, in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated comfortably with drawn knees on a padded bench beside a rainy apartment window, she holds a warm ceramic coffee cup while reading calmly over open morning notes. Raindrops streak cleanly down towering glass panes glowing pale overcast gray high overhead. To the left, blurred misty rooftops appear beside a neat ivory curtain above pale oak flooring below. Cool rainy morning light balances gentle warm coffee steam in a slightly elevated vertical candid shot with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.11,
-      0.27,
-      0.88,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "rain-streaked floor-to-ceiling window overlooking misty trees",
+        "caption": "tall floor to ceiling window streaked brightly with morning rain",
         "bbox": [
-          0.02,
-          0.62,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "blurred misty city rooftops visible through wet apartment glass",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "sheer ivory curtain gathered softly against pale window frame",
+        "bbox": [
           0.66,
-          0.98
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "low wooden bookshelf and sheer window curtain on left",
+        "caption": "smooth pale oak apartment flooring beneath built in bench base",
         "bbox": [
-          0.14,
-          0.02,
-          0.82,
-          0.24
-        ]
-      },
-      {
-        "caption": "open handwritten notebook with fountain pen and carafe",
-        "bbox": [
-          0.68,
-          0.58,
-          0.92,
-          0.88
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

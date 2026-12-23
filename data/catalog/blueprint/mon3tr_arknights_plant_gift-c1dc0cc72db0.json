@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_plant_gift",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3075,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mon3tr_arknights_plant_gift",
     "characterId": "mon3tr_arknights",
@@ -75,28 +75,28 @@
       {
         "caption": "small terracotta pot holding vivid emerald sprouts",
         "bbox": [
-          0.48,
-          0.4,
-          0.72,
-          0.58
+          0.58,
+          0.01,
+          0.97,
+          0.33
         ]
       },
       {
         "caption": "sealed bulkhead door with glowing amber indicator",
         "bbox": [
-          0.14,
-          0.04,
-          0.8,
-          0.26
+          0.18,
+          0.01,
+          0.56,
+          0.33
         ]
       },
       {
         "caption": "receding ship corridor beneath linear lights",
         "bbox": [
-          0.1,
-          0.7,
-          0.76,
-          0.96
+          0.18,
+          0.67,
+          0.56,
+          0.99
         ]
       }
     ]

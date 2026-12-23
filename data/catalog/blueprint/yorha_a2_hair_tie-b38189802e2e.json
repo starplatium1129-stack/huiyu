@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_hair_tie",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2087,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yorha_a2_hair_tie",
     "title": "A2 · 暮色临时居所的梳理时刻",
@@ -15,76 +15,90 @@
     "action": "坐在低矮木箱上侧身倚墙，双手抬至脑后将长发仔细拢起，目光安静落在窗外渐暗的废墟天色上。",
     "timeOfDay": "黄昏",
     "lighting": "窗外斜入的夕光",
-    "camera": "wide interior side view framed past the rusted doorway toward the dusk window",
+    "camera": "竖屏偏左黄昏暖暗抓拍，窗外暮色勾勒抬手束发安静轮廓",
     "mood": "专注",
-    "promptProse": "She sits perched on a weathered supply crate inside a sparse makeshift shelter, torso angled slightly toward a cracked concrete window opening. Both hands lift calmly behind her head to gather her wind-tousled hair, her eyes drifting off-camera toward the fading amber horizon beyond the broken pane. Long sunset rays slant through curling dust and hanging steel cables, illuminating chipped plaster walls and a worn metal table against the corner. A canteen, folded map, and dimmed lantern rest on the floor planks within reach. Muted rust, slate gray, and warm dusk gold shape a solitary, quiet sanctuary.",
+    "promptProse": "She sits sideways atop a sturdy wooden crate leaning gently against weathered planking, lifting both hands behind her head calmly to gather loose flowing hair while her quiet gaze drifts out toward fading twilight sky. High above, aged shelter wall boards soak up dim amber sunset light slipping softly through narrow cracks. To the right, dusty cracked glass frames darkening silhouettes of distant ruined towers receding calmly into slate blue clouds. Across the lower foreground, rough timber crate grain anchors worn floor planks glowing faintly with residual warmth. Muted sunset amber offsets cool dusk ruin shadows in an intimate vertical perspective with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
       "makeshift shelter",
-      "supply crate",
-      "seated pose",
-      "side profile",
-      "hands behind head",
-      "gathering hair",
-      "off-camera gaze",
+      "twilight",
+      "wooden crate",
+      "weathered wall",
       "cracked window",
-      "sunset rays",
-      "dust motes",
-      "concrete wall",
-      "rusted pipes",
-      "metal table",
-      "canteen",
-      "lantern",
-      "chipped plaster",
-      "slate gray",
-      "amber dusk",
-      "solitary mood",
-      "post-apocalyptic",
-      "wide interior",
-      "soft rim light",
-      "quiet atmosphere",
-      "long shadows",
-      "weathered wood"
+      "ruined skyline",
+      "sunset haze",
+      "dusty floorboards",
+      "amber ray",
+      "sitting sideways",
+      "gathering hair",
+      "looking away",
+      "quiet focus",
+      "muted amber glow",
+      "cool slate dusk",
+      "shallow depth of field",
+      "peaceful solitude",
+      "soft shadow",
+      "candid framing",
+      "wood grain",
+      "shelter calm",
+      "evening pause",
+      "rugged room",
+      "no text"
     ],
-    "animaCaption": "She sits on a worn supply crate inside a dim temporary shelter, raising both hands behind her head to gather her hair. Her gaze stays directed out through a cracked concrete window toward the fading sunset sky. Slanting dusk light cuts across floating dust, rusted pipes, and chipped gray plaster walls. A weathered metal table, canteen, and unlit lantern sit calmly near the floorboards. Warm amber sunset tones balance the cool slate shadows for a solitary quiet mood.",
+    "animaCaption": "She sits relaxed against a weathered wooden wall inside a quiet makeshift shelter at twilight, lifting both hands thoughtfully to gather her long hair together while watching the darkening skyline beyond the window. Dim amber sunset rays brush aged timber panels overhead, while cracked glass frames distant ruins along the right margin. Sturdy wooden supply crates anchor the bottom edge cleanly. Warm twilight hues contrast peacefully against cool evening gloom in a serene vertical portrait with blurred background.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.2,
-      0.38,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "cracked window",
+        "caption": "weathered wooden shelter wall illuminated softly by dim dusk rays",
         "bbox": [
-          0.12,
-          0.08,
-          0.62,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "supply crate",
+        "caption": "cracked shelter window framing darkening steel ruin skyline",
         "bbox": [
-          0.62,
-          0.34,
-          0.94,
-          0.72
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "lantern",
+        "caption": "simple stacked wooden supply crate catching faded sunset",
         "bbox": [
-          0.58,
-          0.76,
-          0.82,
-          0.88
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "rough dusty timber floorboards beneath quiet evening shadow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

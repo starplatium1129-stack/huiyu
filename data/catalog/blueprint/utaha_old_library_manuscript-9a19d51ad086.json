@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "utaha_old_library_manuscript",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1427,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "utaha_old_library_manuscript",
     "title": "霞之丘诗羽 · 旧书馆的稿纸晨光",
@@ -15,7 +15,7 @@
     "action": "坐在旧书馆实木长桌前，一手按住摊开的方格稿纸，另一手将笔杆末端轻抵唇边陷入沉思，目光停留在未完的文稿上。",
     "timeOfDay": "清晨",
     "lighting": "清晨斜阳穿过彩格玻璃窗照亮桌面稿纸，灰尘在光柱中缓缓飘浮，四周书架呈深褐冷影。",
-    "camera": "斜侧低位桌沿抓拍，透过墨水瓶与书堆前景凸显知性专注的创作氛围。",
+    "camera": "竖构图斜侧低位桌沿抓拍，前景墨水瓶与书堆凸显知性创作氛围",
     "mood": "知性、认真、沉思、静谧清晨",
     "sceneTags": [
       "library",
@@ -27,37 +27,41 @@
       "focused",
       "daily"
     ],
-    "promptProse": "She sits upright at a long dark wooden desk inside an old campus library, pressing one palm flat beside stacked manuscript sheets while lightly touching the blunt end of a fountain pen to her lower lip in deep thought. A glass ink bottle, a small brass reading lamp, and a half-empty porcelain coffee cup anchor the foreground table. Creative study clutter includes crossed-out draft pages, crumpled paper balls near her elbow, and sticky flags sticking out of reference novels. To the left tall arched windows channel beams of pale morning light, to the right floor-to-ceiling antique bookcases tower upward, and quiet study aisles vanish into shadows in the background. Cool dawn beams slice across warm brass lamp highlights as dust sparkles in the stillness, framed from a candid low desk angle.",
+    "promptProse": "She sits thoughtfully at the aged solid timber reading table inside the quiet antique library, resting one hand gently atop flat grid manuscript paper while touching the end of a pen lightly near her lips as she gazes down at her unfinished writing. High above, tall arched timber windows pour luminous diagonal shafts of pale morning sunlight across lofty dust-filled ceiling beams. Along the right flank, stacked leather-bound reference books sit beside a small faceted glass inkwell gleaming brightly in warm morning light. Across the lower edge, deeply scratched oak tabletop grain absorbs crisp golden sun stripes leading calmly toward the shaded reading aisle. Crisp cool morning skylight warms gently against rich aged mahogany wood tones, shot vertically from a low desk-level candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting at long desk",
-      "pen near lip",
-      "off-camera gaze",
-      "looking at manuscript",
-      "old campus library",
-      "dark wooden desk",
-      "handwritten manuscript sheets",
-      "fountain pen",
-      "glass ink bottle",
-      "brass reading lamp",
-      "porcelain coffee cup",
-      "crumpled draft papers",
-      "sticky page flags",
-      "reference novels",
-      "arched morning windows",
-      "antique bookcases",
-      "shadowed library aisles",
-      "morning sunbeams",
-      "floating dust particles",
-      "cool warm contrast",
-      "thoughtful expression",
-      "literary quiet mood",
-      "candid low angle",
-      "foreground ink bokeh",
+      "1girl",
+      "solo",
+      "seated",
+      "pen near lips",
+      "grid manuscript paper",
+      "looking down",
+      "thoughtful writer gaze",
+      "antique quiet library",
+      "aged timber table",
+      "tall arched windows",
+      "diagonal morning light",
+      "floating dust motes",
+      "lofty ceiling beams",
+      "stacked vintage books",
+      "glass inkwell",
+      "scratched oak grain",
+      "shaded reading aisle",
+      "cool morning skylight",
+      "rich mahogany wood",
+      "scholarly calm mood",
+      "vertical composition",
+      "low desk level angle",
+      "candid framing",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft foreground bokeh",
+      "creative focus",
+      "peaceful morning",
+      "natural grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -67,39 +71,48 @@
       "daily",
       "school"
     ],
-    "animaCaption": "She sits at a long dark desk in an old library, one hand on manuscript pages while resting a fountain pen end thoughtfully near her lip. A glass ink bottle, brass lamp, and porcelain coffee cup sit in the foreground. Crossed-out drafts, crumpled paper, and book flags scatter across the table. Arched morning windows shine on the left, tall antique bookcases rise on the right, and shadowed aisles recede behind. Crisp morning sunbeams meet warm lamp glow in a candid low angle.",
+    "animaCaption": "Paused in quiet thought at a long aged wooden library table, she holds flat manuscript paper steady while lightly resting a pen against her lips gazing downward at her draft. Tall arched windows pour diagonal pale morning rays across timber rafters high overhead. To the right, stacked vintage books sit beside a glass inkwell over scratched oak planks below. Cool morning daylight contrasts gracefully with rich mahogany wood in a low vertical candid shot with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "scattered manuscript pages, ink bottle, and coffee cup on dark wood",
+        "caption": "tall arched library windows casting diagonal pale morning rays",
         "bbox": [
-          0.56,
-          0.16,
-          0.92,
-          0.72
-        ]
-      },
-      {
-        "caption": "tall arched library window glowing with morning sunbeams on the left",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.6,
-          0.28
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "floor-to-ceiling antique bookcases lining the right wall",
+        "caption": "neat stack of antique leather bound books catching sunlight",
         "bbox": [
-          0.08,
+          0.21,
           0.72,
-          0.82,
-          0.96
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small faceted glass inkwell resting cleanly on wooden edge",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "aged scratched oak tabletop grain streaked with golden morning light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,55 +1,59 @@
 {
   "kind": "blueprint",
   "id": "mayuri_lab_couch_stormy_night_snuggle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2331,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mayuri_lab_couch_stormy_night_snuggle",
     "characterId": "shiina_mayuri",
     "outfitId": "soft_cotton_pajamas",
-    "title": "椎名真由理 · 雷雨实验室的沙发小憩",
+    "title": "雷雨实验室的沙发小憩",
     "category": "私密温存",
     "description": "雨点猛烈敲打暗窗的实验室里间，她安静蜷缩在旧皮沙发与厚软毛毯之间，侧颜望向墙上微弱发光的钟表，室内弥漫让人安心的暖灯微光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "暴雨敲窗、灯光微暖的旧实验室里间皮沙发",
-    "action": "屈腿蜷坐在柔软旧皮沙发角落，双手轻轻抱着抱枕边缘，眼神柔和落向窗玻璃滑落的雨痕",
+    "action": "屈腿蜷坐在柔软旧皮沙发角落，双手轻轻抱着抱枕边缘，眼神柔和落向窗玻璃滑落的雨痕。",
     "timeOfDay": "night",
     "lighting": "角落小台灯洒下柔和琥珀暖光，雷雨夜暗窗映出清冷青灰闪电微光",
-    "camera": "略高斜角宽幅取景，杂物书架与沙发围合成安稳避风港",
+    "camera": "竖屏略高斜侧抓拍，杂物书架与沙发围合成安稳避风港，浅景深。",
     "mood": "安心、依恋、暴风雨夜里的温暖心跳",
-    "promptProse": "She curls up sideways against the deep cushion of a worn brown leather sofa inside a dim cluttered lab backroom, looking quietly away toward rain-streaked glass while tucking a soft folded blanket tightly around her arms. A cluttered low wooden table holds two steaming ceramic mugs, an open paperback novel, and a small glowing desk clock. Coiled extension strips, stray sticky notes, and a small plush keychain litter the edge of the worn woven rug near the sofa legs. Storm-darkened windows rattle softly on the left wall, while towering metal shelves packed with cardboard boxes recede into warm shadow on the right. Amber corner lamplight contrasts cold slate storm reflections across wet glass as raindrops race downward, framed in a slightly elevated candid wide shot.",
+    "promptProse": "She curls snugly into the worn corner of a deep brown leather sofa, folding her fingers gently over the seam of a plush cushion while gazing softly toward rain streaks sliding down the dark windowpane. Overhead, cluttered metal shelving units stacked with cardboard archive boxes sit beneath the muted glow of a warm hanging bulb. Along the lower left corner, a dark steel-framed glass window glistens with vertical beads of stormwater illuminated by distant streetlamps. At the lower right edge, a low wooden crate coffee table holds a half-filled clear glass cup beside old magazines. Warm tungsten interior light contrasts deeply with cold slate storm light in a vertical candid angle with atmospheric shallow depth of field.",
     "promptTokens": [
-      "curling up",
-      "reclining on sofa",
-      "looking away",
-      "looking out window",
-      "off-camera gaze",
-      "worn leather sofa",
-      "soft folded blanket",
-      "dim lab backroom",
-      "low wooden table",
-      "steaming ceramic mugs",
-      "paperback novel",
-      "glowing desk clock",
-      "coiled extension cords",
-      "sticky notes",
-      "woven rug",
-      "rain-streaked window",
-      "packed metal shelves",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "retro laboratory",
+      "leather sofa",
+      "rainy window",
+      "rain streaks",
+      "metal shelves",
       "cardboard boxes",
-      "amber lamplight",
-      "slate storm blue",
-      "racing raindrops",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "cozy shelter mood",
-      "photo background"
+      "hanging bulb",
+      "wooden crate",
+      "old magazines",
+      "plush cushion",
+      "curled posture",
+      "holding edge",
+      "off camera gaze",
+      "candid framing",
+      "warm tungsten",
+      "slate storm",
+      "stormy night",
+      "cozy refuge",
+      "soft bokeh",
+      "nostalgic room",
+      "worn leather",
+      "quiet shelter",
+      "dim glow",
+      "rainy mood",
+      "urban storm",
+      "gentle calm"
     ],
     "negativeTokens": [],
-    "animaCaption": "She curls sideways on a worn brown leather sofa in a dim lab backroom, looking away toward rain-streaked glass while holding a soft folded blanket. A low wooden table holds steaming ceramic mugs, a paperback, and a glowing clock. Coiled cords, sticky notes, and a small plush keychain rest on the rug edge. Dark stormy windows anchor the left wall while packed metal shelves fade right. Warm amber lamplight contrasts cold storm reflections across rushing raindrops, shot from an elevated candid wide angle.",
+    "animaCaption": "Tucked snugly into a soft brown leather couch, she clasps a cushion edge while watching raindrops trace the dark glass. Packed metal shelving looms above under a lone glowing bulb inside the quiet backroom. Streaked rain beads gleam down the lower left window corner against chilly blue night air. A worn stack of paper magazines rests on a wooden crate at the lower right. Warm amber lamp light frames the cozy hideaway against the stormy night outside.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -62,37 +66,37 @@
       "heavy blush"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "two steaming ceramic mugs beside an open paperback on low wood",
+        "caption": "packed steel storage shelf stacked with labeled cardboard archive boxes",
         "bbox": [
-          0.6,
-          0.64,
-          0.84,
-          0.88
-        ]
-      },
-      {
-        "caption": "tall metal storage shelves stacked with worn cardboard boxes",
-        "bbox": [
-          0.12,
-          0.72,
-          0.62,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "dark glass window covered in fast-running storm raindrops",
+        "caption": "dark window glass glistening with vertical storm rain streaks",
         "bbox": [
-          0.1,
-          0.04,
-          0.56,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low wooden crate holding folded glossy paper magazines",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

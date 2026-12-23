@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_patrol_shirt_sofa_nap",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19072,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_sorasaki_hina_patrol_shirt_sofa_nap",
     "characterId": "sorasaki_hina",
@@ -15,13 +15,13 @@
     "action": "倦怠陷坐在柔软深色皮沙发里，双手轻捧温热可可杯倚靠靠背，微眯眼眸静望桌畔暖灯",
     "timeOfDay": "凌晨",
     "lighting": "角落落地灯低暖光影柔和包裹疲惫身姿",
-    "camera": "low lounge-level wide framing highlighting the plush dark leather sofa, steaming mug, and hushed night office",
+    "camera": "竖屏居中低光暖拍，暖黄台灯柔光包裹疲惫而安静的侧影",
     "mood": "疲惫、柔软、卸下重担后的安心依赖",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "leather_sofa",
       "tired_relaxed",
@@ -38,35 +38,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "darkened office lounge",
-      "sunk in leather sofa",
-      "holding hot cocoa mug",
-      "rising cocoa steam",
-      "tufted dark backrest",
-      "weary half-closed eyes",
-      "warm brass table lamp",
-      "low glass coffee table",
-      "stacked paper folders",
-      "dark window blinds",
-      "sideways restful gaze",
-      "midnight quiet stillness",
-      "deep charcoal shadows",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "office lounge",
+      "late night",
+      "leather sofa",
+      "cocoa mug",
+      "steam",
+      "wooden coaster",
+      "table lamp",
+      "matte wall",
+      "dark cushion",
+      "sinking back",
+      "holding mug",
+      "half-lidded eyes",
+      "looking away",
+      "sleepy calm",
       "warm amber glow",
+      "cool night shadow",
       "shallow depth of field",
-      "relaxed exhausted posture",
-      "office filing shelves",
-      "low lounge-level framing",
-      "muted slate and gold",
-      "soft leather sheen",
-      "peaceful late break",
-      "intimate solitary mood",
-      "gentle warm rim light",
-      "calm night sanctuary",
-      "cozy resting alcove",
-      "serene nocturnal hush"
+      "quiet relief",
+      "intimate rest",
+      "soft haze",
+      "candid angle",
+      "leather texture",
+      "peaceful night",
+      "cozy pause",
+      "no text"
     ],
-    "promptProse": "Well past midnight in a quiet darkened office lounge, she sinks deeply into the soft cushions of a dark tufted leather sofa after long hours away. Leaning her shoulders heavily into the rounded backrest, both hands cradle a warm ceramic mug of hot cocoa emitting faint curly steam near her chest. Her weary eyelids rest half-closed as her calm gaze wanders sideways toward a small brass desk lamp glowing softly across a low glass coffee table. Dark window blinds and quiet silhouettes of filing shelves recede into restful charcoal shadows behind her. Warm dim shadows and rising cocoa steam cushion the deep relief of a quiet midnight rest.",
-    "animaCaption": "She sinks deeply into a dark leather sofa inside a hushed office lounge long past midnight. Both hands hold a steaming ceramic mug of cocoa close as she leans back tiredly against the cushioned backrest. Her half-closed eyes drift peacefully toward a warm low table lamp instead of looking outward. Across the coffee table lie neat folder stacks and a dark glass coaster wrapped in quiet shadow. Deep charcoal tones and warm amber lamplight craft restorative nocturnal calm.",
+    "promptProse": "She sinks wearily into a deep dark brown leather sofa holding a warm ceramic cocoa mug gently with both hands against the cushion, eyes half closed as she watches soft golden light glowing quietly nearby. Overhead, dim matte office walls fade seamlessly into restful late-night shadow punctuated only by warm upward lamp haze. Quiet empty space surrounds her resting silhouette without visual clutter. Along the lower edge, rich leather crease lines meet a wooden coaster catching subtle amber shimmer beside the warm mug. Cozy golden lamp glow offsets cool midnight office shadow in a soothing vertical framing with shallow depth of field.",
+    "animaCaption": "She rests heavily inside a soft dark leather sofa in a hushed office lounge late at night, cradling a steaming cocoa mug warmly with sleepy half-lidded eyes turned toward a nearby lamp. Muted matte walls recede into peaceful darkness above her. Deep leather cushions and a small wooden coaster ground the bottom edge cleanly. Intimate amber lamp light balances cool late-night gloom inside the hushed office lounge in a tender vertical portrait with gentle blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "unbuttoned oversized shirt",
@@ -78,37 +83,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.89,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "dark leather sofa",
+        "caption": "dark matte office wall bathed faintly by warm desk lamp glow",
         "bbox": [
-          0.28,
-          0.08,
-          0.94,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "steaming cocoa mug",
+        "caption": "steaming dark ceramic cocoa mug resting atop wood coaster",
         "bbox": [
-          0.44,
-          0.4,
-          0.6,
-          0.54
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "brass table lamp",
+        "caption": "soft dark brown leather sofa cushion indented warmly",
         "bbox": [
-          0.22,
-          0.74,
-          0.62,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

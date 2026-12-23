@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_bath_blue_solo",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 274,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ereshkigal_nsfw_bath_blue_solo",
     "title": "埃列什基伽勒 · 冥界魂泉的幽蓝静坐",
@@ -15,7 +15,7 @@
     "action": "屈膝坐在幽蓝泉水石阶边缘轻抱双膝，低垂眼眸望向水面荡开的涟漪",
     "timeOfDay": "深夜",
     "lighting": "池底涌起的幽蓝冷光映亮轮廓，四周石壁隐约泛起微弱紫金岩脉光晕",
-    "camera": "略低斜侧广角抓拍，前景水面荧光微虚，空间空灵深邃",
+    "camera": "竖幅偏右构图，人物屈膝静坐右侧幽蓝石阶，左侧留出微光石柱与浮灯倒影，虚化上方溶洞穹顶与前景涟漪水波",
     "mood": "孤高柔和、幽蓝清冷却暗含羞涩温情的冥界夜景",
     "sceneTags": [
       "underworld",
@@ -27,44 +27,46 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She sits hugging her knees carefully along the wet basalt ledge of a glowing underworld spring, tilting her head downward to watch delicate concentric ripples spread across the luminous water. Pale floating soul wisps drift gently above the sapphire surface near smooth obsidian stepping stones. Mythic surroundings include small clusters of crystalline blue moss, a carved stone lantern resting near her feet, and scattered amber resin shards glistening on damp rock. On the left towering cavernous limestone arches disappear into quiet mist, while to the right distant cascading waterfalls emit a soft cyan haze. Luminous sapphire water light splits sharply against deep charcoal cavern shadows as faint steam rises cleanly upward in a low-angle candid wide shot with serene depth of field.",
+    "promptProse": "She sits quietly along a submerged dark stone stair step with knees tucked gently toward her chest and arms folded lightly across her shins as her soft gaze lowers onto glowing blue water ripples. High overhead vaults a cavernous underworld rock ceiling sparkling faintly with distant mineral veins. On the middle left stands a weathered obsidian pillar washed smoothly by eerie cyan bounce light, above a carved stone bowl glowing faintly with pale soulfire ember light. Across the bottom gleams tranquil dark spring water lined with concentric turquoise ripples. Cool bioluminescent blues contrast gently with delicate warm amber ember reflections, shot from a candid vertical angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting by water",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on stone step",
       "hugging knees",
-      "looking down",
-      "gazing aside",
-      "basalt pool ledge",
-      "glowing underworld spring",
-      "sapphire water",
-      "concentric ripples",
-      "floating soul wisps",
-      "obsidian stepping stones",
-      "crystalline blue moss",
-      "carved stone lantern",
-      "amber resin shards",
-      "cavernous limestone arches",
-      "quiet mist",
-      "distant glowing waterfall",
-      "cyan haze",
-      "rising vapor",
-      "charcoal shadows",
-      "mythic cavern",
-      "serene intimate mood",
-      "dramatic lighting",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "late night",
-      "fantasy underworld"
+      "downcast gaze",
+      "calm expression",
+      "off-camera gaze",
+      "underworld spring",
+      "glowing water",
+      "water ripples",
+      "cavern ceiling",
+      "obsidian pillar",
+      "stone brazier",
+      "ember glow",
+      "mineral veins",
+      "midnight",
+      "bioluminescent blue",
+      "cool cyan light",
+      "warm amber reflection",
+      "right-weighted frame",
+      "serene mood",
+      "ethereal cavern",
+      "outdoors",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "mystical scene"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -83,40 +85,49 @@
       "bare thighs",
       "wet skin"
     ],
-    "animaCaption": "She sits on the wet basalt rim of a glowing underworld spring, hugging her knees while gazing down at gentle ripples spreading over sapphire water. Faint soul wisps float above smooth obsidian stones. Surrounding details include blue crystalline moss, a carved stone lantern near her feet, and tiny amber shards on damp rock. Towering limestone arches vanish into mist on the left, while distant glowing waterfalls shimmer on the right. Bright sapphire water light contrasts against charcoal cavern darkness as soft vapor rises in a low-angle candid wide shot.",
+    "animaCaption": "She sits gently perched upon a smooth wet stone step, hugging her folded knees lightly while gazing calmly downward into luminous dark spring water. Above her rise soaring shadowy rock vaults dotted with faint shimmering mineral light. Along the left side looms an obsidian column lit by soft cyan reflections above a glowing carved stone brazier. Concentric blue ripples spread across the calm bottom surface. Cool cyan bioluminescence meets faint warm ember glow in a vertical candid angle with shallow depth of field.",
     "adultArtistHint": "",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "carved stone lantern on damp basalt rock",
+        "caption": "cavernous dark rock ceiling shimmering with mineral veins",
         "bbox": [
-          0.54,
-          0.68,
-          0.9,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "cavernous limestone arch fading in mist",
+        "caption": "weathered obsidian pillar washed softly in cyan light",
         "bbox": [
-          0.04,
-          0.02,
-          0.62,
-          0.24
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "distant cyan waterfall shimmering",
+        "caption": "carved stone brazier glowing faintly with warm ember light",
         "bbox": [
-          0.1,
-          0.72,
-          0.46,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark tranquil spring water marked with luminous blue ripples",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1605,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_03",
     "title": "吹雪 · 晚宴更衣间的冷静回眸",
@@ -15,7 +15,7 @@
     "action": "略微倾身倚靠在明亮的梳妆台边缘，指尖轻按温凉的大理石台面，微偏头望向镜台旁摊开的晚宴请柬与高脚香槟杯。",
     "timeOfDay": "night",
     "lighting": "环镜暖白灯泡营造出精致立体光影，深翡翠墙面泛着低调幽暗光泽。",
-    "camera": "略偏侧的斜角镜像构图，借由镜中倒影与前景香槟杯拉出电影质感。",
+    "camera": "竖构图平视斜拍，人物略倾倚靠中景大理石台，上方柔和镜灯与拱门留白，底部请柬与香槟虚化",
     "mood": "冷艳、微恼、带着名流后台特有的华丽与静谧。",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,40 +30,40 @@
       "torn_clothes",
       "open_back"
     ],
-    "promptProse": "She leans against the edge of a broad marble vanity inside a luxurious banquet dressing room at night, resting both hands firmly on the cool stone ledge while glancing off-camera toward an embossed invitation card with a sannoyed composed expression. Across the gleaming surface rest a flute of sparkling champagne, a crystal perfume decanter, and an open mirror catching bright bulb reflections. backstage clutter fills the frame, including two stray hairpins on a velvet tray, a damp tissue corner, golden dust in the light cone, and a tilted velvet cushion beside the stool. Left, deep emerald-painted panels sink into muted shadow, right, tall framed mirrors multiply glowing vanity lamps, and behind, a heavy closed oak door seals out the distant hall. Crisp warm fixture light balances cool slate reflections cleanly, in a candid angled side perspective.",
+    "promptProse": "She leans forward subtly against the edge of a gleaming vanity counter, pressing her fingertips lightly onto cool marble while tilting her composed head sideways toward an open cardstock invitation and resting champagne flute nearby. Overhead, soft haloed vanity bulbs glow evenly across framed beveled mirror glass lined by clean gilded brass molding. Quiet luxury hushes the private suite with deep navy velvet drapery absorbing crisp warm highlights off-center. Below, polished pale Carrara marble surfaces catch sleek champagne stem reflections cleanly beside the embossed cream paper edge. Warm luminous vanity gold balances cool slate-blue shadows in a candid vertical eye-level angle with shallow depth of field.",
     "promptTokens": [
-      "dressing room",
-      "night",
-      "photo background",
-      "marble vanity",
-      "leaning pose",
+      "1girl",
+      "solo",
+      "leaning",
+      "head tilt",
+      "looking away",
       "off-camera gaze",
-      "composed glare",
-      "hands on desk",
+      "composed expression",
+      "dressing room",
+      "marble vanity",
+      "carrara marble",
+      "gilded mirror",
+      "vanity bulbs",
       "champagne flute",
-      "crystal decanter",
-      "compact mirror",
-      "embossed invitation",
-      "velvet tray",
-      "hairpins",
-      "framed mirrors",
-      "glowing vanity bulbs",
-      "emerald wall panels",
-      "oak door",
-      "luxurious calm",
-      "warm fixture light",
-      "cool slate reflections",
-      "dust particles",
-      "candid angled framing",
-      "side view",
-      "backstage mood",
-      "natural clutter",
-      "refined texture",
-      "depth of field",
-      "dramatic contrast"
+      "paper invitation",
+      "navy curtain",
+      "brass molding",
+      "night",
+      "indoor lighting",
+      "warm luminous gold",
+      "cool slate shadow",
+      "warm-cool contrast",
+      "eye-level angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "elegant mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -76,39 +76,39 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans against a broad marble vanity in a quiet banquet dressing room at night, hands braced on the stone while glancing off-camera toward an embossed invitation. A champagne flute, crystal decanter, and open compact sit on the desk. Stray hairpins, a velvet tray, and a tilted stool cushion add backstage detail. Emerald wall panels darken the left, glowing framed mirrors line the right, and a closed oak door fades behind her. Warm vanity light meets cool reflections in a candid angled frame.",
+    "animaCaption": "A composed young woman leans slightly against a bright marble vanity counter in a private dressing room at night, resting her fingertips lightly on the stone while glancing sideways toward a resting champagne flute and open paper invitation. Warm haloed vanity bulbs glow evenly across framed beveled mirror glass and gilded molding overhead. Polished Carrara marble gleams smoothly beneath the cream invitation edge below. Warm luminous gold balances cool slate-blue shadows in a candid vertical eye-level angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall framed mirror lined with warm glowing vanity bulbs",
+        "caption": "gilded brass mirror frame glowing cleanly with soft round vanity bulbs",
         "bbox": [
-          0.09,
-          0.66,
-          0.7,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "slender champagne flute and crystal decanter on marble",
+        "caption": "thick cream embossed paper card resting flat on cool white marble",
         "bbox": [
-          0.56,
-          0.68,
-          0.84,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "embossed invitation card and velvet tray on counter edge",
+        "caption": "slender crystal champagne flute catching crisp golden bulb highlights",
         "bbox": [
-          0.68,
-          0.08,
-          0.9,
-          0.3
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

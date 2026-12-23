@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_bed_mating_press_creampie_petite",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1275,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "侧卧大床半透薄纱小吊带若隐若现，尾巴缠腿，单手护胸另一手在裙下深层自抚，含泪娇喘",
+    "action": "深夜卧房内，她舒适地侧卧在松软白色被褥上，双手轻拢在脸侧枕边，微微蹙眉偏头望向身旁床灯，神情羞涩柔软",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "wide shot, side view, looking across silk blankets",
+    "camera": "竖构图微俯侧拍，昏黄床头灯与清冷夜色窗帘形成柔对比，浅景深",
     "category": "深层欢愉",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -19,30 +19,47 @@
     "id": "nana_r18_bed_mating_press_creampie_petite",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "床头柔和粉暖壁灯洒在纯白丝绸与半透薄纱轻裹雪肌上的浪漫光芒",
-    "location": "深夜卧室双人床洁白被褥正中央",
+    "location": "深夜微暗卧室中央柔软宽大的白色被褥",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "pink_camisole",
-    "promptProse": "Adult Nana covers her chest with one hand and touches herself beneath the camisole with the other, her tail wrapped around her curled legs. A soft pink bedside wall lamp warms the white silk bedding.",
+    "promptProse": "She lies curled comfortably on her side across plush white bedding, tucking both hands loosely beneath her cheek while glancing shyly away toward the dim bedside glow. Above her, a smooth cream bedroom wall holds a gentle oval shadow cast from the low evening light. At the lower left corner, a fluffed white cotton pillow rests lightly creased along the dark timber edge of the bed frame. Opposite at the lower right, a rounded frosted glass lamp rests squarely on the nightstand, spreading mellow honeyed light across folded sheets. Warm amber lamp tones contrast cool blue night shadows in an intimate candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "pink camisole",
-      "see-through",
-      "demon tail",
+      "1girl",
+      "solo",
+      "lying",
       "on side",
       "curled up",
-      "masturbation",
-      "hand under clothes",
-      "bed",
-      "hand on chest",
-      "tail around legs",
-      "teary eyes",
-      "heavy blush",
+      "looking away",
+      "shy",
+      "soft blush",
+      "relaxed",
+      "night",
+      "indoors",
+      "bedroom",
+      "white bedding",
+      "pillow",
       "bedside lamp",
-      "wide shot"
+      "frosted glass",
+      "warm glow",
+      "cool shadows",
+      "dim lighting",
+      "cozy",
+      "intimate mood",
+      "soft shadows",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "natural grain",
+      "quiet night",
+      "peaceful",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -59,7 +76,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "娜娜 · 纯白大床半透薄纱小吊带与蜷缩侧卧的独处娇羞深抚",
-    "animaCaption": "One hand covers her chest while her tail wraps around her curled legs above the white bedding."
+    "title": "娜娜 · 深夜柔软被褥间的安静蜷伏",
+    "animaCaption": "A young woman lies softly curled on her side atop fluffy white bedding, tucking her hands lightly near her cheek and looking shyly sideways toward the warm lamp. Above, the quiet cream wall bears gentle shadowed gradients under dim bedroom light. At the bottom corners, a plush rumpled pillow rests on the left while a small frosted glass bedside lamp glows warmly on the right. Cozy warm light balances cool midnight shadows in a soft vertical candid shot with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "textured pale cream wall catching a soft oval lamp shadow",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "fluffed white cotton pillow resting wrinkled against the headboard",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "frosted glass bedside lamp casting warm amber glow downward",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

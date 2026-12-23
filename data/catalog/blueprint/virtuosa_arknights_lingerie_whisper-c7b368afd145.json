@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3166,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "virtuosa_arknights_lingerie_whisper",
     "characterId": "virtuosa_arknights",
     "title": "塑心 · 大提琴弦上的灵魂放逐",
     "category": "私密内衣",
-    "action": "侧坐在雕花木椅上双膝轻夹漆黑大提琴，单手持弓悬停弦上微闭双眼聆听共鸣，嘴角勾起从容笑意",
+    "action": "侧坐在雕花木椅上，双膝轻夹漆黑大提琴，一手稳持琴弓悬停弦上，微闭双眼聆听空气共鸣，嘴角勾起从容笑意",
     "location": "古堡回音大厅，月光透过高耸玫瑰花窗洒在冷冽大理石地面上",
     "timeOfDay": "深夜无人的乐音鸣响之刻",
     "lighting": "冷白月光经由哥特花窗滤成幽紫与暗红光柱，将少女白皙的身躯与黑色大提琴融为一体",
-    "camera": "tall vertical gothic architectural framing centering the rose window and luminous moonlight pool around the cello",
+    "camera": "竖幅居中偏低构图，浅景深凸显木质琴身与月色光泽，冷蓝月辉与暗暖木色相映",
     "mood": "引导人们直面内心深层欲望与本能的魔性演奏家，优雅、深邃而极度蛊惑",
     "adult": true,
     "sampleRating": "R15",
@@ -40,39 +40,40 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "gothic castle hall",
-      "stained glass rose window",
-      "moonlight beams",
-      "veined marble floor",
-      "glossy black cello",
-      "cello bow",
+      "1girl",
+      "solo",
+      "seated",
       "carved wooden chair",
-      "fluted stone pillars",
+      "cello",
+      "holding bow",
+      "closed eyes",
+      "gentle smile",
+      "castle hall",
+      "circular stained window",
+      "moonlight",
       "vaulted ceiling",
-      "silvery light pool",
-      "seated sideways",
-      "eyes gently closed",
-      "calm knowing smile",
-      "listening expression",
-      "suspended bow",
-      "nocturnal atmosphere",
-      "haunting serenity",
-      "deep shadows",
-      "cool blue lighting",
-      "tactile wood sheen",
-      "sacred architecture",
-      "vertical framing",
-      "wide tall perspective",
-      "dust motes in moonlight",
-      "dramatic contrast",
-      "detailed masonry",
-      "refined mood",
-      "painterly lighting",
-      "1girl"
+      "marble floor",
+      "sheet-music lectern",
+      "wrought iron",
+      "cool moonlight",
+      "warm wood tones",
+      "serene mood",
+      "musical atmosphere",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "varnished gloss",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet resonance",
+      "deep shadows"
     ],
     "negativeTokens": [],
-    "promptProse": "Beneath soaring stone arches of a silent gothic hall, silvery moonlight streams diagonally through an intricate stained-glass rose window onto pale veined marble. Seated poised on a carved high-backed chair, she cradles a glossy ebony cello gently between her knees with calm authority. One slender hand holds the horsehair bow suspended millimeters above the taut strings while her eyes drift softly shut to listen. A faint knowing smile touches her lips as cool blue reflections glide across brass tuning pegs, curved spruce edges, and distant fluted columns. The tall vertical composition turns sacred cavernous stillness into a haunting stage of resonant nocturnal beauty.",
-    "animaCaption": "She sits poised on a carved wooden chair inside a moonlit gothic hall, cradling a glossy black cello gently between her knees. Holding the bow delicately just above the strings, she closes her eyes with a faint serene smile to savor the lingering resonance. Silvery beams pour through a towering stained-glass rose window overhead, painting soft luminous geometry across the polished marble floor. Tall stone pillars recede gracefully into deep shadowed alcoves flanking the quiet vaulted hall. The vertical architectural framing balances majestic cathedral scale with hushed intimate musical enchantment.",
+    "promptProse": "She sits slightly angled on a carved dark oak chair, cradling a glossy ebony cello braced firmly between her knees and the stone floor while holding the wooden bow poised cleanly across the strings with her eyes softly closed in serene focus. Far overhead, an enormous stone-framed gothic circular stained window diffuses cool silver-blue nocturnal moonlight across high vaulted shadows. Across the bottom-left floor corner, a polished dark marble tile mirrors soft fractured lunar glare. At the bottom-right corner, a tall antique wrought-iron sheet-music lectern waits quietly beside the smooth stone edge. Pale icy moonlight sweeps against warm varnished walnut reflections in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits delicately angled on a carved wooden chair, holding a glossy black cello anchored firmly against the floor and steadying a poised bow across the taut strings with softly closed eyes and a faint serene smile. High overhead, a monumental circular stained window pours cool blue moonlight through vaulted stone shadows. Polished dark marble tiles gleam along the bottom-left floor while a slender wrought-iron lectern sits on the bottom-right. Cold lunar glow balances warm wood varnish in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "dark purple slip dress",
       "silk nightgown",
@@ -84,37 +85,37 @@
     ],
     "nsfwProse": "She wears a deep midnight-purple watered-silk slip gown trimmed with black lace, featuring an open back and a thigh-high side slit parting around her knees.",
     "mossCharacterBox": [
-      0.36,
-      0.24,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "rose window",
+        "caption": "stone gothic circular stained window",
         "bbox": [
+          0.01,
           0.04,
-          0.22,
-          0.38,
-          0.78
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "black cello",
+        "caption": "polished dark marble tile",
         "bbox": [
-          0.42,
-          0.34,
-          0.88,
-          0.62
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "carved chair",
+        "caption": "wrought-iron sheet-music lectern",
         "bbox": [
-          0.56,
-          0.22,
-          0.9,
-          0.56
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

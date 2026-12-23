@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_apartment_bed_surrender",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1881,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chizuru_r18_apartment_bed_surrender",
     "characterId": "mizuhara_chizuru",
@@ -21,34 +21,38 @@
     "timeOfDay": "深夜",
     "mood": "真情沦陷",
     "lighting": "昏黄床头台灯洒在肌肤上的温软侧光",
-    "camera": "Tender horizontal bedside shot with shallow depth of field, soft moonlight rippling across rumpled linen.",
+    "camera": "竖构图低角度柔光近景，展现月色窗缝与白床单纵深",
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "lying on side",
-      "bed",
-      "white linen",
-      "hugging pillow",
-      "tucking hair",
-      "gentle expression",
-      "looking at window",
-      "apartment bedroom",
-      "sheer curtains",
-      "balcony window",
-      "moonlight",
-      "wooden nightstand",
-      "glass of water",
-      "closed notebook",
-      "digital clock",
-      "midnight",
-      "indoor",
-      "quiet atmosphere",
-      "intimate mood",
-      "soft shadows",
-      "muted blue palette",
+      "white bedsheets",
+      "hugging bolster",
+      "brushing hair",
+      "gentle smile",
+      "off-camera gaze",
+      "curtain moonlight",
+      "quiet bedroom",
+      "late night",
+      "plaster ceiling",
+      "silver shadow",
+      "curtain slit",
+      "sheet folds",
+      "oak bed frame",
+      "woven runner",
+      "cool silver moonlight",
+      "warm ambient shadow",
       "shallow depth of field",
-      "peaceful",
-      "photo background"
+      "candid portrait",
+      "low angle",
+      "serene sigh",
+      "intimate calm",
+      "soft linen",
+      "relaxed posture",
+      "peaceful night"
     ],
     "sceneTags": [
       "bedroom",
@@ -64,45 +68,45 @@
       "from_above",
       "three_quarter_view"
     ],
-    "promptProse": "She lies peacefully on her side atop rumpled pale linen in a quiet single apartment bedroom lit only by cool silver moonlight slipping past sheer curtains. One arm curls softly around a plump cotton pillow while her free hand brushes a stray lock of dark hair gently behind her ear. Looking quietly toward the faint blue glow of the balcony window, she holds a soft, unguarded expression touched with gentle relief. A small wooden nightstand holds a closed hardcover script, a glass of water, and a silent digital clock glowing softly in the gloom. Intimate nocturnal stillness envelopes the cozy room in hushed, delicate warmth.",
+    "promptProse": "She rests on her side nestled into crisp white cotton sheets, hugging a soft bolster pillow lightly with one arm while her other hand brushes loose strands behind her ear as she gazes calmly toward a thin slit of moonlight between the curtains with a faint gentle smile. Overhead, pale plaster ceiling corners fade smoothly into silver-blue nocturnal shadows above the wall trim. Soft vertical light bands drift down from the upper curtain track across the quiet bedroom backdrop. Below her resting hip, soft ruffled white sheet folds meet the simple oak bed platform corner above a quiet woven floor runner. Cool silver moonlight balances subtle warm lamp spill at a candid vertical angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Inside a tranquil single apartment bedroom at midnight, she reclines on her side resting lightly against a soft cotton pillow. Her fingers gently tuck loose strands of hair away from her cheek as she gazes serenely toward pale moonlight filtering through thin curtains. Faint silver-blue glow ripples across rumpled white bedding and highlights a small glass of water resting on the wooden nightstand. A closed script notebook lies quietly beside a dim clock, echoing the peaceful end of a long evening. Soft cinematic shadows, tender private mood, muted cool palette, delicate shallow focus.",
+    "animaCaption": "Lying comfortably on her side on crisp white bedsheets, she cradles a soft bolster pillow while brushing hair softly from her cheek and gazing calmly toward a moonlit curtain slit with a quiet smile. Above, pale ceiling corners fall softly into cool night shadow. Along the lower edge, smooth sheet folds overhang the low oak bed frame beside a woven floor runner. Cool silver moonlight softens warm interior shadows through candid vertical portrait framing and softly blurred background depth with delicate tonal contrast.",
     "mossCharacterBox": [
-      0.26,
-      0.2,
-      0.84,
-      0.78
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand holding a water glass and notebook",
+        "caption": "pale plaster bedroom ceiling softened by silver-blue nocturnal shadows",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.88,
-          0.24
-        ]
-      },
-      {
-        "caption": "balcony window draped with sheer curtains glowing in moonlight",
-        "bbox": [
-          0.06,
-          0.68,
-          0.56,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "rumpled white bedding across the single mattress",
+        "caption": "neat crisp white cotton sheet folds draping off the bed corner",
         "bbox": [
-          0.58,
-          0.16,
-          0.98,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low oak bed platform edge resting beside a pale woven floor runner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

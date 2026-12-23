@@ -1,55 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_intimate_morning_sunlight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2129,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sunaookami_shiroko_intimate_morning_sunlight",
     "characterId": "sunaookami_shiroko",
     "outfitId": "cotton_camisole_loungewear",
-    "title": "砂狼白子 · 晨光微澜的卧室浅眠",
+    "title": "晨光微澜的卧室浅眠",
     "category": "深层欢愉",
     "description": "明朗通透的清晨阳光洒满白色床单，她安稳地侧卧在松软枕头旁，柔和呼吸着带着微风的清新晨光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光通透的清晨现代卧室大床",
     "action": "毫无防备地侧卧在铺满洁白亚麻床品的床榻上，一手轻搭枕边，微微眯眼望向窗帘缝隙洒入的柔和晨光。",
     "timeOfDay": "morning",
     "lighting": "明亮清透的晨光穿过轻薄白色纱帘，在亚麻褶皱与木质床头上铺陈出柔润洁净的亮调。",
-    "camera": "低机位斜侧贴近床沿的自然抓拍，轻纱与光斑虚化出温和呼吸感。",
+    "camera": "竖屏略低斜侧贴近床沿抓拍，轻纱与光斑虚化出温和呼吸感，浅景深。",
     "mood": "安稳、信赖、纯净、清晨微澜",
-    "promptProse": "She reclines peacefully on her side atop crisp white linen bedding, resting one cheek lightly against a plump pillow while gazing softly toward the bright morning light streaming past sheer curtains. A rumpled pale cotton blanket, a smooth ceramic bedside mug, and a sleek alarm clock sit within easy reach in the foreground. Quiet morning details include gentle creases radiating across the sheets, warm dust particles drifting through sunbeams, and a small hardcover book lying face down on the nightstand. To the left tall glass windows frame swaying leafy branches, to the right a minimalist oak headboard anchors the clean wall, and light-toned wooden flooring stretches softly into the background. Fresh golden sunlight washes over airy whites as sheer fabric billows faintly in the breeze, captured from a candid low bedside angle.",
+    "promptProse": "She rests relaxed on her side across crisp white linen bedding, resting one pale hand softly beside a plump pillow while squinting gently toward golden morning light filtering between billowing curtain panels. High above, tall modern bedroom windows framed with translucent ivory gauze diffuse pale radiant sunbeams across smooth walls. Along the lower left corner, softly rumpled cream linen sheet folds gather gentle warm highlights beside cool morning shadow creases. At the lower right edge, a clean matte white bedside shelf holds a quiet clear glass carafe glowing faintly in sunlight. Luminous warm morning rays soften delicate pale blue shadow tones in a vertical candid angle with airy shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
-      "lying on side",
-      "off-camera gaze",
-      "looking at window light",
-      "bright morning bedroom",
-      "white linen bedding",
-      "plump pillow",
-      "crumpled cotton blanket",
-      "sheer white curtains",
-      "ceramic bedside mug",
-      "small alarm clock",
-      "hardcover book",
-      "oak nightstand",
-      "oak headboard",
-      "swaying tree branches",
-      "pale wooden floor",
-      "airy golden sunlight",
-      "soft luminous highlights",
-      "floating dust motes",
-      "billowing sheer fabric",
-      "clean minimal room",
-      "trusting peaceful mood",
-      "candid low angle",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "gentle morning breeze",
-      "photo background"
+      "morning bedroom",
+      "white linen",
+      "plump pillow",
+      "sheer curtains",
+      "golden dawn",
+      "sunlight gap",
+      "rumpled sheets",
+      "glass carafe",
+      "bedside shelf",
+      "neutral walls",
+      "side resting",
+      "squinting eyes",
+      "hand on pillow",
+      "candid framing",
+      "warm sunlight",
+      "pale blue shadow",
+      "quiet morning",
+      "soft bokeh",
+      "airy bedroom",
+      "peaceful sleep",
+      "clean aesthetic",
+      "soft creases",
+      "luminous air",
+      "calm awakening",
+      "bright glow",
+      "gentle warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lies peacefully on her side on crisp white linen bedding, cheek on a soft pillow as she gazes toward morning sun through sheer curtains. A pale blanket, ceramic mug, and small clock sit in the foreground. Sheet creases, drifting dust, and a face-down hardcover book add gentle life. Sunlit leafy windows flank the left, an oak headboard anchors the right, and pale flooring fades behind. Airy golden daylight moves across billowing fabric in a candid low angle.",
+    "animaCaption": "Lying peacefully sideways on fresh white linen sheets, she rests her fingers near a soft pillow while squinting softly into bright dawn light. Airy translucent gauze curtains overhead soften golden morning sunshine against clean neutral walls. Rumpled cream sheet folds catch delicate warm highlights along the lower left edge. A simple clear glass carafe sparkles faintly atop a pale bedside shelf on the right. Radiant dawn sun balances crisp pale blue shadows in a gentle vertical composition.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
@@ -68,37 +72,37 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall bedroom window with billowing sheer white curtains on the left",
+        "caption": "tall window draped with glowing translucent ivory gauze curtains",
         "bbox": [
-          0.06,
-          0.03,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "oak nightstand holding a ceramic mug, clock, and hardcover book",
-        "bbox": [
-          0.46,
-          0.72,
-          0.86,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "softly creased white linen blanket across the lower foreground",
+        "caption": "softly rumpled white linen sheet folds catching warm sunrise",
         "bbox": [
-          0.64,
-          0.08,
-          0.96,
-          0.68
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "simple matte white bedside shelf holding clear glass carafe",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_hitachi_mako_rain_shutter",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19007,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_hitachi_mako_rain_shutter",
     "characterId": "hitachi_mako",
@@ -81,28 +81,28 @@
       {
         "caption": "glowing paper floor lantern on the wooden corridor",
         "bbox": [
-          0.5,
-          0.1,
-          0.82,
-          0.28
+          0.58,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "low lacquer tray with ceramic teapot and teacup",
+        "caption": "low lacquer tray with ceramic teapot",
         "bbox": [
+          0.58,
           0.66,
-          0.34,
-          0.84,
-          0.56
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "wet bamboo and stone lantern visible through window",
+        "caption": "wet bamboo",
         "bbox": [
-          0.16,
-          0.68,
+          0.18,
           0.66,
-          0.92
+          0.56,
+          0.99
         ]
       }
     ]

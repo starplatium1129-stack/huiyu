@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_r18_b6_02",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1384,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asada_shino_r18_b6_02",
     "title": "朝田诗乃 · 公寓浴室水雾中的静夜",
@@ -15,7 +15,7 @@
     "action": "屈膝靠坐在注满温水的白色浴缸边缘，单臂搭在池壁上休息，垂眼凝视轻晃的水波",
     "timeOfDay": "night",
     "lighting": "柔和暖黄顶灯被乳白水雾柔化，冷白瓷砖边缘反射出清微幽蓝暗影",
-    "camera": "略高角度的斜侧广角抓拍，前景沐浴瓶与雾气玻璃营造私密而安静的空间感",
+    "camera": "竖幅静谧浴室人像构图，略微俯拍的柔和侧角，以水波反光与雾气层次烘托浅景深。",
     "mood": "静谧、微凉且富有水雾治愈气息的深夜独处",
     "sceneTags": [
       "wet",
@@ -30,37 +30,40 @@
       "water_droplets",
       "wet_skin"
     ],
-    "promptProse": "Sitting quietly curled up inside a warm ceramic bathtub shrouded in soft evening steam, she looks down thoughtfully at gentle ripples crossing the calm surface of the warm water. Smooth white square wall tiles and a brushed chrome faucet gleam faintly through drifting condensation behind her. Everyday apartment bath clutter includes two frosted shampoo pump bottles on the corner ledge, a small wooden bath stool tucked near the drain, and a neatly folded linen cloth kept safely away on the dry shelf edge. To the left, a misted frosted window lets in faint slate-blue city night light, while to the right a small wall mirror blurred completely with fog catches soft amber reflections from the ceiling fixture. Warm diffused light blends through rising steam as beads slide down glass, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She leans back along the smooth rim of a filled porcelain bathtub with her knees bent comfortably and one arm resting across the cool curved wall, her quiet gaze lowered off-camera onto gently swaying bath ripples. High overhead, a recessed ceiling downlight softens into a warm hazy halo drifting through rising wisps of evening steam. Pale vertical ceramic wall tiles glisten faintly with moisture along neat narrow grout lines enclosing the serene modern bathroom. Along the lower corners, a frosted glass dispenser bottle sits on a recessed tile shelf to the left while a brushed chrome faucet gleams softly above shimmering water to the right. Warm overhead glow balances cool porcelain shadows and soft turquoise water reflections, captured in a candid slightly high vertical angle with shallow depth of field.",
     "promptTokens": [
-      "apartment bathroom",
-      "night",
-      "ceramic bathtub",
-      "sitting curled up",
+      "1girl",
+      "solo",
+      "leaning back",
+      "knees up",
       "looking down",
-      "warm water",
-      "soft steam",
+      "off-camera gaze",
+      "bathtub",
+      "porcelain rim",
       "water ripples",
-      "white tiles",
+      "modern bathroom",
+      "night",
+      "rising steam",
+      "recessed downlight",
+      "ceramic tiles",
+      "condensation",
+      "tile shelf",
+      "frosted bottle",
       "chrome faucet",
-      "shampoo bottles",
-      "wooden bath stool",
-      "folded linen cloth",
-      "frosted window",
-      "fogged mirror",
-      "condensation beads",
-      "warm ceiling light",
-      "slate-blue night",
-      "soft diffused light",
-      "intimate stillness",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "warm haze",
+      "cool porcelain shadows",
+      "slightly high angle",
+      "candid realism",
+      "portrait framing",
+      "soft reflections",
+      "shallow depth of field",
+      "tranquil mood",
+      "blurred background",
       "photo background",
-      "quiet mood"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,39 +80,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Sitting curled up inside a warm ceramic bathtub filled with gentle steam, she looks down at quiet ripples crossing the warm water. Smooth white wall tiles and a chrome faucet gleam through the mist. Frosted shampoo bottles, a wooden bath stool, and a folded linen cloth on a dry shelf clutter the corner. A misted window brings slate-blue night light from the left, while a fogged mirror glows amber on the right. Soft diffused lighting wraps around rising steam wisps and sliding water beads, framed in a slightly elevated candid wide shot.",
+    "animaCaption": "In a tranquil vertical portrait, she rests with bent knees beside the curved edge of a warm filled bathtub, one arm draped gently across the rim while her eyes gaze calmly downward at soft water ripples. A recessed downlight glows softly overhead through drifting mist and pale matte wall tiles beaded with fine condensation. Below along the edges, a frosted glass bottle sits cleanly on a tiled shelf opposite a gleaming chrome faucet hovering above the rippling surface. Warm vaporous light contrasts against cool porcelain blues, framed from a candid slightly high angle with delicate shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.8,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "frosted shampoo bottles along tiled corner ledge",
+        "caption": "recessed ceiling downlight diffused softly through rising bathroom mist",
         "bbox": [
-          0.56,
-          0.72,
-          0.78,
-          0.88
-        ]
-      },
-      {
-        "caption": "misted frosted window glowing slate-blue",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.48,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden bath stool beside tiled drain floor",
+        "caption": "frosted glass bottle resting neatly on white tile shelf",
         "bbox": [
-          0.72,
-          0.14,
-          0.9,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "chrome faucet spout gleaming lightly above shimmering bath ripples",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

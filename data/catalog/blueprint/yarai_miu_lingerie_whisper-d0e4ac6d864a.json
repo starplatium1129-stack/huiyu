@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3493,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yarai_miu_lingerie_whisper",
     "characterId": "yarai_miu",
@@ -14,7 +14,7 @@
     "location": "海上特区现代化公寓卧室",
     "timeOfDay": "午夜吸血饥渴期发作之时",
     "lighting": "强劲的银蓝满月光辉穿透落地玻璃洒满室内，形成锐利冷调光影",
-    "camera": "微俯拍斜角广角构图，突出窗外辽阔海面与室内静谧对比，宽画幅",
+    "camera": "竖屏居中月海夜景抓拍，满月银辉洒满床沿与波光海面",
     "mood": "冷艳、克制、带着午夜满月下的紧张与神秘",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午夜的海景公寓格外寂静，巨大的落地窗外海浪泛着银光，室内灯火全熄，只有月华在地板上拉出清冷剪影。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,38 +41,41 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting on bed edge",
-      "looking out window",
-      "looking away",
-      "off-camera gaze",
-      "modern bed",
-      "white blanket",
-      "walnut nightstand",
-      "water glass",
-      "digital alarm clock",
-      "jewelry tray",
-      "open sketchbook",
-      "floor-to-ceiling window",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "oceanview bedroom",
+      "moonlit night",
+      "panoramic window",
       "full moon",
-      "silver ocean waves",
-      "billowing curtains",
-      "lacquered dresser",
-      "framed wall prints",
-      "pale hardwood floor",
-      "silver-blue moonlight",
-      "geometric shadows",
-      "night breeze",
-      "modern apartment bedroom",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet tension",
-      "high contrast",
-      "photo background"
+      "moonlit ocean",
+      "silver waves",
+      "white cotton sheet",
+      "padded bed frame",
+      "indigo sky",
+      "curtain edge",
+      "sitting",
+      "gripping sheets",
+      "side profile",
+      "looking away",
+      "cool silver moonlight",
+      "soft dark shadow",
+      "shallow depth of field",
+      "ethereal serenity",
+      "modern luxury",
+      "candid framing",
+      "linen texture",
+      "lunar shimmer",
+      "quiet night",
+      "peaceful view",
+      "no text"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits along the edge of a sleek modern upholstered bed, gripping the crisp white blanket softly with both hands while turning her face away to gaze out the floor-to-ceiling window at the moonlit sea. On a minimalist walnut nightstand rest a tall glass of chilled water catching silver glints, a matte digital alarm clock glowing pale blue, and a small velvet jewelry tray. Airy drapes rippling inward, an open sketchbook resting near the foot of the bed, and glass condensation add quiet domestic realism. To the left spans the wide balcony window framing silver ocean waves under a full moon, a dark dresser rests right, and hardwood shadows fill the back. Crisp silver-blue moonlight casts geometric window shadows across the soft bedding as sea-breeze curtains billow gently, framed from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She sits on the edge of a modern bed, holding the white blanket lightly while looking away out the floor-to-ceiling window at the ocean. A walnut nightstand holds a water glass, a glowing blue digital clock, and a small jewelry tray. Rippling drapes, an open sketchbook near the bed foot, and glass condensation add quiet domestic detail. A panoramic window frames rolling silver waves on the left, a dark dresser sits right, and hardwood shadows fill the background. Silver-blue moonlight casts crisp shadows as light curtains sway in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits poised along the soft edge of an upholstered bed gripping clean white cotton sheets lightly on both sides, turning her profile peacefully away toward rolling silver ocean waves beneath a radiant full moon. High above, tall panoramic apartment windows reveal deep indigo midnight sky pouring crisp silver moonlight across smooth modern ceilings. Sleek minimalist curtains frame both shadowed edges calmly with hushed depth. Along the lower edge, crisp snowy linen folds rest cleanly against pale padded headboard contours catching faint lunar shimmer. Cool luminous moonlight balances soft dark interior shadows in a serene vertical perspective with shallow depth of field.",
+    "animaCaption": "She rests calmly on the padded edge of a modern bedroom bed late at night, hands lightly clutching clean white cotton sheets while turning sideways to admire silver moonlit waves sparkling across the sea. Panoramic glass spans the upper background cleanly, glowing brightly with deep night sky and luminous lunar water reflections. Soft white linen folds anchor the lower edge cleanly. Cool silver moonlight offsets hushed chamber shadows in an ethereal vertical portrait with blurred background.",
     "nsfwTokens": [
       "black lingerie",
       "corset bra",
@@ -85,37 +88,37 @@
     "nsfwProse": "She wears an inky-black silk underwire corset bralette embroidered with crimson rose lace, sheer side panels, and sleek strappy harness cords framing her waist and hips.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.28,
-      0.87,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "panoramic window showing full moon over ocean",
+        "caption": "expansive glass window overlooking moonlit ocean waves shimmering silver",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.28
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "walnut nightstand with water glass and glowing clock",
+        "caption": "snow-white cotton sheet edge gripped softly by delicate fingers",
         "bbox": [
-          0.48,
-          0.69,
-          0.82,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open sketchbook at foot of bed",
+        "caption": "plush European padded bed frame gleaming dimly in lunar glow",
         "bbox": [
-          0.68,
-          0.34,
-          0.88,
-          0.56
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

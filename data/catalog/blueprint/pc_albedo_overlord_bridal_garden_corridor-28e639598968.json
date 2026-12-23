@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_bridal_garden_corridor",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19015,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "pc_albedo_overlord_bridal_garden_corridor",
     "characterId": "albedo_overlord",
@@ -12,16 +12,16 @@
     "title": "雅儿贝德 · 白玫瑰花廊的垂眸执捧",
     "description": "晨雾刚散的庭园拱廊两侧垂满盛放的白玫瑰，雅儿贝德双手捧着一束系有金丝缎带的苍白蔷薇花束，在落满花瓣的石径上停下脚步。长长的蕾丝头纱随清风轻扬，她微微低垂金眸露出罕见的纯粹羞赧，静静等待前方伸来的手。",
     "location": "攀满白玫瑰的晨间石柱花廊",
-    "action": "捧着白蔷薇花束轻提裙摆停步，垂眸浅笑",
+    "action": "轻坐于花廊石阶边沿，双手稳捧白蔷薇花束于身前，垂眸浅笑端详花瓣露珠",
     "timeOfDay": "柔和清晨",
     "lighting": "穿透花藤间隙的斜射晨光与细碎花瓣阴影",
-    "camera": "slightly low angle, three-quarter view, full body",
+    "camera": "平视宽幅横构图，人物偏左，右侧延伸攀满白玫瑰的晨光石柱拱廊",
     "mood": "圣洁、欣喜、难掩心动的温柔",
     "category": "誓约花嫁",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "flower_arch",
       "white_roses",
@@ -34,28 +34,79 @@
       "full_body"
     ],
     "promptTokens": [
-      "rose garden",
-      "stone colonnade",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "stone bench",
+      "bouquet",
       "white roses",
-      "holding bouquet",
-      "wedding dress",
-      "long veil",
+      "roses",
+      "garden",
+      "corridor",
+      "stone pillar",
+      "archway",
+      "climbing vines",
+      "morning",
+      "sunlight",
+      "dappled light",
+      "dew",
+      "outdoor",
+      "warm light",
+      "cool stone",
+      "looking down",
       "gentle smile",
-      "blushing",
-      "morning light",
-      "falling petals",
-      "soft breeze",
-      "slightly low angle",
-      "three-quarter view",
-      "full body"
+      "elegant",
+      "romantic",
+      "tranquil",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Captured from an airy slightly low three-quarter full-body angle along a flowering stone garden colonnade, Albedo pauses with a gold-ribboned white rose bouquet held gently at her waist. Morning breeze lifts the long lace veil draped over her horns as dappled sunlight and drifting petals wash across her satin train.",
-    "animaCaption": "Shot from a luminous slightly low three-quarter full-body angle beneath a sunlit white-rose stone arch, Albedo cradles her bridal bouquet with a soft blushing smile as morning breeze sweeps her long lace veil and satin train through drifting petals.",
+    "promptProse": "Seated delicately upon the pale stone garden bench beneath the arch, she cradles a lush bouquet of white roses securely in both hands, gazing downward with a tender serene smile. Fresh shimmering morning dewdrops glisten softly across creamy layered rose petals resting neatly against bright emerald fern leaves. Tall carved limestone pillars wrapped densely in blooming climbing white roses recede smoothly down the quiet sunlit garden corridor. Pale stone paving stones absorb dappled golden daylight drifting through leafy overhead trellises. Warm early morning sunshine balances cool shaded limestone arches in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Seated gracefully on a pale limestone bench inside the arched garden corridor, she holds a full bouquet of white roses gently in both hands while smiling tenderly down at the dewy blooms. Towering carved stone columns entwined with climbing white rose vines stretch along the sunlit walkway. Soft morning rays filter down through leafy overhead beams onto pale tiled stone. Warm golden dawn highlights contrast with cool shaded arches in a candid wide horizontal view with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "bridal"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a carved limestone colonnade pillar",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a cluster of white garden roses",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sunlit leafy overhead trellis",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

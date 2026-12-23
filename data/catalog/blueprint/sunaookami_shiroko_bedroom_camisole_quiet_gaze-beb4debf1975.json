@@ -1,58 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_bedroom_camisole_quiet_gaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2675,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sunaookami_shiroko_bedroom_camisole_quiet_gaze",
     "characterId": "sunaookami_shiroko",
     "outfitId": "cotton_camisole_loungewear",
-    "title": "砂狼白子 · 月光卧室的静谧跪坐",
+    "title": "月光卧室的静谧跪坐",
     "category": "私密温存",
     "description": "月色柔和的整洁宿舍卧室里，她安静地跪坐在单人床铺中央，双手轻叠在膝前，侧首望向窗外静谧的夜色沙丘。",
     "action": "安静跪坐在整洁的床褥上，脊背挺直双手轻叠，神色清冷宁静地望向窗外月光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "整洁朴素、洒满柔和月光的宿舍单人卧室",
     "timeOfDay": "night",
     "lighting": "清冷银白月光透过百叶窗缝隙倾泻在床单与木地板上，墙角映出淡暖台灯微晕",
-    "camera": "微低斜侧近景，借百叶窗光栅营造静谧克制的层次感",
+    "camera": "竖屏微低斜侧抓拍，借百叶窗光栅营造静谧克制的层次感，浅景深。",
     "mood": "清冷、纯净、寂静深夜里的安稳独处",
-    "promptProse": "She kneels calmly in the center of a neatly made single bed, resting her hands folded gently ahead of her while turning her serene gaze toward the moonlit window blinds off-camera. A small minimalist bedside table bearing a ceramic mug, a digital alarm clock glowing faint green, and a simple folded blanket anchor the foreground. A stack of neatly aligned notebooks, a small potted cactus, a stray pen, and a water bottle resting slightly askew add quiet lived-in detail. On the left pale louvered blinds filter crisp silver moonlight across bare floorboards, on the right a narrow study desk sits beneath a pinned corkboard, and in the background a plain painted door rests in soft indigo gloom. Cool lunar slats contrast delicately with the faint bedside glow as night wind gently shifts the blind cords, photographed from a candid angled perspective.",
+    "promptProse": "She kneels with composed upright posture atop neatly smoothed cotton bedding, folding both hands gently before her knees while directing her quiet cool gaze sideways toward silver moonlight beyond the window slats. High above, pale horizontal window blinds slice bright lunar beams into clean crisp stripes across minimalist cream walls. Along the lower left edge, neatly tucked pale gray mattress folds catch alternating shadows cast by the cool moonlight bars. At the lower right corner, a simple narrow wooden nightstand holds a silent clear glass tumbler beside an unlit white lamp. Crisp silver moonlight balances soft muted indoor charcoal shadows in a vertical candid angle with hushed shallow depth of field.",
     "promptTokens": [
-      "kneeling on bed",
-      "hands folded",
-      "looking at window",
-      "off-camera gaze",
-      "calm serene expression",
-      "minimalist dorm bedroom",
-      "neatly made single bed",
-      "bedside table",
-      "ceramic mug",
-      "digital alarm clock",
-      "folded blanket",
-      "aligned notebooks",
-      "potted cactus",
-      "water bottle",
-      "louvered window blinds",
-      "moonlight slats",
-      "narrow study desk",
-      "pinned corkboard",
-      "plain wooden door",
-      "quiet night",
-      "cool silver lighting",
-      "deep indigo shadows",
-      "subtle warm glow",
-      "swaying blind cord",
-      "pure peaceful mood",
-      "candid angled framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "cinematic indoor",
-      "photo background"
+      "dorm bedroom",
+      "moonlit room",
+      "horizontal blinds",
+      "lunar stripes",
+      "cotton bedding",
+      "cream wall",
+      "wooden nightstand",
+      "glass tumbler",
+      "white lamp",
+      "kneeling pose",
+      "upright posture",
+      "folded hands",
+      "side glance",
+      "candid framing",
+      "silver moonlight",
+      "charcoal shadows",
+      "quiet night",
+      "soft bokeh",
+      "minimalist room",
+      "calm stillness",
+      "clean lines",
+      "cool palette",
+      "serene solitude",
+      "smooth sheets",
+      "late evening",
+      "hushed mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels calmly on a tidy single bed, hands lightly folded as her serene gaze drifts toward the moonlit louvered blinds. A minimalist bedside table holds a ceramic mug, a glowing digital clock, and a folded blanket. Aligned notebooks, a potted cactus, a stray pen, and a water bottle add subtle daily detail. Moonlight stripes fall from the left blinds, a narrow desk with a corkboard sits on the right, and a plain door rests in shadow behind. Cool silver light contrasts with faint warm shadows and softly swaying blind cords from a candid angle.",
+    "animaCaption": "Kneeling neatly across crisp smoothed bedsheets, she folds both hands serenely while glancing sideways toward cool nocturnal moonlight. Pale horizontal window blinds overhead filter silver lunar light into clean geometric stripes across smooth dorm walls. Soft gray cotton blanket creases collect faint moonlight shadows along the lower left edge. A plain glass tumbler sits quietly atop the compact nightstand at the lower right corner. Cool moonlight pairs calmly with hushed charcoal interior tones in a minimalist vertical shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -71,37 +72,37 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "minimalist bedside table holding a glowing digital clock and ceramic mug on the left",
+        "caption": "pale horizontal window blinds casting crisp silver moonlight stripes",
         "bbox": [
-          0.52,
+          0.01,
           0.04,
-          0.9,
-          0.28
-        ]
-      },
-      {
-        "caption": "louvered window blinds filtering crisp silver moonlight stripes along the left wall",
-        "bbox": [
-          0.06,
-          0.03,
-          0.56,
-          0.3
-        ]
-      },
-      {
-        "caption": "narrow study desk beneath a pinned corkboard on the right side of the room",
-        "bbox": [
-          0.34,
-          0.7,
-          0.88,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "neatly tucked pale gray cotton bedding shadowed by moonbeams",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "simple wooden nightstand holding a plain clear glass tumbler",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

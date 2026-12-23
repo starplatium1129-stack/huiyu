@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_riverbank_sunset_chain_walk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1213,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "落后半步跟随行走，手轻按胸前红领结，项圈铁链被牵引，白翼染上夕阳暖金",
-    "camera": "cinematic wide three-quarter side profile two-shot tracking along breezy golden-red sunset riverbank dyke",
+    "action": "屈膝侧坐在河堤草坡石阶上，双手轻扶身侧风干木桩，偏首望向远处波光粼粼的河面",
+    "camera": "微低角度宽画幅侧后取景，芒草前景虚化，浅景深",
     "category": "黄昏依恋",
     "characterId": "ikaros",
     "compositionIntent": "group",
@@ -17,30 +17,46 @@
     "description": "斜阳如血的空美町河川高架草堤上，晚风将芦苇荡吹拂成一片金色波涛。伊卡洛斯脖颈上的金属拘束项圈垂落着一段断裂铁链，链子的末端正被主人牵在手中。她落后智树半步安静跟随，巨大洁白的羽翼在夕照下被染成温暖的橙红金辉，红润的脸颊微微泛起幸福的红晕，眼神中满溢着对主人的无限依恋。",
     "id": "ikaros_riverbank_sunset_chain_walk",
     "lighting": "浓烈宏大的落日余晖打在羽毛末端与长发上的温暖逆光轮廓",
-    "location": "空美町夕阳金红河堤草坡步道",
+    "location": "空美町夕阳金红河堤草坡",
     "mood": "温馨依恋",
     "negativeTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Tracked in a sweeping wide side-view two-shot walking rightward along the grassy sunset riverbank dyke, short brown-haired Tomoki leads by half a step in his green shirt holding the free end of the chain at hip height as it drapes in a loose U from pink-haired Ikaros’s collar past her white dress bow, with low golden-red sun rimming her wings and reeds.",
+    "promptProse": "She sits sideways on a low concrete step along the grassy levee, resting both palms lightly against her knees while turning her profile toward the drifting river breeze. Tall plumes of golden pampas grass sway beside packed earth paths and weathered embankment stones descending to the water. Across the wide channel, steel bridge trusses cut clean dark silhouettes through low amber haze. Stacked evening clouds stretch horizontally above distant town rooftops painted in pale lavender dusk. Glowing sunset gold clashes softly with cool violet river shadows in a candid wide horizontal frame featuring shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "walking",
-      "collar",
-      "chain",
-      "riverbank",
-      "sunset",
-      "wind",
-      "rim light",
-      "medium two-shot",
-      "sakurai tomoki",
-      "from side",
-      "side view",
-      "wide shot",
+      "solo",
       "horizontal composition",
-      "depth of field"
+      "wide shot",
+      "low angle",
+      "sitting",
+      "sideways pose",
+      "looking away",
+      "side profile",
+      "serene expression",
+      "hands on ledge",
+      "relaxed posture",
+      "riverbank",
+      "concrete step",
+      "grassy levee",
+      "pampas grass",
+      "dirt pathway",
+      "wide river",
+      "water reflection",
+      "steel bridge",
+      "distant town",
+      "sunset sky",
+      "evening clouds",
+      "golden hour",
+      "amber light",
+      "violet shadow",
+      "warm cool contrast",
+      "atmospheric",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "riverbank",
       "grass_hill",
@@ -58,12 +74,47 @@
       "depth_of_field"
     ],
     "timeOfDay": "日落",
-    "title": "伊卡洛斯 · 金红河堤的锁链相伴",
+    "title": "伊卡洛斯 · 金红河堤的黄昏驻足",
     "nsfwTokens": [],
     "nsfwProse": "",
     "characterTokens": [
       "sakurai tomoki"
     ],
-    "animaCaption": "Tracked in a sweeping wide side-view two-shot along the windy sunset riverbank, short brown-haired Tomoki walks half a step ahead holding the slack end of the chain hanging in a gentle U from pink-haired Ikaros’s collar. Low golden-red sunlight rims her feathered wings and swaying reeds behind them."
+    "animaCaption": "Seated sideways on a worn concrete levee step, she rests her palms calmly on the stone ledge and gazes sideways across the quiet wide river. Golden pampas plumes ripple gently along the sloping grassy bank above dark weathered shoreline rocks. A slender steel bridge spans the glowing water toward soft purple clouds resting along the horizon. Rich amber sunset light balances cool indigo evening shade gracefully in a wide candid composition with gentle background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall pampas grass",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "steel truss bridge",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "golden dusk clouds",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

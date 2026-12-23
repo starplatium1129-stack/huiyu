@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_bridge_ruins_number666_blade",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2553,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rose_oriana_bridge_ruins_number666_blade",
     "title": "萝丝 · 晨光废桥碎石上的残刃守望",
@@ -12,45 +12,47 @@
     "outfitId": "illusion_bridal_gown",
     "description": "晨光初露的古老石桥残垣上，她安静坐在散落的碎石堆边紧握断刃剑柄，眼神坚定望向远方云雾。",
     "location": "晨雾笼罩的古老石桥残垣碎石处",
-    "action": "稳坐在坍塌石桥的平整断石边缘，双手紧紧握住插在石缝中的古旧断刃剑柄，仰望穿透薄雾的晨曦",
+    "action": "稳坐在坍塌石桥的平整断石边缘，双手紧紧握住插在石缝中的古旧断刃剑柄，仰望穿透薄雾的晨曦。",
     "timeOfDay": "morning",
     "lighting": "清亮金色晨曦冲破灰蒙蒙的废墟云雾，勾勒出断桥与钢刃的锋利轮廓",
-    "camera": "略低斜仰广角构图，突出悲壮史诗与不屈气息",
+    "camera": "略低斜仰竖屏构图，突出悲壮苍凉与不屈气息。",
     "mood": "坚定肃穆、悲壮希望",
-    "promptProse": "She sits resolutely atop a fallen weathered block of masonry across a ruined stone bridge, gripping the worn hilt of a broken steel blade lodged firmly between cracked flagstones while gazing off-camera toward brightening morning skies. The fractured sword edge, jagged scattered limestone rubble, and a half-buried brass crest anchor the foreground. Atmospheric ruin details include creeping dark moss clinging to carved stone, shallow rainwater puddles mirroring clouds, and stray dried thistle stems fluttering along the gap. To the left plunge mist-filled canyon depths ringed by distant cypress silhouettes, to the right rise the shattered stone arches of the old viaduct, and behind her roll low pale dawn clouds across ancient towers. Radiant golden sunrise shafts cleave cool slate-blue ruin shadows as faint morning wind sweeps fine dust along the bridge, framed from a candid low diagonal wide angle.",
+    "promptProse": "She sits steadily on a flat stone block atop the ruined bridge, gripping the hilt of a chipped sword wedged into cracked masonry while tilting her face upward toward dawn light. High overhead, pale golden sunbeams pierce swirling morning mist floating across the quiet valley sky. Flanking her left side, a crumbling mossy stone arch pillar rises solidly out of cool grey fog. Opposite on the right, weathered parapet slabs frame fractured masonry rubble scattered across the damp bridge floor below. Warm amber sunrise cuts sharply through cool slate morning mist in a slightly low vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on stone masonry",
-      "gripping broken blade",
-      "off-camera gaze",
-      "looking at morning sky",
-      "ruined stone bridge",
-      "cracked flagstones",
-      "fractured steel sword",
-      "limestone rubble",
-      "brass crest",
-      "creeping moss",
-      "rainwater puddles",
-      "dried thistle stems",
-      "misty canyon depths",
-      "distant cypress trees",
-      "shattered stone arches",
-      "ancient towers",
-      "pale dawn clouds",
-      "golden sunrise shafts",
-      "cool slate-blue shadows",
-      "sweeping wind dust",
-      "resolute solemn mood",
-      "epic quiet hope",
-      "low diagonal angle",
-      "wide environmental framing",
-      "candid composition",
-      "depth of field",
-      "fantasy ruins",
-      "dramatic lighting"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "ruined bridge",
+      "ancient ruins",
+      "dawn",
+      "morning mist",
+      "fog",
+      "sitting on stone",
+      "holding sword",
+      "sword hilt",
+      "looking up",
+      "determined",
+      "solemn",
+      "stone arch",
+      "mossy stone",
+      "broken rubble",
+      "cracked masonry",
+      "sunbeams",
+      "warm sunrise",
+      "cool fog",
+      "low angle",
+      "dramatic light",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "epic mood",
+      "quiet"
     ],
-    "animaCaption": "She sits resolutely on fallen masonry across a ruined stone bridge, gripping a broken steel blade lodged in cracked flagstones while gazing off-camera at brightening skies. The fractured sword, limestone rubble, and brass crest anchor the foreground. Creeping moss, cloud-mirroring puddles, and dry thistle stems enrich the ground. Misty canyon depths plunge left, shattered stone arches rise right, and pale dawn clouds roll behind ancient towers. Golden sunrise cuts slate-blue shadows as morning wind sweeps dust, shot from a low wide angle.",
+    "animaCaption": "She sits composed upon broken stone along a foggy ancient bridge, grasping the hilt of an old chipped blade wedged in a crevice while gazing upward toward dawn. Overhead, pale golden sunrise breaks gently through drifting sheets of mist. On both sides, mossy crumbling bridge arches descend toward fractured stone rubble strewn below. Warm golden morning light pierces cool blue fog in a low vertical candid angle with shallow depth of field. Heavy morning mist softens the distant canyon outline, deepening the quiet resilience of the ruined crossing.",
     "characterId": "rose_oriana",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -60,37 +62,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.24,
-      0.9,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "broken steel blade lodged in cracked flagstones",
+        "caption": "pale golden sunrise piercing swirling morning fog banks",
         "bbox": [
-          0.56,
-          0.54,
-          0.92,
-          0.8
-        ]
-      },
-      {
-        "caption": "shattered stone bridge arches rising right",
-        "bbox": [
-          0.08,
-          0.68,
-          0.64,
-          0.96
-        ]
-      },
-      {
-        "caption": "misty canyon depths and cypress trees left",
-        "bbox": [
-          0.12,
+          0.01,
           0.03,
-          0.66,
-          0.28
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "crumbling moss-covered stone bridge arch pillar",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "weathered broken parapet slab dusted with pale dew",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "fractured masonry rubble strewn over misty bridge deck",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

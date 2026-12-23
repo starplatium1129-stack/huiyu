@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_dress_fitting_malfunction",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 409,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "微侧身子倚靠在试衣间丝绒圆凳边缘，单手轻扶墙面扶手，偏头望向三面镜中斜影，唇边带着略显困扰却可爱的浅笑。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略偏侧的斜角镜像构图，利用厚重幕帘形成私密且有纵深的框景。",
+    "camera": "竖屏略偏斜拍抓拍，厚重幕帘与三面镜打造私密纵深",
     "category": "单人成人",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -26,39 +26,40 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "black_fitting_dress",
-    "promptProse": "She leans sideways against the edge of a cushioned round ottoman inside a quiet boutique fitting room at dusk, resting one palm on the brass handrail while turning her gaze off-camera toward the angled side mirror with a sflustered smile. Along the low vanity shelf sit a ceramic ring dish, a coiled measuring tape, and a sleek glass perfume atomizer. boutique clutter dots the tight corner, including two blank paper tags, a stray brass safety pin in the tray, dust along the baseboard, and slight folds pressed into the rug edge. Left, thick pleated curtains block the dim store aisle, right, tall beveled mirrors multiply glowing warm bulbs, and behind, paneled wood walls sink into gentle shadow. Honeyed vanity lighting contrasts with dusk tones seeping beneath the curtain as subtle reflections shimmer, in a candid angled perspective.",
+    "promptProse": "She leans lightly sideways on the edge of the velvet fitting stool, steadying one hand against the smooth wall rail while glancing shyly toward her angled reflection in the tri-fold mirror with a charming sheepish smile. Above the gilded mirror edge, heavy pleated drapery hangs evenly beneath recessed boutique track spots glowing softly gold. Tall vertical glass panels multiply muted cream wainscoting and gentle evening light across narrow polished corners. Beneath her resting stool, plush dusty-rose carpet absorbs soft warm spotlights scattered near slender brass legs. Warm boutique amber balances cool shadowed curtain folds in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
       "fitting room",
+      "boutique",
       "evening",
-      "photo background",
-      "cushioned ottoman",
-      "leaning pose",
-      "off-camera gaze",
-      "looking at mirror",
-      "brass handrail",
-      "beveled mirrors",
-      "warm vanity bulbs",
+      "tri-fold mirror",
+      "reflection",
+      "velvet stool",
+      "sitting",
+      "hand on rail",
+      "looking away",
+      "shy smile",
       "pleated curtains",
-      "ceramic dish",
-      "measuring tape",
-      "perfume atomizer",
-      "paper tags",
-      "paneled wood wall",
-      "soft rug",
-      "flustered smile",
-      "warm honey light",
-      "cool dusk shadows",
-      "subtle reflections",
-      "candid angled framing",
-      "intimate space",
-      "natural clutter",
-      "boutique interior",
+      "heavy drapery",
+      "track spotlights",
+      "warm gold light",
+      "brass rail",
+      "gilded mirror",
+      "wainscoting",
+      "dusty-rose carpet",
+      "plush rug",
+      "narrow alcove",
+      "soft shadows",
+      "elegant",
+      "candid",
       "shallow depth of field",
-      "soft glow",
-      "calm mood",
-      "elegant detail"
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -73,39 +74,39 @@
     "timeOfDay": "傍晚",
     "title": "食蜂操祈 · 试衣间暖灯下的微羞片刻",
     "nsfwTokens": [],
-    "animaCaption": "She leans against a cushioned round ottoman in a quiet boutique fitting room, bracing one hand on a brass handrail while gazing off-camera toward a side mirror with a flustered smile. A ceramic dish, coiled measuring tape, and perfume atomizer rest on the shelf. Blank paper tags, a stray brass pin, and rug folds add authentic detail. Thick curtains hang on the left, glowing beveled mirrors line the right, and paneled wood fades behind her. Warm bulb light meets cool dusk shadows in a candid angled shot.",
+    "animaCaption": "She rests slightly angled on a velvet stool inside a quiet boutique alcove, bracing one palm gently on the brass wall rail while looking sideways into the tall tri-fold mirror with a shy smile. Thick pleated curtains frame softly lit ceiling spotlights overhead. Plush dusty-rose carpeting surrounds the sturdy stool legs cleanly below. Intimate warm lighting defines this charming vertical reflection scene. Warm boutique spotlighting contrasts cool shadowed curtain folds along the narrow alcove in an intimate vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall beveled mirror framed with warm glowing vanity bulbs",
+        "caption": "heavy pleated boutique drapery beneath warm recessed spotlights",
         "bbox": [
-          0.09,
-          0.68,
-          0.72,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "coiled measuring tape and glass perfume atomizer on narrow shelf",
+        "caption": "gilded frame edge meeting polished brass support rail",
         "bbox": [
-          0.62,
-          0.7,
-          0.84,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "thick pleated curtain hanging along dim boutique entrance",
+        "caption": "plush dusty-rose carpet framing brass stool legs",
         "bbox": [
-          0.09,
-          0.04,
-          0.9,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

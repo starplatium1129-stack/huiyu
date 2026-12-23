@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_rainy_phone_booth_glance",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 423,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reze_rainy_phone_booth_glance",
     "characterId": "reze_chainsaw",
@@ -20,37 +20,37 @@
       "close_quarters",
       "intense_gaze"
     ],
-    "promptProse": "She leans calmly against the condensation-clouded glass panel inside a cramped red metal phone booth, cradling the heavy black receiver lightly against her ear while gazing away out through rain-lashed panes into blurred neon streets. A coiled metallic cord curves down to a scratched coin-slot box illuminated dimly from the ceiling fluorescent strip. Torn paper corner flyers, damp rainwater puddles creeping near the metal doorway threshold, and fogged breath rings streak the weathered interior corner. On the left, torrents of night rain paint stretched crimson and teal streaks down glossy street pavement, while on the right shadowed wet brick alleys and distant glowing convenience signs disappear into mist. Harsh cool-white booth glare cuts sharply against saturated night reflections as rain splashes violently across the red steel frame, captured from a slightly low candid wide angle.",
+    "promptProse": "She leans gently inside the crimson vintage phone booth resting one hand along the receiver while gazing quietly outward through rain-drenched glass toward neon streets. High above her, warm humming booth ceiling lamps glow softly through thick fogged panes under heavy midnight downpour. Along the left edge, rain-streaked red steel mullions frame vivid cyan and magenta bokeh shimmering across wet asphalt. To the right, gleaming silver handset cords dangle calmly beside brushed aluminum payphone dials dotted with water. Vivid warm red interior tones clash with cool electric rainstorm blues in a dramatic vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning on glass wall",
-      "holding phone receiver",
-      "looking out window",
-      "off-camera gaze",
-      "red metal phone booth",
-      "coiled phone cord",
-      "scratched payphone box",
-      "condensation fogged glass",
-      "heavy night rain",
-      "running water droplets",
-      "peeling sticker scraps",
-      "wet doorway puddle",
-      "neon street reflections",
-      "crimson and cyan glow",
-      "wet asphalt pavement",
-      "dark brick alley",
-      "fluorescent ceiling light",
-      "high contrast night",
-      "saturated neon bokeh",
-      "rain splashes",
-      "moody urban night",
-      "retro street corner",
-      "damp steel frame",
-      "cinematic tension",
-      "slightly low angle",
-      "through-glass wide shot",
-      "candid framing",
-      "depth of field",
-      "photo background"
+      "1girl",
+      "solo",
+      "leaning",
+      "phone booth",
+      "red booth",
+      "holding receiver",
+      "looking away",
+      "rain",
+      "heavy rain",
+      "storm",
+      "wet glass",
+      "water droplets",
+      "neon lights",
+      "bokeh",
+      "city street",
+      "night",
+      "outdoors",
+      "warm red",
+      "cool blue",
+      "cyan",
+      "magenta",
+      "moody",
+      "cinematic",
+      "nostalgic",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "adult": false,
@@ -60,47 +60,56 @@
     "action": "轻倚在红色金属电话亭湿润玻璃壁旁，单手扶着话筒望向暴雨霓虹街景",
     "timeOfDay": "night",
     "lighting": "亭顶惨白微黄荧光与外部霓虹红蓝雨幕强反差",
-    "camera": "略低隔雨斜拍广角，水珠与霓虹散景交错",
+    "camera": "微低隔雨斜拍竖屏抓拍，水珠与霓虹散景交错，浅景深",
     "mood": "潮湿悬疑、霓虹寂寥",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She rests her back against fogged glass inside a classic red phone booth, holding a black handset while looking out into the stormy night. The weathered payphone box gleams under a flickering ceiling tube inside the tight enclosure. Peeling sticker scraps, dark rainwater pools at the threshold, and condensation streak the narrow pane. Leftward glass frames rushing rain over crimson and cyan asphalt reflections, while soaked brick alleys recede rightward. Stark booth light collides with glowing neon downpour as droplets shatter across the door, framed from a low candid wide angle.",
+    "animaCaption": "She pauses quietly inside the glowing crimson booth gripping the handset gently while staring across rain-blurred neon avenues. Bright damp booth lighting gleams high overhead beneath heavy storm clouds outside. Red painted glass framing borders glistening blue street reflections on the left while coiled metal cords gleam on the right. Wet dark sidewalk tiles anchor the base in a striking vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.12,
-      0.3,
-      0.89,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "scratched vintage payphone coin box with heavy coiled metallic cord inside booth",
+        "caption": "glowing red phone booth ceiling lamp beneath dark heavy rainstorm",
         "bbox": [
-          0.36,
-          0.6,
-          0.72,
-          0.82
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "rain-lashed red steel booth door streaked with water and blurred neon streaks",
+        "caption": "rain-streaked crimson metal frame showing vivid cyan street bokeh",
         "bbox": [
-          0.06,
-          0.04,
-          0.88,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "dark wet asphalt reflections shimmering with crimson and cyan storefront signs",
+        "caption": "coiled gleaming silver payphone cord hanging inside wet booth",
         "bbox": [
-          0.58,
-          0.72,
-          0.94,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark glistening rain-slicked sidewalk tiles pooling glowing reflections",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

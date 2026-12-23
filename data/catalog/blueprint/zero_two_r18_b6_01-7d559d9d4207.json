@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "zero_two_r18_b6_01",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1583,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "zero_two_r18_b6_01",
-    "title": "02 · 鹤望兰号驾驶舱夜色中的默契联结",
+    "title": "02 · 驾驶舱夜色中的星光联结",
     "category": "主控骑乘",
     "characterId": "zero_two",
     "description": "叫龙之血的绝对本能。02将深红色紧身驾驶服拉链拉开到底，露出雪白饱满的胸脯与红角。跨坐在广的腰间，那头艳丽的粉红色长发在红光中狂乱舞动，头顶的血色双角因为极度兴奋而发出微光。她双手按在你的胸膛主动剧烈上下起伏，舌尖舔舐着尖尖的小虎牙——「达令……把生命和精气全部注入进来吧……让我们成为一体！」",
-    "location": "启动中的机甲驾驶舱内部，流线型神经连接座泛着柔和绯红微光",
-    "action": "两人并肩在驾驶舱座椅间紧密相靠，她微侧过脸露出野性而温柔的笑意，指尖轻触同伴手背感应共振",
+    "location": "启动中的机甲驾驶舱内部",
+    "action": "舒适靠坐在流线型驾驶座椅间微微侧过脸，指尖轻触发光操纵杆边缘，露出野性而温柔的浅笑",
     "timeOfDay": "night",
     "lighting": "red cockpit instrument light",
-    "camera": "dramatic low-angle wide cockpit shot framing glowing holographic dials and curved canopy ribs overhead",
+    "camera": "横向宽幅科幻侧景，浅景深虚化前景仪表盘光晕，暖绯微光对比深邃冷蓝夜空穹顶",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,36 +30,41 @@
       "pilot_suit",
       "red_bodysuit"
     ],
-    "promptProse": "Inside the soaring curved interior of a sleek futuristic mecha cockpit, crimson synchronization pulses sweep silently across translucent display rings and control handles. Seated close beside a companion within the sculpted dark connection seat, she leans sideways with fierce playful grace and a bright knowing grin. Her fingertips brush lightly against the companion's hand resting near the illuminated control grip while faint red ambient light traces her profile. Outside the arched dark glass canopy, hazy amethyst clouds swirl across a boundless nocturnal sky far above the horizon. The low dramatic framing turns advanced mechanical architecture into an electric private sanctuary charged with fierce mutual trust.",
+    "promptProse": "She settles comfortably into the sculpted pilot seat with her torso turned playfully aside, resting one relaxed fingertip lightly atop the glowing curved control handle while sharing a soft, wild half-smile toward the quiet side console. Sleek matte-white cabin panels and brushed titanium ribs curve tightly around the warm recessed floor illuminated by gentle crimson accent strips. Faint amber status indicators flicker rhythmically along angled side monitors flanking a sturdy padded armrest beside her elbow. Above the expansive curved canopy glass, deep cobalt night skies reveal crisp distant star clusters and glowing pale clouds stretching into silence. Warm rose-amber instrument glints dance softly against cool midnight-blue outer space tones, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "mecha cockpit interior",
-      "futuristic control seat",
-      "crimson hud rings",
-      "illuminated control grip",
-      "arched glass canopy",
-      "amethyst night clouds",
-      "metallic cabin ribs",
-      "glowing diagnostics",
-      "steam vent haze",
-      "ruby cobalt reflections",
-      "seated close together",
-      "leaning sideways",
-      "touching hands",
-      "wild affectionate grin",
-      "in-scene gaze",
-      "fierce mutual trust",
-      "sci-fi sanctuary",
-      "dramatic low angle",
-      "electric atmosphere",
-      "matte dark panels",
-      "wide cockpit framing",
-      "deep perspective",
-      "crisp rim lighting",
-      "high tech details",
-      "moody contrast",
-      "nocturnal sky",
-      "atmospheric bloom",
-      "painterly sci-fi"
+      "mecha cockpit",
+      "pilot seat",
+      "control handle",
+      "crimson accent light",
+      "curved canopy",
+      "starry night sky",
+      "side console",
+      "confident smile",
+      "relaxed posture",
+      "looking aside",
+      "sleek panels",
+      "amber indicators",
+      "quiet night",
+      "futuristic cabin",
+      "soft reflections",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -84,7 +89,42 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She leans close beside a companion inside a glowing futuristic mecha cockpit surrounded by curved metallic ribs and crimson HUD rings. Her fingers rest gently atop the companion's hand on the illuminated control grip as she turns slightly with a wild affectionate grin. Soft ruby and cobalt diagnostic lights reflect crisply across dark matte panels and the arched night canopy overhead. Swirling twilight clouds drift faintly beyond the reinforced cockpit glass while subtle steam vents shimmer softly near the floor. The wide cinematic framing captures electric synchronization, dramatic sci-fi glow, and fierce intimate devotion.",
-    "compositionIntent": "group"
+    "animaCaption": "A woman relaxes comfortably in a sleek streamlined pilot seat inside a dimly lit cockpit, resting her fingertips softly against a glowing control handle while turning a gentle, confident smile off to the side. Curved white cabin ribs glow faintly with crimson accent strips near softly flickering amber console lights. Through the wide canopy glass overhead, a clear cobalt night sky reveals tiny scattered stars and pale clouds. Warm rose instrument glow contrasts crisply with cool midnight blues in candid wide framing.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "an angled glowing side console with flickering amber lights",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sleek matte-white titanium cabin rib along the floor",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a curved glass cockpit canopy framing starry indigo sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

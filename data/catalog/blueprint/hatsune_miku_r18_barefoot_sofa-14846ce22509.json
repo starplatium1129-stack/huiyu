@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_barefoot_sofa",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 327,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hatsune_miku_r18_barefoot_sofa",
     "title": "初音未来 · 午后阳光布艺沙发小憩",
@@ -12,10 +12,10 @@
     "characterId": "hatsune_miku",
     "description": "明朗午后阳光倾泻在温馨客厅，她盘腿陷在柔软布艺沙发里伸懒腰，惬意望向窗外微风。",
     "location": "阳光通透的现代客厅布艺沙发",
-    "action": "盘腿坐在阳光客厅布艺沙发里伸懒腰望向窗外",
+    "action": "盘腿坐在阳光客厅布艺沙发里微微伸展肩膀，侧眸望向窗外晴朗天空",
     "timeOfDay": "午后",
     "lighting": "午后暖白自然日光透过薄纱窗帘铺满沙发，明暗过渡轻盈通透",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，自然浅景深",
+    "camera": "竖构图沙发斜前方平视中近景，浅景深虚化通透落地窗与室内绿植，营造清新午后纵深",
     "mood": "慵懒惬意、清爽明朗、午后慢时光",
     "sceneTags": [
       "living_room",
@@ -26,40 +26,41 @@
       "sunlight",
       "intimate"
     ],
-    "promptProse": "She sits cross-legged sunk softly into deep fabric sofa cushions in a sunlit afternoon living room, stretching comfortably while looking to the side out the bright window toward swaying treetops. On the low birch coffee table ahead sit a ceramic mug of iced tea, wireless headphones coiled loosely, and a small potted succulent catching clean daylight. Slightly wrinkled throw pillows, a paperback book resting open face-down, and pale sheer curtains rippling softly lend cheerful lived-in charm. A minimalist wooden bookshelf stacked with music scores anchors the cozy corner to the left, while floor-to-ceiling patio glass veiled by airy white curtains brightens the right. Clean afternoon daylight contrasts gently with soft warm wood shadows as curtain edges sway lazily in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits cross-legged deep in the cushioned fabric sofa, lifting both arms softly in a gentle stretch while turning her face sideways to enjoy bright clear sky beyond the sunlit window. Above her, tall sheer white drapes billow softly across minimalist ceiling tracks flooding the living room with daylight. On the bottom left, textured light-gray woven upholstery bunches smoothly beneath a soft throw blanket corner. On the bottom right, a plump rounded linen pillow rests tucked against the pale oak sofa armrest. Warm afternoon sunbeams contrast lightly against cool sky-blue window highlights from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "cross-legged",
-      "stretching",
+      "cross legged",
       "fabric sofa",
-      "throw pillows",
-      "looking out window",
-      "looking to the side",
-      "birch coffee table",
-      "tea mug",
-      "wireless headphones",
-      "potted succulent",
-      "open paperback",
-      "sheer curtains",
-      "wooden bookshelf",
-      "music scores",
+      "stretching",
+      "side glance",
+      "looking away",
+      "relaxed smile",
+      "afternoon",
       "living room",
-      "afternoon sunlight",
-      "bright interior",
-      "swaying curtains",
-      "soft shadows",
-      "cozy atmosphere",
+      "sheer curtains",
+      "ceiling track",
+      "bright daylight",
+      "woven fabric",
+      "throw blanket",
+      "linen pillow",
+      "oak armrest",
+      "warm sunbeams",
+      "cool sky blue",
+      "airy mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "natural light",
+      "soft bokeh",
+      "fresh interior",
+      "peaceful"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -74,38 +75,38 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits cross-legged on deep fabric sofa cushions in a bright living room, stretching comfortably while looking to the side out the sunlit window. A birch coffee table holds an iced tea mug, wireless headphones, and a potted succulent. Wrinkled throw pillows, an open paperback, and rippling sheer curtains add lived-in warmth. A wooden bookshelf with music scores stands to the left, while tall patio windows veiled in white curtains glow on the right. Bright natural sunlight balances gentle indoor shadows as curtains sway softly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "A bright vertical composition catches her sitting cross-legged on a cozy fabric sofa, stretching her arms lazily while gazing sideways toward sunlit sky through sheer curtains. Tall airy white drapes span the upper frame beneath clean minimalist ceiling molding. Across the lower edge, textured woven sofa fabric meets soft blanket folds on the left while a plump linen cushion anchors the right armrest. Warm afternoon sunlight balances cool pale blue window air, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.85,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "birch coffee table with headphones, tea mug, and succulent",
+        "caption": "tall sheer white curtains billowing brightly",
         "bbox": [
-          0.62,
-          0.44,
-          0.9,
-          0.78
-        ]
-      },
-      {
-        "caption": "minimalist wooden bookshelf holding music scores",
-        "bbox": [
-          0.08,
-          0.03,
-          0.76,
-          0.25
-        ]
-      },
-      {
-        "caption": "tall sunlit patio window with rippling sheer white curtains",
-        "bbox": [
+          0.01,
           0.04,
-          0.72,
-          0.78,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "light gray woven sofa blanket folds",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plump linen pillow against oak armrest",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

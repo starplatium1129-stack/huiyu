@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_night_rooftop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 75,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tokisaki_kurumi_night_rooftop",
     "title": "时崎狂三 · 黑夜天台的持枪静坐",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Metal ventilation duct and shadowed stairwell door on roof",
+        "caption": "Metal ventilation duct",
         "bbox": [
           0.32,
           0.68,
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "Glowing skyscrapers and neon haze across night skyline",
+        "caption": "Glowing skyscrapers",
         "bbox": [
           0.1,
           0.04,

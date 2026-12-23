@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_supermarket",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 417,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makima_supermarket",
     "title": "玛奇玛 · 傍晚超市的生鲜挑选",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "metal wire shopping cart containing scallions and a clamshell of tomatoes",
+        "caption": "metal wire shopping cart containing scallions",
         "bbox": [
           0.46,
           0.54,

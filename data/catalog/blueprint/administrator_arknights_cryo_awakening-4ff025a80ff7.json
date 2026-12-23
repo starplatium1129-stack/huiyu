@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_cryo_awakening",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 753,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "administrator_arknights_cryo_awakening",
     "characterId": "administrator_arknights",
@@ -75,35 +75,35 @@
     "animaCaption": "Leaning gently over an oak dining table, she looks down intently while pouring steaming warm milk from a glass pitcher into two stoneware mugs. Golden toast on a ceramic plate, a berry jam jar, a wooden butter knife, a folded newspaper, and a smartphone beside a charging cable scatter naturally across the wood surface. Billowing sheer curtains frame a bright sunlit window to the left while a wooden sideboard and coffee maker sit in soft shadow on the right. Diagonal morning sunbeams illuminate rising steam and warm wood grain, framed from a slightly elevated three-quarter candid angle.",
     "mossCharacterBox": [
       0.07,
-      0.48,
+      0.46,
       0.97,
-      0.9
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Pair of ceramic stoneware mugs with rising steam beside a plate of golden toast and a small berry jam jar on an oak table.",
+        "caption": "Pair of ceramic stoneware mugs with rising steam beside a plate of golden toast.",
         "bbox": [
-          0.56,
-          0.14,
-          0.96,
-          0.56
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
-        "caption": "Folded morning newspaper, smartphone, and coiled charging cable resting casually on the wooden table edge.",
+        "caption": "Folded morning newspaper on the wooden table edge.",
         "bbox": [
-          0.68,
-          0.04,
-          0.96,
-          0.3
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       },
       {
-        "caption": "Wooden sideboard holding stacked ceramic bowls and a glass drip coffee maker in the shaded right background.",
+        "caption": "Wooden sideboard holding stacked ceramic bowls.",
         "bbox": [
-          0.22,
-          0.78,
-          0.72,
+          0.03,
+          0.8,
+          0.49,
           0.99
         ]
       }

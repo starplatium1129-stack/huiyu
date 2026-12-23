@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_white_thighhighs",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 441,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rem_rezero_r18_white_thighhighs",
     "title": "雷姆 · 宅邸窗边的静谧夜读",
@@ -12,10 +12,10 @@
     "characterId": "rem_rezero",
     "description": "静谧的欧式宅邸卧房夜晚，她安静坐在松软床沿望向窗外月色与轻摆的薄帘，床头茶具泛着暖光。",
     "location": "古典欧式宅邸安静客房床边",
-    "action": "安静坐在铺有柔软毛毯的床沿，双手交叠身前望向侧方窗外夜色。",
+    "action": "安静坐在铺有柔软毛毯的床沿，双手交叠身前望向侧方窗外夜色",
     "timeOfDay": "夜晚",
     "lighting": "柔和壁灯与月光斜洒在雕花床柱与木地板上，氛围宁静典雅。",
-    "camera": "略微抬高的四分之三广角抓拍，保持优雅舒展的空间比例。",
+    "camera": "略微抬高的四分之三竖屏抓拍，保持优雅舒展的空间比例，浅景深",
     "mood": "温婉、安宁、充满古典宅邸夜色的恬静。",
     "sceneTags": [
       "maid_bedroom",
@@ -26,39 +26,41 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She sits gracefully along the side of a plush European bed lined with a soft blanket, folding her hands on her lap while looking out the arched window toward the moonlit garden. On the polished walnut nightstand rest a glowing brass bedside lamp, a porcelain tea mug, and a folded linen cloth stacked beside a silver pocket watch. Quiet domestic details complete the space, including an open leather-bound journal, a glass vase holding dried lavender stems, and moonlight dust along the dark floorboards. To the left open sheer-trimmed drapes framing indigo evergreen hedges outside, while cream wainscoted walls, a wooden wardrobe, and a framed oil landscape stretch across the background right. Warm amber lamplight offsets silver moonbeams across carved wood trim as the window drapery stirs gently, framed in a slightly elevated three-quarter view, candid shot with soft depth of field.",
+    "promptProse": "She sits neatly along the plush blanketed guest bed edge with hands folded calmly in front while gazing peacefully sideways toward the midnight window. Above her, tall mullioned manor windows frame drifting pale moonlight across deep slate blue evening curtains. At the lower left corner, a carved walnut bedside table supports a compact glowing brass reading lamp beside a closed linen-bound book. Across the lower right foreground, soft layered ivory wool throw blankets fold smoothly atop pale quilted bedsheets. Warm amber reading light balances cool indigo window shadows in a graceful vertical capture with shallow depth of field.",
     "promptTokens": [
-      "european manor bedroom",
-      "soft blanket",
-      "sitting on bed edge",
-      "looking out window",
-      "arched window",
-      "walnut nightstand",
-      "brass bedside lamp",
-      "porcelain tea mug",
-      "folded linen cloth",
-      "silver pocket watch",
-      "leather-bound journal",
-      "dried lavender vase",
-      "dark wood floor",
-      "moonlit garden hedges",
-      "tall window drapes",
-      "cream wainscoting",
-      "wooden wardrobe",
-      "oil landscape painting",
-      "amber lamplight",
-      "silver moonbeams",
-      "gentle night breeze",
-      "classical elegance",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "fantasy mansion interior",
-      "quiet night atmosphere",
-      "soft shadows"
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "folded hands",
+      "looking away",
+      "calm",
+      "mansion",
+      "guest room",
+      "bedroom",
+      "window",
+      "moonlight",
+      "curtains",
+      "nightstand",
+      "reading lamp",
+      "closed book",
+      "wool blanket",
+      "night",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "elegant",
+      "quiet",
+      "peaceful",
+      "classic",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -70,39 +72,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits gracefully on a plush bed with a soft blanket, looking out a tall arched window toward moonlit hedges. A brass bedside lamp, a porcelain mug, and a folded linen cloth beside a pocket watch rest on walnut wood. An open journal, dried lavender stems, and faint moonlight reflections enrich the quiet bedroom floor. Tall curtains frame dark evergreens on the left, while cream wainscoting and a wooden wardrobe fill the background right. Warm amber lamplight balances silver moonbeams as drapes stir softly, shot in a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "She perches gracefully at the tidy manor bed edge folding her hands calmly while glancing softly toward moonlit glass outside. Tall mullioned windows drape gracefully inside soft evening curtains high above her. A warm glowing lamp illuminates a closed book at lower left while soft ivory blankets drape smoothly along lower right. Cozy honey light tempers cool slate night tones in a refined vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.89,
-      0.56
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "walnut nightstand with glowing brass bedside lamp",
+        "caption": "tall mullioned manor window framed by deep slate-blue evening drapes",
         "bbox": [
-          0.46,
-          0.62,
-          0.78,
-          0.82
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall arched window with moonlight over evergreen hedges",
+        "caption": "compact brass reading lamp glowing beside a closed hardcover book",
         "bbox": [
-          0.1,
+          0.83,
           0.03,
-          0.58,
-          0.21
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "glass vase filled with dried lavender stems on table",
+        "caption": "soft ivory knit blanket layered cleanly over quilted bed edge",
         "bbox": [
-          0.34,
-          0.76,
-          0.48,
-          0.85
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

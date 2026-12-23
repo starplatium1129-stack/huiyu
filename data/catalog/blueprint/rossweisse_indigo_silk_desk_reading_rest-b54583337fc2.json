@@ -1,43 +1,108 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_indigo_silk_desk_reading_rest",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2766,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rossweisse_indigo_silk_desk_reading_rest",
     "characterId": "rossweisse",
     "outfitId": "sheer_indigo_silk_nightgown",
-    "title": "罗丝薇瑟 · 深夜书房靛蓝真丝滑落的知性微醺",
+    "title": "罗丝薇瑟 · 深夜书房的微醺小憩",
     "category": "High School DxD",
     "description": "深夜书房台灯昏黄，罗丝薇瑟身穿深靛蓝半透明真丝睡袍翻阅北欧古籍，睡袍半滑肩头，微醺泛红的脸庞流露毫无防备的温柔软弱。",
-    "recommendedSize": "832x1216",
-    "location": "暖木质调的私人书房",
-    "action": "趴在堆满书籍的书桌上，睡袍滑落露出圆润香肩，指尖轻触空酒杯，微醺眼眸水汽氤氲",
+    "recommendedSize": "1024x1536",
+    "location": "暖木质调灯光静谧的深夜私人书房",
+    "action": "深夜书房内，她慵懒伏趴在堆满旧书的木桌边缘，修长指尖轻触身旁空玻璃杯壁，微醺眼眸柔和望向暖色台灯",
     "timeOfDay": "深夜",
     "lighting": "复古黄铜台灯的暖黄光晕，勾勒柔和的肩颈锁骨弧线",
-    "camera": "近景微俯视角，聚焦知性气质与私密脆弱的交融",
+    "camera": "竖构图平视略近侧拍，琥珀台灯光圈与深胡桃木暗影交织，浅景深",
     "mood": "微醺醉人，私密反差",
-    "promptProse": "Rossweisse slumps languidly over a cluttered mahogany desk in her private study late at night, surrounded by open leather-bound Norse tomes. Her sheer deep-indigo silk negligee slips effortlessly off one pale shoulder, revealing a glimpse of white lace beneath. With fingertips loosely touching the rim of an empty wine glass, her cheeks glow with a tipsy blush as her lavender eyes soften with vulnerable warmth.",
+    "promptProse": "She rests lazily folded forward over her crossed arms along the cluttered wooden desk edge, lightly touching the rim of a clear empty glass with one fingertip while gazing drowsily sideways toward the soft lamp glow. High overhead, towering dark walnut bookcases disappear peacefully into rich cool shadows near the ceiling molding. Along the right side glows a classic brass desk lamp casting mellow honeyed illumination across stacked clothbound pages beside the glass stem. Across the lower surface, polished oak desktop wood absorbs deep amber reflections between resting book corners. Warm amber lamp pools contrast cool dark midnight study shadows in an intimate candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "sheer indigo silk robe",
-      "lace trim",
-      "bare shoulder",
-      "resting on study desk",
-      "empty wine glass",
-      "ancient books",
-      "brass desk lamp",
-      "warm wood library",
-      "intoxicated blush",
-      "sleepy tender gaze"
+      "1girl",
+      "solo",
+      "leaning",
+      "head on arms",
+      "desk",
+      "wine glass",
+      "drowsy",
+      "blush",
+      "looking away",
+      "night",
+      "indoors",
+      "study",
+      "bookshelf",
+      "books",
+      "brass lamp",
+      "desk lamp",
+      "oak wood",
+      "warm light",
+      "cool shadows",
+      "dim lighting",
+      "relaxing",
+      "late night",
+      "quiet mood",
+      "candid",
+      "shallow depth of field",
+      "natural grain",
+      "cozy",
+      "intimate",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting her cheek on the study desk as her indigo robe slips off one shoulder, Rossweisse blushes with sleepy, tipsy warmth.",
+    "animaCaption": "A young woman rests drowsily forward on her crossed arms over a warm wooden study desk late at night, touching an empty glass rim gently with one fingertip while looking softly sideways at the lamp. Overhead, dark walnut bookshelves vanish into quiet night shadow. On the right glows a brass desk lamp warming the desktop beside a clear empty wine glass. Rich amber lamp glow contrasts cool midnight shadows in a relaxed candid vertical photograph with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark walnut bookcase fading calmly into quiet ceiling shadow",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "warm glowing brass banker lamp casting soft amber table light",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "empty crystal wine glass resting securely near open volume",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "rich dark oak desktop cluttered lightly with closed thick books",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

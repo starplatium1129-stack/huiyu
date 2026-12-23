@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_wasteland_duster_vigil",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 673,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜躺在彩色遮阳伞下的沙滩椅上，端起冰镇果饮轻咬吸管，侧目望向远方拍岸浪花。",
     "camera": "slightly elevated angled wide shot from beside the neighboring umbrella pole, sunny coastal depth of field，宽画幅",
@@ -78,30 +78,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "folding teak table with iced citrus drink and sunglasses",
+        "caption": "folding teak table with iced citrus drink",
         "bbox": [
-          0.56,
-          0.54,
-          0.9,
-          0.84
+          0.58,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "colorful striped beach parasol casting cool shade across sand",
         "bbox": [
-          0.02,
-          0.02,
-          0.44,
-          0.48
+          0.18,
+          0.01,
+          0.56,
+          0.2
         ]
       },
       {
         "caption": "turquoise tropical ocean surf rolling toward distant headland",
         "bbox": [
-          0.24,
-          0.68,
-          0.72,
-          0.98
+          0.18,
+          0.62,
+          0.56,
+          0.99
         ]
       }
     ]

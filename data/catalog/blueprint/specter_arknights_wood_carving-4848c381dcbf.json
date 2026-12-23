@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_wood_carving",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3027,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "specter_arknights_wood_carving",
     "characterId": "specter_arknights",
@@ -12,11 +12,11 @@
     "title": "幽灵鲨 · 木块上的纹路",
     "category": "泰拉日常",
     "description": "木块渐渐有了鸟的形状。她停下来吹去木屑，把还未完成的作品给你看。",
-    "location": "手工桌",
-    "action": "用雕刻刀修整木雕",
+    "location": "午后斜阳洒满的手工木作工作台",
+    "action": "坐在高背木凳上微前倾，一手按稳台面木块，一手握持木工刻刀细心修整木纹，目光垂落手作处",
     "timeOfDay": "下午",
     "lighting": "桌边柔光",
-    "camera": "中近景，木雕与手部清晰",
+    "camera": "侧面宽幅横构图，前景木屑微虚，暖阳光与冷灰墙形成反差",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,82 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "Perched over a rustic workbench inside a sculptor's studio, Specter delicately uses a curved gouge chisel on a small block of driftwood, shaping the sleek contours of a diving seabird. Fine wood shavings curl across the scarred tabletop, surrounded by sharpening stones, mallet tools, and slanting late-afternoon sunbeams highlighting her intense, creative focus.",
-    "animaCaption": "Hunched over a scarred studio workbench, she guides a curved chisel along a block of driftwood taking the form of a seabird. Slanting afternoon sunbeams light the curling wood shavings and her focused hands.",
+    "promptProse": "She sits slightly leaned forward on a sturdy workshop stool, pressing a raw basswood block firmly against the scarred workbench with one hand while guiding a wooden-handled carving chisel with the other, eyes focused downward. Fine curly wood shavings scatter around the brass ferrule of the blade across scratched pine planks dusted with sawdust. A pegboard wall holds neatly racked hand planes, clamps, and folded sandpaper sheets beneath warm afternoon skylight. Cool concrete plaster beyond the workbench softens into quiet gray shadow, letting golden window rays pick out the raised grain of fresh timber. Warm golden sunbeams contrast against cool slate workshop shadows in candid wide horizontal framing with shallow depth of field.",
+    "animaCaption": "She leans gently over a solid wooden workbench, stabilizing a carved timber block with her left palm while her right hand guides a chisel cleanly along the edge, looking down intently. Delicate curled wood shavings dust the scarred tabletop beside small jars of linseed oil. A wall of neatly hung carpentry tools recedes into cool afternoon shade behind the desk. Warm afternoon sunbeams cut across cool concrete shadows in candid wide framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
+      "horizontal composition",
+      "wide shot",
       "sitting",
-      "workbench",
+      "leaning forward",
       "wood carving",
       "chisel",
-      "wooden bird",
+      "wooden block",
       "wood shavings",
-      "focused expression",
+      "workbench",
+      "workshop",
       "looking down",
-      "afternoon",
-      "sunbeam",
-      "window light",
-      "upper body",
-      "three-quarter view"
+      "focused",
+      "handcraft",
+      "afternoon light",
+      "sunlight",
+      "indoor",
+      "warm and cool contrast",
+      "wooden stool",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "quiet",
+      "detailed textures",
+      "dust particles",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "wall pegboard with wooden hand planes",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "glass jar holding curled wood shavings",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "angled dusty studio skylight window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

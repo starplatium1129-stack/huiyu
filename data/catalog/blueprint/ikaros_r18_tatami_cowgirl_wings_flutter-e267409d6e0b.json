@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_tatami_cowgirl_wings_flutter",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1221,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "安静跪坐在和室柔软坐垫上，洁白羽翼随晚风轻颤微舒，微垂双眸静看榻榻米上摇曳的灯影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "Serene tatami-level horizontal composition centered by glowing paper lantern",
+    "camera": "竖构图偏右主体取景，左侧安排纸灯笼与插花壁龛纵深，浅景深凸显温润灯影层次",
     "category": "深层欢愉",
     "characterId": "ikaros",
     "coverageTags": [
@@ -33,39 +33,40 @@
       "masturbation"
     ],
     "outfitId": "angeloid_dress",
-    "promptProse": "Inside a tranquil Japanese tatami room late at night, she kneels gracefully upon a plump woven floor cushion at the center of the softly shadowed space. Her expansive white feathered wings spread gently outward, catching pale golden highlights as one delicate hand rests lightly near her resting knee. With her serene gaze lowered quietly toward the trembling amber glow sliding across the smooth rush mats, her calm expression radiates peaceful trust and stillness. A tall paper floor lantern stands silently beside sliding wooden shoji doors framing faint indigo night clouds outside the veranda. Soft floating dust motes hang peacefully through the warm chamber, wrapping the quiet nocturnal moment in gentle ethereal grace.",
+    "promptProse": "Kneeling serenely on a soft floor cushion with her hands folded lightly in her lap, she lowers her gaze quietly toward swaying lantern patterns on the mat while pale luminous white wings stir gently behind her. Above her, recessed wooden ceiling panels reflect warm diffused illumination across the peaceful alcove. Along the left side, a glowing pleated paper floor lantern sits beside a simple ceramic vase holding a slender branch in the alcove. Beneath her, pale woven tatami mats run cleanly forward toward a smooth polished cedar threshold strip. Warm amber paper-lantern glow contrasts softly with cool midnight shadows pooling along the upper eaves in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
       "1girl",
       "solo",
       "kneeling",
       "floor cushion",
+      "hands folded",
+      "downcast eyes",
+      "off-camera gaze",
+      "serene expression",
       "white wings",
-      "feathered wings",
-      "calm expression",
-      "looking down",
-      "serene mood",
-      "tatami mats",
+      "soft shimmer",
       "japanese room",
+      "tatami mats",
       "paper floor lantern",
-      "warm amber glow",
-      "shoji screens",
-      "midnight shadows",
-      "garden silhouette",
-      "dust motes",
-      "night",
-      "soft reflections",
-      "ethereal light",
-      "peaceful stillness",
-      "horizontal framing",
-      "shallow depth of field",
-      "fantasy interior",
-      "minimalist charm",
-      "intimate warmth",
-      "crisp feathers",
+      "ceramic vase",
+      "wooden ceiling",
+      "cedar threshold",
+      "warm lantern glow",
+      "cool night shadows",
+      "warm-cool contrast",
+      "late night",
       "quiet sanctuary",
-      "delicate contrast"
+      "peaceful atmosphere",
+      "shallow depth of field",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "soft bokeh",
+      "delicate texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
@@ -77,40 +78,49 @@
     ],
     "timeOfDay": "深夜",
     "title": "伊卡洛斯 · 和室软垫上的白翼微光",
-    "animaCaption": "She kneels composed atop a soft central cushion across woven tatami mats inside a hushed Japanese room late at night. Wide white feathered wings open gently behind her shoulders, catching luminous golden light radiating from a tall glowing paper lantern nearby. One hand rests delicately along the edge of her cushion as her serene eyes remain peacefully lowered toward dancing amber floor reflections. Sliding wooden shoji screens reveal calm midnight shadows framing faint pale silhouettes of garden leaves outside. Quiet stillness and warm glowing paper texture infuse the ethereal night chamber with tender harmony.",
+    "animaCaption": "In a balanced vertical frame placed slightly right, she kneels gracefully on a soft cushion with hands folded and eyes lowered toward gentle lantern shadows while white wings softly shimmer behind her. Overhead, wooden ceiling slats catch faint warm bounce light. To the left sits a glowing pleated paper floor lantern near a ceramic branch vase, above pale tatami mats spanning the foreground floor. Warm amber lamplight meets cool midnight shadows under a shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.88,
-      0.74
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall glowing paper floor lantern beside cushion",
+        "caption": "recessed dark wooden ceiling slats catching faint bounce light",
         "bbox": [
-          0.22,
-          0.74,
-          0.84,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "woven tatami mat floor with plump central cushion",
+        "caption": "tall pleated paper floor lantern glowing with warm amber light",
         "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.04,
-          0.98,
-          0.96
+          0.28
         ]
       },
       {
-        "caption": "sliding wooden shoji screens in dim background",
+        "caption": "glazed ceramic vase holding a slender branch resting upright",
         "bbox": [
-          0.02,
-          0.04,
-          0.64,
-          0.56
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "pale woven rush tatami mat bordering polished cedar wood",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

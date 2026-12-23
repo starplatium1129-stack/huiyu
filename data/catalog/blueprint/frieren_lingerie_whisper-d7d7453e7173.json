@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "frieren_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3210,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "frieren_lingerie_whisper",
     "characterId": "frieren",
-    "title": "芙莉莲 · 被窝封印与艰难赖床",
+    "title": "芙莉莲 · 被窝封印与清晨赖床",
     "category": "私密内衣",
-    "action": "整个人卷在厚重被褥里只露出半张睡眼惺忪的脸和一对长长的精灵耳，任凭怎么摇晃也死活不肯从被窝里钻出来",
-    "location": "旅舍房间铺满羽绒的厚实棉被堆里",
+    "action": "整个人舒服地蜷缩在蓬松温暖的大白羽绒被里，只露出一双睡眼惺忪的眼眸与微微嘟起的小嘴，双手抱着被角死活不愿起身",
+    "location": "旅舍房间铺满羽绒的厚棉被堆里",
     "timeOfDay": "清晨",
     "lighting": "清晨柔和无暇的日光穿透木百叶窗在棉被上投下条纹光斑，照亮凌乱的白发与半露的白色亚麻睡袍",
-    "camera": "overhead high angle looking down at blanket cocoon, close-up depth of field",
+    "camera": "竖幅贴近慵懒构图，清晨柔和暖阳与枕间清凉淡蓝阴影交错，浅景深虚化",
     "mood": "呆萌赖床、极度嗜睡、充满慢节奏长寿精灵的幽默日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "旅店早晨八点半的大作战。活了上千年的大魔法使芙莉莲，身上穿着宽松空荡的素白无缝长亚麻睡袍，此刻正整个人缩在棉被最深处，被子裹得像个圆滚滚的白茧。长长的白发凌乱地摊开，一对尖尖的精灵耳在被窝边缘微颤。只露出一只半阖着的困倦眼睛，嘴里发出毫无威严的赖床哼哼——「菲伦……再睡……三十分钟……不，再让我睡两个小时就好……魔法使的早晨，是不需要起这么早的……呼呼……」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,29 +42,77 @@
       "depth_of_field"
     ],
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "curled up",
+      "burrowed in bed",
+      "sleepy eyes",
+      "clutching duvet",
+      "off-frame gaze",
+      "fluffy duvet",
+      "white bedding",
+      "cream wall",
+      "wooden nightstand",
+      "brass alarm clock",
+      "cozy inn room",
+      "early morning",
+      "warm dawn light",
+      "pastel blue shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "lazy morning",
+      "soft textures",
+      "peaceful sleep",
+      "gentle light",
+      "humorous mood",
+      "snug",
+      "morning glow",
       "1girl",
       "solo",
-      "elf ears",
-      "wrapped in blanket cocoon",
-      "sleepy eyes",
-      "messy white hair",
-      "linen nightgown",
-      "lazy morning",
-      "bedhead",
-      "sleepy",
-      "morning sunlight",
-      "sunbeam",
-      "soft lighting",
-      "from above",
-      "overhead",
-      "high angle",
-      "looking up",
-      "depth of field"
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from an overhead high-angle perspective looking down across the inn bed, Frieren wages her losing battle against waking up, rolled into a fluffy white blanket cocoon in an oversized linen night robe with messy silver tresses splayed across the mattress as her half-closed eyes look up pleadingly in warm morning sunbeams.",
-    "animaCaption": "Captured from an overhead bedside angle looking down at her fluffy down blanket cocoon, only half of Frieren’s sleepy face and long elf ears poke out in morning sunbeams.",
+    "promptProse": "She burrows deeply on her side inside the mountain of plush bedding, clutching the soft folded quilt rim tightly beneath her chin while blinking sleepily off-frame toward morning rays. Overhead, a warm cream plaster wall catches faint golden dawn streaks sloping softly past unseen wooden shutters. At the lower left, billowing white down duvet folds cradle quiet pale blue shadows nestled softly against the mattress. At the lower right, a rounded wooden bedside table supports a small vintage brass alarm clock resting quietly undisturbed. Gentle honey sunrise warmth contrasts sleepily against crisp pastel blue indoor shade, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She curls snugly inside a towering fluffy white duvet at dawn, clutching the plush edge beneath her chin while peering out with sleepy half-open eyes toward off-frame sunlight. Soft cream walls warm gently above. Below left, thick billowing white bedding absorbs quiet pastel shadows; below right, a small vintage brass clock rests calmly on a round wooden nightstand. Honey sunrise light balances cool morning shadows in vertical candid framing with shallow depth of field and softly blurred background details.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm cream plaster wall glowing soft morning",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "huge fluffy white down duvet piled cozily",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round wooden bedside table holding brass clock",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

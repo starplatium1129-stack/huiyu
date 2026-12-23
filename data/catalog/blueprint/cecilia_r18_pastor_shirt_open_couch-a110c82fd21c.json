@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_pastor_shirt_open_couch",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 844,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "微倚着长椅软垫安静坐下，低眉垂眼注视着膝头微颤的暖黄烛光倒影",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高角度的斜侧广角抓拍，将长椅、矮茶几与格窗暮色收于一体",
+    "camera": "竖屏对称高窗构图抓拍，暮色蓝调透过彩窗洒在木椅与地面",
     "category": "私密写真",
     "characterId": "saint_cecilia",
     "description": "傍晚微凉的教会起居室里，她安静地侧坐在软垫木长椅边缘，微垂着头轻抚膝头厚实的亚麻软毯，窗外暮光柔和洒落肩侧。",
@@ -24,36 +24,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_pastor_shirt",
-    "promptProse": "Sitting quietly near the edge of a cushioned timber church parlor bench, she looks down gently with folded hands resting against a warm soft blanket draped across the seat. A low walnut side table beside her holds a flickering beeswax candle inside a brass holder and a small leather-bound prayer book. Quiet evening clutter includes a porcelain teacup nearly empty on its saucer, a neatly folded linen cloth laid across the bench arm, and a woven basket tucked discreetly underneath. To the left, tall mullioned windows frame dusky rose and amber twilight clouds above silent parish rooftops, while to the right dark paneled wainscoting catches soft wavering candlelight along framed etchings. Rich golden evening shadows mingle delicately with cool twilight tones as faint candle smoke curls upward peacefully, captured in a slightly elevated three-quarter candid wide shot with intimate depth of field.",
+    "promptProse": "She settles quietly against the padded backrest of a wooden parlor bench with her gaze lowered serenely toward warm dancing reflections across the cushion folds before her. Towering overhead, a tall gothic arched window filled with muted stained glass glows dimly with deep cobalt twilight. To the left, a carved dark oak pillar rises beside plastered stone masonry, balanced on the right by a slender brass taper holder glowing steadily. Along the bottom edge, heavy linen cushions and dark timber floorboards ground the silent chapel parlor. Soft golden taper warmth balances cool indigo evening light in a reverent vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
       "church parlor",
-      "cushioned bench",
+      "twilight",
+      "gothic arched window",
+      "stained glass",
+      "wooden bench",
+      "linen cushion",
+      "carved oak pillar",
+      "brass taper holder",
+      "stone wall",
+      "timber floor",
       "sitting",
+      "leaning back",
       "looking down",
-      "soft blanket",
-      "walnut table",
-      "beeswax candle",
-      "brass holder",
-      "prayer book",
-      "porcelain teacup",
-      "folded linen cloth",
-      "woven basket",
-      "mullioned window",
-      "twilight clouds",
-      "wainscoting",
-      "framed etchings",
-      "evening",
-      "warm candlelight",
-      "dusky rose sky",
-      "soft shadows",
-      "intimate stillness",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet mood"
+      "gentle calm",
+      "reverent atmosphere",
+      "warm amber light",
+      "cobalt twilight",
+      "shallow depth of field",
+      "quiet sanctuary",
+      "soft shadow",
+      "candid angle",
+      "stained glass glow",
+      "architectural height",
+      "peaceful evening",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "couch",
@@ -69,39 +74,48 @@
     ],
     "timeOfDay": "evening",
     "title": "塞西莉亚 · 教会起居室长椅的暮色",
-    "animaCaption": "Sitting near the edge of a cushioned timber parlor bench, she looks down gently with hands resting against a soft blanket. A walnut side table holds a flickering beeswax candle and a leather prayer book. A porcelain teacup, a folded linen cloth, and a woven basket underneath clutter the corner. Tall mullioned windows frame dusky twilight clouds on the left, while dark wainscoting glows softly with candlelight on the right. Warm evening shadows blend with cool dusk tones as gentle smoke rises, framed in a slightly elevated candid wide shot.",
+    "animaCaption": "She rests calmly on a cushioned wooden bench inside a quiet church parlor at twilight, eyes cast softly downward at trembling warm reflections. A tall gothic arched window with muted stained glass dominates the upper vertical span, filling the air with cool blue evening light. A carved oak pillar frames the left side, mirrored by a glowing brass holder on the right. Heavy linen upholstery anchors the lower edge. Warm golden highlights soften the deep twilight shadows in a serene vertical portrait with gentle background blur.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.84,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "flickering beeswax candle and prayer book on table",
+        "caption": "tall gothic arched window lined with muted stained glass",
         "bbox": [
-          0.54,
-          0.68,
-          0.8,
-          0.88
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall mullioned window with twilight clouds",
+        "caption": "carved dark oak pillar supporting stone vault ribs",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.24
-        ]
-      },
-      {
-        "caption": "woven basket tucked beneath parlor bench",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.18,
-          0.92,
-          0.34
+          0.17
+        ]
+      },
+      {
+        "caption": "tall brass taper holder casting steady amber reflections",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "cushioned wooden parlor bench draped in heavy linen",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

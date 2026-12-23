@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yami_beach_bikini_hating_ecchi_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1226,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "半蹲在清澈浅浪边缘，双手轻护身前并微偏过头羞涩皱眉，金发在海风与溅起水花中翻涌成动感弧线",
-    "camera": "略低角度的开阔海滨广角，将溅起水珠、金发弧线与远处热闹海滩伙伴尽数收纳",
+    "action": "半蹲在清澈浅浪边缘双手轻捧一捧溅起的海水，微偏过头羞涩轻蹙眉头，视线望向海平面波光",
+    "camera": "横向宽幅海滨低机位侧拍，浅景深虚化前景浪花与远处椰林，暖金烈日对比清透青蓝海浪",
     "category": "海滨娇羞",
     "characterId": "golden_darkness",
     "coverageTags": [
@@ -20,36 +20,41 @@
     "mood": "明亮、傲娇、满溢夏日阳光与欢快水汽的海岸时光",
     "negativeTokens": [],
     "outfitId": "bikini_swimsuit",
-    "promptProse": "She crouches at the edge of sparkling shallow surf, turning her face away in flustered embarrassment while dynamic waves splash upward around her outstretched hands and swirling golden hair. Nearby on the sunlit sand sit a tilted striped beach umbrella, a woven straw basket, and a pair of colorful inflatable swim rings bobbing in the foam. Seaside details include tiny wet footprints dissolving into foaming surf, scattered pastel seashells near her feet, and gleaming sea spray beads suspended across the breeze. To the left, tall swaying palm trees shade distant lounging silhouettes along the bright shore; to the right, translucent turquoise waves roll toward rocky headlands; behind, cheerful beachgoers gather beneath billowing cumulus clouds and crisp azure sky. Brilliant midday sunlight contrasts against cool cerulean wave shadows as flying water droplets catch sparkling highlights, in a low-angle three-quarter wide shot.",
+    "promptProse": "She half-crouches along the foamy shoreline with her balance poised lightly, cupping a splash of cool sparkling seawater in both hands while turning her slightly flushed face sideways with a shy, furrowed glance across the waves. Smooth pale sand glints with wet mirror patches and scattered coral pebbles as gentle turquoise ripples curl forward around her heels. Further along the curving tropical cove, thatched wooden umbrellas and leaning coconut palms cast soft speckled shade over dry white dunes. Crisp white clouds drift high over the sunlit horizon where pale azure sky melts smoothly into deep sparkling sea. Bright warm midday sunlight gleams vividly against cool translucent aqua water, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "crouching in shallow surf",
-      "looking away flustered",
-      "swirling golden hair",
-      "splashing ocean waves",
-      "tropical white sand beach",
-      "striped beach umbrella",
-      "woven straw basket",
-      "inflatable swim rings",
-      "wet footprints",
-      "scattered seashells",
-      "glistening sea spray",
-      "foaming surf",
-      "swaying palm trees",
-      "distant beachgoers",
-      "turquoise ocean waves",
-      "rocky headland",
-      "cumulus clouds",
-      "azure summer sky",
-      "bright midday sunlight",
-      "cerulean wave shadows",
-      "flying water droplets",
-      "sparkling water highlights",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "tropical beach",
+      "turquoise waves",
+      "half crouching",
+      "cupped water",
+      "white sand",
+      "coral pebbles",
+      "coconut palms",
+      "ocean horizon",
+      "shy blush",
+      "furrowed brow",
+      "looking aside",
+      "sea foam",
+      "midday sun",
+      "summer shore",
+      "bright clouds",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "lively beach atmosphere",
-      "photo background"
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -70,6 +75,41 @@
       "Rito",
       "yuuki rito"
     ],
-    "animaCaption": "She crouches in sparkling shallow surf, turning her head away flustered as bright waves splash past her swirling golden hair. A tilted beach umbrella, a woven basket, and inflatable swim rings rest nearby. Wet footprints dissolve in foam beside scattered seashells and glistening spray. Palm trees shade distant beachgoers left, turquoise waves roll right, and cumulus clouds drift above the azure sea behind. Crisp midday sun meets cool cerulean shadows as droplets sparkle in a low-angle three-quarter wide shot."
+    "animaCaption": "A woman crouches lightly at the edge of foaming clear waves on a sunlit tropical beach, cupping sparkling water in both hands while turning her shy, lightly flushed gaze sideways across the sea. Pale coral pebbles and gleaming wet sand spread beneath rippling turquoise shallows along the curving shore. Leaning coconut palms and thatched umbrellas dot the bright white dunes farther down the cove. Warm midday sunshine contrasts brilliantly against cool azure ocean tones in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a leaning cluster of tropical coconut palms along the dune",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a curling crest of foamy turquoise ocean wave",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a bright azure sky scattered with crisp white summer clouds",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

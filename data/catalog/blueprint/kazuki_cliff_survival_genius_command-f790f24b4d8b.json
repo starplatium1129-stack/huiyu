@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kazuki_cliff_survival_genius_command",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1164,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kazuki_cliff_survival_genius_command",
-    "title": "风见一姬 · 泷园断崖的天才决断",
+    "title": "风见一姬 · 泷园断崖的冷静远眺",
     "category": "命运转折",
     "characterId": "kazami_kazuki",
     "outfitId": "white_dress",
@@ -15,11 +15,11 @@
       "iconic"
     ],
     "description": "阴沉暴雨后的泷园深山险峻悬崖边缘，跌落破损的校车残骸在身后冒着轻烟。一姬身穿纯白简约连身裙，雪白长发与齐刘海在凛冽山风中翻卷飞舞。她单手按在身旁的灰岩石块上，深红如血的双眸异常冷静从容地俯瞰深渊，以远超常人的绝对理智制定着全员生存路线——「惊慌毫无意义。听从我的指示，我们一定会活下去。」",
-    "location": "深山断崖绝壁与校车废墟旁",
-    "action": "单手按住山崖岩石迎风侧立，雪白长发狂乱翻飞，红瞳冷静如冰，神情从容超凡",
+    "location": "傍晚山风吹拂的深山断崖绝壁",
+    "action": "屈膝蹲坐在崖边宽阔稳固的灰岩上，一手按住身侧粗砺石面稳住重心，冷峻侧眸远望暮色峡谷",
     "timeOfDay": "傍晚",
     "lighting": "阴云裂缝处透射下的微弱冷白夕照与岩壁潮湿冷冽高光",
-    "camera": "full body, from below",
+    "camera": "微低角度宽画幅侧面取景，山风草芒虚化，浅景深",
     "mood": "凄绝孤高",
     "sceneTags": [
       "cliff",
@@ -31,23 +31,78 @@
       "very_long_hair",
       "red_eyes"
     ],
-    "promptProse": "Kazuki braces one hand on the rock and surveys a route down the ravine, the damaged bus behind her. A break in the clouds catches the wet cliff face as wind lifts her white dress.",
+    "promptProse": "She crouches balanced on a broad solid ledge of dark mountain granite along the windswept ridge, bracing one palm firmly against rugged stone while gazing calmly sideways across the vast forested valley below. Stubborn tufts of dry alpine grass tremble beside scattered shale fragments and gnarled cliffside pine roots. Below the sheer drop, tangled cedar canopies fade rapidly into rising ribbons of cool slate evening mist. Stacked crimson clouds stretch brightly above jagged distant peaks melting quietly into dusky violet haze. Warm fading sunset amber contrasts sharply with crisp icy valley blues in a candid wide horizontal frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "low angle",
+      "crouching",
+      "on cliff ledge",
       "hand on rock",
-      "wind",
-      "cliff",
-      "bus wreck",
-      "after rain",
-      "full body",
-      "from below",
-      "looking down",
-      "wet rocks",
-      "windblown hair",
-      "windblown clothes",
-      "sunlight"
+      "looking away",
+      "side profile",
+      "calm expression",
+      "focused gaze",
+      "mountain cliff",
+      "gray granite",
+      "shale rock",
+      "alpine grass",
+      "pine roots",
+      "forested valley",
+      "cedar canopy",
+      "evening mist",
+      "distant peaks",
+      "crimson clouds",
+      "sunset sky",
+      "violet haze",
+      "amber light",
+      "icy blue",
+      "warm cool contrast",
+      "dramatic view",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "One hand braces on the rock as she surveys the ravine with the damaged bus behind her."
+    "recommendedSize": "1536x960",
+    "animaCaption": "Crouching securely atop a flat rocky mountain ledge, she braces one hand against rough gray granite and directs a calm piercing glance across the sweeping valley far below. Sparse dry grass sways beside gnarled pine roots overlooking dense forested cliffs cloaked in soft rising mist. Jagged distant peaks line the horizon beneath glowing crimson dusk clouds and cool violet skies. Warm amber ridge light contrasts vividly with icy valley shadows in a wide horizontal photograph with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "gnarled pine root",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "dry alpine grass",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "jagged distant peak",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

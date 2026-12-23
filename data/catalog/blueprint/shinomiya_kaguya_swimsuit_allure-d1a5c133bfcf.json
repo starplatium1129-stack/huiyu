@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shinomiya_kaguya_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3311,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "shinomiya_kaguya_swimsuit_allure",
     "characterId": "shinomiya_kaguya",
-    "title": "四宫辉夜 · 阳伞下的矜持胜负",
+    "title": "四宫辉夜 · 阳伞下的矜持午后",
     "category": "夏日海滩",
-    "action": "优雅端坐在遮阳伞下的定制红木躺椅上，双腿交叠，修长手指端着高脚冰红茶杯，耳尖微红却强行维持着千金大小姐的高傲神情，侧过脸斜睨对方",
-    "location": "四宫财阀私有白沙海湾的VIP观景台",
+    "action": "优雅端坐在遮阳伞下的红木躺椅上，手指稳稳端着高脚冰红茶杯，耳尖微红偏头望向蔚蓝海平线",
+    "location": "私有白沙海湾的VIP观景台",
     "timeOfDay": "午后",
     "lighting": "伞缘落下的清晰阴影与外侧耀眼碧海反光形成强烈反差",
-    "camera": "优雅半身平视特写，突显端庄仪态与傲娇神色",
+    "camera": "横向宽幅平视构图，人物居右展开左侧无垠海湾白沙与遮阳伞影，浅景深虚化",
     "mood": "傲娇贵气、矜持悸动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "私家海滩的午后避暑露台。四宫辉夜穿着量身定制的千金格调黑金挂脖高叉比基尼，指尖优雅擎着冰茶。尽管耳根悄悄泛起红晕，她依然扬起下颌，带着‘真是可爱呢’的傲娇气势斜睨着你，试图在这场视线对决中夺取主动权。",
     "outfitId": "gold_chain_black_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,26 +39,74 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "black halter bikini",
-      "gold chains",
-      "highleg bikini",
-      "barefoot",
-      "sitting on sun lounger",
-      "crossed legs",
-      "holding iced tea",
-      "looking sidelong",
-      "blush",
-      "haughty expression",
-      "parasol",
-      "sunlight",
-      "water reflection",
-      "cowboy shot",
-      "eye level"
+      "sitting",
+      "lounge chair",
+      "holding glass",
+      "iced tea",
+      "looking away",
+      "slight blush",
+      "afternoon",
+      "coastal terrace",
+      "white sand bay",
+      "turquoise ocean",
+      "cream parasol",
+      "limestone railing",
+      "teak table",
+      "condensation",
+      "distant island",
+      "summer haze",
+      "warm sunlight",
+      "cool sea blue",
+      "warm-cool contrast",
+      "refined atmosphere",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Kaguya Shinomiya seated regally on a plush wooden lounge chair beneath a beach parasol at a private resort. She is dressed in a tailored matte black halter bikini adorned with subtle gold chains and trim. Holding a crystal glass of iced tea with crossed legs, her ears blush softly while she maintains her composed, slightly haughty gaze, challenging the viewer with calculating tsundere pride. Pure natural sunlight pouring through high glass skylights reflects off the crystal-clear private pool, casting luminous turquoise water caustic patterns upon her skin.",
-    "animaCaption": "Crossed-legged under the resort parasol in her black gold-chained halter bikini, she lifts iced tea and glances sidelong with haughty poise despite blushing ears. Afternoon sunlight shimmers off the bright sea.",
+    "promptProse": "She sits poised and upright upon the firm mahogany lounge chair beneath a broad terrace umbrella, steadying a tall crystal glass of amber iced tea between her fingers while glancing shyly sideways toward the sparkling horizon. Fine condensation beads smoothly along the chilled goblet rim above crisp ice cubes resting over a polished teak side table. Pale sunlit limestone balustrades overlook gleaming white sand coves bordered by gently curving turquoise surf. Far across the clear bay, faint volcanic island silhouettes soften effortlessly inside hazy afternoon sea mist. Warm golden terrace light contrasts delicately with crisp cobalt ocean blue in this candid wide shot with shallow depth of field.",
+    "animaCaption": "She sits gracefully on a mahogany lounge chair shaded beneath a wide cream parasol, holding a tall chilled crystal glass of amber iced tea steadily while glancing shyly sideways toward the ocean. Clear limestone terrace railings frame gleaming white sand beaches and sparkling turquoise waves stretching smoothly out to sea. Distant island contours melt softly into bright afternoon haze beneath scattered sunlit clouds. Warm umbrella shade highlights contrast cleanly against cool ocean blues, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall crystal iced tea goblet",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "mahogany wooden deck lounge chair",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "large cream canvas patio parasol",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

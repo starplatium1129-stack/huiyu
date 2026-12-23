@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_garan_no_dou_sofa_lap_pillow",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1344,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "侧身蜷卧在复古深棕皮沙发上，头轻靠在柔软抱枕边缘闭目浅眠，一手自然垂搭在沙发扶手边，另一手轻搭身侧。",
-    "camera": "微低斜侧水平构图，透过前景茶几边缘虚化捕捉她安静的侧颜。",
+    "action": "侧身蜷卧在复古深棕皮沙发上，头轻靠在柔软抱枕边缘闭目浅眠，一手自然垂搭在沙发扶手边，另一手轻搭身侧",
+    "camera": "微低斜侧竖屏抓拍，透过前景茶几边缘虚化捕捉安静侧颜",
     "category": "温柔陪伴",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,39 +22,40 @@
     "mood": "慵懒静谧、古旧幽深、温柔松弛、午后时光",
     "negativeTokens": [],
     "outfitId": "sfw_white_kimono_without_jacket",
-    "promptProse": "She reclines sideways aa worn dark brown leather sofa in an antique studio, her head cushioned against a muted velvet bolster with her eyes closed, one hand resting over the rolled armrest and the other tucked near her side. On the scarred mahogany coffee table sit a half-drunk glass of chilled citrus soda, a tarnished brass ashtray holding a resting fountain pen, and a stack of clothbound occult monographs. Clutter occupies the margins, including a wooden carving tray dusted with fine shavings, a porcelain doll torso half-wrapped in unbleached tissue paper, and stray magnifying lenses. On the left towering shelves packed with antique curiosities and wooden puppets recede into shadow, while on the right dusty Venetian blinds frame golden street light, and a arched doorway opens behind her. Slanted afternoon beams ignite floating dust motes against deep cool shadows, from a candid side angle.",
+    "promptProse": "She curls peacefully sideways along a deep vintage dark-brown leather sofa, resting her head softly on a plump pillow with closed eyes while one arm drapes loosely off-camera over the rounded armrest. Overhead spans smooth aged plaster framed by dark walnut shelving lined quietly with antique curiosity boxes. In the lower left waits a low mahogany coffee table carrying an unadorned white porcelain cup in cool shade. Across the lower right gleams worn espresso leather upholstery warmed lightly by golden afternoon rays slanting past blinds. Warm amber sunlight balances cool shaded antique timber tones in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "antique studio interior",
-      "reclining on leather sofa",
-      "velvet bolster cushion",
-      "eyes closed sleeping",
-      "peaceful resting pose",
+      "1girl",
+      "solo",
+      "curled up",
+      "sleeping",
+      "closed eyes",
+      "resting on pillow",
+      "hand over armrest",
+      "antique office",
+      "vintage leather sofa",
+      "dark brown leather",
       "mahogany coffee table",
-      "glass of citrus soda",
-      "brass ashtray",
-      "fountain pen",
-      "stacked clothbound books",
-      "wood carving tray",
-      "fine wood shavings",
-      "porcelain doll torso",
-      "tissue paper",
-      "magnifying lens",
-      "towering curio shelves",
-      "wooden puppets",
-      "dusty venetian blinds",
-      "dim arched doorway",
-      "slanted afternoon sunlight",
-      "floating dust motes",
-      "deep cool shadows",
-      "warm cool contrast",
-      "quiet nostalgic mood",
-      "candid low angle",
-      "side perspective",
+      "porcelain cup",
+      "walnut shelving",
+      "antique boxes",
+      "plaster wall",
+      "slanted afternoon sun",
+      "warm amber light",
+      "cool wood shadows",
+      "quiet nap",
+      "serene mood",
+      "vertical composition",
+      "low candid angle",
       "shallow depth of field",
+      "foreground blur",
       "photo background",
-      "rich leather texture"
+      "blurred background",
+      "natural lighting",
+      "aged texture",
+      "high detail",
+      "calm atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "office",
       "vintage_sofa",
@@ -72,38 +73,38 @@
     "timeOfDay": "afternoon",
     "title": "两仪式 · 伽蓝之堂的午后小憩",
     "compositionIntent": "single",
-    "animaCaption": "She reclines sideways on a worn leather sofa inside an antique studio, resting her head on a velvet bolster with closed eyes and relaxed hands. The mahogany coffee table holds citrus soda, a brass ashtray with a fountain pen, and stacked clothbound books. Workshop clutter includes wood shavings, a doll torso wrapped in tissue paper, and magnifying lenses. Curiosity shelves stand left, dusty blinds filter golden light right, and a dim arched doorway lies behind her. Slanted afternoon beams illuminate floating dust against deep shadows in a candid angled side view.",
+    "animaCaption": "Asleep comfortably on her side across a worn dark-brown leather sofa, she rests her head softly against a cushion with one hand trailing casually over the armrest. Dark walnut shelving holding quiet antique boxes runs high overhead. A low mahogany coffee table anchors the lower left beside smooth leather cushions bathed in warm slanted afternoon rays. Muted golden sunlight softens cool shadowed timber tones inside a tranquil vertical candid view using shallow focus across the natural vertical frame.",
     "mossCharacterBox": [
-      0.24,
-      0.16,
-      0.84,
-      0.78
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "mahogany coffee table with soda and books",
+        "caption": "dark walnut antique shelving holding quiet wooden curiosity boxes",
         "bbox": [
-          0.64,
-          0.08,
-          0.96,
-          0.62
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "antique shelves packed with wooden curios",
+        "caption": "a low mahogany coffee table holding a plain white porcelain cup",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "dusty venetian blinds with golden sunlight",
+        "caption": "worn espresso leather sofa cushions warmed by slanted afternoon sun",
         "bbox": [
-          0.08,
-          0.74,
-          0.58,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

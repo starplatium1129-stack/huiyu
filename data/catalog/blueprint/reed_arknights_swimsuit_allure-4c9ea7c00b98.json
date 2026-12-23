@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3163,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "reed_arknights_swimsuit_allure",
     "characterId": "reed_arknights",
@@ -87,7 +87,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "woven rush mat and driftwood on crimson cliff ledge",
+        "caption": "woven rush mat",
         "bbox": [
           0.64,
           0.56,

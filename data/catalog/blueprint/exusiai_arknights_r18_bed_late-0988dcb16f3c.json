@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_bed_late",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 634,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "斜靠在松软床头靠枕间，双手轻抱软枕，头顶微光映亮微卷发梢，目光柔和望向窗外夜色",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "soft bedside diagonal framing bathed in warm golden halo glow against cool shadowed walls",
+    "camera": "竖构图平视斜拍，人物斜倚中景床头靠枕，上方微光与窗棂留白，底部被褥虚化",
     "category": "成人",
     "characterId": "exusiai_arknights",
     "coverageTags": [
@@ -30,36 +30,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_white_lounge_shirt",
-    "promptProse": "Deep into the night inside a quiet safehouse bedroom, she leans comfortably back into a mound of plush pillows against a wooden headboard. Both arms wrap lazily around a soft cream cushion tucked close to her torso while a faint golden ring of light hovers gently above her crown like a tiny nightlight. Her serene gaze drifts sideways toward distant city glimmers beyond the curtained window, calm and entirely off-camera. Soft shadows fold across rumpled linen bedding, a wooden side table, and a half-empty water glass bathed in warm cozy stillness. Gentle shadow folds and delicate warm glow shape a serene, comforting close to the late night.",
+    "promptProse": "She leans back comfortably against plush headboard pillows with both arms wrapped loosely around a soft cushion, gazing gently off to the side toward cool night glass beyond the bed. Overhead, matte plaster wall space softens beneath a pale halo-like glow catching wisps of airy light against dark midnight curtains. Side framing holds gentle folds of dark linen drapes diffusing faint distant city luminescence into cool slate hues. Below, rumpled cream comforter creases spread smoothly around a low wooden nightstand holding a dim warm lamp. Soft amber bedside warmth balances cool indigo window light in a candid vertical eye-level angle with shallow depth of field.",
     "promptTokens": [
-      "safehouse bedroom night",
-      "reclining on soft pillows",
-      "hugging plush cushion",
-      "subtle golden halo glow",
-      "wooden slatted headboard",
-      "rumpled linen bedding",
-      "curtained night window",
-      "distant city glimmers",
-      "wooden bedside nightstand",
-      "clear water tumbler",
-      "sideways peaceful gaze",
-      "warm amber highlights",
-      "cool shadowed walls",
+      "1girl",
+      "solo",
+      "leaning back",
+      "hugging pillow",
+      "looking away",
+      "off-camera gaze",
+      "gentle smile",
+      "relaxed posture",
+      "bedroom",
+      "late night",
+      "plush pillows",
+      "headboard",
+      "cream comforter",
+      "wooden nightstand",
+      "warm table lamp",
+      "midnight curtain",
+      "window glow",
+      "plaster wall",
+      "indoor lighting",
+      "warm amber",
+      "cool indigo",
+      "warm-cool contrast",
+      "eye-level angle",
+      "candid angle",
       "shallow depth of field",
-      "soft cozy atmosphere",
-      "relaxed resting posture",
-      "muted cream and indigo",
-      "nightlight illumination",
-      "quiet urban sanctuary",
-      "gentle fabric folds",
-      "calm late-night mood",
-      "diagonal bedside framing",
-      "soft diffused shadows",
-      "restful private stillness",
-      "warm glowing ambiance",
-      "serene bedtime pause"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -75,39 +79,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "能天使 · 深夜卧室的宁静微光",
-    "animaCaption": "She reclines against piled soft pillows on a quiet safehouse bed late at night, hugging a plump cream cushion lazily to her chest. A delicate golden luminous ring hovers softly above her head, casting warm amber highlights over the bedding and headboard. Her peaceful gaze turns sideways toward subtle night shadows along the bedroom curtain. A wooden nightstand and clear glass tumbler rest nearby in calm dim light. Gentle shadows and warm glow anchor the restful nocturnal scene.",
+    "animaCaption": "A peaceful young woman leans back among soft headboard pillows late at night, hugging a plush cushion loosely while gazing sideways toward a dark bedroom window. Pale ambient glow touches the matte plaster wall above beside softly drawn midnight curtains. Rumpled cream bedding spreads across the lower bed near a wooden nightstand with a warm low lamp. Warm amber bedside glow contrasts with cool indigo night light in a candid vertical angle with shallow bokeh.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.9,
-      0.68
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plush cream cushion",
+        "caption": "matte plaster bedroom wall touched by faint soft ambient glow",
         "bbox": [
-          0.44,
-          0.34,
-          0.72,
-          0.58
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden headboard",
+        "caption": "crumpled cream cotton comforter draped across plush mattress",
         "bbox": [
-          0.1,
-          0.12,
-          0.56,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "nightstand glass",
+        "caption": "low wooden nightstand holding a dim fabric bedside lamp",
         "bbox": [
+          0.83,
           0.52,
-          0.76,
-          0.74,
-          0.88
+          0.99,
+          0.97
         ]
       }
     ]

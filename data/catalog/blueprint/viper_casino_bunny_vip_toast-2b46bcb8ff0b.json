@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_casino_bunny_vip_toast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2168,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "viper_casino_bunny_vip_toast",
     "characterId": "viper_nikke",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "mahogany and green felt roulette table with brass wheel",
+        "caption": "mahogany",
         "bbox": [
-          0.56,
-          0.02,
-          0.99,
-          0.98
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "stacked glossy ivory and crimson lounge chips",
+        "caption": "stacked glossy ivory",
         "bbox": [
-          0.64,
+          0.18,
+          0.66,
           0.56,
-          0.84,
-          0.78
+          0.99
         ]
       },
       {
         "caption": "glowing crystal chandelier overhead casting amber light",
         "bbox": [
-          0,
-          0.34,
-          0.26,
-          0.8
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

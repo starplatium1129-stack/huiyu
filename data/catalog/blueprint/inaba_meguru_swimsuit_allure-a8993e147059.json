@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3393,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "inaba_meguru_swimsuit_allure",
     "characterId": "inaba_meguru",
@@ -80,28 +80,28 @@
       {
         "caption": "pink inflatable flamingo float on turquoise water",
         "bbox": [
-          0.34,
-          0.2,
-          0.86,
-          0.76
+          0.8,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
-        "caption": "woven basket and iced glass on the stone rim",
+        "caption": "woven basket on the stone rim",
         "bbox": [
-          0.6,
-          0.76,
-          0.88,
-          0.96
+          0.52,
+          0.7,
+          0.78,
+          0.99
         ]
       },
       {
-        "caption": "tropical foliage and flowers lining the left edge",
+        "caption": "tropical foliage",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.24
+          0.24,
+          0.01,
+          0.5,
+          0.28
         ]
       }
     ]

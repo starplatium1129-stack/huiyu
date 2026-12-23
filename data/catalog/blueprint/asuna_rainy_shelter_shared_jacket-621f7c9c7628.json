@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asuna_rainy_shelter_shared_jacket",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1367,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asuna_rainy_shelter_shared_jacket",
     "title": "结城明日奈 · 骤雨街角的避雨屋檐",
     "category": "青春悸动",
     "characterId": "asuna_yuuki",
     "description": "骤雨滂沱的傍晚街角，她坐在复古小店紧凑的避雨屋檐下矮石阶上，侧头静看雨幕中闪烁的温暖橱窗灯光。",
-    "location": "骤雨傍晚的复古街角商店屋檐下",
-    "action": "坐在干燥的矮石阶上轻倚木窗框，侧头望向檐外落下的密集雨线",
+    "location": "骤雨傍晚的复古街角木框商店干燥屋檐下",
+    "action": "安静坐在干燥低矮的青石台阶上微倚深木窗框，双手交叠轻轻搭在膝前，侧头凝望屋檐外如珠帘般垂落的密集雨线",
     "timeOfDay": "骤雨傍晚",
     "lighting": "傍晚冷蓝色雨幕天光与复古橱窗透出的琥珀暖光在湿润石板上交错",
-    "camera": "略低角度四分之三宽幅构图，强调紧凑屋檐与滂沱雨丝",
+    "camera": "横构图平视微侧取景，店内温暖黄灯映照屋檐外清凉靛蓝雨幕",
     "mood": "柔和、悸动而充满青春雨夜氛围",
     "sceneTags": [
       "rain",
@@ -31,36 +31,38 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She sits quietly on a dry stone stoop tucked beneath the narrow wooden awning of a vintage corner shop, leaning her shoulder gently against the timber frame while looking away toward heavy evening rain pouring past the eaves. A small canvas tote sits tightly beside her next to a closed dripping umbrella propped neatly against the dark brick column. Everyday street clutter includes small ceramic flowerpots crowded near the threshold, swirling gutter water carrying wet petals, and glowing brass house numbers above the transom. To the left, warm amber bakery glass illuminates rain-streaked sidewalk tiles; to the right, drenched cobblestone streets blur into glistening car taillights under deep twilight clouds. Cool slate rainlight contrasts vividly with cozy golden shop glow as heavy droplets splash continuously from the awning edge, framed in a low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits peacefully on a dry worn granite stoop leaning lightly against the warm dark timber window frame, folding both hands calmly together near her knees while watching dense silver rain curtains cascade off-camera beyond the eaves. Clear shop window glass behind her radiates cozy golden interior light onto damp brick pavement just outside the threshold. Vintage painted metal rain gutters channel steady sparkling streams into splashing curb puddles. Quiet wet street facades soften gracefully beneath moody slate-blue dusk clouds across the lane. Warm amber window glow contrasts delicately with cool indigo rainlight, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on stoop",
-      "leaning against wall",
+      "sitting",
+      "stone step",
+      "wooden window frame",
+      "hands folded",
+      "calm expression",
       "looking away",
       "off-camera gaze",
-      "vintage shop awning",
-      "stone stoop",
-      "heavy evening rain",
-      "canvas tote",
-      "dripping umbrella",
-      "brick column",
-      "ceramic flowerpots",
-      "wet petals",
-      "brass house numbers",
-      "amber shop window",
-      "rain-streaked tiles",
-      "cobblestone street",
-      "blurred taillights",
-      "twilight clouds",
-      "rain splashes",
-      "cool slate light",
-      "warm window glow",
-      "warm and cool contrast",
-      "sheltered mood",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "rainy evening",
+      "eaves",
+      "raindrops",
+      "shop window",
+      "wet brick",
+      "puddle",
+      "gutter",
+      "dusk",
+      "outdoor",
+      "warm amber",
+      "cool indigo",
+      "lighting contrast",
+      "vintage street",
+      "quiet mood",
+      "candid",
+      "atmospheric",
+      "soft reflections",
+      "serene",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -75,6 +77,41 @@
       "romantic"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She sits on a dry stone stoop beneath a narrow vintage shop awning, leaning against timber framing while looking away at heavy rain. A canvas tote rests beside a closed dripping umbrella propped against brick. Small ceramic flowerpots, wet petals, and glowing brass numbers clutter the threshold. Warm amber shop glass illuminates wet tiles left, while glistening taillights blur down cobblestones right. Cool rainlight contrasts with golden shop glow as droplets splash in a low-angle three-quarter wide shot."
+    "animaCaption": "Seated quietly on a dry granite stoop leaning against a warm dark wood window frame, she folds her hands calmly while looking off-camera at heavy evening rain falling past the eaves. Golden shopfront light spills across wet brick paving near splashing curb puddles. Dark metal gutters channel shimmering streams under moody slate-blue dusk clouds. Warm amber indoor glow balances cool indigo rainlight, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a dark painted-metal rain gutter channeling falling water",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a warm glowing multi-pane vintage timber shop window",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a wet splashing puddle on uneven dusk brickwork",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

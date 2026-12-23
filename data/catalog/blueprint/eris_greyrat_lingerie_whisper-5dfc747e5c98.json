@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3272,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "eris_greyrat_lingerie_whisper",
     "characterId": "eris_greyrat",
-    "title": "艾莉丝 · 满头大汗的挥剑后倒地大睡",
+    "title": "艾莉丝 · 练剑后的惬意仰卧",
     "category": "私密内衣",
-    "action": "练剑结束后大字型瘫在卧室厚地毯上，双手双脚大剌剌摊开，红发凌乱，胸口因剧烈呼吸剧烈起伏，傲娇地扭头不看你",
-    "location": "阿斯拉剑术道场后院木地板上",
+    "action": "痛快练完剑后大字型惬意仰躺在厚软毛毯上，双臂舒展摊在头侧地板，微微喘匀呼吸扭头望向窗边夕照，脸颊泛着运动后的绯红",
+    "location": "木质道场相邻的休息室厚地毯上",
     "timeOfDay": "深夜",
     "lighting": "庭院穿透月光与室内单柄火把的烈光，照亮汗津津的结实腹部与绯红棉质运动短背心",
-    "camera": "high angle, wide shot",
+    "camera": "竖幅贴近柔和构图，温润木光与微凉傍晚蓝影交融，浅景深虚化",
     "mood": "野性不羁、筋疲力尽、不服输的傲娇与依赖",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜深人静的剑术修行道场。狂犬大小姐艾莉丝完成了三千次全力劈砍，汗水将绯红色的工装短背心彻底浸透。她毫不在意形象，像一只跑脱力的大型红毛犬一样大字型摊在地毯上大口喘着粗气，修长健美的双腿大剌剌地张开。听见鲁迪乌斯靠近的脚步，她浑身一颤，强行把通红的脸扭向另一边，大声嚷嚷着掩饰害羞——「呼……呼……看、看什么看啊鲁迪！我只是挥剑挥累了在这里躺三分钟而已！要是敢趁我动不了偷袭……我绝对会咬死你的！」",
     "outfitId": "dojo_boxing_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,41 @@
       "high_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "indian style",
-      "crossed arms",
-      "blush",
-      "pout",
-      "looking away",
-      "sword",
-      "tent interior",
-      "wooden floor",
-      "campfire glow",
-      "warm firelight",
-      "night",
-      "high angle",
-      "wide shot"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "lying on back",
+      "relaxed pose",
+      "flushed cheeks",
+      "side glance",
+      "off-frame gaze",
+      "resting",
+      "thick rug",
+      "wooden practice sword",
+      "folded towel",
+      "cedar wall",
+      "dojo rest room",
+      "evening",
+      "warm twilight light",
+      "cool slate shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "post-training",
+      "natural exhaustion",
+      "soft wood",
+      "quiet moment",
+      "gentle glow",
+      "authentic",
+      "peaceful",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated cross-legged on the wooden floorboards inside an expedition tent beside her heavy broadsword, Eris Greyrat wears a crimson ribbed cotton crop tank and loose heather-grey boxing sleep shorts. Folding her arms across her chest with a fiery, embarrassed blush, she glows in warm campfire light filtering through the tent opening.",
-    "animaCaption": "Seated cross-legged beside her heavy broadsword inside the camp tent in a crimson ribbed crop tank and loose grey boxing shorts, she folds her arms with a fierce, flustered blush and glances away. Warm campfire light spills through the tent flap across her toned shoulders.",
+    "promptProse": "She rests flat on her back across the thick floor rug, flinging both relaxed arms overhead while turning her flushed cheek sideways off-frame toward quiet twilight air to catch her breath. Above her head level, warm honey cedar wall panels glow softly with the last lingering streaks of late evening radiance. At the lower left, a dark wooden practice sword lies flat and steady parallel to the baseboard under gentle matte sheen. At the lower right, a neatly folded cream cotton towel sits undisturbed in crisp cool slate shadows near the rug fringe. Golden fading sunlight balances cool twilight blue shadows across polished floorboards, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sprawls comfortably on her back atop a thick woven rug after practice, extending both tired arms loosely while turning her flushed face sideways off-frame to rest quietly. Warm cedar wall panels glow softly overhead. Below left, a dark wooden practice sword lies flat; below right, a neatly folded cream towel rests in cool shadow. Lingering golden twilight light meets slate-blue evening shade in vertical candid framing with shallow depth of field and softly blurred background details, natural candid film texture.",
     "nsfwTokens": [
       "red crop top",
       "ribbed tank top",
@@ -69,6 +86,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a sweat-wicking crimson ribbed cotton crop tank revealing her toned midriff paired with loose heather-grey boxing sleep shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm honey cedar wall panel catching fading light",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark wooden practice sword resting flat safely",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "woven cream cotton towel folded neatly on floor",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

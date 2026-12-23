@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_sainan_corridor_shameless_scold",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1252,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在走廊窗台长凳边缘微微倾身，一手握着记事板一手抬起示意，朝远处走廊侧方开口提醒",
-    "camera": "沿走廊透视延伸的斜角广角抓拍，将前方窗台与后方喧闹学生群自然联系",
+    "action": "稳坐在走廊窗台旁的木质长凳边缘微微倾身，一手稳托夹着白纸的木质记事板，另一手轻搭膝面，神情认真望向走廊远侧。",
+    "camera": "宽幅侧景清透构图，上午明亮阳光透过窗格洒下，浅景深虚化纵深走廊门窗。",
     "category": "风纪严明",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -20,34 +20,38 @@
     "mood": "风纪严明、校园日常、朝气十足",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "She sits intently on the edge of a sunlit window ledge bench along a bustling school corridor, leaning forward while holding a wooden notepad and looking sideways toward distant whispering classmates. Foreground props include a clipped brass hall pass, a stacked pair of textbooks, and a small blue ceramic chalk box. Realistic school clutter lines the ledge with taped festival posters, scuffed floor scuff marks, and stray paper flyers near the bulletin board. Frosted sliding classroom doors anchor the left wall while bright daylight floods past blurred clusters of students in the right background. Crisp morning sunlight lays crisp diagonal window grids across glossy terrazzo tiles as breeze stirs hallway banners, captured in a candid three-quarter wide shot.",
+    "promptProse": "She sits upright along the edge of the sunlit wooden corridor bench, holding a sturdy timber clipboard steadily against one palm while looking earnestly sideways down the bright hallway. Neat lines of clear morning sunlight slice across smooth pale flooring beside tall sliding classroom windows. Warm cream plaster walls extend far past wooden bulletin frames and sliding oak doors lined along the quiet wing. Outside the panes, bright green leafy courtyard foliage sparkles crisply under clear mid-morning skies. Warm golden window light offsets cool hallway shadows across a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
+      "school hallway",
+      "corridor bench",
+      "sunlit window",
+      "seated upright",
+      "leaning forward",
+      "holding clipboard",
+      "serious expression",
+      "off-camera gaze",
       "looking sideways",
-      "school corridor",
-      "window ledge",
-      "wooden notepad",
-      "hall pass",
-      "stacked textbooks",
-      "chalk box",
-      "bulletin board",
-      "festival posters",
-      "sliding doors",
-      "terrazzo floor",
-      "distant students",
-      "group chatter",
-      "window grids",
-      "morning sunlight",
-      "fluttering banner",
-      "campus energy",
-      "bright interior",
-      "crisp shadows",
-      "candid wide shot",
-      "three-quarter view",
-      "depth of field",
-      "natural grain",
-      "lively daytime",
-      "photo background"
+      "wooden frame",
+      "polished floor",
+      "classroom doors",
+      "cream plaster",
+      "morning sun",
+      "courtyard trees",
+      "clear sky",
+      "warm cool contrast",
+      "cool shade",
+      "tidy school",
+      "bright morning",
+      "geometric light",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "composed posture",
+      "crisp texture",
+      "high detail"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -63,9 +67,44 @@
     "timeOfDay": "上午",
     "title": "古手川唯 · 学园走廊拐角的风纪提醒",
     "compositionIntent": "group",
-    "animaCaption": "She sits on a sunlit corridor bench holding a notepad, looking sideways toward distant whispering students down the hall. A brass hall pass and stacked textbooks rest beside her. Festival posters and stray flyers clutter the bulletin board. Sliding classroom doors line the left while bright windows and blurred groups fill the right corridor. Crisp morning daylight casts sharp diagonal window grids across glossy terrazzo tiles as breeze stirs distant posters, framed in a candid three-quarter wide shot.",
+    "animaCaption": "She perches neatly on the sunlit hallway bench leaning slightly forward, supporting a wooden clipboard securely in one hand while casting a serious glance down the school corridor. Crisp morning sunlight falls across polished pale floorboards and simple sliding wooden window frames. Distant classroom doors and bright green tree branches outside soften cleanly backward into luminous sunlit depth. Golden daylight contrasts cool interior plaster shadows inside a calm candid wide frame with shallow depth of field.",
     "characterTokens": [
       "yuuki rito"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wall-mounted cork bulletin board pinned with neat blank paper sheets",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dark metal fire extinguisher tucked calmly beside the corner pillar",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "an upper transom glass window glowing with bright clear morning sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

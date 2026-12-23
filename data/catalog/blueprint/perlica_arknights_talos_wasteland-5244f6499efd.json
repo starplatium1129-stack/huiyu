@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_talos_wasteland",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 713,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝半蹲在风化岩块边缘，一手按住耳侧通讯器，侧首远眺翻涌的黄昏风沙",
     "camera": "贴近地面的低角度广角斜景，强调荒原辽阔与风沙动势",
@@ -70,7 +70,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "field relay case and folding solar panel strip",
+        "caption": "field relay case",
         "bbox": [
           0.64,
           0.58,

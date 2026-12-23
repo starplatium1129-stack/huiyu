@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mako_tatami_room_massage_embarrassed",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 1134,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "跪坐在伴侣身后轻按肩头，另一只手腕被对方回伸的手轻握，微微侧过泛红的脸颊望向窗外暮色。",
-    "camera": "gentle side-angle framing across the woven tatami floor toward warm amber paper sliding doors",
+    "action": "端正跪坐于榻榻米坐垫旁，双手轻置膝前微侧泛红脸颊望向窗外暮色",
+    "camera": "竖屏和室暮景侧角抓拍，人物居右端坐微侧，左侧拉门晚风与庭院树影舒缓",
     "category": "日常反差",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -20,36 +20,40 @@
     "mood": "极度害羞",
     "negativeTokens": [],
     "outfitId": "shrine_casual",
-    "promptProse": "She kneels neatly on woven tatami mats behind her seated companion in front of traditional shoji paper sliding doors at dusk. One hand pauses gently against his shoulder while her other wrist is lightly held by his hand reaching back in quiet affection. Flushing faintly with shy embarrassment, she turns her face aside to gaze off-camera toward the cool blue garden edge outside. A low lacquered tea tray, two ceramic cups, and folded floor cushions rest quietly nearby on the golden straw matting. Warm tungsten lantern light blends softly with pale twilight filtering through wooden lattice screens, framing a tender, hushed evening moment.",
+    "promptProse": "She kneels neatly beside a soft square cushion atop the woven straw tatami floor, resting both hands quietly near her lap as she turns her flushed cheeks shyly aside toward the calm garden twilight outside. Above her, dark exposed wooden ceiling beams span quietly over warm plaster wall transoms catching faint sunset coral hues. Along the left side, partly opened sliding shoji doors frame swaying dark maple foliage stirring softly in the cool evening breeze. Down across the foreground straw mat edge sit a low lacquered tea tray and a smooth celadon teacup cooling peacefully in fading light. Warm amber dusk glow balances cool blue evening garden air in a tender vertical candid perspective rendered with gentle shallow depth of field.",
     "promptTokens": [
-      "traditional japanese tatami room",
-      "evening twilight glow",
-      "kneeling behind companion",
-      "hand resting on shoulder",
-      "wrist gently held",
-      "turning face aside",
-      "soft rosy blush",
-      "off-camera gaze",
-      "two-person quiet interaction",
-      "woven straw tatami mats",
-      "wooden shoji lattice doors",
-      "warm amber lantern light",
-      "cool dusk garden spill",
-      "low lacquered tea tray",
-      "two porcelain teacups",
-      "folded floor cushions",
-      "aged cedar wood pillars",
-      "sliding panel shadows",
-      "intimate domestic mood",
-      "tender shy atmosphere",
-      "side-angle horizontal framing",
-      "soft shallow depth",
-      "natural timber textures",
-      "calm household stillness",
-      "gentle warm lighting",
-      "balanced dual composition"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "kneeling",
+      "seiza",
+      "tatami",
+      "blush",
+      "looking away",
+      "japanese room",
+      "shoji door",
+      "twilight",
+      "evening breeze",
+      "garden view",
+      "maple leaves",
+      "dark ceiling beams",
+      "floor cushion",
+      "lacquered tray",
+      "celadon teacup",
+      "warm dusk light",
+      "cool evening air",
+      "shallow depth of field",
+      "soft bokeh",
+      "shy expression",
+      "peaceful mood",
+      "traditional interior",
+      "candid framing",
+      "woven straw mat",
+      "serene sunset"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "tatami",
       "massage",
@@ -67,6 +71,50 @@
       "Masaomi",
       "arichi masaomi"
     ],
-    "animaCaption": "She kneels gracefully on woven tatami behind her seated companion inside a quiet traditional wooden room at dusk. One hand rests softly on his shoulder while her other wrist is gently caught by his backward reach. Blushing warmly, she turns her head sideways and gazes off-camera toward the darkening sliding lattice panels. A small lacquered tray with two porcelain teacups sits quietly near the edge of the golden floor mats. Soft amber paper-lantern glow mingles with cool blue evening light across timber beams and translucent shoji screens."
+    "animaCaption": "She kneels politely beside a woven cushion inside a serene tatami room, hands resting calmly before her while turning her softly blushing cheeks toward the open twilight doorway. Exposed dark ceiling beams overhead frame quiet plaster walls warmed by sunset dusk. To the left, slid-open shoji screens show swaying garden leaves above a simple lacquered tea tray and celadon cup on the mat floor. Warm amber twilight offsets cool garden air in a calm vertical candid view shaped by soft shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark exposed cedar ceiling beam",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "slid-open wooden shoji door",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low lacquered wooden tea tray",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "golden woven tatami mat border",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

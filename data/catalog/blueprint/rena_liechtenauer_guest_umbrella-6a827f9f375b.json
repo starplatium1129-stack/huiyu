@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_guest_umbrella",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2426,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rena_liechtenauer_guest_umbrella",
     "characterId": "rena_liechtenauer",
@@ -16,77 +16,89 @@
     "action": "蹲在玄关青石地面边缘，一手握住尚带水珠的深色伞柄放到外侧，低头仔细检查地砖水痕",
     "timeOfDay": "after rain",
     "lighting": "门外雨后清冷天光与玄关内暖黄吸顶灯形成清爽温润对冲",
-    "camera": "略高的斜侧广角构图，兼顾玄关格栅纵深与雨后室外绿意",
+    "camera": "略高的斜侧竖屏抓拍，兼顾玄关格栅纵深与雨后室外绿意，浅景深",
     "mood": "细致、周到、带着雨后特有的清冽感",
-    "promptProse": "She crouches cleanly at the edge of the damp flagstone inn entryway, looking down thoughtfully as she sets a still-dripping dark oiled-paper umbrella aside into a corner ceramic holder so it will not wet the polished floor. Nearby rest a sturdy wrought-iron umbrella rack holding dry folded shafts, a wooden bench topped with a small tray of key tags, and a dry folded linen cloth ready for wiping handles. Post-rain details ground the entrance: puddle rings by the ceramic base, wet maple leaves on stone, and droplets falling off bamboo eaves. On the left, warm backlit lattice shoji doors glow softly above dark timber risers, while the right opens through wide wooden sliding doors onto wet courtyard flagstones. Crisp cool after-rain daylight meets inviting warm hallway lamplight, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
+    "promptProse": "She crouches politely near the blue-gray stone entryway step holding a glistening dark umbrella handle gently outward while inspecting damp floor droplets downward. High overhead, clean white plaster entryway walls frame crisp dark cedar lattice transoms catching misty outdoor daylight. Along the left side, an open wooden sliding door reveals lush rain-soaked courtyard maple leaves glittering cool emerald. Across the lower foreground, damp slate entryway stones hold a round glazed ceramic umbrella stand gleaming softly with beads of rain. Soft cool overcast rainlight counters warm amber inn hallway glow in a quiet vertical view with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "crouching",
       "looking down",
-      "off-camera gaze",
-      "sorting umbrellas",
-      "oiled-paper umbrella",
-      "ceramic umbrella holder",
-      "wrought iron rack",
-      "damp flagstone floor",
-      "wooden bench",
-      "key tag tray",
-      "folded linen cloth",
-      "puddle rings",
-      "wet maple leaves",
-      "dripping bamboo eaves",
-      "lattice shoji doors",
-      "dark timber risers",
-      "wet courtyard flagstones",
-      "after-rain daylight",
-      "warm hallway lamplight",
-      "cool warm contrast",
+      "umbrella",
+      "wet umbrella",
+      "entryway",
+      "genkan",
+      "ryokan",
+      "japanese inn",
+      "stone step",
+      "ceramic stand",
+      "lattice door",
+      "courtyard",
+      "maple leaves",
+      "rainy day",
+      "wet stone",
+      "overcast",
+      "warm light",
+      "cool rain",
+      "indoor",
+      "traditional",
+      "quiet",
+      "thoughtful",
+      "natural light",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
       "photo background",
-      "traditional inn entrance",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "tidy considerate mood"
+      "vertical composition"
     ],
-    "animaCaption": "She crouches beside the damp flagstone inn entryway, looking down as she places a dripping oiled-paper umbrella into a separate corner holder. A wrought-iron rack, wooden bench with key tags, and folded linen cloth sit nearby. Puddle rings, wet maple leaves, and dripping eaves mark the post-rain threshold. Warm backlit lattice doors frame the left while wide sliding doors reveal wet courtyard stones on the right. Cool daylight meets warm lamp glow in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She squats gently beside the stone entryway step setting aside a wet dark umbrella carefully with quiet downward gaze. Traditional wooden lattice transoms span smoothly overhead inside the airy ryokan foyer. Fresh rain-washed courtyard foliage peeks brightly through the left doorway while damp stone tiles cradle a ceramic umbrella stand below. Cool overcast daylight pairs naturally with warm timber shadows in a serene vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "ceramic umbrella holder holding dripping umbrellas",
+        "caption": "clean dark cedar lattice entryway transom over pale plaster wall",
         "bbox": [
-          0.46,
-          0.54,
-          0.88,
-          0.82
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden bench topped with brass key tag tray",
+        "caption": "open sliding wooden door revealing glistening rain-washed green maples",
         "bbox": [
-          0.58,
-          0.04,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "round dark glazed ceramic umbrella stand holding wet dark tips",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
           0.28
         ]
       },
       {
-        "caption": "open sliding doorway showing wet courtyard stones",
+        "caption": "damp blue-gray slate entryway stepping stones beaded with water",
         "bbox": [
-          0.1,
-          0.64,
-          0.56,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

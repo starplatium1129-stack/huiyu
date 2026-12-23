@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1657,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_03",
     "title": "长离 · 书阁棋案的深夜浅笑",
@@ -12,10 +12,10 @@
     "characterId": "changli_wuthering",
     "description": "深夜烛光摇曳的雅致书阁内，她双手轻撑在摆满黑白棋子的木案前微倾身子，目光含笑落在未完的残局上。",
     "location": "深夜灯火通明的古风弈棋书阁",
-    "action": "微倾身子倚靠在雕花棋案边缘，双手轻撑住温润桌面，指尖旁放着铜扣棋笥，偏头望向散开的书卷露出玩味浅笑。",
+    "action": "微倾身子倚靠在雕花棋案边缘，双手轻撑住温润桌面，指尖旁放着铜扣棋笥，偏头望向散开的书卷露出玩味浅笑",
     "timeOfDay": "night",
     "lighting": "案上烛台与朱红宫灯投下浓暖金光，与雕花窗外清冷蓝夜交融。",
-    "camera": "沿棋案斜角切入的电影感构图，前景棋子与书卷形成层次丰富的遮挡。",
+    "camera": "竖构图平视略俯，展现古风书阁棋案与暖黄灯影纵深",
     "mood": "从容、睿智、透出一股运筹帷幄间的从容与玩味。",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,40 +30,39 @@
       "feathers",
       "stuck_clothes"
     ],
-    "promptProse": "She leans sforward over a broad rosewood game table inside a quiet traditional study late at night, resting both palms near the carved edge while turning her gaze off-camera toward an unfinished cluster of black and white stones with a playful smirk. Across the polished wood sit two smooth wooden bowls fitted with bronze clasps, an open inkstone, and a tall candle holder flickering gently. scholarly clutter grounds the warm room, including half-unrolled bamboo scrolls, stray calligraphy brushes on a porcelain rest, wax pools, and a fine copper bookmark resting beside stacked volumes. Left, tall latticework screens glow with indigo moonlight, right, dark cedar shelves hold bundled manuscripts, and behind, a carved archway fades into warm lantern haze. Deep golden candlelight contrasts with cool midnight shadows as incense wisps curl upward, in a candid angled perspective.",
+    "promptProse": "Leaning gracefully forward beside a carved rosewood game table, she supports her poise lightly with both palms resting near a brass-clasped stone bowl and tilts her head aside with a knowing gentle smile toward unrolled scrolls off-frame. Upper framing shows ornate dark lattice wood screens softly lit from behind by warm silk palace lanterns. Below at the lower left, a lidded dark lacquer game bowl rests firmly atop polished wood beside gleaming white stones. Below at the lower right, a ruled wooden board corner shows crisp carved grid lines gleaming under soft amber light. Warm golden lantern radiance balances cool deep rosewood shadows in an elegant vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "traditional study",
-      "night",
-      "rosewood table",
+      "1girl",
+      "solo",
       "leaning forward",
-      "off-camera gaze",
-      "playful smirk",
-      "palms on table",
-      "go board",
-      "black and white stones",
-      "bronze clasp bowls",
-      "inkstone",
-      "tall candle",
-      "bamboo scrolls",
-      "calligraphy brushes",
-      "porcelain rest",
-      "stacked volumes",
-      "latticework screen",
-      "cedar shelves",
-      "carved archway",
-      "incense wisps",
-      "golden candlelight",
-      "indigo moonlight",
-      "scholarly calm",
-      "eastern fantasy",
-      "candid angled framing",
-      "foreground stones",
-      "rich wood grain",
-      "warm contrast",
-      "poetic interior"
+      "hands on table",
+      "rosewood table",
+      "knowing smile",
+      "head tilt",
+      "looking away",
+      "classical study",
+      "night",
+      "lattice screen",
+      "silk lantern",
+      "lacquer bowl",
+      "game board",
+      "grid lines",
+      "warm amber",
+      "cool shadows",
+      "elegant",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "east asian interior",
+      "detailed"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -82,39 +81,39 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans forward over a rosewood game table in a quiet study at night, palms braced along the edge while gazing off-camera with a playful smirk. Wooden bowls with bronze clasps, an inkstone, and a tall flickering candle rest beside black and white stones. Bamboo scrolls, calligraphy brushes, and stacked volumes enrich the desk. Latticework screens show moonlight on the left, cedar shelves rise on the right, and a carved archway softens behind her. Golden candlelight meets midnight shadows in a candid angled shot.",
+    "animaCaption": "Leaning lightly beside a carved rosewood table, she rests both graceful hands squarely near a small brass-clasped game bowl. Her poised head turns softly aside with a knowing faint smile directed toward scattered scrolls off-frame. Overhead glow carved wooden lattice screens warmed gently by diffused amber palace lantern light. At the lower left sits a lacquered game bowl beside carved board grid lines gleaming at the lower right. Warm lantern highlights contrast smoothly against cool deep timber shadows in a refined vertical frame with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden game bowls with bronze clasps beside scattered stones",
+        "caption": "carved wooden lattice screen glowing warmly with amber lantern light",
         "bbox": [
-          0.6,
-          0.64,
-          0.86,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall flickering brass candle holder and open inkstone",
+        "caption": "lidded dark lacquer stone bowl with brass clasp on rosewood",
         "bbox": [
-          0.36,
-          0.06,
-          0.72,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "half-unrolled bamboo scrolls on dark cedar shelving",
+        "caption": "polished wooden game board corner incised with crisp dark grid lines",
         "bbox": [
-          0.1,
-          0.72,
-          0.44,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

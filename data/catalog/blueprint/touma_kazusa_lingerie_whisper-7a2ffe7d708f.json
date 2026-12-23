@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3491,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "touma_kazusa_lingerie_whisper",
     "characterId": "touma_kazusa",
@@ -14,7 +14,7 @@
     "location": "窗外大雪纷飞、漆光泛冷的深夜音乐练习室",
     "timeOfDay": "雪夜孤单练琴时刻",
     "lighting": "落地窗外冷蓝雪光映亮黑色钢琴漆面，与乐谱架上柔暖小灯形成鲜明冷暖对照",
-    "camera": "钢琴侧后方斜向低机位取景，借黑白琴键作前景引导线，突出孤寂深沉的音乐氛围",
+    "camera": "竖屏略低斜拍抓拍，黑白琴键与飘雪落地窗拉出孤寂纵深",
     "mood": "深沉、孤独、雪夜练琴时难以言说的情感张力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜大雪纷飞的隔音音乐练习室里，她坐在漆面泛冷光的三角钢琴前，一手轻压黑白琴键，一手微抵额角，目光落向窗外无声大雪。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,39 +38,39 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "seated",
-      "piano bench",
-      "grand piano",
+      "1girl",
+      "solo",
+      "vertical composition",
       "music room",
-      "photo background",
-      "looking away",
-      "off-camera gaze",
-      "black and white keys",
+      "practice room",
+      "snowy night",
+      "night",
+      "grand piano",
+      "piano bench",
+      "sitting",
+      "touching keys",
       "hand on forehead",
-      "sheet music",
-      "metronome",
-      "ceramic mug",
-      "pencil smudges",
-      "eraser",
-      "dark lacquer",
-      "acoustic panels",
-      "tall glass window",
+      "looking out window",
+      "looking away",
+      "pensive",
+      "tall window",
       "falling snow",
-      "snowlit trees",
-      "cool blue snowlight",
-      "warm sheet lamp",
-      "high contrast",
-      "solitary mood",
-      "emotional tension",
-      "low angle",
-      "diagonal framing",
-      "candid composition",
+      "acoustic slats",
+      "music stand",
+      "piano keys",
+      "polished floor",
+      "cool snow blue",
+      "ebony lacquer",
+      "solitary",
+      "dramatic",
+      "candid",
       "shallow depth of field",
-      "cinematic night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated slumped slightly forward on a padded piano bench before a gleaming grand piano, she turns her distant off-camera gaze out toward thick snowflakes tumbling past tall glass panes while pressing one hand heavily against deep bass keys and resting the other lightly against her forehead. Resting across the broad music desk sit creased sheets of hand-annotated musical scores, a slim mechanical metronome stopped quietly, and a plain ceramic mug turned cold. Faint pencil smudges along page margins, a stray eraser resting by the fallboard, and tiny dust specks across dark lacquer heighten stark emotional realism. Glossy piano curves dominate the left foreground, towering sound-insulated wood panels line the right wall, and falling midnight snow illuminates dim courtyard trees outside the background. Cool bluish snowfall light collides vividly with amber sheet-lamp glow as fine flakes drift silently past a low diagonal candid frame.",
-    "animaCaption": "Seated forward on a padded bench at a grand piano, she looks away toward thick falling snow beyond tall glass panes while pressing one hand on low bass keys and resting the other lightly on her forehead. Annotated music sheets, a quiet metronome, and a cold ceramic mug sit on the music rack. Pencil smudges, a small eraser, and faint dust mark the dark lacquer. Glossy piano curves anchor the left, wood acoustic panels line the right, and dark snowlit trees fade behind. Cool snow blue collides sharply with warm lamp amber in a low diagonal candid view.",
+    "promptProse": "She sits angled pensively on the cushioned leather piano bench, resting one palm lightly across dark bass keys while propping her brow softly with the other hand and gazing toward silent snow falling outside. Towering overhead, vast dark-framed studio windows frame thick swirling midnight snowflakes glowing softly silver above distant streetlights. Along both slim flanks, acoustic timber wall slats catch cool glossy reflections beside shadowy sheet-music stands. Below her resting posture, dark polished floorboards mirror crisp white piano pedal reflections bathed faintly in pale winter glow. Cool icy snowfall blue balances hushed glossy ebony shadows in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She perches thoughtfully on a leather piano bench inside a quiet midnight studio, resting one hand gently over glossy bass keys while steadying her brow and looking out toward falling snow. Tall dark glass panes frame thick swirling winter flakes glowing pale silver overhead. Acoustic timber walls line both slender edges neatly above gleaming dark wood floors below. Cool snowy moonlight contrasts rich ebony lacquer in a poignant vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "black dress",
       "silk slip",
@@ -82,37 +82,46 @@
     "nsfwProse": "She wears a minimalist inky-black heavy liquid-silk slip gown with ultra-thin straps and a fluid bias-cut thigh-high slit draping beside the piano bench.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.88,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "gleaming black grand piano keys and curved lacquer body",
+        "caption": "vast dark-framed studio windows filled with swirling midnight snow",
         "bbox": [
-          0.54,
-          0.02,
-          0.94,
-          0.44
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall glass windows showing thick falling midnight snow",
+        "caption": "acoustic timber wall slats reflecting pale icy winter glare",
         "bbox": [
-          0.04,
-          0.66,
-          0.72,
-          0.98
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "annotated sheet music illuminated by a small warm lamp",
+        "caption": "slender black music stand silhouetted inside quiet room shadow",
         "bbox": [
-          0.22,
-          0.14,
-          0.56,
-          0.4
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "glossy dark floor planks mirroring faint crisp piano highlights",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

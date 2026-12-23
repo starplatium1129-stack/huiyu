@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_01",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1623,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_01",
     "title": "春日野穹 · 夏夜缘侧的黑兔与风铃",
@@ -15,7 +15,7 @@
     "action": "屈膝坐于缘侧木廊边缘，怀抱黑色毛绒兔玩偶，偏头望向庭院夜色与蚊香轻烟",
     "timeOfDay": "night",
     "lighting": "屋内昏黄拉门透光与院落清冷月光交汇",
-    "camera": "斜侧角低机位构图，前景木柱与风铃玻璃微微虚化",
+    "camera": "斜侧角低机位竖屏抓拍，前景木柱与风铃玻璃微微虚化，浅景深",
     "mood": "寂静依恋、夏夜微凉",
     "sceneTags": [
       "cowgirl",
@@ -29,41 +29,42 @@
       "black_thighhighs",
       "garter_straps"
     ],
-    "promptProse": "Sitting sideways along the worn wooden edge of the quiet veranda, she cradles a plush dark rabbit figure close while directing her soft gaze outward into the shadowed garden. Beside her knees sit a small ceramic mosquito-coil dish trailing silver smoke and a pale glass teacup half filled with cooled barley tea. A bamboo handheld fan, a coiled glass wind-chime paper slip, and a wooden tray rest casually along the weathered planks. To the left, warm yellow room light filters through translucent sliding paper doors, while dark cedar foliage and firefly-soft moonlight deepen across the right yard. Cool midnight blue collides with warm indoor amber as the suspended wind chime sways gently in a candid angled shot.",
+    "promptProse": "She sits along the worn wooden veranda edge hugging a black plush rabbit closely, turning her gaze sideways toward the dark summer garden. High overhead, deep eaves shelter a clear glass wind chime dangling from a weathered timber beam against indigo leaves. On the right side, tall green bamboo stalks sway softly in the humid darkness beyond a low mossy stone lantern. Across the lower foreground, a ceramic coil dish sends pale curls of incense smoke drifting over polished cedar floorboards. Warm amber lantern glow meets cool nocturnal foliage shadows in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "summer night veranda",
-      "photo background",
-      "sitting on wooden edge",
-      "off-camera gaze",
-      "looking into garden",
-      "dark plush rabbit",
-      "ceramic mosquito-coil dish",
-      "thin silver smoke",
-      "glass teacup",
-      "cooled barley tea",
-      "bamboo handheld fan",
-      "glass wind chime",
-      "swaying paper slip",
-      "worn wooden planks",
-      "sliding paper doors",
-      "warm indoor glow",
-      "shadowy cedar garden",
-      "cool moonlight",
-      "summer night breeze",
-      "midnight blue shadows",
-      "warm amber contrast",
-      "candid angled framing",
-      "low camera angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "hugging",
+      "stuffed animal",
+      "black rabbit",
+      "plush toy",
+      "looking away",
+      "engawa",
+      "veranda",
+      "japanese house",
+      "wooden porch",
+      "wind chime",
+      "glass chime",
+      "garden",
+      "bamboo",
+      "stone lantern",
+      "incense smoke",
+      "mosquito coil",
+      "summer night",
+      "night",
+      "outdoors",
+      "warm lantern",
+      "cool shadows",
+      "nostalgic",
       "shallow depth of field",
-      "nostalgic quiet mood",
-      "intimate solitude",
-      "weathered wood texture",
-      "tranquil atmosphere",
-      "soft rim lighting",
-      "night"
+      "quiet",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -76,39 +77,48 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits sideways on the worn timber veranda, hugging a dark plush rabbit figure while gazing quietly into the summer garden. A ceramic mosquito-coil dish with curling smoke and a pale glass teacup rest on the floorboards beside her. A bamboo fan, glass wind chime, and small wooden tray scatter nearby across the weathered wood grain. Warm indoor light glows behind sliding paper doors on the left while shadowy garden leaves stretch across the right background. Cool moonlight contrasts with amber room glow as night breeze sways the wind chime in a candid angled frame.",
+    "animaCaption": "She sits on the veranda edge cradling a black plush rabbit as she turns quietly toward the moonlit yard. Dark eaves hold a delicate glass wind chime above her head under starry summer branches. Rightward, slender garden bamboo rises past a softly lit stone lantern, while a smoking mosquito coil dish rests along the worn wooden planks below. Golden lantern shimmer counters cool blue night air in a nostalgic vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.9,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "ceramic mosquito-coil dish emitting a slender trail of silver smoke",
+        "caption": "clear glass wind chime hanging beneath dark wooden porch eaves",
         "bbox": [
-          0.64,
-          0.62,
-          0.84,
-          0.8
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "hanging glass wind chime with a paper slip swaying in night breeze",
+        "caption": "swaying dark green garden bamboo leaves under summer night sky",
         "bbox": [
-          0.06,
+          0.21,
           0.72,
-          0.4,
-          0.86
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "warmly lit translucent sliding paper doors behind the veranda",
+        "caption": "mossy carved stone garden lantern glowing softly with warm light",
         "bbox": [
-          0.08,
-          0.04,
-          0.76,
-          0.25
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "ceramic mosquito coil holder trailing faint smoke across cedar planks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

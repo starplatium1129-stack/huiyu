@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3212,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "artoria_pendragon_lingerie_whisper",
     "characterId": "artoria_pendragon",
@@ -14,7 +14,7 @@
     "location": "晚间微风轻拂的日式和风庭院侧廊",
     "timeOfDay": "晚间",
     "lighting": "走廊悬挂的竹编暖灯将温润光晕洒在青石台阶与少女身上，背景是夜色沉寂的枯山水庭院",
-    "camera": "serene architectural veranda framing looking from shadowed timber eaves out onto a moonlit garden courtyard",
+    "camera": "竖幅和风人像构图，柔和侧拍视角，以浅景深保留廊柱木纹与月下庭院的纵深静谧感。",
     "mood": "圣洁高雅、骑士从容、静谧心安的伴侣时光",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "夜风穿过日式木回廊。阿尔托莉雅将圣剑安放完毕，换上一件宝蓝与雅白拼接的和风真丝系带睡袍。长发自然披落，头顶标志性的呆毛在晚风中轻轻晃动。她转过身来，双手端庄拢在睡袍前襟，碧绿的眼眸透出如平静湖水般的安详——「士郎……啊，御主。剑已经收纳妥当。今夜没有圣杯战争的喧嚣，如果可以的话……能陪我在这里吹吹晚风吗？」",
     "outfitId": "royal_cobalt_silk_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,70 +41,73 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "traditional wooden veranda",
-      "seated on timber edge",
-      "stowed sword on rack",
-      "lantern-lit night garden",
-      "stone garden lanterns",
-      "swaying maple branches",
-      "still dark koi pond",
-      "polished cedar flooring",
-      "cool blue evening dusk",
-      "warm amber reflections",
-      "calm dignified gaze",
-      "off-camera serene profile",
-      "open shoji partition",
-      "weathered wooden eaves",
+      "1girl",
+      "solo",
+      "sitting",
+      "composed posture",
+      "looking away",
+      "off-camera gaze",
+      "japanese veranda",
+      "wooden engawa",
+      "evening garden",
+      "moonlight",
+      "cedar eaves",
+      "lattice screen",
+      "cypress pillar",
+      "wooden sword rack",
+      "sheathed longsword",
+      "mossy stone",
+      "raked gravel",
+      "serene atmosphere",
+      "paper lantern glow",
+      "cool moonlight",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "natural night light",
       "shallow depth of field",
-      "peaceful evening relief",
-      "composed resting hands",
-      "rich indigo and amber",
-      "veranda scenic framing",
-      "gentle evening breeze",
-      "quiet noble sanctuary",
-      "crisp wood grain detail",
-      "soft twilight mist",
-      "tranquil dusk stillness",
-      "ornate scabbard rack",
-      "serene courtyard calm"
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Calm evening breezes whisper across a quiet traditional wooden veranda overlooking a dark garden glowing softly beneath warm stone lanterns. Seated gracefully along the polished timber step with her hands resting composedly in her lap, she glances sideways toward an ornate dark wood rack positioned nearby where her gleaming sword and scabbard rest safely stowed for the night. Her gentle regal gaze lingers peacefully across the still koi pond and rustling maple leaves beyond, remaining completely off-camera. Cool blue dusk blends harmoniously with amber lantern light along the weathered eaves. Balanced dusk light and hushed courtyard reflections grant dignified peace to the quiet evening veranda.",
-    "animaCaption": "She sits composedly along the polished wooden edge of a traditional veranda overlooking a lantern-lit evening garden. Resting nearby against the shoji partition sits an ornate dark rack holding her sheathed sword securely for the night. Her calm dignified gaze turns gently outward toward swaying maple branches and faint pond ripples rather than looking at the frame. Warm amber glow from garden stone lanterns reflects softly along the timber flooring. Deep dusk serenity and quiet relief infuse the architectural scene.",
+    "promptProse": "She sits composed along the polished wooden veranda edge with her hands resting calmly in her lap area, gazing gently off-camera across the moonlit garden toward the resting blade. Across the upper frame, carved cedar eaves and dark roof rafters silhouette gracefully against a cool pale night sky glowing softly with moonlight. Quiet shadows drift over sliding paper lattice screens and warm aged cypress pillars lining the serene traditional walkway. Below along the lower corners, a lacquered wooden sword stand holds a sheathed longsword on the left while a mossy garden stepping stone sits firmly amid raked gravel on the right. Soft warm interior lantern light contrasts gently with cool silver moonlight, shot from a candid vertical side angle with shallow depth of field.",
+    "animaCaption": "In a calm vertical portrait, she sits poised on a polished cypress veranda, hands resting peacefully as her serene gaze drifts off-camera toward the quiet moonlit garden. Carved cedar eaves stretch along the top frame under pale silver moonlight filtering over dark wooden rafters. Soft lattice shadows settle along the traditional corridor behind her still posture. Along the bottom edge, a wooden stand supports a sheathed longsword beside a mossy stepping stone set within raked pale gravel. Warm interior paper-lantern hues meet cool nocturnal moonlight through a candid side angle with gentle shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden sword rack",
+        "caption": "carved cedar eaves hanging softly beneath pale moonlight",
         "bbox": [
-          0.34,
-          0.08,
-          0.72,
-          0.32
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "stone garden lantern",
+        "caption": "polished wooden sword rack cradling sheathed steel longsword",
         "bbox": [
-          0.36,
-          0.72,
-          0.72,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "polished veranda edge",
+        "caption": "mossy stepping stone resting amid raked pale gravel",
         "bbox": [
-          0.64,
-          0.1,
-          0.92,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

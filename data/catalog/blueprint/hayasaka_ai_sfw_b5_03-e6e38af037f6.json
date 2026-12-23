@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1407,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在便利店门外微凉的浅木长椅上微微放松双肩，一手稳住塑料布丁杯，另一手用小勺挖起焦糖布丁，低头带着轻松满足的浅笑。",
     "adult": false,
@@ -83,28 +83,28 @@
       {
         "caption": "glowing convenience store window display",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
-          0.34
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
-        "caption": "face-down phone and shopping bag on bench",
+        "caption": "face-down phone",
         "bbox": [
           0.58,
-          0.56,
-          0.88,
-          0.92
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "empty night crosswalk under amber lamp",
         "bbox": [
           0.18,
-          0.7,
-          0.76,
-          0.97
+          0.66,
+          0.56,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_note_tabs",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3052,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ptilopsis_arknights_note_tabs",
     "characterId": "ptilopsis_arknights",
@@ -16,7 +16,7 @@
     "action": "端坐于宽大资料桌前低头专注整理厚叠档案，指尖轻贴彩色索引标签",
     "timeOfDay": "白日",
     "lighting": "明亮室内光",
-    "camera": "wide crisp library-style framing along the long archive table and tall shelving",
+    "camera": "竖屏整洁斜侧构图，沿长档案桌与高大书架延伸冷静纵深",
     "mood": "有条理",
     "sceneTags": [
       "sitting",
@@ -26,39 +26,42 @@
       "bright indoor light",
       "medium close-up"
     ],
-    "promptProse": "Inside a pristine high-tech archive room, cool diffused skylight washes neatly over towering steel filing shelves and clean white desks. She sits straight and poised at a long worktable spread with crisp folders, carefully pressing a pastel-colored index tab onto the edge of a document stack. Her calm gaze remains focused downward on the neat rows of paperwork, completely absorbed in orderly precision. Small glass partitions, tidy tray organizers, and a soft desk lamp punctuate the rhythmic geometric corridor stretching into the background. Cool silver-white tones blend with tiny bursts of mint, coral, and amber tabs for a clean futuristic calm.",
-    "animaCaption": "Tall organized steel shelving lines a bright quiet archive room bathed in cool daylight. She sits composed at a long clean worktable, carefully placing tiny colorful index tabs onto neatly stacked document folders. Looking intently down at her precise arrangement, her expression stays calm and focused. Organized desk trays, small storage bins, and recessed overhead panels reinforce the sleek geometric perspective. Muted silver neutrals punctuated by vivid pastel tabs create a serene, crisp sci-fi workplace atmosphere.",
+    "promptProse": "She sits upright before a wide reading table, carefully aligning thick archival folders while pressing her fingertip lightly to attach colorful pastel index tabs with serene lowered focus. Far overhead, clean linear ceiling fixtures cast even neutral brightness across orderly rows of quiet archival storage. Along the right flank, steel filing racks hold matching gray binder cartons neatly aligned beside fresh stacks of labeled dossiers. Beneath her hands, spotless pale tabletop laminate holds subtle crisp shadows separating each carefully sorted paper section. Cool crisp library daylight softens faint neutral slate shadows in a structured vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits neatly upright at a quiet archive reading table, aligning thick paper dossiers calmly while placing pastel index tabs neatly along crisp folder margins. Even neutral linear ceiling light strips brighten clean orderly rows of tall archive shelving high overhead. Steel filing boxes and tabbed folders anchor the right flank above a spotless gray desk below. Cool balanced archival lighting highlights orderly calm in a precise vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "upright",
+      "organizing",
+      "index tabs",
+      "folders",
+      "looking down",
+      "focused",
+      "calm",
+      "indoor",
       "archive room",
-      "steel filing shelves",
-      "long worktable",
-      "seated pose",
-      "colorful index tabs",
-      "document folders",
-      "focused expression",
-      "downward gaze",
-      "precise hands",
-      "cool diffused light",
-      "tray organizers",
-      "desk lamp",
-      "geometric corridor",
-      "glass partition",
-      "pastel color accents",
-      "silver white palette",
-      "wide framing",
-      "sleek futuristic",
-      "tidy interior",
-      "clean linework",
-      "depth of field",
-      "quiet concentration",
-      "soft shadows",
-      "detailed paperwork",
-      "calm atmosphere",
-      "crisp perspective",
-      "subtle lighting"
+      "library",
+      "reading table",
+      "steel shelves",
+      "binder boxes",
+      "pastel tabs",
+      "dossiers",
+      "orderly",
+      "minimalist",
+      "fluorescent light",
+      "cool neutral",
+      "crisp shadows",
+      "quiet",
+      "tidy",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall steel archive filing shelves lining the corridor",
+        "caption": "clean fluorescent ceiling strips illuminating orderly archive shelving rows",
         "bbox": [
-          0.02,
-          0.02,
-          0.68,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "stack of neat folders with colorful index tabs",
+        "caption": "tall steel filing shelves stocked neatly with matching gray binder boxes",
         "bbox": [
-          0.56,
-          0.36,
-          0.84,
-          0.72
-        ]
-      },
-      {
-        "caption": "minimalist white desk lamp glowing beside organizers",
-        "bbox": [
-          0.34,
+          0.21,
           0.72,
-          0.68,
-          0.92
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "neatly layered cream dossier folders marked clearly with pastel index tabs",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a spotless matte pale gray reading table reflecting soft diffused light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

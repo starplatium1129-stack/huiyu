@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_crop_top_shibuya_night_selfie",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2724,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "viper_nikke_crop_top_shibuya_night_selfie",
     "characterId": "viper_nikke",
@@ -13,44 +13,47 @@
     "category": "街头日常",
     "description": "繁华璀璨的夜间都市十字路口边，她慵懒倚靠在人行天桥护栏上，低头刷着发光的手机屏幕露出玩味浅笑。",
     "action": "斜倚在金属天桥栏杆上，一手轻托发光手机，另一手搭在栏杆边缘，微微垂首看着屏幕浅笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "全息招牌闪烁的繁华赛博都市夜间路口",
     "timeOfDay": "night",
     "lighting": "洋红与青蓝霓虹灯牌交替照亮栏杆与潮湿地面，远方车流拉出绚丽光轨",
-    "camera": "略低斜侧近景，借大光圈虚化漫天霓虹与拥挤人潮",
+    "camera": "竖构图略低斜侧近景，借大光圈虚化漫天霓虹与拥挤人潮",
     "mood": "迷离、俏皮、不夜城喧嚣角落里的游刃有余",
-    "promptProse": "She leans lazily sideways against a sleek brushed-steel pedestrian railing above a bustling night intersection, resting one hand along the cool bar while tilting her amused gaze down toward a glowing smartphone screen held lightly off-camera. A small metallic vending box affixed nearby, glowing holographic directional arrows, and rain-speckled glass balustrade panels frame the elevated corner. Fine raindrop beads along the handrail, subtle neon reflections across damp concrete, discarded ticket stubs tucked near the post base, and faint scratches add urban grit. On the left towering digital billboards flood narrow alleyways in electric magenta, on the right streams of glowing traffic headlights curve cleanly past wet crosswalks, and in the background colossal skyscraper silhouettes vanish beneath luminous misty night clouds. Saturated pink-and-cyan neon contrasts sharply with deep midnight asphalt as distant traffic drifts smoothly into sparkling bokeh, shot from a candid angled viewpoint.",
+    "promptProse": "She leans casually sideways against the sleek steel pedestrian overpass railing overlooking the bustling neon intersection, cradling a glowing smartphone lightly in one hand while resting her other hand calmly on the rail as she smiles softly down at the bright screen. High above, towering holographic billboards and glowing magenta-cyan signage illuminate a hazy midnight urban sky shimmering with soft light pollution. Along the left side, vertical electric signs cascade vividly in blurred neon pinks and blues above busy distant crossing lights far below. Across the lower edge, rain-dampened concrete overpass decking absorbs vibrant pink and cyan reflections trailing gently beside the dark metal rail base. Cool electric cyan screen light contrasts vividly with warm magenta city neon, framed vertically from a slightly low candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "leaning on railing",
-      "holding smartphone",
-      "looking down at phone",
-      "playful amused smile",
-      "off-camera gaze",
-      "cyberpunk night city",
-      "brushed-steel railing",
+      "holding glowing phone",
+      "looking at screen",
+      "playful soft smile",
+      "neon night intersection",
       "pedestrian overpass",
-      "glowing smartphone screen",
-      "holographic signs",
-      "rain-speckled glass",
-      "raindrop beads",
-      "damp concrete reflections",
-      "digital billboards",
-      "electric magenta glow",
-      "cyan neon light",
-      "traffic headlight trails",
-      "wet crosswalk below",
-      "misty skyscrapers",
-      "bustling intersection",
-      "midnight asphalt",
-      "vivid neon contrast",
-      "sparkling street bokeh",
-      "stylish urban mood",
-      "candid angled framing",
+      "steel handrail",
+      "holographic billboards",
+      "magenta neon signs",
+      "cyan city glow",
+      "hazy midnight sky",
+      "distant traffic lights",
+      "blurred urban crowd",
+      "rain damp concrete",
+      "vibrant neon reflections",
+      "cool phone light",
+      "bustling nightlife",
+      "cyber urban atmosphere",
+      "vertical composition",
+      "slightly low angle",
+      "candid framing",
       "shallow depth of field",
-      "cinematic sci-fi night"
+      "blurred background",
+      "photo background",
+      "rich neon bokeh",
+      "electric night tones",
+      "dynamic depth",
+      "natural candid"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans lazily along a brushed-steel overpass railing above a busy night intersection, gazing playfully down at a glowing smartphone screen. A metallic box, glowing holographic arrows, and rain-speckled glass panels frame the corner. Raindrop beads, damp neon reflections, and tiny scuffs add crisp urban grit. Magenta billboards tower on the left, traffic headlights stream right, and misty skyscrapers rise behind. Pink-and-cyan neon contrasts vividly with midnight asphalt and sparkling bokeh from a candid angle.",
+    "animaCaption": "Leaning lightly against a steel overpass railing above a dazzling neon night intersection, she holds her glowing smartphone casually while smiling softly down at its bright screen. Massive glowing billboards illuminate the hazy midnight urban skyline high overhead. To the left, cascading neon pinks and cyans blur brightly above rain-damp concrete decking below. Cool screen radiance balances vibrant magenta urban glow in a slightly low vertical candid shot with rich city bokeh and shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,37 +71,46 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing holographic directional arrows and magenta billboards rising on the left",
+        "caption": "towering glowing holographic billboards lighting hazy midnight urban sky",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "vivid blurred magenta neon signage flanking bustling night crossing",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "wet crosswalk illuminated by streaming car headlight trails in the lower right",
+        "caption": "dark steel overpass railing post catching bright cyan reflection",
         "bbox": [
-          0.56,
           0.66,
-          0.94,
-          0.96
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "misty skyscraper silhouettes glowing against luminous night clouds in the background",
+        "caption": "rain damp concrete walkway absorbing glowing neon color reflections",
         "bbox": [
-          0.04,
-          0.54,
-          0.36,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,45 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kuroka_babydoll_bedroom_moonlight_stretch",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2750,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:25:44.129Z",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kuroka_babydoll_bedroom_moonlight_stretch",
     "characterId": "kuroka",
     "outfitId": "sheer_babydoll_negligee",
-    "title": "黑歌 · 月光寝榻薄纱睡裙的伸展猫姿",
+    "title": "黑歌 · 月光卧房大床上的舒展伸懒腰",
     "category": "High School DxD",
     "description": "夜深月明，黑歌在柔软床铺上舒展身姿，半透明黑色蕾丝睡裙轻拂肌肤，双耳轻抖，如夜猫般娇懒诱人。",
-    "recommendedSize": "832x1216",
-    "location": "私密卧室大床",
-    "action": "双手举过头顶舒展伸懒腰，纤腰微挺，猫尾在床单上俏皮划动",
+    "recommendedSize": "1024x1536",
+    "location": "清凉银月洒入窗棂的安静私密卧房大床",
+    "action": "跪坐在松软被褥中央高举双臂轻轻伸展懒腰，微仰脖颈轻闭双眼，享受窗外透入的清朗月色",
     "timeOfDay": "深夜",
     "lighting": "窗外倾泻入内的清冷月光与床头微弱暖黄壁灯烘托轮廓",
-    "camera": "俯视微倾机位，展现柔韧身体线条与丝绸床品",
+    "camera": "竖构图微仰居中，顶部窗影与月光洒下柔和层次，浅景深虚化床头靠板",
     "mood": "私密娇慵，极致性感",
-    "promptProse": "Kuroka stretches luxuriously across a vast bed adorned in silver silk sheets, bathed in nocturnal moonlight streaming through tall windows. She wears a tantalizing sheer black lace babydoll negligee that hints at her voluptuous silhouette, her dark cat ears twitching atop wavy obsidian locks while two sleek feline tails sway across the mattress. Golden eyes gleam with playful sensuality as she arches her slender waist.",
+    "promptProse": "She kneels comfortably atop soft quilted bedding stretching both arms gracefully upward, arching her shoulders lightly with eyes half-closed while savoring the cool silver moonlight pouring across her face off-axis. Across the upper frame, smooth dark timber ceiling beams frame pale moonlit patches on the cream wall. Softly billowing sheer curtains catch cool silvery night air spilling across the quiet bedroom recess. Down below along the smooth folded sheet border, soft cool blue shadows settle beside a wooden bedpost corner. Cool silver moonlight balances faint warm ambient bounce light in languid vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sheer black babydoll",
-      "lace trim",
-      "cat ears",
-      "two black cat tails",
-      "stretching on bed",
-      "arms over head",
-      "arching back",
-      "silk sheets",
-      "moonlit bedroom",
-      "candlelight",
-      "sensual smile",
-      "glowing golden eyes"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
+      "stretching",
+      "moonlight",
+      "bedroom",
+      "late night",
+      "eyes half-closed",
+      "off-camera gaze",
+      "serene mood",
+      "cool silver light",
+      "warm dim shadow",
+      "indoor",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Arching her waist in a lazy feline stretch, Kuroka lounges on the moonlit bed in sheer black lace with twin tails swaying.",
+    "animaCaption": "Inside a tranquil moonlit bedroom late at night, she kneels gracefully on soft quilted bedding, raising both arms loosely above her head in a relaxed stretch while smiling faintly toward the moonlit window. Dark timber trim runs steadily across the top edge. Below, a ceramic incense holder rests quietly on the left nightstand corner beside a small smooth river stone on the right. Cool silver moonlight meets faint warm room shadows in candid vertical framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark wooden ceiling beam above moonlit plaster wall",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plain matte ceramic incense dish resting on stand",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth dark river stone resting on linen cloth",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_night_sky",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3074,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mon3tr_arknights_night_sky",
     "characterId": "mon3tr_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "她将星图转了半圈，终于找到对应的星座，在纸边记下今晚的日期。",
     "location": "静谧夜晚种满花草的建筑屋顶花园与木质栏杆旁",
-    "action": "安静坐在屋顶花园的矮木凳上，双手捧着展开的纸质星图，微微仰头对照澄澈夜空寻找闪烁星座，神态专注宁静",
+    "action": "安静坐在屋顶花园的矮木凳上，双手捧着展开的纸质星图，微微仰头对照澄澈夜空寻找闪烁星座，神态专注宁静。",
     "timeOfDay": "夜晚",
     "lighting": "星光与远处灯光",
-    "camera": "expansive nocturnal rooftop garden framing angled past glowing potted foliage upward toward a starry indigo sky",
+    "camera": "竖构图低角度仰拍，前景盆栽绿植映衬深邃星穹",
     "mood": "平静",
     "sceneTags": [
       "sitting",
@@ -26,40 +26,42 @@
       "night",
       "wide shot"
     ],
-    "promptProse": "She sits quietly on a low wooden bench amid fragrant flower beds inside a peaceful rooftop garden under a clear starry night. Both hands hold an unfolded printed star chart gently angled beside a dim glowing pocket lantern for easy reading. Tilting her face upward toward the vast indigo dome overhead, she traces faint constellation lines with calm, quiet wonder. Wooden trellis arches, softly lit glass garden lanterns, stone stepping slabs, and leafy potted plants frame the serene urban sanctuary. Cool starlight and soft warm lantern glow intermingle harmoniously across her hair and the crisp blue ink of the chart.",
-    "animaCaption": "At night inside a peaceful rooftop garden, she sits on a low wooden bench holding an open paper star chart near a small lantern. Her chin tilts gently upward as she scans the crystal-clear starry sky in quiet curiosity. Warm golden garden lights illuminate surrounding potted greenery, climbing vines, and stone walkways. A wooden railing separates the lush terrace from the quiet darkened silhouettes far beyond. Deep indigo night tones contrast softly with delicate amber highlights across her chart and hair.",
+    "promptProse": "She sits calmly on a low cedar garden stool along the quiet rooftop terrace, cradling an unfolded paper star chart neatly in both hands while tilting her face gently upward to compare constellations against the clear midnight sky. High overhead, an expansive deep indigo vault glitters vividly with crisp scattered stars drifting above faint horizon haze. Along the right flank, slender wooden trellis posts twine gently with flowering night vines glowing dimly beside a sturdy cedar parapet railing. Across the lower edge, mossy terracotta plant pots cluster lightly across weathered gray concrete paving washed softly in cool starlight. Cool celestial indigo contrasts gracefully with warm solar path-lamp glow near the greenery, framed from a low vertical candid angle with shallow depth of field.",
+    "animaCaption": "On a serene planted rooftop garden at night, she sits neatly on a low wooden stool holding an unfolded paper star chart while gazing upward at twinkling constellations. A deep indigo starry sky stretches cleanly across the upper frame. On the right, cedar railings and potted night foliage stand dimly lit beside weathered stone pavers along the bottom edge. Cool starlit blues balance gentle warm path-lamp light in a low vertical candid shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated on bench",
+      "seated",
+      "low cedar stool",
       "holding star chart",
       "looking up",
-      "profile view",
-      "curious expression",
-      "calm wonder",
-      "night",
+      "focused calm gaze",
       "rooftop garden",
-      "starry sky",
-      "constellations",
-      "paper map",
-      "small lantern",
-      "wooden bench",
-      "potted plants",
-      "flower beds",
-      "wooden trellis",
-      "stone slabs",
-      "garden lights",
-      "indigo sky",
-      "warm amber glow",
+      "starry night sky",
+      "deep indigo vault",
+      "twinkling constellations",
+      "wooden trellis post",
+      "night climbing vines",
+      "cedar parapet railing",
+      "terracotta flower pots",
+      "weathered concrete paving",
+      "solar path lamp",
       "cool starlight",
-      "tranquil atmosphere",
-      "wide shot",
-      "open air",
-      "soft shadows",
-      "serene mood"
+      "warm subtle lamp",
+      "quiet stargazing mood",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft foliage bokeh",
+      "clear midnight air",
+      "peaceful solitude",
+      "natural night tones",
+      "serene night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "unfolded paper star chart held in hands",
+        "caption": "expansive deep indigo night sky filled with twinkling stars",
         "bbox": [
-          0.46,
-          0.38,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "slender wooden garden trellis entwined with night climbing vines",
+        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.58
+          0.99
         ]
       },
       {
-        "caption": "potted garden foliage and glowing lantern",
+        "caption": "sturdy weathered cedar railing enclosing rooftop garden terrace",
         "bbox": [
-          0.54,
-          0.04,
-          0.94,
-          0.32
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "clear starry indigo night sky above trellis",
+        "caption": "cluster of mossy terracotta pots across gray concrete paving",
         "bbox": [
-          0.02,
-          0,
-          0.44,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

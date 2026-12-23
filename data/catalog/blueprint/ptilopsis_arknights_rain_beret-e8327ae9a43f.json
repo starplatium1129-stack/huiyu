@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_rain_beret",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3054,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ptilopsis_arknights_rain_beret",
     "characterId": "ptilopsis_arknights",
@@ -16,7 +16,7 @@
     "action": "安静坐在街边金属长椅边缘，一手轻扶斜靠的透明雨伞，侧眸望向湿润街角",
     "timeOfDay": "雨后",
     "lighting": "雨后斜阳穿过云层缝隙，与渐亮的暖色街灯共同照亮湿润水洼",
-    "camera": "贴近湿润地面的略低斜拍广角，带出清晰水面反光与街景纵深",
+    "camera": "竖屏贴近湿润地面的略低斜拍，带出清晰水面反光与街景纵深",
     "mood": "澄澈、宁静、微带雨后清新凉意",
     "sceneTags": [
       "holding beret",
@@ -26,40 +26,42 @@
       "streetlight reflections",
       "medium close-up"
     ],
-    "promptProse": "She sits neatly on the slatted edge of a damp steel transit bench beneath the rain canopy, looking sideways down the clearing street while resting one hand on the curved handle of a clear umbrella. A closed paper notebook, a small canvas tote bag, and a tin lozenge case rest beside her on the bench slats. Everyday street details dot the ground, including scattered fallen leaves floating in mirror-like puddles, a damp brochure tucked by the bench leg, and tiny beads of rainwater dripping from the glass shelter edge. To the left sits a glowing transit timetable kiosk lined with wet decals, while the right sweeps along glistening asphalt toward distant brick storefronts bathed in pastel sunset break. Soft golden-blue after-rain light glimmers across wet ripples and falling drips, captured in a low-angle three-quarter wide shot with shallow depth of field.",
-    "animaCaption": "She sits on a damp steel transit bench under a glass canopy, looking sideways along the clearing street while holding a clear umbrella handle. A paper notebook, canvas tote, and small tin rest beside her on the slats. Fallen leaves float in puddles near a damp brochure and dripping shelter glass. A lit timetable kiosk sits on the left while wet brick storefronts recede on the right. Soft after-rain light shimmers across puddles in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits composed upon the damp edge of a roadside metal bench, steadying a leaning clear umbrella lightly with one hand while turning her serene gaze down the glistening wet street corner. Far overhead, soft clearing clouds break cleanly after rainfall revealing bright cool afternoon blue above low rooftops. Along the right flank, the translucent umbrella canopy rests gently against brushed steel posts framing quiet wet sidewalk geometry. Beneath her, smooth rain puddles across damp dark brick pavers reflect pure pearl sky light and distant street silhouettes. Fresh cool post-rain air softens pale sunlit reflections in a crisp vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She perches quietly on a damp metal bus-stop bench after rainfall, steadying a clear leaning umbrella softly while turning her calm eyes down the glistening sidewalk. Soft breaking blue post-rain clouds drift brightly high overhead above quiet wet city rooftops. Brushed steel shelter posts and clear plastic umbrella ribs line the right side above mirror-like brick puddles below. Fresh cool silver reflections balance gentle daylight hues in a clean vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
-      "looking to the side",
-      "off-camera gaze",
-      "holding umbrella handle",
-      "clear plastic umbrella",
-      "transit shelter bench",
-      "rain canopy",
-      "paper notebook",
-      "canvas tote bag",
-      "small tin case",
-      "fallen leaves",
-      "mirror puddles",
-      "rainwater drips",
-      "timetable kiosk",
-      "wet asphalt street",
-      "brick storefronts",
-      "after-rain sky",
-      "golden blue twilight",
-      "neon puddle reflections",
-      "photo background",
-      "modern urban street",
-      "damp steel texture",
-      "fresh atmosphere",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "cinematic street lighting"
+      "1girl",
+      "solo",
+      "sitting",
+      "holding umbrella",
+      "clear umbrella",
+      "looking away",
+      "calm",
+      "serene",
+      "outdoor",
+      "street",
+      "bus stop",
+      "after rain",
+      "wet pavement",
+      "puddles",
+      "brick sidewalk",
+      "metal bench",
+      "steel post",
+      "clearing clouds",
+      "pastel sky",
+      "reflection",
+      "fresh air",
+      "cool silver",
+      "soft daylight",
+      "quiet",
+      "urban",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "clear umbrella leaning beside canvas tote on bench",
+        "caption": "clearing pastel blue post-rain clouds glowing faintly above city rooftops",
         "bbox": [
-          0.46,
-          0.54,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "a clear plastic umbrella leaning cleanly against brushed steel shelter posts",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a damp brushed aluminum bus bench gleaming quietly after rainfall",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "mirror-like rain puddles scattered across dark wet brick sidewalk pavers",
+        "bbox": [
           0.88,
-          0.78
-        ]
-      },
-      {
-        "caption": "lit transit timetable kiosk with wet decals",
-        "bbox": [
-          0.12,
-          0.04,
-          0.82,
-          0.25
-        ]
-      },
-      {
-        "caption": "glistening wet street reflecting brick storefronts",
-        "bbox": [
-          0.22,
-          0.68,
-          0.82,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

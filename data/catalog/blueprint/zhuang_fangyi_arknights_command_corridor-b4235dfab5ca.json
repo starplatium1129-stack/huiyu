@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_command_corridor",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 744,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_command_corridor",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,9 +16,9 @@
     "mood": "含蓄的心意与轻微羞涩",
     "lighting": "书店门口午后日光",
     "timeOfDay": "下午",
-    "camera": "eye-level three-quarter framing along the sunlit bookstore porch with stacked books and glass storefront reflections leading into depth",
+    "camera": "竖屏平视斜侧构图，借阳光书店门廊与玻璃橱窗延伸纵深",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bookstore",
       "doorway",
@@ -37,33 +37,36 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning against doorframe",
+      "leaning",
       "holding books",
+      "bookmark",
       "leaf bookmark",
-      "gentle smile",
       "looking down",
-      "three-quarter view",
+      "gentle",
+      "calm",
+      "outdoor",
+      "bookstore",
+      "porch",
       "afternoon",
-      "corner bookstore",
-      "wooden porch",
-      "glass storefront",
-      "window display",
-      "bookshelves",
-      "hardcover books",
-      "stone step",
-      "potted plant",
-      "dappled sunlight",
-      "warm lighting",
-      "tree shadows",
-      "golden hour",
-      "window reflection",
-      "cozy atmosphere",
+      "sunlight",
+      "striped awning",
+      "wooden frame",
+      "display window",
+      "stacked books",
+      "cobblestone",
+      "hardcover",
+      "warm gold",
+      "cool shade",
+      "slice of life",
+      "quiet",
+      "refined",
       "shallow depth of field",
-      "calm mood",
-      "warm palette",
-      "architectural framing"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She leans comfortably beside the painted wooden doorframe of a quiet corner bookstore during a warm afternoon. One arm cradles a neat stack of hardcover books against her side while her other hand holds up a delicate leaf-shaped bookmark between her fingers. Turning her head slightly downward, she studies the slender bookmark with a calm, gentle half-smile as golden light filters through the street trees. Behind her, warm wood-trimmed display windows reflect passing foliage and reveal rows of neatly shelved volumes inside the shop. Soft afternoon shadows dapple the stone threshold and wooden bench, creating an unhurried, literary neighborhood atmosphere.",
+    "promptProse": "She leans gently against the smooth wooden doorframe of a sunlit corner bookshop, cradling thick hardcover books calmly in one arm while examining a delicate leaf-shaped bookmark softly between her fingers. Above her, a classic canvas awning softens bright golden afternoon sky spilling warm pleasant light down the streetfront. Along the left flank, tall glass storefront panes display cozy stacked volumes glowing subtly beside fine golden bookmark veins. Beneath her, sunlit wooden porch planks border crisp quiet cobblestone shadows drifting calmly outside. Golden afternoon sunlight balances gentle cool interior reflections in a peaceful vertical candid perspective with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
@@ -71,39 +74,48 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "On a sunlit corner bookstore porch in the afternoon, she leans casually against the wooden doorframe holding a small stack of hardcover books. Her free hand lifts a delicate leaf-shaped bookmark as she looks down at its detail with a gentle, quiet smile. Warm golden sunlight filters through nearby branches onto the glass storefront and wooden trim. Stacked books inside the window display and a small potted plant beside the step frame the entrance. Dappled shade across the stone walkway reinforces the calm, everyday warmth of the scene.",
+    "animaCaption": "She rests calmly leaning against a corner bookstore porch frame in warm afternoon sun, hugging several thick books softly while studying a delicate leaf-shaped bookmark between her fingertips with quiet gentle eyes. Sunlit striped awning canvas softens bright sky high overhead. Tall glass book windows and the gilded bookmark anchor the left flank above warm wooden porch boards below. Gentle sunlit gold balances cool doorway shade in a charming vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.9,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden bookstore doorframe and glass window",
+        "caption": "warm sunlit striped bookshop canvas awning framing crisp afternoon sky",
         "bbox": [
-          0.02,
-          0.04,
-          0.96,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "stack of hardcover books held in arm",
+        "caption": "tall timber-framed bookstore display windows packed neatly with stacked novels",
         "bbox": [
-          0.42,
-          0.34,
-          0.6,
-          0.5
-        ]
-      },
-      {
-        "caption": "potted green plant beside the porch step",
-        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.72,
-          0.94,
-          0.9
+          0.28
+        ]
+      },
+      {
+        "caption": "a delicate veined gilded leaf bookmark held gently between calm fingertips",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-dappled pale wooden porch boards bordering quiet cobblestone sidewalks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

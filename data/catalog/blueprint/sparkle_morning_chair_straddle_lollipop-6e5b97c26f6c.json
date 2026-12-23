@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_morning_chair_straddle_lollipop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1043,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sparkle_morning_chair_straddle_lollipop",
-    "title": "花火 · 晨间椅背跨坐的棒棒糖挑衅",
+    "title": "花火 · 晨间椅背的棒棒糖坏笑",
     "category": "晨间女友",
     "characterId": "sparkle_hsr",
     "description": "酒店客房晨曦初露，花火反客为主反向跨坐在你的扶手转椅上，下巴搁在椅背顶端，一双白皙修长的小腿悬空晃晃悠悠。她嘴里叼着一根晶莹的草莓棒棒糖，穿着宽大的红黑连帽卫衣露出大半截白嫩大腿，眨巴着大眼睛直勾勾盯着刚睡醒的你——「大懒虫，终于舍得醒啦？快点起来给我买早餐，不然今天的恶作剧惩罚可就要开始咯~」",
-    "location": "匹诺康尼复古酒店客房落地窗前转椅",
-    "action": "反向跨坐在椅背上双腿晃动，下巴支在椅背上含着棒棒糖，眼神俏皮坏笑",
+    "location": "复古酒店客房落地窗前的木质转椅",
+    "action": "反向坐靠在转椅椅背上，下巴轻支在手臂间，唇边含着糖棒，俏皮望向窗外晨光。",
     "timeOfDay": "清晨",
     "lighting": "透过落地窗倾泻进室内的晨曦金色阳光",
-    "camera": "slightly low angle, three-quarter view, full body",
+    "camera": "竖幅中轴偏下构图，上方百叶窗晨光与两侧帘幕呼应，浅景深虚化背景。",
     "mood": "活泼挑衅",
     "sceneTags": [
       "hotel_room",
@@ -28,30 +28,91 @@
       "three_quarter_view",
       "full_body"
     ],
-    "promptProse": "Framed from a cheeky slightly low three-quarter angle inside a sunlit hotel room, Sparkle sits backward astride a swivel chair in her oversized street hoodie with bare legs dangling below. Resting her chin on the chair back with a strawberry lollipop at her lips, she winks provocatively in warm morning light.",
+    "promptProse": "She sits backward comfortably against a carved swivel chair backrest, resting her chin atop folded forearms while holding a slender candy stick between her lips with a mischievous off-camera smile. High overhead, sunlit horizontal blinds cast warm striped bands of morning light across soft plaster walls. To the left hangs a drifting sheer ivory curtain glowing brightly against cool interior wall tones. Along the right sits a compact vintage brass side table above warm herringbone timber floorboards below. Bright honey sunrise stripes contrast with cool indigo room shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "sitting backwards",
-      "straddling chair",
-      "lollipop",
-      "hotel",
-      "chin on chair",
-      "bare legs",
-      "dangling feet",
-      "playful smile",
-      "winking",
-      "morning light",
-      "slightly low angle",
-      "three-quarter view",
-      "full body"
+      "1girl",
+      "solo",
+      "sitting backward",
+      "swivel chair",
+      "chin on arms",
+      "holding lollipop",
+      "smirk",
+      "looking away",
+      "off-camera gaze",
+      "playful expression",
+      "morning",
+      "hotel room",
+      "window blinds",
+      "sunlight stripes",
+      "sheer curtain",
+      "brass side table",
+      "herringbone floor",
+      "vintage interior",
+      "golden hour",
+      "warm sun",
+      "cool shadows",
+      "warm cool contrast",
+      "lively mood",
+      "bright light",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "outfitId": "casual_street_hoodie",
     "coverageTags": [
       "daily",
       "sweet",
       "teasing"
     ],
-    "animaCaption": "Shot from a playful slightly low three-quarter full-body angle in a golden morning hotel room, Sparkle straddles a swivel chair backward in an oversized hoodie with bare dangling legs, propping her chin on the backrest with a strawberry lollipop and a teasing wink."
+    "animaCaption": "She sits backward in a vintage wooden swivel chair inside a bright hotel room, resting her chin softly on folded arms propped on the chair back with a playful grin turned sideways toward the morning window. Horizontal blinds overhead filter warm golden stripes of dawn light. A sheer ivory curtain drifts on the left while a small brass side table stands on the right above dark herringbone floorboards. Crisp golden morning sun balances cool shaded corners. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall window blinds striped with crisp golden sunrise",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "sheer ivory curtain panel gently swaying on the left",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "vintage brass side table resting quietly on the right",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark herringbone wood flooring glowing in morning light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

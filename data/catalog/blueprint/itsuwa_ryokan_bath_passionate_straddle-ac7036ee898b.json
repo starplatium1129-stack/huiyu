@@ -1,46 +1,61 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_ryokan_bath_passionate_straddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2296,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "itsuwa_ryokan_bath_passionate_straddle",
     "characterId": "itsuwa",
     "outfitId": "summer_sky_blue_bikini",
-    "title": "五和 · 温泉旅馆水雾中的深情交缠",
+    "title": "五和 · 温泉旅馆木浴池畔的雾霭",
     "category": "私密温存",
     "description": "柏木私人温泉中热水翻涌，天蓝色比基尼早已解开漂在水面。浑身泛着诱人粉色的五和紧紧跨坐在你的大腿上，湿透的短发贴在锁骨边，双手环绕在你的颈后，在急促娇喘中奉献出全部爱意。",
-    "recommendedSize": "832x1216",
-    "location": "steamy traditional Japanese cedarwood onsen tub",
-    "action": "在温泉中跨坐在对方大腿上，湿透短发贴在锁骨边，双手环颈娇喘依偎",
+    "recommendedSize": "1536x960",
+    "location": "热气氤氲的传统柏木温泉浴池",
+    "action": "屈腿坐在浴池外侧温润的柏木踏台上，一手轻扶池沿木框，另一手轻拨水中浮动的木勺",
     "timeOfDay": "night",
     "lighting": "steamy lantern light dancing across rippling hot water and wet skin",
-    "camera": "slightly low three-quarter tub-level angle through swirling cedar bath steam and lantern glow, cowboy shot",
+    "camera": "平视偏侧宽画幅取景，温泉白雾虚化，浅景深",
     "mood": "温存与水光",
-    "promptProse": "Framed from a steamy, slightly low three-quarter perspective at the surface of the cedar ryokan bath, Itsuwa sits astride her partner’s lap with arms tightly looped behind his neck, wet locks clinging to her flushed collarbone in warm lantern light.",
+    "promptProse": "She sits peacefully along the broad damp rim of a carved cypress soaking tub, steadying one palm against the warm timber border while dipping a smooth wooden ladle lightly toward the ripples. Milky mineral steam drifts lazily across stacked river stones, bamboo water spouts, and wet cedar floorboards. A glowing stone lantern perched behind mossy rocks casts soft apricot reflections along the steaming surface. Beyond the open timber eaves, dark pine needles frame cool indigo moonlight drifting over quiet garden slopes. Warm lantern radiance contrasts vividly with crisp blue night mist in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "arms around neck",
-      "hot spring",
-      "wooden tub",
-      "swirling steam",
-      "wet hair",
-      "wet skin",
-      "heavy blush",
-      "lantern light",
-      "warm lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "sideways pose",
+      "holding ladle",
+      "hand on rim",
+      "looking down",
+      "looking away",
+      "peaceful expression",
+      "cypress tub",
+      "wooden rim",
+      "wooden ladle",
+      "steaming water",
+      "white mist",
+      "bamboo spout",
+      "mossy stones",
+      "stone lantern",
+      "wet cedar",
+      "garden eaves",
+      "pine branches",
+      "night sky",
+      "moonlight",
+      "warm lantern",
+      "warm cool contrast",
+      "tranquil",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a steamy slightly low three-quarter tub-level angle, she straddles her partner’s thighs with both arms looped around his neck while her untied sky-blue bikini drifts loose in the lantern-lit water.",
+    "animaCaption": "Seated calmly on the wide rim of a warm cypress bath, she braces one hand against wet wood and dips a small wooden ladle softly toward steaming water. Soft wisps of mist curl over mossy garden stones and a slender bamboo spout along the quiet edge. A glowing stone lantern illuminates dark timber eaves beneath cool blue pine foliage at night. Warm amber lantern reflections contrast with indigo mist in a wide horizontal photograph with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,6 +83,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing stone lantern",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "bamboo water spout",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark pine branches",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

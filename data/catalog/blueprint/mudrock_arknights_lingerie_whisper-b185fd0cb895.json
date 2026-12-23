@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3238,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "mudrock_arknights_lingerie_whisper",
     "characterId": "mudrock_arknights",
-    "title": "泥岩 · 重铠褪尽后的温软素颜",
+    "title": "泥岩 · 整备库深夜的片刻歇息",
     "category": "私密内衣",
-    "action": "席地坐在毛毯上，双手环膝，两根弯曲的大角泛着温润石质光泽，白发遮着绯红脸颊，赤红双眸满是脱去重铠后的羞涩。",
-    "location": "罗德岛重装干员整备库角落，庞大厚重的全身动力装甲安放在背景阴影中",
+    "action": "深夜整备库角落，她席地坐在厚实软垫上双臂环膝，微微低头望向身侧地面，神情温和腼腆",
+    "location": "昏暗工业风整备库角落的软垫休息区",
     "timeOfDay": "战后卸甲整备的深夜",
     "lighting": "暖橙色地脚工作灯自下而上照射，柔和化解了机械库的冰冷，为白发披上蜜色光芒",
-    "camera": "low angle, close-up",
+    "camera": "竖构图平视略俯拍，暖黄工作灯与冷灰钢构阴影交错，浅景深虚化背景",
     "mood": "惊人反差的极度娇柔，粗粝战具与柔弱美人的强烈对照",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛重装干员整备库角落，庞大厚重的全身动力装甲安放在背景阴影中。席地坐在毛毯上，双手环膝，两根弯曲的大角泛着温润石质光泽，白发遮着绯红脸颊，赤红双眸满是脱去重铠后的羞涩。 她微微抬眸轻语——“脱下那身装甲后……站在你面前的我，是不是显得格外单薄软弱？请别移开视线……博士。”",
     "outfitId": "obsidian_strapping_mesh_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,41 @@
       "low_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "on floor",
-      "hugging own legs",
-      "blanket",
-      "blush",
+      "hugging knees",
+      "looking down",
+      "looking away",
       "shy",
-      "looking up",
-      "workshop",
-      "power armor in background",
-      "war hammer",
-      "amber floor lamp",
+      "blush",
+      "gentle expression",
       "night",
-      "low angle",
-      "close-up"
+      "indoors",
+      "workshop",
+      "industrial interior",
+      "concrete floor",
+      "cushion",
+      "steel pipe",
+      "caged lamp",
+      "storage crate",
+      "metal canteen",
+      "warm light",
+      "cool shadows",
+      "dim lighting",
+      "quiet mood",
+      "candid",
+      "shallow depth of field",
+      "high contrast",
+      "natural grain",
+      "intimate atmosphere",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting on a wool blanket inside a quiet corner of Rhodes Island's maintenance bay at night, Mudrock hugs her knees in a basalt-black breathable mesh bralette with side lacing and low-rise boyshorts. With her towering powered armor and war hammer resting silently behind her, she looks up with a shy, unmasked blush under low amber lamp light.",
-    "animaCaption": "Seated on a thick wool blanket hugging her knees in a black mesh strappy bralette and boyshorts, she peeks past her hair with a shy post-battle blush. A low amber floor lamp warms her face against the dark silhouette of her resting armor and hammer.",
+    "promptProse": "She sits curled on a thick cushioned pad with both arms wrapped loosely around her raised knees, turning her shy gaze downward toward the nearby floor. High above, dark exposed steel pipes run beside a dim caged ceiling lamp casting a faint amber pool across the upper bay. Near the lower left corner, a heavy folded canvas blanket sits neatly atop a low grey storage crate beside rivets and scuffed edges. To the lower right, a matte metal canteen rests upright on dusty concrete slabs flecked with fine mineral grit. Warm overhead lamp glow balances cool blue-grey workshop shadows inside a quiet vertical candid composition with shallow depth of field.",
+    "animaCaption": "A young woman sits tucked on a floor cushion in a quiet industrial bay, hugging her knees gently and glancing shyly toward the side floor. Overhead, painted steel piping crosses near a dim caged work light emitting a soft amber glow. Along the bottom corners, a folded canvas blanket lies on a low crate opposite a sturdy metal canteen resting on concrete tiles. Warm pool light contrasts cool slate shadows in a calm late-night vertical frame with shallow depth of field.",
     "nsfwTokens": [
       "black lingerie",
       "mesh bralette",
@@ -69,6 +86,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a fitted basalt-black breathable mesh bralette with industrial side-rib lacing and matching low-rise black boyshorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "exposed steel ceiling pipe beside a dim industrial caged lamp",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "heavy folded canvas blanket draped over a low corner crate",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "capped metal canteen resting upright on concrete floor tiles",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

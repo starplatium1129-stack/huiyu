@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_mage_tower",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 114,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "frieren_r18_mage_tower",
     "title": "芙莉莲 · 魔导塔的星夜研读",
@@ -15,7 +15,7 @@
     "action": "伏案坐在星图魔导书案前，一手扶卷轴一手持发光水晶，低头研读符文",
     "timeOfDay": "夜晚",
     "lighting": "手中水晶的青白冷光与桌面黄铜烛台暖光交织，高窗透入银蓝星辉",
-    "camera": "略高侧后方三分之二广角，前景堆叠古书微虚，纵深宏伟",
+    "camera": "竖幅正面偏高微俯构图，上方高大拱窗纳入璀璨星空，书案暖烛与水晶冷光交错",
     "mood": "静谧求知、充满古老魔法气息的星夜书斋氛围",
     "sceneTags": [
       "mage_tower",
@@ -30,37 +30,39 @@
       "high_angle",
       "depth_of_field"
     ],
-    "promptProse": "She leans attentively over a massive oak desk inside a towering mage study, anchoring an unrolled star-chart scroll with one hand while holding a glowing pale crystal in the other and gazing down at delicate ink runes. Towering stacked grimoires, an ornate brass armillary sphere, and several sputtering beeswax candles crowd the scratched wooden surface. Scholarly clutter includes an open glass inkwell with a feathered quill, curled parchment ribbons, and chipped stone tablets waiting for translation. On the left floor-to-ceiling arched shelves climb endlessly into amber shadow, while behind and to the right a tall gothic lancet window frames glittering constellations above misty mountains. Cool cyan crystal luminescence clashes gracefully against warm candlelight as floating dust motes sparkle upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She leans seated over a broad walnut desk, steadying an unrolled parchment chart with one palm while raising a faintly glowing crystal prism near the page as her gaze studies every fine rune. High overhead, a tall pointed stone arch window reveals deep velvet night sparkling with crisp constellations. On the left side, an oak shelf cradles a small brass armillary sphere, balanced right by a melting beeswax candle glowing steadily beside an ink bottle. Across the tabletop below, faded star maps settle smoothly beneath pools of soft crystal shimmer. Warm amber candle bounce kisses cool sapphire starlight in contemplative vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning over desk",
-      "sitting at desk",
-      "holding glowing crystal",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning on desk",
+      "holding crystal",
+      "unrolled scroll",
+      "reading",
       "looking down",
-      "gazing aside",
-      "oak study desk",
-      "star-chart scroll",
-      "ink runes",
-      "stacked grimoires",
-      "brass armillary sphere",
-      "beeswax candles",
-      "glass inkwell",
-      "feathered quill",
-      "curled parchment",
-      "tall arched bookshelves",
-      "gothic lancet window",
-      "starry night sky",
-      "misty mountains",
-      "cyan crystal light",
+      "focused expression",
+      "mage tower",
+      "study desk",
+      "arched window",
+      "starry night",
+      "constellations",
+      "armillary sphere",
+      "oak shelf",
+      "beeswax candle",
+      "warm flame",
+      "ink bottle",
+      "walnut desk",
+      "star chart",
+      "parchment",
+      "crystal glow",
       "warm candlelight",
-      "floating dust motes",
-      "towering library",
-      "quiet scholarly mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "night",
-      "fantasy tower"
+      "cool starlight",
+      "quiet room",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "from behind",
@@ -76,42 +78,51 @@
     "adultArtistHint": "@atdan",
     "outfitId": "wizard_robe",
     "sampleRating": "R15",
-    "animaCaption": "She leans forward over a large oak desk in a tall magic tower study, steadying an unrolled star-chart scroll while holding a glowing pale crystal and reading the runes below. Stacked grimoires, a brass armillary sphere, and dripping beeswax candles fill the surface. Scholarly details include a glass inkwell, feathered quill, and curled parchment strips. Towering arched bookshelves vanish into amber shadow on the left, while a tall lancet window reveals starry night mountains on the right. Cyan crystal glow meets warm candlelight as sparkling dust drifts upward in a slightly elevated candid wide shot.",
+    "animaCaption": "She leans thoughtfully over a dark wooden study desk, holding down an open parchment scroll with one hand and lifting a pale glowing crystal with the other while reading carefully. Overhead, a tall arched tower window frames shimmering midnight stars. A brass armillary sphere rests along the left shelf while a warm beeswax candle glows beside glass ink on the right, over star charts spread across the table below. Cozy candle amber contrasts delicately against cool blue crystal light inside a vertical portrait with shallow depth of field.",
     "coverageTags": [
       "iconic"
     ],
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.8,
-      0.72
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall gothic lancet window with starry sky",
+        "caption": "tall pointed stone arch window revealing sparkling midnight cosmos",
         "bbox": [
-          0.02,
-          0.56,
-          0.36,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "brass armillary sphere and stacked grimoires",
+        "caption": "weathered oak bookshelf holding brass armillary sphere ornament",
         "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.04,
-          0.96,
-          0.42
+          0.17
         ]
       },
       {
-        "caption": "floor-to-ceiling bookshelves in amber shadow",
+        "caption": "dripping ivory beeswax candle burning beside glass ink bottle",
         "bbox": [
-          0.04,
-          0.02,
-          0.68,
-          0.26
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "aged walnut desk surface spread with faded star parchment",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kasumigaoka_utaha_last_proof_at_bookseller",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3925,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_kasumigaoka_utaha_last_proof_at_bookseller",
     "characterId": "kasumigaoka_utaha",
@@ -81,28 +81,28 @@
       {
         "caption": "stack of dog-eared galley proof pages on oak table",
         "bbox": [
-          0.58,
-          0.34,
-          0.88,
-          0.72
+          0.57,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall timber bookshelves crammed with books",
         "bbox": [
-          0,
-          0,
-          0.72,
-          0.38
+          0.16,
+          0.01,
+          0.55,
+          0.22
         ]
       },
       {
         "caption": "winter display window letting pale sunlight slant inside",
         "bbox": [
-          0.02,
-          0.68,
-          0.66,
-          1
+          0.16,
+          0.62,
+          0.55,
+          0.99
         ]
       }
     ]

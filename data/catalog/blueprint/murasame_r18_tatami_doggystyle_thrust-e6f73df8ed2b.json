@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "murasame_r18_tatami_doggystyle_thrust",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1130,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "安静跪坐在草席中央微微低头，双手合拢温润陶盏，目光落在袅袅升起的清白茶雾上",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高侧角宽幅取景，强化古雅和室空间与安静呼吸感",
+    "camera": "vertical serene tatami room angle emphasizing delicate rising steam and shadowed bamboo shoji silhouettes",
     "category": "深层欢愉",
     "characterId": "murasame",
     "coverageTags": [
@@ -25,36 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_underkimono",
-    "promptProse": "She kneels serenely upright over golden-brown woven tatami mats inside an antique wooden inn room at night, looking downward gently at rising curls of tea steam while holding a rustic ceramic teacup in both hands. A low dark lacquer table holds a cast-iron teapot, a folded linen cloth, and a small dish of round sweet confections. Subtle woodgrain scratches, soft cushion folds, and a stray fallen tea leaf add quiet warmth around the central mat edge. Lattice sliding windows glow pale indigo with faint bamboo shadows on the right, while a shadowed wooden alcove hangs a quiet scroll on the left. Amber floor lantern glow balances cool nocturnal window light as delicate steam drifts steadily upward, captured in a slightly elevated candid wide shot.",
+    "promptProse": "She kneels serenely on woven straw matting with a slight downward tilt of her head, cupping a smooth earthenware teacup in both palms while gazing gently into thin rising steam. Above her, soft evening wind casts swaying bamboo silhouettes across high translucent shoji transoms. Along the bottom left, braided rush tatami fibers meet dark hemmed fabric edges bathed in gentle floor-level amber light. To the lower right, a rounded cast-iron teapot settles quietly atop a simple cork trivet. Warm amber lantern hues counterbalance cool moonlight blues in a hushed vertical candid framing with velvety shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "seated upright",
       "looking down",
-      "off-camera gaze",
-      "woven tatami mats",
-      "antique wooden inn",
-      "ceramic teacup",
+      "cupping teacup",
+      "earthenware cup",
       "tea steam",
-      "low lacquer table",
-      "cast-iron teapot",
-      "folded linen cloth",
-      "sweet confections",
-      "cushion folds",
-      "lattice sliding window",
-      "bamboo shadows",
-      "wooden alcove",
-      "hanging scroll",
-      "amber floor lantern",
-      "cool indigo moonlight",
-      "soft contrast",
-      "delicate steam motion",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "tranquil traditional room",
-      "warm wood textures"
+      "cast iron teapot",
+      "cork trivet",
+      "tatami mat",
+      "shoji window",
+      "bamboo silhouette",
+      "night breeze",
+      "warm lantern",
+      "cool moonlight",
+      "amber light",
+      "traditional japanese house",
+      "calm atmosphere",
+      "quiet moment",
+      "wood scent",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "serene face",
+      "peaceful stillness",
+      "evening tea",
+      "subtle shadows"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "tatami",
@@ -71,39 +75,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "丛雨 · 幽暗和室的灯下茗茶",
-    "animaCaption": "She kneels upright on woven tatami mats in an antique wooden inn room at night, looking down at gentle tea steam while cupping a rustic ceramic teacup. A low lacquer table holds a cast-iron teapot, a linen cloth, and small sweets. Woodgrain scratches, cushion folds, and a stray leaf accent the quiet mat border. Lattice windows glow pale indigo on the right while a shadowed alcove hangs a scroll left. Amber lantern light contrasts cool night window glow through rising steam, framed in an elevated candid wide shot.",
+    "animaCaption": "She sits neatly on her knees over quiet tatami matting, cradling a warm ceramic tea vessel between both hands while studying wisps of delicate white vapor. Faint bamboo leaf shadows ripple across high paper transoms backlit by night sky. Braided rush flooring and a textured cast-iron teapot rest steadily along the lower corners. Gentle golden glow blends with cool indigo shadows in a calm vertical composition featuring creamy blurred background layers. Subtle moonlight edges trace dark cedar framing while fragrant warmth settles calmly over the room.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.86,
-      0.62
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "cast-iron teapot and sweet dish arranged neatly on low lacquer table",
+        "caption": "translucent shoji transom silhouetted by delicate swaying bamboo leaves",
         "bbox": [
-          0.58,
-          0.62,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "glowing wooden floor lantern warming nearby dark alcove pillar",
-        "bbox": [
-          0.46,
-          0.08,
-          0.78,
-          0.24
-        ]
-      },
-      {
-        "caption": "lattice paper window illuminated softly by cool indigo moonlight",
-        "bbox": [
-          0.1,
-          0.72,
-          0.54,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "woven straw floor mat bordered by dark cotton trim",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "round cast-iron teapot resting quietly on a cork trivet",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

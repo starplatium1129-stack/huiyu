@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_flower_ledge",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2082,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yorha_a2_flower_ledge",
     "title": "A2 · 瓦砾里的倔强白花",
@@ -15,77 +15,90 @@
     "action": "单膝微蹲在布满青苔的水泥碎石边，一手轻拨碎石保护嫩芽，低头安静注视那朵小白花",
     "timeOfDay": "上午",
     "lighting": "阴云微开的上午柔和天光洒下清透光束，照亮灰暗瓦砾间那抹脆弱的纯白",
-    "camera": "极低角度的斜侧广角抓拍，将破败高楼轮廓与微小白花形成鲜明尺度对比",
+    "camera": "竖屏偏右废土清拍，自然柔光聚焦小白花与安静柔和眼神",
     "mood": "冷峻、苍凉却又透出一丝温柔生机的废土上午",
-    "promptProse": "Crouching quietly beside a cracked concrete ledge in an overgrown ruined city, she looks down gently while brushing loose gray pebbles away from a single blooming white flower. Thick emerald moss, shattered brick chunks, and rusting rebar rods frame the fragile blossom right beside her fingers. Post-apocalyptic clutter includes a cracked ceramic tile shard, tufts of wild clover pushing through concrete joints, and a weathered metal canteen resting untouched near her foot. To the left, crumbling skyscraper shells draped in hanging ivy fade into pale morning haze, while to the right broken overpass pillars frame wide silent stretches of windblown dust. Soft diffused daylight breaking through high silver clouds highlights delicate white petals against somber charcoal stone as loose ash drifts slowly past, captured in a low-angle three-quarter candid wide shot with evocative depth of field.",
+    "promptProse": "She kneels on one knee beside mossy concrete rubble gently brushing loose pebbles away with one hand to shelter a fragile sprouting stem, eyes lowered quietly in rare tenderness over the blooming white wildflower. High overhead, pale overcast daylight washes hazy silhouettes of crumbling ruined towers stretching calmly toward open sky. Along the left edge, thick green moss drapes weathered fractured stone slabs softened by wild drifting grasses. Across the lower foreground, dusty cracked concrete frames the tiny pale petals blooming bravely amid grit. Soft neutral daylight warms delicately against pale stone shadows in a poignant vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
       "ruined city",
-      "overgrown concrete",
+      "overcast day",
+      "white wildflower",
+      "mossy concrete",
+      "cracked rubble",
+      "wild weeds",
+      "broken skyline",
+      "hazy sky",
+      "grit dust",
       "crouching",
+      "shielding sprout",
       "looking down",
-      "white flower",
-      "moss",
-      "broken pebbles",
-      "shattered bricks",
-      "rusted rebar",
-      "wild clover",
-      "ceramic shard",
-      "metal canteen",
-      "crumbling skyscrapers",
-      "hanging ivy",
-      "overpass pillars",
-      "morning haze",
-      "drifting dust",
-      "overcast daylight",
-      "soft silver light",
-      "charcoal stone",
-      "muted palette",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "melancholic mood"
+      "gentle tenderness",
+      "quiet pause",
+      "soft diffused light",
+      "muted gray stone",
+      "shallow depth of field",
+      "poignant contrast",
+      "candid angle",
+      "rough texture",
+      "resilient life",
+      "calm atmosphere",
+      "soft green",
+      "no text"
     ],
-    "animaCaption": "Crouching beside a cracked concrete ledge in an overgrown ruined city, she looks down while brushing loose pebbles away from a lone white flower. Thick moss, shattered bricks, and rusted rebar frame the delicate bloom. A cracked tile shard, wild clover, and a weathered metal canteen rest near her foot. Crumbling ivy-draped skyscrapers fade into morning haze on the left, while broken overpass pillars stand on the right. Soft diffused daylight brightens white petals against somber stone as fine dust drifts past, framed in a low-angle candid wide shot.",
+    "animaCaption": "She crouches quietly beside mossy broken concrete atop a ruined city ledge, brushing tiny stones gently aside to protect a fragile blooming wildflower while gazing softly downward. Overcast daylight silhouettes distant crumbled skyscrapers across the pale upper sky, while lush weeds cling softly to broken walls on the left. Dusty concrete grit frames the single white bloom below. Soft diffused light balances quiet muted stone shadows across the quiet ruined ledge in a touching vertical portrait with gentle blurred background.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "single white flower growing through cracked concrete",
+        "caption": "crumbling ruined concrete skyline softened softly by hazy daylight",
         "bbox": [
-          0.68,
-          0.56,
-          0.82,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "weathered metal canteen beside pebbles",
+        "caption": "moss-covered broken wall slabs sprouting tiny wild weeds",
         "bbox": [
-          0.74,
-          0.16,
-          0.9,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "crumbling ivy-draped skyscraper in distance",
+        "caption": "delicate single white wildflower blooming cleanly between rubble",
         "bbox": [
-          0.06,
-          0.04,
-          0.52,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "rough cracked concrete ledge dusted lightly with dry grit",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

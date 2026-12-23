@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_aoyama_nanami_beach_lane_marker",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19004,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_aoyama_nanami_beach_lane_marker",
     "characterId": "aoyama_nanami",
@@ -83,28 +83,28 @@
       {
         "caption": "bright yellow floating lane buoy glistening with sea spray",
         "bbox": [
-          0.46,
-          0.56,
-          0.72,
-          0.78
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "clear knee-deep turquoise seawater with sunlit ripples",
         "bbox": [
-          0.62,
-          0.02,
-          0.99,
-          0.98
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "floating red-and-white lane markers stretching into bay",
         "bbox": [
-          0.34,
-          0.04,
-          0.48,
-          0.48
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       }
     ]

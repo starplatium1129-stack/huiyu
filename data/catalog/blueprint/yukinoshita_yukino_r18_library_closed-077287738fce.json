@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_r18_library_closed",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 346,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yukinoshita_yukino_r18_library_closed",
     "title": "雪之下雪乃 · 闭馆后图书馆滚轮梯的月下书卷",
@@ -15,7 +15,7 @@
     "action": "坐在高大书架旁的木质滚轮梯台阶上，一手稳扶木栏，一手托着摊开的精装书页，低垂眼帘在月光下静静阅览",
     "timeOfDay": "深夜",
     "lighting": "清冷皎洁的银白月柱倾斜穿过高耸拱窗，在书架间勾勒出迷人轮廓",
-    "camera": "微低角度斜侧面广角构图，突出高耸垂直书架与空间纵深",
+    "camera": "竖屏微低角度斜侧面构图，突出高耸垂直书架与空间纵深",
     "mood": "静谧、典雅、带着深夜独自阅读的沉醉",
     "sceneTags": [
       "library",
@@ -27,34 +27,37 @@
       "holding_book",
       "facing_viewer"
     ],
-    "promptProse": "She sits poised midway up a dark oak rolling library ladder, holding the wooden side rail lightly with one hand while looking down at an open thick hardcover book resting across her knees. On the nearby narrow reading lectern rest a stack of reference volumes, a small brass reading lamp left unlit, and a folded linen bookmark slipped partway out of a ledger. Scuffed brass rail brackets, faint dust drifting along high wooden shelves, and a crooked wooden bookend add realistic detail. Tall mahogany bookcases line the left, arched moonlit windows open right, and aisles retreat into shadow. Crisp silver moonlight contrasts with velvety indigo shadows as floating dust motes sparkle softly in the quiet shaft of light, framed from a low-angle three-quarter wide shot with dramatic depth of field.",
+    "promptProse": "She perches gracefully upon a wooden ladder step beside towering stacks after closing hours, steadying one hand firmly on the rail while holding an open hardcover book quietly under pale silver moonlight. Far overhead, vaulted ceiling ribs rise grandly toward tall clerestory panes flooding quiet indigo beams into hushed silence. To her left, dense dark oak bookshelves ascend endlessly packed with ancient spines opposite sleek brass ladder rails on her right. Below her, polished checkerboard marble tiles mirror crisp silver moonlit streaks stretching down empty aisles. Icy cool moonbeams contrast deep warm mahogany shadows in a stately vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on ladder steps",
-      "holding wooden rail",
+      "1girl",
+      "solo",
+      "sitting",
+      "perched",
+      "library ladder",
+      "reading",
+      "open book",
+      "hardcover",
       "looking down",
-      "off-camera gaze",
-      "rolling library ladder",
-      "open hardcover book",
-      "oak lectern",
-      "reference volumes",
-      "brass lamp",
-      "linen bookmark",
-      "brass brackets",
-      "wooden bookend",
-      "tall mahogany bookcases",
-      "leather-bound spines",
-      "clerestory arched windows",
-      "polished wood aisle",
-      "silver moonlight",
-      "indigo shadows",
-      "floating dust motes",
-      "shaft of light",
+      "serene",
+      "focused",
+      "indoor",
+      "library",
       "closed library",
-      "quiet atmosphere",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "classical architecture",
+      "night",
+      "moonlight",
+      "vaulted ceiling",
+      "clerestory window",
+      "oak shelves",
+      "antique books",
+      "brass rail",
+      "marble floor",
+      "silver glow",
+      "mahogany shadow",
+      "stately",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
@@ -62,7 +65,7 @@
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -71,42 +74,51 @@
     "adultArtistHint": "@hiten (hitenkei)",
     "outfitId": "navy_library_blouse",
     "sampleRating": "R15",
-    "animaCaption": "She sits on the steps of a wooden rolling library ladder, holding the rail while looking down at an open hardcover book. A nearby reading lectern holds stacked reference volumes, an unlit brass lamp, and a linen bookmark. Brass rail brackets, shelf dust, and a tilted wooden bookend add realistic detail. Towering mahogany bookcases line the left, arched moonlit windows open right, and endless aisles fade into the background. Silver moonlight illuminates drifting dust motes against deep shadows in a low-angle three-quarter wide shot.",
+    "animaCaption": "She sits quietly on a rolling wooden library ladder late after closing, bracing one hand on the timber rail while reading an open hardcover volume beneath glowing moonlight. Tall clerestory windows brighten vaulted wooden rafters high overhead. Towering antique bookshelves line the left side opposite vertical ladder rails on the right above moonlit marble floors below. Cool silver moonlight balances deep rich wood shadows in a majestic vertical candid angle with shallow depth of field.",
     "coverageTags": [
       "iconic"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.88,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall mahogany bookcases packed with leather spines",
+        "caption": "towering vaulted wooden library ceiling framed by tall moonlit clerestory windows",
         "bbox": [
-          0.02,
-          0.02,
-          0.9,
-          0.26
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "arched clerestory window pouring moonlight",
+        "caption": "dense towering dark oak bookshelves packed cleanly with antique bound volumes",
         "bbox": [
-          0.04,
-          0.72,
-          0.5,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "oak reading lectern with stacked volumes",
+        "caption": "sleek rolling wooden library ladder rails climbing vertically into quiet shadow",
         "bbox": [
-          0.58,
-          0.68,
-          0.88,
-          0.9
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "silent checkered marble reading hall flooring catching pale silver moonbeams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_rainy_shared_umbrella_crouch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1493,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yamada_rainy_shared_umbrella_crouch",
     "title": "山田杏奈 · 雨停前的小小收获",
@@ -81,28 +81,28 @@
       {
         "caption": "glossy red apple held gently in both hands",
         "bbox": [
-          0.46,
-          0.38,
-          0.6,
-          0.5
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       },
       {
         "caption": "brown paper grocery bag resting beside the shop ledge",
         "bbox": [
-          0.56,
-          0.66,
-          0.86,
-          0.86
+          0.61,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wet brick sidewalk with reflecting rain puddles",
         "bbox": [
-          0.7,
-          0.04,
-          0.98,
-          0.96
+          0.61,
+          0.01,
+          0.97,
+          0.28
         ]
       }
     ]

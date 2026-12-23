@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_window_lamp",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3055,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ptilopsis_arknights_window_lamp",
     "characterId": "ptilopsis_arknights",
@@ -79,28 +79,28 @@
       {
         "caption": "closed dark leather research journal with colorful adhesive page flags",
         "bbox": [
-          0.6,
-          0.44,
-          0.84,
-          0.72
+          0.51,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "curved brass desk lamp pooling bright amber light across tabletop",
         "bbox": [
-          0.14,
+          0.03,
           0.7,
-          0.68,
-          0.92
+          0.49,
+          0.99
         ]
       },
       {
-        "caption": "wide glass window streaked with night raindrops and blurred sapphire city glow",
+        "caption": "wide glass window streaked with night raindrops",
         "bbox": [
-          0.06,
-          0.04,
-          0.74,
-          0.34
+          0.03,
+          0.01,
+          0.49,
+          0.32
         ]
       }
     ]

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3148,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "blemishine_arknights_lingerie_whisper",
     "characterId": "blemishine_arknights",
     "title": "瑕光 · 矮几边拆装机械钟表的专注",
     "category": "私密内衣",
-    "action": "盘腿坐在地毯上，手里拿着小镊子正仔细调试一枚小齿轮，金发随意用铅笔在脑后挽起，马耳因听见脚步声欢快地竖起",
-    "location": "罗德岛工程部见习干员宿舍工作台旁",
+    "action": "盘腿坐在厚软编织地毯上，双手稳托着一枚拆开的黄铜小齿轮与精密小镊子，低头专注微调，耳尖因轻微动静轻轻扬起",
+    "location": "罗德岛工程部宿舍低矮木几旁",
     "timeOfDay": "深夜",
     "lighting": "桌面放大镜环形暖光灯照亮齿轮零件，在少女专注发光的脸庞上投下清晰的轮廓光",
-    "camera": "side view, medium close-up",
+    "camera": "竖幅贴近视角，暖黄台灯与冷蓝夜色对比，浅景深虚化背景",
     "mood": "工匠专注、元气阳光、毫无距离感的温暖亲近",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛工程部深夜的宿舍一角。卡西米尔的年轻骑士玛利亚·临光卸下金色重骑兵甲胄，换上一套暖金色细格纹棉麻宽松连体睡衣。她不顾形象地盘腿坐在地板地毯上，金发随意用一支工程铅笔盘在脑后，手里拿着精密镊子给老旧机械挂钟上油。听到门开的声音，金色的马耳灵动地晃了晃，她回过头挥舞着手里的螺丝刀，笑得格外灿烂——「博士！你还没睡吗？快来看看这个，我把可露希尔丢掉的废旧零件改造成会发光的小闹钟了哦！明天早上就用它叫你起床吧！」",
     "outfitId": "artificer_gingham_romper",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,41 @@
       "enthusiastic_engineer"
     ],
     "promptTokens": [
-      "sitting",
-      "indian style",
-      "looking back",
-      "bright smile",
-      "hair up",
-      "pencil in hair",
-      "gears",
-      "tweezers",
-      "low table",
-      "carpet",
-      "desk lamp",
-      "warm lighting",
-      "side view",
-      "medium close-up"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting cross-legged",
+      "looking down",
+      "clockwork gear",
+      "metal tweezers",
+      "low wooden table",
+      "pendant lamp",
+      "brass gears",
+      "wooden toolbox",
+      "woven rug",
+      "night",
+      "amber lighting",
+      "cool shadows",
+      "warm-cool contrast",
+      "focused expression",
+      "candid",
+      "indoor",
+      "workshop corner",
+      "wood grain",
+      "intricate mechanics",
+      "shallow depth of field",
+      "soft glow",
+      "quiet atmosphere",
+      "detailed hands",
+      "fine tools",
+      "warm lamp",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Blemishine sits cross-legged on her dorm rug beside a low table scattered with tiny clockwork gears, her hair hastily pinned up with a drafting pencil. Wearing a relaxed golden-yellow gingham cotton jumpsuit with rolled cuffs, she looks back with a radiant smile while holding fine tweezers as a warm ring desk lamp illuminates the brass parts and outlines her face.",
-    "animaCaption": "Sitting cross-legged on the rug beside a low table cluttered with brass gears, she turns toward the viewer with tweezers in hand and her hair pinned up with a pencil. A magnifying workbench lamp casts warm rim light across her golden gingham pajamas and bright smile.",
+    "promptProse": "She sits cross-legged beside a low wooden table, holding a tiny brass gear steadily between her fingers while guiding precision tweezers with a focused downward gaze. Above her, a warm brass workshop pendant lamp casts a gentle amber pool across the quiet timber ceiling. Beside the low table edge, neatly arranged wooden trays display small metallic springs, tiny screws, and dark walnut grain softened by dim shadows. Below her on the thick woven carpet, scattered brass clock gears sit near an open wooden compartment toolbox resting flat against the floor. Warm amber lamplight contrasts with cool slate-blue midnight light from the room interior, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits cross-legged beside a low wooden table late at night, holding a tiny brass gear steadily while adjusting it with fine metal tweezers and looking downward intently. Above, a warm brass pendant lamp illuminates the dim ceiling beams. On the floor nearby, small brass gears rest next to an open wooden toolbox against a softly patterned woven rug. Cool slate shadows balance the golden worklight across wood and metal textures. Framed vertically with shallow depth of field and a softly blurred background.",
     "nsfwTokens": [
       "yellow jumpsuit",
       "plaid",
@@ -63,6 +80,41 @@
       "pajamas",
       "barefoot"
     ],
-    "nsfwProse": "She wears a roomy golden-yellow gingham cotton-linen lounge jumpsuit with a buttoned front and rolled cuffs."
+    "nsfwProse": "She wears a roomy golden-yellow gingham cotton-linen lounge jumpsuit with a buttoned front and rolled cuffs.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm brass hanging workshop pendant lamp glowing softly",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "scattered small brass clock gears resting neatly on wood",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "open wooden compartment toolbox filled with metal bits",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

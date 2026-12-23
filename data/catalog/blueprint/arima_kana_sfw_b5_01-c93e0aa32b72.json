@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 968,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "半蹲稳住收尾姿势，双手轻握无线麦克风，侧眸望向满场漂浮彩带",
     "adult": false,
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "floor monitor wedge and coiled audio cable",
+        "caption": "floor monitor wedge",
         "bbox": [
           0.68,
           0.1,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_catpajamas_kotatsu_snacks",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19018,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_arihara_nanami_catpajamas_kotatsu_snacks",
     "characterId": "arihara_nanami",
@@ -84,30 +84,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "low wooden kotatsu table holding citrus fruit and steaming ceramic tea",
+        "caption": "low wooden kotatsu table holding citrus fruit",
         "bbox": [
-          0.46,
-          0.08,
-          0.92,
-          0.84
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "wicker basket filled with bright mandarin oranges beside curled peels",
         "bbox": [
-          0.54,
           0.52,
-          0.74,
-          0.74
+          0.66,
+          0.84,
+          0.99
         ]
       },
       {
         "caption": "frosted sliding glass veranda door revealing snowy blue night outside",
         "bbox": [
-          0.06,
+          0.18,
           0.66,
-          0.64,
-          0.98
+          0.5,
+          0.99
         ]
       }
     ]

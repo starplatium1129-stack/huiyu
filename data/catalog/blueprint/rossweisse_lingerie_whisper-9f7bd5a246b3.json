@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3463,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rossweisse_lingerie_whisper",
     "characterId": "rossweisse",
-    "title": "罗丝薇瑟 · 降价便当与微醺女武神",
+    "title": "罗丝薇瑟 · 降价便当与微醺小憩",
     "category": "私密内衣",
-    "action": "侧身伏在矮桌上，银发凌乱散在肩前，因微醺而通红着脸颊，修长手指抓着超市特价券，醉眼迷蒙地冲着一诚喃喃抱怨。",
-    "location": "兵藤家客厅矮桌前，桌上整齐放着几张折角超市打折传单与喝空的冰结罐",
+    "action": "周五深夜微醺时，她侧身伏靠在客厅矮桌边，通红脸颊轻贴臂弯，修长手指抓着折角传单纸片，醉眼迷蒙偏望身侧空罐",
+    "location": "放着折角打折传单与空铝罐的深夜客厅矮桌前",
     "timeOfDay": "周五深夜酒意微醺时",
     "lighting": "暖白色的客厅吸顶灯，照亮了少女白皙泛着酒晕的红润双颊与微敞的衣领",
-    "camera": "close-up, high angle, 俯视特写镜头，微醺趴在桌上的慵懒曲线与散落的打折传单构成极具生活趣味的画面",
+    "camera": "竖构图微俯侧拍，昏黄顶灯暖光与深夜窗影柔和对比，浅景深",
     "mood": "成熟知性女武神的生活化反差萌，既好笑又让人心动不已的恋爱烦恼",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "兵藤家客厅矮桌前，桌上整齐放着几张折角超市打折传单与喝空的冰结罐。侧身伏在矮桌上，银发凌乱散在肩前，因微醺而通红着脸颊，修长手指抓着超市特价券，醉眼迷蒙地冲着一诚喃喃抱怨。 她微微抬眸轻语——“一诚君……！呜呜，为什么大家都有男朋友，就只有我总是在抢打折便当……你、你也觉得我很没有女人味吗？！”",
     "outfitId": "sheer_indigo_silk_nightgown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -35,26 +35,77 @@
       "high_angle"
     ],
     "promptTokens": [
-      "close-up",
-      "high angle",
-      "indoors",
-      "bedroom",
-      "night",
-      "warm lighting",
-      "slumped over table",
-      "holding discount flyers",
-      "highball can",
+      "1girl",
+      "solo",
+      "leaning",
+      "head on arms",
+      "holding paper",
       "blush",
-      "teary eyes",
-      "silver snowflake filigree",
-      "plunge neckline",
-      "matching sheer bikini briefs",
-      "ceiling light"
+      "drowsy",
+      "tipsy",
+      "looking away",
+      "night",
+      "indoors",
+      "living room",
+      "low table",
+      "wooden table",
+      "paper flyer",
+      "beverage can",
+      "warm light",
+      "cool shadows",
+      "dim lighting",
+      "late night",
+      "cozy",
+      "humorous",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "relaxed",
+      "everyday life",
+      "natural grain",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Rossweisse slumps sideways on low living room table, wearing a nordic ice-blue sheer floral lace bralette set. Valkyrie, tipsy blushing cheeks, long silver-blue hair spilling onto wood surface amidst clutching supermarket discount coupon flyers, empty highball can, teary pouty eyes. Warm overhead ceiling light gently illuminates discount grocery flyers scattered on the table, casting homely golden highlights over her silver braids.",
-    "animaCaption": "Rossweisse slumps over a low table, clutching discount flyers beside an empty highball can. Warm overhead ceiling light gently illuminates discount grocery flyers scattered on the table, casting homely golden highlights over her silver braids.",
+    "promptProse": "She leans tipsily sideways with one warm flushed cheek resting atop her folded forearm on the low wooden table, fingers loosely gripping a crinkled folded flyer sheet while her hazy gaze drifts playfully sideways toward the edge. High overhead, quiet pale plaster ceiling planes absorb soft mellow amber illumination from the dim evening fixture. At the lower left, neatly creased printed flyer edges lie flat atop rich polished walnut grain. At the lower right, a single empty metallic beverage can rests upright catching thin warm specular sheen near the corner. Warm homey lamp light balances cool late-night room shadows in a humorous candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman leans drowsily sideways on a low living room table late at night with flushed cheeks resting on her forearm, loosely clutching a folded paper flyer while glancing hazily sideways. Overhead, soft amber ceiling light warms the quiet room. Below, creased paper edges sit flat on the left table surface opposite an empty metallic beverage can resting upright on the right. Warm evening light contrasts cool night shadows in a relatable candid vertical photograph with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm recessed ceiling panel casting mellow late-night amber glow",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "folded paper discount flyer corner resting flat on dark wood",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "empty crushed aluminum beverage can sitting squarely on the table",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

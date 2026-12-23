@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_magical_girl_torn_dress",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 833,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "疲惫地斜坐在残破石阶上轻撑地面，低垂眼眸望向身旁黯淡的水晶",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高斜侧广角俯拍，前景碎石瓦砾虚化，空间纵深开阔",
+    "camera": "竖构图微低平视，收入破损石拱与碎砾月色层次",
     "category": "私密写真",
     "characterId": "mimori_byakuya",
     "description": "硝烟渐散的战后石造废墟里，月光穿过断裂穹顶照亮满地碎砾。她疲惫地斜坐在残破石阶上，单手轻撑地面，低垂视线望着身旁黯淡下来的星光水晶与散落花瓣，神情安静而释然。",
@@ -24,38 +24,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "magical_girl_dress",
-    "promptProse": "She sits exhausted on fractured stone steps amid quiet post-battle ruins, steadying herself with one palm against the gritty masonry while looking down at a dimming crystal shard beside her hand. Shattered marble pillars and drifted gray ash surround a cracked stone archway near her feet. Scattered aftermath details include frayed ribbon scraps on the rubble, a fallen glass vial with residual shimmer, and tiny pale dust clouds caught in the moonbeams. On the left collapsed concrete beams frame glowing ember specks in the distant alley, while to the right a gaping broken roof opens to a starry midnight sky. Cool silver moonlight cuts sharply across warm fading embers as drifting ash settles downward in a slightly elevated angled candid wide shot with broad depth of field.",
+    "promptProse": "Seated sideways in quiet exhaustion upon a cracked limestone step, she braces one steady palm flat on the cool masonry beside her while her tired downcast gaze rests gently on a dimming crystal resting next to her knee. High overhead, jagged ruined concrete arches frame drifting wisps of pale gray smoke beneath a clear silver moon. Below at the lower left, a fist-sized translucent crystal shard glows faintly violet directly atop dusty rubble. Below at the lower right, scattered chalky plaster fragments rest beside a single faint glowing orange ember. Warm lingering ember glow contrasts sharply against cool silver moonlight in a poignant vertical candid frame with shallow depth of field.",
     "promptTokens": [
-      "sitting on stone steps",
-      "leaning hand on ground",
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways",
+      "stone steps",
+      "hand on ground",
       "looking down",
-      "gazing aside",
-      "post-battle ruins",
-      "fractured masonry",
-      "dimming crystal shard",
-      "shattered marble pillars",
-      "drifted ash",
-      "cracked archway",
-      "fallen glass vial",
-      "pale dust clouds",
-      "collapsed beams",
-      "glowing embers",
-      "starry night sky",
-      "broken roof opening",
-      "cool moonlight",
-      "warm ember contrast",
-      "deep shadows",
-      "quiet aftermath",
-      "somber cinematic mood",
-      "layered debris",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "tired",
+      "ruins",
       "night",
-      "fantasy ruins"
+      "moonlight",
+      "broken arch",
+      "smoke wisps",
+      "glowing crystal",
+      "violet shard",
+      "rubble",
+      "dying ember",
+      "warm cool contrast",
+      "melancholic",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "atmospheric",
+      "detailed stone"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "ruins",
@@ -70,39 +71,39 @@
     ],
     "timeOfDay": "night",
     "title": "深森白夜 · 战后废墟的余烬静坐",
-    "animaCaption": "She sits tiredly on broken stone steps in quiet ruins, bracing one hand on the rough masonry while looking down at a fading crystal shard. Cracked marble pillars and scattered ash surround the fractured archway. Aftermath details include a fallen glass vial, chipped masonry fragments, and delicate white petals resting in the dust. On the left collapsed beams frame distant glowing embers, while the shattered roof opens to a starry night sky on the right. Cool moonlight clashes against faint ember orange as ash drifts slowly downward in a slightly elevated candid wide shot.",
+    "animaCaption": "Seated sideways upon a cracked stone step, she rests one hand gently on the cool masonry to steady herself. Her weary downcast gaze lingers quietly on a fading crystal resting beside her on the dusty ground. Above her, jagged broken arches silhouette drifting pale smoke under crisp midnight moonlight. At the lower left glimmers a dim violet crystal shard beside scattered rubble and one warm ember at lower right. Warm dying amber light balances cool blue moonlit ruin tones under a shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.9,
-      0.65
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "shattered marble pillar and ash pile",
+        "caption": "jagged ruined concrete archway silhouetted under silver midnight moonlight",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.8,
-          0.28
-        ]
-      },
-      {
-        "caption": "broken archway with glowing distant embers",
-        "bbox": [
-          0.22,
-          0.68,
-          0.86,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "fallen glass vial and crystal shards",
+        "caption": "dim translucent violet crystal shard resting firmly atop dusty stone",
         "bbox": [
-          0.72,
-          0.66,
-          0.94,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "scattered chalky rubble fragment catching faint orange ember light",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

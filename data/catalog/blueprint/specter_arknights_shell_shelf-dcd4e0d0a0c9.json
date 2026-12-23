@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_shell_shelf",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3026,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "specter_arknights_shell_shelf",
     "characterId": "specter_arknights",
@@ -74,30 +74,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a low wooden display shelf lined with spiral seashells and ceramic dishes",
+        "caption": "a low wooden display shelf lined with spiral seashells",
         "bbox": [
-          0.18,
-          0.03,
-          0.88,
-          0.34
+          0.51,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "a potted green fern beside a sunlit curtained window",
         "bbox": [
-          0.14,
-          0.72,
-          0.76,
-          0.96
+          0.03,
+          0.64,
+          0.49,
+          0.99
         ]
       },
       {
-        "caption": "an open field notebook and brass magnifying glass on a low mat",
+        "caption": "an open field notebook",
         "bbox": [
-          0.72,
-          0.56,
-          0.93,
-          0.82
+          0.51,
+          0.64,
+          0.97,
+          0.99
         ]
       }
     ]

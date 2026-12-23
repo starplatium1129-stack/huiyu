@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_summer_poolside_slender_elegance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1167,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
     "id": "kazuki_summer_poolside_slender_elegance",
     "title": "风见一姬 · 碧蓝池畔的银月清波",
@@ -16,10 +16,10 @@
     ],
     "description": "美浜学园静谧露天泳池边缘，碧蓝池水在微风下荡漾起层层潋滟波纹。一姬身穿极简修身的银白色连体泳装，修长匀称的纤细双腿浸在清澈的水池中。她单手撑在池边白色防滑瓷砖上微微仰头，水珠顺着白皙如玉的肌肤滑落，及膝的白发随水流在池水中缓缓舒展，宛如一条栖息在人间的冰雪人鱼。",
     "location": "露天游泳池深水区瓷砖水边台阶",
-    "action": "坐在池边单手撑地，双腿垂入水中轻轻划动，水珠顺着修长脖颈滑落",
+    "action": "侧坐在湿润的池边瓷砖台阶上，单手撑住池沿，双腿垂入清凉池水中轻划涟漪，目光柔和垂望水面反光。",
     "timeOfDay": "上午",
     "lighting": "澄澈热带阳光与池水折射的跳跃明亮焦散水纹光斑",
-    "camera": "full body, side three-quarter view",
+    "camera": "宽幅侧景自然构图，浅景深虚化远端池畔建筑，暖阳与池水冷蓝形成对比。，电影景深",
     "mood": "清冷出尘",
     "sceneTags": [
       "pool",
@@ -31,28 +31,76 @@
       "sitting_on_edge",
       "red_eyes"
     ],
-    "promptProse": "Framed in a serene side three-quarter full-body shot along the white tiled coping of a quiet academy outdoor pool in the morning, Kazuki sits bracing one palm behind her on the tiles while her slender legs dangle in the clear azure water, stirring gentle ripples as droplets glisten along her neck. Crisp sunlight casts bright dancing caustics across the tiles and water.",
+    "promptProse": "She sits sideways on the wet tiled pool edge with one palm braced against the stone rim, trailing her bare legs through cool azure water while gazing softly down at the shimmering ripples. Cerulean mosaic tiles gleam beneath refracted caustic patterns along the submerged steps beside her. Behind the deep basin, sun-bleached deck concrete borders neat rows of trimmed hedges and glass railings catching morning glare. Tall whitewashed resort walls rise across the quiet courtyard under a crisp pale summer sky. Warm morning sunlight meets cool cerulean pool reflections across a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "outdoor swimming pool",
-      "white pool tiles",
+      "outdoor pool",
+      "tiled steps",
       "clear blue water",
-      "sitting on pool edge",
-      "one hand supporting behind",
-      "feet in water",
-      "stirring water ripples",
-      "tilting head slightly up",
-      "wet skin",
-      "water droplets",
-      "serene cool expression",
-      "morning",
-      "crisp morning sunlight",
-      "dancing water caustics",
-      "full body",
-      "side three-quarter view",
-      "depth of field"
+      "water ripples",
+      "caustic light",
+      "sitting sideways",
+      "one hand braced",
+      "legs in water",
+      "off-camera gaze",
+      "looking down",
+      "serene expression",
+      "morning sunlight",
+      "cool water reflection",
+      "warm cool contrast",
+      "mosaic tiles",
+      "concrete deck",
+      "trimmed hedge",
+      "glass railing",
+      "summer sky",
+      "whitewashed wall",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "wet stone texture",
+      "glinting highlights",
+      "peaceful atmosphere",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "In a side three-quarter full-body shot at a clear outdoor pool, she sits bracing one hand on the white tiles with feet stirring gentle water ripples and head tilted slightly up amid bright sunlit caustics."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits sideways on wet poolside steps with one hand pressed firmly onto the stone coping, dipping her legs gently into clear blue water as her gaze rests quietly on drifting ripples. Shimmering caustic light dances across glazed mosaic tiles along the pool wall beside her. In the sunlit background, pale concrete paving, manicured green hedges, and clean glass balustrades fade into soft haze under bright morning skies. The candid wide composition balances warm golden sunlight against cool turquoise shadows with a shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a folded striped canvas beach towel resting on the sun-warmed concrete deck",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a tall clear glass pitcher of chilled citrus water on a low side table",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a curved white plaster awning overhang framing the bright morning sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

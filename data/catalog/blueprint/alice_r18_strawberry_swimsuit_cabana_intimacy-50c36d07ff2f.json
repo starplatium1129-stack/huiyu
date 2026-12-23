@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_strawberry_swimsuit_cabana_intimacy",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1898,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alice_r18_strawberry_swimsuit_cabana_intimacy",
     "characterId": "alice_nikke",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "cushioned daybed with stacked pillows and pale blanket",
+        "caption": "cushioned daybed with stacked pillows",
         "bbox": [
-          0.36,
-          0.04,
-          0.98,
-          0.84
+          0.6,
+          0.01,
+          0.97,
+          0.2
         ]
       },
       {
         "caption": "rattan tray holding fresh ripe strawberries",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.92
+          0.6,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sheer curtains fluttering before peach sunset ocean",
         "bbox": [
-          0.02,
-          0.62,
-          0.56,
-          1
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       }
     ]

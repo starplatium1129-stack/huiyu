@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_bath_rose",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 901,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "仰靠在温热石池壁边，指尖轻拨漂浮的蔷薇花瓣，低头静看水面波纹",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "略高的四分之三广角取景，完整呈现水面倒影与漂浮花瓣层次",
+    "camera": "竖屏微俯斜角抓拍，拱窗水汽与漂浮花瓣呈现柔和层次",
     "category": "成人私密",
     "characterId": "misono_mika",
     "coverageTags": [
@@ -28,36 +28,41 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines gracefully against the curved marble rim of a warm private soaking pool, trailing her fingertips across floating crimson rose petals while looking down at shimmering water ripples. Delicate glass bottles of bath oils, a carved ceramic saucer holding pink soap, and a wooden bath ladle sit neatly on a stone ledge nearby. Stray fallen petals cling to damp cream tiles beside a folded linen cloth and a faintly glowing pillar candle. Ornate arched pillars and warm brass sconces anchor the left wall, while frosted moonlit glass windows and rising translucent steam recede softly into the right background. Soft amber candlelight contrasts gently with cool silver moonlight as tiny water rings expand in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
+    "promptProse": "She leans calmly back against the heated marble pool wall, brushing drifting pink rose petals across the water with relaxed fingertips while gazing quietly downward at soft concentric ripples. Overhead, high arched stone windows filter luminous daylight through thick drifting ribbons of pale bath steam. Soft cream marble pilasters line the warm chamber gently reflecting golden stone veins and hushed echoes. Below her shoulders, glistening turquoise water holds scattered pink petals clustering peacefully beside polished marble coping stones. Warm misty daylight balances cool pale jade reflections in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "marble bath",
+      "private bath",
+      "daylight",
+      "steam",
+      "mist",
       "reclining",
-      "leaning against pool rim",
+      "pool edge",
+      "touching water",
+      "rose petals",
+      "pink petals",
       "looking down",
-      "off-camera gaze",
-      "marble soaking pool",
-      "warm water",
-      "floating rose petals",
+      "looking away",
+      "calm expression",
+      "arched window",
+      "cream marble",
+      "stone pilasters",
+      "turquoise water",
       "water ripples",
-      "glass bath oil bottles",
-      "ceramic dish",
-      "wooden ladle",
-      "pillar candle",
-      "folded linen cloth",
-      "damp marble tiles",
-      "arched pillars",
-      "brass wall sconces",
-      "frosted arched window",
-      "rising steam",
-      "amber candlelight",
-      "cool moonlight contrast",
-      "private bathhouse",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful atmosphere"
+      "polished stone",
+      "soft daylight",
+      "jade reflection",
+      "serene",
+      "elegant",
+      "airy",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bath",
@@ -68,39 +73,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "圣园未花 · 蔷薇花瓣浴池",
-    "animaCaption": "She reclines against the marble rim of a warm soaking pool, trailing her fingers near floating rose petals while looking down at the ripples. Glass bath oil bottles, a ceramic soap dish, and a wooden ladle rest neatly on the wet ledge. Loose petals stick to damp stone tiles beside a folded linen cloth and a small pillar candle. Arched marble pillars and warm wall sconces line the left side while moonlit frosted glass and steam fill the right background. Amber candlelight blends with cool silver moonlight as water shimmers in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She reclines against the smooth stone rim of a cream marble bath, trailing her fingertips delicately among floating rose petals while gazing calmly at gentle ripples. Tall arched windows glow softly behind swirling bath vapor overhead. Scattered pink petals drift cleanly across clear turquoise water near polished ledge stones below. Airy serene lighting shapes this delicate vertical bath scene. Warm misty daylight softens cool pale jade stone reflections across the serene marble pool in a vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing pillar candle and glass oil bottles",
+        "caption": "tall arched marble windows veiled in luminous drifting steam",
         "bbox": [
-          0.54,
-          0.08,
-          0.82,
-          0.28
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "floating crimson rose petals on rippling water",
+        "caption": "clear turquoise bathwater rippled by gentle floating petals",
         "bbox": [
-          0.6,
-          0.62,
-          0.88,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "arched frosted window glowing with moonlight",
+        "caption": "polished cream marble ledge gleaming beneath soft water mist",
         "bbox": [
-          0.09,
-          0.68,
-          0.48,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

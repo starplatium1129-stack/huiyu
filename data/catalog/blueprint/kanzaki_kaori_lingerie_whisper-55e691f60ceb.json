@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_kaori_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3475,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kanzaki_kaori_lingerie_whisper",
     "characterId": "kanzaki_kaori",
     "title": "神裂火织 · 深夜静修室的佩刀正坐自省",
     "category": "私密内衣",
-    "action": "端正跪坐于榻榻米中央，一手稳稳轻按膝前长刀鞘身，微微垂首沉思。",
+    "action": "端正跪坐于榻榻米中央，一手稳稳轻按膝前长刀鞘身，微微垂首沉思",
     "location": "烛影摇曳、肃穆清静的木质静修室榻榻米",
     "timeOfDay": "深夜",
     "lighting": "昏黄纸灯与微弱月光交织，在漆面长鞘与榻榻米纹理间拉出冷暖分明的反光",
-    "camera": "侧前方贴地低机位构图，将修长刀鞘作前景对角引导线，突出静谧庄严气场",
+    "camera": "侧前方低机位竖屏抓拍，将修长刀鞘作前景斜线引导，凸显静谧庄严气场，浅景深",
     "mood": "庄重、克制、自律而清澈的深夜冥想",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜肃穆的日式静修室里，她端正跪坐在榻榻米上，两米长的细长刀鞘平放在身前地板，一手轻按木鞘，垂目静思。",
     "outfitId": "saint_one_shoulder_modal_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,38 +37,41 @@
       "saint_reflection"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "upright posture",
-      "tatami room",
+      "seiza",
       "looking down",
-      "off-camera gaze",
-      "long lacquered scabbard",
-      "wiping cloth",
-      "ceramic oil bottle",
-      "wooden tray",
-      "brass candle stand",
-      "wax drips",
-      "shoji screens",
-      "cedar pillars",
-      "altar alcove",
-      "incense smoke",
-      "warm candlelight",
-      "cool moonlight",
-      "high contrast",
-      "quiet discipline",
-      "solemn mood",
-      "night meditation",
-      "low angle",
-      "diagonal framing",
-      "candid composition",
+      "contemplative",
+      "holding scabbard",
+      "katana",
+      "wooden room",
+      "tatami",
+      "japanese room",
+      "alcove",
+      "tokonoma",
+      "hanging scroll",
+      "candlelight",
+      "candleholder",
+      "dark beams",
+      "night",
+      "quiet",
+      "solemn",
+      "indoors",
+      "warm light",
+      "cool shadows",
+      "dim lighting",
+      "minimalist",
       "shallow depth of field",
-      "cinematic stillness",
-      "japanese dojo",
-      "serene"
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Kneeling upright in disciplined posture upon tightly woven tatami mats, she lowers her gaze quietly away from the camera toward the long lacquered scabbard resting horizontally across the polished floor before her knees while steadying one palm against its smooth curve. Right beside the scabbard lie a neatly folded wiping cloth, a tiny ceramic oil bottle, and a flat wooden storage tray. Faint chalk dust along the mat seam, a stray wood shaving, and soft candle wax drips around a brass stand ground the ritual stillness. Translucent shoji screens glow dimly blue from moonlight on the left, tall cedar pillars frame the right, and a modest wooden altar alcove disappears silently into deep shadow across the background. Warm flickering candlelight contrasts cool lunar blue as thin incense smoke curls upward inside a low diagonal candid frame.",
-    "animaCaption": "Kneeling upright upon woven tatami mats, she looks down quietly at a long lacquered scabbard laid horizontally before her while resting one hand softly on its surface. A folded wiping cloth, tiny ceramic oil bottle, and wooden tray sit nearby. Subtle mat seam dust, wax drips, and a brass stand add quiet ritual realism. Moonlit shoji screens glow left, cedar pillars anchor the right, and a shadowed altar recedes behind. Flickering candlelight contrasts cool blue moonlight as incense smoke curls upward in a low diagonal candid view.",
+    "promptProse": "She kneels upright in quiet stillness across the tatami mat, one hand resting gently on a lacquered sword scabbard while looking downward in thought. High above her, dark timber ceiling beams frame a plaster wall brushed by faint flickering shadows. Along the right edge, a recessed wooden alcove holds a hanging calligraphy scroll beside a tall iron floor candleholder. Across the lower floor, woven rush tatami mats align in geometric seams around a low dark timber platform. Warm candlelight meets deep indigo night shadows in an intimate vertical perspective softened by shallow depth of field.",
+    "animaCaption": "She kneels serenely on woven tatami, steadying a long black lacquered scabbard across the mat as her gaze rests quietly downward. Exposed dark ceiling rafters crown the solemn wooden meditation room above her. On the right side, a modest alcove displays a vertical scroll illuminated by a tall flickering candle. Below her, crisp tatami borders anchor the lower edge of the vertical space. Amber flame light contrasts with cool midnight darkness in a calm vertical composition with shallow depth of field.",
     "nsfwTokens": [
       "white tank top",
       "one-shoulder",
@@ -80,37 +83,46 @@
     "nsfwProse": "She wears a minimalist martial loungewear set of a seamless pure-white modal one-shoulder tank top paired with asymmetrical single-legged stretch lounge pants.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a long lacquered scabbard resting horizontally on tatami",
+        "caption": "dark timber ceiling beams above a shadowed plaster wall",
         "bbox": [
-          0.72,
-          0.08,
-          0.9,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "moonlit translucent shoji paper screens",
+        "caption": "hanging calligraphy scroll inside a recessed wooden alcove",
         "bbox": [
-          0.04,
-          0.02,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "tall iron floor candleholder with a warm flickering taper",
+        "bbox": [
           0.66,
-          0.24
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "a brass candle stand and ceramic oil bottle on a tray",
+        "caption": "woven rush tatami floor mats with dark cloth borders",
         "bbox": [
-          0.46,
-          0.72,
-          0.74,
-          0.94
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

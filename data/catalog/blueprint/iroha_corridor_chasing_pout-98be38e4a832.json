@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_corridor_chasing_pout",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 363,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "iroha_corridor_chasing_pout",
     "title": "一色彩羽 · 黄昏走廊窗台的俏皮小憩",
@@ -12,11 +12,11 @@
     "characterId": "isshiki_iroha",
     "outfitId": "official_sobu_uniform",
     "description": "放学后夕阳染金的高中教学楼走廊里，她抱紧学生会文件夹倚靠在窗台边喘息，鼓着腮帮侧首望向窗外晚霞。",
-    "location": "总武高中教学楼黄昏走廊",
-    "action": "抱紧学生会文件夹倚在黄昏走廊窗台边喘息，鼓着腮帮望向窗外晚霞",
+    "location": "高中教学楼黄昏夕阳走廊",
+    "action": "双臂稳抱学生会文件夹倚在黄昏走廊窗台边喘息，鼓着腮帮望向窗外晚霞",
     "timeOfDay": "放学后夕阳",
     "lighting": "低角度橙红夕阳穿透宽大推拉窗洒满磨砂地板，室内走廊背光处泛着柔和蓝紫影调",
-    "camera": "angled corridor three-quarter view, candid wide shot, depth of field",
+    "camera": "竖构图偏右主体构图，左侧展开通透晚霞长窗与走廊光影纵深，浅景深凸显俏皮神态",
     "mood": "鲜活、娇俏、放学后黄昏里的轻松小插曲",
     "sceneTags": [
       "hallway",
@@ -29,38 +29,41 @@
       "sunset",
       "golden_hour"
     ],
-    "promptProse": "She leans slightly out of breath against the wooden windowsill of a quiet high-school hallway, hugging blue council folders close with puffed cheeks while gazing sideways at the sunset sky. The sliding aluminum window sits cracked open beside a printed flyer pinned to the bulletin board and a small pen near the sill. Stray paper sheets slip crooked inside the folder while faint scuff lines mark the waxed linoleum near her feet. On the left, sunlit glass windows throw bright angled trapezoids across the empty floor; on the right, sliding classroom doors line up beside locker cabinets; in the background, a glowing stairwell window fades into amber dusk. Rich orange-gold sunset cuts against cool lavender corridor shadows as breeze flutters pinned papers, framed from an angled three-quarter wide shot with soft depth of field.",
+    "promptProse": "Leaning breathlessly against a wide sunlit wooden windowsill, she hugs a thick hardbound council folder tightly against her torso with both arms, puffing her cheeks in a playful pout while gazing off-camera toward glowing sunset clouds. Above her, recessed pale acoustic corridor ceiling panels hold sleek fluorescent fixtures tinted amber by dusk reflection. Along the left side, tall sliding aluminum glass windows frame vibrant apricot evening skies above a polished warm radiator grille below. Beneath her, glossy waxed hallway floorboards stretch forward reflecting long golden diagonal window shadows. Warm fiery amber sunset rays meet cool shaded slate tones along the inner classroom wall in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning on windowsill",
-      "looking sideways out window",
-      "puffed cheeks pout",
-      "hugging blue folders",
-      "high school corridor",
-      "waxed linoleum floor",
-      "sliding glass windows",
-      "wooden windowsill",
-      "printed bulletin flyer",
-      "plastic ballpoint pen",
-      "crooked paper edges",
-      "near her feet",
-      "wooden classroom doors",
-      "hallway locker cabinets",
-      "distant stairwell glow",
-      "orange-gold sunset light",
-      "angled sunlight trapezoids",
-      "cool lavender shadows",
-      "fluttering paper edge",
-      "evening breeze",
-      "after-school quiet",
-      "angled corridor view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "leaning",
+      "windowsill",
+      "hugging folder",
+      "pouting cheeks",
+      "catching breath",
+      "playful expression",
+      "off-camera gaze",
+      "school hallway",
+      "after school sunset",
+      "sliding glass window",
+      "apricot sky",
+      "ceiling panels",
+      "metal radiator",
+      "waxed floor",
+      "long shadows",
+      "warm amber rays",
+      "cool slate shade",
+      "warm-cool contrast",
+      "golden hour",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
       "photo background",
-      "playful candid moment"
+      "natural grain",
+      "nostalgic mood",
+      "glossy reflection"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,39 +72,48 @@
       "daily",
       "school"
     ],
-    "animaCaption": "She leans against a sunny school corridor windowsill, hugging a stack of blue folders tightly with slightly puffed cheeks as she looks sideways out at the evening sky. An open sliding window, a pinned bulletin flyer, and a small white pen rest close along the ledge. Slightly crooked paper corners peek from the folder while bright waxed floor scuffs appear near her feet. Tall sunset windows stretch down the left wall, wooden classroom doors line the right, and a bright stairwell glows in the distance. Warm orange dusk contrasts cool lavender shadows as breeze lifts the flyer edge in an angled wide shot.",
+    "animaCaption": "Placed slightly right in a glowing vertical frame, she leans softly against a school corridor windowsill hugging a thick folder with both arms, pouting playfully as she looks off-camera into sunset clouds. Overhead run recessed pale ceiling panels brushed with warm evening light. To the left stretch tall glass corridor windows above a metal radiator, over glossy waxed floorboards reflecting long golden dusk shadows below. Warm amber rays contrast smoothly against cool inner corridor tones under shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
+      0.19,
+      0.3,
       0.87,
-      0.6
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open sliding glass windows glowing with orange sunset light",
+        "caption": "pale recessed school corridor ceiling panels reflecting dusk light",
         "bbox": [
-          0.08,
-          0.04,
-          0.62,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall aluminum-framed hallway glass window filled with sunset clouds",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "a cork bulletin board holding small school flyers",
+        "caption": "warm painted metal wall radiator grille beneath windowsill",
         "bbox": [
-          0.22,
-          0.72,
-          0.56,
-          0.9
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "a blue plastic council folder tucked near the windowsill",
+        "caption": "glossy waxed school hallway wood flooring with dusk reflections",
         "bbox": [
-          0.54,
-          0.58,
-          0.74,
-          0.72
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_maid_cafe_parfait_delivery",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1896,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alice_maid_cafe_parfait_delivery",
     "characterId": "alice_nikke",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Tall layered glass strawberry parfait topped with whipped cream beside a wooden tray and hot cocoa on the counter.",
+        "caption": "Tall layered glass strawberry parfait topped with whipped cream beside a wooden tray.",
         "bbox": [
           0.46,
           0.16,
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "Illuminated glass café pastry display case stocked with frosted cupcakes and colorful macarons on the left.",
+        "caption": "Illuminated glass café pastry display case stocked with frosted cupcakes.",
         "bbox": [
           0.14,
           0.02,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "Powdered sugar shaker, pastry piping bag, and clipped paper order slip resting casually on the counter.",
+        "caption": "Powdered sugar shaker on the counter.",
         "bbox": [
           0.68,
           0.02,

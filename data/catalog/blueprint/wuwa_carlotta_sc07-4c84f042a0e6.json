@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc07",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3207,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于白纱落地窗畔的床沿，单手轻扶膝头侧目望向晨光花园",
     "adult": false,
-    "animaCaption": "She sits along the edge of a carved ivory bed with one hand resting lightly on her knee, gazing sideways out the tall sheer-curtained window. A gilded side table holds a porcelain teacup and a crystal vase of white roses beside a folded soft blanket. A brass saucer, a tiny hairpin on a linen cloth, and fallen petals rest along the marble edge. Tall sunlit windows anchor the left wall, while ornate wall moldings and a framed mirror fill the right background. Warm pale gold morning light balances cool shaded corners as curtains sway in a slightly elevated candid wide shot.",
-    "camera": "略高角度四分之三侧拍，柔焦晨光宽景",
+    "animaCaption": "She rests politely upon the edge of a pale sunlit bed near grand glass doors, placing one hand smoothly upon her knee while gazing sideways out toward morning gardens. Tall sheer white curtains glow softly with radiant daylight high above her. Sunlit greenery and clean folded linen frame the quiet right edge gracefully. Crisp golden morning warmth contrasts airy cool shadows in a peaceful vertical composition featuring softly blurred estate depth. Polished parquet flooring gleams gently across the calm manor bedroom.",
+    "camera": "vertical morning manor bedroom angle glancing softly through sheer white window panes toward sunlit garden",
     "category": "索拉里斯私密",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
@@ -29,40 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "ivory_silk_robe_r15",
-    "promptProse": "She sits gracefully along the edge of a carved ivory bed beside tall sheer curtains with one palm resting lightly on her knee, looking sideways out toward the sunlit garden. A gilded side table holds a delicate porcelain teacup and a crystal vase filled with pale white roses beside a folded soft blanket. A tiny brass saucer, a stray pearl hairpin resting on a linen cloth, and scattered rose petals clutter the marble floor corner. Tall floor-to-ceiling windows flood the left wall with morning lawn light, while molded plaster panels and an ornate mirror anchor the right background. Radiant pale gold daylight contrasts softly with cool champagne shadows as sheer drapery drifts gently in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits poised along the crisp white bed edge beside tall floor-to-ceiling glass doors, resting one hand gently atop her knee while turning sideways calmly toward sunlit manor gardens. High above, billowy sheer white drapes diffuse bright golden morning sunbeams smoothly across pale high walls. To her right, lush trimmed green garden hedges sparkle brightly outside clear spotless glass panes. Along the bottom edge, warm honey-toned herringbone parquet floorboards catch soft bright rectangles of morning daylight. Warm crisp ivory sunrise balances cool muted garden greens in a serene vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on bed edge",
+      "1girl",
+      "solo",
+      "sitting",
       "hand on knee",
-      "looking out window",
-      "off-camera gaze",
-      "estate master bedroom",
-      "carved ivory bed",
-      "sheer white curtains",
-      "floor-to-ceiling window",
-      "gilded side table",
-      "porcelain teacup",
-      "crystal vase",
-      "white roses",
-      "folded soft blanket",
-      "brass saucer",
-      "linen cloth",
-      "rose petals",
-      "marble floor",
-      "plaster moldings",
-      "ornate mirror",
-      "sunlit garden view",
-      "pale gold sunlight",
-      "champagne shadows",
-      "swaying drapery",
-      "serene elegance",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft morning haze",
-      "refined interior"
+      "looking away",
+      "calm expression",
+      "manor bedroom",
+      "sheer curtains",
+      "tall window",
+      "morning garden",
+      "white bedding",
+      "herringbone floor",
+      "sunbeam",
+      "bright daylight",
+      "warm ivory light",
+      "cool green shade",
+      "refined estate",
+      "quiet morning",
+      "airy atmosphere",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "serene mood",
+      "crisp sunlight",
+      "soft folds",
+      "peaceful waking",
+      "wood grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting on bed",
@@ -80,37 +80,46 @@
     "timeOfDay": "清晨",
     "title": "珂莱塔 · 庄园主卧落地窗前的清晨光影",
     "mossCharacterBox": [
-      0.17,
-      0.28,
-      0.89,
-      0.67
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall sheer-curtained window overlooking sunlit estate garden",
+        "caption": "tall floor-to-ceiling sheer white curtains diffusing bright crisp morning sun",
         "bbox": [
-          0.05,
-          0.02,
-          0.78,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "gilded side table with porcelain teacup and white rose vase",
+        "caption": "sunlit manor garden hedge glowing gently beyond spotless glass panes",
         "bbox": [
-          0.54,
-          0.69,
-          0.94,
-          0.95
-        ]
-      },
-      {
-        "caption": "ornate wall mirror mounted against molded right background",
-        "bbox": [
-          0.06,
+          0.21,
           0.72,
-          0.48,
-          0.96
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "delicate pale linen bedding folded cleanly along tall mattress border",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished honey herringbone parquet flooring catching bright dawn streaks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

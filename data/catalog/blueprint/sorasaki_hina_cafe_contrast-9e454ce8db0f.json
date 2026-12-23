@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_cafe_contrast",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 848,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "小口品尝草莓芭菲，并用勺子把最甜的草莓递给你；背部的小翅膀开心拍打",
+    "action": "安静坐在软垫窗边卡座里，双手轻握银色小勺稳稳停在草莓芭菲杯沿，微微偏头露出安心浅笑",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "close two-shot, shallow depth of field",
+    "camera": "横向宽幅平视构图，人物居右留白左侧精致甜品桌面与午后街窗光影，浅景深虚化",
     "category": "风纪日常",
     "characterId": "sorasaki_hina",
     "compositionIntent": "group",
@@ -21,26 +21,46 @@
     "id": "sorasaki_hina_cafe_contrast",
     "kreaStyleHint": "",
     "lighting": "咖啡店暖光",
-    "location": "街角咖啡店",
+    "location": "街角安静咖啡甜品店窗边卡座",
     "mood": "反差可爱",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_black",
-    "promptProse": "In the cafe booth, Hina holds out a spoon with a strawberry to the teacher seated across from her. Her silver-purple hair and small raised wings catch the warm light. The teacher's cropped black hair and sand-colored knit overshirt remain visible in the near profile while the cafe beyond the booth falls softly out of focus.",
+    "promptProse": "She sits comfortably inside the cushioned corner booth by the sunny window, steadying a slender silver spoon gently beside a tall glass strawberry parfait resting flat on the marble tabletop as she smiles shyly off to the side. Layers of chilled cream, fresh halved berries, and pale golden biscuit crumbs gleam brightly under natural afternoon light. Smooth bistro woodwork and brass napkin dispensers flank the clean tabletop next to a delicate ceramic espresso saucer. Through the wide glass window behind her, leafy avenue shadows drift calmly over quiet sunlit sidewalk cobbles. Warm honeyed interior cafe light contrasts smoothly against cool cerulean window reflections in this candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "wings",
-      "strawberry parfait",
-      "cafe",
-      "close-up",
+      "solo",
+      "sitting",
+      "cafe booth",
       "holding spoon",
-      "offering strawberry",
-      "raised wings",
-      "warm lighting"
+      "strawberry parfait",
+      "looking away",
+      "gentle smile",
+      "afternoon",
+      "cozy cafe",
+      "marble tabletop",
+      "silver spoon",
+      "espresso saucer",
+      "window pane",
+      "sunlit sidewalk",
+      "leafy shadows",
+      "bistro wood",
+      "warm indoor light",
+      "cool sky reflection",
+      "warm-cool contrast",
+      "sweet moment",
+      "quiet cafe",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "cafe",
@@ -55,7 +75,42 @@
       "two_shot"
     ],
     "timeOfDay": "午后",
-    "title": "空崎日奈 · 甜品店里的私语",
-    "animaCaption": "Silver-haired Hina leans over the parfait and offers a strawberry on her spoon. Across the table, the teacher with cropped black hair and a sand-colored knit overshirt turns toward it in profile."
+    "title": "空崎日奈 · 甜品店里的午后私语",
+    "animaCaption": "She sits peacefully in the cushioned cafe window booth, resting one hand gently around a slender silver spoon beside a tall glass strawberry parfait placed squarely on the marble table while smiling softly sideways. Bright afternoon sun illuminates glistening crimson berries and delicate layers inside the chilled glass cup. Warm bistro wood paneling and quiet sunlit sidewalk trees recede gently past the wide corner window. Warm cafe amber ambiance balances freshly against cool blue window highlights, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass strawberry parfait dessert",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "small slender silver dessert spoon",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "warm sunlit cafe window pane",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

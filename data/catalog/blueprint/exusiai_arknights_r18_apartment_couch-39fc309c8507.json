@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_apartment_couch",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 632,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "陷坐在舒适布艺沙发上，手托热气腾腾的苹果派，光环光翼泛柔金辉，元气爽朗含笑直视观众",
+    "action": "舒舒服服陷坐在柔软布艺沙发中央，双手稳稳托着盛有热腾腾苹果派的白瓷小盘，开朗满足地侧首望向窗边暖光笑出声来",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "warm slightly high three-quarter sofa-side angle looking down over glowing halo, off-shoulder unbuttoned shirt, and playful wink, cowboy shot",
+    "camera": "竖幅轻松贴近构图，室内暖橙落地灯与窗外清冽城市蓝暮对照，浅景深虚化",
     "category": "成人",
     "characterId": "exusiai_arknights",
     "description": "龙门安全屋温暖明亮的小客厅里，烤箱里刚出炉的苹果派香气四溢。能天使整个人陷在松软的布艺沙发里，黑色战术短裤衬托出修长匀称的白皙双腿。头顶的光环与背后的纯白光翼散发着如蜜糖般的柔和金光，将整个房间照得暖洋洋的。她单手托着一块金黄焦香的苹果派，另一手朝你招了招，红发晃动，爽朗元气的眼眸笑成了两弯月牙——「喂，指挥官！热腾腾的刚烤好哦！快坐过来分你一半，迟了可就被我吃光啦！」",
     "id": "exusiai_arknights_r18_apartment_couch",
     "kreaStyleHint": "",
     "lighting": "头顶天使光环暖金辉光与客厅暖黄吊灯",
-    "location": "龙门公寓",
+    "location": "温馨明亮的公寓布艺长沙发旁",
     "mood": "充满阳光活力的温馨治愈",
     "negativeTokens": [
       "from behind",
@@ -27,31 +27,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_white_lounge_shirt",
-    "promptProse": "Captured from a cozy slightly high three-quarter perspective beside the warm apartment sofa, Exusiai lounges against cushions in an unbuttoned white shirt slipping off one shoulder to reveal delicate collarbone, cleavage, and bare thighs, offering apple pie with a playful upward wink.",
+    "promptProse": "She sinks happily into the soft upholstered cushions, cradling a white ceramic plate holding a fresh golden apple pie slice steadily between both hands while glancing playfully off-frame with a lively grin. Overhead, a warm glowing ceiling bulb casts cozy amber light across smooth cream plaster walls. At the lower left, a small wooden coaster holds a chilled glass soda bottle catching crisp blue evening window reflections. At the lower right, a plump heather-grey sofa cushion curves softly amidst faint drifting warmth from the pie. Golden indoor lamplight balances refreshing slate-blue twilight air sweeping across the apartment, framed vertically with candid shallow depth of field.",
     "promptTokens": [
-      "Exusiai Arknights",
-      "halo",
-      "glowing wings",
-      "unbuttoned white shirt",
-      "off-shoulder",
-      "bare shoulder",
-      "delicate collarbone",
-      "cleavage",
-      "black boy shorts",
-      "bare thighs",
-      "sitting on sofa",
-      "leaning on couch cushions",
-      "holding apple pie",
-      "playful wink",
-      "looking up",
-      "warm apartment lighting",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "relaxed pose",
+      "lively grin",
+      "off-frame gaze",
+      "ceramic plate",
+      "apple pie",
+      "fabric sofa",
+      "pendant bulb",
+      "wooden coaster",
+      "soda bottle",
+      "grey cushion",
+      "cozy apartment",
+      "evening",
+      "warm amber glow",
+      "slate blue twilight",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "cheerful mood",
+      "comfort food",
+      "soft textures",
+      "homey atmosphere",
+      "natural smile",
+      "gentle light",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "apartment",
@@ -67,9 +77,44 @@
     ],
     "timeOfDay": "夜晚",
     "title": "能天使 · 公寓沙发的苹果派私享",
-    "animaCaption": "Captured from a cozy slightly high three-quarter angle beside the warm apartment sofa, Exusiai lounges in her unbuttoned off-shoulder white shirt and black boy shorts revealing collarbone and bare thighs as she offers apple pie with a playful wink beneath her glowing halo.",
+    "animaCaption": "She sinks comfortably into a soft fabric couch at home in the evening, steadying a white ceramic plate with a fresh golden slice of apple pie in both hands while laughing warmly toward off-frame light. Overhead, a warm ceiling bulb casts gentle amber tones. Below left, a glass soda bottle rests on a wooden coaster; below right, soft grey cushions catch cool blue twilight. Cozy warmth balances evening slate shadows in vertical candid framing with shallow depth of field.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm pendant ceiling bulb casting cozy amber",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small wooden coaster supporting cold glass bottle",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush heather grey sofa cushion glowing softly",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

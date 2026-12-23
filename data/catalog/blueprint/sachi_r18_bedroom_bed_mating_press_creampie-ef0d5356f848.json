@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "sachi_r18_bedroom_bed_mating_press_creampie",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1198,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sachi_r18_bedroom_bed_mating_press_creampie",
-    "title": "小岭幸 · 纯白床榻半透白丝绸吊带与纯真顺从深层自抚",
+    "title": "小岭幸 · 纯白床榻深夜静思",
     "category": "深层欢愉",
     "characterId": "komine_sachi",
     "outfitId": "white_silk_camisole",
@@ -15,11 +15,11 @@
       "intimate_embrace"
     ],
     "description": "宿舍纯白柔软的大床被褥中，脱去女仆装的幸身上罩着一袭薄如蝉翼的半透明纯白真丝吊带睡裙（sheer camisole）。几近透明的轻薄丝绸若隐若现地包裹着她白皙娇柔的身段，高耸饱满的丰腴双峰与粉嫩乳晕在微透白纱下隐约可见。她侧卧蜷缩在纯白床单上，修长柔嫩的美腿轻轻叠合，粉色发辫散落枕间。幸一只手温柔托抚着自己的软肉，另一只小手在薄纱下摆深处做着极度深情舒缓的自我抚慰，眼角滑落纯真而感动的幸福清泪，深情地将脸颊贴在松软枕间微笑呢喃——「幸能够活着……能够成为主人的所有物……就是幸这辈子最大的幸福……哈啊……」",
-    "location": "宿舍纯白双人床洁白被褥正中央",
-    "action": "侧卧大床半透白真丝吊带若隐若现，双手托胸与探入下身深层自抚，双眸含泪顺从微笑娇喘",
+    "location": "宿舍安静的纯白双人床中央",
+    "action": "屈膝靠坐在叠好的白枕旁，双手抱住一只柔软抱枕，侧首望向微凉窗光。",
     "timeOfDay": "深夜",
     "lighting": "床头柔和暖白壁灯洒在纯白床单与半透明白纱轻裹雪肌上的纯洁浪漫光晕",
-    "camera": "from side, wide shot",
+    "camera": "竖幅居中构图，上方浅色吊顶与底部床尾细节呼应，浅景深虚化远景。",
     "mood": "极乐沉沦",
     "sceneTags": [
       "bedroom",
@@ -36,25 +36,41 @@
       "teary_eyes",
       "heavy_blush"
     ],
-    "promptProse": "Curled gently on her side across the soft white sheets of her dorm bed at night, Sachi wears only a sheer white lace-frilled silk camisole that clings delicately over her bare breasts and slender figure. With her bare legs tucked close together and her cheek pressed to the pillow, she cups her chest with one hand while sliding her other hand beneath the translucent hem to touch herself, smiling through happy, devoted tears. Warm bedside wall lamplight bathes the white bedding in a tender glow.",
+    "promptProse": "She curls sideways against stacked white pillows on a quiet bed, both arms cradling a soft throw cushion against her midsection as she turns her head off to the side toward the window. High above the headboard, a pleated linen valance hangs smoothly across the pale plaster wall, filtering faint midnight street glow. Down at the lower left, a matte ceramic mug sits on a compact oak stool beside the crisp mattress corner. Along the lower right, a neatly folded cream cotton quilt rests across the wooden bed frame with subtle woven grain. Soft warm bedside radiance meets cool moonlit blue across the room in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
+      "1girl",
+      "solo",
+      "sitting",
       "curled up",
-      "hand on own breast",
-      "teary eyes",
-      "heavy blush",
-      "gentle smile",
-      "bed",
-      "white sheets",
-      "pillow",
+      "hugging pillow",
+      "looking away",
+      "looking to the side",
+      "off-camera gaze",
+      "serene expression",
       "bedroom",
-      "warm lighting",
-      "from side",
-      "wide shot"
+      "white bed",
+      "pillows",
+      "late night",
+      "dorm room",
+      "linen curtain",
+      "ceramic mug",
+      "oak stool",
+      "cotton quilt",
+      "headboard",
+      "warm bedside light",
+      "cool moonlight",
+      "warm cool contrast",
+      "soft shadows",
+      "quiet mood",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_passionate_love",
@@ -70,7 +86,42 @@
       "masturbation"
     ],
     "nsfwProse": "She wears a gossamer sheer white frilled silk camisole clinging transparently over her breasts and nipples as she curls her bare legs and masturbates beneath the hem.",
-    "animaCaption": "Curled on her side across the white dorm bed in a sheer white frilled camisole, Sachi cups her breast with one hand and masturbates beneath the translucent hem with the other. Warm bedside lamplight illuminates her tearful, devoted smile and bare curled legs.",
-    "compositionIntent": "single"
+    "animaCaption": "She rests curled sideways on a clean white bed, hugging a soft cushion with both arms while glancing calmly toward an off-camera window. Soft linen drapery runs along the upper wall above the headboard. Below her, a pale ceramic mug sits on a small oak stool beside a neatly folded cream quilt at the foot of the bed. Gentle warm lamp glow contrasts with cool midnight window light. Vertical candid framing with shallow depth of field and blurred background texture.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft pleated linen ceiling curtain above the headboard",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic bedside mug resting on a pale oak stool",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded cream cotton quilt edge along the bed foot",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

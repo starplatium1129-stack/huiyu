@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_r18_creampie_apotheosis",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1023,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "安静蜷坐于半透明光带交织的纯白平面上，一手轻按心口位置，另一手轻触漂浮的微光丝缕，垂眸凝思",
     "adult": true,
     "adultArtistHint": "@urushihara satoshi",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "wide serene side-angle composition capturing the boundless luminous chamber and delicate drifting ribbons of light，宽画幅",
+    "camera": "竖幅空灵人像构图，略微俯拍的温柔侧角，借通透白光与漂浮光带层次勾勒梦幻浅景深。",
     "category": "私密情欲",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -29,36 +29,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests seated in quiet stillness on a mirrored expanse of pure white light within a vast, dreamlike sanctuary. Translucent luminous bands drift slowly around her, brushing softly across the open plane like weightless silk currents. One hand rests gently over the center of her collarbone while her fingertips graze a passing filament of pale blue luminescence, her gaze lowered peacefully off-camera. Soft diffused radiance emanates from the horizonless backdrop, wrapping every contour in cool alabaster and pearlescent highlights. Tiny floating motes of starlight suspend motionless in the hushed air, reinforcing a tranquil, ethereal sense of solitude.",
+    "promptProse": "She sits curled serenely atop a seamless translucent white plane, one hand resting gently over the center of her chest while her other fingertips softly brush a floating band of pure pale light, eyes lowered off-camera in quiet contemplation. High across the upper frame, sweeping translucent white light bands drift weightlessly through an endless luminous expanse of serene daylight air. Tiny iridescent dust motes float motionless in hushed symmetry around her calm tranquil silhouette. Near the lower corners, delicate pearlescent sparkles hover smoothly above the mirror-like floor to the left while a curving stream of light shimmers faintly in pale cyan on the right. Pure warm ivory brilliance balances delicate cool cyan shadow contours, captured from a candid slightly high vertical angle with shallow depth of field.",
     "promptTokens": [
-      "ethereal white sanctuary",
-      "horizonless light space",
-      "seated calm pose",
-      "reflective white plane",
-      "translucent light bands",
-      "pale blue luminescence",
-      "hand near collarbone",
-      "fingers touching light",
-      "downward off-camera gaze",
-      "serene tranquil expression",
-      "floating light motes",
-      "pearlescent glow",
-      "soft diffused radiance",
-      "cool alabaster tones",
-      "minimalist dreamscape",
-      "wide side composition",
-      "weightless atmosphere",
-      "delicate light filaments",
-      "hushed solitude",
-      "mirror surface reflection",
-      "subtle cyan rimlight",
-      "celestial calm mood",
-      "abstract luminous chamber",
-      "airy negative space",
-      "gentle ethereal haze",
-      "crystalline silence"
+      "1girl",
+      "solo",
+      "sitting",
+      "curled up",
+      "looking down",
+      "off-camera gaze",
+      "hand on chest",
+      "touching light",
+      "white expanse",
+      "light ribbons",
+      "translucent beams",
+      "pearl dust motes",
+      "glassy plane",
+      "cyan shimmer",
+      "ethereal space",
+      "quiet contemplation",
+      "pure ivory light",
+      "cool pale cyan",
+      "slightly high angle",
+      "candid realism",
+      "portrait framing",
+      "minimalist dream",
+      "soft bloom",
+      "luminous glow",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "white_void",
@@ -73,39 +76,39 @@
     ],
     "timeOfDay": "白天",
     "title": "绫波丽 · 纯白圣境中的光带静谧",
-    "animaCaption": "Within an expansive white ethereal sanctuary, she sits calmly on a reflective floor composed of soft diffused light. Translucent pale-blue light bands arc gently around her form, drifting slowly across the quiet horizonless space. One hand rests tenderly near her heart while the other traces a floating luminous filament beside her knee. Her serene, contemplative gaze turns slightly downward and away into the pale luminous distance. Weightless floating light motes and pearlescent glows fill the minimalist atmosphere with hushed intimacy and stillness.",
+    "animaCaption": "In an ethereal vertical composition, she sits quietly curled upon a seamless white luminous surface, one hand resting gently at her chest while her other fingers softly trace a drifting band of pure light with lowered eyes off-camera. Translucent white light bands weave gracefully across the bright upper expanse filled with tiny suspended dust motes. Below, glowing pearlescent flecks float lightly over the glassy floor beside a soft stream tinted with pale cyan shimmer. Radiant warm ivory brightness harmonizes peacefully with cool pale-blue reflections through a candid slightly high angle and dreamy shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "sweeping translucent band of pale blue luminescence",
+        "caption": "luminous translucent white light ribbons drifting gently through bright air",
         "bbox": [
-          0.14,
-          0.06,
-          0.78,
-          0.42
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "reflective pure white mirror plane beneath her",
+        "caption": "drifting pearl dust motes suspended calmly over glassy plane",
         "bbox": [
-          0.68,
-          0.02,
+          0.83,
+          0.03,
           0.99,
-          0.98
+          0.48
         ]
       },
       {
-        "caption": "cluster of floating starlight motes drifting upward",
+        "caption": "soft curving silk-like beam reflecting pale cyan edge shimmer",
         "bbox": [
-          0.08,
-          0.62,
-          0.6,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

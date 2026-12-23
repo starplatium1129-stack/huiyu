@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_report_reward",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2841,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "zeta_shadow_r18_report_reward",
     "characterId": "zeta_shadow",
@@ -80,28 +80,28 @@
       {
         "caption": "tall high-backed carved stone chair in warm glow",
         "bbox": [
-          0.18,
-          0.28,
-          0.88,
-          0.72
+          0.24,
+          0.01,
+          0.6,
+          0.34
         ]
       },
       {
-        "caption": "iron brazier glowing with flickering flames and embers",
+        "caption": "iron brazier glowing with flickering flames",
         "bbox": [
-          0.42,
-          0.04,
-          0.86,
-          0.24
+          0.62,
+          0.01,
+          0.97,
+          0.34
         ]
       },
       {
         "caption": "towering shadowed gothic stone column receding behind",
         "bbox": [
-          0.02,
-          0.74,
-          0.76,
-          0.96
+          0.24,
+          0.66,
+          0.6,
+          0.99
         ]
       }
     ]

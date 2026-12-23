@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_kitchen_tamagoyaki_tasting",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2286,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nanami_kitchen_tamagoyaki_tasting",
     "characterId": "aoyama_nanami",
@@ -12,43 +12,45 @@
     "title": "青山七海 · 灶台旁的厚蛋烧试味",
     "category": "现代日常",
     "description": "午后暖阳照进温馨的宿舍厨房，她靠坐在灶台旁的高凳上，手握木筷夹起一块刚煎好的金黄厚蛋烧，低头轻吹热气。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "温馨热闹的合租宿舍厨房",
     "action": "坐在厨房岛台高凳上，手持竹筷夹起一片温热厚蛋烧轻吹散热，低头满含期待地端详色泽",
     "timeOfDay": "afternoon",
     "lighting": "窗外斜射午后日光与炉灶上方的暖黄小灯交叠，泛出温润食物光泽",
-    "camera": "沿灶台斜侧广角拍摄，前景餐具轻微虚化增强临场感",
+    "camera": "vertical cozy kitchen framing angled along sunlit counter and neatly blurred ceramic dishware",
     "mood": "家常温暖、认真用心、烟火气息",
-    "promptProse": "She perches casually on a high wooden stool beside the sunlit stove counter, looking down with gentle concentration as bamboo chopsticks lift a warm golden slice of rolled omelet into rising steam. A rectangular cast-iron pan, a ceramic serving plate, and a tiny wooden soy dish rest on the tiled counter directly ahead of her. Cracked eggshells in a bowl, a damp folded linen cloth, and scattered scallion flecks clutter the wooden cutting board edge. Hanging copper pots gleam along the left brick wall, an open spice rack fills the right corner, and a sunlit kitchen window opens onto leafy courtyard trees in the background. Warm afternoon sun meets soft stove-lamp highlights across stainless surfaces as pale steam curls upward, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits perched comfortably on a wooden kitchen counter stool, lifting a warm golden slice of rolled omelet with bamboo chopsticks while tilting her head happily downward to blow gently across delicate steam. Above her, clean white tiled kitchen walls gleam gently beneath hanging wooden utensils lined along a neat rail. To her left, a rectangular omelet pan cools quietly beside a small ceramic plate piled with sliced golden egg pieces. Along the bottom edge, smooth pale wood countertop surfaces mirror crisp warm morning window rays. Warm buttery sunrise light offsets cool tiled morning shadows in a cheerful vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
-      "looking down",
+      "1girl",
+      "solo",
+      "sitting",
       "bamboo chopsticks",
+      "blowing steam",
+      "happy anticipation",
+      "looking down",
       "rolled omelet",
-      "rising steam",
-      "cast-iron pan",
+      "tamagoyaki",
+      "dorm kitchen",
+      "wooden counter",
+      "white tiles",
+      "hanging utensils",
+      "omelet pan",
       "ceramic plate",
-      "soy dish",
-      "cutting board",
-      "folded linen cloth",
-      "eggshell bowl",
-      "green onion flecks",
-      "hanging copper pots",
-      "spice rack",
-      "tiled countertop",
-      "kitchen window",
-      "courtyard greenery",
-      "warm afternoon light",
-      "stove lamp glow",
-      "soft highlights",
-      "cozy kitchen",
-      "wood and steel textures",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "kitchen stool",
+      "morning sunlight",
+      "warm golden light",
+      "cool tile shadow",
+      "cozy cooking",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "homey atmosphere",
-      "culinary detail"
+      "soft focus",
+      "breakfast mood",
+      "cheerful warmth",
+      "homey feel",
+      "crisp focus"
     ],
     "negativeTokens": [
       "kneeling",
@@ -57,44 +59,53 @@
       "2girls",
       "clone"
     ],
-    "animaCaption": "She sits on a tall wooden stool by a cozy kitchen stove, gazing down attentively while bamboo chopsticks lift a golden slice of rolled omelet. A rectangular iron pan, a white ceramic plate, and a small condiment dish sit across the tiled countertop. Eggshell halves, a damp folded linen cloth, and chopped green onion bits lie beside the cutting board. Hanging pots line the left backsplash, a crowded spice shelf borders the right, and a bright garden window glows behind. Warm window light blends with stove-lamp glow as thin steam drifts upward, captured in an elevated three-quarter wide shot.",
+    "animaCaption": "She sits happily on a tall kitchen stool, lifting a warm slice of rolled omelet with slim bamboo chopsticks while blowing gently downward in eager anticipation. White tiled walls and hanging wooden cooking spoons glow softly across the upper kitchen. A small rectangular frying pan and a ceramic dish of golden omelet pieces occupy the left counter edge. Warm morning sunshine balances cool tile shadows in a cozy vertical composition with smoothly blurred kitchen depth. Crisp morning light glints softly off glazed ceramic plates and clean white kitchen tiles.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "rectangular cast-iron pan resting on the stovetop",
+        "caption": "warm white kitchen tile backsplash beneath hanging wooden utensil hooks",
         "bbox": [
-          0.58,
-          0.14,
-          0.78,
-          0.36
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic plate with golden sliced rolled omelet",
+        "caption": "rectangular cast-iron omelet pan cooling quietly beside gas stove",
         "bbox": [
-          0.56,
-          0.62,
-          0.76,
-          0.84
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "wooden cutting board with chopped green onions",
+        "caption": "ceramic plate displaying golden sliced rolled omelet pieces",
         "bbox": [
-          0.72,
-          0.38,
-          0.9,
-          0.62
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "light wooden kitchen island countertop reflecting soft morning sun",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

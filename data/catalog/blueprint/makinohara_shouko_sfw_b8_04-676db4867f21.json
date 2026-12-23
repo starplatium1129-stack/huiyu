@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 55,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_04",
     "title": "七里滨礼堂门口的潮声花束",
@@ -82,28 +82,28 @@
       {
         "caption": "fresh bouquet of pale roses held gently",
         "bbox": [
-          0.38,
-          0.38,
-          0.56,
-          0.56
+          0.16,
+          0.01,
+          0.55,
+          0.34
         ]
       },
       {
-        "caption": "wicker basket and fallen petals on porch rail",
+        "caption": "wicker basket on porch rail",
         "bbox": [
-          0.64,
-          0.08,
-          0.88,
-          0.28
+          0.57,
+          0.01,
+          0.97,
+          0.34
         ]
       },
       {
         "caption": "golden ocean horizon beneath soft dusk clouds",
         "bbox": [
-          0.18,
+          0.16,
           0.66,
-          0.64,
-          0.98
+          0.55,
+          0.99
         ]
       }
     ]

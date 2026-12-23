@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_flowers_backstage",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2436,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mitsukasa_ayase_flowers_backstage",
     "characterId": "mitsukasa_ayase",
@@ -13,44 +13,46 @@
     "category": "舞台间隙",
     "description": "傍晚演出的后台休息间灯火柔和，她安坐在梳妆台前低头细读花束里的贺卡，再小心将其收回包装纸内，神色温柔满足。",
     "location": "傍晚演出后台摆放花束的木桌前",
-    "action": "端坐在后台木桌前的折叠椅上，双手轻捏白色小卡片细致阅读后准备塞回花束包装纸中，目光低垂温和",
+    "action": "端坐在后台木桌前的折叠椅上，双手轻捏白色小卡片细致阅读后准备塞回花束包装纸中，目光低垂温和。",
     "timeOfDay": "evening",
     "lighting": "暖黄化妆灯泡围绕镜框亮起，柔和映亮鲜花花瓣、包装纸折痕与微暗房间",
-    "camera": "略高角度的四分之三侧面广角，前景化妆刷与花束层次自然舒展",
+    "camera": "竖构图略高角度四分之三斜侧，前景化妆刷与花束层次自然舒展",
     "mood": "安静、欣慰、舞台落幕后的真实柔软瞬间",
-    "promptProse": "She sits thoughtfully at the cluttered backstage table, gently slipping a small cream greeting card back into the crisp wrapping paper of a fresh bouquet while looking down with a quiet smile. A lush cluster of pink roses and baby's breath lies beside a lighted vanity mirror lined with round tungsten bulbs. Scattered hair combs, a stray lipstick tube, and a half-empty water bottle with a curled paper receipt crowd the table edge. On the left, heavy velvet curtain partitions separate the dressing corner from dim corridor light; on the right, coiled microphone cables and a small rolling case rest neatly beside painted concrete walls in the background. Warm mirror light casts golden halos across floating dust as tissue paper crinkles softly in a slightly elevated three-quarter candid wide shot with intimate depth of field.",
+    "promptProse": "She sits upright on a dark folding chair beside the backstage table, gently pinching a small white message card in both hands while looking down with warm quiet focus before tucking it into a bouquet. Overhead, painted cinderblock walls carry hanging acoustic curtains illuminated softly by warm backstage strip fixtures. Along the left side of the frame, layered blossoms wrapped in pale tissue paper rest beside an open ceramic jar holding tidy wooden brushes along the table rim. At the bottom edge, scuffed wooden floorboards reflect muted amber spill underneath the folding chair legs and stray tissue scraps. Warm tungsten tabletop light balances cool muted stage shadows, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting at table",
-      "tucking greeting card",
+      "1girl",
+      "solo",
+      "seated",
+      "folding chair",
+      "holding white card",
+      "reading message",
       "looking down",
-      "flower bouquet",
-      "pink roses",
-      "crisp wrapping paper",
-      "vanity mirror",
-      "round tungsten bulbs",
-      "hair combs",
-      "lipstick tube",
-      "water bottle",
-      "paper receipt",
-      "velvet curtain",
-      "coiled cables",
-      "rolling case",
-      "painted concrete wall",
-      "backstage room",
-      "warm golden light",
-      "bulb halos",
-      "soft shadows",
-      "floating dust",
-      "quiet relief",
-      "intimate mood",
+      "gentle expression",
+      "evening backstage",
+      "wooden table",
+      "wrapped floral bouquet",
+      "tissue paper",
+      "acoustic wall curtain",
+      "strip lighting",
+      "ceramic brush jar",
+      "wooden handles",
+      "scuffed floorboards",
+      "muted stage shadows",
+      "warm tungsten glow",
+      "quiet aftermath",
+      "vertical composition",
       "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural texture",
+      "soft bokeh",
+      "tender atmosphere",
+      "calm mood"
     ],
-    "animaCaption": "She sits at the backstage table, tucking a cream greeting card into the wrapping of a fresh bouquet while looking down softly. Pink roses and baby's breath rest beside a bulb-lit vanity mirror. Combs, a lipstick tube, and a water bottle clutter the table edge. Velvet partitions divide the left side, while coiled cables and a rolling case rest against concrete walls on the right. Warm bulb light gleams off crisp paper in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "recommendedSize": "1536x960",
+    "animaCaption": "Sitting neatly at a backstage timber table after an evening performance, she holds a small white card delicately with both hands as she reads beside a freshly wrapped bouquet. Dark acoustic curtains line the upper wall under soft warm backstage fixtures. To the left, pale floral petals and a jar of wooden brushes sit neatly on the edge of the scuffed table above dark floorboards. Warm amber lighting contrasts gently against cool backstage shadows in a slightly elevated vertical candid frame.",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -69,37 +71,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.15,
-      0.35,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "fresh bouquet of pink roses in crisp paper wrapping",
+        "caption": "dark backstage acoustic curtain under warm strip lights",
         "bbox": [
-          0.56,
-          0.14,
-          0.84,
-          0.38
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bulb-lit backstage vanity mirror on wooden table",
+        "caption": "freshly wrapped floral bouquet nestled in pale tissue",
         "bbox": [
-          0.08,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceramic jar holding upright wooden brushes on table",
+        "bbox": [
           0.66,
-          0.62,
-          0.94
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "coiled microphone cables beside rolling case",
+        "caption": "scuffed backstage wooden floorboards beneath folding chair",
         "bbox": [
-          0.7,
-          0.7,
-          0.92,
-          0.92
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

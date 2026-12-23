@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_parfait_finish",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1987,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_parfait_finish",
     "title": "墨染希 · 草莓芭菲的最后一步",
@@ -78,28 +78,28 @@
       {
         "caption": "a tall layered strawberry parfait goblet on a stainless counter",
         "bbox": [
-          0.46,
-          0.44,
-          0.78,
-          0.62
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "a shiny espresso machine and hanging ceramic mugs on the left counter",
+        "caption": "a shiny espresso machine on the left counter",
         "bbox": [
-          0.16,
-          0.04,
-          0.7,
-          0.3
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       },
       {
         "caption": "a chalkboard menu on the cafe wall above sunlit wooden tables",
         "bbox": [
-          0.12,
-          0.68,
-          0.56,
-          0.96
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       }
     ]

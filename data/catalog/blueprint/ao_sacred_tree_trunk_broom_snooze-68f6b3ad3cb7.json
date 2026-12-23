@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_tree_trunk_broom_snooze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2578,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ao_sacred_tree_trunk_broom_snooze",
     "title": "空门苍 · 御神木下的扫帚瞌睡",
@@ -64,28 +64,28 @@
       {
         "caption": "tall bamboo broom resting against tree trunk",
         "bbox": [
-          0.34,
           0.54,
+          0.66,
           0.84,
-          0.68
+          0.99
         ]
       },
       {
-        "caption": "stone lantern beside wooden dustpan and leaves",
+        "caption": "stone lantern beside wooden dustpan",
         "bbox": [
-          0.56,
-          0.72,
-          0.88,
-          0.9
+          0.22,
+          0.66,
+          0.52,
+          0.99
         ]
       },
       {
         "caption": "braided straw shimenawa rope around cedar bark",
         "bbox": [
-          0.1,
-          0.16,
-          0.24,
-          0.64
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

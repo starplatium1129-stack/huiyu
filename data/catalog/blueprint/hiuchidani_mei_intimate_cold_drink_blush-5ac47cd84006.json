@@ -1,49 +1,60 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_cold_drink_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2015,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "sport_track",
     "id": "hiuchidani_mei_intimate_cold_drink_blush",
-    "title": "火打谷爱衣 · 冰饮贴颊后的直球告白",
+    "title": "火打谷爱衣 · 冰饮贴颊后的心动夜风",
     "category": "私密温存",
     "description": "夜跑结束后无人的街心长椅旁，少年从背后将冰镇苏打水罐轻贴在爱衣发烫的脸颊上。爱衣发出一声可爱的惊呼，随后转过身抢过易拉罐，顺势拉近两人的距离。在夜风的吹拂下，她咬了咬牙，第一次毫无保留地说出了藏了整整一年的心意。",
-    "recommendedSize": "832x1216",
-    "location": "quiet night park bench",
-    "action": "在夜风的吹拂下，她咬了咬牙，第一次毫无保留地说出了藏了整整一年的心意",
+    "recommendedSize": "1024x1536",
+    "location": "安静公园树荫下的木质长椅上",
+    "action": "安静坐在晚风轻拂的公园长椅一端，双手稳稳握着冒冷气的冰镇铝罐贴近泛红面颊，微微仰首闭目深吸夜气，唇角带着腼腆笑意",
     "timeOfDay": "night",
     "lighting": "streetlamp casting soft golden pool of light",
-    "camera": "low angle, dutch angle, cowboy shot",
+    "camera": "竖幅贴近柔和构图，暖橘路灯与清凉深蓝夏夜树影对比，浅景深虚化",
     "mood": "浪漫温存",
-    "promptProse": "Resting beside a quiet park bench after an evening run, Hiuchidani Mei is shot from a bold low dutch angle under the warm amber streetlamp. Pressing a chilled soda can against her flushed tanned cheek, she leans in to tug the viewer closer by the collar with courageous devotion blazing in her green eyes.",
+    "promptProse": "She sits shyly on the wooden park bench, pressing a chilled glistening beverage can lightly against her warm flushed cheek while turning her tender smiling gaze gently sideways off-frame. Overhead, a warm glowing globe park lamp radiates soft golden circles through whispering dark green summer leaves. At the lower left, crisp water condensation beads brightly across smooth cool silver aluminum catching faint sky blue glints. At the lower right, weathered oak bench slats gleam quietly beneath cool evening breeze shadows. Golden streetlight warmth blends sweetly against crisp midnight blue park air, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "holding drink can",
+      "blushing",
+      "shy smile",
+      "off-frame gaze",
+      "park bench",
+      "globe park lamp",
+      "tree leaves",
+      "condensation droplets",
+      "oak slats",
+      "summer night",
+      "warm streetlight",
+      "navy night air",
+      "warm-cool contrast",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "romantic mood",
+      "quiet park",
+      "gentle breeze",
+      "soft glow",
+      "tender moment",
+      "fresh night",
+      "subtle bokeh",
+      "authentic",
       "1girl",
       "solo",
-      "short lavender hair",
-      "green eyes",
-      "tanned skin",
-      "tracksuit",
-      "sweat",
-      "holding can",
-      "can",
-      "reaching forward",
-      "streetlamp",
-      "night",
-      "park",
-      "park bench",
-      "blushing",
-      "intense look",
-      "warm ambient light",
-      "low angle",
-      "dutch angle",
-      "cowboy shot"
+      "portrait"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from an intense low dutch-angle cowboy shot beneath a glowing night park streetlamp, Mei presses a cold soda can to her flushed cheek and tugs forward boldly with blazing green eyes in her jogging tracksuit.",
+    "animaCaption": "She sits quietly on a wooden park bench on a warm night, pressing a cool beaded drink can lightly against her blushing cheek while smiling shyly sideways off-frame into the breeze. Overhead, a round park lamp glows warmly amidst dark tree leaves. Below left shines cool condensation droplets; below right, weathered oak bench slats absorb gentle golden light. Amber streetlight meets crisp navy night air in vertical candid framing with shallow depth of field and softly blurred background details.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -56,6 +67,41 @@
       "low_angle",
       "dutch_angle",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing park globe lamp amidst leaves",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "chilled silver beverage can beaded with droplets",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "weathered oak bench slats catching golden sheen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_clock_sync_at_home",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3938,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yarai_miu_clock_sync_at_home",
     "characterId": "yarai_miu",
@@ -16,42 +16,43 @@
     "action": "坐于客厅窗边木凳上微俯身托住复古木摆钟，一手稳扶钟壳一手转动钟背黄铜调时柄",
     "timeOfDay": "傍晚",
     "lighting": "低垂夕阳金橙色光束穿透玻璃窗，映亮黄铜齿轮与老旧木纹",
-    "camera": "斜侧角近景抓拍，前景玻璃花瓶与折扇边缘柔化虚化，宽画幅",
+    "camera": "竖屏偏左黄昏暖拍，夕阳斜照复古木钟壳与黄铜调时柄",
     "mood": "怀旧细腻、静谧专注",
     "promptTokens": [
-      "cozy evening living room",
+      "vertical composition",
       "photo background",
-      "sitting on wooden stool",
-      "off-camera gaze",
-      "winding vintage clock",
-      "walnut pendulum clock",
-      "brass winding key",
-      "lubricating oil tin",
-      "small screwdriver set",
-      "porcelain tray brass screws",
-      "cooled teacup",
-      "pocket notebook",
-      "dusty folded rag",
-      "sheer sunlit curtains",
-      "woven floor matting",
-      "framed wall photographs",
-      "shadowed wooden bookshelf",
-      "amber sunset beams",
-      "lengthening violet shadows",
-      "floating dust motes",
-      "nostalgic careful mood",
-      "quiet evening sanctuary",
-      "candid angled framing",
-      "shallow depth of field",
-      "rich vintage wood texture",
-      "tactile brass sheen",
-      "warm home atmosphere",
-      "cinematic evening light",
+      "blurred background",
+      "1girl",
+      "solo",
       "indoors",
-      "evening"
+      "living room",
+      "sunset",
+      "pendulum clock",
+      "wooden clock",
+      "brass knob",
+      "wooden stool",
+      "window frame",
+      "parquet floor",
+      "cream wall",
+      "golden rays",
+      "leaning forward",
+      "adjusting clock",
+      "looking down",
+      "gentle focus",
+      "warm sunset light",
+      "cool soft shadow",
+      "shallow depth of field",
+      "nostalgic home",
+      "quiet craft",
+      "candid view",
+      "wood grain",
+      "brass gleam",
+      "peaceful dusk",
+      "soft glow",
+      "no text"
     ],
-    "promptProse": "Sitting attentively on a sturdy wooden stool beside the sunlit living room window, she cradles a heavy vintage pendulum clock against her knees and turns its brass rear winding key calmly with focused eyes. The polished walnut clock face rests tilted toward the warm glow while a small tin of lubricating oil and a neat screwdriver set lie ready on the low side table. Nearby evening clutter includes a tiny porcelain tray of stray brass screws, a folded dusty rag, and a cooled teacup beside a small notebook. To the left, amber sunset streams smoothly across sheer pale curtains onto woven floor matting, while cozy framed photographs and quiet bookshelves fade into warm shade on the right background. Rich golden sunset contrasts deeply with lengthening violet shadows in a candid angled shot.",
-    "animaCaption": "She sits steadily on a wooden stool beside the evening window, cradling a vintage walnut pendulum clock while carefully turning the brass key behind its case. A small oil tin and neat screwdriver set rest beside a porcelain tray of screws on the nearby side table. A dusty rag, cooled teacup, and pocket notebook add quiet lived-in detail. Amber sunset streams across sheer curtains on the left while framed photographs and bookshelves darken gently along the right wall. Warm evening sunlight contrasts smoothly with deep indoor shadows in a candid angled frame.",
+    "promptProse": "She leans gently forward seated on a simple wooden stool holding an antique wooden pendulum clock securely with one hand while delicate fingers turn a small brass winding knob at the rear, gaze lowered thoughtfully over the glass face. High above, warm cream plaster walls soak richly in horizontal golden sunset light spilling cleanly from wide evening windows. To the right, angled timber casements glow warmly against soft twilight sky beyond quiet residential rooftops. Across the lower foreground, sunlit oak floorboards meet polished antique brass details cleanly. Rich golden sunset amber balances cool shadowed room corners in a nostalgic vertical framing with shallow depth of field.",
+    "animaCaption": "She sits carefully on a window-side stool inside a sunlit living room at sunset, steadying an antique wooden pendulum clock while adjusting the tiny brass setting knob behind its frame. Warm golden dusk rays bathe pale cream walls overhead and stream brightly through the right glass window. Sunlit wooden floorboards anchor the lower edge cleanly. Nostalgic amber sunset light offsets gentle evening shadows inside the peaceful home living room in a serene vertical portrait with gentle blurred background.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -62,7 +63,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "living_room",
       "wooden_clock",
@@ -76,37 +77,46 @@
       "looking_down"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.9,
-      0.65
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "vintage walnut pendulum clock held tilted with gleaming brass details",
+        "caption": "sunlit cream living room wall warmed softly by golden dusk",
         "bbox": [
-          0.46,
-          0.42,
-          0.78,
-          0.68
-        ]
-      },
-      {
-        "caption": "low side table holding small oil tin, screwdriver set, and teacup",
-        "bbox": [
-          0.58,
-          0.68,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "sheer curtains glowing bright amber from low evening sunset rays",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.68,
-          0.26
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "wooden window frame glowing brightly with amber evening rays",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "vintage wooden pendulum clock housing delicate brass dial",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth oak window stool resting across sunlit parquet floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

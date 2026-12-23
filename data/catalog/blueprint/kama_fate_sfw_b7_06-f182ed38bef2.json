@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_sfw_b7_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 300,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kama_fate_sfw_b7_06",
     "title": "迦摩 · 冬日神社抽签处的得意签运",
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "Stone lanterns and vermilion torii path into winter cedars",
+        "caption": "Stone lanterns",
         "bbox": [
           0.14,
           0.7,

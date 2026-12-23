@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_bridge",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2495,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rena_liechtenauer_after_bridge",
     "characterId": "rena_liechtenauer",
@@ -74,7 +74,7 @@
         ]
       },
       {
-        "caption": "sparkling golden stream curving over pale mossy stones and swaying reeds",
+        "caption": "sparkling golden stream curving over pale mossy stones",
         "bbox": [
           0.34,
           0.04,
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "scattered dry leaves and soft green lichen resting along textured wooden planks",
+        "caption": "scattered dry leaves resting along textured wooden planks",
         "bbox": [
           0.76,
           0.56,

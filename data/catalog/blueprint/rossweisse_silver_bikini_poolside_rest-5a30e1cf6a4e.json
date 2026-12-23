@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_silver_bikini_poolside_rest",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2765,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rossweisse_silver_bikini_poolside_rest",
     "characterId": "rossweisse",
@@ -65,7 +65,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden side table with iced citrus glass and linen cloth",
+        "caption": "wooden side table with iced citrus glass",
         "bbox": [
           0.52,
           0.69,

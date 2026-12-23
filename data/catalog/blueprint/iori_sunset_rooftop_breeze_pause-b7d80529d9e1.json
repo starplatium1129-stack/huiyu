@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "iori_sunset_rooftop_breeze_pause",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 929,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "背靠铁丝网护栏坐在天台水泥地面，微仰头静享晚风吹拂",
-    "camera": "略低斜侧广角，前景水泥面延伸感强",
+    "action": "背靠铁丝网护栏坐在天台水泥地面，微仰头闭目静享晚风吹拂",
+    "camera": "竖构图低角度微仰取景，上方大面积展现晚霞云层与护栏网顶，下方带出粗粝水泥地坪",
     "category": "黄昏日常",
     "characterId": "shiromi_iori",
     "coverageTags": [
@@ -20,35 +20,40 @@
     "mood": "释怀温柔",
     "negativeTokens": [],
     "outfitId": "prefect_field_jacket",
-    "promptProse": "She leans back comfortably against the diamond wire mesh fence of a quiet school rooftop at dusk, sitting low on warm concrete while tilting her head upward to look away across the glowing sunset clouds. Resting neatly beside her sit a sleek metallic rifle case, an unopened plastic lemon tea bottle, and a folded linen cloth pinned by a small smooth pebble. Everyday rooftop details include faint rust stains along fence bolts, two curled orange leaves swept into the corner drain, and long slanted shadows stretching across cracked concrete seams. Towering chain-link netting curves sharply down the left side, while warm pastel clouds and distant school neighborhood rooftops glow across the right background. Rich amber-pink twilight light contrasts softly against deep indigo shadows as gentle wind stirs loose grit, captured in a slightly low three-quarter candid wide shot with calm depth of field.",
+    "promptProse": "Sitting relaxed on the rooftop concrete with her back resting comfortably against a diamond chain-link fence, she tilts her face slightly upward with softly parted lips and gazes calmly off-camera into the evening breeze. Above her, sweeping ribbons of coral-orange sunset clouds drift smoothly across a cooling twilight blue sky behind the tall steel fence top rail. Along the flanking margins, weathered school rooftop vents and distant town silhouettes glow softly out of focus. Beneath her, gritty weathered concrete floor slabs catch warm horizontal rays beside a shallow puddle edge reflecting dusk light. Rich warm amber sunset rays contrast brightly with cool slate blue sky tones overhead in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on concrete",
-      "leaning against fence",
-      "looking away",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "back against fence",
+      "chain-link fence",
+      "head tilted up",
+      "enjoying breeze",
+      "calm expression",
+      "off-camera gaze",
       "school rooftop",
-      "chain-link wire fence",
-      "metallic rifle case",
-      "lemon tea bottle",
-      "folded linen cloth",
-      "smooth pebble",
-      "rusty bolts",
-      "dry leaves",
-      "concrete cracks",
-      "drain grate",
-      "distant neighborhood rooftops",
-      "pastel sunset clouds",
-      "long shadows",
-      "gentle rooftop wind",
-      "amber-pink twilight",
-      "deep indigo shadows",
-      "warm and cool contrast",
-      "slightly low three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful evening mood",
-      "photo background"
+      "sunset clouds",
+      "coral sky",
+      "concrete floor",
+      "shallow puddle",
+      "evening wind",
+      "warm sunset rays",
+      "cool blue twilight",
+      "warm-cool contrast",
+      "after school",
+      "quiet pause",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "urban skyline",
+      "peaceful atmosphere",
+      "gritty concrete"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rooftop",
       "fence",
@@ -62,39 +67,39 @@
     ],
     "timeOfDay": "黄昏日落",
     "title": "银镜伊织 · 晚霞天台微风小憩",
-    "animaCaption": "She sits on warm rooftop concrete leaning against a wire fence, looking up toward glowing sunset clouds. A sleek rifle case, a sealed lemon tea bottle, and a folded linen cloth sit in the foreground. Fence bolt rust, two dry leaves near a drain, and long concrete shadows add grounded school detail. Tall chain-link netting lines the left, while sunlit neighborhood rooftops soften across the right background. Amber-pink twilight light meets deep indigo shadows in a slightly low three-quarter candid wide shot.",
+    "animaCaption": "In a breezy vertical rooftop frame, she sits comfortably back against a chain-link fence, head angled slightly upward as she enjoys the evening wind with serene off-camera focus. Overhead stretches a vivid coral sunset sky above the metal fence rail. Beneath her rest rough weathered concrete slabs beside a reflective dusk puddle edge. Warm golden evening light contrasts smoothly against cool blue twilight hues under shallow depth of field. Soft atmospheric haze and natural film grain deepen the tranquil after-school rooftop calm.",
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.58
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a sleek closed metallic rifle case resting on warm concrete",
+        "caption": "sweeping coral sunset clouds stretching across cooling blue sky",
         "bbox": [
-          0.64,
-          0.54,
-          0.88,
-          0.86
-        ]
-      },
-      {
-        "caption": "tall diamond wire mesh fencing casting long shadows on the left",
-        "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.24
-        ]
-      },
-      {
-        "caption": "glowing amber-pink sunset clouds over distant rooftops",
-        "bbox": [
+          0.01,
           0.04,
-          0.56,
-          0.46,
-          0.98
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "gritty weathered rooftop concrete slab catching golden light",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "shallow rainwater puddle reflecting pale amber dusk clouds",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

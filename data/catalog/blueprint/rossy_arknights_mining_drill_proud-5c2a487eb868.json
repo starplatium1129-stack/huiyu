@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_mining_drill_proud",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 756,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rossy_arknights_mining_drill_proud",
     "characterId": "rossy_arknights",
@@ -12,13 +12,13 @@
     "description": "刚买完面包，洛茜穿原作红斗篷站在店门外，抱着暖纸袋侧身等你。她从袋口取出一只小圆面包递过来，带着略微得意的笑，像是已经替你挑好了最软的那一个。",
     "category": "相伴日常",
     "location": "阳光洒满的社区手工面包店门口木阶",
-    "action": "坐在面包店门前的矮木凳上怀抱暖烘烘的牛皮纸袋，双手轻捧一只金黄小圆面包侧首微笑",
+    "action": "坐在面包店门前的矮木凳上怀抱暖烘烘的牛皮纸袋，双手轻捧一只金黄小圆面包侧首微笑。",
     "mood": "开心的小得意与分享",
     "lighting": "店内暖光与门口日光",
     "timeOfDay": "下午",
-    "camera": "wide sunny street framing showing the bakery awning, display window, and stone sidewalk",
+    "camera": "明亮午后阳光竖屏构图，收入面包店遮阳棚、橱窗与石砖步道。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bakery",
       "paper_bag",
@@ -36,73 +36,85 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "bakery exterior",
-      "striped awning",
-      "sunny afternoon",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bakery",
+      "storefront",
+      "afternoon",
+      "sunlight",
       "wooden stool",
-      "seated pose",
-      "brown paper parcel",
-      "golden brioche roll",
-      "cheerful smile",
-      "off-camera gaze",
-      "arched display window",
-      "wicker bread baskets",
-      "chalkboard menu",
-      "potted herbs",
-      "cobblestone sidewalk",
-      "dappled tree shadows",
-      "warm golden light",
-      "wide street framing",
-      "cozy town corner",
-      "soft shadows",
-      "clean linework",
-      "inviting atmosphere",
-      "detailed storefront",
-      "depth of field",
-      "peaceful afternoon",
-      "warm palette",
-      "crisp daylight",
-      "charming mood"
+      "sitting",
+      "holding bread",
+      "paper bag",
+      "smiling",
+      "looking away",
+      "happy",
+      "canvas awning",
+      "display window",
+      "fresh loaves",
+      "cobblestone",
+      "sidewalk",
+      "warm sunlight",
+      "cool shadows",
+      "neighborhood",
+      "cheerful",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "daytime",
+      "cozy"
     ],
-    "promptProse": "Outside a charming neighborhood bakery on a crisp sunny afternoon, warm buttery aroma seems to drift beneath a striped canvas awning. She rests seated on a small wooden sidewalk stool beside the arched storefront window, cradling a tall brown kraft paper parcel against her lap. With bright eyes glancing happily toward the sunlit cobblestone street, she holds up a golden round brioche roll with gentle warmth. Wicker bread baskets, glowing pastry racks, and chalked menu boards glow invitingly through the clean glass panes behind her. Dappled tree shadows ripple across the stone pavement, bathing the peaceful street corner in golden afternoon cheer.",
+    "promptProse": "She sits comfortably on a low wooden stool outside the neighborhood bakery, holding a warm golden roll gently above a kraft paper bag while smiling softly sideways into sunlight. High across the charming storefront, a striped canvas awning shades clear glass gleaming brightly beneath warm afternoon sky. Along the middle left side, a tidy display window showcases rows of crusty artisanal loaves stacked neatly on timber trays. Lower down near the left curb, a crumpled kraft paper bag rests over sunlit grey cobblestones warmed by golden glare. Bright honey afternoon sunlight balances cool shaded doorway recesses in a joyful vertical candid perspective with soft shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "Warm afternoon sunlight brightens a quaint neighborhood bakery with striped awnings and glowing display windows. She sits cheerfully on a low wooden stool outside the entrance, cradling a full brown paper bakery parcel while offering a fresh golden bun aside. Looking gently down the sunny street, her expression beams with friendly everyday pride. Wicker trays of pastries, potted herbs, and a handwritten chalkboard menu decorate the cozy storefront behind her. Soft dappled foliage shadows and warm golden tones give the town corner inviting charm.",
+    "animaCaption": "She sits happily on a low wooden stool outside a sunny artisan bakery, cradling a warm golden bread roll near a kraft paper bag while smiling sideways. Overhead, a striped canvas awning softens the bright afternoon sky. To the left, bakery display shelves filled with fresh loaves rise above sunlit grey cobblestones along the quiet sidewalk. Crisp golden daylight softens cool doorway shadows in a vertical candid angle with shallow depth of field. Warm reflections dance gently along the bakery glass, highlighting the cheerful calm of an afternoon errand.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "brown kraft paper parcel holding fresh warm bread",
+        "caption": "striped canvas bakery awning glowing in afternoon sun",
         "bbox": [
-          0.46,
-          0.36,
-          0.72,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "arched bakery display window lined with wicker trays",
+        "caption": "clear bakery display window lined with fresh loaves",
         "bbox": [
-          0.06,
-          0.04,
+          0.21,
+          0.01,
           0.64,
-          0.54
+          0.28
         ]
       },
       {
-        "caption": "handwritten wooden chalkboard menu beside potted herbs",
+        "caption": "warm kraft paper bakery bag resting lightly against bench",
         "bbox": [
-          0.44,
-          0.7,
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit grey cobblestone sidewalk bordered by potted herbs",
+        "bbox": [
           0.88,
-          0.92
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

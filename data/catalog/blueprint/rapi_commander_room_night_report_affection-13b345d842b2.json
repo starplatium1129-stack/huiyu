@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_commander_room_night_report_affection",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1801,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rapi_commander_room_night_report_affection",
     "title": "拉毗 · 深夜指挥室的松弛与安心",
@@ -17,9 +17,9 @@
     "action": "轻倚坐在宽大书桌边缘，双手稳稳托着战报夹板，低眸看着纸页露出放松而安心的浅笑",
     "timeOfDay": "深夜",
     "lighting": "黄铜台灯橘黄光晕聚焦桌面，与百叶窗外清冷蓝夜形成柔和反差",
-    "camera": "略高的侧前方宽幅构图，留出整张书桌与安静夜窗的呼吸感",
+    "camera": "略高的侧前方竖屏抓拍，留出书桌层次与安静夜窗的呼吸感，浅景深",
     "mood": "安心、温柔、卸下防备的信赖感",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -42,72 +42,83 @@
       "low_angle"
     ],
     "promptTokens": [
-      "perching on desk",
-      "sitting on desk edge",
-      "looking down",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "desk",
+      "holding clipboard",
       "gentle smile",
-      "briefing clipboard",
-      "wide oak desk",
-      "brass desk lamp",
-      "steaming coffee mug",
-      "tabbed dossier folders",
-      "desk blotter",
-      "gel pens",
-      "glass paperweight",
-      "coiled charging cable",
-      "sticky note pad",
-      "steel filing cabinets",
-      "tactical plaques",
-      "venetian blinds",
-      "navy night sky",
-      "distant base lights",
-      "warm amber lamplight",
-      "cool blue contrast",
-      "quiet command office",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful late night"
+      "looking down",
+      "relaxed",
+      "office",
+      "desk lamp",
+      "oak desk",
+      "window",
+      "night",
+      "city lights",
+      "binders",
+      "documents",
+      "reports",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "quiet",
+      "peaceful",
+      "reassuring",
+      "modern",
+      "nighttime",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "She perches gently against the smooth front edge of the wide oak office desk, looking down with a relaxed faint smile as she cradles a metal-clipped briefing board in both hands. A warm shaded brass desk lamp, a steaming ceramic coffee mug, and a neatly stacked pair of tabbed dossier folders illuminate the center blotter. Realistic office clutter softens the space: uncapped gel pens beside a glass paperweight, a coiled charging cable drooping off the rim, and a small sticky note pad curling at the corner. Along the left wall rise recessed steel filing cabinets lined with framed tactical plaques, while the right opens through partially tilted Venetian blinds revealing calm distant base lights against deep navy night. Focused amber lamplight bathes warm paper textures against cool blue window shadows, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She perches comfortably along the wide oak desk edge holding a clipboard report firmly in both hands while lowering her eyes with a relaxed gentle smile. High above her, tall midnight office windows frame distant outpost towers glowing faintly across deep indigo night skies. Along the left side, an angled brass desk lamp casts warm golden pools beside neat stacked document trays and dark binders. Across the lower foreground, polished solid oak grain gleams softly beneath neatly aligned printed report sheets. Warm tungsten lamplight counters cool blue exterior darkness in a reassuring vertical view with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She perches on the front edge of the oak desk, looking down with a soft smile while holding a clipped briefing board. A brass desk lamp, steaming mug, and tabbed folders occupy the blotter. Gel pens, a glass paperweight, a charging cable, and curling sticky notes scatter nearby. Steel cabinets and plaques line the left while Venetian blinds reveal distant night lights on the right. Warm amber lamp glow meets cool blue shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans calmly on the oak office desk holding a report clipboard with a peaceful reassuring smile angled downward. Tall dark windows overlook distant night lights high above the quiet outpost study. A bright brass desk lamp warms stacked binders along the left edge while crisp paperwork anchors the lower oak tabletop. Amber desk warmth softens cool midnight blue tones in an intimate vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.14,
+      0.19,
       0.3,
-      0.88,
-      0.58
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "brass desk lamp and steaming mug on blotter",
+        "caption": "tall dark office window revealing distant glowing outpost night lights",
         "bbox": [
-          0.46,
-          0.6,
-          0.84,
-          0.9
-        ]
-      },
-      {
-        "caption": "venetian blinds showing dim distant night lights",
-        "bbox": [
-          0.1,
-          0.66,
-          0.5,
-          0.96
-        ]
-      },
-      {
-        "caption": "steel filing cabinets with wall plaques",
-        "bbox": [
-          0.14,
+          0.01,
           0.03,
-          0.8,
-          0.25
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "angled brass desk lamp shining warm golden light across wall",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "neat stack of dark leather office binders on oak corner",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished solid oak tabletop holding crisp aligned paper reports",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

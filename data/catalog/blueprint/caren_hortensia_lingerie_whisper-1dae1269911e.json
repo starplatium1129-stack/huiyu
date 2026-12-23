@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_hortensia_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3277,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "caren_hortensia_lingerie_whisper",
     "characterId": "caren_hortensia",
@@ -14,7 +14,7 @@
     "location": "冬木教会偏堂洗礼池石阶",
     "timeOfDay": "黎明破晓",
     "lighting": "破晓冷蓝天光穿透高拱窗，与祭坛远角残留的微弱烛光形成寂静反差",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，清幽浅景深",
+    "camera": "竖构图平视略低，突出破晓斜光与洗礼池石阶",
     "mood": "冷寂圣洁、克制安宁、破晓初明",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "黎明初透的微光落入空寂礼拜堂，她侧身坐在洗礼池冰凉石阶上，低头轻拨手中的念珠。",
     "outfitId": "monastic_cowl_linen_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -45,32 +45,34 @@
       "sitting",
       "sideways",
       "stone steps",
+      "rosary beads",
+      "prayer beads",
       "looking down",
-      "silver rosary",
-      "baptismal font",
-      "marble basin",
-      "prayer book",
-      "brass snuffer",
-      "melted candle wax",
-      "church nave",
-      "stone arches",
-      "lancet windows",
-      "dawn light",
-      "pale blue glow",
-      "votive candles",
-      "deep shadows",
-      "dust motes",
-      "cool atmosphere",
-      "quiet sanctuary",
-      "slightly elevated view",
-      "three-quarter view",
+      "chapel",
+      "church",
+      "dawn",
+      "first light",
+      "lancet window",
+      "stone basin",
+      "flagstone",
+      "sunbeam",
+      "warm gold",
+      "cool stone",
+      "solemn",
+      "slightly low angle",
       "candid",
-      "wide shot",
-      "depth of field"
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "quiet mood",
+      "detailed"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits sideways on the cool stone steps beside a carved marble baptismal font in an empty church nave at dawn, looking down quietly as her fingers slip across the smooth beads of a silver rosary. Resting on the broad stone step next to her lie a closed leather prayer book and a small brass candle snuffer catching faint pale light. Subtle pools of overnight dust along carved arches, melted wax streaks beneath an unlit taper, and faint dampness around the font rim heighten the hushed atmosphere. Tall ribbed stone arches recede into deep blue-gray shadow to the left, while narrow dawn lancet windows filter crisp silver-blue daylight from the right. Cool morning light slices across warm dwindling votive candlelight as faint dust motes float steadily in a slightly elevated three-quarter candid wide shot with soft depth of field.",
-    "animaCaption": "She sits sideways on the cool stone steps beside a marble baptismal font at dawn, looking down while fingering a silver rosary. A closed leather prayer book and a brass snuffer rest beside her on the stone step. Dust in carved recesses, dried wax drips, and dampness along the basin edge lend quiet realism. Ribbed stone arches recede into shadow to the left, while narrow lancet windows admit pale blue dawn light from the right. Cool morning light contrasts with fading votive glow as motes drift slowly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Seated sideways along a cool carved stone step beside the baptismal basin, she rolls smooth dark rosary beads slowly between her fingertips over her lap, her serene gaze lowered quietly toward the wooden prayer beads. Upper framing shows a narrow pointed lancet stained-glass window radiating crisp pale rose and blue dawn light. Below at the lower left, calm dark water inside the carved stone font mirrors faint silver morning highlights. Below at the lower right, worn gray chapel flagstones catch slanted pale gold rays stretching cleanly toward the nave. Warm early dawn sunbeams balance cool stone chapel shadows in a solemn vertical candid framing with shallow depth of field.",
+    "animaCaption": "Seated sideways on a cool chapel stone step, she slides smooth dark prayer beads gently between her fingertips. Her calm downcast eyes stay focused quietly on the wooden beads resting securely against her lap. High above rises a slender arched lancet window glowing with pale rose and cool blue dawn light. At the lower left ripples quiet water in a carved basin beside sunlit chapel flagstones along the lower right. Warm first-light beams offset cool shadowed stone masonry in a poised vertical composition with shallow depth of field.",
     "nsfwTokens": [
       "black and white robe",
       "sleeveless robe",
@@ -83,37 +85,37 @@
     "nsfwProse": "She wears a severe obsidian-and-white sleeveless monastic linen sleep robe cinched with a white rope belt and split with daring hip-high side slits.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.34,
-      0.87,
-      0.63
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall ribbed stone church arches in deep dawn shadow",
+        "caption": "tall narrow lancet chapel window glowing with pale rose dawn light",
         "bbox": [
+          0.01,
           0.04,
-          0.03,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "carved marble baptismal font with slight damp rim",
-        "bbox": [
-          0.54,
-          0.62,
-          0.88,
-          0.86
-        ]
-      },
-      {
-        "caption": "narrow lancet windows pouring pale blue dawn light",
-        "bbox": [
-          0.05,
-          0.72,
-          0.56,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "calm water inside a carved stone baptismal basin reflecting silver light",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "worn gray chapel flagstone lit by a slanted golden dawn ray",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

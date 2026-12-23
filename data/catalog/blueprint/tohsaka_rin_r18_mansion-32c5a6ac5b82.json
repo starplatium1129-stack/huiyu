@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_mansion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 150,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tohsaka_rin_r18_mansion",
     "title": "远坂凛 · 魔术工房与暖炉夕照",
@@ -88,37 +88,37 @@
       {
         "caption": "crackling stone hearth with glowing amber flames",
         "bbox": [
-          0.22,
-          0.72,
-          0.84,
-          0.96
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
-        "caption": "mahogany workbench with brass astrolabe and flasks",
+        "caption": "mahogany workbench with brass astrolabe",
         "bbox": [
-          0.58,
-          0.04,
-          0.94,
-          0.4
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "carved round wooden stool beside desk",
         "bbox": [
-          0.64,
-          0.36,
-          0.96,
-          0.66
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "high basement vent streaming dusk light",
         "bbox": [
-          0.02,
-          0.06,
-          0.28,
-          0.36
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3516,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "eta_shadow_lingerie_whisper",
     "characterId": "eta_shadow",
@@ -14,7 +14,7 @@
     "location": "暗影庭园第六研究所主实验台旁的懒人沙发上",
     "timeOfDay": "午夜",
     "lighting": "荧光显微镜与多排培养皿发出的冷翠绿微光，与实验台暖白工作灯将沉睡的少女笼罩",
-    "camera": "cozy high-angle three-quarter shot overlooking the cluttered midnight research corner",
+    "camera": "竖幅微俯近景构图，沿软塌懒人沙发向下拍摄人物抱图熟睡侧颜，虚化上方悬吊灯罩与下方散落纸卷，营造深夜实验室反差感",
     "mood": "深度嗜睡、天然呆萌、无防备的科研天才日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "暗影庭园科技研究所的深夜。被公认为组织最强智慧却也是最嗜睡的埃塔，穿着一套松垮得能把整个人装进去的猫耳摇粒绒连体睡衣。手里还死死抓着新魔导兵器的羊皮纸图纸，整个人却已经一头栽倒在特大号懒人豆袋沙发里陷入深度睡眠。猫耳大兜帽歪歪斜斜地盖住眼睛，露出一小撮紫发，嘴角隐隐挂着一丝浅浅的睡口水——「呼……呼……暗影大人的……新式充能装置……呼呼……睡十秒……就起……」",
     "outfitId": "lavender_fleece_onesie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,37 +42,38 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "curled asleep",
-      "beanbag chair",
-      "hugging blueprints",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "curled up",
+      "sleeping",
       "closed eyes",
-      "sleeping peacefully",
-      "midnight lab",
-      "workbench clutter",
-      "glass flasks",
-      "brass desk lamp",
-      "amber glow",
-      "rolled schematics",
-      "stacked notebooks",
-      "indigo shadows",
-      "storage shelves",
-      "cozy nook",
-      "quiet laboratory",
-      "warm vs cool",
-      "soft folds",
-      "high-angle three-quarter shot",
+      "hugging blueprints",
+      "peaceful expression",
+      "off-camera gaze",
+      "beanbag chair",
+      "rolled blueprints",
+      "industrial lamp",
+      "ceiling pipes",
+      "ceramic mug",
+      "wooden crate",
+      "brass paperweight",
+      "research lab",
+      "midnight",
+      "warm amber glow",
+      "cool slate shadows",
+      "indoors",
+      "cozy contrast",
+      "late night",
+      "quiet rest",
+      "candid angle",
       "shallow depth of field",
-      "adorable exhaustion",
-      "moody lighting",
-      "fantasy workshop",
-      "gentle stillness",
-      "warm pools of light",
-      "deep contrast",
-      "peaceful nap"
+      "soft bokeh",
+      "cluttered desk vibe"
     ],
     "negativeTokens": [],
-    "promptProse": "Buried deeply inside an oversized plush beanbag beside the main workbench past midnight, she curls completely sideways fast asleep with her chin tucked softly. Both arms wrap protectively around a thick rolled bundle of scribbled blueprint schematics pressing lightly against her shoulder. A dim brass task lamp casts gentle honey light over glass flasks, scattered chalk notes, and stacked leather journals crowding the dark bench nearby. Cool indigo moonlight slices faintly across towering shelf silhouettes in the quiet background. Soft sleeping stillness contrasts adorably against the chaotic genius clutter of the secluded laboratory.",
-    "animaCaption": "She curls completely asleep inside a large plush beanbag chair tucked beside a cluttered midnight laboratory workbench. Hugging a thick roll of blueprint schematics tightly in both arms, she rests peacefully with eyes gently shut and cheek pressed into cushion folds. Warm amber glow from a low brass desk lamp illuminates glass beakers, stacked notebooks, and scribbled chalk sketches nearby. Cool nocturnal shadows soften tall storage racks stretching deep across the quiet research chamber. A cozy high-angle three-quarter perspective captures adorable exhaustion amidst dreamy scientific clutter.",
+    "promptProse": "She curls fast asleep deep inside an oversized beanbag chair, hugging a thick roll of blueprint charts snugly against her chest while her relaxed head leans toward soft amber light with eyes peacefully shut. High overhead loom dark ceiling pipes supporting a warm low-hanging green-shaded industrial lamp. At the lower left rests an open porcelain coffee mug grounded safely on a low crate table. Down at the lower right corner spills a curled parchment sheet pinned flat by a heavy brass paperweight. Warm amber desk light contrasts softly with cool deep slate shadows filling the back shelving, captured from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She slumbers curled deeply within a plush beanbag chair, clutching thick rolled blueprints firmly to her side while her head tilts peacefully toward gentle lamp warmth with shut eyes. Above her run dark exposed ceiling pipes holding a glowing industrial pendant lamp. Below on the left sits a ceramic mug atop a wooden crate, and on the right curls a parchment scroll pinned down by a brass weight. Warm amber light balances cool midnight shadows in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [
       "lavender onesie",
       "fleece kigurumi",
@@ -84,37 +85,37 @@
     "nsfwProse": "She wears an ultra-oversized slouchy lavender fleece kigurumi onesie with a cat-ear hood pulled loosely over her head and extra-long drooping sleeves.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.9,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "oversized plush beanbag chair cradling sleeping figure",
+        "caption": "exposed dark ceiling pipes supporting warm industrial pendant lamp",
         "bbox": [
-          0.34,
-          0.1,
-          0.98,
-          0.78
-        ]
-      },
-      {
-        "caption": "thick rolled blueprint schematics held securely in arms",
-        "bbox": [
-          0.42,
-          0.36,
-          0.68,
-          0.6
-        ]
-      },
-      {
-        "caption": "cluttered wooden workbench with glowing lamp and glass flasks",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.68,
-          0.78,
-          0.98
+          0.96
+        ]
+      },
+      {
+        "caption": "glazed ceramic coffee mug resting solidly on wooden crate",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "curled parchment blueprint pinned flat by heavy brass weight",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

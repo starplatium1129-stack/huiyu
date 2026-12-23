@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_dorm_bed_tearful_love_confession",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2241,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kei_dorm_bed_tearful_love_confession",
     "characterId": "karuizawa_kei",
@@ -12,43 +12,48 @@
     "title": "轻井泽惠 · 暖灯床畔的释怀低语",
     "category": "私密温存",
     "description": "私密学生公寓的单人卧室内，暖黄色床头灯映照着整洁的床单。轻井泽惠坐在床榻中央，穿着高度育成高中的标准制服。红色的修身西装外套前襟完全解开，白色衬衫领口微微放松，露出小巧白皙的锁骨。亚麻金色的微卷发丝散落在肩前，少女双臂抱膝，眼角泛着释怀与感动的晶莹泪光，面颊泛红，流露出全心托付的深切依恋。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "暖黄台灯照亮的安静学生宿舍房间",
-    "action": "坐在床榻中央微垂双肩，双手轻攥身侧柔软被角，眼中噙着释怀微光侧眸望向窗帘缝隙间柔静夜色。",
+    "action": "坐在床榻中央微垂双肩，双手轻攥身侧柔软被角，眼中噙着释怀微光侧眸望向窗帘缝隙间柔静夜色",
     "timeOfDay": "night",
     "lighting": "warm gentle bedside lamp illuminating bed and soft shadows",
-    "camera": "intimate side-angle bedroom view across the bedside lamp and soft folded blankets",
+    "camera": "斜侧柔和竖屏抓拍，前景自然虚化暖灯与叠放软被，浅景深",
     "mood": "温存与动情",
-    "promptProse": "She sits quietly in the center of a neatly made single bed inside a dim private dormitory room, posture relaxed yet deeply vulnerable. Both hands gather gently along the smooth folded edge of the cotton blanket resting across her lap. Her gaze drifts slightly away toward the muted glow of the floor lamp, glistening faintly with quiet relief and tender emotion. A cream sheer curtain softens the dark night glass behind her head while warm amber lamplight bathes the plaster wall, small bookshelf, and plush cushions. Soft grain, gentle shadows, and warm golden hues evoke sincere, peaceful closeness.",
+    "promptProse": "She sits quietly in the center of the bed with lowered shoulders, gripping the soft blanket corner gently while glancing emotionally toward the gap in the curtains. Overhead, soft cream curtains frame a narrow strip of dark midnight blue beside smooth plaster walls. At the lower left corner, a rounded bedside reading lamp casts a comforting pool of honey-gold light across a compact wooden shelf. Across the lower right foreground, crumpled folded pastel bedding layers softly beside a plush rounded cushion. Warm amber lamplight balances cool quiet window darkness in an intimate vertical capture with shallow depth of field.",
     "promptTokens": [
-      "dormitory room",
-      "single bed",
-      "seated pose",
-      "folded blanket",
-      "gentle hands",
-      "off-camera gaze",
-      "glistening eyes",
-      "quiet relief",
-      "warm floor lamp",
-      "amber lamplight",
-      "sheer curtain",
-      "night window",
-      "wooden nightstand",
-      "plush pillows",
-      "small bookshelf",
-      "plaster wall",
-      "cozy darkness",
-      "intimate mood",
-      "soft shadows",
-      "warm gold",
-      "tender emotion",
-      "shallow depth",
-      "side angle",
-      "peaceful night",
-      "photo background"
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "looking away",
+      "slightly emotional",
+      "holding blanket",
+      "dorm room",
+      "bedroom",
+      "bed",
+      "duvet",
+      "pillow",
+      "curtains",
+      "night",
+      "bedside lamp",
+      "warm lighting",
+      "amber glow",
+      "cool shadows",
+      "soft light",
+      "quiet",
+      "intimate",
+      "indoor",
+      "gentle",
+      "peaceful",
+      "cozy",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits quietly at the center of a single dormitory bed, fingers resting softly along the folded cotton blanket. Her gaze drifts toward the muted bedside lamp, eyes bright with quiet relief and gentle warmth. A warm amber glow washes over the pale plaster wall, wooden nightstand, and sheer night curtain. Soft pillows and a small stacked bookshelf frame the cozy enclosed room behind her. Gentle shadow falloff and golden tones capture tender emotional stillness.",
+    "animaCaption": "She rests gently on the dorm bed gripping the soft duvet edge with glistening eyes turned toward the dark curtain gap. Quiet pale drapery stretches upward along the muted bedroom wall above her. A small glowing bedside lamp warms the lower left corner while layered soft bedding bunches across the lower right foreground. Golden amber comfort offsets cool indigo night tones in a tender vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -80,37 +85,37 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.32,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "floor lamp",
+        "caption": "closed pale beige curtains parted slightly to show dark night sky",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.72,
-          0.72,
-          0.9
+          0.96
         ]
       },
       {
-        "caption": "pillows",
+        "caption": "compact rounded bedside lamp casting warm golden light",
         "bbox": [
-          0.42,
-          0.12,
-          0.68,
-          0.36
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "nightstand",
+        "caption": "soft crumpled cotton blanket edge beside a plush pillow",
         "bbox": [
-          0.56,
-          0.68,
-          0.88,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_letter_desk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 620,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "抱着柔软抱枕安稳蜷缩在布艺沙发上沉睡，呼吸均匀平稳，发丝轻落枕畔",
-    "camera": "斜侧角低景深温和抓拍，前景未写完信笺与钢笔自然虚化",
+    "camera": "竖屏斜侧低景深温和抓拍，前景未写完信笺柔和虚化",
     "category": "泰拉日常",
     "characterId": "quillpen_arknights",
     "coverageTags": [
@@ -20,40 +20,40 @@
     "mood": "安详软萌、宁静治愈",
     "negativeTokens": [],
     "outfitId": "sleepy_oversized_loungewear",
-    "promptProse": "Curled up peacefully on her side across the deep corner of the plush sofa, she hugs a soft square cushion tightly under her chin with eyes gently closed in quiet afternoon sleep. On the low oak coffee table beside the couch rest an unfinished cream letter sheet, a sleek fountain pen lying uncapped, and a cooled porcelain teacup. Nearby lounge clutter includes a small glass ink bottle, a folded knitted throw edge, and two paperback novels stacked haphazardly atop a magazine. To the left, bright afternoon sun filters past sheer cream curtains across pale floor rugs, while potted indoor plants and calm built-in shelves fill the shaded right background. Golden window light softens muted room shadows as floating dust motes drift gently in a candid angled shot.",
+    "promptProse": "She curls peacefully asleep across a cushioned fabric sofa, hugging a soft throw pillow loosely against her chest with even steady breathing and eyes gently shut in calm rest. High above, tall lounge windows pour pale serene daylight cleanly past half-drawn blinds across quiet interior walls. At the lower left, crisp cream linen cushioning creases naturally beneath gentle shadows pooled warmly in afternoon stillness. At the lower right, a low timber coffee table cradles an unfinished handwritten letter resting peacefully beside quiet glass sheen. Golden diffused sunlight offsets soft cool indoor corners in a tender vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "quiet cozy lounge",
-      "photo background",
-      "curled sleeping on sofa",
-      "eyes gently closed",
-      "hugging square cushion",
-      "plush deep sofa",
-      "low oak coffee table",
-      "unfinished letter sheet",
-      "uncapped fountain pen",
-      "glass ink bottle",
-      "cooled porcelain teacup",
-      "stacked paperback novels",
-      "folded knitted throw",
-      "sheer cream curtains",
-      "pale woven floor rug",
-      "potted indoor plants",
-      "built-in wooden shelves",
-      "golden afternoon sunlight",
-      "soft corner shadows",
-      "floating dust motes",
-      "peaceful sleepy mood",
-      "healing restful atmosphere",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "sleeping",
+      "curled up",
+      "lying",
+      "eyes closed",
+      "hugging pillow",
+      "peaceful",
+      "relaxed",
+      "indoor",
+      "lounge",
+      "fabric sofa",
+      "afternoon",
+      "tall window",
+      "soft blinds",
+      "sunlight",
+      "linen pillow",
+      "wooden table",
+      "letter",
+      "handwritten paper",
+      "warm daylight",
+      "cool shadow",
+      "quiet",
+      "tender",
+      "calm",
       "shallow depth of field",
-      "warm muted palette",
-      "soft cushion textures",
-      "quiet solitude",
-      "gentle daylight warmth",
-      "indoors",
-      "afternoon"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "sofa",
       "cushion",
@@ -69,39 +69,39 @@
     "title": "羽毛笔 · 休息室沙发的午后安眠",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She curls up peacefully in the deep corner of a soft lounge sofa, hugging a square cushion beneath her chin with eyes gently closed in nap. A low oak coffee table holds an unfinished letter, uncapped fountain pen, and cooled porcelain teacup. An ink bottle, stray stacked paperbacks, and a folded throw add quiet everyday lounge detail. Afternoon sun filters through sheer curtains across the left rug while potted plants and wooden shelves darken gently on the right background. Warm golden sunbeams balance cool corner shadows in a candid angled frame.",
+    "animaCaption": "She sleeps soundly curled up on a soft fabric lounge sofa, hugging a plump cream pillow gently while breathing peacefully under quiet afternoon sun. Tall airy lounge windows glow brightly with pale afternoon light through soft blinds high overhead. Soft linen cushioning fills bottom left beside an unfinished cream letter on a wooden table at bottom right. Gentle golden sunbeams soften cool room shadows in a restful vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low oak coffee table with unfinished letter sheet, fountain pen, and ink bottle",
+        "caption": "tall lounge windows filtering luminous pale afternoon beams past soft blinds",
         "bbox": [
-          0.6,
-          0.5,
-          0.9,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "sheer sunlit window curtains casting warm golden glow across floor rug",
+        "caption": "a cream linen throw pillow hugging her peaceful sleeping stillness",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.68,
-          0.24
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "potted indoor plants resting beside calm wooden built-in shelves",
+        "caption": "an unfinished cream letter resting gently atop a warm wooden coffee table",
         "bbox": [
-          0.08,
-          0.68,
-          0.48,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

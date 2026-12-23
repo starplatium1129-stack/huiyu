@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1753,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_06",
     "title": "丰川祥子 · 和解后的午后合奏",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_practice",
     "description": "阳光明亮的乐团排练室里，她坐在黑色电钢琴前专注地按响琴键，身旁的乐队伙伴们各自围绕着吉他、贝斯与鼓组默契合奏。",
     "location": "阳光穿透大窗的午后乐团排练室",
-    "action": "端坐在键盘凳上双手轻落黑白琴键，微侧头聆听身边伙伴们的合奏旋律",
+    "action": "端坐在钢琴键盘凳上脊背挺直，双手轻柔落于黑白琴键之上，微侧首带着温柔笑意聆听旋律",
     "timeOfDay": "日间",
     "lighting": "明媚通透的午后阳光穿透百叶窗斜射入排练室，在地板与乐器漆面洒下明亮光影",
-    "camera": "略高角度的全景斜侧广角，将整个排练室的乐器阵列与多位成员纳入同一画面",
+    "camera": "侧面宽幅横构图，大窗斜光打亮琴键，暖金木色与冷灰墙反差",
     "mood": "温暖、释然且充满重新出发希望感的午后合奏",
     "sceneTags": [
       "rehearsal_room",
@@ -33,37 +33,38 @@
       "afternoon_light",
       "wide_shot"
     ],
-    "promptProse": "Sitting attentively at a sleek black stage keyboard inside a sunlit band rehearsal studio, she looks down toward the ivory keys while other bandmates gather closely around their guitars, bass, and drum kit across the room. Folded music stands cluttered with penciled sheet scores and tangled instrument cables surround the wooden platform in the midground. Authentic rehearsal clutter includes several half-finished bottled teas on a crate, spare guitar picks scattered along an amplifier top, and a chalkboard scribbled lightly with chord progressions. To the left, broad windows fitted with tilted blinds pour diagonal strips of bright afternoon sunshine across pale wood flooring, while to the right acoustic diffuser panels line the wall behind stacked speaker cabinets. Warm sunlit dust motes float steadily above swaying instruments and subtle hand motion, captured in a slightly elevated three-quarter candid wide shot with deep focus.",
+    "promptProse": "She sits poised atop a glossy black keyboard bench, resting both fingertips gently across the ivory and ebony piano keys while tilting her head serenely toward the sunlit room side with a faint peaceful smile. Bright afternoon sunlight streams through towering mullioned windows, illuminating floating dust above varnished maple floors and wooden sheet racks. Sheet music pages lie slightly curled on the rack beside acoustic foam wall panels and neatly coiled audio cables. Quiet shaded instrument cases line the far plaster corner, balancing the golden clarity of the sunlit rehearsal stage. Warm golden window rays contrast against cool slate studio shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "rehearsal studio",
-      "group",
-      "stage keyboard",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
       "sitting",
-      "looking down",
-      "bandmates",
-      "electric guitars",
-      "bass guitar",
-      "drum kit",
-      "music stands",
+      "piano bench",
+      "playing piano",
+      "piano keys",
+      "keyboard",
+      "gentle smile",
+      "looking away",
+      "side view",
+      "music room",
+      "rehearsal room",
       "sheet music",
-      "instrument cables",
-      "bottled teas",
-      "guitar picks",
-      "amplifier",
-      "chalkboard",
-      "blinded windows",
-      "pale wood floor",
-      "acoustic panels",
-      "speaker cabinets",
-      "afternoon sunlight",
-      "dust motes",
-      "warm light",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "music stand",
+      "afternoon light",
+      "sunbeam",
+      "large window",
+      "indoor",
+      "warm and cool contrast",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "peaceful",
+      "harmonious",
+      "blurred background",
       "photo background",
-      "hopeful mood"
+      "detailed background"
     ],
     "negativeTokens": [
       "clone",
@@ -79,6 +80,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Sitting at a black stage keyboard in a sunlit rehearsal studio, she looks down at the keys while bandmates gather around guitars, bass, and drums. Music stands filled with penciled scores and tangled cables crowd the wooden floor. Bottled teas on a crate, spare picks on an amp, and a scribbled chalkboard fill the edges. Broad blinded windows stream bright afternoon sunlight from the left, while acoustic panels and speaker cabinets anchor the right. Golden dust motes drift above instruments in motion, framed in a slightly elevated candid wide shot."
+    "animaCaption": "She sits gracefully on a polished piano bench, both hands poised smoothly over the dark and white keys while turning her head gently sideways to listen to the music. Slanted golden sunlight illuminates wooden floorboards and open sheet music resting above the keyboard. Silent brass sheet racks and dark studio acoustic panels recede calmly into the sunlit room. Warm afternoon sunbeams contrast against cool shaded plaster walls in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall black metal orchestral music stand",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "large sunlit mullioned rehearsal window",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "open cream paper piano sheet music",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

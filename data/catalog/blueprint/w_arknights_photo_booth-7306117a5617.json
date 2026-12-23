@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_photo_booth",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2938,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "w_arknights_photo_booth",
     "characterId": "w_arknights",
@@ -72,21 +72,21 @@
     ],
     "mossObjects": [
       {
-        "caption": "Arcade photo booth dispenser shelf holding colorful doodle markers, a cup of game tokens, and a soda bottle.",
+        "caption": "Arcade photo booth dispenser shelf holding colorful doodle markers, a cup of game tokens.",
         "bbox": [
-          0.46,
-          0.08,
-          0.84,
+          0.51,
+          0.01,
+          0.97,
           0.44
         ]
       },
       {
-        "caption": "Glowing pink and cyan plushie claw machines and flashing arcade cabinets receding in the right background.",
+        "caption": "Glowing pink in the right background.",
         "bbox": [
-          0.08,
-          0.72,
-          0.78,
-          0.99
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       }
     ]

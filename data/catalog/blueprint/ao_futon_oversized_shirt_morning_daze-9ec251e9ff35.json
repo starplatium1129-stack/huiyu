@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_futon_oversized_shirt_morning_daze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2343,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ao_futon_oversized_shirt_morning_daze",
     "characterId": "sorakado_ao",
@@ -12,44 +12,50 @@
     "title": "空门苍 · 清晨榻榻米被窝的慵懒初醒",
     "category": "私密温存",
     "description": "山间清晨空气通透，她趴卧在蓝白相间的柔软被褥上轻眨睡眼，目光漫无目的地停留在榻榻米边缘跳动的光影上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光通透的山间榻榻米卧室",
     "action": "俯卧在微乱的蓝白被褥上轻撑下巴，睡眼惺忪地望着纸门外明亮的绿意光斑",
     "timeOfDay": "morning",
     "lighting": "通透温暖的清晨阳光透过格窗洒满草席，阴影清浅柔和",
-    "camera": "略低机位斜侧广角构图，凸显榻榻米肌理与山间庭院纵深",
+    "camera": "竖构图平视略俯的和室晨景取景，借纸门光斑与榻榻米打造纵深，浅景深",
     "mood": "慵懒、自在、带着草木清香的夏日清晨",
-    "promptProse": "She lies lazily on her stomach across a rumpled blue-and-white futon on the sunlit tatami floor, resting her chin in her hand while looking away toward sunlit greenery outside. A plump buckwheat pillow sits next to a folded linen blanket and a low wooden tray holding a glass of barley tea. A paperback book laid face down, a wooden fan, and a tiny saucer clutter the woven mat beside the bedding. On the left, a plastered alcove holds a neat wooden shelf, while on the right sliding glass doors open onto a bright timber veranda in the leafy background. Warm morning sunbeams stripe across cool indoor shade as leaves rustle faintly beyond the eaves, framed in a low-angle three-quarter wide view with shallow depth of field.",
+    "promptProse": "She lies prone across a gently rumpled blue-and-white futon quilt, resting her chin loosely against cupped palms while her sleepy gaze wanders serenely toward luminous green foliage shadows outside the paper screen. Above her, a sunlit sliding shoji door glows warmly with soft dappled patterns of swaying mountain leaves shifting slowly in early breeze. Clean unfinished timber pillars and pale matte plaster walls enclose both vertical flanks with rustic summer quietude. Below, folded blue cotton quilt creases rest cleanly atop fresh woven tatami beside a low natural cedar tray holding a single ceramic cup. Crisp morning gold softens into cool greenish shadow across the serene room in a relaxed vertical candid view with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "lying on stomach",
+      "futon",
+      "chin on hands",
+      "sleepy gaze",
       "looking away",
       "off-camera gaze",
-      "blue-and-white futon",
-      "tatami floor",
-      "buckwheat pillow",
-      "folded linen blanket",
-      "wooden tray",
-      "barley tea",
-      "paperback book",
-      "wooden fan",
-      "small saucer",
-      "plastered alcove",
-      "wooden shelf",
-      "sliding glass doors",
-      "timber veranda",
-      "leafy greenery",
-      "morning sunbeams",
-      "cool shade",
-      "lighting contrast",
-      "rustling leaves",
-      "low-angle view",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "morning daze",
+      "calm smile",
+      "tatami bedroom",
+      "morning",
+      "shoji door",
+      "leaf shadows",
+      "timber pillar",
+      "plaster wall",
+      "blue quilt",
+      "rumpled bedding",
+      "tatami mat",
+      "cedar tray",
+      "ceramic cup",
+      "golden morning light",
+      "cool green shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "peaceful summer",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lies on her stomach across a blue-and-white futon, resting her chin and looking away toward sunlit greenery. A buckwheat pillow sits next to a folded blanket and a wooden tray holding barley tea. A face-down paperback, a wooden fan, and a small saucer clutter the tatami mat edge. A plastered alcove sits on the left, while sliding glass doors open to a bright veranda in the right background. Morning sunbeams stripe cool shade as leaves rustle outside in a low-angle three-quarter wide shot.",
+    "animaCaption": "Resting lazily on her stomach atop a slightly crumpled blue-and-white futon, she props her chin gently in both hands. Her sleepy morning gaze drifts peacefully off-camera toward shimmering leaf shadows cast on the translucent sliding screen. Overhead rises a bright shoji door bathed in dappled green mountain foliage shadows and calm timber framing. At the bottom edge sit folded pale blue cotton bedding and a small ceramic teacup resting on a cedar tray. Warm early sunlight balances cool fresh leafy shadows in a dreamy vertical portrait with shallow focus.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -67,37 +73,37 @@
     ],
     "nsfwProse": "Several buttons of her oversized pale-blue men's shirt have come undone, exposing her bare shoulders, collarbones, and upper thighs with no bottoms visible beneath the rumpled hem.",
     "mossCharacterBox": [
-      0.22,
-      0.22,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden tray with glass of barley tea",
+        "caption": "sunlit sliding shoji door dappled softly with swaying leafy branch shadows outside",
         "bbox": [
-          0.56,
-          0.7,
-          0.86,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "plastered alcove and wooden shelf on left",
+        "caption": "crumpled pale blue cotton futon quilt gathered softly along woven tatami",
         "bbox": [
-          0.12,
-          0.02,
-          0.84,
-          0.2
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sliding glass doors opening onto timber veranda",
+        "caption": "low natural cedar floor tray supporting a small ceramic teacup",
         "bbox": [
-          0.06,
-          0.68,
-          0.48,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

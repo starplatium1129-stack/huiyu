@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_investigator_jacket_rainy_neon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2685,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kouzuki_kallen_investigator_jacket_rainy_neon",
     "characterId": "kouzuki_kallen",
@@ -12,87 +12,94 @@
     "title": "红月卡莲 · 霓虹雨巷的潜行整备",
     "category": "都市行动",
     "description": "深夜雨湿的赛博朋克后巷里，少女半蹲在排水蒸气口旁的湿石板上，低头快速核查敞开的皮质装备袋，积水倒映出紫红与青蓝霓虹。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "雨夜赛博朋克霓虹后巷",
-    "action": "蹲在雨夜后巷石板上，低头检查敞开的皮质装备袋",
+    "action": "蹲在雨夜后巷石板上，低头检查敞开的皮质装备袋。",
     "timeOfDay": "night",
     "lighting": "洋红与青蓝霓虹招牌在雨幕和水洼中形成锐利冷暖反光",
-    "camera": "低角度斜侧宽景抓拍，前景积水倒影增强纵深张力",
+    "camera": "低角度斜侧竖屏抓拍，前景积水倒影增强纵深张力。",
     "mood": "冷峻、警惕、雨夜潜行",
-    "promptProse": "Crouching low on one knee beside a cracked puddle in the rain-slicked alley, she braces one palm against the wet asphalt while looking down to inspect the latch of an open leather satchel. A compact matte flashlight, a folded street map inside a plastic sleeve, and brass spare canisters glint softly inside the open bag. Crushed soda tins tucked near the curb grate, dripping overhead conduit bundles, and damp fluttering flyers peeling off the cinderblock wall lend noir back-alley grit. Flickering cyan kanji signs and corroded fire escapes stack upward to the left, while warm magenta reflections ripple across steam-shrouded puddles vanishing into the deep alley on the right. Sharp cyan-and-magenta neon light pierces dense blue rain shadows, rising vent steam and slanted raindrops streak past, photographed from a slightly low three-quarter candid wide angle with cinematic depth of field.",
+    "promptProse": "She crouches alertly on damp alley flagstones, lowering her head to inspect the contents of an open worn leather gear bag resting beside her knee. High overhead in the misty chasm, glowing vertical neon signboards drip steady raindrops into swirling steam rising between narrow rooftops. Along the middle left side, a damp concrete wall rises lined with rusted utility pipes running down into the fog. Lower down near the left edge, the heavy leather bag sits open beside glossy rain puddles mirroring broken crimson streaks across dark cobblestones. Vivid magenta neon cuts through cool teal rainy gloom in a low vertical candid perspective with sharp shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "cyberpunk",
+      "back alley",
+      "rain",
+      "night",
+      "neon signs",
       "crouching",
-      "kneeling",
+      "checking bag",
+      "leather bag",
       "looking down",
-      "serious expression",
-      "leather satchel",
-      "flashlight",
-      "street map",
-      "cyberpunk alley",
-      "rainy night",
-      "wet asphalt",
-      "neon reflections",
-      "puddle",
-      "steam vent",
-      "drain grate",
-      "crushed cans",
-      "dripping cables",
-      "peeling flyers",
-      "fire escape",
-      "cyan neon",
-      "magenta neon",
-      "falling rain",
-      "rising steam",
-      "noir atmosphere",
-      "sci-fi",
-      "warm and cool contrast",
+      "focused",
+      "tense mood",
+      "wet cobblestones",
+      "puddle reflection",
+      "concrete wall",
+      "utility pipes",
+      "steam",
+      "mist",
+      "crimson neon",
+      "teal shadows",
       "low angle",
-      "three-quarter view",
-      "wide shot",
       "candid",
-      "depth of field"
+      "shallow depth of field",
+      "outdoors",
+      "city",
+      "dramatic lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Crouching beside a neon-lit puddle in the dark alley, she steadies herself on the asphalt and looks down into an open leather satchel. A compact flashlight, a sleeved map, and small brass canisters rest neatly inside the bag. Crushed cans by the drain grate, dripping cables, and peeling flyers add gritty noir clutter. Cyan signs and rusted fire escapes climb to the left, while magenta reflections ripple across misty puddles on the right. Saturated neon light cuts through cool rain shadows amid rising steam and slanted drizzle, captured in a low candid wide shot.",
+    "animaCaption": "She crouches carefully on wet stone inside a rainy neon alley, looking down to check an open worn leather gear bag. Overhead, glowing vertical neon signs shine faintly through misty night rain. To the left, damp concrete utility pipes drop toward glossy puddles mirroring crimson reflections below. Electric warm neon contrasts sharply with cool teal shadows in a low vertical candid framing with shallow depth of field. Shimmering puddles mirror the towering signage overhead, heightening the tension and damp depth of the night alley.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open leather satchel holding a compact flashlight and plastic-sleeved map",
+        "caption": "glowing vertical neon signboard dripping rain in mist",
         "bbox": [
-          0.6,
-          0.62,
-          0.84,
-          0.84
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "rusted steel fire escape ladder beneath flickering cyan neon signage",
+        "caption": "damp concrete alley wall lined with rusty utility pipes",
         "bbox": [
-          0.06,
-          0.02,
+          0.21,
+          0.01,
           0.64,
-          0.26
+          0.28
         ]
       },
       {
-        "caption": "steaming metal sidewalk grate reflecting sharp magenta neon light",
+        "caption": "open worn leather gear bag resting on wet stone",
         "bbox": [
           0.66,
-          0.08,
-          0.92,
-          0.34
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "glossy rain puddle mirroring crimson neon streaks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

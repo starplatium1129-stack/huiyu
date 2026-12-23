@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_chapel_song",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "archetto_arknights_chapel_song",
     "title": "空弦 · 礼拜堂的赞歌",
@@ -15,79 +15,92 @@
     "action": "坐在橡木长椅上，低头看着手中摊开的乐谱轻轻默诵",
     "timeOfDay": "午后",
     "lighting": "高侧拱窗洒下倾斜的金色午后光柱，照亮空气中漂浮的细小尘埃",
-    "camera": "略高角度四分之三宽幅构图，展现礼拜堂对称纵深",
+    "camera": "竖构图平视略俯的礼拜堂取景，右侧留出彩窗光柱与石柱纵深，浅景深",
     "mood": "安详、肃穆且温暖",
-    "promptProse": "She sits peacefully near the center edge of a weathered oak chapel pew, looking down softly at an open hymnbook resting against her folded hands. A carved stone lectern stands ahead beside a low brass candle stand holding three steadily glowing beeswax tapers. Quiet sanctuary details include worn wooden kneelers, a small ceramic vase of white lilies, and fine golden dust motes drifting across the aisle. To the left, tall arched lancet windows cast warm angled beams across pale limestone tiles; to the right, shaded stone arches frame a quiet wooden confessional booth. Golden afternoon sunbeams contrast with cool stone alcove shadows as candle flames flicker gently, framed in a slightly elevated three-quarter wide shot with soft depth of field.",
+    "promptProse": "She sits composedly upright upon a smooth oak chapel pew, cradling an open music folio steadily with both hands while her serene gaze moves quietly down the pages in soft silent recitation. High above, a tall arched stained glass window casts diagonal shafts of glowing amber and pale sapphire light across soaring vaulted stone. To the right, a carved limestone pillar catches shimmering particles of afternoon dust drifting slowly through cool shadowed quiet. Underfoot, worn pale flagstone flooring stretches cleanly beneath the bench edge, softly mottled by colored glass reflections. Radiant amber sun shafts contrast reverently with deep cool stone shadows in a peaceful vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on pew",
-      "looking down",
-      "off-camera gaze",
-      "stone chapel",
+      "1girl",
+      "solo",
+      "seated",
       "oak pew",
-      "open hymnbook",
-      "stone lectern",
-      "brass candle stand",
-      "beeswax tapers",
-      "wooden kneelers",
-      "white lilies",
-      "ceramic vase",
+      "holding folio",
+      "open sheet music",
+      "looking down",
+      "serene expression",
+      "quiet singing",
+      "chapel",
+      "stone interior",
+      "afternoon",
+      "stained glass",
+      "arched window",
+      "light shafts",
+      "limestone pillar",
       "dust motes",
-      "lancet windows",
-      "limestone tiles",
-      "stone arches",
-      "candle flame",
-      "afternoon sunbeams",
-      "cool alcove shadow",
-      "warm and cool contrast",
-      "serene sanctuary",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "classical stonework",
-      "peaceful atmosphere",
-      "natural light"
+      "pew armrest",
+      "flagstone floor",
+      "colored shadows",
+      "reverent calm",
+      "warm amber rays",
+      "cool sapphire shade",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "solemn beauty",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She sits on a weathered oak chapel pew, looking down at an open hymnbook resting gently across her hands. A carved stone lectern stands near a brass stand holding three lit beeswax tapers. Wooden kneelers, white lilies in a ceramic vase, and drifting dust motes fill the aisle. Tall lancet windows stream warm beams from the left, while stone arches curve toward deep shade on the right. Golden sunlight contrasts with cool alcove shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated gracefully upright on an aged oak chapel pew, she holds an open music booklet steadily with both hands. With her head tilted modestly downward, her peaceful gaze traces gently across written verses in quiet recitation. Overhead rises a tall arched stained glass window pouring glowing shafts of amber and sapphire light across stone vaults. On the right stands a carved limestone pillar above pale flagstone tiles dotted with shimmering window hues. Warm radiant light beams offset cool shadowed masonry under tranquil shallow depth of field.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "brass candle stand holding three glowing beeswax tapers",
+        "caption": "tall arched stained glass lancet window pouring amber light shafts across stone",
         "bbox": [
-          0.42,
-          0.68,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved limestone chapel pillar illuminated softly by floating sunlit dust motes",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered oak pew armrest curving smoothly beside open hymn pages",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.9
+          0.99
         ]
       },
       {
-        "caption": "tall arched lancet window streaming golden sunlight",
+        "caption": "worn pale flagstone chapel floor crisscrossed with warm colorful light patches",
         "bbox": [
-          0.09,
-          0.04,
-          0.56,
-          0.26
-        ]
-      },
-      {
-        "caption": "ceramic vase of white lilies resting beside stone lectern",
-        "bbox": [
-          0.54,
-          0.08,
-          0.84,
-          0.28
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

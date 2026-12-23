@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_gloves",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2400,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_gloves",
     "characterId": "bazett_fraga_mcremitz",
@@ -16,78 +16,88 @@
     "action": "斜倚路口金属灯柱，侧头确认对面斑马线与车流状况",
     "timeOfDay": "night",
     "lighting": "街道上方冷白色路灯与红绿灯散发出的彩色光斑倒映在微湿路面",
-    "camera": "略低角度四分之三宽幅构图，透视延伸出空旷的夜间街道",
+    "camera": "竖构图平视偏低，左置人物右留夜间信号灯纵深",
     "mood": "冷峻、警惕而静谧",
-    "promptProse": "She leans her shoulder calmly against a dark painted traffic light pole at the quiet edge of an empty city intersection, looking away across broad white crosswalk stripes toward the glowing green pedestrian signal. A compact leather shoulder bag rests at her hip beside a low concrete bollard and a clean stainless steel litter bin. Realistic night-street clutter includes faint tire tracks across damp asphalt, a few fallen plane-tree leaves caught along the curb grate, and distant orange sodium streetlamps receding evenly. To the left, darkened brick storefronts mirror faint blue traffic lights behind shuttered panes; to the right, wide empty lanes curve softly under tall office towers sparkling sparsely against an indigo sky. Cool silver streetlighting contrasts crisply with emerald signal glow shimmering across the pavement as night breeze stirs dry leaves, framed in a low-angle three-quarter wide shot with clean depth of field.",
+    "promptProse": "Leaning her shoulder casually against a tall dark steel lamppost, she keeps her arms lightly crossed near her waist and turns her head rightward, her watchful gaze tracking the quiet crosswalk ahead off-frame. High above her, a cantilevered sodium streetlamp head casts a crisp amber cone into the dark indigo night sky. Mid-right along the distant curb, a glowing green pedestrian crossing signal illuminates blurred wet asphalt. Lower-right, a painted reflective traffic bollard rises from the damp granite sidewalk corner beside faint yellow striping. Warm amber streetlamp highlights cut through cool cyan city night air in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning against pole",
+      "1girl",
+      "solo",
+      "leaning",
+      "lamppost",
+      "street corner",
+      "night",
+      "urban",
       "looking away",
-      "off-camera gaze",
-      "city intersection",
-      "traffic light pole",
-      "crosswalk stripes",
-      "green pedestrian signal",
-      "leather shoulder bag",
-      "concrete bollard",
-      "steel litter bin",
-      "damp asphalt",
-      "curb grate",
-      "fallen leaves",
-      "brick storefronts",
-      "shuttered windows",
-      "office towers",
-      "empty road lanes",
-      "indigo night sky",
-      "sodium streetlamps",
-      "emerald signal glow",
-      "cool silver light",
-      "pavement reflection",
-      "quiet urban night",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "side profile",
+      "alert",
+      "crosswalk",
+      "pedestrian signal",
+      "traffic bollard",
+      "wet asphalt",
+      "granite curb",
+      "streetlamp",
+      "amber glow",
+      "indigo sky",
+      "warm cool contrast",
+      "low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "empty street",
+      "atmospheric"
     ],
-    "animaCaption": "She leans against a dark traffic light pole at a quiet city intersection, looking away across white crosswalk stripes toward the green signal. A leather bag sits beside a concrete bollard and stainless litter bin. Damp asphalt marks, fallen leaves on a grate, and distant sodium lamps add realistic texture. Shuttered brick storefronts stand left, while empty lanes curve past office towers right. Cool streetlighting contrasts with emerald signal glow shimmering across pavement in a low-angle wide shot.",
+    "animaCaption": "Leaning calmly against a dark metal lamppost at a quiet intersection, she turns her head to watch the crosswalk off-frame. Her alert side-facing gaze tracks the empty night lane without turning toward the viewer side. Above her, a sleek overhead streetlamp glows amber against the deep indigo urban sky. To her right stand a glowing pedestrian signal and reflective bollard, anchored above damp striped asphalt along the bottom. Warm sodium light contrasts with cool blue urban reflections under a shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "white crosswalk stripes reflecting green pedestrian signal",
+        "caption": "overhead steel streetlamp fixture glowing amber against a night sky",
         "bbox": [
-          0.64,
-          0.44,
-          0.94,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "shuttered brick storefront mirroring faint blue night light",
+        "caption": "illuminated green pedestrian crossing signal head on a dark pole",
         "bbox": [
-          0.16,
-          0.04,
+          0.21,
           0.72,
-          0.26
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "concrete bollard and street grate with fallen leaves",
+        "caption": "reflective yellow traffic bollard planted beside a granite curb",
         "bbox": [
-          0.62,
-          0.06,
-          0.9,
-          0.28
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp night asphalt road edge with worn white crosswalk stripes",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_cat_costume_embarrassing_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1258,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "局促地跪坐在浅色圆垫上微微缩肩，指尖轻掩微烫双颊，低头避开视线望向地面",
-    "camera": "微俯四分之三宽幅构图，以屏风与木箱营造私密小空间感",
+    "action": "局促地跪坐在浅色圆垫上微微缩肩，指尖轻掩微烫双颊，低头避开视线望向地面。",
+    "camera": "微俯四分之三竖屏构图，以屏风与木箱营造私密小空间感。",
     "category": "反差娇羞",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -22,35 +22,40 @@
       "nude"
     ],
     "outfitId": "cat_costume",
-    "promptProse": "She kneels shyly atop a soft round cushion tucked behind a folding wooden dressing screen, looking down nervously at the smooth oak floorboards with her hands tucked close beneath her chin. A woven laundry basket, a small wooden stool, and a folded linen cloth rest quietly beside the screen edge. Stray hair clips, a small ceramic saucer, and thin dust tufts clutter the corner baseboards. On the left, translucent cream curtains glow gently with warm afternoon sunlight, while on the right, dark timber lockers and a hanging mirror recede into quiet room shadow. Soft diffused window light contrasts with cool shadowed corners as sheer curtains sway faintly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels uneasily on a pale round cushion with her shoulders drawn inward, raising her fingertips near her flushed cheeks while lowering her gaze sharply toward the floor. Above her sheltered corner, a hanging cloth privacy screen divides the room beneath the quiet dim ceiling. At the lower left edge, the stitched rim of the soft round cotton cushion flattens slightly on smooth wood planks. Near the lower right side, a compact cedar storage crate sits neatly tucked against the baseboard shadow. Soft diffused indoor warmth meets cool shaded corners behind the divider in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "changing room",
+      "privacy screen",
+      "curtain",
       "kneeling",
-      "looking down",
-      "folding wooden screen",
+      "seiza",
       "round cushion",
-      "oak floorboards",
-      "woven basket",
-      "wooden stool",
-      "folded linen cloth",
-      "hair clips",
-      "ceramic saucer",
-      "dust tufts",
-      "cream curtains",
-      "timber lockers",
-      "hanging mirror",
-      "afternoon sunlight",
-      "diffused light",
-      "cool shadowed corners",
-      "swaying curtain",
-      "quiet room",
-      "shy mood",
-      "warm wood grain",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "touching cheek",
+      "blush",
+      "embarrassed",
+      "looking down",
+      "shy",
+      "shoulders up",
+      "wooden floor",
+      "storage crate",
+      "cedar box",
+      "cozy corner",
+      "enclosed space",
+      "soft light",
+      "dim lighting",
+      "cool shadows",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "quiet"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cat_costume",
       "cat_ears",
@@ -65,30 +70,39 @@
     "title": "古手川唯 · 屏风布帘后的害羞静坐",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She kneels shyly on a round cushion behind a folding wooden screen, looking down at the smooth oak floor with her hands tucked under her chin. A woven basket, wooden stool, and folded linen cloth rest nearby. Stray hair clips, a small saucer, and dust clutter the baseboard. Glowing cream curtains soften the left side, while timber lockers and a mirror anchor the right shadow. Diffused afternoon light contrasts with cool interior corners in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She kneels shyly on a pale round cushion behind a cloth privacy screen, brushing her fingertips near her flushed cheeks while looking down at the wood planks. Above her, the hanging curtain separates the cozy corner beneath dim ceiling light. Below, the round cotton cushion sits opposite a small cedar storage crate along the wall. Soft warm light balances cool curtain shadows in a vertical candid angle with shallow depth of field. Muted ambient light keeps the sheltered corner warm and calm beneath the quiet hanging divider.",
     "mossCharacterBox": [
-      0.26,
-      0.3,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "Folding wooden screen and glowing cream curtain on left",
+        "caption": "folded cloth privacy screen strung beneath dim ceiling",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.72,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "Woven basket and small wooden stool against timber lockers",
+        "caption": "pale round cotton cushion resting on floorboards",
         "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small stacked cedar storage crate tucked by wall",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

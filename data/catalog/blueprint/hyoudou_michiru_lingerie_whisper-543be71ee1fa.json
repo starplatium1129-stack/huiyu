@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hyoudou_michiru_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3477,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hyoudou_michiru_lingerie_whisper",
     "characterId": "hyoudou_michiru",
-    "title": "冰堂美智留 · 抱吉他踩在床上的即兴弹唱",
+    "title": "冰堂美智留 · 床沿抱吉他的即兴弹唱",
     "category": "私密内衣",
-    "action": "光着脚单脚踩在床头板上，怀里抱着电吉他拨动琴弦，笑得肆意张扬，朝伦也扔出一罐咖啡",
-    "location": "安艺家二楼客房床铺弹簧垫上",
+    "action": "斜坐在床垫边缘屈起一膝，双臂稳稳怀抱木纹电吉他拨动琴弦，侧头爽朗大笑望向窗边",
+    "location": "木质阁楼二楼客房的柔软床垫边",
     "timeOfDay": "深夜",
     "lighting": "房间吸顶吊灯与插线板音箱工作指示灯散发的蓝红电光，营造出纯粹的地下车库摇滚狂热",
-    "camera": "极具动感与冲击力的大仰角低机位，抓拍摇滚少女充满荷尔蒙与自由的狂野姿态",
+    "camera": "竖构图微仰侧拍，保留床头木板与地面琴盒，浅景深虚化顶部斜梁",
     "mood": "摇滚不羁、狂放率真、青梅竹马间的肆无忌惮",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "安艺家二楼客宿的深夜摇滚风暴。女子乐队Icy Tail的吉他手兼主唱冰堂美智留，换上一件破洞做旧的黑色工字背心和超短牛仔磨边睡裤。她毫无大家闺秀形象，光着修长健康的长腿直接一脚踩在床头软垫上，怀抱电吉他肆意扫弦，琴声在安静的民宅中炸响。看见冲进来抗议扰民的表弟伦也，她哈哈大笑，顺手把一罐冰咖啡扔进他怀里——「伦也！别摆出那副教导主任的臭脸嘛！刚才洗完澡突然来了灵感，新曲的副歌简直棒极了！过来帮我听听这段solo怎么样！」",
     "outfitId": "racerback_denim_loungewear",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,26 +37,76 @@
       "rocker_cousin"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "low angle",
-      "from below",
-      "distressed black tank top",
-      "frayed denim shorts",
-      "bare legs",
-      "barefoot",
-      "on bed",
-      "foot on headboard",
-      "holding electric guitar",
-      "playing guitar",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "holding guitar",
+      "electric guitar",
       "laughing",
-      "bedroom",
-      "ceiling light",
-      "warm lighting"
+      "attic bedroom",
+      "off-camera gaze",
+      "late night",
+      "warm lamp light",
+      "cool shadow",
+      "candid angle",
+      "relaxed posture",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "promptProse": "Michiru Hyoudou turning her cousin's guest bedroom into an impromptu midnight rock stage. Dressed in a raw-edged distressed black racerback tank and frayed denim sleep shorts that showcase her sun-kissed legs, she perches one bare foot boldly atop the bedboard. Blasting heavy riffs from an electric guitar, she laughs with untamed, electrifying childhood-friend insolence. Overhead bedroom light mingles with tiny red and blue power LEDs from the guitar amplifier on the floor, charging the spontaneous jam session with raw energy.",
-    "animaCaption": "With one bare foot braced on the headboard, she strums her electric guitar on the bed in a distressed black tank top and frayed denim shorts, laughing boldly. Overhead light and dim amp LEDs charge the midnight room.",
+    "promptProse": "She sits casually along the mattress edge with one knee raised, cradling a glossy sunburst electric guitar securely across her lap as her fingers pluck the strings and she laughs off toward the window. High above, dark exposed wooden ceiling rafters angle across the warm cream plaster attic wall. Side light from the frosted glass dormer softens the timber wall paneling into muted slate tones. Down on the polished floor beside the bed, coiled audio cables curve quietly past the matte black instrument case. Warm bedside lamp glow offsets cool blue night air near the dormer in lively vertical framing with shallow depth of field.",
+    "animaCaption": "Inside a cozy attic bedroom at night, she sits perched on the edge of the bed with one knee tucked up, holding an electric guitar firmly across her lap while laughing toward the side window. Exposed wooden ceiling beams run across the top of the frame. Below, a small matte black guitar amplifier sits to the left and a coiled instrument cable rests on the wooden floor to the right. Warm lamp light mixes with cool night shadows in candid vertical framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "exposed dark wooden ceiling rafters along the upper wall",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "compact matte black guitar amplifier on the floor",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "coiled dark audio cable resting on polished floorboards",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

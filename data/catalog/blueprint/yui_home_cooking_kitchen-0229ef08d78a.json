@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_home_cooking_kitchen",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 356,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yui_home_cooking_kitchen",
     "title": "由比滨结衣 · 早晨厨房的手工曲奇",
@@ -14,10 +14,10 @@
     "adult": false,
     "description": "洒满金亮晨光的家里厨房，她双手端起铺着烘焙纸的烤盘，小心翼翼地看着刚刚出炉微微焦黄的心形手工曲奇，满脸期待与喜悦。",
     "location": "晨光温馨居家厨房中岛台",
-    "action": "安静坐在中岛台旁的木高脚凳上微向前倾，双手垫着隔热布帕稳稳捧着刚出炉的曲奇烤盘，脸颊微红带着期待笑意低头端详每一块饼干。",
+    "action": "安静坐在中岛台旁的木高脚凳上微向前倾，双手垫着隔热布帕稳稳捧着刚出炉的曲奇烤盘，脸颊微红带着期待笑意低头端详每一块饼干",
     "timeOfDay": "morning",
     "lighting": "明媚清晨日光穿透厨房窗纱洒在烤盘与上升热气上，整体充满清新暖金氛围。",
-    "camera": "略高斜侧角度，突出曲奇烘焙质感与明亮温暖的早晨生活感。",
+    "camera": "竖屏略高斜侧抓拍，突出曲奇烘焙质感与温暖早晨生活感",
     "mood": "清晨元气、甜香烘焙、温暖期待、治愈居家",
     "sceneTags": [
       "kitchen",
@@ -29,76 +29,87 @@
       "concentration",
       "cooking_apron"
     ],
-    "promptProse": "She leans forward on a counter stool beside a sunny kitchen island in the morning, cradling a steel baking sheet lined with parchment paper using folded oven cloths in both hands, her blushing delighted gaze admiring a fresh batch of heart-shaped homemade cookies. The butcher-block surface displays a speckled ceramic mixing bowl, a dusted wooden rolling pin, and a wire cooling rack waiting beside a jar of vanilla sugar. Clutter includes light flour dust sprinkled near the board corner, two colorful cookie cutters resting side by side, and an of milk on a coaster. On the left crisp sunlit kitchen windows frame fluttering checkered curtains above potted basil, while on the right a gleaming toaster oven glows beside tiled walls, and hanging utensils brighten the background. Bright golden morning rays shine cleanly through curling cookie steam against soft cream shadows, from a candid elevated angle.",
+    "promptProse": "She perches gladly on a wooden stool leaning slightly forward over the kitchen island, holding a warm baking sheet carefully with folded cloth mitts while smiling downward fondly at freshly baked cookies. High above, cream kitchen cabinets absorb clean glowing daylight spilling softly across neat tidy shelves. Along the left side, bright morning windowpanes cast warm diagonal beams directly onto the golden crispy cookies resting on dark metal. Beneath her, cool pale marble countertop surfaces balance sunny honeyed glare stretching cheerfully across the workspace. Bright golden morning warmth offsets crisp cool kitchen shadows in a heartwarming vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sunny morning kitchen",
-      "butcher-block island",
-      "sitting on wooden stool",
-      "leaning joyfully forward",
-      "off-camera gaze",
-      "admiring baked cookies",
-      "steel baking sheet",
-      "parchment paper liner",
-      "heart-shaped cookies",
-      "folded oven cloths",
-      "ceramic mixing bowl",
-      "wooden rolling pin",
-      "wire cooling rack",
-      "vanilla sugar jar",
-      "light flour dust",
-      "cookie cutters",
-      "glass of warm milk",
-      "sunlit kitchen window",
-      "checkered curtains",
-      "potted basil herbs",
-      "gleaming toaster oven",
-      "hanging kitchen utensils",
-      "curling cookie steam",
-      "golden morning rays",
-      "soft cream shadows",
-      "cheerful hopeful mood",
-      "candid elevated angle",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "holding tray",
+      "baking sheet",
+      "cookies",
+      "smiling",
+      "blushing",
+      "looking down",
+      "indoor",
+      "kitchen",
+      "morning",
+      "morning light",
+      "kitchen island",
+      "marble counter",
+      "wooden stool",
+      "window light",
+      "cream cabinets",
+      "baking",
+      "freshly baked",
+      "warm sunlight",
+      "cozy",
+      "cheerful",
+      "homey",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans forward on a wooden stool beside a sunny kitchen island, holding a parchment-lined baking sheet of golden heart-shaped homemade cookies with blushing delight. The butcher-block island holds a ceramic mixing bowl, a rolling pin, and a wire cooling rack. Clutter includes flour dust, cookie cutters, and a glass of warm milk. Checkered curtains glow left, a toaster oven sits right, and hanging utensils fill the background. Bright morning rays highlight curling steam against soft cream shadows in a candid elevated shot.",
+    "animaCaption": "She sits brightly on a wooden kitchen stool leaning forward over the island counter, carefully holding a warm baking tray with thick cloth mitts while smiling fondly downward at fresh golden cookies. Clean cream cabinetry glows softly beneath bright morning windows high overhead. Sunlit panes and the golden cookie tray anchor the left flank above pale marble counters below. Cheerful sunlit warmth softens gentle kitchen shadows in a cozy vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "butcher-block island with mixing bowl and rolling pin",
+        "caption": "sunny cream kitchen cabinetry framed softly beneath bright morning window light",
         "bbox": [
-          0.58,
-          0.14,
-          0.94,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sunlit kitchen window with checkered curtains",
+        "caption": "a frosted glass kitchen window pouring golden morning beams cleanly inside",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "toaster oven beside tiled backsplash",
+        "caption": "a dark baking sheet lined neatly with golden freshly baked chocolate cookies",
         "bbox": [
-          0.18,
-          0.7,
           0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "a spotless pale marble kitchen island glowing warmly in morning sunshine",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

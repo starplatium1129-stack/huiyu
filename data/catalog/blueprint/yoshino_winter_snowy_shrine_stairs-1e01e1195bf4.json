@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yoshino_winter_snowy_shrine_stairs",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1147,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "侧身轻坐在朱红鸟居旁的覆雪石阶上，单手撑起朱红油纸伞遮住斜阳与残雪，偏头温柔望向雪雾初散的参道",
-    "camera": "略低仰拍的竖幅斜侧广角，突出石阶纵深、高大鸟居与晴朗雪空",
+    "action": "侧身轻坐在朱红鸟居旁的覆雪石阶上，单手稳撑靠肩借力的朱红油纸伞，偏头温柔望向雪雾初散的参道",
+    "camera": "竖幅偏低构图，浅景深凸显雪粒与竹骨质感，朱红暖色与清冷雪蓝形成鲜明对比",
     "category": "雪野静修",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
@@ -20,34 +20,38 @@
     "mood": "澄明、静雅、满溢冬日初霁暖意与古社静谧的画面",
     "negativeTokens": [],
     "outfitId": "shrine_maiden",
-    "promptProse": "She sits on a snow-dusted stone step beneath a towering vermilion torii gate, tilting a crimson oiled-paper umbrella above her shoulder while looking to the side toward the glistening shrine path. Resting near her sit a smooth weathered stone lantern crowned with thick white snow, shallow wooden ladle racks, and freshly brushed step corners showing dark granite. Details include delicate icicles catching sunlight along the timber beam, tiny pale footprints trailing downhill, and soft powdery snow dusting pine needles. To the left, snow-laden cedar trunks soar straight toward pale blue sky; to the right, stone balustrades curve uphill toward the distant wooden hall; behind, rising morning mist sparkles across high mountain ridges. Crisp pale sunshine contrasts with cool sapphire snow shadows and vermilion lacquer as faint snow flecks drift from overhead branches, in a low-angle three-quarter wide shot.",
+    "promptProse": "She sits delicately sideways on a brushed granite shrine step, balancing a vermilion oiled-paper parasol securely braced against her shoulder with one hand while turning her head softly aside to gaze down the misty snowy walkway. High overhead, thick winter cedar boughs draped in heavy fresh snow frame a crisp pale blue post-storm morning sky. Weathered vermilion wooden torii posts rise cleanly along the left and right edges, contrasting brightly against pale snowdrifts. Across the bottom margin, swept grey granite steps lined softly with crisp white snow powder anchor the quiet path. Bright sunlit vermilion warmth pops cleanly against cool winter blue shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on stone step",
-      "looking to the side",
-      "crimson paper umbrella",
-      "vermilion torii gate",
-      "snowy shrine stairs",
-      "snow-capped stone lantern",
-      "weathered granite steps",
-      "delicate sunlight icicles",
-      "pale snow footprints",
-      "frost-dusted pine needles",
-      "snow-laden cedar trunks",
-      "stone balustrades",
-      "distant wooden shrine hall",
-      "morning mountain mist",
-      "pale winter blue sky",
-      "crisp winter sunshine",
-      "sapphire snow shadows",
-      "vermilion lacquer contrast",
-      "drifting snow flecks",
-      "vertical shrine architecture",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "1girl",
+      "solo",
+      "seated",
+      "granite steps",
+      "red paper umbrella",
+      "looking away",
+      "gentle smile",
+      "winter shrine",
+      "fresh snow",
+      "cedar branches",
+      "morning sky",
+      "vermilion torii",
+      "snowy path",
+      "cold atmosphere",
+      "warm-cool contrast",
+      "crisp daylight",
+      "tranquil mood",
+      "candid portrait",
       "shallow depth of field",
-      "serene winter morning",
-      "ancient shrine atmosphere"
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed wood",
+      "sparkling snow",
+      "seasonal beauty",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful winter",
+      "soft shadows"
     ],
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -64,39 +68,48 @@
     "title": "朝武芳乃 · 初雪初霁的红伞回眸",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits on a snow-dusted stone step under a tall vermilion torii gate, tilting a red oiled-paper umbrella while gazing sideways down the glistening path. A snow-capped stone lantern and brushed dark granite edges sit nearby. Delicate icicles catch sun near pale downhill footprints and pine needles dusted with frost. Snow-laden cedars rise left, stone rails climb toward the shrine hall right, and misty ridges glow behind. Crisp sunlight meets sapphire snow shadows and bright lacquer in a low-angle wide shot.",
+    "animaCaption": "She sits gracefully angled on a cleared granite shrine step, holding a vermilion paper parasol resting gently against her shoulder as she glances away toward the clearing winter mist with a tender smile. Overhead, snow-laden cedar branches frame a pale blue morning sky. Weathered vermilion torii posts border the left and right edges. Frosted granite stair treads edged with fresh powder line the bottom. Warm sunlight balances cool icy snow shadows in vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.24,
-      0.26,
-      0.86,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "crimson oiled-paper umbrella",
+        "caption": "snow-laden winter cedar bough",
         "bbox": [
-          0.16,
-          0.22,
-          0.44,
-          0.72
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "snow-capped granite stone lantern",
+        "caption": "vermilion wooden torii post",
         "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "tall vermilion torii gate beam",
-        "bbox": [
-          0.09,
-          0.08,
           0.28,
-          0.92
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "weathered red shrine pillar",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "frosted grey granite step",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

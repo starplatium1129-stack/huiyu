@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_mansion_tending_wounds",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1448,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "跪坐在蒲团上轻柔为同伴缠绕白纱绷带，紫眸专注带着温柔浅笑",
+    "action": "端正跪坐在编织蒲团上，双手稳稳轻托装满药草的白瓷小碗，眼神专注带着温柔浅笑",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "angled tatami view framing wooden medicine chest and lantern light",
+    "camera": "横向宽幅平视构图，人物居右展开左侧药柜木格与温润烛光，浅景深虚化",
     "category": "专属羁绊",
     "characterId": "kochou_shinobu",
     "compositionIntent": "group",
@@ -22,40 +22,42 @@
     "id": "shinobu_mansion_tending_wounds",
     "kreaStyleHint": "anime_slice_of_life",
     "lighting": "纸灯笼暖光透过障子门",
-    "location": "蝶屋敷诊疗间蒲团",
+    "location": "蝶屋敷安静诊疗室蒲团",
     "mood": "温柔叮嘱、暗藏心疼",
     "negativeTokens": [],
     "outfitId": "official_demon_slayer_uniform",
-    "promptProse": "Inside a quiet wooden clinic room at night, she kneels gracefully on a soft round floor cushion beside a seated companion, carefully winding a clean white gauze bandage around their resting forearm. Her fingertips move delicately and steadily as her gentle smile stays focused down on the neat bandage wrap. A small cedar medicine chest, glass ointment jars, neatly rolled strips, and a warm ceramic bowl sit arranged beside her knee on the pale tatami mat. Paper shoji screens cast diffused amber light from a floor lantern across slender timber pillars and painted sliding wall murals. Calm shadows and quiet fragrance linger through the peaceful infirmary, balancing tender care with serene nighttime discipline.",
+    "promptProse": "She kneels composedly upon a round woven straw cushion with both hands cradling a smooth white porcelain herbal bowl securely near her waist, keeping her gentle eyes focused downward toward neatly crushed dried leaves. Beside her, a low lacquered tray displays rolled gauze bundles, glass dropper vials, and slender bamboo scoops aligned carefully on clean wood. Across the quiet infirmary wall, tall apothecary cabinets packed with tiny labeled drawers recede smoothly into warm amber shadow. Outside the translucent shoji screen, cool moonlit wisteria silhouettes ripple softly in a calm midnight breeze. Warm steady candlelight balances tenderly against pale indigo garden glow in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "japanese clinic room",
-      "night interior",
-      "round floor cushion",
-      "kneeling caring pose",
-      "two people",
-      "wrapping white bandage",
-      "resting forearm",
-      "gentle composed smile",
-      "off-camera downward gaze",
-      "wooden medicine chest",
-      "glass ointment jars",
-      "rolled gauze strips",
-      "ceramic water bowl",
-      "pale tatami mat",
-      "paper shoji screens",
-      "warm floor lantern",
-      "amber diffused glow",
-      "dark cedar beams",
-      "angled tatami view",
-      "serene infirmary mood",
-      "tender careful gesture",
-      "quiet nighttime calm",
-      "clean traditional props",
-      "soft lattice shadows",
-      "subtle wood grain",
-      "balanced warm lighting",
-      "peaceful healing space",
-      "detailed interior"
+      "1girl",
+      "solo",
+      "kneeling",
+      "woven cushion",
+      "holding bowl",
+      "looking down",
+      "gentle smile",
+      "night",
+      "traditional infirmary",
+      "porcelain bowl",
+      "apothecary cabinet",
+      "glass vials",
+      "wooden tray",
+      "paper lantern",
+      "shoji screen",
+      "wisteria shadow",
+      "tatami floor",
+      "warm amber light",
+      "cool moonlight",
+      "warm-cool contrast",
+      "serene atmosphere",
+      "calm focus",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft lighting"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "SFW",
@@ -70,7 +72,42 @@
       "daily"
     ],
     "timeOfDay": "夜晚",
-    "title": "蝴蝶忍 · 蝶屋敷的包扎夜话",
-    "animaCaption": "In a calm wooden infirmary at night, she kneels neatly on a round cushion beside a seated companion, wrapping a clean gauze bandage around their forearm. Her violet eyes focus softly on her steady fingers with a composed, caring smile. A wooden medicine chest, small glass ointment jars, and folded gauze rolls sit cleanly along the pale tatami floor. Warm light from a paper floor lantern spreads evenly over shoji lattice screens and dark cedar beams. Quiet nighttime stillness wraps the clinic corner in gentle, reassuring focus."
+    "title": "蝴蝶忍 · 蝶屋敷的药香夜话",
+    "animaCaption": "She kneels neatly on a round woven cushion inside the quiet infirmary, holding a white porcelain bowl gently between both hands while looking calmly downward at prepared dried herbs. Rolled gauze bundles and small glass vials sit neatly on a wooden tray beside tall apothecary drawer cabinets. Soft shadows of swaying wisteria branches show faintly beyond cool moonlit paper sliding screens. Warm table lantern glow contrasts softly against cool midnight shadows, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "white porcelain herbal mortar bowl",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall apothecary wooden drawer cabinet",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "warm glowing paper table lantern",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

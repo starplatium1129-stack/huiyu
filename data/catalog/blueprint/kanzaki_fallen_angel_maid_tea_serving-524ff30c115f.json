@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_fallen_angel_maid_tea_serving",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2298,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kanzaki_fallen_angel_maid_tea_serving",
     "characterId": "kanzaki_kaori",
@@ -12,80 +12,94 @@
     "title": "神裂火织 · 客厅午后的红茶托盘",
     "category": "现代日常",
     "description": "明媚温馨的现代客厅里，她规矩地坐在布艺沙发边缘，双手稳稳端着冒热气的红茶托盘放在身前，微微别开视线神色拘谨。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "阳光充沛的现代居家客厅茶几旁",
     "action": "规矩端坐在沙发边缘，双手稳托放有瓷杯与茶壶的木质托盘，目光微微偏开望向茶几",
     "timeOfDay": "afternoon",
     "lighting": "落地窗洒入明亮柔和的午后阳光，在浅色木茶几与瓷杯边缘折射温润奶白高光",
-    "camera": "斜前方微高的广角抓拍视角，自然收纳茶几前景、沙发与明亮窗景，宽画幅",
+    "camera": "斜前方微高的竖屏抓拍视角，自然收纳窗景、茶几边缘与暖光层次，浅景深",
     "mood": "拘谨羞涩、午后温煦、居家宁静",
-    "promptProse": "She sits upright along the edge of a soft fabric sofa, looking slightly aside toward the coffee table while holding a wooden serving tray with a steaming porcelain teapot and two cups. Foreground details feature the low oak coffee table, a small tiered plate of biscuits, and a folded linen cloth resting neatly beside a coaster. Everyday living-room clutter adds warmth with a ceramic tissue box, stacked glossy magazines, and a half-knit yarn basket near the rug corner. A framed wall print and tall potted ficus anchor the left while sheer sunlit curtains billow softly across the right background. Bright afternoon sunlight washes gently over pale wood as tea steam curls upward, captured in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits poised on the sofa edge, gripping a wooden serving tray with porcelain teacups while glancing softly toward the coffee table. Above her, bright sheer curtains diffuse tall bands of afternoon sunlight across a pale painted living room wall. Along the left side, a sunlit balcony window opens beside a potted monstera plant whose broad green leaves catch warm highlights. Beneath her knees, a polished oak coffee table rests on a woven cream rug stretching across pale hardwood floorboards. Warm amber sunlight balances cool slate shadows in a candid vertical perspective framed with shallow depth of field.",
     "promptTokens": [
-      "sitting on sofa",
+      "1girl",
+      "solo",
+      "sitting",
       "looking away",
-      "modern living room",
-      "wooden serving tray",
-      "porcelain teapot",
-      "teacups",
-      "oak coffee table",
-      "biscuit plate",
-      "folded linen cloth",
-      "glossy magazines",
-      "yarn basket",
-      "potted ficus",
+      "looking down",
+      "holding tray",
+      "wooden tray",
+      "teapot",
+      "teacup",
+      "porcelain",
+      "living room",
+      "sofa",
+      "coffee table",
       "sheer curtains",
+      "sunlight",
+      "afternoon",
+      "window",
+      "potted plant",
+      "monstera",
+      "wooden floor",
       "woven rug",
-      "rising steam",
-      "afternoon sunlight",
-      "soft warm glow",
-      "gentle shadows",
-      "cozy interior",
-      "shy calm mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural grain",
-      "photo background"
+      "warm lighting",
+      "cool shadows",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "natural light",
+      "photorealistic",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits along the edge of a sofa, looking slightly aside while balancing a wooden tray with a teapot and cups. A low oak table, biscuit plate, and folded linen cloth occupy the foreground. Magazines, a tissue box, and a yarn basket clutter the cozy room. A potted ficus stands on the left while sunlit sheer curtains glow on the right. Warm afternoon daylight illuminates gentle wisps of rising tea steam across the pale wooden table, framed in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits neatly at the sofa edge holding a wooden tray carrying a porcelain teapot, gazing away toward the low table with calm focus. Tall translucent curtains glow near the ceiling above the quiet living room. A bright window frame beside a lush potted plant fills the left margin, while the low oak table anchors the lower foreground across pale floorboards. Golden afternoon rays contrast against cool room shadows in a natural vertical portrait rendered with gentle depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wooden tray with porcelain teapot and teacups",
+        "caption": "tall sheer white living room curtains glowing in afternoon sun",
         "bbox": [
-          0.48,
-          0.42,
-          0.68,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "low oak coffee table with biscuit plate",
+        "caption": "bright sunlit balcony window frame with clear afternoon sky",
         "bbox": [
-          0.68,
-          0.08,
-          0.92,
-          0.38
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "sunlit sheer curtains and potted ficus",
+        "caption": "potted green monstera plant on a wooden stand",
         "bbox": [
-          0.1,
-          0.68,
-          0.62,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished oak coffee table over a cream woven rug",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

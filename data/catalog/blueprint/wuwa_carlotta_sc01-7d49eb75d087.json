@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc01",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3201,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在暮色露台铁艺椅上，低头轻轻晃动水晶高脚杯中的红葡萄酒",
     "adult": false,
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Marble terrace table holding a cut-crystal wine decanter, small dish of olives and cheese, corkscrew, and sealed envelope.",
+        "caption": "Marble terrace table holding a cut-crystal wine decanter, small dish of olives.",
         "bbox": [
           0.56,
           0.12,
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "Carved marble balustrade overlooking sunset-lit canals and distant domed roofs on the left.",
+        "caption": "Carved marble balustrade overlooking sunset-lit canals on the left.",
         "bbox": [
           0.14,
           0.02,

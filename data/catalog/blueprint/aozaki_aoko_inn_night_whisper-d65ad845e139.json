@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_inn_night_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1984,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "aozaki_aoko_inn_night_whisper",
     "characterId": "aozaki_aoko",
@@ -12,46 +12,48 @@
     "outfitId": "cozy_knit_loungewear",
     "category": "私密温存",
     "description": "静谧日式旅馆的榻榻米房间内，刚泡过温汤的青子脸颊泛着动人酡红。两人盘腿促膝而坐，微暗纸行灯光下，大姐姐平日的凌厉尽数褪去，眼神温柔得能滴出水来。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "铺着柔暖榻榻米的传统日式旅馆和室",
     "action": "盘腿坐于矮木茶桌旁轻托温热瓷杯，纸行灯微光下眉眼柔和望向窗外庭院",
     "timeOfDay": "night",
     "lighting": "intimate golden lantern light casting gentle shadows",
-    "camera": "serene low-angle three-quarter shot across the glowing shoji tatami room",
+    "camera": "竖屏偏右低角度抓拍，纸行灯暖光晕染木质与榻榻米纹理",
     "mood": "温存与宁静",
-    "promptProse": "Seated cross-legged atop woven tatami mats in a traditional ryokan room after an evening soak, she leans forward gently beside a low timber table. Her fingers cup a small ceramic teacup steaming faintly over a dark wooden coaster as a square paper floor lantern casts amber light across her knees. She softens her normally brisk expression into a warm, affectionate half-smile directed sideways toward the half-open sliding shoji screen. Outside, faint garden mist wraps dark stone lanterns and swaying bamboo shadows illuminated by cool night air. The gentle blend of paper-filtered gold and tranquil garden twilight radiates quiet trust and evening comfort.",
+    "promptProse": "She sits cross-legged beside a low lacquered tea table, cradling a warm ceramic cup gently in both palms while gazing peacefully out toward the quiet garden sliding door. Overhead, warm cedar lattice beams and a delicate shoji transom anchor the traditional ceiling structure. On the left side, a tall paper lantern glows with honeyed warmth, painting soft gradients across the textured earthen wall. Along the bottom edge, woven tatami mats bordered in deep indigo cloth frame the table legs and a small wooden coaster. Soft amber lantern light meets cool nocturnal garden air in a candid vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "sitting cross-legged",
-      "holding teacup",
+      "indoors",
+      "tatami room",
+      "japanese inn",
+      "night",
+      "low tea table",
       "ceramic cup",
-      "off-camera gaze",
-      "gentle smile",
-      "ryokan interior",
-      "tatami mats",
-      "low wooden table",
       "paper floor lantern",
-      "amber glow",
-      "shoji screen",
-      "garden bamboo",
-      "night mist",
-      "steaming tea",
-      "cedar wall",
-      "warm vs cool",
-      "soft shadows",
-      "tranquil evening",
-      "low-angle three-quarter shot",
+      "shoji door",
+      "cedar ceiling beam",
+      "indigo tatami border",
+      "earthen wall",
+      "wooden coaster",
+      "sitting cross-legged",
+      "holding cup",
+      "looking away",
+      "soft smile",
+      "relaxed mood",
+      "warm lantern glow",
+      "cool garden night",
       "shallow depth of field",
-      "cozy atmosphere",
-      "traditional architecture",
-      "calm mood",
-      "soft highlights",
       "intimate warmth",
-      "peaceful night",
-      "photo background"
+      "candid angle",
+      "wood texture",
+      "woven straw",
+      "quiet evening",
+      "no text"
     ],
-    "animaCaption": "She sits cross-legged beside a low wooden table inside a quiet traditional ryokan tatami room at night. Holding a small steaming ceramic cup between relaxed palms, she turns off-camera with a remarkably gentle, unguarded smile. A warm paper floor lantern fills the woven mats and smooth cedar walls with soft amber light. Through the half-open shoji screen, cool twilight blue softens silhouettes of garden bamboo and moss stones outside. A serene low-angle three-quarter view captures post-bath relaxation and quiet warmth.",
+    "animaCaption": "She relaxes cross-legged beside a low tea table in a traditional Japanese tatami room at night, gently holding a warm ceramic cup. Her soft gaze rests away toward the dark garden beyond the sliding doors. Cedar ceiling beams span the upper edge, and a glowing paper floor lantern illuminates the left side wall. Woven tatami mats with indigo trim stretch cleanly across the bottom foreground. Warm golden light balances cool night air in an intimate vertical shot with blurred background.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -68,37 +70,46 @@
       "medium_close_up"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.26,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing square paper floor lantern on tatami mats",
+        "caption": "wooden lattice ceiling beam beside a sliding shoji transom",
         "bbox": [
-          0.46,
-          0.08,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "paper floor lantern emitting soft honey-colored light",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low lacquered wooden tea table holding a warm ceramic cup",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
           0.28
         ]
       },
       {
-        "caption": "low wooden ryokan table with small steaming teacup",
+        "caption": "woven tatami mat border trimmed with dark indigo cloth",
         "bbox": [
-          0.6,
-          0.44,
-          0.94,
-          0.84
-        ]
-      },
-      {
-        "caption": "half-open shoji screen revealing misty bamboo garden",
-        "bbox": [
-          0.02,
-          0.68,
-          0.72,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

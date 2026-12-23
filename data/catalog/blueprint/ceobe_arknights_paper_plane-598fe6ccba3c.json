@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_paper_plane",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3065,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ceobe_arknights_paper_plane",
     "characterId": "ceobe_arknights",
@@ -12,11 +12,11 @@
     "title": "刻俄柏 · 纸飞机比赛",
     "category": "泰拉日常",
     "description": "她把纸飞机举到肩旁，等大家准备好才一起放飞，随后跑去看谁的落得最远。",
-    "location": "草坪",
-    "action": "举起折好的纸飞机",
+    "location": "阳光明媚的开阔草坪边",
+    "action": "单膝微屈蹲在柔软草地上，高高举起手里折得方方正正的白纸飞机，兴致勃勃地仰望前方晴空准备投掷",
     "timeOfDay": "白日",
     "lighting": "明亮日光",
-    "camera": "全身，草坪与天空同框",
+    "camera": "竖幅略低仰角，正午暖阳与清爽天蓝形成明亮对比，背景草坡虚化",
     "mood": "兴奋",
     "sceneTags": [
       "standing",
@@ -26,30 +26,92 @@
       "daylight",
       "full body"
     ],
-    "promptProse": "Poised on a rolling green hilltop under an endless summer sky dotted with fluffy cumulus clouds, Ceobe draws back a crisp, colorful paper airplane, ready to launch it into the wind. Her eyes sparkle with playful competitive spirit, with wild daisies dancing around her boots and distant windmills turning gently along the horizon.",
-    "animaCaption": "Across a breezy daisy-dotted hilltop under fluffy summer clouds, she raises a folded paper airplane ready to launch, grinning playfully as the wind sweeps her hair. Bright daylight stretches toward distant turning windmills.",
+    "promptProse": "She crouches energetically on one knee over the soft grass, raising a crisp folded white paper airplane securely in her right hand while gazing eagerly off-frame toward the open sky. Above her, a bright summer sky carries scattered fluffy white clouds across vivid cerulean blue. Along the right margin, leafy oak branches sway gently in the breeze above the sunlit corner of a weathered wooden park bench. Beneath her crouch, lush emerald grass blades glisten with bright yellow-green tips dappled with crisp afternoon shadows. Golden midday sunlight contrasts crisply with cool cerulean sky tones, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She crouches playfully on a bright sunny lawn, holding a crisp white paper airplane high in her raised hand while looking excitedly upward toward the open off-frame sky. Fluffy white clouds float overhead against deep cerulean blue. To the right, leafy park branches shade the edge of a weathered wooden bench. Rich emerald grass blades cover the lower foreground in dappled sunlight, balancing warm golden rays against cool sky blues in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "running",
-      "holding paper airplane",
-      "hilltop lawn",
-      "playful competitive grin",
-      "fluffy cumulus clouds",
-      "blue sky",
-      "summer",
-      "daisies",
-      "grass",
-      "windmills",
-      "windblown hair",
-      "soft daylight",
-      "full body"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "crouching",
+      "raised hand",
+      "paper airplane",
+      "looking up",
+      "excited expression",
+      "off-frame gaze",
+      "summer sky",
+      "fluffy clouds",
+      "oak branch",
+      "wooden bench",
+      "emerald grass",
+      "outdoor",
+      "daylight",
+      "bright sunlight",
+      "cerulean blue",
+      "warm-cool contrast",
+      "energetic pose",
+      "candid",
+      "shallow depth of field",
+      "park lawn",
+      "playful mood",
+      "dappled light",
+      "fresh breeze",
+      "natural setting",
+      "crisp shadows",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright summer sky dotted with fluffy white clouds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "leafy park oak tree branch swaying gently",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered wooden park bench edge in sunlight",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "lush emerald lawn blades dappled with golden sun",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_r18_b9_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1759,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "togawa_sakiko_r18_b9_02",
     "title": "丰川祥子 · 窄小浴室的静夜微光",
@@ -15,7 +15,7 @@
     "action": "蜷坐在狭窄浴缸内低头凝视水滴涟漪，姿态安静内敛。",
     "timeOfDay": "night",
     "lighting": "顶灯暗淡发白，泛出潮湿瓷砖的冷灰反光与细微水滴高光",
-    "camera": "略高俯倾斜角广角构图，强化狭小空间与人物安静情绪",
+    "camera": "竖屏略高俯拍抓拍，窄小冷瓷砖放大静谧情绪",
     "mood": "冷冽、孤寂、克制而细腻",
     "sceneTags": [
       "wet",
@@ -30,40 +30,39 @@
       "cold_water",
       "water_droplets"
     ],
-    "promptProse": "She curls up inside a narrow aging enamel bathtub, tucking her chin near her forearms while looking down at faint concentric ripples spreading across the still water surface. A tarnished chrome faucet dripping slowly, a plain plastic washbasin, and a worn wooden soap dish rest along the chipped porcelain ledge beside the wall. Scuffed grout lines show faint mineral stains, a half-empty shampoo pump sits crookedly on the corner rack, and a small hand mirror leans against damp white tiles. On the left a cramped painted door frame sits next to a yellowed light switch plate, while a tiny high frosted vent window reveals dark blue midnight shadows in the right background. Muted overhead fluorescent light casts pale slate shadows across wet porcelain as a single drop breaks the surface, framed from a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She curls quietly inside the narrow aging porcelain bathtub, hugging herself calmly while lowering her composed gaze steadily toward faint concentric ripples formed by a dripping faucet. Overhead, yellowed matte ceramic tiles rise tightly under a single cool ceiling bulb veiled faintly in sparse evening condensation. Rust-spotted metal pipes run sparsely along dim damp grout lines inside the quiet compact washroom. Below her folded wrist, pale translucent bathwater reflects stark cool bulb glare near peeling caulk along the curved enamel tub rim. Cold sterile fluorescent blue contrasts muted damp gray shadow in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "photo background",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "small bathroom",
+      "old apartment",
+      "night",
+      "bathtub",
       "curled up",
-      "sitting in tub",
       "looking down",
-      "off-camera gaze",
-      "enamel bathtub",
-      "still water",
+      "looking away",
+      "quiet mood",
+      "melancholic",
+      "ceramic tiles",
+      "single bulb",
+      "metal pipes",
+      "condensation",
+      "enamel tub",
       "water ripples",
-      "chrome faucet",
-      "water drop",
-      "plastic washbasin",
-      "wooden soap dish",
-      "chipped porcelain",
-      "grout lines",
-      "pump bottle",
-      "hand mirror",
-      "white tiles",
-      "door frame",
-      "light switch",
-      "frosted vent",
-      "midnight blue",
-      "fluorescent light",
-      "slate shadows",
-      "damp surfaces",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "moody lighting"
+      "faucet drip",
+      "cool blue light",
+      "damp gray",
+      "solitary",
+      "restrained",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -79,39 +78,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She curls up inside a narrow enamel bathtub, looking down at slow ripples across still water. A dripping chrome faucet, a plastic washbasin, and a wooden soap dish rest on the porcelain ledge. Stained grout lines, a crooked pump bottle, and a small leaning mirror fill the damp corner. A cramped door frame sits left, while a high frosted vent opens to dark midnight rightward. Muted fluorescent light casts pale slate shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests curled quietly inside a tight old-fashioned bathtub, gazing softly downward at gentle water ripples widening beneath a slow faucet drip. Small matte ceramic tiles line the cramped walls brightly beneath a plain cool bulb overhead. Dim pale bathwater mirrors stark ceiling glow cleanly near the smooth curved enamel edge below. Quiet cold tones shape this restrained solitary vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tarnished chrome faucet dripping into still tub water",
+        "caption": "bare cool ceiling bulb illuminating small matte ceramic tiles",
         "bbox": [
-          0.34,
-          0.14,
-          0.56,
-          0.3
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "plastic washbasin and wooden soap dish on tile ledge",
+        "caption": "pale glistening bathwater rippled gently by a slow faucet drip",
         "bbox": [
-          0.64,
-          0.68,
-          0.88,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "high frosted vent window showing dark midnight sky",
+        "caption": "curved enamel bathtub edge showing faint damp reflections",
         "bbox": [
-          0.1,
-          0.68,
-          0.36,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

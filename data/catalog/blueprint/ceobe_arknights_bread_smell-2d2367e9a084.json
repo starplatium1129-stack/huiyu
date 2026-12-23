@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_bread_smell",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3056,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ceobe_arknights_bread_smell",
     "characterId": "ceobe_arknights",
@@ -75,28 +75,28 @@
       {
         "caption": "freshly baked bread",
         "bbox": [
-          0.36,
-          0.4,
-          0.56,
-          0.6
+          0.03,
+          0.7,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "wooden bench",
         "bbox": [
-          0.58,
-          0.12,
-          0.9,
-          0.88
+          0.51,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "bakery signboard",
         "bbox": [
-          0.28,
-          0.72,
-          0.68,
-          0.92
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       }
     ]

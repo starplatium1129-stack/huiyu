@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc07",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3407,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "侧卧在月光帷幔下的丝绸软枕间单手支颐，望向窗外清辉",
     "adult": false,
-    "animaCaption": "She lies on her side amid plump silk pillows beneath a draped sheer canopy, propping her head on one hand while looking sideways out the moonlit window. A silky gray throw blanket, an ivory hand mirror, and a single pale rose lie close beside her. A clear glass carafe and inverted tumbler sit on the marble bedside table. Tall arched windows and billowing gossamer curtains brighten the left frame, while dark mahogany bedposts and a dim amber sconce recede to the right. Cool silver moonbeams illuminate soft silk creases in a low oblique wide view.",
-    "camera": "low oblique three-quarter wide shot, serene nocturnal depth of field",
+    "animaCaption": "She rests lazily on her side atop plump lavender pillows inside a moonlit canopy bed, supporting her cheek softly on one palm while gazing serenely toward pale night skies. Sheer billowing silver curtains glow quietly beneath luminous moonbeams high overhead. Smooth satin pillow folds and carved dark bed framing ground the bottom edges gracefully. Crisp cool silver highlights balance soft muted midnight shadows in a peaceful vertical composition featuring softly blurred chamber depth. Calm nocturnal radiance bathes the entire quiet sanctuary in gentle stillness.",
+    "camera": "vertical serene moonlit bedchamber angle framing sheer silver drapes and glowing nocturnal horizon",
     "category": "索拉里斯私密",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
@@ -29,36 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gossamer_jellyfish_negligee_r15",
-    "promptProse": "She reclines gracefully on her side nestled among layered silk pillows beneath a sheer draped canopy, supporting her cheek softly on one palm while gazing sideways out the tall window into the luminous night sky. Nearby along the plush mattress rest a rumpled pearl-gray throw blanket, a carved ivory hand mirror, and a single silver-white rose resting on the sheets. Quiet nocturnal details gather on the low marble nightstand, including a clear crystal water carafe, an inverted goblet, and a faint pool of cool moonlight glinting off glass. On the left, tall gothic arched windows billow behind gossamer moonlight curtains overlooking shimmering coastal water, while the right falls into carved mahogany bedposts and a softly glowing amber wall sconce. Crisp silver moonlight cuts cleanly across drifting fabric folds against gentle shadowed warmth from a low oblique three-quarter wide shot.",
+    "promptProse": "She reclines gracefully on her side among plump pale pillows beneath moonlit drapery, propping her cheek calmly on one palm while gazing peacefully outward toward cool luminous night sky. High above, tall sheer silver curtains billow gently under pale moonlight sweeping smoothly across quiet plaster ceilings. Along the bottom left, smooth pale lavender pillow folds gleam softly with crisp silver nocturnal highlights. To the lower right, dark carved timber bed framing anchors quiet restful shadow pools neatly. Cool silver moonlight balances faint muted lavender shadows in a tranquil vertical candid framing with velvety shallow depth of field.",
     "promptTokens": [
-      "reclining on side",
-      "propping head on hand",
-      "looking sideways",
-      "looking out window",
-      "serene expression",
-      "sheer canopy drapes",
-      "layered silk pillows",
-      "pearl-gray throw blanket",
-      "ivory hand mirror",
-      "single white rose",
-      "marble nightstand",
-      "crystal water carafe",
-      "glass goblet",
-      "mahogany bedposts",
-      "tall arched window",
-      "billowing sheer curtains",
-      "moonlit coastal sea",
-      "warm wall sconce",
-      "cool silver moonlight",
-      "soft indigo shadows",
-      "drifting curtain folds",
-      "nocturnal serenity",
-      "low oblique angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field"
+      "1girl",
+      "solo",
+      "reclining",
+      "lying on side",
+      "resting cheek",
+      "looking away",
+      "serene gaze",
+      "moonlight",
+      "sheer curtains",
+      "canopy bed",
+      "lavender pillow",
+      "silver highlights",
+      "carved bedframe",
+      "night sky",
+      "quiet bedroom",
+      "cool silver blue",
+      "soft shadows",
+      "peaceful night",
+      "dreamy atmosphere",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm mood",
+      "billowing drapes",
+      "nocturnal glow",
+      "refined stillness",
+      "soft creases"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "lying",
@@ -76,37 +80,37 @@
     "timeOfDay": "深夜",
     "title": "坎特蕾拉 · 月夜帷幔寝殿的静谧凝望",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall gothic arched windows draped in billowing sheer moonlit curtains",
+        "caption": "billowing sheer silver canopy curtains glowing brightly in crisp moonlight",
         "bbox": [
-          0.05,
-          0.02,
-          0.8,
-          0.26
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a clear crystal water carafe and glass goblet on a marble nightstand",
+        "caption": "soft pale lavender silk pillow catching gentle cool silver highlights",
         "bbox": [
-          0.54,
-          0.7,
-          0.76,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a carved ivory hand mirror and pale rose resting on rumpled silk pillows",
+        "caption": "carved dark timber bedframe edge resting calmly in soft night shadow",
         "bbox": [
-          0.56,
-          0.34,
-          0.74,
-          0.5
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

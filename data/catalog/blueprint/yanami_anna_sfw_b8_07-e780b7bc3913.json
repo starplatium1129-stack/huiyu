@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_07",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1674,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_07",
     "title": "八奈见杏菜 · 厨房里的“半熟”煎蛋",
@@ -81,28 +81,28 @@
       {
         "caption": "cast-iron skillet with fried egg on stove",
         "bbox": [
-          0.54,
-          0.34,
-          0.9,
-          0.72
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sunlit kitchen window with potted herbs",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
-        "caption": "upper kitchen cabinets and steel dish rack",
+        "caption": "upper kitchen cabinets",
         "bbox": [
-          0.1,
-          0.72,
-          0.72,
-          0.97
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

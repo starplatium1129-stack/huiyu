@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_bed_supine_devotion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1363,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "安静仰卧在微皱的浅色枕席间，双手轻轻叠放胸前心口，银眸微润含着静谧而温柔的浅笑望向窗外月色",
+    "action": "安静仰卧在微皱的浅色枕席间，双手轻轻叠放胸前，神情宁静温柔地望向窗外月色",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "soft high diagonal composition emphasizing crisp moonlight slats, quiet linen bedding, and serene tender expression，宽画幅",
+    "camera": "竖屏柔和高斜角抓拍，突出月光百叶纹理与浅景深层次",
     "category": "成人私密",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -25,36 +25,40 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "white_lace_babydoll",
-    "promptProse": "She rests gently reclined across crisp folded ivory pillows and neat dark wool blankets inside a hushed officer quarters bedchamber at midnight. Folding both slender hands tenderly over the center of her heart, she relaxes deeply into the soft mattress after hours of quiet duty. Her glistening silver gaze drifts serenely off-camera toward tall shuttered windows where cool pale moonbeams slip silently inward. A small shaded brass lamp casts gentle amber warmth across a polished side desk lined with tidy correspondence and folded papers. Pale lunar slats carve delicate contrast across the quiet bedding, honoring tender solitude and understated poise.",
+    "promptProse": "She lies peacefully on her back among soft rumpled pale pillows, folding both hands gently above her heart while her serene gaze turns sideways toward the silver moonlight across the tall window. Overhead, pale plaster wall panels catch sharp slanted stripes of moonlight filtered through partially parted curtains. Along the vertical sides, crisp military neatness gives way to quiet stillness bathed in pale nocturnal blue. At the foot of the bed, neatly turned linen folds rest next to a low timber nightstand holding a small glass carafe. Cool silvery lunar beams counterbalance the faint warm glow of a distant bedside lamp in a tender vertical candid composition with dreamy shallow depth of field.",
     "promptTokens": [
-      "quiet officer quarters",
-      "midnight serene bedroom",
-      "reclining on pillows",
-      "crisp ivory bedding",
-      "dark wool blanket",
-      "hands folded over heart",
-      "glistening silver gaze",
-      "off-camera window look",
-      "tender quiet smile",
-      "shuttered window slats",
-      "cool pale moonbeams",
-      "small brass desk lamp",
-      "warm amber corner glow",
-      "tidy wooden side desk",
-      "high diagonal angle",
-      "dignified tender mood",
-      "deep indigo shadows",
-      "clean plaster walls",
-      "delicate linen creases",
-      "lunar contrast bands",
-      "peaceful night rest",
-      "subtle eye sparkle",
-      "refined understated poise",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "lying on back",
+      "bed",
+      "pillows",
+      "folded hands",
+      "looking away",
+      "gentle smile",
+      "bedroom",
+      "night",
+      "moonlight",
+      "silver light",
+      "window blinds",
+      "light stripes",
+      "linen bedding",
+      "nightstand",
+      "glass carafe",
+      "quiet atmosphere",
+      "cool blue tones",
+      "warm accent light",
       "shallow depth of field",
-      "hushed solemn silence",
-      "soft nocturnal sheen"
+      "soft bokeh",
+      "serene mood",
+      "candid framing",
+      "minimalist room",
+      "soft shadows",
+      "peaceful night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nsfw",
@@ -71,39 +75,39 @@
     "timeOfDay": "深夜",
     "title": "芙拉蒂蕾娜 · 深夜寝室的柔光静卧",
     "nsfwTokens": [],
-    "animaCaption": "Inside a quiet minimalist military quarters bedroom at night, she reclines serenely atop crisp pale pillows and neatly draped wool bedding. Both hands rest peacefully over her heart as her shoulders soften gently into quiet nocturnal stillness. Looking softly away toward faint moonlit window slats off-frame, she wears a delicate, deeply moved smile with glistening eyes. Warm amber glow from a small brass bedside lamp balances cool indigo shadows across clean plaster walls and tidy desk corners. Graceful moonlight bands highlight gentle linen creases in a tender, dignified night portrait.",
+    "animaCaption": "She rests quietly on her back across pale rumpled bedding, hands folded calmly over her heart while turning her gentle gaze toward cool moonlight streaming through the window. Overhead, slanted silver beams stripe the plaster wall beneath softly draped bedroom curtains. Near the lower corner of the frame sit a folded cream sheet edge and a compact wooden nightstand supporting a glass water carafe. Cool blue night light meets faint warm lamp illumination in an understated vertical candid frame with smooth shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "small brass bedside lamp emitting soft warm amber glow",
+        "caption": "moonlit slatted window blind",
         "bbox": [
-          0.12,
-          0.72,
-          0.48,
-          0.94
-        ]
-      },
-      {
-        "caption": "shuttered bedroom window casting pale cool moonlight slats",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.3
-        ]
-      },
-      {
-        "caption": "crisp pale pillows and neatly folded dark wool bed blanket",
-        "bbox": [
-          0.36,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "folded pale linen edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glass bedside water carafe",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

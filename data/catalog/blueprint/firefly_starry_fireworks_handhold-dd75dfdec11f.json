@@ -1,37 +1,55 @@
 {
   "kind": "blueprint",
   "id": "firefly_starry_fireworks_handhold",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1867,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "firefly_starry_fireworks_handhold",
     "characterId": "firefly_hsr",
-    "title": "流萤 · 盛大烟花下的紧握相依",
+    "title": "流萤 · 盛大烟花下的星光仰望",
     "category": "假期出行",
     "outfitId": "glamoth_canonical_dress",
     "description": "漫天盛大焰火在夜空中轰然绽放，五彩光斑照亮了流萤满含泪光的双眸。少女十指紧扣住你的手掌，倚靠在你的肩膀旁，轻声吐露心声——「请看着我……把流萤真正的模样，烙印在你的记忆里。」",
-    "action": "轻靠在画外同伴的肩侧，十指相扣，抬眼仰望烟花；画内只出现同伴的手和一小段前臂",
-    "location": "梦境城市钟表广场观景台",
+    "action": "安稳坐在观景台宽木长椅边沿，微微侧首仰望高空绚烂炸开的金色烟花，眼眸映满斑斓花火光辉露出幸福纯真的笑容",
+    "location": "繁星闪耀的城市观景台木栏旁",
     "timeOfDay": "夜晚",
     "mood": "浪漫震撼",
     "lighting": "巨大烟花照亮夜空的绚丽彩光与侧逆光",
-    "camera": "low angle, over-the-shoulder three-quarter cowboy shot",
+    "camera": "竖幅梦幻仰拍构图，夜空璀璨暖金花火与清冽靛蓝星幕强烈对照，浅景深虚化",
     "promptTokens": [
-      "fireworks",
-      "night sky",
-      "holding hands",
-      "interlocked fingers",
-      "leaning on shoulder",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting",
+      "clasped hands",
       "looking up",
-      "teary eyes",
-      "sparkles",
-      "night",
-      "rim light",
-      "low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "radiant smile",
+      "off-frame gaze",
+      "golden fireworks",
+      "starry sky",
+      "indigo night",
+      "brass railing",
+      "lantern globe",
+      "wooden deck",
+      "lookout terrace",
+      "night festival",
+      "warm sparks",
+      "cool midnight blue",
+      "warm-cool contrast",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "magical mood",
+      "festive atmosphere",
+      "glowing reflection",
+      "romantic vibe",
+      "soft bokeh",
+      "tender expression",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "sceneTags": [
       "fireworks",
@@ -43,13 +61,57 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from a cinematic low three-quarter angle beneath colorful fireworks blooming over the night city, Firefly leans warmly against the viewer's shoulder at the left edge of the frame and gazes upward with sparkling eyes. Her left hand interlocks with his right hand in the lower foreground as vibrant firework rim light illuminates her face and silver hair.",
+    "promptProse": "She sits peacefully on the lookout bench edge, clasping both hands warmly near her lap while tilting her head upward off-frame toward glittering night bursts with a radiant tender smile. High overhead, brilliant golden fireworks bloom expansively across a velvety midnight-indigo sky speckled with sharp tiny stars. Along the right border, an ornate brass railing post gleams brightly with warm falling sparks above a soft round glowing lantern globe. Beneath her, smooth wooden lookout planks gather delicate amber pools mixed quietly with cool sapphire night shadows. Dazzling golden firework radiance explodes gracefully against deep icy indigo air, captured in vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "iconic"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Shot from a romantic low three-quarter angle beneath bursting night fireworks, Firefly leans against the viewer's shoulder at the frame edge with interlocked fingers, gazing upward with glistening eyes."
+    "animaCaption": "She sits happily along a high city lookout bench at night, clasping both hands softly together while gazing upward off-frame with wide luminous eyes and a tender radiant smile. Above her, dazzling golden fireworks bloom brilliantly across deep starry indigo. To the right, an ornate brass post gleams beside a soft glowing lantern globe. Smooth wooden decking holds subtle amber light below, contrasting warm sparks against cool midnight sky in vertical candid framing and softly blurred background details.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "brilliant golden fireworks blooming across starry indigo",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall ornate brass railing post catching warm sparks",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "glowing pale lantern ball mounted beside bench",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth wooden lookout platform glowing faintly warm",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

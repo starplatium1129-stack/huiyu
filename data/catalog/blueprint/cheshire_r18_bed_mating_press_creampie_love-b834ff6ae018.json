@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_bed_mating_press_creampie_love",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1098,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cheshire_r18_bed_mating_press_creampie_love",
     "title": "柴郡 · 深夜寝室软毯上的安静依恋",
@@ -19,7 +19,7 @@
     "action": "侧卧于蓬松软毯与靠枕间，双手轻抱毛绒软枕，低垂眼眸安静小憩。",
     "timeOfDay": "深夜",
     "lighting": "暖杏色床头灯柔和扩散，在褶皱床单与窗帘间投下温柔浅影。",
-    "camera": "略高四分之三角度广角抓拍，保持宁静舒展的构图。",
+    "camera": "竖构图微俯床畔近景，突出白色软毯与静夜暖光层次",
     "mood": "柔软、安心、带着猫咪般慵懒撒娇的夜意。",
     "sceneTags": [
       "bedroom",
@@ -36,38 +36,41 @@
       "teary_eyes",
       "heavy_blush"
     ],
-    "promptProse": "She reclines softly on her side across a wide mattress draped in a soft blanket, hugging a plush plush cushion lightly while looking down peacefully toward the folds of bedding. On the curved walnut side table sit a warm parchment-shaded bedside lamp, a small porcelain saucer holding two striped candies, and a neatly folded linen cloth. Tender everyday details soften the corner, including a small glass bud vase with white baby's breath, a closed diary book, and faint dust sparkling in warm bedside rays. To the left hang soft cream drapes brushed by faint blue moonlight from the balcony glass, while warm upholstered headboards and framed watercolor sketches span the background right. Golden apricot lamplight wraps gently across deep blanket folds against cool twilight window tones as air stays calm, shot from a slightly elevated three-quarter view, candid wide shot with dreamy depth of field.",
+    "promptProse": "She lies curled gently on her side amidst fluffy white fleece throws and plump pillows, both arms cradling a soft plush cushion close to her chest while her lowered eyes rest peacefully in quiet slumber. Overhead, tall soft cream bedroom paneling rises calmly into a smooth white ceiling bathed in gentle dim nightlight. Layered shadows drape down the matte headboard wall behind the softly rumpled bedding. Below her knees, deep woven fleece folds overhang the plush bed edge beside a pale wool bedside rug on quiet timber flooring. Warm muted bedside amber contrasts gently with cool moonlit cream tones at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "cozy bedroom",
-      "wide mattress",
-      "soft blanket",
-      "reclining on side",
-      "looking down",
-      "plush cushion",
-      "walnut nightstand",
-      "parchment bedside lamp",
-      "porcelain saucer",
-      "striped candies",
-      "folded linen cloth",
-      "glass bud vase",
-      "baby's breath flowers",
-      "closed diary book",
-      "cream drapes",
-      "balcony glass",
-      "upholstered headboard",
-      "watercolor sketches",
-      "apricot lamplight",
-      "cool moonlight tint",
-      "dreamy calm",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "soft gentle shadows",
-      "tender night mood"
+      "lying on side",
+      "curled posture",
+      "hugging pillow",
+      "plush cushion",
+      "eyes lowered",
+      "off-camera gaze",
+      "quiet sleep",
+      "white fleece throw",
+      "plump pillows",
+      "bedroom interior",
+      "late night",
+      "cream wall panel",
+      "white ceiling",
+      "bed edge folds",
+      "wool bedside rug",
+      "timber floor",
+      "warm bedside amber",
+      "cool moonlit cream",
+      "shallow depth of field",
+      "candid portrait",
+      "slightly high angle",
+      "serene comfort",
+      "soft textures",
+      "cozy stillness",
+      "restful mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_passionate_love",
@@ -82,40 +85,40 @@
       "masturbation"
     ],
     "nsfwProse": "Wearing only a gossamer pink-and-ivory silk negligee with thin shoulder straps that leaves her breasts and nipples faintly visible through the fabric, she cups her chest with one hand while touching herself beneath the hem with the other.",
-    "animaCaption": "She reclines on her side atop a soft blanket, hugging a plush cushion while looking down peacefully at bedding folds. A walnut nightstand holds a warm shaded lamp, a porcelain candy saucer, and a folded linen cloth. A small vase of white baby's breath, a closed diary, and faint sparkling dust warm the room. Cream drapes brush cool moonlight on the left, while watercolor sketches and an upholstered headboard anchor right. Apricot lamplight meets soft twilight shadows calmly, captured in a slightly elevated three-quarter candid wide frame.",
+    "animaCaption": "Resting on her side amidst fluffy white throws and plump cushions, she hugs a soft plush pillow gently while her eyes stay softly lowered in quiet rest. Overhead, smooth cream bedroom walls rise toward a dimly lit white ceiling. Along the lower edge, deep fleece blanket folds drape over the bed side above a pale wool rug. Warm night-lamp glow offsets cool moonlit linen tones in a candid vertical frame with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.26,
-      0.87,
-      0.58
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "walnut nightstand holding warm parchment-shaded bedside lamp",
+        "caption": "smooth cream plaster wall meeting a softly lit white bedroom ceiling",
         "bbox": [
-          0.42,
-          0.64,
-          0.78,
-          0.86
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "cream window drapes brushed softly by cool blue moonlight",
+        "caption": "draped white fleece blanket folds hanging beside the bed corner",
         "bbox": [
-          0.1,
+          0.83,
           0.03,
-          0.62,
-          0.2
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "small glass bud vase holding delicate white baby's breath",
+        "caption": "pale textured wool bedside rug resting on warm timber flooring",
         "bbox": [
-          0.34,
-          0.76,
-          0.48,
-          0.86
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

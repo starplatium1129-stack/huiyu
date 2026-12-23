@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_misty_rose_labyrinth_dewy_dawn",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2366,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kirie_misty_rose_labyrinth_dewy_dawn",
     "characterId": "kagari_no_kirie",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "brass watering can and pruning shears resting on mossy cobblestones",
+        "caption": "brass watering can resting on mossy cobblestones",
         "bbox": [
           0.68,
           0.64,

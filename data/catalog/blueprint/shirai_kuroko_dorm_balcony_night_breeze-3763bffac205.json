@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_dorm_balcony_night_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2645,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shirai_kuroko_dorm_balcony_night_breeze",
     "characterId": "shirai_kuroko",
@@ -67,7 +67,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "round mosaic table with porcelain teapot and notebook",
+        "caption": "round mosaic table with porcelain teapot",
         "bbox": [
           0.54,
           0.62,

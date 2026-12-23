@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_theater_lounge",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2903,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoolheyak_arknights_theater_lounge",
     "characterId": "hoolheyak_arknights",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a round brass side table with a saucer and opera program",
+        "caption": "a round brass side table with a saucer",
         "bbox": [
           0.56,
           0.67,

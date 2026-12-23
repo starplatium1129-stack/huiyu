@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3365,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "administrator_arknights_swimsuit_allure",
     "characterId": "administrator_arknights",
@@ -85,28 +85,28 @@
       {
         "caption": "metal survey platform railing",
         "bbox": [
-          0.46,
-          0.04,
-          0.94,
-          0.94
+          0.6,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "solar sensor mast and hydrological buoy",
+        "caption": "solar sensor mast",
         "bbox": [
-          0.16,
-          0.72,
-          0.76,
-          0.92
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "open morning ocean with shimmering ripples",
         "bbox": [
-          0.06,
-          0,
-          0.56,
-          0.98
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

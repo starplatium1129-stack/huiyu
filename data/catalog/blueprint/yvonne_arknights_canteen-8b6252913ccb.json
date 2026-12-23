@@ -1,38 +1,60 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_canteen",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 736,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "端餐盘找座位",
-    "camera": "cowboy shot",
+    "action": "沿着食堂过道轻快放慢脚步，双手稳稳端着盛有热餐的金属餐盘，侧目搜寻靠窗空座露出轻松笑意",
+    "camera": "横向宽幅自然跟拍，浅景深虚化前景桌角与窗外天光，暖黄食物热气对比基地冷灰钢墙",
     "category": "末世科幻",
     "characterId": "yvonne_arknights",
     "coverageTags": [],
     "description": "基地食堂的午间，伊冯端着餐盘从人群里挤出来，短夹克休闲装的口袋里还插着手机，尾巴在身后快活地摆动——「干饭不积极，思想有问题！本天才永远准时。」",
     "id": "yvonne_arknights_canteen",
     "lighting": "食堂日光",
-    "location": "基地食堂",
+    "location": "采光敞亮的基地食堂餐桌区",
     "mood": "轻快活跃",
     "negativeTokens": [],
     "outfitId": "canteen_casual",
-    "promptProse": "She carries the tray steadily in both hands between the canteen tables, phone tucked in her pocket and tail swinging clear of the lunch crowd in noon light.",
+    "promptProse": "She slows gently mid-stride along the wide cafeteria aisle with her posture lightly balanced, carrying a brushed steel meal tray squarely supported between both palms while scanning sideways toward open window tables with an easy, cheerful smile. Neat cafeteria dishes hold steamed grain, glazed vegetables, warm soup cup, and a stainless spoon glistening softly under ceiling lights. Modular metallic benches and scuffed gray concrete tiles span the utilitarian base hall framed cleanly by exposed pipe conduits. Tall industrial windows down the far wall admit crisp pale daylight that softens distant dust particles over quiet empty corners. Warm savory lunch tones balance briskly against cool steel industrial shadows, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "meal tray",
-      "phone in pocket",
-      "walking",
-      "canteen",
-      "crowd",
-      "noon",
-      "cowboy shot",
-      "holding tray",
-      "both hands",
-      "swaying tail",
-      "daylight"
+      "base canteen",
+      "metal meal tray",
+      "carrying tray",
+      "warm soup",
+      "concrete tiles",
+      "industrial window",
+      "steel pipes",
+      "modular benches",
+      "cheerful smile",
+      "searching gaze",
+      "looking aside",
+      "daylight hall",
+      "utilitarian interior",
+      "mid stride",
+      "calm break",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "canteen",
       "lunch",
@@ -47,6 +69,41 @@
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands keep the tray steady as she moves between the tables with her phone in her pocket."
+    "animaCaption": "A woman pauses softly mid-step inside a bright industrial base canteen, carrying a neatly packed metal meal tray securely in both hands while looking cheerfully off toward open window seating. Warm soup, steamed grain, glazed vegetables, and tidy utensils gleam gently on the brushed tray surface. Exposed steel conduits and broad windows line the utilitarian gray dining hall bathed in soft pale daylight. Warm food highlights contrast briskly against cool metallic tones in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall industrial window admitting crisp cool daylight",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a modular steel dining bench aligned cleanly along tiles",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "an overhead network of exposed brushed metal pipe conduits",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

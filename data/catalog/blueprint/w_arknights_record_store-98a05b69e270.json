@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_record_store",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2940,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "w_arknights_record_store",
     "characterId": "w_arknights",
@@ -16,7 +16,7 @@
     "action": "蹲在矮木唱片架前，双手扶着抽出一半的复古黑胶封套，低头仔细查看封面上的手绘插画与曲目表",
     "timeOfDay": "白日",
     "lighting": "高窗倾泻的午后斜阳照亮悬浮微尘，与店内深棕木架形成浓郁温暖的复古影调",
-    "camera": "略微俯拍的斜侧广角，沿着唱片箱排列线向店内纵深延展",
+    "camera": "vertical vintage record shop angle extending cleanly down rows of wooden vinyl crates",
     "mood": "惬意、怀旧、带着淘到心仪老唱片的惊喜",
     "sceneTags": [
       "standing",
@@ -26,40 +26,42 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "She crouches comfortably beside a low oak record crate in an independent music shop, lifting a vinyl cover halfway from the stack while looking down attentively at its printed artwork. Surrounding her sit row upon row of alphabetized plastic dividers, a wheeled wooden step stool, and a brushed aluminum listening turntable set on the side table. Everyday shop details include hand-lettered genre tabs curled at the corners, two spare price stickers stuck near the crate rim, and a scrooked paper poster taped beside the beam. To the left, tall wooden shelves carry cassette cases and vintage speakers; to the right, a dusty storefront window frames warm afternoon sunlight; behind, a dim listening counter glows beneath a pendant lamp. Warm sunbeams slice through cool shaded aisles as fine dust motes drift across the records, in a selevated three-quarter wide shot.",
-    "animaCaption": "She crouches next to a low oak record crate, lifting a vinyl cover partway out while looking down at the printed cover. Plastic dividers, a low wooden step stool, and a side turntable sit nearby. Curled genre tabs, loose price stickers, and a slightly tilted paper poster add lived-in texture. Shelves of vintage speakers base on the left, a sunlit window warms the right, and a counter pendant glows behind. Golden sunbeams cut through dust motes in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She crouches lightly in front of a low wooden vinyl bin, steadying a half-drawn vintage album sleeve with both hands while gazing downward closely at hand-drawn cover art and printed track lists. High above, subtle track spotlights sweep warm amber pools across old timber ceiling beams and retro wall posters. To her left, neat display shelves showcase colorful vinyl covers above deep slatted wooden crates stuffed snugly with records. Below her knees, worn oak floorboards carry faint satin sheen stretching steadily along the quiet shop aisle. Warm amber shop light balances cool shadowed corners in a nostalgic vertical candid angle with soft shallow depth of field.",
+    "animaCaption": "She kneels playfully before a low wooden crate inside an aged record shop, holding a half-pulled vinyl sleeve carefully with both palms while studying its detailed cover artwork downward. Focused amber spotlights illuminate retro wall posters high beneath dark beams. Rows of wooden crates packed tightly with classic album sleeves fill the left side warmly. Cozy golden light contrasts muted wooden shadows in a lively vertical composition featuring softly blurred shop depth. Aged oak floorboards glow faintly down the nostalgic music store aisle.",
     "promptTokens": [
-      "crouching by record crate",
-      "looking down at vinyl",
-      "holding vinyl record cover",
-      "oak record crate",
-      "alphabetized dividers",
-      "independent record store",
-      "wooden step stool",
-      "listening turntable",
-      "hand-lettered genre tabs",
-      "price stickers",
-      "tilted paper poster",
-      "wooden shelves",
-      "cassette cases",
-      "vintage speakers",
-      "dusty storefront window",
-      "listening counter",
-      "hanging pendant lamp",
-      "warm afternoon sunbeams",
-      "floating dust motes",
-      "deep brown wood",
-      "shaded shop aisle",
-      "warm cool contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
+      "1girl",
+      "solo",
+      "crouching",
+      "looking down",
+      "curious gaze",
+      "vinyl record",
+      "album sleeve",
+      "record store",
+      "wooden crates",
+      "vintage shop",
+      "track spotlight",
+      "retro posters",
+      "oak floorboards",
+      "music browsing",
+      "warm amber light",
+      "cool shadow",
+      "wood scent",
+      "nostalgic mood",
+      "quiet aisle",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "retro cozy atmosphere",
-      "natural wood grain",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "indie vibe",
+      "aged wood",
+      "detailed sleeve",
+      "calm discovery",
+      "cozy lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.88,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "oak vinyl record crate",
+        "caption": "warm track spotlights highlighting retro posters along dark rafters",
         "bbox": [
-          0.56,
-          0.14,
-          0.9,
-          0.44
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden step stool",
+        "caption": "tall timber display wall packed tightly with vintage record sleeves",
         "bbox": [
-          0.68,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low slatted wooden crate overflowing with stacked vinyl album covers",
+        "bbox": [
           0.66,
-          0.9,
-          0.84
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "vintage speakers on wooden shelf",
+        "caption": "scuffed aged oak shop floorboards glowing faintly under warm ceiling lights",
         "bbox": [
-          0.18,
-          0.72,
-          0.56,
-          0.92
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

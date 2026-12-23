@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_stormy_rooftop_whipping_hair_backlight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2365,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kirie_stormy_rooftop_whipping_hair_backlight",
     "characterId": "kagari_no_kirie",
@@ -63,7 +63,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "overturned bucket and rusted watering can",
+        "caption": "overturned bucket",
         "bbox": [
           0.64,
           0.14,

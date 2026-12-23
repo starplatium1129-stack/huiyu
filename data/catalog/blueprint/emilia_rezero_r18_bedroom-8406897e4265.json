@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_bedroom",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 445,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "emilia_rezero_r18_bedroom",
     "title": "爱蜜莉雅 · 银夜寝宫的安静守候",
@@ -15,7 +15,7 @@
     "action": "安静坐在雕花大床边沿，双手交叠轻轻搭在身侧柔软锦被上，目光柔和微垂望向地毯上跳动的暖色烛影。",
     "timeOfDay": "夜晚",
     "lighting": "soft magical crystal lantern and pale moonlight",
-    "camera": "serene royal bedroom framing viewed beside the gilded candelabra and pale canopy drapes",
+    "camera": "竖幅微侧近景构图，沿雕花床沿斜向切入人物垂眸守候的安静画面，虚化上方高挑烛光帷幔与下方木质踏凳，营造古典夜色",
     "mood": "圣洁无瑕与纯真羞赧",
     "sceneTags": [
       "royal_bedroom",
@@ -30,36 +30,41 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She sits gently along the edge of an ornate carved canopy bed inside a hushed royal castle bedchamber after nightfall. One hand rests softly against the smooth silver-embroidered quilt beside her while the other settles calmly near her hip. Her tender eyes tilt softly downward off-camera toward warm flickering candle shadows dancing over woven pale rugs. Tall frosted lancet windows frame cool amethyst moonlight behind cascading canopy drapery, blending warmly with golden light from a gilded bedside candelabra. Soft lavender twilight, warm beeswax amber, and delicate lace shadows foster peaceful, intimate royal elegance.",
+    "promptProse": "She sits peacefully along the rim of a grand carved bed, both hands lightly stacked upon the thick patterned quilt beside her hip as her gentle eyes look softly downward toward flickering floor shadows. High above hang layered canopy drapes framing vaulted stone ceilings warmed dimly by tall candle glow. At the lower left stands a brass taper candleholder resting firmly atop a round nightstand. Down at the lower right spreads an intricately woven wool rug catching warm amber highlights. Warm dancing candlelight contrasts delicately with cool indigo room shadows, captured from a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "royal bedchamber",
-      "canopy bed",
-      "bed edge",
-      "seated pose",
-      "gentle hands",
-      "quilt texture",
-      "lowered gaze",
-      "calm expression",
-      "candelabra",
-      "amber candlelight",
-      "lancet window",
-      "amethyst moonlight",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting on bed",
+      "hands on quilt",
+      "downcast gaze",
+      "serene expression",
+      "off-camera gaze",
+      "carved wooden bed",
+      "patterned quilt",
+      "canopy drapes",
+      "vaulted ceiling",
+      "brass candleholder",
+      "nightstand",
       "woven rug",
-      "crystal vase",
-      "ornate moldings",
-      "lavender twilight",
-      "intimate elegance",
-      "soft shadows",
-      "quiet night",
-      "warm highlights",
-      "serene mood",
-      "three-quarter view",
-      "shallow depth",
-      "regal sanctuary",
-      "fantasy castle"
+      "candlelight",
+      "royal bedchamber",
+      "night",
+      "warm amber glow",
+      "cool indigo shadows",
+      "quiet waiting",
+      "indoors",
+      "ornate interior",
+      "gentle mood",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "classic room"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -68,39 +73,39 @@
     "adultArtistHint": "@anmi",
     "outfitId": "white_dress",
     "sampleRating": "R15",
-    "animaCaption": "She sits serenely along the edge of a carved royal bed framed by soft pale canopy drapes. Both hands rest gently on the smooth quilt beside her as her calm gaze lowers peacefully toward the rug. Flickering amber glow from a tall bedside candelabra balances cool amethyst moonlight spilling through tall castle windows. Ornate moldings, crystal vases, and pale velvet seating soften gently into the quiet nocturnal background. Gentle lavender blues and warm candlelight shape intimate regal calm.",
+    "animaCaption": "She sits calmly at the edge of an ornate wooden bed, hands folded delicately against a soft patterned quilt beside her as her serene gaze lowers toward dancing candle shadows. Overhead, tall bed canopy drapes rise beneath vaulted stonework softened by dim glow. Below on the left sits a brass candleholder on a side table, while on the right stretches a richly woven rug. Warm amber flicker meets cool royal blue shadows in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.32,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "candelabra",
+        "caption": "layered canopy drapes rising beneath dimly lit vaulted stone",
         "bbox": [
-          0.22,
-          0.12,
-          0.6,
-          0.26
-        ]
-      },
-      {
-        "caption": "canopy drapes",
-        "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.86,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "lancet window",
+        "caption": "brass taper candleholder resting firmly on wooden nightstand",
         "bbox": [
-          0.1,
-          0.7,
-          0.58,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "intricately woven wool rug glowing with warm candle highlights",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

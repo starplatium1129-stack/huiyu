@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makise_kurisu_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3478,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makise_kurisu_swimsuit_allure",
     "characterId": "makise_kurisu",
@@ -84,28 +84,28 @@
       {
         "caption": "frosted cup of mango smoothie with colorful striped straw",
         "bbox": [
-          0.46,
-          0.42,
-          0.68,
-          0.56
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       },
       {
-        "caption": "chilled soda bottle and cork coaster on wooden side table",
+        "caption": "chilled soda bottle on wooden side table",
         "bbox": [
-          0.6,
-          0.68,
-          0.86,
-          0.9
+          0.58,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "wide canvas beach umbrella casting crisp cool shade",
         "bbox": [
-          0.09,
-          0.04,
-          0.34,
-          0.66
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

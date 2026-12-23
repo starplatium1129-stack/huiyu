@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_nightgown_balcony_moonlight",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19010,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "pc_albedo_overlord_nightgown_balcony_moonlight",
     "characterId": "albedo_overlord",
     "outfitId": "cozy_nightwear_lingerie",
-    "title": "雅儿贝德 · 露台栏杆的夜羽轻倚",
+    "title": "雅儿贝德 · 月下露台的夜色轻倚",
     "description": "第九层寝宫外的高挑石栏沐在银白月辉里，雅儿贝德赤足站在凉润的地砖上，反手搭着雕花栏杆微微回头。低沉的夜风拂开她腰后的漆黑羽翼，肩带在锁骨边缘松滑半分，金瞳深处藏着只对一人敞开的缱绻与占有欲。",
-    "location": "纳萨力克第九层寝宫的月下石雕露台",
-    "action": "单手扶住石栏侧身回望，黑翼轻舒，另一手顺着肩带滑落颈侧",
+    "location": "高耸城堡寝宫外俯瞰夜空的月光石雕露台",
+    "action": "深夜月色下，她微斜靠坐于冰凉石雕护栏旁，一只手轻扶雕花石沿，另一手轻理耳畔长发，侧颜望向清冷月轮",
     "timeOfDay": "深夜",
     "lighting": "清冷满月银辉与室内透出的暖琥珀烛火交界",
-    "camera": "侧面四分之三身，露台石栏与展开的黑翼共同构图",
+    "camera": "竖构图微仰侧拍，银蓝月辉与室内暖烛余光交织，浅景深虚化栏纹",
     "mood": "妩媚、静谧、隐隐炽烈的依恋",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "balcony",
       "looking_back",
@@ -33,19 +33,40 @@
       "seductive_smile"
     ],
     "promptTokens": [
-      "balcony",
-      "stone railing",
-      "looking over shoulder",
-      "leaning back",
-      "seductive smile",
-      "barefoot",
-      "moonlight",
-      "candlelight",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "touching hair",
+      "looking away",
+      "serene",
+      "elegant",
       "night",
-      "three-quarter view"
+      "full moon",
+      "moonlight",
+      "outdoors",
+      "balcony",
+      "terrace",
+      "marble railing",
+      "carved stone",
+      "iron sconce",
+      "candlelight",
+      "clouds",
+      "night sky",
+      "cool moonlight",
+      "warm glow",
+      "dramatic contrast",
+      "candid",
+      "shallow depth of field",
+      "slightly below",
+      "quiet night",
+      "aristocratic",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Albedo stands barefoot on the carved stone balcony outside her ninth-floor chamber, resting one hand on the balustrade as she glances back over her shoulder. Moonlight catches the dark sheen of her wings while warm amber candlelight spills from the open glass doors behind her, and her free fingertips brush the lace strap resting against her collarbone.",
-    "animaCaption": "She leans back against the moonlit stone balustrade and glances over her shoulder while warm candlelight spills from the doorway.",
+    "promptProse": "She rests seated diagonally along the cool carved terrace ledge, steadying one graceful palm against the stone edge while raising the other hand to sweep loose hair aside as she gazes sideways toward the sky. High above, a luminous pale full moon illuminates delicate drifting night clouds over silent deep blue darkness. Down at the lower left, ornate carved marble balusters reflect crisp silver highlights along smooth weathered edges. At the lower right, a wrought iron lantern bracket glows warmly with a steady candle flame flickering softly near the corner wall. Cool silver moonlight contrasts warm amber candlelight in a stately candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman leans seated against a carved stone balcony ledge at midnight, resting one hand on the smooth stone and brushing her hair aside as she looks toward the moonlit sky. Overhead, a bright full moon shines through thin dark clouds. At the bottom corners, gleaming marble balusters sit on the left opposite a warm flickering candle sconce on the right. Cool silver moonlight contrasts warm gold candlelight in a serene candid vertical photograph with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "strap slip",
@@ -56,6 +77,41 @@
     "nsfwProse": "The thin lace strap slips slightly off one shoulder, tracing the pale curve of her open back and deep neckline in the soft moonlight.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "luminous pale full moon glowing amidst thin drifting night clouds",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved white marble balustrade railing gleaming under cool moonlight",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "iron wall sconce holding a warm flickering tallow candle",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

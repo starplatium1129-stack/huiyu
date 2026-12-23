@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_snow_visit",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 638,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在木质走廊长椅上，双手轻扶膝上的双层食盒，微仰着头看廊外纷飞的雪花。",
     "camera": "斜向沿走廊纵深取景，前景虚化门框边缘，营造静候探望的温暖氛围",
@@ -93,7 +93,7 @@
         ]
       },
       {
-        "caption": "a small thermos cup and greeting card on the bench",
+        "caption": "a small thermos cup",
         "bbox": [
           0.64,
           0.48,

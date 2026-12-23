@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_pirate_ship_deck_treasure_declaration",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2579,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kamome_pirate_ship_deck_treasure_declaration",
     "title": "久岛鸥 · 古海盗船甲板的藏宝图",
@@ -61,7 +61,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "Coiled rigging ropes and rusted iron chain beside mast",
+        "caption": "Coiled rigging ropes",
         "bbox": [
           0.54,
           0.68,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1591,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_03",
     "title": "吹雪 · 夜间车窗流动霓虹",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_evening",
     "description": "夜间行驶的宽敞轿车后座内，她安静斜靠在真皮座椅靠背上，侧目望向车窗外流淌的都市霓虹与雨丝光影。",
     "location": "夜间都市行驶的轿车真皮后座",
-    "action": "斜靠在轿车真皮后座上，手扶车门扶手侧望窗外流光霓虹",
+    "action": "斜靠在轿车真皮后座上，一手轻搭车门扶手，侧首望向车窗外流转的城市霓虹光影",
     "timeOfDay": "傍晚或夜间",
     "lighting": "流动的品红与青蓝霓虹透过车窗洒在真皮座椅上，明暗交替细腻",
-    "camera": "略高斜侧车内广角，前景座椅边缘柔和虚化",
+    "camera": "竖构图车内侧拍中近景，浅景深自然虚化前排座椅与窗外流光夜景，保留垂直延伸的车窗与顶棚层次",
     "mood": "冷艳若思",
     "sceneTags": [
       "car_interior",
@@ -30,36 +30,43 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She leans back gracefully into the dark leather rear seat of a sleek sedan gliding through the city at night, looking out through the rain-speckled side window at passing ribbons of glowing neon. On the center armrest sit a sleek stainless thermos, a folded dark linen cloth, and subtle colorful reflections dancing smoothly across the polished wood door trim. Realistic interior details include faint condensation near the bottom glass seal, a tucked parking pass tucked inside the door slot, and distant brake light streaks across dark glass. Shadowed front seat headrests frame the left edge, while blurred skyscraper signage and wet glowing traffic lanes rush past in the right background. Cool cyan and warm magenta neon sweep across deep cabin shadows as rain beads drift sideways across the pane, framed in a slightly elevated three-quarter candid wide shot with cinematic bokeh.",
+    "promptProse": "She reclines diagonally against the sculpted rear backrest, resting one palm securely on the padded door armrest while gazing sideways past the glass into the night. Above her head, the dark upholstered ceiling panel frames a recessed interior dome lamp that casts a faint warm cone downward. Along the right edge, the tall tinted car window reveals blurred streaks of magenta and cyan city lights scrolling across wet asphalt, while the lower right panel exposes the angled leather door pocket. Across the bottom margin, the quilted dark rear seat cushion anchors the frame with fine stitched seams and soft creases. Warm amber dashboard glow contrasts against cool neon window reflections from a vertical candid cabin angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "reclining",
       "leaning back",
-      "sitting in car",
+      "car interior",
+      "backseat",
+      "side glance",
+      "looking away",
       "looking out window",
-      "leather rear seat",
-      "night sedan interior",
-      "rain-speckled window",
-      "stainless thermos",
-      "folded linen cloth",
-      "wood door trim",
-      "window condensation",
-      "drifting rain beads",
-      "neon light streaks",
-      "blurred city towers",
-      "headrest silhouettes",
-      "cyan neon glow",
-      "magenta reflections",
-      "deep cabin shadows",
-      "cinematic color contrast",
-      "motion bokeh",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "reflective night mood",
-      "dark glass sheen",
-      "photo background"
+      "hand on armrest",
+      "night",
+      "city lights",
+      "neon reflections",
+      "motion blur",
+      "car window",
+      "leather seat",
+      "quilted cushion",
+      "door panel",
+      "dome light",
+      "dim lighting",
+      "warm cool contrast",
+      "cyan glow",
+      "amber light",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting",
+      "soft shadows",
+      "fine grain",
+      "moody atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -67,39 +74,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans back in the dark leather rear seat of a night sedan, looking out at passing city neon. A stainless thermos, a folded dark linen cloth, and glowing wood door trim anchor the foreground interior. Condensation along the glass edge, rain beads, and colored reflections streak across the smooth side window. Front seat headrests darken the left side, while blurred traffic lights and towers pass in the right background. Cyan and magenta neon lights glide against deep cabin shadows in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "A candid vertical composition captures her reclining across a dark car backseat, one hand firmly planted on the padded door armrest as she looks sideways through the glass. The upper cabin ceiling holds a dim dome fixture, framing the tall right-side window painted with blurred neon streaks from city streets. Beneath the sill, the textured door panel meets the stitched leather seat cushion filling the lower edge. Cool cyan and magenta reflections play against faint warm cabin light, rendered with a vertical candid angle and softly blurred background depth.",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.86,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a sleek stainless thermos resting on the leather armrest",
+        "caption": "upholstered car ceiling panel with recessed dome lamp",
         "bbox": [
-          0.62,
-          0.14,
-          0.86,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a rain-speckled car window filled with glowing neon city streaks",
+        "caption": "tinted car window showing blurred neon city streaks",
         "bbox": [
-          0.06,
-          0.56,
-          0.66,
-          0.98
-        ]
-      },
-      {
-        "caption": "dark shadowed front seat headrest framing the left side",
-        "bbox": [
-          0.1,
-          0.02,
+          0.21,
           0.72,
-          0.24
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "padded vehicle door panel with molded armrest",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "stitched dark leather rear seat cushion",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

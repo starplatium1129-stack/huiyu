@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_chapel_morning_prayer",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 232,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "jeanne_chapel_morning_prayer",
     "title": "圣女贞德 · 晨光小教堂的祈祷",
@@ -15,7 +15,7 @@
     "action": "安静跪于祭坛石阶前双手合十闭目祈祷，晨光光柱洒满周身",
     "timeOfDay": "清晨",
     "lighting": "高窗斜射的丁达尔晨光光柱，尘埃微粒浮游其间",
-    "camera": "symmetrical wide aisle view drawing eye toward stained glass window，宽画幅",
+    "camera": "竖幅正面偏侧微低机位，高耸粗石拱窗引入柔和晨光，背景朴素静谧浅景深",
     "mood": "圣洁静谧、温柔慈悲",
     "sceneTags": [
       "village_chapel",
@@ -29,36 +29,37 @@
       "side_view",
       "medium_shot"
     ],
-    "promptProse": "Inside a serene countryside stone chapel at dawn, she kneels upright on a low wooden kneeler before the simple carved altar, palms pressed gently together in silent prayer. Her eyes remain peacefully lowered toward the flickering row of beeswax candles lining the ledge ahead. Tall narrow stained-glass windows pierce the soaring lime-washed stone wall, channeling crisp diagonal shafts of gold and pale blue morning light through the quiet nave. Weathered oak pews frame the central flagstone aisle symmetrically, softened by fine floating dust motes. Cool slate stone shadows contrast reverently against the luminous sunbeam resting softly across her shoulders.",
+    "promptProse": "She kneels quietly before the low stone step, pressing both palms gently together beneath her chin with peacefully closed eyes bathed in calm early morning warmth. High above, a plain arched fieldstone window channels clear honeyed sunrise beams directly through softly floating dust motes. On the left side, rough lime-plastered masonry absorbs quiet oblique light, mirrored on the right by a humble wooden altar holding a slender unhurried taper candle. Beneath her posture, smoothly worn flagstones hold crisp diagonal bands of warm apricot daylight against cool grey mortar seams. Fresh golden morning rays harmonize gently with cool rustic stone shade in humble vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "countryside stone chapel",
-      "dawn morning light",
-      "wooden kneeler",
-      "kneeling prayer pose",
-      "palms pressed together",
-      "peaceful closed eyes",
-      "off-camera downward gaze",
-      "carved stone altar",
-      "beeswax candles",
-      "tall stained glass window",
-      "vertical architecture",
-      "diagonal sunbeams",
-      "floating dust motes",
-      "lime-washed stone walls",
-      "weathered oak pews",
-      "central flagstone aisle",
-      "symmetrical composition",
-      "cool slate shadows",
-      "golden light shafts",
-      "sacred stillness",
-      "solemn serene mood",
-      "tall soaring arches",
-      "candle flame glow",
-      "historical interior",
-      "fine masonry texture",
-      "natural bounce light",
-      "quiet sanctuary",
-      "solo composition"
+      "1girl",
+      "solo",
+      "kneeling",
+      "praying",
+      "hands together",
+      "closed eyes",
+      "peaceful expression",
+      "country chapel",
+      "stone church",
+      "arched window",
+      "morning light",
+      "sunrise beams",
+      "dust motes",
+      "plaster wall",
+      "wooden altar",
+      "taper candle",
+      "flagstone floor",
+      "simple interior",
+      "rustic",
+      "warm sunlight",
+      "cool stone shadows",
+      "quiet morning",
+      "humble mood",
+      "soft glow",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "armor"
@@ -74,39 +75,48 @@
       "signature",
       "story"
     ],
-    "animaCaption": "In a quiet countryside stone chapel at dawn, she kneels calmly on a wooden kneeler before the altar with hands folded together in quiet prayer. Her gaze stays peacefully lowered toward gentle beeswax candle flames flickering along the stone ledge. High stained-glass windows cast radiant shafts of golden morning light across tall limestone arches. Empty weathered oak pews flank the central flagstone aisle in tranquil symmetry. Floating dust motes and cool shadows evoke a solemn, luminous sacred stillness.",
+    "animaCaption": "She kneels peacefully before a rustic stone step, hands joined softly together and eyes closed in quiet morning prayer. Overhead, a simple arched window lets bright golden dawn beams drift across faint dust motes. Textured stone walls line the left side, a modest wooden altar with a glowing taper candle rests right, and worn flagstones sit beneath warm sunlight below. Gentle morning gold softens cool rustic chapel shadows in a tranquil vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.44,
-      0.3,
-      0.9,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "stained glass window",
+        "caption": "simple arched fieldstone chapel window letting in golden morning rays",
         "bbox": [
-          0.08,
-          0.32,
-          0.46,
-          0.68
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "carved stone altar",
+        "caption": "rough plastered stone wall warmed by gentle oblique sunrise",
         "bbox": [
-          0.56,
-          0.22,
-          0.74,
-          0.78
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "beeswax candles",
+        "caption": "simple wooden altar table holding pale ivory taper candle",
         "bbox": [
-          0.5,
-          0.6,
-          0.6,
-          0.78
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn cobblestone chapel floor marked with crisp sunlit stripes",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

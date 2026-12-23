@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_slip_morning_pillow_wake",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19038,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_ikaros_slip_morning_pillow_wake",
     "characterId": "ikaros",
@@ -15,13 +15,13 @@
     "action": "屈膝坐在松软棉被间轻抱白色软枕，羽翼自然舒展在身后，偏头望向晨光轻声浅笑",
     "timeOfDay": "初晴清晨",
     "lighting": "淡金朝霞穿过白帘洒满棉被与羽梢",
-    "camera": "Soft low-angle morning framing across the sunlit futon, pale peach dawn spilling diagonally over woven tatami.",
+    "camera": "竖屏居中晨光逆拍，浅粉朝霞晕染棉被与安静侧颜",
     "mood": "纯真、温柔、毫无保留的信赖",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "futon",
       "hugging_pillow",
@@ -38,35 +38,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "seated",
-      "futon",
-      "hugging pillow",
-      "white pillow",
-      "translucent wings",
-      "gentle smile",
-      "looking at window",
+      "indoors",
       "tatami bedroom",
-      "shoji window",
-      "morning sunrise",
-      "peach light",
-      "lattice shadows",
-      "wooden pillar",
-      "ceramic cup",
-      "bedside tray",
-      "indoor",
       "dawn",
-      "serene atmosphere",
-      "warm cream palette",
-      "soft focus",
-      "peaceful mood",
-      "quiet morning",
-      "airy lighting",
-      "gentle shadows"
+      "futon bedding",
+      "white pillow",
+      "shoji screen",
+      "peach sunrise",
+      "wooden transom",
+      "earthen wall",
+      "woven tatami",
+      "curled sitting",
+      "hugging pillow",
+      "soft smile",
+      "looking away",
+      "gentle morning",
+      "warm dawn light",
+      "cool pale shadow",
+      "shallow depth of field",
+      "airy serenity",
+      "soft glow",
+      "candid angle",
+      "cotton texture",
+      "traditional room",
+      "peaceful wake",
+      "pastel sky",
+      "no text"
     ],
-    "promptProse": "She sits comfortably with knees tucked beside her on a plump futon inside a serene Japanese bedroom awash in early sunrise. Wrapping both arms softly around a fluffy white cotton pillow, she tilts her head sideways toward the glowing paper window with a quiet, tender morning smile. Pale peach dawn beams filter through the wooden shoji lattice, gently illuminating her translucent wings resting loosely against the floor mat. A low bedside tray with a small ceramic water cup sits quietly near the timber pillar. Crisp morning air and tender golden shadows fill the peaceful room with unhurried awakening warmth.",
-    "animaCaption": "In a tranquil tatami bedroom lit by delicate sunrise, she kneels relaxed amid soft rumpled quilts while hugging a plump white pillow close. Her translucent wings settle gracefully behind her as she turns her face gently toward warm morning light spilling through sliding shoji panes. Soft peach and cream rays paint crisp lattice patterns across the straw floor and pale plaster wall. A small wooden tray holding a ceramic cup rests peacefully beside the shadowed corner pillar. Gentle dawn tranquility, tender warm palette, serene awakening atmosphere, airy soft-focus depth.",
+    "promptProse": "She sits gently with knees tucked softly inside plush white futon bedding cradling a pale cotton pillow against herself, head tilted peacefully toward rosy dawn glow with a delicate quiet smile. Overhead, translucent paper shoji screens illuminate smoothly with pale peach morning radiance casting airy warmth across wooden transoms. Quiet traditional earthen walls soften effortlessly into gentle diffused shadow behind her silhouette. Along the lower edge, crisp white duvet creases settle comfortably over woven tatami straw warmed by sunrise. Soft coral morning light offsets cool pale blue folds inside the sheets in an ethereal vertical framing with shallow depth of field.",
+    "animaCaption": "She rests calmly with knees tucked across fluffy white futon bedding in a Japanese room bathed in gentle pink sunrise, hugging a soft white pillow while smiling warmly sideways toward the morning light. Translucent shoji screens glow softly with pale peach dawn across the upper wall. Crisp cotton bedding and woven tatami mats anchor the bottom margin cleanly. Rosy morning sunshine contrasts gently with cool pale shadows in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "strapless nightdress",
@@ -78,37 +83,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "fluffy white cotton pillow hugged softly in both arms",
+        "caption": "translucent shoji window glowing warmly with pink dawn light",
         "bbox": [
-          0.42,
-          0.36,
-          0.68,
-          0.6
-        ]
-      },
-      {
-        "caption": "shoji sliding window streaming warm peach morning light",
-        "bbox": [
+          0.01,
           0.04,
-          0.66,
-          0.6,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "soft quilted futon resting on woven tatami mats",
+        "caption": "fluffy snow-white futon corner laid smoothly over tatami",
         "bbox": [
-          0.62,
-          0.06,
-          0.98,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft white cotton pillow hugged lightly against sunlit folds",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

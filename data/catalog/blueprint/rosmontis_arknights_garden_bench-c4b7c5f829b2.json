@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_garden_bench",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2959,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "rosmontis_arknights_garden_bench",
     "characterId": "rosmontis_arknights",
@@ -73,28 +73,28 @@
       {
         "caption": "painted wooden bench",
         "bbox": [
-          0.52,
-          0.14,
-          0.88,
-          0.86
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "hanging green ivy",
         "bbox": [
-          0.04,
-          0.06,
-          0.34,
-          0.94
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "potted fern planter",
         "bbox": [
-          0.44,
-          0.72,
-          0.86,
-          0.94
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

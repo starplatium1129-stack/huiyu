@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "isshiki_iroha_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3318,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "isshiki_iroha_lingerie_whisper",
     "characterId": "isshiki_iroha",
     "title": "一色彩羽 · 地毯上的草莓牛奶时光",
     "category": "私密内衣",
-    "action": "坐在柔软的羊毛地毯上两膝并拢，双手捧着一罐草莓牛奶，微微歪头侧望茶几上的甜点盒",
+    "action": "坐在柔软的羊毛地毯上两膝并拢，双手稳捧一罐草莓牛奶，微微歪头侧望茶几上的甜点盒",
     "location": "学生会值班休息室的沙发羊毛地毯上",
     "timeOfDay": "晚间",
     "lighting": "室内暖黄落地灯与百叶窗漏出的暮色微光交织，在地毯与木地板上留下温和阴影",
-    "camera": "略高斜侧广角抓拍，将前景饮料罐、靠垫与身后整洁办公区层次呈现，宽画幅",
+    "camera": "竖构图微俯拍柔和取景，上方纳入室内暖灯与沙发靠背，下方带出羊毛地毯与茶几边角",
     "mood": "灵动、俏皮、轻松日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "安静暖黄的休息室羊毛地毯上，她并膝端坐手捧冰凉草莓牛奶，微微歪头露出狡黠又轻松的笑意。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,73 +37,74 @@
       "little_devil_kouhai"
     ],
     "promptTokens": [
-      "sitting on rug",
-      "knees tucked",
-      "holding milk carton",
-      "tilting head",
-      "looking sideways",
-      "wool rug",
-      "strawberry milk carton",
-      "corduroy sofa",
-      "throw pillows",
-      "tall floor lamp",
-      "glass coffee table",
-      "paper wrappers",
-      "stacked folders",
-      "ballpoint pen",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "knees together",
+      "two hands holding",
+      "strawberry milk",
+      "head tilted",
+      "side glance",
+      "off-camera gaze",
+      "playful smile",
+      "lounge room",
+      "wool carpet",
+      "cream wall",
+      "fabric sofa",
+      "coffee table",
       "pastry box",
-      "window blinds",
-      "metal filing cabinet",
-      "cork bulletin board",
-      "student lounge room",
-      "amber lamp glow",
-      "cool twilight blue",
-      "warm and cool contrast",
-      "floating dust",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "playful cozy mood",
-      "photo background"
+      "warm indoor light",
+      "cool dusk shadow",
+      "warm-cool contrast",
+      "evening break",
+      "cozy atmosphere",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "soft rug texture",
+      "quiet moment"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits neatly with knees tucked together on a plush cream wool rug beside a low sofa, holding a chilled pink strawberry milk carton in both hands while tilting her head playfully and looking sideways toward a pastry box on the table. A worn corduroy couch, scattered square throw pillows, and a glowing tall floor lamp frame the lounge corner. Two empty paper wrappers, a neat stack of student council folders, and a resting ballpoint pen clutter the low glass coffee table. Horizontal window blinds filter faint indigo dusk on the left, a tall metal filing cabinet stands quietly on the right, and cork bulletin boards dot the distant background wall. Cozy amber lamp glow contrasts softly with cool twilight blue beyond the blinds as faint dust floats gently upward, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She sits on a plush wool rug beside a low sofa, cradling a cold strawberry milk carton while tilting her head sideways toward the coffee table. A corduroy couch, square throw pillows, and a warm tall lamp anchor the quiet lounge space. Loose paper wrappers, stacked folders, and a ballpoint pen clutter the low glass tabletop. Window blinds show indigo dusk on the left, a metal cabinet stands right, and cork boards hang far behind. Warm amber lamp light meets cool twilight shadows softly, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Sitting neatly on a plush wool rug with her knees tucked politely together, she cups a chilled carton of strawberry milk steadily in both hands while tilting her head sideways off-camera toward a dessert box resting nearby. Above her, soft cream lounge walls meet the warm glow of an overhead ceiling fixture framing the quiet evening room. Along the side edges, a cushioned fabric sofa corner and softly pulled blinds dissolve smoothly into cozy dusk shadow. Beneath her, thick textured oatmeal wool carpet meets a low varnished wood coffee table corner holding a ribboned pastry box. Warm tungsten ceiling light balances cool bluish evening shadows edging under the blinds in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "In a sweet vertical evening view, she sits politely on a thick wool rug cupping a strawberry milk drink in both hands, tilting her head sideways off-camera toward nearby sweets. Overhead, soft cream walls glow beneath a warm indoor lamp. Along the lower frame rest textured oatmeal rug fibers beside a low wooden coffee table holding a pastry box. Warm amber ceiling light contrasts softly against cool evening window shadows under shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low glass coffee table with pastry box and stacked folders",
+        "caption": "warm overhead lounge ceiling lamp glowing against cream wall",
         "bbox": [
-          0.54,
-          0.7,
-          0.9,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "warm tall floor lamp beside horizontal window blinds",
+        "caption": "thick textured oatmeal wool carpet spread across room floor",
         "bbox": [
-          0.06,
-          0.04,
-          0.72,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "corduroy sofa armrest with square throw pillow",
+        "caption": "low varnished wooden coffee table corner holding pastry box",
         "bbox": [
-          0.42,
-          0.14,
-          0.72,
-          0.32
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_street_trench_sunhat_stroll",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1309,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在落满金黄梧桐叶的欧式铸铁长椅上，单手扶腮望向飘落秋叶",
     "camera": "slightly elevated three-quarter street-level view, candid wide shot, shallow depth of field，宽画幅",
@@ -93,7 +93,7 @@
         ]
       },
       {
-        "caption": "paper box and takeaway cup resting on leaf-strewn bench",
+        "caption": "paper box resting on leaf-strewn bench",
         "bbox": [
           0.64,
           0.7,

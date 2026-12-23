@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_rose_shop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3016,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "entelechia_arknights_rose_shop",
     "characterId": "entelechia_arknights",
@@ -16,7 +16,7 @@
     "action": "坐于靠窗高脚木凳上，指尖轻拈一枝带水珠的深红玫瑰，低头安静审视花瓣",
     "timeOfDay": "上午",
     "lighting": "通透玻璃橱窗引进清亮上午阳光，照亮深红花瓣上的露珠与绿色枝叶",
-    "camera": "略高的侧面四分之三广角构图，带出层层花桶与明亮橱窗",
+    "camera": "竖幅偏左构图，人物安坐左侧高脚木凳，右侧留出分层花架与玻璃橱窗，虚化上方吊挂干花与底部铁桶水珠，凸显清晨花房层次",
     "mood": "温柔、静谧、充满生机",
     "sceneTags": [
       "standing",
@@ -25,39 +25,42 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "She sits gracefully on a tall slatted wooden stool beside a sunlit florist bench, lifting a single velvety crimson rose with sparkling dew on its petals while looking down calmly at its delicate curl. Galvanized flower buckets overflowing with roses, kraft wrapping paper rolls, and twine spools anchor the foreground and midground. Everyday florist details include snipped green stems, damp water droplets streaking zinc pails, and small chalk price tags tucked among blooms. Bright glass display windows frame the left wall, tiered wooden flower shelves climb the right side, and lush green street trees shimmer softly beyond the sunlit pane behind. Fresh morning daylight illuminates translucent crimson petals beside cool shop shadows, framed in a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She sits gracefully on a tall slatted wooden stool beside a sunlit florist bench, looking down calmly at a dewy crimson rose in her hand. Galvanized zinc flower buckets, kraft wrapping paper rolls, and twine spools anchor the midground. Small florist details include trimmed green stems, beaded water droplets, and tiny chalk price tags. Bright glass display windows line the left wall, tiered wooden flower shelves rise right, and sunlit green street trees glow outside. Crisp morning light illuminates translucent crimson petals against cool shop shadows, in a candid wide shot.",
+    "promptProse": "She sits perched comfortably on a high wooden stool beside a sunlit shop window, holding a single dew-speckled crimson rose delicately by its wrapped stem while her serene gaze lowers intently onto the layered petals. High overhead hang suspended bundles of dried lavender and greenery against painted cream rafters. Along the middle right climb tiered wooden racks packed cleanly with crimson and blush blooms, above a galvanized zinc flower bucket resting steadily on tiled floor. Across the bottom stretch pale terracotta tiles speckled softly with morning sunlight patches. Crisp warm morning light contrasts gently with cool shaded foliage corners, photographed from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She perches gracefully atop a tall timber stool near bright window glass, holding a fresh dewy crimson rose steadily by its stem as her lowered eyes study the soft velvety petals. Above her dangle dried herb bundles from pale wooden beams. On the right rise wooden display shelves brimming with colorful blossoms above a galvanized metal flower bucket. Pale terracotta tiles line the bottom frame under warm dappled daylight. Fresh morning sun balances cool botanical shadows in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting on stool",
       "holding rose",
-      "looking down",
-      "flower shop",
       "crimson rose",
       "water droplets",
-      "galvanized buckets",
-      "kraft paper roll",
-      "twine spool",
-      "trimmed stems",
-      "chalk price tags",
-      "display window",
-      "wooden flower shelf",
-      "bouquets",
-      "street trees",
-      "morning sunlight",
-      "cool shop shadows",
-      "translucent petals",
-      "fresh foliage",
-      "romantic calm",
-      "cozy interior",
-      "rustic wood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "downcast gaze",
+      "focused expression",
+      "off-camera gaze",
+      "high wooden stool",
+      "flower shop",
+      "dried herbs",
+      "cream rafters",
+      "display racks",
+      "galvanized bucket",
+      "terracotta tiles",
+      "morning",
+      "warm sunlight",
+      "cool foliage shadows",
+      "left-weighted frame",
+      "indoors",
+      "fresh atmosphere",
+      "botanical shop",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "natural light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -65,37 +68,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.56
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "galvanized zinc buckets overflowing with fresh crimson roses",
+        "caption": "suspended bundles of dried lavender beneath cream rafters",
         "bbox": [
-          0.46,
-          0.62,
-          0.9,
-          0.94
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "kraft wrapping paper roll and twine spool on wooden florist bench",
+        "caption": "tiered wooden rack holding fresh crimson rose stems",
         "bbox": [
-          0.58,
-          0.06,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "galvanized zinc flower bucket resting on shop floor",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale terracotta floor tiles washed in warm morning sun",
+        "bbox": [
           0.88,
-          0.28
-        ]
-      },
-      {
-        "caption": "sunlit glass storefront window framing green trees outside",
-        "bbox": [
-          0.06,
-          0.04,
-          0.48,
-          0.26
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

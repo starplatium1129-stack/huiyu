@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3164,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reed_arknights_lingerie_whisper",
     "characterId": "reed_arknights",
@@ -14,7 +14,7 @@
     "location": "塔拉古堡石砌内室浅水石盆旁",
     "timeOfDay": "暴风雨过后的静夜",
     "lighting": "壁炉橙金暖火与高窗冷蓝暴风雨后微光形成鲜明冷暖对比",
-    "camera": "略高角度四分之三侧视，宽幅纪实景深镜头",
+    "camera": "略高角度四分之三竖屏侧拍，柔焦浅景深",
     "mood": "静谧、温存、神秘、治愈",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "暴风雨停歇后的塔拉古堡石室，她跪坐在浅水石盆旁低头轻触漂浮发光芦苇与指尖暖火，冷蓝雨光与橙金炉火在湿润石砖上交织出静谧而充满生命感的氛围。",
     "outfitId": "flame_ombre_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -46,40 +46,36 @@
       "solo",
       "kneeling",
       "looking down",
-      "dragon horns",
-      "water basin",
-      "floating reeds",
-      "luminous plants",
-      "small flame",
-      "amber spark",
-      "stone chamber",
-      "ancient castle",
-      "flagstones",
-      "iron brazier",
-      "clay pitcher",
-      "linen cloth",
-      "puddles",
-      "stone archway",
-      "arched window",
-      "fireplace alcove",
-      "misty pines",
-      "after rain",
+      "touching water",
+      "floating flame",
+      "ember",
+      "reeds",
+      "stone basin",
+      "water pool",
+      "castle",
+      "stone wall",
+      "vaulted ceiling",
+      "moss",
+      "water ripples",
+      "glowing light",
+      "warm flame",
+      "cool stone",
       "night",
-      "rising steam",
-      "ripples",
-      "warm firelight",
-      "cool blue light",
-      "chiaroscuro",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
+      "indoor",
+      "mystical",
+      "quiet",
+      "serene",
+      "dramatic lighting",
+      "shallow depth of field",
+      "cinematic",
       "candid",
-      "depth of field",
-      "atmospheric"
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels on worn flagstones inside an old Tara stone chamber beside a shallow water basin, looking down as her fingertips guide a soft amber spark toward floating luminous reeds. A hammered iron brazier glows near the rim alongside damp slate tiles and a clay pitcher. Scattered dried reed stems, a folded linen cloth near her feet, and dark rain puddles texture the masonry floor. The flickering hearth alcove opens to the left, while a tall arched stone window facing misty storm-washed pines rises on the right. Warm orange firelight meets cool slate-blue rain reflections as faint steam curls upward, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
-    "animaCaption": "She kneels on flagstones beside a shallow stone basin, looking down as her fingertips guide an amber spark over glowing floating reeds. An iron brazier, clay pitcher, and damp slate tiles rest nearby. Dried reed stalks, a linen cloth near her feet, and rain puddles scatter across the floor. A warm hearth glows to the left, while an arched window overlooking misty pines opens on the right. Warm firelight contrasts with cool post-storm blue as faint steam rises, shot in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She kneels quietly beside the carved castle stone basin, lowering her gaze softly toward glowing floating reeds near a warm flickering spark hovering above her fingertips. High above her, vaulted damp granite masonry recedes beneath dim iron wall rings brushed by hushed silver shadows. At the lower left corner, a slender glowing cluster of aquatic reeds drifts smoothly along mossy basin stones. Across the lower right foreground, dark mirror-like basin water captures dancing amber reflections beside delicate floating embers. Warm tangerine flame light contrasts cool slate dungeon stone in a mystical vertical portrait with shallow depth of field.",
+    "animaCaption": "She kneels gently at the carved stone pool edge gazing down at glowing floating reeds illuminated by tiny hovering flame sparks. Ancient arched castle stone vaults darken quietly overhead in hushed evening shadows. Mossy basin masonry cradles soft glowing reeds at lower left while rippling dark water reflects warm gold across lower right. Radiant amber fire offsets cool damp stone hues in a poetic vertical shot with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "red slip dress",
       "gradient dress",
@@ -91,37 +87,37 @@
     ],
     "nsfwProse": "She wears a semi-sheer double-layered chiffon slip gown fading from deep wine red to warm gold, with a thigh-high side slit for her tail.",
     "mossCharacterBox": [
-      0.16,
-      0.27,
-      0.88,
-      0.56
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "shallow carved stone water basin with glowing floating reeds",
+        "caption": "damp vaulted granite castle masonry shadowed under dim ceiling",
         "bbox": [
-          0.6,
-          0.58,
-          0.92,
-          0.88
-        ]
-      },
-      {
-        "caption": "glowing iron brazier inside hearth alcove on the left",
-        "bbox": [
-          0.34,
+          0.01,
           0.04,
-          0.78,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall arched stone window with cool blue storm mist outside",
+        "caption": "glowing pale aquatic reeds drifting beside mossy stone rim",
         "bbox": [
-          0.06,
-          0.7,
-          0.58,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "dark rippling basin water reflecting warm floating amber sparks",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

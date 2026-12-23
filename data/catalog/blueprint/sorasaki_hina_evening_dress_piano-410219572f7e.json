@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_evening_dress_piano",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 911,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "端坐在光亮三角钢琴前十指轻触琴键，低头专注倾听悠扬琴音",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "low-angle diagonal three-quarter wide shot along the glossy piano lid",
+    "camera": "竖屏低斜侧抓拍，人物居左倚琴演奏，右侧亮面琴盖与大厅柱列纵深延展",
     "category": "礼服优雅",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -20,46 +20,46 @@
     "id": "sorasaki_hina_evening_dress_piano",
     "kreaStyleHint": "",
     "lighting": "高挑水晶吊灯与暖金聚光柔和洒在琴盖与双手上，厅堂四周沉入典雅暗影",
-    "location": "格黑娜晚宴会场",
+    "location": "格黑娜古典晚宴音乐厅",
     "mood": "庄重、优雅、专注而富有情感张力",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "midnight_piano_gown",
-    "promptProse": "She sits poised on a tufted dark leather bench before a glossy black grand piano, looking down intently as her fingers glide lightly across the ivory keys. Opened printed sheet music sits squarely on the carved music rack beside two tall brass candleholders flickering warmly. Subtle concert details include a pencil resting in the narrow desk groove, faint finger reflections along the mirror-like lacquer lid, and a folded linen cloth resting neatly at the far end of the bench. The gleaming curve of the grand piano body sweeps across the left foreground, while soaring marble arches, velvet drapes, and glittering distant chandeliers dissolve into warm bokeh on the right. Dramatic golden spotlighting contrasts sharply with deep hall shadows as candle flames waver gently, captured in a low-angle diagonal three-quarter wide shot.",
+    "promptProse": "She sits poised with quiet focus upon a tufted bench before the glossy black grand piano, letting her delicate fingers press smoothly across ivory keys while bowing her head gently to listen to every lingering note. Soaring high above, grand crystal chandeliers glitter warmly beneath gilded vaulted ballroom ceilings shimmering in rich evening ambience. Along the right flank, the mirror-polished lifted piano lid reflects warm golden candelabra flames beside distant velvet stage drapery. Down beneath the carved bench legs, gleaming dark marble hall tiles absorb faint pools of warm amber chandelier glare. Warm gilded hall illumination balances cool crisp ivory reflections in an elegant vertical candid perspective refined by soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "poised posture",
-      "looking down",
-      "playing piano",
-      "ivory keys",
       "grand piano",
-      "lacquer lid",
+      "playing piano",
+      "looking down",
+      "piano keys",
+      "banquet hall",
+      "crystal chandelier",
+      "gilded ceiling",
+      "evening",
       "mirror reflection",
-      "tufted bench",
-      "open sheet music",
-      "music rack",
-      "brass candleholders",
-      "flickering candles",
-      "wooden pencil",
-      "linen cloth",
-      "marble arches",
-      "velvet drapes",
-      "crystal chandeliers",
-      "warm bokeh",
-      "concert hall",
-      "golden spotlight",
-      "deep shadows",
-      "dramatic contrast",
-      "elegant evening",
-      "low-angle view",
-      "diagonal composition",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "velvet drapery",
+      "marble floor",
+      "warm golden light",
+      "cool highlights",
+      "shallow depth of field",
+      "soft bokeh",
+      "elegant mood",
+      "focused expression",
+      "classical music",
+      "low angle",
+      "candid framing",
+      "quiet solo",
+      "luxury hall",
+      "dramatic lighting",
+      "peaceful grace"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",
@@ -89,39 +89,48 @@
       "blue archive"
     ],
     "identityProseOverride": "Sorasaki Hina from Blue Archive, with silver-purple hair pinned up, black demon horns, a purple halo, small bat wings and purple eyes.",
-    "animaCaption": "She sits poised on a tufted bench before a glossy black grand piano, looking down intently as her fingers touch the ivory keys. Open sheet music rests on the rack beside two flickering brass candleholders. A pencil sits in the rack groove while crisp reflections shimmer across the dark lacquer lid. The sweeping piano curve anchors the left foreground while marble arches, drapes, and chandeliers glow softly right. Dramatic golden spotlighting meets deep shadows in a low-angle diagonal wide shot.",
+    "animaCaption": "She sits attentively at a gleaming black grand piano inside a grand banquet hall, fingertips resting smoothly on the white keys as she bows her head to listen calmly to her solo melody. Sparkling crystal chandeliers glow warmly beneath ornate gilded ceilings high overhead. To the right stretches the polished lifted piano lid reflecting amber light above dark mirrored marble flooring. Warm golden ballroom lights balance crisp cool key reflections in a poised vertical candid scene with rich shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.36,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "the sweeping glossy black curve and ivory keys of a grand piano",
+        "caption": "sparkling crystal banquet chandelier",
         "bbox": [
-          0.42,
-          0.04,
-          0.9,
-          0.42
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open printed sheet music lit by two tall brass candleholders",
+        "caption": "glossy lifted piano lid",
         "bbox": [
-          0.24,
-          0.18,
-          0.5,
-          0.38
-        ]
-      },
-      {
-        "caption": "distant glittering chandeliers and tall velvet hall drapes",
-        "bbox": [
-          0.04,
+          0.21,
           0.72,
-          0.62,
-          0.98
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "velvet stage side drapery",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "gleaming dark marble floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_rain_station",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 541,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "微倚雨夜站台金属柱，手握微倾透明长柄伞，侧眸注视驶离的列车红光",
-    "camera": "略低三四分广角镜头，借黄色盲道与铁轨延伸透视",
+    "camera": "竖构图左侧留白远景，强调雨棚钢梁与站台水光倒影纵向延展",
     "category": "泰拉都市",
     "characterId": "chen_arknights",
     "description": "雨夜的龙门车站湿滑站台上，陈微倚着钢柱扶手，手握微斜的透明雨伞遮向身旁空位，目光冷峻地追随驶离的列车尾灯。",
@@ -17,40 +17,40 @@
     "mood": "冷峻、克制、都市孤寂",
     "negativeTokens": [],
     "outfitId": "lgd_detective_undercover",
-    "promptProse": "Ch'en leans slightly against a rain-streaked steel station pillar safely behind the yellow tactile strip, tilting a single clear plastic umbrella slightly away from her while looking down the tracks after the departing train. A small metal thermos, a damp folded paper transit map, and glistening puddles streaked with neon reflections sit near her feet on the wet concrete. Water beads heavily down the pillar rivets, discarded ticket stubs soak beside the drain grating, and wet wheel spray lingers in the air above the platform edge. Glowing red taillights recede sharply along dark steel rails to the left, while blurred illuminated signs and drenched city towers rise behind the canopy on the right. Harsh fluorescent platform light contrasts with crimson tailglow and cyan neon puddles as slanting rain streaks past in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She leans her shoulder slightly against a brushed steel station pillar, gripping the curved handle of a tilted clear umbrella resting softly against her upper arm while her gaze tracks departing red tail-lights down the track. Above, dark ribbed canopy steel beams carry muted cyan platform strip lamps through slanting sheets of rain. Along the far left side, wet glass safety screen doors shimmer with vertical reflections of distant neon signage blurs. Below, textured wet concrete tiles and yellow tactile edge strips pool soft crimson and teal reflections toward the bottom margin. Cool rainy cyan illumination contrasts with warm crimson track glow at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "dragon horns",
-      "leaning against pillar",
-      "looking away",
-      "holding umbrella",
-      "clear umbrella",
-      "rainy night",
-      "train station",
-      "wet platform",
-      "yellow tactile strip",
-      "steel pillar",
-      "metal thermos",
-      "damp paper map",
-      "ticket stubs",
-      "drain grate",
-      "glossy puddles",
-      "departing train",
-      "red taillights",
-      "wet rails",
-      "neon city",
-      "fluorescent light",
-      "cyan reflection",
-      "crimson glow",
-      "slanting rain",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "leaning on pillar",
+      "subway station",
+      "rainy night",
+      "clear umbrella",
+      "holding umbrella",
+      "looking sideways",
+      "off-camera gaze",
+      "steel canopy beams",
+      "cyan strip lamp",
+      "falling rain",
+      "glass platform doors",
+      "wet concrete",
+      "tactile yellow strip",
+      "puddle reflections",
+      "red tail-lights",
+      "warm crimson glow",
+      "cool cyan light",
+      "shallow depth of field",
+      "candid angle",
+      "left open space",
+      "urban night",
+      "moody atmosphere",
+      "neon bokeh",
+      "sleek metal",
+      "quiet waiting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "train station",
       "holding umbrella",
@@ -61,39 +61,48 @@
     ],
     "timeOfDay": "雨夜",
     "title": "陈 · 雨夜站台待车",
-    "animaCaption": "Ch'en leans against a steel station pillar behind the yellow strip, tilting a clear umbrella while looking down the tracks after the departing train. A metal thermos and a damp transit map sit near glistening puddles at her feet. Rain beads down pillar rivets beside soaked ticket stubs near the drain grate. Red taillights vanish along wet rails to the left, while neon city towers rise behind the canopy on the right. Cold fluorescent light meets red tailglow and cyan puddles in a low-angle three-quarter wide shot.",
+    "animaCaption": "Leaning casually against a steel subway pillar, she steadies a tilted clear umbrella against her shoulder while watching departing red lights off to the left. Overhead, dark metal canopy beams hold bright cool-toned strip lamps beneath steady rain. Down the left side, wet platform glass reflects distant blurred neon lights above tactile concrete paving. Cool cyan rain tones clash crisply with warm crimson light in a candid vertical portrait frame with deep atmospheric background blur and refined wet-surface reflections.",
     "mossCharacterBox": [
-      0.12,
+      0.19,
       0.3,
-      0.9,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open clear plastic umbrella tilted outward over platform edge",
+        "caption": "dark ribbed steel station canopy beam with cool strip lamps",
         "bbox": [
-          0.08,
-          0.16,
-          0.44,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wet concrete puddle reflecting glowing cyan and red neon",
+        "caption": "wet glass platform barrier panel streaked with distant neon reflections",
         "bbox": [
-          0.72,
-          0.62,
-          0.96,
-          0.94
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "departing train red taillights receding down steel tracks",
+        "caption": "steel safety railing section beside the damp platform edge",
         "bbox": [
-          0.36,
-          0.04,
-          0.6,
-          0.26
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet concrete paving tiles with yellow tactile strips pooling reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

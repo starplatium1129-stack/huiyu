@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_butler_desk_undressed",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1842,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yamada_ryo_r18_butler_desk_undressed",
     "characterId": "yamada_ryo",
@@ -21,34 +21,38 @@
     "timeOfDay": "黄昏",
     "mood": "不羁诱惑",
     "lighting": "斜照在讲台上的金红落日余晖",
-    "camera": "Low diagonal classroom perspective looking up across empty rows of wooden desks toward the amber-lit podium.",
+    "camera": "竖屏偏左黄昏逆光抓拍，夕阳拉长教室木桌与窗框阴影",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "perched",
-      "wooden lectern",
-      "desk edge",
-      "leaning hand",
-      "aloof expression",
-      "looking at window",
+      "indoors",
       "empty classroom",
-      "green chalkboard",
-      "chalk dust",
-      "vacant desks",
-      "tall windows",
-      "sunset clouds",
-      "amber beams",
+      "sunset",
+      "wooden podium",
+      "chalkboard wall",
+      "multi-pane window",
+      "orange clouds",
       "long shadows",
+      "scuffed wood floor",
       "dust motes",
-      "dusk",
-      "indoor",
-      "nostalgic mood",
-      "post festival",
-      "orange palette",
-      "geometric lines",
-      "quiet atmosphere",
-      "cool poise",
-      "photo background"
+      "sitting on desk",
+      "resting chin",
+      "looking away",
+      "cool calm",
+      "effortless poise",
+      "warm sunset glow",
+      "cool twilight shadow",
+      "shallow depth of field",
+      "afterschool mood",
+      "candid angle",
+      "wood grain",
+      "quiet room",
+      "nostalgic light",
+      "peaceful moment",
+      "no text"
     ],
     "sceneTags": [
       "empty_classroom",
@@ -67,45 +71,54 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She perches casually along the front edge of a tall wooden lectern inside an empty high school classroom bathed in rich amber dusk after a busy festival. One hand leans flat beside chalk dust and forgotten flyers while her other arm rests lazily across her knee as she gazes coolly out toward the glowing sunset windows. Long crimson shadows stretch across neat rows of vacant wooden desks and across the wide green chalkboard flecked with faded chalk sketches. Tiny golden motes float lazily through thick orange beams pouring across the floor tiles. Effortless detachment and wistful post-festival stillness color the quiet room.",
+    "promptProse": "She perches lazily along the edge of a wooden teacher podium bracing one palm flat while resting her cheek lightly against the other hand, cool calm eyes wandering outward toward rich glowing sunset clouds. High above, tall green chalkboards absorb soft diagonal shafts of amber dusk light spreading quietly across dusty plaster walls. To the right, wide multi-pane classroom windows open onto dramatic orange sky silhouetting distant city rooftops. Across the lower foreground, long golden shadows streak cleanly across scuffed wooden floorboards beneath empty desks. Vivid golden sunset rays balance cool dusky blue shadows in an effortless vertical framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Inside an empty school classroom glowing with deep orange sunset, she sits effortlessly perched atop the edge of the front wooden lectern. Leaning one palm gently beside scattered festival flyers and chalk dust, she turns her calm aloof gaze toward bright amber clouds outside the row of tall windows. Long dramatic shadows slice past quiet wooden desks toward a green chalkboard marked with faint scribbled drawings. Warm golden atmosphere fills the silent room with lingering nostalgia and quiet cool poise. Cinematic dusk palette, clean geometric desk lines, serene detached mood, crisp natural light.",
+    "animaCaption": "She sits leisurely on the rim of a wooden podium inside an empty quiet classroom after sunset, cheek resting lazily on one hand as her cool gaze drifts toward vibrant clouds outside the glass. Long amber rays slice softly across tall chalkboards above, while expansive right-hand windows glow brightly with evening sky. Scuffed classroom floorboards capture long dramatic shadows below. Rich golden sunset warmth contrasts calmly with cool twilight corners in a relaxed vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden classroom lectern dusted with chalk and flyers",
+        "caption": "tall sunlit school chalkboard wall bathed softly in amber sunset",
         "bbox": [
-          0.58,
-          0.24,
-          0.96,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wide green chalkboard covered in faint festival doodles",
+        "caption": "open classroom window revealing vivid orange evening clouds",
         "bbox": [
-          0.06,
-          0.04,
-          0.56,
-          0.7
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "row of tall windows pouring rich amber sunset light",
+        "caption": "weathered oak podium desk corner warmed clearly by dusk light",
         "bbox": [
-          0.06,
-          0.74,
           0.66,
-          0.98
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed wooden classroom floor streaked with long golden rays",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

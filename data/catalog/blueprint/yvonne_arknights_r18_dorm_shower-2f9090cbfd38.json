@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_dorm_shower",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 743,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "舒适地斜倚在盛满绵密彩虹泡沫的温水浴缸中，指尖轻拂水面挑起晶莹气泡并偏头眨眼微笑",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "elevated angled framing, bright prism morning light",
+    "camera": "竖屏略高斜侧视角，突出折射晨光的彩虹泡沫质感",
     "category": "成人",
     "characterId": "yvonne_arknights",
     "coverageTags": [],
@@ -23,36 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_bath_wrap",
-    "promptProse": "Relaxing comfortably inside a gleaming white ceramic soaking tub filled generously with thick iridescent soap foam, she rests her back casually against the curved porcelain rim. One hand skims across the warm rippling water, lifting a cluster of translucent bubbles that catch tiny rainbow highlights in the morning air. Turning her face sideways toward the sunlit frosted window, she offers a bright playful wink softened by curling wisps of warm steam. Crisp daylight floods across pale pastel tiles, a wooden bath caddy holding botanical bottles, and a small hanging eucalyptus sprig. Soft lens bloom and airy reflections turn the private bath into a serene, luminous sanctuary.",
+    "promptProse": "She reclines playfully back inside a cozy bath filled with dense foamy bubbles, lifting a sparkling rainbow bubble lightly on her fingertip while turning her head sideways with a bright winking smile. Above her, bright sunlit frosted glass windows glow cheerfully, scattering soft rainbow prism tints gently across clean tile surfaces. At the lower left, shimmering pastel bubble mounds shimmer vibrantly across tranquil warm water catching crisp early highlights. At the lower right, glossy white curved tub edges sparkle lightly beneath clear morning water beads. Crisp sunny morning radiance brightens cool pale steam in a joyful vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sunlit bathroom",
-      "white soaking tub",
-      "iridescent soap bubbles",
-      "thick bath foam",
-      "reclining pose",
-      "playful wink",
-      "sideways gaze",
-      "rising steam",
-      "frosted morning window",
-      "rainbow prism light",
-      "pastel ceramic tiles",
-      "wooden bath caddy",
-      "botanical glass bottles",
-      "eucalyptus sprig",
-      "luminous daylight",
-      "airy atmosphere",
-      "water ripples",
-      "soft bloom",
-      "clean minimalist",
-      "morning freshness",
-      "elevated framing",
-      "shallow depth",
-      "warm water glow",
-      "glossy porcelain",
-      "serene sanctuary",
-      "soft reflections"
+      "1girl",
+      "solo",
+      "reclining",
+      "winking",
+      "smiling",
+      "playful",
+      "touching bubble",
+      "rainbow bubbles",
+      "soap foam",
+      "indoor",
+      "bathroom",
+      "bathtub",
+      "morning",
+      "morning light",
+      "prism light",
+      "frosted window",
+      "warm water",
+      "iridescent",
+      "pastel glow",
+      "white tub",
+      "droplets",
+      "steam",
+      "cheerful",
+      "bright",
+      "joyful",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -67,39 +71,39 @@
     ],
     "timeOfDay": "清晨",
     "title": "伊冯 · 晨光浴缸的彩虹泡泡",
-    "animaCaption": "She reclines inside a deep white soaking tub brimming with fluffy iridescent bubbles in a sunlit morning bathroom. Skimming one hand through the foam, she lifts delicate glowing bubbles toward a frosted window while offering a playful sideways wink. Bright morning rays catch curling wisps of steam, casting faint rainbow prisms across glossy ceramic wall tiles and frosted glass. A wooden bath caddy with frosted amber bottles rests cleanly across the far end of the tub. The elevated angled framing feels airy, clean, and serenely luminous.",
+    "animaCaption": "She lounges happily in a bright morning bath piled high with rainbow bubbles, delicately balancing a shimmering sphere on her fingertip while tilting her head in a playful winking smile. Frosted sunlit windows scatter soft prism hues across clean walls overhead. Thick iridescent soap foam fills bottom left beside glossy wet white tub edges on the right. Crisp cheerful morning light balances soft pale steam in a vibrant vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep white soaking tub filled with iridescent bubbles",
+        "caption": "sunlit frosted glass bathroom windows radiating bright prism morning light",
         "bbox": [
-          0.38,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "wooden bath caddy holding frosted amber bottles",
+        "caption": "iridescent pastel rainbow soap bubbles swirling thickly across warm bathwater",
         "bbox": [
-          0.42,
-          0.64,
-          0.62,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sunlit frosted bathroom window with drifting steam",
+        "caption": "smooth gleaming white acrylic tub ledge dusted with sparkling clear droplets",
         "bbox": [
-          0,
-          0.06,
-          0.44,
-          0.5
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

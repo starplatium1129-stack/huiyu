@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_bridal_vow_kur_cathedral",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 270,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ereshkigal_bridal_vow_kur_cathedral",
     "title": "埃列什基伽勒 · 冥界圣堂的烛光誓约",
@@ -12,10 +12,10 @@
     "characterId": "ereshkigal_fate",
     "description": "幽邃宏伟的冥界大圣堂内，她静坐于石坛阶前的软垫旁，低垂目光注视面前温暖燃放的千盏金烛与暗蓝穹顶。",
     "location": "宏伟幽静的冥界大圣堂烛火石坛旁",
-    "action": "安静跪坐于石坛红毯前双手轻交叠，侧头微笑凝望四周跃动的金色烛光。",
+    "action": "安静跪坐于石坛红毯前双手轻交叠，侧头微笑凝望四周跃动的金色烛光",
     "timeOfDay": "婚礼夜",
     "lighting": "暖金烛火在黑曜石柱间铺开辉煌光晕，与头顶深邃蓝紫穹顶宏大对映。",
-    "camera": "略低角度广角对称偏斜抓拍，凸显教堂耸立柱廊的庄严感。",
+    "camera": "竖幅正面偏低角度构图，高耸暗石穹顶与摇曳金烛形成冷暖强烈对比，浅景深虚化",
     "mood": "神圣、深情、幽邃中燃起温暖希望。",
     "sceneTags": [
       "underworld_cathedral",
@@ -29,35 +29,37 @@
       "soul_fire_glow",
       "full_body"
     ],
-    "promptProse": "She kneels serenely along a dark stone dais step inside an immense underworld cathedral, folding her hands gently near her lap while looking sideways toward rows of golden sanctuary candles. Flanking the polished obsidian platform sit towering ornate brass candelabras, a bouquet of pale white lilies bound in cord, and a delicate silver goblet. Subtle ceremonial details gather across the flagstones, including glowing floating ember sparks, a folded linen cloth near her feet, and wisps of sweet pale incense curling upward. To the left ascend monumental carved black marble pillars inlaid with faint gold filigree, while distant vaulted arches recede into deep starry indigo darkness in the upper background right. Radiant amber candlelight clashes dramatically against cold celestial stone shadows as gentle incense smoke climbs slowly, framed in a low-angle three-quarter view, candid wide shot with monumental depth of field.",
+    "promptProse": "She kneels serenely before the stone altar, resting both softly clasped hands in front of her while turning her smiling cheek toward warm dancing candle flames off to the side. High above, towering vaults of carved obsidian vanish into tranquil twilight speckled with gently drifting golden embers. Along the left side, a monumental basalt pillar holds flickering brass sconces, mirrored on the right by a tiered iron stand ablaze with small ivory tapers. Beneath her knees, a deep crimson carpet runner trails smoothly across weathered dark stone stairs. Rich golden candlelight glows warmly against cool obsidian sanctuary shadows in tender vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "kneeling",
+      "folded hands",
+      "looking away",
+      "gentle smile",
+      "warm gaze",
       "underworld cathedral",
-      "obsidian dais",
-      "kneeling serenely",
-      "looking to the side",
-      "golden candles",
-      "brass candelabras",
-      "white lily bouquet",
-      "silver goblet",
-      "floating ember sparks",
-      "folded linen cloth",
-      "curling incense smoke",
-      "black marble pillars",
-      "gold filigree",
-      "vaulted arches",
-      "indigo starry vault",
-      "warm amber glow",
-      "cold stone shadows",
-      "sacred grandeur",
-      "vertical architecture",
-      "fantasy temple",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "monumental scale",
-      "dramatic contrast",
-      "stone flagstones",
-      "quiet devotion"
+      "dark sanctuary",
+      "obsidian vault",
+      "floating embers",
+      "basalt pillar",
+      "brass sconces",
+      "candle stand",
+      "candles",
+      "flickering flame",
+      "crimson carpet",
+      "stone steps",
+      "night",
+      "warm candlelight",
+      "cool obsidian shadows",
+      "intimate mood",
+      "reverent",
+      "high contrast",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -71,39 +73,48 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "She kneels on a dark stone step inside an immense underworld cathedral, looking sideways toward glowing golden candles. Ornate brass candelabras, a bouquet of pale white lilies, and a silver goblet flank the obsidian platform. Floating ember sparks, a folded linen cloth near her feet, and curling incense enrich the flagstones. Black marble pillars rise left with gold filigree, while vaulted arches meet indigo darkness above right. Warm candlelight contrasts cold stone shadows as smoke rises, captured in a low-angle candid wide shot.",
+    "animaCaption": "She kneels quietly before a dark stone altar, hands folded softly as she turns a gentle smile toward shimmering candle flames nearby. Soaring obsidian arches overhead vanish into hushed twilight sprinkled with tiny floating embers. Dark stone pillars with brass sconces line the left side, a tall iron candle stand burns on the right, and a crimson carpet drapes over stone steps below. Warm amber firelight balances cool slate shadows in a hushed vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.34,
       0.28,
-      0.87,
-      0.6
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "ornate brass candelabra ablaze with tall golden candles",
+        "caption": "soaring obsidian cathedral vault lit by drifting golden embers",
         "bbox": [
-          0.38,
-          0.04,
-          0.72,
-          0.24
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "bouquet of pale white lilies resting beside obsidian step",
+        "caption": "carved dark basalt pillar adorned with flickering brass sconces",
         "bbox": [
-          0.68,
-          0.62,
-          0.86,
-          0.82
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "carved black marble pillar inlaid with gold filigree",
+        "caption": "tall tiered iron candle stand glowing warmly in mist",
         "bbox": [
-          0.06,
-          0.68,
-          0.48,
-          0.92
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "crimson woven carpet runner draped over weathered stone steps",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

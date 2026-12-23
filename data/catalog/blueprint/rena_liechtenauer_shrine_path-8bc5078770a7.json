@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_shrine_path",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2423,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rena_liechtenauer_shrine_path",
     "characterId": "rena_liechtenauer",
@@ -12,30 +12,96 @@
     "title": "蕾娜·莉希特娜瓦 · 神社前的石阶",
     "category": "传统文化",
     "description": "蕾娜在石阶前停下来，先把手里的小册子收好。抬头看到鸟居时，她忍不住笑了：这次没有走错路。",
-    "location": "shrine approach",
-    "action": "在石阶前停下来，先把手里的小册子收好，抬头看到鸟居时，她忍不住笑了",
+    "location": "清晨绿荫清新的传统神社石阶参道",
+    "action": "清晨参道上，她坐在低矮石阶边缘收好折页小册，仰起笑脸望向高耸的朱红鸟居，目光明亮充满欣喜",
     "timeOfDay": "morning",
     "lighting": "soft morning light",
-    "camera": "full body",
+    "camera": "竖构图低角度仰视侧拍，朱红鸟居暖色与苍翠林荫清影交映，浅景深",
     "mood": "开心",
-    "promptProse": "Standing at the base of moss-covered stone stairs leading up into a dense, misty cedar grove, Lena looks upward toward a weathered vermilion torii gate after tucking away her travel guidebook. Sunlight streams through the towering forest canopy in ethereal god rays, illuminating swirling morning mist and stone lantern shrines.",
+    "promptProse": "She sits comfortably on a wide cool granite step tucking a small folded pamphlet neatly against her knee, tilting her delighted smiling face upward toward the side archway ahead. High overhead, the sweeping curved crossbeam of a vermilion torii gate gleams vividly against pale clear morning sky. Dense cedar bark rises along the left border opposite delicate green ferns sprouting fresh beside damp stone curbing on the right. Along the bottom edge, worn grey granite shrine steps display crisp dappled golden sunlight flecks contrasting cool morning dampness. Warm vermilion morning accents balance cool forest greens in a refreshing candid vertical composition with shallow depth of field.",
     "promptTokens": [
-      "walking",
-      "shrine stone steps",
-      "weathered vermilion torii gate",
-      "misty cedar grove",
-      "ethereal sunbeam rays",
-      "stone lantern shrines",
-      "looking up with reverence",
-      "fresh morning mountain air",
-      "full body"
+      "1girl",
+      "solo",
+      "sitting",
+      "holding pamphlet",
+      "looking up",
+      "smile",
+      "happy",
+      "morning",
+      "outdoors",
+      "shrine",
+      "torii",
+      "vermilion",
+      "stone steps",
+      "granite",
+      "cedar tree",
+      "ferns",
+      "moss",
+      "dappled sunlight",
+      "green foliage",
+      "warm accents",
+      "cool shade",
+      "fresh air",
+      "traditional",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "peaceful",
+      "bright morning",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "At the foot of mossy stone stairs, she looks up with a soft, reverent smile toward the weathered vermilion torii gate rising into the cedar grove. Morning sunbeams cut through drifting mist and stone lanterns.",
+    "animaCaption": "A young woman sits cheerfully on a wide stone step along a forest shrine path in the morning, holding a small pamphlet on her knee while looking happily up toward the bright gateway. Overhead rises a vivid vermilion torii beam framed by clear sky. Tall cedar bark stands along the left edge opposite fresh green ferns sprouting along the right stone margin. Warm sunlight speckles cool worn granite steps in an uplifting candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall vermilion wooden torii beam soaring against bright morning sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "dense dark cedar trunk framed by mossy stone lantern corner",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "vibrant green fern frond sprouting gently beside damp steps",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered granite shrine steps dappled with crisp morning sun",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_bookshop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2395,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yarai_miu_bookshop",
     "characterId": "yarai_miu",
@@ -16,41 +16,45 @@
     "action": "轻靠木质书架坐在木制小踏凳上，双手摊开厚实精装书，低头细读夹着书签的那一页",
     "timeOfDay": "afternoon",
     "lighting": "高窗柔和午后光穿透书架顶部，在书脊与纸页间投射温暖琥珀光斑与幽静暗角",
-    "camera": "略微抬高的斜侧纵深广角，沿两侧书架通道自然延伸视角，宽画幅",
+    "camera": "竖屏偏右书架纵深抓拍，暖黄顶灯勾勒纸页纹理与静谧侧颜",
     "mood": "安静、沉稳、带着假日午后缓慢翻书声的惬意感",
-    "promptProse": "She sits comfortably on a small wooden step stool tucked against a tall bookshelf aisle, leaning back while looking down attentively at an open hardcover book marked with a narrow ribbon bookmark. Beside her rest stacked paperbacks on the lower shelf ledge, a neat brass shelf label holder, and a simple cloth bookbag slumped against the aisle corner. Details include suneven paperback spines, faint dust resting on top edges, and small handwritten recommendation cards pinned to the wood. To the left, floor-to-ceiling cedar shelves recede into quiet amber shadow; to the right, warm afternoon sunbeams stripe across wooden floorboards; behind, a distant reading table glows beneath a soft green glass lamp. Warm natural window glow contrasts with cool shaded shelves as tiny dust motes float steadily through the aisle, in a selevated three-quarter wide shot.",
+    "promptProse": "She rests calmly perched upon a small wooden step stool leaning lightly back against towering bookshelves, both hands cradling a thick open hardcover volume with eyes lowered attentively toward the page marked by a crisp paper bookmark. High overhead, soaring dark timber bookcases rise toward warm soft recessed aisle lighting casting intimate stillness. Along the left side, dense rows of colorful aged book spines glow softly across dusty shelves fading naturally into quiet depth. Across the lower foreground, smooth step stool timber anchors scuffed wooden aisle planks cleanly. Warm golden bookstore lighting offsets cool deep shelf shadows in a peaceful vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on step stool",
-      "leaning against bookshelf",
-      "looking down reading",
-      "open hardcover book",
-      "ribbon bookmark",
-      "tall wooden bookshelves",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
       "bookshop aisle",
-      "stacked paperbacks",
-      "brass label holder",
-      "cloth bookbag",
-      "uneven book spines",
-      "handwritten note cards",
-      "faint shelf dust",
-      "cedar wood shelves",
-      "wooden floorboards",
-      "reading table",
-      "green glass lamp",
-      "afternoon window sunbeams",
-      "floating dust motes",
-      "warm cool contrast",
-      "shaded shelf corners",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
+      "afternoon",
+      "wooden bookshelf",
+      "step stool",
+      "hardcover book",
+      "paper bookmark",
+      "aged book spines",
+      "worn wood floor",
+      "aisle lamp",
+      "tall shelves",
+      "sitting",
+      "reading",
+      "looking down",
+      "attentive calm",
+      "warm amber glow",
+      "cool shelf shadow",
       "shallow depth of field",
-      "quiet weekend mood",
-      "cozy bookstore interior",
-      "photo background"
+      "quiet solitude",
+      "soft dust",
+      "candid angle",
+      "wood grain",
+      "paper texture",
+      "cozy shop",
+      "peaceful pause",
+      "no text"
     ],
-    "animaCaption": "She sits on a low wooden step stool in a quiet bookshop aisle, leaning against the shelf while looking down at an open hardcover with a ribbon bookmark. Stacked paperbacks, a brass label holder, and a slumped cloth bag sit nearby. Uneven spines, faint shelf dust, and handwritten note cards add realism. Cedar bookshelves recede left, afternoon light stripes floorboards right, and a distant green lamp glows behind. Warm sunbeams meet cool shadows as dust floats in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits comfortably on a small wooden step stool tucked inside a narrow quiet bookshop aisle, holding a heavy open hardcover book carefully as her lowered gaze reads closely along a bookmarked page. Towering shelves packed with vintage volumes rise overhead into gentle recessed lighting. Neat rows of clothbound spines enclose the left side cleanly, while worn floorboards anchor the lower edge. Warm intimate aisle glow balances quiet shadowed corners in a tranquil vertical portrait with blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -68,37 +72,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open hardcover book with ribbon",
+        "caption": "tall wooden bookshop shelves climbing silently into warm dim ceiling",
         "bbox": [
-          0.46,
-          0.36,
-          0.68,
-          0.56
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "stacked paperbacks on lower shelf",
+        "caption": "neat rows of aged clothbound book spines glowing in soft light",
         "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.66,
-          0.9,
-          0.9
+          0.28
         ]
       },
       {
-        "caption": "distant green glass reading lamp",
+        "caption": "open thick hardcover book marked gently with pale paper bookmark",
         "bbox": [
-          0.34,
-          0.72,
-          0.52,
-          0.84
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sturdy wooden step stool resting across quiet worn floor planks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

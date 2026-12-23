@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_student_council_room_late_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2697,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "iino_miko_student_council_room_late_whisper",
     "characterId": "iino_miko",
@@ -13,47 +13,48 @@
     "category": "校园高光",
     "description": "秀知院学生会室深夜，只有书桌上一盏复古绿罩台灯亮着。独自留下来复核司法考试材料的弥子解开了秀知院黑色水手校服的红色领巾，领口微松。她有些疲惫地揉了揉太阳穴，低双马尾垂在光洁的肩头。看到进门送来夜宵的身影，平日古板严苛的风纪委员脸颊骤然飞红，慌忙坐直身体却又忍不住流露出被关怀的满心感动。",
     "action": "坐在堆满公文的木桌后抬头望向门边方向，双颊骤然泛起害羞的红晕",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "深夜寂静、书架环绕的复古学生会室",
     "timeOfDay": "night",
     "lighting": "深夜学生会办公室单盏台灯暖光与窗外星夜",
-    "camera": "wide diagonal composition across the long polished mahogany desk, towering bookshelves receding into deep midnight shadow",
+    "camera": "竖屏偏右近景抓拍，暖黄台灯照亮纸堆与发梢轮廓",
     "mood": "温存与私密",
-    "promptProse": "Inside a grand antique student council room steeped in midnight silence, she sits upright behind a wide polished wooden desk piled with neat paper stacks. Startled by an unexpected arrival near the doorway, she pauses mid-motion with one hand resting on an open ledger while her cheeks flush warmly. Her gaze shifts shyly toward the side of the room away from the lens, combining stiff composure with sudden flustered charm. Tall dark oak bookcases packed with leather volumes line the paneled walls beneath high arched windows showing faint silver moonlight. A brass banker's lamp casts an intimate emerald-rimmed pool of light across the fountain pen, brass inkwell, and quiet evening desk.",
+    "promptProse": "She sits upright behind a heavily stacked wooden desk holding a crisp official sheet lowered against the blotter, cheeks tinted with a sudden shy blush as her startled gaze lifts sideways toward the distant doorway. High overhead, tall vintage ceiling molding fades gently into warm quiet shadow around a single glowing pendant globe. Along the left side, dark wooden bookshelves rise packed tightly with labeled binders beneath a gleaming brass desk lamp. Across the lower desk margin, stamped paper documents and a porcelain inkwell anchor the rich walnut wood grain. Intimate amber desk light balances cool shadowed doorway air in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "student council room",
-      "midnight",
-      "seated at desk",
-      "mahogany desk",
-      "document stacks",
-      "antique bookshelves",
-      "leather books",
-      "banker lamp",
-      "fountain pen",
-      "inkwell",
-      "arched window",
-      "moonlight",
-      "wood paneling",
-      "blushing cheeks",
-      "flustered expression",
-      "off-camera gaze",
-      "upright posture",
-      "quiet room",
-      "warm desk light",
-      "deep shadows",
-      "wide diagonal",
-      "cinematic depth",
-      "emerald glow",
-      "vintage interior",
-      "academic mood",
-      "polished wood",
-      "evening silence",
-      "subtle warmth",
+      "vertical composition",
       "photo background",
-      "anime illustration"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "council office",
+      "late night",
+      "walnut desk",
+      "stacked documents",
+      "wooden bookcase",
+      "official binders",
+      "brass desk lamp",
+      "pendant globe",
+      "plaster ceiling",
+      "porcelain inkwell",
+      "sitting",
+      "looking away",
+      "shy blush",
+      "startled calm",
+      "warm amber light",
+      "cool shadow",
+      "shallow depth of field",
+      "quiet room",
+      "vintage interior",
+      "intimate pause",
+      "candid framing",
+      "paper texture",
+      "wood grain",
+      "evening study",
+      "no text"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated behind a massive mahogany desk inside a book-lined student council room at midnight, she lifts her head toward the side doorway with a sudden rosy blush. One hand pauses lightly atop a stack of neatly organized committee folders as her posture stiffens slightly in shy surprise. Warm light from a vintage desk lamp glows over scattered documents, a fountain pen, and a brass teacup saucer. Floor-to-ceiling antique bookshelves fade into deep quiet shadows while pale moonlight touches the tall curtained window behind her. The hushed academic room feels timeless, serene, and subtly tender.",
+    "animaCaption": "She sits composed behind a towering stack of documents in a vintage student council office late at night, lifting her eyes abruptly sideways toward the doorway with a shy blush warming her cheeks. Ornate ceiling molding and a glowing pendant globe anchor the top frame, while tall wooden shelves packed with binders line the left edge. A brass desk lamp washes warm light over papers on the walnut surface below. Cozy golden glow offsets cool midnight shadows in a softly blurred vertical portrait.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -71,37 +72,46 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.84,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "mahogany desk",
+        "caption": "tall antique plaster ceiling lit by a warm pendant globe",
         "bbox": [
-          0.56,
-          0.12,
-          0.94,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "desk lamp",
+        "caption": "wooden archive bookcase overflowing with stacked official binders",
         "bbox": [
-          0.34,
-          0.16,
-          0.58,
-          0.3
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall bookshelves",
+        "caption": "brass desk lamp casting amber pool across stacked papers",
         "bbox": [
-          0.04,
-          0.02,
-          0.52,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "heavy walnut desk edge cluttered with stamped documents",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_studio_ink",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2012,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_studio_ink",
     "title": "英梨梨 · 不许碰左边那张",
@@ -77,28 +77,28 @@
       {
         "caption": "wet ink manuscript",
         "bbox": [
-          0.56,
-          0.14,
-          0.88,
-          0.46
+          0.51,
+          0.01,
+          0.97,
+          0.2
         ]
       },
       {
         "caption": "storyboard draft sheet",
         "bbox": [
-          0.58,
-          0.52,
-          0.88,
-          0.82
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "swing-arm desk lamp",
         "bbox": [
-          0.06,
-          0.72,
-          0.48,
-          0.94
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       }
     ]

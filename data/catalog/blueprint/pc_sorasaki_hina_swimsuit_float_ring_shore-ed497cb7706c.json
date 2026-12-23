@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_swimsuit_float_ring_shore",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19075,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_sorasaki_hina_swimsuit_float_ring_shore",
     "characterId": "sorasaki_hina",
@@ -83,30 +83,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "translucent lilac inflatable ring with glossy vinyl surface and clear water droplets",
+        "caption": "translucent lilac inflatable ring with glossy vinyl surface",
         "bbox": [
-          0.42,
-          0.26,
-          0.78,
-          0.56
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "striped woven beach basket resting on damp white sand beside faint foam",
         "bbox": [
-          0.6,
-          0.64,
-          0.87,
-          0.86
+          0.58,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "scattered seashells and smooth sea-glass pebbles half-buried along the shallow waterline",
+        "caption": "scattered seashells",
         "bbox": [
-          0.76,
-          0.14,
-          0.94,
-          0.42
+          0.18,
+          0.01,
+          0.56,
+          0.26
         ]
       }
     ]

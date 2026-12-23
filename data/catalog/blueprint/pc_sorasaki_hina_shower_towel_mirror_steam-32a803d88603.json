@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19073,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
     "characterId": "sorasaki_hina",
@@ -15,13 +15,13 @@
     "action": "微倚在瓷质洗手台边缘轻拢微湿发梢，透过氤氲水雾凝望镜中自己，面颊微红神情柔缓",
     "timeOfDay": "夜晚浴后",
     "lighting": "镜柜暖白柔光穿透轻薄水雾，映出润泽肩颈与发梢水光",
-    "camera": "Intimate fogged-mirror perspective framing her soft reflection through swirling warm steam and amber sconce glow.",
+    "camera": "竖屏居中暖雾近拍，镜面水雾柔化暖灯轮廓与脸颊微光",
     "mood": "温润、微羞、松弛安心的日常亲近",
     "category": "浴后微光",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bathroom_mirror",
       "steam",
@@ -37,35 +37,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
+      "indoors",
+      "washroom",
+      "evening",
+      "steamy mirror",
+      "porcelain sink",
+      "water droplets",
+      "warm steam",
+      "cotton towel",
+      "ceramic counter",
+      "vanity bulb",
+      "wall tile",
       "leaning",
-      "washbasin",
-      "fogged mirror",
-      "steam",
       "touching hair",
-      "damp hair",
-      "reflection",
-      "looking down",
-      "soft blush",
-      "hairdryer",
-      "chrome faucet",
-      "ceramic tile",
-      "wall sconce",
-      "amber glow",
-      "toothbrush cup",
-      "bathroom",
-      "indoor",
-      "night",
-      "intimate atmosphere",
-      "warm haze",
-      "dreamy lighting",
-      "shallow focus",
-      "quiet mood",
-      "photo background"
+      "looking away",
+      "flushed cheeks",
+      "serene gaze",
+      "warm amber haze",
+      "cool ceramic tone",
+      "shallow depth of field",
+      "intimate mist",
+      "soft glow",
+      "candid framing",
+      "glass fog",
+      "quiet evening",
+      "peaceful calm",
+      "no text"
     ],
-    "promptProse": "She leans softly against the cool stone edge of a porcelain washbasin inside a quiet bathroom still veiled in drifting post-bath steam. One hand gently lifts damp strands of hair away from her cheek while her other rests lightly beside a quiet cordless hairdryer on the counter. Through a cleared crescent across the condensation-misted mirror, her faint flushed reflection returns a calm, unguarded gaze downward toward the sink. Warm amber wall sconces diffuse delicately through pearly vapor, tracing glowing edges across glossy cream ceramic tiles and silver fixtures. The tranquil night corner radiates soft domestic stillness and comforting post-shower warmth.",
-    "animaCaption": "Inside a cozy steam-filled washroom illuminated by amber sconces, she leans comfortably against the edge of a pale stone vanity counter. One hand brushes damp locks of hair behind her ear while she glances shyly at her blurred reflection peeking through fogged mirror glass. Soft warm condensation glows pearly against ceramic wall tiles and polished chrome faucet handles. A compact hairdryer and ceramic toothbrush cup sit quietly along the damp ledge beside her elbow. Intimate peaceful atmosphere, dreamy hazy lighting, warm golden tones, soft shallow focus.",
+    "promptProse": "She leans softly beside a smooth porcelain vanity counter gently lifting damp hair strands near her cheek, gazing serenely with flushed features into the hazy misted reflection across the glass. Overhead, a warm glowing vanity fixture blurs smoothly behind translucent ribbons of cooling steam clinging to the tall mirror pane. Quiet pale wall tiles recede softly into warm damp shadows along both margins. Along the lower edge, gleaming white ceramic curves catch scattered water droplets beside a neatly folded white cotton towel. Soft golden steam glow balances cool ceramic tile reflections in an intimate vertical perspective with shallow depth of field.",
+    "animaCaption": "She rests gently against a porcelain washbasin edge inside a steamy bathroom bathed in muted warm lamp light, fingertips lifting damp hair gently as she gazes calmly through misted mirror reflections. Soft amber bulbs glow diffused overhead against frosted white steam clinging smoothly to the glass. Gleaming porcelain and a neatly folded damp towel anchor the lower margin cleanly. Cozy warm vapor light softens cool tiled shadows in a dreamy vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "bath towel wrap",
@@ -77,37 +82,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "condensation-misted vanity mirror showing her faint reflection",
+        "caption": "steamed-over vanity mirror glowing faintly with amber bulb haze",
         "bbox": [
-          0.06,
-          0.2,
-          0.6,
-          0.78
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "pale stone washbasin counter with chrome faucet fixture",
+        "caption": "glossy white porcelain sink basin dotted with clear droplets",
         "bbox": [
-          0.64,
-          0.06,
-          0.98,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "compact hairdryer resting beside a ceramic cup",
+        "caption": "soft damp cotton towel folded cleanly beside ceramic counter",
         "bbox": [
-          0.6,
-          0.68,
-          0.8,
-          0.9
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

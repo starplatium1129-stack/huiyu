@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_killer_wife_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3451,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "d_killer_wife_swimsuit_allure",
     "characterId": "d_killer_wife",
@@ -80,28 +80,28 @@
       {
         "caption": "crystal champagne flute resting near marble ledge",
         "bbox": [
-          0.46,
-          0.6,
-          0.66,
-          0.72
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "wide polished white marble terrace balustrade",
         "bbox": [
-          0.58,
-          0.04,
-          0.96,
-          0.96
+          0.61,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "blazing crimson and amber sunset clouds over calm sea",
+        "caption": "blazing crimson",
         "bbox": [
+          0.01,
           0.03,
-          0.04,
-          0.5,
-          0.96
+          0.2,
+          0.97
         ]
       }
     ]

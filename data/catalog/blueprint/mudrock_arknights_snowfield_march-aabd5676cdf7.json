@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_snowfield_march",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 577,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝半跪在厚雪覆盖的岩块边缘，单手按住立在身旁的巨型战锤柄部，目光微垂落在雪面",
     "camera": "微低角度四分之三宽幅构图，强调旷野纵深与巨石比例",
@@ -84,7 +84,7 @@
         ]
       },
       {
-        "caption": "Partially buried wooden supply crate and glowing metal lantern",
+        "caption": "Partially buried wooden supply crate",
         "bbox": [
           0.56,
           0.08,

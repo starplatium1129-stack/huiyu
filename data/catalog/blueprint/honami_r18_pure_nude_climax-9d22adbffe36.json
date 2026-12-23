@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_pure_nude_climax",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1894,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "honami_r18_pure_nude_climax",
     "characterId": "ichinose_honami",
@@ -16,40 +16,43 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "深夜主卧室柔和安静，她侧卧于松软的纯白床单间怀抱软枕，双眸微垂静听窗外微风。",
-    "action": "侧卧于松软的纯白被褥之间，双手轻环怀中的抱枕，长发散落枕畔，目光柔顺望向低垂的台灯",
+    "action": "侧卧于松软的纯白被褥之间，双手轻环怀中的抱枕，长发散落枕畔，目光柔顺望向低垂的台灯。",
     "location": "深夜主卧室铺着纯白软被的大床",
     "timeOfDay": "深夜",
     "mood": "柔和、安详、温暖细腻",
     "lighting": "床头柔暖夜灯映亮白棉褶皱，远端窗帘处透进清浅蓝灰月光",
-    "camera": "略高斜侧广角抓拍，利用前景软被褶皱与暖光晕染出柔和景深",
+    "camera": "竖构图微俯拍，纯白软被铺陈出柔和褶皱层次，浅景深虚化床头暗影。",
     "promptTokens": [
-      "reclining on side",
-      "hugging bolster pillow",
-      "looking sideways",
-      "peaceful expression",
-      "white cotton bedding",
-      "soft blanket",
-      "rumpled sheets",
-      "feather pillows",
-      "wooden headboard",
-      "glass water carafe",
-      "analog clock",
-      "scented candle jar",
-      "floating nightstand",
-      "pleated curtains",
-      "minimalist wall print",
-      "neutral wallpaper",
-      "cozy master bedroom",
-      "warm night lamp",
-      "cool silver moonlight",
-      "gentle contrast",
-      "floating dust motes",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft intimate mood",
-      "photo background"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "candid framing",
+      "slightly high angle",
+      "lying on side",
+      "looking away",
+      "hugging pillow",
+      "bolster pillow",
+      "peaceful gaze",
+      "gentle expression",
+      "master bedroom",
+      "white bedding",
+      "upholstered headboard",
+      "cream wall panel",
+      "white duvet",
+      "linen folds",
+      "marble bedside shelf",
+      "brass table lamp",
+      "warm lamp glow",
+      "cool moonlight",
+      "midnight shadow",
+      "serene atmosphere",
+      "quiet stillness",
+      "soft contrast",
+      "late night",
+      "interior scene"
     ],
     "sceneTags": [
       "bedroom",
@@ -64,13 +67,13 @@
       "three_quarter_view",
       "from_above"
     ],
-    "promptProse": "She reclines softly on her side across freshly rumpled white cotton bedding, cradling a plush cream bolster pillow against herself while gazing quietly sideways toward the warm bedside lamp. Layered soft blankets, feather pillows, and pale wooden headboard slats form a gentle, inviting sleeping space. A clear water carafe, an analog alarm clock, and a small scented candle jar sit casually on the floating nightstand nearby. Tall pleated curtains catch faint blue moonlight along the left wall, a framed minimalist canvas hangs on the right, and warm neutral wallpaper fills the quiet background. Gentle golden night-lamp light contrasts softly with cool silver shadows across the cotton folds as fine dust drifts slowly upward, framed in a slightly elevated three-quarter candid wide shot with shallow depth of field.",
+    "promptProse": "Resting comfortably on her side amid crisp white bedding, she holds a soft bolster pillow lightly against herself with both hands while directing a calm gentle gaze toward the glowing lamp off-frame. Rising above the upholstered headboard, matte cream wall paneling fades quietly into restful midnight shadows. Delicate linen folds surround her shoulders, catching faint silver rim light from the distant curtain gap. Along the lower left corner billows a thick white duvet corner, while the lower right frames a low brass table lamp resting on a marble bedside shelf. Soft warm lamp glow balances cool serene moonlight in a vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She lies on her side amid soft white bedding, hugging a cream bolster pillow lightly while looking away toward a warm bedside lamp. Fluffy blankets, stacked pillows, and a pale wooden headboard define the peaceful bedroom center. A glass carafe, a small analog clock, and a ceramic candle jar clutter the simple nightstand. Moonlit pleated curtains line the left, a minimalist wall print hangs right, and soft beige walls enclose the rear. Warm amber lamp glow meets cool silver moonlight across rumpled folds, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She rests peacefully on her side in soft white bedding, lightly hugging a plump bolster pillow with both hands while gazing serenely toward a low glowing lamp. Above the upholstered headboard, calm cream wall paneling fades into soft nighttime shadow. Gentle linen creases cradle her silhouette with faint silver rim highlights. A thick white duvet anchors the lower left, opposite a compact brass table lamp on a marble bedside ledge at the lower right. Warm amber glow balances cool moonlight in a vertical candid view.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"
@@ -78,36 +81,36 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.85,
-      0.72
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "floating nightstand with water carafe and warm candle jar",
+        "caption": "Matte cream wall paneling above the soft headboard",
         "bbox": [
-          0.4,
-          0.72,
-          0.82,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "pleated curtains filtering pale moonlight on left wall",
+        "caption": "Thick white duvet billowing softly along the corner",
         "bbox": [
-          0.06,
+          0.83,
           0.03,
-          0.76,
-          0.24
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "layered corner blanket folds and feather pillow",
+        "caption": "Low brass table lamp on a marble bedside shelf",
         "bbox": [
-          0.64,
-          0.12,
-          0.92,
-          0.36
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_bedroom_trembling_nun_devotion",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2235,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asia_bedroom_trembling_nun_devotion",
     "characterId": "asia_argento",
@@ -12,81 +12,84 @@
     "title": "爱西亚 · 烛光微曳的深夜静守",
     "category": "私密温存",
     "description": "安静的卧室里只有几支白烛散着柔光，她坐在床沿双手轻搭膝前，目光安静地低垂落在地板上晃动的烛影里。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "微风吹拂薄纱帘幕的宁静烛光卧室",
     "action": "坐于床沿微倾上身，指尖轻抵柔和薄被，目光低垂静观床畔蜡烛微光",
     "timeOfDay": "night",
     "lighting": "暖黄烛火从床头柜散开柔晕，窗外深蓝夜风轻轻拂动纱帘",
-    "camera": "略俯角四分之三广角构图，浅景深凸显烛火散景与静谧空间感",
+    "camera": "竖幅烛光人像构图，略偏侧面的平视近景，借摇曳暖焰与暗夜微风衬托细腻浅景深。",
     "mood": "柔和、静谧、略带腼腆温存的深夜氛围",
-    "promptProse": "She sits quietly near the edge of the softly lit bed inside the candlelit bedroom, resting her hands calmly on her lap while looking down toward wavering shadows across the wooden floor. A small cluster of beeswax pillar candles glows on a ceramic tray beside a folded linen cloth and a soft wool blanket. A folded handkerchief, a resting matchbox, and a cool teacup rest delicately along the nightstand edge. On the left, a modest oak wardrobe recedes into warm dusk, while on the right fluttering translucent curtains frame a dark starry sky in the background. Warm amber candlelight contrasts softly against cool indigo night air as the curtain billows gently inward, captured in a slightly elevated three-quarter wide view with depth of field.",
+    "promptProse": "She sits gently along the edge of the bed leaning slightly forward, her fingertips lightly touching the smooth folds of a soft blanket while her serene gaze lowers off-camera toward the flickering candlelight. Across the upper frame, drifting white gauze curtains sway delicately inside a gentle night breeze beneath dark window frames. Soft moving shadows ripple quietly across pale plaster walls and quiet timber molding throughout the hushed nocturnal room. Along the lower corners, a small brass saucer holds a melting cream pillar candle glowing warmly on the left opposite softly layered cotton bedding on the right. Tender amber candle warmth plays against cool indigo night drafts, framed from a candid vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
       "looking down",
       "off-camera gaze",
-      "candlelit bedroom",
-      "beeswax candles",
-      "ceramic tray",
-      "folded linen cloth",
-      "soft wool blanket",
-      "folded handkerchief",
-      "matchbox",
-      "teacup",
-      "oak wardrobe",
-      "translucent curtains",
-      "starry sky",
-      "wooden floor",
-      "wavering shadows",
-      "amber candlelight",
-      "indigo night air",
-      "lighting contrast",
-      "billowing curtain",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
+      "bedroom",
+      "night",
+      "candlelight",
+      "gauze curtain",
+      "night breeze",
+      "window casement",
+      "plaster wall",
+      "brass saucer",
+      "pillar candle",
+      "cotton blanket",
+      "bed edge",
+      "soft glow",
+      "warm amber flame",
+      "cool indigo shadows",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "gentle atmosphere",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "serene night"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits near the edge of the candlelit bed, resting her hands while looking down at wavering floor shadows. Beeswax pillar candles glow on a ceramic tray beside a folded linen cloth and soft blanket. A folded handkerchief, a matchbox, and a cool teacup rest neatly along the nightstand edge. An oak wardrobe recedes on the left, while fluttering translucent curtains frame a starry sky in the right background. Amber candlelight contrasts with cool indigo air as curtains billow in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "In a delicate vertical night portrait, she sits along the edge of the bed leaning softly forward, fingertips brushing smooth cotton folds as her lowered eyes watch faint candlelight off-camera. Airy white gauze curtains ripple high overhead in a cool midnight breeze near dark wooden window casements. Below, a small brass saucer carries a softly glowing cream pillar candle on the left opposite neatly layered bed linens on the right. Flickering golden warmth contrasts gently with deep indigo shadows through a candid side angle and velvety shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "beeswax candles on ceramic tray on nightstand",
+        "caption": "drifting white gauze curtain catching faint midnight garden breeze",
         "bbox": [
-          0.48,
-          0.68,
-          0.82,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "modest oak wardrobe receding on left wall",
+        "caption": "small brass saucer holding flickering cream pillar candle",
         "bbox": [
-          0.08,
-          0.02,
-          0.88,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "fluttering translucent curtains over night sky",
+        "caption": "folded soft cotton throw draping smoothly along bed edge",
         "bbox": [
-          0.06,
-          0.68,
-          0.46,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

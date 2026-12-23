@@ -1,53 +1,56 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_cathedral_coronation_window_vow",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2552,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rose_oriana_cathedral_coronation_window_vow",
-    "title": "萝丝 · 王权圣殿的誓约与思念",
+    "title": "萝丝 · 王权圣殿的月夜誓约",
     "category": "加冕登基",
     "outfitId": "coronation_queen_gown",
     "description": "夜晚宏伟肃穆的王权圣殿长廊内，高耸彩绘柳叶拱窗映入冷银月色，她静静跪坐在猩红地毯边缘的石阶上，双手交叠仰眸望向夜空。",
-    "location": "宏大高耸的哥特式王权圣殿长廊，彩绘柳叶拱窗、红毯与高挑石柱",
-    "action": "端庄跪坐在高窗前的石阶红毯上，双手轻柔交叠胸前，仰首静静望向透入月色的彩窗夜空",
+    "location": "宏大高耸的哥特式圣殿长廊，彩绘柳叶拱窗、暗红长毯与高挑石柱",
+    "action": "端庄跪坐在高窗前的石阶红毯边缘，双手轻柔交叠于心口前，仰首静静望向透入月色的彩窗夜空",
     "timeOfDay": "夜晚",
     "lighting": "彩绘玻璃窗透入清冽银蓝月光与宝石色斑，远处烛台泛着庄严暖金微光",
-    "camera": "纵向拉高的低角度广角构图，尽显高耸穹顶与圣殿庄严纵深",
+    "camera": "竖幅仰拍微侧构图，浅景深虚化高耸石柱与彩窗，银白月光与幽暖壁灯形成明暗反差",
     "mood": "神圣、坚定、庄严中蕴含温柔思念",
-    "promptProse": "She kneels solemnly upon the crimson velvet carpet edge before the soaring stained-glass lancet window, looking upward and away toward the starlit night sky with both hands folded gracefully near her chest. Beside the stone step rest a tall ornate brass candelabrum bearing flickering ivory tapers and a crimson cushion waiting near the marble plinth. Quiet ceremonial details ground the vast hall: subtle dust motes ascending inside silvery moonlight shafts, jewel-toned glass reflections rippling down polished limestone columns, and faint wax drips hardening along gilded candle cups. On the left, towering ribbed Gothic pillars curve seamlessly into vaulted arches high overhead, while the right and upper background glow with intricate stained-glass tracery framing deep indigo midnight sky. Crisp silver-blue moonlight contrasts majestically against warm trembling candlelight far below, captured in a vertical low-angle wide shot with awe-inspiring depth of field.",
+    "promptProse": "She kneels composedly upon the plush crimson runner laid over broad stone steps, folding both hands calmly against her chest while tilting her chin upward toward the luminous silver panes off to the side. Far overhead, soaring pointed lancet windows glow with pale nocturnal moonlight and intricate muted leadwork beneath shadowed stone tracery. Slender bundled gothic shafts rise neatly along the left and right edges, catching delicate streaks of bluish lunar radiance. At the bottom edge, the smooth stepped marble riser bordered by heavy woven crimson carpeting anchors the quiet sanctuary foreground. Cool silver moonbeams slice softly past faint amber wall sconce glow in vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "kneeling",
-      "hands folded",
+      "marble steps",
+      "crimson carpet",
+      "folded hands",
       "looking up",
-      "off-camera gaze",
-      "stained glass lancet window",
-      "gothic vaulted cathedral",
-      "crimson velvet carpet",
-      "brass candelabrum",
-      "ivory taper candles",
-      "wax drips",
-      "marble plinth",
-      "crimson cushion",
-      "ribbed stone pillars",
-      "vaulted arches",
-      "jewel-toned reflections",
-      "ascending dust motes",
-      "ornate stone tracery",
-      "deep indigo sky",
-      "silver blue moonlight",
-      "warm candlelight glow",
-      "cold warm contrast",
-      "solemn royal hall",
-      "vertical low-angle shot",
-      "wide architectural view",
-      "three-quarter view",
-      "depth of field",
-      "epic sacred atmosphere"
+      "cathedral corridor",
+      "gothic windows",
+      "moonlight",
+      "silver glow",
+      "stone tracery",
+      "bundled pillars",
+      "night atmosphere",
+      "solemn mood",
+      "warm sconce",
+      "cool moonlight",
+      "dramatic shadows",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed masonry",
+      "quiet sanctuary",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful expression",
+      "nocturnal lighting"
     ],
-    "animaCaption": "She kneels on the crimson carpet before the towering stained-glass lancet window, looking upward toward the night sky with folded hands. An ornate brass candelabrum with lit tapers and a crimson cushion rest beside the step. Ascending dust motes, jewel-toned pillar reflections, and hardened wax drips add grandeur. Ribbed Gothic columns soar overhead on the left while intricate stained glass frames indigo midnight sky above. Silver moonlight meets trembling candlelight in a vertical low-angle wide shot.",
+    "animaCaption": "She kneels quietly on a crimson carpet runner along broad stone sanctuary steps, hands folded gently over her chest, gazing upward toward tall moonlit panes off-frame. Overhead, vaulted gothic lancet windows cast pale silver light across shadowy tracery. Tall bundled stone pillars border the left and right edges with soft cool reflections. The stepped marble edge and heavy carpet runner anchor the bottom. Cool moonlight contrasts gently with distant warm sconce light in vertical candid framing with shallow depth of field.",
     "characterId": "rose_oriana",
     "recommendedSize": "1024x1536",
     "negativeTokens": [],
@@ -56,37 +59,46 @@
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.44,
-      0.3,
-      0.9,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "soaring stained-glass lancet window framing night sky",
+        "caption": "tall moonlit gothic lancet window",
         "bbox": [
-          0.09,
-          0.24,
-          0.42,
-          0.78
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall ornate brass candelabrum with glowing tapers",
+        "caption": "bundled limestone cathedral column",
         "bbox": [
-          0.48,
-          0.06,
-          0.88,
-          0.26
-        ]
-      },
-      {
-        "caption": "ribbed gothic stone pillar reflecting jewel light",
-        "bbox": [
-          0.1,
+          0.28,
+          0.01,
           0.76,
-          0.84,
-          0.96
+          0.17
+        ]
+      },
+      {
+        "caption": "shadowed gothic stone shaft",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "stepped marble sanctuary stair",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

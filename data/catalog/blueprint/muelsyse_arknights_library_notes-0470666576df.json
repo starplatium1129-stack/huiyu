@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_library_notes",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2880,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "muelsyse_arknights_library_notes",
     "characterId": "muelsyse_arknights",
@@ -16,7 +16,7 @@
     "action": "坐在高背木椅上微微俯身，一手按稳摊开的厚重植物志图鉴，另一手持钢笔在空白笔记页间轻快记录观察心得。",
     "timeOfDay": "白日",
     "lighting": "书桌侧光",
-    "camera": "warm literary framing angled across the sunlit oak table and towering timber bookshelves",
+    "camera": "vertical literary candid framing angled along the sunlit oak desk toward towering wooden bookshelves",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,37 +26,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "She sits engrossed on a curved wooden chair beside a long sunlit oak reading table inside a quiet archival library. One hand holds flat the heavy gilded pages of an open botanical encyclopedia while her other moves a fountain pen steadily across a blank margin notebook. Her gentle eyes remain focused warmly downward over delicate pressed leaf illustrations and tidy cursive notes. Rich mid-afternoon sunbeams slice slantwise through tall mullioned windows, illuminating towering bookshelves, brass library ladders, and floating golden dust motes. Warm honey oak, muted parchment creams, and deep forest shadows inspire scholarly calm.",
-    "animaCaption": "She leans thoughtfully over a broad sunlit oak library table, steadying an open hardcover botanical encyclopedia with one hand. Her other hand guides a dark fountain pen neatly across an adjacent lined notebook page. Her absorbed gaze stays focused peacefully downward on pressed leaf sketches and neat handwritten notes. Golden afternoon rays slant past towering wooden bookshelves, brass rolling ladders, and tall arched mullioned windows. Honeyed wood tones and warm parchment evoke tranquil archival curiosity.",
+    "promptProse": "She leans slightly forward on a high-backed timber chair, steadying a thick botanical atlas with one hand while writing neatly across a blank page with a fountain pen in the other. Above her, dark wooden ceiling beams frame warm brass pendant lamps glowing faintly through drifting afternoon dust motes. To her right, towering mahogany shelves hold rows of aged encyclopedias rising neatly behind the sunlit oak reading desk. Down below, a patterned study rug softens the polished herringbone floorboards beside carved wooden chair legs. Golden window light contrasts with deep cool walnut shadows in an quiet vertical candid angle softened by shallow depth of field.",
+    "animaCaption": "She sits angled at a sturdy oak desk, holding an illustrated botanical volume flat with one palm while jotting careful notes using a slender fountain pen. Soft golden sunbeams drift across floating dust beneath timber beams and brass fixtures. Floor-to-ceiling wooden shelves filled with leather-bound books rise closely along the right edge. Warm amber afternoon tones blend with muted walnut shadows in a quiet vertical composition featuring a richly blurred study background. Fine wood grain textures and soft brass highlights linger quietly across the tranquil study corner.",
     "promptTokens": [
-      "archival library",
-      "oak table",
-      "wooden chair",
-      "seated pose",
-      "botanical book",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "writing",
       "fountain pen",
-      "writing notes",
-      "lowered gaze",
-      "absorbed focus",
-      "pressed leaves",
+      "open book",
+      "botanical atlas",
+      "notebook",
+      "oak desk",
+      "old library",
       "tall bookshelves",
-      "brass ladder",
-      "mullioned windows",
-      "afternoon sunbeams",
+      "leather books",
+      "brass lamp",
       "dust motes",
-      "honey oak",
-      "parchment cream",
-      "forest shadows",
-      "literary mood",
-      "angled framing",
-      "shallow depth",
-      "warm daylight",
-      "scholarly calm",
-      "quiet archive",
-      "fantasy library"
+      "sunbeam",
+      "afternoon light",
+      "warm amber glow",
+      "cool shadows",
+      "herringbone floor",
+      "study rug",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "quiet mood",
+      "cozy atmosphere",
+      "wooden interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -64,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "botanical book",
+        "caption": "high timber library ceiling lined with warm brass pendant lamps",
         "bbox": [
-          0.56,
-          0.42,
-          0.78,
-          0.66
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall bookshelves",
+        "caption": "tall mahogany bookshelf packed tightly with leather-bound botanical volumes",
         "bbox": [
-          0.08,
-          0.04,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "heavy oak writing desk cluttered with open field notebooks",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn woven study rug resting over polished herringbone floorboards",
+        "bbox": [
           0.88,
-          0.3
-        ]
-      },
-      {
-        "caption": "mullioned window",
-        "bbox": [
-          0.1,
-          0.68,
-          0.58,
-          0.96
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_market_flyer",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2921,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "archetto_arknights_market_flyer",
     "characterId": "archetto_arknights",
@@ -74,29 +74,29 @@
     ],
     "mossObjects": [
       {
-        "caption": "neat stack of printed flyers and wooden paperweight on table",
+        "caption": "neat stack of printed flyers on table",
         "bbox": [
-          0.56,
-          0.42,
-          0.82,
-          0.68
+          0.87,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "wicker basket filled with ribbon-tied brochures",
         "bbox": [
-          0.52,
-          0.7,
-          0.82,
-          0.92
+          0.53,
+          0.62,
+          0.85,
+          0.99
         ]
       },
       {
         "caption": "sunlit dried flower stall along market alley",
         "bbox": [
           0.18,
-          0.04,
-          0.74,
+          0.01,
+          0.51,
           0.26
         ]
       }

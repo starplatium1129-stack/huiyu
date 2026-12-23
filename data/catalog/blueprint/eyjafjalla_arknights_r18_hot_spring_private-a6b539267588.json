@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_hot_spring_private",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 554,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "伏靠在温热的玄武岩池沿上，潮湿的发梢贴着肩颈，侧脸微偏凝望漂浮在热气中的红枫叶。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Low-angle three-quarter framing skimming across the steaming mineral surface, shallow depth of field framing her resting silhouette against wet volcanic rock and warm lantern glow.",
+    "camera": "竖构图低位平拍，人物伏靠中景玄武岩池沿，上方竹篱与夜枫留白，底部热气水面虚化",
     "category": "成人",
     "characterId": "eyjafjalla_arknights",
     "description": "私人风吕热气蒸腾的石砌池边，艾雅法拉整个人趴在光滑的池石上，湿漉漉的卷发紧贴着纤弱白皙的肩颈，羊耳因水温而泛着红晕。她微红着脸回头看你——「前辈……水温好舒服。能麻烦前辈帮我把背上够不到的地方轻轻揉一揉吗？」",
@@ -32,38 +32,39 @@
       "wet skin"
     ],
     "outfitId": "white_bath_wrap",
-    "promptProse": "Resting her forearms across the smooth heated basalt rim of a secluded outdoor hot spring, she lets her chin settle lightly near her wrists while damp hair strands cling gently along her neck and shoulder. Thick ribbons of mineral steam curl upward from turquoise-tinted thermal water dotted with fallen crimson maple leaves and smooth river pebbles. She turns her gaze slightly sideways across the misty pool toward the warm flickering light of a carved stone lantern nestled beside weathered bamboo fencing. Beyond the dark cedar eaves, cool indigo mountain air meets the humid warmth rising from the submerged rocky steps. Soft amber reflections ripple across her cheekbones and the glossy stone ledge, creating a quiet, intimate late-night sanctuary steeped in mist and natural warmth.",
+    "promptProse": "She rests her forearms comfortably along a warm dark basalt pool rim, turning her face gently in profile to watch a crimson maple leaf drifting softly across steaming ripples. Overhead, woven split-bamboo fencing meets overhanging autumn maple branches silhouetted gently against a clear indigo night sky. Soft billowing vapor curls around damp stacked garden stones absorbing golden flicker from a tucked stone lantern nearby. Below, mirror-like thermal water shimmers with crimson floating leaves and warm bronze lantern reflections across smooth submerged rock. Warm amber lantern glow contrasts against cool sapphire night sky in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [
-      "outdoor hot spring",
-      "nighttime",
-      "basalt pool edge",
-      "rising steam",
-      "maple leaves",
-      "stone lantern",
-      "bamboo fence",
-      "resting pose",
+      "1girl",
+      "solo",
       "leaning on rim",
-      "damp hair",
-      "side gaze",
+      "profile view",
+      "looking away",
       "off-camera gaze",
-      "mineral water",
-      "wet rocks",
-      "warm amber glow",
-      "cool indigo shadows",
-      "cedar eaves",
-      "mountain air",
+      "calm expression",
+      "private hot spring",
+      "open-air bath",
+      "basalt rim",
+      "rising steam",
+      "maple leaf",
+      "bamboo fence",
+      "autumn branch",
+      "stone lantern",
+      "rippling water",
+      "night sky",
+      "indigo night",
+      "amber light",
+      "warm glow",
+      "cool sapphire",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
       "shallow depth of field",
-      "low-angle three-quarter",
-      "water reflections",
-      "misty atmosphere",
-      "intimate mood",
-      "soft rim light",
-      "river pebbles",
-      "submerged steps",
-      "tranquil sanctuary",
-      "anime illustration"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -74,40 +75,40 @@
     ],
     "timeOfDay": "夜晚",
     "title": "艾雅法拉 · 私汤静夜",
-    "animaCaption": "Resting on the heated basalt rim of a secluded outdoor hot spring at night, she settles her chin near her wrists as damp hair clings to her neck. Thick steam drifts across mineral water scattered with floating red maple leaves and dark river stones. She gazes sideways toward a glowing carved stone lantern beside weathered bamboo fencing beneath dark cedar eaves. Cool night air meets rising thermal mist around the submerged rocky steps. Warm amber ripples illuminate her profile and the glistening stone ledge in low-angle three-quarter framing.",
+    "animaCaption": "A serene young woman leans her forearms gently on a warm basalt rim inside a private open-air hot spring at night, turning her face to gaze at a drifting crimson maple leaf in the steam. Split-bamboo fencing and dark autumn maple branches frame the indigo night sky overhead. Warm ripples and floating leaves shimmer across the lower water. Warm amber lantern light contrasts with cool sapphire twilight in a candid vertical low angle with shallow bokeh.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "stone lantern",
+        "caption": "woven bamboo privacy fence topped by dark autumn maple leaves",
         "bbox": [
-          0.18,
-          0.72,
-          0.56,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "floating maple leaves",
+        "caption": "damp dark basalt stone rim glistening with warm water beads",
         "bbox": [
-          0.66,
-          0.12,
-          0.88,
-          0.55
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "bamboo fence",
+        "caption": "single crimson maple leaf floating gently on steaming water",
         "bbox": [
-          0.08,
-          0.02,
-          0.36,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

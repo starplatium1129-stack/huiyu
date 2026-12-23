@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_boyfriend_shirt_kitchen_morning",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19028,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_golden_darkness_boyfriend_shirt_kitchen_morning",
     "characterId": "golden_darkness",
@@ -84,30 +84,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "steaming mug of warm milk, toast plate, and honey jar on table",
+        "caption": "steaming mug of warm milk on table",
         "bbox": [
-          0.56,
-          0.44,
-          0.86,
-          0.78
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "minimalist pale kitchen cabinets and brushed kettle",
+        "caption": "minimalist pale kitchen cabinets",
         "bbox": [
-          0.1,
           0.03,
-          0.82,
-          0.27
+          0.01,
+          0.49,
+          0.32
         ]
       },
       {
-        "caption": "bright morning window with sheer curtain and green foliage",
+        "caption": "bright morning window with sheer curtain",
         "bbox": [
-          0.05,
-          0.72,
-          0.6,
-          0.96
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_motorcycle_coastal_sunset",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1989,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kouzuki_kallen_motorcycle_coastal_sunset",
     "characterId": "kouzuki_kallen",
@@ -67,30 +67,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "parked heavy sport motorcycle with chrome exhaust and handlebars",
+        "caption": "parked heavy sport motorcycle with chrome exhaust",
         "bbox": [
-          0.46,
-          0.24,
-          0.9,
-          0.72
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "tinted full-face helmet hooked securely onto the handlebar grip",
         "bbox": [
-          0.42,
-          0.64,
-          0.6,
-          0.78
+          0.45,
+          0.66,
+          0.84,
+          0.99
         ]
       },
       {
-        "caption": "weathered concrete guardrail overlooking sunlit waves and a distant lighthouse",
+        "caption": "weathered concrete guardrail overlooking sunlit waves",
         "bbox": [
-          0.28,
-          0.72,
-          0.7,
-          0.98
+          0.03,
+          0.66,
+          0.43,
+          0.99
         ]
       }
     ]

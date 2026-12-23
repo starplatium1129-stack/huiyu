@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_night_market_hotdog_bite",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2541,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alexia_midgar_night_market_hotdog_bite",
     "title": "阿蕾克希亚 · 热闹夜市的平民小吃",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "rustic timber food counter with condiment jars and rising steam",
+        "caption": "rustic timber food counter with condiment jars",
         "bbox": [
           0.46,
           0.04,

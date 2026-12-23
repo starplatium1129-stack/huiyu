@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "kirie_mahogany_desk_bent_over_broken_pride",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 2368,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kirie_mahogany_desk_bent_over_broken_pride",
     "characterId": "kagari_no_kirie",
     "outfitId": "gothic_vampire_gown",
-    "title": "篝之雾枝 · 傲慢女王的沦陷呜咽",
+    "title": "篝之雾枝 · 幽暗书房的古卷沉思",
     "category": "私密温存",
     "description": "层叠华丽的哥特长裙被蛮横地堆积到腰际，平日里不可一世的吸血鬼大小姐被反压在书桌上。随着一次次不容抗拒的撞击，她的傲慢彻底碎裂成带着泪光的甜腻哀鸣。",
-    "recommendedSize": "832x1216",
-    "location": "dim gothic library across massive antique polished mahogany desk covered in books",
-    "action": "被反按在大理石书桌上紧抓桌垫，泪光闪烁娇喘哀鸣",
+    "recommendedSize": "1024x1536",
+    "location": "摆满旧书与烛台的哥特古堡桃花心木书桌旁",
+    "action": "伏身斜倚在光滑深沉的桃花心木书桌边沿，单手轻扶摊开的旧羊皮纸书页，垂眸静望摇曳烛光下的泛黄文字",
     "timeOfDay": "night",
     "lighting": "dramatic moonlight pouring through stained glass windows casting vivid violet hues",
-    "camera": "from behind, cowboy shot",
+    "camera": "竖屏斜侧景抓拍，台灯暖金与窗缝冷灰夜色呼应，浅景深虚化满墙旧书架",
     "mood": "傲娇与坚毅",
-    "promptProse": "In a moonlit mansion library, Kirie is bent forward over the heavy mahogany desk clutching the blotter with trembling hands as silver window light catches the tears spilling down her deeply flushed cheeks.",
+    "promptProse": "She leans forward over the gleaming mahogany desk edge resting one hand lightly upon weathered parchment pages while studying faded script downward. Above her, towering dark oak bookshelves filled with leather-bound tomes ascend toward shadowy gothic timber beams. Along the left edge, a multi-branched brass candlestick casts warm dancing halos across tall narrow glass panes showing gray night. Across the lower left and desk surface, aged inkwells rest beside stacked antique volumes and curled paper scrolls. Golden candle glow counters cool blue window drafts in an atmospheric vertical shot with shallow depth of field and delicate ambient textures across the surrounding room.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "bent over",
-      "hands on table",
-      "wooden desk",
-      "tears",
-      "heavy blush",
+      "solo",
+      "leaning",
+      "desk",
+      "mahogany desk",
+      "looking down",
+      "open book",
+      "parchment",
+      "reading",
+      "study",
       "library",
-      "window",
-      "moonlight",
+      "bookshelf",
+      "antique books",
+      "gothic",
+      "castle",
+      "candlestick",
+      "candlelight",
+      "inkwell",
+      "scroll",
       "night",
-      "from behind",
-      "cowboy shot"
+      "indoor",
+      "warm lighting",
+      "cool shadows",
+      "moody",
+      "vintage",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pinned forward over the dark mahogany library desk with her black-gloved hands gripping the desk mat and her lavish black gothic velvet ballgown bunched high around her waist, she weeps tearful gasps under the window moonlight as her partner thrusts into her from behind.",
+    "animaCaption": "She bows gently against the dark mahogany desk bracing one palm across an open aged manuscript under flickering warmth. Vast floor-to-ceiling wooden shelves pack antique volumes overhead inside the dim castle study. A tall brass candlestick gleams along the left edge next to dark glass panes, while stacked dusty books anchor the lower foreground beside curled parchment. Rich amber light opposes cool dusk tones in a quiet vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -54,6 +71,50 @@
       "doggystyle",
       "vaginal"
     ],
-    "nsfwProse": "Her layered jet-black Victorian gothic dress and crimson ruffled petticoats are hoisted high to her waist above elbow-length black satin gloves, leaving her bare hips and rear exposed during standing rear entry."
+    "nsfwProse": "Her layered jet-black Victorian gothic dress and crimson ruffled petticoats are hoisted high to her waist above elbow-length black satin gloves, leaving her bare hips and rear exposed during standing rear entry.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark oak library bookshelves crammed with leather antique tomes",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall ornate brass candlestick burning with warm tapered flames",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "glass antique inkwell resting neatly beside rolled parchment",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "gleaming dark mahogany desk edge holding an open yellowed book",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_academy",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 453,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "稳坐在魔法学院图书馆木梯台阶上，双臂托住打开的古老魔导书，垂眸细读页间符文。",
-    "camera": "略低仰拍斜侧视角，凸显高耸书架与挑高建筑的纵向气势",
+    "action": "稳坐在图书馆木梯台阶上，双臂稳稳托住摊开的古老厚皮典籍，垂眸细读泛黄书页间微光符文",
+    "camera": "竖幅微俯斜侧构图，浅景深虚化高层木质书架，窗外冷光与桌面黄铜灯暖光交织",
     "category": "奇幻",
     "characterId": "roxy_migurdia",
     "coverageTags": [
@@ -22,34 +22,38 @@
       "long ears"
     ],
     "outfitId": "witch_outfit",
-    "promptProse": "She sits balanced across a wooden step halfway up a brass-railed rolling library ladder, holding a heavy leather-bound grimoire open across her knees while her absorbed gaze traces hand-drawn arcane diagrams across yellowed vellum pages. A wooden caddy clipped to the ladder rail holds a brass magnifier and a stubby wax candle resting beside a ribboned scroll case. Fine golden dust motes dance thickly across sunlit air, dried lavender sprigs press flat inside an adjacent volume, and chalk ticks mark shelf indices along the oak beams. Towering tiered bookshelves packed with ancient folios climb vertically up both the shadowed left alcove and rear arches, while stained-glass lancet windows high on the right pour shafts of amber daylight across the lofty vaulted hall. Rich honeyed light cuts steeply against indigo gallery shadows as floating dust swirls lazily, captured from a candid angled upward view.",
+    "promptProse": "She sits steadily on a wide wooden rung of a rolling library ladder, bracing an open leather-bound tome firmly across both forearms and knees as she lowers her gaze intently onto the yellowed parchment pages. High above, arched dark timber vaulting spans towering rows of upper gallery balconies beneath brass hanging lanterns. Dense floor-to-ceiling mahogany bookshelves flank both the left and right margins, tightly packed with muted aged spines. Across the bottom border, polished dark oak parquet floorboards catch faint pools of warm amber lantern reflection. Warm golden desk lamp glow contrasts against cool dusty daylight from high clerestories in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on library ladder",
-      "off-camera gaze",
-      "looking at arcane grimoire",
-      "brass-railed rolling ladder",
-      "heavy leather grimoire",
-      "hand-drawn magic diagrams",
-      "yellowed vellum pages",
-      "brass magnifying glass",
-      "ribboned scroll case",
-      "tall oak bookshelves",
-      "towering gothic library",
-      "vaulted stone ceiling",
-      "stained-glass lancet window",
-      "floating golden dust",
-      "chalk shelf markings",
-      "warm amber sunbeams",
-      "cool indigo shadows",
-      "scholarly quiet mood",
-      "ancient fantasy wonder",
-      "vertical architectural scale",
-      "low upward oblique angle",
-      "candid diagonal framing",
+      "1girl",
+      "solo",
+      "seated",
+      "wooden ladder",
+      "open book",
+      "looking down",
+      "focused expression",
+      "library interior",
+      "dark wood",
+      "arched ceiling",
+      "hanging lantern",
+      "tall bookshelves",
+      "aged parchment",
+      "oak parquet",
+      "warm lamplight",
+      "cool daylight",
+      "dust motes",
+      "cozy atmosphere",
+      "scholarly mood",
+      "candid portrait",
       "shallow depth of field",
-      "cinematic light shafts",
-      "rich timber patina",
-      "sacred knowledge atmosphere"
+      "cinematic lighting",
+      "soft bokeh",
+      "rich textures",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet study",
+      "natural pose"
     ],
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -63,39 +67,48 @@
     ],
     "timeOfDay": "白天",
     "title": "洛琪希 · 魔法学院图书馆",
-    "animaCaption": "She sits securely on a wide wooden rolling ladder step, gazing down intently at arcane diagrams inside a heavy leather grimoire. A brass magnifier, stubby candle, and ribboned scroll case rest snugly inside a wooden ladder caddy beside her. Golden dust floats richly through sunlight, dried lavender presses inside a nearby folio, and chalk marks dark oak beams. Towering bookshelves soar upward along the left and rear arches while high stained-glass windows blaze amber on the right. Warm diagonal sunbeams pierce cool indigo shadows inside the lofty hall, framed from a candid low upward angle.",
+    "animaCaption": "She sits securely on the sturdy wooden steps of a tall rolling library ladder, resting an open thick leather volume solidly on her knees while studying the pages intently. High overhead, curved timber ceiling arches frame hanging brass lanterns. Tall mahogany bookcases packed with aged volumes flank both left and right sides. Smooth dark oak floorboards softly reflect muted lantern light below. Warm amber lamp light balances cool high window daylight in vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.34,
       0.28,
-      0.78,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering tiered oak bookshelves overflowing with ancient leather folios",
+        "caption": "arched dark timber library vault",
         "bbox": [
-          0.06,
-          0.02,
-          0.94,
-          0.26
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall high stained-glass lancet window pouring amber daylight rays",
+        "caption": "tall mahogany bookshelf stack",
         "bbox": [
-          0.04,
-          0.68,
-          0.44,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "brass-railed rolling library ladder descending toward shadowed floorboards",
+        "caption": "carved wooden archive shelving",
         "bbox": [
-          0.58,
-          0.6,
-          0.96,
-          0.86
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished dark oak parquet floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc08",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3608,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "单膝跪坐于暖炉火光照耀的丝绒床榻上，侧目凝望跳动炉火",
     "adult": false,
-    "animaCaption": "She rests on one knee across a deep crimson velvet bed trimmed with gold linen, turning her head sideways to gaze quietly at glowing fireplace flames. Plump embroidered bolsters, a folded red throw blanket, and a silver goblet on a gilded tray rest near the pillows. A dripping wax candle, a sealed scroll, and a tiny bronze paperweight occupy the carved side table. A grand pillared marble hearth burns brightly on the left, while tall draped windows sink into cool night shadows on the right. Warm leaping embers illuminate plush velvet textures in a low-angle three-quarter wide shot.",
-    "camera": "low-angle three-quarter wide shot, regal chiaroscuro depth of field",
+    "animaCaption": "She rests gracefully on one knee atop thick crimson bedding inside a hushed stone bedchamber, gazing sideways tranquilly into warm dancing hearth flames. Gilded ceiling arches catch flickering amber firelight high overhead. Rich dark crimson bed folds and a roaring carved stone fireplace frame the lower corners deeply. Fiery orange glow balances heavy midnight shadows in a regal vertical composition featuring softly blurred chamber depth. Gentle warmth bathes quiet carved stonework throughout the restful nocturnal sanctuary.",
+    "camera": "vertical regal night chamber framing bathed in crackling hearth firelight and deep crimson shadows",
     "category": "索拉里斯私密",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
@@ -29,37 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "crimson_gold_lingerie_r15",
-    "promptProse": "She kneels on one knee atop a sumptuous crimson velvet bed draped with gold-trimmed linen, turning her gaze calmly sideways toward the leaping flames of a grand marble fireplace. Near the corner of the mattress sit stacked embroidered bolster pillows, a folded crimson throw blanket, and a gilded wooden tray holding a silver goblet. Lived-in royal touches linger along the carved bedside stand, including a guttering beeswax taper, a wax-sealed scroll, and a small brass lion paperweight. On the left rises the massive pillared hearth ablaze with orange embers behind scrolled bronze bars, while the right reveals tall arched windows veiled by heavy crimson drapery fading into dark indigo night. Flickering firelight casts bold amber rim light and swirling ember sparks across rich velvet folds from a low-angle three-quarter wide shot.",
+    "promptProse": "She kneels lightly on one knee atop plush crimson chamber bedding bathed in dancing hearth firelight, turning her face serenely sideways to gaze calmly into glowing flickering flames. High above, gilded vaulted ceilings shimmer warmly with moving golden fire shadows cast across quiet carved stone. Along the bottom left, rich crimson velvet mattress folds gather deep moody highlights inside quiet nocturnal darkness. To the lower right, a broad carved stone fireplace glows intensely with drifting warm orange embers. Rich golden hearth radiance balances deep cool obsidian shadows in a noble vertical candid framing with velvety shallow depth of field.",
     "promptTokens": [
-      "kneeling on one knee",
-      "looking sideways",
-      "gazing at firelight",
-      "composed expression",
-      "crimson velvet bed",
-      "gold-trimmed linen",
-      "embroidered bolster pillows",
-      "grand marble fireplace",
-      "bronze hearth grate",
-      "glowing embers",
-      "silver goblet",
-      "gilded wooden tray",
-      "beeswax taper candle",
-      "wax-sealed scroll",
-      "bronze paperweight",
-      "carved bedside table",
-      "heavy crimson drapery",
-      "arched night window",
-      "classical bedchamber",
-      "warm orange firelight",
-      "cool indigo shadows",
-      "floating ember sparks",
-      "regal chiaroscuro",
-      "low-angle shot",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "kneeling",
+      "looking away",
+      "serene gaze",
+      "fireplace",
+      "hearth flames",
+      "amber embers",
+      "crimson bedding",
+      "velvet folds",
+      "stone chamber",
+      "gilded ceiling",
+      "night rest",
+      "chiaroscuro",
+      "warm firelight",
+      "cool obsidian shadow",
+      "regal mood",
+      "quiet evening",
+      "carved stone",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "atmospheric warmth",
+      "deep shadows",
+      "dramatic lighting",
+      "peaceful night",
+      "noble stillness"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "kneeling",
@@ -76,37 +79,37 @@
     "timeOfDay": "深夜",
     "title": "奥古斯塔 · 炉火寝宫的静夜小憩",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.9,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a grand pillared marble fireplace glowing with embers behind a bronze grate",
+        "caption": "carved gilded chamber vault ceiling glowing warmly with dancing firelight",
         "bbox": [
-          0.1,
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "deep crimson velvet bed canopy folds shadowed softly against stone",
+        "bbox": [
+          0.83,
           0.03,
-          0.78,
-          0.28
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a gilded tray holding a gleaming silver goblet beside crimson velvet pillows",
+        "caption": "crackling carved stone hearth fireplace sending warm amber embers upward",
         "bbox": [
-          0.54,
-          0.64,
-          0.76,
-          0.84
-        ]
-      },
-      {
-        "caption": "a melting beeswax taper candle and sealed scroll on a carved side table",
-        "bbox": [
-          0.46,
-          0.78,
-          0.72,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

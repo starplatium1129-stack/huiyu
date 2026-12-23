@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_lace_straddle_pov",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19129,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_lace_straddle_pov",
     "characterId": "tamamo_no_mae_fate",
@@ -94,30 +94,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "wide plush bed with soft pillows and quilt",
+        "caption": "wide plush bed with soft pillows",
         "bbox": [
-          0.56,
-          0.04,
-          0.96,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
-        "caption": "glowing brass wall sconce and wood headboard",
+        "caption": "glowing brass wall sconce",
         "bbox": [
-          0.06,
-          0.68,
-          0.44,
-          0.92
+          0.16,
+          0.72,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "glass vase with camellias beside folding screen",
         "bbox": [
-          0.34,
-          0.04,
-          0.66,
-          0.26
+          0.16,
+          0.01,
+          0.55,
+          0.28
         ]
       }
     ]

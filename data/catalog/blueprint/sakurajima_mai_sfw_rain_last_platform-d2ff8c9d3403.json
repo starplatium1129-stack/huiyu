@@ -1,66 +1,123 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_sfw_rain_last_platform",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3209,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-23T03:49:53.108631200+00:00",
   "data": {
     "id": "sakurajima_mai_sfw_rain_last_platform",
     "characterId": "sakurajima_mai",
     "outfitId": "street_clothes",
-    "title": "樱岛麻衣 · 雨站拆开的纸袋",
+    "title": "樱岛麻衣 · 雨夜站台灯下的拆袋片刻",
     "category": "海边通勤",
-    "description": "末班车还没到，麻衣沿着站台走到灯下，把白色纸袋上折好的边一层层掀开。雨珠留在炭黑羊毛外套肩头，深酒红针织领从外套里露出，湿地砖照出车站另一侧的灯。",
-    "location": "海边小站临街站台",
-    "action": "走到站台灯下拆开随手带的白色纸袋",
+    "description": "末班车还没到，麻衣微倚在海边小站雨棚的钢柱旁，低头把白色烘焙纸袋折起的封口一层层拆开。上方荧光灯管与站台雨棚滴落细雨，左侧发亮的自动贩卖机与脚下湿漉漉的黄色盲道倒映出冷暖交织的夜色。",
+    "location": "雨夜海边小站临街站台",
+    "action": "微倚雨棚钢柱低头双手拆开白色烘焙纸袋，透明雨伞靠在柱脚旁",
     "timeOfDay": "夜晚",
-    "lighting": "站台灯照亮纸袋和羊毛肩线，雨水反射对面灯带",
-    "camera": "平视侧面全身",
-    "mood": "下班路上的放松",
+    "lighting": "雨棚冷白荧光灯顶光与左侧自动贩卖机暖色光晕反差，湿地砖与积水倒映冷暖夜色",
+    "camera": "略高角度三四分竖图抓拍，上下三层景深构图，自然浅景深",
+    "mood": "下班途中静谧放松的日常片刻",
     "sceneTags": [
-      "black_jacket",
-      "sweater",
-      "skirt",
-      "black_thighhighs",
-      "leather_boots",
-      "walking",
-      "holding",
-      "bag",
-      "platform",
-      "rain",
-      "night",
-      "from_side",
-      "full_body"
+      "train_platform",
+      "night_rain",
+      "paper_bag",
+      "clear_umbrella",
+      "vending_machine",
+      "tactile_paving",
+      "vertical_candid"
     ],
-    "promptProse": "Mai walks into the light under the station canopy and unfolds the top of a white paper bag. Rain beads on her short charcoal jacket, revealing a burgundy knit and an asymmetrical wrap skirt above dark stockings and leather boots. Across the platform, lights spread in the puddles beside the tracks.",
-    "animaCaption": "She looks down as both hands unfold the bag, standing just under the canopy to keep it dry.",
+    "promptProse": "Leaning lightly against a damp steel canopy pillar on a quiet coastal train station platform at night, she tilts her head down with a subtle amused expression as both hands peel open the folded top of a warm white bakery paper bag, while a folded clear vinyl umbrella leans against the damp pillar beside her. Overhead, a corrugated metal station canopy holds a glowing cool-white fluorescent strip lamp and a softly blurred blue-and-white station fixture dripping steady rain into the dark night air. To the left along the receding platform, a brightly illuminated Japanese beverage vending machine casts warm amber and cyan light across a rain-streaked glass windbreak receding into the night. Across the lower foreground, dark wet concrete and a yellow tactile paving strip gather glistening rain puddles that stretch blurry reflections of distant signal lights beside the wet tracks. Crisp overhead fluorescent light contrasts against warm vending-machine glow and deep rainy shadows in a candid slightly elevated three-quarter vertical shot with shallow depth of field and fine falling rain streaks.",
+    "animaCaption": "Leaning lightly against a damp steel canopy pillar on a quiet coastal train platform at night, she tilts her head down with a subtle smile as both hands unfold the top of a white bakery paper bag while a clear umbrella rests against the pillar beside her. Overhead, a corrugated station canopy holds a cool-white fluorescent strip lamp in the rain. To the left, a glowing beverage vending machine illuminates a rain-streaked glass windbreak receding down the platform. Across the bottom foreground, wet yellow tactile paving tiles and dark concrete puddles reflect blurry cyan and amber station lights. Cool overhead fluorescent lighting contrasts with warm vending-machine glow in a candid slightly elevated three-quarter vertical shot with natural depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "black jacket",
-      "sweater",
-      "skirt",
-      "black thighhighs",
-      "leather boots",
-      "walking",
-      "holding",
-      "bag",
-      "platform",
-      "rain",
+      "leaning against pillar",
+      "looking down",
+      "slight smile",
+      "holding paper bag",
+      "opening bag",
+      "clear umbrella",
+      "train station",
+      "train platform",
       "night",
-      "from side",
-      "full body"
+      "rain",
+      "raining",
+      "wet",
+      "puddles",
+      "water reflections",
+      "yellow tactile paving",
+      "station canopy",
+      "fluorescent light",
+      "vending machine",
+      "glass windbreak",
+      "recycling bin",
+      "railroad tracks",
+      "distant bokeh lights",
+      "warm and cool light contrast",
+      "overhead lighting",
+      "candid",
+      "vertical composition",
+      "three-quarter view",
+      "slightly elevated angle",
+      "full body",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "corrugated metal station canopy holding a glowing cool-white fluorescent strip lamp and a softly blurred blue-and-white station fixture dripping night rain",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "brightly illuminated Japanese beverage vending machine glowing with colorful cans beside a rain-streaked glass windbreak receding down the dark platform",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "compact brushed-steel station recycling bin gleaming with raindrops in the left lower foreground",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "rain-slicked yellow tactile paving strip and dark wet concrete puddles reflecting shimmering amber and cyan station lights along the platform floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

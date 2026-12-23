@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ciel_nsfw_church_mat_supine_devotion",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1340,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "侧卧在深蓝丝绒软榻上，眼镜置于身旁矮凳，视线望向彩绘玻璃与烛烟",
+    "action": "侧卧在深蓝丝绒软榻上，手轻搭在绒面靠垫边，视线望向彩绘玻璃与烛烟",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高斜侧广角拍摄，前景矮凳眼镜微虚，景深幽远",
+    "camera": "竖构图低角度柔光近景，突出深蓝丝绒与彩窗烛影纵深",
     "category": "私密温存",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -24,38 +24,40 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines sideways across a deep blue velvet couch in a hushed gothic prayer room, resting one palm over a small bolster cushion while looking softly toward pale incense smoke drifting beneath the high windows. A carved wooden stool beside the couch holds a pair of folded wire-rimmed spectacles and a small cloth bookmark. Chapel clutter includes flickering beeswax votives inside red glass cups, an ancient leather ledger resting on a lectern, and fallen ash flecks on the stone tiles. On the left tall pointed arches frame muted blue moonlight filtering through leaded glass, while to the right dark stone reliefs fade into warm candlelight haze. Golden taper reflections contrast against deep navy shadows as incense wisps curl lazily upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She lies gracefully on her side across a deep navy velvet prayer-room chaise, resting one hand gently along the curved cushion edge while her calm gaze travels upward toward faint moonlight glowing through stained glass and rising curls of candle smoke. Overhead, shadowy stone ceiling ribs catch delicate wisps of warm amber smoke drifting gently beneath dark oak arches. Muted gothic tracery lines descend vertically along the quiet rear chapel wall out of focus. Below the navy velvet bolster edge, smooth cool slate flagstones hold a low carved wooden side stool resting flat beside a small unlit brass saucer. Warm flickering candle smoke contrasts serenely with cool deep navy moonlight at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "reclining on couch",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "lying on side",
+      "navy velvet chaise",
       "hand on cushion",
       "looking sideways",
-      "gazing aside",
-      "blue velvet couch",
-      "bolster cushion",
-      "gothic prayer room",
-      "folded glasses",
-      "wooden stool",
-      "cloth bookmark",
-      "red votive candles",
-      "leather ledger",
-      "wooden lectern",
-      "stone tiles",
-      "pointed stone arches",
-      "leaded glass window",
-      "pale blue moonlight",
-      "warm candle flicker",
-      "incense smoke",
-      "deep navy shadows",
-      "hushed chapel mood",
-      "dramatic lighting",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "off-camera gaze",
+      "calm expression",
+      "stained glass",
+      "candle smoke",
+      "prayer room",
       "late night",
-      "gothic interior"
+      "stone ceiling ribs",
+      "dark oak arch",
+      "slate flagstones",
+      "wooden side stool",
+      "brass saucer",
+      "warm candle amber",
+      "cool deep navy",
+      "shallow depth of field",
+      "candid portrait",
+      "low angle",
+      "sacred quiet",
+      "restful pause",
+      "soft textures",
+      "moody elegance",
+      "gentle glow"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "church",
@@ -71,44 +73,44 @@
     ],
     "timeOfDay": "深夜",
     "title": "希耶尔 · 圣堂暗夜的安静依偎",
-    "animaCaption": "She reclines sideways on a deep blue velvet couch inside a silent gothic chapel, resting one hand on a bolster while looking toward drifting incense smoke. Folded wire-rimmed glasses and a bookmark sit neatly on a wooden stool beside her. Small details include glowing red votive candles, a leather ledger on a lectern, and stone floor tiles. Tall arched leaded windows glow pale blue on the left, while dark carved stone pillars recede into warm shadow on the right. Warm candle flicker meets deep navy darkness as soft smoke rises in a slightly elevated candid wide shot.",
+    "animaCaption": "Resting comfortably on her side on a deep navy velvet chaise, she lets her hand relax on the cushion rim while looking calmly toward soft stained-glass moonlight and drifting candle smoke. Above, dark ribbed ceiling stone traps thin wisps of warm smoky light. Along the lower edge, smooth slate flagstones hold a small wooden stool beside the chaise base. Warm amber candle hints offset cool deep navy tones through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden stool holding folded wire glasses",
+        "caption": "dark ribbed chapel ceiling stone laced with thin curling candle smoke",
         "bbox": [
-          0.6,
+          0.01,
           0.04,
-          0.88,
-          0.24
-        ]
-      },
-      {
-        "caption": "tall leaded glass window glowing pale blue",
-        "bbox": [
-          0.04,
-          0.03,
-          0.52,
-          0.21
-        ]
-      },
-      {
-        "caption": "lectern with leather ledger and votive candles",
-        "bbox": [
-          0.22,
-          0.72,
-          0.84,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "low carved wooden side stool resting solidly on cool slate flagstones",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small matte brass candle saucer seated flat on the stone floor edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

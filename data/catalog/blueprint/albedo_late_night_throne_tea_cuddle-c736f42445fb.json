@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "albedo_late_night_throne_tea_cuddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1300,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "albedo_late_night_throne_tea_cuddle",
     "title": "雅儿贝德 · 王座深夜的伴茶温存",
     "category": "温柔陪伴",
     "characterId": "albedo_overlord",
     "description": "深夜寂静无声的王座之厅，宏伟的烛火在黑曜石石柱上映出跳跃的暖光。雅儿贝德跪坐在王座扶手边，双手捧上一杯热气腾腾的红茶。当被你轻轻拉住手腕后，她顺从地将头轻轻枕在你的腿侧，黑色羽翼温柔地半合拢包裹住两人的身侧，眼底尽是一生一世的眷恋——「万籁俱寂，只要能这样守在您身边，这里便是整座大坟墓最幸福的所在。」",
-    "location": "黑曜石王座扶手旁的深红长毯处",
-    "action": "跪坐在王座扶手旁，头枕在视角腿侧，黑色羽翼半合拢护卫身旁，眼神依恋深情",
+    "location": "烛光摇曳的黑曜石王座阶梯与深红绒毯旁",
+    "action": "端坐于王座旁宽厚的深红绒面软垫上，双手轻扶一只镂空银托盘边缘，杯中红茶冒着细微热气，侧头流露出柔和宁静的笑意",
     "timeOfDay": "深夜",
     "lighting": "宏伟吊灯与烛台交织的静谧暖黄色",
-    "camera": "slightly high angle, three-quarter view, cowboy shot",
+    "camera": "横构图平视柔和取景，高耸石柱暗影与温暖烛光形成戏剧性明暗",
     "mood": "生死相依",
     "sceneTags": [
       "throne_room",
@@ -29,24 +29,41 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from an intimate slightly high three-quarter angle beside the dark throne at night, Albedo kneels in her white gown holding a steaming teacup while resting her cheek warmly on the knee of the seated silver-haired man in a dark high-collared coat. Warm candlelight traces her folded black wings as he gently steadies her wrist.",
+    "promptProse": "She sits peacefully on a plush crimson floor cushion beside the carved stone dais, both hands resting along the rim of a silver tray that holds a steaming porcelain teacup, her gentle smile turned off-camera into the quiet hall. Polished dark obsidian steps rise beside her with crisp architectural edges and faint candlelit reflections. Towering fluted stone columns fade upward into high vaulted shadows across the expansive chamber. Heavy woven tapestries without readable inscriptions drape softly between distant alcoves. Warm flickering golden candlelight contrasts majestically with cool slate-blue midnight shadows, captured in candid framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "throne",
-      "kneeling",
-      "tea",
+      "sitting",
+      "floor cushion",
+      "silver tray",
+      "teacup",
+      "steam",
+      "gentle smile",
+      "looking away",
+      "off-camera gaze",
+      "stone dais",
+      "obsidian steps",
+      "fluted columns",
+      "vaulted hall",
+      "tapestry",
+      "indoor",
       "night",
-      "holding teacup",
-      "head on lap",
-      "wings",
       "candlelight",
-      "slightly high angle",
-      "three-quarter view",
-      "cowboy shot"
+      "warm gold",
+      "cool slate shadows",
+      "lighting contrast",
+      "regal interior",
+      "quiet mood",
+      "soft shadows",
+      "candid",
+      "serene",
+      "grand hall",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_white_dress",
     "coverageTags": [
       "healing",
@@ -54,6 +71,41 @@
       "romantic"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Viewed from a candlelit slightly high three-quarter angle beside the throne, horned Albedo kneels in her white gown with black wings folded and her cheek resting against the knee of a short silver-haired man in a dark high-collared coat. He gently catches her wrist as she steadies a steaming teacup."
+    "animaCaption": "Seated quietly on a crimson cushion next to the stone dais, she steadies a silver tray holding a steaming teacup while turning a gentle smile off-camera. Polished dark stone steps lead up beside fluted columns receding into vaulted midnight shadows. Distant woven tapestries soften the monumental hall's calm background. Warm golden candlelight plays across cool slate-blue stone tones, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall brass candelabra glowing with steady taper flames",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a carved dark stone pillar rising into shadow",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a heavy crimson woven wall tapestry",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

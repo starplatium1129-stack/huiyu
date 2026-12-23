@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_gyaru_street",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 501,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在街边长椅上举着手机与身旁的同伴欢快自拍聊天，满脸灿烂笑容",
-    "camera": "candid wide street-level angle along the sunlit shopping promenade, vibrant storefronts and leafy avenue trees receding into bright bokeh",
+    "action": "坐在林荫石砖步道的木质长椅上，单手轻持手机平放腿面，另一手自然搭在椅背上，侧脸望向街头树影绽开灿烂笑容。",
+    "camera": "宽幅街景侧拍，暖阳穿过梧桐叶洒下斑驳光影，冷色店面阴影衬托层次，浅景深虚化。",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "compositionIntent": "group",
@@ -17,42 +17,42 @@
     "description": "阳光明媚的商业街上，海梦穿着标志性的潮流辣妹装，漂亮的渐变金发在阳光下熠熠生辉。她熟练地挽住你的手臂穿梭在潮牌店之间，活力四射——「这家店新出了超可爱的饰品，我们快进去看看！不准喊累哦，今天可是我的专属约会日！」",
     "id": "kitagawa_marin_gyaru_street",
     "lighting": "明亮日光下的商业街",
-    "location": "阳光明媚的繁华商业街",
+    "location": "阳光明媚绿意环绕的繁华商业步行街",
     "mood": "活泼张扬",
     "negativeTokens": [],
     "outfitId": "gal_casual",
-    "promptProse": "Along a lively sunlit urban shopping street bustling with daytime foot traffic, she perches happily on a modern wooden plaza bench next to her companion. Holding up a sleek smartphone at arm's length together, she breaks into a radiant laughing grin aimed enthusiastically at the glowing phone screen. Bright midday sunlight filters cleanly between glass shopfronts, crisp awnings, and swaying street trees overhead. Paper shopping bags, iced cafe drinks with clear straws, and potted curb flowers rest neatly beside them on the textured stone pavement. The vibrant city promenade hums with playful energy, sparkling warmth, and carefree weekend friendship.",
+    "promptProse": "She sits relaxed on a slatted wooden park bench along the sunny promenade, steadying a sleek smartphone on her lap with one hand while draping her other arm over the backrest and smiling softly toward dappled street trees. Warm brick paving tiles catch bright patches of midday sunlight filtered gently through overhead sycamore foliage. Modern glass storefronts and clean pastel awnings stretch down the bustling commercial lane softened into lively depth. Clear blue sky peeks above crisp urban rooflines framing bright breezy city air. Warm sun-dappled highlights meet cool shaded awning tones in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "shopping street",
-      "daytime",
-      "two people",
-      "seated on bench",
-      "wooden plaza bench",
-      "holding smartphone",
-      "taking selfie",
-      "laughing grin",
-      "iced cafe drinks",
-      "paper shopping bags",
+      "commercial street",
+      "wooden bench",
+      "brick paving",
+      "seated pose",
+      "holding phone",
+      "hand on backrest",
+      "off-camera gaze",
+      "looking sideways",
+      "radiant smile",
+      "sycamore trees",
+      "dappled sunlight",
       "glass storefronts",
-      "street trees",
-      "colorful awnings",
-      "stone pavement",
-      "potted curb flowers",
-      "bright sunlight",
-      "crisp shadows",
-      "street-level",
+      "city promenade",
+      "clear blue sky",
+      "bright midday",
+      "warm cool contrast",
+      "cool awning shade",
+      "breezy atmosphere",
+      "urban rooflines",
+      "lively street",
+      "natural daylight",
+      "candid framing",
       "wide shot",
-      "candid angle",
-      "vibrant bokeh",
-      "lively promenade",
-      "cheerful mood",
-      "weekend energy",
-      "warm friendship",
-      "clear daylight",
-      "modern city",
-      "depth of field",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "soft bokeh",
+      "cheerful vibe",
+      "crisp pavement",
+      "high detail"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -68,7 +68,42 @@
       "side_angle"
     ],
     "timeOfDay": "白天",
-    "title": "喜多川海梦 · 辣妹街头",
-    "animaCaption": "Seated together on a sunlit street bench along a bustling modern shopping avenue, she holds a smartphone high while sharing a joyful selfie moment with a companion. Beaming with contagious laughter, she leans happily closer while watching the phone screen rather than anything off-side. Tall cafe signs, shimmering storefront glass, iced beverages, and leafy overhanging branches brighten the lively background. Crisp afternoon sunshine splashes across the paved walkway and colorful paper parcels resting by the bench edge. The cheerful street scene radiates modern youthful vibrancy and effortless summer energy."
+    "title": "喜多川海梦 · 晴朗街角的笑颜午后",
+    "animaCaption": "She lounges comfortably on a wooden sidewalk bench, holding her phone casually against her lap while leaning back one arm and turning a bright cheerful smile toward sunlit street foliage. Dappled leaf shadows play over neat brick pavement and sleek nearby planter curbs. Clean glass shopfronts and airy urban buildings recede smoothly beneath a bright sparkling afternoon sky. Golden sunbeams balance cool building shadows inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a cast-iron decorative street lamppost rising beside the brick curb",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a round concrete street planter blooming with bright seasonal marigolds",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a swaying green sycamore tree canopy framing the upper corner sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

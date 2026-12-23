@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_laundromat",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 142,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "artoria_laundromat",
     "title": "阿尔托莉雅 · 午后洗衣房的折布时光",
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "white folded cotton cloths and wire basket on the laminate counter",
+        "caption": "white folded cotton cloths",
         "bbox": [
-          0.54,
-          0.16,
-          0.9,
-          0.64
+          0.58,
+          0.01,
+          0.97,
+          0.34
         ]
       },
       {
         "caption": "row of front-loading washing machines along the left wall",
         "bbox": [
-          0.2,
-          0.04,
-          0.78,
-          0.3
+          0.18,
+          0.01,
+          0.56,
+          0.34
         ]
       },
       {
         "caption": "tall sunlit glass storefront window on the right",
         "bbox": [
-          0.1,
-          0.72,
-          0.7,
-          0.96
+          0.18,
+          0.68,
+          0.56,
+          0.99
         ]
       }
     ]

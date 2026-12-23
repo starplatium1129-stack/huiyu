@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "elaina_market_town",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 382,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "elaina_market_town",
     "title": "伊雷娜 · 异国小镇市集的糕点时光",
     "category": "魔法旅行",
     "characterId": "elaina",
     "description": "白昼热闹的异世界石板市集广场上，她坐在喷泉石沿边捧着刚买的新鲜纸袋糕点，低头细品香气，四周摊贩与行人往来穿梭。",
-    "location": "异世界石板小镇市集广场",
-    "action": "轻坐在广场喷泉石沿上，双手捧着牛皮纸袋里的酥皮点心，目光垂落在香甜糕点上",
+    "location": "阳光明媚的石板小镇市集广场",
+    "action": "她轻坐在广场圆形喷泉冰凉的石沿上，双手稳稳捧着打开的牛皮纸袋里的酥皮点心，目光垂落在香甜糕点上，嘴角扬起满足愉悦的浅笑。",
     "timeOfDay": "白天",
     "lighting": "明媚日光洒满彩色帆布顶棚与石板路面，影调鲜明欢快",
-    "camera": "微俯四分之三宽幅构图，展现喧闹市集摊位与尖顶钟楼纵深",
+    "camera": "宽幅横向日间街景，人物居于画面右侧，左侧延展彩绘小屋、条纹摊位顶棚与喷涌水花，浅景深洋溢异域生机。",
     "mood": "愉悦、鲜活、充满旅途气息",
     "sceneTags": [
       "market",
@@ -27,40 +27,79 @@
       "day",
       "outdoors"
     ],
-    "promptProse": "She sits comfortably along the broad stone rim of a bustling town square fountain, looking down happily at a warm flaky pastry cradled inside a brown paper bag. Crates of fresh citrus, stacked ceramic spice bowls, and woven bread baskets line the closest wooden market stall beside cheerful townsfolk. Stray straw wisps, fallen flower petals, and bright paper bunting scraps clutter the sunlit cobblestone edges. On the left, striped canvas awnings shade crowded stalls receding down a narrow lane, while on the right, pastel stucco houses and a distant clock tower pierce crisp afternoon clouds. Bright golden sunlight contrasts with cool arcade shadows as bunting flags flutter across the lively crowd in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits comfortably along the broad stone rim of a sunlit market fountain, cradling an open brown-paper bag of flaky golden pastries securely in both hands while her delighted gaze rests downward on the crisp crust with a satisfied smile. Cool clear water ripples gently behind her shoulder, tossing sparkling droplets across mossy carved stone. To the left, colorful striped canvas stall awnings shade crates of fresh oranges and rustic wooden bread shelves. Warm stucco townhouses with flower boxes and terracotta roofs enclose the lively cobblestone square under clean sky. Warm midday sunlight highlights golden pastries against cool shadowed archways beyond the stalls, captured in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "seated on fountain",
+      "holding pastry bag",
       "looking down",
-      "town square fountain",
-      "fresh pastry",
-      "brown paper bag",
-      "group scene",
-      "townsfolk",
-      "market stalls",
-      "citrus crates",
-      "bread baskets",
-      "ceramic spice bowls",
-      "cobblestones",
-      "straw wisps",
-      "fallen petals",
-      "striped awnings",
-      "pastel stucco houses",
-      "clock tower",
-      "afternoon clouds",
-      "bunting flags",
-      "golden sunlight",
-      "cool arcade shadows",
-      "fluttering motion",
-      "fantasy market",
-      "lively atmosphere",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field"
+      "happy smile",
+      "relaxed break",
+      "market square",
+      "stone fountain",
+      "kraft paper bag",
+      "flaky pastry",
+      "striped awning",
+      "fruit crate",
+      "stucco house",
+      "cobblestone plaza",
+      "flower box",
+      "sunny day",
+      "outdoor",
+      "warm sunlight",
+      "cool archway shadow",
+      "lively contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "water ripples",
+      "natural stone texture",
+      "travel film grain"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
     "outfitId": "sfw_travel_witch_cape",
     "compositionIntent": "group",
-    "animaCaption": "She sits along the stone rim of a lively town square fountain, looking down at a fresh pastry in a brown paper bag. Market stalls filled with citrus crates, spice bowls, and bread baskets sit nearby amid wandering townsfolk. Straw wisps, petals, and paper scraps clutter the cobblestones. Striped awnings stretch leftward down a busy lane, while pastel houses and a clock tower anchor the right background. Warm midday sun contrasts with cool shaded arcades and fluttering bunting in a slightly elevated three-quarter wide shot."
+    "animaCaption": "A candid wide horizontal daytime photograph shows her perched lightly on the stone ledge of a town square fountain, holding an open kraft paper bag of flaky pastries with both hands as she looks happily down at her treat. Clear sparkling fountain water ripples quietly behind her edge beside sunlit cobblestone paving. Across the left plaza, striped canvas market canopies, fruit crates, and pastel stucco houses frame the lively street. Warm golden afternoon sunlight balances cool archway shadows, delivering charming travel warmth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "striped canvas market stall canopy shading wooden crates of oranges",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "mossy carved stone fountain basin sparkling brightly with clear droplets",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "pastel stucco town roof trimmed neatly with warm terracotta tiles",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

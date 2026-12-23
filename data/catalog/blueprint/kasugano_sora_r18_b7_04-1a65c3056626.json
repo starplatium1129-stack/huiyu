@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1626,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_04",
     "title": "春日野穹 · 深夜玄关隔门的寂寥独处",
@@ -15,7 +15,7 @@
     "action": "屈膝蜷坐在玄关木框旁的草席上，单手轻靠门棂，目光落在地面长长倾斜的纸门影子上",
     "timeOfDay": "night",
     "lighting": "走廊微弱的琥珀壁灯从门缝透入，与院外冷白月色在草席上切出狭长明暗带",
-    "camera": "低角度斜向广角构图，突出空旷寂静的空间感，宽画幅",
+    "camera": "低角度斜向竖屏抓拍，突出空旷寂静的空间感，浅景深",
     "mood": "孤寂清冷、深沉静谧",
     "sceneTags": [
       "self_control",
@@ -30,39 +30,42 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She curls sideways on the woven tatami beside a sliding wooden entryway door, resting one hand gently against the dark timber frame while gazing off-camera across the floor shadows. The weathered fusuma panel, a small ceramic incense holder, and a pale paper lantern resting unlit on the floor define the foreground. Small clutter includes a forgotten glass marble, a folded handkerchief lying beside the sill, and a faint curl of ash inside the saucer. To the left extends the recessed wooden step of the foyer, to the right runs a textured plaster wall, and behind her glows the narrow frosted transom above the hallway. Cool moonlight slicing through the doorway contrasts with dim amber lantern bounce as dust drifts slowly in the narrow beam, framed from a candid low diagonal wide angle.",
+    "promptProse": "She curls quietly with knees drawn close beside the sliding door frame, bracing one palm against the wooden lattice while watching long shadows slanted across the floor. Overhead, high dark timber lintels frame tall frosted paper panels tinted cool silver by faint hallway light. Along the right edge, clean vertical lattice slats recede beside a narrow plaster alcove wall casting sharp stripes. Across the lower floor, crisp woven tatami seams intersect pale angled shadows cast by the screen grid. Cool slate midnight light meets a dim amber hall glow in a quiet vertical angle with shallow depth of field.",
     "promptTokens": [
-      "curling on tatami",
-      "leaning against door frame",
-      "off-camera gaze",
-      "looking at floor",
-      "old japanese house",
-      "sliding wooden door",
-      "fusuma panel",
-      "woven tatami mat",
-      "ceramic incense holder",
-      "paper lantern",
-      "glass marble",
-      "wooden door sill",
+      "1girl",
+      "solo",
+      "sitting",
+      "hugging knees",
+      "leaning",
+      "looking down",
+      "japanese room",
+      "shoji",
+      "sliding door",
+      "wooden lattice",
+      "tatami",
+      "entryway",
+      "shadows",
+      "long shadows",
+      "night",
+      "late night",
+      "solitude",
+      "quiet",
+      "minimalist",
+      "traditional",
       "plaster wall",
-      "recessed foyer",
-      "frosted transom window",
-      "narrow light beam",
-      "cool moonlight",
-      "amber bounce light",
-      "dramatic shadows",
-      "floating dust",
-      "low diagonal angle",
-      "wide environmental framing",
-      "quiet night",
-      "solitary atmosphere",
-      "melancholic mood",
-      "minimalist space",
-      "textured wood grain",
-      "cinematic stillness"
+      "moonlight",
+      "dim lighting",
+      "cool shadows",
+      "warm glow",
+      "shallow depth of field",
+      "indoor",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -88,39 +91,48 @@
       "hair down"
     ],
     "identityProseOverride": "Sora Kasugano from Yosuga no Sora, with long loose white hair, antenna-like hair strands and grey eyes.",
-    "animaCaption": "She curls sideways on woven tatami beside a wooden sliding door, resting one hand on the timber frame while gazing off-camera at floor shadows. A weathered fusuma panel, ceramic incense holder, and unlit paper lantern anchor the foreground. A glass marble, folded handkerchief, and fine ash sit near the sill. Left lies the recessed foyer step, right runs a plaster wall, and behind stretches the dim hallway transom. Cold moonlight cuts against faint amber bounce while dust drifts, framed from a low diagonal wide angle.",
+    "animaCaption": "She huddles calmly beside the wooden screen frame, leaning lightly against the lattice as her gaze traces shadows on the floor. Tall translucent paper panels stretch upward beneath dark timber framing overhead. On the right, narrow vertical slats guide depth along a hushed plaster wall, while long diagonal light bands cut across the woven tatami floor below. Cool silver moonlight blends with faint amber warmth in a restrained vertical capture with shallow depth of field.",
     "mossCharacterBox": [
-      0.3,
-      0.3,
-      0.92,
+      0.19,
+      0.06,
+      0.87,
       0.7
     ],
     "mossObjects": [
       {
-        "caption": "sliding wooden entryway door frame",
+        "caption": "tall dark timber lintel crowning luminous translucent paper panels",
         "bbox": [
-          0.08,
-          0.04,
-          0.9,
-          0.32
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic incense holder and unlit lantern",
+        "caption": "vertical wooden shoji lattice grid beside a dim plaster wall",
         "bbox": [
-          0.68,
-          0.7,
-          0.94,
-          0.94
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "textured plaster wall with dim transom glow",
+        "caption": "empty shaded wooden threshold strip along the sliding track",
         "bbox": [
-          0.1,
-          0.68,
-          0.6,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "diagonal screen shadows stretched across woven tatami floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

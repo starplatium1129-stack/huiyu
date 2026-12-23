@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_lumen_six_wings_duel",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19141,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "remielle_dan_lumen_six_wings_duel",
     "characterId": "remielle_dan",
     "title": "蕾米埃尔·丹 · 时隙流明六翼斩光降临",
     "category": "剧情任务",
-    "action": "凌空展开流明光流六翼幻影，优雅交错双剑斩裂空洞裂隙，居高临下含笑俯视战局",
+    "action": "凌空微俯展翅悬停，双手交错稳握流明双剑划开裂隙光弧，居高临下含笑偏望远方星隙",
     "location": "悬浮结晶碎片与流明光环交错的星隙空洞遗迹",
     "timeOfDay": "黄昏",
     "lighting": "绚烂星紫与圣白流明能量光环在羽翼间折射出剧场级逆光轮廓，悬浮光尘照亮锋利双剑",
-    "camera": "dynamic low angle, wide action framing, dramatic foreshortening, crisp motion trails",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展悬浮结晶碎片与璀璨星隙裂光",
     "mood": "华丽凌厉、优雅从容又深不可测的初代虚狩压倒性气场",
     "adult": false,
     "sampleRating": "All",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_promo_art",
     "description": "空洞裂隙中的时间流速骤然凝固，紫白交错的流明光环在半空层层绽放。初代虚狩蕾米埃尔·丹优雅悬停于碎裂浮石之上，身后洁白羽翼之外更折射出璀璨的六翼光影。樱粉短发随能量气流翻飞，她轻巧反握双剑交错划出凛冽光弧，粉紫双眸微垂，噙着漫不经心的优雅笑意——「我们能斩断罪恶，也能劈开天空……至于你，可别眨眼哦？」",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "combat"
     ],
@@ -38,20 +38,34 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "shattered hollow dimensional ruins",
-      "floating luminous crystal shards",
-      "glowing violet and white energy rings",
-      "midair dynamic hover pose",
-      "wielding dual slender swords",
-      "six wings",
-      "three pairs of radiant white and violet feathered wings fanning symmetrically",
-      "feathers drifting in wind",
-      "confident enigmatic smirk",
-      "looking down at viewer",
-      "radiant violet-white rim lighting",
-      "dynamic low angle",
-      "wide action shot",
-      "motion sparks"
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "floating",
+      "hovering",
+      "twin swords",
+      "luminous blade",
+      "light wings",
+      "crystals",
+      "ruins",
+      "floating debris",
+      "halo",
+      "energy arc",
+      "dusk",
+      "cosmic",
+      "space",
+      "outdoor",
+      "warm gold",
+      "cool indigo",
+      "looking away",
+      "confident smile",
+      "dynamic",
+      "ethereal",
+      "glowing",
+      "dramatic",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "blood",
@@ -59,10 +73,45 @@
       "modern cafe",
       "only two wings"
     ],
-    "promptProse": "Captured from a breathtaking dynamic low angle amid floating crystal shards in a luminous Hollow rift, Remielle Dan hovers effortlessly with six radiant feathered wings fanning symmetrically in three glowing violet-and-white pairs behind her back, crossing her sleek dual blades with an enigmatic confident smirk aimed down at the viewer.",
-    "animaCaption": "From a dramatic low action angle inside a shattered Hollow rift with glowing violet energy rings, she hovers midair crossing dual swords with six luminous white-and-violet feathered wings fanning symmetrically in three pairs behind her, flashing a confident smirk down at the viewer.",
+    "promptProse": "Hovering aloft in a poised descending stance, she crosses twin luminous blades firmly in both hands to carve a clean bright arc through the air, gazing confidently sideways toward the distant rift. Six translucent golden light wings fan widely behind her silhouette without touching the dark drifting stones. Shattered crystalline shards float slowly across the left expanse reflecting vibrant cyan and gold light. Concentric luminous halos arch gracefully across deep obsidian space framed by ancient ruined pillars. Warm radiant golden energy contrasts vividly with cool deep cosmic indigo in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Floating gracefully midair above shattered ancient stone ruins, she crosses twin glowing blades firmly in both hands as luminous arcs shimmer outward, smiling confidently sideways toward the vast rift. Translucent radiant golden energy wings sweep widely and symmetrically behind her poised posture. Drifting crystalline fragments hover across the dark expanse beneath glowing concentric celestial halos. Warm blazing gold light contrasts powerfully with cool cosmic indigo shadows in a candid wide horizontal view with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a floating translucent crystal shard",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a shattered ancient stone pillar",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing concentric lumen halo",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

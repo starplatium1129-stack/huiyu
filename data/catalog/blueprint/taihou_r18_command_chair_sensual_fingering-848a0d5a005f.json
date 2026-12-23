@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "taihou_r18_command_chair_sensual_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1089,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "taihou_r18_command_chair_sensual_fingering",
     "title": "大凤 · 深夜指挥室的真皮专座",
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "amber desk lamp and crystal decanter on dark tabletop",
+        "caption": "amber desk lamp",
         "bbox": [
           0.46,
           0.04,
@@ -101,7 +101,7 @@
         ]
       },
       {
-        "caption": "open brass pocket watch and folded red fan",
+        "caption": "open brass pocket watch",
         "bbox": [
           0.64,
           0.56,

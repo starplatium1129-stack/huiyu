@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_boyfriend_shirt_morning_glance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1778,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mikan_boyfriend_shirt_morning_glance",
     "title": "结城美柑 · 晨光窗台的羞怯回眸",
@@ -13,12 +13,12 @@
     "adult": false,
     "category": "展会纪念",
     "action": "抱膝坐靠在暖阳铺满的卧室窗台下方木地板上，下巴轻蹭膝侧，偏头望向窗外亮光与一侧阴影",
-    "camera": "略微俯拍的四分之三侧面广角，前景软垫与窗帘营造私密居家感",
+    "camera": "竖屏略微俯拍抓拍，柔和晨光浅景深营造居家静谧",
     "lighting": "金色朝阳斜穿窗纱铺开大片柔光，木纹地板与浅色墙面温暖明亮",
     "location": "洒满柔美晨光的卧室窗台木地板",
     "mood": "温柔、明快、充满刚苏醒的松弛感",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "window",
@@ -36,73 +36,74 @@
     ],
     "description": "洒满柔美晨光的卧室窗台木地板，轻纱被微风轻轻托起，她抱膝坐在温暖光斑里，侧过头望向房门外走廊，神色带着晨间的娇嗔与困倦。",
     "promptTokens": [
-      "sitting on floor",
-      "hugging knee",
-      "looking to the side",
-      "oak floorboards",
-      "bedroom window",
-      "sheer white curtains",
-      "woven cushion",
-      "wooden bedside stool",
-      "water glass",
-      "plush charm",
-      "hair clip",
-      "folded linen cloth",
-      "slatted shutters",
-      "timber bookcase",
-      "ajar doorway",
-      "golden morning light",
-      "sunlight patches",
-      "soft shadows",
-      "drifting dust motes",
-      "billowing fabric",
-      "cozy bedroom",
-      "warm wood tones",
-      "peaceful morning",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "airy light",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "bedroom",
+      "morning",
+      "sunlight",
+      "sitting",
+      "floor",
+      "hugging knees",
+      "chin on knee",
+      "leaning on wall",
+      "looking away",
+      "shy expression",
+      "sheer curtains",
+      "bright window",
+      "sunbeams",
+      "wooden floor",
+      "oak planks",
+      "floor cushion",
+      "plaster wall",
+      "warm daylight",
+      "cool shadows",
+      "quiet morning",
+      "homey",
+      "soft glow",
+      "candid",
+      "shallow depth of field",
+      "natural light",
+      "blurred background",
       "photo background"
     ],
-    "promptProse": "She sits curled on the sunlit oak floorboards beneath the low bedroom window, hugging one knee lightly while turning her face to the side toward the swaying white curtain. A soft woven cushion and a low wooden bedside stool holding a glass of water rest neatly beside her elbow. A small plush charm, a scattered hair clip, and a folded linen cloth lie near the baseboard corner. To the left, open slatted shutters let bright morning rays spill over billowing sheer fabric; to the right, a tidy timber bookcase and a slightly ajar bedroom door frame the calm shaded interior. Warm golden sunlight catches drifting dust motes and rippling curtains in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits huddled quietly against the sunlit windowsill on the warm wooden floor, resting her chin softly near her drawn-up knee while turning her gaze toward the bright morning glass. Overhead, pale sheer curtains billow faintly across tall windowpanes flooded with crisp early sunlight. Soft plaster wall shadows taper gently along the side corners beside a quiet bedside lamp still switched off. Below her folded legs, golden rectangular sunbeams spill over polished oak planks next to a tossed cotton floor cushion. Warm morning gold balances cool room shadow in a vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits on the sunlit oak floor beneath the bedroom window, hugging one knee while looking to the side toward the swaying curtain. A woven cushion and bedside stool with a water glass rest nearby. A plush charm, hair clip, and folded linen cloth scatter along the baseboard. Open shutters spill morning light across sheer fabric on the left, while a bookcase and doorway anchor the right interior. Golden sunlight illuminates drifting dust in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She curls softly beneath a sunny bedroom window, cradling her knees with her chin tilted gently as she gazes sideways toward the bright morning light. Airy sheer curtains float above across tall glass panes glowing in dawn rays. Below, crisp sunlit rectangles illuminate smooth oak floorboards beside a plump fabric cushion. Soft natural contrast fills this intimate vertical morning portrait with delicate bokeh. Warm golden morning light balances cool interior wall shadows across the wooden planks in a calm vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.35,
-      0.9,
-      0.65
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden bedside stool holding a clear glass of water",
+        "caption": "billowing sheer white curtains bathed in crisp morning light",
         "bbox": [
-          0.58,
-          0.12,
-          0.84,
-          0.3
-        ]
-      },
-      {
-        "caption": "sheer white curtains billowing over sunlit shutters",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.62,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tidy timber bookcase along shaded bedroom wall",
+        "caption": "polished oak floorboards lit by golden window rectangles",
         "bbox": [
-          0.18,
-          0.72,
-          0.78,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plump linen floor cushion resting in cool wall shadow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

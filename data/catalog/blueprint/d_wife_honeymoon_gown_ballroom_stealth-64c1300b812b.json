@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_honeymoon_gown_ballroom_stealth",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2729,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "d_wife_honeymoon_gown_ballroom_stealth",
     "characterId": "d_killer_wife",
@@ -67,7 +67,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "console table holding champagne flute and gilded invitation",
+        "caption": "console table holding champagne flute",
         "bbox": [
           0.6,
           0.66,

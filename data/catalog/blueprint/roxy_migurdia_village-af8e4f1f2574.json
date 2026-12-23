@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_village",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 455,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在苔痕斑驳的矮石墙上，一手轻按翻开的旧地图，转头望向错落有致的村落屋顶与远处丘陵",
     "camera": "略低的斜侧宽幅构图，远景村落自然虚化",
@@ -74,28 +74,28 @@
       {
         "caption": "carved wooden travel staff leaning against mossy stone",
         "bbox": [
-          0.24,
-          0.14,
-          0.84,
-          0.3
+          0.54,
+          0.01,
+          0.85,
+          0.32
         ]
       },
       {
         "caption": "wicker basket filled with dried herbs",
         "bbox": [
-          0.6,
-          0.68,
-          0.79,
-          0.86
+          0.54,
+          0.67,
+          0.85,
+          0.99
         ]
       },
       {
         "caption": "cluster of rustic thatched cottages on distant hill",
         "bbox": [
-          0.22,
-          0.04,
-          0.48,
-          0.25
+          0.2,
+          0.01,
+          0.52,
+          0.32
         ]
       }
     ]

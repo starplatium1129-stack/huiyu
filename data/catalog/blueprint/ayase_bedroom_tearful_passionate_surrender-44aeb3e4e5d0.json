@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_bedroom_tearful_passionate_surrender",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2259,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ayase_bedroom_tearful_passionate_surrender",
     "characterId": "ayase_aragaki",
@@ -12,84 +12,85 @@
     "title": "新垣绫濑 · 深夜床畔的轻声祈愿",
     "category": "私密温存",
     "description": "安静整洁的淡雅卧室里，台灯在夜色中洒下温柔的暖晕。她端坐在单人床沿，双手交扣轻放在膝前，眼眸微湿带着淡淡的动容，视线低垂落在枕畔折起的书签与淡紫花束上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "淡雅纯白与柔和粉调装饰的整洁卧室床沿",
     "action": "端坐在单人床边双手交扣，低垂泛着微光的眼眸望向枕畔小花",
     "timeOfDay": "night",
     "lighting": "床头暖黄小灯照亮面部轮廓与白床单褶皱，四周墙面渐入幽暗",
-    "camera": "略高斜侧广角抓拍，床头玩偶虚化于边缘，景深柔和",
+    "camera": "竖构图平视略俯，突出床沿人物与上下柔和景深",
     "mood": "真挚动容、静谧细腻的情感氛围",
-    "promptProse": "She sits composed on the edge of a tidy single bed, clasping her hands together over her lap while lowering her glistening gaze toward a dried lavender sprig resting on the white sheet. Crisp pastel pillows and a neatly folded cream blanket line the wrought-iron headboard behind her. Small personal details include a clothbound diary tucked beneath a pen, a glass tumbler half-filled with water, and a ribbon-tied keepsake box on the nightstand. On the left a delicate sheer curtain hangs beside a dark window pane dotted with distant city lights, while to the right a tall bookshelf displays neatly aligned novels and a plush mascot. Warm amber bedside light softens cool night window hues as a faint breeze rustles the curtain hem in a slightly elevated candid wide shot.",
+    "promptProse": "Seated neatly along the edge of a single bed, she clasps both hands calmly in her lap while bowing her head slightly, her glistening downcast gaze resting softly on a small blossom placed beside the pillow. Overhead, pale pastel wallpaper rises beneath crisp white crown molding softly lit by a frosted ceiling dome. At the lower left, a delicate porcelain vase holds a single pale pink carnation firmly atop the rounded nightstand. At the lower right, crisp white cotton bedding creases naturally over the tufted mattress corner in dim blue moonlight. Soft rose-tinted bedside warmth contrasts with cool midnight window light in a quiet vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed",
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "edge of bed",
       "clasped hands",
+      "head bowed",
       "looking down",
-      "gazing aside",
-      "single bed",
-      "white sheet",
-      "pastel pillows",
-      "cream blanket",
-      "wrought-iron headboard",
-      "dried lavender",
-      "clothbound diary",
-      "glass tumbler",
-      "keepsake box",
-      "wooden nightstand",
-      "sheer curtain",
-      "distant city lights",
-      "neat bookshelf",
-      "plush toy",
-      "amber bedside lamp",
-      "cool night hues",
-      "emotional quiet mood",
-      "soft shadows",
-      "clean bedroom",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "looking away",
+      "bedroom",
       "night",
-      "photo background"
+      "porcelain vase",
+      "pink flower",
+      "bedding",
+      "cotton sheets",
+      "pastel wall",
+      "ceiling lamp",
+      "moonlight",
+      "warm nightlight",
+      "cool shadows",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "quiet mood",
+      "detailed"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits gently on a tidy single bed, clasping her hands in her lap and gazing down at a dried lavender sprig on the sheet. Crisp pastel pillows and a folded cream blanket rest against the wrought-iron headboard. Everyday details include a clothbound diary with a pen, a glass water tumbler, and a keepsake box. On the left sheer curtains frame distant city lights outside the dark window, while a neat bookshelf rests in shadow on the right. Warm bedside lamplight balances cool night blue glow as curtain fabric stirs softly in a slightly elevated candid wide shot.",
+    "animaCaption": "Seated neatly on the edge of a tidy single bed, she clasps both hands together and bows her head gently. Her shimmering downcast eyes rest on a small flower tucked beside the nearby pillow rather than toward the viewer side. Above her, soft pastel wallpaper meets white ceiling molding bathed in gentle frosted dome light. Below, a slender porcelain vase stands on the lower left while creased white cotton bedding curves across the lower right. Warm nightlight balances cool nocturnal shadows in a delicate vertical composition with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.9,
-      0.62
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "nightstand with diary, glass tumbler, and lamp",
+        "caption": "frosted glass ceiling dome illuminating pale pastel bedroom molding",
         "bbox": [
-          0.42,
+          0.01,
           0.04,
-          0.88,
-          0.26
-        ]
-      },
-      {
-        "caption": "dark window with sheer curtain and city lights",
-        "bbox": [
-          0.06,
-          0.04,
-          0.4,
-          0.24
-        ]
-      },
-      {
-        "caption": "bookshelf filled with neatly aligned novels",
-        "bbox": [
-          0.1,
-          0.68,
-          0.82,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "slender porcelain vase holding a single pale pink carnation",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "creased white cotton bedding draped over a mattress corner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

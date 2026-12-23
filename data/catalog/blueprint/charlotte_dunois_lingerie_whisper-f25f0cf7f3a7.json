@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3454,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "charlotte_dunois_lingerie_whisper",
     "characterId": "charlotte_dunois",
@@ -14,7 +14,7 @@
     "location": "温馨静谧的校园宿舍寝室，书桌小灯映照柔和暖光",
     "timeOfDay": "睡前",
     "lighting": "书桌小台灯粉嫩的暖色光晕，将少女雪白的肌肤与蜜桃粉色丝绸映照得宛如熟透的水蜜桃",
-    "camera": "soft warm bedroom wide framing looking diagonally past the wooden study desk toward the cozy bed edge",
+    "camera": "竖构图微俯侧拍，聚焦床沿人物与上下暖光寝室层次",
     "mood": "极度羞涩、纯情悸动、温柔甜美中带着小撒娇",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "IS学园宿舍熄灯前的私密更衣时间。褪去男生伪装身份的夏洛特·德诺阿，正小心地换上一件法式甜心蜜桃粉蕾丝束腰真丝吊带裙。突然被推开房门的动静惊醒，她双手慌忙护在胸前，柔顺的浅金发丝散落锁骨，整张精致的鹅蛋脸烧得通红。她咬着下唇，带着又羞又急的软糯鼻音嗔怪道——「一、一夏？！进房间前一定要先敲门啊！……虽然、虽然我们现在是室友，但女孩子的换衣时间……也是要回避的啦！」",
     "outfitId": "silk_peach_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,72 +38,74 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "cozy dormitory bedroom",
-      "neatly made bed",
-      "soft folded pillow",
-      "warm bedside lamp",
-      "wooden study desk",
-      "stacked notebooks",
-      "pastel drawn curtains",
-      "pale plastered walls",
-      "framed corkboard",
-      "clean wood floorboards",
-      "seated on bed edge",
-      "holding pillow close",
-      "shy flushed cheeks",
-      "off-camera gaze",
-      "sweet startled charm",
-      "endearing modesty",
-      "golden evening glow",
-      "soft bedroom shadows",
-      "cream bedding folds",
-      "quiet comfort",
-      "warm cozy palette",
-      "diagonal wide framing",
-      "shallow depth of field",
-      "tactile linen fabric",
-      "detailed dorm decor",
-      "gentle tender mood",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "1girl"
+      "sitting on bed edge",
+      "hugging pillow",
+      "folded cushion",
+      "shy blush",
+      "looking aside",
+      "off-camera gaze",
+      "quiet dormitory",
+      "bedtime",
+      "warm desk light",
+      "glass ceiling light",
+      "plaster ceiling",
+      "wooden bed frame",
+      "braided mat",
+      "oak floorboards",
+      "amber glow",
+      "cool moonlight",
+      "shallow depth of field",
+      "candid angle",
+      "slightly high angle",
+      "soft shadows",
+      "cozy interior",
+      "gentle mood",
+      "vertical framing",
+      "wood grain",
+      "relaxed posture"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a cozy tidy dormitory bedroom softly lit by one warm bedside lamp during a quiet evening, neat twin study desks and framed corkboards line pale plastered walls. Seated modestly on the crisp edge of a neatly made bed, she holds a plump folded cushion loosely close with startled innocent charm. A vivid shy blush spreads warmly across her cheeks as she turns her head gently sideways toward the shadowed doorway with soft flustered eyes. Evening shadows gather calmly across stacked textbooks, wooden floorboards, and softly drawn pastel window curtains behind her. The gentle warm framing captures sweet endearing modesty, quiet dormitory comfort, and delicate late-evening tenderness.",
-    "animaCaption": "She sits shyly on the edge of a neatly made bed inside a warm quiet dormitory bedroom glowing softly under a small bedside lamp. Holding a soft folded pillow gently close to herself, she turns her flushed face slightly sideways with sweet flustered embarrassment. Tidy wooden study desks, stacked notebooks, and drawn pale curtains fill the peaceful bedroom shadows surrounding her. Warm golden lamp reflections glide smoothly across soft cream bedding and clean floorboards. The intimate wide composition evokes innocent tender charm, cozy evening quietude, and delicate emotional warmth.",
+    "promptProse": "She sits quietly along the wooden bed edge, turning slightly in surprise as she hugs a folded pillow firmly against her torso with a shy blush across her face, her gaze darting away toward the room door. Overhead, warm beige plaster ceiling panels frame a suspended dim glass ceiling light in soft amber glow. Along the rear wooden wall, tall vertical shadow bands stretch down from the upper shelf line toward the headboard edge. Below her feet, a low timber bed frame sits beside braided cotton floor matting on dark oak planks. Soft golden desk-lamp warmth contrasts with cool moonlight shadows in a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Seated neatly on the wooden bed edge, she turns slightly and cradles a folded pillow against her chest, cheeks flushed shyly while gazing toward the far doorway. Above, a small glass ceiling fixture softly illuminates the quiet plaster ceiling. Across the lower foreground, braided cotton floor matting edges along the dark timber bed rail. Warm amber bedside light offsets cool night shadows with gentle vertical framing and softly blurred vertical background depth with clean natural textures.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "folded pillow",
+        "caption": "suspended glass ceiling fixture glowing against the beige plaster ceiling",
         "bbox": [
-          0.42,
-          0.36,
-          0.62,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "bedside lamp",
+        "caption": "braided cotton floor mat resting on dark oak planks",
         "bbox": [
-          0.24,
-          0.68,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low wooden bed rail anchored along the bedroom floor",
+        "bbox": [
+          0.83,
           0.52,
-          0.86
-        ]
-      },
-      {
-        "caption": "dorm bed",
-        "bbox": [
-          0.56,
-          0.14,
-          0.94,
-          0.9
+          0.99,
+          0.97
         ]
       }
     ]

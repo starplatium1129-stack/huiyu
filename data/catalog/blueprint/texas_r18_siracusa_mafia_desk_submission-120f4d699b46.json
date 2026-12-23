@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_siracusa_mafia_desk_submission",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 667,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "慵懒陷坐在深色真皮沙发里，一手搭在扶手，偏头静望百叶窗光影",
     "adult": true,
     "adultArtistHint": "@asakura shou",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略低的斜侧三分之四广角抓拍，电影感暗调景深",
+    "camera": "竖屏略低斜拍抓拍，百叶窗光条与深皮沙发营造电影暗调",
     "category": "深层欢愉",
     "characterId": "texas_arknights",
     "coverageTags": [
@@ -28,37 +28,40 @@
       "hand under clothes"
     ],
     "outfitId": "omertosa_mafia",
-    "promptProse": "She reclines deeply into a tufted dark leather sofa inside a wood-paneled private study, resting one arm leisurely across the curved bolster while looking away toward the striped moonlight across the floor. A polished mahogany low table stands in front of her holding a heavy crystal tumbler, a leather dossier folder, and a small brass ashtray. Stray paper clips, a vintage fountain pen, and a folded linen cloth add realistic noir clutter along the table corner. Tall bookshelves filled with leather-bound ledgers rise against the left wall beneath a glowing green banker lamp, while tall wooden blinds slice cool silver street haze across the right window. Warm amber desk glow clashes richly against deep espresso shadows as faint rain mist clings outside the glass, captured from a low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sinks comfortably into the deep dark leather sofa, resting one arm effortlessly across the smooth bolstered armrest while turning her head quietly toward slanted shafts of light filtering through wooden blinds. Overhead, dark coffered timber ceiling panels enclose tall mahogany bookshelves packed with leather-bound ledgers. Quiet midnight drafts drift smoothly across vintage brass wall sconces casting warm amber pools down shadowed corners. Beneath her folded knees, tufted espresso leather cushions edge cleanly onto an ornate crimson rug striped by crisp pale streetlamp slats. Warm vintage amber contrasts cool midnight louver shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "reclining on sofa",
-      "resting arm on bolster",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "vintage study",
+      "private office",
+      "night",
+      "leather sofa",
+      "sitting",
+      "reclining",
+      "arm on armrest",
       "looking away",
-      "cool expression",
-      "tufted leather sofa",
-      "private wood study",
-      "mahogany low table",
-      "crystal tumbler",
-      "leather dossier",
-      "brass ashtray",
-      "fountain pen",
-      "paper clips",
-      "folded linen cloth",
-      "tall bookshelves",
-      "ledger books",
-      "green banker lamp",
-      "wooden venetian blinds",
-      "sliced light beams",
-      "noir atmosphere",
-      "warm amber glow",
-      "espresso shadows",
-      "rainy street haze",
-      "low-angle view",
-      "three-quarter view",
-      "cinematic wide shot",
+      "calm expression",
+      "wooden blinds",
+      "light stripes",
+      "mahogany bookshelf",
+      "leather books",
+      "coffered ceiling",
+      "brass sconce",
+      "espresso leather",
+      "ornate rug",
+      "amber light",
+      "cool shadows",
+      "moody",
+      "noir",
+      "cinematic",
+      "candid",
       "shallow depth of field",
-      "quiet midnight"
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "mafia_office",
@@ -77,39 +80,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "家族密室沙发的深夜余温",
-    "animaCaption": "She reclines into a tufted dark leather sofa, resting one arm on the bolster while looking away toward the venetian blinds. A mahogany table with a heavy crystal glass and leather dossier anchors the foreground. A vintage fountain pen, paper clips, and folded linen cloth sit lightly near the edge. Leather-bound bookshelves and a green banker lamp stand left while sliced street haze enters through the right blinds. Warm amber light contrasts with deep espresso shadows in a low-angle three-quarter wide shot.",
+    "animaCaption": "She lounges quietly deep inside a tufted leather sofa, resting one hand lazily on the armrest while gazing sideways across light stripes falling through wooden blinds. Dark timber paneling and tall classic bookshelves rise heavily overhead. An ornate vintage rug receives pale window slats cleanly beside the dark sofa base below. Muted amber lamplight balances cool midnight blinds in a cinematic vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "mahogany low table with crystal glass and dossier",
+        "caption": "dark coffered timber ceiling above shadowed mahogany bookshelves",
         "bbox": [
-          0.58,
-          0.14,
-          0.9,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing green banker lamp on side cabinet",
+        "caption": "tufted espresso leather sofa edge catching soft brass glow",
         "bbox": [
-          0.24,
-          0.06,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "ornate crimson woven rug striped by pale window slats",
+        "bbox": [
+          0.83,
           0.52,
-          0.22
-        ]
-      },
-      {
-        "caption": "wooden venetian blinds casting striped light",
-        "bbox": [
-          0.06,
-          0.68,
-          0.64,
-          0.98
+          0.99,
+          0.97
         ]
       }
     ]

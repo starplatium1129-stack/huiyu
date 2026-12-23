@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3224,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_swimsuit_allure",
     "characterId": "illyasviel_von_einzbern",
@@ -87,28 +87,28 @@
       {
         "caption": "elaborate multi-tiered white sandcastle on the left foreground",
         "bbox": [
-          0.34,
-          0.08,
-          0.9,
+          0.6,
+          0.01,
+          0.97,
           0.46
         ]
       },
       {
-        "caption": "plastic bucket, wooden spatula, and seashells scattered on sand",
+        "caption": "plastic bucket on sand",
         "bbox": [
-          0.68,
-          0.42,
-          0.94,
-          0.68
+          0.6,
+          0.8,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "striped beach umbrella casting crisp shade along the right edge",
         "bbox": [
-          0.1,
-          0.74,
-          0.64,
-          0.96
+          0.2,
+          0.8,
+          0.58,
+          0.99
         ]
       }
     ]

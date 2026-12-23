@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_postcard_rabbit",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2972,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_postcard_rabbit",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,7 +16,7 @@
     "action": "端坐于靠窗小木桌前微微低头，右手握着细杆钢笔在明信片上轻缓落字，目光温柔专注在纸面。",
     "timeOfDay": "白日",
     "lighting": "柔和明亮的白日日光从大窗倾泻，在纸面与木桌边缘泛出干净暖意",
-    "camera": "微高斜侧近景，借前景钢笔与花瓶营造文艺宁静感",
+    "camera": "vertical quiet wooden cafe angle framed gently beside slender fountain pen and small ceramic vase",
     "mood": "安静、纯真、写信时独有的慢节奏温柔",
     "sceneTags": [
       "sitting",
@@ -28,40 +28,42 @@
       "from_above",
       "medium_shot"
     ],
-    "promptProse": "She sits peacefully at a small sunlit cafe table, steadying a cream postcard illustrated with a tiny sketched rabbit while her quiet focused gaze follows the fountain pen moving neatly across the card. A small ceramic espresso cup on a saucer, a brass pen rest holding a spare nib, and a crisp postage stamp sheet sit neatly organized beside the paper. A tiny wooden coaster, a stray paper receipt, a tiny ink blot, and a chamomile bud vase lend everyday texture. On the left clear paneled glass overlooks a calm tree-lined street, on the right dark wooden booths recede behind potted ferns, and in the background warm pendant lamps glow faintly over a quiet bookshelf. Bright diffused daylight contrasts softly with gentle amber interior shadows as floating dust drifts calmly near the window ledge, framed from a candid angled perspective.",
-    "animaCaption": "She sits peacefully at a sunlit cafe table, steadying a cream rabbit postcard while gazing down intently as she writes with a fountain pen. A ceramic cup, brass pen rest, and postage stamp sheet rest neatly nearby. A wooden coaster, stray receipt, and chamomile bud vase add delicate everyday texture. Clear windows frame trees on the left, wooden booths and ferns sit right, and a glowing bookshelf recedes behind. Diffused daylight contrasts with soft amber shadows from a candid angled view.",
+    "promptProse": "She sits neatly upright at a small window-side oak table, holding a slender fountain pen steady in her right hand while guiding delicate handwriting downward across an illustrated rabbit postcard. High above, tall bright cafe windows filter pale diffused daylight through airy linen side curtains. To her right, a tiny pale ceramic vase cradles a single fresh flower directly above the crisp paper postcard edge. Down along the bottom, smooth honey-oak tabletop grain shines quietly in clean natural window glow. Soft cool daylight balances warm gentle oak tones in a serene vertical candid framing with crisp shallow depth of field.",
+    "animaCaption": "She rests politely at a bright corner wooden cafe table, writing delicate words steadily downward upon an illustrated rabbit postcard using a slim fountain pen. Tall pale windows admit airy diffused daylight gently beside soft linen curtains above. A minimal ceramic flower vase and crisp paper postcard sit peacefully along the right edge. Warm natural oak balances cool soft window glow in a calm vertical composition featuring softly blurred cafe depth. Gentle daylight highlights neat handwriting textures across the serene wooden table.",
     "promptTokens": [
-      "sitting at cafe table",
-      "writing postcard",
-      "holding fountain pen",
-      "looking down",
-      "off-camera gaze",
-      "quiet serene expression",
-      "bright cozy cafe",
-      "rabbit postcard",
-      "cream stationery",
+      "1girl",
+      "solo",
+      "sitting",
+      "writing",
       "fountain pen",
-      "ceramic espresso cup",
-      "brass pen rest",
-      "postage stamp sheet",
-      "wooden coaster",
-      "chamomile bud vase",
-      "paneled glass window",
-      "tree-lined street",
-      "wooden cafe booths",
-      "potted green ferns",
-      "glowing bookshelf",
-      "diffused daytime light",
-      "soft amber shadows",
-      "floating dust motes",
-      "gentle peaceful mood",
-      "candid angled framing",
+      "postcard",
+      "looking down",
+      "gentle focus",
+      "corner cafe",
+      "oak table",
+      "ceramic vase",
+      "single flower",
+      "linen curtain",
+      "tall window",
+      "morning daylight",
+      "warm wood",
+      "cool pale light",
+      "quiet mood",
+      "stationery",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "slice of life",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm solitude",
+      "minimalist decor",
+      "natural light",
+      "peaceful break",
+      "soft focus background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -69,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "rabbit postcard, postage stamp sheet, and ceramic cup on the foreground tabletop",
+        "caption": "bright airy cafe window framed cleanly by pale natural linen curtains",
         "bbox": [
-          0.58,
-          0.28,
-          0.9,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "clear paneled cafe window overlooking calm green street trees on the left",
+        "caption": "small pale ceramic vase holding a single white garden flower",
         "bbox": [
-          0.06,
-          0.02,
+          0.21,
+          0.72,
           0.64,
-          0.26
+          0.99
         ]
       },
       {
-        "caption": "potted green ferns framing dark wooden booths and glowing shelves on the right",
+        "caption": "illustrated paper postcard resting neatly beside a fine brass fountain pen",
         "bbox": [
-          0.12,
-          0.68,
           0.66,
-          0.96
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth honey-oak cafe table illuminated gently by diffused morning rays",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

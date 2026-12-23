@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_goldfish_scooping_festival",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1047,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sparkle_goldfish_scooping_festival",
     "title": "花火 · 和风游园的金鱼池笑靥",
@@ -76,28 +76,28 @@
       {
         "caption": "clear knotted water bag containing a red goldfish",
         "bbox": [
-          0.12,
-          0.56,
-          0.34,
-          0.72
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       },
       {
         "caption": "shallow festival goldfish pool with rippling reflections",
         "bbox": [
-          0.62,
-          0.04,
-          0.98,
-          0.94
+          0.58,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "row of glowing red and gold festival lanterns",
+        "caption": "row of glowing red",
         "bbox": [
-          0,
-          0.02,
-          0.26,
-          0.96
+          0.18,
+          0.66,
+          0.56,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_bikini_shore_shell_pickup",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19053,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_bikini_shore_shell_pickup",
     "characterId": "mitsukasa_ayase",
@@ -85,28 +85,28 @@
       {
         "caption": "foamy shallow ocean waves on wet sand",
         "bbox": [
-          0.58,
-          0,
-          0.98,
-          0.98
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "pearlescent spiral seashell held aloft",
         "bbox": [
-          0.26,
-          0.56,
-          0.4,
-          0.68
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "golden sunset clouds over ocean horizon",
         "bbox": [
-          0.02,
-          0,
-          0.44,
-          0.98
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

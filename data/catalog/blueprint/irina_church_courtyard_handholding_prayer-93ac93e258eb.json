@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_church_courtyard_handholding_prayer",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2221,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "irina_church_courtyard_handholding_prayer",
     "characterId": "irina_shidou",
@@ -12,86 +12,93 @@
     "title": "紫藤伊莉娜 · 古教堂喷泉前的晨光祈祷",
     "category": "浪漫约会",
     "description": "阳光穿过古旧教堂庭院的雕花大理石喷泉，折射出柔和虹雾；少女轻坐在潮湿石沿边双手合十，低头望向水面涟漪，氛围宁静圣洁。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "古教堂庭院大理石喷泉边",
-    "action": "轻坐在喷泉雕花石沿上，双手合十垂目祈祷",
+    "action": "轻坐在喷泉雕花石沿上，双手合十稳稳相扣于胸前垂目祈祷",
     "timeOfDay": "day",
     "lighting": "暖色晨光透过拱廊与水雾折射出彩虹光晕，冷阴影衬托石阶质感",
-    "camera": "微俯三分之二侧角宽景抓拍，自然景深虚化远景拱廊，横图构图",
+    "camera": "竖构图对称微低视角取景，上方纳入古教堂尖拱与晨光天空，两侧夹带石柱廊与庭院绿荫",
     "mood": "静谧、圣洁、温柔虔诚",
-    "promptProse": "Seated lightly on the damp rim of a carved marble fountain, she clasps both hands together in quiet prayer while looking down toward the shimmering water ripples. A small silver rosary rests across her knuckles, and a weathered brass offering dish sits beside an open linen-bound prayer book on the stone ledge. Scattered olive petals, faint water stains along the mossy flagstones, and a single forgotten wax candle stub lend quiet lived-in realism to the basin edge. Arched limestone cloisters and potted cypress trees frame the courtyard to the left, while sunlit stained-glass lancets and pale rose bushes open out on the right above a distant chapel facade. Warm morning sunbeams pierce the cool shaded stone, drifting rainbow mist curls softly across the water, captured from a slightly elevated three-quarter candid wide angle with shallow depth of field.",
+    "promptProse": "Sitting gently on the carved marble rim of a courtyard fountain, she presses both palms cleanly together in quiet prayer before her chest while lowering her eyes softly off-camera in peaceful devotion. Above her, weathered gothic stone arches climb upward beneath a bright clear morning sky dappled with pale wispy clouds. On the left and right, fluted limestone colonnade pillars and trimmed laurel hedges soften into gentle depth. Beneath her, cobblestone courtyard paving surrounds the shimmering shallow ripple edge of the fountain basin. Warm golden morning sunlight grazes pale carved stonework against cool blue shadows resting beneath the arches in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
       "1girl",
       "solo",
-      "sitting",
+      "seated",
+      "fountain rim",
       "hands clasped",
       "praying",
-      "looking down",
-      "serene expression",
-      "ancient church courtyard",
-      "carved marble fountain",
-      "fountain rim",
+      "eyes lowered",
+      "peaceful expression",
+      "off-camera gaze",
+      "marble carving",
+      "church courtyard",
+      "gothic stone arch",
+      "morning sky",
+      "limestone pillar",
+      "laurel hedge",
+      "cobblestone paving",
       "water ripples",
-      "silver rosary",
-      "prayer book",
-      "brass dish",
-      "wax candle stub",
-      "fallen petals",
-      "mossy flagstones",
-      "limestone cloister",
-      "arched colonnade",
-      "cypress trees",
-      "rose bushes",
-      "chapel facade",
-      "stained glass window",
-      "morning sunlight",
-      "sunbeams",
-      "rainbow mist",
-      "warm and cool contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "warm sunlight",
+      "cool arch shadow",
+      "warm-cool contrast",
+      "morning serenity",
+      "quiet devotion",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "classic stonework"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on the wet marble rim of an ancient fountain, hands clasped in silent prayer as she gazes down at the rippled basin. A silver rosary drapes over her fingers beside a brass dish and an open prayer book on the stone. Mossy flagstones, fallen olive petals, and a melted wax candle stub add quiet lived-in detail. Limestone arches and cypress planters stand to the left, while sunlit chapel walls and rose hedges stretch on the right. Warm morning beams meet cool shadows through drifting rainbow mist, viewed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "In a balanced vertical courtyard frame, she sits gracefully along a carved marble fountain rim with palms pressed cleanly together in quiet prayer and eyes lowered peacefully. Overhead rise pale gothic arches against a clear morning sky. Flanking colonnade pillars and trimmed green hedges frame weathered cobblestone paving along the bottom edge. Warm sunlit stone contrasts delicately against cool arched shadows under shallow depth of field. Soft dappled greenery and delicate stone grain complete the reverent peaceful morning scene.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.84,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "carved marble fountain basin with rippling sunlit water and rainbow mist",
+        "caption": "weathered gothic limestone arch rising against pale morning sky",
         "bbox": [
-          0.36,
-          0.08,
-          0.86,
-          0.42
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "open linen prayer book and weathered brass dish resting on the stone rim",
+        "caption": "fluted pale stone colonnade pillar bathed in morning light",
         "bbox": [
-          0.58,
-          0.62,
-          0.78,
-          0.82
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "arched limestone cloister wall and sunlit potted cypress trees",
+        "caption": "trimmed green courtyard laurel hedge catching soft sunlight",
         "bbox": [
-          0.1,
-          0.02,
-          0.56,
-          0.28
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "aged cobblestone courtyard paving circling marble basin edge",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

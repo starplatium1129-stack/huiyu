@@ -1,44 +1,60 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_endfield_ruins",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 733,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
-    "action": "断壁间跳跃探索",
-    "camera": "dynamic wide full-body action shot catching midair leap off ruined wall with spinning dual handguns",
+    "action": "在风化断壁之间轻盈落步前倾，单手轻按苔石借力平衡，另一手抬起遮眉冷静眺望远方遗迹裂谷",
+    "camera": "横向宽幅探险侧拍，浅景深虚化前景碎石与枯草，暖金夕照对比冷青金属遗骸，电影景深",
     "category": "末世科幻",
     "characterId": "yvonne_arknights",
     "coverageTags": [],
     "description": "终末地的废弃遗迹里，伊冯踩着断壁一跃而下，双枪在指尖转出残影，粉色发梢在风里划出弧线——「遗迹里的旧科技，就该由本天才来回收利用！」",
     "id": "yvonne_arknights_endfield_ruins",
     "lighting": "天光与尘埃",
-    "location": "终末地废弃遗迹",
+    "location": "终末地废弃遗迹断壁间",
     "mood": "爽朗飒气",
     "negativeTokens": [],
     "outfitId": "combat_outfit",
-    "promptProse": "Captured in a dynamic wide full-body action shot inside sun-bleached Endfield wasteland ruins, Yvonne leaps cleanly off a crumbling concrete wall spinning dual handguns at her fingertips with a cheeky, confident grin as her pink twintails arc through sunlit dust clouds.",
+    "promptProse": "She lands lightly across a weathered ledge with her body coiled low in agile balance, bracing one open palm solidly on mossy stone while shielding her brow lightly with her other hand as her sharp gaze sweeps sideways over the silent canyon. Fractured concrete slabs, protruding rusted rebar, and tufts of dry pale grass carpet the crumbled upper walkway along the cliff. Far beyond the ravine edge, monumental tilted industrial arches fade gracefully into dusty amber haze under wide drifting clouds. Fine windborne grit swirls softly around fallen ceramic tiles catching glints from the low slanting afternoon sun. Warm golden desert light carves stark relief against cool slate-blue metallic shadows, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "abandoned sci-fi ruins",
-      "broken concrete wall",
-      "wasteland dust",
-      "midair leap",
-      "jumping off wall",
-      "dual wielding handguns",
-      "spinning handguns",
-      "flying pink twintails",
-      "confident playful grin",
-      "looking ahead",
-      "daytime",
-      "bright dusty skylight",
-      "kicked-up dust clouds",
-      "dynamic action pose",
-      "wide shot",
-      "full body",
-      "depth of field"
+      "abandoned ruins",
+      "weathered ledge",
+      "shading eyes",
+      "agile balance",
+      "mossy concrete",
+      "rusted rebar",
+      "dry grass",
+      "tilted arches",
+      "canyon haze",
+      "looking aside",
+      "exploration",
+      "windy afternoon",
+      "golden dust",
+      "ancient structure",
+      "slate shadows",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ruins",
       "sci-fi",
@@ -52,6 +68,41 @@
     "title": "伊冯 · 终末地遗迹",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a dynamic wide full-body action shot in sunlit wasteland ruins, she leaps off a broken concrete wall spinning dual handguns with a confident grin as pink twintails arc through rising dust."
+    "animaCaption": "A woman pauses agilely on a weathered ledge among crumbling ancient ruins, steadying one palm against mossy stone while raising her other hand to shade her eyes as she gazes carefully across a wide canyon. Broken concrete slabs, dry windblown grass, and rusted metal rods texture the elevated cliff path. Monumental tilted stone arches loom softly in distant dusty haze under a bright sprawling sky. Warm slanting sunlight contrasts crisply with cool slate ruins in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a monumental tilted concrete arch softened by canyon haze",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a fractured concrete slab sprouting dry pale grass",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a bright windy sky laced with thin drifting amber clouds",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

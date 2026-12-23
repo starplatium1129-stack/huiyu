@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3904,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在初雪月台木长椅上微微前倾，双手捧着热玉米浓汤罐取暖并偏头望向铁轨",
     "adult": false,
@@ -80,34 +80,34 @@
       0.08,
       0.46,
       0.97,
-      0.88
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Brown leather school satchel and small commuter pass holder resting on the snow-dusted wooden platform bench.",
+        "caption": "Brown leather school satchel resting on the snow-dusted wooden platform bench.",
         "bbox": [
-          0.56,
-          0.14,
-          0.88,
+          0.51,
+          0.01,
+          0.97,
           0.44
         ]
       },
       {
-        "caption": "Glowing train timetable lightbox and warm beverage vending machine beneath snow-topped wooden eaves on the right.",
+        "caption": "Glowing train timetable lightbox on the right.",
         "bbox": [
-          0.1,
-          0.74,
-          0.72,
+          0.03,
+          0.8,
+          0.49,
           0.99
         ]
       },
       {
-        "caption": "Frosted steel train rails and distant green railway signal receding into snowy morning mist on the left.",
+        "caption": "Frosted steel train rails on the left.",
         "bbox": [
-          0.18,
-          0.02,
-          0.64,
-          0.34
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       }
     ]

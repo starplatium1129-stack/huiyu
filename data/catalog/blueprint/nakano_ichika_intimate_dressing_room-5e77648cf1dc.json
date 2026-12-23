@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_intimate_dressing_room",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1957,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_ichika_intimate_dressing_room",
     "title": "中野一花 · 后台镜前的台本小憩",
@@ -65,7 +65,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "lit vanity mirror with brass frame and bulbs",
+        "caption": "lit vanity mirror with brass frame",
         "bbox": [
           0.06,
           0.03,
@@ -83,7 +83,7 @@
         ]
       },
       {
-        "caption": "paper coffee cup and highlighters on wooden counter",
+        "caption": "paper coffee cup on wooden counter",
         "bbox": [
           0.56,
           0.08,

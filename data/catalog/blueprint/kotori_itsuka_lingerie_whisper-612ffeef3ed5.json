@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kotori_itsuka_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3467,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kotori_itsuka_lingerie_whisper",
     "characterId": "kotori_itsuka",
     "title": "五河琴里 · 午后贵妃软榻上的惬意甜点时光",
     "category": "私密内衣",
-    "action": "侧倚在长绒贵妃沙发上，一手轻拿糖果细棍，微微偏头望向阳光洒落的客厅茶几",
+    "action": "侧倚在长绒贵妃沙发上，一手轻拿糖果细棍，微微偏头望向阳光洒落的客厅茶几。",
     "location": "温馨客厅的长绒贵妃沙发上，散落着草莓造型靠垫与柔软毛毯",
     "timeOfDay": "午后惬意阳光斜照",
     "lighting": "午后暖金色斜阳穿过窗帘缝隙，在绒面沙发与地毯上投射出柔和亮斑",
-    "camera": "微俯三分之二侧角广角构图，前景自然虚化茶几果盘",
+    "camera": "微俯三分之二侧角竖屏构图，前景自然虚化茶几果盘。",
     "mood": "慵懒、惬意、甜暖而略带孩子气",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@tsunako",
     "description": "午后惬意阳光斜照进温馨客厅，她侧躺在长绒贵妃沙发上，单手轻握棒棒糖纸棍，目光慵懒地落在茶几果盘与暖阳投影之间。",
     "outfitId": "strawberry_linen_babydoll",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,40 +40,40 @@
       "side_view"
     ],
     "promptTokens": [
-      "reclining sideways",
-      "holding lollipop stick",
-      "looking to the side",
-      "averted gaze",
-      "plush chaise sofa",
-      "strawberry cushion",
-      "soft blanket",
-      "oak coffee table",
-      "iced tea pitcher",
-      "fresh strawberries",
-      "ceramic dish",
-      "candy wrappers",
-      "remote control",
-      "open comic book",
-      "floor lamp",
-      "potted indoor plant",
-      "slatted blinds",
-      "woven rug",
-      "kitchen counter",
-      "afternoon sunbeams",
-      "warm honey light",
-      "lilac shadows",
-      "dust motes",
-      "afternoon",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cozy mood"
+      "living room",
+      "chaise lounge",
+      "velvet sofa",
+      "reclining",
+      "sideways",
+      "holding candy",
+      "looking away",
+      "relaxed",
+      "afternoon",
+      "sunlight",
+      "cream wall",
+      "pastel print",
+      "strawberry pillow",
+      "throw blanket",
+      "glass table",
+      "dessert plate",
+      "cozy",
+      "warm glow",
+      "cool shadows",
+      "sweet mood",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "home"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines sideways across a plush cream chaise sofa in a cozy afternoon living room, cradling a candy lollipop stick lightly in one hand looking off-camera toward sunlit fruit on the coffee table. Nearby rest a low oak table holding an iced tea pitcher and dish of strawberries. Clutter includes crumpled candy wrappers, a colorful remote control beside a folded wool blanket near her feet, and an open comic beside a cushion. To the left stands a decorative floor lamp and a potted indoor plant, to the right slatted window blinds spill striped golden afternoon sun across the woven rug, and an open kitchen counter fades behind her. Warm honey sunlight contrasts with soft lilac-tinted indoor shadows as tiny dust motes shimmer along the beams, in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "animaCaption": "She reclines sideways on a plush chaise sofa, holding a lollipop stick lightly while looking away toward the coffee table. A low oak table holds an iced tea pitcher and a dish of strawberries in the midground. Clutter includes candy wrappers, a remote control, a folded blanket, and an open comic book. A floor lamp and potted plant sit on the left, slatted blinds cast golden stripes on the right, and a kitchen counter fades behind her. Warm afternoon sun meets soft indoor shadows, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "promptProse": "She reclines sideways across the plush velvet chaise lounge, lightly holding a slender candy stick while turning her gaze toward the sunlit living room table. High above the cozy sofa, a sunlit cream wall displays a framed minimalist pastel print softened by airy afternoon glare. Along the lower left edge, a plush strawberry-shaped cushion rests neatly against folded fleece throws draped across the seat edge. Near the lower right corner, a low glass coffee table gleams beneath a small ceramic dessert plate holding sliced fruit. Warm golden afternoon sun contrasts with cool shaded living room corners in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
+    "animaCaption": "She leans sideways on a plush velvet chaise lounge, holding a thin candy stick while glancing calmly toward the sunlit coffee table. Above her, a bright cream wall holds a framed pastel print in soft afternoon light. Below, a strawberry throw cushion sits opposite a low glass coffee table with a ceramic dessert plate. Warm sunlight softens cool interior shadows in a vertical candid angle with shallow depth of field. Soft highlights across the velvet cushions and glass tabletop create a relaxed and welcoming afternoon mood.",
     "nsfwTokens": [
       "red babydoll",
       "strawberry print",
@@ -85,37 +85,37 @@
     "nsfwProse": "She wears a short crimson strawberry-print linen babydoll nightdress laced with criss-cross white satin ribbons at the bust and a ruffled hem revealing her bare legs and bare feet.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.87,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a low oak coffee table with a glass iced tea pitcher and bowl of strawberries",
+        "caption": "sunlit cream wall with framed minimalist pastel print",
         "bbox": [
-          0.6,
+          0.01,
           0.04,
-          0.94,
-          0.3
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "slatted window blinds casting striped golden afternoon sunlight",
+        "caption": "plush strawberry shaped throw cushion tucked along velvet cushion",
         "bbox": [
-          0.06,
-          0.74,
-          0.66,
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low glass coffee table holding ceramic dessert plate",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
-        ]
-      },
-      {
-        "caption": "a potted indoor plant placed beside a minimalist floor lamp",
-        "bbox": [
-          0.14,
-          0.02,
-          0.56,
-          0.2
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_riverside_bicycle_sunset_breeze_shout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2596,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "lemon_riverside_bicycle_sunset_breeze_shout",
     "title": "盛夏河堤单车的晚霞",
@@ -64,7 +64,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wire bicycle basket with bottle and notebook",
+        "caption": "wire bicycle basket with bottle",
         "bbox": [
           0.46,
           0.56,
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "caption": "grassy embankment slope and wild reeds",
+        "caption": "grassy embankment slope",
         "bbox": [
           0.48,
           0.04,

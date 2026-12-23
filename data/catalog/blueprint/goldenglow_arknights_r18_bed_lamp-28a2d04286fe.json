@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_bed_lamp",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 604,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "倚靠床头软枕坐于柔软床褥间，一臂轻环曲起的膝盖，另一手轻放在灯旁暖光中，目光柔和望向窗外夜色",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cozy wide diagonal bedroom framing anchored by the glowing bedside lamp",
+    "camera": "竖构图床侧斜拍中近景，柔焦浅景深虚化夜色窗格与暖黄灯罩，突出柔和安静夜感",
     "category": "成人",
     "characterId": "goldenglow_arknights",
     "description": "温馨寝室内微弱的床头灯下，苏茜靠在床头的大软枕上，滑落的被角将她纤细诱人的身段与白皙大腿暴露无遗。她抱着膝盖红着脸向你伸手——「屋子里好安静，静电把被子弄得噼里啪啦的……博士，可以钻进被窝里抱紧我吗？」",
@@ -23,38 +23,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "static_paw_cozy_cat_pajamas",
-    "promptProse": "Inside a quiet minimalist dormitory room late at night, a small amber bedside lamp casts honeyed pools of light across pale linen bedding. She sits nestled comfortably against plump pillows at the headboard, wrapping one arm gently around her drawn knees while resting her other hand beside the folded quilt. Her soft gaze wanders sideways toward the sheer curtained window where faint cool city glows filter through the glass. Small hairbrush tools, a ceramic mug, and a potted succulent sit neatly arranged along the light oak nightstand. Warm tungsten radiance blends smoothly into dusty lavender shadows, evoking quiet tenderness and restful calm.",
+    "promptProse": "She sits propped comfortably against plump headboard pillows with one arm loosely hugging her bent knee, letting her other hand rest open in the warm pool of bedside light as she gazes softly out toward the dark window. Above her, a compact dorm window pane reveals blurred indigo night sky framed by softly gathered neutral curtains. On the bottom left, smooth pale cotton blanket folds drape across the soft mattress edge in gentle shadows. On the bottom right, a small wooden bedside lamp sheds steady golden glow across a closed hardcover notebook. Warm amber lamplight contrasts gently with cool blue midnight window tones from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "dormitory room",
-      "bedside lamp",
+      "1girl",
+      "solo",
+      "sitting",
+      "on bed",
+      "hugging knee",
+      "relaxed pose",
+      "looking away",
+      "gentle gaze",
+      "night",
+      "dorm room",
+      "window pane",
+      "indigo sky",
+      "neutral curtains",
+      "plush pillows",
+      "cotton blanket",
+      "wooden lamp",
       "amber glow",
-      "pale linen bedding",
-      "plump pillows",
-      "seated pose",
-      "arm around knees",
-      "folded quilt",
-      "off-camera gaze",
-      "gentle expression",
-      "sheer curtains",
-      "night window",
-      "oak nightstand",
-      "ceramic mug",
-      "potted succulent",
-      "warm tungsten light",
-      "lavender shadows",
-      "wide diagonal framing",
-      "cozy interior",
-      "soft textures",
-      "quiet atmosphere",
+      "closed notebook",
+      "warm cool contrast",
+      "quiet solitude",
+      "cozy shadows",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "minimalist decor",
-      "restful mood",
-      "subtle rim light",
-      "detailed fabrics",
-      "nighttime calm",
-      "clean composition"
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "fine grain",
+      "calm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -66,39 +67,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "澄闪 · 暖灯下的静谧宿舍",
-    "animaCaption": "A small glowing bedside lamp illuminates a tidy, serene dormitory bed late at night. She sits curled gently against soft headboard pillows, looping one arm around her knees while resting comfortably on the folded quilt. Looking softly away toward the curtained window, her expression holds quiet comfort in the warm honeyed glow. A pale oak nightstand holds a ceramic mug, small bottles, and a tiny potted succulent nearby. Warm amber lamplight and soft cool window shadows build a gentle, cozy nighttime mood.",
+    "animaCaption": "In a tranquil vertical composition, she sits propped against plush pillows hugging one bent knee lightly, her other hand resting in warm lamplight while gazing out at the night window. Neutral curtains frame the cool dark indigo glass along the top edge. Across the bottom margin, pale cotton blanket folds drape on the left while a glowing bedside lamp lights a closed notebook on the right. Warm golden lamp tones balance cool midnight blue reflections, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing amber bedside lamp on light oak nightstand",
+        "caption": "night window framed by gathered neutral curtains",
         "bbox": [
-          0.28,
-          0.68,
-          0.68,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "soft headboard pillows and folded pale linen quilt",
+        "caption": "pale cotton blanket draped across mattress",
         "bbox": [
-          0.42,
-          0.06,
-          0.96,
-          0.72
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sheer curtained window glowing with faint night city light",
+        "caption": "glowing wooden bedside lamp beside notebook",
         "bbox": [
-          0.04,
-          0.04,
-          0.44,
-          0.36
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

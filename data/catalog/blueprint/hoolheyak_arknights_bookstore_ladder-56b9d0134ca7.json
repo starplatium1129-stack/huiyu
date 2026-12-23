@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_bookstore_ladder",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2900,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hoolheyak_arknights_bookstore_ladder",
     "characterId": "hoolheyak_arknights",
@@ -16,7 +16,7 @@
     "action": "稳坐在滑动木梯横档上，单手扶稳铁轨，另一手轻抚抽出一本高处精装旧书",
     "timeOfDay": "午后",
     "lighting": "窄长天光穿过高窗映亮书架木纹与飘浮尘埃",
-    "camera": "略低仰角竖构图，尽显顶天立地书架纵深",
+    "camera": "低角度竖幅仰拍，高耸木质书架与斜射午后尘埃光柱纵深感十足，前景虚化",
     "mood": "幽静、优雅而充满旧纸墨香的午后",
     "sceneTags": [
       "standing",
@@ -26,34 +26,38 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "She perches carefully midway up a rolling oak library ladder, steadying one palm on the brass rail while reaching upward to tilt a clothbound tome off a high shelf and looking sideways at its gilt spine. Rows of embossed leather volumes, tucked linen ribbon markers, and slender glass paperweights crowd the recessed wooden alcoves. Soft paper dust, slipped index cards, and stacked spare bundles clutter the patterned runner rug far below her feet. Floor-to-ceiling bookshelves rise steeply along the left edge, arched clerestory windows illuminate the right wall, and dim shadowed aisles recede quietly in the rear. Warm slanting sunbeams spark floating dust motes against deep mahogany gloom in a low-angle vertical wide shot.",
-    "animaCaption": "She perches midway up a rolling oak ladder, gripping the brass rail while tilting a high clothbound volume and looking sideways at its spine. Embossed leather books, tucked ribbon markers, and glass paperweights fill the deep shelves. Loose index cards and stacked bundles rest along the aisle runner far below. Tall shelves soar on the left, high arched windows brighten the right, and shadowy stacks fade behind. Slanting sunbeams ignite floating dust motes in a low-angle vertical wide shot.",
+    "promptProse": "She sits securely on a high wooden ladder rung, gripping the slender overhead iron guide rail with one hand while sliding a thick hardcover volume carefully from the top shelf with her other hand. Overhead, a sturdy bronze sliding rail spans dark timber rafters bathed in hazy afternoon warmth. Along the left side, dense mahogany shelves crowd tightly with weathered book spines, counterbalanced right by a tall sunlit window pouring drifting golden dust motes. Far below, aged polished pine planks catch warm sunlit patches beside cool dusty aisle shadows. Honeyed afternoon sunbeams contrast pleasantly with deep cool wood shades in cozy vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits balanced on a tall rolling ladder step, holding the dark metal rail steadily while gently pulling a worn hardcover book from an upper shelf as she looks thoughtfully at its spine. Overhead, a bronze sliding track runs beneath warm sunlit beams. Packed mahogany shelves rise along the left side, a dusty window lets bright afternoon haze pour from the right, and warm pine floorboards rest below. Golden sunlight contrasts softly against cool deep wood shadows inside a charming vertical portrait with shallow depth of field.",
     "promptTokens": [
-      "perching on ladder",
-      "looking to the side",
-      "off-camera gaze",
-      "rolling oak ladder",
-      "brass rail",
-      "clothbound book",
-      "gilt spine",
-      "tall bookshelves",
-      "leather volumes",
-      "index cards",
-      "glass paperweight",
-      "runner rug",
-      "stacked books",
-      "clerestory windows",
+      "1girl",
+      "solo",
+      "sitting",
+      "ladder",
+      "holding book",
+      "gripping rail",
+      "looking away",
+      "focused expression",
       "old bookstore",
-      "slanted sunbeams",
-      "floating dust",
-      "mahogany shadows",
-      "warm cool contrast",
-      "scholarly mood",
-      "vertical architecture",
-      "low-angle view",
-      "vertical framing",
-      "wide shot",
-      "depth of field"
+      "library",
+      "wooden ladder",
+      "bronze rail",
+      "mahogany shelves",
+      "antique books",
+      "hardcover spines",
+      "tall window",
+      "afternoon light",
+      "dust motes",
+      "sunbeams",
+      "pine floor",
+      "warm sunlight",
+      "cool wood shadows",
+      "nostalgic mood",
+      "cozy interior",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -64,37 +68,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
       0.28,
-      0.84,
-      0.72
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall mahogany shelf of embossed books",
+        "caption": "high bronze sliding ladder rail beneath sunlit wooden beams",
         "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.82,
-          0.27
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "slanted sunlit clerestory window panes",
+        "caption": "dense mahogany bookshelf crowded tightly with antique cloth spines",
         "bbox": [
-          0.08,
-          0.72,
-          0.44,
-          0.96
-        ]
-      },
-      {
-        "caption": "stacked bundled books on aisle floor",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.68,
-          0.94,
-          0.92
+          0.17
+        ]
+      },
+      {
+        "caption": "tall mullioned bookstore window streaming golden afternoon haze",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "creaking polished pine floor plank dusted with golden sun patches",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

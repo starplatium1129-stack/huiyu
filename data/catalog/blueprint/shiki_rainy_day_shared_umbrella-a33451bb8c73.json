@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_rainy_day_shared_umbrella",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1345,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "并肩共撑黑伞，侧身紧贴视角手臂，抬头看着伞沿滴落的雨水，眼神柔和",
-    "camera": "cinematic slightly low three-quarter side alley two-shot beneath dripping black umbrella with wet stone reflections, cowboy shot",
+    "action": "安静坐在古巷屋檐下的矮木凳上，单手稳扶斜倚身侧的黑伞木柄，仰头看着伞沿滴落的雨水",
+    "camera": "横向宽幅平视构图，人物居左呼应右侧幽深湿润石板巷与雨滴层次，浅景深虚化",
     "category": "雨天温存",
     "characterId": "ryougi_shiki",
     "compositionIntent": "group",
@@ -19,31 +19,46 @@
     "description": "烟雨朦胧的石板小巷里，细密的雨丝织成灰色的薄雾。在同一把黑色长柄雨伞下，两仪式身着纯白和服与红皮夹克，悄悄往你身边靠得极近，甚至肩膀贴着你的手臂，靴底踩在湿漉漉的水洼中泛起涟漪。她微微仰起头，漆黑深邃的眼眸倒映着伞沿滴落的雨珠，轻声低语——「伞这么小，靠紧一点才不会淋湿吧……走吧，回去了。」",
     "id": "shiki_rainy_day_shared_umbrella",
     "lighting": "雨丝反光的柔和冷灰色天光与伞下微弱暖影",
-    "location": "被青苔与细雨笼罩的幽静日式老式石板巷",
+    "location": "被青苔与细雨笼罩的幽静日式石板巷",
     "mood": "静谧浪漫",
     "negativeTokens": [
       "knife"
     ],
     "outfitId": "official_kimono_leather_jacket",
-    "promptProse": "Framed from a quiet slightly low three-quarter side perspective down a rain-slick stone alley, Shiki in her red leather jacket and white kimono presses shoulder-to-shoulder beneath a shared black umbrella held by the taller brown-haired man in a charcoal raincoat, glancing gently up at rain streaming from the rim.",
+    "promptProse": "She sits comfortably on a low weathered wooden stool tucked just beneath the projecting eaves, steadying the curved wooden handle of an open black umbrella leaning beside her shoulder as she looks upward at sparkling rain droplets falling from its rim. Dark slate flagstones glisten evenly along the narrow lane, reflecting faint pale gray skies between velvety cushions of green moss. Traditional dark cedar slat walls and smooth bamboo drainage pipes line the quiet passage curving softly out of sight. Steady fine rain weaves silvery vertical threads through drifting afternoon mist around distant tiled eaves. Cool overcast rainlight balances subtly against a faint warm porch sconce glowing deeper down the alley in this candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "umbrella",
-      "walking",
-      "rain",
-      "alley",
-      "cowboy shot",
-      "shared umbrella",
-      "gentle gaze",
-      "overcast light",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
+      "solo",
+      "sitting",
+      "wooden stool",
+      "holding umbrella",
+      "black umbrella",
       "looking up",
-      "depth of field"
+      "calm expression",
+      "rainy day",
+      "japanese alleyway",
+      "wet flagstones",
+      "mossy stone",
+      "cedar lattice",
+      "falling rain",
+      "water droplets",
+      "tiled eaves",
+      "misty lane",
+      "porch lantern",
+      "cool overcast",
+      "warm accent",
+      "warm-cool contrast",
+      "quiet atmosphere",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rain",
       "rainy_street",
@@ -62,7 +77,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "阴雨天",
-    "title": "两仪式 · 细雨霏霏的并肩黑伞",
-    "animaCaption": "Framed from a quiet slightly low three-quarter side two-shot along the wet stone alley, red-jacketed Shiki in her white kimono glances up at the dripping umbrella rim while the cropped-brown-haired man in a charcoal raincoat holds the handle beside her touching shoulder."
+    "title": "两仪式 · 细雨霏霏的石板巷黑伞",
+    "animaCaption": "She sits quietly upon a low wooden stool sheltered by the dark eaves, steadying the handle of an open black umbrella resting beside her while gazing calmly upward at raindrops dripping from the canopy rim. Glossy mossy flagstones stretch down the narrow historic alleyway bordered by weathered cedar lattice walls. Silvery fine rain threads softly through pale mist toward distant dark tiled roofs. Cool blue-gray rainlight contrasts gently with a faint warm doorway lantern deeper inside the lane, composed in candid wide framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet black umbrella wooden handle",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "mossy stone alleyway paver slab",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark weathered wooden wall lattice",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

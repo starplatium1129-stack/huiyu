@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_tea_leaves",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3090,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "reed_arknights_tea_leaves",
     "characterId": "reed_arknights",
@@ -16,7 +16,7 @@
     "action": "端坐在矮木茶桌前，指尖轻捏干茶叶缓缓放入温热的陶土茶壶中",
     "timeOfDay": "下午",
     "lighting": "柔和窗光",
-    "camera": "three-quarter table-level framing looking across the steaming tea tray toward the sunlit paper screen",
+    "camera": "桌面高度斜侧竖屏抓拍，跨过蒸汽茶盘望向透光纸窗，浅景深",
     "mood": "放松",
     "sceneTags": [
       "sitting",
@@ -27,38 +27,43 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Warm afternoon sunlight pours through translucent lattice screens into a serene wooden tea room where she kneels gracefully beside a low timber table. Leaning slightly forward, she uses a small carved bamboo scoop to drop curled dark tea leaves into an open earthenware teapot resting on a woven tray. Faint steam curls upward from an adjacent kettle, catching golden sunbeams while her focused gaze stays lowered on the teapot mouth. A small ceramic caddy, folded linen coaster, and ceramic teacups sit arranged neatly across the dark grain tabletop. Dust motes drift gently through the peaceful golden air.",
-    "animaCaption": "She kneels beside a low wooden table inside a sunlit tea room, tipping dried tea leaves from a bamboo scoop into an open clay teapot. Her head bows slightly with quiet focus toward the rim of the pot rather than outward. Golden afternoon light filters across latticed screens, illuminating delicate wisps of kettle steam and dust motes. Around the tray sit ceramic cups, a lidded tea caddy, and warm wood grain surfaces. The scene radiates tranquil warmth and gentle aromatic calm.",
+    "promptProse": "She sits poised before the low wooden tea table pinching dried tea leaves delicately between fingertips to drop into a warm clay teapot while watching downward. High above her, luminous afternoon sunshine glows softly through translucent white paper shoji screens lined cleanly with fine cedar lattices. Along the left side, a pale bamboo tea scoop rests beside a dark glazed ceramic caddy filled with fragrant rolled tea leaves. Across the lower foreground, a slatted bamboo tea tray holds steaming delicate porcelain cups over smooth woven tatami mats. Warm golden sunbeams balance cool calm timber shade in a serene vertical capture with shallow depth of field.",
+    "animaCaption": "She sits calmly at the low tea table dropping dry rolled leaves delicately into the warmed earthenware pot with gentle downward focus. Sunlit white paper screens radiate golden afternoon light overhead across sleek wooden slats. A small ceramic tea caddy rests on the left corner while steaming porcelain cups anchor the slatted bamboo tray below. Soft amber daylight creates calm warmth in a crisp vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "promptTokens": [
-      "sunlit wooden tea room",
-      "kneeling at low table",
-      "dried tea leaves",
-      "bamboo tea scoop",
-      "earthenware clay teapot",
-      "rising kettle steam",
-      "woven bamboo tray",
-      "ceramic teacups",
-      "lidded tea caddy",
-      "translucent lattice screen",
-      "golden afternoon sunbeams",
-      "floating dust motes",
-      "dark wood grain",
-      "lowered focused gaze",
-      "calm domestic ritual",
-      "warm amber lighting",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking down",
+      "pouring tea",
+      "tea leaves",
+      "teapot",
+      "clay teapot",
+      "tea ceremony",
+      "tea room",
+      "wooden table",
+      "shoji",
+      "paper screen",
+      "bamboo tray",
+      "teacup",
+      "ceramic caddy",
+      "steam",
+      "afternoon",
+      "sunlight",
+      "japanese room",
+      "tatami",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "peaceful",
       "shallow depth of field",
-      "peaceful interior atmosphere",
-      "soft natural shadows",
-      "folded table cloth",
-      "earthy natural palette",
-      "rustic ceramic texture",
-      "delicate hand gesture",
-      "quiet afternoon stillness",
-      "three-quarter table framing",
-      "cozy herbal sanctuary"
+      "natural light",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.13,
-      0.24,
-      0.89,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "earthenware teapot",
+        "caption": "glowing white paper shoji screens lined by slim cedar lattice",
         "bbox": [
-          0.56,
-          0.45,
-          0.78,
-          0.62
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bamboo tea scoop",
+        "caption": "dark glazed ceramic tea caddy resting near bright wooden post",
         "bbox": [
-          0.46,
-          0.36,
-          0.56,
-          0.52
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "steaming kettle",
+        "caption": "slender carved bamboo tea scoop positioned beside linen cloth",
         "bbox": [
-          0.44,
-          0.68,
-          0.74,
-          0.86
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "slatted bamboo tea tray supporting steaming porcelain tasting cups",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

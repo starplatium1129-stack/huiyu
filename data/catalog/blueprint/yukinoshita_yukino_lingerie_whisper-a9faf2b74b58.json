@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3217,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yukinoshita_yukino_lingerie_whisper",
     "characterId": "yukinoshita_yukino",
@@ -14,7 +14,7 @@
     "location": "现代高级公寓卧室书架旁",
     "timeOfDay": "冬夜万籁俱寂的私密归宿",
     "lighting": "书桌台灯温暖聚焦一角，窗外冬夜冷蓝微光安静洒在深色地板上",
-    "camera": "微俯拍斜侧面广角构图，凸显书架纵深与整洁克制的空间美感",
+    "camera": "竖屏微俯拍斜侧面构图，凸显书架纵深与整洁克制的空间美感",
     "mood": "清冷、静谧、独处时的柔和与纯粹",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "万籁俱寂的冬夜卧室清雅而规整，整面落地书架摆满精装书籍，书桌上的台灯散发着宁静柔和的暖白光。",
     "outfitId": "ice_silk_slip_gown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,38 +43,40 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting on bed edge",
-      "petting plush cat",
-      "looking aside",
-      "off-camera gaze",
-      "slate-blue blanket",
-      "plush cat toy",
-      "dark-wood side table",
-      "bone-china teacup",
-      "black tea",
-      "open hardcover book",
-      "brass bookmark",
-      "metal reading lamp",
-      "silver spoon",
-      "folded linen cloth",
-      "floor-to-ceiling bookshelf",
-      "clothbound spines",
-      "cat figurines",
-      "winter window",
-      "snowy rooftops",
-      "dark drapery",
-      "parquet floor",
-      "warm tungsten light",
-      "cool winter twilight",
-      "rising steam",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "1girl",
+      "solo",
+      "sitting",
+      "bed edge",
+      "holding plush",
+      "cat plush",
+      "looking away",
+      "serene",
+      "composed",
+      "indoor",
+      "bedroom",
+      "apartment",
+      "winter",
+      "night",
+      "bookshelf",
+      "walnut shelf",
+      "hardcover books",
+      "ceramic cup",
+      "slate throw",
+      "linen bed",
+      "minimalist",
+      "tidy",
+      "cool blue",
+      "warm lamp",
+      "quiet",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits calmly along the edge of a neatly made bed draped in a slate-blue woven blanket, gently smoothing the fur of a small plush cat resting on her lap while looking aside toward the floor-to-ceiling bookshelves. On a dark-wood table rest a steaming china teacup, an open hardcover book with a brass bookmark, and a metal lamp. Neat stacks of paperback editions, a small coaster beside a silver spoon, and a folded linen cloth near the shelf add quiet detail. A wide window overlooking snowy rooftops sits left, tall organized bookshelves line the right, and dark parquet shadows fill the back. Soft warm tungsten lamplight contrasts with cool winter twilight outside as thin tea steam curls gently upward, framed from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She sits calmly on a bed draped in a slate-blue blanket, petting a plush cat on her lap while looking aside at the tall bookshelves. A dark-wood table holds a steaming china teacup, an open hardcover book, and a sleek metal lamp. Stacked paperbacks, a coaster with a silver spoon, and a folded linen cloth sit neatly nearby. A snow-lit window fills the left, organized bookshelves line the right, and dark parquet floors fade into the background. Warm tungsten lamplight meets cool winter twilight as steam drifts upward in a slightly elevated wide shot.",
+    "promptProse": "She sits composed along the crisp edge of a neatly made bed, gently stroking a soft plush cat doll in both hands while turning a quiet thoughtful gaze toward towering bookshelves across the room. Far overhead, smooth neutral bedroom walls soak up muted silver light reflecting cold winter stillness outside. Along the right flank, orderly walnut shelves hold neat rows of classic hardcover novels beside a single pale ceramic teacup. Beneath her, smooth slate-gray woven throws rest impeccably across crisp cool bedding without a stray crease. Cool restrained winter blue offsets gentle warm reading-lamp glow in a refined vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits serenely on a tidy bed edge inside a winter apartment bedroom, gently petting a cute plush cat doll while glancing sideways toward a wall of neatly arranged classic books. Smooth plaster walls rise quietly into dim nocturnal shadow high overhead. Orderly walnut bookshelves and a pale ceramic cup line the right side above crisp slate-gray bedding below. Cool winter quiet balances restrained warm room glow in an elegant vertical candid angle with shallow depth of field.",
     "nsfwTokens": [
       "blue dress",
       "silk slip",
@@ -86,37 +88,46 @@
     "nsfwProse": "She wears an unadorned ice-blue bias-cut liquid-silk slip gown with ultra-thin straps gliding smoothly over her bare shoulders and slender silhouette.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.28,
+      0.19,
+      0.06,
       0.87,
-      0.65
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "side table with china teacup and reading lamp",
+        "caption": "tall minimalist matte plaster bedroom walls washed dimly in cool winter night",
         "bbox": [
-          0.46,
-          0.68,
-          0.84,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall bookshelf lined with hardcover books",
+        "caption": "a floor-to-ceiling walnut bookshelf filled neatly with classic hardcover volumes",
         "bbox": [
-          0.06,
+          0.21,
           0.72,
-          0.76,
-          0.98
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "snow-lit window framed by dark drapes",
+        "caption": "a delicate pale ceramic teacup displayed cleanly atop an orderly shelf",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.26
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a neatly smoothed slate-gray woven bed throw resting across crisp linens",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

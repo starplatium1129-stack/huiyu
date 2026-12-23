@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_outpost_balcony_soda_sunset_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1819,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "anis_outpost_balcony_soda_sunset_breeze",
     "title": "阿尼斯 · 前哨基地露台的傍晚汽水",
@@ -17,9 +17,9 @@
     "action": "侧身轻倚金属露台护栏，一手将冰凉汽水罐贴近微热脸颊，含笑望向晚霞浸染的基地建筑群",
     "timeOfDay": "黄昏",
     "lighting": "柔和的金橙色夕阳余晖与基地暖色夜景地灯交织",
-    "camera": "Expansive sunset balcony perspective overlooking glowing skyline towers",
+    "camera": "竖构图平视略偏仰的黄昏人像取景，以护栏与晚霞天空构建纵向层次，浅景深",
     "mood": "惬意温情",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "slice_of_life",
       "character_featured"
@@ -38,71 +38,83 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning on railing",
-      "holding soda can",
-      "against cheek",
-      "gentle smile",
-      "looking aside",
+      "leaning",
+      "balcony railing",
+      "soda can on cheek",
+      "aluminum can",
+      "warm smile",
+      "looking away",
       "off-camera gaze",
-      "metal balcony",
-      "steel railing",
-      "outpost skyline",
-      "futuristic towers",
-      "sunset",
-      "golden hour",
-      "crimson clouds",
-      "twilight violet",
-      "riveted deck",
-      "blinking beacons",
       "evening breeze",
-      "warm rim light",
-      "atmospheric haze",
-      "scifi cityscape",
-      "expansive view",
-      "horizontal framing",
+      "metal terrace",
+      "sunset",
+      "coral clouds",
+      "violet sky",
+      "twilight",
+      "steel beam",
+      "outpost skyline",
+      "dusk haze",
+      "concrete terrace",
+      "drainage channel",
+      "high balcony",
+      "fiery sunset glow",
+      "cool cobalt shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly low angle",
       "shallow depth of field",
-      "restorative mood",
-      "peaceful pause",
-      "vibrant sky",
-      "candid charm"
+      "nostalgic dusk",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "High above the sprawling outpost towers during golden dusk, she leans sideways against the cool brushed steel railing of an open observation balcony. Pressing a frosted soda can playfully against her warm cheek with one hand, she turns a relaxed, gentle smile out toward amber clouds drifting over the metallic horizon. Long crimson rays slice warmly across wind-swept railing cables, riveted deck plates, and distant lit walkways threading between towering steel structures. Tiny aviation beacons blink faintly across the deepening purple sky while cool evening breezes ruffle stray hair strands softly across her shoulder. Expansive dusk light and unhurried camaraderie shape the lofty overlook into a serene, restorative pause at day's end.",
+    "promptProse": "She leans sideways with one elbow resting steadily on the cool steel balcony rail, pressing a chilled soda can gently against her warm cheek while smiling softly outward toward glowing sunset horizons. High overhead, vivid coral and violet clouds drift gracefully across an expansive fading twilight sky. On the left, a sturdy vertical steel support beam catches fiery orange edge highlights while distant blurred outpost silhouettes stretch quietly behind the right rail. Underfoot, brushed concrete terrace flooring carries cool dusk shadows neatly along a narrow metallic drainage channel. Fiery sunset warmth plays directly against deep cobalt twilight shadows in a lively vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans comfortably sideways against a steel railing on an elevated metal balcony overlooking a sprawling outpost skyline at sunset. With one chilled aluminum soda can held playfully against her cheek, she gazes softly across glowing orange clouds spreading over distant futuristic towers. Warm amber light washes cleanly over riveted floor grates, cable rails, and scattered blinking beacon lights fading into twilight violet. Gentle evening breeze carries subtle atmospheric haze between the far layered buildings below. Balanced golden rim light and calm blue shadows capture an easy, refreshing moment of dusk tranquility.",
+    "animaCaption": "Leaning effortlessly sideways against an elevated metal terrace railing, she holds a chilled aluminum soda can softly against her cheek. A warm contented smile lights her face as her gaze drifts off-camera toward the glowing evening skyline. Above sweep vivid coral and violet clouds floating across a fading twilight sky. A sunlit steel support beam frames the left, distant outpost silhouettes soften on the right, and brushed concrete anchors below. Rich amber sunset tones contrast boldly with cool cobalt dusk shade under shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.88,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "brushed steel balcony railing across foreground",
+        "caption": "vivid coral sunset clouds drifting across a fading violet twilight sky",
         "bbox": [
-          0.6,
-          0.04,
-          0.88,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "chilled aluminum soda can held near cheek",
+        "caption": "vertical steel balcony support beam glowing orange along its sunlit chamfer",
         "bbox": [
-          0.34,
-          0.44,
-          0.48,
-          0.54
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "sprawling futuristic outpost skyline under sunset",
+        "caption": "distant blurred outpost skyline silhouettes washed in warm amber dusk haze",
         "bbox": [
-          0.06,
-          0.02,
-          0.58,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "brushed concrete terrace edge bordered by a low metallic drainage channel",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

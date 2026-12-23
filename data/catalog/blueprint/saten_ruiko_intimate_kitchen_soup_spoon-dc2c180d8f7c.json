@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_kitchen_soup_spoon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2040,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "weekend_salopette",
@@ -12,82 +12,92 @@
     "title": "佐天泪子 · 宿舍厨房的试喝热汤",
     "category": "私密温存",
     "description": "黄昏温暖的小公寓厨房，灶台炖锅冒着轻柔热气。她轻倚在傍晚厨房灶台旁举起盛满热汤的木勺，低头轻轻吹散热气微笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "黄昏暖灯下的温馨小公寓厨房",
-    "action": "倚在傍晚小厨房灶台旁举起盛满热汤的木勺，低头轻轻吹散热气微笑",
+    "action": "倚在傍晚小厨房灶台旁举起盛满热汤的木勺，低头轻轻吹散热气微笑。",
     "timeOfDay": "dusk",
     "lighting": "油烟机暖黄小灯与窗外蓝紫黄昏微光交织",
-    "camera": "略高斜侧厨房过道广角，前景调味瓶微虚",
+    "camera": "略高斜侧厨房过道竖屏构图，前景调味瓶微虚。",
     "mood": "烟火温馨、邻家治愈",
-    "promptProse": "She leans comfortably sideways against the tiled counter edge of a compact apartment kitchen, lifting a wooden ladle brimming with steaming golden broth while looking down to blow gently across the surface with a bright smile. An enameled cream cooking pot bubbles softly on the gas burner beside a dark cedar chopping board holding sliced pale scallions. Splashed broth droplets, two small glass spice jars, a slightly damp folded dishcloth, and a ceramic spoon rest crowd the narrow stainless ledge. On the left, a small sliding kitchen window lets cool violet twilight drift across hanging aluminum utensils, while on the right pale tiled walls hold a dish drying rack beside warm recessed overhead light. Cozy amber stove light contrasts naturally against cool evening window tones as billowing steam coils gracefully upward, captured from a slightly elevated candid wide angle.",
+    "promptProse": "She leans comfortably beside the compact kitchen counter, lifting a steaming wooden tasting spoon gently near her lips while blowing softly downward with a happy smile. High above the cozy tiled nook, an under-cabinet bulb spreads warm amber brightness smoothly over clean cream backsplash tiles. Along the middle right side, a simmering stainless steel pot releases curling pale plumes of fragrant warm steam into evening shadow. Lower down near the right corner, tidy glass spice jars gleam gently beside the smooth pale wooden countertop. Warm golden domestic kitchen glow balances cool twilight shadows in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "leaning on kitchen counter",
-      "holding wooden ladle",
-      "blowing on soup",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "kitchen",
+      "apartment",
+      "evening",
+      "dusk",
+      "cooking",
+      "leaning on counter",
+      "wooden spoon",
+      "blowing steam",
+      "hot soup",
+      "smiling",
       "looking down",
-      "gentle smile",
-      "off-camera gaze",
-      "steaming golden broth",
-      "cream enamel pot",
-      "gas stove burner",
-      "rising thick steam",
-      "cedar chopping board",
-      "sliced green scallions",
-      "glass spice jars",
-      "folded dishcloth",
-      "ceramic spoon rest",
-      "hanging metal utensils",
-      "small dusk window",
-      "white kitchen tiles",
-      "dish drying rack",
-      "small apartment kitchen",
-      "amber range hood light",
-      "violet twilight contrast",
-      "lived-in home warmth",
-      "glossy stainless ledge",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "happy",
+      "soup pot",
+      "steam",
+      "spice jars",
+      "cream tiles",
+      "wooden counter",
+      "warm light",
+      "cool shadows",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "cozy",
+      "everyday"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans casually beside the tiled counter of a small kitchen, raising a wooden ladle of steaming soup while blowing gently and smiling downward. A speckled enamel pot simmers softly next to chopped scallions on a cutting board. Tiny spice jars, a folded dishcloth, and a white ceramic spoon rest line the metal edge. On the left, twilight peeks through a compact window past hanging tools, while dish racks and clean tiles warm softly rightward. Golden hood light blends with cool dusk shadows as fragrant steam rises, framed in an elevated candid wide view.",
+    "animaCaption": "She leans relaxed beside a cozy apartment stove at dusk, raising a wooden spoon filled with steaming soup while blowing gently downward with a cheerful smile. Overhead, warm kitchen lighting softens crisp cream backsplash tiles. To the right, curling steam rises off a simmering metal pot beside neat spice jars above the wooden counter below. Cozy amber glow blends naturally with cool evening shadows in a vertical candid angle with shallow depth of field. Rising wisps of warm vapor reinforce the homey, comforting rhythm of an everyday dinner.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
-      0.3,
+      0.19,
+      0.06,
       0.87,
-      0.66
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "cream enameled cooking pot simmering softly with thick billowing golden steam",
+        "caption": "warm under-cabinet kitchen lamp glowing softly above backsplash",
         "bbox": [
-          0.56,
-          0.44,
-          0.86,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden cutting board holding freshly sliced green scallions beside small spice jars",
+        "caption": "simmering stainless steel soup pot releasing curls of steam",
         "bbox": [
-          0.64,
+          0.21,
           0.72,
-          0.88,
-          0.94
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "small kitchen window glowing softly with deep violet evening dusk sky",
+        "caption": "small glass spice jars lined neatly along tiled ledge",
         "bbox": [
-          0.1,
-          0.04,
-          0.56,
-          0.24
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "clean pale wood kitchen countertop catching warm glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

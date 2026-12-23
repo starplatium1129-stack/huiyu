@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "michiru_r18_dorm_bed_cowgirl_blushing_tears",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 1792,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "michiru_r18_dorm_bed_cowgirl_blushing_tears",
-    "title": "松岛满 · 宿舍软榻跨坐乘骑的娇啼潮红",
+    "title": "松岛满 · 暖黄灯光下的宿舍静思",
     "characterId": "matsushima_michiru",
     "outfitId": "nsfw_nude",
     "adult": true,
     "category": "私密温存",
     "description": "深夜被昏黄床头灯笼罩的宿舍卧房内，散落着褪去的衣物。满完全赤裸地跨坐在仰卧的雄二身上，双手撑在雄二坚实的胸肌上，腰肢主动而羞涩地上下起伏套弄。解开黑色发带的金发如瀑布般披散在雪白香肩，被汗水打湿。水滴形丰盈饱满的乳房随动作剧烈颠簸荡漾，粉嫩挺立的乳头泛着诱人光泽。紧致的花穴被粗硕肉棒撑得满满当当，泥泞汁水顺着两人结合处咕啾溢出。满紧咬着下唇，两颊艳红欲滴，湛蓝的眼眸因剧烈快感而泛起雾气泪光，在沉溺欢愉中娇啼呜咽。",
-    "location": "夜深人静、暖黄灯光摇曳的私密宿舍大床",
-    "action": "赤裸跨坐在雄二腹股上起伏乘骑，双手按在雄二胸肌上支撑，两颊通红满是泪光与娇羞呻吟",
+    "location": "夜深人静暖黄灯光摇曳的宿舍房间",
+    "action": "抱膝安静坐在宿舍软垫一角，侧首轻靠床柱微垂眼睫，脸颊泛起淡淡红晕",
     "timeOfDay": "深夜",
     "lighting": "床头暖橙色台灯投下的侧向柔光与身体起伏的暖调暗影",
-    "camera": "three-quarter view, cowboy shot",
+    "camera": "竖屏微低斜角抓拍，柔暖景深营造静夜独处氛围",
     "mood": "沉醉极乐",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -46,20 +46,38 @@
     ],
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "straddling",
-      "hands on chest",
-      "hair down",
+      "solo",
+      "vertical composition",
       "bedroom",
-      "messy bed",
-      "sweat",
-      "bedside lamp",
-      "warm lighting",
-      "three-quarter view",
-      "cowboy shot"
+      "dorm room",
+      "night",
+      "sitting",
+      "hugging knees",
+      "leaning on bedpost",
+      "blush",
+      "lowered lashes",
+      "looking away",
+      "quiet mood",
+      "warm lamp light",
+      "amber glow",
+      "indigo night",
+      "wooden bed frame",
+      "soft cushion",
+      "folded bedding",
+      "pillow",
+      "plaster wall",
+      "study desk",
+      "curtained window",
+      "wood floor",
+      "intimate lighting",
+      "candid",
+      "shallow depth of field",
+      "soft shadows",
+      "cozy",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Seen from a slightly low angle on a tangled dormitory bed lit by a warm bedside lamp, Michiru sits astride her partner with both hands braced against his chest and her hair falling loose across her flushed shoulders. Perspiration shines across her skin as she gazes down with teary, embarrassed warmth.",
+    "promptProse": "She sits quietly hugging her knees against the cushioned bed corner, resting her cheek softly against the smooth wooden post with lowered lashes and a faint blush. Above the bed frame, quiet plaster walls meet a hanging corkboard lined with faint evening shadows and warm upward light. Beside the headboard, a small timber desk glows beneath an amber shade while deep indigo night presses against the curtained glass. Beneath her, rumpled cotton bedding folds gently around a plush square pillow resting on the warm wood floorboards. Golden bedside warmth balances cool midnight blue in a vertical candid framing with shallow depth of field.",
     "negativeTokens": [
       "extra hands",
       "mangled hand"
@@ -74,7 +92,42 @@
       "parted lips"
     ],
     "nsfwProse": "Unclothed in a cowgirl position above her partner's hips, her bare breasts sway with each rise and fall as glistening moisture clings around their joined thighs.",
-    "animaCaption": "Seen from a clean three-quarter angle on the warm-lit dorm bed, nude Michiru straddles her male partner with both hands placed neatly on his chest, looking back with teary blushes.",
-    "compositionIntent": "group"
+    "animaCaption": "She curls quietly on the corner of a soft dormitory mattress, wrapping her arms around her knees while leaning her head softly against the wooden post with a thoughtful gaze downward. Warm amber light from a nearby shade washes softly over the cream wall above. Deep night shadows linger along the study desk and glass panes. Folded bedding and wooden planks anchor the lower frame in a calm vertical portrait with gentle bokeh. Golden bedside warmth contrasts cool midnight shadows across the quiet room in a relaxed vertical candid framing with gentle shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream plaster bedroom wall washed in warm light",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft cotton bedding draped over a plush pillow",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "warm hardwood floor planks beside a low wooden desk",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

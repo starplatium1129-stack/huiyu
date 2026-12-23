@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_beach_sunset_bikini",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1951,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_ichika_beach_sunset_bikini",
     "title": "中野一花 · 落日金滩的温柔晚霞",
@@ -64,30 +64,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "sparkling low-tide surf reflecting blazing coral and amber dusk clouds",
+        "caption": "sparkling low-tide surf reflecting blazing coral",
         "bbox": [
-          0.28,
-          0.56,
-          0.94,
-          0.98
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "smooth glistening wet sand washed lightly with receding sea foam",
         "bbox": [
-          0.64,
-          0.04,
-          0.96,
-          0.64
+          0.61,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "distant silhouette palm trees swaying beneath glowing peach sky",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.34
+          0.22,
+          0.01,
+          0.59,
+          0.26
         ]
       }
     ]

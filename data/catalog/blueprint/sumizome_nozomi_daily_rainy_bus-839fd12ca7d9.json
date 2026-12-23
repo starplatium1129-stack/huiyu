@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_rainy_bus",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1990,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_rainy_bus",
     "title": "墨染希 · 雨停之前慢慢等",
@@ -79,27 +79,27 @@
       {
         "caption": "clear vinyl umbrella leaning against wooden bench frame",
         "bbox": [
-          0.46,
-          0.56,
-          0.92,
-          0.78
+          0.57,
+          0.58,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "illuminated bus schedule panel mounted on left wall",
         "bbox": [
-          0.18,
-          0.03,
-          0.74,
+          0.16,
+          0.01,
+          0.55,
           0.23
         ]
       },
       {
-        "caption": "rain-slicked asphalt road with puddles and misty trees",
+        "caption": "rain-slicked asphalt road with puddles",
         "bbox": [
-          0.22,
-          0.65,
-          0.88,
+          0.16,
+          0.58,
+          0.55,
           0.99
         ]
       }

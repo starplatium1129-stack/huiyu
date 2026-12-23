@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1628,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_06",
     "title": "久远寺有珠 · 茶杯旁的第一声雨",
@@ -81,30 +81,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "porcelain teapot, bone-china cup, and brass sugar dish on embroidered tablecloth",
+        "caption": "porcelain teapot",
         "bbox": [
-          0.54,
-          0.44,
-          0.84,
-          0.78
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall leaded-glass window streaked with raindrops overlooking dark outdoor ivy",
         "bbox": [
-          0.06,
-          0.03,
-          0.68,
-          0.28
+          0.15,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "antique grandfather clock resting against dark mahogany dining room wall",
         "bbox": [
-          0.08,
-          0.72,
+          0.15,
           0.66,
-          0.94
+          0.55,
+          0.99
         ]
       }
     ]

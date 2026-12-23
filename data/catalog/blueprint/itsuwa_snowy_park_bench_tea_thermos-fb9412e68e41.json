@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_snowy_park_bench_tea_thermos",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2294,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "itsuwa_snowy_park_bench_tea_thermos",
     "characterId": "itsuwa",
@@ -78,28 +78,28 @@
       {
         "caption": "stainless steel thermos pouring steaming amber tea",
         "bbox": [
-          0.44,
-          0.38,
-          0.66,
-          0.58
+          0.22,
+          0.01,
+          0.59,
+          0.32
         ]
       },
       {
         "caption": "tall evergreen pine trees heavy with fresh white snow",
         "bbox": [
-          0.02,
-          0.04,
-          0.56,
-          0.36
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
         "caption": "snow-dusted wooden bench stretching across quiet clearing",
         "bbox": [
-          0.58,
-          0.06,
-          0.96,
-          0.94
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

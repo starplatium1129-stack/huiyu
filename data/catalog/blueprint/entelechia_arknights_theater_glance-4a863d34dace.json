@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_theater_glance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3023,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "entelechia_arknights_theater_glance",
     "characterId": "entelechia_arknights",
@@ -16,7 +16,7 @@
     "action": "斜倚丝绒栏杆扶手，单手轻触节目单，侧目望向空旷大厅",
     "timeOfDay": "夜晚",
     "lighting": "水晶吊灯暖金光晕与廊角幽暗酒红阴影形成戏剧性明暗对比",
-    "camera": "微低机位三分之二斜角宽景，浅景深",
+    "camera": "竖幅偏右构图，人物沿右侧丝绒栏杆斜倚，左侧留出金色壁灯与空旷阶梯景深，虚化顶部水晶吊灯与下方红毯纹理",
     "mood": "华美、深沉、散场后的暧昧寂静",
     "sceneTags": [
       "touching collar",
@@ -26,44 +26,42 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "Leaning lightly against the gilded brass rail of a velvet-draped mezzanine balustrade after the final applause, she rests one forearm on the polished wood while looking to the side toward the emptying foyer, her fingers holding a folded paper opera program. Two slender crystal champagne flutes on a small marble side table and a fallen crimson rosebud rest in the foreground. Discarded ticket stubs, crumpled foil candy wrappers, and a faint smudge of dust line the plush carpet edge near her feet. Sweeping grand staircases descend beneath velvet banners to the left, while soaring arched mirrors reflect rows of warm sconces along the corridor on the right. Golden chandelier radiance contrasts sharply against deep burgundy shadows as faint dust motes drift through the warm air, captured in a slightly low-angle three-quarter candid wide shot.",
-    "animaCaption": "She leans against a gilded brass balustrade above a velvet foyer after the show, holding a folded program and looking to the side. Crystal flutes sit on a small marble side table alongside a single crimson rosebud. Dropped ticket stubs and creases on the thick carpet edge lie near her feet. A sweeping grand staircase curves downward to the left, while tall arched mirrors glow with sconces on the right. Warm chandelier light splits deep burgundy shadows as dust motes float in a slightly low wide candid shot.",
+    "promptProse": "She leans gracefully against a plush cushioned railing handrail, lightly bracing a folded paper program against the smooth wooden cap with one hand while her reflective gaze turns sideways across the quiet hall. Overhead glows a soaring gilded chandelier casting warm amber patterns across ornate vaulted frescoes. On the middle left curves a polished brass wall sconce flanking dark paneled mahogany columns, above a decorative brass stanchion anchored solidly beside the marble step edge. Across the bottom runs deep crimson carpeting bordered by cream marble trim. Warm golden hall illumination contrasts dramatically with cool midnight shadows inside recessed arches, captured from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She rests calmly against a cushioned balcony railing, touching a slim folded theater program resting flat beneath her fingertips while glancing sideways across the empty lobby. Above her shines a gilded chandelier beneath vaulted plaster moldings. Along the left side glow brass wall sconces above a sturdy stanchion post along the stair landing. Deep crimson carpeting spans the bottom frame beside cream stone steps. Warm gilded radiance contrasts with cool shadowed corridors in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning against rail",
-      "looking to the side",
-      "profile",
-      "pointy ears",
-      "horns",
-      "gilded balustrade",
-      "opera program",
-      "velvet foyer",
-      "crystal chandelier",
-      "marble side table",
-      "champagne flutes",
-      "crimson rosebud",
-      "ticket stubs",
-      "plush carpet",
-      "grand staircase",
-      "arched mirrors",
-      "wall sconces",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning on railing",
+      "touching program",
+      "paper program",
+      "reflective gaze",
+      "looking sideways",
+      "off-camera gaze",
+      "opera lobby",
+      "gilded chandelier",
+      "vaulted ceiling",
+      "brass wall sconce",
+      "mahogany column",
+      "brass stanchion",
+      "crimson carpet",
+      "marble step",
       "night",
-      "post performance",
-      "empty lobby",
-      "warm gold light",
-      "burgundy shadows",
-      "dramatic contrast",
-      "dust motes",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "warm golden light",
+      "cool arch shadows",
+      "right-weighted frame",
+      "indoors",
+      "quiet aftermath",
+      "elegant mood",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "ornate interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -71,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "small marble side table with two crystal flutes",
+        "caption": "gilded crystal chandelier glowing beneath vaulted lobby ceiling",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "curved brass wall sconce mounted on mahogany paneling",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.12,
-          0.92,
-          0.3
+          0.28
         ]
       },
       {
-        "caption": "ornate crystal chandelier hanging overhead",
+        "caption": "polished brass stanchion anchored beside marble stair edge",
         "bbox": [
-          0.02,
-          0.16,
-          0.24,
-          0.56
+          0.66,
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "tall arched mirror reflecting warm wall sconces",
+        "caption": "deep crimson lobby carpet trimmed with cream marble border",
         "bbox": [
-          0.18,
-          0.72,
-          0.78,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

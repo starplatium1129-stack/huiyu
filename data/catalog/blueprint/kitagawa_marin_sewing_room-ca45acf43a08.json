@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_sewing_room",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 494,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "两人并肩在宽大木质裁缝台旁，她坐在高凳上微红着双颊满眼期待地接过卷尺与素描稿，朝身旁同伴绽开羞涩笑容",
-    "camera": "warm sunlit workshop wide framing across the draped drafting table toward shoji garden light",
+    "action": "坐在宽大原木工作台旁的圆凳上微微前倾，双手轻按桌面上展开的纸样卷轴，脸颊微扬望向斜射窗光浅笑。",
+    "camera": "宽幅侧景温暖构图，阳光穿透木格窗映出温润木纹，与室内冷灰墙角对比，浅景深虚化。",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -16,40 +16,42 @@
     "description": "五条君家里堆满布料的工坊里，身着清凉水手服的海梦张开双臂配合着量尺寸，眼睛里闪烁着狂热的憧憬光芒——「五条君你看你看！这个角色的腰线是不是超赞！能帮我把这套 cos 服做出来的人只有五条君你了，拜托拜托！」",
     "id": "kitagawa_marin_sewing_room",
     "lighting": "传统木格窗透进柔和日光，空气中漂浮着细小金粉与布匹纹理",
-    "location": "午后阳光洒满的传统木质手作工坊，工作台铺满布匹与裁剪纸样",
+    "location": "午后阳光洒满的传统木质手作工坊裁台旁",
     "mood": "心动纯情",
     "negativeTokens": [],
     "outfitId": "sailor_uniform",
-    "promptProse": "Inside a serene traditional craft workshop warmed by crisp afternoon light filtering through paper sliding screens, spacious wooden drafting tables hold neatly folded fabric bolts and hand-drawn paper patterns. Seated brightly on a low wooden stool beside a companion reviewing sketches together, she rests both palms happily near a coiled measuring tape. Soft rosy color warms her cheeks as her sparkling eyes brim with eager admiration and shy anticipation during the creative consultation. Ceramic pin cushions, wooden thread spools, brass shears, and soft sunlit shadows complete the tactile unhurried workspace receding into warm timber depth. The gentle sunlit framing fuses artisanal craft dedication with sparkling youthful affection.",
+    "promptProse": "She sits leaning eagerly forward on a wooden stool beside the broad crafting workbench, flattening a rolled paper drafting sheet steadily with both hands while gazing warmly toward slanted window light. Rich walnut table grain supports neatly organized jars of wooden spools, brass scissors, and chalk blocks scattered across the sunlit surface. Behind her, slatted wooden shelves stacked with neat canvas rolls rise beneath exposed cedar ceiling rafters. Tall garden windows frame soft swaying greenery outside bathed in bright afternoon warmth. Golden dust-filled sunbeams contrast cool shadowed plaster corners in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "traditional craft workshop",
-      "wooden drafting table",
-      "hand-drawn paper patterns",
-      "folded fabric bolts",
-      "coiled measuring tape",
-      "wooden thread spools",
-      "brass craft shears",
-      "pin cushion",
-      "shoji lattice screens",
-      "afternoon sunlight",
-      "cedar pillars",
-      "garden greenery view",
-      "seated on stool",
-      "flushed excited cheeks",
-      "eager sparkling eyes",
-      "in-scene gaze",
-      "shy joyful smile",
-      "creative collaboration",
-      "artisanal warm mood",
-      "tactile paper cloth",
-      "soft window light",
-      "wide workshop framing",
+      "crafting workshop",
+      "wooden workbench",
+      "wooden stool",
+      "seated pose",
+      "leaning forward",
+      "paper drafting sheet",
+      "hands on paper",
+      "off-camera gaze",
+      "looking sideways",
+      "hopeful smile",
+      "sunlit window",
+      "walnut grain",
+      "wooden spools",
+      "brass scissors",
+      "cedar rafters",
+      "garden greenery",
+      "afternoon rays",
+      "warm cool contrast",
+      "cool plaster wall",
+      "cozy studio",
+      "dust motes",
+      "candid framing",
+      "wide shot",
       "shallow depth of field",
-      "detailed sewing tools",
-      "warm wood palette",
-      "gentle shadows",
+      "blurred background",
       "photo background",
-      "affectionate warmth"
+      "soft bokeh",
+      "artisanal texture",
+      "calm craft",
+      "high detail"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -63,11 +65,46 @@
       "angled_composition"
     ],
     "timeOfDay": "午后",
-    "title": "喜多川海梦 · 制衣工坊·裁台前的绯红",
+    "title": "喜多川海梦 · 阳光工坊的木台草图",
     "compositionIntent": "group",
     "characterTokens": [
       "Gojo"
     ],
-    "animaCaption": "She sits eagerly on a wooden stool beside a companion at a spacious craft table inside a sunlit traditional workshop. Flushed brightly with excited anticipation, she looks fondly toward hand-drawn paper sketches resting near a coiled measuring tape and fabric swatches. Soft afternoon daylight streams through shoji lattice screens, highlighting brass shears, wooden thread spools, and neatly folded rolls of cloth. Warm cedar pillars and quiet garden greenery blur serenely behind the peaceful creative workspace. The wide workshop framing blends artisanal warmth, tactile crafting charm, and shy joyful partnership."
+    "animaCaption": "She perches brightly on a tall wooden stool beside the spacious craft table, smoothing down wide drafting paper with both palms as she turns a hopeful smile toward the sunlit window. Warm amber daylight glides across polished timber grain lined with wooden thread spools and tidy measuring rulers. Open shelving stacked with neatly folded textiles fades quietly beneath timber beams in the cozy workshop. Golden afternoon light offsets cool interior shadows inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glass apothecary jar filled with wooden sewing bobbins on the shelf",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a heavy vintage brass pair of shears resting neatly on the oak bench",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "an exposed cedar ceiling beam spanning beneath the sunlit clerestory window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

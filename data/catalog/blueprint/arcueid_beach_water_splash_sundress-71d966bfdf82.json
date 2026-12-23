@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_beach_water_splash_sundress",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1323,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "屈膝蹲坐在清澈浅浪边缘，双手轻掬起跃动水花，迎着海风侧首灿烂大笑",
     "camera": "wide low seaside framing capturing turquoise surf and sunlit white sand",
@@ -78,28 +78,28 @@
       {
         "caption": "sparkling arc of splashed turquoise seawater droplets",
         "bbox": [
-          0.2,
-          0.14,
-          0.64,
-          0.44
+          0.24,
+          0.01,
+          0.6,
+          0.32
         ]
       },
       {
         "caption": "foaming turquoise wave washing across white sand",
         "bbox": [
-          0.64,
-          0,
-          0.98,
-          1
+          0.62,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "distant green headland beneath puffy summer clouds",
         "bbox": [
-          0.1,
-          0.56,
-          0.38,
-          0.98
+          0.24,
+          0.68,
+          0.6,
+          0.99
         ]
       }
     ]

@@ -1,48 +1,99 @@
 {
   "kind": "blueprint",
   "id": "aurora_starlit_whisper_farewell",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2490,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "aurora_starlit_whisper_farewell",
     "characterId": "aurora_shadow",
     "outfitId": "ethereal_violet_nightgown",
-    "title": "奥萝拉 · 星屑消散前的深情一吻",
+    "title": "奥萝拉 · 星屑消散前的温柔告别",
     "category": "魂影留恋",
     "description": "星光弥漫的遗迹虚空中，奥萝拉的身躯泛起晶莹光粒开始缓缓消散。她双手环抱住暗影的脖颈，眼角噙着释怀的浅笑，献上深情而虚幻的告别之吻。",
-    "recommendedSize": "832x1216",
-    "location": "cosmic void filled with drifting starry motes and ancient glowing glyphs",
-    "action": "双手环抱住暗影的脖颈，身躯泛起晶莹光粒缓缓消散，噙着释怀浅笑献上告别之吻",
+    "recommendedSize": "1536x960",
+    "location": "飘浮着星辰微光与古老符文的暗夜虚空",
+    "action": "她与身旁同伴并肩轻倚在一块浮空的深色玄石边缘，一手轻轻搭在同伴肩侧，微微仰起脸庞，目光柔和地望向远处缓缓流散的银白星屑。",
     "timeOfDay": "night",
     "lighting": "soft luminescent stardust glow enveloping the embracing couple",
-    "camera": "close-up",
+    "camera": "宽幅横向远景构图，人物置于画面左侧，右侧铺展旋转的星尘微粒与远方发光石柱，冷暖光辉交错，背景自然柔焦虚化。",
     "mood": "温存与宁静",
-    "promptProse": "In the starry ruins, Aurora's long black hair, violet eyes and gauzy violet gown dissolve into bright particles at the edges. Her arms circle Shadow's neck as he leans in to meet her farewell kiss. He has short black hair visible at his brow and a fitted black cloak over broad shoulders; his outline stays solid against the drifting stardust.",
+    "promptProse": "She rests beside a quiet companion on the flat lip of a floating obsidian slab, curving one arm gently around their shoulder while she tilts her face away toward a drifting ribbon of pale starlight with a serene farewell smile. Translucent silver motes lift steadily from the carved stone rim and curl upward into the deep indigo expanse like weightless embers. Farther across the cosmic void, weathered rune-etched monoliths hang suspended in concentric arcs above faint sapphire nebulae. Fine crystalline dust drifts across the middle layer, catching delicate gleams along each floating rock edge. Warm golden dust sparks contrast sharply against frigid midnight blues in candid wide framing with a shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "couple",
-      "hugging",
-      "arms around neck",
-      "kissing",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated together",
+      "leaning on shoulder",
       "gentle smile",
-      "dissolving",
-      "light particles",
-      "starry sky",
-      "starlight",
-      "rim light",
+      "looking away",
+      "side profile",
+      "floating rock",
+      "obsidian ledge",
+      "drifting stardust",
+      "glowing particles",
+      "ancient monolith",
+      "cosmic void",
+      "deep indigo sky",
+      "nebula clouds",
       "night",
-      "close-up",
-      "three-quarter view"
+      "ethereal atmosphere",
+      "warm sparks",
+      "cool blue lighting",
+      "rim light",
+      "dramatic contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "cinematic haze",
+      "soft glow",
+      "detailed stone texture"
     ],
     "negativeTokens": [],
-    "animaCaption": "Arms looped around Shadow's dark-cloaked neck, she leans into a tender farewell kiss as her hair and violet gown dissolve into drifting stardust. Pale starlight catches his profile and her serene smile.",
+    "animaCaption": "In a wide horizontal scene, she sits close beside a companion along the edge of a drifting obsidian ledge, resting a hand gently over their shoulder as she gazes peacefully toward swirling silver motes off to the side. Luminous stardust rises around the carved stone slab, fading gracefully into a vast indigo void filled with distant floating monoliths. Layers of faint sapphire nebula clouds and suspended rock fragments give deep atmospheric scale beyond the pair. Warm champagne sparks balance the cool deep-blue darkness, captured with candid framing, delicate rim light, and a softly blurred background.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall weathered monolith carved with faint pale glyphs floating mid-air",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "cluster of drifting crystalline rock fragments over misty starlight",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing sapphire nebula band arching across the upper void",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

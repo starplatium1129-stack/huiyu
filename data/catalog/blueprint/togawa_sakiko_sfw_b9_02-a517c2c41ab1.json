@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1749,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_02",
     "title": "丰川祥子 · 唱片店试听角的午后和声",
@@ -16,7 +16,7 @@
     "action": "微倾坐在木架旁的黑色皮面高脚凳上，一手轻按复古监听耳机，另一手轻搭膝侧随着节拍停顿浅笑",
     "timeOfDay": "afternoon",
     "lighting": "柔和午后日光透过高耸玻璃橱窗洒落在整齐排列的黑胶封套上",
-    "camera": "越过黑胶唱片货架一角的斜侧构图，凸显典雅音乐氛围",
+    "camera": "竖屏略低斜拍抓拍，黑胶唱片架与暖木营造典雅音乐氛围",
     "mood": "沉浸愉悦、优雅怀旧",
     "sceneTags": [
       "record_store",
@@ -32,35 +32,36 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "She perches on a round padded stool tucked into a wooden listening corner inside a record shop, lightly pressing wired headphones while resting her other hand on the shelf edge, gazing off-camera with a gentle smile. A sleek turntable console, a glossy black vinyl cover leaning upright, and a coiled audio cable define the foreground. Shop clutter includes handwritten genre divider cards, tiny price stickers on plastic wraps, and a brass desk bell beside a wooden rack. To the left tower shelves crammed with classical records, to the right stretches a sunlit window revealing street trees, and behind her hang monochrome concert posters. Warm afternoon sunlight cuts deep walnut shadows as dust motes float above the spinning platter, framed from a candid over-the-shelf diagonal angle.",
+    "promptProse": "She leans slightly forward upon the tall black leather barstool beside wooden shelves, pressing one hand gently against vintage studio headphones while pausing with a subtle delicate smile toward quiet record sleeves. Overhead, warm track lights highlight honey-toned cedar shelving framing hanging vintage album artwork across cozy afternoon warmth. To the left, neatly stacked vinyl record crates rest smoothly beside a gleaming silver turntable spinning calmly under soft amber lamp dust. Below her stool frame, dark scuffed hardwood floorboards gather long warm sun streaks pouring past quiet shopfront panes. Warm honeyed wood tones balance crisp afternoon daylight in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "perching on stool",
-      "holding headphones",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "record shop",
+      "music store",
+      "afternoon",
+      "sitting",
+      "leather stool",
+      "headphones",
+      "touching headphones",
       "gentle smile",
-      "vintage record shop",
-      "listening corner",
-      "turntable console",
-      "spinning vinyl record",
-      "glossy vinyl cover",
-      "coiled audio cable",
-      "genre divider cards",
-      "brass desk bell",
-      "walnut wood shelves",
-      "classical records",
-      "sunlit shop window",
-      "leafy street trees",
-      "monochrome posters",
-      "afternoon sunlight",
-      "deep wood shadows",
-      "floating dust motes",
-      "immersed serene mood",
-      "nostalgic music vibe",
-      "over-the-shelf angle",
-      "diagonal framing",
-      "candid composition",
-      "depth of field",
-      "warm interior",
+      "looking away",
+      "vinyl records",
+      "wooden shelves",
+      "turntable",
+      "record crates",
+      "track lighting",
+      "cedar wood",
+      "hardwood floor",
+      "sun streaks",
+      "warm honey light",
+      "vintage",
+      "nostalgic",
+      "cozy",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
@@ -71,7 +72,7 @@
       "2girls",
       "1boy"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -79,40 +80,49 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She perches on a padded stool in a wooden record shop listening corner, pressing studio headphones lightly while smiling off-camera at the music. A turntable console, vinyl cover, and coiled cable anchor the foreground. Handwritten divider cards, tiny price stickers, and a brass bell add shop clutter. Classical vinyl shelves tower left, a sunlit window showing trees opens right, and monochrome posters hang behind. Afternoon sun cuts deep walnut shadows as dust drifts above the platter, shot from an over-the-shelf angle.",
+    "animaCaption": "She sits comfortably on a sleek black leather stool beside towering record shelves, holding one ear cup lightly while smiling peacefully toward warm wooden music booths. Warm spotlights brighten hanging vintage vinyl art softly overhead. Along the left edge, rows of vinyl records line wooden crates next to a spinning silver turntable. Polished dark wood flooring anchors this nostalgic vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "turntable console with spinning vinyl record",
+        "caption": "warm track lights illuminating hanging vintage album sleeves",
         "bbox": [
-          0.58,
-          0.56,
-          0.92,
-          0.9
-        ]
-      },
-      {
-        "caption": "walnut shelves packed with vintage vinyl records",
-        "bbox": [
-          0.06,
+          0.01,
           0.03,
-          0.8,
-          0.26
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sunlit shop window overlooking street trees",
+        "caption": "neatly stacked wooden crates packed with vinyl records",
         "bbox": [
-          0.08,
-          0.72,
-          0.6,
-          0.96
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "gleaming silver turntable resting quietly on warm cedar shelf",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "scuffed dark hardwood floorboards warmed by afternoon sun streaks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

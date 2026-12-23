@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_morning_jog",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 324,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hatsune_miku_morning_jog",
     "title": "初音未来 · 清晨滨海步道慢跑歇息",
@@ -78,7 +78,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "matte sports water bottle and earbud case on damp cedar railing",
+        "caption": "matte sports water bottle",
         "bbox": [
           0.54,
           0.66,
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "curving boardwalk and grassy dunes fading into mist on the left",
+        "caption": "curving boardwalk on the left",
         "bbox": [
           0.16,
           0.02,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "glittering sunrise ocean horizon and low peach morning clouds",
+        "caption": "glittering sunrise ocean horizon",
         "bbox": [
           0.14,
           0.64,

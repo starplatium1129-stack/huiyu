@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1469,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "安静地斜倚在露天硫磺温泉边缘的木质护栏旁，双手轻搭在温热的石阶与水面之间，微红脸颊望向被晚霞映照的升腾水汽。",
+    "action": "安静地斜倚在露天硫磺温泉边缘的木质护栏旁，双手轻搭在温热的石阶与水面之间，微红脸颊望向被晚霞映照的升腾水汽",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略低斜侧构图，借由湿润木栏与前景水纹营造柔和梦幻的黄昏层次。",
+    "camera": "竖屏略低斜侧视角，借湿润木栏与水纹营造梦幻黄昏层次",
     "category": "水光湿身",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -29,39 +29,40 @@
       "nipples"
     ],
     "outfitId": "green_striped_stockings",
-    "promptProse": "She rests leaning her back against the smooth weathered wooden balustrade of a natural outdoor sulfur hot spring at dusk, trailing one hand through warm milky water while gazing off-camera toward golden mist drifting across the basin. Along the flat wet stone coping sit a small cypress bath bucket, a delicate ceramic dish holding floating petals, and a carved wooden comb resting on dry rock. rustic details enrich the twilight bath, including glistening droplets across dark timber, fallen amber leaves stuck near the edge, mossy cracks between boulders, and steady plumes of fragrant vapor. Left, towering cedar trees darken into deep indigo, right, warm paper lanterns flicker along a wooden wall, and behind, jagged village rooftops fade beneath peach-pink sunset clouds. Radiant dusk gold contrasts with cool violet steam shadows, in a candid low angled perspective.",
+    "promptProse": "She leans softly against a smooth damp cypress rail bordering the open-air bath, resting her hands lightly between warm stone steps and water while looking dreamily toward sunlit clouds rising in steam. Far overhead, dusk skies wash across coral and peach clouds resting gently above shadowed mountain pine silhouettes. Along the left side, sturdy dark timber posts glisten smoothly with moisture above opaque steaming mineral waters tucked by rough boulders. Below her, rounded glistening river stones show softly beneath pale ripples shimmering faintly with rose evening light. Warm sunset coral melts gently into cool mountain mist in a soothing vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sulfur hot spring",
+      "1girl",
+      "solo",
+      "leaning",
+      "looking away",
+      "blushing",
+      "serene",
+      "dreamy",
+      "outdoor",
+      "hot spring",
+      "onsen",
       "dusk",
-      "wooden balustrade",
-      "leaning pose",
-      "off-camera gaze",
-      "looking at mist",
-      "trailing hand",
-      "milky warm water",
-      "rising steam",
-      "cypress bucket",
-      "ceramic dish",
-      "wooden comb",
-      "wet stone coping",
-      "fallen amber leaves",
-      "mossy boulders",
-      "cedar trees",
-      "paper lanterns",
-      "peach sunset clouds",
-      "village rooftops",
-      "dusk gold light",
-      "violet shadows",
-      "rustic bathhouse",
-      "peaceful warmth",
-      "candid low angle",
-      "angled framing",
-      "atmospheric haze",
-      "natural clutter",
-      "gentle mood",
-      "soft glow"
+      "sunset",
+      "steam",
+      "vapor",
+      "cypress railing",
+      "wooden rail",
+      "coral clouds",
+      "pine ridge",
+      "mountain view",
+      "mineral water",
+      "river stones",
+      "ripples",
+      "warm sunset",
+      "cool mist",
+      "tranquil",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -78,39 +79,48 @@
     ],
     "timeOfDay": "黄昏",
     "title": "甘露寺蜜璃 · 黄昏硫磺温泉的木栏微汽",
-    "animaCaption": "She leans against a weathered wooden balustrade inside a natural sulfur hot spring at dusk, trailing one hand in milky water while gazing off-camera at golden mist. A cypress bucket, ceramic petal dish, and wooden comb rest on flat stone. Water droplets, fallen amber leaves, and mossy cracks detail the edge. Dark cedars frame the left, glowing lanterns line a wall on the right, and village rooftops fade under peach clouds behind her. Dusk gold meets violet steam shadows in a candid angled shot.",
+    "animaCaption": "She rests softly leaning by the weathered wooden railing of an outdoor mountain hot spring at dusk, keeping her hands relaxed near warm stones as she gazes up toward rosy drifting steam. Coral twilight clouds drift across pine ridges overhead. Damp timber rails line the left flank above steaming mineral pools and submerged river stones below. Warm sunset peach tones blend smoothly with cool alpine twilight in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.7
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "small cypress bath bucket and wooden comb on wet stone",
+        "caption": "drifting clouds glowing coral orange above silhouetted pine ridges",
         "bbox": [
-          0.6,
-          0.68,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark damp cypress railing posts gleaming faintly in dusk vapor",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "steaming pale mineral hot spring water pooling against rough rock",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.9
+          0.28
         ]
       },
       {
-        "caption": "glowing paper lantern mounted along dark weathered wood wall",
+        "caption": "smooth glistening river stones immersed beneath swirling dusk ripples",
         "bbox": [
-          0.12,
-          0.72,
-          0.44,
-          0.94
-        ]
-      },
-      {
-        "caption": "fallen amber leaves clinging to mossy hot spring boulder",
-        "bbox": [
-          0.72,
-          0.08,
-          0.92,
-          0.3
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

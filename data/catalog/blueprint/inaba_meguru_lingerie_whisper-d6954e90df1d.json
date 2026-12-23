@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3394,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "inaba_meguru_lingerie_whisper",
     "characterId": "inaba_meguru",
     "title": "因幡巡 · 梳妆台前的睡前小懊恼",
     "category": "私密内衣",
-    "action": "坐在梳妆台前的小圆凳上，刚梳理完毕略显凌乱的发梢，泛红着脸双手轻捂发顶，羞恼地望向镜面边缘的柔和灯影。",
+    "action": "坐在梳妆台前的小圆凳上，刚梳理完毕略显凌乱的发梢，泛红着脸双手轻捂发顶，羞恼地望向镜面边缘的柔和灯影",
     "location": "温馨整洁的单身公寓梳妆台前小圆凳上",
     "timeOfDay": "睡前",
     "lighting": "梳妆镜带柔光灯泡的粉白补光，照亮樱花粉镂空绑带蕾丝睡衣与通红的耳尖",
-    "camera": "playful horizontal framing past the glowing bedroom vanity mirror and scattered cosmetic trays",
+    "camera": "竖构图侧面微俯拍视角，上方带出梳妆镜暖光灯泡，下方呈现木质桌面与圆凳坐垫",
     "mood": "真实羞赧、秘密共享、彻底卸下辣妹包袱的纯情悸动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "公寓房间私密而紧张的夜晚。平日里以时髦、完美辣妹形象示人的因幡巡，此刻刚洗完脸，换上一套樱花粉色的镂空系带细蕾丝睡衣。她坐在镜子前，刚刚取下支撑平日丰盈发量的金发假发片，露出了有些发翘凌乱的本色头发。没想到你突然开门递毛巾，她瞬间羞得满面通红，两只小手死死捂住自己的头顶，眼角含泪娇嗔地跺脚——「呀啊啊啊！秀一！笨蛋！不准看！绝对不准看啦！……在女孩子摘掉假发片和美瞳的瞬间冲进来什么的……简直太犯规了！快把眼睛闭上啦！」",
     "outfitId": "pink_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,61 +37,74 @@
       "flustered_romance"
     ],
     "promptTokens": [
-      "tidy apartment bedroom",
-      "photo background",
-      "warm vanity bulb lighting",
-      "seated on small round stool",
-      "hands covering tousled hair",
-      "sheepish rosy blush",
-      "flustered candid expression",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "seated",
+      "vanity stool",
+      "hands on head",
+      "messy hair",
+      "soft blush",
+      "flustered expression",
       "off-camera gaze",
-      "gazing past mirror rim",
-      "bright framed vanity mirror",
-      "neat glass skincare bottles",
-      "wooden grooming comb",
-      "small plush vanity tray",
-      "clean laminate desk top",
-      "soft amber bulb glow",
-      "gentle bedtime shadows",
-      "cute candid vulnerability",
-      "cozy private atmosphere",
-      "playful horizontal framing",
+      "side glance",
+      "wooden vanity",
+      "round light bulbs",
+      "wooden hairbrush",
+      "ceramic tray",
+      "oak tabletop",
+      "cozy apartment",
+      "warm amber glow",
+      "cool night shadow",
+      "warm-cool contrast",
+      "bedtime mood",
       "shallow depth of field",
-      "tactile soft hair",
-      "clean modern room details",
-      "warm golden evening palette",
-      "endearing everyday charm",
-      "peaceful late-night mood",
-      "lively shy posture"
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "quiet evening",
+      "detailed wood",
+      "playful expression"
     ],
     "negativeTokens": [],
-    "promptProse": "She perches sheepishly on a small cushioned round stool before a warmly lit vanity mirror inside her tidy apartment bedroom before sleep. Both hands lift hurriedly to cover her slightly tousled natural hair just moments after finishing her late-night grooming routine. Bright rosy embarrassment warms her cheeks as her flustered eyes glance sideways off-camera toward soft reflections along the mirror rim. Neat skincare bottles, a wooden comb, and a small plush tray populate the clean laminate tabletop under cheerful warm bulb glow. Gentle evening shadows soften the snug private room, capturing adorable candid vulnerability and cozy bedtime warmth.",
-    "animaCaption": "She sits shyly on a compact round stool at her glowing bedroom vanity desk late at night. Raising both palms playfully to hide slightly messy natural hair, she curls inward with cute flustered energy. Warm rosy blush spreads over her cheeks while her sparkling eyes dart off-camera past the bright framed mirror edge. Small glass skincare jars, a tidy brush tray, and a folded face cloth rest cleanly along the desk surface. Cheerful amber mirror bulbs illuminate the snug apartment corner, turning candid bedtime shyness into sweet everyday charm.",
+    "promptProse": "Sitting lightly on a round cushioned vanity stool, she lifts both hands carefully to pat down her ruffled hair while blushing softly and glancing sideways off-camera toward warm mirror glow. Above her, a neat wooden vanity mirror frame glows with frosted rounded amber light bulbs across the upper wall. To either side, cozy apartment wallpaper and hanging linen folds soften out of focus in quiet evening stillness. Below her, a smooth pale oak tabletop supports a wooden paddle hairbrush resting flat beside a small ceramic tray. Warm vanity bulb illumination contrasts gently with cool blue night shadows lingering across the room behind her in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "In a warm vertical frame, she perches on a round stool with both hands resting playfully atop her messy hair, cheeks softly flushed as she glances off-camera toward the mirror edge. Overhead, frosted round vanity bulbs emit soft golden light around a wooden mirror frame. Below rest a pale oak vanity tabletop, a wooden hairbrush, and a small ceramic dish. Warm amber bulb glow contrasts with cool evening shadows under shallow depth of field. Gentle indoor bokeh and smooth wood reflections complete the candid bedtime atmosphere.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing framed vanity mirror",
+        "caption": "wooden vanity mirror top edge lined with frosted light bulbs",
         "bbox": [
+          0.01,
           0.04,
-          0.04,
-          0.78,
-          0.38
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "skincare bottles and tray",
+        "caption": "wooden paddle hairbrush resting flat on oak tabletop",
         "bbox": [
-          0.62,
-          0.08,
-          0.9,
-          0.42
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small glazed ceramic dish resting beside brush handle",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

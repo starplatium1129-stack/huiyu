@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3410,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "aozaki_aoko_swimsuit_allure",
     "characterId": "aozaki_aoko",
@@ -83,28 +83,28 @@
       {
         "caption": "weathered wooden court post supporting her perched posture",
         "bbox": [
-          0.6,
-          0.28,
-          0.98,
-          0.6
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "stretched beach volleyball net crossing the sunlit sky",
         "bbox": [
-          0.12,
-          0.02,
-          0.48,
-          0.84
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       },
       {
         "caption": "frosted plastic sports drink bottle tilted toward her lips",
         "bbox": [
-          0.24,
-          0.42,
-          0.44,
-          0.56
+          0.18,
+          0.68,
+          0.56,
+          0.99
         ]
       }
     ]

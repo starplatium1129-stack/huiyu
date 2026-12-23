@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_rooftop_sing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 860,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在天台木质长椅边缘，指尖轻点乐谱边缘，低头轻轻哼唱旋律并沐浴黄昏暖风。",
     "adult": false,
@@ -83,7 +83,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "portable music player with earphones and water bottle on bench",
+        "caption": "portable music player with earphones",
         "bbox": [
           0.58,
           0.56,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_theatre_dressing_room_press",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 19,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "furina_r18_theatre_dressing_room_press",
     "title": "芙宁娜 · 化妆镜前软凳独处",
@@ -15,7 +15,7 @@
     "action": "反向坐在天鹅绒软凳上双手交叠搭着椅背，微微歪头望向梳妆台侧边发光的灯泡与花瓶",
     "timeOfDay": "深夜",
     "lighting": "镜框周围一圈暖黄钨丝灯泡散发柔亮辉光，与房间角落深蓝阴影形成戏剧对比",
-    "camera": "斜侧低广角抓拍，借镜面反射与台面道具拉开纵深层次",
+    "camera": "竖构图镜侧平视中近景，浅景深虚化一排化妆灯泡与后台阴影，保留垂直立体构图",
     "mood": "惬意、松弛、余韵悠长",
     "sceneTags": [
       "theatre",
@@ -29,36 +29,38 @@
       "looking_back",
       "depth_of_field"
     ],
-    "promptProse": "She sits backwards on a cushioned velvet stool in front of an illuminated vanity, folding her forearms across the curved wooden backrest while glancing sideways at a vase of pale flowers on the counter. A bulb-lined gilded mirror, scattered cosmetic brushes, and small glass perfume bottles anchor the midground. A crumpled script page, an unfinished porcelain teacup, and a stray wooden hairpin clutter the polished marble tabletop. Heavy crimson stage curtains hang gathered on the left, a brass floor lamp illuminates wooden paneling on the right, and dimly lit shelving recedes into the background. Warm tungsten mirror bulbs contrast vividly with deep cool blue shadows in the far room as fine dust drifts through the light cones, framed in a slightly low three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits backwards on the padded velvet stool, folding both arms neatly across the curved chair backrest while tilting her head curiously toward a row of glowing vanity bulbs off to the side. Above her, round frosted mirror bulbs emit a bright golden strip along the dark lacquered wood wall paneling. On the bottom left, a crystal vase filled with fresh white lilies sits solidly on the polished marble countertop. On the bottom right, a cut-glass perfume atomizer rests beside an open velvet ring tray in soft lamplight. Warm theatrical bulb light plays against cool shadowed backstage corners from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting backwards on stool",
-      "arms on backrest",
-      "looking sideways",
-      "relaxed posture",
+      "1girl",
+      "solo",
+      "sitting",
       "velvet stool",
-      "gilded vanity mirror",
-      "vanity light bulbs",
-      "marble tabletop",
-      "cosmetic brushes",
-      "glass perfume bottles",
-      "flower vase",
-      "crumpled script pages",
-      "porcelain teacup",
-      "wooden hairpin",
-      "crimson curtains",
-      "brass floor lamp",
-      "wooden wall paneling",
-      "backstage shelves",
-      "dressing room interior",
-      "tungsten glow",
-      "cool blue shadows",
-      "warm and cool contrast",
-      "floating dust",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "theatrical atmosphere"
+      "folded arms",
+      "head tilt",
+      "looking away",
+      "side glance",
+      "late night",
+      "backstage",
+      "dressing room",
+      "vanity bulbs",
+      "frosted glass",
+      "dark paneling",
+      "marble counter",
+      "crystal vase",
+      "white lilies",
+      "perfume bottle",
+      "soft glow",
+      "warm tungsten",
+      "cool shadows",
+      "intimate room",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic tone",
+      "fine grain",
+      "quiet mood"
     ],
     "negativeTokens": [
       "mirror",
@@ -67,7 +69,7 @@
       "clone",
       "duplicate"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -79,40 +81,40 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She sits backwards on a plush velvet stool at a lit vanity, resting her arms over the backrest while looking sideways toward a flower vase. A gilded bulb-lit mirror, loose brushes, and glass perfume bottles line the polished marble counter. A wrinkled script, a half-empty teacup, and a wooden hairpin rest casually beside the mirror frame. Crimson curtains gather on the left, a brass floor lamp glows on the right, and dark wooden shelves fade behind. Warm vanity bulbs contrast against deep blue backstage shadows as dust drifts gently, captured in a low three-quarter candid wide shot.",
+    "animaCaption": "A candid vertical composition shows her perched backwards on a velvet stool, arms folded calmly across the curved backrest as she tilts her head toward glowing vanity lights nearby. A horizontal line of frosted round mirror bulbs illuminates the dark lacquered upper wall. At the bottom edge, a crystal vase of white lilies stands on the left while a cut-glass atomizer rests cleanly on the right marble counter. Warm tungsten glow meets cool backstage shadows, framed with a vertical candid angle and softly blurred background.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "gilded vanity mirror with glowing bulbs and marble counter",
+        "caption": "row of glowing frosted vanity mirror bulbs",
         "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.8,
-          0.34
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glass perfume bottles and porcelain teacup on vanity edge",
+        "caption": "crystal vase holding fresh white lilies",
         "bbox": [
-          0.54,
-          0.24,
-          0.86,
-          0.46
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "brass floor lamp beside gathered crimson curtain",
+        "caption": "cut glass perfume atomizer on marble",
         "bbox": [
-          0.14,
-          0.76,
-          0.9,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

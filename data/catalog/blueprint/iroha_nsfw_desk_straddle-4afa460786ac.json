@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "iroha_nsfw_desk_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 365,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:26:10.837824800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "iroha_nsfw_desk_straddle",
-    "title": "一色彩羽 · 成年同事会室桌上的小恶魔诱惑",
+    "title": "一色彩羽 · 暮色会议室桌畔的浅笑",
     "category": "主控骑乘",
     "characterId": "isshiki_iroha",
     "description": "门锁咔哒一声合上。彩羽跳上会议桌，顺势跨坐在你的大腿上，总武高制服裙被撩到大腿根部。她伸出食指抵在你的嘴唇上，小恶魔般的浅笑在潮红的脸颊上绽放——「前辈要是露出这种可怜巴巴的眼神……就算被你欺负一下，我也只能负起责任了呢♪」",
-    "location": "成年同事会办公室·熄灯后",
-    "action": "跨坐在画外同行者腿上，靠近会议桌边缘，一根手指轻抵对方唇边，露出小恶魔般的浅笑。",
+    "location": "熄灯后的宽敞会议室长桌旁",
+    "action": "侧坐在光滑会议桌边沿，一手轻撑桌面稳住重心，另一手托着下巴偏首望向窗外暮色",
     "timeOfDay": "黄昏入夜",
     "lighting": "窗边最后的琥珀色暮光，桌下与办公室深处渐暗",
-    "camera": "low angle, pov, cowboy shot",
+    "camera": "平视偏低宽画幅取景，玻璃倒影虚化，浅景深",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -27,26 +27,44 @@
       "smile",
       "cowboy_shot"
     ],
-    "promptProse": "Behind the locked door of the council office at dusk, Iroha perches at the edge of the conference table and straddles her partner's lap with her navy blazer opened over her bare breasts and her pleated skirt hiked high above her black thighhighs. Leaning down with a mischievous, flushed smirk, she presses one slender index finger lightly against his lips as dying amber sunset light fades across the dark office.",
+    "promptProse": "She sits sideways along the polished rim of a long walnut conference table, bracing one palm firmly on the timber surface while resting her chin lightly on her opposite fingers. Aligned leather swivel chairs, glass carafes, and neatly stacked agenda pads recede along the darkened tabletop. Matte aluminum window mullions frame sweeping indigo dusk across silent adjacent high-rise terraces. Warm amber hallway light spills quietly through the frosted glass door gap, catching the subtle sheen along the desk edge. Cozy dusk amber blends against sleek slate-blue evening light in a candid wide horizontal shot with shallow depth of field.",
     "nsfwProse": "Her navy blazer hangs open over her bare breasts while her pleated school skirt is hiked up to her hips above sheer black thighhighs as she straddles her partner's lap beside the conference table.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "pov",
-      "straddling",
-      "leaning forward",
-      "finger to another's lips",
-      "smirk",
-      "blush",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "on table edge",
+      "hand on chin",
+      "hand on table",
+      "looking away",
+      "playful smile",
+      "side angle",
       "conference table",
-      "office",
-      "sunset",
-      "from below",
-      "cowboy shot"
+      "walnut wood",
+      "swivel chair",
+      "glass carafe",
+      "paper pad",
+      "frosted door",
+      "window mullions",
+      "meeting room",
+      "dusk light",
+      "twilight skyline",
+      "hallway glow",
+      "warm amber",
+      "slate blue",
+      "warm cool contrast",
+      "quiet interior",
+      "cinematic",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -67,7 +85,42 @@
       "cowgirl position",
       "sex"
     ],
-    "animaCaption": "Straddling her partner's lap by the locked office conference table with her navy blazer open over her bare breasts and pleated skirt lifted above black thighhighs, Iroha leans close and presses one finger to his lips with a teasing smirk. Fading amber dusk light edges the quiet room.",
-    "compositionIntent": "group"
+    "animaCaption": "Seated neatly along the smooth corner of a walnut conference table, she braces one hand on the wood and rests her chin thoughtfully on the other while gazing toward the dusky windows. Empty swivel chairs and neat glass water carafes line the quiet meeting room beneath soft ceiling shadows. Deep twilight blue pours through wide window panes while warm corridor light brushes the tabletop grain. Amber interior highlights contrast with cool evening tones in a wide horizontal photograph with gentle background blur.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass water carafe",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "empty swivel chair",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "frosted glass door",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

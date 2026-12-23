@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_r18_ruined_sanctuary_doggystyle_thrust",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1119,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yorha_2b_r18_ruined_sanctuary_doggystyle_thrust",
-    "title": "2B · 废墟微光·晨曦断壁与过膝高跟长靴",
+    "title": "2B · 废墟微光与纯白花海的晨曦",
     "category": "私密写真",
     "characterId": "yorha_2b",
     "outfitId": "combat_boots_blindfold",
@@ -17,13 +17,13 @@
       "sensual_solo"
     ],
     "description": "清晨的废墟都市顶层断壁之上，晨曦的丁达尔金色圣光穿透巨大的钢筋混凝土裂隙，空气中浮动着微尘，纯白的花朵在青苔间悄然绽放。决战之后，2B 卸下了破损沉重的黑金色哥特战裙，瓷器般雪白发光的无瑕身躯在日光下毫无保留地展露。她没有解下战斗眼罩，脚下依然穿着那双笔直挺括的黑色过膝高跟皮革战靴，靴跟稳稳踩在碎石之间。长剑「白之契约」斜插在身旁的残垣中，微风轻抚着她银白色的短发，将唇下那一颗清冷魅惑的美人痣映衬得格外动人。她端坐在断壁边缘，单腿微屈，手扶剑柄回眸，冷硬的战斗兵器与极致柔韧温热的女性躯体在此刻形成了近乎神迹的末日诗意。",
-    "location": "废墟都市高层混凝土断壁残垣，纯白花海边",
-    "action": "赤裸端坐断壁边缘，过膝高跟皮靴踩在碎石，手扶长剑回眸，晨光勾勒纯白身姿与标志性眼罩",
+    "location": "清晨废墟都市高层断壁与纯白花海边",
+    "action": "安静端坐在低矮混凝土断壁边缘，一手轻扶身旁长剑剑柄，回眸静望沐浴晨光的远方。",
     "timeOfDay": "清晨",
     "lighting": "early morning volumetric sunlight, golden god rays filtering through concrete ruins, soft rim light",
-    "camera": "from side, from below, full body",
+    "camera": "竖幅居中构图，上方破败穹顶与下方纯白野花呼应，浅景深虚化背景。",
     "mood": "神圣肃穆、孤独空灵、末日诗意与致命肉感",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -46,21 +46,38 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "Seen in low side profile atop a shattered concrete parapet overlooking a ruined city at dawn, 2B perches with one knee drawn up and one palm resting on the hilt of her planted katana. Golden sunbeams cut through dust motes onto white Lunar Tears blooming in the moss.",
+    "promptProse": "She sits composedly on the flat edge of a ruined concrete wall, resting one palm smoothly beside her hip while steadying the dark hilt of a resting blade beside her knee, turning her calm gaze off to the side. High above, fractured brutalist concrete arches frame crisp pale-gold dawn sky drifting over silent overgrown ruins. Lower left reveals a gentle cluster of delicate white blossoms swaying quietly among mossy gray rubble. Lower right features weathered pale stone fragments beside the clean dark metallic tip of a grounded blade. Soft golden dawn rim light balances cool slate concrete shadows in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "bent knee",
-      "hand on katana",
-      "katana",
-      "looking back",
-      "ruins",
       "concrete ledge",
-      "white flowers",
+      "hand on blade",
+      "calm expression",
+      "looking back",
+      "looking away",
+      "off-camera gaze",
       "dawn",
-      "sunbeams",
-      "from side",
-      "from below",
-      "full body"
+      "ruined city",
+      "concrete arch",
+      "overgrown ruin",
+      "white flowers",
+      "rubble",
+      "blade",
+      "moss",
+      "morning mist",
+      "quiet sanctuary",
+      "warm dawn glow",
+      "cool slate shadow",
+      "warm cool contrast",
+      "serene",
+      "poetic",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -73,7 +90,42 @@
       "bare thighs"
     ],
     "nsfwProse": "Completely unclothed apart from her black blindfold and polished black over-knee high-heeled leather boots, her smooth porcelain figure catches the warm morning light.",
-    "animaCaption": "Sitting completely nude save for her black combat blindfold and over-knee high-heeled leather boots atop a crumbled concrete ledge among white flowers, she rests one hand on her grounded katana and turns her head in golden dawn light.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits poised atop a broken concrete ledge inside an overgrown ruined tower at dawn, resting one hand smoothly beside her and steadying a sleek blade handle resting next to her leg while turning her gaze serenely off-camera. Crumbled concrete arches frame bright pale morning sky overhead. On the lower left bloom small delicate white flowers amidst damp rubble beside weathered stone fragments on the right. Soft warm sunrise offsets cool concrete shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "broken concrete arch framing pale dawn sky overhead",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "cluster of delicate white lunar blossoms in the corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "slender metallic blade tip resting against weathered stone",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

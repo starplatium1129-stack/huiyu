@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_workbench_disheveled_lab_coat_ecstasy",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2327,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kurisu_workbench_disheveled_lab_coat_ecstasy",
     "characterId": "makise_kurisu",
@@ -14,42 +14,46 @@
     "description": "电话微波炉发出低沉的蜂鸣，昏暗的实验室内只有仪表盘微弱的光芒。红莉栖坐在工作台边沿，双腿微启挂在对方腰侧，散开的白大褂与凌乱的衬衫勾勒出极致的娇媚。",
     "recommendedSize": "1536x960",
     "location": "摆满真空管与示波器的凌乱深夜实验室工作台",
-    "action": "坐在堆满仪器与手稿的工作台边沿，一手轻撑台面，微微仰头倚向身旁伴侣，脸颊染上温热绯红，凝望闪烁的琥珀色仪器微光。",
+    "action": "安静坐在堆满手稿与仪器的木质工作台边沿，一手轻撑台面保持平衡，微仰下颌望向真空管与示波器闪烁的琥珀色微光。",
     "timeOfDay": "night",
     "lighting": "vibrant neon amber and cyan nixie tube numeric glow flickering in darkness",
-    "camera": "intimate horizontal framing across the cluttered wooden workbench surrounded by glowing amber vacuum tubes",
+    "camera": "宽幅实验室侧景，琥珀色真空管暖光与显示器冷青微光辉映，浅景深虚化杂乱工具墙。",
     "mood": "柔媚与坚毅",
-    "promptProse": "She perches snugly along the worn wooden edge of a crowded laboratory workbench late at night beside her attentive companion. One palm presses gently against scattered schematic notes while her posture leans softly into the warmth close beside her. A flushed, breathless warmth touches her cheeks as her eyes stay turned off-camera toward the pulsing green line of an old oscilloscope. Amber glass vacuum tubes, coiled copper wires, soldering tools, and tall stacks of notebooks crowd the cluttered work surface around them. Warm tungsten desk lamp glow cuts through deep indigo room shadows, lending a secret, emotionally charged quiet to the midnight laboratory.",
+    "promptProse": "She sits casually along the timber edge of the cluttered midnight workbench, bracing one palm firmly onto the scratched oak surface while tilting her gaze peacefully toward softly glowing amber vacuum tubes. Delicate coiled solder wire, folded graph sheets, and brushed aluminum dials crowd warmly lit corners beside analog meters. Across the dim attic laboratory, cool teal scanlines pulse silently on curved cathode monitors tucked near shadowed storage cabinets. Tall dark steel racks and old brick wall panels recede quietly into sleepy late-night hush. Warm orange filament glow contrasts crisp cyan screen reflections in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "cluttered electronics laboratory",
-      "late night atmosphere",
-      "photo background",
-      "perched on wooden workbench",
-      "leaning beside companion",
-      "hand on paper schematics",
-      "soft flushed expression",
+      "midnight lab",
+      "wooden workbench",
+      "vacuum tubes",
+      "seated pose",
+      "hand on table",
       "off-camera gaze",
-      "gazing at oscilloscope",
-      "two-person close composition",
-      "glowing amber vacuum tubes",
-      "vintage green oscilloscope",
-      "coiled copper wires",
-      "soldering desk tools",
-      "scattered graph papers",
-      "stacked research notebooks",
-      "worn wooden tabletop",
-      "warm tungsten desk lamp",
-      "deep indigo shadows",
-      "intimate emotional warmth",
-      "quiet midnight stillness",
-      "horizontal side framing",
+      "looking sideways",
+      "gentle expression",
+      "oscilloscope glow",
+      "amber filament",
+      "graph sheets",
+      "analog dials",
+      "solder wire",
+      "metal racks",
+      "brick wall",
+      "quiet night",
+      "warm cool contrast",
+      "orange glow",
+      "cyan screen",
+      "retro electronics",
+      "cozy clutter",
+      "candid framing",
+      "wide shot",
       "shallow depth of field",
-      "tactile metal and glass",
-      "analog instrument glow",
-      "dramatic moody lighting"
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "thoughtful pause",
+      "worn wood",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits perched on the scarred wooden edge of a cluttered electronics workbench beside her attentive companion at night. One hand rests among curled paper schematics while she leans lightly close with a softly flushed expression. Her gaze drifts off-camera toward the humming amber glow of vintage vacuum tubes and green oscilloscope waves. Coiled copper wiring, precision calipers, and stacked reference journals fill the shadowed tabletop in dense detail. Low tungsten lamp illumination carves rich warm-cool contrast across the quiet, intimate late-night workspace.",
+    "animaCaption": "She perches gently against the edge of a crowded late-night lab workbench, steadying one hand on scratched timber grain as she looks softly toward warm glowing amber glass tubes. Handwritten calculation sheets, brass connectors, and tiny analog dials cluster across the cozy work surface. Behind her, faint cyan oscilloscope traces glow against shadowy shelving and quiet aged brick walls. Warm tungsten tube luminescence offsets cool blue monitor glare inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -66,6 +70,41 @@
       "shorts",
       "black thighhighs"
     ],
-    "nsfwProse": "Her tailored white lab coat hangs wide open over her unbuttoned white shirt and loosened red tie, with dark shorts and sheer black thighhighs framing her parted legs on the workbench."
+    "nsfwProse": "Her tailored white lab coat hangs wide open over her unbuttoned white shirt and loosened red tie, with dark shorts and sheer black thighhighs framing her parted legs on the workbench.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a vintage glowing amber vacuum tube mounted neatly on a black socket",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cluttered stack of cream graph paper pinned beneath a brass weight",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a retro round analog oscilloscope glowing with thin green-blue waveform lines",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

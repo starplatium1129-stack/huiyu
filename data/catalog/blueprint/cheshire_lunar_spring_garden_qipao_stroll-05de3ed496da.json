@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_lunar_spring_garden_qipao_stroll",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1088,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cheshire_lunar_spring_garden_qipao_stroll",
     "title": "柴郡 · 冰雪水榭新春漫步",
@@ -16,10 +16,10 @@
     ],
     "description": "张灯结彩的重樱东煌庭院雪景中，红灯笼在白雪屋檐下摇曳。柴郡身穿冰蓝刺金的高叉丝绸旗袍，肩披雪白狐毛披肩，双腿裹在薄透白丝中亭亭玉立。她俏皮地单脚点地转身，高叉下白皙丰腴的腿根若隐若现，笑颜如春花般灿烂——「亲爱的快看！东煌的这套旗袍是不是显得柴郡更可爱了呢？」",
     "location": "积雪覆檐的东煌水榭朱红回廊",
-    "action": "轻盈侧坐于覆雪回廊的朱红木栏边，一手轻托绒毛暖手筒，微微回首凝视飘落枝头的雪花与碧波倒影",
+    "action": "轻盈侧坐于覆雪回廊的朱红木栏边，一手轻托温热的白瓷手炉，微微回首凝视飘落枝头的雪花与碧波倒影",
     "timeOfDay": "下午",
     "lighting": "红灯笼暖光与庭院白雪漫射的明丽冷暖交织",
-    "camera": "wide scenic corridor composition framing curved snowy eaves and red lanterns",
+    "camera": "竖构图右侧主体构图，左侧留足覆雪水榭与碧波雪花纵深",
     "mood": "明媚喜庆",
     "sceneTags": [
       "cheongsam",
@@ -32,70 +32,82 @@
       "fake_hair_ornament",
       "smile"
     ],
-    "promptProse": "She perches gracefully sideways along the carved vermilion railing of a lakeside pavilion corridor blanketed in crisp winter snow. Her hands cradle a soft plush hand warmer resting on her lap, while swirling snow flurries drift gently past curved glazed roof tiles overhead. Turning her bright cheerful smile sideways toward falling snowflakes settling onto blooming red plum branches, she radiates lively festive warmth amid quiet winter chill. Round crimson paper lanterns glow tenderly beneath dark timber beams, casting warm amber reflections across the still jade pond below. Open stone causeways and misty winter mountains recede quietly into pale afternoon fog, preserving classic eastern garden depth and graceful seasonal balance.",
+    "promptProse": "She perches lightly sideways atop a snow-dusted vermilion wooden corridor railing, steadying a warm white porcelain hand-warmer against her lap while turning her head softly toward falling snowflakes drifting past the garden branches. Overhead, curved dark tiled eaves layered with crisp white snow overhang traditional painted wooden crossbeams. Down the left margin, frosty plum branches stretch over tranquil jade-green pond water rippling gently beneath thin drifting flakes. Along the lower corridor deck, pale frosted flagstones meet the carved railing posts dusted cleanly with powder snow. Cool snowy slate tones contrast richly with warm vermilion lacquer and lantern glow at a candid vertical angle with shallow depth of field.",
     "promptTokens": [
-      "eastern pavilion corridor",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "seated on railing",
       "vermilion railing",
-      "winter snow",
-      "perched sideways",
-      "plush hand warmer",
-      "red paper lanterns",
+      "porcelain warmer",
+      "turning head",
+      "off-camera gaze",
+      "snowy garden",
+      "winter pavilion",
       "curved tiled eaves",
-      "red plum blossoms",
+      "snow on roof",
+      "wooden beams",
+      "plum branches",
       "falling snowflakes",
-      "cheerful smile",
-      "sideways gaze",
-      "jade pond reflection",
-      "misty winter hills",
-      "dark timber beams",
-      "stone causeway",
-      "festive atmosphere",
-      "amber lantern glow",
-      "cool icy tones",
-      "afternoon haze",
-      "seasonal contrast",
-      "carved woodwork",
-      "delicate flurries",
-      "open corridor view",
-      "calm water surface",
-      "graceful garden depth",
-      "traditional architecture",
-      "soft winter light"
+      "jade pond water",
+      "water reflection",
+      "frosted flagstones",
+      "warm vermilion",
+      "cool winter slate",
+      "shallow depth of field",
+      "candid portrait",
+      "left open space",
+      "peaceful winter",
+      "lunar new year",
+      "festive stillness",
+      "crisp snow",
+      "poetic atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "Along a snowy eastern pavilion corridor in afternoon light, she rests perched sideways against a vivid red lacquered railing. Cradling a fluffy round hand warmer close in both hands, she turns her sparkling smile softly toward drifting snowflakes and red plum blossoms. Curved dark roof eaves piled thickly with fresh snow shelter glowing vermilion paper lanterns swaying calmly overhead. Below the balustrade, pale jade pond water mirrors icy branches and misty winter hills fading into silver haze. Balanced horizontal framing contrasts warm festive reds against serene frosty blues.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "Seated lightly sideways on a snow-trimmed vermilion wooden railing, she rests a small white porcelain warmer on her lap while looking softly toward drifting snowflakes over the water. Above, curved dark eaves dusted with snow crown traditional wooden beams. To the left, frosty plum boughs hang over quiet jade pond ripples above frosted deck flagstones. Cool winter daylight sets off warm vermilion lacquer through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "mossCharacterBox": [
-      0.24,
+      0.19,
       0.3,
-      0.89,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing round red paper lanterns under snowy eaves",
+        "caption": "snow-covered curved dark tiled pavilion eaves over wooden crossbeams",
         "bbox": [
-          0.05,
-          0.08,
-          0.32,
-          0.88
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "carved vermilion lacquered pavilion railing",
+        "caption": "frosty dark plum branch arching above calm jade garden water",
         "bbox": [
-          0.61,
-          0.04,
-          0.94,
-          0.96
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "blooming red plum branch dusted with fresh snow",
+        "caption": "rippling jade pond corner reflecting muted pale winter sky",
         "bbox": [
-          0.16,
-          0.69,
-          0.6,
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted gray corridor flagstones bordering the carved railing base",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

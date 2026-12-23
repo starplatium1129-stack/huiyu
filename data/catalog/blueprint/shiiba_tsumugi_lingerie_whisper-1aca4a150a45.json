@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3497,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "shiiba_tsumugi_lingerie_whisper",
     "characterId": "shiiba_tsumugi",
-    "title": "椎叶紬 · 男装褪尽后的真实心音",
+    "title": "椎叶紬 · 阁楼深夜的坦诚心音",
     "category": "私密内衣",
-    "action": "坐在床沿低着头，双手紧紧揪着睡衣下摆，短发后微微露出泛红的耳廓，鼓起勇气抬起水汪汪的蓝眸看你，声音微颤却格外坚定。",
-    "location": "温馨的小阁楼卧室，角落挂着平时穿的英俊男装制服，窗外星光闪烁",
+    "action": "安静坐在床沿低垂眉眼，双手十指交握放在膝上，侧眸望向窗外静谧星夜。",
+    "location": "窗外星光闪烁的温馨小阁楼卧室",
     "timeOfDay": "卸下伪装的深夜更衣时刻",
     "lighting": "床头暖色小台灯在金茶色短发上投下温暖的金芒，室内光线柔和而私密",
-    "camera": "high angle, medium close-up",
+    "camera": "竖幅居中构图，上方斜顶木梁与底部地毯边角衬托，浅景深虚化背景。",
     "mood": "假小子脱去伪装后的惊人纯美与极致害羞，令人无比心动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "温馨的小阁楼卧室，角落挂着平时穿的英俊男装制服，窗外星光闪烁。坐在床沿低着头，双手紧紧揪着睡衣下摆，短发后微微露出泛红的耳廓，鼓起勇气抬起水汪汪的蓝眸看你，声音微颤却格外坚定。 她微微抬眸轻语——“平时一直穿男装……还是第一次在别人面前穿这种衣服……那个，我看起来……像个女孩子吗？”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,25 +38,40 @@
       "high_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "on bed",
-      "grabbing own clothes",
-      "looking up",
-      "shy",
-      "blush",
-      "watery eyes",
-      "bedroom",
-      "attic",
-      "window",
-      "starry sky",
-      "desk lamp",
-      "night",
-      "high angle",
-      "medium close-up"
+      "bed edge",
+      "hands clasped",
+      "shy smile",
+      "looking away",
+      "looking to the side",
+      "off-camera gaze",
+      "attic bedroom",
+      "late night",
+      "sloped ceiling",
+      "skylight",
+      "stars",
+      "timber beams",
+      "glass lamp",
+      "braided rug",
+      "wooden floor",
+      "cozy interior",
+      "warm lamp",
+      "cool night",
+      "warm cool contrast",
+      "soft shadows",
+      "intimate mood",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated shyly on the edge of the bed in a cozy attic bedroom with a tailored boy's uniform hanging neatly in the corner, Tsumugi wears a pale-apricot double-gauze babydoll nightgown with delicate puff sleeves. Gripping the sheer hem tightly with both hands, she lifts watery, bashful eyes toward the viewer with bright pink ears. Warm amber light from a small bedside lamp softens the intimate room beneath a starry attic window.",
-    "animaCaption": "Seated at the attic bed edge in her sheer pale-apricot puff-sleeve babydoll nightgown, Tsumugi clutches the hem tightly and looks up with watery, shy eyes and flushed ears. Warm bedside lamplight glows softly beneath the starry window.",
+    "promptProse": "She sits gently on the edge of a low attic bed, her fingers loosely clasped on her lap as she inclines her head and gazes shyly off to the right toward starlit glass. Above her, sloped cedar attic rafters frame a narrow skylight dotted with faint midnight stars and cool sky glow. Lower left reveals a compact frosted glass lamp sitting on a wooden crate casting soft golden shimmer. Lower right features the curved edge of a braided cream floor mat laid cleanly across pale pine boards. Warm amber lamplight contrasts gently with cool starry indigo in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits quietly on the edge of a low bed inside a cozy attic room, hands resting clasped together on her lap while looking softly toward an off-camera window. Sloped timber rafters frame a small skylight above. On the lower left floor, a frosted glass lamp emits a warm amber pool beside a braided cotton mat on the right. Soft golden indoor glow contrasts with cool blue night air outside. Vertical candid framing with shallow depth of field and blurred background.",
     "nsfwTokens": [
       "babydoll",
       "apricot nightgown",
@@ -67,6 +82,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a sheer pale-apricot double-gauze babydoll nightgown with delicate puff sleeves and a softly gathered pastel neckline.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "sloped attic timber ceiling beneath a narrow skylight",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft glowing glass table lamp resting on the floor box",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "braided cotton floor mat beside the bed edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

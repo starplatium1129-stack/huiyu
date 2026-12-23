@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_hotel_window",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2863,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_hotel_window",
     "characterId": "vulpisfoglia_arknights",
@@ -13,10 +13,10 @@
     "category": "亲密时刻",
     "description": "全景套房落地窗边的软垫窗台上，她侧身静坐俯瞰窗外雨后霓虹与湿润街景倒影。",
     "location": "俯瞰璀璨夜灯与湿润街景反射的全景高空酒店套房窗边",
-    "action": "侧身坐在全景酒店窗台软垫上，单手轻触玻璃俯瞰叙拉古雨夜灯火",
+    "action": "侧身坐在全景酒店窗台软垫上，单手轻触玻璃俯瞰雨夜灯火。",
     "timeOfDay": "夜晚",
     "lighting": "室内床头台灯微弱琥珀暖光与大片冷冽蓝紫城市夜景光影温柔交织",
-    "camera": "略高机位四分之三广角抓拍，拉出全景玻璃窗框与层叠散景灯海",
+    "camera": "竖构图略高斜侧近景，拉出全景玻璃窗框与层叠散景灯海",
     "mood": "静谧深邃、温柔微凉",
     "sceneTags": [
       "holding shawl",
@@ -28,39 +28,42 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "She sits sideways on a cushioned window ledge in a panoramic hotel suite, resting one hand near the glass while looking down at wet glowing streets below. A small round wooden side table beside the ledge holds a softly glowing brass bedside lamp and a half-empty glass water carafe on a linen mat. A folded plaid throw blanket lies bunched against the cushion corner, a pair of subtle room keycards sits beside an unread paperback, and thick plush carpet cushions the floor near her feet. Drawn heavy charcoal drapes frame the warm dimly lit suite interior to the left, while the sweeping floor-to-ceiling window unveils glittering avenues and distant rain clouds on the right. Intimate amber lamp light meets cool nocturnal blue cityscape glow as droplets shimmer on the pane in an elevated three-quarter wide shot.",
-    "animaCaption": "She sits sideways on a wide cushioned window ledge inside a panoramic hotel suite, resting her hand lightly near the glass while looking down at glowing city reflections. A small wooden side table holds a warm brass lamp and a glass water carafe. A bunched throw blanket, keycards beside a paperback book, and thick suite carpet near her feet add quiet hotel realism. Heavy dark drapes frame the dimmed room to the left, while floor-to-ceiling glass reveals sparkling avenues on the right. Warm lamp glow contrasts against cool blue night lights in an elevated three-quarter candid wide shot.",
+    "promptProse": "She sits sideways upon the broad cushioned panoramic suite ledge overlooking the glittering rain-washed city, resting one palm lightly against the cool glass pane while gazing serenely downward across layered streets glowing softly in night mist. High above, tall dark minimalist steel mullions frame deep indigo overcast clouds softly tinted by rising amber urban haze. Along the right flank, distant neon signage and gleaming wet avenue reflections dissolve softly into lush golden and sapphire bokeh across rain-beaded glass. Across the lower edge, smooth tufted charcoal bench upholstery meets plush muted hotel carpet bathed gently in cool nocturnal window light. Cool midnight rain tones balance rich warm distant streetlight glow inside the quiet suite, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seated calmly along the cushioned panoramic ledge of a high hotel suite on a rainy night, she touches the cool glass lightly while gazing out over glittering wet avenues far below. Tall dark mullions enclose hazy midnight clouds high overhead. To the right, layered golden city lights blur gently behind rain-beaded glass over muted suite carpeting below. Cool night rain blues balance warm distant urban bokeh in a slightly elevated vertical candid shot with shallow depth of field.",
     "promptTokens": [
-      "hotel suite window",
-      "panoramic window",
-      "cushioned window ledge",
-      "sitting sideways",
-      "looking down",
-      "fox ears",
-      "brass bedside lamp",
-      "glass water carafe",
-      "wooden side table",
-      "folded throw blanket",
-      "room keycard",
-      "paperback book",
-      "plush carpet",
-      "heavy charcoal drapes",
-      "floor-to-ceiling glass",
-      "wet street reflections",
-      "sparkling city lights",
-      "rain clouds",
-      "droplets on glass",
-      "warm amber light",
-      "cool nocturnal blue",
-      "intimate quiet mood",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "city bokeh",
-      "photo background"
+      "1girl",
+      "solo",
+      "seated sideways",
+      "panoramic window ledge",
+      "hand on glass",
+      "looking down at city",
+      "serene calm gaze",
+      "high rise hotel suite",
+      "rainy night city",
+      "tall dark mullions",
+      "deep indigo clouds",
+      "amber urban haze",
+      "rain beaded glass",
+      "gleaming wet avenues",
+      "layered city bokeh",
+      "tufted charcoal bench",
+      "muted hotel carpet",
+      "cool nocturnal light",
+      "warm distant lights",
+      "quiet luxury solitude",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "rich night bokeh",
+      "sleek modern suite",
+      "calm reflection",
+      "restful night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -68,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.34,
+      0.19,
+      0.06,
       0.87,
-      0.62
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "small wooden side table holding warm brass lamp and glass water carafe",
+        "caption": "tall minimalist window mullions framing deep hazy midnight sky",
         "bbox": [
-          0.46,
-          0.08,
-          0.84,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "bunched plaid throw blanket tucked onto corner of cushioned window ledge",
+        "caption": "rain beaded hotel glass glowing softly with layered city bokeh",
         "bbox": [
-          0.6,
-          0.66,
-          0.84,
-          0.88
-        ]
-      },
-      {
-        "caption": "floor-to-ceiling panoramic glass pane overlooking sparkling rainy night city",
-        "bbox": [
-          0.06,
+          0.21,
+          0.72,
           0.64,
-          0.62,
-          0.98
+          0.99
+        ]
+      },
+      {
+        "caption": "sleek vertical dark window corner catching faint amber reflection",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "tufted charcoal bench edge resting softly over muted suite carpet",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

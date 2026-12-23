@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_photo_wall",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2991,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hoshiguma_arknights_photo_wall",
     "characterId": "hoshiguma_arknights",
@@ -80,7 +80,7 @@
         ]
       },
       {
-        "caption": "wooden step-stool with photo box and tacks",
+        "caption": "wooden step-stool with photo box",
         "bbox": [
           0.6,
           0.6,

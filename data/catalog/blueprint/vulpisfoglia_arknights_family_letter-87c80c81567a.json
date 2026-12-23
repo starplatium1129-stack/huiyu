@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_family_letter",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 2861,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_family_letter",
     "characterId": "vulpisfoglia_arknights",
     "outfitId": "letter_brocade",
-    "title": "忍冬 · 给丽萨的信",
+    "title": "忍冬 · 晨桌上的压花信笺",
     "category": "泰拉日常",
     "description": "她写完最后一行，把新挑的书签放进信封。落款前，忍冬又添了一句，问丽萨最近的课程是不是还那么忙。",
-    "location": "书桌旁",
-    "action": "写信后把一枚书签放进信封",
+    "location": "晨光微暖的木质书桌旁",
+    "action": "伏坐木质书桌前，双手轻捏一枚压花书签缓缓放入米白信封，嘴角带着柔和笑意低头注视。",
     "timeOfDay": "清晨",
     "lighting": "书桌旁的晨光",
-    "camera": "中近景，信封与钢笔可见",
+    "camera": "竖构图温暖斜侧近景，浅景深虚化前景茶杯与窗外晨光树影",
     "mood": "温暖",
     "sceneTags": [
       "sitting",
@@ -27,34 +27,91 @@
       "morning light",
       "medium close-up"
     ],
-    "promptProse": "Seated at a dark mahogany hotel bureau under the pool of a brass desk lamp, Vulpisfoglia carefully writes a personal letter with an ink fountain pen, an open envelope and a colorful dried-flower bookmark resting beside her blotter. The quiet luxury of the room, with heavy damask curtains and leather armchairs, contrasts with her tender, protective thoughts of family.",
-    "animaCaption": "Seated at a dark mahogany hotel bureau, she writes a personal letter with a fountain pen beside an open envelope and dried-flower bookmark. A brass desk lamp pools warm light over her tender, protective expression.",
+    "promptProse": "She leans warmly forward at the quiet wooden writing desk bathed in soft morning light, tucking a delicate pressed-flower bookmark carefully into a cream paper envelope with both hands while curving a tender smile downward. High above, tall sunlit window panes filter soft golden dawn radiance cleanly across leafy green garden branches swaying gently outdoors. Along the left side, a small warm porcelain teacup releases faint wisps of morning steam beside a neat glass vase holding tiny white blossoms. Across the lower edge, smooth honey-toned walnut tabletop grain catches bright oblique sunrise stripes resting softly beside an open cream envelope flap. Warm golden morning sunlight contrasts delicately with cool quiet interior shadows, captured vertically from a candid side angle with shallow depth of field.",
+    "animaCaption": "Leaning gently over a quiet sunlit wooden writing desk in the morning, she carefully tucks a delicate pressed-flower bookmark into a cream envelope with a tender soft smile. Bright dawn light filters smoothly through leafy garden branches high overhead. To the left, a steaming porcelain teacup sits beside delicate blossoms over honey walnut wood grain below. Warm golden morning rays contrast gracefully with soft cool shadows in a vertical candid shot with gentle bokeh and shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "wooden desk",
-      "writing",
-      "holding pen",
-      "fountain pen",
-      "letter",
-      "envelope",
-      "bookmark",
+      "1girl",
+      "solo",
+      "seated",
+      "leaning forward",
+      "pressed flower bookmark",
+      "tucking into envelope",
+      "cream paper envelope",
+      "tender gentle smile",
       "looking down",
-      "gentle smile",
-      "hotel room",
-      "desk lamp",
-      "morning",
-      "window light",
-      "warm lighting",
-      "upper body",
-      "three-quarter view"
+      "wooden writing desk",
+      "morning golden light",
+      "sunlit window panes",
+      "leafy garden branches",
+      "porcelain morning teacup",
+      "faint rising steam",
+      "glass blossom vase",
+      "walnut tabletop grain",
+      "oblique sunrise stripes",
+      "cool interior shadows",
+      "warm tender affection",
+      "vertical composition",
+      "candid side angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft morning bokeh",
+      "peaceful home scene",
+      "natural wood warmth",
+      "quiet ritual",
+      "calm dawn"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit morning window framing gently swaying green garden leaves",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "small warm porcelain teacup releasing delicate white morning steam",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "neat glass bud vase holding tiny white morning blossoms",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth honey walnut desktop streaked brightly with morning sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

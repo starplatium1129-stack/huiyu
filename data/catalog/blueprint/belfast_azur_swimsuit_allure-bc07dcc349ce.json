@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_azur_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3205,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "belfast_azur_swimsuit_allure",
     "characterId": "belfast_azur",
@@ -89,30 +89,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "silver tea tray with glass pitcher and bone-china teacup",
+        "caption": "silver tea tray with glass pitcher",
         "bbox": [
-          0.56,
-          0.44,
-          0.86,
-          0.78
+          0.45,
+          0.66,
+          0.85,
+          0.99
         ]
       },
       {
         "caption": "white padded yacht loungers beneath shaded canvas awning",
         "bbox": [
-          0.16,
-          0.04,
-          0.84,
-          0.3
+          0.45,
+          0.01,
+          0.85,
+          0.32
         ]
       },
       {
         "caption": "calm turquoise ocean bay beyond chrome yacht railing",
         "bbox": [
-          0.06,
-          0.68,
-          0.54,
-          0.97
+          0.03,
+          0.66,
+          0.43,
+          0.99
         ]
       }
     ]

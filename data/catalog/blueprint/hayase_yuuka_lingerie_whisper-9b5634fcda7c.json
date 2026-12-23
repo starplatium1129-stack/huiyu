@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hayase_yuuka_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3286,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hayase_yuuka_lingerie_whisper",
     "characterId": "hayase_yuuka",
-    "title": "早濑优香 · 计算器核算超支时的抱头抓狂",
+    "title": "早濑优香 · 计算器旁的深夜核算",
     "category": "私密内衣",
-    "action": "盘腿坐在地毯矮桌前，一手按着计算器一手抓乱黑色双马尾，气呼呼地指着超支发票审问老师",
-    "location": "千年科技学园研讨会财务办公室低矮茶几前",
+    "action": "盘腿坐在柔软地毯低矮木几前，一手牢牢按住小巧计算器按键，另一手轻揉太阳穴皱眉叹气，目光无奈盯着散落空白单据",
+    "location": "安静研讨会财务室低矮茶几前",
     "timeOfDay": "深夜",
     "lighting": "研讨会办公桌上的高色温白炽荧光灯，在深蓝细条纹纯棉睡衣上投下清晰干练的投影",
-    "camera": "overhead high-angle three-quarter shot looking down at receipt pile and exasperated pout, looking up, medium close-up",
+    "camera": "竖幅贴近柔和构图，暖黄台灯与窗外冷青夜色形成对比，浅景深虚化",
     "mood": "理财管家、气恼抓狂、充满烟火气的生活式宠溺",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "千年研讨会财务室午夜的对账现场。早濑优香脱下沉重的西装套裙，换上一套深海藏青细条纹纯棉长袖睡衣裤。她盘腿坐在茶几地毯上，双手抓狂地揉着原本整洁的深蓝双马尾，指节用力戳着发光计算器上红色的七位数超支赤字。看见老师试图悄悄溜走，她猛地抬起头，气鼓鼓地扬起手中的游戏中心发票——「Sensei！给我站住！这一式三份的街机厅兑换券和限定手办发票是怎么回事？！这个月的夏莱活动经费已经赤字百分之两百了！今晚不好好交代清楚每一笔款项，绝对不准睡觉！」",
     "outfitId": "navy_pinstripe_pajamas",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,28 +42,77 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "halo",
-      "navy striped pajamas",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "sitting cross-legged",
+      "rubbing forehead",
+      "exasperated expression",
+      "looking down",
       "calculator",
-      "receipts",
-      "angry pout",
-      "messy twintails",
-      "purple eyes",
-      "office night",
-      "desk lamp",
-      "fluorescent light",
-      "bright room",
-      "from above",
-      "high angle",
-      "overhead",
-      "looking up",
-      "medium close-up",
-      "depth of field"
+      "plain paper stack",
+      "low wooden table",
+      "brass lamp",
+      "office rug",
+      "late night",
+      "amber worklight",
+      "slate blue shadows",
+      "warm-cool contrast",
+      "indoor",
+      "candid",
+      "shallow depth of field",
+      "tired mood",
+      "late shift",
+      "tidy corner",
+      "soft shadows",
+      "wood grain",
+      "detailed hands",
+      "relatable",
+      "quiet room",
+      "authentic",
+      "1girl",
+      "solo",
+      "portrait"
     ],
     "negativeTokens": [],
-    "promptProse": "Shot from a playful high-angle overhead perspective looking down across mountains of late-night expense receipts inside the Seminar office, Hayase Yuuka sits cross-legged in classic navy-and-white pinstriped cotton pajamas, punching a calculator with one hand while clutching her messy blue twintails and glaring up at Sensei beneath crisp desk lamplight.",
-    "animaCaption": "Shot from a playful high-angle overhead perspective looking down at mountains of Seminar receipts, Yuuka sits cross-legged in navy pinstriped pajamas clutching her messy twintails and glaring up in adorable accountant fury.",
+    "promptProse": "She sits cross-legged at the low wooden table, pressing one fingertip steadily onto a compact calculator while rubbing her forehead lightly with her free hand and gazing exasperatedly downward. Above the tidy tabletop, a warm brass lamp shade casts a soft golden ring across quiet darkened walls. At the lower left, a matte grey desktop calculator rests squarely flat beside soft shadows along the oak edge. At the lower right, a slightly tilted stack of plain white sheets absorbs cool midnight blue tint drifting across the carpet. Golden worklamp light balances chilly slate-blue office night shadows cleanly, captured in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits cross-legged at a low wooden office table late at night, resting one fingertip firmly on a matte grey calculator while rubbing her brow lightly with the other hand in exasperated downward focus. Overhead, a warm brass lamp casts cozy golden light. Below left sits the compact grey calculator; below right rests a neat angled stack of plain white paper sheets. Warm amber light balances cool midnight blues in vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm brass desk lamp shade glowing softly amber",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "compact matte grey calculator resting neatly flat",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plain white paper sheet stack angled slightly",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

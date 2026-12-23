@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_track_field_lemonade_share",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2274,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "lemon_track_field_lemonade_share",
     "characterId": "yakishio_lemon",
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "caption": "mesh sports bag and stopwatch case",
+        "caption": "mesh sports bag",
         "bbox": [
           0.66,
           0.18,

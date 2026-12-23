@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_violet_babydoll_bed_moonlight",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19076,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_sorasaki_hina_violet_babydoll_bed_moonlight",
     "characterId": "sorasaki_hina",
@@ -15,13 +15,13 @@
     "action": "安静侧坐在柔软床沿，单手轻按蓬松的枕头边缘，微微仰头望向窗外静谧月色，眉眼柔和带着轻浅倦意",
     "timeOfDay": "深夜",
     "lighting": "清雅银白月光与床头低暖柔光交汇，薄纱隐透轻盈层次",
-    "camera": "soft nocturnal bedroom framing angled from the foot of the bed toward the tall moonlit window and billowing drapery",
+    "camera": "竖屏居中月光低光抓拍，冷银月辉勾勒床沿与柔和侧颜",
     "mood": "脆弱、依赖、只对一人流露的撒娇与深情",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "sitting_on_bed",
@@ -39,37 +39,40 @@
       "depth_of_field"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "seated on bed edge",
-      "hand on pillow",
-      "head tilted",
-      "looking toward window",
-      "drowsy expression",
-      "serene mood",
-      "night",
-      "quiet bedroom",
-      "soft bed",
-      "plush pillows",
-      "wrinkled bedding",
-      "tall window",
+      "indoors",
+      "bedroom",
+      "moonlit night",
+      "bed edge",
+      "plush pillow",
+      "pale linen sheets",
       "sheer curtains",
-      "wooden nightstand",
-      "glass carafe",
-      "dim bedside lamp",
-      "moonlight",
-      "silver highlights",
-      "violet shadows",
-      "cool blue contrast",
-      "breezy night",
-      "intimate calm",
-      "soft focus",
-      "three-quarter view",
-      "peaceful atmosphere",
-      "photo background"
+      "tall window",
+      "silver moonlight",
+      "matte wall",
+      "sitting sideways",
+      "pressing pillow",
+      "looking up",
+      "gentle fatigue",
+      "serene gaze",
+      "cool lunar blue",
+      "soft shadow",
+      "shallow depth of field",
+      "intimate quiet",
+      "ethereal glow",
+      "candid angle",
+      "linen texture",
+      "peaceful night",
+      "restful mood",
+      "calm sanctuary",
+      "no text"
     ],
-    "promptProse": "She sits quietly near the edge of a wide soft bed inside a hushed bedroom illuminated by cool midnight moonlight. One hand rests lightly against the wrinkled edge of a plush pillow while her posture relaxes slightly toward the breeze from the open window. Tilting her face gently upward and sideways, she watches the pale silver moonbeams drifting across the floor with a serene, drowsy gaze. Sheer curtains float in the night air beside a dark wooden nightstand holding a dim bedside lamp and a quiet glass carafe. Soft violet twilight shadows envelop the room while crisp silver moonlight highlights her hair and the crisp folds of bedding.",
-    "animaCaption": "Inside a peaceful bedroom bathed in silver moonlight, she sits sideways along the edge of a soft bed with one hand resting on a plush pillow. Her chin tilts slightly upward as she gazes calmly toward the moonlit window with a quiet, drowsy expression. Sheer drapes billow softly in the midnight breeze beside a wooden nightstand with a dim warm lamp. Layered pillows and crumpled bedding carry delicate blue-violet shadows across the mattress. Cool lunar light contrasts tenderly against faint amber warmth in the tranquil room.",
+    "promptProse": "She sits quietly sideways along the soft border of a moonlit bed pressing one palm gently onto a fluffy pillow corner, head tilted slightly upward with soft tired warmth in her eyes looking toward the silver moon outside. High above, tall bedroom windows draped in sheer translucent fabric filter cool silvery midnight beams across matte plaster walls. Calm velvety shadows soften both sides peacefully without harsh edges. Along the lower foreground, soft pale linen folds pool gently across the mattress absorbing delicate lunar highlights. Cool silvery moonlight blends poetically with faint ambient warmth in a hushed vertical perspective with shallow depth of field.",
+    "animaCaption": "She sits peacefully along the soft edge of a quiet bed bathed in late-night moonlight, pressing one hand softly into a plush pillow while looking upward gently toward the bright silent window. Sheer translucent curtains drape softly across the tall upper panes, filtering pale silver rays into calm shadow. Rumpled pale linen sheets ground the bottom edge cleanly. Cool lunar blue balances subtle intimate room stillness beside the quiet midnight window in a tender vertical portrait with gentle blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer violet chiffon babydoll",
@@ -82,37 +85,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "soft bed edge with plush pillows and moonlight",
+        "caption": "tall moonlit bedroom window veiled by sheer translucent curtains",
         "bbox": [
-          0.54,
+          0.01,
           0.04,
-          0.96,
-          0.92
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "wooden nightstand with dim bedside lamp",
+        "caption": "plush white pillow edge pressed softly by gentle fingertips",
         "bbox": [
-          0.46,
-          0.72,
-          0.86,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "moonlit tall window with billowing sheer curtains",
+        "caption": "rumpled pale linen sheets glowing under cool silver moonlight",
         "bbox": [
-          0.02,
-          0.06,
-          0.56,
-          0.52
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

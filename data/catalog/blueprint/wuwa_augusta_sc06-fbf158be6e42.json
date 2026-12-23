@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc06",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3606,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于大理石喷泉池沿伸掌喂食白鸽，低头温柔微笑",
     "adult": false,
-    "animaCaption": "She sits composedly on the smooth marble ledge of a courtyard fountain, offering seeds from her open palm while looking downward gently at white doves pecking beside her feet. A small linen pouch, a polished bronze pitcher, and a fresh olive sprig rest along the rim. Scattered seed husks, glistening water drops, and fallen leaves cover the sunlit travertine pavers. A carved tiered marble fountain sparkles on the left, while gnarled olive trees and sunlit stone colonnades recede to the right. Dappled golden afternoon sunlight dances across rippling water in a slightly elevated three-quarter wide view.",
-    "camera": "slightly elevated three-quarter wide shot, breezy sunlit depth of field",
+    "animaCaption": "She perches serenely on the cool marble lip of a private garden fountain, holding out an open hand gently to feed white doves while smiling warmly downward. Rustling silver-green olive branches canopy clear blue daylight overhead. Sparkling water jets and pale resting doves balance the sunlit right edge gracefully. Warm golden stone tones contrast crisp shaded foliage in a gentle vertical composition featuring softly blurred courtyard depth. Dappled leaf shadows ripple calmly over warm courtyard pavers around the quiet pool.",
+    "camera": "vertical breezy sunlit courtyard angle glancing across marble fountain rim and fluttering white doves",
     "category": "索拉里斯日常",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
@@ -29,36 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "villa_linen_chiton",
-    "promptProse": "She sits gracefully on the carved marble rim of a sunlit courtyard fountain, extending one open palm scattered with golden seeds while looking down warmly at two white doves fluttering near her feet. Beside her on the stone ledge sit a woven linen grain pouch, a bronze water pitcher, and an unrolled parchment scroll anchored by a laurel sprig. Natural courtyard touches dot the warm travertine tiles, including fallen olive leaves, tiny glistening splashes along the pool rim, and scattered seed husks. On the left, a multi-tiered lion-carved stone fountain spills sparkling arcs of clear water, while the right opens toward twisted silver-green olive trees and warm classical colonnade arches in the sunlit distance. Crisp afternoon sunbeams filter through rustling branches onto dancing water ripples from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits comfortably along the broad rim of a carved marble courtyard fountain, stretching one open palm calmly outward toward gentle white doves while smiling tenderly downward. High above, airy silver-green olive boughs rustle brightly beneath crisp bright open morning sunlight across the garden. To her right, clear sparkling fountain jets arch neatly above damp marble rims where pale doves settle quietly. Along the bottom edge, sunlit stone courtyard pavers glow warmly beneath shifting dappled leaf shadows. Warm Mediterranean sunshine offsets cool shaded olive greens in a peaceful vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on fountain ledge",
+      "1girl",
+      "solo",
+      "sitting",
       "feeding doves",
-      "looking down",
+      "open palm",
       "gentle smile",
+      "looking down",
       "white doves",
-      "marble fountain rim",
-      "tiered stone fountain",
-      "sparkling water arcs",
-      "linen seed pouch",
-      "bronze water pitcher",
-      "olive leaf sprig",
-      "travertine courtyard tiles",
-      "scattered seed husks",
-      "fallen olive leaves",
-      "twisted olive trees",
-      "classical stone colonnade",
-      "roman courtyard architecture",
-      "bright mediterranean sunlight",
-      "dappled leaf shadows",
-      "water ripples",
-      "fluttering dove wings",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "marble fountain",
+      "olive tree",
+      "courtyard garden",
+      "sparkling water",
+      "cobblestone floor",
+      "dappled leaf shadow",
+      "blue sky",
+      "morning breeze",
+      "warm sunlight",
+      "cool olive green",
+      "mediterranean vibe",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "warm serene atmosphere"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "peaceful mood",
+      "noble garden",
+      "fresh air",
+      "serene kindness",
+      "sunlit patio"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -75,37 +79,46 @@
     "timeOfDay": "下午",
     "title": "奥古斯塔 · 橄榄树庭院喷泉旁喂食白鸽",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a tiered carved marble fountain pouring clear sparkling water into a basin",
+        "caption": "silver-green olive tree canopy rustling brightly beneath sunny blue sky",
         "bbox": [
-          0.08,
+          0.01,
           0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved white marble courtyard fountain spraying sparkling clear water arcs",
+        "bbox": [
+          0.21,
           0.72,
-          0.27
-        ]
-      },
-      {
-        "caption": "two white doves pecking golden grain near a woven linen seed pouch",
-        "bbox": [
           0.64,
-          0.44,
-          0.88,
-          0.66
+          0.99
         ]
       },
       {
-        "caption": "a gleaming bronze water pitcher resting beside olive sprigs on warm stone",
+        "caption": "pair of gentle white doves perched peacefully beside damp stone rim",
         "bbox": [
-          0.54,
-          0.68,
-          0.78,
-          0.86
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm sunlit cobblestone courtyard floor dappled by breezy leaf shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

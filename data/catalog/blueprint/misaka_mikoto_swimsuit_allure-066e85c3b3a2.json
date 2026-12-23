@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3174,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "misaka_mikoto_swimsuit_allure",
     "characterId": "misaka_mikoto",
@@ -84,28 +84,28 @@
       {
         "caption": "sparkling turquoise swimming pool lanes far below",
         "bbox": [
-          0.58,
-          0.04,
-          0.98,
-          0.96
+          0.82,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "stainless steel safety rail edging the diving platform",
         "bbox": [
-          0.34,
-          0.02,
-          0.68,
-          0.34
+          0.5,
+          0.01,
+          0.8,
+          0.26
         ]
       },
       {
-        "caption": "soaring glass and steel skylight roof arches overhead",
+        "caption": "soaring glass",
         "bbox": [
-          0.02,
-          0.44,
-          0.3,
-          0.96
+          0.18,
+          0.66,
+          0.48,
+          0.99
         ]
       }
     ]

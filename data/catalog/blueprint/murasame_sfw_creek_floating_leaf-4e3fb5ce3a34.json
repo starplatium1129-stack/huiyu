@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_creek_floating_leaf",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3296,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "murasame_sfw_creek_floating_leaf",
     "characterId": "murasame",
@@ -12,11 +12,11 @@
     "title": "丛雨 · 浅溪接住一片红叶",
     "category": "夏日涉水",
     "description": "山溪从扁石旁拐弯，一片红叶被水推到了石缝。丛雨在及踝的清水里蹲下，把木碗放平，让叶子顺着水流漂进去。红白连体泳裙的绳结整整齐齐，袖边缀着的轻纱随她抬碗轻轻一颤。",
-    "location": "穗织神社后山的浅石溪",
-    "action": "蹲在浅水中，用平放的木碗接住顺流的红叶",
+    "location": "穗织神社后山的清澈浅石溪",
+    "action": "蹲踞在清澈浅溪石块上，双手平捧木碗稳稳接住顺水漂来的红叶，低头专注微笑",
     "timeOfDay": "上午",
     "lighting": "林隙的阳光在浅溪和碗口间跳动",
-    "camera": "平视侧面全身，留出石缝和水流",
+    "camera": "微高机位宽幅横构图，人物偏左，右侧展开清澈鹅卵石溪流与沿岸绿荫",
     "mood": "循着小目标的认真",
     "sceneTags": [
       "one-piece_swimsuit",
@@ -32,33 +32,84 @@
       "from_side",
       "full_body"
     ],
-    "promptProse": "Murasame crouches at the edge of ankle-deep creek water, holding a shallow wooden bowl flat so a red leaf floats into it. Her opaque white and crimson shrine-maiden swimdress has tiny paper tassels at the waist cord and light ruffles at the shoulders. Sunlight breaks into little spots over the stones.",
-    "animaCaption": "She steadies the bowl with both hands until the current carries the red leaf over the rim.",
+    "promptProse": "Crouching carefully atop a flat wet boulder in the shallow stream, she holds a carved wooden bowl level in both hands just touching the current to catch a floating crimson leaf, gazing warmly down. Clear rippling creek water flows smoothly over speckled river stones gleaming beneath bright morning light. Patches of mossy granite line the shaded right bank fringed with wild ferns and hanging maple twigs. Bright leafy canopy overhead filters warm patches of gold across the cool forest stream. Warm autumn leaf accents contrast with cool sparkling stream water in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Crouching neatly on a flat river stone in a shallow creek, she holds a small wooden bowl steady with both hands at the water surface to catch a drifting red maple leaf, smiling softly downward. Clear stream currents glide over rounded pebbles beside mossy rocks and lush bank ferns. Dappled sunlight breaks through overhanging foliage above the tranquil mountain brook. Warm crimson leaf tones contrast with cool blue-green water in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "one-piece swimsuit",
-      "swimsuit",
-      "frills",
-      "squatting",
-      "holding",
-      "bowl",
-      "water",
-      "autumn leaves",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "crouching",
+      "wooden bowl",
+      "red leaf",
+      "maple leaf",
+      "stream",
+      "creek",
+      "shallow water",
+      "river stones",
+      "mossy rocks",
+      "ferns",
+      "morning",
       "sunlight",
-      "outdoors",
-      "from side",
-      "full body"
+      "dappled light",
+      "forest",
+      "outdoor",
+      "clear water",
+      "ripples",
+      "looking down",
+      "gentle smile",
+      "warm accents",
+      "cool water",
+      "peaceful",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a mossy granite creek boulder",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a drifting red maple leaf",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sunlit leafy forest branch",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

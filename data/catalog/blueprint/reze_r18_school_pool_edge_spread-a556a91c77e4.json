@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_school_pool_edge_spread",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 425,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "reze_r18_school_pool_edge_spread",
     "characterId": "reze_chainsaw",
@@ -21,35 +21,38 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Reze sits perched on the tiled pool edge facing the viewer in a wet two-piece bikini, showcasing her cleavage, delicate collarbone, navel, and bare legs dripping with water; glowing pool lights and moonlight illuminate her alluring, mischievous smile.",
+    "promptProse": "She sits sideways on the cool poolside tile step with both palms braced securely behind her on the dry coping edge, turning her head away toward the shimmering moonlight across the water. Dark teal swimming pool tiles descend beneath rippling silver reflections that dance continuously toward the far gutter grate. Beside the curved edge, a brushed chrome ladder railing gleams faintly with beads of condensed night dew over damp ceramic pavers. Beyond the deck perimeter, pale concrete benches and trimmed chain-link shadows dissolve into quiet nocturnal haze beneath tall swaying cypress tops. Cool moonlight washes across the water while a distant amber wall sconce adds warm contrast in this candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Reze Chainsaw Man",
-      "short dark green hair",
-      "choker",
-      "green two-piece bikini",
-      "wet bikini",
-      "wet skin",
-      "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare midriff",
-      "navel",
-      "bare legs",
-      "sitting on pool edge",
-      "dangling legs in water",
+      "1girl",
+      "solo",
+      "sitting",
+      "side profile",
+      "looking away",
+      "looking at water",
+      "braced palms",
+      "calm expression",
+      "night",
+      "outdoor swimming pool",
+      "poolside",
+      "wet ceramic tiles",
+      "chrome ladder",
       "water ripples",
-      "playful smirk",
-      "flushed blush",
-      "night sky",
       "moonlight",
-      "pool lights",
-      "cowboy shot"
+      "reflections",
+      "amber sconce",
+      "warm-cool contrast",
+      "cypress silhouettes",
+      "dew droplets",
+      "concrete deck",
+      "quiet atmosphere",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural lighting"
     ],
     "negativeTokens": [
       "from behind",
@@ -62,19 +65,54 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "成人",
-    "location": "深夜泳池台阶",
-    "action": "坐在月下泳池边，双腿浸水轻踢，分体泳衣湿透贴身，墨绿短发贴颈，碧眸狡黠娇媚直视观众",
+    "location": "深夜露天泳池瓷砖台阶边",
+    "action": "侧坐在微凉的池边瓷砖台阶上，双掌向后撑住干爽池沿，偏头望向池面荡漾的月光涟漪",
     "timeOfDay": "night",
     "lighting": "明亮皎洁月光与池水波光粼粼的幽蓝倒影",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
+    "camera": "横向宽幅平视取景，人物居右留白月下泳池与水波层次，浅景深虚化远景",
     "mood": "夏夜泳池的清凉秘密与致命浪漫",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
-    "animaCaption": "Sitting by the pool edge facing the viewer, her wet green bikini showcases her cleavage, delicate collarbone, navel, and bare legs in the moonlight.",
+    "animaCaption": "She sits sideways along the wet poolside tile step, bracing both palms against the dry stone coping edge while gazing calmly off toward the moonlit ripples. Silver reflections shimmer across the dark swimming pool beside a gleaming chrome ladder railing beaded with evening condensation. Pale concrete decking recedes into quiet shadowed hedges along the far perimeter of the outdoor terrace. Cool silver moonlight contrasts gently against a distant amber wall lamp, captured in candid wide horizontal framing with shallow depth of field and soft atmospheric bokeh.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "rippling moonlit swimming pool water surface",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "chrome stainless steel pool ladder railing",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "nighttime pale amber wall sconce lamp",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

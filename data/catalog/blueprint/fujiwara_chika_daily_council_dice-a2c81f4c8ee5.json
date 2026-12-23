@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_council_dice",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2007,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fujiwara_chika_daily_council_dice",
     "title": "藤原千花 · 规则我还没讲完呢",
@@ -77,28 +77,28 @@
       {
         "caption": "unfolded colorful board game with wooden tokens on dark table",
         "bbox": [
-          0.62,
-          0.14,
-          0.89,
-          0.5
+          0.51,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "tall sunlit windows casting warm beams along the left wall",
         "bbox": [
-          0.05,
-          0.02,
-          0.58,
-          0.24
+          0.03,
+          0.01,
+          0.49,
+          0.28
         ]
       },
       {
         "caption": "heavy wooden bookcase stacked with binders on the right wall",
         "bbox": [
-          0.06,
-          0.72,
-          0.66,
-          0.97
+          0.03,
+          0.7,
+          0.49,
+          0.99
         ]
       }
     ]

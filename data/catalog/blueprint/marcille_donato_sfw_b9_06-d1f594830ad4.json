@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_06",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1721,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_06",
-    "title": "玛露希尔 · 蘑菇图鉴的争论",
+    "title": "玛露希尔 · 蘑菇图鉴的认真研读",
     "category": "日常生活",
     "characterId": "marcille_donato",
     "outfitId": "sfw_travel",
     "description": "营地，她摊着手绘的蘑菇图鉴与同伴争论某种菌类的可食性，手指点着插图据理力争；最后以「吃了看看就知道了（不是我吃）」收场。",
     "location": "迷宫营地笔记木桌旁",
-    "action": "趴在营地木桌前点着蘑菇插图，与同伴据理力争菌类是否可食",
+    "action": "俯靠营地木桌前一手稳扶泛黄图鉴页角，一手轻点植物素描仔细思索",
     "timeOfDay": "傍晚或夜间",
     "lighting": "lantern_light",
-    "camera": "angled camp table view framing sketched journal and lantern light",
+    "camera": "横向广角书案景，人物居右俯身侧思，左侧油灯与木桌卷册层次清晰",
     "mood": "自然日常",
     "sceneTags": [
       "camp",
@@ -30,36 +30,40 @@
       "lantern_light",
       "medium_shot"
     ],
-    "promptProse": "Around a rough wooden field table in a dim dungeon camp, she leans forward intently beside a skeptical companion while tapping a hand-drawn mushroom illustration in her open ledger. Her eyebrows rise sharply in animated debate as she argues toward her friend, gesturing earnestly between tiny ink sketches and real freshly gathered forest caps. A brass camping lantern sits centered on the table beside an uncorked ink bottle, quill pen, and stoneware bowls waiting for dinner preparation. Damp mossy stonework arches into cool darkness beyond the camp perimeter, framing their warm island of golden firelight. Tactile parchment edges and lively hand gestures infuse the fantasy camp scene with brisk, humorous camaraderie.",
+    "promptProse": "She leans intently forward seated on the rough timber bench beside the camp table, anchoring one palm steadily against the open illustrated sketchbook page while tracing a botanical mushroom drawing thoughtfully with her other fingertip. Weathered pine desk planks hold fine scratches alongside a small brass inkwell and slender dip pen. A glowing glass lantern casts warm steady amber light over rolled parchment charts and dried moss specimens. Cool dark stone cavern arches frame the quiet background well beyond the cozy desk perimeter. Warm golden lamp light contrasts sharply with cool shadowed limestone in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "dungeon camp table",
-      "weathered wooden desk",
-      "two people",
-      "leaning forward debate",
-      "pointing at illustration",
-      "open field journal",
-      "hand-drawn mushroom sketch",
-      "fresh forest fungi",
-      "brass camping lantern",
-      "uncorked ink bottle",
-      "quill pen",
-      "stoneware bowls",
-      "animated side expression",
-      "off-camera focus",
-      "mossy stone arch",
-      "warm amber lantern light",
-      "cool cavern shadows",
-      "parchment page detail",
-      "humorous fantasy mood",
-      "angled table view",
-      "vivid hand gesture",
-      "tactile wood surface",
-      "cozy camp island",
-      "camaraderie atmosphere",
-      "flickering highlights",
-      "rich shadow depth",
-      "detailed tabletop props",
-      "fantasy adventure scene"
+      "study desk",
+      "wooden bench",
+      "leaning forward",
+      "open sketchbook",
+      "pointing at page",
+      "brass lantern",
+      "wild mushrooms",
+      "parchment scroll",
+      "inkwell",
+      "thoughtful gaze",
+      "cavern wall",
+      "warm lamp glow",
+      "botanical notes",
+      "quiet camp",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -71,6 +75,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "At a weathered wooden table inside a dungeon camp, she leans earnestly over an open field journal, pointing at sketched mushroom diagrams while debating a companion. Freshly picked fungi lie arranged beside ink bottles, a resting quill, and empty stoneware bowls. Her animated expression focuses entirely on her skeptical friend across the lantern-lit corner. Warm amber glow from a brass camp lantern paints strong highlights against cold mossy stone walls. Lively gestures and parchment textures bring warm fantasy humor to the evening camp."
+    "animaCaption": "A curious woman leans attentively over a rustic wooden table inside a stone camp alcove, resting one hand firmly on an open botanical notebook while pointing thoughtfully at a sketched mushroom diagram. A glowing brass oil lantern and small bowl of wild mushrooms occupy the left side of the wide horizontal scene. Rolled parchment sheets lie orderly along the wood grain as cool cavern shadows surround the cozy desk. Warm amber lantern tones contrast softly with cool stone blues and shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing brass oil lantern resting flat on a rough wooden plank table",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "small terracotta ceramic bowl holding three pale wild forest mushrooms",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "rolled parchment scroll tied simply with thin natural hemp twine",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

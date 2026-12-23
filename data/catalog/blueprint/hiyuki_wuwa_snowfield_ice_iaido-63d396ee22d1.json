@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_snowfield_ice_iaido",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19151,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "hiyuki_wuwa_snowfield_ice_iaido",
     "characterId": "hiyuki_wuwa",
@@ -85,19 +85,19 @@
       {
         "caption": "glowing crystalline ice blade",
         "bbox": [
-          0.36,
-          0.44,
-          0.62,
-          0.86
+          0.2,
+          0.74,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "hazy distant pine forest",
         "bbox": [
-          0.14,
-          0.04,
-          0.38,
-          0.96
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

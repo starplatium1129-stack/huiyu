@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kafka_luofu_divination_balcony",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1033,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kafka_luofu_divination_balcony",
-    "title": "卡芙卡 · 仙舟月下凭栏远眺",
+    "title": "卡芙卡 · 仙舟月下白玉栏杆小酌",
     "category": "异星风情",
     "characterId": "kafka",
     "description": "仙舟罗浮太卜司耸入云霄的白玉雕花露台上，巨大的全息星象盘在头顶缓缓旋转。卡芙卡换上一袭深紫天鹅绒露背晚礼裙，修长双臂倚靠在石雕栏杆前，一手轻摇盛有醇香红酒的郁金香杯，凝视着虚空中穿梭的星际飞槎——「无论仙舟的命运如何流转……一切都会如艾利欧所见，分毫不差。」",
-    "location": "仙舟罗浮太卜司高耸雕花露台",
-    "action": "身穿露背晚礼服倚靠在白玉雕花栏杆前，一手轻托高脚红酒杯，回眸凝视星汉",
+    "location": "古典楼宇高耸雕花白玉露台的星夜月下",
+    "action": "侧身半倚在温润白玉栏杆上微仰下颌，右手稳稳托住高脚透明玻璃杯底座轻贴石面，从容凝望远空星汉",
     "timeOfDay": "夜晚",
     "lighting": "罗浮太卜司琼台悬浮星辰罗盘清辉与仙舟夜色",
-    "camera": "cowboy shot, slightly low-angle three-quarter view from behind turning back on the Luofu balcony",
+    "camera": "竖构图偏左微仰，右侧预留飞檐与皎洁明月，浅景深虚化远处灯火",
     "mood": "高贵神秘",
     "sceneTags": [
       "xianzhou_luofu",
@@ -33,33 +33,89 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Seen from a poetic slightly low three-quarter angle from behind along the carved marble Xianzhou Luofu balcony, Kafka leans one forearm on the rail in her backless evening gown, swirling a glass of red wine and glancing back as hovering holographic star charts wash her profile in cool violet moonlight.",
+    "promptProse": "She leans effortlessly against a carved pale jade balcony rail, holding the delicate base of a clear stemmed glass resting squarely on the stone ledge while gazing serenely off toward the starry horizon. High above, sweeping curved ceramic roof eaves frame a luminous pale moon floating among thin indigo clouds. Along the right expanse, ornate hanging paper lanterns emit soft golden halos beside misty courtyard pines. Below her, finely polished stone terrace slabs gleam quietly under diffused silver moonlight. Warm amber lantern radiance balances cool jade-tinted moonlight in poised vertical framing with shallow depth of field.",
     "promptTokens": [
-      "standing on balcony",
-      "chinese railing",
-      "xianzhou luofu",
-      "floating star chart",
-      "glowing constellation",
-      "bright moonlight",
-      "cool night breeze",
-      "evening gown",
-      "backless dress",
-      "wine glass",
-      "looking back",
-      "from behind",
-      "three-quarter view",
-      "slightly low angle",
-      "subtle smile",
-      "rim light",
-      "volumetric lighting",
-      "cowboy shot"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "leaning",
+      "balcony",
+      "jade railing",
+      "stemmed glass",
+      "moonlight",
+      "night sky",
+      "off-camera gaze",
+      "serene smile",
+      "warm lantern glow",
+      "cool silver light",
+      "outdoor",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "outfitId": "nightclub_evening_dress",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a graceful slightly low three-quarter angle from behind along the carved white Xianzhou Luofu balcony, Kafka rests one forearm on the stone rail in her backless evening gown holding a wine glass while turning her profile back with a subtle smile. Luminous holographic star charts drift overhead, bathing her silhouette in cool violet moonlight."
+    "animaCaption": "On a tranquil elevated stone terrace under a clear night sky, she leans gracefully against a carved jade railing, resting a clear stemmed glass lightly upon the stone ledge while gazing calmly into the starry distance. Curved traditional eaves stretch elegantly across the upper sky. Hanging warm lanterns cast gentle light down the right side toward mossy stone terrace pavers below. Warm amber lantern glow meets cool silver moonlight in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved dark ceramic roof eaves against moonlit clouds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "ornate warm paper lantern suspended beneath wooden beam",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "tufted dark pine branch overhanging carved stone rail",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished pale stone terrace slabs reflecting silver moonlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

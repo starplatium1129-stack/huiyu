@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_bridal_vow_pastry_chapel",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1508,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "waguri_bridal_vow_pastry_chapel",
     "title": "和栗薰子 · 白花礼堂里的轻声道谢",
@@ -16,7 +16,7 @@
     "action": "轻坐前排木椅双手捧着白花花束，低头露出温柔笑容。",
     "timeOfDay": "afternoon",
     "lighting": "柔和明亮的午后自然光穿透高大拱窗，洒满白花、浅木长椅与地毯",
-    "camera": "略高斜侧广角抓拍，保持礼堂通透感与纯净柔和的暖白色调",
+    "camera": "vertical airy white chapel framing highlighting pale floral arches and luminous window daylight",
     "mood": "纯净、温柔、充满祝福与安静幸福感",
     "sceneTags": [
       "chapel",
@@ -31,40 +31,41 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "She sits delicately on the end of a pale oak chapel pew wrapped with fresh white blossoms, cradling a compact bouquet of baby's breath and garden roses in both hands while looking down with a gentle smile. A cream paper program booklet, a small glass votive candle, and a tiny woven ring pillow rest neatly beside her along the sunlit wooden rail. Stray white petals scatter softly along the woven aisle runner, faint sunlight patterns trace grain lines across the floor, and trailing eucalyptus sprigs curl down brass sconces. On the left pale linen drapes frame tall arched windows opening onto sunlit courtyard trees, while a simple floral arch and quiet white stone altar recede softly into the right background. Airy daylight balances cool plaster shadows as pollen shimmers across beams, framed in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits serenely along the front wooden chapel bench, cradling a fresh bouquet of white flowers gently in both hands while lowering her face into a tender grateful smile. High overhead, delicate white vaulted arches carry lush garlands of blooming pale petals bathed in luminous morning sun. On her left, tall milky-glass windows diffuse soft ivory light across delicate floral stands arranged peacefully along the right side. Along the bottom edge, smooth pale oak pew wood catches bright creamy highlights drifting quietly over the aisle. Pure warm ivory daylight offsets delicate cool sky shadows in a heavenly vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "photo background",
+      "1girl",
+      "solo",
       "sitting",
-      "on pew",
+      "holding bouquet",
+      "gentle smile",
       "looking down",
-      "off-camera gaze",
-      "white chapel",
-      "oak pew",
-      "white bouquet",
-      "garden roses",
-      "paper booklet",
-      "votive candle",
-      "woven pillow",
-      "white petals",
-      "aisle runner",
-      "eucalyptus sprigs",
-      "brass sconces",
-      "linen drapes",
-      "arched windows",
-      "courtyard trees",
+      "white flowers",
+      "small chapel",
       "floral arch",
-      "stone altar",
-      "pollen motes",
-      "golden daylight",
-      "plaster shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "gentle atmosphere"
+      "arched window",
+      "oak pew",
+      "vaulted ceiling",
+      "white petals",
+      "morning daylight",
+      "ivory glow",
+      "cool pale shadow",
+      "airy atmosphere",
+      "pure light",
+      "peaceful mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "dreamy glow",
+      "serene gratitude",
+      "natural light",
+      "bright interior",
+      "soft blossoms"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,39 +73,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a pale oak chapel pew cradling a white bouquet, looking down with a gentle smile. A cream booklet, a glass votive candle, and a tiny woven pillow sit along the rail. White petals dot the aisle runner beside soft floor shadows and trailing eucalyptus sprigs. Linen drapes and sunlit windows frame trees left, while a floral arch recedes rightward. Airy afternoon daylight meets cool plaster shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests politely upon a pale front wooden bench inside a bright little chapel, holding a lush bouquet of white blossoms softly in both palms while smiling tenderly downward. Arched white ceilings draped lightly in fresh flowers glow softly beneath luminous sky glass overhead. Pale window light and soft floral displays frame both quiet sides symmetrically. Pure creamy sunlight balances gentle cool shadows in a serene vertical composition featuring softly blurred sanctuary depth. Smooth oak pew surfaces gleam softly under tranquil natural daylight.",
     "mossCharacterBox": [
-      0.18,
       0.28,
-      0.88,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "compact bouquet of white roses and baby's breath",
+        "caption": "bright white vaulted chapel arch draped delicately with trailing white blossoms",
         "bbox": [
-          0.46,
-          0.34,
-          0.68,
-          0.56
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall arched window framed by sunlit linen drapes",
+        "caption": "tall arched chapel window shining softly with luminous milky daylight",
         "bbox": [
-          0.09,
-          0.02,
-          0.68,
-          0.26
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "simple white floral arch beside stone chapel altar",
+        "caption": "pale floral arrangement overflowing gracefully beside cream pew rails",
         "bbox": [
-          0.18,
-          0.66,
-          0.72,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth sunlit oak chapel pew bench glowing gently under diffused sunbeams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

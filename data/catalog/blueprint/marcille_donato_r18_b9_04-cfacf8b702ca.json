@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_r18_b9_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1729,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "marcille_donato_r18_b9_04",
-    "title": "玛露希尔 · 古代遗迹石榻上的微光梦魇",
+    "title": "古代遗迹石榻上的微光梦魇",
     "category": "私密自持",
     "characterId": "marcille_donato",
     "description": "为了复活法琳触犯禁忌的黑魔法之后。玛露希尔浑身赤裸仰躺在刻满恶魔符文的石床上，金发被黑魔法微光染上一丝妖异。手指在湿成一片的私处深处疯狂自抚，身体泛起无法遏制的燥热与痉挛，尖尖的精灵耳朵剧烈颤抖——「法琳……莱欧斯……我已经回不去了……快来救救我……哈啊……」",
     "location": "迷宫最下层古遗迹石榻·深夜",
-    "action": "斜倚在刻有幽微符文的古石榻软垫上微仰下颌，四周浮现流转的黑紫色魔法微光，神情脆弱动容",
+    "action": "斜倚在刻有幽微符文的古石榻软垫上微仰下颌，四周浮现流转的紫光微尘，神情脆弱动容。",
     "timeOfDay": "night",
     "lighting": "迷宫营地篝火暖橙炭火与深处古代发光苔藓",
-    "camera": "dramatic atmospheric three-quarter framing across the rune-etched stone dais, ethereal violet magic wisps illuminating pale dust",
+    "camera": "竖屏略低斜侧抓拍，幽紫魔力微光与苍白浮尘交织，浅景深烘托静谧氛围。",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,38 +30,41 @@
       "dark_magic",
       "glowing_runes"
     ],
-    "promptProse": "Deep subterranean stillness shrouds an ancient sunken chamber carved with weathered pillars and recessed geometric runes. Reclining sideways against layered woven blankets draped across a broad stone resting dais, she arches her shoulders softly backward while one hand curls delicately beside the dark carved edge. Her glossy, emotion-filled eyes lift distantly toward shimmering ribbons of violet arcane light spiraling slowly upward into vaulted gloom. Faint indigo sparks drift across cracked marble flagstones and toppled stone urns framing the dark floor around the platform. Soft dramatic contrast between obsidian shadow and luminous magic glow evokes haunting, vulnerable intimacy deep beneath the earth.",
+    "promptProse": "She reclines across a weathered cushion laid atop an ancient rune-etched stone dais, tilting her chin slightly upward while gazing off toward drifting violet wisps in the air. Overhead, fractured stone arches vanish into deep midnight darkness dusted with faint floating luminescent motes. Along the lower left corner, carved geometric runes etched into the cracked slate dais pulse with dim lavender light. At the lower right edge, fallen marble fragments sit surrounded by curled dry moss and drifting pale ash. Cool ethereal violet glow contrasts softly against heavy slate shadows in a vertical candid frame with atmospheric shallow depth of field.",
     "promptTokens": [
-      "ancient ruin chamber",
-      "rune etched stone dais",
-      "deep midnight gloom",
-      "reclining sideways",
-      "layered woven blankets",
-      "violet arcane wisps",
-      "glowing magic motes",
-      "indigo rim light",
-      "weathered stone pillars",
-      "cracked marble tiles",
-      "toppled stone urns",
-      "vaulted ceiling shadow",
-      "upward distant gaze",
-      "fragile emotional expression",
-      "curled fingers",
-      "haunting atmosphere",
-      "intimate chiaroscuro",
-      "dramatic three-quarter angle",
-      "drifting mist",
-      "glowing wall sigils",
-      "rich obsidian contrast",
-      "soft magical bloom",
-      "high fantasy dungeon",
-      "painterly anime",
-      "crisp linework",
-      "poignant mood",
-      "ethereal glow"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "ancient ruins",
+      "stone dais",
+      "etched runes",
+      "violet glow",
+      "floating motes",
+      "broken arches",
+      "midnight darkness",
+      "dark cushion",
+      "marble fragments",
+      "pale dust",
+      "reclining posture",
+      "tilted chin",
+      "off camera gaze",
+      "candid framing",
+      "mystical atmosphere",
+      "cool slate",
+      "lavender light",
+      "deep shadows",
+      "weathered stone",
+      "quiet sorrow",
+      "soft bokeh",
+      "cracked floor",
+      "dungeon depth",
+      "dramatic contrast",
+      "luminous wisps",
+      "dreamlike mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -83,40 +86,40 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines weakly across layered bedding atop a rune-engraved ancient stone platform deep inside a shadowy ruin chamber. Delicate streams of violet arcane luminescence swirl silently around her fingertips and arched silhouette as faint spell dust lifts into the air. Her glistening eyes look distantly upward past the vaulted ceiling in fragile, overwhelmed emotion rather than toward the lens. Weathered stone columns, glowing wall sigils, and cracked dark tiles recede quietly into dense abyssal shadows behind her. Haunting indigo light highlights every fine contour of carved stone and drifting mist in poignant atmospheric beauty.",
+    "animaCaption": "She rests softly against a dark velvet-textured cushion atop a rune-carved stone dais, chin tilted slightly upward toward drifting violet motes. Broken subterranean stone arches loom far overhead inside the cavernous midnight darkness. Faintly glowing etched symbols trace clearly along the cracked left edge of the ancient plinth. Fallen pale stone fragments settle beside fine dust along the lower right corner. Ethereal lavender wisps cut cleanly through cool slate shadows in a vertical shallow-focus shot.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.84,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "rune stone dais",
+        "caption": "fractured ancient stone arch disappearing into dark midnight vault",
         "bbox": [
-          0.56,
-          0.1,
-          0.92,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glowing wall sigils",
+        "caption": "cracked slate dais edge glowing with etched lavender runes",
         "bbox": [
-          0.1,
-          0.68,
-          0.48,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "toppled stone urn",
+        "caption": "fallen pale marble fragment dusted with glowing magic ash",
         "bbox": [
-          0.64,
-          0.06,
-          0.86,
-          0.22
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

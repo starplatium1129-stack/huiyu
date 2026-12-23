@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3357,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "maomao_lingerie_whisper",
     "characterId": "maomao",
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "caption": "brass mortar and jars",
+        "caption": "brass mortar",
         "bbox": [
           0.56,
           0.14,

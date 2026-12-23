@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yor_forger_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3258,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yor_forger_swimsuit_allure",
     "characterId": "yor_forger",
     "title": "约尔·福杰 · 浅滩波光中的纯情反差",
     "category": "夏日海滩",
-    "action": "赤足站在齐小腿深的清澈海水中，双手握拳羞怯地抵在胸前，双膝微微内扣，满脸通红、慌乱无措地抬眸望向对方",
+    "action": "轻盈蹲俯在齐脚踝的清澈浅浪间，双手略显羞怯地轻捂脸颊两侧，泛红侧颜望向波光粼粼的海面",
     "location": "无人珊瑚海湾，浅滩波光与白沙交织处",
     "timeOfDay": "午后暖阳",
     "lighting": "温暖的午后日光斜射水面，清澈水波的焦散波纹在雪白肌肤与黑色泳装上流转",
-    "camera": "微俯角正面偏侧中景，聚焦羞红面容与挂脖露背泳装的曼妙身姿",
+    "camera": "横向宽幅柔和海拍，浅景深虚化前景碎浪与远处珊瑚礁，暖金午后光线对比清透翡翠海色",
     "mood": "纯情羞赧、局促无措、心跳加速的天然呆反差",
     "adult": false,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "阳光倾泻的无人珊瑚浅滩，约尔身着暗夜黑玫瑰挂脖露背泳装，局促地立在清澈的海水中。平日习惯了厚实常服与严密礼裙的她，面对露背与薄透泳装大片裸露的肌肤显得手足无措。她双手攥拳抵在胸前，双颊与耳根红透，眼神慌乱却真挚地抬眸轻语——“劳、劳埃德先生……这身泳装真的没问题吗？总觉得后背凉飕飕的……像我这样不擅长打扮的人穿成这样，果然……还是会显得很奇怪吧？”",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,21 +39,79 @@
       "water_caustics"
     ],
     "promptTokens": [
-      "black backless swimsuit",
-      "rose brooch",
-      "standing in water",
-      "crystal clear water",
-      "blushing red",
-      "shy pose",
-      "gap moe",
-      "sunlight",
-      "water reflection",
-      "bright lighting"
+      "coral cove",
+      "clear shallows",
+      "crouching shyly",
+      "blushing face",
+      "hands near cheeks",
+      "emerald water",
+      "white sand",
+      "coral fragments",
+      "limestone arch",
+      "looking aside",
+      "afternoon sun",
+      "rippling waves",
+      "peaceful beach",
+      "secluded bay",
+      "soft clouds",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
-    "promptProse": "Yor Forger standing calf-deep within transparent turquoise shallows on a quiet coral cove. She is dressed in a striking midnight-black halter swimsuit featuring a backless design accented by delicate crisscross cords and a blood-red fabric rose brooch. Clenching her fists shyly against her chest with an overwhelming crimson blush across her lovely face, her assassin's prowess is completely disarmed by charming, pure-hearted bashfulness. Brilliant sunlight plays across the turquoise shallows, casting dynamic dancing water caustics and golden highlights over her wading silhouette.",
-    "animaCaption": "Yor stands in clear, calf-deep water by a quiet coral cove, as the gentle surf laps around her legs. Brilliant sunlight plays across the turquoise shallows, casting dynamic dancing water caustics and golden highlights over her wading silhouette.",
+    "promptProse": "She pauses crouched low in the crystal-clear shallows with her knees drawn slightly inward, resting both cupped hands shyly near her cheeks as a warm blush spreads across her face while she looks bashfully aside over the sparkling bay. Translucent emerald ripples glide smoothly across rippled white sand dotted with tiny pink coral fragments and sunlit shell bits. Far across the secluded cove, rounded limestone arches curve gently into misty sea air above peaceful deep blue horizons. Scattered white gulls trace wide silent arcs high overhead beneath thin drifting ribbons of afternoon cumulus clouds. Warm golden sunshine dances cheerfully against cool emerald water glare, captured in candid wide framing with shallow depth of field.",
+    "animaCaption": "A woman crouches shyly in clear ankle-deep ocean shallows, holding her cupped hands lightly against her blushing cheeks while casting a bashful sideways glance across sparkling blue waves. Translucent emerald water ripples softly across pale wet sand and scattered tiny pink coral fragments. A distant curving limestone arch frames the peaceful secluded cove under drifting white cumulus clouds and bright afternoon sunshine. Warm golden sparkles contrast gently with cool aqua ocean hues in candid wide framing.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered limestone sea arch framing the hazy horizon",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a cluster of pale pink coral fragments on rippled sand",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a soft ribbon of white cumulus clouds across blue sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

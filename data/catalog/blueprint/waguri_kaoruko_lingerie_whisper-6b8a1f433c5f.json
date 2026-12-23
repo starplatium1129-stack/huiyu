@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_kaoruko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3322,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "waguri_kaoruko_lingerie_whisper",
     "characterId": "waguri_kaoruko",
@@ -88,30 +88,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "wire cooling rack, rolling pin, and sugar jar on flour-dusted wood",
+        "caption": "wire cooling rack",
         "bbox": [
-          0.58,
-          0.14,
-          0.92,
-          0.56
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "ceramic plate holding pastel strawberry macarons in her hands",
         "bbox": [
-          0.46,
-          0.44,
-          0.68,
-          0.66
+          0.57,
+          0.67,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "tiled wall with hanging whisks and copper pans on the right",
+        "caption": "tiled wall with hanging whisks on the right",
         "bbox": [
-          0.12,
-          0.72,
-          0.66,
-          0.96
+          0.16,
+          0.67,
+          0.55,
+          0.99
         ]
       }
     ]

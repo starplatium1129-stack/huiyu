@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1688,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_04",
     "title": "艾尔菲利亚 · 冰晶高塔的蓝色花嫁",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_bridal",
     "description": "艾尔菲利亚穿着雪白长袍婚纱站在冰晶拱门下，极长蓝发铺在地面，手里捧着由冰玫瑰组成的花束；她向镜头伸出一朵不会融化的花，严肃表情只在那一刻软成温柔笑意。",
     "location": "高耸晶莹的蓝色冰晶仪式大殿",
-    "action": "安静跪坐于冰晶大殿剔透阶梯前的霜纹软垫上，双手轻捧一束永不融化的冰蓝玫瑰，威严神态化为温柔纯净浅笑",
+    "action": "安静跪坐于冰晶大殿剔透阶梯前的霜纹软垫上，双手轻捧一束永不融化的冰蓝玫瑰，神态温柔纯净浅笑",
     "timeOfDay": "黄昏",
     "lighting": "blue-violet sunset refracted through ice",
-    "camera": "vertical crystalline palace architectural angle rising toward soaring icy twilight vaults",
+    "camera": "低角度竖幅仰拍，宏伟冰晶穹顶折射黄昏紫金霞光，前台霜纹阶梯柔化虚化",
     "mood": "冰姬只对旧约柔软的花嫁",
     "sceneTags": [
       "wedding_dress",
@@ -29,35 +29,37 @@
       "soft_smile",
       "twilight"
     ],
-    "promptProse": "She kneels serenely upon a pale icy-patterned cushion positioned on luminous crystalline steps inside a soaring sapphire ice tower ceremony hall at dusk. Both hands lift an exquisite sculpted bouquet of translucent sapphire roses glowing softly with delicate inner ice light and crisp crystalline facets. Her regal composure melts gracefully into a tender, gentle smile as her luminous eyes admire one delicate frosted petal resting cleanly in clear twilight radiance. Colossal faceted ice pillars, soaring pointed crystal arches, and shimmering snowflake chandeliers rise dramatically overhead into cool cerulean evening haze. Tall vertical framing honors monumental translucent grandeur while holding pure fragile warmth delicately at the center.",
+    "promptProse": "She kneels serenely on a frost-embroidered floor cushion, cradling a bouquet of translucent ice-blue roses softly between both hands while smiling gently toward drifting evening sparkles. High overhead, soaring vaulted arches carved from clear cerulean ice refract warm dusk gold into cascading prism dust. On the left side, a faceted crystal pillar catches soft lavender light, matched on the right by a frosted railing rimmed with delicate floating rime. Beneath her cushion, mirror-smooth glacial stone steps glow faintly with warm peach horizon bounce. Rose-gold twilight rays dance against crisp sapphire frost shadows in ethereal vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "crystalline ice tower",
-      "ceremony hall",
-      "vertical architecture",
-      "kneeling gracefully",
-      "blue ice rose bouquet",
-      "translucent crystal roses",
-      "faceted ice pillars",
-      "pointed crystal arches",
-      "violet twilight sky",
-      "inner ice light glow",
-      "tender gentle smile",
-      "sideways admiring gaze",
-      "floating icy motes",
-      "snowflake chandelier",
-      "reflective ice floor",
-      "sapphire blue palette",
-      "soaring vaulted ceiling",
-      "wintry majesty",
-      "crystalline sparkle",
-      "regal composure",
-      "fragile warmth",
-      "cool cerulean haze",
-      "monumental scale",
-      "ethereal dusk light",
-      "delicate faceted reflections",
-      "serene sanctuary",
-      "fantasy palace"
+      "1girl",
+      "solo",
+      "kneeling",
+      "holding bouquet",
+      "blue roses",
+      "looking away",
+      "gentle smile",
+      "ice palace",
+      "crystal hall",
+      "cerulean ice",
+      "vaulted ceiling",
+      "dusk",
+      "sunset glow",
+      "prism light",
+      "frost pillar",
+      "crystalline railing",
+      "frost crystals",
+      "glacial steps",
+      "reflective floor",
+      "warm dusk light",
+      "icy blue shadows",
+      "ethereal mood",
+      "serene",
+      "magical atmosphere",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -70,39 +72,48 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Deep inside a towering crystalline ice ceremony hall during violet twilight, she kneels gracefully on pale steps glowing softly with inner ice light. Presenting a delicate bouquet of luminous translucent blue ice roses with both hands, she wears a calm gentle smile replacing proud sovereign austerity. Faceted sapphire crystal columns, soaring ribbed ice arches, and floating silver ice motes shimmer smoothly high above her across the vaulted hall. Reflective glossy ice floors mirror bright blue dusk windows and soft luminous sparkles downward. The vertical architectural angle captures breathtaking wintry majesty and refined crystalline elegance.",
+    "animaCaption": "She kneels peacefully on a soft cushion before clear steps, holding a delicate bouquet of frosted blue roses in both hands with a gentle serene smile directed slightly off-axis. Towering cerulean ice vaults overhead catch luminous amber rays of setting sunlight. Faceted frost pillars shimmer along the left edge beside a crystalline balustrade on the right, resting above mirror-like glacial marble steps. Warm golden dusk radiance contrasts beautifully with icy blue shadows inside an ethereal vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.48,
-      0.29,
-      0.87,
-      0.71
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "luminous sculpted bouquet of translucent blue ice roses",
+        "caption": "translucent cerulean ice crystal vault refracting sunset gold",
         "bbox": [
-          0.58,
-          0.39,
-          0.73,
-          0.61
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "soaring faceted sapphire crystal pillars and arches",
+        "caption": "tall faceted frost pillar shimmering with pale violet highlights",
         "bbox": [
-          0.02,
-          0.06,
-          0.48,
-          0.94
-        ]
-      },
-      {
-        "caption": "reflective icy ceremony steps glowing faintly blue",
-        "bbox": [
+          0.28,
+          0.01,
           0.76,
-          0.04,
-          0.98,
-          0.96
+          0.17
+        ]
+      },
+      {
+        "caption": "frozen crystalline balustrade dusted with delicate drifting rime",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished glacial marble steps reflecting soft amber dusk glow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3361,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "togawa_sakiko_lingerie_whisper",
     "characterId": "togawa_sakiko",
@@ -14,7 +14,7 @@
     "location": "逼仄昏暗的单身出租屋，窗外电车高架桥投下斑驳光影",
     "timeOfDay": "深夜兼职归来的崩溃边缘",
     "lighting": "窗外电车疾驰而过的一道道冷白电光，在狭窄阴暗的房间内割裂出瞬息明灭的明暗对比",
-    "camera": "wide melancholic interior frame showing the cramped apartment desk, iron bedframe, and striped street light through bare blinds",
+    "camera": "竖屏略低斜拍抓拍，斑驳高架桥光影凸显逼仄孤傲氛围",
     "mood": "昔日千金大小姐跌落尘埃的绝望、自尊与执念，凄美、决绝而撕心裂肺",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "逼仄昏暗的单身出租屋，窗外轰鸣的电车高架桥投下斑驳光影。坐在破旧公寓的小铁床边，单手捂着半边脸，泪水从指缝间滑落，黑发微散，即便身处窘境却依然挺直背脊，神情脆弱得让人心碎，却又骄傲得不可一世。 她微微抬眸轻语——“不要看我现在的样子……求你，转过身去！我才不需要任何人的廉价同情！”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,37 +41,36 @@
     "promptTokens": [
       "1girl",
       "solo",
+      "vertical composition",
       "cramped apartment",
+      "old room",
+      "night",
+      "sitting",
       "iron bedframe",
-      "seated on edge",
-      "straight posture",
       "hand over face",
-      "silent tears",
       "looking down",
-      "vulnerable pride",
-      "window blinds",
-      "striped shadows",
-      "peeling wallpaper",
-      "scuffed floorboards",
-      "sheet music",
-      "small keyboard",
-      "passing train light",
-      "amber and cyan",
-      "night interior",
-      "bare bulb glow",
-      "lonely mood",
-      "wide shot",
-      "stark chiaroscuro",
-      "melancholic atmosphere",
-      "urban solitude",
-      "dramatic shadows",
-      "shallow clutter",
-      "emotional tension",
+      "looking away",
+      "melancholic",
+      "proud",
+      "plain blinds",
+      "striped light",
+      "faded wall",
+      "cramped desk",
+      "worn blanket",
+      "linoleum floor",
+      "sodium streetlight",
+      "cool shadow",
+      "solitary",
+      "dramatic",
+      "candid",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits rigidly upright on the narrow edge of a worn metal bedframe inside a cramped, dimly lit studio apartment late at night. Keeping her spine proud and straight despite the gloom, she raises one trembling hand to shield half her face while glistening teardrops catch stray light along her fingers. Her gaze lowers sharply toward the scuffed floorboards, expression caught between fragile exhaustion and stubborn aristocratic composure. Beyond the bare window blinds, harsh amber beams from passing elevated trains sweep across peeling wallpaper, stacked sheet music, and a small silent keyboard. The stark wide angle isolates her solitary silhouette amid tight domestic shadows, emphasizing bruised dignity and quiet urban melancholy.",
-    "animaCaption": "She sits with unwavering straight posture on the edge of an old iron bed inside a small shadowy rental room. One hand covers half her face delicately as tears trace quietly past her knuckles, her eyes cast down into the dim floorboards. Striped shadows from bare window blinds slice across chipped wallpaper and a dusty low table covered in handwritten music sheets. Outside the glass, passing commuter train lights wash briefly in amber and cyan across the cluttered windowsill. Framed widely from across the narrow room, the scene contrasts her fragile proud bearing against stark, lonely urban gloom.",
+    "promptProse": "She sits rigidly upright along the sagging edge of the old iron bed, lifting one trembling hand delicately to shield half her face while lowering tear-rimmed eyes toward dim shadows across the floor. Overhead, plain faded drywall shows faint cracks crossed diagonally by striped sodium light passing through cheap bent blinds from the elevated train tracks. Dim cluttered shadows hush a cramped wooden desk pushed tight against the narrow corner wall. Beneath her rigid posture, thin worn blankets droop softly toward scuffed linoleum floorboards glowing faintly in cool blue-amber streetlight bands. Harsh cool streetlight contrasts deep drab apartment shadow in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits straight along an aging iron bedframe inside a narrow dim rental room, raising one hand gently over half her face while looking down quietly toward floor shadows. Faded plaster walls carry stark diagonal light stripes cast through plain window blinds from passing elevated tracks above. Worn scuffed flooring sits beneath a thin faded blanket below. Cold amber street stripes pierce heavy shadows inside this poignant vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "black nightgown",
       "chiffon dress",
@@ -83,37 +82,37 @@
     "nsfwProse": "She wears a worn inky-black double-layer sheer chiffon nightgown with faded crest embroidery at the bust and delicate straps resting over her slender bare shoulders.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "narrow weathered iron bedframe tucked against peeling apartment wallpaper",
+        "caption": "faded cracked drywall sliced by diagonal sodium streetlight stripes",
         "bbox": [
-          0.54,
-          0.08,
-          0.94,
-          0.72
-        ]
-      },
-      {
-        "caption": "bare window blinds filtering amber light from the elevated train line",
-        "bbox": [
-          0.06,
-          0.62,
-          0.56,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "compact wooden table stacked with scribbled sheet music pages",
+        "caption": "thin worn blanket drooping softly across scuffed iron bedframe",
         "bbox": [
-          0.58,
-          0.68,
-          0.94,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "scuffed linoleum floor darkened deeply beneath harsh window shadows",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

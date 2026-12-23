@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3339,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "fubuki_one_punch_lingerie_whisper",
     "characterId": "fubuki_one_punch",
@@ -14,7 +14,7 @@
     "location": "都市夜景璀璨的顶层公寓客厅天鹅绒贵妃榻",
     "timeOfDay": "深夜",
     "lighting": "窗外金色与青色城市霓虹透入室内，与一侧暖黄落地灯共同勾勒立体光影",
-    "camera": "斜侧略低三分之二广角抓拍，前景酒瓶一角微虚，空间气派开阔",
+    "camera": "竖构图低位斜拍，人物斜倚中景天鹅绒贵妃榻，上方落地窗与璀璨夜景留白，底部大理石虚化",
     "mood": "优雅强势、带着都市夜色微醺感与气场的氛围",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "奢华现代的顶层公寓客厅内，落地玻璃窗外闪耀着繁华都市的璀璨灯海。她优雅斜倚在法式深色天鹅绒贵妃榻上，单手轻晃盛着深红酒液的水晶高脚杯，目光高雅地偏转落在杯中挂壁酒液与远处高楼霓虹之间。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,39 +37,40 @@
       "fubuki_queen"
     ],
     "promptTokens": [
-      "reclining on chaise",
+      "1girl",
+      "solo",
+      "reclining",
       "holding wine glass",
-      "looking sideways",
-      "gazing aside",
-      "emerald velvet chaise",
-      "crystal wine goblet",
-      "burgundy wine",
-      "marble side table",
-      "uncorked wine bottle",
-      "dark chocolates",
-      "folded napkin",
-      "hardcover art book",
-      "sleek tablet",
-      "walnut wall slats",
-      "recessed lighting",
-      "panoramic glass window",
+      "crystal glass",
+      "poised expression",
+      "looking away",
+      "off-camera gaze",
+      "penthouse",
+      "living room",
+      "velvet chaise",
+      "emerald velvet",
+      "floor-to-ceiling window",
       "city skyline",
-      "amber neon",
-      "cyan reflections",
-      "luxury penthouse",
-      "cool shadows",
-      "warm ambient glow",
-      "confident elegant mood",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "late night",
-      "photo background"
+      "night sky",
+      "veined marble",
+      "brass side table",
+      "wine bottle",
+      "cove lighting",
+      "night",
+      "warm amber glow",
+      "cool sapphire night",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines gracefully along a tufted emerald velvet chaise lounge in a luxury penthouse living room, gently swirling a crystal goblet of deep burgundy wine while looking thoughtfully sideways at the swirling liquid. A polished brass and marble side table beside her holds an uncorked wine bottle, a neat folded cocktail napkin, and a small crystal dish of dark chocolates. Subtle affluent clutter includes a glowing minimalist tablet, an open hardcover art monograph, and a brushed gold cigarette tray unused beside a coaster. On the left sculptural recessed lighting washes softly across dark walnut wall slats, while to the right sweeping panoramic glass frames a dazzling grid of amber and cyan skyscrapers. Warm penthouse ambient light balances crisp cool skyline reflections as wine ripples subtly inside the glass in a low-angle three-quarter candid wide shot.",
-    "animaCaption": "She reclines gracefully on a tufted emerald velvet chaise lounge, gently swirling a crystal wine glass while looking sideways at the burgundy reflections. A brass marble side table carries an uncorked wine bottle, a folded napkin, and dark chocolates in a crystal dish. Refined details include a sleek tablet, an open hardcover art book, and a brushed gold coaster. Dark walnut wall slats glow softly on the left, while panoramic glass reveals shimmering city skyscrapers on the right. Warm ambient light meets cool neon skyline reflections as wine ripples gently in a low-angle candid wide shot.",
+    "promptProse": "She reclines gracefully across a deep-emerald velvet chaise lounge, swirling a delicate crystal wine glass gently with one hand while turning her poised gaze sideways past the ruby shimmer toward glittering skyline lights outside. Overhead, soaring floor-to-ceiling black steel window frames display a sprawling carpet of twinkling metropolitan gold beneath deep slate-blue midnight sky. Soft indirect cove lighting kisses fluted plaster columns framing cool nighttime penthouse tranquility. Below, veined white marble flooring reflects warm amber chandelier bounce beside a slim brass side table holding an open dark bottle. Warm ruby-and-gold interior bounce contrasts sharply with cool sapphire city night in a candid vertical low angle with shallow depth of field.",
+    "animaCaption": "A poised young woman reclines gracefully on a deep-emerald velvet chaise lounge in a penthouse living room at night, gently swirling a crystal wine glass while gazing sideways toward glittering city lights. Tall black-framed windows showcase a starry urban skyline overhead. Veined white marble flooring meets a slim brass side table holding a dark bottle below. Warm amber interior light contrasts sharply with cool sapphire night in a candid vertical low angle with shallow bokeh.",
     "nsfwTokens": [
       "dark green velvet gown",
       "plunging neckline",
@@ -82,37 +83,37 @@
     "nsfwProse": "She wears an emerald-green crushed velvet plunge boudoir gown tailored to her hourglass waist with a daring décolletage and high-leg side slit.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "panoramic window overlooking dazzling skyline",
+        "caption": "tall black-framed penthouse window revealing twinkling distant skyline lights",
         "bbox": [
+          0.01,
           0.04,
-          0.64,
-          0.72,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "marble side table with uncorked wine bottle",
+        "caption": "smooth veined white marble floor catching faint amber ceiling bounce",
         "bbox": [
-          0.58,
-          0.04,
-          0.92,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "walnut wall slats with recessed amber glow",
+        "caption": "slim brushed-brass side table supporting an open dark wine bottle",
         "bbox": [
-          0.06,
-          0.02,
+          0.83,
           0.52,
-          0.22
+          0.99,
+          0.97
         ]
       }
     ]

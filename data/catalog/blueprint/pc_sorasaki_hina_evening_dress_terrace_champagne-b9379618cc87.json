@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_evening_dress_terrace_champagne",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19069,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_sorasaki_hina_evening_dress_terrace_champagne",
     "characterId": "sorasaki_hina",
@@ -85,28 +85,28 @@
       {
         "caption": "carved stone terrace balustrade catching warm light",
         "bbox": [
-          0.54,
-          0.02,
-          0.98,
-          0.96
+          0.57,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "slender stemmed glass with sparkling water",
         "bbox": [
-          0.46,
-          0.56,
+          0.16,
           0.64,
-          0.68
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "tall glowing banquet windows spilling amber light",
         "bbox": [
-          0.06,
-          0.04,
-          0.62,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.22
         ]
       }
     ]

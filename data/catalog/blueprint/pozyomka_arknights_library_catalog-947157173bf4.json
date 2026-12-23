@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_library_catalog",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2931,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pozyomka_arknights_library_catalog",
     "characterId": "pozyomka_arknights",
@@ -16,7 +16,7 @@
     "action": "侧坐在木质书梯阶面上，膝上摊开分类目录册，低垂眼眸仔细核对书脊编号",
     "timeOfDay": "白日",
     "lighting": "高窗斜射的柔和白日自然光，在书脊与木梯上切出明暗条纹",
-    "camera": "沿书架纵深斜拍的略高广角画面，凸显书海秩序与静谧感",
+    "camera": "竖屏沿书架纵深斜拍略高视角，凸显书海秩序与静谧感",
     "mood": "专注、宁静、沉醉书香",
     "sceneTags": [
       "standing",
@@ -26,40 +26,42 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "She perches carefully on the lower step of a rolling wooden library ladder beside tall walnut bookcases, looking down at an open catalog binder balanced across her knees while tracing an entry with one fingertip. Stacked hardcovers, brass shelf label plaques, and a wicker basket of reshelving slips sit along the shelf ledge right beside her. A worn pencil stub, a pair of metal bookends, and a small glass paperweight rest on the nearest rolling book cart. Tall floor-to-ceiling shelves packed with leather spines line the left corridor, while the right opens toward a sunlit reading alcove with arched glass windows and dust drifting upward. Clean afternoon daylight slices diagonally across dark wood grains and gilded lettering, captured in a slightly elevated three-quarter wide shot with layered depth of field.",
-    "animaCaption": "She sits on the lower step of a rolling wooden ladder by tall bookcases, looking down at an open catalog binder on her knees. Stacked hardcovers, brass shelf plaques, and a basket of slips occupy the nearby ledge. A worn pencil, bookends, and glass paperweight sit on the rolling cart. Leather-bound spines line the left corridor while an arched sunlit reading window glows on the right. Slanted daylight cuts across drifting dust in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She perches sideways upon a sturdy wooden library ladder step, balancing an open catalog binder across her lap while lowering her gaze carefully to verify fine spine numbers. Far overhead, vaulted timber ceilings rise toward tall arched windows filtering crisp golden shafts down through serene silence. To her left, towering walnut shelves display rows of leather-bound volumes gleaming faintly along faded gold lettering. To her right, dark brass sliding rails guide the ladder downward toward polished herringbone oak floorboards dappled cleanly with sun. Warm amber morning daylight contrasts deep mahogany shelf shadows in a scholarly vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits sideways on a wooden rolling library ladder, holding an open catalog book steady while checking numbered book spines carefully with lowered calm eyes. Tall arched windows pour quiet sunlit beams beneath vaulted ceiling rafters high above. Walnut bookshelves packed with leather spines line the left side opposite brass rails on the right above glossy oak flooring below. Golden window light softens rich scholarly shadows in a serene vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on ladder",
+      "1girl",
+      "solo",
+      "sitting",
+      "perched",
+      "ladder",
+      "library ladder",
+      "reading",
+      "catalog book",
       "looking down",
-      "off-camera gaze",
-      "reading catalog",
-      "rolling wooden ladder",
-      "walnut bookshelves",
-      "catalog binder",
-      "stacked hardcovers",
-      "brass label plaques",
-      "wicker basket",
-      "reshelving slips",
-      "rolling book cart",
-      "worn pencil",
-      "metal bookends",
-      "glass paperweight",
-      "leather book spines",
-      "arched glass windows",
-      "reading alcove",
-      "slanted daylight",
-      "floating dust motes",
-      "wood grain texture",
-      "warm dark wood",
-      "quiet library atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "classical interior"
+      "focused",
+      "calm",
+      "indoor",
+      "classical library",
+      "morning",
+      "sunbeams",
+      "arched window",
+      "walnut shelves",
+      "leather books",
+      "gold spines",
+      "brass rail",
+      "oak parquet",
+      "herringbone floor",
+      "warm sunlight",
+      "quiet",
+      "scholarly",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.9,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rolling book cart holding stacked books and paperweight",
+        "caption": "tall arched library windows casting soft morning beams across timber vaults",
         "bbox": [
-          0.58,
-          0.62,
-          0.88,
-          0.92
-        ]
-      },
-      {
-        "caption": "arched sunlit reading window in background",
-        "bbox": [
-          0.1,
-          0.66,
-          0.56,
-          0.94
-        ]
-      },
-      {
-        "caption": "tall walnut bookcase with brass label plaques",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.86,
-          0.28
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "towering dark walnut bookshelves packed tightly with gilded leather spines",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "rolling brass-rail wooden library ladder leaning quietly along upper shelves",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished chevron oak parquet flooring speckled with quiet sunlit dust",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

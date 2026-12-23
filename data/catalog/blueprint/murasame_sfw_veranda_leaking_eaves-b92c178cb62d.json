@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_veranda_leaking_eaves",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3298,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "murasame_sfw_veranda_leaking_eaves",
     "characterId": "murasame",
@@ -12,11 +12,11 @@
     "title": "丛雨 · 檐下多了一只接雨碗",
     "category": "神社听雨",
     "description": "阵雨把檐下洇湿了一小块，丛雨蹲到木廊边，把浅陶碗顺着地板推过去。头一颗水滴落在碗沿，她又朝里挪了半寸。靛蓝羽织覆着象牙白衣襟，袴裙的橄榄色褶纹在雨光里显得很深。",
-    "location": "神社缘廊的雨檐下",
-    "action": "蹲在廊边，细调浅碗的位置接住漏雨",
+    "location": "阵雨淅沥的神社木制缘廊屋檐下",
+    "action": "白天阵雨时，她蹲在微湿的缘廊边缘，双手细心扶正放在木板上的浅色陶碗接住檐水，目光专注低垂",
     "timeOfDay": "白天阵雨",
     "lighting": "雨幕散光照在靛蓝亚麻和湿木板上",
-    "camera": "侧面全身坐蹲构图，前景留出陶碗",
+    "camera": "竖构图平视略俯，青灰雨光与温润原木色相映，浅景深虚化庭院",
     "mood": "小意外后的踏实",
     "sceneTags": [
       "haori",
@@ -33,34 +33,94 @@
       "from_side",
       "full_body"
     ],
-    "promptProse": "Murasame squats by the shrine veranda and nudges a shallow bowl over the boards, waiting for the next drip to land in it. Her indigo linen haori rests over an ivory cotton kimono and olive pleated hakama, with cream socks in felt slippers. The first drop lights up at the bowl rim.",
-    "animaCaption": "She slides the bowl inward with her fingertips until a raindrop lands in the middle.",
+    "promptProse": "She crouches carefully near the edge of the veranda, both hands steadying a shallow glazed ceramic bowl planted on the boards as she gazes intently downward at the water surface. Above her, dark rain-slick wooden eaves release thin silver threads of dripping water against a pale overcast sky. Along the left frame, a weathered copper rain chain hangs vertically beside a small auxiliary ceramic basin collecting ripples on the damp shelf. Across the bottom, aged cedar veranda planks glisten with scattered wet splashes beside dark narrow gaps between boards. Cool overcast daylight offsets warm muted cedar tones in a candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young woman crouches quietly along a shrine veranda edge, adjusting a shallow ceramic bowl on the wooden boards while focusing downward on the falling raindrop ripples. Overhead, wet dark wooden eaves drip thin silver streams beneath a soft grey sky. To the left hangs a rain-wet cedar corner chain above a small basin glistening on the lower step. Aged veranda planks shine with cool rainwater droplets contrasting warm wood grain in a calm vertical candid shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "haori",
-      "kimono",
-      "hakama",
-      "socks",
-      "slippers",
-      "squatting",
-      "reaching",
-      "bowl",
+      "crouching",
+      "looking down",
+      "focused",
+      "gentle smile",
+      "day",
       "rain",
+      "overcast",
+      "outdoors",
+      "veranda",
       "shrine",
-      "wooden floor",
-      "from side",
-      "full body"
+      "wooden eaves",
+      "dripping water",
+      "ceramic bowl",
+      "rain droplets",
+      "rain chain",
+      "cedar wood",
+      "wet surface",
+      "ripples",
+      "cool daylight",
+      "warm wood",
+      "peaceful",
+      "candid",
+      "shallow depth of field",
+      "natural light",
+      "atmospheric",
+      "quiet afternoon",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark wet wooden eaves dripping clear rainwater threads",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "rain-darkened cedar rain chain hanging vertically down the corner",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "small ceramic basin filled with rippling clear rainwater",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered wooden veranda planks speckled with wet droplets",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

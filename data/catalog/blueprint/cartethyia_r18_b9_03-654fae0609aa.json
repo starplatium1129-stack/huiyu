@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1665,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "cartethyia_r18_b9_03",
     "title": "卡提希娅 · 午后器物室的整理",
@@ -15,7 +15,7 @@
     "action": "单手轻撑橡木架面微微前倾，侧身低头整理桌面细绳与黄铜小扣，视线望向器物架",
     "timeOfDay": "afternoon",
     "lighting": "高处窄窗透入金色午后斜光，照亮悬浮微尘、抛光木纹与暗哑金属反光",
-    "camera": "略高的四分之三自然广角构图，突出木架纵深与光束层次",
+    "camera": "竖构图微俯平视，展现石墙木架与午后斜阳尘光",
     "mood": "专注、轻巧、午后闲适",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,42 +30,44 @@
       "clothes_pull",
       "hand_behind_back"
     ],
-    "promptProse": "She leans softly with one palm braced on a heavy carved oak equipment rack, tilting slightly sideways while looking away toward neatly aligned silver sword hilts mounted along the wall. A tall arched window, a weathered wooden table, and a coiled leather cord occupy the foreground and midground. Everyday clutter includes a folded linen cloth, a small tin of polishing wax, and a brass tray holding loose pins. Rough limestone walls stacked with oak crates line the left side, vertical racks of practice staves rise along the right, and warm arched stone alcoves stretch quietly into the background. Golden afternoon shafts cut diagonally across cool stone shadows as dust motes drift slowly, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "Leaning slightly forward beside a sturdy oak workbench, she steadies her balance with one flat palm pressed against the smooth timber and arranges fine braided cord beside small brass clasps with her other hand, gazing quietly toward the shelf. Upper framing shows heavy stone storeroom lintels and upper cedar shelving bathed quietly in dusty slanted afternoon sunbeams. Below at the lower left, a coiled spool of natural linen twine sits solidly atop a weathered leather work pad. Below at the lower right, a shallow tarnished brass dish neatly holds several tiny polished metal buckles. Warm golden afternoon window shafts illuminate cool recessed stone shadows in a focused vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "leaning on rack",
-      "looking away",
-      "oak weapon rack",
-      "limestone wall",
-      "arched window",
-      "silver sword hilts",
-      "wooden table",
-      "coiled cord",
-      "folded linen cloth",
-      "polishing wax tin",
-      "brass tray",
-      "wooden crates",
-      "practice staves",
-      "stone alcove",
-      "golden afternoon light",
-      "diagonal sunbeam",
-      "floating dust",
-      "cool shadows",
-      "warm wood grain",
-      "metal glint",
-      "fantasy interior",
-      "quiet room",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "architectural backdrop"
+      "1girl",
+      "solo",
+      "leaning forward",
+      "hand on table",
+      "organizing",
+      "oak table",
+      "looking down",
+      "focused",
+      "stone room",
+      "workshop",
+      "afternoon",
+      "sunbeams",
+      "dust motes",
+      "linen twine",
+      "brass dish",
+      "small clasps",
+      "wooden shelf",
+      "warm daylight",
+      "cool stone",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "medieval interior",
+      "detailed"
     ],
     "negativeTokens": [
       "extra arms",
       "asymmetric armor",
       "glitched armor"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -78,40 +80,40 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans softly with one palm braced on a carved oak rack, looking sideways away toward mounted silver sword hilts. A tall arched limestone window, weathered wooden table, and coiled cord define the midground. Small items include a folded linen cloth, polishing wax tin, and brass pin tray. Rough limestone walls and wooden crates fill the left, practice staves line the right, and arched stone alcoves recede behind. Slanted golden sunlight slices cool stone shadows with drifting dust motes, in a candid wide shot.",
+    "animaCaption": "Leaning slightly over a solid oak worktable, she supports herself with one hand while tidying cords and small brass hardware. Her calm gaze stays directed downward toward the neatly arranged items along the sunlit timber shelf. High above rise heavy stone lintels and wooden storage racks framed inside hazy afternoon sunbeams. At the lower left sits a spool of linen twine beside a tarnished brass tray of small clasps on the lower right. Warm diagonal daylight offsets cool gray storeroom masonry in a tidy vertical frame with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.88,
-      0.58
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "heavy oak rack holding aligned silver sword hilts",
+        "caption": "heavy stone storeroom lintel crossed by dusty golden afternoon sunbeams",
         "bbox": [
-          0.16,
-          0.64,
-          0.72,
-          0.94
-        ]
-      },
-      {
-        "caption": "wooden side table with wax tin, brass tray, and folded linen cloth",
-        "bbox": [
-          0.62,
-          0.06,
-          0.9,
-          0.28
-        ]
-      },
-      {
-        "caption": "tall arched limestone window letting in golden dust beams",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.48,
-          0.22
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "spooled natural linen twine resting solidly on a worn work pad",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "shallow tarnished brass dish holding small polished metal clasps",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

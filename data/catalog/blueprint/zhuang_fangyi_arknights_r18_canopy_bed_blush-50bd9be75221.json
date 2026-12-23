@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_canopy_bed_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 768,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_canopy_bed_blush",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,9 +16,9 @@
     "mood": "雅致缱绻、柔美幽宁",
     "lighting": "案几暖橘烛火与窗棂透入的清冷月色形成温柔层次",
     "timeOfDay": "夜晚",
-    "camera": "斜侧角平视构图，前景垂落帷幔纱影营造古典画意",
+    "camera": "竖屏斜侧平视构图，前景垂落帷幔纱影营造古典画意",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bed",
       "satin_sheets",
@@ -28,38 +28,38 @@
       "blush"
     ],
     "promptTokens": [
-      "classical canopy bed chamber",
-      "reclining on cushions",
-      "off-camera gaze",
-      "looking toward lattice window",
-      "embroidered bed cushions",
-      "carved rosewood bed",
-      "translucent ivory curtains",
-      "low lacquer side table",
-      "glowing red candle",
-      "bronze candle dish",
-      "celadon teapot",
-      "covered teacup",
-      "rolled bamboo scroll",
-      "slender plum branch vase",
-      "brass incense box",
-      "moonlit lattice window",
-      "swaying bamboo shadows",
-      "warm amber candlelight",
-      "cool silver moonlight",
-      "gentle incense smoke",
-      "refined poetic mood",
-      "serene classical elegance",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "reclining",
+      "bent knees",
+      "looking away",
+      "serene",
+      "gentle",
+      "indoor",
+      "classical bedroom",
+      "daybed",
+      "night",
+      "moonlight",
+      "sheer drapes",
+      "silk canopy",
+      "carved window",
+      "lattice pane",
+      "bamboo shadow",
+      "brocade cushions",
+      "embroidered",
+      "warm lantern",
+      "cool silver",
+      "eastern aesthetic",
+      "poetic",
+      "quiet",
+      "elegant",
       "shallow depth of field",
-      "rich dark wood textures",
-      "soft glowing highlights",
-      "tranquil night sanctuary",
-      "delicate chiaroscuro",
-      "layered depth composition",
-      "night"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Reclining lightly back into layered embroidered cushions across the ornate carved canopy bed, she bends one knee gently while directing her quiet gaze past the gauzy curtains toward the moonlit lattice window. A low rosewood side table displays a glowing red pillar candle in a bronze dish, a delicate celadon teapot, and a small covered teacup. A folded bamboo scroll, two dried plum sprigs in a slender vase, and a brass incense box rest gracefully across the dark lacquer edge. To the left, translucent ivory bed curtains soften warm candle reflections, while swaying bamboo silhouettes project softly onto the moonlit lattice window along the right background. Warm amber candlelight balances pale silver moonlight as subtle incense curls rise upward in a candid angled shot.",
+    "promptProse": "She reclines gracefully against layered brocade pillows atop a carved wooden daybed with knees lightly bent, turning her soft gentle gaze toward swaying bamboo silhouettes glowing quietly outside the moonlit lattice window. Above her, airy translucent silk drapes cascade downward past finely carved dark timber framing in muted nocturnal serenity. At the lower left, crisp shadowed bamboo leaves shift gently across cool moonlit window mullions. At the lower right, lush embroidered cushions fold calmly beneath subtle warm lantern light glowing softly inside the quiet chamber. Cool moonlit silver merges gently with warm eastern lantern amber in a poetic vertical candid perspective with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -76,39 +76,39 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She reclines gracefully against layered embroidered cushions on the carved canopy bed, glancing softly past sheer drapes toward the moonlit lattice window. A low rosewood table holds a bronze candle dish with a glowing candle, a celadon teapot, and a covered teacup. A rolled scroll, slender vase with plum sprigs, and brass incense box complete the refined clutter. Ivory bed curtains catch warm reflections on the left while bamboo shadows drift across the window lattice on the right background. Amber candlelight meets cool moonlight as faint incense smoke curls in a candid angled frame.",
+    "animaCaption": "She leans serenely back among stacked embroidered cushions on a classical wooden daybed at night, bending her knees softly while gazing calmly toward moonlit bamboo shadows outside carved lattice windows. Sheer layered pale silk canopy drapes fall gracefully across carved wooden upper frames high overhead. Swaying bamboo silhouettes glow at bottom left beside lush silk brocade cushions on the right. Soft amber lantern glow balances cool midnight silver in a graceful vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.22,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low rosewood table with bronze candle dish, celadon teapot, and plum branch vase",
+        "caption": "layered sheer pale silk canopy drapes framed gently before carved wood windows",
         "bbox": [
-          0.46,
-          0.68,
-          0.82,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "moonlit lattice window casting soft swaying bamboo shadows into the room",
+        "caption": "delicate shadowed bamboo silhouettes swaying outside moonlit wooden lattice panes",
         "bbox": [
-          0.06,
-          0.64,
-          0.44,
-          0.95
-        ]
-      },
-      {
-        "caption": "translucent ivory canopy curtains glowing gently in warm amber candlelight",
-        "bbox": [
-          0.05,
+          0.83,
           0.03,
-          0.84,
-          0.24
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "plush embroidered silk brocade cushions stacked softly across a warm daybed",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

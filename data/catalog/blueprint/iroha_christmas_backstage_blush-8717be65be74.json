@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_christmas_backstage_blush",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 364,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "iroha_christmas_backstage_blush",
     "title": "一色彩羽 · 圣诞晚会后台的微暖灯光",
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "wooden backstage prop crate holding a holly sprig and ceramic mug",
+        "caption": "wooden backstage prop crate holding a holly sprig",
         "bbox": [
           0.58,
           0.56,

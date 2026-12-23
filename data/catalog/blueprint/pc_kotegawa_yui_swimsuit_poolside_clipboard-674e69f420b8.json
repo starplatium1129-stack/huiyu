@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_kotegawa_yui_swimsuit_poolside_clipboard",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19046,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "pc_kotegawa_yui_swimsuit_poolside_clipboard",
     "characterId": "kotegawa_yui",
     "outfitId": "school_swimsuit",
-    "title": "古手川唯 · 泳池点名的严肃整队",
+    "title": "古手川唯 · 泳池点名的认真整队",
     "description": "彩南高中的游泳课热身前，古手川唯赤脚站在湛蓝泳池边的阳光下，一手夹着防水点名板、一手扶起吹散的长发，一丝不苟地叮嘱大家下水前做好热身、严禁在池边追逐。尽管穿着深蓝死库水，她浑身上下依旧透着铁面风纪委员的认真劲儿。",
     "location": "蓝天白云映衬的彩南高中露天泳池边",
-    "action": "赤脚站于池边手持点名板认真整队叮嘱，另一手轻抚额发",
+    "action": "屈膝蹲坐在池畔白瓷砖上，一手稳托木质点名板，另一手轻抚额前发丝，目光认真偏望泳池一侧",
     "timeOfDay": "晴朗上午",
     "lighting": "清朗夏日日光与水面明快波光",
-    "camera": "平视中全身，展现笔直站姿与清澈蓝天泳池",
+    "camera": "平视宽幅横构图，人物偏左，右侧展开碧蓝露天泳池与白亮浮标线",
     "mood": "严肃、认真、一丝不苟",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_pool",
       "holding_clipboard",
@@ -33,24 +33,79 @@
       "full_body"
     ],
     "promptTokens": [
-      "school outdoor pool",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "crouching",
+      "clipboard",
       "poolside",
-      "holding clipboard",
-      "tucking hair behind ear",
-      "standing barefoot",
+      "swimming pool",
+      "lane divider",
+      "tiles",
+      "clear water",
+      "ladder",
+      "morning",
+      "summer",
+      "sunlight",
+      "blue sky",
+      "clouds",
+      "trees",
+      "outdoor",
+      "warm light",
+      "cool aqua",
+      "looking away",
       "serious expression",
-      "bright blue sky",
-      "summer sunlight",
-      "full body",
-      "outdoors"
+      "attentive",
+      "clean",
+      "bright",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Standing straight and barefoot beside the sparkling blue lanes of the Sainan High School pool, Yui holds a waterproof attendance clipboard to her side while tucking windblown black hair behind her ear. Even in a navy school swimsuit, her expression stays strictly focused as she calls the class to order.",
-    "animaCaption": "Barefoot by the sunny school pool, she holds a clipboard and tucks back her hair while giving serious instructions.",
+    "promptProse": "Crouching neatly on the clean sunlit poolside tiles, she braces a wooden clipboard securely against her knee with one hand while smoothing hair from her brow with the other, gazing seriously sideways across the pool. Bright aqua water glistens steadily between taut striped lane dividers floating straight down the center. White concrete edges and metal safety ladders line the quiet right side of the open school pool. Crisp blue summer sky stretches broadly above schoolyard treetops and bright cumulus clouds. Warm dazzling morning sunlight contrasts with cool sparkling azure water in a candid wide frame with shallow depth of field.",
+    "animaCaption": "Crouching neatly beside the bright tiled rim of an outdoor school pool, she holds a wooden clipboard firmly supported on her knee while brushing stray hair gently from her forehead, looking intently across the water off-frame. Crisp blue lanes divided by floating buoys sparkle beneath radiant summer daylight. Distant campus trees sway gently beside white concrete pool steps. Warm sunlight highlights contrast against cool aqua reflections in a candid wide horizontal view with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a floating striped lane divider",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a steel pool safety ladder",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a bright summer cumulus cloud",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

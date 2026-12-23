@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_bridal_chapel_mirror_vow",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1903,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "cinderella_bridal_chapel_mirror_vow",
     "characterId": "cinderella_nikke",
@@ -16,7 +16,7 @@
     "mood": "圣洁庄严",
     "lighting": "彩绘天窗洒下的神圣银白色光柱",
     "timeOfDay": "正午",
-    "camera": "symmetrical tall architectural framing highlighting the white dome, mirrors, and chandeliers",
+    "camera": "竖幅偏侧构图，高耸纯白穹顶与水晶吊灯悬于上方，镜面柔光形成梦幻浅景深",
     "outfitId": "pure_white_bridal_veil",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -31,72 +31,83 @@
       "divine_light"
     ],
     "promptTokens": [
-      "white marble chapel",
-      "crystal dome",
-      "arched gilded mirror",
-      "carved ivory bench",
-      "seated pose",
-      "folded hands",
-      "mirror reflection",
-      "solemn expression",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "side profile",
+      "hands on chest",
+      "looking away",
+      "serene expression",
+      "crystal gallery",
+      "white dome",
       "crystal chandelier",
-      "white lilies",
-      "symmetrical colonnade",
-      "midday sunlight",
-      "prismatic light",
-      "vertical composition",
-      "tall architecture",
-      "silver highlights",
-      "warm ivory tones",
-      "serene atmosphere",
-      "ornate moldings",
-      "polished floor",
-      "elegant framing",
-      "soft bloom",
-      "glass reflections",
-      "clean detail",
-      "ethereal mood",
-      "depth of field"
+      "sparkles",
+      "prism light",
+      "mirror panel",
+      "gilded frame",
+      "alabaster column",
+      "white flowers",
+      "ivory marble",
+      "reflective floor",
+      "noon sunlight",
+      "warm highlights",
+      "cool reflections",
+      "bright interior",
+      "elegant mood",
+      "pure atmosphere",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "promptProse": "Within a luminous chapel of pure white marble and towering arched mirrors, midday sunlight cascades down from a crystalline glass dome. She sits poised on a carved ivory bench angled beside a tall gilded mirror, folding her hands softly near her chest with calm dignity. Her gaze settles quietly on her own soft reflection across the polished glass rather than outward, framed by gentle prismatic flare. Suspended crystal chandeliers, delicate white floral arrangements, and symmetrical colonnades multiply endlessly inside the mirrored gallery. Cool silver highlights mingle with warm ivory stone, evoking timeless grace and hushed reverence.",
-    "animaCaption": "A soaring white marble chapel sparkles with midday light filtering through a high glass dome. She sits gracefully on a pale carved bench turned sideways toward a towering gilded wall mirror. With hands lightly gathered near her chest, she studies her reflection in solemn, tender silence. Crystal chandeliers, alabaster arches, and vases of white lilies reflect deeply down the long gallery corridor. Prismatic highlights, vertical architectural lines, and soft luminous ambiance create an ethereal pure mood.",
+    "promptProse": "She sits composed on a carved ivory bench, turning her upper torso gently toward a glowing reflection while gathering both hands softly near her heart in quiet awe. High above, a sparkling crystal chandelier hangs beneath a sunlit white dome, sending tiny rainbow glints drifting across pale plaster arches. Along the left side, a tall gilded mirror panel gleams with pearl light, balanced on the right by a slender alabaster column framed by white floral stems. Underneath the bench, polished ivory marble reflects crisp silver ripples and faint prismatic halos. Radiant warm noon light meets crisp cool crystal reflections in elegant vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits poised on a carved pale bench, leaning slightly toward the side with hands gathered gently over her heart while watching shimmering reflections off-axis. Overhead, a grand crystal chandelier sparkles beneath a bright alabaster dome. A tall gilded mirror lines the left wall, a slender marble pillar rises on the right, and luminous ivory tiles shimmer with soft prism highlights below. Warm sunlight balances cool glassy brilliance in a refined vertical portrait with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "mossCharacterBox": [
-      0.46,
-      0.36,
-      0.88,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall arched gilded mirror reflecting chapel light",
+        "caption": "ornate crystal chandelier sparkling beneath white domed ceiling",
         "bbox": [
-          0.24,
-          0.08,
-          0.82,
-          0.42
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "suspended sparkling crystal chandelier beneath white dome",
+        "caption": "gilded carved wall mirror panel reflecting soft pearl radiance",
         "bbox": [
-          0.02,
           0.28,
-          0.32,
-          0.72
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "vase of blooming white lilies beside the bench",
+        "caption": "tall slender alabaster column bordered by pale floral stems",
         "bbox": [
-          0.62,
-          0.7,
-          0.9,
-          0.92
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished ivory marble floor scattering delicate prism highlights",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

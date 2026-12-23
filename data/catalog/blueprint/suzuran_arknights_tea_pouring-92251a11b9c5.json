@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_tea_pouring",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 640,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "端正跪坐在廊下草编坐垫上，双手稳稳捧起一只温热的青瓷茶碗放在漆木矮几前，微微低头专注看着茶面轻轻飘散的热气。",
-    "camera": "略高斜侧角度，将茶席、跪坐身影与庭院青苔石径收入同一画幅。",
+    "camera": "竖屏略高斜侧抓拍，将茶席、跪坐身影与庭院青苔石径收入同一画面，浅景深。",
     "category": "泰拉古风",
     "characterId": "suzuran_arknights",
     "description": "阳光洒满的木质回廊上，她乖巧地跪坐在草编蒲团旁，双手稳稳托着温热的青瓷茶杯，低眉专注地看着壶嘴倾泻而出的茶汤。",
@@ -19,39 +19,40 @@
       "standing pose"
     ],
     "outfitId": "small_kimono",
-    "promptProse": "She kneels on a round woven straw cushion aa sunlit timber veranda, cradling a celadon teacup in both careful hands above a lacquered serving tray, her downcast gaze watching delicate steam curls from the tea. The tray carries a matte clay teapot with a bamboo handle, a caddy of loose tea leaves, and two folded linen coasters. Clutter rests nearby, including a miniature glazed dish holding pastel wagashi sweets, a small wooden scoop, and a few dried maple leaves drifted onto the deck planks. On the left open shoji sliding doors reveal soft tatami shadows indoors, while on the right sunlit veranda pillars frame a courtyard of raked gravel and stepping stones, and green bamboo stalks sway in the background. Filtered sunlight dapples against cool woodgrain shadows as pale tea steam rises gently, captured from a candid angled elevated perspective.",
+    "promptProse": "She kneels attentively upon a round braided straw cushion along an open wooden veranda, cradling a warm celadon ceramic teacup carefully with both hands while lowering her focused eyes toward soft curling steam above the rim. High above, deep dark wood rafters shelter the bright courtyard opening onto lush sunlit emerald garden foliage. Along the mid-right side, a flat mossy stepping-stone path curves calmly through trimmed shrubs in bright afternoon daylight. Across the lower foreground, dark glossy lacquer tray edges sit smoothly atop gleaming warm cedar veranda floorboards. Warm sunlit garden greens balance crisp shaded timber eaves in a vertical candid angle with serene shallow depth of field.",
     "promptTokens": [
-      "wooden veranda corridor",
-      "kneeling on straw cushion",
-      "holding celadon teacup",
-      "off-camera gaze",
-      "downcast gentle expression",
-      "lacquered serving tray",
-      "clay teapot",
-      "bamboo teapot handle",
-      "ceramic tea caddy",
-      "folded linen coasters",
-      "wagashi sweets dish",
-      "wooden tea scoop",
-      "drifted maple leaves",
-      "open shoji sliding doors",
-      "tatami room interior",
-      "veranda timber pillars",
-      "raked gravel courtyard",
-      "stepping stones",
-      "swaying green bamboo",
-      "rising tea steam",
-      "dappled afternoon sunlight",
-      "cool woodgrain shadows",
-      "warm cool contrast",
-      "serene polite mood",
-      "candid angled framing",
-      "slightly elevated view",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "cinematic lighting",
-      "traditional wood architecture"
+      "wooden veranda",
+      "straw cushion",
+      "celadon teacup",
+      "rising steam",
+      "lacquer tray",
+      "cedar rafters",
+      "mossy path",
+      "garden foliage",
+      "afternoon sun",
+      "veranda planks",
+      "kneeling pose",
+      "holding teacup",
+      "downward gaze",
+      "candid framing",
+      "warm sunlight",
+      "cool eaves shade",
+      "tea ceremony",
+      "soft bokeh",
+      "serene afternoon",
+      "traditional charm",
+      "calm focus",
+      "polished wood",
+      "peaceful garden",
+      "polite posture",
+      "natural green",
+      "still warmth"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "veranda",
       "tea",
@@ -64,39 +65,48 @@
       "depth_of_field"
     ],
     "timeOfDay": "午后",
-    "title": "铃兰 · 廊下奉茶的午后",
-    "animaCaption": "She kneels on a woven straw cushion along a sunlit timber veranda, cradling a warm celadon teacup in both hands above a lacquered tray while watching delicate steam rise. The tray holds a clay teapot, a ceramic tea caddy, and folded linen coasters. Nearby clutter includes a dish of wagashi sweets, a wooden scoop, and drifted maple leaves. Open shoji doors sit left, veranda pillars and a mossy courtyard lie right, and swaying bamboo fills the background. Dappled sunlight contrasts cool wood shadows with rising steam in a candid angled view.",
+    "title": "廊下奉茶的午后",
+    "animaCaption": "Kneeling politely on a round braided straw cushion, she holds a steaming celadon teacup gently while watching delicate wisps rise softly. Dark timber eaves overhead shade the open corridor overlooking luminous sunny garden foliage. Mossy flat stepping stones wind quietly along the right garden border amid crisp leaves. Glossy wooden veranda boards frame the dark lacquer tray across the lower foreground edge. Rich afternoon daylight offsets cool hallway timber shadow in a peaceful vertical frame.",
     "mossCharacterBox": [
-      0.18,
-      0.3,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "lacquered tray with clay teapot and sweets",
+        "caption": "deep dark cedar corridor rafters framing bright sunlit garden air",
         "bbox": [
-          0.58,
-          0.08,
-          0.9,
-          0.46
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open shoji sliding doors",
+        "caption": "trimmed green courtyard shrub glowing softly in afternoon sunlight",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.28
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "swaying green bamboo in sunny courtyard",
+        "caption": "flat mossy stepping stone path curving across garden dirt",
         "bbox": [
-          0.08,
-          0.7,
-          0.82,
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm glossy cedar veranda floorboards beneath dark lacquer edge",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

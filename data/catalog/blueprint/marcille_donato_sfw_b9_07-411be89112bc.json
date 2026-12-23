@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_07",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1726,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_07",
-    "title": "玛露希尔 · 学院古籍的叶脉书签",
+    "title": "学院古籍的叶脉书签",
     "category": "学园日常",
     "characterId": "marcille_donato",
     "outfitId": "sfw_academy",
     "description": "午后的精灵学院图书馆高窗旁，她坐在宽大橡木长桌边俯身端详干透的叶脉书签，眼底映出透过玻璃的翡翠光影。",
     "location": "精灵学院图书馆高窗长桌",
-    "action": "坐在高背木椅上微微俯身，指尖轻拈一枚透明叶脉书签凑近窗光细看",
+    "action": "坐在高背木椅上微微俯身，指尖轻拈一枚透明叶脉书签凑近窗光细看。",
     "timeOfDay": "日间",
     "lighting": "高窗倾泻的柔和日光穿过古籍书架与彩色玻璃，在桌面投下温暖斑驳的光斑",
-    "camera": "微俯四分之三宽幅构图，展现高耸书架与桌面器物层次",
+    "camera": "竖屏微俯斜侧抓拍，展现高耸拱窗书架与桌面古籍层次，浅景深。",
     "mood": "专注、明澈、充满求知喜悦",
     "sceneTags": [
       "academy_library",
@@ -30,38 +30,41 @@
       "scholarly_delight",
       "afternoon_light"
     ],
-    "promptProse": "She sits leaning over a broad oak reading table beside tall arched library windows, looking down happily at a dried leaf-vein bookmark held carefully between her fingertips. An open leather-bound grimoire, a brass magnifying glass, and a ceramic tray of pressed botanicals rest right before her. Scattered ink bottles, trimmed parchment strips, and stray quill shavings clutter the weathered wooden grain. On the left, towering stone window mullions admit golden afternoon light through climbing ivy, while on the right, multi-tiered wooden bookshelves and a rolling ladder stretch deep into the shadowed hall. Luminous sunbeams contrast with cool emerald shelf shadows as floating dust motes drift slowly in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits on a tall carved wooden chair leaning forward over an oak reading table, delicately pinching a translucent veined leaf bookmark toward a shaft of window light while studying its fine pattern. Far above, towering arched lancet windows pour cool afternoon daylight between tall vaulted timber bookshelves. On the left side, dense rows of leather-bound antique tomes rise vertically along polished walnut shelving. Along the right edge, brass reading lamps and carved wooden ladder rails stretch upward into soft library shadow. Warm oak desk reflections offset crisp silver window light in a vertical candid angle with gentle shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "leaning forward",
-      "looking down",
-      "leaf-vein bookmark",
-      "oak reading table",
-      "leather grimoire",
-      "brass magnifying glass",
-      "pressed botanicals",
-      "ceramic tray",
-      "ink bottles",
-      "parchment strips",
-      "quill shavings",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "academy library",
       "arched window",
-      "stone mullions",
-      "climbing ivy",
+      "oak table",
+      "wooden chair",
+      "leaf bookmark",
+      "translucent leaf",
       "tall bookshelves",
-      "rolling ladder",
-      "golden sunbeams",
-      "emerald shadows",
-      "dust motes",
-      "elven library",
-      "fantasy academy",
+      "antique books",
       "afternoon daylight",
-      "warm wood grain",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field"
+      "sunlight shaft",
+      "brass lamp",
+      "parchment pages",
+      "seated pose",
+      "leaning forward",
+      "focused gaze",
+      "candid framing",
+      "warm wood",
+      "cool daylight",
+      "quiet study",
+      "dust motes",
+      "carved timber",
+      "soft bokeh",
+      "scholarly mood",
+      "high ceiling",
+      "natural grain",
+      "peaceful interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,39 +72,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits leaning at an oak library table beside tall arched windows, looking down at a dried leaf-vein bookmark held near the light. An open leather grimoire, a brass magnifier, and pressed botanicals in a tray sit nearby. Ink bottles, parchment scraps, and quill trimmings clutter the wood surface. Stone windows framed by ivy brighten the left side, while tall bookshelves and a rolling ladder recede rightward. Golden sunbeams contrast with deep library shadows and drifting dust in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated at a long oak desk, she leans slightly forward while lifting a delicate translucent leaf bookmark into a sunlit shaft. Tall arched windows overhead illuminate towering dark shelves inside the quiet academy library. Rows of aged bound volumes climb steadily along the left wall beside warm wood trim. Open parchment pages lie spread across the lower table margin under soft afternoon glare. Cool daylight blends with golden wood tones in a serene vertical composition.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Open leather grimoire, brass magnifier, and pressed botanical tray",
+        "caption": "tall arched lancet library window spilling bright afternoon daylight",
         "bbox": [
-          0.58,
-          0.34,
-          0.86,
-          0.68
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Tall arched stone window with climbing ivy and bright daylight",
+        "caption": "towering dark walnut bookshelf packed with aged bound tomes",
         "bbox": [
-          0.1,
-          0.04,
-          0.64,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "Multi-tiered wooden bookshelves and rolling ladder in shadow",
+        "caption": "slender wooden rolling ladder rail leaning beside brass sconce",
         "bbox": [
-          0.12,
-          0.7,
-          0.84,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished oak reading desk lined with open parchment folios",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

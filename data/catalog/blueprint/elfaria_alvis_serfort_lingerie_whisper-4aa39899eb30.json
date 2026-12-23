@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3355,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_lingerie_whisper",
     "characterId": "elfaria_alvis_serfort",
@@ -14,7 +14,7 @@
     "location": "高塔顶层冰雕宫殿由极地毛皮铺就的卧榻",
     "timeOfDay": "午夜",
     "lighting": "寝宫万年玄冰柱散发的淡蓝寒芒，与毛皮床榻旁柔和的暖金魔法壁炉火光形成极致冷暖对冲",
-    "camera": "regal wide horizontal framing inside the soaring crystalline ice chamber beneath luminous aurora window light",
+    "camera": "竖幅微侧俯拍近景构图，沿铺满白绒的卧榻斜向捕捉人物凝望掌心冰晶的柔和瞬间，虚化上方冰柱拱窗与前景霜花边缘",
     "mood": "至高孤绝、纯真痴情、冰雪融化般的深层温柔",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "耸入云霄的至高魔法塔顶。统治大陆极寒之力的‘深闺冰姬’艾尔菲利亚·阿尔维斯·塞尔福特，换上一件由极寒冰蚕丝编织的淡蓝无瑕冰丝睡裙。她侧身蜷在雪白毛皮卧榻中，指尖微动，寒气便凝成了一个惟妙惟肖的少年威尔冰雕小人。她目不转睛地凝视着指尖的小人偶，至高魔导士的冰冷面具彻底融化，眼眸中是跨越漫长岁月的纯真依恋——「威尔……今天在塔顶，我也一直在注视着你的努力哦。快点来到我身边吧……」",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,36 +37,40 @@
       "lovesick_queen"
     ],
     "promptTokens": [
-      "crystalline ice palace",
-      "high tower midnight chamber",
-      "reclining on fur divan",
-      "conjuring tiny ice figurine",
-      "glowing transparent frost crystal",
-      "soft tender expression",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "reclining on side",
+      "holding ice figurine",
+      "ice crystal",
+      "tender expression",
+      "downcast gaze",
       "off-camera gaze",
-      "gazing at palm keepsake",
-      "thick snow-white polar furs",
-      "elevated ornate divan",
-      "soaring translucent ice arches",
-      "faceted ice pillars",
-      "drifting frost motes",
-      "soft aurora window light",
-      "cool sapphire refraction",
-      "pale silver moonlight",
-      "regal quiet longing",
-      "ethereal winter beauty",
-      "wide horizontal framing",
+      "fur daybed",
+      "ice palace",
+      "vaulted ice arches",
+      "frost pillars",
+      "moonlight",
+      "crystal chalice",
+      "ice pedestal",
+      "sparkling frost",
+      "midnight",
+      "cool glacial blue",
+      "silver reflections",
+      "magical atmosphere",
+      "ethereal mood",
+      "indoors",
+      "tower chamber",
+      "candid angle",
       "shallow depth of field",
-      "tactile soft fur",
-      "crisp crystalline facets",
-      "serene nocturnal hush",
-      "luminous blue-white palette",
-      "poetic solitary grace",
-      "expansive grand depth"
+      "soft bokeh",
+      "serene scene"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines gracefully sideways atop an elevated plush divan heaped with snow-white polar furs inside a soaring crystalline ice palace at midnight. Lifting one delicate palm open, she conjures a tiny intricately sculpted ice figurine that shimmers with soft azure frost light. All sovereign severity melts quietly from her face as her tender eyes gaze deeply off-camera upon the fragile frozen keepsake. Towering translucent ice arches, drifting crystalline frost motes, and carved pale pillars recede far into luminous nocturnal depth. Cool starlight and soft aurora ribbons refract through giant ice facets overhead, enveloping her quiet longing in ethereal winter beauty.",
-    "animaCaption": "She lies poised on her side across thick snow-white furs covering a tall ornate divan inside a midnight ice palace. One raised hand hovers gently beneath a tiny delicate figurine crafted entirely from glowing transparent ice crystals. Her regal expression softens into profound quiet affection as she gazes earnestly down upon the shimmering keepsake. Faceted ice columns, soft white fur drapes, and floating frost particles fill the grand translucent hall. Pale sapphire moonlight and delicate aurora hues glide smoothly across frozen walls, casting serene winter enchantment.",
+    "promptProse": "She reclines gracefully on her side across plush white fur cushions draped over a high-backed daybed, cradling a tiny carved ice figurine gently above her upturned palm as her softened gaze lingers lovingly downward on the crystal form. Overhead curve towering translucent ice arches filtering crisp moonlight across frosty palace pillars. At the lower left rests a delicate frost-rimed crystal chalice resting firmly on a carved ice pedestal. Down at the lower right spreads dense white faux-fur trim dusted with tiny sparkling frost flecks. Pale glacial blues contrast subtly with delicate warm silver reflections across the figurine, framed from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She lies elegantly on her side across a white fur-draped daybed, supporting a miniature glowing ice figurine gently in her upturned hand while gazing down tenderly upon it. Above her rise vaulted crystal arches filtering pale blue moonbeams into the lofty tower chamber. Below on the left sits a frosted crystal goblet atop an ice side table, and on the right soft white fur curls across the mattress edge. Glacial blue shadows contrast with faint silver sparkle in a vertical candid angle with shallow depth of field.",
     "nsfwTokens": [
       "pale azure silk slip",
       "frosted lace",
@@ -74,37 +78,37 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.84,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing tiny ice figurine",
+        "caption": "vaulted translucent ice arches illuminated by pale moonlight",
         "bbox": [
-          0.34,
-          0.56,
-          0.5,
-          0.68
-        ]
-      },
-      {
-        "caption": "snow-white fur divan",
-        "bbox": [
-          0.54,
-          0.08,
-          0.96,
-          0.9
-        ]
-      },
-      {
-        "caption": "translucent ice palace arches",
-        "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.36,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "frosted crystal chalice resting atop carved ice pedestal",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick white fur trim dusted with sparkling frost flecks",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

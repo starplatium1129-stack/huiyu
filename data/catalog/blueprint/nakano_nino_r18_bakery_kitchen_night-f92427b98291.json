@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_bakery_kitchen_night",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1862,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_nino_r18_bakery_kitchen_night",
     "characterId": "nakano_nino",
@@ -79,28 +79,28 @@
       {
         "caption": "brushed stainless-steel pastry counter",
         "bbox": [
-          0.54,
-          0.02,
-          0.98,
-          0.98
+          0.58,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "chilled ceramic bowl of whipped cream and berries",
+        "caption": "chilled ceramic bowl of whipped cream",
         "bbox": [
-          0.46,
-          0.58,
-          0.66,
-          0.78
+          0.18,
+          0.64,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "hanging copper saucepans glowing dimly on tile wall",
         "bbox": [
-          0.06,
-          0.06,
-          0.44,
-          0.42
+          0.18,
+          0.01,
+          0.56,
+          0.22
         ]
       }
     ]

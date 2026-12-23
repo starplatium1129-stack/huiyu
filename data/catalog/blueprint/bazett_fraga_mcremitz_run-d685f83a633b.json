@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_run",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2408,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_run",
     "characterId": "bazett_fraga_mcremitz",
@@ -12,30 +12,87 @@
     "title": "巴泽特·弗拉加·马克雷米兹 · 清晨河岸",
     "category": "训练",
     "description": "天刚亮，她沿河跑到桥下放慢脚步，低头看了一眼计时表。",
-    "location": "riverside path",
-    "action": "天刚亮，她沿河跑到桥下放慢脚步，低头看了一眼计时表",
+    "location": "破晓时分的城市河畔慢跑步道与桥底",
+    "action": "她微弯腰轻扶冰冷铁质护栏稍作喘息，一手抬起腕侧仔细查看手中的小型金属计时器，神情沉着专注，晨雾在身后水面缓缓流动。",
     "timeOfDay": "dawn",
     "lighting": "early morning light",
-    "camera": "wide shot",
+    "camera": "宽幅横向清晨抓拍，人物居于画面左侧，右侧铺展拱形混凝土桥墩、平静河面与渐亮的天际线，浅景深凸显清晨静谧。",
     "mood": "清醒",
-    "promptProse": "Jogging along a winding coastal path in the early morning, Bazett holds a steady pace against the scenic backdrop of the rocky Irish shoreline. Golden sunrise light breaks across the horizon and sea, highlighting the morning landscape.",
+    "promptProse": "She leans lightly against the damp steel railing beneath the river bridge, holding a compact metal stopwatch in her raised palm while she bends her head down to check the split time with quiet focus. Dewy asphalt curves gently beside a narrow strip of wild reeds clinging to the low concrete embankment wall. Calm slate water mirrors the pale archways of the stone bridge and drifts steadily between misty sandbars. Along the distant opposite bank, dark warehouse rooftops and sparse street lamps fade into soft peach dawn fog. Warm amber horizon light slices beneath the bridge overhang against crisp cool morning shadows, framed candidly wide with a shallow depth of field.",
     "promptTokens": [
-      "running",
-      "jogging",
-      "coastal path",
-      "morning sky",
-      "sunrise",
-      "ocean in background",
-      "rocky shore",
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on railing",
+      "holding stopwatch",
+      "looking down",
       "focused expression",
-      "wide shot"
+      "resting pause",
+      "riverside path",
+      "steel guardrail",
+      "concrete bridge",
+      "calm river",
+      "river reeds",
+      "embankment wall",
+      "morning mist",
+      "distant rooftops",
+      "street lamp",
+      "dawn sky",
+      "outdoor",
+      "early morning",
+      "warm peach light",
+      "cool slate shadows",
+      "color contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "damp asphalt",
+      "natural grain"
     ],
-    "animaCaption": "Jogging at a steady, athletic pace along a winding coastal trail above the rocky sea, she keeps her gaze forward in quiet focus. Golden sunrise light breaks over the horizon and brightens the ocean waves beside her.",
+    "animaCaption": "In a wide horizontal dawn photograph, she pauses beside a riverfront guardrail under a concrete bridge, resting one elbow near the rail as she looks down intently at a metal stopwatch held in her hand. The damp paved pathway follows a border of tall reeds along the stone embankment toward the misty water edge. Pale blue river reflections and dark bridge arches lead the eye toward distant city roofs waking beneath peach clouds. Warm early sunlight meets cool shadow beneath the overpass, creating crisp morning atmosphere and a softly blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered concrete bridge arch spanning calmly across misty water",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "clump of tall dewy riverside reeds bending over stone bank",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing dawn cloud streak brightening above distant dark rooftops",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

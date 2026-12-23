@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_boudoir_candle_dress",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 184,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "jalter_r18_boudoir_candle_dress",
     "title": "贞德[Alter] · 闺阁烛光沉思",
@@ -17,7 +17,7 @@
     "action": "独坐床沿一手撑床一手轻触烛台边缘，低眸静望摇曳的温暖烛火",
     "timeOfDay": "night",
     "lighting": "昏暗室内以暖橙烛火为主光源，墙面与床幔投下深邃暗影",
-    "camera": "微低斜侧角抓拍，前景烛光形成柔和暖色散景",
+    "camera": "竖屏微低斜侧抓拍，前景烛光形成柔和暖色散景",
     "mood": "静谧深沉、倔强孤寂",
     "sceneTags": [
       "boudoir",
@@ -29,80 +29,80 @@
       "night",
       "warm_glow"
     ],
-    "promptProse": "Sitting quietly on the edge of the softly rumpled bed, she braces one hand beside her on the mattress while gazing down at the trembling flame of a tall brass candle. A small carved side table holds the brass candlestick, a shallow wax dish flecked with cooled drips, and a dark glass bottle catching amber highlights. Nearby clutter includes a brass matchbox, two burnt wooden matches, and an overturned porcelain teacup resting beside a folded letter. On the left, heavy draped bed curtains retreat into deep indigo shadow, while to the right an arched wooden cabinet and dark wall mirror reflect distant flickering embers. Stark warm candlelight contrasts with velvet darkness as fine wisps of smoke rise upward in a candid low-angle frame.",
+    "promptProse": "She sits along the edge of a carved bed, bracing one hand against the mattress while lightly touching a brass candleholder and gazing downward at the flickering flame. High above, dark timber beams frame heavy draped velvet curtains receding into shadowed stillness. Down along the left side, a tall wax taper drips slowly inside an antique metal holder radiating soft golden rings. On the right below, taut dark bedding folds gently across the carved wooden bedrail in quiet evening repose. Warm amber candlelight contrasts cool slate room shadows in an intimate vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "dim classical bedroom",
-      "seated on bed edge",
-      "off-camera gaze",
-      "watching candle flame",
-      "hand bracing mattress",
+      "1girl",
+      "solo",
+      "sitting",
+      "bed edge",
+      "indoor",
+      "classical bedroom",
+      "night",
+      "candlelight",
       "brass candlestick",
-      "melting wax drips",
-      "carved side table",
-      "dark glass bottle",
-      "brass matchbox",
-      "burnt wooden matches",
-      "porcelain teacup",
-      "folded letter",
-      "rumpled bedding",
-      "heavy draped curtains",
-      "arched wooden cabinet",
-      "dark wall mirror",
-      "flickering embers",
-      "rising smoke wisp",
-      "warm orange candlelight",
-      "deep chiaroscuro shadows",
-      "amber highlights",
-      "candlelit bokeh",
-      "candid low angle",
+      "flickering flame",
+      "looking down",
+      "pensive",
+      "touching candlestick",
+      "dark wood",
+      "velvet drapes",
+      "canopy bed",
+      "dark bedding",
+      "warm amber",
+      "cool shadow",
+      "intimate mood",
+      "dramatic lighting",
+      "bokeh",
+      "antique interior",
+      "calm",
+      "quiet",
       "shallow depth of field",
-      "moody intimate atmosphere",
-      "quiet solitude",
-      "defiant calm",
-      "indoor night scene",
-      "rich dark tones"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "nsfwProse": "",
     "nsfwTokens": [],
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "She sits on the edge of the rumpled bed, bracing one hand on the mattress while watching the flickering flame of a nearby brass candlestick. The carved wooden side table supports the candleholder, a wax-flecked dish, and a dark glass bottle. A matchbox, burnt matches, and an unused porcelain teacup scatter quietly beside a folded note. Heavy curtains darken the left side while an arched wooden cabinet and dim mirror reflect warm sparks on the right background. Warm orange candlelight cuts across deep shadows as thin smoke drifts upward from a candid low angled camera.",
+    "animaCaption": "She pauses on a wooden bed edge, supporting herself with one palm while her fingers brush a gleaming brass candlestick as her eyes lower toward the flame. Heavy draped velvet canopy fabric crowns the carved dark timber ceiling high overhead. Below, a glowing wax taper on the left balances neatly folded dark bed linens along the right rail. Rich golden candlelight plays against cool nocturnal shadows in a quiet vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.9,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall brass candlestick with trembling flame on a carved wooden side table",
+        "caption": "a carved dark timber ceiling canopy hanging heavy velvet drapes",
         "bbox": [
-          0.42,
-          0.62,
-          0.78,
-          0.8
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "dark glass bottle, brass matchbox, and porcelain teacup beside folded note",
+        "caption": "a brass candlestick stand holding a tall dripping wax taper",
         "bbox": [
-          0.58,
-          0.76,
-          0.82,
-          0.95
-        ]
-      },
-      {
-        "caption": "heavy draped bed curtains fading into deep indigo bedroom shadows",
-        "bbox": [
-          0.05,
+          0.83,
           0.03,
-          0.88,
-          0.23
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "an intricately tufted dark mattress edge lined with smooth linen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_lightning_miko_thunderbolt",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1285,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "akeno_lightning_miko_thunderbolt",
     "title": "姬岛朱乃 · 雷光神社的苍穹降临",
@@ -12,10 +12,10 @@
     "characterId": "akeno_himejima",
     "description": "幽暗雷云密布的神社上空，朱乃展开一对由堕天使羽翼与雷电符文交织的黑色神圣羽翼。她身着纯白绯袴巫女服，单手虚引苍蓝色的狂暴神圣雷光，黑色高马尾在雷霆风暴中高高扬起，嘴角勾起一抹令人战栗的从容微笑——「啊啦啊啦……竟敢在神社里撒野，准备好接受雷光的净化了吗？」",
     "location": "电闪雷鸣、乌云翻滚的古老神社鸟居高空",
-    "action": "展开漆黑羽翼轻盈跪倚于鸟居横梁之上，单手高举引落璀璨雷光，眼神从容俯瞰远方暴风雨夜空",
+    "action": "轻盈跪倚于鸟居横梁之上，单手高举引落璀璨雷光，眼神从容俯瞰远方暴风雨夜空",
     "timeOfDay": "暴风雨夜",
     "lighting": "撕裂夜空的苍蓝万丈雷电强光与清冷残月",
-    "camera": "dramatic vertical low-angle shot framing the towering vermilion torii gate, sweeping black wings, and branching storm lightning",
+    "camera": "低角度仰拍竖幅构图，以漆黑鸟居与苍白电弧勾勒轮廓，背景暴雨乌云虚化",
     "mood": "神圣威严",
     "sceneTags": [
       "storm",
@@ -33,34 +33,39 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She perches poised atop the rain-slicked upper crossbeam of a colossal vermilion shrine gate rising above stormy mountaintop treetops. Wide dark feathered wings unfurl behind her shoulders, silhouetted fiercely against rolling indigo thunderclouds split by blazing arcs of electric gold. Raising one graceful hand effortlessly skyward, she calls down a crackling bolt of celestial lightning while her calm, commanding gaze stays fixed off-camera across the tempestuous valley. Wind-whipped rain streaks diagonally across carved wooden eaves and fluttering white sacred paper charms. Dazzling white-gold arcs wash dramatic rimlight over wet lacquerwork and turbulent swirling storm mist.",
+    "promptProse": "She kneels with poised grace along a rain-slick beam, raising one open palm upward to summon crackling energy while gazing calmly off toward the distant tempest. Above her, jagged streaks of white-gold lightning fracture towering banks of indigo storm clouds churning across the night sky. To either side, shadowy cedar eaves of an ancient hillside sanctuary emerge through drifting rain mist beside weathered stone lanterns. Below, the thick vermilion crossbeam gleams dark and wet beneath streaking raindrops caught in electric glare. Blinding amber-white lightning balances cold midnight-blue rain in dramatic vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "vermilion torii gate",
-      "stormy mountain night",
-      "perched on crossbeam",
-      "dark feathered wings",
-      "branching lightning bolt",
-      "golden electric arcs",
-      "raised commanding hand",
-      "off-camera distant gaze",
-      "serene formidable smile",
-      "rolling thunderclouds",
-      "wind-whipped rain streaks",
-      "wet lacquered timber",
-      "sacred paper charms",
-      "vertical low angle",
-      "blinding rim lighting",
-      "deep indigo tempest",
-      "swirling storm mist",
-      "dark forest canopy",
-      "supernatural majesty",
-      "dramatic high contrast",
-      "crisp rain highlights",
-      "dynamic winged silhouette",
-      "electric storm atmosphere",
-      "monumental gate scale",
-      "night sky illumination",
-      "turbulent atmospheric depth"
+      "1girl",
+      "solo",
+      "kneeling",
+      "perched",
+      "raised hand",
+      "looking away",
+      "looking down",
+      "serene expression",
+      "storm",
+      "lightning",
+      "thunderbolt",
+      "dark clouds",
+      "rain",
+      "night sky",
+      "shrine",
+      "torii beam",
+      "vermilion wood",
+      "stone lantern",
+      "cedar eaves",
+      "wet surface",
+      "raindrops",
+      "mist",
+      "electric glow",
+      "warm highlights",
+      "cool shadows",
+      "dramatic lighting",
+      "low angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -69,39 +74,48 @@
       "iconic",
       "combat"
     ],
-    "animaCaption": "High above a storm-lashed mountain shrine, she kneels gracefully along the topmost beam of a monumental vermilion torii gate. Sweeping dark feathered wings spread wide into the churning midnight sky as brilliant golden-white lightning branches fiercely behind her. One lifted hand directs the roaring discharge downward while her serene, formidable gaze sweeps off-frame over the darkened forest canopy. Driven sheets of rain catch blinding electric flashes across damp timber rafters and swaying hillside pines. Dramatic storm clouds and intense vertical scale evoke majestic supernatural command.",
+    "animaCaption": "She kneels poised along a wet vermilion beam, raising one hand upward toward gathering storm energy while looking serenely out into the distance. Brilliant forked lightning splits thick midnight clouds directly overhead, illuminating distant misty hillsides. On the left and right flanks, dark cedar sanctuary eaves and a moss-covered stone lantern fade softly into driving rain. The glistening wooden beam underneath anchors the frame as warm golden lightning clashes against icy blue storm shadows in a vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
       0.28,
-      0.24,
-      0.72,
-      0.76
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "towering rain-slicked vermilion shrine torii gate crossbeam",
+        "caption": "forked golden-white lightning bolt tearing through storm clouds",
         "bbox": [
-          0.64,
-          0.02,
-          0.98,
-          0.98
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "blazing branching lightning arcs tearing through indigo thunderclouds",
+        "caption": "rain-soaked cedar shrine eaves silhouette looming in mist",
         "bbox": [
-          0.02,
-          0.14,
-          0.42,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "sweeping dark feathered wings spreading against stormy flashes",
+        "caption": "ancient stone lantern perched on misty hillside ridge",
         "bbox": [
-          0.16,
-          0.04,
-          0.56,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "vermilion weathered torii crossbeam glistening with fresh raindrops",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

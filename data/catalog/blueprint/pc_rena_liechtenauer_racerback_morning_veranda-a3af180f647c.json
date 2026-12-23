@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_rena_liechtenauer_racerback_morning_veranda",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19062,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_rena_liechtenauer_racerback_morning_veranda",
     "characterId": "rena_liechtenauer",
@@ -15,13 +15,13 @@
     "action": "倚坐于木质回廊栏杆长凳上，双臂舒展迎向山间清风，闭眼深吸晨光并露出明媚笑意",
     "timeOfDay": "山间清晨",
     "lighting": "穿透山谷薄雾的清澄朝日光晕洒满发梢与木廊",
-    "camera": "expansive scenic balcony shot overlooking layered misty mountain ridges, glowing sunrise sky, and timber inn eaves",
+    "camera": "竖屏高景山谷构图抓拍，清透晨光与薄雾青山拉开远近层次",
     "mood": "清爽、朝气、自由舒展",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "wooden_veranda",
       "mountain_mist",
@@ -33,38 +33,40 @@
       "full_body"
     ],
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
-      "mountain inn veranda",
-      "wooden bench",
-      "seated",
-      "arms stretched",
-      "leaning back",
-      "eyes closed",
-      "joyful smile",
-      "morning breeze",
+      "outdoors",
+      "mountain veranda",
+      "morning",
       "misty mountains",
-      "layered blue ridges",
       "valley fog",
-      "golden sunrise",
-      "peach clouds",
-      "cedar railing",
-      "dewy potted ferns",
-      "steaming mug",
-      "timber eaves",
-      "crisp morning air",
-      "wide shot",
-      "expansive panorama",
-      "bright natural light",
-      "refreshing energy",
-      "alpine scenery",
-      "warm gold highlights",
-      "cool mist shadows",
-      "peaceful vitality",
-      "photo background"
+      "wooden balcony",
+      "cedar pillar",
+      "wooden rail",
+      "wooden bench",
+      "clear blue sky",
+      "sitting",
+      "stretching arms",
+      "eyes closed",
+      "bright smile",
+      "deep breath",
+      "warm morning sun",
+      "cool alpine air",
+      "shallow depth of field",
+      "refreshing mood",
+      "airy scenery",
+      "candid view",
+      "wood grain",
+      "open horizon",
+      "peaceful retreat",
+      "golden rim light",
+      "no text"
     ],
-    "promptProse": "She sits energized along a weathered wooden veranda bench overlooking sweeping misty mountain valleys at crisp early morning. Extending both arms gently outward along the smooth balcony railing behind her, she tilts her face skyward with eyes happily closed to breathe cool pine air. A radiant refreshed smile lights her cheeks as golden sunrise crests distant blue ridges, weaving warm beams through drifting valley fog. Dewy potted ferns, natural cedar siding, and a steaming mug resting quietly beside her on the rail frame the expansive outdoor panorama. The generous horizontal composition captures exhilarating dawn openness, crisp mountain clarity, and pure unhurried morning vitality.",
-    "animaCaption": "She leans comfortably back on a wooden inn veranda bench opening directly onto layered misty mountain peaks bathed in golden sunrise. Stretching her arms joyfully along the warm cedar railing, she lifts her chin with a bright peaceful smile to soak up fresh alpine wind. Early sunlight breaks across wispy white clouds hovering over dark green valleys, rimming distant ridges in shimmering peach and gold. A warm ceramic coffee mug and tiny dewy potted plants rest peacefully along the sunlit timber sill. Framed widely against the breathtaking horizon, the invigorating morning scene radiates crisp air, open freedom, and joyful energy.",
+    "promptProse": "She sits leaning comfortably along a wooden balcony bench stretching both arms open toward crisp alpine breeze, eyes shut serenely with a bright radiant smile as she inhales fresh morning air. Towering behind her, layered misty green mountain ridges rise beneath a pale clear blue sky glowing softly with dawn. On the left, weathered cedar pillars catch golden morning rim light, balanced on the right by wooden rail posts opening onto drifting valley fog. Along the bottom foreground, sunlit timber bench slats anchor the clean balcony floor. Crisp cool mountain air blends refreshingly with warm golden sunshine in an uplifting vertical framing with shallow depth of field.",
+    "animaCaption": "She rests joyfully on a wooden veranda bench overlooking misty mountains in the early morning, stretching both arms wide with closed eyes and a bright smile to welcome the crisp valley breeze. Pale green peaks layered in drifting fog crown the clear blue upper background. Sturdy cedar pillars frame the left edge cleanly while sunlit wooden rails run down the right. Warm timber bench grain grounds the bottom edge. Fresh golden daylight balances cool misty mountain hues in an airy vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
@@ -72,37 +74,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "sweeping layered misty mountain ridges glowing under golden sunrise clouds",
+        "caption": "distant misty green mountain peaks under clear morning sky",
         "bbox": [
-          0.04,
-          0.02,
-          0.56,
-          0.98
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "weathered cedar veranda railing holding a warm steaming ceramic mug",
+        "caption": "tall weathered cedar veranda pillar bathed in fresh sunshine",
         "bbox": [
-          0.56,
-          0.62,
-          0.78,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "dewy green potted fern resting on the sunlit timber balcony deck",
+        "caption": "wooden balcony rail framing wisps of drifting valley mist",
         "bbox": [
-          0.64,
-          0.06,
-          0.94,
-          0.26
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth slatted cedar bench warming gently under morning rays",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

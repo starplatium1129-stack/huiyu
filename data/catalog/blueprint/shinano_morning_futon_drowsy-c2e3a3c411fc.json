@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_morning_futon_drowsy",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2142,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shinano_morning_futon_drowsy",
     "characterId": "shinano",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "fluffy futon and scattered pillows on tatami",
+        "caption": "fluffy futon",
         "bbox": [
-          0.36,
-          0.04,
-          0.96,
-          0.94
+          0.82,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "luminous shoji paper sliding screen",
         "bbox": [
-          0.02,
-          0.56,
-          0.54,
-          0.98
+          0.22,
+          0.8,
+          0.5,
+          0.99
         ]
       },
       {
         "caption": "low lacquered tray with ceramic teapot",
         "bbox": [
-          0.66,
-          0.04,
-          0.92,
-          0.28
+          0.52,
+          0.01,
+          0.8,
+          0.18
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yoshino_summer_festival_yukata_lantern",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1145,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "轻倚石栏杆手执半开折扇，侧首望向远空绚烂烟花。",
     "camera": "略低斜侧广角构图，兼顾前景灯笼、石栏与远空花火",
@@ -84,7 +84,7 @@
         ]
       },
       {
-        "caption": "wooden prayer plaque and glowing lantern on stone ledge",
+        "caption": "wooden prayer plaque on stone ledge",
         "bbox": [
           0.46,
           0.54,
@@ -93,7 +93,7 @@
         ]
       },
       {
-        "caption": "distant golden and violet fireworks over town lights",
+        "caption": "distant golden",
         "bbox": [
           0.1,
           0.58,

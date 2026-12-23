@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_umbrella",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2378,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ogiso_setsuna_umbrella",
     "characterId": "ogiso_setsuna",
@@ -16,78 +16,90 @@
     "action": "安静坐在便利店门外的矮石墩上，把收拢的长柄透明伞靠在身旁，偏头望着檐外雨幕",
     "timeOfDay": "evening",
     "lighting": "店内明亮冷白日光灯透过玻璃门洒出，与屋外深蓝雨夜街灯倒影交叠",
-    "camera": "斜侧低机位广角拍摄，捕捉檐下干燥空间与门外湿润反光街面",
+    "camera": "竖屏偏左纪实抓拍，便利店冷白檐灯映衬透明雨伞水珠",
     "mood": "雨夜清冷、安静松弛、温柔留白",
-    "promptProse": "She sits lightly on a low concrete planter edge beneath the convenience store awning, turning her gaze outward away from the viewer toward fine evening rain falling across the glistening street while resting a closed clear umbrella beside her. A crisp white plastic convenience bag and a warm bottled green tea sit near her hip on the sheltered stone ledge. Raindrops bead across the glass entrance behind dark wet shoeprints, a damp yellow caution cone, and scattered leaf bits along the curb. Bright fluorescent glass shelves illuminate the left storefront, a humming steel vending machine anchors the right wall, and blurred amber traffic reflections shimmer down the wet background lane. Cool neon store light meets warm streetlamp puddles as steady drizzle ripples downward, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits quietly perched atop a low stone bollard beneath a dry storefront awning, resting a folded clear umbrella upright beside her while tilting her head softly aside to watch glistening evening drizzle curtain the street. Overhead, bright white fascia paneling catches shimmering water droplets along the rain-heavy eave edge. To the right, rain-slicked asphalt mirrors soft cyan and coral streetlight bokeh glowing dimly through misty air. Across the lower foreground, damp gray concrete pavers gleam peacefully with shallow puddles around the stone base. Crisp white storefront glow balances cool rainy indigo twilight in a wistful vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on stone ledge",
-      "looking away",
-      "looking out",
-      "closed clear umbrella",
-      "convenience store awning",
-      "plastic shopping bag",
-      "bottled green tea",
-      "evening rain",
-      "falling drizzle",
-      "wet asphalt",
-      "storefront glass",
-      "vending machine",
-      "wet footprints",
-      "rain puddles",
-      "neon reflections",
-      "amber streetlamps",
-      "cool fluorescent glow",
-      "warm and cool contrast",
-      "raindrops",
-      "scattered leaves",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "candid framing",
+      "vertical composition",
       "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "store awning",
       "rainy evening",
+      "stone bollard",
+      "clear umbrella",
+      "folded umbrella",
+      "dripping eaves",
+      "wet asphalt",
+      "sidewalk puddles",
+      "neon reflections",
+      "light drizzle",
+      "sitting",
+      "looking away",
+      "side profile",
+      "wistful calm",
+      "cool white light",
+      "indigo twilight",
+      "shallow depth of field",
       "quiet shelter",
-      "urban atmosphere"
+      "bokeh reflections",
+      "candid angle",
+      "water droplets",
+      "damp concrete",
+      "evening rain",
+      "peaceful wait",
+      "no text"
     ],
-    "animaCaption": "She sits quietly on a low stone edge under a convenience store awning, gazing outward at falling rain while a closed clear umbrella leans beside her. A small shopping bag and a warm bottled tea sit calmly on the dry concrete ledge. Wet footprints, scattered leaves, and rain droplets mark the bright glass door and curb edge. Lit store aisles glow on the left, a vending machine rests right, and blurry wet reflections stretch down the evening street. Crisp interior store light contrasts with golden puddles as steady drizzle drifts, framed in a candid low-angle wide shot.",
+    "animaCaption": "She rests calmly on a low stone bollard tucked under a convenience store awning during light evening rain, a closed clear umbrella leaning beside her while she gazes thoughtfully into the drifting drizzle. Bright white eaves drip cleanly overhead, illuminating misty reflections across the wet street on the right. Damp gray sidewalk pavers mirror soft colored lights along the lower edge. Clean cool storefront light blends softly with evening blues in a tranquil vertical portrait with blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "closed clear plastic umbrella leaning against the ledge",
+        "caption": "glowing white storefront overhang dripping fine evening rain",
         "bbox": [
-          0.46,
-          0.24,
-          0.86,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing steel vending machine on the right wall",
+        "caption": "rain-slicked asphalt street reflecting neon convenience signage",
         "bbox": [
-          0.18,
+          0.21,
           0.72,
-          0.82,
-          0.92
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "convenience bag and warm bottled tea beside her",
+        "caption": "clear folded long umbrella leaning neatly beside stone bollard",
         "bbox": [
-          0.64,
-          0.6,
-          0.78,
-          0.72
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "damp gray sidewalk pavers pooling with shimmering rainwater",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

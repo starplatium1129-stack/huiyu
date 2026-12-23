@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3504,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐于三角钢琴前手持红笔专注批注手写交响总谱",
     "adult": false,
-    "animaCaption": "She sits on a tufted leather piano bench holding a red pencil, looking down intently as she annotates a handwritten symphony score. A sleek black grand piano reveals glossy ivory keys alongside a brass metronome and a wooden baton resting on the frame. Loose music sheets, a small eraser, and faint pencil shavings sit casually along the lacquered edge. Tall sunlit windows line the left wall, while empty music racks and a leaning cello fill the right background. Clear afternoon sunlight balances dark obsidian piano reflections in a slightly elevated three-quarter candid wide shot.",
-    "camera": "略高角度四分之三侧拍，乐谱架虚化前景",
+    "animaCaption": "She rests calmly at a classic grand piano inside a quiet orchestral rehearsal hall, guiding a red pencil carefully over handwritten symphonic score pages with lowered focus. Curved timber acoustics gleam overhead under warm brass light, while the raised black piano lid reflects soft amber highlights along the left side. Ivory keys and glossy mahogany framing anchor the bottom margin cleanly. Warm chandelier radiance balances cool shadowed hall corners in a serene vertical portrait with blurred background.",
+    "camera": "竖屏偏右古典暖拍，吊灯柔光映照漆面三角钢琴与红笔谱页",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
@@ -28,40 +28,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "chamber_rehearsal_blouse",
-    "promptProse": "She sits upright on a tufted leather piano bench poised over the open lid, holding a slim red pencil while looking down intently to annotate a handwritten orchestral score. Ivory keys gleam gently beneath the raised wooden music rack beside a brass metronome and a resting wooden conductor baton. Loose sheet music pages, a small white eraser, and pencil shavings scatter lightly across the polished ebony rim near her forearm. Tall arched rehearsal windows brighten the left background wall, while wooden music racks and a cello resting in a corner fill the right side. Crisp golden afternoon daylight contrasts smoothly with glossy obsidian reflections as dust motes drift gently in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits poised before a grand piano holding a slim crimson pencil attentively above handwritten orchestral score sheets, eyes lowered in sharp concentration across neat notation marks. Towering overhead, curved acoustic hall paneling glows gently beneath suspended brass chandelier warmth soaking high timber rafters. Along the left edge, the lifted glossy black piano lid reflects amber concert light across quiet shadowed hall depth. Across the lower foreground, smooth ivory keys meet polished ebony wood grain holding stacked musical sheets cleanly. Rich golden hall lighting offsets cool shadowed concert wood in a refined vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on piano bench",
-      "annotating sheet music",
-      "looking down",
-      "off-camera gaze",
+      "vertical composition",
       "photo background",
-      "classical rehearsal hall",
-      "black grand piano",
-      "ivory piano keys",
-      "handwritten symphony score",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "rehearsal hall",
+      "evening",
+      "grand piano",
+      "ivory keys",
       "red pencil",
-      "brass metronome",
-      "conductor baton",
-      "loose music sheets",
-      "rubber eraser",
-      "pencil shavings",
-      "arched sunlit windows",
-      "wooden music racks",
-      "leaning cello",
-      "polished wood floor",
-      "afternoon daylight",
-      "obsidian reflections",
-      "floating dust motes",
-      "musical focus",
-      "elegant stillness",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "refined acoustics",
-      "realistic interior"
+      "orchestral score",
+      "handwritten notes",
+      "black lacquer",
+      "acoustic wall",
+      "brass chandelier",
+      "piano bench",
+      "sitting",
+      "annotating score",
+      "looking down",
+      "focused calm",
+      "warm amber glow",
+      "cool wood shadow",
+      "shallow depth of field",
+      "classical mood",
+      "candid angle",
+      "glossy reflections",
+      "paper texture",
+      "quiet hall",
+      "refined tone",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -77,37 +78,46 @@
     "timeOfDay": "下午",
     "title": "弗洛洛 · 排练厅三角钢琴前的总谱批注",
     "mossCharacterBox": [
-      0.14,
-      0.29,
-      0.89,
-      0.67
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall arched rehearsal hall window streaming afternoon light",
+        "caption": "tall acoustic ceiling panels lit warmly by chandelier glow",
         "bbox": [
-          0.05,
-          0.02,
-          0.66,
-          0.26
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden music racks and leaning cello on right background",
+        "caption": "raised glossy black grand piano lid reflecting golden light",
         "bbox": [
-          0.16,
-          0.7,
-          0.88,
-          0.96
-        ]
-      },
-      {
-        "caption": "brass metronome and conductor baton on ebony piano rim",
-        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.04,
-          0.93,
           0.28
+        ]
+      },
+      {
+        "caption": "handwritten orchestral score folio marked in crimson ink",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "polished white ivory piano keys resting beside wooden fallboard",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

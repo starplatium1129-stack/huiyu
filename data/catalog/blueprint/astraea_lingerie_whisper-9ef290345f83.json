@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3459,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "astraea_lingerie_whisper",
     "characterId": "astraea",
@@ -81,19 +81,19 @@
       {
         "caption": "rumpled futon quilt",
         "bbox": [
-          0.56,
-          0.04,
-          0.98,
-          0.96
+          0.62,
+          0.76,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glowing wing light motes",
         "bbox": [
-          0.1,
-          0.14,
-          0.44,
-          0.86
+          0.01,
+          0.03,
+          0.22,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_cake_tasting_cream_cheek",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1505,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "waguri_cake_tasting_cream_cheek",
     "title": "蛋糕店靠窗的第一小口",
@@ -84,28 +84,28 @@
       {
         "caption": "layered strawberry cake slice on ceramic plate",
         "bbox": [
-          0.56,
-          0.34,
-          0.84,
-          0.58
+          0.87,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "glass teapot with faint steam on walnut table",
         "bbox": [
-          0.46,
-          0.12,
-          0.78,
-          0.3
+          0.53,
+          0.01,
+          0.85,
+          0.32
         ]
       },
       {
         "caption": "bright cafe window overlooking sunlit street",
         "bbox": [
-          0.06,
-          0.66,
-          0.66,
-          0.98
+          0.18,
+          0.64,
+          0.51,
+          0.99
         ]
       }
     ]

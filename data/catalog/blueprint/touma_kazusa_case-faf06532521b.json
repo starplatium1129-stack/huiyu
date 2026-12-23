@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_case",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2383,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "touma_kazusa_case",
     "characterId": "touma_kazusa",
@@ -16,77 +16,88 @@
     "action": "坐在候车椅边沿低头翻看手里的乐谱夹，身旁倚着旅行箱",
     "timeOfDay": "morning",
     "lighting": "高挑穹顶天窗透进清澈晨光，在大理石地面投下长长斜影",
-    "camera": "略微抬高的四分之三角度广角构图，突出车站空间的通透与旅途感",
+    "camera": "竖屏略高斜拍抓拍，挑高车站大厅光线凸显通透旅途感",
     "mood": "清朗、笃定、出发前的片刻宁静",
-    "promptProse": "She sits neatly on a brushed-metal station bench beside a dark hardshell rolling suitcase, looking down attentively as she flips through sheet music held inside a worn folder. A canvas tote bag leans against the suitcase handle near a paper coffee cup resting on the wooden bench slat. Stray receipt slips, tiny tire scuff marks, and a printed rail timetable dot the glossy stone floor. Digital departure boards and ticketing pillars anchor the left concourse while sunlit arched windows and distant platform gates extend toward the right background. Crisp morning daylight gleams across polished marble reflections in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits composedly along the edge of the waiting bench, turning pages calmly inside a dark music folder held between her hands while lowering her quiet gaze beside an upright travel case. Towering overhead, soaring glazed steel concourse arches flood the bright modern station hall with crisp early morning sunlight. Along both slim flanks, towering pale concrete pillars stretch down past distant departure boards framed subtly inside clean morning haze. Below her resting posture, smooth glossy terrazzo flooring mirrors long crisp sunbeams beside sturdy metal bench supports. Crisp pale morning daylight contrasts muted cool terminal shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "sitting on bench",
-      "looking down",
-      "sheet music",
-      "music folder",
-      "rolling suitcase",
+      "solo",
+      "vertical composition",
       "train station",
       "concourse",
-      "canvas tote",
-      "coffee cup",
-      "receipt slip",
-      "timetable",
-      "marble floor",
-      "floor reflection",
+      "morning",
+      "daylight",
+      "sitting",
+      "waiting bench",
+      "music folder",
+      "suitcase",
+      "looking down",
+      "looking away",
+      "calm expression",
+      "glass arches",
+      "steel trusses",
+      "concrete pillars",
       "departure board",
-      "ticketing pillar",
-      "arched windows",
-      "platform gates",
-      "morning sunlight",
-      "long shadows",
-      "clean atmosphere",
-      "travel mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "terrazzo floor",
+      "long sunbeams",
+      "crisp daylight",
+      "cool shadow",
+      "airy",
+      "journey",
+      "minimalist",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
-    "animaCaption": "She sits on a metal station bench beside a dark rolling suitcase, looking down while checking sheet music in a worn folder. A canvas tote and a paper coffee cup rest close by. Stray receipts, floor scuffs, and a timetable dot the glossy stone. Departure boards anchor the left hall, while sunlit arches and gates stretch right. Crisp morning daylight gleams smoothly across polished marble floor reflections in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She rests calmly on the edge of a sleek station bench, flipping pages carefully inside a dark sheet-music binder while gazing downward beside a wheeled suitcase. High arched glass trusses fill the spacious upper terminal with clear dawn rays. Pale concrete pillars line both narrow sides neatly above glossy terrazzo flooring glowing brightly below. Airy morning daylight balances clean architectural shadows across this quiet vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
       0.28,
-      0.89,
-      0.62
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a dark hardshell rolling suitcase with a canvas tote leaning against it",
+        "caption": "soaring glazed steel station arches glowing in clear morning sun",
         "bbox": [
-          0.54,
-          0.6,
-          0.9,
-          0.82
-        ]
-      },
-      {
-        "caption": "digital departure boards mounted above sleek left concourse pillars",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.56,
-          0.28
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall sunlit arched windows opening toward distant platform gates",
+        "caption": "tall pale concrete pillar catching clean diagonal dawn rays",
         "bbox": [
-          0.12,
-          0.74,
-          0.68,
-          0.97
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "overhead digital departure board muted softly in bright haze",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "glossy terrazzo terminal floor mirroring crisp morning sunbeams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

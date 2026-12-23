@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_paper_stars",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2958,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rosmontis_arknights_paper_stars",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 纸星星",
     "category": "泰拉日常",
     "description": "纸条从手指间滑出去两次，她终于折出一颗不太圆的星星。她把它放进玻璃罐，决定再折一颗陪它。",
-    "location": "活动室",
-    "action": "折一颗纸星星",
+    "location": "白日安静明亮的舰内活动室木桌旁",
+    "action": "白日明媚阳光里，她坐在矮木桌前，指尖轻巧折叠彩色纸条成一颗小纸星星，目光专注带着柔和笑意",
     "timeOfDay": "白日",
     "lighting": "明亮室内光",
-    "camera": "中近景，纸条与手部清晰",
+    "camera": "竖构图平视略俯，窗外明朗天光与木桌暖色相融，浅景深",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -27,32 +27,92 @@
       "bright indoor light",
       "medium close-up"
     ],
-    "promptProse": "Sitting at a brightly lit craft table in the children's activity room, Rosmontis focuses intently on folding colorful pastel paper strips into small origami lucky stars. A glass mason jar half-filled with folded stars glows on the table beside scattered glitter, scissors, and felt pens under cheerful overhead paper lanterns.",
-    "animaCaption": "Folding pastel paper strips into small origami stars at the bright craft table, she works with steady focus beside a half-filled glass jar. Soft indoor daylight and cheerful paper lanterns illuminate her careful hands.",
+    "promptProse": "She sits comfortably at the bright activity table folding a slender pastel paper strip delicately between her small fingers into a plump tiny star, gazing calmly downward with a soft delighted smile. High overhead, wide clean window glass admits bright clear midday sunlight across pale smooth wall paint. Along the right side rests a clear glass jar holding finished pastel paper stars above a tidy flat stack of unfolded colored strips. Across the lower surface, warm pale birch tabletop grain shines softly beside crisp miniature folds catching gentle glare. Warm natural sunlight contrasts cool pale window shadows in an uplifting candid vertical frame with shallow depth of field.",
+    "animaCaption": "A young girl sits gently at a bright activity room table during the day, carefully folding a thin pastel strip into a tiny paper star with focused fingers and a soft smile. Overhead, wide sunny windows show clear pale blue midday sky. Along the right edge sits a glass jar partly filled with paper stars beside neat flat stacks of pastel strips. Warm daylight highlights light wood grain against cool soft shadows in a gentle candid vertical frame with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "table",
+      "folding paper",
       "origami",
       "paper star",
-      "paper strips",
-      "glass jar",
       "looking down",
+      "gentle smile",
       "focused",
-      "paper lantern",
-      "indoors",
       "day",
-      "bright lighting",
-      "soft lighting",
-      "upper body",
-      "from above"
+      "afternoon",
+      "indoors",
+      "activity room",
+      "wooden table",
+      "glass jar",
+      "pastel colors",
+      "window",
+      "daylight",
+      "blue sky",
+      "warm sunlight",
+      "cool shadows",
+      "peaceful",
+      "sweet",
+      "everyday life",
+      "candid",
+      "shallow depth of field",
+      "slightly above",
+      "bright",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide sunlit window pane revealing crisp pale blue midday sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "clear glass mason jar filled partially with folded paper stars",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "neat flat strip bundle of pastel origami paper resting nearby",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm light birch table corner dotted with colorful folded folds",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

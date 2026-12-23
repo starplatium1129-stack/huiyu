@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_01",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 1685,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_01",
-    "title": "橘美花莉 · 漫展后酒店夜灯下的依偎絮语",
+    "title": "高层酒店夜灯下的微憩",
     "category": "主控骑乘",
     "characterId": "tachibana_mikari",
     "description": "褪下一半的恶魔 Cosplay 战衣。美花莉佩戴着米莉艾拉的紫粉双色长双马尾假发与白色小恶魔角，主动跨坐在你的大腿上。过紧的皮质胸甲半褪露出丰满白腻的双乳，肩头白色饰翼随着动作微微颤动，青梅竹马的眼神满溢着病态的独占欲——「把所有的镜头和视线……全部从那帮2D纸片人身上收回来……看着我！」",
-    "location": "散场后的高层酒店套房客厅，落地窗外城市灯火朦胧",
-    "action": "两人并肩陷在柔软的酒店长沙发里，她微侧过身将下巴轻抵在同伴肩头，眉眼弯起带着疲惫后的温柔笑意",
+    "location": "夜色城市灯火朦胧的高层酒店套房客厅",
+    "action": "放松陷坐在宽大柔软的长沙发里，一手搭在靠背软垫，一手轻托下巴，眉眼弯起柔和望向落地窗外。",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "warm wide interior shot across the hotel suite lounge, framing city bokeh through sheer drapes behind the sofa",
+    "camera": "竖屏略低斜侧抓拍，窗外虚化光海铺底，暖台灯与冷蓝夜色交融，浅景深。",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -36,39 +36,41 @@
       "demon_horns",
       "leather_outfit"
     ],
-    "promptProse": "Inside a quiet high-rise hotel lounge long after evening crowds have dispersed, soft amber floor lamps blend with twinkling city lights diffused through sheer drapes. Settled deep into the plush sofa cushions beside a companion, she curls sideways and leans lightly against the shoulder beside her. Her hand rests loosely along the soft armrest while a gentle relieved smile softens her features after a long exciting day. On the low glass table ahead, two half-finished tumblers of sparkling water sit near a warm table lamp casting rounded reflections. The wide twilight framing turns a sleek contemporary room into a hushed sanctuary of warmth and unspoken affection.",
+    "promptProse": "She sinks comfortably into a wide plush fabric suite sofa, resting one arm along the cushioned backrest while propping her chin softly in her palm as she smiles gently out toward panoramic city night lights. High above, towering floor-to-ceiling glass panes reveal a shimmering sea of blurred golden and cobalt skyscrapers glowing across midnight skies. Along the lower left corner, rich velvet sofa upholstery folds smoothly beside a warm brushed-brass end table lamp. At the lower right margin, a dark polished marble coffee table reflects tiny glittering window bokeh beside a silent glass coaster. Warm golden table-lamp glow melts smoothly against cool cobalt urban night hues in a vertical candid angle with luxurious shallow depth of field.",
     "promptTokens": [
-      "hotel suite lounge",
-      "plush sofa",
-      "night city view",
-      "sheer ivory drapes",
-      "amber floor lamp",
-      "glass coffee table",
-      "water tumblers",
-      "distant city bokeh",
-      "warm moody lighting",
-      "deep shadows",
-      "seated curled close",
-      "leaning on shoulder",
-      "relieved gentle smile",
-      "off-camera gaze",
-      "quiet intimacy",
-      "modern interior",
-      "soft carpet",
-      "twilight reflections",
-      "relaxed posture",
-      "cozy atmosphere",
-      "late night stillness",
-      "cinematic wide shot",
-      "soft depth of field",
-      "warm color palette",
-      "subtle rim light",
-      "detailed background",
+      "vertical composition",
       "photo background",
-      "tender mood"
+      "blurred background",
+      "shallow depth of field",
+      "hotel suite",
+      "plush sofa",
+      "city skyline",
+      "panoramic window",
+      "cobalt night",
+      "golden bokeh",
+      "brass lamp",
+      "marble table",
+      "glass coaster",
+      "luxury lounge",
+      "relaxed seating",
+      "propped chin",
+      "gentle smile",
+      "off camera gaze",
+      "candid framing",
+      "warm lamp",
+      "cool skyline",
+      "evening calm",
+      "soft bokeh",
+      "metropolitan view",
+      "deep cushions",
+      "quiet luxury",
+      "reflective marble",
+      "poised rest",
+      "sparkling night",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -106,7 +108,42 @@
       "long hair"
     ],
     "identityProseOverride": "Mikari Tachibana from 2.5 Dimensional Seduction, with pink eyes and a purple-and-pink long twintail wig for her Miriella cosplay.",
-    "animaCaption": "She rests curled closely beside a companion on a plush sofa inside a dimly lit high-rise hotel suite at night. Leaning her head gently against the shoulder beside her, she wears a soft contented smile while gazing dreamily toward the city window. Warm amber light from a corner floor lamp blends softly with distant neon bokeh glimmering through sheer ivory curtains. A glass coffee table holding chilled water tumblers catches subtle golden highlights across the quiet carpeted lounge. The wide intimate framing captures serene late-night closeness and calm post-event warmth.",
-    "compositionIntent": "group"
+    "animaCaption": "Settled comfortably into a deep suite sofa, she props her chin gently on one palm while smiling softly toward distant city bokeh. Tall panoramic glass windows overhead reveal shimmering golden and blue metropolitan skylines. Plush textured sofa cushions curve smoothly near a warm brass lamp on the lower left. Glossy dark marble tabletop reflections mirror tiny sparkling lights at the lower right. Cozy golden lamp warmth offsets deep sapphire urban night in a serene vertical view.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall floor-to-ceiling glass window showing blurred golden midnight city skyline",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plush textured sofa edge glowing beside warm brass table lamp",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "polished dark marble coffee table mirroring sparkling window lights",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

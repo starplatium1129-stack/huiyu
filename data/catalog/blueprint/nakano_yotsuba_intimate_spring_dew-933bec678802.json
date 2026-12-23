@@ -1,57 +1,58 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_intimate_spring_dew",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1968,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_yotsuba_intimate_spring_dew",
     "title": "中野四叶 · 清晨竹林露天风吕池畔",
     "outfitId": "white_bath_wrap",
     "category": "私密温存",
     "description": "清晨山雾萦绕静谧露天温泉，她坐在湿润青石池沿上，低头拨弄飘浮在暖水中的小木瓢。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "山间竹林清晨露天温泉池畔",
     "action": "坐在清晨雾气缭绕的青石温泉池沿低头拨弄木瓢",
     "timeOfDay": "morning",
     "lighting": "初升朝霞穿过翠竹缝隙洒向乳白雾气，与青石水影交织出柔润微光",
-    "camera": "略高角度三分之二侧面抓拍宽幅构图，清幽氤氲景深",
+    "camera": "vertical serene morning bamboo hot spring framing through drifting pale mist and green light",
     "mood": "清新放松、晨雾温柔、宁静治愈",
-    "promptProse": "She sits relaxed along the smooth mossy stone rim of a secluded open-air hot spring at sunrise, looking down happily as one hand gently nudges a floating cypress wood ladle drifting over the warm mineral water. Resting nearby on a flat river rock sit a folded white linen cloth and a small wooden bath bucket glistening with fine dew. Stray bamboo leaves floating atop gentle ripples, damp pebbles tucked in mossy crevices, and glistening moisture beading across stone lanterns give the retreat natural serenity. A dense misty grove of tall green bamboo stalks curves gracefully upward to the left, while soft golden morning rays filter across rising steam toward the mountain ridge on the right. Warm sunrise glow softens cool misty blue shadows as billowing ribbons of translucent steam drift smoothly skyward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She sits calmly along the rounded slate rim of a mountain mineral pool, dipping one hand gently down to nudge a smooth wooden ladle floating calmly through drifting dawn steam. High above, tall green bamboo culms filter pale ivory sunrise beams softly through delicate floating morning mist. Along the bottom left, clear rippling bathwater releases faint white vapor glowing softly against dark stone steps. To the lower right, a rounded cypress water ladle bobs lightly beside glistening mossy boulder edges. Cool morning bamboo greens balance warm pale dawn reflections in a refreshing vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "stone rim",
       "looking down",
-      "floating ladle",
-      "wooden bucket",
-      "linen cloth",
-      "open-air hot spring",
-      "onsen",
-      "rising steam",
+      "gentle smile",
+      "wooden ladle",
+      "cypress wood",
+      "mountain onsen",
+      "hot spring",
+      "bamboo forest",
+      "green bamboo",
       "morning mist",
+      "rising steam",
+      "slate stone rim",
       "mossy rocks",
-      "bamboo leaves",
-      "water ripples",
-      "stone lantern",
-      "bamboo grove",
-      "mountain ridge",
-      "sunrise light",
-      "golden rays",
-      "cool shadows",
-      "dew drops",
-      "serene nature",
+      "rippling water",
+      "clear water",
+      "dawn light",
+      "cool jade green",
+      "warm morning glow",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "soft focus",
+      "fresh air",
+      "peaceful morning",
+      "tranquil bath",
+      "natural serenity"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits along the mossy stone rim of a secluded open-air hot spring at sunrise, looking down while gently nudging a floating cypress wood ladle on the warm water. A folded linen cloth and a wooden bucket rest on a flat river rock nearby. Stray bamboo leaves, damp pebbles, and dew on a stone lantern lend peaceful realism. A misty bamboo grove rises to the left, while golden sunrise rays pierce billowing steam toward mountain slopes on the right. Warm morning glow balances cool mountain shadows as steam drifts slowly upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She rests seated on the smooth stone edge of an outdoor forest bath, gazing downward while playfully nudging a light wooden ladle across steaming morning water. Towering green bamboo stalks glow faintly behind soft veils of early mist overhead. Clear rippling mineral water and mossy rock borders anchor the bottom corners cleanly. Fresh jade greens contrast gentle amber dawn glow in a serene vertical composition featuring softly blurred woodland depth. Delicate morning mist drifts effortlessly through swaying bamboo silhouettes above clear steaming bathwater.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +70,37 @@
     ],
     "nsfwProse": "She wears a thick white cotton bath towel wrapped securely around her athletic chest with glistening droplets along her bare shoulders.",
     "mossCharacterBox": [
-      0.15,
-      0.34,
-      0.87,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "dense misty green bamboo grove curving upward",
+        "caption": "tall green mountain bamboo stalks swaying gently behind pale dawn mist",
         "bbox": [
+          0.01,
           0.04,
-          0.03,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "wooden bath bucket and folded linen cloth on flat stone",
-        "bbox": [
-          0.56,
-          0.62,
-          0.86,
-          0.86
-        ]
-      },
-      {
-        "caption": "rising translucent steam illuminated by golden sunrise rays",
-        "bbox": [
-          0.08,
-          0.68,
-          0.56,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "rippling crystal hot spring water exhaling soft translucent steam",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "floating cypress wooden ladle resting calmly beside mossy stone rim",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

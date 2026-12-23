@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_route_note",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3077,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "angelina_arknights_route_note",
     "characterId": "angelina_arknights",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "small canvas satchel and tied bundle of stamped envelopes resting on the bench",
+        "caption": "small canvas satchel resting on the bench",
         "bbox": [
           0.54,
           0.64,

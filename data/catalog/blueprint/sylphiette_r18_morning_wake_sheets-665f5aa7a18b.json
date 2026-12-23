@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_morning_wake_sheets",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 473,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "半靠在柔软的棉麻枕堆上轻揉眼角，另一只手搭在蓬松软被边缘，神情惺忪地望向窗边",
+    "action": "半靠在柔软的棉麻枕堆上轻揉眼角，另一只手搭在蓬松软被边缘，神情惺忪地望向窗边。",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高角度的斜侧广角抓拍，将宽敞木床、晨光窗户与木质家具自然纳入",
+    "camera": "竖屏略高斜侧抓拍，将宽敞木床、晨光窗户与木质家具自然纳入，浅景深。",
     "category": "私密写真",
     "characterId": "sylphiette",
     "description": "柔和晨曦洒满的主卧木床上，她半靠在松软的亚麻床枕间刚刚苏醒，抬手轻揉睡眼，目光安静地落向洒满阳光的窗台绿植。",
@@ -23,36 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "Sitting lazily propped against stacked linen pillows on a wide wooden bed, she rubs one eye lightly while looking away toward bright morning light pooling across the windowsill. Soft crumpled cotton sheets and a plump soft blanket gather comfortably around her resting space in the foreground. Quiet domestic clutter includes a small earthenware water pitcher beside a wooden mug, a brass candlestick unlit on the bedside chest, and a folded linen cloth draped smoothly over a nearby chair back. To the left, tall wooden-framed windows dressed in sheer cream curtains let in crisp golden sunrise glow, while to the right rustic exposed ceiling beams rise above a neatly woven floor rug. Gentle morning rays drift through tiny floating dust motes and warm fabric folds, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She leans half-upright against stacked soft cotton pillows, brushing one sleepy eye lightly with the back of her hand while resting her other palm atop a fluffy comforter edge as she gazes dimly toward morning window light. High above, tall sunlit casement windows flood the airy timber-floored bedroom with bright warm pale gold rays. Along the lower left corner, billowing cream quilted duvet creases catch radiant morning glare over pale wooden floorboards. At the lower right margin, a low slatted oak chest holds a neat folded linen cloth edge bathed in crisp sunshine. Warm golden morning sunlight balances soft airy cream shadows in a vertical candid angle with fresh shallow depth of field.",
     "promptTokens": [
-      "rustic bedroom",
-      "wooden bed",
-      "sitting in bed",
-      "looking away",
-      "linen pillows",
-      "soft blanket",
-      "cotton sheets",
-      "water pitcher",
-      "wooden mug",
-      "brass candlestick",
-      "folded linen cloth",
-      "wooden chair",
-      "tall windows",
-      "cream curtains",
-      "ceiling beams",
-      "woven rug",
-      "morning light",
-      "sunrise glow",
-      "dust motes",
-      "warm wood",
-      "soft shadows",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful morning"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "sunny bedroom",
+      "cotton pillows",
+      "casement window",
+      "morning sun",
+      "quilted duvet",
+      "oak chest",
+      "wooden floor",
+      "golden rays",
+      "soft creases",
+      "airy room",
+      "half upright",
+      "rubbing eye",
+      "sleepy gaze",
+      "candid framing",
+      "warm sunlight",
+      "cream shadow",
+      "quiet awakening",
+      "soft bokeh",
+      "fresh morning",
+      "calm comfort",
+      "soft bedding",
+      "natural warmth",
+      "peaceful start",
+      "luminous air",
+      "bright mood",
+      "gentle stillness"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -65,40 +69,40 @@
       "intimate"
     ],
     "timeOfDay": "morning",
-    "title": "希露菲叶特 · 晨光苏醒与软枕",
-    "animaCaption": "Sitting lazily propped against linen pillows on a wide wooden bed, she rubs one eye while looking toward bright morning light on the windowsill. Crumpled cotton sheets and a soft blanket surround her resting space. An earthenware water pitcher, a wooden mug, an unlit brass candlestick, and a folded linen cloth rest nearby. Wooden windows with sheer curtains pour golden sunrise glow on the left, while rustic beams rise over a woven rug on the right. Soft morning rays illuminate floating dust motes and fabric folds, framed in a slightly elevated candid wide shot.",
+    "title": "晨光苏醒与软枕",
+    "animaCaption": "Propped lazily against fluffy soft cream cotton pillows, she rubs one sleepy eye gently while looking toward bright dawn sunshine past the window. Tall airy casement windows overhead wash smooth warm wooden walls with golden light. Thick pleated cream duvet layers billow softly across the lower left mattress edge. A neat low oak bedside chest gleams warmly along the lower right corner. Bright radiant morning rays fill the quiet room in a serene vertical composition.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.8,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden window with sheer cream curtains",
+        "caption": "tall sunlit wooden casement window glowing brightly with morning rays",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.24
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "earthenware water pitcher and wooden mug on chest",
+        "caption": "billowing cream quilted duvet folds catching warm sunrise glare",
         "bbox": [
-          0.46,
-          0.72,
-          0.72,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "folded linen cloth over wooden chair back",
+        "caption": "low slatted pale oak chest resting peacefully in golden light",
         "bbox": [
-          0.62,
-          0.14,
-          0.9,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

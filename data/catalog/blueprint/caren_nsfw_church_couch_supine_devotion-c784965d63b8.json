@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_nsfw_church_couch_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 216,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "caren_nsfw_church_couch_supine_devotion",
     "title": "卡莲 · 祷告室绒榻的静谧仰息",
@@ -15,7 +15,7 @@
     "action": "侧卧在深蓝天鹅绒长榻上，指尖轻搭靠垫，目光望向高窗微光与烛影",
     "timeOfDay": "深夜",
     "lighting": "彩色玻璃窗漏下微弱蓝紫月光，与近旁成排白烛的暖黄火光交织",
-    "camera": "略高侧向广角抓拍，前景烛台与圣书微虚，层次丰富",
+    "camera": "竖构图微俯斜侧，收入高窗夜光与深蓝绒榻质感",
     "mood": "庄重幽寂、暗含柔情与虔敬的深夜圣堂氛围",
     "sceneTags": [
       "church",
@@ -27,39 +27,40 @@
       "lying_on_side",
       "candlelight"
     ],
-    "promptProse": "She reclines sideways along a deep blue velvet settee in a quiet gothic prayer chamber, resting one hand gently against the bolster cushion while gazing sideways toward tall flickering taper candles. Carved oak pews and a low brass candelabrum rest near the tufted edge of the plush couch. Realistic chapel details include an open leather-bound prayer book, a tarnished silver rosary coiled beside a wax drip, and a small brass bell resting on the stone sill. On the left towering stained-glass lancet windows glow faintly with indigo moonlight, while to the right arched limestone columns vanish into warm incense-hazed shadow. Cool sapphire glass light meets golden candle flicker as delicate smoke curls upward in a slightly elevated angled candid wide shot.",
+    "promptProse": "Resting peacefully on her side atop a deep navy velvet settee, she lets her fingertips rest softly against a plump tufted bolster cushion while turning her quiet upward gaze toward faint moonlight slipping through the high window off-frame. Upper framing shows towering dark stone gothic wall ribs lit softly by pale blue night rays piercing a small rose window. Below at the lower left, a tall wrought-iron candle stand holds a single ivory taper burning steady golden light. Below at the lower right, curved carved walnut settee legs meet cold checkerboard marble chapel flooring. Warm solitary candle flame contrasts dramatically with cool midnight blue window light in a hushed vertical frame with shallow depth of field.",
     "promptTokens": [
-      "reclining on couch",
-      "hand on cushion",
-      "looking sideways",
-      "gazing aside",
-      "blue velvet settee",
+      "1girl",
+      "solo",
+      "lying on side",
+      "velvet settee",
       "bolster cushion",
-      "gothic prayer chamber",
-      "taper candles",
-      "brass candelabrum",
-      "carved oak pews",
-      "leather prayer book",
-      "silver rosary",
-      "small brass bell",
-      "stained-glass windows",
-      "limestone arches",
-      "incense haze",
-      "indigo moonlight",
-      "golden candle flicker",
-      "melted wax",
-      "dramatic contrast",
-      "quiet chapel",
-      "reverent intimate mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "late night",
-      "gothic interior"
+      "looking up",
+      "looking away",
+      "prayer room",
+      "chapel",
+      "night",
+      "gothic window",
+      "moonlight",
+      "iron candle stand",
+      "taper candle",
+      "deep blue velvet",
+      "walnut wood",
+      "marble floor",
+      "warm candlelight",
+      "cool blue",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "quiet mood",
+      "solemn"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -73,40 +74,40 @@
       "cleavage",
       "bare legs"
     ],
-    "animaCaption": "She reclines sideways on a deep blue velvet couch inside a silent gothic chapel, fingers resting on the bolster while looking sideways at flickering taper candles. A brass candelabrum and carved oak bench sit beside the cushioned frame. Chapel details include an open leather prayer book, a silver rosary, and a small brass bell on the sill. Towering stained-glass windows glow indigo on the left, while vaulted limestone arches recede into warm haze on the right. Sapphire moonlight contrasts with golden candlelight as incense smoke rises in a slightly elevated candid wide shot.",
+    "animaCaption": "Lying peacefully on her side along a deep navy velvet settee, she rests her fingertips gently atop a bolster cushion. Her calm gaze drifts upward away from the frame toward faint moonlight entering from the high stone window. Above her rise dark vaulted Gothic ribs lit gently by pale silver rays from a small circular window. At the lower left glows a wrought-iron taper stand beside carved walnut legs on checkerboard marble at lower right. Warm amber candlelight balances cool midnight stone shadows in a solemn vertical frame with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall brass candelabrum with taper candles",
+        "caption": "small Gothic rose window diffusing pale silver night rays onto stone",
         "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.72,
-          0.86,
-          0.94
+          0.96
         ]
       },
       {
-        "caption": "stained-glass lancet window glowing indigo",
+        "caption": "tall wrought-iron stand supporting a single burning ivory taper candle",
         "bbox": [
-          0.04,
+          0.83,
           0.03,
-          0.56,
-          0.22
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open leather prayer book and silver rosary",
+        "caption": "carved dark walnut settee leg resting firmly on marble floor tile",
         "bbox": [
-          0.68,
-          0.04,
-          0.92,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

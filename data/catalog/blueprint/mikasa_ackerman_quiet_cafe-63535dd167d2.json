@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_quiet_cafe",
-  "revision": 11,
+  "revision": 13,
   "sortOrder": 981,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "静坐在靠窗木椅上，双手环抱温热瓷杯，视线望向窗外静谧街景",
-    "camera": "略微侧斜的四分之三广角取景，兼顾窗外街景与室内温暖木质层次",
+    "action": "静坐于靠窗木椅上，双手稳稳环抱温热瓷杯，视线安静望向窗外石板街",
+    "camera": "竖屏微低侧拍抓拍，右侧拱窗透出安静明亮的午后街景",
     "category": "温馨日常",
     "characterId": "mikasa_ackerman",
     "coverageTags": [
@@ -16,39 +16,45 @@
     "description": "市镇安静的咖啡店靠窗木桌旁，她双手捧着温热的陶瓷杯静静坐着，目光透过玻璃望向街道。",
     "id": "mikasa_ackerman_quiet_cafe",
     "lighting": "柔和自然日光穿过拱形木窗棂，在木桌与杯沿勾勒温暖亮边",
-    "location": "砖石墙面的市镇咖啡店，拱形木格窗外是静谧石板街",
+    "location": "砖石墙面的市镇咖啡店窗边",
     "mood": "克制、安宁、难得放松的片刻",
     "negativeTokens": [],
     "outfitId": "cafe_white_dress",
-    "promptProse": "She sits quietly beside a tall arched wooden window inside a calm stone-walled town cafe, wrapping both hands around a warm ceramic mug while looking out at the sunlit street. A saucer with a small brass spoon, a folded linen cloth, and a simple glass water tumbler rest neatly across the dark timber table. Stray sugar cubes in a porcelain dish, a small tin napkin box, and a folded paper map edge clutter the sunlit wood grain. Other wooden chairs and hanging copper kettles fade into warm shadow on the left side, while cobbled streetfronts and gentle afternoon light frame the right window view. Cool pale window light clashes softly with rich amber interior shadow as delicate steam drifts upward in a candid three-quarter wide shot with soft depth of field.",
+    "promptProse": "She sits steadily in the curved wooden cafe chair beside the window, cradling a warm ceramic mug securely between both palms while looking quietly outward toward the sunlit cobblestone street. Overhead, exposed reddish brick meets dark hanging pendant bulbs softly warming the rustic café alcove. Through the arched timber window on the right, bright afternoon sky frames pale stone facades above neatly trimmed potted greenery. Below her forearms, a scarred oak tabletop holds a tiny metal saucer beside warm angled window shadows falling across tiled flooring. Warm indoor brick shadows balance bright daylight outside in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting by window",
-      "leaning gently",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "cafe",
+      "coffee shop",
+      "afternoon",
+      "daylight",
+      "window seat",
+      "sitting",
+      "wooden chair",
+      "holding mug",
+      "ceramic cup",
+      "warm drink",
       "looking out window",
-      "off-camera gaze",
-      "warm ceramic mug",
-      "rising steam",
-      "wooden cafe table",
-      "arched wooden window",
-      "brass spoon",
-      "glass water tumbler",
-      "porcelain sugar dish",
-      "folded linen cloth",
-      "tin napkin box",
-      "folded paper map",
-      "copper kettles",
+      "looking away",
+      "calm expression",
       "brick wall",
+      "arched window",
       "cobblestone street",
-      "warm interior shadows",
-      "cool natural window light",
-      "peaceful atmosphere",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "soft lighting",
-      "vintage European town"
+      "pendant lamp",
+      "oak table",
+      "saucer",
+      "potted plant",
+      "warm shadows",
+      "bright daylight",
+      "cozy",
+      "candid",
+      "shallow depth of field",
+      "natural light",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cafe",
       "casual",
@@ -61,6 +67,50 @@
     "timeOfDay": "白天",
     "title": "三笠 · 街角咖啡店的午后热饮",
     "compositionIntent": "group",
-    "animaCaption": "She sits quietly at a dark wooden cafe table by an arched window, cradling a ceramic mug while looking outside at the street. A brass spoon, saucer, and glass water tumbler sit neatly before her on the tabletop. A porcelain sugar dish, tin napkin holder, and folded paper edge add quiet lived-in detail. Dim wooden chairs and hanging copper kettles occupy the left interior while sunlit cobblestones appear beyond the right glass. Soft cool window light blends with warm interior shadow as steam drifts up in a candid three-quarter wide shot with shallow depth of field."
+    "animaCaption": "She rests quietly at a window seat inside a brick-walled town café, holding a warm ceramic cup carefully while gazing calmly outside toward the cobblestone street. Dark hanging lamps glow softly beneath weathered brick arches overhead. Bright daylight pours cleanly through the right arched window illuminating pale street stones beyond. Oak table grain and a small saucer anchor the lower foreground in a serene vertical shot. Warm brick shadows inside balance bright afternoon daylight outside the glass in a relaxed vertical candid framing with gentle shallow depth of field.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "exposed red brick arch beside hanging pendant lights",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "arched timber window overlooking sunlit cobblestone street",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "compact potted herb nestled along the sunny windowsill",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scarred oak tabletop supporting a small saucer",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

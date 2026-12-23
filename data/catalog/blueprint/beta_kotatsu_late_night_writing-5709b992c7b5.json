@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_kotatsu_late_night_writing",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2512,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "beta_kotatsu_late_night_writing",
     "characterId": "beta_shadow",
@@ -12,83 +12,83 @@
     "title": "贝塔 · 案前秉烛的深夜赶稿",
     "category": "创作沉浸",
     "description": "堆满羊皮纸手稿的温馨深夜书斋里，她抱着软绵绵的织物抱枕趴在厚实木桌前，指尖轻转着羽毛笔尾端苦思情节，目光安静落在烛火映亮的草稿上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "堆满羊皮纸卷、墨水瓶与暖光壁炉的深夜作家书斋",
-    "action": "抱枕趴在堆满稿纸的木桌前轻转羽毛笔，目光低垂苦思。",
+    "action": "抱枕趴在堆满稿纸的木桌前轻转羽毛笔，目光低垂苦思",
     "timeOfDay": "night",
     "lighting": "暖金蜂蜡烛火与壁炉余晖包裹桌面，四周堆叠的书架融进暗暖阴影",
-    "camera": "略高斜侧广角构图，充分展现散乱稿纸、烛台与温馨杂乱的创作角",
+    "camera": "竖构图微俯近景，温暖烛火照亮桌面羊皮纸与笔墨",
     "mood": "沉浸、温馨、充满深夜灵感迸发的书卷气息",
-    "promptProse": "She leans softly forward over a cluttered oak writing table hugging a plump soft cushion to her chest, tapping the tip of a white feather quill gently against her cheek while looking down at crowded parchment drafts. Three mismatched ceramic ink pots, a low brass candlestick burning steadily, and a steaming earthenware mug rest precariously amid overlapping manuscripts. Crumpled draft balls dot the wooden floor beside her chair, dried wax drips down a stoneware saucer, and folded ribbon bookmarks spill from towering book piles. On the left stacked wooden crates overflow with tied parchment scrolls, while a glowing stone hearth warms the shadowed timber paneling in the right background. Rich golden candlelight contrasts against deep mahogany room shadows as warm wax embers flicker gently, framed from a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "Leaning forward over a soft cushion tucked against the cluttered timber desk, she rests her chin lightly near her folded arm and twirls a feathered quill pen thoughtfully above open parchment sheets, her downcast gaze pondering blank margins. Upper framing shows dark oak ceiling beams glowing dimly with rising warm orange reflections from an off-frame hearth. Below at the lower left, a faceted glass ink bottle stands solidly atop a thick blotter mat stained faintly with sepia. Below at the lower right, a brass taper candleholder drips cooled wax over a neatly stacked bundle of rolled parchment. Warm golden candlelight cuts deep into cool midnight study shadows in an intimate vertical candid angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "leaning on desk",
-      "hugging cushion",
+      "cushion",
+      "quill pen",
+      "parchment",
       "looking down",
-      "off-camera gaze",
-      "writer den",
-      "oak table",
-      "parchment drafts",
-      "feather quill",
-      "ink pots",
-      "brass candlestick",
-      "candlelight",
-      "earthenware mug",
-      "crumpled paper",
+      "thinking",
+      "late night",
+      "study room",
+      "wooden desk",
+      "ink bottle",
+      "candleholder",
       "wax drips",
-      "stoneware saucer",
-      "book piles",
-      "ribbon bookmarks",
-      "wooden crates",
-      "tied scrolls",
-      "stone hearth",
-      "timber paneling",
-      "flickering flame",
-      "golden glow",
-      "mahogany shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "cozy study"
+      "oak beams",
+      "candlelight",
+      "warm amber",
+      "cool shadows",
+      "midnight",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "creative mood",
+      "detailed"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans over a cluttered oak desk hugging a soft cushion, looking down at parchment drafts. Mismatched ink pots, a burning brass candlestick, and a steaming mug crowd the overlapping pages. Crumpled draft balls, wax drips, and ribbon bookmarks litter the cozy writer corner. Crates of tied scrolls sit left, while a glowing stone hearth warms paneling rightward. Warm golden candlelight contrasts with deep mahogany shadows as small embers flicker in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Resting forward over a cushion at her timber desk, she twirls a feathered quill pen gently above scattered parchment pages. Her contemplative gaze remains lowered toward the paper as she ponders her next late-night passage. Above her, dark oak study beams glow softly with warm amber light from a nearby hearth. At the lower left sits a glass ink bottle beside a wax-dripped brass candleholder resting solidly on the lower right. Warm candlelight contrasts beautifully with cool indigo midnight shadows under a shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "burning brass candlestick and ink pots on parchment",
+        "caption": "dark oak study ceiling beam tinted by warm hearth reflections",
         "bbox": [
-          0.54,
-          0.54,
-          0.84,
-          0.84
-        ]
-      },
-      {
-        "caption": "glowing stone hearth warming dark timber paneling",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.68,
-          0.72,
           0.96
         ]
       },
       {
-        "caption": "wooden crates overflowing with tied parchment scrolls",
+        "caption": "faceted glass ink bottle resting firmly on a sepia blotter mat",
         "bbox": [
-          0.24,
-          0.02,
-          0.82,
-          0.26
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "brass taper candleholder with cooled ivory wax drips",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

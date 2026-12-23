@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_home_dinner",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 418,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "makima_home_dinner",
     "title": "玛奇玛 · 居家晚餐的红酒微光",
@@ -72,30 +72,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "walnut tabletop with wine glass, porcelain plates, and bread",
+        "caption": "walnut tabletop with wine glass, porcelain plates",
         "bbox": [
-          0.58,
-          0.36,
-          0.94,
-          0.9
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "warm low-hanging pendant lamp above dining area",
         "bbox": [
-          0.02,
-          0.4,
-          0.22,
-          0.66
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
-        "caption": "dark modern kitchen cabinetry and dim night apartment wall",
+        "caption": "dark modern kitchen cabinetry",
         "bbox": [
-          0.14,
-          0.74,
-          0.78,
-          0.98
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       }
     ]

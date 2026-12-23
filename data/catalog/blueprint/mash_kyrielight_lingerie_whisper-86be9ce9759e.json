@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3520,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mash_kyrielight_lingerie_whisper",
     "characterId": "mash_kyrielight",
@@ -94,7 +94,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a glowing white desk terminal and warm reading lamp on a compact desk",
+        "caption": "a glowing white desk terminal",
         "bbox": [
           0.46,
           0.68,
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "caption": "a sweeping violet and blue nebula projection across the curved ceiling",
+        "caption": "a sweeping violet",
         "bbox": [
           0.04,
           0.14,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "utaha_home_morning_coffee_scene",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1432,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "utaha_home_morning_coffee_scene",
     "title": "霞之丘诗羽 · 周末午后的沙发咖啡",
@@ -12,10 +12,10 @@
     "characterId": "kasumigaoka_utaha",
     "description": "安静整洁的现代公寓客厅里，她惬意地窝坐在柔软的布艺沙发一角，双手轻捧温热的黑咖啡杯，目光微垂向茶几上摊开的文稿。",
     "location": "周末上午阳光洒入的现代公寓客厅沙发",
-    "action": "放松地窝坐在布艺沙发角落，双手捧着深色陶瓷咖啡杯，微垂眼眸望向散落茶几的草稿纸",
+    "action": "放松地窝坐在布艺沙发角落，双手捧着深色陶瓷咖啡杯，微垂眼眸望向散落茶几的草稿纸。",
     "timeOfDay": "周末上午",
     "lighting": "清爽柔和的周末上午阳光穿透落地窗纱帘，咖啡表面泛起微弱暖光倒影",
-    "camera": "略偏侧面的平缓广角抓拍，前景书堆与咖啡壶营造舒适生活感",
+    "camera": "竖构图略偏侧面自然抓拍，前景书堆与咖啡壶营造舒适生活感",
     "mood": "慵懒、优雅且充满文字气息的周末居家上午",
     "sceneTags": [
       "living_room",
@@ -27,39 +27,41 @@
       "casual",
       "daily"
     ],
-    "promptProse": "Lounging comfortably deep inside a plush slate-gray fabric sofa, she looks down thoughtfully at a steaming mug of dark black coffee cupped softly in both hands. A sleek low oak coffee table directly in front of her holds printed manuscript pages weighted by a sleek fountain pen and a small folded linen cloth. Everyday apartment clutter includes a tall glass French press carafe, two stray sticky notes stuck crookedly onto an open laptop edge, and stacked literary paperbacks resting near the sofa base. To the left, wide sliding balcony windows veiled by translucent white curtains soften bright morning daylight, while to the right a minimalist floor bookshelf rises neatly beside a leafy potted monstera plant. Crisp morning light grazes rising tendrils of aromatic coffee steam across polished laminate flooring, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "promptProse": "She curls comfortably into the corner of the plush fabric sofa during a quiet weekend morning, cradling a dark ceramic coffee mug gently in both hands while looking serenely downward over scattered handwritten draft sheets on the table. Overhead, soft golden sunlight sweeps obliquely across a pale matte apartment wall hung neatly with a slender floating bookshelf. Along the flanks, warm sunlit curtains billow lightly beside a small glass pour-over carafe sitting calmly on the low timber coffee table. Across the lower corners, tidy stacks of paperback novels border scattered white manuscript pages resting cleanly beside a dark ceramic saucer. Bright warm morning sunshine contrasts softly against cool neutral sofa shadows, framed vertically from a candid side angle with shallow depth of field.",
     "promptTokens": [
-      "modern apartment",
-      "living room",
-      "fabric sofa",
-      "lounging",
+      "1girl",
+      "solo",
+      "curled on sofa",
+      "holding ceramic mug",
       "looking down",
-      "black coffee mug",
-      "oak coffee table",
-      "manuscript pages",
-      "fountain pen",
-      "folded linen cloth",
-      "French press",
-      "open laptop",
-      "sticky notes",
-      "literary paperbacks",
-      "balcony windows",
-      "white curtains",
-      "bookshelf",
-      "potted monstera",
-      "rising steam",
-      "morning sunlight",
-      "soft shadows",
-      "clean interior",
-      "slightly elevated",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "thoughtful calm gaze",
+      "weekend morning apartment",
+      "plush fabric sofa",
+      "golden diagonal sunlight",
+      "pale matte wall",
+      "floating bookshelf",
+      "sunlit window curtains",
+      "glass coffee carafe",
+      "timber coffee table",
+      "scattered draft pages",
+      "stacked paperback books",
+      "dark ceramic saucer",
+      "warm morning rays",
+      "cool neutral shadows",
+      "cozy writer home",
+      "vertical composition",
+      "candid side angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "relaxed mood"
+      "soft natural bokeh",
+      "restful weekend mood",
+      "inviting interior",
+      "crisp daylight",
+      "calm routine"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -70,39 +72,39 @@
       "girlfriend",
       "morning"
     ],
-    "animaCaption": "Lounging inside a plush gray fabric sofa, she looks down at a steaming mug of black coffee held in both hands. A low oak coffee table holds printed manuscript pages, a fountain pen, and a folded linen cloth. A glass French press, sticky notes on a laptop, and stacked paperbacks rest nearby. Sliding balcony windows with white curtains soften bright morning light on the left, while a bookshelf and potted monstera anchor the right. Crisp daylight catches delicate wisps of rising coffee steam, framed in a slightly elevated candid wide shot.",
+    "animaCaption": "Nested comfortably on a sunlit fabric sofa on a quiet weekend morning, she cradles a dark ceramic mug while gazing thoughtfully down at handwritten draft papers on the table. Golden sunlight slashes softly across the pale upper wall and floating bookshelf. Lower corners frame stacked paperback books opposite a sleek coffee carafe on the timber tabletop. Warm bright daylight contrasts gently with cool sofa shadows in a vertical candid shot with soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.84,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass French press and printed manuscript pages",
+        "caption": "golden morning sunlight angled across pale apartment wall shelf",
         "bbox": [
-          0.6,
-          0.14,
-          0.84,
-          0.38
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "steaming dark ceramic coffee mug",
+        "caption": "tidy stack of paperback novels resting beside draft papers",
         "bbox": [
-          0.46,
-          0.44,
-          0.58,
-          0.56
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "potted monstera beside minimalist bookshelf",
+        "caption": "glass pour over coffee carafe sitting cleanly on timber table",
         "bbox": [
-          0.22,
-          0.72,
-          0.82,
-          0.94
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

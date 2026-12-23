@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_riverside_parka_sunset_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2642,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "saten_ruiko_riverside_parka_sunset_breeze",
     "characterId": "saten_ruiko",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "parked cream vintage city bicycle featuring wire basket and dangling keychain",
+        "caption": "parked cream vintage city bicycle featuring wire basket",
         "bbox": [
           0.34,
           0.62,

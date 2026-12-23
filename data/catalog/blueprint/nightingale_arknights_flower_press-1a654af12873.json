@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_flower_press",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3043,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nightingale_arknights_flower_press",
     "characterId": "nightingale_arknights",
@@ -74,28 +74,28 @@
       {
         "caption": "open linen book",
         "bbox": [
-          0.56,
-          0.36,
-          0.86,
-          0.66
+          0.51,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "pressed flower petals",
         "bbox": [
-          0.62,
-          0.42,
-          0.74,
-          0.56
+          0.51,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "weathered garden table",
         "bbox": [
-          0.54,
-          0.1,
-          0.96,
-          0.9
+          0.03,
+          0.66,
+          0.49,
+          0.99
         ]
       }
     ]

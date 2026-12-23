@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "haruna_rainy_bus_stop_umbrella_share",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1919,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "haruna_rainy_bus_stop_umbrella_share",
     "characterId": "sairenji_haruna",
-    "title": "西连寺春菜 · 雨后巴士站同撑一把伞的微羞侧颜",
+    "title": "西连寺春菜 · 雨后巴士站的微羞侧颜",
     "description": "放学后的初夏微雨初歇，彩南町路边静谧的木质巴士站台下。春菜身着温柔恬静的浅粉色短袖衬衫与白色长褶裙，与你并肩站立在透明雨伞下方。她双手轻握伞柄，耳尖泛着淡淡红晕，悄悄侧头看向被雨水打湿的街道，心跳在淅沥雨声中悄然加速。",
     "category": "相伴日常",
-    "location": "彩南町雨后街角巴士停靠站",
-    "action": "并肩同撑一把伞，双手握伞柄，耳根泛红侧眸轻笑",
+    "location": "傍晚雨后空气清新的街角巴士停靠站",
+    "action": "微倾身子站在遮雨棚下，双手轻握透明雨伞曲柄稳稳支撑伞面，耳根泛红侧眸温柔轻笑",
     "mood": "青涩悸动",
     "lighting": "雨后阴翳天空透出的一缕温润天光与水洼倒影",
     "timeOfDay": "傍晚",
-    "camera": "cowboy shot, eye level",
+    "camera": "横向宽幅雨后黄昏构图，暖橙路灯倒影与冷冽青灰雨湿路面对比，街角树影柔焦虚化",
     "outfitId": "casual_summer",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bus_stop",
       "rain",
@@ -33,31 +33,78 @@
     ],
     "promptTokens": [
       "1girl",
-      "1boy",
-      "bus stop shelter",
-      "pale pink blouse",
-      "short sleeves",
-      "white long skirt",
-      "pleated skirt",
-      "sandals",
-      "holding umbrella together",
-      "standing side by side",
-      "short dark purple hair",
-      "hair clip",
-      "purple eyes",
-      "soft blush on cheeks",
-      "shy gentle smile",
-      "rain wet street",
-      "puddle reflections",
-      "cowboy shot",
-      "overcast soft light"
+      "solo",
+      "holding umbrella",
+      "clear umbrella",
+      "two-handed grip",
+      "looking away",
+      "looking to the side",
+      "gaze away",
+      "shy smile",
+      "light blush",
+      "bus stop",
+      "glass shelter",
+      "wet asphalt",
+      "rain puddle",
+      "concrete curb",
+      "damp hedges",
+      "dripping branches",
+      "streetlight reflection",
+      "after rain",
+      "dusk",
+      "evening mist",
+      "warm streetlight glow",
+      "cool twilight blue",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "rainy calm"
     ],
-    "promptProse": "Short purple-haired Haruna in a pale-pink blouse and white pleated skirt grips a clear umbrella with both hands at the bus stop. Beside her stands a boy with spiky rust-brown hair, a slate-blue shirt and gray pants. Two profiles fit beneath the canopy while she watches the rainwater ripple across the road.",
-    "animaCaption": "Under a clear umbrella at the bus stop, purple-haired Haruna in a pink blouse and white skirt grips the handle beside a boy in a slate-blue shirt. Soft overcast light mirrors in wet puddles as she glances shyly aside.",
+    "promptProse": "She shelters calmly beneath the metal bus stop overhang with both fingers curled neatly around the smooth curved handle of a clear plastic umbrella, glancing gently sideways off-frame with a soft shy smile and lightly flushed cheeks. Fresh puddles ripple faintly across dark glistening asphalt reflecting blurred golden streetlight streaks right beside the clean concrete curb. Behind the narrow glass shelter wall, damp green hedges glisten calmly beneath dripping tree branches swaying softly in the cooling breeze. Down the quiet suburban road, pale slate-blue dusk settles gently behind glowing amber intersection lamps fading into soft mist. Warm golden lamp reflections balance crisply against cool wet twilight tones, framed as a candid wide shot with shallow depth of field.",
+    "animaCaption": "She waits peacefully beneath a bus shelter overhang, holding the smooth curved handle of a clear umbrella in both hands while offering a gentle sideways smile off-frame. Shining wet asphalt mirrors faint golden streetlights beside clean concrete curbing and tiny puddles. Damp green bushes glisten quietly behind the sleek glass shelter partition. Cool twilight mist settles gently along the quiet suburban street beneath glowing intersection lamps. Warm evening light contrasts cleanly with cool rain-cooled blue hues in candid horizontal framing with soft bokeh.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet glistening street puddle reflection",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "clear glass bus shelter partition",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dripping green roadside hedge",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

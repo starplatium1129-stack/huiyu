@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1708,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "vivy_r18_b9_04",
     "title": "Vivy · 静止空间里的百年终曲",
@@ -12,10 +12,10 @@
     "characterId": "vivy",
     "description": "百年使命终结后的纯白静谧空间内，她仰倚在洁白柔软的织物长榻上，目光平静望向高处洒落的微光星尘。",
     "location": "使命终结后的纯白静止空间长榻",
-    "action": "安静地仰靠在纯白长榻蓬松枕畔，一手轻放于微凉白绸床面，另一手自然摊开，仰望浮动的细碎蓝金光尘",
+    "action": "安静地仰靠在纯白长榻蓬松枕畔，一手轻放于微凉床面，另一手自然摊开，仰望浮动的细碎蓝金光尘。",
     "timeOfDay": "night",
     "lighting": "柔和纯白穹顶天光与漂浮的淡蓝全息光尘交错，营造圣洁超现实氛围",
-    "camera": "略高斜向远景构图，留出极度开阔纯净的呼吸留白，宽画幅",
+    "camera": "竖构图略高斜向远景，留出极度纯净开阔的呼吸留白",
     "mood": "释然空灵、宏大静谧",
     "sceneTags": [
       "self_control",
@@ -30,39 +30,41 @@
       "pink_nipples",
       "android"
     ],
-    "promptProse": "She reclines peacefully atop a broad minimalist white platform bed suspended within an expansive tranquil chamber, resting one palm gently open against smooth pale fabric while gazing serenely upward off-camera toward floating wisps of luminous dust. Smooth rippling ivory drapery, a transparent crystalline music note shard hovering dimly nearby, and a polished reflective floor anchor the foreground. Subtle symbolic details include delicate glowing blue light threads fading softly into air, faint concentric floor rings beneath the bed, and pale translucent curtains hanging motionless. To the left stretches an endless horizon of soft slate mist fading behind pale pillars, to the right rise tall luminous glass panels radiating faint cyan light, and behind her yawns the vast ethereal white dome. Soft alabaster overhead light contrasts gently with cool azure digital embers as tiny luminous motes ascend silently, framed from a candid high diagonal wide angle.",
+    "promptProse": "She rests serenely on her back across the expansive pure-white daybed lined with soft plush pillows, laying one hand calmly beside her while letting the other open gently as she gazes upward toward floating specks of blue-gold light dust. Overhead, a boundless luminous alabaster horizon dissolves seamlessly upward into soft pearlescent sky veiled gently in drifting luminescent motes. Along the flanks, airy shimmering golden and pale cyan light particles drift gracefully across immaculate white ambient depth with zero harsh edges. Across the lower corners, crisp minimal white linen folds trail softly along the floating mattress rim fading effortlessly into pure mist below. Cool ethereal ice-blue luminescence balances whisper-soft golden dust warmth inside the serene realm, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "reclining peacefully",
-      "palm resting open",
-      "off-camera gaze",
-      "looking upward at light",
-      "ethereal white chamber",
-      "minimalist platform bed",
-      "ivory drapery",
-      "crystalline shard",
-      "reflective white floor",
-      "fading blue light threads",
-      "concentric floor rings",
-      "translucent curtains",
-      "pale distant pillars",
-      "slate horizon mist",
-      "luminous glass panels",
-      "vast white dome",
-      "alabaster overhead light",
-      "cool azure embers",
-      "ascending luminous motes",
-      "serene catharsis",
-      "poetic sci-fi calm",
-      "timeless stillness",
-      "high diagonal angle",
-      "wide environmental framing",
-      "candid composition",
-      "depth of field",
-      "soft glowing aura",
-      "surreal minimalism"
+      "1girl",
+      "solo",
+      "lying on back",
+      "relaxed open hand",
+      "looking up",
+      "serene peaceful gaze",
+      "pure white space",
+      "timeless quiet realm",
+      "white minimalist daybed",
+      "plush white pillows",
+      "floating light dust",
+      "blue gold motes",
+      "boundless pearl sky",
+      "minimal white linen",
+      "soft luminous mist",
+      "ethereal ice blue",
+      "whisper golden warmth",
+      "zero harsh edges",
+      "expansive airy depth",
+      "transcendent calm mood",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "dreamy glowing bokeh",
+      "immaculate purity",
+      "soft diffused light",
+      "final finale"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -79,39 +81,39 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines peacefully on a minimalist white platform bed in an expansive tranquil chamber, palm resting open while gazing upward off-camera at luminous dust. Rippling ivory drapery, a hovering crystal shard, and reflective floor anchor the foreground. Fading blue light threads, concentric floor rings, and still translucent curtains add poetic stillness. Pale pillars vanish into slate mist left, luminous glass panels rise right, and a white dome opens behind. Alabaster light contrasts with azure embers as motes ascend, shot from a high wide angle.",
+    "animaCaption": "Lying serenely upon a boundless pure-white daybed inside a tranquil timeless space, she relaxes one open hand at her side gazing upward toward drifting specks of blue and gold light dust. An endless luminous pearl sky fills the serene upper space seamlessly. Lower corners dissolve crisp white linen folds effortlessly into pure mist below. Ethereal icy blue light blends delicately with warm golden motes in a slightly elevated vertical candid shot with dreamy bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall luminous glass panels radiating cyan light",
+        "caption": "boundless luminous alabaster horizon glowing with drifting light motes",
         "bbox": [
-          0.06,
-          0.7,
-          0.72,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "pale distant pillars vanishing into slate mist",
+        "caption": "crisp minimal white linen fold softening into pale ambient mist",
         "bbox": [
-          0.08,
+          0.83,
           0.03,
-          0.64,
-          0.28
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "floating crystalline shard and light threads",
+        "caption": "floating specks of warm gold light dust above mattress edge",
         "bbox": [
-          0.24,
-          0.42,
-          0.48,
-          0.68
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

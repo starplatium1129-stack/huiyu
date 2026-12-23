@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "makina_poolside_strawberry_icecream_splash",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1907,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "makina_poolside_strawberry_icecream_splash",
     "characterId": "irisu_makina",
-    "title": "入巢莳菜 · 泳池边草莓雪糕与飞溅水花",
+    "title": "入巢莳菜 · 泳池边草莓雪糕与水花",
     "description": "美浜学园阳光炽烈的户外泳池边，莳菜身着带荷叶边的草莓图案比基尼坐在池边踢水。一手抓着快要融化的草莓甜筒雪糕，双脚溅起晶莹水花，双马尾随风晃荡，冲着镜头吐出舌头露出恶作剧得逞的古灵精怪大笑。",
     "category": "假日漫游",
-    "location": "美浜学园烈日泳池畔",
-    "action": "坐在池边踢起水花，手握雪糕做鬼脸大笑",
+    "location": "学园烈日泳池畔",
+    "action": "坐在泳池白瓷边缘轻晃双腿溅起水花，单手稳举草莓冰棒开怀侧笑",
     "mood": "天真恶作剧",
     "lighting": "烈日下闪闪发光的泳池水面反光",
     "timeOfDay": "午后",
-    "camera": "slightly low angle, three-quarter cowboy shot",
+    "camera": "横向广角夏景，人物居左倚坐池边，右侧碧蓝水面与飞溅水花清亮通透",
     "outfitId": "cute_strawberry_swimsuit",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "swimming_pool",
       "bikini",
@@ -36,27 +36,78 @@
     ],
     "promptTokens": [
       "poolside",
-      "pink frilled bikini",
-      "strawberry pattern",
-      "sitting on pool edge",
-      "kicking water",
-      "splashing",
-      "holding ice cream cone",
-      "light brown twintails",
-      "blue ribbons",
-      "playful smirk",
-      "tongue out",
-      "sparkling water reflections",
-      "bright summer sun",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "seated on edge",
+      "ice pop",
+      "holding popsicle",
+      "water splash",
+      "turquoise pool",
+      "blue sky",
+      "cumulus clouds",
+      "mosaic tiles",
+      "summer sun",
+      "bright laughter",
+      "hand on stone",
+      "midday light",
+      "refreshing mood",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "promptProse": "Framed from an upbeat slightly low three-quarter angle along the bright school pool edge, Makina wears her frilly white-and-pink strawberry bikini and kicks up a glittering spray of water. Her blue-ribboned light brown twintails sway in the breeze as she licks her strawberry cone and flashes a mischievous tongue-out grin.",
-    "animaCaption": "Shot from a lively slightly low three-quarter angle beside a sunlit pool, Makina sits on the rim in her frilly strawberry bikini kicking up sparkling splashes with a melting ice cream cone, her blue-ribboned light brown twintails bouncing as she pokes out her tongue.",
+    "promptProse": "She sits brightly along the sun-warmed white stone edge of the swimming pool, supporting a paper-wrapped strawberry ice pop in one raised hand while resting her other palm firmly on the coping behind her and laughing sideways. Sparkling turquoise pool water shifts across neat pale blue mosaic tiles below her gently swinging heels. Clean silver pool ladders and low concrete starting blocks border the far sunlit lane lines. White glare flashes softly off bright water splashes arching through the warm midday breeze. Warm golden sunshine balances cool cerulean pool reflections in candid wide framing with shallow depth of field.",
+    "animaCaption": "An energetic woman sits along the white stone edge of a sunny swimming pool, holding a strawberry ice pop cheerfully while leaning back on one planted palm and laughing sideways at the water. Crisp turquoise pool waves and sparkling droplets extend cleanly across the right side of the horizontal scene. Mosaic tiles gleam beneath bright midsummer sunlight under broad white clouds and deep blue sky. Warm sunny highlights contrast vividly with cool aqua water tones and soft shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "vacation"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "shimmering turquoise swimming pool surface sparkling with crisp sun ripples",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "curved sunlit splash arc of clear water droplets hanging in midair",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "bright cobalt summer sky framed by soft white cumulus cloud banks",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
     ]
   }
 }

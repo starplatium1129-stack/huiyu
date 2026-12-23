@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1718,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_03",
     "title": "营地小镜前的睡前编发",
@@ -79,30 +79,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "propped wooden mirror and horn comb on cloth",
+        "caption": "propped wooden mirror",
         "bbox": [
-          0.54,
-          0.58,
-          0.8,
-          0.86
+          0.6,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "campfire flames under tripod stew pot",
         "bbox": [
-          0.34,
-          0.68,
-          0.78,
-          0.96
+          0.2,
+          0.66,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "stacked firewood beside dark cave boulders",
         "bbox": [
-          0.46,
-          0.06,
-          0.82,
-          0.28
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       }
     ]

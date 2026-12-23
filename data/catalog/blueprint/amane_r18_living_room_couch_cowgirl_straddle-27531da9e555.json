@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_r18_living_room_couch_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1188,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amane_r18_living_room_couch_cowgirl_straddle",
     "title": "周防天音 · 沙发夜色间的慵懒倚靠",
@@ -19,7 +19,7 @@
     "action": "斜倚于布艺沙发靠背与扶手间，一手轻搭靠背软枕，另一手支着下颌微笑望向窗外夜景",
     "timeOfDay": "夜间",
     "lighting": "客厅暖黄色落地灯打在泛红雪肌与起伏丰满双峰上的温润反光",
-    "camera": "wide relaxed living-room frame capturing the plush fabric sofa, soft table lamp glow, and dark city reflections",
+    "camera": "竖构图微微俯拍的半身肖像视角，浅景深柔化前后景层次，捕捉夜间客厅松弛暖光与窗外微凉夜色",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,40 +30,43 @@
       "bouncing_breasts",
       "heavy_blush"
     ],
-    "promptProse": "She leans comfortably sideways across the deep cushions of a wide fabric sofa inside a tranquil evening apartment, curving one arm smoothly along the backrest edge. Her opposite palm rests softly under her chin as she relaxes into the cushions, gazing peacefully across the dimly lit room toward city lights beyond the window. A slender ceramic floor lamp tucked behind the armrest spills a warm halo across textured upholstery, knit throws, and pale wooden flooring. On the adjacent side table sit an open paperback book and a half-empty glass catching gentle orange reflections. The generous horizontal composition balances domestic comfort with intimate evening quiet, grounded in rich fabric textures and soft low-key shadows.",
+    "promptProse": "She reclines diagonally against the cushioned backrest and armrest of a plush sofa, resting one hand atop a soft throw pillow while propping her chin on the other palm with a gentle smile directed toward the dark window. Above her, a warm glowing pendant fixture suspends from the matte plaster ceiling and casts soft amber illumination downward across the upper wall. Along both flanks, heavy linen drapery frames tall dark window glass reflecting faint distant city lights against cool midnight shadows. Below, a woven jute area rug lies smoothly across polished dark oak floorboards beside a low walnut coffee table supporting a single ceramic coaster. Balanced warm indoor lamplight meets cool nocturnal window glow in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "living room",
-      "fabric sofa",
       "lounging",
-      "leaning on backrest",
-      "chin on hand",
-      "relaxed smile",
+      "reclining",
+      "sofa",
+      "hand on chin",
+      "gentle smile",
       "looking away",
-      "table lamp",
-      "warm halo",
-      "sheer curtains",
-      "city night lights",
-      "open paperback",
-      "drinking glass",
-      "side table",
-      "wood flooring",
-      "textured upholstery",
-      "knit throw",
-      "amber lamplight",
-      "navy shadows",
-      "wide shot",
-      "couch level",
-      "intimate calm",
-      "evening quiet",
+      "off-camera gaze",
+      "throw pillow",
+      "living room",
+      "night",
+      "pendant light",
+      "plaster ceiling",
+      "tall window",
+      "linen drapery",
+      "city glow",
+      "jute rug",
+      "oak floor",
+      "walnut table",
+      "ceramic coaster",
+      "warm indoor light",
+      "cool blue shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "cinematic lighting",
       "soft bokeh",
-      "domestic comfort",
-      "low-key lighting",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -79,40 +82,40 @@
       "masturbation"
     ],
     "nsfwProse": "Her pastel-pink frilled apron hangs loose and open with nothing beneath it, leaving her breasts and hips bare as her free hand works between her thighs.",
-    "animaCaption": "She lounges leisurely sideways against the corner cushions of a roomy fabric sofa in a quiet, warmly lit living room. One arm drapes naturally across the plush backrest while her other hand cups her cheek in serene evening repose. Her soft gaze drifts toward glowing distant apartment windows beyond sheer indoor curtains. A warm table lamp illuminates the textured weave of the sofa, an open novel, and a quiet drinking glass resting nearby. Framed widely at couch height, the cozy nocturnal scene weaves amber lamplight through soft navy window shadows.",
+    "animaCaption": "A candid vertical anime portrait captures her lounging comfortably against the padded corner of a cozy living room sofa at night. One hand rests softly on a plump backrest cushion while the other supports her chin as she gazes off-camera toward the dim window. Overhead hangs a warm pendant lamp illuminating pale plaster, flanked by dark windowpanes draped in muted woven curtains. Beneath the sofa sits a textured jute rug over rich dark oak boards next to a low walnut coffee table. Golden interior glow contrasts against cool blue midnight tones under shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wide plush fabric living-room sofa lined with soft corner cushions",
+        "caption": "warm glowing ceiling pendant light casting soft amber illumination across textured plaster",
         "bbox": [
-          0.38,
+          0.01,
           0.04,
-          0.94,
-          0.92
-        ]
-      },
-      {
-        "caption": "warm ceramic table lamp casting golden light across a small side table",
-        "bbox": [
           0.16,
-          0.72,
-          0.54,
-          0.94
+          0.96
         ]
       },
       {
-        "caption": "sheer evening window curtains diffusing soft blue city lights outside",
+        "caption": "woven jute area rug resting cleanly across dark oak floorboards",
         "bbox": [
-          0.02,
-          0.02,
-          0.5,
-          0.34
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low walnut coffee table supporting a ceramic coaster",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

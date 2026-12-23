@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1667,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_04",
     "title": "八奈见杏菜 · 食堂花束里的苹果糖",
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "caption": "ceramic juice pitcher and paper cups on linen banquet table",
+        "caption": "ceramic juice pitcher",
         "bbox": [
           0.6,
           0.69,

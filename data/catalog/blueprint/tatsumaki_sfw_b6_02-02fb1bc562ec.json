@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1584,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_02",
-    "title": "战栗的龙卷 · 甜品店的身高悲剧",
+    "title": "战栗的龙卷 · 甜品店高脚凳的傲娇点单",
     "category": "日常生活",
     "characterId": "tatsumaki",
     "outfitId": "sfw_casual",
     "description": "高级甜品店，她踩在椅子上才够到吧台点单，被店员问「小朋友一个人吗」后周身爆发出低气压；最后买走了最贵的蛋糕——用大人的方式回击。",
-    "location": "高级甜品店吧台点单区",
-    "action": "踩跪在吧台高脚椅上才够到桌面点单，被店员误问后侧眸鼓起脸颊",
+    "location": "午后温暖明亮的高级甜品店大理石吧台",
+    "action": "跪坐在高脚吧台椅的软皮坐垫上，双肘稳撑光滑大理石台面，微微鼓起脸颊侧眸望向一旁玻璃甜品柜",
     "timeOfDay": "日间",
     "lighting": "shop_light",
-    "camera": "slightly wide angled counter view capturing tall stool and display case",
+    "camera": "侧面宽幅横构图，前景咖啡杯浅虚，暖橘吊灯与冷白瓷砖反差",
     "mood": "自然日常",
     "sceneTags": [
       "dessert_shop",
@@ -30,38 +30,38 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "Inside an upscale patisserie during bright afternoon hours, she kneels up on a tall cushioned barstool to reach the polished marble ordering counter. Across the counter, a shop attendant tilts their head politely while jotting on a notepad, prompting her to narrow her eyes toward the menu board with a huff. Glass display cases line the counter beneath warm brass pendant lamps, showcasing glistening fruit tarts, glossy chocolate domes, and tiered cream pastries. Tall arched windows admit crisp daylight across checkered stone tiles and neatly arranged gilded wall moldings. A faint shimmer of cool emerald static stirs loose air near her fingertips, contrasting playfully with the sweet pastel café ambience.",
+    "promptProse": "She kneels comfortably atop a cushioned leather bar stool to reach the counter comfortably, resting both forearms steadily along the smooth marble slab while puffing her cheeks slightly and glancing sideways toward the dessert showcase. Soft golden light glows down from frosted pendant lamps, sparkling across polished glass pastry domes and neat silver cake servers. Delicate fruit tarts, layered mille-crepes, and white ceramic espresso cups line the chilled display shelf behind the counter. Pale subway-tile walls and warm oak cabinetry frame sunlit sidewalk greenery shimmering peacefully outside the cafe window. Warm pendant amber light contrasts against cool white marble shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "upscale patisserie",
-      "marble counter",
-      "tall barstool",
-      "kneeling on stool",
-      "shop attendant",
-      "two people",
-      "off-camera glare",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "kneeling",
+      "bar stool",
       "puffed cheeks",
-      "glass display case",
-      "fruit tarts",
-      "cream pastries",
-      "brass pendant lamps",
-      "arched café windows",
-      "bright afternoon light",
-      "checkered stone floor",
-      "gilded wall molding",
-      "printed menu board",
-      "pastel bakery",
-      "subtle green aura",
-      "comical tension",
-      "wide angled view",
-      "detailed pastry shop",
-      "crisp shadows",
-      "polished reflections",
-      "order notepad",
-      "refined interior",
-      "cozy daylight",
-      "clean composition",
-      "rich surface texture",
-      "photo background"
+      "looking away",
+      "side view",
+      "cafe",
+      "bakery",
+      "marble counter",
+      "pastry display",
+      "cake",
+      "pendant lamp",
+      "daytime",
+      "afternoon",
+      "tile wall",
+      "warm and cool contrast",
+      "indoor",
+      "cute",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "bright",
+      "cozy",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [
       "clone",
@@ -77,6 +77,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "In a bright upscale patisserie, she kneels perched on a tall velvet barstool to reach the marble ordering counter beside an attentive clerk. Her annoyed side gaze shoots past the counter edge toward the printed dessert menu after an innocent remark. Glass display cases glow beneath brass pendant lamps, packed with glossy fruit tarts and delicate cream cakes. Sunlight pours through arched café windows across pale checkered stone flooring. Playful contrast builds between refined pastel bakery decor and her tense, sulking posture."
+    "animaCaption": "She kneels upright on a high cushioned bar stool beside a sleek marble counter, both forearms braced on the cool stone edge while glancing sideways with puffed cheeks toward the pastry cabinet. Chilled glass shelves display colorful fruit tarts and delicate cream cakes under soft brass lamps. Pale tiled walls and bright window reflections fill the cozy afternoon dessert cafe behind her. Warm amber pendant glow contrasts against cool white marble shadows in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled glass pastry showcase cabinet",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "frosted round brass pendant ceiling lamp",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "white ceramic espresso cup on saucer",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

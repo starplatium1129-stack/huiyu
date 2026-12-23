@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1556,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_05",
     "title": "堀京子 · 阳台上夹起晴天的午后",
@@ -16,7 +16,7 @@
     "action": "轻松蹲踞在阳台晒满暖阳的塑料洗衣篮旁，双手抬起木夹稳稳夹住被清风吹翻的洁白床单边缘，歪头笑看晃动的阳光透影。",
     "timeOfDay": "morning",
     "lighting": "清亮早晨阳光穿过半透洁白床单形成柔和漫射光幕，蓝天与邻近绿树映出爽朗鲜活感。",
-    "camera": "略低斜侧角度，借飘扬白布与夹子前景营造日剧般清澈治愈的早晨气息。",
+    "camera": "竖构图平视略低拍，洁白床单自上方垂落并透出灿烂日光，浅景深虚化远处街景。",
     "mood": "晴朗爽快、生活治愈、微风拂面、清新元气",
     "sceneTags": [
       "balcony",
@@ -29,39 +29,41 @@
       "morning",
       "medium_shot"
     ],
-    "promptProse": "She crouches cheerfully beside a woven laundry basket on a sunlit apartment balcony in the morning, stretching upward with both hands to pin a flapping white linen corner onto a clothesline with a wooden peg, her playful smile watching the billowing fabric. Along the concrete rail stand two ceramic pots of blooming daisies and a blue caddy packed with colorful clothespins. Clutter grounds the terrace, including a crooked metal hanger hooked by the rail, damp droplets sparkling on terracotta tiles, and a folded step stool against the wall. Open glass doors reveal dim living room shadows on the left, sunlit rooftops gleam past green treetops on the right, and azure sky fills the background. Morning daylight glows through billowing white sheets against cool concrete shadows, from a candid low angle.",
+    "promptProse": "Crouching lightly beside the sunlit balcony edge, she raises both hands to fasten wooden clothespins securely onto the billowing corner of a crisp white cotton sheet while tilting her head with a bright smile toward the glowing fabric. High overhead, a pale cerulean morning sky shines through breezy white sheets clipped along a taut steel drying pole. Brilliant translucent sunlight spills over the balcony ledge, softening distant rooftop outlines beyond the rail. Along the lower left sits a slatted pale laundry basket resting on warm concrete, while the lower right holds a small ceramic saucer filled with extra wooden clothespins. Warm crisp morning sunlight contrasts delicately with cool sky-blue shadows across the fabric in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sunny apartment balcony",
-      "crouching by laundry basket",
-      "off-camera gaze",
-      "smiling at blowing sheet",
-      "pinning white linen sheet",
-      "wooden clothespin peg",
-      "taut balcony clothesline",
-      "woven plastic basket",
-      "potted blooming daisies",
-      "clothespin plastic caddy",
-      "crooked metal hanger",
-      "damp terracotta droplets",
-      "folded step stool",
-      "stucco balcony wall",
-      "open glass sliding doors",
-      "dim living room interior",
-      "sunlit neighboring rooftops",
-      "green treetops",
-      "crisp azure morning sky",
-      "billowing white sheets",
-      "translucent sunlight glow",
-      "cool blue concrete shadows",
-      "warm cool contrast",
-      "fresh breezy mood",
-      "candid low angle",
-      "three-quarter view",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "shallow depth of field",
-      "photo background"
+      "candid framing",
+      "low angle",
+      "crouching",
+      "looking away",
+      "raising hands",
+      "wooden clothespin",
+      "white cotton sheet",
+      "bright smile",
+      "home balcony",
+      "drying pole",
+      "morning sky",
+      "breezy fabric",
+      "translucent light",
+      "laundry basket",
+      "pin dish",
+      "concrete tiles",
+      "warm sunlight",
+      "cool blue shadows",
+      "fresh morning",
+      "cheerful energy",
+      "clear air",
+      "natural daylight",
+      "soft bokeh",
+      "slice of life"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +73,39 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She crouches beside a laundry basket on a bright apartment balcony, reaching up to pin a flapping white linen corner onto a clothesline with a wooden peg and smiling playfully in the breeze. The rail holds potted daisies and a clothespin caddy. Clutter includes a crooked hanger, damp floor droplets, and a folded step stool. Open balcony doors show dim rooms left, sunny rooftops sit right, and clear blue sky fills the background. Morning light glows through billowing sheets against cool concrete shadows in a candid low angle.",
+    "animaCaption": "She crouches cheerfully on a sunlit home balcony, lifting both hands to pinch wooden clothespins onto the fluttering edge of a crisp white cotton sheet while tilting her head smiling toward the glowing sunlight. Above her, bright blue morning sky gleams behind breezy sheets hung along a slender metal pole. Soft diffused light fills the airy vertical backdrop. A pale laundry basket rests on the lower left concrete tile, paired with a small bowl of wooden pins on the lower right. Warm golden sun meets cool sky shadows in a vertical candid frame.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.9,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "billowing white linen sheets pinned to clothesline",
+        "caption": "Taut metal drying pole holding breezy white sheets against sky",
         "bbox": [
-          0.06,
+          0.01,
+          0.04,
           0.16,
-          0.56,
-          0.92
+          0.96
         ]
       },
       {
-        "caption": "laundry basket and caddy with clothespins",
+        "caption": "Pale slatted plastic laundry basket resting on sunny tiles",
         "bbox": [
-          0.6,
-          0.62,
-          0.92,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "potted daisies along sunlit concrete rail",
+        "caption": "Small ceramic dish filled with spare wooden clothespins",
         "bbox": [
-          0.46,
-          0.02,
-          0.86,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

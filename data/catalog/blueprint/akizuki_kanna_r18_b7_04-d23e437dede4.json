@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1165,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "斜倚在柔软床榻与靠枕上，侧脸望向微亮窗外，呼吸平缓沉静",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高侧角宽幅取景，强调卧房深邃纵深与柔焦前景",
+    "camera": "竖构图低角度侧拍，沿半透窗帘夜光垂落至蓬松靠枕与柔和床沿",
     "category": "私密自持",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -33,38 +33,42 @@
       "spread legs"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She reclines sideways across rumpled bedsheets and stacked soft pillows in a quiet bedroom, looking away toward the curtained window while resting one hand lightly along a folded linen blanket. A small wooden nightstand holds a low glowing bedside lamp, a half-empty glass of water, and a closed paperback book. A ceramic dish with a few hair clips, tangled charging cables, and an unframed postcard clutter the narrow tabletop surface. The curtained glass window anchors the right wall with pale city glow, while a simple bookshelf and closed door fade into shadow on the left. Warm amber lamplight collides softly with cool midnight blue window light as dust drifts slowly in still air, shot from a slightly elevated candid wide angle.",
+    "promptProse": "She leans softly back against stacked bed pillows resting one hand casually beside her hip, turning her profile peacefully toward the faintly luminous curtains across the quiet room. High above, tall translucent curtains filter silvery midnight glow across the quiet ceiling corner and soft plaster wall. Minimal apartment shelving and faint distant street silhouettes dissolve into peaceful indigo haze along the shadowed perimeter. At the bottom edge, soft folded gray duvet layers rest cleanly beside a matte table lamp radiating a faint ember-like warm aura. Warm bedside ember light counters pale moonlight cyan in a serene vertical candid perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "reclining",
-      "leaning on pillows",
-      "looking away",
-      "looking out window",
-      "off-camera gaze",
-      "rumpled bedsheets",
-      "folded linen blanket",
-      "soft pillows",
-      "wooden nightstand",
-      "bedside lamp",
-      "glass of water",
-      "paperback book",
-      "ceramic dish",
-      "charging cable",
-      "postcard",
-      "curtained window",
-      "bookshelf",
-      "bedroom door",
-      "amber lamplight",
-      "cool blue moonlight",
-      "chiaroscuro contrast",
-      "floating dust motes",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "quiet apartment interior",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "soft shadows"
+      "apartment bedroom",
+      "late night",
+      "sheer curtain",
+      "moonlight filter",
+      "leaning on pillows",
+      "side profile",
+      "off-camera gaze",
+      "calm expression",
+      "gray duvet",
+      "bedside lamp",
+      "ember glow",
+      "dim bedroom",
+      "indigo shadows",
+      "cool moonlight",
+      "warm lamp accent",
+      "minimalist interior",
+      "quiet breathing",
+      "serene night",
+      "soft fabrics",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "muted palette",
+      "intimate calm",
+      "warm-cool contrast",
+      "night stillness",
+      "translucent light",
+      "peaceful rest",
+      "cinematic shadows"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -91,38 +95,38 @@
       "ahoge",
       "pink_eyes"
     ],
-    "animaCaption": "She reclines sideways on rumpled sheets and stacked pillows in a quiet bedroom, looking away toward the curtained window with one hand on a folded blanket. A wooden nightstand beside her holds a dim bedside lamp, a water glass, and a closed paperback. A tiny dish, charging cables, and a postcard clutter the narrow tabletop. The glowing window anchors the right side while a shadowed bookshelf and door sit left. Warm amber lamplight meets cool midnight blue window glow in drifting dust, framed in a candid elevated wide shot.",
+    "animaCaption": "In a calm late-night vertical portrait, she leans peacefully against plump pillows on a modest apartment bed, turning her side profile toward a softly lit window. Her breathing looks unhurried as faint moonlight filters gently through translucent curtains overhead. Dim quiet apartment walls melt softly away into cool indigo shadows around her relaxed resting frame. Folded gray duvet layers and a warm ember-glowing bedside lamp anchor the bottom plane against cool midnight shadows in gentle shallow focus.",
     "mossCharacterBox": [
-      0.24,
-      0.22,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "dim glowing bedside lamp on a compact wooden nightstand",
+        "caption": "translucent sheer window curtain filtering dim pale city moonlight",
         "bbox": [
-          0.34,
-          0.68,
-          0.62,
-          0.86
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "half-empty clear glass of water beside a closed paperback book",
+        "caption": "soft quilted gray duvet folded smoothly along the bed edge",
         "bbox": [
-          0.58,
-          0.72,
-          0.76,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "semi-sheer bedroom window curtain lit by pale blue streetlight",
+        "caption": "round matte nightstand lamp glowing softly with ember warmth",
         "bbox": [
-          0.12,
-          0.78,
-          0.72,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

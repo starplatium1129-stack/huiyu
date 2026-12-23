@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_parlour_lily",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 890,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "坐在茶具旁双手托腮整理白蔷薇花瓶，低头轻笑",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "camera": "竖屏略高斜拍抓拍，柔和窗光浅景深呈现静谧茶歇氛围",
     "category": "茶会权谋",
     "characterId": "misono_mika",
     "coverageTags": [
@@ -26,39 +26,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "She sits comfortably at a polished mahogany parlour table, resting her chin in one palm while gently adjusting a stem of white roses in a tall porcelain vase with her other hand and looking down with a soft smile. A gilded teapot, twin bone-china saucers, and a tiered pastry stand gleam across the embroidered linen cloth beside her elbow. A few fallen rose petals, scattered parchment folders tied with gold cord, and a brass fountain pen interrupt the neat surface near the table edge. Plush upholstered armchairs angle along the left, tall bookshelves lined with archival volumes rise to the right, and stained-glass lancet windows glow brightly across the rear wall. Warm stained-glass daylight meets cool stone-wall shadows as faint steam curls upward in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits cheerfully beside the refined tea service, cupping her chin softly near the ceramic vase of white roses while smiling quietly downward at their delicate petals. Overhead, sunlit cream paneling meets ornate ceiling molding bathed cleanly in bright afternoon window light. Along the left side, a tall mullioned window brightens a porcelain teapot steaming lightly beside tiered pastry stands. Beneath her resting elbows, smooth embroidered linen tablecloth drapes gracefully toward carved wooden chair rails casting crisp warm shadows. Bright golden window light balances soft ivory room shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting at table",
-      "chin in hand",
-      "looking down",
-      "soft smile",
-      "arranging flowers",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "tea parlour",
+      "salon",
+      "afternoon",
+      "daylight",
+      "sitting",
+      "chin on hands",
       "white roses",
-      "porcelain vase",
-      "mahogany parlour table",
-      "gilded teapot",
-      "bone-china teacup",
-      "tiered pastry stand",
-      "embroidered linen cloth",
-      "fallen petals",
-      "parchment folders",
-      "brass fountain pen",
-      "velvet armchairs",
-      "tall bookshelves",
-      "stained-glass windows",
-      "rising steam",
-      "daylight shafts",
-      "cool stone shadows",
-      "warm gilded highlights",
-      "ornate interior",
-      "polished wood grain",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "refined atmosphere"
+      "flower vase",
+      "gentle smile",
+      "looking down",
+      "looking away",
+      "tea service",
+      "porcelain teapot",
+      "pastry stand",
+      "mullioned window",
+      "cream paneling",
+      "ceiling molding",
+      "tablecloth",
+      "carved wood",
+      "golden window light",
+      "ivory shadows",
+      "refined",
+      "cheerful",
+      "cozy",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -69,39 +71,48 @@
     ],
     "timeOfDay": "白天",
     "title": "圣园未花 · 帕特尔派议事厅的小憩",
-    "animaCaption": "She sits at a polished mahogany table, resting her chin lightly while arranging white roses in a tall porcelain vase and smiling downward. A gilded teapot, bone-china saucers, and a tiered pastry stand rest on the embroidered linen cloth beside her. Fallen rose petals, stacked parchment folders, and a brass fountain pen scatter casually near the table corner. Velvet armchairs sit on the left, dark wood bookshelves tower on the right, and glowing stained-glass windows fill the background. Soft window daylight balances dim alcove shadows while delicate tea steam rises in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She rests contentedly next to an elegant afternoon tea setup, resting her chin comfortably while tending a vase of fresh white roses with a gentle downward smile. Ornate ceiling trim brightens calmly under sunlit wall panels above. Along the left, bright windowpanes illuminate a steaming porcelain teapot and pastry trays. Clean tabletop linen anchors this bright vertical parlour portrait with soft bokeh. Bright golden window light softens ivory parlour shadows around the white rose arrangement in a cheerful vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.88,
-      0.74
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "tall porcelain vase filled with fresh white roses",
+        "caption": "ornate cream ceiling molding glowing in bright afternoon light",
         "bbox": [
-          0.34,
-          0.16,
-          0.74,
-          0.35
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "gilded teapot and bone-china saucers on embroidered linen",
+        "caption": "tall mullioned window brightening a steaming porcelain teapot",
         "bbox": [
-          0.58,
-          0.54,
-          0.9,
-          0.88
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "glowing stained-glass lancet windows across the rear wall",
+        "caption": "tiered ceramic pastry stand set beside crystal sugar bowls",
         "bbox": [
-          0.05,
-          0.08,
-          0.42,
-          0.36
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth embroidered linen tablecloth falling over carved wood",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_kitchen_sword_master_vegetable_slice",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2299,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kanzaki_kitchen_sword_master_vegetable_slice",
     "characterId": "kanzaki_kaori",
@@ -14,38 +14,44 @@
     "description": "午后整洁明亮的厨房里，她微倚料理台专注地切着案板上的新鲜蔬菜，身旁整齐码放着各式备餐食材。",
     "recommendedSize": "1536x960",
     "location": "整洁明亮的现代家庭厨房料理台前",
-    "action": "身体微倾靠在料理台边，双手稳稳握持厨刀切分新鲜蔬菜，目光全神贯注落在整齐的菜片上。",
+    "action": "身体微倾靠在宽阔料理台边，双手稳握厨刀精准切分新鲜蔬菜，目光全神贯注落在整齐菜片上",
     "timeOfDay": "afternoon",
     "lighting": "午后温暖自然光从水槽上方的宽窗洒下，在不锈钢刀具与水灵蔬菜上泛出清爽高光。",
-    "camera": "斜侧俯拍厨房料理台，前景虚化新鲜香草与陶瓷调料罐，营造烟火气息。",
+    "camera": "平视偏侧宽画幅取景，窗光前景柔化，浅景深",
     "mood": "专注、温暖、生机、居家日常",
-    "promptProse": "She leans slightly against the front edge of a pale stone kitchen counter, guiding a gleaming chef knife swiftly across crisp green scallions on a wide wooden cutting board while focusing intently on her hands. Ceramic prep bowls, freshly rinsed carrots, and a tall glass olive oil bottle sit arranged neatly across the foreground counter. Everyday cooking clutter includes scattered vegetable trimmings, a wooden salt pinch dish, and faint droplets of water glistening near the board edge. To the left a sunlit sink window frames leafy courtyard greenery, to the right stainless wall racks hold hanging pots and ladles, and tiled kitchen shelving recedes into the bright background. Clear afternoon daylight highlights tiny drifting wisps of spice dust as the blade moves smoothly through the herbs, captured from a candid side angle.",
+    "promptProse": "She leans smoothly over a clean butcher-block kitchen counter, gripping a gleaming stainless chef knife firmly in one hand while steadying crisp green scallions with her other fingertips and watching every even slice closely. Sliced carrots, a shallow glazed ceramic bowl, and a neat wooden spice rack line the tidy preparation area. Matte white subway tile backsplashes reflect bright natural light beneath open timber shelving stacked with stoneware dishes. Outside the crisp casement window above the sink, cool blue afternoon sky frames gentle backyard maple foliage. Warm oak counter tones balance cool crisp daylight reflections in a candid wide horizontal shot with shallow depth of field.",
     "promptTokens": [
-      "leaning at kitchen counter",
-      "chopping vegetables",
-      "off-camera gaze",
-      "looking at cutting board",
-      "modern domestic kitchen",
-      "wooden cutting board",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "leaning forward",
+      "cooking",
+      "holding knife",
+      "slicing vegetables",
+      "looking down",
+      "focused expression",
+      "looking away",
+      "modern kitchen",
+      "butcher block",
       "chef knife",
-      "green scallions",
-      "fresh carrots",
-      "ceramic prep bowls",
-      "olive oil bottle",
-      "salt pinch dish",
-      "vegetable trimmings",
-      "water droplets",
-      "sunlit sink window",
-      "courtyard greenery",
-      "hanging pots",
-      "stainless wall rack",
-      "tiled backsplash",
-      "pale stone counter",
-      "afternoon daylight",
-      "crisp steel glint",
-      "focused warm mood",
-      "candid angled framing",
-      "lively cooking scene",
+      "fresh scallions",
+      "sliced carrots",
+      "ceramic bowl",
+      "spice rack",
+      "subway tile",
+      "wooden shelf",
+      "stoneware dish",
+      "casement window",
+      "maple leaves",
+      "bright daylight",
+      "cool reflection",
+      "warm cool contrast",
+      "home cooking",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
@@ -53,11 +59,46 @@
       "clone",
       "yuri"
     ],
-    "animaCaption": "She leans over a pale stone counter, guiding a chef knife swiftly across crisp scallions on a wooden cutting board. Ceramic prep bowls, rinsed carrots, and an olive oil bottle rest in the foreground. Vegetable trimmings, a salt dish, and water droplets scatter near the board. A sunlit sink window glows on the left, hanging pots line the right wall, and tiled shelves recede behind. Bright afternoon light catches clean knife steel in a candid side angle.",
+    "animaCaption": "Leaning forward calmly over a sunlit butcher-block counter, she grips a sleek chef knife firmly while guiding fresh green vegetables cleanly with her other hand. Evenly cut carrots and a glazed stoneware bowl rest neatly before gleaming white backsplash tiles and open wooden shelving. Bright natural daylight pours through a sink window overlooking swaying green maple leaves outside. Warm honey wood tones contrast cleanly with crisp cool daylight shadows in a wide candid composition with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "group"
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden spice rack",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "glazed ceramic bowl",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "bright casement window",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

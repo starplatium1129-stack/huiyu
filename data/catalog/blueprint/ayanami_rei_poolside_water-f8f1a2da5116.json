@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_poolside_water",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1014,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静坐在泳池边缘的防滑瓷砖上，双手轻撑身侧地面，双脚浸在微凉碧蓝池水中轻轻泛起涟漪，神色恬静淡然",
     "camera": "wide crisp poolside reflection shot angled across sparkling turquoise water lanes toward tall sunlit clerestory windows",
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "clear turquoise pool water with ripples and caustics",
+        "caption": "clear turquoise pool water with ripples",
         "bbox": [
-          0.56,
-          0,
-          0.98,
-          0.98
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "stainless steel pool ladder and lane divider",
+        "caption": "stainless steel pool ladder",
         "bbox": [
-          0.36,
-          0.68,
-          0.72,
-          0.94
+          0.22,
+          0.66,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "tall sunlit indoor pool windows",
         "bbox": [
-          0.02,
-          0.04,
-          0.42,
-          0.74
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

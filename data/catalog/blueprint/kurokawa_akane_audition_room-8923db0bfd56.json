@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_audition_room",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 960,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在试镜间折叠椅上低头用荧光笔标注纸质剧本",
     "camera": "微俯斜侧宽景抓拍，将专注神态与试镜室陈设自然收入",
@@ -73,7 +73,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open stapled paper script with yellow marker lines and ballpoint pen",
+        "caption": "open stapled paper script with yellow marker lines",
         "bbox": [
           0.54,
           0.56,

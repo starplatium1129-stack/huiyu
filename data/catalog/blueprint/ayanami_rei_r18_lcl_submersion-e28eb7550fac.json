@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_r18_lcl_submersion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1020,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "在清透琥珀色液体中屈膝安静悬浮，轻抬指尖触碰飘过的细小气泡，目光淡然望向舱壁微光",
     "adult": true,
@@ -94,28 +94,28 @@
       {
         "caption": "curved glass immersion cylinder wall with glow rings",
         "bbox": [
-          0.02,
-          0.04,
-          0.98,
-          0.96
+          0.18,
+          0.7,
+          0.56,
+          0.99
         ]
       },
       {
         "caption": "rising streams of luminous tiny air bubbles",
         "bbox": [
-          0.1,
-          0.24,
-          0.9,
-          0.78
+          0.18,
+          0.01,
+          0.56,
+          0.28
         ]
       },
       {
         "caption": "submerged dark braided conduit cable",
         "bbox": [
-          0.06,
-          0.72,
-          0.88,
-          0.92
+          0.58,
+          0.7,
+          0.97,
+          0.99
         ]
       }
     ]

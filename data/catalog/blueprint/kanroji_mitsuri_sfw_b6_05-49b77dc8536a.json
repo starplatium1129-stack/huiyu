@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1462,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "欢快地屈膝坐在沙滩凉席上，双臂护住淋满粉色糖浆的高高刨冰碗，偏头看着拍湿席边的浪花灿烂大笑",
     "adult": false,
@@ -83,28 +83,28 @@
       {
         "caption": "bright pink beach parasol canopy overhead",
         "bbox": [
-          0.06,
-          0.14,
-          0.36,
-          0.84
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       },
       {
         "caption": "towering bowl of pink shaved ice",
         "bbox": [
-          0.54,
-          0.56,
-          0.88,
-          0.84
+          0.6,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "rows of festival bunting and beach stalls",
+        "caption": "rows of festival bunting",
         "bbox": [
-          0.16,
-          0.03,
-          0.6,
-          0.28
+          0.2,
+          0.01,
+          0.58,
+          0.22
         ]
       }
     ]

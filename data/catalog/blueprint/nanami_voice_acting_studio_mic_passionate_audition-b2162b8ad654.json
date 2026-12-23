@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_voice_acting_studio_mic_passionate_audition",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2604,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nanami_voice_acting_studio_mic_passionate_audition",
     "title": "青山七海 · 录音棚麦克风前的全力试音",
@@ -63,7 +63,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "suspended condenser microphone and pop filter",
+        "caption": "suspended condenser microphone",
         "bbox": [
           0.3,
           0.24,

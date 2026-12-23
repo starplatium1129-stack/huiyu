@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_mech_seat",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 595,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "坐在驾驶座边缘轻转手中金属扳手，宽大尾巴自然盘在座侧，目光落在身旁的监控屏上",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Three-quarter low-angle interior cockpit framing, wide horizontal composition",
+    "camera": "竖构图偏右构图，人物倚坐右侧驾驶座边，左侧展现纵深仪表盘与操舵杆，底部脚踏板虚化",
     "category": "成人",
     "characterId": "eunectes_arknights",
     "coverageTags": [
@@ -30,39 +30,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "pilot_coverall",
-    "promptProse": "Inside a dimly lit mecha cockpit at night, she sits relaxed along the edge of the worn pilot seat while rolling a heavy metal wrench slowly between her fingers. Her thick scaled tail curls comfortably beside the steel armrest, and her warm smile turns sideways toward the glowing diagnostic monitor rather than outward. Banks of amber toggle switches, scratched glass gauges, and coiled hydraulic cables frame her closely inside the cramped armored bay. Cool cyan light from the cracked display washes across her cheek and collarbone while warm maintenance lamps spill from above the open canopy hatch. Fine dust motes drift through the quiet cabin air, highlighting scuffed aluminum floor plates and the calm stillness after long mechanical labor.",
+    "promptProse": "She rests on the padded edge of a dark cockpit seat, idly rolling a steel wrench between her fingers while gazing sideways at an illuminated side monitor beside the console. Overhead, angled canopy struts and frosted glass panels filter faint slate moonlight into the quiet cramped interior. To the left, clustered toggle switches rise beside a matte control stick glowing with crisp teal status indicators. Across the lower deck, scuffed aluminum floor grating meets thick braided power cables coiled neatly by the seat base. Cool cyan display glow contrasts with soft amber indicator light in a candid vertical off-center angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated",
-      "leaning forward",
-      "looking aside",
+      "sitting",
+      "side gaze",
+      "looking away",
       "off-camera gaze",
-      "gentle smile",
       "holding wrench",
-      "scaled tail",
-      "mecha cockpit",
+      "relaxed posture",
+      "cockpit",
       "pilot seat",
-      "metal console",
-      "glowing monitor",
-      "amber lights",
-      "cyan lighting",
+      "steel wrench",
+      "side monitor",
+      "console panel",
       "toggle switches",
-      "hydraulic cables",
-      "scratched metal",
-      "armored interior",
-      "open hatch",
+      "control stick",
+      "canopy struts",
+      "braided cable",
+      "metal grating",
       "night",
-      "warm rim light",
-      "dust motes",
-      "depth of field",
-      "cinematic lighting",
-      "three-quarter view",
-      "atmospheric",
-      "scifi interior",
-      "quiet mood"
+      "indoor lighting",
+      "cyan glow",
+      "amber indicator",
+      "warm-cool contrast",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "quiet atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "mech_cockpit",
@@ -75,48 +76,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "森蚺 · 驾驶座的战后休憩",
-    "animaCaption": "She sits on the edge of a weathered mecha pilot seat inside a dark armored cockpit at night. She holds a metal wrench loosely in both hands while her long scaled tail coils over the seat base, looking sideways at a glowing diagnostic console. Scratched instrument panels, amber switches, and bundled hydraulic hoses fill the tight mechanical interior around her. Cyan monitor glow mixes with warm overhead hatch lighting across the steel walls and her relaxed expression. Subtle dust motes float in the still cabin air, capturing a quiet moment of evening rest after heavy repairs.",
+    "animaCaption": "A tired young woman sits on the edge of a padded cockpit seat at night, turning a steel wrench between her fingers while gazing toward a glowing side monitor. Angled canopy struts overhead catch faint cool moonlight through frosted panels. On the left, toggle switches, a matte control stick, and teal console indicators frame the dark scuffed deck grating and braided cables below. Cool cyan screen light balances warm amber dial glow in a candid vertical angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.68
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "weathered mecha pilot seat with dark cushions",
+        "caption": "angled matte canopy strut framing faint night sky glass",
         "bbox": [
-          0.42,
-          0.22,
-          0.96,
-          0.64
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "glowing cyan diagnostic monitor on control panel",
+        "caption": "clustered aircraft toggle panel glowing with amber indicator dots",
         "bbox": [
-          0.2,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "matte black flight control stick bolted into console base",
+        "bbox": [
           0.66,
-          0.6,
-          0.94
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "heavy metal wrench resting in hands",
+        "caption": "scuffed aluminum deck grating crossed by thick braided cables",
         "bbox": [
-          0.5,
-          0.44,
-          0.66,
-          0.6
-        ]
-      },
-      {
-        "caption": "amber toggle switch bank and bundled cables",
-        "bbox": [
-          0.08,
-          0.05,
-          0.56,
-          0.26
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3128,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ray_arknights_lingerie_whisper",
     "characterId": "ray_arknights",
@@ -14,7 +14,7 @@
     "location": "圆形舷窗映入荒野落日的改装野营房车后舱",
     "timeOfDay": "荒原露营的日落时刻",
     "lighting": "浓烈暖橙金红的夕阳余晖直穿圆形舷窗，在狭小木质车舱内投射出温暖光柱",
-    "camera": "略高斜侧广角构图，透过前景便携炉具与帆布包边角虚化取景",
+    "camera": "略高斜侧竖屏抓拍，透过前景便携炉具与帆布包边角虚化取景，浅景深",
     "mood": "惬意、野趣、温暖、慵懒黄昏",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "荒原露营的日落时刻，改造房车后舱沐浴在漫天橙红余晖中，她趴卧于柔软软垫上双手托腮，侧眸静望舷窗外翻涌的晚霞风沙。",
     "outfitId": "rim_billiton_linen_cami",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,38 +41,40 @@
       "eye_level"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "lying on stomach",
-      "cupping chin",
-      "looking out window",
-      "off-camera gaze",
-      "camper cabin",
-      "layered quilts",
-      "round porthole",
-      "desert sunset",
-      "ochre dunes",
-      "enamel camp mug",
-      "brass compass",
-      "warm string lights",
-      "wooden ledge",
-      "folded soft blanket",
-      "travel atlas",
-      "leather flask",
-      "tin lantern",
-      "storage cabinets",
-      "gear boxes",
-      "sunset beams",
-      "cedar shadows",
-      "swirling dust",
-      "cozy road trip",
-      "depth of field",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "chin rest",
+      "looking away",
+      "on bed",
+      "camper van",
+      "rv",
+      "porthole window",
+      "round window",
+      "sunset",
+      "desert",
+      "wilderness",
+      "plywood wall",
+      "camp stove",
+      "canvas bag",
+      "quilted blanket",
+      "evening",
+      "dusk",
+      "golden hour",
+      "cozy",
+      "warm light",
+      "cool shadows",
+      "indoor",
+      "relaxed",
+      "shallow depth of field",
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She lies on her stomach across layered quilts inside a cozy camper cabin, cupping her chin lightly while looking sideways out a round porthole toward fiery desert sunset clouds. On the foreground wooden ledge sit an enamel camp mug, a brass compass, and a warm string of tiny battery bulbs draped neatly across the wall. Road-trip clutter fills the corner with a folded soft blanket near her feet, an open travel atlas under a smooth pebble, and a leather flask by a tin lantern. To the left glows the circular window framing windswept ochre dunes, while riveted storage cabinets and gear boxes tuck into the right background. Vibrant amber sunset beams cut boldly across warm cedar shadows with swirling dust from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She lies on her stomach across layered quilts in a camper cabin, cupping her chin while looking out a round porthole at desert sunset clouds. An enamel camp mug, a brass compass, and warm string bulbs sit along the foreground wooden ledge. A folded soft blanket near her feet, an open travel atlas, and a leather flask add road-trip clutter. The circular window frames ochre dunes on the left while storage cabinets recede into the right background. Vibrant sunset beams pierce warm cedar shadows with swirling dust in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She lies comfortably on her stomach across the wide camper bed propping her chin on folded hands while watching a crimson wilderness sunset through the round porthole. Overhead, compact pale plywood cabin cabinetry curves tightly beside a circular brass-rimmed window pouring fiery orange rays. At the lower left corner, a compact metal camping stove sits stowed beside a rolled olive canvas duffel strap. Across the lower right foreground, quilted charcoal camp blankets gather warmly under bright copper sunset streaks. Intense amber desert dusk offsets cool shaded steel cabin corners in a cozy vertical perspective with shallow depth of field.",
+    "animaCaption": "She lounges prone on the plush camper mattress cradling her chin while admiring blazing sunset clouds outside the circular window. Curved pale wood storage lockers line the upper ceiling of the snug overland vehicle. A tucked metal camp stove rests at lower left balanced by quilted dark camp bedding across lower right. Fiery orange sunset contrasts deep cool cabin shadows in a relaxed vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "peach camisole",
       "linen sleepwear",
@@ -84,37 +86,37 @@
     ],
     "nsfwProse": "She wears an apricot-peach crinkled linen open-back ruffled camisole tied with tiny white pom-pom cords and matching flutter-hem sleep shorts.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.85,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "round porthole window glowing with desert sunset",
+        "caption": "circular brass-rimmed camper porthole glowing with crimson sunset sky",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.26
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "enamel camp mug and compass on wooden ledge",
+        "caption": "compact brushed metal portable camp stove resting on ledge",
         "bbox": [
-          0.56,
-          0.72,
-          0.86,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "open travel atlas and leather flask",
+        "caption": "quilted dark gray camping blanket folded across mattress edge",
         "bbox": [
-          0.66,
-          0.06,
-          0.88,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

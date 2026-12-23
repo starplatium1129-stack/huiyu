@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_vending_machine_split_popsicle_sunshine",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2330,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mayuri_vending_machine_split_popsicle_sunshine",
     "characterId": "shiina_mayuri",
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "caption": "recycling bin and bicycle basket",
+        "caption": "recycling bin",
         "bbox": [
           0.56,
           0.7,
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "chilled soda bottle and paper wrapper",
+        "caption": "chilled soda bottle",
         "bbox": [
           0.7,
           0.34,

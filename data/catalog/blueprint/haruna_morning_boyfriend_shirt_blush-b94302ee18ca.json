@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_morning_boyfriend_shirt_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1770,
   "createdAt": "2026-10-21T13:40:00.000000000+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "haruna_morning_boyfriend_shirt_blush",
     "title": "西连寺春菜 · 晨光窗边的轻风纱帘",
@@ -12,13 +12,13 @@
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "屈膝坐于窗台木边，指尖轻拢透光白纱帘，偏头望向窗外晨光",
-    "camera": "微俯三分之二宽广侧角抓拍，浅景深",
+    "action": "屈膝坐于窗台木边，指尖轻拢透光白纱帘，偏头望向窗外柔和晨光",
+    "camera": "竖构图窗侧斜拍中近景，柔焦浅景深虚化纱帘光晕与室外绿意，营造清新通透感",
     "lighting": "斜射温暖晨曦穿过纱帘洒在木地板上，与室内柔和冷调阴影交错",
     "location": "洒满晨光的卧室木地板窗边",
     "mood": "清新、安静、带着晨间微羞暖意",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "window",
@@ -39,73 +39,80 @@
       "1girl",
       "solo",
       "sitting",
-      "window ledge",
-      "looking out window",
-      "profile",
-      "sheer white curtain",
-      "morning sunlight",
+      "knees bent",
+      "windowsill",
+      "touching curtain",
+      "looking away",
+      "side glance",
+      "gentle gaze",
+      "morning",
+      "sunrise",
       "bedroom",
-      "oak floorboards",
-      "ceramic mug",
-      "steaming milk",
-      "potted succulent",
-      "open paperback",
-      "hair elastic",
-      "dust specks",
-      "unmade bed",
-      "linen sheets",
-      "green branches",
-      "open window",
-      "morning breeze",
-      "diagonal sunbeams",
-      "backlit",
-      "warm highlights",
-      "cool indoor shadows",
-      "billowing curtain",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field",
-      "photo background"
+      "sheer curtain",
+      "white cornice",
+      "garden greenery",
+      "ceramic vase",
+      "white daisy",
+      "hardwood floor",
+      "window shadows",
+      "warm sunlight",
+      "cool morning air",
+      "airy feel",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "natural light",
+      "soft bokeh",
+      "fresh mood"
     ],
-    "promptProse": "Sitting lightly on the low wooden window ledge beside a sunlit bedroom casement, she draws back a sheer white curtain with one hand while looking out the window at the bright morning street below. A small ceramic mug of steaming milk and a tiny potted succulent rest on the wide sill beside her in the foreground. An open paperback novel, a coiled hair elastic, and sunlit dust specks scatter across the warm oak floorboards near her feet. An unmade linen bed frame sits tucked into soft shadow to the left, while leafy green tree branches sway outside the bright pane on the right. Crisp diagonal morning sunbeams illuminate translucent fabric folds against cool indoor corners as the curtain billows gently, captured in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits with bent knees near the low sunny windowsill, lifting one hand to lightly gather the edge of a sheer breeze-blown curtain while gazing gently outward into bright morning air. Above her, a crisp white wooden window cornice holds translucent sheer drapes rippling under soft early sunlight. Along the mid-right, sunlit tall glass panes blur distant garden greenery softly, while the lower right shows a tiny ceramic vase holding a single white daisy on the sill ledge. Across the bottom margin, smooth honey-toned hardwood floorboards gleam with bright window-frame shadows. Warm sunrise highlights contrast cleanly against cool morning sky reflections from a vertical candid angle with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits on a low wooden window ledge, drawing back a sheer white curtain while looking out at the sunny morning street. A ceramic mug of warm milk and a potted succulent sit on the sill nearby. An open paperback book and a hair elastic rest on the oak floorboards near her feet. An unmade bed sits in soft shadow to the left, while green tree branches sway outside the window on the right. Diagonal morning sunbeams light the fluttering curtain against cool indoor shade in a slightly elevated wide candid shot.",
+    "animaCaption": "A fresh vertical composition catches her seated beside a low sunny window with knees bent, lightly touching a swaying white sheer curtain while gazing outside toward bright morning light. A crisp white cornice suspends rippling drapes along the upper edge. Tall sunlit panes border the right side above a tiny ceramic vase with a single daisy, while gleaming hardwood planks anchor the bottom border. Warm golden sunlight meets cool airy blue morning tones, rendered from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "ceramic mug of milk and small succulent on sill",
+        "caption": "white window cornice holding sheer drapes",
         "bbox": [
-          0.54,
-          0.64,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall sunlit window showing blurred greenery",
+        "bbox": [
+          0.21,
           0.72,
-          0.82
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "unmade bed with soft linen sheets in shadow",
+        "caption": "tiny ceramic vase holding white daisy",
         "bbox": [
-          0.5,
-          0.02,
-          0.92,
-          0.32
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "billowing sheer white curtain catching morning sun",
+        "caption": "honey toned hardwood floor planks gleaming",
         "bbox": [
-          0.06,
-          0.68,
-          0.56,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

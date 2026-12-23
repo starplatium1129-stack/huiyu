@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_nsfw_crimson_gown_sofa_sensual",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1923,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yumiko_nsfw_crimson_gown_sofa_sensual",
     "characterId": "sakaki_yumiko",
@@ -81,28 +81,28 @@
       {
         "caption": "plush velvet sofa with tufted cushions",
         "bbox": [
-          0.3,
-          0.08,
-          0.96,
-          0.92
+          0.58,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "mahogany side table with crystal glass",
         "bbox": [
-          0.56,
-          0.72,
-          0.9,
-          0.94
+          0.58,
+          0.74,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glowing brass wall sconce",
         "bbox": [
-          0.12,
-          0.76,
-          0.34,
-          0.9
+          0.18,
+          0.74,
+          0.56,
+          0.99
         ]
       }
     ]

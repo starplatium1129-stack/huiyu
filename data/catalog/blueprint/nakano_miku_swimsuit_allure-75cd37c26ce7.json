@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3383,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_miku_swimsuit_allure",
     "characterId": "nakano_miku",
@@ -84,28 +84,28 @@
       {
         "caption": "matcha soda glass",
         "bbox": [
-          0.46,
-          0.44,
-          0.68,
-          0.6
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "turquoise pool",
         "bbox": [
-          0.56,
-          0.04,
-          0.94,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "palm fronds",
         "bbox": [
-          0.08,
-          0.68,
-          0.48,
-          0.96
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       }
     ]

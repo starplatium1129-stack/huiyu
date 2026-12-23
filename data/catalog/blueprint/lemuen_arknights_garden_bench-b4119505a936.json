@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_garden_bench",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 561,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安然停驻在繁花盛开的树荫下轮椅中，双手轻搭在膝上摊开的厚诗集边页，微风拂动发梢，目光宁静望向飘落花瓣。",
     "camera": "peaceful wide garden framing under blooming canopy branches and warm morning rays",
@@ -72,28 +72,28 @@
       {
         "caption": "wheelchair",
         "bbox": [
-          0.44,
-          0.28,
-          0.92,
-          0.64
+          0.6,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "poetry book",
         "bbox": [
-          0.56,
-          0.42,
-          0.7,
-          0.6
+          0.6,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "stone fountain",
         "bbox": [
-          0.3,
-          0.68,
+          0.2,
           0.64,
-          0.92
+          0.58,
+          0.99
         ]
       }
     ]

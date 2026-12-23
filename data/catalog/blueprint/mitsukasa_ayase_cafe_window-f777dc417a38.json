@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_cafe_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2438,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mitsukasa_ayase_cafe_window",
     "characterId": "mitsukasa_ayase",
@@ -16,41 +16,43 @@
     "action": "安静坐在靠窗木桌旁的软垫椅上，单手轻支着脸颊，目光透过明亮的落地玻璃窗望向午后阳光下的行道树与行人剪影。",
     "timeOfDay": "afternoon",
     "lighting": "柔和明亮的午后日光透过大面积玻璃洒在桌面，形成通透明快的自然光影",
-    "camera": "微斜侧中近景视角，借玻璃窗外的街景倒影丰富画面层次",
+    "camera": "竖构图微斜侧中近景，借玻璃窗外的街景倒影丰富画面层次",
     "mood": "淡然惬意、都市独处时的安静放空",
-    "promptProse": "She sits quietly beside a broad street-facing cafe window, resting one cheek lightly against her curled fingers while gazing out at passing afternoon pedestrians beyond the glass. Core foreground and midground props include a steaming ceramic latte cup painted with soft foam art, a petite glass water tumbler, and a folded paper cafe menu leaned against a small metal napkin dispenser. Everyday clutter keeps the scene natural with a wrapped sugar stick, a wooden stir spoon laid across a damp coaster, and a tiny condensation ring darkening the table grain. To the left, clear glass catches faint reflections of sunlit street trees and parked bicycles; to the right, warm pendant lamps and chalkboard specials retreat into the cozy cafe background. Crisp afternoon daylight illuminates cool interior wood shadows as faint coffee steam curls upward, framed in a candid angled side shot.",
+    "promptProse": "She sits calmly in a padded wooden chair beside a corner table, resting her cheek softly against one hand while gazing out through tall glass panes toward sunlit street trees outside. Above her, upper window transoms frame bright green foliage swaying softly beneath a pale afternoon sky and slender black window mullions. To the right edge, crisp daylight catches a half-filled iced glass tumbler beside a small saucer on the oiled timber tabletop above a woven rattan seat back. Along the bottom, checkered terrazzo cafe tiles absorb dappled sunlight stretching inward past the carved dark table leg. Crisp cool daylight through the glass contrasts with warm interior wood tones, captured in a vertical candid frame with shallow depth of field.",
     "promptTokens": [
-      "sitting by cafe window",
-      "cheek resting on hand",
+      "1girl",
+      "solo",
+      "seated",
+      "cheek in hand",
       "looking out window",
-      "off-camera gaze",
-      "quiet corner cafe",
-      "ceramic latte cup",
-      "latte foam art",
-      "rising steam",
-      "water tumbler",
-      "folded paper menu",
-      "napkin dispenser",
-      "wrapped sugar stick",
-      "wooden stir spoon",
-      "damp coaster",
-      "glass window reflections",
+      "calm expression",
+      "corner cafe",
+      "window seat",
+      "tall glass window",
+      "black mullions",
       "sunlit street trees",
-      "parked bicycles outside",
-      "pendant lamps",
-      "chalkboard specials",
-      "natural afternoon daylight",
-      "cool wood shadows",
-      "candid angled shot",
-      "three-quarter side view",
+      "green foliage",
+      "afternoon sky",
+      "wooden cafe table",
+      "iced glass tumbler",
+      "ceramic saucer",
+      "rattan chair edge",
+      "terrazzo floor tiles",
+      "dappled sunlight",
+      "peaceful afternoon mood",
+      "vertical composition",
+      "candid framing",
       "shallow depth of field",
-      "peaceful solitary mood",
-      "urban cafe calm",
-      "soft bokeh street",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "cool daylight",
+      "warm wood tones",
+      "glass reflections",
+      "soft bokeh",
+      "serene solitude"
     ],
-    "animaCaption": "She sits beside a broad cafe window, cheek resting on her hand while watching afternoon pedestrians pass beyond the glass. A steaming ceramic latte cup, a small water tumbler, and a folded menu against a napkin dispenser rest on the wood. A sugar stick, a wooden stirrer, and a faint coaster ring add gentle table clutter. Clear glass reflects sunlit trees and bicycles on the left, while pendant lamps and chalkboard menus fade rightward. Crisp natural daylight balances cool wood shadows as steam curls upward in a candid angled frame.",
-    "recommendedSize": "1536x960",
+    "animaCaption": "Seated quietly by the sunny corner window of a street cafe, she props her cheek lightly on one hand while gazing past the glass toward leafy afternoon street trees. Tall dark mullions divide the bright upper panes framing green canopy leaves. On the right, a wooden tabletop holds a clear glass tumbler above a low rattan chair edge over pale terrazzo tiles. Cool crisp window daylight balances warm oiled timber hues in a vertical candid view with shallow depth of field.",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -69,37 +71,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "steaming ceramic latte cup and water tumbler on the wooden table",
+        "caption": "tall cafe window transoms framing sunlit green treetops",
         "bbox": [
-          0.58,
-          0.56,
-          0.84,
-          0.84
-        ]
-      },
-      {
-        "caption": "large cafe window reflecting sunlit street trees and bicycles",
-        "bbox": [
-          0.08,
+          0.01,
           0.03,
-          0.7,
-          0.28
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "folded menu leaned beside a metal napkin dispenser",
+        "caption": "clear iced glass tumbler resting on wooden table",
         "bbox": [
-          0.56,
-          0.16,
-          0.78,
-          0.3
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "small curved wooden chair backrest near window edge",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale terrazzo floor tiles catching dappled afternoon light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

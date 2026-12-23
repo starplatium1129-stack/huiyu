@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_scarf",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2505,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "arihara_nanami_after_scarf",
     "characterId": "arihara_nanami",
@@ -12,46 +12,49 @@
     "title": "在原七海 · 围巾织好了",
     "category": "恋爱后日谈",
     "description": "午后的客厅沙发上，她低头整理刚织好的粗棒针毛线织物，茶几上散落着木质织针与毛线团，嘴角浮现安心的浅笑。",
-    "location": "living room sofa",
+    "location": "午后阳光柔和的居家客厅沙发",
     "action": "坐在客厅沙发上低头整理刚织好的毛线织物，露出浅浅笑意",
     "timeOfDay": "afternoon",
     "lighting": "soft afternoon window light, warm diffused glow, gentle indoor shadows",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，宽画幅",
+    "camera": "竖构图平视略俯的客厅人像视角，保留窗光与木茶几层次，浅景深烘托手工暖意",
     "mood": "cozy, accomplished, quiet domestic warmth",
-    "promptProse": "She sits comfortably on a plush fabric sofa, bending her head downward with a faint smile as her hands smooth out a freshly knitted wool strip across her lap. A pair of bamboo knitting needles, a half-wound yarn ball, and a woven wicker craft basket rest on the low wooden coffee table before her. Everyday clutter fills the edge with a chipped ceramic mug, small brass scissors, and a folded instruction booklet held by a wooden clip. A sunlit balcony window opens on the left while a potted fern and an oak bookshelf line the warm plaster wall in the right background. Soft afternoon sunlight grazes her hands against cooler sofa recesses as loose fibers tremble gently, shot from a slightly elevated three-quarter candid wide angle.",
+    "promptProse": "She sits comfortably on a plush living room sofa with her head angled gently downward, fingers carefully smoothing the neat folds of a freshly completed knitted wool piece resting firmly across her lap with a quiet satisfied smile. Above her, a bright afternoon window glows warmly through gently parted cream linen curtains along clean matte plaster walls. Soft daylight highlights subtle upholstery textures and framed wooden trim along both vertical edges of the peaceful room. Lower down, the cushioned sofa edge meets a small woven wicker basket resting steadily beside tidy wooden knitting needles and yarn. Honey-toned afternoon sun offsets cool calm indoor shadows in a cozy vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "photo background",
-      "modern living room",
-      "afternoon window light",
-      "sitting on sofa",
-      "looking down",
+      "1girl",
+      "solo",
+      "seated",
+      "sofa",
+      "knitted wool",
+      "smoothing folds",
       "gentle smile",
-      "knitted wool fabric",
-      "bamboo knitting needles",
-      "chunky yarn ball",
-      "wicker craft basket",
-      "plush fabric sofa",
-      "low wooden coffee table",
-      "ceramic mug",
-      "brass craft scissors",
-      "folded paper booklet",
-      "wooden clip",
-      "potted green fern",
-      "oak bookshelf",
-      "balcony window",
-      "soft cushions",
-      "woven rug",
-      "warm plaster wall",
-      "diffused sunlight",
-      "indoor shadow contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cozy domestic mood"
+      "looking down",
+      "finished craft",
+      "living room",
+      "afternoon",
+      "tall window",
+      "linen curtains",
+      "plaster wall",
+      "upholstered sofa",
+      "cushioned seat",
+      "wicker basket",
+      "knitting needles",
+      "yarn ball",
+      "cozy craft",
+      "home afternoon",
+      "warm afternoon sun",
+      "cool indoor shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "peaceful warmth",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She sits relaxed on a soft fabric sofa, looking down with a gentle smile while smoothing a freshly knitted wool strip over her lap. Bamboo knitting needles, a chunky yarn ball, and a wicker basket sit on the low coffee table. A ceramic mug, brass scissors, and a folded craft booklet clutter the tabletop beside her hands. A bright window sits on the left while a potted fern and wooden bookshelf occupy the right background wall. Diffused afternoon light highlights the textured wool against cool cushion shadows, captured in a slightly elevated three-quarter wide shot.",
-    "recommendedSize": "1536x960",
+    "animaCaption": "Seated comfortably on a soft living room sofa during a calm afternoon, she bows her head slightly over finished handwork. Her fingers smoothly arrange a neatly folded knitted wool piece resting across her lap with a gentle proud smile. Overhead gleams a bright window framed by soft parted cream linen curtains along clean pale walls. Below sits a small wicker basket holding spare wooden knitting needles neatly beside a plump cushion edge. Warm golden afternoon sun balances cool gentle room shadows under shallow depth of field.",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -71,36 +74,36 @@
     ],
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.68
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low wooden coffee table holding yarn balls and wicker basket",
+        "caption": "tall living room window glowing warmly behind gently parted cream linen curtains",
         "bbox": [
-          0.64,
-          0.06,
-          0.96,
-          0.34
-        ]
-      },
-      {
-        "caption": "potted green fern beside an oak bookshelf",
-        "bbox": [
+          0.01,
+          0.04,
           0.16,
-          0.72,
-          0.74,
           0.96
         ]
       },
       {
-        "caption": "ceramic mug and brass scissors on sofa side tray",
+        "caption": "finished folded knitted wool piece resting smoothly atop her cushioned seat",
         "bbox": [
-          0.54,
-          0.7,
-          0.72,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small woven wicker basket holding neat wooden knitting needles beside yarn",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

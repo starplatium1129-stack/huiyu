@@ -1,44 +1,99 @@
 {
   "kind": "blueprint",
   "id": "irina_orange_bikini_surf_splash",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2760,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "irina_orange_bikini_surf_splash",
     "characterId": "irina_shidou",
     "outfitId": "summer_sunlit_orange_bikini",
-    "title": "紫藤伊莉娜 · 晴空白浪中的暖橙比基尼跃动",
+    "title": "紫藤伊莉娜 · 晴空白浪中的海岸浅滩",
     "category": "High School DxD",
     "description": "盛夏海滩浪花飞溅，伊莉娜身穿元气亮橙色系带比基尼在浅水中欢跳，双马尾飞扬，健康小麦色肌肤泛着晶莹水珠。",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "location": "热带碧海白沙滩浅水区",
-    "action": "涉水向前跃步，回身挥手呼唤，脸上洋溢着青梅竹马般毫无防备的元气笑颜",
+    "action": "屈膝蹲坐在被浪花打湿的细沙上，一手轻按湿润沙面，回眸侧望拍岸翻卷的白色浪花",
     "timeOfDay": "晴朗正午",
     "lighting": "明艳通透的夏日烈阳，浪花四溅折射彩虹般小光斑",
-    "camera": "动态抓拍平视机位，充满运动感与鲜活生机",
+    "camera": "低角度宽画幅侧面取景，水珠碎光虚化，浅景深",
     "mood": "活力满满，阳光开朗",
-    "promptProse": "Irina Shidou splashes playfully through the turquoise surf on a sunny tropical shoreline. Sporting a vibrant tangerine-orange tie-side bikini that flatters her athletic physique, she turns mid-stride to wave enthusiastically toward the viewer. Droplets of sea spray glitter like diamonds in the dazzling midday sunshine around her bouncing brown twintails and infectious, sunny smile.",
+    "promptProse": "She kneels playfully on wet pale sand right where gentle foam recedes, bracing one palm down on the packed shoreline while lifting her other hand to shade her eyes toward the horizon. Lacy white surf sweeps across translucent turquoise shallows peppered with smooth coral pebbles and tiny shells. Swaying palm silhouettes and sun-bleached driftwood logs border the curving cove farther inland. Towering summer cumulus clouds drift lazily across an expansive cobalt sky above the sparkling bay. Crisp golden noon sunlight balances cool aquamarine water shadows in a candid wide horizontal frame with shallow depth of field.",
     "promptTokens": [
-      "bright orange bikini",
-      "string ties",
-      "splashing in shallow water",
-      "waving hand",
-      "twin tails swinging",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "low angle",
+      "kneeling",
+      "on sand",
+      "hand on sand",
+      "looking away",
+      "side profile",
+      "bright smile",
+      "cheerful expression",
+      "wet sand",
+      "white foam",
+      "ocean surf",
+      "turquoise water",
+      "coral pebbles",
+      "seashells",
       "tropical beach",
-      "crashing white waves",
-      "sunny sky",
-      "energetic laugh",
-      "water droplets",
-      "dynamic pose",
-      "sunlight"
+      "palm tree",
+      "driftwood",
+      "blue sky",
+      "summer clouds",
+      "sunlight",
+      "sparkling water",
+      "noon light",
+      "warm cool contrast",
+      "vibrant colors",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Irina bounds through the shallow ocean waves in her bright orange bikini, waving cheerfully with sparkling water drops flying.",
+    "animaCaption": "Kneeling gently on damp pale sand beside receding white foam, she braces one hand on the smooth shoreline and looks sideways toward rolling turquoise waves. Clear sunlit shallows shimmer brightly over delicate shells and scattered smooth coral fragments along the curved beach. Sunlit palm fronds sway softly beside driftwood beneath tall bright summer clouds over the open bay. Warm midday sunshine contrasts with cool aquamarine ripples in a wide horizontal photograph with soft background blur.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "swaying palm frond",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "bleached driftwood log",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "white cumulus cloud",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

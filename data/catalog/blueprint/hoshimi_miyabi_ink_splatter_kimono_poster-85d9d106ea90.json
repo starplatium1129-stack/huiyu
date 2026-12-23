@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19164,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
     "characterId": "hoshimi_miyabi",
@@ -14,7 +14,7 @@
     "location": "浓墨、朱砂与霜蓝颜料飞溅的东方先锋海报空间",
     "timeOfDay": "不限",
     "lighting": "宣纸留白漫射冷光与朱砂高饱和侧光强烈对冲，飞墨边缘锐利发亮",
-    "camera": "slightly low vertical three-quarter view, dramatic graphic wide shot, crisp focus",
+    "camera": "竖幅偏右构图，左侧浓墨飞白与朱砂飞溅形成凌厉东方气韵，前景虚化浅景深",
     "mood": "凛冽、锋锐、东方水墨与先锋构成张力",
     "adult": false,
     "sampleRating": "R15",
@@ -34,32 +34,35 @@
       "convenient_censoring"
     ],
     "promptTokens": [
-      "sitting poised",
-      "looking sideways in profile",
-      "slightly arched spine",
-      "sheathed katana blade",
-      "eastern ink splatter poster",
-      "black sumi-e washes",
-      "vermilion brush strokes",
-      "frost-blue pigment",
-      "crystalline ice shards",
-      "floating ink droplets",
-      "textured ivory paper",
-      "silver calligraphy splatters",
-      "abstract vertical composition",
-      "negative space balance",
-      "sweeping paint arcs",
-      "sharp graphic contrast",
-      "matte ink pigment",
-      "gleaming metallic fittings",
-      "high-contrast rim light",
-      "suspended mid-air motion",
-      "dynamic diagonal balance",
-      "slightly low angle",
-      "vertical three-quarter view",
-      "crisp editorial focus",
-      "avant-garde poster design",
-      "no text"
+      "1girl",
+      "solo",
+      "sitting",
+      "side profile",
+      "looking away",
+      "calm expression",
+      "poised posture",
+      "sumi ink",
+      "ink splatter",
+      "abstract poster",
+      "charcoal stroke",
+      "cinnabar red",
+      "ice blue wash",
+      "rice paper texture",
+      "dry brush",
+      "ink droplets",
+      "eastern aesthetic",
+      "avant garde",
+      "high contrast",
+      "minimalist background",
+      "warm red accent",
+      "cool blue tones",
+      "crisp lighting",
+      "artistic",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "modern office",
@@ -67,43 +70,52 @@
       "cluttered background",
       "explicit"
     ],
-    "promptProse": "She sits poised with a slightly arched spine amid suspended ribbons of black ink and frost-blue pigment, turning her profile sideways to gaze calmly toward a swirling arc of luminous ink light. A sheathed katana rests diagonally beside her knees, framed by bold floating vermilion brush strokes and sharp crystalline ice shards. Fine scattered ink droplets, wispy torn paper flecks, and thin silver calligraphy splatters radiate outward across the pale textured background. On the left, thick cascading sumi-e washes sweep downward into heavy contrast shadows; on the right, translucent ice-blue geometry cuts cleanly across bright cinnabar arcs; far behind, stark empty ivory space balances the dramatic vertical composition. Crisp high-contrast studio light slices across matte ink pigment and gleaming metallic sword fittings as droplets freeze mid-air, framed in a slightly low vertical three-quarter graphic composition.",
-    "animaCaption": "She sits quietly with a slightly arched back within a graphic abstract space of black ink and frost-blue splashes, looking sideways at drifting luminous ink strokes. A sheathed blade rests diagonally beside her while sweeping vermilion brush marks and slender ice shards float nearby. Scattered ink speckles, fine paper grain, and silver pigment droplets radiate through the empty margins. Heavy black sumi-e sweeps down the left, crisp cyan geometry cuts across red arcs on the right, and raw ivory paper frames the upper background. High-contrast lighting sharpens matte ink against cold metallic sheen in a slightly low vertical three-quarter composition.",
+    "promptProse": "She sits poised in graceful stillness, slightly arching her spine with hands folded calmly near her knee while turning her sharp profile sideways to follow drifting painted lines. High overhead, a bold sweeping arc of charcoal sumi ink cuts powerfully across stark textured paper. Along the left side, vivid cinnabar splatter blooms sharply beside delicate washes of glacial ice-blue pigment brushed with dry bristles. Beneath her posture, crisp ink droplets scatter lightly across pale fiber paper grain catching soft diffused brilliance. Fiery vermilion ink punctuates icy blue and charcoal washes in striking vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits composed with a gently poised back, turning her serene side profile toward sweeping streaks of ink drifting off to the left. Overhead, a dramatic charcoal brush stroke cuts across crisp pale paper. Bold cinnabar splatters meet crisp ice-blue ink washes down the left flank, echoed by delicate dark ink droplets across textured rice paper below. Warm vermilion highlights contrast starkly against cool frost-blue and black tones inside an artistic vertical portrait with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.8,
-      0.75
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "a sheathed katana resting diagonally in the lower foreground",
+        "caption": "sweeping charcoal sumi ink brushstroke arching over crisp white",
         "bbox": [
-          0.68,
-          0.14,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "sharp cinnabar red paint splatter blooming across pale frost wash",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "crystalline ice-blue ink wash fading outward with dry bristles",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.82
+          0.28
         ]
       },
       {
-        "caption": "sweeping vermilion brush strokes arching across the right side",
+        "caption": "sparse dark ink droplet trail scattered across textured rice paper",
         "bbox": [
-          0.16,
-          0.68,
-          0.54,
-          0.94
-        ]
-      },
-      {
-        "caption": "cascading black sumi-e ink splashes along the left margin",
-        "bbox": [
-          0.28,
-          0.04,
-          0.72,
-          0.26
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc03",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3703,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "坐在滚动木梯中段台阶上低头翻阅烫金星图古籍",
     "adult": false,
-    "animaCaption": "She perches halfway up a rolling wooden ladder, looking down as she turns the gilded pages of an open star atlas on her lap. A leather-bound ledger and a brass astrolabe gauge rest on the wooden step beside her. Parchment bookmarks, chalk shelf markings, and a forgotten reading glass below create scholarly clutter. Curved bookshelves packed with scrolls climb high to the left, while an arched stone balustrade opens toward the atrium on the right. Diagonal afternoon sunbeams illuminate drifting motes and a fluttering page in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "camera": "略高角度斜侧抓拍宽幅构图，景深清晰突出木梯与穹顶纵深",
+    "animaCaption": "She perches serenely on the middle steps of a tall rolling wooden ladder inside a soaring celestial library, looking calmly downward while turning gilded pages of a vintage star atlas. High domed ceilings gleam delicately with painted constellations beneath quiet skylight glass. Curved mahogany bookshelves and a gleaming brass armillary sphere frame both towering sides evenly. Warm golden lamp tones contrast cool indigo skylight shadows in a stately vertical composition featuring softly blurred vertical depth. Polished timber ladder rungs descend smoothly into the hushed arched archive.",
+    "camera": "vertical grand spiral astrolabe library framing rising along tall rolling wooden ladder toward domed ceiling",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
@@ -28,38 +28,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "astrolabe_scholar_blouse",
-    "promptProse": "She perches comfortably halfway up a rolling wooden ladder inside a soaring spiral library, looking down intently while turning the gilded pages of an open star atlas resting across her lap. Beside her on the wide timber step sit a second leather-bound ledger and a coiled brass astrolabe gauge gleaming quietly. Slipped parchment bookmarks, faint chalk notes along a nearby shelf edge, and a brass desk bell left on the lower reading table add scholarly authenticity. Towering curved bookshelves packed with weathered scrolls curve upward to the left, while a sunlit stone balustrade overlooking the circular atrium opens on the right. Crisp afternoon shafts slice diagonally through drifting motes as a page flutters lightly in a slightly elevated three-quarter candid wide shot with deep layered focus.",
+    "promptProse": "She sits calmly midway along a tall rolling wooden ladder inside the spiral celestial library, turning thick gilded pages of an antique star atlas resting on her knees while gazing peacefully downward. High above, sweeping domed library ceilings sparkle dimly with faint gilded constellation murals under cool moonlit skylights. On her left, towering curved shelves packed with ancient atlases frame a gleaming brass armillary sphere mounted peacefully along the right gallery rail. Down along the bottom, worn wooden ladder treads curve cleanly down into warm amber lantern haze. Warm gilded lantern light offsets cool celestial indigo blues in an awe-inspiring vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "perching",
       "sitting",
-      "rolling wooden ladder",
       "looking down",
-      "open star atlas",
-      "gilded pages",
-      "leather ledger",
-      "brass astrolabe",
-      "parchment bookmarks",
+      "reading",
+      "star atlas",
+      "gilded book",
+      "rolling ladder",
       "spiral library",
-      "tall bookshelves",
-      "ancient scrolls",
-      "stone balustrade",
-      "circular atrium",
-      "afternoon sunbeams",
-      "dust motes",
-      "chalk markings",
-      "fluttering page",
-      "high ceiling",
-      "warm wood tones",
-      "cool stone shadow",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid",
-      "wide shot",
-      "depth of field"
+      "domed ceiling",
+      "constellations",
+      "mahogany shelves",
+      "armillary sphere",
+      "brass astrolabe",
+      "skylight",
+      "warm lantern glow",
+      "cool indigo blue",
+      "ancient archive",
+      "celestial mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "grand architecture",
+      "quiet study",
+      "awe inspiring",
+      "wood grain",
+      "gold foil"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -75,37 +77,46 @@
     "timeOfDay": "下午",
     "title": "尤诺 · 螺旋星象图书馆木梯取阅星图",
     "mossCharacterBox": [
-      0.16,
-      0.35,
-      0.84,
-      0.63
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "open gilded star atlas and brass astrolabe on ladder step",
+        "caption": "high domed celestial library ceiling painted softly with gilded star constellations",
         "bbox": [
-          0.46,
-          0.42,
-          0.72,
-          0.64
-        ]
-      },
-      {
-        "caption": "curved wooden bookshelves filled with aged scrolls",
-        "bbox": [
-          0.04,
+          0.01,
           0.03,
-          0.94,
-          0.32
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "arched stone balustrade overlooking the sunlit atrium",
+        "caption": "tall curved mahogany bookshelves packed densely with aged star atlases",
         "bbox": [
-          0.18,
-          0.72,
-          0.86,
-          0.97
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "glinting brass armillary sphere mounted calmly along high gallery balustrade",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished spiral wooden ladder steps receding softly below resting feet",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

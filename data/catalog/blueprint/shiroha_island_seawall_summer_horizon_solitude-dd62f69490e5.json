@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_island_seawall_summer_horizon_solitude",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2571,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shiroha_island_seawall_summer_horizon_solitude",
     "title": "鸣濑白羽 · 防波堤的盛夏碧海",
@@ -66,30 +66,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "woven canvas tote and glass lemonade bottle resting on concrete ledge",
+        "caption": "woven canvas tote resting on concrete ledge",
         "bbox": [
+          0.61,
           0.64,
-          0.63,
-          0.89,
-          0.84
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "weathered gray concrete tetrapods lining the right coastal edge",
         "bbox": [
-          0.46,
-          0.68,
-          0.88,
-          0.96
+          0.22,
+          0.64,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "glittering turquoise ocean waves meeting towering summer cumulus clouds",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.3
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       }
     ]

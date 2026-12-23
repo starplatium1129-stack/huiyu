@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_rainy_window",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2973,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_rainy_window",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,7 +16,7 @@
     "action": "曲膝倚坐在微凉的木质窗台上，手背轻撑下颌静静望向玻璃外连绵的雨丝",
     "timeOfDay": "放学后",
     "lighting": "雨天柔光",
-    "camera": "long corridor side framing catching rain-streaked glass panes and glossy wooden floor reflections",
+    "camera": "vertical quiet school hallway window framing capturing rain-streaked glass and glossy wooden reflections",
     "mood": "安静",
     "sceneTags": [
       "standing",
@@ -28,38 +28,42 @@
       "side_profile",
       "medium_shot"
     ],
-    "promptProse": "After school in a deserted wooden hallway, she perches sideways on the broad window sill with one knee drawn gently upward and her shoulder resting against the painted frame. Her chin settles softly against the back of her wrist while her quiet gaze drifts out through rain-streaked glass toward misty courtyard trees below. Overcast slate light pools across the polished corridor floorboards, tracing shimmering droplet shadows along the panes. Empty classroom doors and neat bulletin boards recede into gentle blue-gray perspective behind her, amplifying the hush of late afternoon rain. Soft acoustic quiet and shimmering pane reflections prolong the pensive hush before the afternoon storm clears.",
-    "animaCaption": "She perches quietly on the wide wooden window sill of an empty school corridor after afternoon rain begins. Resting her shoulder against the frame, she watches blurred raindrops slide slowly down the cool glass toward misty green trees outside. Pale overcast daylight reflects across the long polished wooden floor and painted locker wall. Her profile stays turned peacefully away toward the storm clouds. Soft blue-gray tones and delicate glass reflections evoke hushed, timeless after-school melancholy.",
+    "promptProse": "She sits curled sideways with bent knees against a cool wooden hallway windowsill, propping her chin softly upon the back of one hand while gazing peacefully outside at steady sheets of evening rain. High above, tall corridor windowpanes shimmer darkly with countless diagonal silver raindrops running steadily down. On her left, quiet pale plaster pillars catch cool muted twilight while blurred misty campus treetops sway softly on the right. Down along the bottom, glossy waxed timber window ledges hold calm pale reflections from the overcast sky. Cool misty slate blues dominate against soft faint wood warmth in a hushed vertical candid angle with soft shallow depth of field.",
+    "animaCaption": "She perches quietly with bent knees along a cool timber school windowsill, resting her chin loosely against one hand while gazing silently out toward falling afternoon rain. High glass panes trail steady silver raindrops against pale overcast skies above. Shadowed corridor columns flank distant misty green trees swaying softly outside. Cool slate blues balance gentle wood tones in a tranquil vertical composition featuring softly blurred hallway depth. Glossy dark sill reflections mirror quiet dusk light across the serene empty corridor.",
     "promptTokens": [
-      "empty school corridor",
-      "perched on window sill",
-      "leaning on window frame",
-      "raindrops on glass pane",
-      "misty courtyard trees",
-      "polished wooden floor",
-      "overcast afternoon light",
-      "slate blue palette",
-      "chin resting on wrist",
-      "side profile gaze",
-      "watching falling rain",
-      "receding hallway doors",
-      "wet glass reflections",
-      "soft droplet shadows",
-      "quiet after-school hush",
+      "1girl",
+      "solo",
+      "sitting",
+      "knees bent",
+      "resting chin",
+      "looking away",
+      "quiet gaze",
+      "windowsill",
+      "school hallway",
+      "raindrops on glass",
+      "rainy afternoon",
+      "misty trees",
+      "wooden ledge",
+      "concrete pillar",
+      "overcast sky",
+      "cool slate blue",
+      "soft reflections",
+      "after school",
+      "peaceful solitude",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "cool diffused daylight",
-      "melancholic serene mood",
-      "textured painted sill",
-      "blurred outdoor foliage",
-      "calm curled posture",
-      "long corridor perspective",
-      "gentle ambient mist",
-      "translucent rain streaks",
-      "peaceful rainy solitude",
-      "delicate muted tones"
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "melancholic calm",
+      "glossy wood",
+      "steady rain",
+      "quiet mood",
+      "natural light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -67,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.32,
-      0.89,
-      0.68
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "rain-streaked window",
+        "caption": "tall school hallway window panes streaked softly with continuous falling rain",
         "bbox": [
-          0.08,
-          0.52,
-          0.72,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wooden window sill",
+        "caption": "pale painted concrete hallway pillar shadowed coolly in overcast dusk",
         "bbox": [
-          0.64,
-          0.22,
+          0.28,
+          0.01,
           0.76,
-          0.9
+          0.17
         ]
       },
       {
-        "caption": "courtyard trees",
+        "caption": "distant misty green campus tree canopy swaying gently beyond wet glass",
         "bbox": [
-          0.18,
-          0.64,
-          0.56,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "glossy dark waxed wooden windowsill catching faint pale rainlight reflections",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

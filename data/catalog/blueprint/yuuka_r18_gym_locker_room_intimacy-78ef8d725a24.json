@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_gym_locker_room_intimacy",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 924,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在长木凳边缘微喘歇息，双手轻握凉爽运动水壶递向桌前空位，脸颊微红目光含笑偏望窗光",
     "adult": true,
@@ -89,37 +89,37 @@
       {
         "caption": "long worn wooden bench across foreground",
         "bbox": [
-          0.64,
-          0.04,
-          0.96,
-          0.94
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "frosted sports water bottle held in hands",
         "bbox": [
-          0.48,
-          0.44,
+          0.16,
           0.66,
-          0.56
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "stacked wooden vaulting boxes in shadow",
         "bbox": [
-          0.22,
-          0.68,
-          0.72,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "high slatted window casting golden sunbeams",
         "bbox": [
-          0.02,
-          0.04,
-          0.34,
-          0.38
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

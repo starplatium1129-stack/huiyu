@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "michiru_morning_genkan_guitar_bag_pounce",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2626,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "michiru_morning_genkan_guitar_bag_pounce",
-    "title": "冰堂美智留 · 清晨玄关的吉他软包整装",
+    "title": "清晨玄关的吉他软包整装",
     "category": "校园日常",
     "outfitId": "tsubaki_sleeveless_sailor_uniform",
     "description": "清晨灿烂的阳光照透郊区住宅的木质玄关，门外微风带来草木清香。她坐在木阶边缘利落地拉上吉他软包拉链，侧目望向明亮的门框露出元气灿烂的笑颜。",
@@ -15,79 +15,90 @@
     "action": "坐在清晨阳光普照的玄关木阶上，双手利落拉好吉他软包拉链，侧目露出灿烂笑颜。",
     "timeOfDay": "早晨",
     "lighting": "radiant golden morning sunlight pouring straight through the half-open front door, casting crisp long diagonal shadows across cool slate entryway tiles",
-    "camera": "low-angle candid wide shot from inside the cool entryway looking diagonally toward the glowing doorway",
+    "camera": "竖屏略低斜侧抓拍，从凉爽室内玄关斜望明亮大门晨光，浅景深。",
     "mood": "energetic, bright, hopeful morning departure",
-    "promptProse": "She sits perched on a warm polished cedar step inside the entryway, zipping closed a padded charcoal guitar gig bag while turning sideways with a bright smile toward the open door. Next to the bag rest a scuffed canvas key pouch, a silver wristwatch, and a chilled bottle of green tea. Morning rush clutter dots the threshold, including a stray guitar pick on wood, a tipped mail flyer near the baseboard, and sunlit dust specks. To the left a pale oak cabinet holds a ceramic key dish and succulent, to the right the ajar glass door pours golden greenery across slate tiles, and wooden stairs climb into shadow in the background. Radiant doorway backlight wraps golden rim light across cool shadows as dust glints in a low-angle candid wide shot.",
+    "promptProse": "She sits perched brightly upon a smooth wooden entryway step, zipping the heavy dark seam of a padded guitar gig bag briskly with both hands while turning sideways with a cheerful radiant smile toward golden doorway light. High above, pale cream entryway walls frame a frosted glass front door flooding the narrow hall with bright morning sunbeams. Along the mid-left side, a tidy dark wooden rack and narrow wall shelf rest cleanly in cool interior shadow. Across the lower left and bottom edge, cool gray slate entrance tiles contrast sharply with gleaming sunlit hardwood step planks. Warm bright golden morning rays balance crisp cool hallway shadows in a vertical candid angle with energetic shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden step",
-      "zipping guitar bag",
-      "looking to the side",
-      "off-camera gaze",
-      "bright smile",
-      "guitar gig bag",
-      "cedar entryway step",
-      "canvas key pouch",
-      "silver wristwatch",
-      "green tea bottle",
-      "guitar pick",
-      "mail flyer",
-      "oak storage cabinet",
-      "ceramic key dish",
-      "potted succulent",
-      "ajar front door",
-      "grey entryway tiles",
-      "doorstep mat",
-      "wooden hallway stairs",
-      "morning greenery",
-      "golden morning backlight",
-      "cool slate shadows",
-      "floating dust motes",
-      "warm rim light",
-      "low-angle view",
-      "candid wide shot",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "photo background"
+      "home entryway",
+      "wooden step",
+      "guitar bag",
+      "padded zipper",
+      "frosted front door",
+      "morning sunbeams",
+      "cream walls",
+      "wall shelf",
+      "wooden rack",
+      "slate tiles",
+      "hardwood planks",
+      "seated pose",
+      "zipping bag",
+      "bright smile",
+      "side glance",
+      "candid framing",
+      "golden dawn",
+      "cool hallway",
+      "fresh morning",
+      "soft bokeh",
+      "suburban home",
+      "energetic start",
+      "crisp contrast",
+      "clean foyer",
+      "sunlit floor",
+      "cheerful mood"
     ],
-    "animaCaption": "She sits perched on a polished cedar step in a sunlit entryway, zipping closed a charcoal guitar gig bag while looking toward the open door with a bright smile. A canvas key pouch, a silver wristwatch, and a bottle of green tea rest beside the bag. A stray guitar pick, a fallen mail flyer, and sunlit threshold dust add lively realism. An oak cabinet with a key dish and succulent sits on the left, the sunlit doorway opens on the right, and dim stairs rise behind. Golden morning backlight meets cool slate shadows in a low-angle candid wide shot.",
+    "animaCaption": "Seated brightly on the raised wooden entryway step, she fastens a padded guitar bag zipper while smiling warmly toward open morning light. A tall frosted door overhead spills luminous golden sunshine diagonally across the narrow foyer. Clean wooden shelving sits tucked calmly inside cool interior shadow on the left. Dark slate entrance tiles anchor the lower edge beside the sunlit raised hardwood step. Bright cheerful dawn light contrasts crisply with cool hallway tones in a vertical shot.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "padded charcoal guitar gig bag resting on sunlit cedar step",
+        "caption": "tall frosted glass front door glowing brightly with morning sunlight",
         "bbox": [
-          0.54,
-          0.44,
-          0.94,
-          0.8
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "pale oak cabinet topped with ceramic key dish and succulent",
+        "caption": "minimalist dark wood wall shelf resting in cool hallway shadow",
         "bbox": [
-          0.22,
-          0.02,
-          0.78,
-          0.24
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "half-open glass-paneled front door pouring golden morning sunlight",
+        "caption": "padded dark canvas guitar gig bag braced neatly beside step",
         "bbox": [
-          0.06,
-          0.7,
-          0.74,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "cool matte gray slate entryway tiles meeting sunlit wood step",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

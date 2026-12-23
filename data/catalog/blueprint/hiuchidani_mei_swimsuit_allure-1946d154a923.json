@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3399,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "hiuchidani_mei_swimsuit_allure",
     "characterId": "hiuchidani_mei",
-    "title": "火打谷爱衣 · 移动咖啡车旁的自制海盐冰沙试饮",
+    "title": "火打谷爱衣 · 移动咖啡车旁的海盐冰沙试饮",
     "category": "夏日海滩",
-    "action": "双手端着一杯插着两根吸管的海盐冰蓝特调气泡水，身子前倾，眼睛弯成月牙向你发出俏皮邀请",
-    "location": "停靠在阳光棕榈沙滩旁的复古薄荷绿移动咖啡露营车前",
+    "action": "微倾身子站在遮阳棚下，双手稳稳端着插有双吸管的海盐冰蓝气泡饮透明杯，眼睛弯成月牙笑向画外",
+    "location": "停靠在正午阳光棕榈沙滩旁的复古薄荷绿移动咖啡露营车前",
     "timeOfDay": "正午",
     "lighting": "热烈明朗的盛夏纯白阳光，透过遮阳伞在亮红色泳装与水珠杯壁上打出明快的剔透反光",
-    "camera": "slightly low angle, three-quarter close-up portrait",
+    "camera": "横向宽幅夏日海景构图，正午暖金沙滩与薄荷绿车体及蔚蓝海水对比，棕榈树影柔焦虚化",
     "mood": "元气俏皮、邻家青梅般的亲密与毫不做作的开朗可爱",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海滨公路旁的小咖啡车挂着手写的「夏日限定特调」木牌。爱衣把格子泳裙的系带扎紧，双手捧着冒着冰凉汽水泡泡的渐变蓝特饮小跑到你面前，眼睛笑得眯成两道弯弯的缝。她把两根吸管稍稍往中间靠拢，脸颊泛着晒后的健康红晕——「当当——！斯特拉咖啡馆海滩分店独家研制——『深海微风咸柠气泡水』完成！先说好，里面可是放了两根吸管哦，不许装作没看见，快和我一起喝第一口啦！」",
     "outfitId": "violet_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,27 +40,75 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "short lavender hair",
-      "hair over one eye",
-      "green eyes",
-      "tanned skin",
-      "peach red bikini",
-      "gingham skirt",
-      "holding iced drink with two straws",
       "leaning forward",
-      "cheerful bright smile",
-      "vintage beach coffee van",
-      "bright summer daylight",
-      "slightly low angle",
-      "three-quarter view",
-      "close-up",
-      "depth of field",
-      "cinematic lighting"
+      "holding iced drink",
+      "two-handed grip",
+      "striped straws",
+      "bright smile",
+      "laughing eyes",
+      "looking away",
+      "gaze away",
+      "beach cafe",
+      "mint green camper",
+      "canvas awning",
+      "serving counter",
+      "sunlit sand",
+      "palm trees",
+      "turquoise ocean",
+      "summer sky",
+      "midday",
+      "bright sunshine",
+      "warm sandy light",
+      "cool ocean blue",
+      "warm-cool contrast",
+      "refreshing summer",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "sunny bokeh"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from an energetic slightly low three-quarter close-up beside a pastel beach coffee van under crisp noon sun, Hiuchidani Mei leans forward in her peach-crimson ruffled bikini and gingham wrap skirt. Her tanned shoulders and short lavender hair gleam as she presents an iced blue soda with two straws and an infectious summer grin.",
-    "animaCaption": "Shot from a lively slightly low three-quarter close-up beside a sunlit seaside coffee van, Mei leans forward in her peach-crimson ruffled bikini and gingham skirt, offering a fizzy iced blue soda with two straws and a radiant grin.",
+    "promptProse": "She leans cheerfully forward beside the serving counter with both hands cupping the chilled base of a clear iced blue soda glass holding twin striped straws, smiling brightly with curved laughing eyes directed sideways off-frame. Pale sunlit beach sand surrounds the glossy mint-green vintage coffee camper draped cleanly under a crisp cream canvas awning. Neatly arranged ceramic jars and wooden napkin holders line the open steel counter ledge catching bright midday reflections. Behind the cheerful kiosk, tall swaying palm fronds arch gracefully over sparkling turquoise ocean waves fading cleanly into bright summer sky. Warm bright noon sunlight warms her joyful expression against crisp cool ocean blues, framed as a candid wide shot with shallow depth of field.",
+    "animaCaption": "She leans forward happily by an outdoor serving ledge, holding a frosted blue soda cup fitted with twin straws cleanly in both hands while smiling brightly sideways off-frame. Soft sunlit sand frames the retro mint-green camper truck sheltered under a crisp cream awning. Tidy steel counter shelves hold unlabelled wooden holders reflecting bright summer rays. Tall palm leaves sway gently behind glowing turquoise surf under a clear pale sky. Warm midday sunshine balances cool marine blues in candid horizontal framing with airy bokeh.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "retro mint-green coffee camper",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "swaying coastal palm frond silhouette",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sparkling turquoise ocean surf",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

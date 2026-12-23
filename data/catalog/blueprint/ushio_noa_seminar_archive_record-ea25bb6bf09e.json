@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_seminar_archive_record",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2088,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "ushio_noa_seminar_archive_record",
     "characterId": "ushio_noa",
@@ -64,30 +64,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "white archive console with tablet and record log",
+        "caption": "white archive console with tablet",
         "bbox": [
-          0.54,
-          0.26,
-          0.9,
-          0.74
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glass server towers with violet indicator LEDs",
         "bbox": [
-          0.06,
-          0.02,
-          0.76,
-          0.3
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "receding catalogued archive shelves",
         "bbox": [
-          0.08,
-          0.7,
-          0.76,
-          0.97
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

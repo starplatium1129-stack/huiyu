@@ -1,92 +1,103 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_bakery_meatbun_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1969,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_itsuki_bakery_meatbun_blush",
     "title": "中野五月 · 寒风街角的热气肉包",
     "outfitId": "winter_wool_coat",
     "category": "特色日常",
     "description": "黄昏初雪飘过街角面包铺，她坐在店外长椅上双手捧着冒白汽的热肉包，满足地低头吹气轻咬。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "落雪黄昏的街角面包铺外",
     "action": "坐在店门外木长椅上，双手捧着热气腾腾的纸垫肉包，低头满足地眯眼轻吹热气",
     "timeOfDay": "dusk",
     "lighting": "铺内暖黄橱窗光洒在肩侧与白汽上，街面覆着冷蓝暮雪反光",
-    "camera": "街边斜侧广角拍摄，透过橱窗暖光与飘雪形成前后层次",
+    "camera": "vertical snowy street framing looking past warm bakery display glass and drifting evening flakes",
     "mood": "暖胃治愈、冬日温馨、满足欢喜",
-    "promptProse": "She sits slightly hunched forward on a snowy timber bench outside the corner bakery, looking down with pleased eyes as both hands cradle a steaming meat bun wrapped in white parchment paper. Beside her rest a crisp paper bakery bag stamped with red ink and a small cardboard carton of warm milk tea. Stray snowflakes melt across dark wood slats, a crumpled receipt sits near the bag edge, and wet footprints trail past the doormat. A glowing glass shop window frames warm bread shelves on the left, a frosted metal lamppost anchors the right curb, and quiet dusk traffic blurs along the background street. Golden interior tungsten light meets cold blue twilight as rising steam curls into drifting snow, captured in a candid three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits happily on the wooden bench outside the corner bakery, cradling a steaming bun cradled on paper in both hands while tilting her face down to blow gently across warm vapor. Above her, soft white snowflakes drift lazily downward beneath warm overhanging signage glowing warmly into dusk. To her right, misted storefront glass shines brightly with golden interior bakery light above the snow-dusted bench edge. Down along the bottom, damp winter pavement reflects soft blurred streaks of warm amber light. Crisp wintry cobalt twilight balances cozy golden shop radiance in a charming vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
-      "sitting on wooden bench",
-      "leaning forward",
+      "1girl",
+      "solo",
+      "sitting",
+      "holding bun",
+      "blowing steam",
+      "happy smile",
       "looking down",
-      "steaming meat bun",
-      "parchment paper",
-      "corner bakery",
-      "paper bakery bag",
-      "drink carton",
-      "rising steam",
+      "snowy evening",
       "falling snow",
-      "snowy bench",
-      "crumpled receipt",
-      "wet footprints",
-      "glass shop window",
-      "bread shelves",
-      "streetlamp",
-      "twilight street",
-      "tungsten glow",
-      "cold blue dusk",
-      "warm and cool contrast",
-      "frosted metal",
-      "weathered wood slats",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "corner bakery",
+      "storefront window",
+      "wooden bench",
+      "steaming vapor",
+      "paper wrapper",
+      "wet pavement",
+      "amber reflection",
+      "warm interior glow",
+      "cool twilight blue",
+      "winter dusk",
+      "cozy street",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "winter evening",
-      "cozy atmosphere"
+      "soft focus",
+      "charming mood",
+      "cold air",
+      "gentle warmth",
+      "evening snack"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits leaned forward on a snowy wooden bench outside a corner bakery, gazing down joyfully while holding a steaming meat bun in white paper. A stamped paper bakery bag and a small warm drink carton rest beside her on the slats. Melting snowflakes dot the wood grain next to a crumpled receipt and damp footprints by the threshold. Warm glass display shelves glow on the left, a frosted streetlamp stands right, and twilight traffic blurs behind. Amber shop light contrasts sharply with icy dusk blue as steam drifts into falling snow, framed in a candid wide shot.",
+    "animaCaption": "She perches joyfully on a wooden bench outside a cozy bakery, holding a steaming bun wrapped in white paper while squinting happily downward to blow away rising heat. Gentle snow falls softly past warm eaves and glowing hanging bulbs above. A steamy glass display window shines golden light along the right side of the frame. Cool twilight blue contrasts bright amber shop glow in a wintry vertical composition with smoothly blurred street depth. Delicate curls of warm steam fade quickly into crisp wintry dusk beneath drifting white snow.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "characterId": "nakano_itsuki",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "steaming meat bun wrapped in white parchment paper",
+        "caption": "falling evening snow drifting brightly beneath glowing bakery eaves",
         "bbox": [
-          0.44,
-          0.4,
-          0.58,
-          0.54
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "paper bakery bag resting on the wooden bench",
+        "caption": "foggy glass storefront window radiating golden bread oven light",
         "bbox": [
-          0.6,
+          0.21,
+          0.72,
           0.64,
-          0.82,
-          0.8
+          0.99
         ]
       },
       {
-        "caption": "glowing glass bakery display window on the left",
+        "caption": "weathered wooden storefront bench dusted thinly with fresh snow",
         "bbox": [
-          0.12,
-          0.04,
-          0.68,
-          0.28
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "wet asphalt street corner catching blurred amber storefront reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_coastal_highway_drive",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1983,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "aozaki_aoko_coastal_highway_drive",
     "characterId": "aozaki_aoko",
@@ -12,31 +12,47 @@
     "outfitId": "traveler_trench_coat",
     "category": "旅途日常",
     "description": "落日将浩瀚太平洋染成熔金的海面上，老式复古敞篷车停在沿海公路观景台旁。青子双臂倚着车门凭栏远眺，晚风翻卷着长风衣，回眸投来惬意洒脱的目光。",
-    "recommendedSize": "1216x832",
-    "location": "coastal cliffside road",
-    "action": "青子双臂倚着车门凭栏远眺，晚风翻卷着长风衣，回眸投来惬意洒脱的目光",
+    "recommendedSize": "1536x960",
+    "location": "黄昏晚霞映照的沿海悬崖公路石质观景护栏边",
+    "action": "轻松坐在沿海公路低矮石质观景护栏上，一手稳稳按在身旁石面借力，另一手轻理被海风拂起的发梢，回眸望向金色海面",
     "timeOfDay": "dusk",
     "lighting": "radiant orange-gold sunset reflecting off ocean waves",
-    "camera": "cowboy shot, slightly low-angle three-quarter view looking back along the sunlit coastal road",
+    "camera": "横构图平视略宽构图，落日熔金洒满蜿蜒海岸线与深蓝海水",
     "mood": "快意从容",
-    "promptProse": "Framed from a slightly low three-quarter perspective beside the sun-blazed coastal highway, Aozaki Aoko rests her arms along a vintage convertible and glances back with a gentle smile while ocean wind lifts her auburn hair above gleaming sunset waves.",
+    "promptProse": "She sits casually atop a broad pale stone coastal guardrail, bracing one palm firmly against the warm concrete slab while brushing windblown hair softly from her cheek with her other hand, turning a relaxed, confident gaze off-camera toward the sea. A curving asphalt overlook road runs quietly beside weathered timber posts and wild coastal grass bending in the dusk breeze. Far below the rocky bluff, wide ocean swells mirror glowing amber and rose ribbons across the evening horizon. Scattered low headland clouds drift slowly above the fading blue skyline. Warm sunset gold contrasts dramatically with cool deep-blue coastal shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
+      "sitting",
+      "stone guardrail",
+      "windblown hair",
+      "confident smile",
+      "looking away",
+      "off-camera gaze",
       "coastal road",
-      "vintage car",
+      "cliffside",
       "ocean",
-      "waves",
-      "resting arms on car",
-      "looking back",
-      "blowing hair",
-      "gentle smile",
-      "golden hour",
       "sunset",
-      "warm lighting",
-      "three-quarter view",
-      "slightly low angle",
-      "cowboy shot"
+      "dusk",
+      "coastal grass",
+      "asphalt",
+      "clouds",
+      "breeze",
+      "warm gold",
+      "cool deep blue",
+      "lighting contrast",
+      "outdoor",
+      "scenic",
+      "horizon",
+      "candid",
+      "peaceful",
+      "freedom",
+      "evening",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "animaCaption": "Shot from a slightly low three-quarter angle along the cliffside coastal road at golden sunset, Aoko leans back against an open-top vintage car and looks back as ocean wind sweeps through her reddish-brown hair. Fiery evening light glints across the rolling waves behind her.",
+    "animaCaption": "Seated relaxed on a broad stone coastal guardrail, she rests one hand on the concrete ledge while brushing windblown hair aside and looking calmly off-camera toward the sunset. A quiet cliffside road borders swaying coastal grass high above the shimmering rocky shoreline. Wide ocean waters reflect warm amber and rose clouds stretching across the evening sky. Warm golden dusk sunlight balances cool deep-blue shadows, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -52,6 +68,41 @@
       "looking_back",
       "three_quarter_view",
       "low_angle"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sturdy weathered concrete roadside guardrail post",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a tuft of tall coastal grass swaying in breeze",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing band of amber-rose sunset clouds",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

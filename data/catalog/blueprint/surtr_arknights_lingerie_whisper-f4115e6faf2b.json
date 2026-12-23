@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3246,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "surtr_arknights_lingerie_whisper",
     "characterId": "surtr_arknights",
-    "title": "暮色咖啡角 · 高脚凳上的香草轻尝",
+    "title": "暮色咖啡角的香草轻尝",
     "category": "私密内衣",
-    "action": "坐在高脚凳上单手拿小银勺轻舀香草冰淇淋，侧目望向窗外晚霞",
+    "action": "坐在高脚凳上单手拿小银勺轻舀香草冰淇淋，侧目望向窗外晚霞。",
     "location": "舰船后勤甲板观景咖啡角，舷窗外为黄昏晚霞",
     "timeOfDay": "黄昏熔金降温时刻",
     "lighting": "舱外熔金夕照穿透弧形观察窗，映亮桌面与金属边缘",
-    "camera": "略高机位斜侧广角构图，温暖工业景深",
+    "camera": "竖屏略高斜侧抓拍，温暖工业景深突出舷窗晚霞与甜品杯。",
     "mood": "慵懒随性、带着淡淡甜香与夕阳暖意的休息时光",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "黄昏余晖洒满的舰船甲板观景咖啡角，她侧坐在金属高脚凳上，单手握着小银勺轻舀玻璃杯中的香草冰淇淋，视线望向舷窗外熔金晚霞。",
     "outfitId": "obsidian_crimson_mesh_bralette",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,43 +37,44 @@
       "wasteland"
     ],
     "promptTokens": [
-      "sitting sideways",
-      "looking out window",
-      "off-camera gaze",
-      "metal bar stool",
-      "vanilla ice cream",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "deck cafe",
+      "barstool",
       "silver spoon",
-      "dessert glass",
-      "brushed steel counter",
-      "black coffee mug",
-      "paper napkin",
-      "metal tablet",
-      "condiment rack",
-      "condensation droplets",
-      "menu card",
-      "chrome divider",
-      "industrial conduits",
-      "strip lights",
-      "bulkhead corridor",
-      "curved observation window",
-      "amber clouds",
-      "sunset sky",
-      "molten gold light",
-      "cool slate shadows",
-      "sci-fi lounge",
-      "relaxed dusk",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "vanilla ice cream",
+      "dessert bowl",
+      "panoramic window",
+      "sunset clouds",
+      "riveted steel",
+      "syrup dispensers",
+      "aluminum counter",
+      "seated pose",
+      "tasting spoon",
+      "side glance",
+      "candid framing",
+      "amber twilight",
+      "cool steel",
+      "industrial cafe",
+      "soft bokeh",
+      "crimson dusk",
+      "quiet treat",
+      "metallic glare",
+      "evening break",
+      "dramatic sky",
+      "calm solitude",
+      "glossy glass",
+      "warm contrast"
     ],
     "negativeTokens": [
       "cityscape",
       "nude",
       "topless"
     ],
-    "promptProse": "She sits sideways on a tall cushioned metal stool at a deck coffee bar at dusk, holding a spoon of vanilla ice cream while gazing out at sunset. On the brushed steel counter sit a matte black coffee mug, a small folded paper napkin, and a sleek metal tablet resting flat beside a condiment rack. Condensation beads on the cold dessert glass, faint coaster rings mark the counter edge, and a stray menu card leans lightly against the chrome glass divider. Left, conduits and warm lights line the bulkhead; right, reinforced windows frame amber clouds. Rich golden sunset beams contrast sharply with cool slate interior steel tones as soft warmth fills the frame in a slightly elevated candid wide shot with crisp focus.",
-    "animaCaption": "She sits sideways on a metal stool at a ship observation coffee corner at dusk, holding a small spoon with vanilla ice cream while looking out toward the sunset. A black coffee mug, a folded napkin, and a flat metal tablet sit along the brushed steel counter. Cold droplets bead on the glass cup, faint coaster marks trace the surface, and a menu card leans against the divider. Industrial conduits and warm strip lights line the left bulkhead, while reinforced windows reveal glowing amber clouds on the right. Warm sunset light contrasts with cool steel tones in a slightly elevated candid wide shot.",
+    "promptProse": "She sits poised atop a slim black steel counter stool, lifting a delicate silver spoon filled with creamy vanilla ice cream while turning her quiet gaze sideways toward blazing orange dusk clouds past the observation window. High above, riveted matte gray deck ceiling girders frame expansive panoramic glass glowing intensely with crimson sunset light. Along the mid-right side, tall stainless counter panels reflect warm golden twilight beside neat glass syrup dispensers. Across the lower foreground, dark brushed aluminum counter edging anchors a frosted dessert bowl speckled with melting cream. Fiery sunset amber balances cool industrial steel shadows in a vertical candid angle with cinematic shallow depth of field.",
+    "animaCaption": "Perched casually on a sleek sleek metal counter barstool, she holds a tiny silver spoon of vanilla cream while gazing toward burning sunset clouds. Expansive riveted deck windows above glow vividly with crimson and amber twilight light. Polished steel counter surfaces reflect warm evening flares across the right edge. A small chilled glass dessert dish rests calmly along the dark aluminum counter below. Warm sunset orange softens cool matte industrial grays in a striking vertical view.",
     "nsfwTokens": [
       "black bra",
       "black panties",
@@ -83,37 +84,46 @@
     ],
     "nsfwProse": "She wears a two-piece ensemble of soft black faux leather and crimson mesh with crossed waist straps and a small metal front zipper.",
     "mossCharacterBox": [
-      0.13,
-      0.28,
+      0.19,
+      0.06,
       0.87,
-      0.69
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "brushed steel counter holding a black coffee mug, tablet, and folded napkin",
+        "caption": "expansive observation deck window blazing with crimson sunset clouds",
         "bbox": [
-          0.54,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "brushed stainless coffee bar wall reflecting warm golden dusk",
+        "bbox": [
+          0.21,
           0.72,
-          0.84,
-          0.94
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "curved reinforced observation window overlooking glowing amber sunset clouds",
+        "caption": "clear glass syrup dispenser resting neatly beside ceramic cups",
         "bbox": [
-          0.06,
-          0.7,
-          0.48,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "industrial corridor bulkhead lit softly with warm recessed strip lights",
+        "caption": "dark brushed aluminum counter edge holding frosted dessert dish",
         "bbox": [
-          0.08,
-          0.04,
-          0.78,
-          0.24
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

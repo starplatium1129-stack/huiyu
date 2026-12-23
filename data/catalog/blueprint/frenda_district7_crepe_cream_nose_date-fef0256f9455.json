@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_district7_crepe_cream_nose_date",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2617,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "frenda_district7_crepe_cream_nose_date",
     "title": "芙兰达 · 甜品街喷泉边的草莓可丽饼",
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "caption": "marble cafe table with iced coffee and bag",
+        "caption": "marble cafe table with iced coffee",
         "bbox": [
           0.6,
           0.62,

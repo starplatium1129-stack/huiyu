@@ -1,47 +1,107 @@
 {
   "kind": "blueprint",
   "id": "nymph_sailor_suit_bell_tower_wind",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2792,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "nymph_sailor_suit_bell_tower_wind",
     "characterId": "nymph",
     "outfitId": "junior_high_navy_sailor_suit",
-    "title": "妮姆芙 · 钟楼顶端微风水手服的青空眺望",
+    "title": "妮姆芙 · 钟楼观景台的青空眺望",
     "category": "Sora no Otoshimono",
     "description": "小镇学校古典钟楼顶层的露天阳台，妮姆芙身穿深蓝初中海军水手服，双马尾随风拂动，手握纸风车，静静远眺广阔无垠的自由天空。",
-    "recommendedSize": "832x1216",
-    "location": "古典红砖学校钟楼观景台",
-    "action": "双手扶着石砌护栏，水蓝色双马尾如丝绸般随强风在空中飘扬，神情恬静而深情地望着蓝天白云",
+    "recommendedSize": "1024x1536",
+    "location": "古典红砖学校钟楼高处开阔的石砌观景台",
+    "action": "清晨微风中，她靠坐在观景台宽厚的石砌护栏边，双手轻扶栏顶微仰起脸，神情恬静地望向远方蓝天白云",
     "timeOfDay": "清晨上午",
     "lighting": "清澈透明的高空晨光，晴空万里，微风拂动发丝的高光层次分明",
-    "camera": "背侧平视微仰，将少女的娇小背影与浩瀚晴空完美结合",
+    "camera": "竖构图平视略仰，晴朗天青与暖红砖石相映，浅景深虚化远景",
     "mood": "宁静自由，心驰神往",
-    "promptProse": "Nymph stands atop the open-air balcony of a classic red-brick school bell tower, resting both hands gently on the weathered stone parapet. Dressed in a charming navy junior high sailor uniform, a strong summer breeze whips her long aqua twintails and pleated skirt into dynamic ribbons against the immense blue sky. Holding a small colorful pinwheel, she looks peacefully into the endless horizon. Pristine morning sunlight shines unobstructed across the open bell tower summit, illuminating fluttering sailor uniform ribbons against the vast azure sky.",
+    "promptProse": "She leans seated beside the sturdy stone parapet resting both relaxed palms flat on the cool ledge, turning her tranquil face sideways toward drifting clouds above the courtyard. High overhead, a massive weathered bronze bell hangs quietly beneath a classic arched brick belfry ceiling. Flanking the left side stands a carved limestone column beside weathered red brick masonry illuminated warmly along the right archway pillar. Along the lower margin, the broad flat parapet stone carries subtle windblown grit beneath pale morning sunlight. Crisp cool sky tones balance warm sunlit red brickwork in a serene candid vertical frame with shallow depth of field.",
     "promptTokens": [
-      "navy sailor uniform",
-      "white sailor collar",
-      "pleated skirt",
-      "hands on stone railing",
-      "standing on bell tower",
-      "high vantage point",
-      "gust of wind",
-      "aqua twin tails billowing",
-      "clear blue sky",
-      "white clouds",
-      "serene gaze",
-      "paper pinwheel",
-      "sunlight",
-      "morning light",
-      "clear sky"
+      "1girl",
+      "solo",
+      "leaning",
+      "sitting",
+      "hands on railing",
+      "looking away",
+      "serene",
+      "gentle smile",
+      "morning",
+      "blue sky",
+      "clouds",
+      "outdoors",
+      "bell tower",
+      "red brick",
+      "stone railing",
+      "bronze bell",
+      "limestone column",
+      "breeze",
+      "hair blowing",
+      "warm sunlight",
+      "cool sky",
+      "peaceful",
+      "nostalgic",
+      "candid",
+      "shallow depth of field",
+      "slightly below",
+      "open air",
+      "clear day",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "High on the breezy stone bell tower balcony, Nymph watches the horizon as gusts of wind lift her aqua twin-tails. Pristine morning sunlight shines unobstructed across the open bell tower summit, illuminating fluttering sailor uniform ribbons against the vast azure sky.",
+    "animaCaption": "A young woman leans seated against a thick stone parapet atop an old brick bell tower, resting her hands along the ledge while gazing peacefully off into the bright sky. Above her hangs a dark bronze bell sheltered under a rounded brick arch. Pale carved stone frames the left edge opposite sunlit red brick masonry along the right side. Warm morning light contrasts cool clear blue sky in a breezy candid vertical composition with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall bronze bell hanging motionless under the brick arch roof",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved pale limestone column framing the left archway edge",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "weathered red brick pillar glowing warmly in morning sun",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "wide stone parapet ledge brushed by dry morning breeze",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

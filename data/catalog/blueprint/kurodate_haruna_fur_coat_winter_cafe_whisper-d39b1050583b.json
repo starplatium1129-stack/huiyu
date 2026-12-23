@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_fur_coat_winter_cafe_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2673,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurodate_haruna_fur_coat_winter_cafe_whisper",
     "characterId": "kurodate_haruna",
@@ -13,84 +13,93 @@
     "category": "约会日常",
     "description": "窗外细雪静静飘落，复古欧式咖啡馆内弥漫着烘焙豆与暖气的香气。她端坐在靠窗的小圆桌旁，指尖轻拈一枚裹满可可粉的松露巧克力，垂眸细致端详。",
     "action": "坐在雪窗旁的复古咖啡桌前，指尖轻拈一枚精致松露巧克力，低头端详巧克力纹理。",
-    "recommendedSize": "1536x960",
-    "location": "vintage European style cafe interior with falling snow outside glass",
+    "recommendedSize": "1024x1536",
+    "location": "窗外飞雪飘落的复古欧式咖啡馆室内",
     "timeOfDay": "afternoon",
     "lighting": "soft cool winter daylight diffusing through frosted windowpanes, balanced against warm tungsten pendant lamps indoors",
-    "camera": "slightly angled three-quarter wide shot, natural eye-level-free depth of field",
+    "camera": "略微斜侧四分之三竖屏构图，自然浅景深抓拍。",
     "mood": "refined, quiet, contemplative winter afternoon",
-    "promptProse": "She sits upright in a tufted velvet booth beside a tall frosted pane, delicately holding a cocoa-dusted truffle chocolate between her fingertips while looking down at its surface in quiet appraisal. On the marble bistro table before her stand a fluted porcelain espresso cup on its saucer, a brass-rimmed tiered pastry plate, and a tiny silver dessert fork. Subtle cafe clutter lingers nearby, including a folded linen cloth napkin, a small sugar spoon on wax paper, and a damp glass coaster ringed with faint condensation. To the left arched mahogany windows frame drifting snowflakes along a cobblestone street, to the right antique wall sconces glow beside dark wood paneling, and empty bistro chairs recede into the warm background. Cool winter light meets amber lamplight as delicate snow flurries glide past in a slightly angled candid three-quarter wide shot.",
+    "promptProse": "She sits poised beside the snowy cafe table, lifting a delicate cocoa-dusted chocolate truffle with her fingertips while peering down thoughtfully at its smooth texture. Above the quiet booth, tall arched window glass frames silent white snowflakes drifting slowly through pale overcast winter light. Along the middle left edge, curved wrought-iron mullions gather delicate frost patterns against chilly glass panes. Lower down along the left side, a round porcelain saucer rests beside dark walnut wood gleaming softly beneath warm indoor lamps. Cool silvery winter daylight contrasts warmly against cozy amber coffeehouse glow in a candid vertical perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting at table",
-      "holding truffle chocolate",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "vintage cafe",
+      "coffeehouse",
+      "winter",
+      "snowing",
+      "arched window",
+      "snowflakes",
+      "sitting",
+      "holding chocolate",
+      "truffle",
       "looking down",
-      "off-camera gaze",
-      "tufted velvet booth",
-      "marble bistro table",
-      "porcelain espresso cup",
-      "saucer",
-      "silver dessert fork",
-      "tiered pastry plate",
-      "cocoa powder",
-      "folded linen cloth",
-      "sugar spoon",
-      "frosted glass window",
-      "falling snow",
-      "arched window frame",
-      "mahogany paneling",
-      "brass wall sconces",
-      "warm pendant lamp",
-      "cobblestone street",
-      "condensation ring",
-      "winter daylight",
-      "amber tungsten glow",
-      "warm-cool contrast",
-      "soft bokeh",
-      "slightly angled framing",
-      "three-quarter view",
-      "candid wide shot",
+      "thoughtful",
+      "refined",
+      "wrought iron",
+      "frost",
+      "porcelain saucer",
+      "walnut table",
+      "cool daylight",
+      "warm cafe light",
+      "cozy",
+      "quiet",
+      "candid",
       "shallow depth of field",
-      "photo background"
+      "indoors",
+      "afternoon",
+      "european style"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits in a tufted velvet cafe booth beside a tall frosted window, holding a cocoa-dusted truffle chocolate between her fingertips while looking down at it closely. A marble table displays a porcelain espresso cup, a tiered pastry plate, and a small silver fork. A folded linen cloth, a sugar spoon on wax paper, and a faint coaster ring add everyday realism. Arched snowy windows fill the left side, glowing brass sconces line the mahogany wall on the right, and empty chairs fade behind her. Cool snow light contrasts with warm tungsten lamps in a slightly angled candid wide shot.",
+    "animaCaption": "She sits calmly at a vintage cafe table beside a snowy window, holding a delicate chocolate truffle while looking down carefully at its texture. Overhead, an arched window frames falling winter snowflakes outside frosted iron mullions. To the left, a porcelain saucer sits upon a dark walnut tabletop reflecting warm amber indoor lamps below. Cool snowy daylight meets cozy cafe warmth in a vertical candid angle with shallow depth of field. Delicate frost patterns blur softly along the iron mullions, enriching the cozy winter stillness beside the window.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.14,
+      0.19,
       0.3,
-      0.9,
-      0.66
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "marble cafe table with espresso cup and pastry plate",
+        "caption": "tall arched cafe window framed by falling winter snowflakes",
         "bbox": [
-          0.58,
-          0.42,
-          0.94,
-          0.88
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "arched frosted glass window with falling winter snow",
+        "caption": "curved wrought-iron window mullion frosted gently along glass",
         "bbox": [
-          0.06,
-          0.02,
-          0.72,
-          0.3
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "brass wall sconce glowing on dark mahogany paneling",
+        "caption": "round porcelain saucer holding single cocoa truffle beside cup",
         "bbox": [
-          0.12,
-          0.76,
-          0.44,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark walnut cafe tabletop reflecting soft amber lamp glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

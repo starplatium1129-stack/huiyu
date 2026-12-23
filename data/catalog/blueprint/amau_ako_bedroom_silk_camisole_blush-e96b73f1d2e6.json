@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_bedroom_silk_camisole_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2655,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amau_ako_bedroom_silk_camisole_blush",
     "characterId": "amau_ako",
@@ -13,80 +13,86 @@
     "category": "私密温存",
     "description": "沉稳典雅的深桃花心木卧房内，她轻坐在宽大床沿，双手规矩地交叠在腿前软毯上，视线微垂躲向一侧的桌面文件。",
     "action": "坐于床沿微低着头，指尖轻捏柔软毛毯边缘，目光侧偏避向床头台灯柔光",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "深色桃花心木与天鹅绒装饰的私人卧室",
     "timeOfDay": "night",
     "lighting": "复古绿罩台灯散发温润黄光，深木护墙板与天鹅绒帷幔沉入幽影",
-    "camera": "微俯角四分之三广角取景，凸显空间礼序感与细腻材质反差",
+    "camera": "竖构图微俯的近景人像视角，保留上方护墙板与床头灯柔晕，浅景深凸显安静微羞神情",
     "mood": "矜持、微羞、安静而略带紧张的夜间气氛",
-    "promptProse": "She sits neatly near the edge of the velvet-upholstered bed inside the mahogany bedroom, gazing down nervously toward a folded linen blanket near her fingertips. A dark walnut bedside table holds a brass lamp beside a neatly squared porcelain saucer and a slender fountain pen. A small stack of bound folders, a folded paper memo, and a chilled glass carafe clutter the tabletop subtly. On the left, paneled mahogany cabinetry leads toward heavy velvet drapes, while on the right tall shuttered windows catch dim city streetlights in the dark background. Warm tungsten lamplight contrasts with cool slate shadows as distant headlights glide softly outside, captured in a slightly elevated three-quarter wide view.",
+    "promptProse": "She perches delicately along the edge of the bed with her head angled modestly downward, fingers lightly pinching the corner of a soft woven blanket beside her knee while her eyes drift aside toward the warm bedside glow. Above her, rich dark mahogany paneling rises smoothly with recessed classical molding catching muted shadows near the ceiling line. Along the flanks, heavy muted drapery and padded headboard upholstery soften the vertical enclosure into a hushed nocturnal alcove. Lower down, a folded plush throw blanket drapes neatly across the crisp mattress corner beside a carved wooden nightstand holding a shaded brass bedside lamp. Intimate amber lamplight offsets cool slate shadows in a quiet candid vertical view rendered with creamy shallow depth of field.",
     "promptTokens": [
-      "sitting on bed",
-      "looking down",
+      "1girl",
+      "solo",
+      "seated",
+      "bed edge",
+      "head tilted down",
+      "shy blush",
+      "pinching blanket",
+      "looking away",
       "off-camera gaze",
-      "velvet bed",
-      "mahogany bedroom",
-      "folded linen blanket",
-      "walnut nightstand",
-      "brass lamp",
-      "porcelain saucer",
-      "fountain pen",
-      "bound folders",
-      "paper memo",
-      "glass carafe",
-      "mahogany cabinetry",
-      "velvet drapes",
-      "shuttered windows",
-      "city streetlights",
-      "tungsten lamplight",
-      "slate shadows",
-      "lighting contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
+      "quiet pause",
+      "private bedroom",
+      "night",
+      "mahogany paneling",
+      "wood molding",
+      "padded headboard",
+      "heavy drapery",
+      "throw blanket",
+      "crisp mattress",
+      "wooden nightstand",
+      "brass bedside lamp",
+      "lampshade",
+      "amber lamplight",
+      "cool slate shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "intimate lighting",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "quiet interior"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits near the edge of the velvet bed in the mahogany bedroom, looking down at a folded linen blanket. A walnut bedside table holds a brass lamp beside a porcelain saucer and a slender fountain pen. Bound folders, a paper memo, and a glass carafe add restrained evening clutter to the surface. Mahogany cabinetry borders velvet drapes on the left, while shuttered windows catch city lights in the right background. Warm tungsten light meets cool slate shadows as distant glow shifts outside in a slightly elevated wide shot.",
+    "animaCaption": "Seated gently along the mattress edge inside a private mahogany bedroom, she lowers her head in a quiet, shy pause. Her fingertips delicately pinch the edge of a soft woven blanket while her gaze drifts off-camera toward the glowing bedside lamp. Tall dark wood paneling with carved molding rises above the cushioned headboard, enclosing the vertical space. Below, folded plush bedding rests cleanly beside a polished wooden nightstand supporting a shaded brass lamp. Warm golden lamp glow balances cool muted shadows under intimate shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.86,
-      0.66
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass lamp and bound folders on walnut nightstand",
+        "caption": "dark mahogany wood wall paneling adorned with recessed decorative molding",
         "bbox": [
-          0.44,
-          0.68,
-          0.84,
-          0.94
-        ]
-      },
-      {
-        "caption": "mahogany cabinetry and heavy velvet drapes on left",
-        "bbox": [
-          0.08,
-          0.02,
-          0.88,
-          0.24
-        ]
-      },
-      {
-        "caption": "shuttered window catching dim streetlights",
-        "bbox": [
-          0.06,
-          0.68,
-          0.42,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "plush folded throw blanket resting across the lower edge of the mattress",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "carved wooden nightstand supporting a shaded brass bedside lamp",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

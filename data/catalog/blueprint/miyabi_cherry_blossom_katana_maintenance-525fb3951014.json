@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miyabi_cherry_blossom_katana_maintenance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1070,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在木质吧台前双手端起粗陶大碗，腮帮微鼓，垂眼盯着碗里腾起的热气与面条。",
     "camera": "斜角侧前方中近视角，捕捉热气袅袅与木质吧台纵深",
@@ -81,28 +81,28 @@
       {
         "caption": "steaming ceramic ramen bowl held near the front of the worn wooden counter",
         "bbox": [
-          0.56,
-          0.34,
-          0.8,
-          0.6
+          0.57,
+          0.01,
+          0.97,
+          0.23
         ]
       },
       {
         "caption": "glowing red paper lanterns hanging beneath the stall eaves on the left",
         "bbox": [
-          0.06,
-          0.04,
-          0.48,
-          0.24
+          0.15,
+          0.01,
+          0.55,
+          0.23
         ]
       },
       {
-        "caption": "bamboo chopstick holder and condiment jars lined up on the right side of the counter",
+        "caption": "bamboo chopstick holder on the right side of the counter",
         "bbox": [
-          0.58,
-          0.66,
-          0.88,
-          0.92
+          0.57,
+          0.67,
+          0.97,
+          0.99
         ]
       }
     ]

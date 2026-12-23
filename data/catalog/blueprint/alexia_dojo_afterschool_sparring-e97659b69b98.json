@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_dojo_afterschool_sparring",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2473,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alexia_dojo_afterschool_sparring",
     "characterId": "alexia_midgar",
@@ -77,28 +77,28 @@
       {
         "caption": "wooden practice sword planted firmly beside her bent knee",
         "bbox": [
-          0.34,
-          0.56,
-          0.92,
-          0.72
+          0.6,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "gleaming polished hardwood dojo floor catching sunset streaks",
         "bbox": [
-          0.68,
-          0.04,
-          0.99,
-          0.96
+          0.6,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "wide slatted wooden dojo doorway spilling bright golden sunlight",
         "bbox": [
-          0.06,
-          0.04,
-          0.64,
-          0.36
+          0.2,
+          0.01,
+          0.58,
+          0.28
         ]
       }
     ]

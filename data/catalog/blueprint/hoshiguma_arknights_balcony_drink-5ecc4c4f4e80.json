@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_balcony_drink",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2994,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "hoshiguma_arknights_balcony_drink",
     "characterId": "hoshiguma_arknights",
@@ -12,11 +12,11 @@
     "title": "星熊 · 露台上的冰饮",
     "category": "亲密时刻",
     "description": "高楼夜风轻拂的露台边，她手扶金属护栏倚靠月夜栏杆，单手轻摇杯中冰块发出微响，远眺灯火璀璨的都市天际线。",
-    "location": "露台",
-    "action": "手扶金属护栏倚靠月夜露台，单手轻摇冰饮杯远眺都市灯海",
+    "location": "高层夜色露台",
+    "action": "手扶金属护栏倚靠月夜露台，单手轻摇冰饮杯远眺都市灯海。",
     "timeOfDay": "夜晚",
     "lighting": "室内暖黄门廊光勾勒侧背轮廓，都市霓虹冷蓝紫散光洒满夜空与金属栏杆",
-    "camera": "angled rear-three-quarter view, candid wide shot, shallow depth of field",
+    "camera": "竖构图低角度仰拍，高耸城市天际线与夜空占据上部，浅景深虚化霓虹光点。",
     "mood": "豪爽、松弛、夜风高处的静谧微醺感",
     "sceneTags": [
       "sitting",
@@ -28,39 +28,42 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "She leans solidly with one forearm along the cool dark metal railing of a high-rise balcony, swirling an iced glass drink while looking outward sideways across the glowing city skyline. A low aluminum table beside her holds a chilled glass bottle, a small dish of snacks, and a damp paper coaster. Condensation rings mark the tabletop alongside a potted trailing plant and a folded receipt tucked under the dish. On the left, sliding glass doors glow with warm interior light reflecting across tiled flooring; on the right, concrete dividers open toward distant highway ribbons below; in the background, layered skyscrapers shimmer with cyan and amber lights beneath a hazy sky. Warm doorway light meets neon city reflections across wet metal as cool night wind drifts past, framed from an angled rear three-quarter wide shot with shallow depth of field.",
-    "animaCaption": "She leans against a dark metal high-rise balcony railing, casually swirling a glass of iced drink while looking sideways over the night city lights. A small metal table beside her carries a chilled bottle, a ceramic dish of snacks, and a damp paper coaster. Water rings dot the table near a small potted plant and a folded receipt. Warmly lit sliding glass doors sit on the left, open concrete dividers face distant highway glow on the right, and shimmering skyscrapers fill the background sky. Interior amber light contrasts cool neon city haze as wind ripples the potted leaves, shot from an angled three-quarter wide view.",
+    "promptProse": "Leaning comfortably with one hand resting on the cool metal balcony rail, she tilts a frosted glass of iced drink lightly in her other hand while gazing out over the glittering night horizon. Rising high above the terrace, distant illuminated skyscraper spires pierce a deep midnight blue sky. To the left sits a sleek concrete privacy pillar washed in faint teal city light, balanced on the right by warm golden balcony string light bokeh. Along the bottom margin, textured dark concrete decking catches muted neon reflections. Warm terrace amber contrasts boldly against cool teal metropolitan night air in a vertical candid upward angle with shallow depth of field.",
+    "animaCaption": "She leans relaxedly against a cool metal terrace rail, swirling a chilled glass of iced drink lightly with one hand while looking outward over the glowing night city. Above her, illuminated skyscraper silhouettes rise into a deep indigo sky. A clean concrete pillar borders the left edge, opposite warm blurred balcony light globes along the right side. Dark textured terrace flooring anchors the lower margin with soft reflections. Warm amber meets cool teal urban light in a vertical candid low-angle frame.",
     "promptTokens": [
-      "leaning on metal railing",
-      "looking sideways at skyline",
-      "swirling iced glass drink",
-      "high-rise night balcony",
-      "dark steel balustrade",
-      "small aluminum table",
-      "chilled glass bottle",
-      "ceramic snack dish",
-      "damp paper coaster",
-      "condensation water rings",
-      "potted trailing plant",
-      "sliding glass doors",
-      "warm interior doorway glow",
-      "concrete balcony divider",
-      "city skyline bokeh",
-      "highway light ribbons",
-      "hazy night sky",
-      "neon blue-violet ambient",
-      "amber rim light",
-      "reflective balcony tiles",
-      "cool night breeze",
-      "angled rear-three-quarter view",
-      "candid wide shot",
-      "shallow depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "relaxed late-night mood",
-      "urban rooftop atmosphere"
+      "shallow depth of field",
+      "candid framing",
+      "low angle",
+      "leaning on railing",
+      "looking away",
+      "holding iced drink",
+      "frosted glass",
+      "relaxed poise",
+      "easy smile",
+      "night balcony",
+      "metal railing",
+      "city skyline",
+      "midnight sky",
+      "concrete pillar",
+      "string light bokeh",
+      "dark terrace floor",
+      "neon reflections",
+      "warm amber glow",
+      "cool teal light",
+      "urban evening",
+      "night breeze",
+      "soft contrast",
+      "spacious depth",
+      "calm mood",
+      "cinematic light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -68,37 +71,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.88,
-      0.61
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "a small aluminum balcony table with a bottle and snacks",
+        "caption": "Illuminated skyscraper skyline rising into a deep midnight sky",
         "bbox": [
-          0.58,
-          0.12,
-          0.86,
-          0.29
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "a small potted plant resting on the balcony tiles",
+        "caption": "Minimalist concrete balcony pillar washed in faint teal glow",
         "bbox": [
-          0.64,
-          0.66,
-          0.87,
-          0.8
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "shimmering high-rise skyscrapers across the night horizon",
+        "caption": "Warm blurred outdoor globe light floating beside the rail",
         "bbox": [
-          0.14,
-          0.62,
-          0.56,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "Dark textured concrete terrace deck catching subtle reflections",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

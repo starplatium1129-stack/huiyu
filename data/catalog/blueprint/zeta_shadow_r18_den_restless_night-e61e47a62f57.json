@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_den_restless_night",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2840,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "zeta_shadow_r18_den_restless_night",
     "characterId": "zeta_shadow",
@@ -12,12 +12,12 @@
     "title": "泽塔 · 暗影据点的静夜休憩",
     "category": "私密自持",
     "description": "金豹族的血脉到了某些夜里会自己烧起来。泽塔反锁了据点单间的门，战服褪得干干净净，赤裸着蜷在毯子上，尾巴不受控制地缠紧自己的大腿。她咬住手背不让声音漏出去，指尖在腿间又快又狠——脑子里全是白天他望过来的那一眼。「……只有一眼……就够我烧一整晚了……」",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "深夜微光的隐秘木质据点单间，窗口洒入清冷月色",
     "action": "安静蜷卧在铺着厚实毛毯的木榻上，下巴轻枕在弯曲前臂间，半眯双眸凝望窗缝透入的月光尘埃",
     "timeOfDay": "深夜",
     "lighting": "thin moonlight through a narrow window",
-    "camera": "moody low nocturnal interior framing looking across soft blanket folds toward moonlit narrow window slats",
+    "camera": "竖屏幽暗夜间室内构图，映衬厚毯褶皱与月光木窗细缝",
     "mood": "燥热压抑",
     "sceneTags": [
       "hideout_room",
@@ -28,36 +28,38 @@
       "tail",
       "solo"
     ],
-    "promptProse": "Inside a secluded timber hideaway chamber deep at night, silvery moonlight slips carefully through narrow slatted shutters across a low woven bed platform. Curled gracefully upon thick soft wool blankets, she rests her cheek lightly against her folded forearm in quiet feline poise. Her half-lidded eyes gaze languidly toward pale drifting dust motes suspended in the slender lunar beam crossing dark floorboards. Rough-hewn wall beams, a resting ceramic water pitcher, and shadowed storage crates recede silently into deep cobalt stillness around her. The low moody framing turns a modest nocturnal shelter into a hushed atmospheric retreat brimming with calm untamed grace.",
+    "promptProse": "She curls quietly prone across thick blankets atop a rustic wooden cot, resting her chin softly on crossed forearms while half-closed eyes follow delicate dust motes floating through slender slivers of moonlight. Above her, narrow timber shutter slats divide quiet nocturnal darkness with sharp silver blades shining silently inside. At the lower left, crisp tiny dust particles sparkle peacefully across faint blue light suspended quietly above dark boards. At the lower right, thick charcoal wool blankets wrap smoothly around restful shadows keeping the midnight hideout warm. Cool silver moonbeams contrast deep cozy cabin darkness in a hushed vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "rustic wooden hideaway",
-      "low bed platform",
-      "thick wool blankets",
-      "narrow slatted shutters",
-      "silvery moonlight beam",
-      "floating dust motes",
-      "dark timber beams",
-      "ceramic water pitcher",
-      "deep cobalt shadows",
-      "late night stillness",
-      "curled reclining pose",
-      "cheek on forearm",
-      "half-lidded eyes",
-      "off-camera gaze",
-      "quiet feline poise",
-      "serene solitude",
-      "moody nocturnal light",
-      "dramatic light shaft",
-      "tactile fabric folds",
-      "minimalist shelter",
-      "cool blue contrast",
-      "low intimate angle",
+      "1girl",
+      "solo",
+      "lying",
+      "curled up",
+      "chin on arm",
+      "half-closed eyes",
+      "looking away",
+      "calm",
+      "quiet",
+      "indoor",
+      "wooden hideout",
+      "cot",
+      "night",
+      "late night",
+      "moonlight",
+      "window slats",
+      "dust motes",
+      "charcoal blanket",
+      "wool throw",
+      "silver beam",
+      "deep shadow",
+      "restful",
+      "nocturnal",
+      "cozy",
+      "minimalist",
       "shallow depth of field",
-      "detailed wood grain",
-      "hushed atmosphere",
-      "calm watchful grace",
-      "painterly lighting",
-      "1girl"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -77,39 +79,39 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She lies curled quietly on thick woven blankets inside a darkened rustic wooden hideaway room late at night. Resting her cheek lazily against her bent forearm, she watches pale shimmering dust motes floating inside a narrow shaft of cool moonlight. Deep shadows swallow the timber beams, small side table, and ceramic pitcher sitting silently along the dim cabin edge. Her calm half-lidded gaze radiates serene solitude and quiet watchful grace in the hushed chamber. The low moody framing captures intimate nocturnal atmosphere, crisp moonlight contrast, and tactile rustic stillness.",
+    "animaCaption": "She lies curled quietly on a thick blanket atop a wooden hideout cot late at night, propping her chin softly along her bent forearms while half-closing her eyes toward drifting dust inside moonlight. Narrow dark wooden window shutters slice cool silver midnight moonlight cleanly across upper walls overhead. Sparkling dust motes drift at bottom left beside heavy charcoal blankets on the right. Icy moonlight softens velvety room shadows in a peaceful vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.34,
-      0.2,
-      0.86,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wool blanket",
+        "caption": "narrow slatted dark timber window shutters leaking pale silver moonlight beams",
         "bbox": [
-          0.5,
-          0.08,
-          0.94,
-          0.88
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "slatted window",
+        "caption": "floating luminous dust motes drifting softly inside slender midnight moonbeams",
         "bbox": [
-          0.08,
-          0.64,
-          0.44,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "ceramic pitcher",
+        "caption": "heavy charcoal woven wool blankets folded loosely along a rustic wooden cot",
         "bbox": [
-          0.32,
-          0.06,
+          0.83,
           0.52,
-          0.2
+          0.99,
+          0.97
         ]
       }
     ]

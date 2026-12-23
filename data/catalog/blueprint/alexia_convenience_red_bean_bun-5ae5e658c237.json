@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_convenience_red_bean_bun",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2514,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alexia_convenience_red_bean_bun",
     "characterId": "alexia_midgar",
@@ -12,45 +12,50 @@
     "title": "阿蕾克希亚 · 小巷石阶的半块红豆包",
     "category": "平民日常",
     "description": "黄昏暮色笼罩石板小巷，她坐在砖墙旁的石阶上，双手小心翼翼地将热气腾腾的红豆面包掰成两半，神情专注又带着一丝满足。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "黄昏街灯初亮、砖墙夹道的石板小巷石阶",
     "action": "坐在略显潮湿的石阶上微微俯身，双手轻捏温热的红豆面包缓缓掰开，目光低垂紧盯着面包裂开处涌出的细微热气。",
     "timeOfDay": "dusk",
     "lighting": "头顶复古铁艺路灯洒下温暖橘黄光晕，与暮色渐沉的深蓝石巷形成强烈冷暖对比",
-    "camera": "沿石阶斜上方的微俯抓拍视角，以砖墙纹理与路灯铁杆构成纵深框架",
+    "camera": "竖构图偏左坐姿微俯拍，右侧纵深延伸黄昏红砖小巷与初亮街灯",
     "mood": "朴实温暖、偷得浮生半日闲的惬意与烟火气",
-    "promptProse": "She sits on a worn stone step tucked beside an aged brick townhouse wall, leaning forward to carefully split a warm red bean bun in half between both hands with her gaze locked onto the rising steam. Nearby rest a crumpled brown paper bakery bag resting on the step, a flickering wrought-iron streetlamp overhead, and a small carved stone ledge bordering the stairs. Everyday clutter adds realism with scattered bread crumbs, a fallen autumn leaf clinging to damp cobblestones, and a tiny wooden crate tucked beneath the gutter pipe. On the left, textured brick masonry climbs upward into dusk haze; on the right, winding alleyway steps descend past shuttered windows toward warm distant tavern lights in the background. Golden lamplight washes over her hands against cool twilight blue shadows as faint steam drifts upward, in a candid angled high-side shot.",
+    "promptProse": "She sits slightly leaned forward on a damp alley step, breaking open a warm steamed red-bean bun gently with both hands as her downcast gaze locks quietly onto curling wisps of steam. High above, a narrow strip of fading twilight blue sky threads between dark tiled rooflines overlooking the quiet lane. To the right, aged red brick walls and a newly lit vintage streetlamp spill golden warmth downward through the crisp evening chill. Along the bottom edge, cool damp slate steps ground her unpretentious pause with subtle glistening seams. Warm streetlamp amber balances cool dusk indigo shadows in a candid vertical perspective shaped by shallow depth of field.",
     "promptTokens": [
-      "sitting on stone steps",
-      "leaning forward",
-      "breaking red bean bun",
-      "looking down at hands",
-      "off-camera gaze",
-      "cobblestone alley",
-      "brick townhouse wall",
-      "wrought-iron streetlamp",
-      "warm orange lamplight",
-      "brown paper bag",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "narrow alley",
+      "stone steps",
+      "dusk",
+      "evening",
+      "seated forward",
+      "holding bun",
+      "red-bean bun",
+      "breaking bread",
       "rising steam",
-      "bread crumbs",
-      "fallen autumn leaf",
-      "damp cobblestones",
-      "wooden crate",
-      "drain gutter pipe",
-      "shuttered windows",
-      "distant glowing lights",
-      "dusk twilight haze",
-      "cool blue shadows",
-      "warm cool contrast",
-      "candid angled shot",
-      "slight high angle",
+      "downcast gaze",
+      "off-camera gaze",
+      "red brick wall",
+      "rooftop sky",
+      "streetlamp glow",
+      "wet slate steps",
+      "amber pool",
+      "cool twilight blue",
+      "humble pause",
+      "everyday warmth",
       "shallow depth of field",
-      "humble cozy mood",
-      "fantasy town street",
-      "quiet evening atmosphere"
+      "candid vertical",
+      "soft bokeh",
+      "textured brick",
+      "warm-cool contrast",
+      "quiet street",
+      "crisp evening",
+      "focused expression",
+      "natural light",
+      "cinematic alley"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on a worn stone step beside a brick townhouse wall, leaning forward to split a warm red bean bun in half while watching the faint steam rise. A brown paper bakery bag, an overhead wrought-iron streetlamp, and a narrow stone ledge frame the scene. Scattered crumbs, a fallen leaf on damp cobblestones, and a wooden crate add quiet street clutter. Brick masonry rises on the left, while alley steps descend toward shuttered windows and glowing distant lights rightward. Warm lamplight contrasts cool dusk blue shadows as steam curls upward in a candid angled frame.",
+    "animaCaption": "An intimate dusk vertical portrait captures her seated forward on a slightly damp stone alley step, splitting a warm red-bean bun gently in both hands. Her downcast eyes focus intently on faint steam rising between her fingertips. Above her, dark tiled rooftops frame a narrow strip of twilight blue while warm red brick walls glow on the right. Damp slate alley steps ground the lower frame beside vintage brick warmth under rich warm-cool streetlamp contrast and shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -69,37 +74,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "brown paper bakery bag resting on the stone step beside her",
+        "caption": "warm twilight sky wedged neatly between weathered alley rooflines",
         "bbox": [
-          0.68,
-          0.14,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "aged red brick alley wall softly grazed by streetlamp glow",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "vintage cast-iron streetlamp casting amber pools on wet stone",
+        "bbox": [
+          0.66,
+          0.72,
           0.86,
-          0.3
+          0.99
         ]
       },
       {
-        "caption": "glowing wrought-iron streetlamp mounted on the brick wall",
+        "caption": "damp slate alley step dotted with subtle evening moisture",
         "bbox": [
-          0.06,
-          0.68,
-          0.38,
-          0.86
-        ]
-      },
-      {
-        "caption": "small wooden crate tucked near the alley drain pipe",
-        "bbox": [
-          0.62,
-          0.74,
           0.88,
-          0.94
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

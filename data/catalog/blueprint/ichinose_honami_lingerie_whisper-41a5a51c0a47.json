@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ichinose_honami_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3390,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ichinose_honami_lingerie_whisper",
     "characterId": "ichinose_honami",
     "title": "一之濑帆波 · 沙发上的温和倾听",
     "category": "私密内衣",
-    "action": "抱膝坐在单人软沙发里，微侧着脸露出温柔包容的浅笑静静倾听",
+    "action": "抱膝坐在单人软沙发里，微侧着脸露出温柔包容的浅笑静静倾听。",
     "location": "整洁公寓客厅小圆茶几旁",
     "timeOfDay": "晚间",
     "lighting": "客厅茶几上的香薰蜡烛散发出柔和淡雅的柑橘香与温暖光晕，照亮治愈温润的面容",
-    "camera": "eye-level seated wide shot across the low round coffee table, warm evening lamp light softening the modern apartment interior",
+    "camera": "竖构图侧面平拍，柔和台灯自上方洒下暖晕，浅景深虚化整洁客厅背景。",
     "mood": "温婉包容、春风化雨、无私倾听的治愈圣光",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "高度育成高中宿舍熄灯前的温存。B班的领袖一之濑帆波刚刚结束了帮班级同学辅导功课的忙碌时光，换上一套香槟淡粉色的罗纹莫代尔柔软分体睡衣。她将双腿抱在单人布艺沙发的扶手前，粉金色的发丝随性垂在胸口。看着心事重重的绫小路（或你），她温柔地递上一杯刚泡好的花草茶，蓝粉色的双眸盛满了全然的接纳与包容——「绫小路君……不管遇到了什么困难，都不用一个人默默承受哦。帆波会一直在这里听你倾诉……只要能让你稍微轻松一点，我随时都在。」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,74 +40,74 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "apartment living room",
-      "evening",
-      "plush armchair",
-      "curled seated",
-      "knees drawn up",
-      "round coffee table",
-      "steaming mugs",
-      "herbal tea",
-      "table lamp",
-      "warm golden light",
-      "sheer curtains",
-      "twilight window",
-      "dried flowers",
-      "ceramic vase",
-      "wooden floor",
-      "gentle smile",
-      "off-camera gaze",
-      "attentive expression",
-      "relaxed posture",
-      "soft shadows",
-      "intimate mood",
-      "eye-level",
-      "wide shot",
-      "cozy atmosphere",
-      "depth of field",
-      "clean interior",
-      "balanced lighting",
-      "calm evening",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "anime illustration"
+      "shallow depth of field",
+      "candid framing",
+      "eye level",
+      "curled in armchair",
+      "looking away",
+      "hugging knees",
+      "gentle smile",
+      "attentive gaze",
+      "soft posture",
+      "apartment living room",
+      "single armchair",
+      "neutral wall",
+      "framed abstract print",
+      "evening lamp",
+      "linen cushion",
+      "oak coffee table",
+      "ceramic teapot",
+      "warm amber glow",
+      "cool twilight",
+      "quiet evening",
+      "home comfort",
+      "soft contrast",
+      "calm warmth",
+      "diffused light",
+      "candid moment"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a calm, neatly kept modern apartment living room at dusk, she tucks herself comfortably into a plush single armchair with her knees drawn close. One arm rests gently along the cushioned backrest while her chin tilts slightly toward the warm space beside the round wooden coffee table. A soft, reassuring smile softens her features as she turns her gaze attentively toward an unseen spot just beyond the frame. Two ceramic mugs steaming faintly with herbal tea sit beside a small folded notebook and a warm glass table lamp. Sheer curtains veil the city twilight outside, enveloping the quiet conversation corner in gentle golden warmth.",
-    "animaCaption": "She curls up comfortably inside a soft cushioned armchair beside a small round coffee table in a quiet evening apartment. With one cheek resting near her raised arm, she turns slightly toward the edge of the frame with a gentle, attentive smile. Warm light from a ceramic table lamp illuminates two steaming teacups, a small vase of dried flowers, and neatly placed coasters. Soft twilight blue lingers past the balcony window curtains, balancing the cozy amber interior. The tranquil living room feels welcoming, intimate, and deeply comforting.",
+    "promptProse": "Curled comfortably in a cushioned armchair, she wraps both arms gently around her drawn-up knees while tilting her head with a warm gentle smile to listen attentively off-frame. High above her, neutral apartment walls display a softly framed minimalist abstract print bathed in muted evening light. Clean vertical curtains soften the far corner, reinforcing the peaceful tidy home setting. Along the lower left sits a plump linen accent pillow resting against the sofa edge, while the lower right shows a round oak coffee table holding a glazed ceramic teapot. Warm evening lamplight contrasts softly against cool twilight window tones in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "She sits tucked comfortably in a soft single armchair, hugging her drawn-up knees gently with both arms while tilting her head with a tender attentive smile. Overhead, a calm neutral living room wall carries soft amber light from evening lamps. Clean folded drapes frame the tranquil backdrop. A plump linen cushion anchors the lower left sofa corner, opposite a round oak side table holding a small ceramic teapot on the lower right. Warm home glow balances cool dusk tones in a vertical candid composition.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.88,
-      0.62
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "round coffee table",
+        "caption": "Minimalist framed abstract wall print lit softly in evening",
         "bbox": [
-          0.6,
-          0.56,
-          0.94,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "steaming teacup",
+        "caption": "Plump pale linen cushion resting beside the sofa corner",
         "bbox": [
-          0.5,
-          0.66,
-          0.64,
-          0.78
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "table lamp",
+        "caption": "Round oak coffee table holding a small ceramic teapot",
         "bbox": [
-          0.22,
-          0.06,
-          0.56,
-          0.22
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

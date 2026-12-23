@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_rooftop_lunch_smile",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1962,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_yotsuba_rooftop_lunch_smile",
     "title": "中野四叶 · 晴空天台的元气便当",
@@ -65,28 +65,28 @@
       {
         "caption": "open two-tier bento box balanced over a patterned cloth wrap",
         "bbox": [
-          0.56,
-          0.38,
-          0.82,
-          0.64
-        ]
-      },
-      {
-        "caption": "stainless thermos bottle and small milk carton on the bench",
-        "bbox": [
-          0.58,
+          0.57,
           0.66,
-          0.84,
-          0.86
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "rooftop stairwell door and painted ventilation ducts",
+        "caption": "stainless thermos bottle",
         "bbox": [
           0.16,
-          0.72,
-          0.56,
-          0.96
+          0.66,
+          0.55,
+          0.99
+        ]
+      },
+      {
+        "caption": "rooftop stairwell door",
+        "bbox": [
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

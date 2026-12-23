@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 132,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_06",
     "title": "冬夜旅馆的歪扭针脚",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_winter",
     "description": "冬夜温暖的旅馆房间里，她坐在小木桌旁低头研究手里歪歪扭扭的线结，无奈又好笑地偏着脑袋。",
     "location": "冬夜暖光摇曳的旅馆木桌",
-    "action": "坐在木椅上微微俯身，指尖捻着缠成一团的深色丝线，无奈低头打量",
+    "action": "坐在木椅上微微俯身，指尖捻着缠成一团的深色丝线，无奈低头打量。",
     "timeOfDay": "傍晚或夜间",
     "lighting": "桌角油灯洒下暖橘光圈，窗外飘着细碎安静的冬雪",
-    "camera": "略高的斜侧三分之四广角抓拍，柔焦景深",
+    "camera": "竖构图略高斜侧自然抓拍，柔和暖灯浅景深烘托旅馆静夜",
     "mood": "轻松、诙谐、带着冬夜暖意的旅途插曲",
     "sceneTags": [
       "sewing",
@@ -32,38 +32,41 @@
       "lamplight",
       "medium_shot"
     ],
-    "promptProse": "She sits hunched casually over a small pine table inside a cozy winter inn room, holding up a tangled bundle of dark thread while looking down with wry amusement at the clumsy oversized knot. A dented tin sewing box, dull steel scissors, and a folded patch of dark fabric sit spread out beneath the flickering brass lamp. Scattered loose pins, a chipped ceramic mug of hot cider, and trimmed thread snippets clutter the timber tabletop around her wrist. To the left stands the cozy corner of a wool-covered wooden bed, while a frosted leaded window catches falling snowflakes against the deep blue night on the right. Warm golden lamplight contrasts softly against icy window shadows as faint steam drifts up from the cider, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She leans slightly forward in a simple carved wooden tavern chair beside the warm inn table, teasing apart a hopelessly tangled knot of dark sewing thread between her fingertips while looking down with mild amused exasperation. High above, dark timber beams frame quiet plastered inn walls washed gently by warm hanging lantern glow through the cold winter night. Along the left side, a small brass candle holder burns softly beside a wooden sewing basket resting neatly on the scarred pine tabletop. Across the lower edge, wide worn oak floorboards absorb dim golden pools spreading calmly beneath the rustic table trim. Cozy flickering candlelight contrasts deeply with chilly frosted glass shadows behind her, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting at table",
+      "1girl",
+      "solo",
+      "seated",
       "leaning forward",
+      "untangling dark thread",
       "looking down",
-      "amused expression",
-      "fantasy winter inn",
-      "small pine table",
-      "tangled dark thread",
-      "tin sewing box",
-      "steel scissors",
-      "folded fabric patch",
-      "brass oil lamp",
-      "loose pins",
-      "thread snippets",
-      "ceramic mug",
-      "rising steam",
-      "wooden bed corner",
-      "wool blanket",
-      "frosted leaded window",
-      "falling snowflakes",
-      "winter night",
-      "warm amber glow",
-      "cool blue shadows",
+      "mild amused gaze",
+      "winter inn interior",
+      "wooden tavern table",
+      "carved wooden chair",
+      "dark timber beams",
+      "plastered inn wall",
+      "brass candle holder",
+      "warm flickering flame",
+      "wooden sewing basket",
+      "scarred pine tabletop",
+      "worn oak floorboards",
+      "frosted night window",
+      "cozy amber glow",
+      "cool winter shadows",
+      "vertical composition",
       "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "candid framing",
       "shallow depth of field",
-      "cozy humor"
+      "blurred background",
+      "photo background",
+      "soft candle bokeh",
+      "quiet evening chore",
+      "rustic warmth",
+      "natural realism"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,39 +74,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits at a small wooden table holding up a tangled piece of thread, looking down with wry amusement at the messy knot. A tin sewing box, steel scissors, and folded fabric lie spread beneath a glowing brass lamp. Loose pins, thread clippings, and a warm mug clutter the table edge. A wool-draped bed sits left while a frosted leaded window shows falling winter snow on the right. Warm golden lamplight contrasts with chilly blue night tones in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Leaning forward at a warm timber inn table on a chilly winter night, she tries patiently to untangle a knot of dark thread while looking down with quiet amusement. Dark rafters span calm plaster walls above her head. To the left, a small flickering brass candle sits beside a wooden sewing box over scarred pine planks below. Warm amber flame light balances cool frosted window tones in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.86,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing brass lamp and open tin sewing box",
+        "caption": "dark timber inn ceiling beams glowing softly under lantern light",
         "bbox": [
-          0.34,
-          0.12,
-          0.72,
-          0.36
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "ceramic mug with gentle steam on timber table",
+        "caption": "small brass candle holder flickering warmly on scarred table",
         "bbox": [
-          0.58,
+          0.21,
+          0.01,
           0.64,
-          0.82,
-          0.82
+          0.28
         ]
       },
       {
-        "caption": "frosted leaded window showing falling snow",
+        "caption": "small open wooden sewing box resting near table edge",
         "bbox": [
-          0.06,
-          0.68,
-          0.56,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "worn oak inn floorboards catching dim golden candle pools",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

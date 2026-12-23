@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc09",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3109,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "斜倚在铺满深红花瓣与软垫的雕花木榻上，一手轻触垂落的丝质床幔流苏，目光低垂望向散落在榻边的山茶花瓣",
     "adult": true,
-    "animaCaption": "She reclines on a cushioned daybed strewn with crimson camellia petals, touching a hanging silk tassel while looking down at the scattered blossoms. A lacquered tray holds a ceramic teapot, small cups, and a glass vase full of red camellias. Stray petals on the rug, a brass candle snuffer, and rumpled soft blankets near her feet add texture. Layered burgundy curtains fall on the left, a lattice screen glows on the right, and shadowed wooden shelves fill the background. Warm lantern glow contrasts with deep shadows as incense smoke curls upward in a slightly elevated wide shot.",
-    "camera": "微俯拍斜角广角构图，透过前景轻垂的帷幔形成自然框景",
+    "animaCaption": "She leans dreamily sideways on a carved wooden daybed strewn with crimson flowers, touching a hanging braided tassel softly while gazing downward toward scattered camellia petals. Sheer crimson bed curtains drift gracefully along shadowed timber overhead. Fresh red petals and ornate dark wood framing anchor the lower edges smoothly. Muted amber warmth contrasts cool midnight shadows in a poetic vertical composition featuring softly blurred canopy depth. Delicate scarlet highlights linger quietly across plush cushions and carved wooden details.",
+    "camera": "vertical poetic chamber angle peering gently past soft sheer crimson bed canopy drapes",
     "category": "深层欢愉",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
@@ -33,37 +33,40 @@
       "pussy"
     ],
     "outfitId": "crimson_vine_silk_wrap_r18",
-    "promptProse": "She reclines across a plush cushioned daybed scattered with dark crimson camellia petals, trailing her fingertips along a knotted silk tassel while looking down at the fallen blossoms beside her hand. In the foreground stand a low lacquered tea tray holding a glazed ceramic teapot, two tiny cups, and a slender glass vase overflowing with fresh red camellias. Stray petals clinging to the woven rug, a brass snuffer beside a half-melted beeswax candle, and soft wrinkled blankets tangled near her feet enrich the quiet setting. Burgundy curtains hang left, a lattice screen filters light right, and carved shelves retreat behind. Dim amber lantern light contrasts with deep plum shadows as pale incense smoke drifts diagonally upward, framed from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She reclines softly sideways against plush cushions scattered with deep crimson blossoms, brushing one fingertip lightly over a hanging canopy tassel while gazing peacefully downward at fallen camellia petals. High above, sheer dark red drapes fall gently around carved timber beams bathed in muted amber glow. Along the bottom left, rich scarlet camellia petals rest delicately across soft shadowed cushion folds. To the lower right, dark carved mahogany bed framing catches subtle warm rim light along ornate grain. Warm scarlet lamp glow balances deep cool nocturnal indigo in a dreamy vertical candid framing with velvety shallow depth of field.",
     "promptTokens": [
-      "reclining on daybed",
-      "looking down",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "reclining",
       "touching tassel",
+      "looking down",
+      "dreamy gaze",
       "camellia petals",
-      "red camellias",
-      "soft blanket",
-      "cushioned daybed",
-      "silk tassel",
-      "lacquered tea tray",
-      "ceramic teapot",
-      "small teacups",
-      "glass vase",
-      "woven rug",
-      "beeswax candle",
-      "brass snuffer",
-      "burgundy curtains",
-      "lattice screen",
-      "carved shelves",
-      "incense smoke",
-      "amber lantern light",
-      "deep plum shadows",
-      "drifting smoke",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "foreground framing",
-      "depth of field"
+      "red petals",
+      "crimson canopy",
+      "sheer drapes",
+      "mahogany daybed",
+      "carved wood",
+      "plush cushions",
+      "braided tassel",
+      "dim lamp glow",
+      "cool indigo shadow",
+      "poetic atmosphere",
+      "quiet chamber",
+      "warm scarlet",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm rest",
+      "soft focus drapes",
+      "nocturnal stillness",
+      "gentle mood",
+      "rich textures"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "lying",
@@ -84,37 +87,37 @@
     "timeOfDay": "深夜",
     "title": "椿 · 赤花帷幔间的夜半微眠",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "lacquered tea tray with ceramic teapot",
+        "caption": "sheer crimson canopy drapes framing softly glowing braided tassel cords",
         "bbox": [
-          0.6,
-          0.68,
-          0.88,
-          0.92
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "glass vase filled with red camellias",
+        "caption": "scattered deep red camellia petals resting softly over dark cushions",
         "bbox": [
-          0.36,
-          0.74,
-          0.64,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "layered burgundy canopy curtains",
+        "caption": "carved dark mahogany daybed rim catching faint golden lamplight",
         "bbox": [
-          0.02,
-          0.02,
-          0.82,
-          0.22
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

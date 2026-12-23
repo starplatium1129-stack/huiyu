@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_bathroom_steam_mirror",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 188,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "sakura_r18_bathroom_steam_mirror",
     "title": "间桐樱 · 清晨雾气镜面微光",
@@ -13,11 +13,11 @@
     "outfitId": "white_bath_towel",
     "adult": true,
     "description": "清晨的家庭浴室暖雾氤氲，柔亮晨光照进高窗，洗漱镜面上凝着一层细腻雾气与水珠。",
-    "location": "晨雾缭绕的温馨家庭浴室。",
+    "location": "晨雾缭绕的温馨家庭浴室",
     "action": "轻倚在温凉瓷砖洗手台边缘，一手轻扶台面，另一手抬起轻拭开镜面水雾，静静凝望渐清晰的微光倒影。",
     "timeOfDay": "清晨",
     "lighting": "清晨淡金色日光穿过高窗，在浓厚水汽与白瓷台面之间散发出通透柔光。",
-    "camera": "斜侧偏近抓拍，擦亮的镜面一角与滑落水珠形成细腻前景，背景雾气柔和散开。",
+    "camera": "斜侧偏近竖屏抓拍，擦亮的镜面一角与滑落水珠形成细腻前景，背景雾气柔和散开。",
     "mood": "柔净、清晨、静谧",
     "sceneTags": [
       "bathroom",
@@ -28,37 +28,41 @@
       "purple_hair",
       "window"
     ],
-    "promptProse": "She leans gently against the rounded porcelain edge of a warm bathroom vanity, bracing one palm on the ledge while wiping a clear arc across a fogged mirror with her fingertips off-camera. A small ceramic toothbrush holder, a clear soap dispenser, and a frosted rinsing tumbler sit cleanly along the counter. Thick glistening condensation droplets, faint wipe streaks, and misted shelf edges add authentic morning detail. The steamed wall mirror anchors the left frame beside soft glowing bulbs, while high frosted glass panes on the right wash pale white tiles in crisp golden sunrise. Warm fresh morning beams diffuse gently through cool misty air as beads trickle slowly downward, shot from a candid angled camera.",
+    "promptProse": "She leans softly beside the cool tiled vanity counter, steadying one palm gently on the rim while lifting her other fingertips to wipe a clear arc across the foggy mirror. High above the cozy washbasin, warm glowing bulbs diffuse gently behind thick white sheets of rising bath steam across the glass. Near the lower left edge, the smooth pale porcelain basin gleams cleanly beneath scattered water droplets catching soft dawn light. Beside the lower right corner, cream wall tiles glisten faintly with clear trailing water beads fading softly into mist. Soft golden morning light balances cool wet porcelain tones inside a tender vertical candid perspective with gentle shallow depth of field.",
     "promptTokens": [
-      "leaning on sink edge",
-      "wiping fogged mirror",
-      "off-camera gaze",
-      "looking at reflection",
-      "steamy bathroom",
-      "morning light",
-      "porcelain vanity",
-      "fogged wall mirror",
-      "ceramic toothbrush cup",
-      "soap dispenser",
-      "frosted rinsing tumbler",
-      "condensation droplets",
-      "wipe streaks",
-      "white wall tiles",
-      "high frosted window",
-      "warm vanity bulbs",
-      "sunrise beams",
-      "cool dense steam",
-      "soft diffusion",
-      "serene mood",
-      "quiet morning",
-      "side angle",
-      "candid framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "bathroom",
+      "morning",
+      "steam",
+      "mist",
+      "foggy mirror",
+      "wiping mirror",
+      "leaning",
+      "sink counter",
+      "reflection",
+      "looking away",
+      "gentle",
+      "quiet",
+      "porcelain sink",
+      "cream tiles",
+      "water droplets",
+      "vanity light",
+      "warm glow",
+      "cool porcelain",
+      "soft focus",
+      "cozy",
+      "candid",
       "shallow depth of field",
-      "cinematic lighting",
-      "photo background"
+      "indoors",
+      "dawn",
+      "home"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
@@ -67,39 +71,39 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "She leans softly on a porcelain bathroom sink, steadying one hand while wiping away mirror steam with her fingers off-camera. A ceramic cup, a soap dispenser, and a frosted tumbler rest neatly on the ledge. Glistening droplets and clear wiped arcs enrich the humid glass. The fogged mirror fills the left wall, while a high sunlit window bathes crisp white tiles on the right. Warm dawn rays soften gently inside cool dense steam as droplets slide down slowly, captured from a candid angled perspective.",
+    "animaCaption": "She leans gently against a tiled bathroom sink counter in morning steam, wiping a small clear arc across the foggy mirror to peer calmly at the reflection. Overhead, soft warm vanity lights glow weakly through rising plumes of vapor. Below, pale wet porcelain meets glistening cream ceramic tiles dotted with sliding droplets. Warm morning glow softens cool damp bathroom hues in a vertical candid angle with shallow depth of field. Delicate trails of water trace quietly down the glass, lending the private morning moment a gentle calm.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.88,
-      0.74
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steamed wall mirror wiped clear with glistening water arcs",
+        "caption": "steamed rectangular vanity mirror cleared at small corner",
         "bbox": [
-          0.1,
+          0.01,
           0.04,
-          0.68,
-          0.32
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "ceramic cup and soap dispenser on porcelain vanity ledge",
+        "caption": "smooth pale porcelain sink rim wet with beads",
         "bbox": [
-          0.64,
-          0.14,
-          0.9,
+          0.83,
+          0.03,
+          0.99,
           0.48
         ]
       },
       {
-        "caption": "high frosted window glowing with soft golden morning sunrise",
+        "caption": "warm cream tiled wall glistening with vertical droplets",
         "bbox": [
-          0.06,
-          0.72,
-          0.38,
-          0.96
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

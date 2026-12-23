@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3189,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "mikasa_ackerman_lingerie_whisper",
     "characterId": "mikasa_ackerman",
@@ -14,7 +14,7 @@
     "location": "粗糙木床与壁炉炭火微光的旧石砌营房宿舍",
     "timeOfDay": "战役前夕的沉寂夜晚",
     "lighting": "壁炉渐弱的暗红炭光映暖石墙与木床角，窄小木窗外寒夜星光冷冽清寂",
-    "camera": "略低斜角广角取景，凸显石砌墙面质感与炭火明暗对比的厚重氛围",
+    "camera": "竖屏略低斜角抓拍，凸显石砌墙面质感与炭火明暗对比",
     "mood": "沉静、克制、带着战前短暂安宁的微暖力量感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "战役前夕沉寂的石砌营房里，壁炉余炭微亮，她坐在粗糙木床沿边，双手轻轻抚平叠放在枕畔的暗红布巾，视线低垂沉静。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,41 +40,43 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting on bed edge",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "barracks",
+      "stone room",
+      "night",
+      "fireplace",
+      "hearth light",
+      "sitting",
+      "wooden bed",
+      "folding blanket",
       "looking down",
-      "off-camera gaze",
-      "wooden bunk bed",
-      "folded red cloth",
-      "stone hearth",
-      "glowing embers",
-      "tin oil lantern",
-      "metal canteen",
-      "wooden stool",
-      "folded linen cloth",
-      "split firewood",
-      "wood ash",
+      "looking away",
+      "composed",
+      "quiet mood",
       "rough stone wall",
-      "recessed window",
-      "cold night mist",
-      "timber shelves",
-      "ration tins",
-      "wooden rafters",
-      "warm ember light",
-      "icy indigo moonlight",
-      "thin smoke wisps",
-      "old stone barracks",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "stoic atmosphere"
+      "timber beams",
+      "embers",
+      "amber glow",
+      "cool stone shadow",
+      "scarred wood floor",
+      "pillow",
+      "coarse fabric",
+      "rustic",
+      "dramatic lighting",
+      "candid",
+      "shallow depth of field",
+      "cinematic shadow",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She sits quietly on the edge of a weathered wooden bunk bed, resting her hands on a neatly folded dark red cloth beside the pillow while looking downward in calm thought. A rugged stone hearth burns down to glowing embers in the midground next to a tin oil lantern and a dented metal canteen resting on a crude wooden stool. A folded linen cloth sits near the footboard alongside a small stack of firewood and faint ash dusting the stone hearth ledge. To the left rough mortar walls enclose a deeply recessed window revealing cold night mist, on the right simple timber shelves hold ration tins, and heavy rafters recede into shadowed ceiling beams above. Warm crimson ember light contrasts with icy indigo moonlight as thin wisps of chimney smoke curl slowly, captured in a low-angle candid wide shot with rich depth of field.",
-    "animaCaption": "She sits on the weathered wooden bunk, smoothing a folded dark red cloth beside the pillow while looking down quietly. A stone hearth glows with low embers next to a tin oil lantern and metal canteen on a stool. A folded linen cloth, stacked firewood, and light wood ash scatter across the stone floor. A recessed window shows cold mist on the left, ration shelves stand on the right, and dark beams fill the background. Warm red ember glow offsets chilly indigo night light as smoke drifts gently, framed from a low-angle wide perspective.",
+    "promptProse": "She sits composedly on the edge of the rough-hewn timber bed, smoothing a neatly folded heavy blanket beside the pillow with both hands while gazing calmly downward at its coarse weave. Overhead, soot-darkened stone masonry arches beneath heavy rough beams softened by rising wisps of warm hearth light. Cool midnight drafts linger in the recessed stone corners opposite flickering orange sparks from the low fireplace. Underneath her, sturdy wooden bunk legs rest squarely across scarred plank flooring reflecting dim amber embers. Warm crackling firelight contrasts cold slate stone in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She rests calmly upon the edge of a rugged wooden barracks bed, smoothing a folded wool blanket carefully while gazing down toward the fabric texture. Rough stone blocks rise silently overhead beneath dark wooden beams. Flickering hearth light warms one side of the shadowed timber floor below opposite deep cool stone corners. Quiet firelight sculpts this atmospheric vertical night frame with soft bokeh. Flickering orange hearth glow contrasts cool slate stone corners across the quiet barracks in a vertical candid framing with soft shallow depth of field.",
     "nsfwTokens": [
       "grey camisole",
       "crop top",
@@ -88,37 +90,37 @@
     "nsfwProse": "She wears a minimalist charcoal-grey ribbed knit crop camisole and matching fitted athletic shorts that accentuate her toned athletic midriff, bare shoulders, and slender legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a rough stone fireplace glowing with low red embers and stacked firewood",
+        "caption": "rough-hewn stone masonry beneath heavy dark timber beams",
         "bbox": [
-          0.34,
+          0.01,
           0.04,
-          0.84,
-          0.3
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a tin oil lantern and dented metal canteen on a small wooden stool",
+        "caption": "brick hearth rim glowing softly with dying orange embers",
         "bbox": [
-          0.56,
-          0.7,
-          0.88,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "a recessed stone window showing cold night mist on the upper left",
+        "caption": "scarred wooden floor planks lit by flickering firelight",
         "bbox": [
-          0.06,
-          0.08,
-          0.32,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

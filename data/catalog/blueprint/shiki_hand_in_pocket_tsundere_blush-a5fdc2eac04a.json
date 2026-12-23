@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_hand_in_pocket_tsundere_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1343,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "手被拉入对方大衣口袋握紧，侧过脸红透耳根，咬唇假装看别处任由牵手",
-    "camera": "candid three-quarter side street-crossing two-shot past drifting snow catching her flushed averted profile and shared pocket, cowboy shot",
+    "action": "安静坐在街角冰凉石墩边缘，双手轻握暖呼呼的陶瓷热饮罐置于膝头，侧过脸望向远处红绿灯",
+    "camera": "横向宽幅平视构图，人物居左对应右侧暮雪街口与信号灯倒影，浅景深虚化",
     "category": "反差娇羞",
     "characterId": "ryougi_shiki",
     "compositionIntent": "group",
@@ -19,32 +19,46 @@
     "description": "冬日寒风呼啸的红绿灯路口旁，两仪式的手原本插在皮夹克口袋里取暖。当你不由分说地把她冰凉的手拉出来、紧紧包裹在自己温热的大衣口袋里十指相扣时，这位平日里杀伐果断的冰山少女彻底破防。她整张脸瞬间涨得通红，耳根红透，别过头看着路旁行道树，嘴唇动了动却任由你握着不肯抽回——「……笨蛋。谁准你随便牵我的手的……不过，很暖和就是了。」",
     "id": "shiki_hand_in_pocket_tsundere_blush",
     "lighting": "街边店铺暖色橱窗灯与落雪微光",
-    "location": "飘着细雪的冬日十字路口红绿灯斑马线旁",
+    "location": "飘着细雪的冬日十字路口人行道",
     "mood": "反差傲娇",
     "negativeTokens": [
       "knife"
     ],
     "outfitId": "official_kimono_leather_jacket",
-    "promptProse": "Caught from a candid slightly low three-quarter side perspective at the snowy street crossing, Shiki turns her deeply flushed face toward the trees as her black bob brushes her red leather jacket collar while the short brown-haired man beside her holds her hand warmly inside his charcoal overcoat pocket.",
+    "promptProse": "She sits perched along the smooth edge of a stone sidewalk bollard, cupping both hands steadily around a warm metal beverage can resting against her knee while glancing sideways toward the glowing crosswalk signal. Fine flakes of dry winter snow drift diagonally past brushed steel railings and dark wet asphalt speckled with tire tracks. Across the chilly intersection, amber streetlight pools mingle cleanly with faint crimson reflections stretching along crisp white crosswalk stripes. Farther down the avenue, frosted storefront awnings and bare ginkgo limbs retreat smoothly into powdery twilight mist. Warm amber lamp glow balances against icy cobalt winter dusk in this candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "holding hands",
-      "blush",
-      "winter",
-      "street",
-      "cowboy shot",
-      "hands in pocket",
+      "solo",
+      "sitting",
+      "stone bollard",
+      "holding warm can",
       "looking away",
-      "blushing ears",
-      "biting lip",
-      "warm lighting",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "soft blush",
+      "winter dusk",
+      "city intersection",
+      "falling snow",
+      "crosswalk stripes",
+      "traffic signal",
+      "wet asphalt",
+      "street lamp",
+      "bare branches",
+      "cold mist",
+      "amber glow",
+      "cobalt dusk",
+      "warm-cool contrast",
+      "quiet winter",
+      "subtle steam",
+      "urban atmosphere",
+      "wide shot",
+      "horizontal composition",
+      "off-center composition",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "winter",
       "street",
@@ -63,7 +77,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "冬日黄昏",
-    "title": "两仪式 · 寒风中被牵手的大衣口袋",
-    "animaCaption": "Caught from a candid slightly low three-quarter side two-shot at the snowy crossing, black-bobbed Shiki in her cropped red leather jacket over white kimono blushes looking away toward the trees while the short brown-haired man in a charcoal overcoat clasps her hand inside his pocket."
+    "title": "两仪式 · 寒风十字路口的暮雪微光",
+    "animaCaption": "She sits quietly upon a smooth stone sidewalk bollard, wrapping both hands securely around a warm beverage can resting at her knee while averting her gaze sideways toward the traffic light. Fine snowflakes drift lazily across dark glistening asphalt and painted crosswalk stripes under tall streetlamps. Bare winter branches and distant urban silhouettes fade smoothly into chilly twilight haze. Warm signal and streetlamp reflections contrast softly against cold blue snowlight, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm canned hot beverage resting",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing red traffic signal light",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "falling winter snow street lamp",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

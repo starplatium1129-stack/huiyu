@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "elaina_cloud_flying",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 380,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "elaina_cloud_flying",
-    "title": "伊雷娜 · 云端飞行",
+    "title": "伊雷娜 · 云端飞行的晴空旅途",
     "category": "魔法旅行",
     "characterId": "elaina",
     "description": "澄澈如洗的万里碧空之上，身披灰色旅行短斗篷与尖顶帽的伊蕾娜轻巧地跨坐在飞天扫帚上。狂风卷起她瀑布般的银白长发，她迎着高空气流回眸露出自信耀眼的微笑——「在云层之上自由飞翔的美丽魔女究竟是谁呢？没错，就是我——灰之魔女伊蕾娜哦！」",
-    "location": "高空云海",
-    "action": "跨坐扫帚在云间飞行",
+    "location": "阳光充沛的高空蓬松云海",
+    "action": "她稳稳侧坐在飞行木扫帚光滑的木柄上，一手轻握前方细枝柄端保持平衡，微微偏头带着惬意自信的微笑望向远处绵延的雪白积云与蓝天。",
     "timeOfDay": "白天",
     "lighting": "明亮天光",
-    "camera": "wide shot",
+    "camera": "宽幅横向高空抓拍，人物居于画面左侧，右侧铺展起伏浩瀚的积云海洋、暖阳金边与湛蓝天穹，通透辽阔。",
     "mood": "轻盈自由",
     "sceneTags": [
       "broom",
@@ -27,29 +27,81 @@
       "travel",
       "fantasy"
     ],
-    "promptProse": "She sits astride the flying broom above the layered clouds, looking back with a confident smile. Wind streams her hair and skirt behind her as clear sunlight meets the soft light reflected from the clouds.",
+    "promptProse": "She rides gracefully perched sideways along the smooth worn shaft of a wooden flying broom, steadying one confident palm forward near the grip while gazing sideways across sunlit peaks of billowing cloud with a bright, carefree smile. Neat golden straw bristles fan backward sharply in the rushing high-altitude breeze beside trailing wisps of vapor. Stretching outward to the right, towering cumulus domes stack in luminous ivory layers far above faint dark land shadows. Crisp afternoon sunlight carves bright silver rims along every cloud ridge sweeping toward the vast blue horizon. Warm radiant sun highlights contrast beautifully against cool cerulean air filling the deep cloud valleys, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "sky",
-      "blue sky",
-      "sea of clouds",
-      "flying",
-      "broom",
-      "sitting",
-      "looking back",
-      "confident smile",
-      "wind",
-      "flowing hair",
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "seated sideways",
+      "holding broom shaft",
+      "looking sideways",
+      "carefree smile",
+      "traveling mood",
+      "wooden broom",
+      "cloud sea",
+      "cumulus clouds",
+      "azure sky",
+      "sunlit ridge",
+      "high altitude",
+      "vapor wisp",
+      "open sky",
+      "bright afternoon",
       "daytime",
-      "bright sunlight",
-      "three-quarter view",
-      "wide shot"
+      "outdoor",
+      "warm sun highlights",
+      "cool cerulean shade",
+      "airy contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "fluffy cloud texture",
+      "crisp light",
+      "vast freedom"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_travel_witch_cape",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Astride her flying broomstick high over a sea of sunlit clouds, she glances back with a proud, dazzling smile. High-altitude wind streams through her ashen hair and cape beneath the bright blue sky."
+    "animaCaption": "In a wide horizontal sky photograph, she sits gracefully sideways atop a wooden flying broom high above a vast ocean of clouds, steadying one hand firmly on the polished shaft while smiling warmly toward sunlit peaks off to the side. Bound straw bristles trail neatly behind her against crisp turquoise altitude air. Billowing towers of bright white cumulus stretch across the entire right expanse under a deep azure sky. Warm golden sun rims balance cool blue cloud shadows, creating airy freedom and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering bright white cumulus cloud bank illuminated along golden rim",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "layered translucent vapor wisp drifting softly across deep azure sky",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "smooth curved wood broom grip catching crisp warm afternoon gleam",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

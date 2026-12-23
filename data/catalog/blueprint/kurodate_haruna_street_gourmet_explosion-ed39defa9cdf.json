@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_street_gourmet_explosion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2119,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurodate_haruna_street_gourmet_explosion",
     "characterId": "kurodate_haruna",
@@ -62,7 +62,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wrought-iron cafe table holding pastry plate and tipped sugar bowl",
+        "caption": "wrought-iron cafe table holding pastry plate",
         "bbox": [
           0.56,
           0.08,
@@ -71,7 +71,7 @@
         ]
       },
       {
-        "caption": "bright orange flames and black smoke billowing from storefront",
+        "caption": "bright orange flames",
         "bbox": [
           0.1,
           0.64,
@@ -80,7 +80,7 @@
         ]
       },
       {
-        "caption": "scorched paper menu and shattered glass specks on cobblestones",
+        "caption": "scorched paper menu",
         "bbox": [
           0.76,
           0.62,

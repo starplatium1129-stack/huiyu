@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_floor22_cabin_cooking_breakfast",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1363,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asuna_floor22_cabin_cooking_breakfast",
     "title": "结城明日奈 · 林间木屋的暖心早餐",
@@ -15,7 +15,7 @@
     "action": "坐在原木餐桌长凳上，低头摆正热气腾腾的早餐木托盘",
     "timeOfDay": "morning",
     "lighting": "金色晨光透过森林树梢与木格窗洒满原木桌面，温柔明亮",
-    "camera": "略高角度四分之三宽幅构图，展现温馨木屋与窗外湖林景致",
+    "camera": "竖幅木屋人像构图，略偏左侧的平视中近景，借助通透晨窗与原木肌理烘托温馨浅景深。",
     "mood": "温馨、安宁而充满幸福感",
     "sceneTags": [
       "cabin_kitchen",
@@ -37,39 +37,40 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "She sits cheerfully on a smooth hand-planed wooden bench beside a rustic cabin dining table, looking down warmly as she centers a rectangular walnut tray holding toasted sandwiches and two steaming mugs. A small earthenware pitcher sits nearby beside a wooden butter dish and a ceramic vase filled with freshly picked pale wildflowers. Everyday cabin clutter includes a folded linen cloth draped across the tray corner, scattered toast crumbs on a cork mat, and a copper kettle cooling quietly on the stove behind her. To the left, mullioned timber windows reveal shimmering lakeside pines bathed in morning mist; to the right, log cabin walls support open wooden shelving stocked with stoneware bowls. Warm golden sunrise pours across the oak tabletop against cool forested shadows as steam rises gently upward, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits cheerfully on a handcrafted timber bench at the breakfast table, both hands carefully straightening a warm wooden serving tray while her bright gaze stays lowered off-camera toward the steaming morning meal. Overhead, exposed cedar ceiling beams glow warmly beneath bright sunrise light filtering gracefully into the lakeside log cabin kitchen. To the left, a tall timber-framed window opens onto fresh sunlit pine woods above a gleaming copper kettle resting solidly on a cast-iron stove grate. Along the bottom edge, a solid oak breakfast tray cradles a steaming glazed ceramic soup bowl across natural honey-toned wood grain. Radiant golden morning sunlight balances cool pine-forest shadows outside, captured from a candid slightly oblique vertical angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bench",
+      "1girl",
+      "solo",
+      "sitting",
+      "arranging tray",
       "looking down",
       "off-camera gaze",
-      "log cabin kitchen",
-      "rustic wooden table",
-      "walnut serving tray",
-      "toasted sandwiches",
-      "steaming mugs",
-      "earthenware pitcher",
-      "wooden butter dish",
-      "wildflower vase",
-      "folded linen cloth",
-      "cork mat",
+      "log cabin",
+      "kitchen",
+      "morning",
+      "sunrise light",
+      "cedar rafters",
+      "timber window",
+      "pine forest",
       "copper kettle",
-      "mullioned windows",
-      "lakeside pines",
-      "morning mist",
-      "log walls",
-      "stoneware shelves",
-      "golden sunrise",
-      "forest shadows",
-      "rising steam",
-      "cozy cabin mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "warm wood grain"
+      "cast-iron grate",
+      "oak tray",
+      "ceramic bowl",
+      "steaming soup",
+      "wooden bench",
+      "warm sunlight",
+      "cool forest shade",
+      "oblique angle",
+      "candid realism",
+      "portrait framing",
+      "shallow depth of field",
+      "cozy mood",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_warm_domestic",
@@ -81,39 +82,48 @@
       "cooking",
       "girlfriend"
     ],
-    "animaCaption": "She sits on a wooden bench beside a rustic cabin table, looking down while centering a tray with toasted sandwiches and steaming mugs. An earthenware pitcher, wooden butter dish, and wildflower vase complete the breakfast spread. A folded linen cloth, toast crumbs, and a copper kettle add lived-in warmth. Timber windows show misty lakeside pines left, while log walls hold stoneware shelves right. Golden sunrise contrasts with cool forest shadows as steam curls upward in an elevated wide shot.",
+    "animaCaption": "In a warm vertical morning portrait, she sits poised on a log cabin dining bench, carefully aligning a wooden breakfast tray with both hands while gazing cheerfully downward off-camera. Exposed cedar rafters glow overhead inside the sunlit lakeside kitchen. Along the left side, a tall timber window frames bright pine trees above a copper kettle resting neatly on a dark cast-iron grate. Across the lower edge, the oak tray holds a steaming ceramic bowl, contrasting bright golden morning rays with cool forest shadows in shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.86,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "walnut tray with toasted sandwiches and steaming mugs",
+        "caption": "warm exposed cedar ceiling rafters glowing softly in sunrise",
         "bbox": [
-          0.54,
-          0.42,
-          0.82,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "mullioned timber window overlooking misty lakeside pines",
+        "caption": "tall timber kitchen window framing bright sunlit pine forest",
         "bbox": [
-          0.1,
-          0.04,
-          0.56,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "copper kettle resting quietly on rustic kitchen stove",
+        "caption": "copper kettle resting quietly atop cast-iron stove grate",
         "bbox": [
-          0.42,
-          0.74,
-          0.68,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "solid oak breakfast tray holding steaming ceramic soup bowl",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

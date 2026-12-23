@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_curtain_reveal",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2944,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "w_arknights_curtain_reveal",
     "characterId": "w_arknights",
@@ -74,7 +74,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "battered wooden theater flight case topped with curled script and paper cup",
+        "caption": "battered wooden theater flight case topped with curled script",
         "bbox": [
           0.54,
           0.08,

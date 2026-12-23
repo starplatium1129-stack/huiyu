@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ogiso_setsuna_beach_tape_repair",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19009,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_ogiso_setsuna_beach_tape_repair",
     "characterId": "ogiso_setsuna",
@@ -89,7 +89,7 @@
         ]
       },
       {
-        "caption": "plastic tape dispenser and glass soda bottle",
+        "caption": "plastic tape dispenser",
         "bbox": [
           0.64,
           0.14,

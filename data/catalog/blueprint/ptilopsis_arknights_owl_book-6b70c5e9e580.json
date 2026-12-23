@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_owl_book",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3048,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ptilopsis_arknights_owl_book",
     "characterId": "ptilopsis_arknights",
@@ -16,7 +16,7 @@
     "action": "端坐在数据机柜旁的金属折叠椅上，双手一丝不苟地捧着厚重鸟类生态图鉴，低头仔细检索书页上的猛禽资料",
     "timeOfDay": "下午",
     "lighting": "书架柔光",
-    "camera": "structured three-quarter interior framing balancing glowing server racks on one side with neat library shelves in depth",
+    "camera": "竖屏结构化斜侧构图，平衡一侧发光机柜与纵深书架",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -26,39 +26,42 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "She sits upright with composed posture on a sleek stool beside a humming server cabinet inside a quiet technical archive library. Both hands hold a thick hardcover ornithology atlas neatly open in front of her, her fingers resting precisely along the page corner. Her gaze stays directed downward across monochrome diagrams of owls and annotated ecological charts with calm, analytical focus. Rows of blinking blue status indicators on the dark server rack contrast against warm oak bookshelves and neatly indexed binders behind her. Cool afternoon daylight from a high skylight mingles evenly with crisp screen glow, giving the room a clean, quiet precision.",
-    "animaCaption": "In a quiet archive library during the afternoon, she sits neatly beside a dark server rack holding an open owl encyclopedia in both hands. She looks downward at the printed diagrams and ecological notes with calm, methodical focus. Soft blue indicator lights glow gently along the technical cabinet beside her shoulder. Neat wooden bookshelves, labeled binders, and a slim metal cart line the peaceful background corridor. Balanced overhead skylight illuminates the open pages and casts crisp subtle shadows across the tiled floor.",
+    "promptProse": "She sits neatly atop a metal folding chair beside humming server cabinets, holding a thick illustrated wildlife volume steadily in both hands while examining detailed owl entries with calm lowered eyes. High above, clean industrial ceiling ductwork stretches silently across the dim study alcove bridging library stacks and hardware. Along the left side, dark vented server towers blink calmly with faint emerald indicator specks above opened reference pages. Beneath her, smooth gray matte flooring reflects soft cool ribbons spilled quietly from active hardware panels nearby. Crisp cool green indicator light balances warm paper pages in a serene vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She sits upright on a metal folding chair next to quiet server racks, cradling a heavy avian encyclopedia neatly in both hands while studying nocturnal bird diagrams intently. Clean shadowed industrial overhead ductwork spans silently across the peaceful quiet research library alcove. Tall dark server cabinets blinking green anchor the left flank above matte gray concrete flooring below. Cool technical indicator glows soften gentle paper tones in a focused vertical candid angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated on stool",
-      "holding open book",
-      "focused expression",
+      "sitting",
+      "upright",
+      "holding book",
+      "open book",
+      "encyclopedia",
+      "reading",
       "looking down",
-      "analytical mood",
-      "hardcover atlas",
-      "owl illustrations",
-      "archive library",
+      "focused",
+      "calm",
+      "indoor",
+      "research library",
       "server rack",
-      "blinking status lights",
-      "wooden bookshelves",
-      "labeled binders",
-      "metal cart",
-      "tiled floor",
-      "afternoon",
-      "overhead skylight",
-      "cool blue glow",
-      "balanced lighting",
-      "clean aesthetic",
-      "structured composition",
-      "three-quarter view",
-      "depth of field",
-      "quiet interior",
-      "crisp detail",
-      "calm atmosphere"
+      "emerald light",
+      "blinking led",
+      "folding chair",
+      "concrete floor",
+      "industrial ceiling",
+      "ductwork",
+      "cool green",
+      "soft light",
+      "quiet",
+      "orderly",
+      "technical",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.66
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open hardcover owl encyclopedia",
+        "caption": "cool shadowed industrial ceiling ducts spanning above quiet library aisles",
         "bbox": [
-          0.44,
-          0.38,
-          0.62,
-          0.6
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "dark server rack with blue status lights",
+        "caption": "tall black server racks blinking softly with tiny emerald status indicators",
         "bbox": [
-          0.08,
-          0.04,
-          0.88,
+          0.21,
+          0.01,
+          0.64,
           0.28
         ]
       },
       {
-        "caption": "wooden bookshelves and binders in background",
+        "caption": "an open illustrated avian encyclopedia showing crisp nocturnal owl plates",
         "bbox": [
-          0.06,
-          0.68,
-          0.78,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth matte concrete research flooring traced faintly by cool LED glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

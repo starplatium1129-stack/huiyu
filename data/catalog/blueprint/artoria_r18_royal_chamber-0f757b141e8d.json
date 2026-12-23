@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_r18_royal_chamber",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 140,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "artoria_r18_royal_chamber",
     "title": "阿尔托莉雅 · 壁炉旁的古典沙龙",
@@ -15,9 +15,9 @@
     "action": "优雅斜倚在墨绿色天鹅绒贵妃榻上，单手轻支侧颊，目光沉静悠远地停留在跳动的石砌壁炉火光中。",
     "timeOfDay": "夜晚",
     "lighting": "噼啪燃烧的石砌壁炉洒下浓烈琥珀火光，与窗外清冷幽蓝夜色形成极富油画感的明暗对比。",
-    "camera": "斜侧低位古典电影感构图，借由前景烛台与雕花扶手展现庄重静谧氛围。",
+    "camera": "竖幅古典人像构图，略偏右侧的斜拍视角，以壁炉暖光勾勒天鹅绒纹理与石砌拱窗层次。",
     "mood": "从容、庄严、温暖、夜色沙龙",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -40,34 +40,37 @@
       "oil_painting_aesthetic",
       "intimate"
     ],
-    "promptProse": "She reclines gracefully along a deep emerald velvet chaise lounge beside a roaring stone fireplace, propping her temple lightly on one hand while gazing pensively toward the dancing amber flames. A carved mahogany side table, a crystal goblet of dark wine, and a multi-branched brass candelabrum stand near the foreground rug. Rich chamber details include crackling oak logs glowing with white ash, tiny floating hearth embers, and woven tapestry threads catching flickering gold highlights. To the left the grand stone hearth radiates fierce warmth, to the right tall gothic lancet windows show cold indigo night sky, and shadowed vaulted columns retreat quietly into the background. Vibrant firelight oranges battle icy lunar blues across polished stone floors as embers swirl gently upward, framed from a candid low side angle.",
+    "promptProse": "She reclines gracefully upon a deep emerald velvet chaise lounge, resting one cheek lightly against her poised fingertips as her calm, distant gaze lingers off-camera toward the flickering hearth flames. Across the upper frame, a grand carved stone mantel with gilded classical moldings glows softly beneath warm evening candlelight. Along the left side, a tall arched fireplace crackles brightly with amber flames above stacked split oak firewood resting neatly beside the wrought-iron grate. Across the lower floor, a patterned burgundy wool rug anchors the dark flagstone chamber beneath heavy velvet shadows. Rich crackling hearth warmth contrasts dramatically with cool midnight stone shadows, framed from a candid oblique vertical angle with shallow depth of field.",
     "promptTokens": [
-      "reclining on chaise",
-      "resting head on hand",
+      "1girl",
+      "solo",
+      "reclining",
+      "resting cheek",
+      "looking sideways",
       "off-camera gaze",
-      "watching fireplace flames",
-      "royal stone chamber",
-      "emerald velvet chaise",
-      "roaring stone fireplace",
-      "crackling oak logs",
-      "floating embers",
-      "mahogany side table",
-      "crystal wine goblet",
-      "brass candelabrum",
-      "woven wall tapestry",
-      "gothic lancet windows",
-      "vaulted stone columns",
-      "polished stone floor",
-      "rich amber firelight",
-      "cold indigo moonlight",
-      "dramatic chiaroscuro",
-      "regal serene poise",
-      "painterly royal atmosphere",
-      "candid low angle",
-      "warm hearth glow",
+      "velvet chaise lounge",
+      "emerald velvet",
+      "classical salon",
+      "night",
+      "stone mantel",
+      "gilded molding",
+      "arched fireplace",
+      "amber flames",
+      "oak firewood",
+      "iron grate",
+      "burgundy wool rug",
+      "flagstone floor",
+      "crackling firelight",
+      "cool stone shadows",
+      "oblique angle",
+      "candid realism",
+      "portrait framing",
+      "rich textures",
       "shallow depth of field",
-      "fantasy castle interior",
-      "timeless stillness"
+      "cinematic mood",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -76,39 +79,48 @@
     ],
     "nsfwProse": "",
     "outfitId": "unclothed",
-    "animaCaption": "She reclines on an emerald velvet chaise by a roaring stone fireplace, resting her temple on one hand while watching flickering flames. A mahogany side table, crystal wine goblet, and brass candelabrum stand in the foreground. Glowing oak logs, tiny hearth embers, and woven tapestry shimmer richly. The grand hearth warms the left, gothic windows show night sky right, and vaulted columns recede behind. Amber firelight contrasts sharply with indigo night in a candid low angle.",
+    "animaCaption": "In a regal vertical portrait, she reclines elegantly along an emerald velvet chaise lounge, one hand lightly supporting her cheek while her tranquil gaze stays fixed off-camera on the dancing fire. A carved stone mantel accented with gilded moldings crowns the upper chamber in soft warm glow. On the left, an arched stone hearth blazes brightly above stacked oak firewood tucked neatly beside an iron grate. A rich burgundy wool rug spreads over dark flagstones along the bottom edge, pairing blazing amber firelight against cool shadowy stone walls with a candid oblique angle and shallow depth of field.",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.88,
-      0.72
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "roaring stone fireplace glowing with oak logs and embers on left",
+        "caption": "carved stone fireplace mantel draped with warm gilded moldings",
         "bbox": [
-          0.14,
-          0.04,
-          0.84,
-          0.32
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "mahogany side table with crystal goblet and brass candelabrum",
+        "caption": "tall arched stone hearth framing flickering amber flames",
         "bbox": [
-          0.56,
-          0.68,
-          0.92,
-          0.94
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "tall gothic lancet window revealing cold indigo night sky on right",
+        "caption": "stacked split oak firewood neatly arranged beside iron grate",
         "bbox": [
-          0.06,
-          0.72,
-          0.5,
-          0.96
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "patterned burgundy wool rug spreading across dark stone floor",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

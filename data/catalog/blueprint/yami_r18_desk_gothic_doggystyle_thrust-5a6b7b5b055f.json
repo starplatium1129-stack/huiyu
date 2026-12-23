@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_desk_gothic_doggystyle_thrust",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1230,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "侧身蜷坐在窗前软垫上，双手轻轻环抱膝头，微仰下巴将视线静静投向窗外高悬的银月，发梢随夜风轻拂。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "斜侧俯拍的电影感构图，以雕花窗框与飘动薄帘作为前景遮挡",
+    "camera": "竖屏居中月光低光抓拍，银月冷辉勾勒哥特窗棂与安静侧颜",
     "category": "深层欢愉",
     "characterId": "golden_darkness",
     "coverageTags": [
@@ -25,38 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gothic_dress",
-    "promptProse": "She curls sideways atop a thick floor cushion beside a tall arched bedroom window, arms folded lightly near her knees as she looks out past the glass toward the silver moon. Core foreground and midground props include a carved dark wood bedpost, a low antique side table supporting a brass candlestick, and a heavy velvet bolster pillow. Everyday clutter rests nearby with a closed leather-bound book, a small porcelain saucer holding a pocket watch, and a pair of scattered bookmarks. On the left, tall mullioned panes open to misty night rooftops; on the right, dark paneled walls frame a tall full-length mirror receding into shadowed room depth. Cool silvery moonlight slashes across deep charcoal shadows and a warm flickering candle glow as sheer window drapes billow faintly, captured in a candid angled side view.",
+    "promptProse": "She curls sideways gracefully across a cushioned window bench with arms wrapped softly around her knees, tilting her chin slightly upward as her quiet gaze rests silently upon the bright silver moon outside. Towering overhead, tall arched gothic mullions frame crisp midnight indigo sky shining cleanly through frosted glass panes. Rich dark stone walls soften silently into velvety nocturnal shadows on both sides. Along the lower edge, dark plush upholstery meets pale fluttering curtain folds gleaming subtly with pale lunar silver. Luminous cool moonlight contrasts starkly against deep obsidian bedroom shadows in a serene vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "curled on floor cushion",
-      "leaning near bedpost",
-      "looking out window",
-      "off-camera gaze",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
       "gothic bedroom",
-      "tall arched window",
-      "silver moonlight",
-      "carved dark wood",
-      "antique side table",
-      "brass candlestick",
-      "warm candle flame",
-      "velvet bolster pillow",
-      "leather-bound book",
-      "pocket watch",
-      "porcelain saucer",
-      "scattered bookmarks",
-      "mullioned window panes",
-      "misty night rooftops",
-      "paneled walls",
-      "floor mirror",
-      "cool blue highlights",
-      "deep charcoal shadows",
-      "billowing window drapes",
-      "candid angled shot",
-      "cinematic composition",
+      "moonlit night",
+      "arched window",
+      "full moon",
+      "indigo sky",
+      "window bench",
+      "velvet cushion",
+      "sheer curtain",
+      "stone wall",
+      "night breeze",
+      "curled sitting",
+      "hugging knees",
+      "looking up",
+      "serene gaze",
+      "cool silver moonlight",
+      "obsidian shadow",
       "shallow depth of field",
-      "serene mysterious mood",
-      "moonlit quiet atmosphere"
+      "quiet elegance",
+      "soft shimmer",
+      "candid framing",
+      "gothic arch",
+      "midnight calm",
+      "peaceful solitude",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "side_view",
@@ -72,39 +74,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "金色暗影 · 月下窗畔的静谧蜷坐",
-    "animaCaption": "She curls sideways on a thick floor cushion beside a tall arched window, resting her arms near her knees while gazing out toward the night moon. A carved dark bedpost, an antique side table with a brass candlestick, and a velvet bolster pillow anchor the foreground. A leather-bound book, a porcelain saucer with a pocket watch, and scattered bookmarks rest beside her. Tall mullioned windows reveal misty rooftops on the left, while dark wood paneling and a mirror fade into the right background. Silver moonlight contrasts faint amber candlelight as drapes drift softly in a candid angled frame.",
+    "animaCaption": "She sits curled quietly sideways on a padded bench beneath a tall gothic bedroom window late at night, hugging her knees gently while tilting her chin toward the glowing silver moon outside. Arched dark mullions frame deep indigo sky cleanly overhead. Velvet window cushions and pale drifting curtain edges ground the lower margin cleanly. Cool lunar brilliance offsets velvety dark chamber shadows inside this serene midnight bedroom sanctuary in a poised vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.88,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall arched mullioned window with billowing sheer drapes",
+        "caption": "tall arched gothic window framing luminous silver full moon",
         "bbox": [
-          0.08,
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark carved wooden window bench draped in velvet cushion",
+        "bbox": [
+          0.83,
           0.03,
-          0.72,
-          0.28
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "antique side table holding a glowing brass candlestick and book",
+        "caption": "pale translucent curtain drifting softly in cool midnight wind",
         "bbox": [
-          0.54,
-          0.68,
-          0.86,
-          0.92
-        ]
-      },
-      {
-        "caption": "carved dark wood bedpost rising near the right edge",
-        "bbox": [
-          0.12,
-          0.76,
-          0.56,
-          0.88
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

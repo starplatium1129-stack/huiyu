@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_dream_chapel_bridal_approach",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2524,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "rose_dream_chapel_bridal_approach",
     "characterId": "rose_oriana",
@@ -13,79 +13,92 @@
     "category": "心海幻境",
     "description": "阳光洒满的高耸圣堂中殿里，她温柔地坐在长椅末端，双手轻捧洁白玫瑰花束，低眉凝视花瓣上流动的彩色光影。",
     "recommendedSize": "1024x1536",
-    "location": "拥有高耸拱顶与绚丽彩绘玻璃窗的宏伟圣堂",
-    "action": "端坐在雕刻木长椅边缘，双手轻护着洁白玫瑰捧花，微垂眼眸陶醉地注视花瓣",
+    "location": "高耸拱顶与绚丽彩绘玻璃窗环绕的宏伟圣堂",
+    "action": "端坐在雕刻木长椅边缘，双手稳稳捧持搁于腿侧的白玫瑰花束，微垂眼眸静静凝视层叠花朵",
     "timeOfDay": "afternoon",
     "lighting": "绚丽彩绘玻璃将午后阳光滤成红蓝金三色光柱，洒满大理石过道",
-    "camera": "略低角度的竖构图广角抓拍，凸显穹顶高度与恢宏彩色光柱",
+    "camera": "竖幅平视偏低构图，浅景深凸显人物与花朵质感，彩窗冷蓝柔光与烛火暖辉交织",
     "mood": "圣洁、浪漫且宛如梦境般温柔璀璨的圣堂午后",
-    "promptProse": "Sitting gracefully near the end of a polished walnut cathedral pew, she looks down with a serene smile at a lush bouquet of white roses cradled gently in both hands. Carved Gothic stonework and gleaming brass candle stands rise quietly along the grand nave aisle beside her. Subtle chapel details include scattered loose white petals on the flagstones, a leather-bound hymnal tucked into the pew rack, and a small satin ribbon resting neatly beside her wrist. To the left, soaring lancet stained-glass windows cast brilliant ruby and sapphire beams across the marble floor, while to the right towering ribbed pillars arch upward toward the sunlit vaulted ceiling. Shimmering multicolored light illuminates drifting dust motes and soft petal edges, captured in a vertical low-angle three-quarter candid wide shot with sweeping depth of field.",
+    "promptProse": "She sits poised along the carved edge of a polished wooden pew, cradling a heavy white bloom bouquet firmly supported across both palms against her lap while tilting her gaze downward toward the layered ivory petals. High above, towering pointed vault ribs frame tall stained glass lancet panes glowing softly in twilight indigo and pale amber. Massive carved ashlar nave piers line the far left and right edges, streaked with quiet colored reflections from the clerestory. Down along the foreground margin, a worn stone aisle runner trimmed with scattered soft petals stretches cleanly across the floor. Cool sapphire window glow meets warm flickering candlelight along the wood grain in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "grand cathedral",
-      "stained glass",
-      "vaulted ceiling",
+      "1girl",
+      "solo",
+      "seated",
       "wooden pew",
-      "sitting",
+      "white bloom bouquet",
       "looking down",
-      "white roses bouquet",
-      "gothic stonework",
-      "brass candle stands",
-      "marble floor",
-      "fallen petals",
-      "leather hymnal",
-      "satin ribbon",
-      "stone pillars",
-      "sunbeams",
-      "ruby light",
-      "sapphire light",
-      "dust motes",
-      "afternoon sunlight",
-      "sacred atmosphere",
-      "vertical framing",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "dreamy mood"
+      "serene expression",
+      "cathedral interior",
+      "ribbed vault",
+      "stained glass",
+      "stone nave",
+      "carved pillars",
+      "aisle floor",
+      "scattered petals",
+      "warm candlelight",
+      "cool blue light",
+      "soft bokeh",
+      "tranquil atmosphere",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "polished wood",
+      "detailed stone",
+      "glass reflections",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful mood",
+      "soft shadows"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting gracefully near the end of a polished cathedral pew, she looks down softly at a bouquet of white roses cradled in both hands. Carved Gothic stonework and brass candle stands line the grand aisle beside her. Loose white petals, a leather hymnal, and a small ribbon rest along the pew. Soaring stained-glass windows cast ruby and sapphire light across the marble on the left, while towering stone pillars curve upward on the right. Multicolored sunbeams glow through drifting dust motes, framed in a vertical low-angle candid wide shot.",
+    "animaCaption": "She sits delicately on the front edge of an ornate wooden sanctuary pew, both hands cradling a lush white bloom bouquet anchored in her lap as she looks downward at the blooms. Overhead, vaulted ribbed ceilings frame luminous stained glass windows in amber and blue hues. Massive stone nave columns rise softly along both margins. A smooth stone aisle dusted with white petals grounds the lower edge. Cool window light blends with warm candle glow in vertical candid framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.36,
-      0.34,
-      0.8,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "bouquet of fresh white roses",
+        "caption": "vaulted stone cathedral ceiling rib",
         "bbox": [
-          0.56,
-          0.4,
-          0.68,
-          0.58
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "soaring lancet stained-glass windows",
+        "caption": "carved gothic limestone pier",
         "bbox": [
-          0.06,
-          0.04,
-          0.54,
-          0.32
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "gleaming brass candle stand along aisle",
+        "caption": "tall weathered nave pillar",
         "bbox": [
-          0.44,
-          0.72,
-          0.84,
-          0.86
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth stone sanctuary aisle",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

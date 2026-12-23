@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_cruise_ship_sunset_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1887,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "honami_cruise_ship_sunset_breeze",
     "characterId": "ichinose_honami",
@@ -79,28 +79,28 @@
       {
         "caption": "white cruise deck railing",
         "bbox": [
-          0.46,
-          0.02,
-          0.94,
-          0.96
+          0.58,
+          0.01,
+          0.97,
+          0.34
         ]
       },
       {
-        "caption": "teak deck floor and wooden lounge chair",
+        "caption": "teak deck floor",
         "bbox": [
-          0.64,
-          0.06,
-          0.98,
-          0.36
+          0.18,
+          0.01,
+          0.56,
+          0.34
         ]
       },
       {
         "caption": "glowing sunset ocean horizon",
         "bbox": [
-          0.12,
-          0,
-          0.56,
-          0.98
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       }
     ]

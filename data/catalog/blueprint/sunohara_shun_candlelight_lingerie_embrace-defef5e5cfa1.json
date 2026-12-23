@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_candlelight_lingerie_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2667,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sunohara_shun_candlelight_lingerie_embrace",
     "characterId": "sunohara_shun",
@@ -66,7 +66,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "twin red candles burning on bronze holders beside a celadon teapot and incense pot",
+        "caption": "twin red candles burning on bronze holders beside a celadon teapot",
         "bbox": [
           0.46,
           0.72,

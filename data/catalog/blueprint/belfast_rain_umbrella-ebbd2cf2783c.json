@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_rain_umbrella",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2072,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "belfast_rain_umbrella",
     "title": "贝尔法斯特 · 港区雨阶静候",
@@ -15,44 +15,43 @@
     "action": "侧坐于石阶旁干燥石墩，单手稳握撑开的深色长柄雨伞向旁侧倾斜，目光投向雨中港区",
     "timeOfDay": "雨天",
     "lighting": "阴雨天冷青漫射光与远方码头暖黄灯柱形成柔和湿润反光",
-    "camera": "略高三四分广角构图，突出湿润石面倒影与雨丝动感",
+    "camera": "竖构图平视略偏，左置人物右留雨幕防波堤延伸纵深",
     "mood": "优雅、守候、微凉湿润",
-    "promptProse": "Belfast sits poised on a dry granite bollard beside the rain-slick port steps, angling an open dark umbrella smoothly over the empty stone beside her while looking out toward the misty harbor water. A folded linen cloth, a slender silver pocket watch tucked beside a damp brass lantern, and glossy puddles reflecting iron chains rest near her feet. Clinging wet leaves flatten along the lower stair riser, dark water streaks seep down the mossy seawall, and a single coiled mooring rope lies heavy in the rain. Stout harbor warehouses fade into soft gray drizzle to the left, while glistening bollards and moored launch hulls ripple in the bay on the right. Cool overcast rainlight reflects warm dockside lamp glow as diagonal rain streaks cut across a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Seated sideways atop a sheltered granite bollard beside the wet steps, she grips the polished curved handle of an open dark umbrella tilted smoothly over her shoulder, her thoughtful gaze drifting out across the rainy harbor off-frame. Upper framing shows a brooding slate-gray overcast sky streaked delicately with fine diagonal silver rain threads. Mid-right beyond the breakwater, soft coastal fog wraps around distant anchored hulls and pale glowing harbor beacons. Lower-right, slick dark granite stair risers catch faint cool reflections from overcast sky above shallow puddles. Soft bottom framing displays rain-darkened coastal cobblestone edges; subtle warm dock lantern light balances cool misty rain under shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
       "sitting",
-      "granite bollard",
-      "looking away",
+      "sideways",
+      "granite post",
       "holding umbrella",
-      "open dark umbrella",
-      "rainy day",
-      "wet stone steps",
-      "harbor pier",
-      "glossy puddles",
-      "reflections",
-      "linen cloth",
-      "brass lantern",
-      "wet leaves",
-      "mooring rope",
-      "iron chains",
-      "mossy seawall",
-      "harbor warehouse",
-      "moored boats",
-      "misty bay",
-      "overcast sky",
-      "diagonal rain streaks",
-      "cool blue light",
-      "warm lamp reflection",
+      "dark umbrella",
+      "rain",
+      "harbor",
+      "breakwater",
+      "looking away",
+      "coastal fog",
+      "overcast",
+      "slate sky",
+      "wet stone",
+      "granite steps",
+      "cobblestone",
+      "raindrops",
+      "cool mist",
+      "warm lantern",
+      "quiet mood",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
       "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "atmospheric"
     ],
-    "animaCaption": "Belfast sits on a dry granite bollard by wet port steps, angling a dark umbrella while looking out across the misty harbor. A folded linen cloth and a damp brass lantern sit beside glossy puddles near her feet. Wet leaves stick to stair edges beside mossy seawall streaks and a coiled mooring rope. Harbor warehouses fade into gray rain to the left, while moored hulls ripple along the bay on the right. Cool rainlight meets warm dock lamp reflections in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Seated calmly on a sheltered granite post beside rainy steps, she holds an open dark umbrella angled steadily overhead. Her serene eyes look out toward the mist-wrapped harbor breakwater rather than toward the front. Above her hangs a muted slate-gray sky laced with delicate diagonal streaks of coastal rain. To her right fade misty harbor lights and wet granite stairs above glistening cobblestone edges at the bottom. Warm amber dockside glow contrasts gently with cool rainy blues in a poised vertical frame with shallow depth of field.",
     "characterId": "belfast_azur",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -60,37 +59,46 @@
     "mature": false,
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.89,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open dark long-handled umbrella tilted gently over empty space",
+        "caption": "slate-gray overcast sky laced with fine diagonal silver rain",
         "bbox": [
-          0.06,
-          0.14,
-          0.44,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "coiled heavy mooring rope on wet granite steps",
+        "caption": "foggy harbor breakwater beacon glowing softly through coastal mist",
         "bbox": [
-          0.7,
-          0.68,
-          0.94,
-          0.94
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "damp brass lantern reflecting glow inside glossy puddle",
+        "caption": "wet dark granite stair step glistening with thin rainwater sheen",
         "bbox": [
-          0.68,
-          0.08,
-          0.9,
-          0.26
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-darkened coastal cobblestone path pooling shallow silver reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

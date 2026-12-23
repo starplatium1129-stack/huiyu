@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_moon_book",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3015,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "blemishine_arknights_moon_book",
     "characterId": "blemishine_arknights",
@@ -16,7 +16,7 @@
     "action": "伏坐在木桌前翻开厚重的天文图鉴，指尖沿着月相插图轻滑",
     "timeOfDay": "夜晚",
     "lighting": "阅读灯暖光",
-    "camera": "three-quarter high angle framing open atlas and arched window",
+    "camera": "竖构图平视略俯，右置人物左留窗外月色与石拱",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -27,41 +27,41 @@
       "night",
       "medium shot"
     ],
-    "promptProse": "Within a quiet stone-walled library at night, she leans forward seated at a broad oak table to turn the heavy pages of an open lunar atlas. Her fingertip traces ink-drawn crescent diagrams beneath the focused pool of a brass banker lamp, her eyes wholly immersed in the faded script. Tall mahogany shelves packed with leather-bound tomes rise into dim shadow behind her while a Gothic arched window reveals a pale full moon. A ceramic teacup, brass magnifying glass, and rolled parchment notes rest beside the spread book spine. Silvery moonlight mixes gently with amber lamplight across aged paper fibers and carved wood molding.",
-    "animaCaption": "Inside a quiet stone library at night, she sits leaned over a broad oak table studying a heavy open astronomy atlas. Her eyes follow delicate lunar phase diagrams while her fingers steady the thick parchment page. A brass desk lamp pours amber glow over the book spine, magnifying glass, and cooling teacup. Through the tall arched window behind her, silver moonlight drifts down from a bright night sky. Rows of towering dark bookshelves fade into calm shadows, blending scholarly warmth with cool lunar light.",
+    "promptProse": "Seated leaned gently over the smooth timber reading table, she steadies a thick open astronomy atlas with one palm and traces a delicate fingertip across a crescent moon illustration, her bright gaze focused downward on the page. Upper framing shows a recessed arched masonry window draped softly with pale moonlight streaming over high ceiling stones. Mid-left beyond the leaded diamond panes, a luminous waxing moon hovers brightly inside a deep indigo night sky. Lower-left, a polished brass celestial globe sits securely on a turned walnut tripod stand atop the window ledge. Along the bottom, warm beeswax candlelight pools across oak grain and cream margins; amber warmth contrasts with cool silver moonlight under shallow depth of field.",
+    "animaCaption": "Seated gently at a stone library reading table, she traces a fingertip carefully across an open moon-phase atlas. Her curious gaze stays lowered on the illustrated astronomical pages lit beside her resting arm. High above rises an arched stone window recess bathed quietly in pale silver midnight light. To her left shine a waxing moon through leaded glass and a brass globe above candlelit oak table grain below. Warm amber candlelight contrasts delicately against cool blue moonlight in a serene vertical composition with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "reading",
+      "astronomy book",
+      "tracing page",
+      "looking down",
+      "focused",
       "stone library",
-      "night interior",
-      "broad oak table",
-      "seated leaning forward",
-      "open lunar atlas",
-      "moon phase diagram",
-      "aged parchment pages",
-      "brass desk lamp",
-      "warm amber pool",
-      "magnifying glass",
-      "ceramic teacup",
-      "rolled notes",
-      "mahogany bookshelves",
-      "leather-bound books",
-      "arched gothic window",
-      "pale full moon",
-      "silvery moonlight",
-      "mixed warm cool light",
-      "off-camera gaze",
-      "focused reading",
-      "three-quarter high angle",
-      "quiet scholarly mood",
-      "carved wood molding",
-      "paper grain detail",
-      "soft vignette shadows",
-      "fantasy study room",
-      "calm silence",
-      "detailed background",
-      "solo scene"
+      "window desk",
+      "night",
+      "moonlight",
+      "arched window",
+      "waxing moon",
+      "brass globe",
+      "oak table",
+      "candlelight",
+      "warm amber",
+      "cool blue",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "scholarly",
+      "peaceful"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -69,37 +69,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "open astronomy atlas",
+        "caption": "arched masonry library window frame bathed in pale silver moonlight",
         "bbox": [
-          0.62,
-          0.34,
-          0.9,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass desk lamp",
+        "caption": "luminous waxing moon glowing behind diamond leaded glass panes",
         "bbox": [
-          0.38,
-          0.14,
-          0.72,
-          0.32
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "arched moonlit window",
+        "caption": "polished brass celestial globe mounted on a dark walnut tripod",
         "bbox": [
-          0.1,
-          0.68,
-          0.62,
-          0.94
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-worn oak table plank warmed by golden beeswax candlelight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

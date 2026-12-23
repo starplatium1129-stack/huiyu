@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_cinderella_nikke_mirror_rinse_mark",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3935,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_cinderella_nikke_mirror_rinse_mark",
     "characterId": "cinderella_nikke",
@@ -80,28 +80,28 @@
       {
         "caption": "ornate hand mirror",
         "bbox": [
-          0.46,
-          0.44,
-          0.66,
-          0.6
+          0.2,
+          0.64,
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "slender wooden table",
         "bbox": [
-          0.64,
-          0.16,
-          0.94,
-          0.78
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "tall casement window",
         "bbox": [
-          0.08,
-          0.68,
-          0.68,
-          0.96
+          0.6,
+          0.64,
+          0.97,
+          0.99
         ]
       }
     ]

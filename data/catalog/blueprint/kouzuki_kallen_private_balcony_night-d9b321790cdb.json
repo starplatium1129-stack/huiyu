@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_private_balcony_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1990,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kouzuki_kallen_private_balcony_night",
     "characterId": "kouzuki_kallen",
@@ -12,78 +12,92 @@
     "outfitId": "silk_camisole_nightwear",
     "category": "私密温存",
     "description": "万家灯火流淌于脚下的高层公寓露台，她安静斜倚着金属扶手，侧头望向灯火璀璨的都市夜景与温柔夜色。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "万家灯火尽收眼底的高楼公寓露台",
-    "action": "安静斜倚露台金属扶手，侧目望向都市万家灯火享受清凉夜风",
+    "action": "安静斜倚露台金属扶手，侧目望向都市万家灯火享受清凉夜风。",
     "timeOfDay": "night",
     "lighting": "室内暖黄门廊灯光与下方蔚蓝霓虹灯海形成冷暖呼应",
-    "camera": "略低斜侧广角，突显夜空与城市灯海层次",
+    "camera": "略低斜侧竖屏构图，突显夜空与城市灯海层次。",
     "mood": "柔和坦诚",
-    "promptProse": "She leans softly against the sleek iron railing of a quiet high-rise apartment balcony at night, looking away toward the glittering city horizon stretching endlessly beneath clear dark skies. On a narrow metal cafe table beside her sit two half-filled glass cups catching faint amber glow, a folded soft blanket draped across a chair back, and a tiny terracotta herb pot. Realistic evening details include light condensation streaks across the dark railing top, tiny fallen balcony leaf crumbs near the floor drain, and warm hallway glow spilling past a sliding glass door. Potted lavender planters line the left balcony corner, while twinkling skyscrapers and curving glowing expressways span the right background. Cozy golden doorway light contrasts against cool indigo city illumination as night breeze drifts steadily past, framed in a slightly low three-quarter candid wide shot with dreamy bokeh.",
+    "promptProse": "She leans comfortably sideways against the cool metal terrace railing, letting the evening breeze brush her face while gazing quietly off toward the shimmering skyline lights. High overhead, a vast indigo night sky arches calmly over faint wispy clouds tinted by distant urban haze. Across the middle right distance, illuminated skyscrapers sparkle like dense clusters of warm gold and pale cyan dots. Below along the right edge, sleek dark metal bars trace the concrete balcony deck bathed in soft shadow. Cool night air tones balance glowing distant city amber in a slightly low vertical candid framing with creamy shallow depth of field.",
     "promptTokens": [
-      "leaning against rail",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "rooftop",
+      "balcony",
+      "night",
+      "city lights",
+      "skyline",
+      "leaning on railing",
       "looking away",
-      "high-rise balcony",
-      "iron railing",
-      "metal cafe table",
-      "glass cups",
-      "folded soft blanket",
-      "terracotta herb pot",
-      "potted lavender",
-      "sliding glass door",
-      "floor drain",
-      "fallen leaves",
-      "glittering skyscrapers",
-      "expressway light trails",
-      "clear night sky",
       "night breeze",
-      "warm doorway glow",
-      "cool indigo city light",
-      "color contrast",
+      "calm",
+      "solitude",
+      "indigo sky",
+      "distant skyscrapers",
       "bokeh lights",
-      "slightly low three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet calm mood",
-      "photo background"
+      "metal railing",
+      "concrete terrace",
+      "warm bokeh",
+      "cool air",
+      "urban night",
+      "peaceful",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "evening",
+      "cityscape"
     ],
-    "animaCaption": "She leans against the iron railing of a quiet high-rise balcony at night, looking away over city lights. Two glass cups on a cafe table, a folded soft blanket, and a terracotta pot rest in the foreground. Damp railing highlights, tiny fallen leaves near a drain, and glowing glass doors add realism. Potted lavender lines the left edge, while glittering skyscrapers and expressways fill the right background. Warm doorway glow meets cool indigo city light in a slightly low three-quarter candid wide shot.",
+    "animaCaption": "She leans calmly against a metal balcony railing high above the city, gazing sideways across shimmering night skyscrapers in the cool breeze. Overhead, a vast indigo night sky stretches above hazy cloud rims. To the right, distant glittering office towers descend toward the sleek railing and concrete terrace deck below. Cool midnight air contrasts with warm city bokeh in a low vertical candid angle with shallow depth of field. Distant city lights melt into soft golden orbs behind the railing, framing the tranquil height of the terrace.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "negativeTokens": [],
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.86,
-      0.58
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a narrow metal cafe table holding two glass cups",
+        "caption": "vast indigo night sky fading above glowing skyline",
         "bbox": [
-          0.58,
-          0.12,
-          0.88,
-          0.34
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "potted lavender planters glowing beside the left glass door",
+        "caption": "distant illuminated skyscrapers twinkling across dark horizon",
         "bbox": [
-          0.22,
-          0.02,
-          0.62,
-          0.24
-        ]
-      },
-      {
-        "caption": "glittering city skyscrapers and highway lights in the night",
-        "bbox": [
-          0.1,
-          0.54,
+          0.21,
           0.72,
-          0.98
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "sleek dark metal balcony guardrail catching bokeh glints",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "textured concrete terrace deck brushed by night breeze",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

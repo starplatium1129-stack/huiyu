@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_r18_desk_tail_grab_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1241,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧坐在靠窗木质长凳上轻轻抱膝，敏感的长尾自然垂晃，望着玻璃窗外晚霞浅笑",
     "adult": true,
@@ -92,28 +92,28 @@
       {
         "caption": "polished wooden bench illuminated by golden sunset stripes",
         "bbox": [
-          0.6,
-          0.08,
-          0.94,
-          0.92
+          0.61,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "rows of brushed metal lockers catching rosy reflections",
         "bbox": [
-          0.06,
-          0.02,
-          0.78,
-          0.3
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       },
       {
         "caption": "high transom window revealing coral sunset clouds",
         "bbox": [
-          0.04,
-          0.58,
-          0.36,
-          0.96
+          0.22,
+          0.68,
+          0.59,
+          0.99
         ]
       }
     ]

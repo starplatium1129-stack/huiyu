@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kotori_commander_bridge_sunset_command",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2779,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kotori_commander_bridge_sunset_command",
     "characterId": "kotori_itsuka",
     "outfitId": "fraxinus_commander_military_uniform",
-    "title": "五河琴里 · 战舰舰桥落日红光的司令官威严",
+    "title": "五河琴里 · 战舰舰桥的落日余晖",
     "category": "Date A Live",
     "description": "空中战舰佛拉克西纳斯指挥舰桥，琴里扎着标志性黑色发带，身披鲜红军官大衣，坐在高耸舰长席上嘴衔珍宝珠棒棒糖，目光如炬俯瞰云海战场。",
-    "recommendedSize": "832x1216",
-    "location": "空中战舰舰桥指挥席",
-    "action": "翘起双腿坐在高大指挥椅上，单手支颌，黑发带随风微扬，神态冷峻果决，嘴边咬着棒棒糖塑料棍",
+    "recommendedSize": "1536x960",
+    "location": "空中战舰全景玻璃舰桥指挥席",
+    "action": "从容坐在高背金属指挥椅上双腿轻叠，单手支颌倚住扶手，另一手轻搭椅沿，神态果决凝望窗外燃尽的夕阳云海。",
     "timeOfDay": "日落黄昏",
     "lighting": "主屏幕与落日红霞将整个科技舰桥染成火红与幽蓝的对比色",
-    "camera": "低角度仰拍，突出司令官模式下的强大气场与娇小反差",
+    "camera": "宽幅侧景戏剧构图，落日暖红光瀑与舰桥冷蓝仪表微光强烈对比，浅景深虚化。",
     "mood": "威严帅气，指挥若定",
-    "promptProse": "Kotori Itsuka commands the bridge of the aerial battleship Fraxinus, seated regally within her towering captain's chair as the sunset blazes through panoramic cockpit glass. Draped in her crisp white military commander coat over a red uniform, she ties her fiery red twin-tails with stern black ribbons. Resting her chin upon a fist while biting thoughtfully on a Chupa Chups lollipop, her ruby eyes exude sharp tactical intellect.",
+    "promptProse": "She sits composedly in the elevated dark leather command chair with crossed legs, propping her chin thoughtfully on one hand braced against the steel armrest while gazing firmly toward blazing sunset clouds outside. Sweeping panoramic bridge glass frames soaring crimson cloud banks illuminated high above glowing horizon mist. Below the wide console terrace, sleek metallic railings and curved tactical tables glint softly with cool cyan indicator lights. Shadowed titanium support ribs arch across the vast quiet deck high above the sleeping world. Warm fiery sunset glare contrasts icy cyan console luminescence in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "military uniform",
-      "white commander coat",
-      "red epaulets",
-      "black hair ribbons",
-      "sitting in captain chair",
-      "chin on hand",
-      "lollipop in mouth",
       "airship bridge",
-      "sunset sky",
-      "glowing control panels",
-      "authoritative gaze"
+      "command chair",
+      "panoramic glass",
+      "seated pose",
+      "crossed legs",
+      "chin on hand",
+      "armrest support",
+      "off-camera gaze",
+      "looking outside",
+      "resolute expression",
+      "sunset clouds",
+      "crimson horizon",
+      "steel railing",
+      "titanium beams",
+      "cyan console",
+      "sci-fi interior",
+      "warm cool contrast",
+      "fiery dusk",
+      "cool blue glow",
+      "vast sky",
+      "dramatic lighting",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "elevated deck",
+      "metallic sheen",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "From the elevated captain's seat of the airship bridge, Commander Kotori twirls her lollipop with cool, authoritative resolve.",
+    "animaCaption": "She perches decisively inside a towering metallic command seat, resting her chin against one braced hand while watching radiant crimson sunset clouds roll across expansive panoramic glass. Sleek angled railings and curved deck consoles shimmer quietly with cool blue micro-indicators below. Vaulted titanium structural beams frame the dramatic twilight horizon in dramatic sweeping atmospheric depth. Warm amber dusk flames balance crisp cyan cockpit shadows inside a calm candid wide frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing translucent blue tactical console display resting along the rail",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a cylindrical brushed steel intercom module mounted on the side armrest",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a blazing crimson cloud stratum sweeping across the high twilight sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

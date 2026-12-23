@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_07",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 105,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_07",
     "title": "鸢一折纸 · 晨曦窗前的长发梳理",
@@ -16,7 +16,7 @@
     "action": "坐在圆凳上执木梳轻轻梳理长发，目光偏向晨光洒落的窗帘方向",
     "timeOfDay": "日间",
     "lighting": "低角度日出金光穿过薄纱窗帘，在墙面与地板上投下温暖柔影",
-    "camera": "略微抬高的四分之三角度广角构图，兼顾镜前细节与窗外晨曦",
+    "camera": "竖屏略高斜拍抓拍，镜前木梳与晨光窗帘构成通透纵深",
     "mood": "温柔、清新、带有一点新鲜感",
     "sceneTags": [
       "morning_room",
@@ -30,40 +30,42 @@
       "curiosity",
       "afternoon_light"
     ],
-    "promptProse": "She sits gracefully on a round cushioned stool beside a sunlit bedroom vanity, looking out the window to the side as she glides a smooth wooden comb gently through her hair. An oval brass-framed mirror sits beside a ceramic trinket dish and a clear glass vase holding a single white lily. Stray bobby pins, a coiled silk hair ribbon, and a half-opened cream jar dot the polished tabletop. White sheer curtains billow softly on the left window while a neatly made bed and framed minimalist prints stretch along the far right wall. Warm sunrise rays illuminate drifting dust motes and soft wall shadows in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
+    "promptProse": "She sits poised atop the round wooden stool, guiding a smooth carved wooden brush calmly through long silky strands while looking quietly off toward sunlit morning curtains. Overhead, soft cream drywall meets delicate floating ceiling shadows bathed softly in clear pale dawn sunshine. Along the right edge, airy sheer white drapes flutter faintly beside bright apartment glass overlooking pale distant city rooftops. Below her resting knees, smooth pale oak floorboards glow softly in golden sunrise rectangles beside a compact wooden tray holding hairpins. Crisp golden morning sun balances cool quiet apartment shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "sitting on stool",
-      "looking out window",
-      "wooden comb",
+      "solo",
+      "vertical composition",
+      "apartment",
+      "bedroom",
+      "morning",
+      "sunrise",
+      "sitting",
+      "wooden stool",
       "combing hair",
-      "vanity table",
-      "oval mirror",
-      "trinket dish",
-      "glass vase",
-      "white lily",
-      "bobby pins",
-      "hair ribbon",
-      "cream jar",
+      "wooden brush",
+      "long hair",
+      "looking away",
+      "calm expression",
       "sheer curtains",
-      "bedroom interior",
-      "framed prints",
-      "sunrise glow",
-      "golden morning light",
-      "dust motes",
-      "soft shadows",
-      "quiet apartment",
-      "fresh mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "tall window",
+      "distant rooftops",
+      "cream wall",
+      "oak floor",
+      "sunbeams",
+      "wooden tray",
+      "golden dawn",
+      "cool shadow",
+      "serene",
+      "fresh morning",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [
       "extra person in mirror"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,38 +74,47 @@
       "daily"
     ],
     "allowRepeatedSubject": true,
-    "animaCaption": "She sits on a round stool beside a bedroom vanity, looking out the window while gliding a wooden comb through her hair. An oval mirror, a trinket dish, and a glass vase with a white lily sit close by. Stray bobby pins, a hair ribbon, and a small cream jar dot the wood. Sheer curtains billow on the left, while a bed and framed prints fill the right. Warm sunrise catches dust motes in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits upright on a compact wooden stool, running a smooth wooden brush gracefully through her long hair while glancing softly toward sun-drenched morning drapes. Pale cream walls soften under rising dawn light overhead. On the right, translucent white curtains float delicately across bright sunrise glass. Smooth oak planks below capture golden morning rectangles cleanly inside this tranquil vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "an oval brass-framed mirror and white lily vase on the vanity",
+        "caption": "pale cream ceiling edge softened by clear dawn light",
         "bbox": [
-          0.18,
-          0.56,
-          0.66,
-          0.82
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "billowing white sheer curtains glowing with golden sunrise light",
+        "caption": "translucent white curtains fluttering gently across sunrise window",
         "bbox": [
-          0.08,
-          0.02,
-          0.82,
-          0.28
-        ]
-      },
-      {
-        "caption": "framed minimalist prints above a quiet apartment bed",
-        "bbox": [
-          0.16,
-          0.74,
+          0.21,
           0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "bright window ledge catching crisp early golden sunbeams",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth pale oak floorboards glowing inside sunlit rectangles",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

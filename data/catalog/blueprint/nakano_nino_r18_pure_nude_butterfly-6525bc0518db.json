@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_pure_nude_butterfly",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1864,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_nino_r18_pure_nude_butterfly",
     "characterId": "nakano_nino",
@@ -21,36 +21,38 @@
     "timeOfDay": "深夜",
     "mood": "柔和、娇羞、静谧安详且富有电影呼吸感的深夜卧房",
     "lighting": "柔和床头灯暖金微光晕开纯白织物褶皱，窗帘边沿渗入静谧的淡蓝都市夜色",
-    "camera": "略高斜角广角取景，以软枕与台灯前景打造克制而细腻的私密室内层次",
+    "camera": "vertical serene bedroom angle using soft pillow foreground and gentle warm lamp glow",
     "promptTokens": [
-      "reclining on side",
-      "holding blanket edge",
-      "looking to the side",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "reclining",
+      "lying on side",
+      "looking away",
+      "gentle expression",
       "white bedding",
-      "soft blanket",
-      "stacked pillows",
-      "walnut nightstand",
-      "pleated fabric lamp",
-      "glass perfume bottle",
-      "ceramic dish",
-      "folded linen cloth",
-      "hand mirror",
-      "postcard",
-      "sheer window drapes",
-      "indigo streetlight",
-      "wood wall paneling",
-      "upholstered headboard",
       "cotton folds",
+      "sheer curtains",
+      "ceramic lamp",
+      "linen shade",
+      "bedroom",
+      "midnight blue",
       "warm amber glow",
-      "cool blue shadows",
-      "quiet master bedroom",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic softness",
-      "photo background"
+      "honeyed light",
+      "cool slate shadow",
+      "quiet night",
+      "peaceful atmosphere",
+      "soft creases",
+      "plush mattress",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "calm mood",
+      "serene stillness",
+      "delicate light",
+      "cozy room"
     ],
     "sceneTags": [
       "bedroom",
@@ -66,50 +68,50 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She reclines softly on her side atop crisp white sheets and stacked pillows, gathering the corner of a soft blanket gently in her fingers while looking sideways toward the warm bedside lamp. A sleek walnut nightstand occupies the foreground right holding a pleated fabric lamp, a small glass perfume bottle, and a ceramic dish with hairpins resting neatly inside. A folded linen cloth sits near the footboard alongside a slender hand mirror and an unopened postcard resting calmly beside the lamp cord. To the left sheer white window drapes diffuse faint indigo streetlight from the quiet neighborhood, on the right minimalist wood paneling anchors the wall, and a soft upholstered headboard spans the peaceful background. Warm amber lamp glow contrasts gently with cool blue night shadows across layered cotton folds, captured in a slightly elevated three-quarter wide shot with velvety depth of field.",
+    "promptProse": "She reclines gracefully on her side across plush white bedding, gathering a neat corner of soft cotton lightly with her fingertips while glancing softly sideways toward muted lamp glow and window drapery. High above, tall sheer white curtains filter quiet midnight blue haze evenly across the pale upper bedroom wall. Along the bottom left, a small ceramic bedside lamp radiates warm amber light through a clean linen shade. To the lower right, crisp pleated folds of white cotton bedding sweep calmly across the softly lit mattress border. Warm honeyed lamp illumination balances cool slate midnight tones in a calm vertical candid framing with velvety shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She reclines on her side atop crisp white bedding, gently holding the corner of a soft blanket while gazing sideways toward a warm bedside lamp. A walnut nightstand holds a pleated fabric lamp, a glass perfume bottle, and a small ceramic dish with resting hairpins. A folded linen cloth, a slender hand mirror, and an unopened postcard lie neatly near the bedside edge. Sheer drapes glow softly with blue streetlight on the left, wood paneling lines the right, and an upholstered headboard fills the background. Warm amber glow softens cool night shadows across crisp layered sheets, shot from a slightly elevated wide angle.",
+    "animaCaption": "She rests softly on her side atop plump white bed linens, holding a folded cotton corner lightly while turning toward glowing warm lamplight and sheer window drapery. Tall white curtains soften cool midnight blue hues quietly across the upper wall. A glowing ceramic bedside lamp and neatly curved white bedding balance the bottom corners peacefully. Gentle amber warmth meets soft blue shadows in a tranquil vertical composition featuring creamy blurred bedroom depth. Gentle fabric creases hold subtle warm shadows throughout the hushed serene midnight bedroom.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.3,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a pleated fabric lamp and glass perfume bottle on a walnut nightstand",
+        "caption": "tall sheer white window curtains catching muted twilight blue outside",
         "bbox": [
-          0.46,
-          0.7,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "sheer white drapes diffusing soft blue streetlight along the left wall",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.56,
-          0.28
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a slender hand mirror and folded linen cloth near the bottom left edge",
+        "caption": "compact ceramic bedside lamp glowing gently with warm amber shade",
         "bbox": [
-          0.68,
-          0.08,
-          0.9,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft pleated white cotton bedsheet curving calmly across the edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

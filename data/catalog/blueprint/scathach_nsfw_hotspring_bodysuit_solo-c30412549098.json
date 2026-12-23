@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_hotspring_bodysuit_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 252,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "scathach_nsfw_hotspring_bodysuit_solo",
     "title": "斯卡哈 · 紫雾秘汤黑石池畔的静谧夜憩",
@@ -12,10 +12,10 @@
     "characterId": "scathach_fate",
     "description": "深夜幽静的影之国露天温泉池畔，她半倚在被水汽浸润的黑色火山石边缘，指尖轻拨起一缕微凉水花，目光沉静地望向池面翻涌的紫色夜雾。",
     "location": "影之国幽深紫雾环绕的秘汤黑石露天温泉",
-    "action": "半倚在光滑湿润的黑石池畔，单手轻划温暖水面漾开细碎波纹，目光平静地望向远方升腾的夜雾",
+    "action": "半倚在光滑湿润的黑石池畔，单手轻划温暖水面漾开细碎波纹，目光平静地望向远方升腾的夜雾。",
     "timeOfDay": "深夜",
     "lighting": "幽紫夜空微光与池畔赤红石灯笼火光交相辉映，在水汽与暗色礁石间形成瑰丽冷暖反差",
-    "camera": "略低角度的四分之三斜侧广角视角，前景石灯与氤氲白雾塑造出神秘景深",
+    "camera": "略低角度的四分之三斜侧竖屏视角，前景石灯与氤氲白雾塑造出神秘景深。",
     "mood": "冷峻、孤高、充满神秘雾气与古老威仪的深夜秘汤",
     "sceneTags": [
       "hot_spring",
@@ -26,43 +26,46 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She leans back calmly against the damp curved rim of a black basalt hot-spring pool, trailing one hand through the steaming mineral water while looking off to the side across swirling night mist. Smooth volcanic boulders, floating red maple leaves, and a weathered stone lantern glowing faintly amber occupy the foreground and midground. Natural poolside details include a small wooden ladle balanced across a mossy rock, a folded linen cloth set safely on a dry flat slab, and wet dark pebbles gleaming near the waterline. To the left, rugged dark cliffs loom behind dense twisting pines, while the steaming violet-lit pool stretches right toward distant shadowed mountain ridges beneath a faint crescent moon in the background. Warm lantern fire contrasts sharply against cool amethyst mist as water ripples outward from her fingertips, captured in a low-angle three-quarter candid wide shot with atmospheric depth of field.",
+    "promptProse": "She reclines gracefully beside the smooth wet volcanic rock edge of the secluded outdoor spring, trailing one fingertip lightly across warm water ripples while gazing calmly into rising violet mist. High above the mysterious realm, deep indigo twilight clouds merge softly with swirling pale purple haze blanketing silent craggy peaks. Near the lower left edge, slick black basalt boulders glisten cleanly beneath delicate floating wisps of warm steam and rippling shimmer lines. Beside the lower right corner, a weathered carved stone lantern radiates faint amber warmth cutting delicately across cool foggy night air. Soft violet mist contrasts mystically with muted golden lantern light in a low vertical candid perspective with soft shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "leaning on pool rim",
-      "looking across water",
-      "off-camera gaze",
-      "hand trailing in water",
-      "warm water",
-      "black basalt rocks",
-      "outdoor hot spring",
-      "swirling purple mist",
-      "rising dense steam",
-      "stone garden lantern",
-      "floating maple leaves",
-      "wooden water ladle",
-      "folded linen cloth",
-      "wet dark pebbles",
-      "rugged dark cliffs",
-      "twisting pine trees",
-      "distant mountain ridge",
-      "crescent night moon",
-      "amber lantern fire",
-      "cool violet twilight",
-      "rippling water surface",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "mystical atmosphere",
-      "fantasy landscape"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "outdoor onsen",
+      "hot spring",
+      "night",
+      "violet mist",
+      "steam",
+      "volcanic rock",
+      "black stone",
+      "leaning",
+      "touching water",
+      "ripples",
+      "looking away",
+      "serene",
+      "calm",
+      "stone lantern",
+      "amber glow",
+      "twilight sky",
+      "purple fog",
+      "wet surface",
+      "mystical",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "secluded",
+      "tranquil"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -82,40 +85,40 @@
       "wet skin",
       "bare shoulders"
     ],
-    "animaCaption": "She leans against the wet rim of a black basalt hot-spring pool, trailing one hand through steaming water while looking across drifting mist. Volcanic boulders, floating maple leaves, and an amber-lit stone lantern anchor the midground. A wooden ladle, a folded linen cloth on dry stone, and gleaming wet pebbles rest nearby. Dark cliffs and twisting pines rise on the left, while the steaming pool opens right toward distant shadowed ridges under a crescent moon. Warm lantern glow meets cool violet mist as subtle ripples spread, seen in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "She leans peacefully against smooth wet black basalt rocks beside a secluded hot spring pool, trailing her fingertips lightly through warm ripples while gazing out into rising violet fog. Overhead, deep twilight sky fades softly behind swirling purple mountain mist. Below, dark glistening volcanic stones sit opposite a weathered stone lantern glowing faintly amber through steam. Mystical violet haze balances gentle golden lantern light in a low vertical candid angle with shallow depth of field. Rising vapor blurs the craggy horizon, wrapping the quiet spring in serene otherworldly mystery.",
     "adultArtistHint": "",
     "mossCharacterBox": [
-      0.11,
-      0.28,
-      0.87,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "weathered stone lantern glowing amber beside basalt boulders",
+        "caption": "deep twilight sky veiled in swirling violet mountain mist",
         "bbox": [
-          0.28,
-          0.72,
-          0.72,
-          0.94
-        ]
-      },
-      {
-        "caption": "wooden ladle and folded linen cloth on dry stone slab",
-        "bbox": [
-          0.66,
-          0.06,
-          0.9,
-          0.26
-        ]
-      },
-      {
-        "caption": "twisting dark pine tree silhouetted against violet night mist",
-        "bbox": [
+          0.01,
           0.04,
-          0.02,
-          0.62,
-          0.22
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "smooth wet black volcanic rock lining steaming spring edge",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "carved stone garden lantern casting faint pale amber glow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

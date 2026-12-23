@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arcueid_nsfw_white_bed_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1329,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "侧倚于蓬松纯白被褥间，手指轻抚柔软床单边缘，侧眸安静望着墙面投下的树影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "微俯角四分之三广角取景，浅景深凸显羽绒枕质感与纵深帷幔",
+    "camera": "竖构图平视略俯的纯白床榻视角，保留墙面树影与羽绒枕层次，浅景深",
     "category": "私密温存",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -24,36 +24,42 @@
     "negativeTokens": [],
     "nsfwProse": "Unclothed beneath the loosely draped white duvet, her bare shoulders, collarbone, and smooth back gleam softly in the blended candle and moon light.",
     "outfitId": "nsfw_nude",
-    "promptProse": "She leans softly on her side among tumbled feather pillows at the center of the white bed, resting her hand loosely on the sheets while looking sideways toward wavering tree shadows across the wall. A plush quilted blanket folds heavily near her feet beside a small marble side table and a low ceramic lamp. A half-open glass water bottle, a silver hairpin resting on a dish, and crumpled linen folds bring realistic bedtime texture. On the left, pleated cream drapes hang beside a tall arched mirror, while on the right tall balcony doors open to cool moonlit stonework in the quiet background. Pale silver moonlight balances a gentle warm glow from the ceramic lamp as sheer curtains drift lightly, framed from a slightly elevated three-quarter wide view with depth of field.",
+    "promptProse": "She rests lazily on her side amidst fluffy pure white down pillows, tracing the folded edge of soft cotton bedding lightly with one fingertip while gazing quietly toward swaying moonlit branch shadows across the wall. Above her, the smooth matte plaster bedroom wall shimmers with crisp silver silhouettes of swaying leaves cast through an unseen window. Delicate translucent curtains and pale architectural trim flank both vertical edges in quiet hushed monochrome serenity. Along the bottom edge, a softly hollowed white down pillow settles deeply beside a minimalist ceramic bedside lamp perched cleanly on pale wood. Silvery nocturnal moonlight offsets faint creamy lamp warmth in a tender vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning on side",
-      "looking to the side",
-      "off-camera gaze",
-      "feather pillows",
+      "1girl",
+      "solo",
+      "lying on side",
       "white bed",
-      "quilted blanket",
-      "marble side table",
-      "ceramic lamp",
-      "water bottle",
-      "silver hairpin",
-      "ceramic dish",
-      "linen folds",
-      "cream drapes",
-      "arched mirror",
-      "balcony doors",
-      "moonlit stonework",
+      "down pillows",
+      "fingertips on sheet",
+      "serene gaze",
+      "looking away",
+      "off-camera gaze",
+      "moonlit shadows",
+      "master bedroom",
+      "late night",
+      "plaster wall",
       "tree shadows",
+      "branch silhouettes",
+      "sheer curtains",
+      "cotton bedding",
+      "soft folds",
+      "ceramic lamp",
+      "pale wood",
+      "monochrome calm",
       "silver moonlight",
-      "warm lamplight",
-      "lighting contrast",
-      "drifting curtains",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "quiet sanctuary"
+      "soft cream glow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "tender stillness",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -66,7 +72,7 @@
     ],
     "timeOfDay": "深夜",
     "title": "爱尔奎特 · 纯白床榻的月华静倚",
-    "animaCaption": "She leans sideways among feather pillows on the white bed, looking toward wavering tree shadows on the wall. A plush quilted blanket pools near her feet beside a marble table and low ceramic lamp. A water bottle, a silver hairpin in a dish, and linen folds add subtle bedtime clutter. Cream drapes border an arched mirror on the left, while balcony doors frame moonlit stonework in the right background. Silver moonlight balances warm ceramic lamplight as curtains drift in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Reclining lazily on her side among fluffy pure white pillows, she traces the smooth edge of folded cotton bedding. Her calm sideways gaze drifts peacefully off-camera toward silver swaying tree shadows across the wall. Overhead spans a smooth pale plaster wall patterned gently by crisp shifting moonlit branches. Below rest a soft dented down pillow and a minimalist white ceramic lamp resting cleanly on a pale nightstand. Cool silver moonlight contrasts tenderly with soft cream ambient light under shallow depth of field.",
     "nsfwTokens": [
       "nude",
       "bed sheet",
@@ -78,36 +84,36 @@
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.85,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "low ceramic lamp and hairpin dish on marble table",
+        "caption": "smooth plaster bedroom wall painted with crisp swaying silver tree shadows",
         "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "fluffy white down pillow gently hollowed beside trailing smooth bedsheets",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "minimalist white ceramic bedside lamp resting cleanly on a pale wood edge",
+        "bbox": [
+          0.83,
           0.52,
-          0.68,
-          0.84,
-          0.92
-        ]
-      },
-      {
-        "caption": "pleated cream drapes and arched mirror on left",
-        "bbox": [
-          0.08,
-          0.02,
-          0.88,
-          0.22
-        ]
-      },
-      {
-        "caption": "tall balcony doors framing moonlit stonework",
-        "bbox": [
-          0.06,
-          0.68,
-          0.48,
-          0.98
+          0.99,
+          0.97
         ]
       }
     ]

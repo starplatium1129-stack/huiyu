@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_baker_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "archetto_arknights_baker_window",
     "title": "空弦 · 面包店的新品",
@@ -15,79 +15,92 @@
     "action": "斜倚面包店木质窗台，低头端详玻璃后金黄酥脆的面包与价签",
     "timeOfDay": "午后",
     "lighting": "柔和的午后阳光与橱窗内烘烤暖灯交织，玻璃泛起浅淡街道倒影",
-    "camera": "略高角度四分之三宽幅构图，呈现街角与暖色调橱窗层次",
+    "camera": "竖构图平视略偏右的街角橱窗取景，左侧留出面包陈列与窗框层次，浅景深",
     "mood": "明快、温馨且充满麦香生活感",
-    "promptProse": "She leans comfortably against the painted timber frame outside a corner bakery window, looking down carefully at rows of golden crusty loaves arranged across slanted wicker trays. Small chalkboard price tags stand tucked beside braided brioche, flaky croissants, and a glass cloche covering fruit tarts. Everyday sidewalk clutter includes a propped A-frame wooden menu board, a terracotta window box of herbs, and faint flour smudges along the brass door handle. To the left, warm sunlit brick walls continue past a vintage awning; to the right, crisp paving stones angle toward a quiet sunlit street lined with bicycle racks. Warm golden bakery glow contrasts with cool afternoon glass reflections as subtle shadow shifts across the pavement, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She leans lazily sideways against the varnished timber bakery window ledge, fingertips lightly touching the painted frame as she bends closer with an amused smile to inspect golden baked loaves inside. Above her, a painted green wooden fascia catches cheerful dappled shadows cast down from nearby sunlit street trees. Along the left side, a woven wicker basket overflows neatly with flaky golden croissants behind gleaming afternoon window glass. Below, the smooth timber sill meets a pale sunlit gray sidewalk curb patterned cleanly with crisp foliage shadows. Warm buttery bakery radiance contrasts crisply with cool leafy street reflections in a bright vertical candid shot with shallow depth of field.",
     "promptTokens": [
-      "leaning against window",
-      "looking down",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "leaning",
       "bakery window",
-      "painted timber frame",
-      "wicker bread trays",
-      "golden loaves",
+      "fingertips on frame",
+      "amused smile",
+      "looking down",
+      "curious gaze",
+      "golden pastries",
+      "display glass",
+      "street corner",
+      "afternoon",
+      "wooden fascia",
+      "tree shadows",
+      "wicker basket",
       "croissants",
-      "fruit tarts",
-      "glass cloche",
-      "chalkboard tags",
-      "wooden menu board",
-      "terracotta herb box",
-      "brass door handle",
-      "brick wall",
-      "vintage awning",
-      "paving stones",
-      "bicycle rack",
-      "afternoon sunlight",
-      "warm display light",
+      "timber sill",
+      "window reflection",
+      "stone sidewalk",
+      "leaf shadows",
+      "cozy bakery",
+      "warm golden light",
       "cool glass reflection",
-      "warm and cool contrast",
-      "cozy street corner",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "warm cool contrast",
+      "candid portrait",
+      "eye level angle",
+      "shallow depth of field",
+      "cheerful mood",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She leans against the wooden frame outside a corner bakery window, looking down at golden loaves resting on wicker trays. Chalkboard tags sit beside braided bread, flaky croissants, and fruit tarts under a glass cloche. A wooden menu board, herb box, and brass handle add charming street detail. Sunlit brick walls line the left, while paving stones lead past bicycle racks on the right. Warm bakery glow contrasts with cool glass reflections, captured in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Leaning comfortably sideways along the wooden sill of a sunlit corner bakery, she rests her fingertips gently on the frame. Her cheerful curious gaze drops downward behind clear glass toward rows of warm golden pastries. Above gleams painted green storefront woodwork patterned with bright street-tree shadows under sunny afternoon light. To the left sits a wicker basket of golden croissants above the varnished sill and pale stone sidewalk. Warm golden bakery glow balances cool sky reflections on the pane with shallow depth of field.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.56
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "wicker trays filled with golden loaves behind bakery glass",
+        "caption": "painted green wooden bakery fascia catching bright dappled street tree shadows",
         "bbox": [
-          0.42,
-          0.52,
-          0.74,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "A-frame wooden menu board resting on sunlit pavement",
+        "caption": "wicker display basket heaped neatly with freshly baked golden croissants",
         "bbox": [
-          0.62,
-          0.04,
-          0.92,
-          0.24
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "terracotta window box overflowing with green herbs",
+        "caption": "warm varnished timber window sill bathed smoothly in golden afternoon light",
         "bbox": [
-          0.72,
-          0.54,
-          0.9,
-          0.88
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit gray stone sidewalk curb lined with tiny crisp leaf shadows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

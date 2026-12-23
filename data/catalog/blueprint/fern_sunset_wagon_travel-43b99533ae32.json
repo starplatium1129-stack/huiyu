@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_sunset_wagon_travel",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 119,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fern_sunset_wagon_travel",
     "characterId": "fern_frieren",
@@ -78,28 +78,28 @@
       {
         "caption": "slender wooden magic staff lashed upright beside a leather travel satchel",
         "bbox": [
-          0.14,
-          0.06,
-          0.86,
+          0.22,
+          0.01,
+          0.59,
           0.26
         ]
       },
       {
         "caption": "open thick leather spellbook resting quietly on the bench side",
         "bbox": [
-          0.56,
-          0.36,
-          0.82,
-          0.62
+          0.61,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "open wagon rear framing sweeping sunset grasslands and crimson clouds",
+        "caption": "open wagon rear framing sweeping sunset grasslands",
         "bbox": [
-          0.1,
-          0.66,
-          0.62,
-          0.96
+          0.22,
+          0.64,
+          0.59,
+          0.99
         ]
       }
     ]

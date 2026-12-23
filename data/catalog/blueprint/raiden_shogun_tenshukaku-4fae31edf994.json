@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_tenshukaku",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 0,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "raiden_shogun_tenshukaku",
     "title": "雷电将军 · 天守阁矮几的晨茶私享",
@@ -12,10 +12,10 @@
     "characterId": "raiden_shogun",
     "description": "清晨静谧的高阁雅室里，她端庄跪坐在素雅草席上双手轻捧温热茶盏，侧首凝望庭外随风轻落的绯红枫叶。",
     "location": "雅致庄严的天守阁顶层木质私寝",
-    "action": "在精致漆木矮几前端庄跪坐，双手轻托陶制热茶杯，目光平和悠远地望向障子窗外飘落的晨叶。",
+    "action": "在精致漆木矮几前端庄跪坐，双手轻托陶制热茶杯，目光平和悠远地望向障子窗外飘落的晨叶",
     "timeOfDay": "清晨",
     "lighting": "清透的金色晨光穿透纸窗洒落细腻格栅光影，深色梁柱间浮动着清幽紫灰暗调",
-    "camera": "略低斜侧中近景，借矮几茶具与庭院窗格构筑东方留白意境",
+    "camera": "竖屏略低斜侧视角，借矮几茶具与庭院窗格构筑东方留白意境",
     "mood": "宁静、威仪而柔和、岁月静好的高阁清晨",
     "sceneTags": [
       "tenshukaku",
@@ -30,42 +30,45 @@
       "slightly_high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "She kneels with composed elegance beside a low dark-lacquered tea table inside an expansive upper chamber, cupping a ceramic teacup while gazing calmly toward crimson maple leaves beyond the open veranda. A dark cast-iron kettle resting atop a recessed hearth tray, a delicate porcelain dish of sweet confections, and a neatly folded square cloth sit thoughtfully arranged along the polished wood. A fallen maple leaf on the sill, bamboo whisk, and tatami weave enrich the serenity. On the left wide sliding shoji panels open onto misty distant rooftops and scarlet foliage, on the right dark paneled walls display a minimalist hanging landscape scroll, and behind sculpted timber pillars recede into dawn shadow. Golden morning light meets deep plum-gray shadows as steam drifts upward, from a candid angle.",
+    "promptProse": "She kneels composed before a refined lacquered low table, cradling a warm ceramic teacup gently in both hands while gazing serenely outward past shoji frames toward drifting morning leaves. Far overhead, clean white sliding screens open generously onto tranquil pale sky illuminated cleanly by soft sunrise light. Along the right flank, delicate falling leaves drift softly outside carved dark eaves beside the steaming dark tea table. Beneath her, spotless woven tatami matting captures long serene diagonal sunbeams tracing peaceful eastern geometry. Warm amber morning sunlight softens crisp cool corridor shadows in a majestic vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "kneeling on tatami",
-      "holding ceramic teacup",
-      "looking outside",
-      "off-camera gaze",
-      "composed serene expression",
-      "traditional japanese chamber",
-      "low lacquered table",
-      "cast-iron kettle",
-      "sweet confections dish",
-      "bamboo tea whisk",
-      "folded tea cloth",
-      "woven tatami mats",
-      "fallen maple leaf",
-      "open shoji panels",
-      "crimson maple foliage",
-      "misty distant rooftops",
-      "hanging landscape scroll",
-      "dark timber pillars",
-      "calm early morning",
-      "golden dawn rays",
-      "plum-gray shadows",
-      "delicate curling steam",
-      "poetic serene mood",
-      "fantasy shrine palace",
-      "candid angled framing",
+      "1girl",
+      "solo",
+      "kneeling",
+      "seiza",
+      "holding teacup",
+      "ceramic cup",
+      "looking away",
+      "serene",
+      "regal",
+      "indoor",
+      "japanese room",
+      "castle chamber",
+      "morning",
+      "shoji screen",
+      "open screen",
+      "falling leaves",
+      "maple leaves",
+      "lacquered table",
+      "low table",
+      "tatami",
+      "sunbeams",
+      "diagonal shadow",
+      "warm dawn",
+      "minimalist",
+      "peaceful",
       "shallow depth of field",
-      "refined composition"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "shogun_virgin_killer",
     "coverageTags": [
       "iconic"
@@ -76,39 +79,48 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She kneels gracefully at a low lacquered tea table, holding a ceramic teacup in both hands while gazing calmly toward crimson maple leaves outside. A cast-iron kettle, sweet confections dish, and folded cloth rest neatly across the dark wood. A fallen maple leaf on the sill, bamboo whisk, and woven tatami mats enrich the calm scene. Open shoji panels frame misty roofs on the left, a hanging scroll adorns the right wall, and timber pillars fade into shadow behind. Golden dawn light meets plum-gray shadows and curling steam from a candid angle.",
+    "animaCaption": "She sits formally kneeling at a polished lacquered tea table high inside a noble chamber, cradling a warm ceramic cup gently while gazing peacefully toward falling leaves beyond open screens. Bright morning sky glows serenely beyond tall shoji doors overhead. Floating leaves and steaming ceramic tea anchor the right edge above crisp sunlit tatami matting below. Gentle golden dawn rays soften deep dark wood shadows in a poetic vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "low dark-lacquered tea table holding a cast-iron kettle and sweet confections dish",
+        "caption": "tall open paper shoji screens framing soft golden morning castle sky",
         "bbox": [
-          0.58,
-          0.54,
-          0.9,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open sliding shoji panels overlooking misty rooftops and scarlet maple leaves on the left",
+        "caption": "drifting crimson maple leaves gliding peacefully past dark balcony eaves",
         "bbox": [
-          0.06,
-          0.02,
-          0.66,
-          0.3
-        ]
-      },
-      {
-        "caption": "minimalist hanging landscape scroll mounted along the dark paneled wall on the right",
-        "bbox": [
-          0.08,
+          0.21,
           0.72,
-          0.46,
-          0.94
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a refined low black lacquered tea table holding ceramic steaming cups",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "spotless finely woven tatami flooring brushed smoothly by crisp diagonal sunbeams",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

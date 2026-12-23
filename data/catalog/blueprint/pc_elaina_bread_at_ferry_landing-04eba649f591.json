@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_elaina_bread_at_ferry_landing",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3916,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_elaina_bread_at_ferry_landing",
     "characterId": "elaina",
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "caption": "coiled hemp rope and timber railing along boat deck",
+        "caption": "coiled hemp rope",
         "bbox": [
           0.58,
           0.04,
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "caption": "misty silver river and distant wooden pier signpost",
+        "caption": "misty silver river",
         "bbox": [
           0.16,
           0.66,

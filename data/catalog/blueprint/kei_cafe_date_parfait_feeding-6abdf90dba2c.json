@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_cafe_date_parfait_feeding",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2239,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kei_cafe_date_parfait_feeding",
     "characterId": "karuizawa_kei",
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "tall strawberry parfait and iced coffee on table",
+        "caption": "tall strawberry parfait on table",
         "bbox": [
-          0.5,
-          0.26,
-          0.9,
-          0.72
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "arched wall niche displaying ceramic mugs",
         "bbox": [
-          0.08,
-          0.02,
-          0.56,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "sunlit glass atrium walkway partition",
         "bbox": [
-          0.08,
-          0.72,
-          0.66,
-          0.97
+          0.16,
+          0.7,
+          0.55,
+          0.99
         ]
       }
     ]

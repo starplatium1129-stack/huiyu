@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_canteen_noodles",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1999,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chen_qianyu_daily_canteen_noodles",
     "title": "陈千语 · 食堂的新口味",
@@ -77,7 +77,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "steaming noodle bowl and side dishes on molded meal tray",
+        "caption": "steaming noodle bowl",
         "bbox": [
           0.58,
           0.06,

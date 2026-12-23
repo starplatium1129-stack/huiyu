@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_bath_gold_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 263,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ishtar_nsfw_bath_gold_solo",
     "title": "伊什塔尔 · 神泉沐浴的金砂流光",
@@ -12,10 +12,10 @@
     "characterId": "ishtar_fate",
     "description": "宏伟古神殿的神泉池夜色静谧，她侧坐在金砂大理石池阶上，指尖轻划温水凝望星光倒影。",
     "location": "宏伟神殿内的金砂神泉池",
-    "action": "侧坐在温润的金砂石阶上，一手轻撑池边大理石，一手拂过水面星光倒影，侧眸望向高柱星穹",
+    "action": "侧坐在温润的金砂石阶上，一手轻撑池边大理石，一手轻拂水面星光倒影，侧眸望向高柱星穹",
     "timeOfDay": "深夜",
     "lighting": "成排青铜火盆跃动暖金光辉，映照金砂水波并与高窗深蓝星夜形成庄严对比",
-    "camera": "略低斜侧广角抓拍，利用前景火盆光影与高耸石柱展现神殿宏阔纵深",
+    "camera": "竖构图微俯拍柔和取景，上方纳入高耸神柱与深蓝星穹，下方展现金砂石阶与星光水波",
     "mood": "华美、高傲、神秘古韵",
     "sceneTags": [
       "temple_bath",
@@ -26,44 +26,46 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "She sits poised on the submerged sandstone steps of a grand gilded temple bath, resting one hand gracefully on the warm stone edge while skimming her fingertips over shimmering golden ripples and looking sideways toward the starlit colonnade. Massive lapis-inlaid marble pillars, floating gold-dusted lotus petals, and flickering bronze braziers surround the tranquil pool. A small hammered gold chalice, a folded linen cloth, and two carved alabaster oil jars sit neatly arranged on a dry slab nearby. Tall open temple arches reveal deep desert stars on the left, sculpted golden relief walls glow warmly on the right, and rising steam curls beneath vaulted ceilings behind. Rich amber brazier fire contrasts dramatically against cool indigo starlight across the rippling water as pale mist drifts gently upward, framed in a slightly low three-quarter candid wide shot with cinematic depth of field.",
+    "promptProse": "Sitting sideways on a warm golden sandstone pool step with one palm braced steadily on polished marble, she trails her other fingertips delicately across shimmering water reflections while gazing serenely off-camera toward the starry colonnade. Above her, soaring fluted temple columns open onto a vast deep sapphire night sky dusted with crisp sparkling stars. Along the flanking margins, faint curling mineral vapor and flickering brazier flames dissolve into warm dreamy bokeh. Beneath her, luminous rippling turquoise pool water glows along gilded sandstone submerged steps catching fine floating gold dust. Warm amber torchlight glinting across wet golden stone contrasts richly against cool starry midnight blue above in a vertical candid angle with shallow depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting on stone steps",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "sitting sideways",
+      "sandstone step",
+      "hand on marble",
       "touching water",
-      "looking sideways",
-      "looking at night sky",
-      "temple bath pool",
-      "warm water",
-      "golden ripples",
-      "sandstone steps",
-      "marble pillars",
-      "lapis inlay",
-      "floating lotus petals",
-      "bronze braziers",
-      "gold chalice",
-      "folded linen cloth",
-      "alabaster oil jars",
-      "open temple arches",
-      "desert night stars",
-      "golden wall relief",
-      "vaulted ceiling",
-      "rising steam",
-      "amber firelight",
-      "indigo starlight",
-      "warm and cool contrast",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "opulent ancient mood"
+      "gentle ripples",
+      "serene expression",
+      "off-camera gaze",
+      "sacred spring",
+      "temple columns",
+      "starry night sky",
+      "deep sapphire",
+      "floating vapor",
+      "turquoise water",
+      "gold reflections",
+      "warm torchlight",
+      "cool starlight",
+      "warm-cool contrast",
+      "late night",
+      "ethereal mood",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "natural grain",
+      "wet stone shine",
+      "mythic serenity"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -82,40 +84,40 @@
       "navel",
       "bare thighs"
     ],
-    "animaCaption": "She sits on the wet gilded steps of a temple bath, brushing golden ripples lightly while looking away toward the starlit stone arches. Lapis-inlaid marble columns, floating lotus petals, and blazing bronze braziers surround the steaming water. A small gold chalice, a folded linen cloth, and carved alabaster jars rest on the dry ledge beside her. Open arches frame deep night stars on the left, sculpted reliefs shine right, and vaulted ceilings recede behind. Warm amber firelight contrasts with cool indigo starlight as soft mist rises, captured in a low three-quarter candid wide shot.",
+    "animaCaption": "In a celestial vertical frame, she sits gracefully sideways on a warm sandstone pool step, one hand braced on marble as her fingertips trace gentle water ripples while looking off-camera toward the stars. Overhead tower tall columns opening onto a deep sapphire starry sky. Below glow shimmering turquoise spring waters along submerged golden sandstone steps. Warm amber brazier reflections meet cool midnight starlight with shallow depth of field. Delicate curling vapor and soft starlit bokeh elevate the serene nocturnal sanctuary mood.",
     "adultArtistHint": "",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.86,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "blazing bronze brazier beside lapis-inlaid marble pillar",
+        "caption": "tall fluted temple columns opening onto deep starry night sky",
         "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.72,
-          0.28
-        ]
-      },
-      {
-        "caption": "dry stone ledge holding gold chalice and alabaster jars",
-        "bbox": [
-          0.54,
-          0.72,
-          0.88,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "floating lotus petals rippling across sunlit golden pool",
+        "caption": "polished warm marble pool ledge reflecting faint amber glow",
         "bbox": [
-          0.72,
-          0.14,
-          0.95,
-          0.44
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "submerged golden sandstone step under shimmering turquoise ripples",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

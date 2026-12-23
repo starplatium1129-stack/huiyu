@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_cabin_window",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 611,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "曲膝坐在圆形舷窗下的卧榻上，指尖轻触起雾玻璃安静凝望窗外夜海",
-    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "camera": "竖屏略高斜侧抓拍，借圆形黄铜舷窗与纵深舱壁突出静谧海夜",
     "category": "泰拉日常",
     "characterId": "skadi_arknights",
     "coverageTags": [
@@ -20,38 +20,40 @@
     "mood": "深邃宁静的深夜海上独处感",
     "negativeTokens": [],
     "outfitId": "oceanic_symphony_gown",
-    "promptProse": "She sits with one knee drawn up on the cushioned window bench inside a quiet ship cabin late at night, resting her fingertips lightly against the misted glass of a round brass porthole as she gazes calmly out at the dark ocean swells. On a compact built-in wooden side table beside her rest a half-finished ceramic cup of black tea, a leather-bound notebook, and a small warm brass desk lamp. A folded knit throw blanket, a pair of over-ear headphones, and a clear water bottle lie casually across the bench cushion. Deep indigo night waves and faint moonlight shimmer through the heavy riveted porthole to the left, while warm mahogany paneling and a recessed shelf of hardcover books glow softly in the cabin shadow on the right. Cool nocturnal sea light meets the gentle amber lamp glow across the misted glass; framed from a slightly elevated three-quarter candid angle.",
+    "promptProse": "She sits with drawn knees atop the narrow padded berth beneath a heavy circular brass porthole, resting cool fingertips lightly against misted glass while gazing silently outward across the dark rolling midnight ocean. Above her, riveted dark steel bulkhead plates curve quietly around the round porthole glowing softly with pale indigo moonlight. Flanking her left and right, austere metallic cabin lockers and recessed conduit pipes frame the quiet vessel quarters. Below the berth frame, dark riveted metal decking reflects dim cool glow from a tiny hooded corridor bulkhead light. Cool nocturnal sea blues balance subtle warm amber brass rim highlights in a hushed vertical candid perspective defined by gentle shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
-      "knee up",
-      "looking out window",
-      "touching glass",
-      "brass porthole",
-      "round window",
-      "misted glass",
+      "tucked knees",
       "ship cabin",
-      "window bench",
-      "teacup",
-      "leather notebook",
-      "brass lamp",
-      "throw blanket",
-      "headphones",
-      "water bottle",
-      "wooden paneling",
-      "bookshelf",
+      "brass porthole",
+      "touching glass",
+      "looking away",
       "night ocean",
-      "moonlight",
-      "indoors",
-      "night",
-      "warm and cool contrast",
-      "amber lamplight",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "blurred background"
+      "fogged glass",
+      "steel bulkhead",
+      "riveted wall",
+      "metal locker",
+      "conduit pipe",
+      "cool blue moonlight",
+      "warm brass accent",
+      "dark deck floor",
+      "shallow depth of field",
+      "soft bokeh",
+      "solitary mood",
+      "quiet night",
+      "calm expression",
+      "candid framing",
+      "maritime interior",
+      "subtle glow",
+      "deep shadows",
+      "peaceful stillness"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "standing",
       "profile",
@@ -66,39 +68,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "斯卡蒂 · 深夜舷窗边的静默海望",
-    "animaCaption": "Sitting with one knee drawn up on a cushioned cabin bench late at night, she rests her fingertips against a misted round brass porthole while gazing quietly out at dark ocean waves. A ceramic teacup, leather notebook, and warm brass lamp sit on the small wooden side table, while a folded blanket, headphones, and water bottle rest along the cushion. Deep blue night sea and faint moonlight show through the riveted porthole to the left as amber lamplight warms the mahogany cabin wall and bookshelf on the right. Cool moonlight and warm cabin glow balance across the misty glass, shot from a slightly elevated three-quarter candid angle.",
+    "animaCaption": "She sits quietly with tucked knees on a narrow ship cabin bunk beneath a round brass porthole, lightly touching cool fogged glass as she watches dark midnight waves outside. Heavy riveted steel hull walls arch above the illuminated circular window frame. Simple metal cabin storage panels flank either side over dark steel flooring bathed in soft dim shadows. Cool ocean moonlight contrasts subtle warm brass reflections in a solitary vertical candid scene with delicate shallow depth of field.",
     "mossCharacterBox": [
-      0.08,
-      0.44,
-      0.96,
-      0.86
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Heavy riveted brass ship porthole with faint condensation looking out onto dark moonlit ocean waves.",
+        "caption": "round brass porthole window",
         "bbox": [
-          0.1,
-          0.06,
-          0.62,
-          0.44
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Small warm glowing brass desk lamp beside a ceramic teacup and leather-bound notebook on a wooden side table.",
+        "caption": "riveted dark steel bulkhead",
         "bbox": [
-          0.54,
-          0.72,
-          0.94,
-          0.98
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "Folded knit blanket and over-ear headphones resting casually on the cushioned window bench.",
+        "caption": "vertical metallic cabin locker",
         "bbox": [
-          0.7,
-          0.12,
-          0.96,
-          0.46
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dim riveted steel deck floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

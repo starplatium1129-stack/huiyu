@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_r18_viewport",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 725,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜靠并坐在舷窗内侧低台上，一手轻贴玻璃窗沿，侧眸凝望舷窗外的辽阔星海",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略微侧后方的宽幅环境构图，突出巨大舷窗与深空纵深",
+    "camera": "竖屏弧形舷窗高景抓拍，深空星云冷辉与舰舱暗影交错",
     "category": "成人",
     "characterId": "perlica_arknights",
     "description": "深夜安静的终末地舰船观景廊道，深邃星云透入弧形舷窗，她侧身倚坐在窗台宽边上，指尖轻抵微凉玻璃，安静望向窗外流转的星河。",
@@ -23,39 +23,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "zip_front_dress",
-    "promptProse": "She sits sideways leaning against the thick alloy frame of the curved observation viewport, looking out into the starfield while resting one palm gently against the cool glass. Along the deep window ledge sit a capped thermal flask, a compact handheld tablet showing dimmed orbital charts, and a folded soft blanket near her feet. Nearby on the paneled deck rest a coiled deck tether, a small calibration marker, and faint scuff marks along the floor guide strip. Heavy ribbed bulkhead trusses curve across the left side of the corridor, while the expansive curved glass spans the right and background toward distant nebula clouds. Silver-blue starlight contrasts cleanly with dim amber floor strip lighting as faint orbital dust drifts outside, framed in a candid wide three-quarter shot with cinematic depth of field.",
+    "promptProse": "She sits leaning diagonally along a low cushioned bench inside a curved viewport corridor pressing one palm softly against the cool reinforced glass rim, eyes turned sideways in quiet wonder toward the vast starfield outside. Towering overhead, sweeping curved titanium hull ribs frame brilliant deep-space nebulae glowing softly violet and indigo across countless stars. On the left, heavy angled structural beams catch subtle silver cosmic gleam, balanced on the right by matte dark bulkhead plating reflecting faint starlight. Along the bottom foreground, the smooth low bench ledge meets dark corridor flooring gleaming calmly. Luminous cosmic blue-violet light balances deep metallic cabin shadows in an awe-inspiring vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting sideways",
-      "leaning against window",
-      "looking out window",
-      "off-camera gaze",
-      "curved observation viewport",
-      "starfield nebula",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "spaceship corridor",
+      "night",
+      "curved viewport",
       "deep space",
-      "sci-fi ship corridor",
-      "alloy window frame",
-      "thermal flask",
-      "handheld tablet",
-      "soft blanket",
-      "near her feet",
-      "coiled tether",
-      "calibration marker",
-      "floor guide strip",
-      "ribbed bulkhead trusses",
-      "scuffed metal deck",
-      "cool glass reflection",
-      "silver blue starlight",
-      "amber floor strips",
-      "cold warm contrast",
-      "orbital dust",
-      "quiet atmosphere",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic sci-fi framing"
+      "starfield nebula",
+      "titanium hull rib",
+      "steel bulkhead",
+      "low window ledge",
+      "reinforced glass",
+      "leaning sideways",
+      "touching glass",
+      "looking away",
+      "quiet wonder",
+      "cosmic violet glow",
+      "deep metallic shadow",
+      "shallow depth of field",
+      "vast horizon",
+      "sleek sci-fi",
+      "soft reflections",
+      "candid view",
+      "architectural curve",
+      "peaceful solitude",
+      "starlight",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "viewport",
@@ -66,39 +67,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "佩丽卡 · 舷窗星海",
-    "animaCaption": "She sits sideways leaning against the curved observation viewport frame, looking out at the starfield with one hand on the glass. A thermal flask, dimmed tablet, and soft blanket rest along the wide window ledge. A coiled tether, calibration marker, and scuffed guide strip mark the deck. Ribbed metal trusses rise on the left while curved glass and nebula clouds fill the right and background. Silver starlight meets amber floor lighting in a candid three-quarter wide shot.",
+    "animaCaption": "She rests calmly leaning sideways along a low viewport ledge inside a quiet vessel corridor, lightly touching the cool glass border while gazing intently toward vast swirling nebulae beyond the hull. Sweeping curved titanium ribs rise overhead framing deep indigo space speckled with distant stars. Angled metal supports enclose the corridor sides cleanly, while dark cushioned seating lines the bottom edge. Radiant cosmic violet starlight offsets hushed metallic shadows in a serene vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.88,
-      0.56
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "wide window ledge with thermal flask and tablet",
+        "caption": "sweeping curved spaceship viewport filled with deep space nebula",
         "bbox": [
-          0.62,
-          0.56,
-          0.84,
-          0.88
-        ]
-      },
-      {
-        "caption": "expansive curved viewport revealing nebula clouds",
-        "bbox": [
-          0.1,
-          0.54,
-          0.6,
-          0.96
-        ]
-      },
-      {
-        "caption": "ribbed alloy bulkhead truss and deck strip",
-        "bbox": [
-          0.12,
+          0.01,
           0.03,
-          0.84,
-          0.25
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "angled titanium hull rib framing glowing starfield glass",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "matte dark steel bulkhead pillar reflecting faint cosmic light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "low cushioned viewport ledge running along cool glass base",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

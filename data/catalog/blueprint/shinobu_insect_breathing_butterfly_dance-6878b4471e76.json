@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_insect_breathing_butterfly_dance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1447,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "足尖点梁翻转腾挪，蝶翼羽织展开，毒针寒光，落地眨眼",
+    "action": "单膝轻落于宽大木梁之上，一手稳住梁面平衡，侧眸淡笑望向远处晚风流萤。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "full body, low angle, airborne figure and sword visible",
+    "camera": "竖幅抓拍构图，人物偏左，右侧断壁与暮色云霞形成层次，浅景深虚化远景。",
     "category": "战斗高光",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -21,23 +21,44 @@
     "id": "shinobu_insect_breathing_butterfly_dance",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "橙紫渐变的黄昏天光与蝶翼羽织的紫纹",
-    "location": "黄昏天守遗迹断梁",
+    "location": "黄昏天守遗迹的斑驳木梁上",
     "mood": "轻盈致命、微笑杀伐",
     "negativeTokens": [],
     "outfitId": "official_demon_slayer_uniform",
-    "promptProse": "Shinobu twists in mid-air just beyond the broken beam, her narrow blade leading the strike and her haori spread behind her. Orange-violet dusk shines through the ruined walls along the butterfly pattern.",
+    "promptProse": "She perches gracefully in a low kneeling crouch atop a broad timber beam, steadying her fingertips against the weathered wood while tilting her head calmly toward dusk light off to the right. Above her, fading violet clouds stretch past the dark silhouette of damaged castle roof eaves. To the mid-right, a cracked cedar support pillar frames drifting dust motes and soft evening haze. Lower right features a faint glowing butterfly hovering near dry moss clinging to the aged wooden beam. Soft lavender sunset rays contrast with cool slate castle shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sword",
-      "jumping",
-      "ruins",
+      "1girl",
+      "solo",
+      "kneeling",
+      "crouching",
+      "wooden beam",
+      "hand on wood",
+      "looking away",
+      "off-camera gaze",
+      "gentle smile",
       "dusk",
-      "full body",
-      "holding sword",
-      "spread haori",
-      "broken beam",
-      "from below"
+      "castle ruin",
+      "rooftop eaves",
+      "violet sky",
+      "cedar pillar",
+      "butterfly",
+      "moss",
+      "weathered wood",
+      "evening breeze",
+      "atmospheric",
+      "warm twilight",
+      "cool shadows",
+      "warm cool contrast",
+      "subtle glow",
+      "graceful",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "demon_slayer_uniform",
@@ -50,7 +71,51 @@
       "iconic"
     ],
     "timeOfDay": "黄昏",
-    "title": "蝴蝶忍 · 虫之呼吸的蝶舞",
-    "animaCaption": "She twists beyond the broken beam, the blade leading her airborne strike and the haori spread behind her."
+    "title": "蝴蝶忍 · 黄昏断梁的蝶影栖息",
+    "animaCaption": "She kneels lightly atop a weathered wooden beam high among ruined castle eaves, balancing one hand on the timber while turning a calm smile toward the dusk horizon off to the right. Deep violet evening clouds drift above the broken roofline. On the right stands an aged cedar pillar beside a delicate butterfly hovering over mossy wood grain. Warm twilight highlights contrast with cool slate shadows throughout the ruin. Vertical candid composition with shallow depth of field and softly blurred background.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "dusk violet clouds drifting past shattered castle eaves",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "weathered cedar support pillar carved with aged grain",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "drifting pale butterfly gliding near the right shadow",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "mossy timber beam surface beneath the foreground",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

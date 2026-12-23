@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_summer_festival_handhold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2144,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "shinano_summer_festival_handhold",
     "characterId": "shinano",
@@ -75,7 +75,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "a glowing paper lantern and painted fan resting on the stone ledge",
+        "caption": "a glowing paper lantern resting on the stone ledge",
         "bbox": [
           0.58,
           0.08,

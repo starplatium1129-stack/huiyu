@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_rhodes_canteen",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 519,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在高脚吧椅上单手托腮，另一手握着小银勺轻舀玻璃杯中双球冰淇淋，神态微慵惬意",
     "camera": "Relaxed horizontal cafe counter framing in warm afternoon light",
@@ -78,37 +78,37 @@
       {
         "caption": "chilled glass dish with two scoops of ice cream",
         "bbox": [
-          0.58,
-          0.5,
-          0.78,
-          0.68
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "polished light-wood cafe counter surface",
         "bbox": [
-          0.68,
-          0.04,
-          0.98,
-          0.96
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
-        "caption": "metallic espresso machine and glass canisters",
+        "caption": "metallic espresso machine",
         "bbox": [
-          0.22,
-          0.68,
-          0.62,
-          0.94
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       },
       {
-        "caption": "overhead steel truss and sunlit window",
+        "caption": "overhead steel truss",
         "bbox": [
-          0.02,
-          0.06,
-          0.34,
-          0.46
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       }
     ]

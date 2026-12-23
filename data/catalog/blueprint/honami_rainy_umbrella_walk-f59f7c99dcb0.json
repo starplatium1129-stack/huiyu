@@ -1,39 +1,55 @@
 {
   "kind": "blueprint",
   "id": "honami_rainy_umbrella_walk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1885,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "honami_rainy_umbrella_walk",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 雨中红伞下的贴身依偎",
+    "title": "一之濑帆波 · 雨中红伞下的林荫漫步",
     "category": "校园日常",
     "outfitId": "an_advanced_high_uniform",
     "description": "细雨蒙蒙的校园林荫小道上，两人合撑着一把红色雨伞。帆波紧紧贴在你的身侧，丰满柔软的手臂贴着你的袖口。少女仰起粉润的面庞，水蓝色的眼眸里满是动人的依恋——「伞稍微有点小呢……不过，能靠得这么近，我反而更开心了。」",
-    "action": "在红雨伞下紧贴对方手臂漫步，转头温柔仰视微笑",
-    "location": "细雨飘落的校园林荫道",
+    "action": "在鲜红雨伞下放缓脚步前行，双手轻稳握持深木伞柄，微偏脑袋露出柔和安心微笑",
+    "location": "午后细雨飘落的校园林荫大道",
     "timeOfDay": "午后",
     "mood": "甜蜜依恋",
     "lighting": "雨天柔和漫射的冷调光线与伞下暖色氛围",
-    "camera": "cowboy shot, slightly high-angle three-quarter walking view beneath the shared red umbrella",
+    "camera": "横向宽幅雨日构图，鲜红伞面暖调与冷灰绿林荫湿路对比，远方雨雾校舍柔焦虚化",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "holding umbrella",
-      "red umbrella",
-      "rain",
-      "walking together",
-      "clinging to arm",
-      "gentle smile",
-      "blush",
-      "cowboy shot",
-      "looking up",
-      "overcast light",
-      "mist",
-      "slightly high angle",
-      "three-quarter view"
+      "solo",
+      "walking",
+      "holding red umbrella",
+      "two-handed grip",
+      "head tilt",
+      "warm smile",
+      "looking away",
+      "gaze away",
+      "gentle expression",
+      "rainy day",
+      "campus avenue",
+      "wet asphalt",
+      "rain puddles",
+      "fallen leaves",
+      "wet tree branches",
+      "brick border",
+      "misty buildings",
+      "overcast",
+      "afternoon",
+      "warm red glow",
+      "cool slate-blue mist",
+      "warm-cool contrast",
+      "peaceful rain",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh"
     ],
     "sceneTags": [
       "rain",
@@ -48,13 +64,48 @@
       "three_quarter_view",
       "looking_up"
     ],
-    "promptProse": "Captured from a romantic slightly high three-quarter perspective walking along the rain-slicked campus avenue, Honami holds a bright red umbrella in her crimson school blazer while clinging closely to her dark-haired companion's charcoal-cardigan arm and looking up with a gentle, blushing smile.",
+    "promptProse": "She walks gently along the rain-darkened campus promenade holding the smooth dark wood handle of a crimson umbrella securely with both hands, tilting her head warmly sideways with a bright reassuring smile off-frame. Fine silver rain streaks fall softly onto glistening dark asphalt lined with fallen emerald leaves and shallow roadside puddles. Dense arching branches of tall wet cherry trees frame the quiet walkway, dripping steadily into low brick garden borders. Ahead through the hushed afternoon mist, muted concrete campus facades fade quietly into cool slate-blue overcast light. Warm translucent glow filtering beneath the red canopy balances cool misty blues, captured as a candid wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Framed from a slightly high three-quarter angle down the misty rain-swept campus avenue, pink-haired Honami in her crimson blazer and blue bow holds a red umbrella while clinging warmly to the arm of a tousled dark-brown-haired boy in a charcoal cardigan. She looks up at him with a tender, blushing smile beneath overcast rainlight.",
-    "compositionIntent": "group"
+    "animaCaption": "She steps unhurriedly along a wet campus avenue holding the wooden handle of a red umbrella firmly in both hands while smiling warmly sideways off-frame. Glistening dark asphalt mirrors shallow puddles scattered with fresh damp green leaves. Tall rain-soaked tree branches arch quietly over neat brick flowerbed borders. Blurred school buildings soften delicately into cool slate-grey afternoon mist ahead. Warm ruby glow beneath the canopy contrasts cleanly with chilly overcast light in candid wide framing with gentle bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "arched wet canopy tree branch",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "shallow glistening asphalt rain puddle",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "misty distant concrete campus facade",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

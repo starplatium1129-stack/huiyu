@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yami_mikan_kitchen_cooking_assist",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1225,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "两人并肩在木质料理台前忙碌，她坐在高脚厨房凳上右手握刀认真把胡萝卜切成细丝，同伴在旁温柔指点",
-    "camera": "warm domestic side-angle framing along the bright kitchen countertop, capturing sliced vegetables and soft sunset light",
+    "action": "坐在高脚木凳上认真前倾，双手稳握菜刀与胡萝卜在实木砧板上切出整齐细丝，眼神专注向下",
+    "camera": "横向宽幅温馨侧景，浅景深虚化前景调料瓶与窗外晚霞，暖橙厨灯对比冷紫暮色窗光",
     "category": "家庭温馨",
     "characterId": "golden_darkness",
     "compositionIntent": "group",
@@ -17,40 +17,45 @@
     "description": "结城家温馨整洁的家庭厨房料理台前，锅里正煮着高汤。小暗身穿彩南水手服，格外认真地站在砧板前，手握菜刀正在极其精准地将胡萝卜切成细丝。切出的每一根胡萝卜丝厚度几乎分毫不差，展现出杀手的极度专注。美柑在旁边笑着指导，小暗脸上泛着微红，认真得像在进行一场神圣的修行。",
     "id": "yami_mikan_kitchen_cooking_assist",
     "lighting": "厨房暖黄色吊灯与灶台锅中水汽营造的家庭烟火温馨感",
-    "location": "傍晚暖光通透的家庭厨房砧板前，窗外晚霞柔和",
+    "location": "傍晚暖光通透的家庭厨房砧板前",
     "mood": "温馨可爱",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Inside a bright welcoming family kitchen glowing with early evening warmth, clean pale countertop tiles reflect amber sunset streaming through the sink window. Seated attentively on a tall wooden kitchen stool beside the wooden cutting board, she grips a polished chef knife carefully with steady concentration. Her free fingertips curl gently to anchor a bright orange carrot as delicate translucent ribbons gather neatly across the pale wood surface. Beside her shoulder, a companion leans calmly in to guide the slice rhythm while ceramic spice jars, folded towels, and simmering pots rest neatly nearby. The cozy side framing highlights earnest everyday teamwork, tactile culinary warmth, and gentle family affection.",
+    "promptProse": "She sits perched carefully on a tall wooden kitchen stool leaning slightly forward, gripping a steel chef knife steadily with one hand while bracing a bright orange carrot flat against the wooden board with her other hand, her calm gaze fixed intently on her cuts. Fresh ribboned slices gather neatly beside a ceramic prep bowl, folded cotton dishcloth, and glass soy bottle along the pale counter. Tiled cream backsplash walls reflect soft golden ceiling pendant light next to neatly hanging wooden spatulas and stainless pots. Through the wide sink window beyond, peach sunset clouds melt gently into cool twilight blue above neighboring garden eaves. Warm amber kitchen lighting contrasts invitingly with crisp dusk shadows outside, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "home kitchen interior",
-      "wooden cutting board",
-      "steel chef knife",
-      "sliced orange carrots",
-      "pale countertop",
-      "tall kitchen stool",
-      "ceramic spice jars",
-      "simmering stove pot",
+      "home kitchen",
+      "cutting board",
+      "slicing carrot",
+      "chef knife",
+      "wooden stool",
+      "prep bowl",
       "tiled backsplash",
-      "sink window sunset",
-      "warm evening light",
-      "seated focused pose",
-      "careful slicing",
-      "earnest concentration",
-      "in-scene gaze",
-      "companion guiding",
-      "everyday teamwork",
-      "cozy domestic mood",
-      "tactile wood grain",
-      "crisp reflections",
-      "inviting warm palette",
-      "side angle framing",
-      "shallow depth of field",
-      "detailed kitchenware",
-      "gentle steam",
-      "natural light",
+      "hanging utensils",
+      "sunset window",
+      "focused expression",
+      "looking down",
+      "evening light",
+      "pendant lamp",
+      "warm counter",
+      "cozy cooking",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
+      "candid moment",
+      "off-camera gaze",
+      "blurred background",
       "photo background",
-      "family warmth"
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,11 +72,46 @@
       "two_girls"
     ],
     "timeOfDay": "傍晚",
-    "title": "小暗 · 结城家厨房的切菜修行",
+    "title": "小暗 · 家庭厨房的切菜修行",
     "characterTokens": [
       "Mikan Yuuki",
       "yuuki mikan"
     ],
-    "animaCaption": "She sits focused on a tall kitchen stool at a bright sunlit counter alongside a companion guiding her cooking practice. Holding a steel kitchen knife neatly with both hands positioned safely, she slices a bright orange carrot into thin strips on a wooden board. Golden sunset light spills warmly across clean tiled backsplashes, spice jars, ceramic bowls, and a gently steaming stove pot behind them. Her gaze stays intensely fixed on the blade edge in earnest quiet determination. The warm domestic framing captures everyday kitchen charm, crisp culinary details, and gentle supportive companionship."
+    "animaCaption": "A woman sits perched attentively on a tall wooden stool at a home kitchen counter, gripping a steel knife steadily as she slices a bright carrot on a solid wood board with focused eyes cast down. Neat orange shavings lie beside ceramic bowls, glass condiment bottles, and pale backsplash tiles glowing softly. Sunset hues tint the sky outside the wide sink window above quiet neighboring rooftops. Warm amber pendant lighting contrasts warmly with cool twilight blue in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wide sink window glowing with peach sunset clouds",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a ceramic prep bowl beside glass condiment bottles",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing amber pendant lamp suspended overhead",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

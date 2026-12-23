@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3508,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "epsilon_shadow_swimsuit_allure",
     "characterId": "epsilon_shadow",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "azure_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -26,7 +26,7 @@
     "location": "私人豪华游艇尾部亲水甲板露台",
     "timeOfDay": "午后阳光",
     "lighting": "明媚午后阳光在柚木甲板与碧绿海面上反射晶莹波纹。",
-    "camera": "略高四分之三广角抓拍，延伸甲板与广阔海景舒展纵深。",
+    "camera": "竖幅居中偏下构图，人物优雅侧坐甲板扶手椅，上方留出晴朗蓝天与游艇白檐，两侧虚化金属护栏与海面波光，底部延展柚木甲板",
     "mood": "精致、矜贵、明朗惬意的海上午后。",
     "description": "阳光璀璨的午后，她安坐于豪华游艇尾部亲水甲板的软垫扶手椅上，侧身轻持高脚果汁杯望向波光粼粼的海面。",
     "sceneTags": [
@@ -41,68 +41,80 @@
       "resort_luxury"
     ],
     "promptTokens": [
-      "yacht stern deck",
-      "teak planking",
-      "cushioned deck chair",
-      "sitting poised",
-      "looking out to sea",
-      "stemmed glass",
-      "amber juice",
-      "frosted ice bucket",
-      "folded linen cloth",
-      "sliced melon dish",
-      "coiled white rope",
-      "water droplets",
-      "chrome deck cleat",
-      "canvas awning",
-      "white yacht cabin",
-      "turquoise ocean",
-      "distant coastal hills",
-      "water caustics",
-      "bright afternoon sun",
-      "cool awning shadow",
-      "luxury seaside mood",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "crisp clean lines",
-      "refreshing breeze"
+      "sitting in armchair",
+      "holding glass",
+      "crystal glass",
+      "composed expression",
+      "looking sideways",
+      "off-camera gaze",
+      "yacht deck",
+      "white awning",
+      "blue sky",
+      "wispy clouds",
+      "turquoise ocean",
+      "steel railing",
+      "teak side table",
+      "teak decking",
+      "afternoon",
+      "warm sunlight",
+      "cool marine shadows",
+      "outdoors",
+      "luxury boat",
+      "centered vertical frame",
+      "breezy mood",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "clear daylight"
     ],
-    "promptProse": "She sits poised in a cushioned teak deck chair aboard a sleek private yacht stern platform, holding a slender stemmed glass of amber juice while looking sideways across the glittering cove. On the low polished side table rest a frosted glass ice bucket, a folded linen cloth, and a silver fruit fork beside a dish of sliced melon. Authentic marine details texture the deck edge, including coiled white mooring line, water droplets darkening teak grain, and chrome cleat hardware gleaming in the sun. To the left rises the white curve of the yacht cabin deck shaded by a canvas awning, while vast shimmering turquoise water meets distant coastal hills in the background right. Bright afternoon sunbeams bounce sparkling caustics off the water against awning shadows as sea breezes ripple the awning edge, shot from a slightly elevated three-quarter view, candid shot with depth of field.",
-    "animaCaption": "She sits poised in a cushioned deck chair on a yacht stern platform, holding juice while looking across sunlit water. A polished table holds an ice bucket, a folded linen cloth, and a dish of sliced melon. Coiled mooring rope, water droplets on teak, and chrome cleats lend authentic luxury marine detail. The white yacht cabin curves left beneath an awning, while turquoise sea and coastal hills expand right. Afternoon sunlight flickers bright water caustics against cool shade, framed in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She sits gracefully angled in a cushioned deck armchair, holding the slender stem of a chilled crystal glass lightly braced against the smooth wooden armrest while her composed gaze drifts sideways across sparkling turquoise water. Overhead curves a sleek white yacht awning set against bright afternoon sky dusted with wispy clouds. To the left gleams a polished stainless steel railing overlooking gentle sea swells. On the right stands a compact teak side table softened gently by coastal glare. Across the bottom runs warm golden teak decking lined cleanly with dark caulk seams, shot from a candid vertical angle with shallow depth of field.",
+    "animaCaption": "She sits poised sideways across a plush yacht deck chair, steadying a tall crystal glass gently near the wooden armrest as her calm gaze sweeps out over glittering afternoon ocean ripples. High above arches a clean white yacht canopy under vivid blue sky. Flanking the left runs a gleaming steel safety rail, while on the right waits a low teak side table. Sunlit teak planks stretch cleanly across the lower edge. Bright golden sun contrasts with cool marine turquoise in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.27,
-      0.88,
-      0.56
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "polished side table with ice bucket and sliced melon dish",
+        "caption": "sleek white yacht awning set against bright afternoon sky",
         "bbox": [
-          0.56,
-          0.6,
-          0.8,
-          0.82
-        ]
-      },
-      {
-        "caption": "chrome yacht cleat beside coiled white mooring line on teak",
-        "bbox": [
-          0.68,
-          0.12,
-          0.84,
-          0.28
-        ]
-      },
-      {
-        "caption": "white yacht cabin edge shaded beneath sleek canvas awning",
-        "bbox": [
-          0.1,
+          0.01,
           0.03,
-          0.48,
-          0.24
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "polished stainless steel railing overlooking ocean swells",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "compact teak side table bathed in bright coastal glare",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit teak decking planks lined cleanly with dark seams",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

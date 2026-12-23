@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_pov_silk_bed",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 714,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shu_arknights_r18_pov_silk_bed",
     "characterId": "shu_arknights",
@@ -12,13 +12,13 @@
     "description": "静谧幽雅的访客舱卧房内，半透明青色轻纱幔帐低垂床边，她舒展侧倚在软枕与折叠薄毯上，目光轻柔落向桌畔插着绿稻穗的青瓷花瓶。",
     "category": "成人",
     "location": "垂着轻盈幔帐的访客舱静谧卧房",
-    "action": "悠然斜靠在叠起的厚软靠枕上，一手轻抚轻垂床畔的素净纱帘，静静望向花瓶与窗外月光",
+    "action": "悠然斜靠在叠起软枕上，一手轻抚床畔素净纱帘，静静望向花瓶与窗外月光",
     "mood": "温婉、宁静、东方田园诗意中的夜半安眠",
     "lighting": "温润壁灯暖光穿透青白薄纱化开层叠柔影，窗外月光洒出清雅冷青边光",
     "timeOfDay": "夜晚",
-    "camera": "略高侧斜宽幅取景，借层层飘逸纱帐拉出诗意景深，宽画幅",
+    "camera": "竖屏略高斜侧抓拍，借层层飘逸纱帐拉出诗意浅景深",
     "outfitId": "unclothed",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -30,33 +30,38 @@
       "rumpled_sheets"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "reclining",
-      "leaning on pillows",
+      "canopy bed",
+      "pillows",
+      "touching curtain",
       "looking away",
-      "off-camera gaze",
-      "sheer bed drapes",
-      "stacked plush pillows",
-      "folded linen blanket",
-      "low timber table",
+      "sheer drapery",
+      "moonlight",
       "celadon vase",
-      "golden rice stalks",
-      "ceramic teacup",
-      "small glowing lantern",
-      "bamboo bookmark",
-      "curtain hems",
-      "moonlit porthole",
-      "paneled cabin wall",
-      "warm amber glow",
-      "cool jade moonlight",
-      "layered transparency",
-      "gentle swaying fabric",
-      "slightly elevated angle",
-      "candid wide shot",
-      "depth of field",
-      "serene eastern mood",
-      "poetic night interior"
+      "flower branch",
+      "wooden bed",
+      "linen folds",
+      "night",
+      "quiet bedroom",
+      "cool silver light",
+      "warm ambient glow",
+      "shallow depth of field",
+      "soft bokeh",
+      "serene mood",
+      "poetic atmosphere",
+      "soft shadows",
+      "candid framing",
+      "peaceful night",
+      "graceful posture",
+      "airy fabric",
+      "traditional elegance"
     ],
-    "promptProse": "She reclines gracefully sideways against stacked plush pillows inside a tranquil guest cabin bed framed by soft sheer drapes, looking calmly away toward a moonlit porthole while resting one hand lightly along a folded linen blanket. A polished low timber table holds a pale celadon vase with golden rice stalks, a ceramic teacup, and a small glowing lantern. Drifting curtain hems, fine woven cloth folds, and a resting bamboo bookmark add gentle organic detail beside the bed frame. Flowing sheer curtains sweep gracefully down the left posts, while a warm paneled cabin wall and dim doorway recede gently on the right. Warm amber lantern glow harmonizes softly with cool jade moonlight filtering through thin drapes as fabric sways lightly, framed in a slightly elevated candid wide shot.",
+    "promptProse": "She leans serenely back against stacked soft pale pillows, letting one hand glide gently across a sheer translucent bed curtain hanging along her side while her calm gaze rests toward a floral vase bathed in quiet moonlight. High above, slender curved canopy rails support airy pleated drapes glowing softly beneath silvery nocturnal rays streaming from the window. Delicate layered gauze textures soften the hushed wooden chamber interior filled with restful evening stillness. At the lower perimeter sit a slender celadon porcelain vase holding a single pale branch and a folded cream linen corner over dark timber flooring. Cool silver moonlight mixes softly with warm ambient lamp glow in a lyrical vertical candid view accented by creamy shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -70,39 +75,39 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She reclines sideways against stacked pillows on a cabin bed framed by sheer drapes, looking away toward a moonlit window with one hand on a folded linen blanket. A low timber table holds a celadon vase with rice stalks and a small lantern. Soft curtain hems, woven folds, and a bamboo bookmark accent the bed edge. Flowing sheer drapes sweep the left posts while paneled cabin walls recede right. Warm amber glow harmonizes with cool jade moonlight through swaying fabric, captured in an elevated candid wide shot.",
+    "animaCaption": "She reclines gracefully against heaped soft pillows beneath sheer canopy drapery, lightly smoothing a translucent curtain edge while gazing serenely toward a moonlit flower vase. Airy pale drapes gather overhead along smooth wooden bed rails touched by silvery night beams. Near the lower floor edge stand a slender celadon ceramic vase and softly folded cream linen sheets. Cool lunar silver balances faint warm lamp haze in a poetic vertical candid composition with delicate shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.84,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "pale celadon ceramic vase holding slender golden rice stalks",
+        "caption": "draped sheer canopy curtain",
         "bbox": [
-          0.34,
-          0.7,
-          0.68,
-          0.88
-        ]
-      },
-      {
-        "caption": "small glowing wooden lantern resting beside a plain ceramic teacup",
-        "bbox": [
-          0.62,
-          0.66,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "flowing translucent sheer drape tied softly along left bed post",
-        "bbox": [
-          0.09,
+          0.01,
           0.04,
-          0.74,
-          0.24
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "slender celadon porcelain vase",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded cream linen sheet",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

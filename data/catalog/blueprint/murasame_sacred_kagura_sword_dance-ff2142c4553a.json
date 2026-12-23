@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "murasame_sacred_kagura_sword_dance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1122,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "手持神刀丛雨丸旋转舞动，巫女宽袖与绯红袴裤翻飞，刀刃拖出神圣白芒",
-    "camera": "full body, low three-quarter angle, sword arc and turning feet visible",
+    "action": "在红木戏台上优雅旋身，双手稳持长刀划出柔和白芒，目光专注偏望刀锋前方夜空",
+    "camera": "低机位宽幅横构图，人物偏右，左侧铺展暖色灯笼与夜幕下的神社庭院",
     "category": "祭祀剑舞",
     "characterId": "murasame",
     "coverageTags": [
@@ -16,24 +16,44 @@
     "description": "夜幕降临的朝武神社神乐殿朱红木台上，四周烛火通明。丛雨身穿白衣绯袴的小巫女服，双手紧握神刀丛雨丸的刀柄。她踏着古老神道仪轨的节奏轻巧旋身，刀锋划过空气留下一道冰清玉洁的雪亮光弧，神刀之灵在这一刻展露出守护这方水土的庄严神圣气魄。",
     "id": "murasame_sacred_kagura_sword_dance",
     "lighting": "四周石灯笼与红烛火光映衬出的高对比金红与刀光冷白",
-    "location": "神社神乐殿红木露天戏台",
+    "location": "夜晚灯火通明的神社神乐殿红木露天戏台",
     "mood": "神圣庄严",
     "negativeTokens": [],
     "outfitId": "shrine_miko",
-    "promptProse": "Murasame turns with both hands on Murasamemaru, its blade tracing a white arc above the shrine stage. Candlelight warms her flowing sleeves and red hakama beneath the cool sword glow.",
+    "promptProse": "Pivoting gracefully across the smooth vermilion stage floor, she grips a sleek ritual katana securely with both hands as she sweeps its blade sideways, gazing steadily along the gleaming arc. A crisp streak of pale white light trails softly behind the swinging steel across the dark stage. Warm paper lanterns hang in neat rows along the left corridor casting glowing pools onto the wood. Dark cedar silhouettes and deep indigo night air frame the open timber rafters of the shrine. Warm amber lantern light contrasts vividly with cool silver moonlight and blade glow in a candid wide frame with shallow depth of field.",
     "promptTokens": [
-      "katana",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "pivoting",
       "dancing",
-      "kagura",
+      "katana",
+      "sword",
+      "light trail",
+      "wooden stage",
       "shrine",
+      "lanterns",
       "night",
-      "full body",
-      "turning",
-      "both hands",
-      "sword arc",
-      "candlelight"
+      "dark sky",
+      "cedar trees",
+      "rafters",
+      "outdoor",
+      "warm lantern",
+      "cool moonlight",
+      "silver glow",
+      "looking away",
+      "focused",
+      "graceful",
+      "traditional",
+      "japanese stage",
+      "dynamic",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shrine_stage",
       "kagura_dance",
@@ -48,6 +68,41 @@
     "title": "丛雨 · 神乐殿前的神刀奉纳舞",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands guide Murasamemaru through a white arc above the shrine stage."
+    "animaCaption": "Turning gracefully across a polished vermilion wooden stage, she holds a sacred katana firmly with both hands while guiding a luminous sweep through the night air, looking intently off along the blade. A faint trail of white light hangs above weathered timber floorboards. Warm paper lanterns line the left pavilion edge against deep shadowed cedar trees. Golden lantern light balances cool silvery blade highlights in a candid wide horizontal frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a hanging warm paper lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a vermilion wooden stage railing",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dark open shrine roof beam",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_dispatch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2391,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yarai_miu_dispatch",
     "characterId": "yarai_miu",
@@ -75,30 +75,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open lined dispatch logbook and ballpoint pen",
+        "caption": "open lined dispatch logbook",
         "bbox": [
-          0.6,
-          0.37,
-          0.8,
-          0.62
+          0.61,
+          0.69,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "black corded landline phone unit and desk lamp",
+        "caption": "black corded landline phone unit",
         "bbox": [
-          0.36,
-          0.06,
-          0.78,
-          0.29
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       },
       {
         "caption": "low-glowing security monitors along rear desk shelf",
         "bbox": [
-          0.14,
+          0.22,
           0.69,
-          0.56,
-          0.95
+          0.59,
+          0.99
         ]
       }
     ]

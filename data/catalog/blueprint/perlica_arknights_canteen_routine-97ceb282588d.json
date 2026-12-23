@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_canteen_routine",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 715,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "坐在舰内食堂长桌边端正整理营养餐盘与汤勺",
-    "camera": "略高斜侧广角抓拍，呈现食堂长排座椅与舷窗纵深，横图构图",
+    "camera": "竖屏偏右整洁抓拍，冷白顶灯凸显金属桌面与餐具秩序感",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
     "coverageTags": [
@@ -20,40 +20,41 @@
     "mood": "条理分明，短暂而安定的休息时光",
     "negativeTokens": [],
     "outfitId": "supervisor_lounge_knitwear",
-    "promptProse": "She sits upright on a brushed-metal bench at the orderly ship cafeteria table, looking down neatly as her hands straighten a compartmented nutrition tray and ceramic soup bowl. A stainless steel soup spoon, a small sealed condiment packet, and a clear cup of chilled water stand lined up precisely on the matte surface. A docked wrist communicator note, a faint condensation ring, and an empty folded napkin sit neatly tucked near the table corner near her feet. Wide reinforced viewport windows frame passing daylight clouds to the left, while sleek automated food dispensers and quiet empty booths stretch along the right wall. Clean overhead cabin illumination contrasts with cool blue window light as faint soup steam drifts softly in a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She sits neatly upright at a long minimalist ship canteen table arranging her white bowls and metallic spoon cleanly inside a rectangular tray, eyes lowered calmly in orderly routine. Overhead, sleek industrial steel ceiling panels hold long crisp diffused light bars illuminating the spotless dining hall evenly. Along the left edge, reinforced wide windows open toward soft overcast haze stretching across quiet exterior walkways. Across the lower foreground, smooth pale gray composite tabletop grain reflects subtle cool ceiling highlights beside tidy napkin stacks. Crisp bright cool daylight balances muted architectural gray shadows in a clean vertical framing with shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "1girl",
       "solo",
+      "indoors",
+      "ship canteen",
+      "midday",
+      "metal tray",
+      "white bowls",
+      "metal spoon",
+      "gray tabletop",
+      "light strips",
+      "steel ceiling",
+      "wide window",
+      "overcast mist",
+      "napkin stack",
       "sitting",
-      "cafeteria table",
+      "arranging tray",
       "looking down",
-      "calm expression",
-      "feather ears",
-      "nutrition tray",
-      "soup bowl",
-      "steaming soup",
-      "ship cafeteria",
-      "sci-fi interior",
-      "metal bench",
-      "steel spoon",
-      "water cup",
-      "condiment packet",
-      "napkin",
-      "viewport window",
-      "food dispenser",
-      "clean design",
-      "noon",
-      "overhead lighting",
-      "cool daylight",
-      "minimalist",
-      "orderly",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "high-tech"
+      "orderly calm",
+      "crisp white light",
+      "cool gray shadow",
+      "shallow depth of field",
+      "clean sci-fi",
+      "routine moment",
+      "candid angle",
+      "smooth surfaces",
+      "minimal clutter",
+      "bright room",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cafeteria",
       "ship",
@@ -65,39 +66,48 @@
     "title": "佩丽卡 · 终末地舰内食堂的午间简餐",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Sitting at the orderly ship cafeteria table, she looks down while aligning a nutrition tray and steaming soup bowl. A steel spoon, a sealed condiment packet, and a cup of water sit precisely lined up. A slight condensation ring and folded napkin rest near the table edge by her feet. Reinforced viewport windows brighten the left side, while automated food dispensers line the right wall. Crisp overhead cabin light meets cool window daylight as faint steam curls in a slightly elevated wide shot.",
+    "animaCaption": "She sits cleanly upright at a long canteen table inside a tidy modern vessel dining hall, straightening her white bowls and metallic spoon calmly upon a nutrition tray. Sleek ceiling light strips brighten spotless steel panels overhead, while wide exterior windows show muted overcast mist along the left side. Pale gray composite table surfaces anchor the lower margin cleanly. Crisp diffused lighting balances subtle metallic shadows across the orderly ship canteen in a clean vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.16,
-      0.32,
+      0.19,
+      0.3,
       0.87,
-      0.63
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "compartmented nutrition tray with steaming soup bowl",
+        "caption": "sleek steel ceiling panels lined with bright diffused light strips",
         "bbox": [
-          0.54,
-          0.44,
-          0.78,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wide reinforced ship viewport window glowing with daylight",
+        "caption": "wide armored canteen window showing muted misty overcast sky",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.25
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "sleek automated food dispenser along right cafeteria wall",
+        "caption": "metallic lunch tray holding a clean white soup bowl",
         "bbox": [
-          0.16,
-          0.74,
-          0.74,
-          0.98
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth pale gray canteen tabletop reflecting cool overhead glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

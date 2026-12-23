@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 63,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_06",
     "title": "双叶理央 · 书店科学区的新刊",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_casual",
     "description": "日间安静的独立书店角落里，她轻倚高大木质书架翻阅新刊科学杂志，柔和自然光透过橱窗照亮纸页。",
     "location": "安静明亮的现代书店科学新刊架旁",
-    "action": "侧倚高大书架边低头快速翻阅目录，眼神专注而微微发亮。",
+    "action": "侧倚高大书架边低头快速翻阅目录，神情专注而眉眼微微发亮",
     "timeOfDay": "日间",
     "lighting": "柔和日间自然光与书架顶置暖色导轨灯交融，纸张泛着温和质感。",
-    "camera": "略高四分之三广角抓拍，书架通道透视出宁静层次。",
+    "camera": "竖构图走道微低角仰拍中近景，浅景深虚化两侧高耸书架与顶棚导轨灯，强化纵深书廊感",
     "mood": "知性、宁静、充满发现新知的轻快。",
     "sceneTags": [
       "bookstore",
@@ -30,38 +30,41 @@
       "shop_light",
       "side_view"
     ],
-    "promptProse": "She leans softly beside a tall oak bookshelf in the quiet science aisle of a sunlit bookshop, holding an open glossy hardcover toward the light while looking down curiously at its index page. Stacked cleanly along the protruding display ledge rest colorful physics paperbacks, a small ceramic bookend, and a neat wooden step stool tucked near her feet. Authentic bookshop details add charm, including printed handwritten staff recommendation cards, a tiny slip of paper bookmark, and soft sunlight patches illuminating dust motes in the aisle. To the left extends a bright street-facing display window lined with potted succulents, while endless rows of numbered timber shelves recede softly into the background right. Warm overhead track spotlights blend with crisp natural window daylight as a nearby hanging aisle sign sways faintly, shot from a slightly elevated three-quarter view, candid wide shot with crisp depth of field.",
+    "promptProse": "She leans her shoulder lightly against the tall aisle divider, holding an open hardcover book solidly with both hands while flipping pages briskly and gazing downward with bright, focused curiosity. Above her, sleek ceiling track lights cast crisp neutral-white illumination along high wooden bookshop rafters and suspended aisle signs blurred far out of focus. On the left edge, rows of brightly colored hardcover spines pack tightly into light birch shelving, while the right edge frames a metallic bookend holding neat journal stacks. Across the bottom strip, pale terrazzo flooring reflects gentle overhead lighting cleanly beneath the aisle edge. Warm birch wood tones contrast against cool neutral track lights from a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "independent bookshop",
-      "oak bookshelf",
-      "leaning against shelf",
+      "1girl",
+      "solo",
+      "leaning",
+      "bookshelf",
+      "reading",
+      "open book",
+      "holding book",
       "looking down",
-      "open hardcover book",
-      "science aisle",
-      "colorful paperbacks",
-      "ceramic bookend",
-      "wooden step stool",
-      "recommendation cards",
-      "paper bookmark",
-      "display window",
-      "potted succulents",
-      "timber book rows",
-      "aisle hanging sign",
-      "warm track spotlight",
-      "natural daylight",
-      "floating dust motes",
-      "soft wood texture",
-      "intellectual calm",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "focused",
+      "curious",
+      "daytime",
+      "bookstore",
+      "tall shelves",
+      "track lighting",
+      "birch wood",
+      "colorful spines",
+      "journal stack",
+      "terrazzo floor",
+      "bright interior",
+      "warm wood tones",
+      "cool white light",
+      "quiet aisle",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
       "photo background",
-      "cozy bookstore",
-      "gentle shadows",
-      "warm daylight"
+      "clean composition",
+      "soft bokeh",
+      "scholarly mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,39 +72,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans against a tall oak bookshelf in a sunlit science aisle, holding an open book while looking down at its index. Colorful physics paperbacks, a ceramic bookend, and a wooden step stool sit neatly along the display ledge. Recommendation cards, a paper bookmark, and dancing dust motes ground the calm independent bookshop. Bright display windows lined with succulents glow left, while numbered timber shelves recede softly right. Warm track lighting balances crisp daylight cleanly, captured in a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "In a crisp vertical composition, she leans gently against a tall bookstore shelf holding an open hardcover securely with both hands, absorbed in flipping through its pages with a bright downward gaze. Ceiling track lamps illuminate high wooden shelves spanning the upper aisle. Packed colorful book spines line the left margin, a neat stack of journals borders the right, and pale terrazzo flooring grounds the bottom strip. Warm light wood balances cool bright gallery lighting, captured from a candid vertical angle with a softly blurred background.",
     "mossCharacterBox": [
-      0.16,
       0.28,
-      0.88,
-      0.56
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "wooden step stool tucked beneath neatly stacked paperbacks",
+        "caption": "ceiling track lights over wooden rafters",
         "bbox": [
-          0.68,
-          0.6,
-          0.86,
-          0.8
-        ]
-      },
-      {
-        "caption": "bright street-facing bookshop window lined with potted succulents",
-        "bbox": [
-          0.14,
+          0.01,
           0.03,
-          0.58,
-          0.2
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "tall oak shelving filled with colorful science volumes",
+        "caption": "birch shelving packed with colorful spines",
         "bbox": [
-          0.1,
-          0.66,
-          0.54,
-          0.94
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "metallic bookend supporting neat journal stack",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "pale terrazzo bookstore aisle flooring strip",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

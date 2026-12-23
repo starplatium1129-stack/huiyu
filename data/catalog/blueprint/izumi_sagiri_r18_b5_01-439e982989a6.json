@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1533,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_01",
     "title": "和泉纱雾 · 截稿前的画面讨论",
@@ -15,7 +15,7 @@
     "action": "蜷坐在转椅上微侧上身，一手握着数位笔停在草图线上，另一手扶稳微斜的数位屏，目光专注落在屏幕画面细节上。",
     "timeOfDay": "夜晚",
     "lighting": "drawing-tablet glow across the hands and face, a dim room behind the desk",
-    "camera": "cozy desk-side diagonal view lit primarily by the glowing drawing tablet screen",
+    "camera": "竖屏偏左低照度抓拍，数位屏冷白光映照手部与桌面轮廓",
     "mood": "认真投入、信任交流",
     "sceneTags": [
       "drawing",
@@ -27,36 +27,42 @@
       "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "She sits tucked into a cushioned swivel chair before a cluttered creative desk at night, torso angled attentively toward her angled drawing monitor. One hand steadies the side bezel of the bright screen while the other rests a stylus lightly across delicate sketch lines. Her eyes stay locked earnestly on the glowing canvas rather than the lens, soft concentration warming her quiet expression. Cool cyan-white display light bathes her face and the wooden desk surface, contrasting warmly with a small amber desk lamp glowing near plush cushions behind her. Reference books, ceramic brush cups, and fairy lights softly blur across the cozy room.",
+    "promptProse": "She curls lightly sideways in a cushioned swivel chair bracing a slanted graphics display gently with one hand while pausing a stylus over pale sketch strokes, eyes intensely focused on the glowing screen details. Overhead, the dim matte ceiling catches faint bluish bounce light spilling silently from the desk setup. To the right, angled display glass frames clean digital artwork beside a neat pencil cup brimming with spare drawing tools. Along the lower edge, a compact white desk surface holds a miniature wireless keypad and resting cable cleanly. Cool luminous screen glow balances soft amber ambient shadows in an intimate vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "bedroom desk",
-      "drawing monitor",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom studio",
+      "night",
+      "pen display",
+      "stylus",
       "swivel chair",
-      "seated pose",
-      "stylus pen",
-      "steadying screen",
-      "focused gaze",
-      "off-camera gaze",
-      "nighttime studio",
-      "screen glow",
-      "cool key light",
-      "amber lamp",
-      "brush cups",
-      "reference books",
-      "fairy lights",
-      "cluttered desk",
-      "cozy darkness",
-      "diagonal framing",
-      "shallow depth",
-      "creative mood",
-      "soft shadows",
-      "warm contrast",
-      "quiet focus",
-      "intimate room",
-      "photo background"
+      "sketch lines",
+      "white desk",
+      "pencil cup",
+      "wireless keypad",
+      "matte ceiling",
+      "curled sitting",
+      "paused drawing",
+      "looking at screen",
+      "focused mood",
+      "cool screen glow",
+      "warm ambient shadow",
+      "shallow depth of field",
+      "quiet deadline",
+      "intimate workspace",
+      "soft light",
+      "candid framing",
+      "modern desk",
+      "night focus",
+      "tidy setup",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "kreaStyleHint": "anime_slice_of_life",
     "animaStyleHint": "anime_slice_of_life",
@@ -69,39 +75,48 @@
       "drawing"
     ],
     "compositionIntent": "single",
-    "animaCaption": "She sits on a swivel chair at a cluttered night desk, leaning gently toward an angled drawing display. One hand steadies the screen edge while the other pauses a stylus over glowing linework. Her earnest gaze stays fixed on the canvas details in quiet concentration. Bright screen illumination casts cool soft light across her face against a dim amber bedroom backdrop. Stacked reference books, brush holders, and warm wall lights soften into cozy background bokeh.",
+    "animaCaption": "She sits curled forward in a dim quiet bedroom at night, resting one hand lightly along the border of an angled pen display while pausing her stylus gently over unfinished sketch lines. Faint cool light reflects across the matte ceiling overhead, balanced by warm desk shadows. A neat pencil cup and white drawing desk with a small keypad complete the right and lower edges. Cool cyan screen glow contrasts gently against cozy amber gloom in a focused vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.22,
-      0.32,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "drawing monitor",
+        "caption": "soft matte bedroom ceiling faintly catching cool monitor glow",
         "bbox": [
-          0.42,
-          0.44,
-          0.78,
-          0.78
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "desk lamp",
+        "caption": "slanted graphics pen display glowing with pale sketch lines",
         "bbox": [
-          0.18,
-          0.1,
-          0.56,
-          0.28
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "brush cups",
+        "caption": "wooden pencil cup overflowing with fine stylus nibs",
         "bbox": [
-          0.52,
-          0.76,
-          0.76,
-          0.9
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "compact white drawing desk with a wireless keypad",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

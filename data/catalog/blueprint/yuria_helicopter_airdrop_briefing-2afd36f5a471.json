@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuria_helicopter_airdrop_briefing",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1201,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "yuria_helicopter_airdrop_briefing",
-    "title": "春寺由梨亚 · 客厅沙发抱枕微醺小酌与慵懒依恋",
+    "title": "春寺由梨亚 · 客厅沙发深夜小酌依恋",
     "category": "居家私享",
     "characterId": "harudera_yuria",
     "outfitId": "home_shirt_cotton_socks",
@@ -15,11 +15,11 @@
       "daily"
     ],
     "description": "周末深夜温馨私密的公寓客厅内，电视里播放着老电影，暖黄色的落地灯将室内烘托得无比惬意。摘下眼镜的由梨亚整个人慵懒地蜷缩在柔软的真皮沙发深处，怀里紧紧抱着一只蓬松的毛绒抱枕。她身上穿着柔软舒适的宽松白衬衫与及膝棉袜，单手端着加冰的单一麦芽威士忌玻璃杯。几杯小酒下肚，白皙成熟的脸颊泛起诱人的微醺酡红，深蓝色的眼眸波光流转，带着罕见的少女般娇憨与依赖——「今晚……不准跟我谈工作上的事，就安安静静陪我看会儿电影吧……」",
-    "location": "暖黄落地灯下舒适的真皮大沙发上",
-    "action": "摘掉眼镜抱着软绵抱枕蜷缩在沙发上，手握威士忌酒杯，微醺脸颊绯红柔情凝望",
+    "location": "深夜暖黄落地灯下的舒适真皮大沙发上",
+    "action": "抱紧松软抱枕蜷缩在真皮沙发角，另一手轻握玻璃杯，微醺脸颊泛红柔情望向侧方暖灯。",
     "timeOfDay": "深夜",
     "lighting": "客厅落地灯暖金柔光与电视屏幕微光交织的温馨氛围",
-    "camera": "cowboy shot, slightly high-angle three-quarter living-room sofa view in floor-lamp glow",
+    "camera": "竖幅居中构图，上方柔和墙灯与下方胡桃木茶几呼应，浅景深虚化背景。",
     "mood": "微醺缱绻",
     "sceneTags": [
       "living_room",
@@ -37,31 +37,81 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Seen from a languid slightly high three-quarter perspective beside her living-room leather sofa at night, Yuria curls up blushing in her oversized home shirt and knee socks, hugging a pillow while holding an iced whiskey tumbler with her folded glasses resting on the table nearby.",
+    "promptProse": "She curls comfortably into the corner of a supple leather sofa, hugging a plump throw pillow snugly with her left arm while steadying a low crystal glass on her knee with her right hand, smiling warmly off-camera. High above, soft amber radiance from a tall fabric floor lamp warms textured plaster walls against quiet midnight shadows. Lower left reveals a small matte ceramic dish resting peacefully upon a sleek walnut coffee table corner. Lower right features a simple heavy glass coaster glowing faintly beneath scattered golden reflections on smooth dark wood. Cozy golden lamplight contrasts gently with cool blue window night tones in vertical candid framing with a shallow depth of field.",
     "promptTokens": [
-      "cushion",
-      "hugging",
-      "whiskey",
-      "tumbler",
-      "leather sofa",
-      "television",
-      "night",
-      "cowboy shot",
+      "1girl",
+      "solo",
       "curled up",
-      "blush",
-      "folded glasses on table",
+      "leather sofa",
+      "hugging pillow",
+      "holding glass",
+      "warm smile",
+      "faint blush",
+      "looking away",
+      "off-camera gaze",
+      "late night",
+      "living room",
       "floor lamp",
-      "television glow",
-      "slightly high angle",
-      "three-quarter view"
+      "ceramic dish",
+      "walnut table",
+      "glass coaster",
+      "cozy interior",
+      "relaxed",
+      "intimate",
+      "warm amber light",
+      "cool window blue",
+      "warm cool contrast",
+      "soft shadows",
+      "homey",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [
       "glasses worn",
       "helicopter"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a cozy slightly high three-quarter angle across the leather living-room sofa during a late movie, Yuria curls up without her glasses hugging a plush cushion with one arm and swirling an iced whiskey tumbler in the other. Her folded glasses sit on the coffee table where warm golden floor-lamp glow meets dim television light."
+    "animaCaption": "She curls up warmly inside the deep corner of a soft leather sofa late at night, hugging a plump pillow close with one arm while holding a low crystal glass steadily on her lap and smiling tenderly sideways toward a glowing floor lamp. Soft amber light climbs the plain plaster wall overhead. On the lower left rests a small ceramic dish upon a walnut table beside a heavy glass coaster glowing gently on the right. Warm homey light offsets cool night window shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft warm floor lamp shade glowing against muted wall plaster",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "small ceramic incense dish resting neatly on walnut table",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "heavy cut-glass coaster sitting calmly beneath faint lamp glint",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

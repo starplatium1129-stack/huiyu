@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_summer_festival_fan",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1859,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_nino_summer_festival_fan",
     "characterId": "nakano_nino",
@@ -17,36 +17,38 @@
     "timeOfDay": "夜晚",
     "mood": "妩媚灵动、夏夜热烈、含蓄笑意",
     "lighting": "密集红灯笼投下浓郁暖橙辉光，与廊外深蓝夏夜形成热烈冷暖反差",
-    "camera": "沿木廊透视的斜侧广角拍摄，前景灯笼虚化勾勒景深",
+    "camera": "vertical summer festival corridor angle looking past rows of glowing crimson paper lanterns",
     "promptTokens": [
-      "sitting on veranda",
-      "looking to the side",
+      "1girl",
+      "solo",
+      "sitting sideways",
+      "folding fan",
+      "hidden smile",
       "looking away",
-      "folding paper fan",
-      "shrine veranda",
-      "crimson paper lanterns",
-      "lacquer tray",
-      "ramune soda bottles",
-      "folded festival map",
-      "polished cedar wood",
-      "paper confetti",
-      "gravel courtyard",
-      "garden shrubbery",
-      "festival stall awnings",
-      "scarlet glow",
+      "summer festival",
+      "red lanterns",
+      "paper lanterns",
+      "wooden corridor",
+      "shrine pillar",
+      "festival stalls",
+      "amber bokeh",
       "indigo night sky",
-      "warm and cool contrast",
-      "swaying tassels",
-      "summer breeze",
-      "lantern reflections",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "candid framing",
-      "summer festival night",
-      "atmospheric bokeh",
-      "wooden pillars",
-      "festive warmth"
+      "wooden steps",
+      "warm crimson light",
+      "cool midnight blue",
+      "festive mood",
+      "evening breeze",
+      "japanese shrine",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "vivid glow",
+      "playful atmosphere",
+      "nocturnal festival",
+      "warm reflections"
     ],
     "sceneTags": [
       "festival",
@@ -63,45 +65,54 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She perches sideways on the polished cedar edge of the shrine veranda, holding a patterned folding paper fan partly across her mouth while glancing sideways away from the viewer toward the glowing courtyard. A lacquered tray carrying two glass marbles of ramune soda and a small folded festival map sit on the floorboards next to her. Stray wooden sandals rest neatly below on the gravel edge near fallen paper confetti and glowing lantern shadows. A receding row of crimson paper lanterns illuminates the left eaves, dark garden shrubbery borders the right terrace, and blurred booth awnings flicker in the background. Rich scarlet tungsten light warms the grain against deep indigo night air as breezes sway hanging tassels, framed in a slightly low-angle three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She perches sideways along the edge of a lively timber corridor, holding a painted folding fan neatly before her smiling lips while turning her gaze playfully out toward twinkling summer festival stalls. High above, endless strings of glowing crimson paper lanterns canopy the eaves brightly against deep indigo summer sky. On her left, dark carved shrine pillars glow warmly beside distant sparkling festival booths stretching away on the right. Beneath her, smooth wooden gallery steps catch muted pools of warm scarlet reflection under evening breeze. Vivid crimson lantern heat contrasts cool deep twilight indigo in a festive vertical candid angle with soft shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits sideways on the edge of a wooden shrine veranda, holding a folding fan partly across her lower face while looking sideways toward the festival lights. A small lacquer tray with chilled soda bottles and a folded paper map rest on the planks beside her. Loose paper confetti scatters along the dark stone border below glowing lantern reflections. Crimson lanterns stretch along the left eaves, dark shrubs frame the right, and distant festival stalls glow behind. Warm scarlet glow contrasts with deep indigo night as breeze rocks the tassels, captured in a low-angle candid wide shot.",
+    "animaCaption": "She sits sideways along the edge of a wooden festival veranda, lifting a delicate folding fan half across her gentle smile while looking outward toward glowing distant booths. Dense overhead rows of red paper lanterns cast bright warm radiance against dark summer skies. Carved timber pillars flank distant golden market lights glowing softly along the background corridor. Rich scarlet reflections meet cool midnight blues in a vibrant vertical composition with smoothly blurred bokeh depth. Warm scarlet reflections ripple gently across dark timber steps throughout the lively summer evening.",
     "mossCharacterBox": [
+      0.28,
       0.18,
-      0.34,
-      0.86,
-      0.64
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "folding paper fan raised near her cheek",
+        "caption": "canopy of glowing crimson festival paper lanterns strung overhead",
         "bbox": [
-          0.34,
-          0.44,
-          0.52,
-          0.6
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "row of glowing crimson paper lanterns overhead",
+        "caption": "dark carved wooden shrine column illuminated softly by lantern radiance",
         "bbox": [
-          0.06,
-          0.04,
-          0.34,
-          0.3
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "lacquer tray with glass soda bottles on the veranda",
+        "caption": "distant string of shimmering amber festival stall lights glowing warmly",
         "bbox": [
-          0.66,
-          0.62,
-          0.84,
-          0.82
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn wooden veranda steps reflecting blurred warm crimson light pools",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_hologram_cyberspace_wings_glow",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2791,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "nymph_hologram_cyberspace_wings_glow",
     "characterId": "nymph",
@@ -14,81 +14,90 @@
     "description": "在幽蓝的虚拟电子数据空间中，妮姆芙身为电子战用万能天使Type β，展开半透明七彩机械光翼 Paradise Song，无数全息屏在指尖跳跃。",
     "recommendedSize": "1024x1536",
     "location": "层层交错的全息数字网络虚空核心，流光环带上下延伸",
-    "action": "屈膝轻浮在半透明的环形数据平台上，纤细指尖划过悬空多层全息界面，身后七彩透明光翼流转微光",
+    "action": "屈膝轻浮在半透明的环形数据平台上，纤细指尖划过悬空多层全息界面，身畔七彩光流流转微光",
     "timeOfDay": "虚拟空间",
     "lighting": "全息数据流散发的幽蓝与浅绿荧光，光翼折射出绚丽彩虹虹彩",
-    "camera": "soaring vertical wide angle inside the cylindrical data core, capturing concentric holographic rings rising overhead，宽画幅",
+    "camera": "竖幅偏左构图，右侧多层半透明全息环带与流光粒子层层纵深，浅景深虚化",
     "mood": "空灵神秘，超凡科技",
-    "promptProse": "Inside a boundless digital void lined with cascading columns of luminous code, translucent geometric rings orbit slowly around a suspended hexagonal platform. She rests perched gracefully upon the glowing core edge with one knee tucked beneath her, slender fingertips sweeping across layered holographic control panes. Behind her shoulders, crystalline prismatic wings fan outward like spun glass, casting shifting rainbow refractions across nearby floating glyphs. Streams of pale azure light pulse upward through the vertical chamber like inverted rain dissolving into distant starry servers. The dramatic vertical composition frames her serene focus within an ethereal cathedral of pure electronic resonance.",
+    "promptProse": "She hovers lightly seated with knees bent gracefully just above a translucent platform, tracing delicate fingers softly across glowing suspended interface arcs while looking intently off to the right. High overhead, luminous concentric halos of cool turquoise light rotate steadily across deep indigo digital darkness. Along the right flank, layered translucent cyan panels float peacefully beside ascending streams of iridescent light particles fading softly inward. Beneath her poise, a glowing glass hexagonal grid mirrors soft pastel rainbow highlights across crisp geometric borders. Vivid prism-pink highlights dance playfully over cool electric cyan shadows in airy vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "cyberspace core",
-      "holographic rings",
-      "floating interfaces",
-      "prismatic translucent wings",
-      "digital data streams",
-      "hexagonal platform",
-      "cyan waveforms",
-      "geometric glyphs",
-      "deep cobalt void",
-      "iridescent glow",
-      "perched pose",
-      "finger swiping screen",
-      "in-scene gaze",
-      "serene focus",
-      "floating particles",
-      "vertical chamber",
-      "rainbow refractions",
-      "sci-fi architecture",
-      "ethereal lighting",
-      "glowing edges",
-      "layered holograms",
-      "electronic atmosphere",
-      "weightless mood",
-      "dramatic perspective",
-      "wide vertical shot",
-      "crisp light trails",
-      "detailed digital grid",
-      "luminance bloom",
-      "1girl"
+      "1girl",
+      "solo",
+      "floating",
+      "bent knees",
+      "touching hologram",
+      "looking away",
+      "focused expression",
+      "cyberspace",
+      "hologram halos",
+      "data panels",
+      "translucent cyan",
+      "iridescent particles",
+      "digital void",
+      "hexagonal grid",
+      "glass platform",
+      "prism light",
+      "neon pink accents",
+      "electric cyan",
+      "cool shadows",
+      "warm rainbow glow",
+      "futuristic",
+      "ethereal tech",
+      "luminous",
+      "dynamic flow",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests perched on a suspended hexagonal platform at the center of a soaring holographic cyberspace chamber. Her fingertips glide delicately through floating translucent rings filled with glowing cyan waveforms and shifting geometric glyphs. Wide crystalline wings radiate iridescent prismatic light behind her, reflecting off drifting particles and vertical data streams. Her gaze follows the swirling blue schematics intently, calm and weightless amid the hum of luminous circuitry. The vertical wide-angle view captures breathtaking depth across ascending digital arches fading into deep cobalt darkness.",
+    "animaCaption": "She floats serenely with bent knees above a luminous translucent deck, sliding delicate fingertips across hovering digital interfaces while gazing thoughtfully to the side. Overhead, glowing turquoise concentric halos arch across a vast midnight cyber void. Floating cyan data panels and shimmering iridescent particle streams drift down the right flank, resting above a glowing hexagonal glass floor below. Playful pastel pink highlights balance crisp electric cyan depths inside a bright vertical portrait with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.28,
-      0.24,
-      0.8,
-      0.76
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "holographic ring",
+        "caption": "luminous concentric hologram halo arcing high across midnight void",
         "bbox": [
-          0.2,
-          0.08,
-          0.74,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "prismatic wings",
+        "caption": "translucent cyan data panel floating quietly in dark air",
         "bbox": [
-          0.18,
-          0.12,
-          0.62,
-          0.88
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "data platform",
+        "caption": "ascending iridescent particle stream swirling smoothly upward",
         "bbox": [
-          0.68,
-          0.2,
-          0.92,
-          0.8
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "glowing glass hexagonal deck grid reflecting pale prismatic light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_cafe_talk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "archetto_arknights_cafe_talk",
     "title": "空弦 · 午后咖啡馆的明媚交谈",
@@ -15,81 +15,91 @@
     "action": "坐在咖啡桌前倾身捧着热瓷杯，侧目轻笑望向点心盘",
     "timeOfDay": "午后",
     "lighting": "午后斜阳穿过临街橱窗，在原木桌面与咖啡油脂上铺出温暖高光",
-    "camera": "略高角度四分之三侧拍，柔焦温馨景深",
+    "camera": "竖屏偏左暖光抓拍，午后斜阳穿透玻璃洒在桌面与瓷杯上",
     "mood": "明朗、亲切、惬意",
-    "promptProse": "She leans slightly forward in a curved wooden café chair cupping a warm white ceramic mug with both hands, smiling gently while looking sideways toward a plate of pastries. A glistening latte art cup, a small wooden board holding a flaky croissant, and a glass carafe of lemon water sit nicely spaced across the oak table. Two brown sugar packets, a crinkled paper napkin, and a small brass spoon clutter the tabletop edge casually. Wide sunlit street windows fill the left background wall, while a warm chalkboard menu and hanging pendant lamps frame the distant right café interior. Golden afternoon rays balance soft espresso-wood shadows as delicate coffee steam rises softly in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "She leans forward eagerly over a bright oak cafe table holding a warm porcelain mug in both hands, her eyes turning sideways with a gentle smile toward a dessert plate off to the side. High above, exposed pine ceiling slats hold warm filament bulbs glowing softly against daylight. To the right, large timber-framed window panes filter afternoon sunshine through soft green tree foliage outside. Along the lower edge, a folded linen napkin and ceramic plate carrying a golden pastry complete the sunlit tabletop. Cheerful golden sunlight balances cool shadowed timber corners in a candid vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sitting leaned forward",
-      "holding ceramic mug",
-      "smiling sideways",
-      "off-camera gaze",
+      "vertical composition",
       "photo background",
-      "cozy coffee shop",
-      "oak cafe table",
-      "latte art mug",
-      "flaky croissant",
-      "wooden serving board",
-      "lemon water carafe",
-      "brown sugar packets",
-      "paper napkin",
-      "brass spoon",
-      "sunlit street window",
-      "chalkboard menu",
-      "hanging pendant lamps",
-      "warm wood interior",
-      "golden afternoon light",
-      "espresso shadows",
-      "curling steam",
-      "cheerful warmth",
-      "casual break",
-      "relaxed posture",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "warm ambient bokeh",
-      "realistic cafe"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "cafe",
+      "afternoon",
+      "oak table",
+      "ceramic mug",
+      "baked pastry",
+      "white plate",
+      "linen napkin",
+      "filament bulbs",
+      "pine ceiling",
+      "timber window",
+      "green foliage",
+      "leaning forward",
+      "holding mug",
+      "side smile",
+      "looking away",
+      "sunlight",
+      "warm wood",
+      "soft shadow",
+      "shallow depth of field",
+      "bright atmosphere",
+      "candid view",
+      "cozy interior",
+      "steam wisp",
+      "peaceful moment",
+      "no text"
     ],
-    "animaCaption": "She sits leaning gently forward in a wooden café chair cradling a warm ceramic mug, smiling sideways at a pastry plate. A flaky croissant on a wooden board and a glass carafe of lemon water sit across the sunlit oak table. Sugar packets, a crumpled napkin, and a small brass spoon rest casually near the plate rim. Bright street windows illuminate the left background, while hanging pendant lamps and a chalkboard menu fill the right interior. Golden afternoon sun balances warm timber shadows as light steam curls upward in a slightly elevated candid wide shot.",
+    "animaCaption": "She sits leaning forward inside a sunlit wooden cafe during the afternoon, cradling a steaming ceramic cup while smiling toward a pastry plate on the table. Warm filament bulbs hang beneath pale pine ceiling slats above, and green street foliage glows gently outside the right window. A crisp light oak table and golden baked pastry ground the lower foreground. Bright natural daylight mixes with soft cafe shadows in a cheerful vertical portrait with gentle background blur.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.17,
-      0.29,
-      0.89,
-      0.67
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "flaky croissant on wooden board with lemon water carafe",
+        "caption": "exposed pine ceiling slats with hanging warm filament bulbs",
         "bbox": [
-          0.6,
-          0.69,
-          0.94,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall sunlit street window brightening the left wall",
+        "caption": "bright timber window pane framing soft green street trees",
         "bbox": [
-          0.05,
-          0.02,
-          0.66,
-          0.26
-        ]
-      },
-      {
-        "caption": "warm hanging pendant lamp above distant chalkboard menu",
-        "bbox": [
-          0.06,
+          0.21,
           0.72,
-          0.44,
-          0.96
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "white ceramic plate holding a golden baked pastry",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth light oak cafe table surface with folded napkin",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

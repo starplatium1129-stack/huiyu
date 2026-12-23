@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc07",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3607,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "侧身坐在大理石温泉池畔石凳上，轻拂肩头水珠望向池面袅袅上升的黄昏热雾",
     "adult": false,
@@ -85,28 +85,28 @@
       {
         "caption": "flickering bronze oil lamp mounted atop a carved marble pedestal",
         "bbox": [
-          0.36,
-          0.12,
-          0.82,
-          0.27
+          0.51,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
-        "caption": "shallow marble basin holding clear water and floating laurel leaves",
+        "caption": "shallow marble basin holding clear water",
         "bbox": [
-          0.58,
+          0.51,
           0.64,
-          0.84,
-          0.86
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "neatly folded dry linen cloth resting on warmed marble bench corner",
         "bbox": [
-          0.6,
-          0.18,
-          0.78,
-          0.35
+          0.03,
+          0.01,
+          0.49,
+          0.32
         ]
       }
     ]

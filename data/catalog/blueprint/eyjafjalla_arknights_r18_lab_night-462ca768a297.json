@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_lab_night",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 552,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "坐在宽大实验台边侧身微笑，与身旁协力整理的同伴低声核对荧光图表，台面散落岩石切片与温热马克杯。",
+    "action": "坐在宽大实验台边微侧身微笑，指尖轻指桌面上展开的荧光岩石图表，身旁摆着温热陶瓷马克杯",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Wide horizontal interior framing spanning both sides of the nocturnal lab workbench, glowing analytical monitors anchoring the warm-lit collaborative scene.",
+    "camera": "横向宽幅室内夜景构图，暖黄台灯与幽蓝仪表微光交错，后排样品架柔焦虚化",
     "category": "成人",
     "characterId": "eyjafjalla_arknights",
     "description": "深夜无人的地质实验室内，外套大衣半褪的艾雅法拉坐在实验台边缘，雪白娇小的身躯在暖黄色的台灯下透着诱人的粉红。她红着脸将头埋进你的胸口——「前辈……实验室的门已经锁好了。听力不好的我……只能通过前辈剧烈的心跳，来感受前辈有多喜欢我了……」",
@@ -34,36 +34,39 @@
       "black thighhighs"
     ],
     "outfitId": "lab_coat_camisole",
-    "promptProse": "Seated comfortably beside a broad stainless laboratory counter during a quiet late-night shift, she leans slightly sideways toward a glowing data terminal shared with a colleague working just beside her frame. One hand rests flat against a stack of neatly annotated mineral charts while her warm gaze shifts appreciatively across the softly illuminated graphs. Around the cluttered counter sit steaming ceramic mugs, sliced volcanic rock mounts, glowing optical microscopes, and scattered colored markers casting soft elongated shadows. Overhead ceiling fixtures stay dimmed, allowing amber desk lamps and cool cyan screen glow to weave together across dark glass windows overlooking sleeping facility lights. The hushed shared workspace conveys gentle camaraderie and unhurried scientific dedication deep into the night.",
+    "promptProse": "She sits comfortably on a swivel lab stool leaned lightly toward the wide slate workbench, resting one fingertip gently on an illuminated geological chart while looking sideways with a warm encouraging smile off-frame. Neat clusters of rough volcanic rock specimens and a steaming ceramic mug occupy the clean matte tabletop beside small brass calipers. Behind the work zone, steel storage racks hold orderly glass specimen jars catching soft cyan reflections from quietly humming diagnostic monitors. Tall dark laboratory windows show cool midnight blue pressing against the silent corridor beyond the frosted partitions. Warm golden desk lamp glow contrasts crisply against faint cool blue monitor light, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "nighttime laboratory",
-      "wide horizontal shot",
-      "shared workbench",
-      "seated pose",
-      "leaning sideways",
-      "two figures",
-      "collaborative mood",
-      "sheep horns",
-      "glowing monitor",
-      "mineral charts",
-      "off-camera gaze",
-      "warm desk lamp",
-      "cyan screen glow",
-      "steaming mugs",
-      "volcanic rock slices",
-      "optical microscope",
-      "colored markers",
-      "dark glass windows",
-      "facility lights outside",
-      "dimmed ceiling",
-      "long soft shadows",
-      "quiet camaraderie",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning slightly",
+      "pointing at chart",
+      "looking away",
+      "looking to the side",
+      "warm smile",
+      "gentle expression",
+      "laboratory",
+      "slate workbench",
+      "geological chart",
+      "rock specimens",
+      "ceramic mug",
+      "brass calipers",
+      "metal shelves",
+      "glass jars",
+      "diagnostic monitor",
+      "dark window",
+      "late night",
+      "desk lamp",
+      "warm amber light",
+      "cool cyan glow",
+      "warm-cool contrast",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "warm cool lighting",
-      "cluttered desk",
-      "nocturnal research",
-      "detailed lab gear",
-      "anime illustration"
+      "blurred background",
+      "photo background",
+      "quiet focus"
     ],
     "recommendedSize": "1536x960",
     "sampleRating": "R15",
@@ -77,6 +80,41 @@
     "timeOfDay": "深夜",
     "title": "艾雅法拉 · 夜班实验室",
     "compositionIntent": "group",
-    "animaCaption": "Seated along a wide stainless laboratory bench during a hushed late-night shift, she leans subtly sideways beside a companion reviewing shared glowing charts. One hand steadies thick mineral notes while her gaze rests intently across amber-lit telemetry curves. Steaming ceramic mugs, sliced volcanic core samples, optical microscopes, and scattered markers clutter the workspace. Dimmed ceiling fixtures let warm desk lamps blend cleanly with cyan monitor radiance beside dark reflective windows. Wide horizontal framing captures calm collaboration and quiet nocturnal warmth."
+    "animaCaption": "She rests comfortably on a lab stool near a broad slate bench, pointing gently at a glowing rock chart while turning a soft warm smile sideways off-frame. Smooth volcanic mineral samples rest neatly beside a warm ceramic mug and brass measuring calipers. Metal shelving behind the counter displays orderly glass jars catching subtle cyan glow from muted instruments. Dark interior windows frame the quiet midnight stillness outside the research room. Warm desk lamp light balances gracefully against cool instrument reflections in candid horizontal framing with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing cyan diagnostic monitor",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "orderly glass specimen jar rack",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm steaming ceramic mug",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

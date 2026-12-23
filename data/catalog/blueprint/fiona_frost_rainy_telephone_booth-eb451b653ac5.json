@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_rainy_telephone_booth",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 814,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "fiona_frost_rainy_telephone_booth",
     "characterId": "fiona_frost",
@@ -16,7 +16,7 @@
     "action": "倚靠在起雾玻璃内壁旁，一手紧持电话听筒低声通话，另一手扶着靠门的收拢雨伞",
     "timeOfDay": "深夜",
     "lighting": "亭顶冷白荧光灯与窗外暖橙路灯、车灯红光在水雾上晕染",
-    "camera": "略低斜三分之二广角构图，透过雨痕玻璃取景，宽画幅",
+    "camera": "竖幅偏左透过起雾玻璃框景，右侧濡湿街道霓虹与细雨形成柔美散景",
     "mood": "冷峻、紧绷而富有复古谍战质感的雨夜",
     "sceneTags": [
       "telephone_booth",
@@ -28,35 +28,37 @@
       "expressionless",
       "wet_glass"
     ],
-    "promptProse": "She leans her shoulder against the misted glass wall inside a narrow street telephone booth, holding a heavy dark handset to her ear while looking sideways through rain-streaked panes. Beneath the steel dial console rest a damp leather folio, a brass coin, and a folded dark umbrella leaning against the door frame. Condensation beads, frayed phone directory pages, and dark rain puddles gather across the grooved metal threshold near her feet. A brick streetlamp pierces wet fog on the left, slick cobblestone pavement curves away on the right, and distant yellow building windows blur behind cascading raindrops. Cold overhead booth fluorescence clashes with amber street reflections in a low-angle candid vertical wide shot.",
+    "promptProse": "She leans her shoulder quietly against steamed booth glass, holding a heavy receiver close to her ear while resting her opposite hand atop a folded umbrella propped securely inside the door frame. Directly above, a single tungsten ceiling bulb glows softly through condensation-misted panes framing dark rainy twilight. Along the right exterior, rain streaks bend glowing streetlamp halos across glistening brick walls and wet iron trim. At the base of the booth, slick asphalt puddles mirror warm amber ripples fading into cold slate-blue shadow. Cozy golden bulb glow slices through icy rainy night blues in cinematic vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning on glass",
-      "looking to the side",
-      "off-camera gaze",
+      "1girl",
+      "solo",
+      "leaning",
+      "holding phone receiver",
+      "hand on umbrella",
+      "looking away",
+      "serious expression",
       "telephone booth",
-      "dark handset",
-      "rain-streaked glass",
+      "fogged glass",
       "condensation",
+      "rainy night",
+      "rain streaks",
+      "streetlamp",
+      "wet brick",
       "folded umbrella",
-      "leather folio",
-      "brass coin",
-      "metal console",
-      "phone directory",
-      "rain puddles",
-      "wet cobblestones",
-      "streetlamp glow",
-      "vintage city",
-      "night rain",
-      "cold fluorescence",
-      "amber reflections",
-      "moody fog",
-      "falling raindrops",
-      "noir atmosphere",
-      "low-angle view",
-      "vertical framing",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "asphalt sidewalk",
+      "puddle reflections",
+      "warm bulb light",
+      "tungsten glow",
+      "cool rain shadows",
+      "blue night",
+      "noir mood",
+      "urban night",
+      "cinematic",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -65,39 +67,48 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She leans against the fogged glass of a narrow telephone booth, holding a dark handset while looking sideways past rain-streaked panes. A damp leather folio, brass coin, and folded umbrella rest near the steel console. Condensation beads, worn directory pages, and thin puddles line the metal floor. A wet streetlamp glows on the left, slick cobblestones stretch right, and blurred city lights sit behind. Cool fluorescent light meets warm rain reflections in a low-angle vertical wide shot.",
+    "animaCaption": "She leans against the fogged glass wall inside a cramped booth, holding a telephone receiver lightly to her ear while bracing a folded umbrella propped beside the frame. Overhead, a single warm bulb illuminates misty condensation clinging to the panes. Through the right glass, streaking rain blurs glowing streetlamps over dark slick brickwork, meeting reflective amber puddles on the pavement below. Warm tungsten highlights contrast starkly with cold midnight rain blues inside a moody vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.86,
-      0.74
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "folded dark umbrella leaning against frame",
+        "caption": "warm tungsten booth ceiling lamp glowing behind misty glass pane",
         "bbox": [
-          0.56,
-          0.74,
-          0.9,
-          0.91
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "rain-streaked brick streetlamp outside",
+        "caption": "rain-streaked streetlamp halo reflecting amber across wet brick",
         "bbox": [
-          0.1,
-          0.04,
-          0.44,
-          0.26
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "metal rotary phone console box",
+        "caption": "folded dark umbrella leaning steadily against lower booth frame",
         "bbox": [
-          0.38,
-          0.14,
-          0.62,
-          0.34
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "slick asphalt sidewalk pooling golden streetlight reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_cafe_pencil",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3100,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "virtuosa_arknights_cafe_pencil",
     "characterId": "virtuosa_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "听见街头传来的短促旋律，她拿起笔把它记在纸巾背面，又轻轻敲了两下桌面。",
     "location": "午后斜阳洒落的街角木质咖啡馆",
-    "action": "安坐在靠窗圆桌前，手执细木铅笔在空白五线谱上轻声记录流动旋律",
+    "action": "安坐在靠窗圆桌前，手执细木铅笔在空白五线谱上轻声记录流动旋律。",
     "timeOfDay": "午后",
     "lighting": "咖啡馆窗光",
-    "camera": "diagonal cafe-window framing across the marble tabletop with soft street bokeh outside",
+    "camera": "竖构图沿大理石圆桌斜侧抓拍，窗外街景柔和虚化",
     "mood": "若有所思",
     "sceneTags": [
       "sitting",
@@ -27,38 +27,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Afternoon sunlight slants through tall paned windows inside a refined quiet cafe where she sits comfortably on a bentwood chair at a small round table. Holding a slender wooden pencil delicately between her fingers, she inscribes neat musical notations across an open sheet of cream staff paper laid beside a white porcelain espresso cup. Her gaze tracks gracefully along the penciled notes, poised completely away from the lens. Behind her, dark espresso shelving, warm pendant bulbs, and soft reflections of passing street trees create cultured depth in gentle golden haze. Delicate natural grain and calm sunlit glass frame the unhurried rhythm of a serene musical afternoon.",
-    "animaCaption": "She sits beside a sunlit cafe window at a small round table, writing musical notes across cream staff paper with a wooden pencil. Her lowered gaze follows the tip of the pencil in quiet artistic immersion. A porcelain coffee cup, brass spoon, and small saucer sit nearby in diagonal window light. Warm pendant bulbs and blurred street foliage beyond the glass frame the cozy interior. Soft golden shadows give the scene a serene afternoon rhythm.",
+    "promptProse": "She sits composedly at a round cafe marble tabletop beside the sunlit window, holding a slender wooden pencil lightly over blank musical staff paper while gazing calmly downward as she sketches flowing notes. High above, tall dark wooden window transoms filter warm oblique afternoon sunbeams softly through trailing cafe plant vines. Along the right flank, crisp daylight sparkles across a small porcelain demitasse cup resting smoothly beside a small vase with a single bloom. Across the lower edge, veined cream marble table rim meets warm oiled herringbone wood flooring striped with golden afternoon shadows. Warm amber afternoon sunshine balances cool crisp street light through the glass, captured vertically from a candid side angle with shallow depth of field.",
+    "animaCaption": "Seated gracefully at a sunlit corner cafe table, she rests a slender wooden pencil over blank musical staff paper recording melodies with quiet downward focus. Tall wooden window frames filter warm afternoon sunlight past indoor vines high overhead. To the right, a delicate porcelain cup rests neatly beside a tiny flower vase over herringbone wooden planks below. Warm sunlit amber contrasts cleanly with cool glass daylight in a vertical candid shot with soft street bokeh and shallow depth of field.",
     "promptTokens": [
-      "afternoon wooden cafe",
-      "seated at round table",
-      "writing musical notes",
-      "wooden graphite pencil",
-      "open staff paper sheet",
-      "porcelain coffee cup",
-      "tall paned window",
-      "diagonal sunlight beams",
-      "bentwood cafe chair",
-      "warm pendant bulbs",
-      "blurred street foliage",
-      "lowered artistic gaze",
-      "brass coffee spoon",
-      "marble tabletop sheen",
-      "quiet cultured mood",
+      "1girl",
+      "solo",
+      "seated",
+      "holding wooden pencil",
+      "musical staff paper",
+      "writing notes",
+      "looking down",
+      "calm focused gaze",
+      "corner wooden cafe",
+      "round marble table",
+      "tall window transoms",
+      "afternoon sunbeams",
+      "trailing plant vines",
+      "porcelain espresso cup",
+      "small flower vase",
+      "veined marble rim",
+      "herringbone wood floor",
+      "golden afternoon light",
+      "cool window glare",
+      "artistic quiet mood",
+      "vertical composition",
+      "candid side angle",
       "shallow depth of field",
-      "golden amber highlights",
-      "rich cafe shadows",
-      "gentle poised posture",
-      "reflected window glass",
-      "peaceful solo afternoon",
-      "cream and espresso tones",
-      "diagonal window framing",
-      "fine paper texture",
-      "soft atmospheric haze",
-      "serene creative moment"
+      "blurred background",
+      "photo background",
+      "soft street bokeh",
+      "refined cafe scene",
+      "peaceful melody",
+      "natural grain",
+      "sunny afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,37 +70,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "music staff paper",
+        "caption": "tall wooden cafe window frames filtering warm afternoon sunbeams",
         "bbox": [
-          0.6,
-          0.36,
-          0.86,
-          0.64
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wooden pencil",
+        "caption": "small porcelain cup resting beside delicate flower vase on marble",
         "bbox": [
-          0.48,
-          0.44,
+          0.21,
+          0.72,
           0.64,
-          0.56
+          0.99
         ]
       },
       {
-        "caption": "porcelain coffee cup",
+        "caption": "edge of blank musical staff notebook lying flat on table",
         "bbox": [
-          0.56,
           0.66,
-          0.74,
-          0.8
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm oiled herringbone wood floor striped with golden afternoon light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_dawn_nude_bedroom",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 910,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "抱膝静坐在晨光丝绒大床上，柔和羽翼轻舒身后，偏头微笑望向窗外初升的粉金朝阳",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Airy horizontal bedroom framing bathed in bright pastel dawn rays",
+    "camera": "竖屏微俯斜拍抓拍，通透朝光与白纱营造轻甜层次",
     "category": "成人",
     "characterId": "misono_mika",
     "coverageTags": [
@@ -30,39 +30,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_lace_morning_robe",
-    "promptProse": "At the gentle break of dawn inside a serene penthouse bedroom, she sits curled gracefully on the wide velvet mattress with both knees hugged loosely near her chest. Soft feathered wings relax lightly behind her shoulders as she tilts her head sideways, offering a sweet, unhurried smile toward the glowing pastel sky outside. Tall arched windows frame drifting ribbons of pale pink and gold clouds while billowing translucent drapes catch brilliant morning backlighting. A porcelain teacup, crystal flower vase, and open hardcover journal sit neatly along the sunlit bedside table across soft layered pillows. Fine dust motes float serenely through crisp dawn beams, transforming the lofty sanctuary into a luminous, tranquil morning haven.",
+    "promptProse": "She sits serenely hugging her knees atop the sunlit white velvet bed, gently settling her delicate wings behind her shoulders while turning with a soft smile toward the rising pink-gold morning sun. Overhead, tall airy window curtains glow translucently against radiant pastel peach clouds floating across crisp dawn skies. Soft cream molding and pale wainscoting recede gently along shadowed suite walls washed delicately in rosy warmth. Beneath her folded knees, layered ivory sheets drape cleanly down beside a sunlit wooden nightstand supporting an empty porcelain teacup. Bright pastel dawn light softens cool ivory shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated",
+      "vertical composition",
+      "bedroom",
+      "morning",
+      "sunrise",
+      "dawn",
+      "sitting",
       "hugging knees",
-      "looking outside",
-      "off-camera gaze",
-      "sweet smile",
-      "feathered wings",
-      "penthouse bedroom",
+      "wings",
+      "soft smile",
+      "looking away",
       "white bed",
       "velvet bedding",
-      "arched windows",
       "sheer curtains",
-      "dawn sunlight",
-      "pink gold sky",
-      "crystal vase",
+      "pink-gold light",
+      "pastel clouds",
+      "cream molding",
+      "ivory sheets",
+      "wooden nightstand",
       "porcelain teacup",
-      "layered pillows",
-      "morning glow",
-      "light beams",
-      "dust motes",
-      "pastel palette",
-      "airy atmosphere",
-      "horizontal framing",
+      "warm sunrise",
+      "cool ivory shadow",
+      "airy",
+      "dreamy",
+      "serene",
+      "candid",
       "shallow depth of field",
-      "fantasy interior",
-      "luminous mood",
-      "serene morning",
-      "soft shadows"
+      "soft glow",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -76,48 +78,39 @@
     ],
     "timeOfDay": "早晨",
     "title": "圣园未花 · 晨曦寝所的白纱与朝光",
-    "animaCaption": "She sits calmly with knees hugged gently on a wide plush white bed bathed in soft pink-gold dawn sunlight. Her delicate feathered wings unfold lightly behind her back as she smiles warmly sideways toward the bright horizon visible through tall arched windows. Translucent white curtains billow gently in crisp morning air beside layered pillows and smooth velvet bedding. A crystal vase of pale blossoms and a ceramic teacup catch glistening sunrise reflections on the nearby nightstand. Airy pastel rays and drifting dust motes fill the lofty sanctuary with radiant, peaceful serenity.",
+    "animaCaption": "She curls gracefully atop a bright white bed hugging her knees, smiling softly sideways toward warm pink-gold dawn spilling beyond tall glass panes. Airy sunlit curtains float high overhead beneath pastel morning clouds. Smooth cream sheets drift downward beside a quiet nightstand holding a porcelain cup. Luminous dreamy tones define this peaceful vertical sunrise portrait. Bright pastel dawn rays blend gently with cool ivory bedding shadows inside the quiet suite in a vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall arched window glowing with pink-gold dawn",
+        "caption": "tall translucent curtains glowing against pastel peach dawn clouds",
         "bbox": [
-          0.02,
+          0.01,
           0.04,
-          0.64,
-          0.34
-        ]
-      },
-      {
-        "caption": "plush white bed with layered velvet pillows",
-        "bbox": [
-          0.46,
-          0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "crystal flower vase and teacup on nightstand",
+        "caption": "layered ivory sheets draping cleanly over velvet mattress edge",
         "bbox": [
-          0.4,
-          0.72,
-          0.66,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "billowing sheer white curtains catching sunlight",
+        "caption": "sunlit wooden nightstand holding a delicate porcelain teacup",
         "bbox": [
-          0.02,
-          0.74,
-          0.48,
-          0.96
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

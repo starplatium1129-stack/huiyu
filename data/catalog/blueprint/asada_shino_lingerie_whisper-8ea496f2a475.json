@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3337,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "asada_shino_lingerie_whisper",
     "characterId": "asada_shino",
@@ -14,7 +14,7 @@
     "location": "单身公寓临街飘窗台",
     "timeOfDay": "午夜",
     "lighting": "窗外路灯昏黄的暖光与室内幽冷月色交错，在狙击镜镜片上反射出一抹神秘的幽蓝镀膜光泽",
-    "camera": "sleek horizontal framing along the cool blue bay window sill overlooking softly blurred city traffic lights",
+    "camera": "竖幅夜景人像构图，略偏侧方的平视近景，借助窗外冷蓝街灯与室内微暖光源营造安静浅景深。",
     "mood": "冷峻深邃、独立坚韧、孤独狙击手的内心宁静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "东京凌晨喧嚣褪去的旧公寓。诗乃换上一件薄荷绿罗纹工字吊带背心与运动短裤，独自侧坐在飘窗边缘。修长结实的小腿曲起，双手专注地用软布擦拭着高倍率狙击目镜。夜风吹乱了青色发丝，察觉到身后的动静，她头也不回地将瞄准镜对准窗外夜景，淡淡开口——「枪械的保养马虎不得……不过，你这么晚不睡，是做噩梦了，还是纯粹想找我练练枪法？」",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,64 +37,76 @@
       "stoic_sniper"
     ],
     "promptTokens": [
-      "modern urban apartment",
-      "photo background",
-      "midnight bay window",
-      "seated sideways on sill",
-      "one knee drawn up",
-      "polishing optical scope lens",
-      "soft microfiber cleaning cloth",
-      "cyan short hair",
-      "calm focused gaze",
+      "1girl",
+      "solo",
+      "sitting",
+      "knee up",
+      "looking down",
       "off-camera gaze",
-      "inspecting coated glass",
-      "dark metallic scope housing",
-      "protective lens caps",
-      "open padded gear case",
-      "sheer window blinds",
-      "blurred midnight city lights",
-      "amber crimson traffic bokeh",
-      "cool sapphire glass reflections",
-      "quiet nocturnal breeze",
-      "composed solitary precision",
-      "horizontal window framing",
+      "optical scope",
+      "microfiber cloth",
+      "bay window",
+      "night",
+      "city lights",
+      "window pane",
+      "amber bokeh",
+      "foam case",
+      "wooden sill",
+      "lens cover",
+      "night breeze",
+      "calm focus",
+      "cool blue light",
+      "warm bounce light",
+      "side angle",
+      "candid realism",
+      "portrait framing",
+      "crisp details",
       "shallow depth of field",
-      "tactile brushed metal",
-      "crisp cool blue palette",
-      "calm attentive stillness",
-      "subtle neon reflections"
+      "soft grain",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits sideways upon a smooth padded bay window ledge inside a neat urban apartment high above quiet midnight streets. One knee draws comfortably upward while both hands work steadily with a soft microfiber cloth to polish a dark precision optical scope. Cool breeze lifts strands of her cyan short hair as her sharp composed gaze remains focused off-camera on the gleaming coated lens. Small calibration caps, a sleek storage case, and softly fluttering sheer blinds line the shadowed edge of the window seat. Distant bokeh ribbons of amber and crimson streetlights wash cool sapphire glass panes, echoing calm solitary precision after dark.",
-    "animaCaption": "She rests seated sideways on a sleek bay window ledge overlooking blurred neon city lights late at night. With one knee tucked up calmly, she carefully polishes a dark metallic optical scope lens using a soft cleaning cloth. Her short cyan hair sways slightly in cool window air while her steady eyes examine the pristine glass reflection. Protective lens caps, an open padded case, and slim window blinds arrange neatly beside her across the sill. Cool indigo moonlight meets distant warm city bokeh, framing crisp quiet focus and midnight poise.",
+    "promptProse": "She sits sideways along the cushioned ledge of a bay window with one knee tucked comfortably up, both hands carefully polishing a precision optical scope lens using a soft microfiber cloth as her composed gaze stays lowered off-camera. Overhead, tall apartment window panes frame deep indigo night air dappled with distant amber streetlamp bokeh. A gentle breeze stirs cool shadows across the dark aluminum window frame and quiet interior drywall. Near the bottom corners, an open foam-padded instrument case rests solidly on the wooden sill to the left while a matte black lens cover waits beside a fine brush to the right. Cool midnight street light contrasts crisply with subtle warm desk-lamp bounce, shot from a candid vertical side angle with shallow depth of field.",
+    "animaCaption": "Framed vertically along a quiet apartment bay window, she sits sideways with one knee drawn comfortably up, polishing a precision optical scope lens with a microfiber cloth while keeping her calm gaze lowered off-camera. Above, dark glass panes mirror soft amber streetlights glowing across the cool blue city night. On the wooden ledge below, an open foam-lined case anchors the left corner opposite a matte black lens cover resting on the right. Subtle warm room light meets crisp nocturnal blue shadows across her hands and the glass optics, rendered from a candid side angle with shallow depth of field.",
     "nsfwTokens": [
       "bare shoulders",
       "bare thighs"
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.16,
-      0.32,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "precision optical scope",
+        "caption": "tall bay window glass reflecting faint amber streetlamp bokeh",
         "bbox": [
-          0.46,
-          0.44,
-          0.68,
-          0.64
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "midnight city bokeh window",
+        "caption": "padded foam instrument case resting open on timber ledge",
         "bbox": [
-          0.04,
-          0.04,
-          0.48,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "matte black lens cover placed cleanly beside cleaning brush",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

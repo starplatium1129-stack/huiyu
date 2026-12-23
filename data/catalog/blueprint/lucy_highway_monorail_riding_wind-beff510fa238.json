@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lucy_highway_monorail_riding_wind",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1101,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "单手抓车厢扶手探出身躯迎风狂驰，霓虹光芒倒退飞掠，发丝狂乱飞扬",
-    "camera": "side view, dynamic angle, high speed motion blur background",
+    "action": "半坐于连接处低矮护栏边，单手紧握金属扶手迎风侧望霓虹流光",
+    "camera": "横向广角动态构图，人物居右抓握扶手，左侧高速霓虹轨道拉出景深",
     "category": "都市穿梭",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
@@ -16,27 +16,48 @@
     "description": "在夜之城摩天大楼之间飞速穿梭的高空磁悬浮列车外廊间，呼啸的狂风撕扯着衣摆。露西单手拉着车厢扶手，身体探向车外俯瞰脚下的霓虹车流。高速掠过的全息广告光带将她白皙的面孔染上绚烂光芒，渐变短发在狂暴气流中狂舞，展现出狂野而自由的街头灵魂。",
     "id": "lucy_highway_monorail_riding_wind",
     "lighting": "高速倒退的五彩霓虹广告牌形成长曝光拖尾动态光效",
-    "location": "高空穿梭磁浮列车敞开式连接处",
+    "location": "高空磁浮列车敞开式连接处",
     "mood": "狂放自由",
     "negativeTokens": [
       "cigarette"
     ],
     "outfitId": "monorail_transit_no_cigarette",
-    "promptProse": "Lucy grips the carriage rail with one hand and leans into the wind, feet planted on the exterior walkway above the neon traffic. Passing advertisements streak through the background while their changing colors sweep across her face.",
+    "promptProse": "She braces seated against the low steel bulkhead inside the open monorail vestibule, gripping the bolted metal handrail tightly with one hand while leaning slightly forward and turning her eyes toward the rushing skyline. Scuffed aluminum floor plates vibrate softly beneath the faint hum of elevated transit tracks. Outside the open side frame, concrete pylons and stacked urban towers streak past in swift nocturnal motion. Cool neon strips flash across the dark curving carriage interior in rhythmic bands. Warm amber indicator lamps contrast with cool cyan motion streaks in candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "handrail",
-      "leaning out",
       "monorail",
-      "wind",
-      "night",
-      "gripping rail",
-      "feet planted",
-      "exterior walkway",
-      "neon trails",
+      "transit vestibule",
+      "seated",
+      "gripping handrail",
+      "steel railing",
       "motion blur",
-      "from side"
+      "elevated track",
+      "neon streaks",
+      "night city",
+      "aluminum floor",
+      "windblown hair",
+      "dynamic framing",
+      "urban glow",
+      "side profile",
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "monorail",
       "train",
@@ -49,6 +70,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "露西 · 磁悬浮空轨的车厢迎风",
-    "animaCaption": "One hand grips the carriage rail while both feet remain planted on the exterior walkway."
+    "animaCaption": "A focused woman braces seated inside an open elevated monorail vestibule, holding firmly onto a brushed steel handrail while turning her gaze away toward the passing night city. Worn aluminum decking and the structural side arch frame the right half of the horizontal image. Far outside, glowing urban towers and elevated tracks blur rapidly into long streaks of cool cyan and violet light. Subtle warm transit accents play against crisp cool night air with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "streaking cyan neon sign glow trailing along an elevated concrete rail",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "brushed steel transit handrail bolted to the curving car frame",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "overhead curved aluminum carriage ceiling strip glowing softly white",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

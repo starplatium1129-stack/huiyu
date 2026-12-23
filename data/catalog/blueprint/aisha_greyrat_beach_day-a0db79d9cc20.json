@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_beach_day",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 489,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "aisha_greyrat_beach_day",
     "title": "爱夏 · 潮线之外",
@@ -71,30 +71,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "woven reed basket and glass bottle resting on sand",
+        "caption": "woven reed basket resting on sand",
         "bbox": [
-          0.58,
-          0.6,
-          0.82,
-          0.84
+          0.55,
+          0.62,
+          0.85,
+          0.99
         ]
       },
       {
         "caption": "sun-bleached driftwood log along the tide line",
         "bbox": [
-          0.64,
-          0.16,
-          0.9,
-          0.72
+          0.87,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "grassy sand dunes under bright cumulus clouds",
         "bbox": [
-          0.14,
-          0.68,
-          0.5,
-          0.96
+          0.24,
+          0.62,
+          0.53,
+          0.99
         ]
       }
     ]

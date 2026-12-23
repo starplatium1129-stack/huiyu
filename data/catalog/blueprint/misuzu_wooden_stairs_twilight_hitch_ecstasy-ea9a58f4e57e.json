@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_wooden_stairs_twilight_hitch_ecstasy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2357,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "misuzu_wooden_stairs_twilight_hitch_ecstasy",
     "characterId": "kamio_misuzu",
@@ -12,46 +12,48 @@
     "title": "神尾观铃 · 旧校舍阶梯的黄昏余韵",
     "category": "私密温存",
     "description": "炽烈晚霞浸透空旷的旧校舍木质楼梯转角，她轻倚在磨损的木制扶手旁，一手轻搭栏杆，一手轻触微烫脸颊，目光沉醉地望向窗外云海。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "沐浴在炽热晚霞中的旧校舍木质楼梯转角",
     "action": "侧身慵懒地倚靠在光滑旧木扶手上，一手稳扶栏柱，另一手指尖轻碰唇边，目光迷离偏望窗外燃烧的夕阳",
     "timeOfDay": "sunset",
     "lighting": "浓烈火红的晚霞穿透高格木窗倾泻而下，将楼梯踏板与斑驳白墙染作熔金暖红",
-    "camera": "略微仰拍的四分之三角度广角，木质阶梯与窗框光影拉出强烈怀旧纵深",
+    "camera": "竖屏略低仰拍抓拍，木质阶梯与窗框光影拉出强烈怀旧纵深",
     "mood": "浓烈、怀旧、带着盛夏黄昏特有的怅惘与悸动",
-    "promptProse": "She leans softly against the polished wooden handrail of the nostalgic schoolhouse staircase landing, bracing one palm on the worn banister while lifting the other fingertips near her lips and looking out toward the fiery sunset clouds. Slanted afternoon rays flood the scuffed oak steps beneath a brass fire bell and a dusty bulletin frame. Faint scuff marks, a fallen dried leaf blown indoors, and tiny floating chalk particles collect near the lower stair treads. On the left, tall grid-paned windows glow amber against deep shadowed wooden wainscoting; on the right, worn ascending steps turn upward into silent muted hallways in the background. Intense vermilion twilight casts dramatic diagonal window bars across warm floorboards in a low-angle three-quarter candid wide shot with evocative depth of field.",
+    "promptProse": "She leans languidly sideways against the worn wooden stairwell handrail, steadying one palm along the smooth banister post while grazing her fingertips near her lips and looking wistfully toward the blazing sunset window. Towering overhead, tall timber window frames divide radiant crimson-gold clouds glowing brightly across narrow corridor rafters. Along both slim flanks, dark weathered plaster walls catch long diagonal ribbons of warm amber sunlight beside sturdy wooden treads. Beneath her feet, scuffed stair planks descend quietly into deep violet evening shadows pooling inside the empty landing corner. Fiery sunset orange balances cool violet stairwell shadow in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "school stairwell",
+      "old schoolhouse",
+      "sunset",
+      "twilight",
       "leaning on handrail",
+      "wooden banister",
+      "finger to lips",
+      "wistful expression",
       "looking out window",
-      "wooden staircase",
-      "worn oak steps",
-      "grid-paned windows",
-      "brass fire bell",
-      "bulletin frame",
-      "scuff marks",
-      "fallen dry leaf",
-      "chalk dust",
-      "wooden wainscoting",
-      "ascending steps",
-      "silent hallway",
-      "fiery sunset clouds",
-      "vermilion twilight",
-      "amber sunbeams",
-      "diagonal shadows",
-      "nostalgic school",
-      "warm timber glow",
-      "floating particles",
-      "deep shadows",
-      "summer dusk",
-      "emotional warmth",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "evocative depth of field",
+      "looking away",
+      "tall window",
+      "crimson clouds",
+      "timber beams",
+      "plaster wall",
+      "diagonal sunbeams",
+      "wooden stairs",
+      "scuffed treads",
+      "violet shadows",
+      "amber sunlight",
+      "nostalgic",
+      "warm dusk",
+      "quiet corridor",
+      "candid",
+      "shallow depth of field",
+      "cinematic light",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against the worn wooden handrail of the staircase landing, lifting fingertips near her lips while looking out at fiery sunset clouds. Slanted rays hit scuffed oak steps beneath a brass fire bell and bulletin frame. A fallen dry leaf and chalk dust gather near the lower treads. Tall grid windows glow amber on the left, while shadowed steps ascend into silent halls on the right. Vermilion twilight casts diagonal window bars in a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She rests dreamily against a polished old schoolhouse banister, one hand gripping the post while brushing fingertips lightly near her lips and gazing out toward a glowing sunset. High wooden window frames illuminate fiery orange clouds overhead. Narrow plaster walls and scuffed wooden treads border both edges cleanly in deep evening contrast. Warm nostalgic dusk light fills this evocative vertical stairway portrait. Fiery sunset orange rays balance cool violet stairwell shadows along the empty landing in a nostalgic vertical candid framing with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -69,37 +71,46 @@
     ],
     "nsfwProse": "She wears her ivory short-sleeved sailor blouse with dark tie and high-waisted golden-orange pleated skirt hitched high up her bare thighs.",
     "mossCharacterBox": [
-      0.14,
-      0.35,
-      0.9,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall grid-paned window glowing with fiery dusk",
+        "caption": "tall timber stairwell window framing blazing crimson sunset clouds",
         "bbox": [
-          0.06,
-          0.04,
-          0.62,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "brass fire bell mounted beside dusty bulletin frame",
+        "caption": "weathered plaster wall sliced by diagonal amber sunbeams",
         "bbox": [
-          0.22,
-          0.72,
-          0.48,
-          0.88
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "worn ascending wooden steps casting long shadows",
+        "caption": "dark wooden window casing descending toward shadowy corner",
         "bbox": [
-          0.54,
-          0.64,
-          0.92,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed timber stair treads falling into cool violet dusk",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

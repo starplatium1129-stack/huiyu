@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_chamber",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 435,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rem_rezero_r18_chamber",
     "title": "雷姆 · 深夜宅邸烛影静坐",
     "category": "成人",
     "characterId": "rem_rezero",
     "description": "深夜宽敞的古典宅邸卧室静谧安详，柔和烛光与月色交织在柔软被褥与雕花床柱之间。",
-    "location": "古典优雅的深夜宅邸卧室。",
-    "action": "安静跪坐在厚实软床边沿，双手整齐交叠轻放膝前，微微垂眼望向床头轻晃的琥珀烛影。",
+    "location": "古典优雅的深夜宅邸卧室",
+    "action": "安静跪坐在厚实软床边沿，双手整齐交叠轻放膝前，微微垂眼望向床头轻晃的琥珀烛影",
     "timeOfDay": "夜晚",
     "lighting": "床头银质烛台投出柔和暖金光晕，落地窗边沉淀着静谧深蓝月辉。",
-    "camera": "斜侧低角度抓拍，雕花床柱与木质床头柜微虚，窗帘褶皱静静垂落。",
+    "camera": "斜侧低角度竖屏抓拍，雕花床柱与木质床头柜微虚，窗帘褶皱静静垂落，浅景深",
     "mood": "温顺、静谧、安心",
     "sceneTags": [
       "maid_bedroom",
@@ -28,37 +28,41 @@
       "three_quarter_view",
       "from_above"
     ],
-    "promptProse": "She kneels neatly along the edge of a spacious canopy bed inside a quiet manor chamber, resting both hands politely together in her lap while gazing off-camera toward a flickering bedside candle. A silver candlestick, a porcelain water pitcher, and a matching cup sit cleanly across a carved oak nightstand. Folded linen edges, stray wax beads, and quiet moonlight dust add serene nocturnal clutter. Heavy velvet bed curtains sweep smoothly down the left post, while tall arched casement windows on the right filter cool silver moonlight across patterned floorboards. Warm amber candle glow contrasts softly with deep sapphire night shadows as tiny flame tips sway slightly, captured from a candid low angle.",
+    "promptProse": "She kneels serenely along the thick plush bed edge resting neatly folded hands in her lap while lowering her eyes toward swaying amber candlelight. High overhead, classic carved wainscoting panels rise beneath tall dark velvet window drapes hanging peacefully in evening shadow. At the lower left corner, a vintage mahogany nightstand holds a small brass chamberstick burning softly with a warm tapered candle. Across the lower right foreground, smooth cream quilted bedding ripples gently beneath faint golden flame highlights. Warm amber candlelight softens cool manor midnight shadows in an elegant vertical capture with shallow depth of field.",
     "promptTokens": [
-      "kneeling beside bed",
-      "hands folded calmly",
-      "off-camera gaze",
-      "looking at candle",
-      "manor chamber",
-      "late night stillness",
-      "canopy bed",
-      "carved oak nightstand",
-      "silver candlestick",
-      "porcelain pitcher",
-      "porcelain teacup",
-      "linen folds",
-      "wax drips",
-      "velvet bed curtains",
-      "arched casement window",
-      "patterned floorboards",
-      "flickering flame",
-      "amber candlelight",
-      "sapphire moonlight",
-      "soft contrast",
-      "devoted stillness",
-      "quiet mood",
-      "low angle",
-      "candid framing",
+      "1girl",
+      "solo",
+      "kneeling",
+      "on bed",
+      "folded hands",
+      "looking down",
+      "calm",
+      "mansion",
+      "manor",
+      "bedroom",
+      "velvet curtains",
+      "wainscoting",
+      "nightstand",
+      "candlestick",
+      "candlelight",
+      "quilted bedding",
+      "night",
+      "late night",
+      "indoor",
+      "warm light",
+      "cool shadows",
+      "classic",
+      "elegant",
+      "quiet",
+      "peaceful",
       "shallow depth of field",
-      "cinematic lighting"
+      "candid",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -67,39 +71,39 @@
     "adultArtistHint": "@anmi",
     "outfitId": "maid_uniform",
     "sampleRating": "R15",
-    "animaCaption": "She kneels quietly beside a tall canopy bed in a serene manor room, folding her hands calmly while watching soft candlelight off-camera. A silver candlestick, a porcelain pitcher, and a teacup sit on the oak nightstand. Neat bed folds and tiny wax drips add authentic midnight detail. Heavy drapes frame the left bedpost, while tall arched windows on the right wash patterned wood in cool moonlight. Warm amber flame meets deep blue evening shade with hushed calm stillness, shot from a candid low angle.",
+    "animaCaption": "She kneels gracefully on the soft manor bed holding folded hands politely while glancing downward toward flickering bedside warmth. Ornate dark curtains frame tall carved wood panels soaring quietly above her. A lit brass candlestick warms the lower left corner while layered soft bedding folds cleanly across lower right. Soft golden flame glow contrasts cool blue mansion shadows in a tender vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "carved oak nightstand holding silver candlestick and porcelain pitcher",
+        "caption": "tall dark velvet manor curtains framed by carved wooden paneling",
         "bbox": [
-          0.46,
-          0.72,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "heavy velvet bed curtains framing tall carved wooden post",
-        "bbox": [
-          0.06,
+          0.01,
           0.04,
-          0.86,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall arched window filtering cool silver moonlight inside",
+        "caption": "vintage brass candlestick glowing warmly on mahogany nightstand",
         "bbox": [
-          0.08,
-          0.68,
-          0.44,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "smooth cream quilted bed duvet draped over soft mattress edge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

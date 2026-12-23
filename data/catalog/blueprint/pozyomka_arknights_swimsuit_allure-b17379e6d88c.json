@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3131,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pozyomka_arknights_swimsuit_allure",
     "characterId": "pozyomka_arknights",
@@ -90,7 +90,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "citrus carafe and tropical fruit plate on side table",
+        "caption": "citrus carafe",
         "bbox": [
           0.56,
           0.72,
@@ -108,7 +108,7 @@
         ]
       },
       {
-        "caption": "open notebook and seashell paperweights",
+        "caption": "open notebook",
         "bbox": [
           0.64,
           0.06,

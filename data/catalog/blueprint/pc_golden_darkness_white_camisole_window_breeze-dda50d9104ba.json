@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_white_camisole_window_breeze",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19030,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_golden_darkness_white_camisole_window_breeze",
     "characterId": "golden_darkness",
@@ -15,13 +15,13 @@
     "action": "跪坐窗边软垫托腮望向夏夜星空，晚风轻拂带来宁静清凉",
     "timeOfDay": "夏夜",
     "lighting": "窗外柔和银白月光与室内极浅的暖夜灯",
-    "camera": "serene wide side-angle framing the open timber bedroom window, soft amber interior glow balanced against deep indigo starlight outside",
+    "camera": "竖屏居中夜色抓拍，星光冷蓝与室内暖暗形成诗意层次",
     "mood": "澄澈、静谧、略带柔弱依恋",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "open_window",
       "summer_night",
@@ -33,39 +33,40 @@
       "from_side"
     ],
     "promptTokens": [
-      "summer bedroom",
-      "nighttime",
-      "kneeling on cushion",
-      "open wooden window",
-      "resting chin",
-      "wooden sill",
-      "starry night sky",
-      "swaying curtains",
-      "cool night breeze",
-      "paperback novel",
-      "ceramic wind chime",
-      "amber indoor light",
-      "indigo sky",
-      "moonlight edge",
-      "contemplative poise",
-      "upward gaze",
-      "off-camera gaze",
-      "serene profile",
-      "side-angle",
-      "wide shot",
-      "soft contrast",
-      "minimalist room",
-      "delicate breeze",
-      "quiet solitude",
-      "depth of field",
-      "natural shadows",
-      "peaceful evening",
-      "starlight glow",
+      "vertical composition",
       "photo background",
-      "anime illustration"
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bedroom window",
+      "summer night",
+      "open casement",
+      "starry sky",
+      "indigo night",
+      "sheer curtain",
+      "window cushion",
+      "wooden shutter",
+      "night breeze",
+      "kneeling",
+      "resting chin",
+      "looking away",
+      "peaceful gaze",
+      "cool moonlight",
+      "subtle indoor shadow",
+      "shallow depth of field",
+      "serene night",
+      "breezy air",
+      "soft shimmer",
+      "candid framing",
+      "quiet retreat",
+      "minimal room",
+      "starlight",
+      "calm mood",
+      "no text"
     ],
-    "promptProse": "Inside a quiet minimalist bedroom on a warm summer night, she kneels gracefully on a soft linen floor cushion beside an open sliding wooden window. One elbow rests lightly along the smooth timber sill supporting her chin while her free hand settles calmly near a closed paperback novel. With quiet, contemplative poise, her gaze lifts peacefully outward toward glittering constellations scattered across the deep indigo sky. Translucent window curtains sway softly in the cool night breeze, brushed by faint golden lamplight glowing warmly from the far bedside corner. The tranquil late-evening hush creates a delicate balance of cool outdoor breeze and cozy indoor stillness.",
-    "animaCaption": "She kneels serenely on a cushioned pad before a wide open wooden bedroom window on a breezy summer night. Resting her chin gently upon one hand propped on the sill, she gazes quietly up into the clear starry sky outside. Soft amber light from a distant indoor lamp warms her profile while crisp moonlight and night air ripple the pale sheer curtain. A small ceramic chime and neatly stacked books sit undisturbed along the low window ledge beside her. The quiet nocturnal refuge feels delicate, expansive, and deeply peaceful.",
+    "promptProse": "She kneels serenely atop a cushioned window ledge resting her chin gently against one palm, eyes drifting peacefully outward toward crisp summer constellations twinkling beyond the open wooden frame. Overhead, open dark casement shutters reveal deep indigo midnight sky dusted cleanly with distant shimmering stars. Soft night breeze lifts pale translucent curtain folds quietly along the recessed plaster jamb. Along the lower edge, smooth pale cushions catch faint silver lunar sheen over cool shadowed floorboards. Cool starry night blues balance subtle warm interior room shadows gracefully in a tranquil vertical perspective with shallow depth of field.",
+    "animaCaption": "She kneels peacefully on a soft cushion beside an open wooden bedroom window on a breezy summer night, chin resting lightly on one hand as she gazes quietly toward shimmering stars. The deep indigo sky spans the upper frame cleanly between open shutters, while soft night air ripples translucent curtains below. Pale cushion folds catch delicate moonlight along the bottom margin. Cool lunar twilight balances cozy indoor darkness in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer white silk",
@@ -77,37 +78,37 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.58
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open wooden window",
+        "caption": "open wooden casement window framing crisp starry midnight sky",
         "bbox": [
+          0.01,
           0.04,
-          0.44,
-          0.76,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "floor cushion",
+        "caption": "soft white window cushion warming under faint lunar gleam",
         "bbox": [
-          0.7,
-          0.14,
-          0.94,
-          0.58
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "paperback book",
+        "caption": "sheer fluttering curtain edge drifting softly in night breeze",
         "bbox": [
+          0.83,
           0.52,
-          0.56,
-          0.66,
-          0.72
+          0.99,
+          0.97
         ]
       }
     ]

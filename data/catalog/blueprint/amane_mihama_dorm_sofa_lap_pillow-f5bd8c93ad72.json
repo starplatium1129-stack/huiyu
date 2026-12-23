@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_mihama_dorm_sofa_lap_pillow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1177,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amane_mihama_dorm_sofa_lap_pillow",
     "title": "宿舍沙发的午后微光",
@@ -19,7 +19,7 @@
     "action": "坐在长沙发上轻拍身旁软垫，微侧脸颊望向窗外树影与暖光",
     "timeOfDay": "午后",
     "lighting": "午后斜阳穿过薄纱窗帘，把布艺沙发与茶几照得暖融融",
-    "camera": "略高的斜侧三分之四广角抓拍，柔暖景深",
+    "camera": "竖构图微侧平拍，上方窗外暖光树影洒向舒适沙发与柔软靠垫",
     "mood": "惬意、温柔、带着淡淡慵懒的午后",
     "sceneTags": [
       "dormitory",
@@ -31,72 +31,76 @@
       "hair_rings",
       "inviting"
     ],
-    "promptProse": "She sits comfortably along a plush fabric sofa inside a sunlit dormitory lounge, gently patting a soft pillow beside her hip while looking away playfully toward the breezy balcony curtains. A low birch coffee table holds two ceramic mugs, a small dish of butter cookies, and a folded soft blanket draped across the corner. Scattered fashion magazines, a TV remote, and a tiny coiled hair elastic add natural everyday clutter on the table edge. Framed campus photographs and a tall bookshelf occupy the left wall, while wide sliding glass doors glow with crisp afternoon greenery across the right background. Soft golden sunlight cuts diagonally across cool interior shadows as sheer curtain hems sway gently, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She sits relaxed on a wide dormitory sofa lightly patting the soft cushion beside her with one open palm, turning her warm cheek sideways toward bright tree shadows drifting past the window. High above, pale cream wall plaster glows serenely with dappled golden afternoon sunlight filtering through outdoor foliage. Neat framed posters and airy neutral curtains recede softly along both sides into peaceful campus warmth. At the bottom edge, woven beige sofa upholstery dimples softly beneath her hand beside the sun-warmed edge of a low wooden side table. Warm amber afternoon light offsets cool soft shadows inside the corner sofa in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting on sofa",
-      "patting soft pillow",
-      "looking away",
-      "warm playful smile",
-      "dormitory lounge",
-      "plush fabric sofa",
-      "throw pillow",
-      "birch coffee table",
-      "ceramic mugs",
-      "cookie dish",
-      "folded soft blanket",
-      "magazines",
-      "tv remote",
-      "hair ribbon",
-      "bookshelf",
-      "framed photographs",
-      "sliding glass doors",
-      "sheer curtains",
-      "afternoon greenery",
-      "golden sunbeams",
-      "soft interior shadows",
-      "swaying fabric",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "lazy afternoon"
+      "dorm living room",
+      "afternoon sunlight",
+      "long sofa",
+      "seated",
+      "patting cushion",
+      "open palm",
+      "side profile",
+      "off-camera gaze",
+      "dappled light",
+      "leaf shadows",
+      "cream wall",
+      "beige cushion",
+      "wooden side table",
+      "airy curtains",
+      "warm golden rays",
+      "cool soft shadows",
+      "inviting mood",
+      "cozy campus",
+      "relaxed posture",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "natural textures",
+      "warm-cool contrast",
+      "peaceful afternoon",
+      "domestic warmth",
+      "soft smile",
+      "bright window",
+      "cinematic indoor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
-    "animaCaption": "She sits relaxed on a plush dorm sofa, gently patting a pillow beside her while looking away toward the bright balcony window. A birch coffee table with two ceramic mugs, a cookie dish, and a folded blanket fills the foreground. Magazines, a remote, and a hair ribbon add realistic living-room clutter. Bookshelves and framed photos line the left wall while sunlit sliding doors show green trees on the right. Warm golden sunbeams balance soft indoor shadows in a slightly elevated three-quarter wide shot.",
+    "recommendedSize": "1024x1536",
+    "animaCaption": "A warm afternoon vertical portrait captures her seated comfortably on a long dormitory sofa, patting the soft cushion invitingly beside her. Her calm smiling profile turns off-camera toward dappled window sunlight and gentle moving tree shadows. Soft cream dormitory walls overhead glow pleasantly under slanted golden afternoon rays and gentle outdoor leaf shadows. Woven beige sofa upholstery and a sun-warmed low wooden side table anchor the lower edge under golden campus light and creamy shallow focus.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.85,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "birch coffee table with mugs and cookie dish",
+        "caption": "warm cream dorm wall dappled softly by afternoon leafy shadows",
         "bbox": [
-          0.6,
-          0.14,
-          0.9,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall wooden bookshelf and framed photos on left",
+        "caption": "soft beige fabric sofa cushion depressed gently under her hand",
         "bbox": [
-          0.08,
-          0.02,
-          0.62,
-          0.24
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "sunlit sliding glass doors with sheer curtains",
+        "caption": "low wooden side table catching warm slanted afternoon sunbeams",
         "bbox": [
-          0.06,
-          0.66,
-          0.66,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_sainan_rooftop_bento",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1762,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "haruna_sainan_rooftop_bento",
     "title": "西连寺春菜 · 彩南高校天台的心意便当",
@@ -77,7 +77,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open wooden bento lid, green tea bottle, and folded linen cloth on bench",
+        "caption": "open wooden bento lid",
         "bbox": [
           0.58,
           0.68,
@@ -95,7 +95,7 @@
         ]
       },
       {
-        "caption": "sunlit town rooftops and white clouds stretching in distance",
+        "caption": "sunlit town rooftops",
         "bbox": [
           0.14,
           0.7,

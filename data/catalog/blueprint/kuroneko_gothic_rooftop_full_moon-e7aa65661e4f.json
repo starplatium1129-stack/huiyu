@@ -1,43 +1,106 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_gothic_rooftop_full_moon",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2787,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kuroneko_gothic_rooftop_full_moon",
     "characterId": "kuroneko",
     "outfitId": "queen_of_nightmare_gothic_lolita",
-    "title": "五更琉璃 · 满月天台夜魔黑羽折扇的命运咏叹",
+    "title": "五更琉璃 · 满月天台的晚风静望",
     "category": "Oreimo",
     "description": "夜幕降临的住宅楼天台，黑猫身着华丽繁复的“夜魔女王”暗黑哥特萝莉塔盛装，手执黑羽折扇半遮娇颜，迎着巨大圆月展开中二的深渊独白。",
-    "recommendedSize": "832x1216",
-    "location": "城市公寓楼顶夜景天台",
-    "action": "以黑羽折扇半掩下半张脸，血红瞳孔（美瞳）凝视满月，黑色蕾丝荷叶裙摆在夜风中猎猎作响",
+    "recommendedSize": "1024x1536",
+    "location": "满月当空的城市公寓楼顶夜景天台",
+    "action": "侧身半倚在冰凉金属护栏边轻托下颌，右手自然轻拢合拢的深色折扇抵在栏杆顶面，微扬眉梢凝望皎洁满月",
     "timeOfDay": "满月午夜",
     "lighting": "巨大银白满月的光芒与城市霓虹地光勾勒剪影，神秘暗黑",
-    "camera": "仰角中景构图，尽显哥特美学的精致与庄重",
+    "camera": "竖构图偏右微仰，左侧预留高空满月与淡淡云翳，浅景深虚化都市灯海",
     "mood": "中二深邃，华丽神秘",
-    "promptProse": "Kuroneko adopts a grandiose theatrical stance on the breezy rooftop of a residential apartment complex under the luminescent face of a giant full moon. Draped in her elaborate 'Queen of Nightmare' gothic lolita ensemble with layered black lace ruffles and a corseted velvet bodice, she holds an ebony feather folding fan across her lips. Her crimson-tinted lenses gleam with arcane pride against the city lights.",
+    "promptProse": "She leans calmly against a cool painted steel rooftop railing, resting her right hand holding a folded dark fan lightly upon the top rail while tilting her head upward to gaze intensely toward the luminous full moon. High above, a bright silver full moon glows smoothly amidst wispy dark indigo night clouds. To the left, a concrete rooftop stairwell bulkhead catches soft pale blue lunar luminance along sharp edges. Below along the weathered asphalt terrace, faint distant city horizon glow softly outlines low vent pipes. Cool silver full-moon radiance contrasts against warm faint stairwell doorway bounce in poised vertical framing with shallow depth of field.",
     "promptTokens": [
-      "gothic lolita dress",
-      "black lace gown",
-      "corset bodice",
-      "holding black feather fan",
-      "fan covering mouth",
-      "standing on apartment rooftop",
-      "giant full moon",
-      "night city skyline",
-      "windblown dress",
-      "red contact lenses",
-      "dramatic pose"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "leaning",
+      "rooftop",
+      "full moon",
+      "folded fan",
+      "night sky",
+      "off-camera gaze",
+      "calm expression",
+      "cool silver moonlight",
+      "warm faint bounce",
+      "outdoor",
+      "quiet wind",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Veiling her lower face with a black feather fan, Kuroneko strikes a dramatic gothic pose beneath the colossal full moon.",
+    "animaCaption": "On a quiet apartment rooftop beneath a bright full moon, she leans effortlessly against the cool metal railing, resting a folded dark fan gently on the top bar while looking upward toward the glowing moonlit sky. A luminous full moon sits high above thin drifting night clouds. To the left, a pale concrete rooftop bulkhead stands beside small utility vents overlooking damp asphalt terrace paving below. Cool silver moonlight meets faint warm ambient city glow in candid vertical framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "luminous full moon framed by wispy night clouds",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "weathered concrete rooftop stairwell wall in moonlight",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low matte metal ventilation unit along terrace edge",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth dark asphalt rooftop deck reflecting pale moonlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

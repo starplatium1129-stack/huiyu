@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_cabin_rope",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 612,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "微微低头安静坐在整洁的舱室床沿，双手抬至发侧轻缓解开系紧的发绳，视线安静地落在床边木箱与发梢上。",
+    "action": "微微低头安静坐在整洁舱室床沿，双手抬至发侧轻拢松散长发，视线落在床边木箱",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略偏侧的斜角构图，借由床沿与金属储物柜建立安静的私密空间。",
+    "camera": "竖屏略偏斜侧抓拍，借床沿与金属储物柜建立安静私密空间",
     "category": "成人",
     "characterId": "skadi_arknights",
     "coverageTags": [
@@ -30,39 +30,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits on the edge of a narrow cabin bunk at night, lifting both hands behind her ear to untie a slender dark hair cord while gazing downward toward the wooden footlocker. On the small metal ledge next to her rest a coiled length of smooth cord, a glass carafe of water, and an unlit pocket lantern. travel details linger around the space, including faint scuff marks along the bunk frame, a small notebook tucked beside the carafe, a resting smooth shell token, and creased bedding pushed back. Left, cool riveted bulkhead panels frame a dark observation slit, right, a tall steel locker catches a soft pool of lamp glow, and in the background a sliding hatch rests firmly shut. Warm amber sconce illumination contrasts with deep blue-gray cabin shadows, in a candid angled side perspective.",
+    "promptProse": "She sits calmly at the edge of her tidy narrow ship bunk, tilting her head gently downward while lifting both hands gracefully to gather loose strands of hair near her cheek, her serene gaze resting on a weathered wooden chest beside the mattress. Above her, soft warm illumination from a recessed brass ceiling fixture brushes gently over clean painted steel bulkheads. Along the enclosed room perimeter, quiet compact marine carpentry frames the hushed intimacy of late night at sea. Down beside the lower frame edge sit a latched timber storage crate and a smooth matte ceramic mug resting over dark cabin matting. Warm amber cabin lamp glow balances cool blue midnight porthole haze in a tender vertical candid perspective shaped by soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "sitting",
+      "bed edge",
+      "adjusting hair",
+      "looking down",
       "ship cabin",
       "night",
-      "cabin bunk",
-      "seated on edge",
-      "off-camera gaze",
-      "looking down",
-      "untying hair cord",
-      "raised hands",
-      "wooden footlocker",
-      "glass water carafe",
-      "pocket lantern",
-      "coiled cord",
-      "shell token",
-      "small notebook",
-      "riveted wall",
-      "steel locker",
-      "sliding hatch",
-      "warm sconce light",
-      "blue-gray shadows",
+      "wooden crate",
+      "ceramic mug",
+      "brass light",
+      "steel bulkhead",
+      "warm cabin glow",
+      "cool blue shadows",
+      "shallow depth of field",
+      "soft bokeh",
       "quiet evening",
-      "peaceful fatigue",
-      "soft rim light",
-      "candid angled framing",
-      "side view",
-      "scifi cabin",
-      "minimal clutter",
-      "relaxed posture",
-      "calm solitude",
-      "muted palette"
+      "serene mood",
+      "intimate space",
+      "compact interior",
+      "candid framing",
+      "calm expression",
+      "soft focus",
+      "maritime quarters",
+      "neat bed",
+      "muted tones",
+      "peaceful moment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -73,39 +74,39 @@
     ],
     "timeOfDay": "夜晚",
     "title": "斯卡蒂 · 舱室床沿的安静夜色",
-    "animaCaption": "She sits quietly on the edge of a cabin bunk at night, raising both hands to untie a dark hair cord while looking down toward a wooden footlocker. Nearby sit a coiled cord, a glass water carafe, and a pocket lantern. Scuffs on the frame, a small notebook, and a resting shell token add lived-in warmth. Riveted walls frame a dark slit on the left, a steel locker glows on the right, and a closed hatch recedes behind her. Warm amber light meets blue-gray shadows in a candid angled shot.",
+    "animaCaption": "She sits quietly along the neat edge of a ship cabin bed, lowering her head softly as she lifts both hands to smooth loose hair beside her face, gazing calmly down toward a wooden storage box. Warm recessed bulkhead lights shine gently over clean painted steel walls overhead. Near the lower floor edge rest a compact latched timber crate and a simple ceramic mug. Warm amber interior light offsets cool night shadows in a serene vertical candid scene with gentle shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.9,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass water carafe and small pocket lantern on steel ledge",
+        "caption": "recessed warm brass cabin lamp",
         "bbox": [
-          0.54,
-          0.7,
-          0.78,
-          0.9
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "weathered wooden footlocker resting near bunk frame",
+        "caption": "latched weathered wooden crate",
         "bbox": [
-          0.74,
-          0.08,
-          0.94,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "dark narrow observation slit in riveted metal bulkhead",
+        "caption": "simple matte ceramic mug",
         "bbox": [
-          0.1,
-          0.06,
-          0.38,
-          0.24
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

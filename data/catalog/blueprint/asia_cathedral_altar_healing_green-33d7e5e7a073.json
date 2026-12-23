@@ -1,44 +1,106 @@
 {
   "kind": "blueprint",
   "id": "asia_cathedral_altar_healing_green",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2767,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asia_cathedral_altar_healing_green",
     "characterId": "asia_argento",
     "outfitId": "holy_nun_habit",
-    "title": "爱西亚 · 圣坛前圣母微笑的碧绿治愈",
+    "title": "爱西亚 · 圣坛前碧绿治愈微光",
     "category": "High School DxD",
     "description": "庄严大教堂的晨光十字架下，爱西亚身披黑白修女袍，掌心展开温暖的碧绿神圣治愈光球 Twilight Healing，纯净笑容带来无尽安宁。",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "location": "静谧圣洁的大教堂祭坛前",
-    "action": "双手平举捧出翠绿光芒的神器治愈法球，闭目虔诚微笑，白纱修女头巾轻垂",
+    "action": "安静跪坐在洁白石坛前，双手平举稳托绽放翠绿微光的透明法球，闭目虔诚微笑",
     "timeOfDay": "清晨",
     "lighting": "晨光透过高处天窗洒下金光，与掌心翠绿光球柔和交融",
-    "camera": "正面中景，神圣光芒渲染出天使般的纯善气场",
+    "camera": "竖幅低机位居中偏低构图，浅景深凸显掌心翠光与石柱纹理，翠绿暖光与冷白石影交织",
     "mood": "圣洁治愈，祥和慈爱",
-    "promptProse": "Asia Argento stands reverently before the ornate stone altar of a grand cathedral bathed in pure morning light. Clad in her classic black-and-white nun habit with a draped white veil, she raises both hands cupping a luminous emerald green healing orb that radiates warmth and gentle sparkles. Dust motes dance in the golden god rays cascading from high arched windows, illuminating her serene smile and peaceful demeanor.",
+    "promptProse": "She kneels serenely before the smooth marble sanctuary steps, cradling a luminous emerald glass orb solidly inside both cupped palms held gently near chest level while closing her eyes with a pure peaceful smile. High above, tall lancet stained-glass windows filter crisp ivory morning beams through soaring ribbed stone vaults. Carved pale limestone sanctuary columns rise quietly along both the left and right edges in soft morning haze. Across the bottom border, smooth ivory marble altar flagstones catch faint pools of emerald light reflection. Warm glowing emerald radiance meets cool sunlit alabaster shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "nun habit",
-      "white veil",
-      "black robe",
-      "holding glowing sphere",
-      "green healing light",
+      "1girl",
+      "solo",
+      "kneeling",
+      "marble altar",
+      "glowing orb",
+      "emerald light",
+      "cupped hands",
       "closed eyes",
-      "pious smile",
-      "cathedral altar",
-      "morning sunbeams",
-      "stained glass",
-      "particles of light",
-      "sacred atmosphere"
+      "serene smile",
+      "cathedral interior",
+      "stone vault",
+      "lancet windows",
+      "limestone columns",
+      "marble floor",
+      "morning beams",
+      "green reflections",
+      "cool stone shade",
+      "sacred calm",
+      "gentle miracle",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed masonry",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "peaceful atmosphere",
+      "radiant glow"
     ],
     "negativeTokens": [],
-    "animaCaption": "Morning light pours from high cathedral windows as Asia cradles a glowing green sphere of healing magic with a serene, devout smile.",
+    "animaCaption": "She kneels peacefully before pale marble sanctuary steps, holding a glowing emerald orb carefully cupped in both palms near her chest with closed eyes and a devout gentle smile. High overhead, ribbed stone vaults frame tall sunlit lancet windows casting clear morning light. Carved limestone columns flank both outer edges softly. Smooth ivory marble flagstones reflect faint emerald radiance along the bottom edge. Glowing green warmth contrasts serenely against cool alabaster stone shadows in vertical candid framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "vaulted stone lancet window",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved pale limestone column",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "sunlit gothic sanctuary pillar",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth ivory marble flagstone",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

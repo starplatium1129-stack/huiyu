@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_royal_ball_waltz",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1387,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "在舞池中与你共舞华尔兹，露肩墨绿礼服裙摆如波浪般旋转荡漾，湛蓝双眸顾盼生辉",
+    "action": "优雅坐在大厅侧廊的白色大理石长凳上，一手轻撑光滑石沿，一手搭在膝头，微侧首望向水晶灯映照的穹顶",
     "adult": false,
     "animaStyleHint": "anime_night_glamour",
-    "camera": "dynamic wide shot, rotating dress flow, ballroom depth, royal grandeur",
+    "camera": "低机位宽幅横构图，大理石光影倒映延展，暖晶灯与冷夜窗对照",
     "category": "浪漫华贵",
     "characterId": "violet_evergarden",
     "compositionIntent": "group",
@@ -22,24 +22,44 @@
     "id": "violet_royal_ball_waltz",
     "kreaStyleHint": "anime_night_glamour",
     "lighting": "千万枚璀璨水晶吊灯折射出的华贵暖金光芒与流转光斑",
-    "location": "王国迎宾馆水晶吊灯盛大舞池中央",
+    "location": "夜晚水晶吊灯璀璨的王国迎宾馆大厅",
     "mood": "高贵华美、深情款款",
     "negativeTokens": [],
     "outfitId": "festive_ballgown_dress",
-    "promptProse": "Violet turns across the ballroom in an off-shoulder emerald gown, her blond hair pinned and the long skirt sweeping behind her. The taller dancing partner wears a black tailcoat and white bow tie, his dark hair combed back. Her silver hand rests in his palm while her other hand follows his shoulder through the turn beneath the chandeliers.",
+    "promptProse": "She sits poised upon a sculpted white marble side bench in the grand ballroom, resting one hand lightly along the carved seat edge while her other hand settles calmly on her lap, gazing gracefully upward toward the sparkling ceiling. Thousands of warm amber crystal prisms glitter across tiered chandeliers, scattering shimmering golden constellations onto mirror-polished parquet floors. Gilded Corinthian columns line expansive arched windows draped with pale silk swags opening onto a moonlit stone courtyard. Cool silvery night air filters gently outside the tall panes, framing distant cypress silhouettes under dark sapphire skies. Warm golden chandelier radiance contrasts against cool midnight window blue in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "waltz",
-      "ballroom",
-      "chandelier",
+      "solo",
+      "horizontal composition",
       "wide shot",
-      "holding hand",
-      "hand on shoulder",
-      "dancing",
-      "rotating skirt"
+      "sitting",
+      "marble bench",
+      "looking up",
+      "looking away",
+      "ballroom",
+      "palace",
+      "chandelier",
+      "crystal",
+      "golden light",
+      "pillar",
+      "arched window",
+      "night",
+      "moonlight",
+      "parquet floor",
+      "elegant",
+      "grand",
+      "warm and cool contrast",
+      "indoor",
+      "shallow depth of field",
+      "natural lighting",
+      "cinematic lighting",
+      "candid",
+      "serene",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "ballroom",
@@ -52,7 +72,42 @@
       "chandelier"
     ],
     "timeOfDay": "夜晚",
-    "title": "薇尔莉特 · 宫廷华尔兹的翡翠裙摆",
-    "animaCaption": "Blond Violet in an emerald gown turns with a dark-haired man in a black tailcoat and white bow tie. Her silver hand rests in his bare palm as her skirt swings through the light."
+    "title": "薇尔莉特 · 宫廷大厅的暮夜华光",
+    "animaCaption": "She sits gracefully on a pale marble bench beside the grand ballroom colonnade, one hand poised softly against the carved edge while looking gently upward at the sparkling lights. Radiant golden crystal chandeliers glow richly above glossy inlaid wood flooring and gilded pillars. Tall arched windows frame cool silver moonlight resting across the tranquil palace terrace outside. Warm amber crystal glow balances cool blue night air in candid wide framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered glowing crystal palace chandelier",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "gilded corinthian marble ballroom column",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall arched moonlit courtyard glass window",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

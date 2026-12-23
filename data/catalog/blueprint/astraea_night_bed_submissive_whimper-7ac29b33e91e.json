@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_night_bed_submissive_whimper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2212,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "astraea_night_bed_submissive_whimper",
     "characterId": "astraea",
@@ -12,81 +12,84 @@
     "title": "阿斯特蕾亚 · 月下床榻的静谧双翼",
     "category": "私密温存",
     "description": "清冷月光洒在昏暗卧室的床榻边缘，她安静地侧坐在柔软床沿，双翼微微垂拢，目光低垂落在地板上一道银白色月影上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "月光洒落床榻的昏暗私密卧室",
     "action": "侧坐于月光铺洒的床沿，双手轻放身侧床单上，微垂着头静观脚边清冷光带",
     "timeOfDay": "night",
     "lighting": "清冽银白月光自侧窗倾斜而下，其余角落沉入柔和深蓝夜色",
-    "camera": "略低机位斜侧广角构图，突出月光带切割出的明暗层次",
+    "camera": "竖幅月色人像构图，略偏侧面的低机位视角，借窗棂冷月光与柔和浅景深突出安静轮廓。",
     "mood": "静谧、克制、微带脆弱感的月夜氛围",
-    "promptProse": "She sits quietly along the edge of the dimly lit bed bathed in diagonal moonlight, resting both hands lightly on the mattress while looking down toward a bright pool of silver light across the floorboards. A soft blanket folds neatly beside her beside a dark walnut side table and a small unlit brass lamp. A folded paper note, a small glass tumbler, and a stray white feather gather softly near the bedside corner. On the left, dark timber framing leads toward a shadowed bedroom door, while on the right tall mullioned windows expose drifting clouds over quiet rooftops in the indigo background. Crisp silvery moonlight carves luminous highlights against deep navy shadows as fine dust drifts gently in the shaft, photographed from a slightly low three-quarter wide view.",
+    "promptProse": "She sits sideways near the edge of the mattress with both palms resting lightly against the cool crisp bedsheet beside her, bowing her head gently as her serene gaze follows pale moonbeams off-camera across the floor. Overhead, a tall mullioned window lets pure silver moonlight wash gracefully through dark sheer drapes across the hushed nocturnal chamber. Soft geometric shadow patterns drift silently over aged plaster walls behind her tranquil seated silhouette. Near the lower corners, a turned dark walnut bedpost frames the left border beside a luminous band of silver light stretching over oak floorboards on the right. Cool silver moonlight balances faint warm interior ambient shadows, captured from a candid low vertical side angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on bed",
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways posture",
       "looking down",
       "off-camera gaze",
-      "moonlit bed",
-      "soft blanket",
-      "walnut side table",
-      "brass lamp",
-      "folded note",
-      "glass tumbler",
-      "stray feather",
+      "bedroom",
+      "night",
+      "moonlight",
+      "mullioned window",
       "silver light",
-      "wooden floorboards",
-      "timber framing",
-      "bedroom door",
-      "mullioned windows",
-      "drifting clouds",
-      "quiet rooftops",
-      "silvery moonlight",
-      "navy shadows",
-      "lighting contrast",
-      "floating dust",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "quiet bedroom"
+      "sheer drapes",
+      "plaster wall",
+      "walnut bedpost",
+      "cotton sheet",
+      "oak floorboards",
+      "light stripe",
+      "quiet stillness",
+      "cool silver glow",
+      "deep shadows",
+      "low side angle",
+      "candid realism",
+      "portrait framing",
+      "atmospheric night",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits along the edge of the moonlit bed, resting her hands and looking down at silver light on the floor. A soft blanket folds beside a dark walnut side table and a small brass lamp. A folded note, a glass tumbler, and a stray feather rest lightly near the bedside corner. Dark timber framing leads to a door on the left, while mullioned windows show rooftops in the indigo background. Silvery moonlight contrasts with deep navy shadows as dust drifts in a slightly low three-quarter wide shot.",
+    "animaCaption": "In a hush vertical portrait bathed in moonlight, she sits sideways along the bed edge with both hands resting calmly on the cool linen sheet, head tilted softly downward toward pale beams on the floor. A tall mullioned window crowns the upper wall, streaming cool silver glow into the shadowed room. Along the bottom corners, a dark walnut bedpost anchors the left opposite a delicate stripe of moonlight resting across wide oak boards. Crisp silver-blue illumination contrasts softly against deep quiet shadows through a candid low side angle and smooth shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.88,
-      0.66
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "walnut side table with brass lamp and glass",
+        "caption": "tall arched mullioned window pouring silver moonlight across bedroom",
         "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark walnut bedpost anchored cleanly beside rumpled cotton sheet",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "pale moonlight stripe glowing faintly across wide oak floorboards",
+        "bbox": [
+          0.83,
           0.52,
-          0.68,
-          0.84,
-          0.92
-        ]
-      },
-      {
-        "caption": "shadowed bedroom door and dark timber frame",
-        "bbox": [
-          0.1,
-          0.02,
-          0.88,
-          0.22
-        ]
-      },
-      {
-        "caption": "tall mullioned window revealing moonlit clouds",
-        "bbox": [
-          0.06,
-          0.68,
-          0.46,
-          0.98
+          0.99,
+          0.97
         ]
       }
     ]

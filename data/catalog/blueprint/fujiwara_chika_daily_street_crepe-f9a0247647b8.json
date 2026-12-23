@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_street_crepe",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2010,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "fujiwara_chika_daily_street_crepe",
     "title": "藤原千花 · 先从哪一口开始呢",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "iced tea cup and canvas pouch on bench",
+        "caption": "iced tea cup",
         "bbox": [
           0.58,
           0.66,
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "caption": "sunlit green park hedges and trees",
+        "caption": "sunlit green park hedges",
         "bbox": [
           0.12,
           0.7,

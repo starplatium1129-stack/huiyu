@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_dorm_morning_pajamas_fairy_tale",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1895,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alice_dorm_morning_pajamas_fairy_tale",
     "characterId": "alice_nikke",
@@ -16,9 +16,9 @@
     "mood": "童趣、清晨、温暖",
     "lighting": "清晨金白阳光透过百叶窗形成斜向条纹光影，室内空气清透",
     "timeOfDay": "早晨",
-    "camera": "略高角度侧前方宽景，温柔浅景深",
+    "camera": "竖构图微俯近拍，将上方明亮窗光引向床上抱枕与摊开的童话绘本",
     "outfitId": "cozy_rabbit_fleece_pajamas",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -32,75 +32,77 @@
       "morning_light"
     ],
     "promptTokens": [
-      "sitting cross-legged",
-      "holding plush cushion",
-      "reading picture book",
-      "looking down",
-      "off-camera gaze",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "cozy dorm bedroom",
-      "rumpled cream duvet",
-      "orange carrot cushion",
-      "open illustrated book",
-      "wooden nightstand",
-      "ceramic mug",
-      "brass reading lamp",
-      "soft blanket",
-      "colored pencils",
-      "wooden bookmark",
-      "slatted window blinds",
-      "storage crates",
-      "postcard prints",
+      "dorm bedroom",
       "morning sunlight",
-      "striped shadows",
-      "floating dust motes",
-      "airy atmosphere",
-      "soft focus background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "warm palette",
-      "quiet morning"
+      "cross-legged",
+      "on bed",
+      "hugging carrot pillow",
+      "orange pillow",
+      "reading book",
+      "open storybook",
+      "downcast gaze",
+      "off-camera gaze",
+      "pastel wall",
+      "white bed sheets",
+      "sunbeams",
+      "bright room",
+      "cheerful mood",
+      "soft bedding",
+      "warm daylight",
+      "cool airy shadows",
+      "cozy corner",
+      "illustrated pages",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "clean lighting",
+      "warm-cool balance",
+      "quiet morning",
+      "relaxed posture",
+      "gentle warmth",
+      "cinematic indoor"
     ],
-    "promptProse": "She sits cross-legged on a rumpled cream duvet cradling a plush orange carrot cushion while looking down at an open illustrated storybook. A bedside wooden nightstand supports a small ceramic mug and a brass gooseneck reading lamp next to a folded soft blanket. A wooden bookmark, a couple of colored pencils, and a crinkled snack wrapper rest scattered near the nightstand edge. Slatted blinds brighten the left background window, while stacked storage crates and framed postcard prints line the right wall. Crisp golden morning rays stripe the cool white bedding as tiny dust motes float through a slightly elevated three-quarter candid wide shot.",
-    "animaCaption": "She sits cross-legged on a rumpled cream duvet hugging a plush orange carrot pillow, looking down at an open fairy-tale picture book. A wooden nightstand beside her holds a ceramic morning mug and a brass reading lamp next to a soft blanket. Colored pencils, a thin wooden bookmark, and a folded paper slip rest casually along the table edge. Bright slatted blinds fill the left wall, while tidy storage boxes and small pinned postcards decorate the right background. Golden morning stripes contrast with cool shaded corners as dust floats in a slightly elevated candid wide shot.",
+    "promptProse": "She sits cross-legged on soft rumpled bedding hugging a plush carrot-shaped pillow securely against her side, bowing her head cheerfully over an open hardcover storybook propped on the mattress. High above, pale pastel wall plaster gleams cheerfully under broad slanted ribbons of clear morning sunlight pouring from a nearby window. Neat dorm shelf edges and faint pastel curtains dissolve softly into airy morning brightness along both uncluttered sides. At the bottom edge, vibrant orange pillow plush meets open illustrated pages resting flat upon clean white morning sheets. Warm golden sunbeams balance crisp pale sky shadows in a candid vertical perspective with gentle shallow depth of field.",
+    "animaCaption": "A bright morning vertical portrait shows her seated cross-legged on a cozy dormitory bed, hugging a plush carrot-shaped pillow warmly. Her head tilts peacefully downward off-camera as she flips through an open hardcover storybook resting safely on the mattress. Sunlit pastel plaster walls glow smoothly overhead in soft morning rays across the cheerful quiet dormitory room. Crisp white morning sheets and bright open illustrated pages ground the lower plane under warm golden sunbeams and airy shallow focus.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "mossCharacterBox": [
       0.18,
-      0.3,
-      0.88,
-      0.7
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden nightstand holding brass reading lamp and ceramic mug",
+        "caption": "bright pastel dorm wall washed cleanly by golden morning sunlight",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.9,
-          0.28
-        ]
-      },
-      {
-        "caption": "sunlit window with slatted blinds casting golden stripes",
-        "bbox": [
-          0.05,
-          0.03,
-          0.45,
-          0.28
-        ]
-      },
-      {
-        "caption": "wall board with pinned postcard prints on the right",
-        "bbox": [
-          0.14,
-          0.74,
-          0.56,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "plush orange carrot-shaped bolster pillow hugged against soft bedding",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "open hardcover illustrated storybook resting flat across crisp sheets",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

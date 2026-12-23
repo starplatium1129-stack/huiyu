@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_laterano_church",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 556,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "静坐在宽阔圣殿中央轮椅上，双手安静合十贴于胸前，微垂双眸沉浸在彩绘玻璃投下的瑰丽圣光之中。",
-    "camera": "majestic vertical nave framing looking up toward soaring stained-glass windows and light shafts",
+    "action": "静坐在宽阔圣殿中央轮椅上，双手安静合十贴于胸前，微垂双眸沉浸在彩绘玻璃投下的瑰丽圣光之中",
+    "camera": "低角度竖幅仰拍，高耸彩绘穹顶与倾泻光柱占据上方，地面倒影柔和浅景深虚化",
     "category": "泰拉都市",
     "characterId": "lemuen_arknights",
     "coverageTags": [
@@ -20,33 +20,37 @@
     "mood": "圣洁安宁",
     "negativeTokens": [],
     "outfitId": "nun_habit",
-    "promptProse": "She sits serenely in her wheelchair positioned near the quiet sunlit center of a soaring limestone cathedral nave. Both hands press gracefully together in quiet prayer near her heart as her shoulders relax calmly beneath descending golden radiance. Her gentle eyes remain softly closed in serene devotion, bathed completely inside massive volumetric shafts of luminous morning sunlight. Towering ribbed vaults, vast circular stained-glass rose windows, polished marble aisles, and distant flickering altar candles rise dramatically upward. Radiant amber rays, cool cathedral slate, and shimmering dust motes build breathtaking sacred serenity.",
+    "promptProse": "She sits serene and poised in her wheelchair at the sunlit center of the hall, joining both palms gently over her heart while lowering her gaze peacefully beneath shimmering ribbons of light. High overhead, grand arched stained-glass panels channel brilliant midday sunbeams downward through glowing airborne dust. Along the left edge, sculpted alabaster columns catch soft warm highlights, mirrored on the right by a delicate brass candleholder glowing quietly against shadowed stonework. Beneath the resting wheels, polished ivory marble mirrors fragmented pastel rainbows stretched cleanly across cool pale seams. Radiant amber-gold daylight contrasts gently with cool translucent shadow in tranquil vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "grand cathedral",
-      "tall vaults",
-      "stained glass",
-      "rose window",
+      "1girl",
+      "solo",
+      "sitting",
       "wheelchair",
-      "seated pose",
-      "praying hands",
-      "closed eyes",
-      "peaceful devotion",
+      "hands together",
+      "praying",
+      "looking down",
+      "peaceful expression",
+      "laterano cathedral",
+      "stained glass",
+      "arched window",
+      "sunbeams",
       "light shafts",
-      "volumetric rays",
-      "limestone pillars",
-      "marble aisle",
-      "altar candles",
+      "alabaster pillar",
+      "brass candleholder",
+      "ivory marble",
+      "reflective floor",
+      "rainbow light",
       "dust motes",
-      "vertical framing",
-      "amber radiance",
-      "cool slate",
-      "sacred mood",
-      "majestic scale",
-      "awe-inspiring",
-      "soft glow",
-      "quiet sanctuary",
-      "crisp reflections",
-      "fantasy cathedral"
+      "noon sunlight",
+      "warm highlights",
+      "cool stone shadows",
+      "serene mood",
+      "reverent",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -61,39 +65,48 @@
     ],
     "timeOfDay": "白天",
     "title": "蕾缪安 · 拉特兰教堂",
-    "animaCaption": "She sits calmly in her wheelchair inside the vast sunlit nave of a grand limestone cathedral. Both hands clasp together gracefully in quiet prayer while her eyes stay softly closed in peaceful devotion. Enormous shafts of golden morning light stream downward from towering stained-glass windows across the polished pale marble floor. High vaulted arches, carved columns, and distant warm altar candles ascend dramatically overhead. Luminous amber beams and cool limestone shadows evoke sacred, awe-inspiring stillness.",
+    "animaCaption": "She sits calmly in her wheelchair beneath luminous light, palms pressed gently together near her chest as her lowered eyes rest peacefully in quiet reflection. Tall arched stained-glass windows overhead send crisp golden sunbeams tumbling through faint dust. Pale alabaster columns frame the left side, a brass candleholder glows softly right, and mirror-like marble tiles catch delicate pastel shadows below. Warm cathedral sunlight balances serene cool stone tones inside an uplifting vertical portrait with shallow depth of field.",
     "mossCharacterBox": [
-      0.5,
-      0.3,
+      0.28,
+      0.18,
       0.92,
-      0.7
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "stained glass",
+        "caption": "tall arched stained glass sanctuary window streaming bright sunbeams",
         "bbox": [
-          0.08,
-          0.14,
-          0.44,
-          0.86
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wheelchair",
+        "caption": "sculpted pale alabaster pillar gleaming softly in golden dust",
         "bbox": [
-          0.62,
           0.28,
-          0.96,
-          0.7
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "light shafts",
+        "caption": "tall slender brass candleholder glowing faintly beside stone wall",
         "bbox": [
-          0.14,
-          0.2,
-          0.82,
-          0.8
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "mirror-polished ivory marble floor reflecting pastel rainbow shafts",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

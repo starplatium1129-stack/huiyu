@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1663,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "cartethyia_r18_b9_01",
     "title": "卡提希娅 · 圣都王座殿月夜轻倚",
     "category": "主控骑乘",
     "characterId": "cartethyia",
     "description": "圣洁高傲的王女骑士卸下甲胄。卡提希娅将破损的白银胸甲解开，跨坐在你的腰间。金色的长发披散在肩后，纯净的浅蓝双眸在动情中泛起涟漪，结实修长的大腿内侧勒着铠甲绑带，主动按住你的胸膛下沉起伏——「与你一同拯救的这片大地……如果能在这里孕育属于我们的未来……」",
-    "location": "圣都王座神殿石阶",
-    "action": "在月光洒满的王座神殿石阶上与同伴并肩轻倚，金发飘拂含羞浅笑",
+    "location": "月光洒满的圣都王座神殿宽阔石阶",
+    "action": "她与身旁同伴并肩轻倚在冰凉洁白的大理石台阶上，一手自然撑在光滑石沿，微仰脸庞带着腼腆浅笑望向穿过高耸拱窗洒下的银白月光。",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "grand wide cathedral nave angle framing moonbeam and soaring arches",
+    "camera": "宽幅横向夜景远景，人物位于画面右侧，左侧延展对称石柱、宏伟拱窗与铺满月辉的地面，浅景深呈现神圣静谧。",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -30,36 +30,39 @@
       "silver_armor",
       "open_clothes"
     ],
-    "promptProse": "Inside a soaring silent throne hall at midnight, she sits gracefully beside a companion atop broad pale marble steps bathed in a dramatic shaft of cool moonlight. Her long golden hair drifts softly across the stone edge while her ice-blue eyes shine with tender shyness, angled lightly sideways rather than meeting the lens. Massive vaulted stone ribs, tall arched stained-glass windows, and towering carved marble columns fade smoothly into velvety indigo gloom around the bright central dais. Fine luminous dust motes swim lazily inside the diagonal silver beam, softening ornate gilded carvings across the elevated throne behind them. Sacred nocturnal grandeur contrasts intimately with quiet, heartfelt closeness beneath the silent cathedral dome.",
+    "promptProse": "She leans softly beside a quiet companion along a broad marble step, steadying one palm on the cool pale stone while turning her face sideways toward a shaft of silver moonlight with a shy, gentle smile. Smooth stepped stone descends across the quiet sanctuary floor, gathering faint dust motes suspended in crisp diagonal beams. Farther left, towering fluted columns frame tall arched clerestory windows overlooking a silent midnight skyline of distant spires. Unlit bronze braziers rest symmetrically between the pillars, adding solemn scale to the hushed hall. Cool pearlescent moonbeams mingle with faint warm torch embers glowing off in the distant vestibule, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "grand cathedral throne hall",
-      "midnight moonlight",
-      "broad white marble steps",
-      "two people",
-      "seated leaning close",
-      "flowing golden hair",
-      "shy tender smile",
-      "ice-blue eyes",
-      "off-camera side gaze",
-      "diagonal silver moonbeam",
-      "floating luminous dust",
-      "vaulted stone ribs",
-      "towering marble columns",
-      "tall stained glass windows",
-      "velvety indigo gloom",
-      "elevated ornate throne",
-      "gilded carved stone",
-      "sweeping wide nave angle",
-      "sacred nocturnal grandeur",
-      "intimate closeness",
-      "high contrast moonlight",
-      "majestic fantasy serenity",
-      "cool silver highlights",
-      "deep shadow depth",
-      "delicate stone grain",
-      "quiet cathedral hush",
-      "timeless poetic mood",
-      "detailed architecture"
+      "1girl",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated together",
+      "leaning softly",
+      "shy smile",
+      "looking sideways",
+      "hand on stone",
+      "marble steps",
+      "grand sanctuary",
+      "fluted column",
+      "arched window",
+      "bronze brazier",
+      "moonbeam",
+      "dust motes",
+      "night",
+      "historic hall",
+      "pale stone",
+      "cool silver light",
+      "subtle warm bounce",
+      "serene contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "polished marble",
+      "architectural depth",
+      "natural grain",
+      "quiet majesty"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -94,7 +97,42 @@
       "halo"
     ],
     "identityProseOverride": "Cartethyia from Wuthering Waves, with loose long blonde hair, blue eyes, pointed ears and a halo.",
-    "animaCaption": "Deep at night within a grand cathedral throne hall, she sits gracefully leaning close beside a companion along moonlit white marble steps. Her flowing golden hair drifts softly over the carved edge while her serene ice-blue eyes glance shyly sideways. Colossal vaulted arches, towering marble pillars, and tall dark stained glass soar upward into deep indigo shadows. A luminous shaft of cool silver moonlight fills the quiet dais with drifting bright dust motes. Sacred nocturnal stillness wraps their intimate pause inside majestic fantasy serenity.",
-    "compositionIntent": "group"
+    "animaCaption": "A candid wide horizontal night photograph captures her sitting close beside a companion on pale marble steps, resting one hand smoothly against the stone while offering a gentle shy smile toward moonlit arches off to the side. Broad polished stairs step down toward a silent temple floor bathed in crisp diagonal shafts of light. Massive fluted pillars and soaring arched windows line the grand sanctuary opposite distant bronze braziers. Cool silvery moonlight balances faint warm ambient bounce from the outer hall, leaving an airy, softly blurred background.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall fluted marble column soaring cleanly into shadowed upper vaults",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "ornate unlit bronze floor brazier resting beside carved stone steps",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "grand arched clerestory window framing crisp pale midnight sky",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

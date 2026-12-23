@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_classroom_after_school",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19132,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mita_miside_classroom_after_school",
     "characterId": "mita_miside",
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "caption": "empty rows of wooden school desks and chairs",
+        "caption": "empty rows of wooden school desks",
         "bbox": [
           0.54,
           0.66,

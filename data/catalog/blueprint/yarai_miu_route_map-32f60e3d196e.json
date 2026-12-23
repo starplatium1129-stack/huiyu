@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_route_map",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2394,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yarai_miu_route_map",
     "characterId": "yarai_miu",
@@ -77,30 +77,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "unfolded street map and wooden pencil on desk",
+        "caption": "unfolded street map on desk",
         "bbox": [
-          0.6,
-          0.24,
-          0.94,
-          0.78
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "security monitors and desk radio",
+        "caption": "security monitors",
         "bbox": [
-          0.12,
-          0.7,
-          0.56,
-          0.96
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       },
       {
-        "caption": "ceramic coffee mug and desk calendar",
+        "caption": "ceramic coffee mug",
         "bbox": [
-          0.54,
-          0.04,
-          0.84,
-          0.24
+          0.57,
+          0.01,
+          0.97,
+          0.28
         ]
       }
     ]

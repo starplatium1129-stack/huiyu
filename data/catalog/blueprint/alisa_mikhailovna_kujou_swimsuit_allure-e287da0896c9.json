@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alisa_mikhailovna_kujou_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3249,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "alisa_mikhailovna_kujou_swimsuit_allure",
     "characterId": "alisa_mikhailovna_kujou",
@@ -83,28 +83,28 @@
       {
         "caption": "frosted glass soda bottle beaded with cold condensation",
         "bbox": [
-          0.35,
-          0.39,
-          0.54,
-          0.52
+          0.22,
+          0.01,
+          0.59,
+          0.28
         ]
       },
       {
         "caption": "woven rattan lounge chair beneath billowing linen curtains",
         "bbox": [
-          0.56,
-          0.06,
-          0.96,
-          0.84
+          0.61,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "sunny turquoise ocean horizon framed by cabana drapes",
         "bbox": [
-          0.12,
-          0.68,
-          0.56,
-          0.96
+          0.22,
+          0.69,
+          0.59,
+          0.99
         ]
       }
     ]

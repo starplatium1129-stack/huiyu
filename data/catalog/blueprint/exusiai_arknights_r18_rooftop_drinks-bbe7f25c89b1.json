@@ -1,53 +1,63 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_rooftop_drinks",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 635,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "坐天台躺椅，一脚搭栏杆，一手开汽水罐，另一手留在衣料下。",
+    "action": "惬意地斜靠在天台木质躺椅上，单手稳稳扶着刚拉开拉环的冰镇汽水易拉罐，另一手轻拍扶手望向远处夜空灯火，笑容爽朗肆意",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "relaxed slightly low three-quarter full-body rooftop angle framing city skyline lights, lounge chair, and booted leg propped on rail",
+    "camera": "竖幅轻松偏侧构图，天台暖黄串灯与冷青城市夜空形成鲜明对比，浅景深虚化",
     "category": "成人",
     "characterId": "exusiai_arknights",
     "description": "城市夜色中的天台躺椅上，成年能天使穿着打结的衬衣与短裤，一只靴子搭在栏杆上；她一手勾开汽水罐拉环，另一手留在短裤下。",
     "id": "exusiai_arknights_r18_rooftop_drinks",
     "kreaStyleHint": "",
     "lighting": "city lights",
-    "location": "企鹅物流安全屋天台躺椅旁",
+    "location": "城市高楼天台木质躺椅旁",
     "mood": "畅快亲近",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tied_delivery_shirt",
-    "promptProse": "Shot from a sultry slightly low three-quarter full-body perspective on the night rooftop overlooking glittering city lights, Exusiai reclines in a lounge chair with her tied white shirt open topless and one booted leg on the railing, opening a soda can with one hand while reaching beneath her black shorts with the other.",
+    "promptProse": "She reclines casually in the slatted wooden deck chair, holding a chilled metallic soda can steadily in her right hand while tapping the armrest gently and looking brightly off-frame toward distant lights. High overhead, warm amber string lights droop gracefully across a deep midnight-blue urban sky. Along the right flank, distant city towers twinkle softly in cyan and indigo above the dark metallic edge of a rooftop railing. Beneath her chair, weathered wooden deck planks reflect scattered warm golden pools alongside cool evening breeze shadows. Golden rooftop string lights clash livelily against crisp sapphire night air, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "reclining",
+      "lounge chair",
+      "soda can",
+      "cheerful grin",
+      "off-frame gaze",
+      "string lights",
+      "night sky",
+      "city skyline",
+      "steel railing",
+      "wooden deck",
+      "rooftop",
+      "midnight",
+      "warm amber bulbs",
+      "sapphire night",
+      "warm-cool contrast",
+      "urban breeze",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "carefree mood",
+      "twinkling lights",
+      "relaxed vibe",
+      "night hangout",
+      "crisp reflections",
+      "soft bokeh",
       "1girl",
       "solo",
-      "white shirt",
-      "tied shirt",
-      "topless",
-      "black shorts",
-      "black boots",
-      "sitting",
-      "lounge chair",
-      "legs up",
-      "soda can",
-      "hand between legs",
-      "rooftop",
-      "night",
-      "city lights",
-      "railing",
-      "leg on railing",
-      "full body",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "portrait"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "rooftop",
@@ -62,7 +72,51 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜",
-    "title": "能天使 · 天台夜饮",
-    "animaCaption": "Shot from a sultry slightly low three-quarter full-body rooftop angle against glittering night city lights, topless Exusiai lounges in her tied-up open white shirt and black shorts with one booted leg propped on the rail, popping a soda can while slipping her other hand beneath her shorts."
+    "title": "能天使 · 天台夜饮的自由晚风",
+    "animaCaption": "She leans back comfortably in a wooden rooftop lounge chair late at night, holding a chilled metallic soda can securely in one hand while grinning cheerfully toward off-frame city views. Warm glowing string lights arch overhead against dark sky. To the right, twinkling cyan city towers rise past a dark steel railing. Weathered deck planks fill the bottom edge, pairing cozy amber bulbs with cool sapphire night air in vertical candid framing with shallow depth of field and softly blurred background details.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing rooftop string lights crossing night sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "tall distant city skyline twinkling blue-cyan",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "galvanized steel rooftop railing edge in shadow",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth weathered wooden deck planks catching sheen",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1666,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_03",
     "title": "八奈见杏菜 · 家庭餐厅薯条作战会议",
@@ -12,11 +12,11 @@
     "characterId": "yanami_anna",
     "outfitId": "sfw_school",
     "description": "放学后的家庭餐厅，她面前摊着薯条拼盘和饮料吧的杯子，一边往嘴里送薯条一边听朋友说话，听到关键处瞪大眼睛停住动作；薯条凉了才惊觉，露出夸张的懊恼表情。",
-    "location": "放学后家庭餐厅卡座",
-    "action": "坐在卡座里拿着薯条听同伴说话，听到关键处睁大双眼停住动作",
+    "location": "放学后家庭餐厅靠窗卡座",
+    "action": "坐在温暖卡座里右手轻捏一根金黄薯条停在半空，听到关键处睁大双眼微张嘴巴定格在有趣瞬间",
     "timeOfDay": "日间",
     "lighting": "warm_light",
-    "camera": "diagonal tabletop view across booth table and window",
+    "camera": "横向宽幅自然侧拍，浅景深虚化前景玻璃杯与窗外街景，暖橙卡座灯对比冷蓝傍晚天色",
     "mood": "自然日常",
     "sceneTags": [
       "family_restaurant",
@@ -30,38 +30,41 @@
       "warm_light",
       "medium_shot"
     ],
-    "promptProse": "Inside a bustling family restaurant after school, she sits tucked into a padded booth seat across from a friend leaning forward in mid-sentence. A crispy french fry pauses halfway near her lips as her eyes widen sharply in surprise, focused completely on her companion's gesture. A generous sharing platter of golden fries, two condensation-beaded soda tumblers with straws, and small ketchup dishes crowd the laminated wood table. Slanted late-afternoon sunlight filters through venetian blinds behind the booth, illuminating dust in the air and reflecting off shiny tabletops. Softly blurred neighboring booths and distant drink bar lights fill the cozy diner with authentic after-school warmth.",
+    "promptProse": "She sits upright in the cushioned diner booth leaning forward in animated surprise, holding a single crisp golden french fry paused steadily between her fingertips as her wide, expressive eyes turn attentively sideways toward the booth opposite. A speckled ceramic plate piled with crispy fries sits beside cold soda tumblers clinking softly with melting ice and folded paper napkins. Glossy booth partitions and warm walnut tabletop surfaces reflect amber pendant fixtures hanging in gentle symmetry overhead. Through the broad corner window beyond, dusk streetlamps begin flickering to life against a deepening cool cobalt evening sky. Warm cozy diner lighting contrasts vividly with twilight indigo tones outside, captured in candid wide framing with shallow depth of field.",
     "promptTokens": [
       "family restaurant",
-      "padded booth",
-      "seated pose",
-      "two people",
-      "diagonal tabletop view",
-      "golden french fries",
-      "sharing platter",
-      "iced soda tumblers",
-      "drinking straws",
-      "condensation droplets",
-      "small ketchup dish",
-      "glossy wood table",
-      "wide-eyed surprise",
-      "frozen gesture",
-      "off-camera focus",
-      "after-school sunlight",
-      "venetian blinds",
-      "slanted sunbeams",
-      "blurred diner booths",
-      "drink bar glow",
-      "cozy eatery",
-      "lively conversation",
-      "warm afternoon light",
-      "crisp reflections",
+      "diner booth",
+      "french fries",
+      "surprised expression",
+      "wide eyes",
+      "chilled soda glass",
+      "paper napkin",
+      "looking aside",
+      "evening window",
+      "streetlamp glow",
+      "pendant lamp",
+      "glossy table",
+      "after school",
+      "candid reaction",
+      "warm interior",
+      "1girl",
+      "solo",
+      "landscape composition",
+      "wide framing",
       "candid moment",
-      "youthful hangout",
-      "detailed tableware",
-      "shallow depth blur",
-      "natural bounce light",
-      "photo background"
+      "off-camera gaze",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "natural lighting",
+      "warm cool contrast",
+      "cinematic atmosphere",
+      "soft bokeh",
+      "detailed textures",
+      "natural posture",
+      "expressive face",
+      "ambient light",
+      "rich environment"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -73,6 +76,41 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "In a sunlit family restaurant booth after school, she sits across from a friend with a golden french fry frozen mid-air in surprise. Her wide eyes lock onto her companion's animated story while the rest of the table stays crowded with snacks. A sharing basket of fries, iced soda tumblers with straws, and small sauce plates sit neatly on the glossy tabletop. Afternoon sunlight slices through venetian blinds along the window beside the booth. Blurred diner seats and glowing drink bar fixtures complete the lively, cozy hangout mood."
+    "animaCaption": "A woman sits startled in a cozy restaurant booth, holding a golden french fry paused between her fingers while turning wide expressive eyes sideways in attentive surprise. A ceramic dish of fries rests on the glossy tabletop beside chilled soda tumblers and crisp paper napkins. Warm pendant lamps illuminate the padded booth seats next to a broad glass window framing dusky streetlamps outside. Warm golden indoor glow contrasts cleanly with cool cobalt twilight in candid wide framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a broad diner window overlooking cobalt dusk streetlamps",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a chilled glass soda filled with melting ice cubes",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a glowing amber globe pendant lamp hanging overhead",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

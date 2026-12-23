@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc08",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3708,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "跪坐深蓝丝绒软榻上，抬头凝视半空缓缓旋转的星象投影",
     "adult": false,
-    "animaCaption": "She kneels peacefully on a midnight-blue velvet daybed resting her hands together, looking upward toward slowly spinning golden star projections. A brass armillary sphere, stacked leather atlases, and a glowing celestial globe rest along the dark wooden console nearby. Rolled parchment star charts, a brass compass, and a small glass lens lie scattered near her knee. Tall curved bookshelves anchor the left wall, while luminous orbital rings arch overhead toward the right dome. Warm golden starlight contrasts deeply against astral-indigo shadows as glowing motes float upward in a low-angle candid wide shot.",
-    "camera": "低角度广角斜侧拍，星轨漂浮景深",
+    "animaCaption": "She kneels serenely on a plush deep-blue daybed inside a quiet astronomy chamber, gazing calmly upward at a softly spinning golden celestial projection floating overhead. Glowing translucent star rings illuminate shadowed domed ceilings high above her. Rich navy cushions and rolled parchment star maps ground both lower corners neatly. Radiant gold projection light contrasts deep midnight navy shadows in a dreamy vertical composition featuring softly blurred study depth. Quiet wonder lingers peacefully throughout the secluded starlit sanctuary.",
+    "camera": "vertical mystical celestial study framing rising from deep blue daybed toward floating golden star projection",
     "category": "索拉里斯私密",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
@@ -29,40 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sapphire_ribbon_lingerie_r15",
-    "promptProse": "She kneels gracefully on a plush midnight-blue velvet daybed with her hands resting on her lap, tilting her head upward away from the viewer to watch rotating golden star projections. A gleaming brass armillary sphere, stacked leather astronomy atlases, and a glowing constellation globe float and rest across the dark walnut side console. Curled parchment star charts, a tiny brass compass, and a stray glass lens clutter the cushion edge near her knees. Towering curved bookshelves packed with ancient scrolls circle the left background wall, while radiant golden orbital rings arc high across the upper right dome. Warm celestial gold glow contrasts dramatically with deep astral-indigo shadows as shimmering star motes drift slowly in a low-angle candid wide shot.",
+    "promptProse": "She kneels gracefully atop a deep midnight-blue plush daybed inside the quiet observatory study, tilting her face calmly upward to watch golden celestial star rings revolve slowly through shadowed air. High above, luminous translucent astrolabe arcs shimmer clearly against dark domed library ceilings speckled with faint light motes. Along the bottom left, rich navy velvet cushions absorb subtle golden reflections from floating astral projection lines. To the lower right, rolled parchment star charts rest evenly upon polished dark oak side tables. Warm glowing golden starlight counterbalances deep cool navy midnight tones in a magical vertical candid framing with soft shallow depth of field.",
     "promptTokens": [
-      "kneeling on daybed",
-      "looking upward",
-      "watching starlight",
-      "off-camera gaze",
-      "astronomical library",
-      "midnight-blue velvet",
-      "floating star projection",
-      "golden orbital rings",
-      "brass armillary sphere",
-      "leather atlases",
-      "celestial globe",
-      "parchment star charts",
-      "brass compass",
-      "glass lens",
-      "curved bookshelves",
-      "ancient scrolls",
-      "observatory dome",
-      "walnut console",
-      "shimmering motes",
-      "warm celestial gold",
-      "astral-indigo shadows",
-      "mystic serenity",
-      "arcane astronomy",
-      "quiet wonder",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid composition",
-      "depth of field",
-      "volumetric starlight",
-      "fantasy observatory"
+      "1girl",
+      "solo",
+      "kneeling",
+      "looking up",
+      "wonder gaze",
+      "star projection",
+      "celestial rings",
+      "observatory study",
+      "navy daybed",
+      "velvet cushion",
+      "parchment charts",
+      "dark oak table",
+      "domed ceiling",
+      "floating dust",
+      "golden glow",
+      "midnight navy",
+      "mystical mood",
+      "quiet night",
+      "astral light",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "dreamy atmosphere",
+      "serene stillness",
+      "warm gold",
+      "cool blue",
+      "starlit sanctuary"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "kneeling",
@@ -79,36 +79,36 @@
     "title": "尤诺 · 天文书库软榻的星象静夜",
     "mossCharacterBox": [
       0.18,
-      0.29,
-      0.89,
-      0.67
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing golden star projection rings arcing across upper right",
+        "caption": "luminous golden celestial star projection spinning gently across dark domed ceiling",
         "bbox": [
+          0.01,
           0.04,
-          0.68,
-          0.44,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "deep midnight-blue plush daybed cushion glowing faintly with gold dust",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "carved dark oak side table holding rolled antique parchment charts",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
           0.97
-        ]
-      },
-      {
-        "caption": "brass armillary sphere and leather atlases on walnut console",
-        "bbox": [
-          0.54,
-          0.04,
-          0.92,
-          0.28
-        ]
-      },
-      {
-        "caption": "curved dark bookshelf packed with ancient rolled star charts",
-        "bbox": [
-          0.06,
-          0.02,
-          0.5,
-          0.26
         ]
       }
     ]

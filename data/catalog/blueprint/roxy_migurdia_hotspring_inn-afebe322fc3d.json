@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_hotspring_inn",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 459,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
-    "action": "盘腿坐在旅馆木质檐廊软垫上，双手稳托温热茶碗，目光安静落在庭院池塘与石灯间",
-    "camera": "微俯四分之三宽幅构图，拉出檐廊、庭院水池与竹林纵深",
+    "action": "盘腿坐在旅馆木质檐廊软垫上，双手稳托温热茶碗，目光安静落在庭院池塘与石灯间。",
+    "camera": "微俯四分之三竖屏构图，拉出檐廊、庭院水池与竹林纵深。",
     "category": "现代日常",
     "characterId": "roxy_migurdia",
     "coverageTags": [
@@ -22,36 +22,40 @@
       "long ears"
     ],
     "outfitId": "summer_yukata",
-    "promptProse": "She sits relaxed on a flat woven cushion along the smooth timber veranda of a tranquil hot spring inn, looking away across the twilight courtyard while cradling a warm ceramic teacup. A low bamboo tray, a dark cast-iron kettle, and a small dish of folded sweets rest neatly beside her knees. Scattered damp maple leaves, faint condensation droplets, and smooth moss flecks clutter the wet garden stone below. On the left, a glowing amber stone lantern illuminates quiet pond ripples, while on the right, dark sliding wooden screens and misty cedar woods recede into calm evening blue. Warm lantern glow contrasts with cool twilight shadows as thin wisps of steam curl upward in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits cross-legged atop a flat cushion on the wooden veranda, cradling a warm stoneware teacup steadily in both palms while gazing calmly toward the garden pond and glowing lantern. High overhead, dark cedar eaves shelter the corridor edge beneath swaying green bamboo tips turning deep indigo at dusk. Across the middle right distance, a calm garden pond mirrors tiny flickering amber reflections beside smooth mossy boulders. Lower down near the right corner, a weathered stone lantern glows softly over polished veranda planks catching gentle warm interior light. Warm amber lantern radiance meets cool twilight garden greens in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "looking away",
-      "wooden veranda",
-      "woven cushion",
-      "ceramic teacup",
-      "bamboo tray",
-      "cast-iron kettle",
-      "folded sweets",
-      "maple leaves",
-      "moss flecks",
-      "garden stone",
-      "stone lantern",
-      "pond ripples",
-      "sliding screens",
-      "misty cedar woods",
-      "twilight blue",
-      "amber lantern glow",
-      "tea steam",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "ryokan",
+      "veranda",
+      "engawa",
       "hot spring inn",
-      "evening calm",
-      "traditional japanese architecture",
-      "cozy stillness",
-      "slightly elevated three-quarter view",
-      "wide shot",
-      "depth of field",
-      "photo background"
+      "dusk",
+      "evening",
+      "cross-legged",
+      "holding teacup",
+      "looking away",
+      "calm",
+      "serene",
+      "garden pond",
+      "stone lantern",
+      "bamboo",
+      "cedar eaves",
+      "wooden deck",
+      "warm lantern",
+      "cool twilight",
+      "tranquil",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "outdoors",
+      "japanese garden",
+      "peaceful"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "hot_spring_inn",
       "veranda",
@@ -62,30 +66,48 @@
     ],
     "timeOfDay": "傍晚",
     "title": "洛琪希 · 温泉旅馆檐廊的晚茶",
-    "animaCaption": "She sits on a woven cushion along the wooden veranda of a hot spring inn, looking away across the twilight garden while holding a warm teacup. A bamboo tray, iron kettle, and sweet dish rest nearby. Maple leaves, moisture droplets, and moss flecks dot the wet stone below. A glowing lantern lights pond ripples leftward, while wooden screens and misty cedars fade rightward. Warm dusk light balances cool blue shadows over rising tea steam in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits cross-legged on a flat veranda cushion at a quiet hot spring inn, holding a warm ceramic teacup while gazing across the dusk garden pond. Overhead, overhanging cedar eaves meet dark bamboo silhouettes in fading twilight. To the right, tranquil water mirrors a glowing stone lantern beside polished wooden veranda planks below. Warm amber light balances cool evening greens in a slightly elevated vertical candid angle with shallow depth of field. Gentle ripples shimmer faintly across the pond, keeping the traditional inn hushed and serene.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "Glowing stone lantern reflecting across twilight pond ripples",
+        "caption": "dark overhanging cedar eaves framed by dusk bamboo leaves",
         "bbox": [
-          0.38,
-          0.04,
-          0.84,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "Cast-iron kettle and bamboo tea tray resting on veranda",
+        "caption": "quiet garden koi pond reflecting glowing stone lantern",
         "bbox": [
-          0.56,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered mossy stone garden lantern beside bamboo fence",
+        "bbox": [
           0.66,
-          0.84,
-          0.88
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished cedar porch planks warmed by indoor glow",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

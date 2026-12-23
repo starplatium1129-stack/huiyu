@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1154,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "斜倚在水槽台面旁，低头轻擦手中透明玻璃杯并审视杯沿。",
     "adult": false,
@@ -79,7 +79,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "wooden drying rack with saucers and mugs",
+        "caption": "wooden drying rack with saucers",
         "bbox": [
           0.46,
           0.12,
@@ -97,7 +97,7 @@
         ]
       },
       {
-        "caption": "darkened cafe dining tables and chairs",
+        "caption": "darkened cafe dining tables",
         "bbox": [
           0.34,
           0.68,

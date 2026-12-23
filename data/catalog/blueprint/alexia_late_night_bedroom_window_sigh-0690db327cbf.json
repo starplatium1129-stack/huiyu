@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_late_night_bedroom_window_sigh",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2515,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "alexia_late_night_bedroom_window_sigh",
     "characterId": "alexia_midgar",
@@ -12,45 +12,50 @@
     "title": "阿蕾克希亚 · 深夜露台的独处微澜",
     "category": "深夜心声",
     "description": "寂静的王女寝宫露台上寒风微拂。阿蕾克希亚赤足倚着大理石围栏，手抚上曾被硬币弹中的额头，凝视着沉睡的王都夜景，卸去剑士的骄傲与王女的防备，眼眸中流淌着难得的迷茫与柔和。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "雕花白色大理石栏杆的宫廷深夜露台",
     "action": "倚坐于白色大理石栏杆旁，一手轻抚额头，安静望向沉睡的月夜王都屋顶",
     "timeOfDay": "night",
     "lighting": "cool silver moonlight tracing silhouette and casting soft deep shadows",
-    "camera": "wide three-quarter terrace perspective capturing the carved balustrade and moonlit rooftops",
+    "camera": "竖构图居中偏低仰拍，高耸月夜王都尖塔与星空占据上方垂直画幅",
     "mood": "宁静与端庄",
-    "promptProse": "Along a quiet palace balcony at midnight, ornate white marble balustrades glow faintly beneath a clear crescent moon. She leans sideways against the cool carved stone rail, resting lightly on one elbow while lifting her other fingertips thoughtfully to her forehead. Her gaze lingers downward across the silent expanse of slate rooftops, tall spires, and scattered amber courtyard lanterns below. Soft night air stirs potted white gardenias near the fluted stone columns framing the arched doorway behind her. Silver moonlight balances against warm golden spillover from the interior hall, evoking a contemplative royal evening.",
+    "promptProse": "She sits leaning loosely beside a carved white marble balcony balustrade, resting one hand gently against her forehead while gazing calmly outward over the sleeping night city. High above, expansive indigo skies sprinkled with quiet stars arch gracefully above slender royal spires bathed in pale moonlight. Fluted marble columns anchor the left side cleanly, while terraced rooftops flicker softly with distant amber lanterns along the right horizon. At the bottom edge, cool carved marble stone reflects delicate silver highlights supporting her quiet nocturnal solitude. Cool silver moonbeams counterbalance faint amber city specks in a candid vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "palace balcony",
-      "white marble balustrade",
-      "midnight sky",
-      "crescent moon",
-      "leaning pose",
-      "hand to forehead",
-      "contemplative expression",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "palace terrace",
+      "late night",
+      "marble balustrade",
+      "seated leaning",
+      "hand on forehead",
       "off-camera gaze",
-      "slate rooftops",
-      "distant spires",
-      "fluted stone columns",
-      "arched doorway",
-      "warm interior glow",
-      "potted white flowers",
-      "courtyard lanterns",
-      "silver moonlight",
-      "deep blue night",
-      "cool shadows",
-      "wide terrace angle",
-      "royal architecture",
-      "quiet atmosphere",
-      "soft breeze",
-      "detailed stonework",
-      "balanced contrast",
-      "cinematic mood",
-      "depth of field",
-      "elegant composition"
+      "distant rooftops",
+      "moonlit spires",
+      "starry sky",
+      "marble column",
+      "sleeping city",
+      "tiny amber lights",
+      "cool silver moonlight",
+      "indigo night",
+      "quiet solitude",
+      "contemplative",
+      "royal capital",
+      "carved stone",
+      "night breeze",
+      "shallow depth of field",
+      "candid vertical",
+      "soft bokeh",
+      "layered skyline",
+      "warm-cool contrast",
+      "classic balcony",
+      "calm melancholy",
+      "crisp shadows",
+      "nocturnal view",
+      "cinematic night"
     ],
     "negativeTokens": [],
-    "animaCaption": "A moonlit palace balcony overlooks sleeping slate rooftops and distant spires at night. She leans thoughtfully against the carved white marble balustrade, one hand resting gently against her forehead in quiet reflection. Her eyes look out over the darkened city below, catching pale silver light along her profile. Fluted stone pillars, arched terrace doors, and potted white blooms softly frame the back of the balcony. Warm amber light from inside the chamber contrasts softly against the deep blue midnight sky.",
+    "animaCaption": "A serene vertical night portrait frames her seated quietly beside a carved white marble terrace balustrade, one hand resting thoughtfully against her forehead. Her calm gaze drifts off-camera over slumbering capital rooftops beneath a vast starry sky. Tall marble columns frame the left side while distant amber city lights dot the dark horizon on the right. Smooth carved moonlit marble anchors the lower plane against faint amber horizon warmth under crisp shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -69,37 +74,46 @@
       "depth_of_field"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.36,
-      0.88,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "ornate carved white marble balcony balustrade",
+        "caption": "deep indigo night sky shimmering above distant moonlit palace spires",
         "bbox": [
-          0.54,
-          0.04,
-          0.96,
-          0.96
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "fluted stone column beside an arched doorway",
+        "caption": "fluted white marble balcony column bathed in cool silver moonlight",
         "bbox": [
-          0.02,
-          0.02,
-          0.78,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "distant moonlit slate rooftops and glowing lanterns",
+        "caption": "sleeping royal capital rooftops dotted with tiny amber lanterns",
         "bbox": [
-          0.34,
-          0.6,
-          0.68,
-          0.98
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "carved white marble balustrade ledge gleaming quietly beneath stars",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

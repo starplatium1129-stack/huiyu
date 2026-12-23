@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kazuki_mihama_classroom_desk_lecture",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1166,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "kazuki_mihama_classroom_desk_lecture",
-    "title": "风见一姬 · 美浜讲台的天才教诲",
+    "title": "风见一姬 · 美浜讲台的天才讲析",
     "category": "学园讲义",
     "characterId": "kazami_kazuki",
     "outfitId": "mihama_uniform",
@@ -16,10 +16,10 @@
     ],
     "description": "美浜学园明亮空旷的阶梯教室讲台前，黑板上写满了密密麻麻的高等数理逻辑公式。一姬身穿美浜学园紫衫白裙制服，单手反撑在讲台边缘，另一手优雅地夹着一支白粉笔。她侧过身，唇角挂着一丝若有若无的自信从容浅笑，深红双眸俯视着台下的学生——「解题的思路只要三步。愚蠢的人才会在此处徘徊不前哦。」",
     "location": "美浜学园宽大阶梯教室黑板讲台前",
-    "action": "单手靠在讲桌旁手持粉笔侧身讲解，紫衫与白百褶裙衬托出曼妙身姿，眼神睿智从容",
+    "action": "斜坐在宽大木质讲桌一侧，一手稳撑桌沿保持平衡，另一手轻握白色粉笔侧指身后的几何板书",
     "timeOfDay": "下午",
     "lighting": "高排采光窗洒下的明澈阳光勾勒出讲台粉笔微尘光柱",
-    "camera": "cowboy shot, eye level",
+    "camera": "平视偏侧宽画幅取景，阶梯座位虚化，浅景深",
     "mood": "聪慧干练",
     "sceneTags": [
       "classroom",
@@ -31,21 +31,79 @@
       "white_skirt",
       "red_eyes"
     ],
-    "promptProse": "Kazuki braces one hand behind her on the lectern and holds the chalk in the other while addressing the students. High-window sunlight catches the chalk dust before the formula-covered board.",
+    "promptProse": "She sits composed sideways on the corner of a sturdy oak lectern desk, steadying one palm against the varnished surface while holding a slender piece of white chalk lightly toward neat geometric diagrams on the board. Dusted chalk trays, stacked hardcover textbooks, and a brass pointer rest cleanly along the wide wooden ledge. Rows of tiered auditorium desks sweep gracefully upward behind subtle dust motes hanging in afternoon beams. Tall arched classroom windows cast bright golden bands across cool shaded plaster walls and ceiling fixtures. Warm late-afternoon sunlight contrasts cleanly with cool slate chalkboard shadows in a candid wide horizontal shot with shallow depth of field.",
     "promptTokens": [
-      "chalk",
-      "classroom",
-      "students",
-      "cowboy shot",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "eye level",
+      "sitting",
+      "on desk edge",
       "holding chalk",
-      "hand on lectern",
-      "blackboard",
-      "sunlight",
-      "dust motes"
+      "pointing gesture",
+      "looking away",
+      "composed smile",
+      "side angle",
+      "lecture hall",
+      "oak lectern",
+      "chalk tray",
+      "white chalk",
+      "textbooks",
+      "brass pointer",
+      "chalkboard",
+      "tiered desks",
+      "arched window",
+      "sunbeams",
+      "dust motes",
+      "plaster wall",
+      "afternoon sun",
+      "slate shadow",
+      "warm cool contrast",
+      "academic mood",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "group",
-    "animaCaption": "One hand braces behind her on the lectern while the other holds chalk before the formula-covered board."
+    "animaCaption": "Seated neatly on the corner of an oak lecture desk, she braces one hand on the smooth wood while pointing a slender piece of white chalk calmly toward neat geometric lines behind her. Stacked textbooks and a brass pointer occupy the dusty tray before wide rows of quiet tiered student desks. Bright amber daylight spills across plaster walls through tall arched windows along the spacious hall. Warm sunlit tones balance cool slate board shadows in a wide horizontal photograph with gentle background blur.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "green slate chalkboard",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "stacked hardcover textbook",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "tiered wooden desk",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

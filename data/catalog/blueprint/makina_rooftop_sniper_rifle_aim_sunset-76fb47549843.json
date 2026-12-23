@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makina_rooftop_sniper_rifle_aim_sunset",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1794,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "makina_rooftop_sniper_rifle_aim_sunset",
-    "title": "入巢莳菜 · 夕阳天台的巨型反器材狙击戒备",
+    "title": "入巢莳菜 · 夕阳天台的狙击戒备",
     "characterId": "irisu_makina",
     "outfitId": "tactical_sniper_gear",
     "adult": false,
     "category": "宿命决战",
     "description": "晚霞如血的天台工事沙袋掩体后，夕阳将巨大的阴影投在水泥地面上。莳菜身穿黑色背心与战术背心，娇小的身躯稳健地匍匐俯卧在重型巴雷特M82A1反器材狙击步枪之后。枪身比她的身形还要庞大，冰冷的黑色枪管在残阳下泛着肃杀哑光。系着蓝色丝带的浅棕双马尾散在肩侧与沙袋边，她右眼贴在巨大的光学瞄准镜目镜前，左眼微闭，平日天真无邪的面容此刻冷酷专注到了极致，手指轻搭在扳机上，展现出世界一流顶尖狙击手的森严气场。",
-    "location": "美浜学园高耸天台边缘、架设沙袋工事的阻击阵地",
-    "action": "身体紧贴地面匍匐在沙袋后，右眼贴在巨大的狙击镜前凝视远方，食指微扣扳机，眼神冰冷专注",
+    "location": "高耸天台边缘的沙袋阵地",
+    "action": "匍匐稳伏在沙袋后方，右手轻搭瞄准设备支架，眼神专注凝视远方落日",
     "timeOfDay": "落日",
     "lighting": "血色残阳将天空烧透，反器材枪管折射森寒金色冷光，强烈的轮廓光雕刻出纤细冷酷的剪影",
-    "camera": "low angle, from below, wide shot, shallow depth of field focused on the rifle muzzle and her steady eyes",
+    "camera": "横向广角逆光构图，人物居左伏地瞄望，右侧夕阳都市与天际线铺满金光",
     "mood": "冷酷森严",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "action",
@@ -45,33 +45,78 @@
       "from_below"
     ],
     "promptTokens": [
-      "concrete rooftop",
-      "sandbag bunker",
-      "sunset",
-      "blood orange sky",
-      "distant city horizon",
-      "lying prone",
-      "holding sniper rifle",
-      "massive rifle",
-      "barrett rifle",
-      "looking through scope",
-      "steady aim",
-      "serious expression",
-      "cold gaze",
-      "light brown twintails",
-      "blue ribbons",
-      "finger on trigger",
-      "rim light",
-      "dramatic shadows",
-      "cinematic lighting",
+      "rooftop",
+      "prone pose",
+      "sandbags",
+      "tripod mount",
+      "optical scope",
+      "sunset glow",
+      "city skyline",
+      "gravel roof",
+      "focused gaze",
+      "golden hour",
+      "long shadows",
+      "concrete parapet",
+      "dramatic sky",
       "low angle",
-      "from below",
-      "wide shot"
+      "1girl",
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
-    "promptProse": "Captured from a dramatic low wide angle behind sandbag fortifications on a concrete rooftop beneath a blood-orange sunset, Makina lies prone behind a massive black Barrett anti-materiel sniper rifle that dwarfs her petite frame. Her blue-ribboned light brown pigtails rest beside the sandbags as she sights through the scope with chilling sniper focus.",
+    "promptProse": "She lies poised low in prone focus behind the rooftop sandbag parapet, anchoring her elbows steadily on the concrete deck beside the mounted optical tripod while sighting quietly toward the distant fiery horizon. Fine dust grains catch bright low-angle gold along the textured burlap bags and chipped roof curb. A sprawling cityscape fades progressively across the far valley beneath drifting amber clouds. Long crisp diagonal shadows cut cleanly across the rough gravel roof behind her calm silhouette. Warm fiery sunset rims contrast cleanly against cool dusk shadow tones in candid wide framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from a tense low wide angle behind rooftop sandbags against a blood-orange sunset, Makina lies prone behind her massive Barrett sniper rifle with her blue-ribboned light brown twintails brushing the concrete and her eye locked to the scope."
+    "animaCaption": "A focused woman lies prone on a high concrete rooftop behind a row of coarse sandbags, steadying her elbows firmly beside a tripod-mounted optical device while looking steadily away into the glowing sunset. Stacked burlap bags and bright golden skyscraper silhouettes fill the right half of the wide horizontal composition. Low diagonal sunbeams stretch across rough gravel textures as cool blue shadows deepen behind the parapet. Warm blazing orange light contrasts crisply with cool evening shades and soft shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "blazing golden sunset disk dipping behind sharp urban skyscraper silhouettes",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "matte dark optical scope mounted firmly atop a resting steel tripod",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered concrete roof ledge bordered by coarse stacked sandbags",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

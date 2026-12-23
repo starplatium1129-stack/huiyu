@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc02",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3502,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "靠坐在丝绒包厢护栏边单手支颐，微侧头俯瞰暮色下的空旷舞台",
     "adult": false,
@@ -102,7 +102,7 @@
         ]
       },
       {
-        "caption": "brass opera glasses and folded playbill on balustrade ledge",
+        "caption": "brass opera glasses",
         "bbox": [
           0.68,
           0.05,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nana_deviluke_flying_ship_balcony",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1265,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "单手扶着护盾栏杆斜倚，侧头望向蔚蓝行星弧线与漫天星光",
     "camera": "低角度斜侧广角，突显宇宙尺度",
@@ -78,28 +78,28 @@
       {
         "caption": "a glowing translucent blue energy railing barrier",
         "bbox": [
-          0.44,
-          0.08,
-          0.84,
-          0.44
+          0.57,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "a massive curved blue planet glowing against deep space",
         "bbox": [
-          0.06,
-          0.52,
-          0.72,
-          0.98
+          0.16,
+          0.58,
+          0.55,
+          0.99
         ]
       },
       {
         "caption": "a floating holographic star map console beside the rail",
         "bbox": [
+          0.57,
           0.58,
-          0.58,
-          0.86,
-          0.82
+          0.97,
+          0.99
         ]
       }
     ]

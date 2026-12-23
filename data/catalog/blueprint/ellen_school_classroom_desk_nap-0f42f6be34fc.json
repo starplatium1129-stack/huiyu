@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_school_classroom_desk_nap",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1054,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "伏坐在靠窗的木质课桌前，双臂交叉垫在脸颊下侧头闭目小憩，窗边微风轻拂桌面摊开的笔记本。",
     "camera": "贴近桌面高度的斜侧低机位抓拍，透过前景糖果纸与铅笔盒制造松弛感。",
@@ -71,30 +71,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "open notebook, lollipop wrapper, and pencil pouch on sunlit desk",
+        "caption": "open notebook",
         "bbox": [
-          0.58,
-          0.14,
-          0.92,
-          0.7
+          0.61,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "tall classroom window with billowing sheer curtains on the left",
         "bbox": [
-          0.06,
-          0.03,
-          0.62,
-          0.28
+          0.22,
+          0.01,
+          0.59,
+          0.32
         ]
       },
       {
-        "caption": "empty wooden desks and dusty chalkboard along the rear right",
+        "caption": "empty wooden desks",
         "bbox": [
-          0.16,
-          0.72,
-          0.78,
-          0.96
+          0.22,
+          0.69,
+          0.59,
+          0.99
         ]
       }
     ]

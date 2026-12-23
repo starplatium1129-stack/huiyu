@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_nerv_corridor_strut",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1026,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "倚靠在厨房木质料理台边缘的吧台凳上，双手将包好的漆木便当盒轻轻推向桌对面，脸颊微红偏头避开视线。",
     "camera": "natural eye-level diagonal framing across the sunlit breakfast counter",
@@ -75,27 +75,27 @@
         "caption": "lunchbox",
         "bbox": [
           0.6,
-          0.44,
-          0.78,
-          0.64
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glass kettle",
         "bbox": [
-          0.36,
-          0.74,
+          0.2,
           0.64,
-          0.9
+          0.58,
+          0.99
         ]
       },
       {
         "caption": "potted herbs",
         "bbox": [
-          0.28,
-          0.08,
-          0.56,
-          0.24
+          0.2,
+          0.01,
+          0.58,
+          0.3
         ]
       }
     ]

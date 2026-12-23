@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_icecream_break",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 724,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在休息区金属长凳上捧着三球冰淇淋甜筒开心低头品尝",
     "camera": "微俯斜侧宽景抓拍，展现科幻休息区与轻松日常的反差，横图构图",
@@ -72,7 +72,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "glowing refrigerated vending machine lined with chilled cans and glass panels",
+        "caption": "glowing refrigerated vending machine lined with chilled cans",
         "bbox": [
           0.08,
           0.02,
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "caption": "chilled soda can and small printed receipt resting on the metal bench",
+        "caption": "chilled soda can resting on the metal bench",
         "bbox": [
           0.6,
           0.66,

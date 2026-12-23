@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3200,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "makinohara_shouko_lingerie_whisper",
     "characterId": "makinohara_shouko",
@@ -14,7 +14,7 @@
     "location": "湘南海岸木造老屋二楼阳台门前",
     "timeOfDay": "初夏破晓晨曦",
     "lighting": "破晓淡金晨曦穿透轻纱与海雾，在旧木地板上铺开微凉柔和的逆光与细碎光斑",
-    "camera": "斜向广角抓拍，利用轻纱窗帘作为前景虚化框住海天远景",
+    "camera": "竖屏阳台斜向抓拍，轻纱帘幕虚化框住海天远景",
     "mood": "静谧、治愈、带着淡淡怀旧气息",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "初夏破晓的湘南海岸木造老屋，晨雾弥漫辽阔大海与远处岛影，她倚坐在敞开的木质阳台门边，轻拢被海风吹散的发丝，眼神温柔望向海平线。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,72 +39,83 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting on threshold",
-      "gathering hair",
-      "looking out window",
-      "wooden balcony doorway",
-      "sheer curtains",
-      "worn cedar floor",
-      "wooden stool",
-      "glass flower vase",
-      "coastal wildflowers",
-      "paperback novels",
-      "brass alarm clock",
-      "folded linen cloth",
-      "timber wall paneling",
-      "misty dawn sea",
-      "distant island",
-      "pale turquoise waves",
-      "morning fog",
-      "amber sunrise",
-      "backlit mist",
-      "gentle shadows",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "leaning",
+      "doorframe",
+      "adjusting hair",
+      "looking away",
+      "balcony",
+      "coastal house",
+      "wooden frame",
+      "morning mist",
+      "ocean view",
+      "dawn sky",
+      "sheer curtain",
       "sea breeze",
-      "billowing curtains",
-      "nostalgic interior",
-      "three-quarter view",
-      "candid wide shot",
-      "luminous depth of field",
-      "soft glow",
-      "photo background"
+      "cedar wood",
+      "porch boards",
+      "peach sunlight",
+      "cool blue fog",
+      "shallow depth of field",
+      "soft bokeh",
+      "nostalgic mood",
+      "gentle smile",
+      "serene morning",
+      "candid framing",
+      "airy light",
+      "quiet coast",
+      "natural lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits casually on the low wooden threshold of the open balcony doorway, gathering windblown strands of hair softly behind her ear while looking out toward the misty dawn sea. Sheer white curtains billow inward beside a small round wooden stool and a tall glass vase holding pale coastal wildflowers. Stacked paperback novels, an old brass alarm clock, and a folded linen cloth rest along the worn cedar floorboards near her feet. On the left, weathered timber wall paneling absorbs soft indoor shadow; on the right, the distant island silhouette emerges across pale turquoise waves fading into morning fog. Soft amber sunrise filters through salt-kissed haze as curtains sway gently in a candid three-quarter wide shot with luminous depth of field.",
-    "animaCaption": "She sits on the low threshold of the open balcony door, gathering windblown hair behind her ear while looking out at the misty sea. Sheer curtains billow beside a wooden stool and a glass vase of wildflowers. Paperback novels, a brass alarm clock, and a folded linen cloth rest along the cedar floorboards. Weathered timber paneling lines the left, while a distant island rises from pale turquoise waves on the right. Soft dawn light filters through fog and swaying curtains in a candid three-quarter wide shot with depth of field.",
+    "promptProse": "She leans sideways with effortless grace against the weathered wooden balcony doorframe, lifting both hands lightly to tuck windblown strands of hair behind her ear while gazing gently toward the mist-wrapped ocean horizon. High above, tall glass sliding transoms reveal pale rose dawn light brightening soft rolling coastal fog across distant waves. On either flank, airy white curtains billow inward gently beside warm honeyed cedar woodwork. Down beneath her seat edge, weathered timber threshold planks meet sunlit wooden porch boards dusted with faint morning sea salt. Warm sunrise peach hues blend smoothly with cool misty blues in a nostalgic vertical candid composition finished with luminous shallow depth of field.",
+    "animaCaption": "She leans gracefully against an open second-floor wooden balcony frame, gently gathering wind-tousled hair behind her ear as she gazes fondly over the misty morning sea. Tall sliding glass doors rise upward toward soft peach dawn clouds veiled in light coastal fog. Billowing pale sheer curtains frame warm cedar posts above weathered wooden threshold floorboards. Warm early sunlight meets cool ocean mist in a tender vertical candid scene softened by airy shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.14,
-      0.36,
-      0.9,
-      0.64
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "small wooden stool and glass vase of wildflowers",
+        "caption": "tall open wooden door transom",
         "bbox": [
-          0.58,
-          0.14,
-          0.88,
-          0.32
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "billowing sheer white curtain beside wooden frame",
+        "caption": "billowing white sheer curtain",
         "bbox": [
-          0.06,
-          0.04,
-          0.8,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "distant island silhouette across misty dawn sea",
+        "caption": "weathered cedar balcony post",
         "bbox": [
-          0.22,
-          0.68,
-          0.56,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit wooden threshold plank",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

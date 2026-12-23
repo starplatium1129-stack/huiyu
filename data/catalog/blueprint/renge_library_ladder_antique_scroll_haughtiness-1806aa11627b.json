@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_library_ladder_antique_scroll_haughtiness",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2359,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "renge_library_ladder_antique_scroll_haughtiness",
     "characterId": "renge_mangekyou",
@@ -17,74 +17,87 @@
     "action": "稳稳坐在木梯高阶上微靠书架边缘，一手展开泛黄的古籍纸卷，低眉专注阅读",
     "timeOfDay": "afternoon",
     "lighting": "斜射入高窗的午后阳光化作数道明亮光柱，尘埃颗粒在暗红木影间缓慢旋转",
-    "camera": "极具纵深感的竖构图低角度仰拍，凸显顶天立地书架与高梯的宏伟感",
+    "camera": "低角度竖幅仰拍，高耸雪松书架与金色光柱微尘构筑纵向纵深，木梯前景柔和虚化",
     "mood": "古典、幽静且充满历史墨香与神秘感的书库午后",
-    "promptProse": "Perched high upon the smooth oak rung of a rolling wooden archive ladder, she leans gently against a cedar bookshelf while looking down intently at an unrolled antique parchment scroll. Rows of bound thread-stitched folios and lacquered scroll boxes fill the soaring tiers directly beside her shoulder. Quiet archive clutter includes a brass paper weight hanging from a red cord, a dusty feather duster tucked behind the lower rail, and scattered dry cedar shavings along the floor edge. To the left, tall latticework paper screens glow with slanted shafts of warm afternoon daylight, while to the right dark towering stacks fade upward into vaulted timber rafters. Crisp dusty sunbeams carve bold geometric contrast through deep umber shadows as aged paper fibers stir slightly, captured in a vertical low-angle three-quarter wide shot with dramatic depth of field.",
+    "promptProse": "She sits securely perched atop an upper wooden ladder rung, resting her shoulder lightly against carved shelving while steadying an unrolled yellowed parchment scroll with both hands to study its faint script downward. High overhead, lofty vaulted cedar rafters catch warm afternoon shafts shimmering with quietly drifting dust motes. Along the left side, towering antique bookcases crowd tightly with faded leather bindings, balanced on the right by the slender dark iron guide rail tracking up the shelf edge. Far below, worn timber floorboards hold crisp squares of golden afternoon warmth tucked beside hushed cool shadows. Rich amber sunbeams harmonize warmly with deep cool wood shades in studious vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "historic Japanese archive",
-      "cedar bookshelves",
-      "rolling wooden ladder",
-      "perching",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden ladder",
+      "holding scroll",
+      "parchment scroll",
+      "reading",
       "looking down",
-      "antique scroll",
-      "parchment paper",
-      "thread-stitched folios",
-      "lacquered boxes",
-      "brass weight",
-      "feather duster",
-      "lattice screens",
-      "vaulted rafters",
-      "dust motes",
-      "sunbeams",
+      "focused expression",
+      "antique library",
+      "cedar shelves",
+      "vaulted ceiling",
       "afternoon light",
-      "umber shadows",
-      "warm wood grain",
-      "vertical framing",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "classical mood",
-      "aged paper"
+      "sunbeams",
+      "dust motes",
+      "leather bindings",
+      "iron rail",
+      "timber floor",
+      "warm sunlight",
+      "cool wood shadows",
+      "scholarly mood",
+      "nostalgic interior",
+      "quiet room",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Perched high on a rolling wooden archive ladder, she leans against a cedar bookshelf looking down at an unrolled antique parchment scroll. Bound folios and lacquered scroll boxes crowd the soaring shelves beside her. A brass weight on a cord, a feather duster, and wood shavings sit below. Latticework screens glow with slanted afternoon light on the left, while dark stacks rise into vaulted rafters on the right. Bright dusty sunbeams slice through deep umber shadows, framed in a vertical low-angle three-quarter wide shot.",
+    "animaCaption": "She sits comfortably high up on a sturdy wooden ladder rung, leaning slightly against dark shelving while holding an open antique scroll across her hands to read downward closely. Overhead, vaulted cedar rafters filter diagonal golden afternoon sunbeams through faint floating dust. Dense antique bookcases fill the left edge, a sleek iron guide rail frames the right, and warm sunlit wood floors rest far below. Golden dust-lit rays contrast smoothly against cool deep shelf shadows inside a classic vertical portrait with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.68,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tall cedar bookshelves filled with lacquered boxes",
+        "caption": "high vaulted cedar ceiling pierced by crisp diagonal afternoon rays",
         "bbox": [
-          0.06,
-          0.04,
-          0.88,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "rolling wooden archive ladder",
+        "caption": "towering antique cedar bookcase lined with aged leather bindings",
         "bbox": [
-          0.46,
-          0.38,
-          0.96,
-          0.64
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "latticework paper screen glowing with sunlight",
+        "caption": "slender iron ladder rail running vertically beside dark shelf trim",
         "bbox": [
-          0.12,
-          0.74,
-          0.68,
-          0.94
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "aged worn timber floorboard illuminated by dusty golden squares",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

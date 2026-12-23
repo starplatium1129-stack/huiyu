@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_mansion",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 147,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tohsaka_rin_mansion",
     "title": "远坂凛 · 工坊法阵前的红宝石",
@@ -84,28 +84,28 @@
       {
         "caption": "a faceted crimson jewel floating above an etched chalk magic circle",
         "bbox": [
-          0.44,
-          0.44,
-          0.72,
-          0.64
+          0.51,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tall iron candelabras dripping wax beside brass astrolabe rings",
         "bbox": [
-          0.18,
-          0.68,
-          0.72,
-          0.9
+          0.03,
+          0.64,
+          0.49,
+          0.99
         ]
       },
       {
         "caption": "arched mahogany bookshelves packed with dark leather grimoires",
         "bbox": [
-          0.08,
-          0.02,
-          0.82,
-          0.28
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       }
     ]

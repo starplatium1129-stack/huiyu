@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_sunset_cove_swimsuit",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19109,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "dark_magician_girl_sunset_cove_swimsuit",
     "characterId": "dark_magician_girl",
@@ -84,34 +84,34 @@
       0.09,
       0.46,
       0.98,
-      0.88
+      0.78
     ],
     "mossObjects": [
       {
-        "caption": "Woven mesh beach bag, sunglasses, and rolled striped towel resting on a dry sunset-lit coastal boulder.",
+        "caption": "Woven mesh beach bag resting on a dry sunset-lit coastal boulder.",
         "bbox": [
-          0.46,
-          0.7,
-          0.88,
-          0.98
+          0.51,
+          0.8,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "Sparkling golden tide pool with smooth wet pebbles and small scattered pink seashells at lower left.",
+        "caption": "Sparkling golden tide pool with smooth wet pebbles.",
         "bbox": [
-          0.68,
-          0.08,
-          0.99,
-          0.48
+          0.51,
+          0.01,
+          0.97,
+          0.44
         ]
       },
       {
         "caption": "Glowing coral-and-gold sunset ocean surf rolling into the open rocky cove on the left.",
         "bbox": [
-          0.08,
-          0.02,
-          0.58,
-          0.4
+          0.03,
+          0.01,
+          0.49,
+          0.44
         ]
       }
     ]

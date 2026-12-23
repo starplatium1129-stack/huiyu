@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_r18_desk_disciplinary_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1263,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在木质跳箱软垫边缘双手轻扣膝前，偏首凝望高窗斜射入室的琥珀夕阳神色微羞而矜持",
     "adult": true,
@@ -94,28 +94,28 @@
       {
         "caption": "wooden vaulting box with cushioned leather top",
         "bbox": [
-          0.46,
-          0.14,
-          0.96,
-          0.72
+          0.57,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "high barred window casting slanted sunset dust beams",
         "bbox": [
-          0,
-          0.58,
-          0.36,
-          0.98
+          0.16,
+          0.6,
+          0.55,
+          0.99
         ]
       },
       {
-        "caption": "stacked blue foam mats and ball rack in shadow",
+        "caption": "stacked blue foam mats",
         "bbox": [
-          0.36,
-          0.62,
-          0.84,
-          0.98
+          0.57,
+          0.6,
+          0.97,
+          0.99
         ]
       }
     ]

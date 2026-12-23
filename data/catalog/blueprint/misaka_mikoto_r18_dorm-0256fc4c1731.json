@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_dorm",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 394,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "蜷坐于深色宽大沙发，一手轻搭靠垫，指尖跳动温和淡蓝电火花，笑意娇俏直视观众",
+    "action": "蜷坐在深色宽大布艺沙发一角，一手轻搭软垫扶手，另手指尖跃动微弱淡蓝静电火花，浅笑望向窗外雨景",
     "adult": true,
     "adultArtistHint": "@hiten (hitenkei)",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, slightly high-angle three-quarter bedside view beside the rainy dorm window",
+    "camera": "竖构图平视略偏侧，冷蓝电火花与暖黄室内台灯形成鲜明光效对比",
     "category": "成人",
     "characterId": "misaka_mikoto",
     "description": "学园都市高层公寓的客厅里，夜雨在落地窗上流淌出万千水痕。美琴舒适地蜷坐在深灰色的现代沙发上，身着米白色的宽松针织开衫与舒适居家短裤。她双膝微微曲起，一手随意搭在靠垫上，指尖跳跃着如萤火般无害的淡蓝电火花。雨夜将城市的霓虹晕染得五光十色，她转过头看着你，带着一抹傲娇又略微害羞的明媚笑容。",
     "id": "misaka_mikoto_r18_dorm",
     "kreaStyleHint": "",
     "lighting": "窗外雨夜冷蓝霓虹与室内温暖落地灯",
-    "location": "学园都市高层私人公寓客厅",
+    "location": "高空夜雨轻拍窗棂的现代私人公寓客厅",
     "mood": "卸下超电磁炮锋芒后的居家温馨与心动",
     "negativeTokens": [
       "from behind",
@@ -27,31 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cardigan_black_lace",
-    "promptProse": "Viewed from a hushed slightly high three-quarter bedside angle inside her rain-streaked dorm room, Mikoto sits hugging her knees in denim shorts as her beige knit cardigan slips down over her black lace camisole, revealing her bare shoulders and cleavage while tiny blue static sparks flicker around her flushed face.",
+    "promptProse": "She curls lightly into the corner of a deep charcoal fabric sofa, steadying one palm against the broad armrest while tiny pale blue static sparks shimmer above her other fingertips as she smiles playfully off toward the rainy window. Across the upper frame, sleek cream ceiling trim reflects faint cyan hints from the quiet spark below. Distant glass balcony panels streak softly with passing night raindrops glowing gently against slate urban mist. Below along the smooth walnut coffee table rim, soft indoor shadows rest beside an untouched ceramic coaster. Cool electric-blue fingertip sparks balance warm amber sofa lamp glow in lively vertical framing with shallow depth of field.",
     "promptTokens": [
-      "eye contact",
-      "short brown hair",
-      "beige cardigan sliding off shoulder",
-      "black lace camisole",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "denim shorts",
-      "bare thighs",
-      "blue electrical sparks",
-      "sitting on bed",
-      "hugging knees",
-      "flustered blush",
-      "rain on window",
-      "dorm room",
-      "desk lamp",
-      "warm lighting",
-      "cowboy shot",
-      "slightly high angle",
-      "three-quarter view"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "curled up",
+      "sofa",
+      "rainy night",
+      "electric sparks",
+      "living room",
+      "off-camera gaze",
+      "playful smile",
+      "cool cyan glow",
+      "warm lamp light",
+      "indoor",
+      "cozy mood",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dorm_room",
@@ -65,10 +74,45 @@
       "three_quarter_view"
     ],
     "timeOfDay": "深夜",
-    "title": "御坂美琴 · 公寓夜雨的静电轻语",
-    "animaCaption": "Framed from an intimate slightly high three-quarter angle beside her rainy dorm bed under warm desk lamplight, Mikoto hugs her knees in denim shorts as her loose beige cardigan slips off her shoulders, exposing her black lace camisole, collarbone, and cleavage. Tiny blue electric sparks crackle around her flustered, bright-red blush.",
+    "title": "御坂美琴 · 公寓夜雨的沙发指尖微光",
+    "animaCaption": "Inside a modern high-rise living room on a rainy night, she sits curled comfortably on a deep dark sofa, resting one hand on the armrest while faint pale blue static sparks flicker above her other hand as she glances playfully sideways toward the window. Smooth cream ceiling molding spans calmly across the top margin. Below, a plain round ceramic coaster rests on the left table edge beside a neatly folded linen cushion corner on the right. Cool cyan sparks contrast with warm amber lamp light in candid vertical framing with shallow depth of field.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleek cream ceiling trim reflecting faint night rain",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "plain matte ceramic coaster resting on dark wood",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "corner of a soft woven slate throw pillow",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
     ]
   }
 }

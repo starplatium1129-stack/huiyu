@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_morning_sunlight_arm_nuzzle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2273,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nymph_morning_sunlight_arm_nuzzle",
     "characterId": "nymph",
@@ -76,7 +76,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "glass candy jar and teacup on low table",
+        "caption": "glass candy jar",
         "bbox": [
           0.56,
           0.72,

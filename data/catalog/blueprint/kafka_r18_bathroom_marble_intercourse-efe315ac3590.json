@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_bathroom_marble_intercourse",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1045,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "kafka_r18_bathroom_marble_intercourse",
-    "title": "卡芙卡 · 大理石浴池的水下独处",
+    "title": "卡芙卡 · 暖雾大理石池畔的微醺小憩",
     "category": "成人",
     "characterId": "kafka",
     "description": "奢华星级套房的大理石浴室内，落地窗外是星海银河与繁华星港的流光。卡芙卡斜靠在宽阔的白色大理石浴池中，身上穿着一袭紫黑色的蛛网蕾丝吊带小衣，温水将丝绸浸润得紧贴曼妙身躯。一头深紫色的秀发盘在脑后，几缕碎发垂在白皙的颈项边。她一只修长玉手轻晃着高脚玻璃杯里的深红葡萄酒，紫晶般的眼眸穿透水雾微笑着注视着你，语气从容优雅——「放轻松，这可不是什么剧本安排……只是难得的私人闲暇。要一起尝尝这杯酒吗？」",
-    "location": "弥漫温暖水雾的大理石豪华浴室",
-    "action": "斜倚于大理石浴池，紫黑蛛网小衣浸透，手晃红酒高脚杯，紫发盘起，紫晶眸从容浅笑凝望观众",
+    "location": "水雾轻绕的私密大理石温泉浴池边缘",
+    "action": "斜倚在温润大理石池壁角落放松双肩，右手轻扶池边搁置的透明高脚杯底座，微眯眼眸望向飘散白雾",
     "timeOfDay": "夜晚",
     "lighting": "浴室暖光与窗外星空冷色漫射",
-    "camera": "cowboy shot, slightly high-angle three-quarter view from the marble bath rim",
+    "camera": "竖构图平视略偏侧，水汽柔化轮廓与灯带，浅景深营造朦胧静谧感",
     "mood": "星核猎手优雅致命的成熟魅力与闲适诱惑",
     "sceneTags": [
       "bathroom",
@@ -27,38 +27,45 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Captured from a lavish slightly high three-quarter perspective overlooking the warm marble bath, Kafka reclines against the stone edge in a wet, translucent purple spiderweb lace camisole revealing her cleavage and water-beaded collarbone, tilting a glass of wine with an alluring smirk under soft golden spotlights.",
+    "promptProse": "She leans back comfortably against the smooth veined marble rim of a warm soaking basin, her right fingers gently steadying a clear stemmed glass perched solidly on the dry ledge as she watches drifting steam off to the side. High above, soft recessed warm ceiling coves illuminate delicate clouds of curling mist across pale stone tiles. Filtered warm sconces reflect gently off wet mineral streaks along the textured marble wall. Down below, still pale emerald water mirrors gentle ripple rings along the stepped stone ledge. Warm amber recessed lighting contrasts with cool misted slate reflections in serene vertical framing with shallow depth of field.",
     "promptTokens": [
-      "eye contact",
-      "magenta hair",
-      "sunglasses on head",
-      "dark purple spiderweb camisole",
-      "sheer lace fabric",
-      "translucent shirt",
-      "wet clothes",
-      "wet skin",
-      "water droplets",
-      "thin shoulder straps",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "reclining in marble bath",
-      "wine glass in hand",
-      "seductive smirk",
-      "luxury bathroom",
-      "warm spotlight",
-      "cowboy shot",
-      "slightly high angle",
-      "three-quarter view"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "reclining",
+      "marble bath",
+      "steam",
+      "stemmed glass",
+      "relaxed pose",
+      "off-camera gaze",
+      "subtle smile",
+      "warm ambient light",
+      "cool stone tone",
+      "indoor",
+      "serene night",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -70,6 +77,41 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Seen from an intoxicating slightly high three-quarter angle at the rim of the luxury marble bath, Kafka reclines in a soaked, sheer dark-purple spiderweb camisole clinging to her wet skin, revealing her collarbone, cleavage, and glistening shoulders. Sunglasses pushed onto her magenta hair, she lifts a wine glass with a dangerous, seductive smirk under warm downlights."
+    "animaCaption": "Inside a quiet steam-filled marble bathhouse at night, she relaxes gracefully against the smooth stone rim, resting one hand gently beside a stemmed glass placed securely on the broad ledge while watching mist curl upward across the room. Pale marble ceiling slabs fade gently into soft white steam above. Below, a neatly rolled dark towel rests on the left ledge beside a small frosted glass diffuser on the right. Soft warm cove lighting contrasts with cool mineral reflections in candid vertical framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale marble ceiling panel shrouded in soft rising steam",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly rolled dark cotton towel resting on marble",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small frosted glass aroma bottle on the ledge",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

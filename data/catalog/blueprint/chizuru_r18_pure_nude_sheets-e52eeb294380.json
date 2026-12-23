@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_pure_nude_sheets",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1884,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "chizuru_r18_pure_nude_sheets",
     "characterId": "mizuhara_chizuru",
@@ -88,28 +88,28 @@
       {
         "caption": "pleated bedside lamp on wooden nightstand",
         "bbox": [
-          0.22,
-          0.03,
-          0.78,
+          0.24,
+          0.01,
+          0.6,
           0.22
         ]
       },
       {
-        "caption": "script binder with sticky tabs and mug",
+        "caption": "script binder with sticky tabs",
         "bbox": [
-          0.64,
-          0.04,
-          0.9,
-          0.25
+          0.62,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "dark draped window curtains",
         "bbox": [
-          0.04,
+          0.24,
           0.74,
-          0.76,
-          0.96
+          0.6,
+          0.99
         ]
       }
     ]

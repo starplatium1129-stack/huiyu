@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_morning_bed_angelic_surrender",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2213,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "astraea_morning_bed_angelic_surrender",
     "characterId": "astraea",
@@ -12,44 +12,47 @@
     "title": "阿斯特蕾亚 · 晨光羽落的安静依偎",
     "category": "私密温存",
     "description": "明朗晨光透过白色荷叶边窗帘洒入卧室，她侧躺在松软被窝间，单手轻抓柔软被角，目光安静地望向枕畔飘落的一片轻羽。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "晨光洒满与白色荷叶边床品的卧室",
     "action": "侧卧于蓬松白被中，指尖轻拢被角边缘，视线柔和地停留在枕边静止的细羽上",
     "timeOfDay": "morning",
     "lighting": "通透暖白的清晨日光盈满床面，细节柔和无强烈暗部",
-    "camera": "微俯角四分之三广角取景，凸显轻盈层叠的白色床品肌理",
+    "camera": "竖幅晨曦人像构图，贴近床面的柔和俯拍侧角，借通透白光与羽感浅景深勾勒轻盈质感。",
     "mood": "纯粹、柔和、满溢信任感的宁静清晨",
-    "promptProse": "She lies quietly on her side tucked beneath ruffled white sheets in the sunlit morning bedroom, holding the soft blanket edge gently while gazing sideways at a single stray white feather resting on the pillow. A plump down cushion cradles her head beside a folded linen cloth and a pale wooden bedside table. A tiny glass vase with baby's breath, a small wooden comb, and a porcelain cup of warm water clutter the tabletop lightly. On the left, airy painted paneling borders a simple vanity stool, while on the right tall open windows billow translucent white curtains against soft morning skies in the background. Radiant golden sunlight contrasts delicately against pale blue-white shadows as curtains drift slowly inward, captured in a slightly elevated three-quarter wide view with depth of field.",
+    "promptProse": "She lies gently on her side nestled amid billowing ivory bedding, her fingers curling lightly along the smooth folded corner of the quilt while her calm gaze rests off-camera on a tiny drifting feather nearby. High across the upper frame, airy white voile curtains catch brilliant early sunlight streaming gently across pale minimalist bedroom walls. Luminous floating highlights soften every contour of the tranquil sanctuary, creating an ethereal weightless atmosphere of morning rest. Along the lower corners, a single white down feather sits motionless atop textured linen on the left while puffed quilt folds drape softly down the right edge. Bright warm morning sunshine contrasts cleanly with cool pearlescent sheet shadows, captured from a candid low vertical angle with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "lying on side",
-      "looking to the side",
+      "resting",
+      "looking sideways",
       "off-camera gaze",
-      "ruffled white sheets",
-      "soft blanket",
-      "stray white feather",
-      "down cushion",
-      "folded linen cloth",
-      "wooden bedside table",
-      "glass vase",
-      "wooden comb",
-      "porcelain cup",
-      "painted paneling",
-      "vanity stool",
-      "open windows",
-      "translucent curtains",
-      "morning skies",
-      "golden sunlight",
-      "pale shadows",
-      "lighting contrast",
-      "drifting curtains",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "serene bedroom"
+      "morning",
+      "bedroom",
+      "ivory bedding",
+      "puffed quilt",
+      "voile canopy",
+      "bright sunlight",
+      "minimalist wall",
+      "down feather",
+      "linen pillow",
+      "soft folds",
+      "ethereal stillness",
+      "warm sunbeams",
+      "cool pearlescent shadows",
+      "low side angle",
+      "candid realism",
+      "portrait framing",
+      "airy brightness",
+      "delicate textures",
+      "shallow depth of field",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lies sideways beneath ruffled white sheets, gazing at a stray white feather resting on her pillow. A down cushion supports her head beside a folded linen cloth and pale wooden bedside table. A glass vase, a wooden comb, and a porcelain cup add subtle morning clutter to the tabletop. Painted paneling borders a vanity stool on the left, while billowed curtains frame morning skies in the right background. Golden sunlight meets pale blue-white shadows as curtains drift in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Viewed vertically in bright early sunlight, she rests peacefully on her side within clouds of ivory bedding, fingers lightly holding a smooth quilt corner while watching a tiny resting feather off-camera. Sheer white voile drapes softly above the headboard, filling the quiet bedroom with glowing airy daylight. Near the lower frame, a delicate white feather lies still on textured linen opposite puffed layers of crisp ivory duvet. Warm golden sunbeams harmonize softly with cool pearlescent shadows through a candid low side angle and feathery shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -68,36 +71,36 @@
     "nsfwProse": "She wears a pure white gossamer slip chemise trimmed with soft downy swan feathers along its sweetheart neckline and airy micro-hem, slipping slightly at one shoulder.",
     "mossCharacterBox": [
       0.18,
-      0.24,
-      0.85,
-      0.66
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass vase and porcelain cup on bedside table",
+        "caption": "sunlit white voile canopy draping airily above headboard",
         "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "delicate white down feather resting quietly against linen pillow",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "softly puffed ivory quilt billowing cleanly toward mattress edge",
+        "bbox": [
+          0.83,
           0.52,
-          0.68,
-          0.84,
-          0.92
-        ]
-      },
-      {
-        "caption": "painted paneling and vanity stool on left",
-        "bbox": [
-          0.1,
-          0.02,
-          0.86,
-          0.22
-        ]
-      },
-      {
-        "caption": "open window with billowing translucent curtains",
-        "bbox": [
-          0.06,
-          0.68,
-          0.48,
-          0.98
+          0.99,
+          0.97
         ]
       }
     ]

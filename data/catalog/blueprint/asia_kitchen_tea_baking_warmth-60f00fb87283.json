@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "asia_kitchen_tea_baking_warmth",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2768,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "asia_kitchen_tea_baking_warmth",
     "characterId": "asia_argento",
     "outfitId": "cozy_domestic_cardigan_dress",
-    "title": "爱西亚 · 暖融厨房里的下午茶烘焙时光",
+    "title": "爱西亚 · 暖融厨房里的下午茶时光",
     "category": "High School DxD",
     "description": "午后阳光斜照的温馨厨房，爱西亚身着米白针织开衫与鹅黄长裙，端着用小隔热手套捧着的刚出炉香甜曲奇，眼眸闪烁期待。",
-    "recommendedSize": "832x1216",
-    "location": "明亮温馨的居家厨房",
-    "action": "双手戴着可爱猫咪隔热手套端着烤盘，微微探身展示热气腾腾的刚烤好的点心",
+    "recommendedSize": "1536x960",
+    "location": "午后阳光明媚的温馨居家木质厨房操作台前",
+    "action": "坐在厨房岛台旁的圆面高脚木凳上，双手稳稳扶着刚搁在厚实木质隔热垫上的烤盘边缘，带着温暖温柔的笑意望向点心热气",
     "timeOfDay": "午后",
     "lighting": "窗台射入的暖融阳光，点心烤炉的橙色余温",
-    "camera": "中近景正面视线，营造面对面品尝甜点的亲昵感",
+    "camera": "横构图平视略偏侧取景，明亮窗光映衬刚出炉点心的金黄光泽",
     "mood": "温馨甜美，居家乐趣",
-    "promptProse": "Asia Argento happily presents a hot baking sheet laden with golden freshly-baked cookies in a sunlit home kitchen. She wears a cozy cream-colored knit cardigan layered over a cheerful pastel yellow dress, with cute cat-themed oven mitts protecting her hands. Morning sun floods the wooden countertops, catching the soft steam rising from the cookies as she leans forward with an eager, affectionate smile.",
+    "promptProse": "She sits happily on a rounded wooden kitchen stool beside the sunlit island counter, resting both hands lightly near the cool edge of a baking tray set firmly on a thick cork trivet as her warm, gentle smile turns off-camera toward the rising steam. Golden-brown baked pastries sit neatly spaced across parchment paper inside the shallow metal pan. Clean ceramic jars, a pale stoneware teapot, and open timber shelving decorate the bright rear wall. Crisp afternoon sunlight streams effortlessly through a wide garden-facing window above the porcelain sink. Warm golden pastry highlights contrast smoothly with cool pale-blue ceramic shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "cream knit cardigan",
-      "yellow sundress",
-      "cat oven mitts",
-      "holding baking tray",
-      "fresh baked cookies",
-      "steam rising",
-      "warm kitchen",
-      "wooden table",
-      "bright daylight",
-      "proud smile",
-      "sweet expression"
+      "sitting",
+      "wooden stool",
+      "kitchen island",
+      "baking tray",
+      "pastries",
+      "cork trivet",
+      "steam",
+      "gentle smile",
+      "looking away",
+      "off-camera gaze",
+      "kitchen",
+      "teapot",
+      "ceramic jar",
+      "window",
+      "afternoon",
+      "daytime",
+      "sunlight",
+      "indoor",
+      "warm gold",
+      "cool pale blue",
+      "lighting contrast",
+      "cozy kitchen",
+      "homey",
+      "candid",
+      "peaceful",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "animaCaption": "Asia beams with proud delight as she presents a hot tray of freshly baked cookies in the cozy morning kitchen.",
+    "animaCaption": "Seated warmly on a wooden stool at the sunlit kitchen island, she keeps her hands safely beside a metal baking tray resting on a thick cork trivet while smiling gently off-camera. Fresh golden pastries line parchment paper next to a stoneware teapot and tidy ceramic jars. Afternoon sunlight pours through a clean window overlooking bright greenery outside. Warm golden baking tones balance cool pale-blue ceramic shadows, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a pale glazed stoneware teapot resting on a counter",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a tidy row of matte ceramic kitchen storage jars",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sunlit garden-facing casement kitchen window",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3435,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rikuhachima_aru_lingerie_whisper",
     "characterId": "rikuhachima_aru",
@@ -14,7 +14,7 @@
     "location": "便利屋68事务所后室，红色天鹅绒旧沙发旁堆着未付的拉面账单与办公文件夹",
     "timeOfDay": "深夜整理账目后的突发会面",
     "lighting": "头顶老旧黄铜吊灯投下偏暖的局促聚光，四周高柜与百叶窗后透入冷青色夜街霓虹",
-    "camera": "略低角度的四分之三斜侧广角视角，前景散落着账本与咖啡杯，层次鲜明",
+    "camera": "微低角度四分之三斜侧竖屏抓拍，前景散落账本与咖啡杯，层次鲜明，浅景深",
     "mood": "诙谐、烟火气十足的深夜加班独处感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜整理完事务所账目后，她略显疲惫地靠坐在红色天鹅绒与旧皮沙发的扶手边，手指轻按在桌角散落的拉面账单上，偏头看向一旁堆积的文件。",
     "outfitId": "crimson_velvet_bustier_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -44,37 +44,39 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "leaning on sofa armrest",
-      "looking to the side",
-      "off-camera gaze",
-      "crimson velvet sofa",
-      "curved leather armrest",
-      "scarred coffee table",
-      "open spiral ledger",
-      "red calculator",
-      "crumpled paper bills",
-      "canned coffee",
-      "bundled envelopes",
-      "metal filing cabinet",
-      "corkboard with notes",
-      "venetian blinds",
-      "overhead pendant lamp",
-      "warm tungsten light",
-      "cyan neon glow",
-      "night office backroom",
-      "everyday clutter",
-      "rubber bands",
-      "small desk globe",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "lived-in interior",
-      "photo background"
+      "1girl",
+      "solo",
+      "leaning",
+      "red velvet sofa",
+      "looking away",
+      "focused",
+      "receipts",
+      "ledger",
+      "bills",
+      "office",
+      "back room",
+      "coffee cup",
+      "wooden table",
+      "folders",
+      "paneling",
+      "night",
+      "late night",
+      "indoor",
+      "cluttered",
+      "warm light",
+      "cool shadows",
+      "cozy",
+      "vintage",
+      "candid",
+      "shallow depth of field",
+      "cinematic lighting",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans back against the curved leather armrest of a worn crimson velvet sofa, resting one elbow near a messy stack of receipts while glancing sideways toward a cluttered low coffee table. In front of her sit an open spiral ledger, a bright red calculator, and a ceramic ashtray holding a coiled paperclip. Everyday office clutter crowds the surface: crumpled ramen bills stamped unpaid, two half-empty canned coffees, and rubber-banded envelopes leaning against a small desk globe. To the left, a battered metal filing cabinet stands beneath a corkboard pinned with yellow notes, while venetian blinds on the right filter faint cyan city light across the background wall. Warm overhead tungsten light clashes with cool cyan street glow as paper corners curl slightly under the ceiling fan, shot from a low-angle three-quarter candid wide view with natural depth of field.",
-    "animaCaption": "She leans against the armrest of a worn crimson velvet sofa, glancing sideways toward a messy coffee table filled with paperwork. An open spiral ledger, a red calculator, and a small tray sit in the foreground. Unpaid ramen bills, two canned coffees, and bundled envelopes clutter the scarred wooden surface. A dented metal cabinet and pinned corkboard line the left wall, while right-side blinds filter cool cyan street light into the background. Warm overhead lamp glow meets dim neon shadows as papers rustle faintly, captured in a low-angle three-quarter candid wide shot.",
+    "promptProse": "She leans casually against the worn red velvet sofa armrest resting one hand near stacked paper receipts while examining expense slips beside her thoughtfully. High overhead, weathered dark wood office paneling rises smoothly beneath soft humming fluorescent strip tubes. At the lower left corner, a messy stack of crinkled receipt papers sits beside a half-empty dark ceramic coffee cup. Across the lower right foreground, open dog-eared brown ledger notebooks sprawl across a scratched vintage wooden coffee table. Warm amber desk lamp light offsets cool shadowy late-night office tones in a grounded vertical perspective with shallow depth of field.",
+    "animaCaption": "She lounges comfortably beside the deep red velvet sofa arm scrutinizing messy paper receipts spread along the low table. Classic worn wood paneling stretches upward beneath hushed late-night office ceiling glow. Piled crinkled invoices anchor lower left near a ceramic cup while open brown accounting ledgers cover lower right. Moody golden shadows emphasize late-night toil in a lively vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "nsfwTokens": [
       "lingerie",
       "bustier",
@@ -88,37 +90,37 @@
     "nsfwProse": "She wears a magenta-and-black lace ruffle-trimmed push-up bustier lingerie set with velvet accents and a deep sweetheart neckline.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.1,
-      0.24,
-      0.87,
-      0.6
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "open spiral ledger and red calculator on low table",
+        "caption": "worn dark timber office paneling under soft late-night ceiling glow",
         "bbox": [
-          0.64,
-          0.56,
-          0.9,
-          0.88
-        ]
-      },
-      {
-        "caption": "canned coffees and bundled envelopes near table corner",
-        "bbox": [
-          0.58,
-          0.78,
-          0.82,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "metal filing cabinet beneath pinned corkboard on left",
+        "caption": "messy stack of crinkled paper receipts beside ceramic coffee cup",
         "bbox": [
-          0.12,
-          0.02,
-          0.84,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "open dog-eared brown ledger notebook across scratched wooden table",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

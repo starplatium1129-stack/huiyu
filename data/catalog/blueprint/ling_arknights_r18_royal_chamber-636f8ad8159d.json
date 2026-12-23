@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_royal_chamber",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 655,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "慵懒斜倚在宽大乌木床榻的堆叠锦枕上，一手轻举温润白玉酒盏微晃酒光，另一手自然搭在身侧暗纹软被边缘，微醺凝望雕花窗棂外的清冷圆月。",
+    "action": "慵懒斜倚在宽大乌木床榻的堆叠锦枕上，一手轻举温润白玉酒盏微晃酒光，另一手自然搭在软被边缘，微醺凝望窗外圆月",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "微低斜侧角度，借半透明轻纱帷幔虚化作为前景，营造古雅朦胧意境。",
+    "camera": "竖屏微低斜侧视角抓拍，借半透纱幔虚化营造古雅朦胧意境",
     "category": "成人",
     "characterId": "ling_arknights",
     "coverageTags": [
@@ -29,38 +29,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines lazily among brocade bolsters atop a rosewood canopy bed in an ancient chamber, lifting a translucent jade wine cup while her other hand rests on rumpled bedding, her serene gaze turned toward moonlight through lattice windows. On the inlaid bedside stand sit a celadon wine ewer, a smoking bronze incense censer, and an unrolled calligraphy scroll weighted by jade bars. Clutter softens the margin, including a bamboo inkstone, a lacquer dish of sugared plums, and fallen osmanthus blossoms along the dark step. Carved screens glow beside crimson pillar candles on the left, geometric moonbeams streak stone tiles on the right, and ornate beams recede overhead. Warm flickering candlelight contrasts silver moonlight as incense smoke curls slowly, from a candid low angle.",
+    "promptProse": "She lounges comfortably against stacked embroidered bolsters on the broad carved ebony bed, raising a luminous white jade cup gently to catch the light while her free hand rests upon the folded quilt edge, her gaze lingering toward the bright moon outside. Above her, sweeping canopy beams support softly draped translucent gauze curtains catching delicate silver shimmer. Along the chamber rear, intricate wooden latticework frames cool indigo sky behind wisps of evening cloud. Beside the lower bed rail sit a lacquered bedside tray and a gently smoking bronze incense burner resting on dark flagstones. Warm lantern amber offsets cool moonlight across carved timber in a graceful vertical candid view with dreamy shallow depth of field.",
     "promptTokens": [
-      "ancient royal chamber",
-      "carved rosewood canopy bed",
-      "reclining on brocade bolsters",
-      "off-camera gaze",
-      "looking at moonlit window",
-      "raising jade wine cup",
-      "celadon wine ewer",
-      "bronze incense censer",
-      "curling silver incense smoke",
-      "unrolled calligraphy scroll",
-      "jade scroll paperweights",
-      "bamboo inkstone",
-      "sugared plums dish",
-      "fallen osmanthus blossoms",
-      "carved lattice windows",
-      "sheer wooden screens",
-      "crimson pillar candles",
-      "geometric moon shadows",
-      "stone floor tiles",
-      "ornate ceiling beams",
-      "warm flickering candlelight",
-      "cool silver moonlight",
-      "warm cool contrast",
-      "tipsy poetic mood",
-      "candid low angle",
-      "curtain foreground framing",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "reclining",
+      "canopy bed",
+      "holding cup",
+      "jade cup",
+      "looking away",
+      "traditional bedroom",
+      "ebony wood",
+      "sheer canopy",
+      "lattice window",
+      "full moon",
+      "night sky",
+      "lacquered tray",
+      "incense burner",
+      "curling smoke",
+      "warm lamp glow",
+      "cool moonlight",
       "shallow depth of field",
-      "cinematic fantasy lighting"
+      "soft bokeh",
+      "relaxed pose",
+      "classical elegance",
+      "quiet night",
+      "carved wood",
+      "candid framing",
+      "dreamy atmosphere",
+      "soft shadows"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bed",
@@ -73,39 +75,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "令 · 岁府寝殿的月夜酒盏",
-    "animaCaption": "She reclines among brocade bolsters on a carved rosewood bed in an ancient chamber, lifting a jade wine cup while gazing serenely toward moonlight through lattice windows. The bedside stand holds a celadon wine ewer, a smoking bronze censer, and an unrolled calligraphy scroll. Clutter includes an inkstone, sugared plums, and fallen osmanthus blossoms. Carved screens and candles glow left, moonlit stone tiles shine right, and ornate beams recede overhead. Warm candlelight contrasts cool moonlight through drifting incense smoke from a candid low angle.",
+    "animaCaption": "She reclines effortlessly against plush bolsters on an ornate ebony canopy bed, tilting a pale jade wine cup gently in one hand while resting the other on the dark patterned quilt, gazing out toward the luminous moon. Translucent canopy gauze drapes softly from high dark beams above intricate lattice windows. Down beside the lower rail rest a lacquered wooden tray and a delicate bronze incense burner emitting thin curling smoke. Warm golden lamp tones mingle with cool silver moonlight in a serene vertical candid composition with soft shallow depth of field.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.88,
-      0.68
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "celadon wine ewer and smoking bronze censer",
+        "caption": "carved ebony canopy beam",
         "bbox": [
-          0.46,
-          0.64,
-          0.88,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "carved lattice window with silver moonbeams",
+        "caption": "lacquered wooden tea tray",
         "bbox": [
-          0.06,
-          0.68,
-          0.56,
-          0.97
-        ]
-      },
-      {
-        "caption": "glowing crimson pillar candles by carved screen",
-        "bbox": [
-          0.1,
+          0.83,
           0.03,
-          0.66,
-          0.28
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "bronze tripod incense burner",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

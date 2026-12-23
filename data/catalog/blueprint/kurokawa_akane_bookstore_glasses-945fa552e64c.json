@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_bookstore_glasses",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 963,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "坐在旧书店通道木凳上微倾身体，双手捧住翻开的旧剧本，目光专注研读页边批注。",
-    "camera": "微高斜侧视角，透过前景一排旧书脊边缘自然取景",
+    "action": "坐在旧书店通道木凳上微倾身体，双手捧住翻开的旧剧本，目光专注研读页边批注",
+    "camera": "微高斜侧竖屏抓拍，透过前景一排旧书脊边缘自然取景",
     "category": "现代日常",
     "characterId": "kurokawa_akane",
     "coverageTags": [],
@@ -18,36 +18,40 @@
     "mood": "沉静专注、书香怀旧、知性细腻",
     "negativeTokens": [],
     "outfitId": "daily_glasses",
-    "promptProse": "She sits absorbed on a sturdy wooden step stool tucked inside a narrow used-bookstore aisle, leaning quietly forward while her focused gaze tracks annotations scribbled across an open stage-play script resting in both hands. A small stack of cloth-bound theater volumes balances on the shelf edge beside a brass bookend and a ceramic cup tucked safely on a high coaster. Yellowed paper bookmarks jut from neighboring spines, faint pencil shavings dot the script gutter, and a tiny curled price tag clings loosely to a weathered hardcover corner. Floor-to-ceiling mahogany bookshelves tower down the left corridor in warm amber shadow, while a tall arched front window on the right admits soft daylight illuminating floating dust motes above distant street trees. Warm sunlit patches contrast cleanly against deep aisle shadows as she gently steadies a loose page, shot from a candid oblique side angle.",
+    "promptProse": "She sits slightly hunched forward on a narrow wooden stool, holding an open worn script steady with both hands while her focused gaze scans handwritten margins off-camera. Above her rise dark timber rafters lined with hanging warm brass lamps casting soft amber pools across the aisle. Along the right flank tower floor-to-ceiling wooden shelves tightly packed with aged clothbound paperbacks and yellowed spines. Beneath her stretch scuffed hardwood floorboards dappled by cool diagonal afternoon sunbeams drifting from a distant shop window. Golden dust motes meet cool shaded wood tones in a vertical candid angle captured with shallow depth of field.",
     "promptTokens": [
-      "sitting on step stool",
-      "off-camera gaze",
-      "looking at open script",
-      "used bookstore aisle",
-      "annotated stage script",
-      "cloth-bound theater books",
-      "brass shelf bookend",
-      "yellowed paper bookmarks",
-      "curled price sticker",
-      "floor-to-ceiling bookshelves",
-      "mahogany wood shelving",
-      "tall arched window",
-      "floating dust motes",
-      "distant street trees",
-      "warm afternoon sunlight",
-      "deep aisle shadows",
-      "soft paper glow",
-      "intellectual calm mood",
-      "nostalgic bookish stillness",
-      "focused quiet study",
-      "candid oblique angle",
-      "foreground book spines",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "holding open book",
+      "reading script",
+      "looking down",
+      "focused expression",
+      "used bookstore",
+      "wooden stool",
+      "tall bookshelves",
+      "vintage books",
+      "hardwood floorboards",
+      "brass pendant lamp",
+      "wooden rafters",
+      "afternoon sunlight",
+      "dust motes",
+      "diagonal light beam",
+      "quiet aisle",
+      "cozy atmosphere",
+      "warm amber light",
+      "cool shadows",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
+      "soft bokeh",
       "photo background",
-      "rich timber texture",
-      "cinematic warm light"
+      "blurred background",
+      "natural lighting",
+      "detailed interior"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bookstore",
       "glasses",
@@ -59,39 +63,48 @@
     ],
     "timeOfDay": "白天",
     "title": "黑川茜 · 旧书店的剧本研读",
-    "animaCaption": "She sits focused on a wooden step stool in a narrow bookstore aisle, gazing down intently at an open script in her hands. Cloth-bound theater books lean against a brass bookend beside a small cup resting on a shelf ledge. Yellowed bookmarks poke from nearby spines, faint pencil marks cross the margins, and a curled price sticker clings loosely. Tall mahogany bookshelves tower along the left while an arched window glows softly with afternoon daylight on the right. Warm window shafts meet deep shadowed shelves as fine dust motes drift gently, framed from a candid side angle.",
+    "animaCaption": "Seated quietly on a low wooden stool between towering shelves, she leans over an open vintage script held in both hands, her eyes absorbed in the printed lines. Hanging brass aisle lamps glow gently below dark timber ceiling beams. Tall packed bookshelves fill the right background while worn hardwood planks catch slanting beams of afternoon sunlight. Warm amber lamp glow mixes with cool window daylight inside a vertical candid perspective softened by shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall floor-to-ceiling mahogany bookshelves densely packed with old books",
+        "caption": "hanging brass aisle lamps glowing below dark wooden ceiling beams",
         "bbox": [
-          0.04,
-          0.02,
-          0.94,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "stacked cloth-bound theater volumes resting against a brass bookend",
+        "caption": "towering wooden shelves tightly packed with aged paperback books",
         "bbox": [
-          0.46,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "stacked vintage volumes resting near the base of a wooden bookcase",
+        "bbox": [
           0.66,
           0.72,
-          0.88
+          0.86,
+          0.99
         ]
       },
       {
-        "caption": "tall arched front window pouring sunlit dust motes into the aisle",
+        "caption": "scuffed hardwood floorboards crossed by diagonal afternoon sunbeams",
         "bbox": [
-          0.06,
-          0.7,
-          0.48,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

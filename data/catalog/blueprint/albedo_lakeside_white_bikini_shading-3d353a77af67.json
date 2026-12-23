@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "albedo_lakeside_white_bikini_shading",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1301,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "albedo_lakeside_white_bikini_shading",
-    "title": "雅儿贝德 · 湖畔水光的黑翼遮阳",
+    "title": "雅儿贝德 · 湖畔水光的静谧午后",
     "category": "海滨度假",
     "characterId": "albedo_overlord",
     "description": "在阳光灿烂的人工湖泊水波旁，微风吹拂绿茵。雅儿贝德身着一袭贴身的纯白细带比基尼坐在白岩石上，玉足轻点清澈见底的湖水。见烈日有些刺眼，她主动展开单侧柔软深黑的羽翼轻柔地遮挡在你额前充当阳伞，另一手托着自己饱满滚圆的丰腴雪乳，眼眸弯弯狡黠轻笑——「烈日会晒伤您尊贵的肌肤呢，就用雅儿贝德的羽翼为您遮阳吧。」",
-    "location": "翠绿森林环抱的清澈人工湖畔白色礁石",
-    "action": "身穿纯白比基尼坐在岩石上，单侧黑翼前倾为视角遮阳，侧头露出调皮魅惑笑容",
+    "location": "翠绿森林环抱的清澈湖畔平滑浅色礁石",
+    "action": "屈膝坐在温暖平滑的湖畔浅色岩石上，一手轻撑身旁岩面保持重心，另一手轻抬遮挡头顶正午日光，侧头望向波光粼粼的远方湖面",
     "timeOfDay": "正午晴日",
     "lighting": "湖面反射的波光粼粼与羽翼下的清凉暗影",
-    "camera": "slightly low angle, three-quarter view, full body",
+    "camera": "横构图平视略偏侧取景，正午阳光在水面洒下细碎高光与柔和树荫",
     "mood": "唯美惬意",
     "sceneTags": [
       "lake",
@@ -28,23 +28,41 @@
       "three_quarter_view",
       "full_body"
     ],
-    "promptProse": "Framed from a graceful slightly low three-quarter angle beside a sparkling sunlit lake, Albedo perches on a pale lakeside boulder in her white string bikini. Arching one grand black wing overhead to cast cool shade toward the viewer, she trails her bare toes through bright water reflections with a seductive smile.",
+    "promptProse": "She sits comfortably with knees drawn together on a smooth pale boulder along the lakeshore, bracing one palm firmly on the warm stone while raising her other hand casually to shade her brow, gazing off-camera across the sunlit water. Gentle crystalline ripples lap against pale rounded pebbles and mossy shoreline roots just beside the rock edge. Dense emerald pine and birch foliage encloses the far bank beneath a crisp pale blue summer sky. Fine drifting sun reflections dance across the clear lake surface beyond the shallows. Warm golden midday sunlight contrasts refreshingly with cool turquoise water shadows, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
-      "lake",
-      "rock",
       "sitting",
-      "white bikini",
-      "smile",
-      "wing shade",
-      "toes in water",
-      "water reflection",
+      "boulder",
+      "hand on rock",
+      "shading eyes",
+      "looking away",
+      "off-camera gaze",
+      "serene smile",
+      "lakeside",
+      "clear water",
+      "ripples",
+      "pebbles",
+      "forest",
+      "pine trees",
+      "summer",
+      "midday",
+      "daytime",
       "sunlight",
-      "slightly low angle",
-      "three-quarter view",
-      "full body"
+      "warm sunlight",
+      "cool turquoise",
+      "lighting contrast",
+      "outdoor",
+      "nature",
+      "scenic",
+      "candid",
+      "peaceful",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "pure_white_bikini",
     "coverageTags": [
       "swimsuit",
@@ -52,6 +70,41 @@
       "vacation"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Shot from a sun-drenched slightly low three-quarter full-body angle at the water's edge, Albedo sits on a white lakeside rock in her pure white bikini, arching one sweeping black wing forward for shade as her toes dip into shimmering ripples."
+    "animaCaption": "Seated comfortably on a pale smooth boulder beside the clear lake, she braces one hand on the stone while shading her eyes casually with the other and looking off-camera over the water. Clear ripples wash against mossy shoreline pebbles below dense emerald forest banks. Crisp summer clouds drift high above the distant wooded ridge. Warm midday sunlight balances cool turquoise shadows across the ripples, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a cluster of smooth mossy shoreline pebbles",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sprawling emerald birch tree canopy overhead",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a calm rippled expanse of turquoise lake water",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

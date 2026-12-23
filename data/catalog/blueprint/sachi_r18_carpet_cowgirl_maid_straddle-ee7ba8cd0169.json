@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_r18_carpet_cowgirl_maid_straddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1199,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "sachi_r18_carpet_cowgirl_maid_straddle",
     "title": "小岭幸 · 地毯长靠垫上的深夜静坐",
@@ -88,19 +88,19 @@
       {
         "caption": "long cushioned floor bolster",
         "bbox": [
-          0.6,
-          0.14,
-          0.94,
-          0.86
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "tall glowing linen floor lamp",
         "bbox": [
-          0.08,
-          0.72,
-          0.78,
-          0.94
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

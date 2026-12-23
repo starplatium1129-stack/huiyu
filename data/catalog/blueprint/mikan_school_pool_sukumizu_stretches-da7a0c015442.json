@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_school_pool_sukumizu_stretches",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1925,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "mikan_school_pool_sukumizu_stretches",
     "characterId": "yuuki_mikan",
@@ -75,28 +75,28 @@
       {
         "caption": "shimmering turquoise school pool with floating lane ropes",
         "bbox": [
-          0.46,
-          0.04,
-          0.96,
-          0.96
+          0.6,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "white painted starting blocks along far poolside deck",
         "bbox": [
-          0.34,
+          0.2,
           0.68,
-          0.56,
-          0.93
+          0.58,
+          0.99
         ]
       },
       {
-        "caption": "tall chain-link safety fence and lush green treetops",
+        "caption": "tall chain-link safety fence",
         "bbox": [
-          0.06,
-          0.04,
-          0.44,
-          0.96
+          0.01,
+          0.03,
+          0.18,
+          0.97
         ]
       }
     ]

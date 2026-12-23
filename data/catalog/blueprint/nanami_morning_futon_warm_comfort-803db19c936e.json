@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "nanami_morning_futon_warm_comfort",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2291,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "nanami_morning_futon_warm_comfort",
     "characterId": "aoyama_nanami",
     "outfitId": "sheer_peach_camisole_nightwear",
-    "title": "青山七海 · 晨曦榻榻米的安宁圆满依偎",
+    "title": "青山七海 · 晨曦榻榻米的安宁小憩",
     "category": "私密温存",
     "description": "初升阳光洒满榻榻米床铺。马尾解开后的深茶长发披散在枕边，七海整个人依偎在你的怀里，小手抚摸着你的下巴，带着初尝圆满后的纯真甜笑，用关西腔轻声唤你早安。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit morning tatami bedroom with warm morning glow",
-    "action": "马尾解开后的深茶长发披散在枕边，七海整个人依偎在你的怀里，小手抚摸着你的下巴",
+    "recommendedSize": "1536x960",
+    "location": "阳光柔和洒入的清晨榻榻米和室",
+    "action": "安宁侧卧在铺好的柔软枕畔，一手轻搭在棉枕边沿，神情恬静地望向窗边暖光",
     "timeOfDay": "morning",
     "lighting": "bright golden morning sunbeams pouring across tatami and sheets",
-    "camera": "eye level, close-up",
+    "camera": "低机位宽幅横构图，人物偏右，左侧展现洒满晨曦的障子拉门与木格窗影",
     "mood": "温存与宁静",
-    "promptProse": "Nestled affectionately beside her partner across tangled white sheets on a sunlit morning futon, Nanami Aoyama wears her loose peach-and-white striped cotton henley nightdress slipped slightly off one shoulder with her long hair spread over the pillow. Gently caressing his cheek with a tender, radiant smile, she glows in warm golden morning sunbeams.",
+    "promptProse": "Resting sideways on a thick plump pillow across the floor mattress, she tucks one hand gently near the soft cotton edge while gazing peacefully off toward the sunlit sliding door. Clean woven straw tatami mats stretch softly beneath soft crumpled white bedding in calm early morning stillness. Crisp pale morning sunlight filters gently through translucent paper shoji doors casting delicate wooden lattice shadows. A low cedar side table holding a small ceramic mug sits quietly beside the window frame. Warm golden sunrise beams balance cool shaded room corners across a candid wide frame with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "lying",
-      "cuddling",
-      "touching another's cheek",
-      "hair down",
-      "sweet smile",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "lying on side",
+      "resting",
+      "pillow",
       "futon",
       "tatami",
-      "rumpled sheets",
-      "morning sunbeams",
-      "eye level",
-      "close-up"
+      "japanese room",
+      "shoji",
+      "sliding door",
+      "morning",
+      "sunrise",
+      "sunlight",
+      "lattice shadow",
+      "indoor",
+      "low table",
+      "mug",
+      "warm light",
+      "cool shadows",
+      "looking away",
+      "peaceful",
+      "gentle smile",
+      "cozy",
+      "tranquil",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nestled close against her partner on the rumpled morning futon with her hair loose and her striped peach cotton nightdress slipping off one shoulder, she cups his chin gently with a warm, radiant smile. Bright golden morning sunbeams fill the tatami room.",
+    "animaCaption": "Resting comfortably sideways on a plump cotton pillow, she keeps one hand lightly tucked beside the bedding while gazing serenely toward the morning light off-frame. Fine woven tatami mats spread peacefully beneath soft sunlit sheets in the quiet traditional bedroom. Delicate shadow patterns from the wooden lattice shoji doors stretch across the floor beside a low wooden table. Warm honey morning light contrasts with cool soft indoor shadows in a candid horizontal wide frame with shallow depth of field.",
     "isNsfw": true,
     "rating": "R18",
     "mature": true,
@@ -52,6 +68,41 @@
       "off shoulder",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears her loose peach-and-white striped cotton henley nightdress slipping casually off one bare shoulder amid the sunlit morning sheets."
+    "nsfwProse": "She wears her loose peach-and-white striped cotton henley nightdress slipping casually off one bare shoulder amid the sunlit morning sheets.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sunlit paper shoji door",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a low cedar side table",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a wooden lattice transom panel",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

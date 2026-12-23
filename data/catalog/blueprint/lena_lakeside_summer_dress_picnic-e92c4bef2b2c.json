@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_lakeside_summer_dress_picnic",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1353,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "抱膝坐在野餐布上远眺湖面，裙摆长发随风轻扬，被偷看后红着脸嗔怒",
+    "action": "安静抱膝坐在铺开的格纹野餐布上，轻盈长发随湖畔微风扬起，微偏脸颊眺望远方波光粼粼的蔚蓝湖面。",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "cowboy shot, eye-level",
+    "camera": "宽幅湖景侧构图，午后暖阳镀亮青草与木篮，冷青湖水远山呼应，浅景深虚化。",
     "category": "夏日日常",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -21,25 +21,44 @@
     "id": "lena_lakeside_summer_dress_picnic",
     "kreaStyleHint": "anime_slice_of_life",
     "lighting": "明亮通透的夏日阳光，湖面反光在她侧脸跳跃",
-    "location": "军事禁区外的湖畔草坪野餐点",
+    "location": "军事禁区外宁静澄澈的湖畔草坪野餐点",
     "mood": "松弛惬意、娇羞反差",
     "negativeTokens": [],
     "outfitId": "casual_summer_dress",
-    "promptProse": "Lena sits on the left of the picnic blanket, knees hugged under her lilac floral dress and long silver hair loose in the wind. The short-haired man in an olive overshirt sits to her right, holding a half-unwrapped sandwich and glancing at her. She catches his look and blushes as reflected lake light moves over her cheek.",
+    "promptProse": "She sits comfortably with knees drawn gently upward atop a neatly spread plaid linen picnic blanket, resting her folded arms loosely across her shins while gazing dreamily sideways out across the glistening lake surface. Lush emerald clover grass surrounds the crisp cloth corner beside an open wicker basket packed with wrapped tea treats. Clear rippled lake water mirrors pale billowing clouds framed by rolling green hills receding cleanly into distant haze. Tall graceful birch trees cast soft dappled cool shadows gently across sunny afternoon lawns. Warm golden lawn sunlight contrasts crisp cool lake blues in a candid wide framing with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
+      "lakeside picnic",
+      "green meadow",
+      "plaid blanket",
+      "seated pose",
       "hugging knees",
-      "picnic blanket",
-      "lake",
-      "sitting",
-      "blush",
-      "wind",
-      "sunlight",
-      "water reflection",
-      "cowboy shot"
+      "off-camera gaze",
+      "looking sideways",
+      "peaceful expression",
+      "lake ripples",
+      "wicker basket",
+      "clover grass",
+      "birch trees",
+      "dappled shade",
+      "rolling hills",
+      "summer clouds",
+      "afternoon sun",
+      "warm cool contrast",
+      "golden lawn",
+      "cool blue lake",
+      "quiet retreat",
+      "fresh breeze",
+      "candid framing",
+      "wide shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft bokeh",
+      "serene outing",
+      "natural grass",
+      "high detail"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "picnic",
@@ -52,8 +71,43 @@
       "daily"
     ],
     "timeOfDay": "午后",
-    "title": "芙拉蒂蕾娜 · 湖畔野餐的紫色裙摆",
+    "title": "芙拉蒂蕾娜 · 湖畔草坪的微风野餐",
     "compositionIntent": "group",
-    "animaCaption": "Silver-haired Lena in a lilac floral dress hugs her knees and turns, blushing, toward the brown-haired man at her side. He wears an olive overshirt and holds a sandwich."
+    "animaCaption": "She rests serenely atop a checkered picnic blanket beside the calm green shoreline, wrapping her arms loosely around raised knees while gazing thoughtfully sideways toward glittering blue lake waters. Bright afternoon sunshine glows across lush meadow grass and a woven wicker hamper beside her corner. Distant forested hills and drifting white clouds soften gracefully over sparkling ripples. Warm grassy daylight balances cool azure lake tones inside a calm candid wide frame with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sturdy handwoven wicker picnic basket resting securely on green grass",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sleek ceramic thermos bottle placed steadily beside a folded white napkin",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a slender birch tree branch swaying lazily beneath bright summer skies",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

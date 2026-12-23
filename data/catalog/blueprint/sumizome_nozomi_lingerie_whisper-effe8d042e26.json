@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3398,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "sumizome_nozomi_lingerie_whisper",
     "characterId": "sumizome_nozomi",
     "title": "墨染希 · 神社石阶上的初夏夜风",
     "category": "私密内衣",
-    "action": "赤足坐在神社长长的石阶最高处，双手撑在身后石板上，淡茶色短发被夜风吹拂，抬头望着满天繁星，侧过脸对你露出邻家青梅竹马般毫无防备的温柔微笑。",
-    "location": "小镇后山墨染神社鸟居下，俯瞰山脚下万家灯火与星河长明",
+    "action": "坐在最高一级微凉石阶上，双手轻撑在身后石板，微仰起头带着温柔笑意望向满天星河。",
+    "location": "后山神社鸟居下的高处石阶",
     "timeOfDay": "初夏蝉鸣刚歇的清凉午夜",
     "lighting": "红色鸟居旁常夜石灯笼的暖红火光，将少女白皙的双腿与侧脸笼罩在古朴温存的光影中",
-    "camera": "low angle, cowboy shot",
+    "camera": "竖幅中轴偏下构图，上方星夜鸟居与两侧灯笼林影呼应，浅景深虚化远景。",
     "mood": "青梅竹马纯真温暖的陪伴感，夏夜微风般的清爽自然与怦然心动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "小镇后山墨染神社鸟居下，俯瞰山脚下万家灯火与星河长明。赤足坐在神社长长的石阶最高处，双手撑在身后石板上，淡茶色短发被夜风吹拂，抬头望着满天繁星，侧过脸对你露出邻家青梅竹马般毫无防备的温柔微笑。 她微微抬眸轻语——“每次坐在这里吹风，心情就会变得很平静呢……呐，宗介，今天也辛苦啦，过来坐我旁边吧。”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,25 +37,40 @@
       "low_angle"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "stone stairs",
-      "hands behind back",
-      "looking back",
+      "stone steps",
+      "hands behind",
+      "looking up",
+      "looking away",
+      "off-camera gaze",
       "gentle smile",
+      "summer night",
       "shrine",
-      "torii",
-      "stone lantern",
+      "torii gate",
       "starry sky",
-      "city lights",
-      "outdoors",
-      "night",
-      "warm lighting",
-      "low angle",
-      "cowboy shot"
+      "stone lantern",
+      "cedar trees",
+      "granite stairs",
+      "moss",
+      "night breeze",
+      "serene",
+      "warm lantern glow",
+      "cool night sky",
+      "warm cool contrast",
+      "peaceful",
+      "nostalgic",
+      "candid",
+      "shallow depth of field",
+      "depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated barefoot on the top stone step beneath the vermilion torii gate of her hillside shrine on a cool early summer night, Nozomi wears a pale-cream cotton camisole romper with a drawstring waist and daisy eyelet lace hem. Bracing both hands behind her on the smooth stone as the night breeze ruffles her bob, she turns with an open, heartwarming smile beneath a canopy of stars and distant town lights below. Warm amber firelight from a nearby stone lantern glows gently over her bare legs and profile.",
-    "animaCaption": "Sitting barefoot on the top shrine stone steps beneath the vermilion torii gate in a pale-cream cotton camisole romper, Nozomi braces her hands behind her and turns with a warm, gentle smile. Stone lantern light glows softly beneath the starry sky and distant town lights.",
+    "promptProse": "She sits relaxed atop the upper granite step, leaning back onto both palms pressed steadily against the cool stone as she turns her smiling face upward toward distant starlight off to the left. Above her, the curved wooden crossbeam of an aged shrine gate silhouettes cleanly against a deep starry summer sky. To the left stands a mossy carved stone lantern glowing softly warm amber beneath dark cypress needles. Along the right, rustling cedar foliage frames worn granite steps bordered by faint cool moonlight below. Soft golden lantern warmth contrasts cleanly with crisp midnight-blue sky tones in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She sits peacefully atop a high stone staircase beneath an old mountain shrine gate, leaning back on both hands braced against the granite while smiling gently up toward the starry night sky. A weathered vermilion crossbeam spans high overhead. On the left, a stone lantern casts a warm amber pool beside dark cedar branches along the right over mossy granite steps below. Gentle golden lantern light contrasts against cool starlit navy shadows. Vertical candid framing with shallow depth of field and blurred background.",
     "nsfwTokens": [
       "cream romper",
       "cotton",
@@ -67,6 +82,50 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a breathable pale-cream cotton camisole romper sleepsuit with a drawstring waist and delicate daisy eyelet lace trim, barefoot on the stone steps.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered vermilion shrine torii beam against starry night sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "carved stone lantern glowing dimly beside left cypress trunk",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "swaying cedar foliage hanging softly along the right edge",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "mossy granite staircase steps receding downward",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

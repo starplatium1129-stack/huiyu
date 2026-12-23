@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_r18_b9_01",
-  "revision": 11,
+  "revision": 13,
   "sortOrder": 1747,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiranui_mai_r18_b9_01",
-    "title": "不知火舞 · 不知火道场红白高叉忍服主控跨坐",
+    "title": "不知火舞 · 深夜道场的折扇风雅",
     "category": "主控骑乘",
     "characterId": "shiranui_mai",
     "description": "格斗界第一妖艳女忍的绝对豪爽。不知火舞解开标志性的大红色无袖高叉忍服胸前系绳，跨坐在你的腰间。标志性的巨大丰满雪乳毫无束缚地跳跃在眼前，深棕色长马尾甩动，那双英气逼人的褐色眼眸闪烁着热烈大胆的爱意，主动大幅度下沉研磨——「这可是不知火流代代单传的秘技……今晚要是敢求饶逃跑，就罚你娶我过门哦！」",
-    "location": "不知火流忍术道场·深夜",
-    "action": "跨坐腰间红白忍服大敞巨乳全弹，折扇轻摇，棕马尾甩动豪爽主动颠簸",
+    "location": "木质忍术道场深夜廊台",
+    "action": "豪爽斜坐在光滑道场木地板边缘，双手稳稳托开精巧纸折扇轻扇微风，含笑偏头望向庭院月光",
     "timeOfDay": "night",
     "lighting": "warm amber light across the dojo tatami",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "平视斜侧竖屏抓拍，右侧人物展开左侧木道场与暖黄灯笼光影",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -29,26 +29,41 @@
       "red_outfit",
       "open_clothes"
     ],
-    "promptProse": "On the tatami floor of the Shiranui dojo at night, Mai Shiranui rides astride her partner in cowgirl position with her sleeveless red-and-white ninja tunic and thick white rope sash untied wide to bare her breasts. Fanning the air beside his head with a bold, flushed smile, she is bathed in warm amber dojo light from below in first-person view.",
+    "promptProse": "She sits boldly angled along the smooth edge of the wooden dojo deck, opening an ornate paper folding fan gracefully with both hands while smiling brightly sideways toward silver garden moonlight off-camera. High above extend wide dark timber eaves supporting glowing golden paper lanterns swaying lightly in evening air. Along the left side opens a deep polished wooden training hall receding smoothly into warm amber shadow. Beneath her reflect broad waxed hinoki floorboards mirroring both bright silver moonbeams and warm lantern light. Warm amber paper-lantern glow contrasts cleanly against cool nocturnal garden blues in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
-      "cowgirl position",
-      "straddling",
-      "holding fan",
-      "folding fan",
-      "confident smile",
-      "blush",
-      "dojo",
-      "tatami",
-      "warm amber light",
-      "from below",
-      "pov",
-      "cowboy shot"
+      "solo",
+      "sitting",
+      "open folding fan",
+      "paper fan",
+      "warm smile",
+      "looking sideways",
+      "wooden dojo",
+      "dojo veranda",
+      "paper lanterns",
+      "timber eaves",
+      "polished wood floor",
+      "hinoki floorboards",
+      "silver moonlight",
+      "garden shadows",
+      "traditional hall",
+      "warm amber glow",
+      "cool night blue",
+      "evening breeze",
+      "confident poise",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient light",
+      "wood texture",
+      "natural grain",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,6 +86,50 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Straddling the viewer on the dojo tatami with her red-and-white ninja outfit untied wide to bare her chest, she waves an open folding fan near their cheek while riding with flushed, playful energy. Warm amber dojo light glows across the woven mats and white sash."
+    "animaCaption": "Seated confidently along the smooth edge of a wooden dojo veranda late at night, she spreads an ornate paper fan gently while smiling warmly toward moonlit gardens. Glowing golden lanterns hang beneath wide dark timber eaves high overhead. Spacious polished wooden training floors open along the left side above waxed boards reflecting silver moonbeams. Cozy amber lantern glow offsets cool night air inside a graceful vertical candid view rendered with shallow focus across the natural vertical frame.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.87,
+      0.94
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide dark timber dojo eaves suspending warm glowing paper lanterns",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "spacious polished wooden training hall floors receding into warm shadows",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "a sliding dark timber dojo door resting open to night breezes",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "waxed hinoki floorboards reflecting soft cool silver moonlight",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

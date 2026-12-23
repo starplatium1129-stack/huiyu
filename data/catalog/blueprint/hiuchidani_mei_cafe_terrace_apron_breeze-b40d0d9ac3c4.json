@@ -1,50 +1,60 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_cafe_terrace_apron_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2635,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "hiuchidani_mei_cafe_terrace_apron_breeze",
     "characterId": "hiuchidani_mei",
     "outfitId": "cafe_mauve",
-    "title": "火打谷爱衣 · 露台打烊后的围裙解扣",
+    "title": "火打谷爱衣 · 露台打烊后的晚风时刻",
     "category": "私享时刻",
     "description": "咖啡馆打烊后的露天阳台，晚霞渐渐化为淡紫色的暮霭。爱衣脱下外衬只穿着咖啡馆无袖围裙内衬，解开腰间系带。晚风吹拂着她乌黑的双马尾，平日爽朗直率的女孩单手撩起耳边碎发，泛红的双颊在柔和天光中透着令人心动的反差娇羞。",
-    "recommendedSize": "832x1216",
-    "location": "open cafe rooftop terrace overlooking twilight town",
-    "action": "晚风吹拂着她乌黑的双马尾，平日爽朗直率的女孩单手撩起耳边碎发",
+    "recommendedSize": "1536x960",
+    "location": "傍晚俯瞰小镇暮色的开放式咖啡屋顶露台",
+    "action": "轻靠在屋顶露台木栏旁，单手抬起轻拢耳边被晚风吹拂的碎发，神情爽朗放松望向远方镇景",
     "timeOfDay": "sunset",
     "lighting": "cool violet and rose twilight sky mixed with warm outdoor cafe lights",
-    "camera": "from behind, three-quarter view, looking back, cowboy shot",
+    "camera": "横向宽幅日落露台构图，暖橙晚霞映照小镇屋顶与冷蓝远山，灯串与桌椅柔焦虚化",
     "mood": "反差告白",
-    "promptProse": "Standing on a quiet cafe terrace as purple twilight settles over the skyline, Hiuchidani Mei is viewed from a three-quarter angle from behind while loosening the ties of her denim work apron. The evening wind stirs her short lavender hair as she looks back over her bare tanned shoulder with an endearing blush.",
+    "promptProse": "She leans softly sideways against the weathered timber terrace railing with one palm anchored calmly along the ledge while lifting her other hand gracefully to tuck wind-blown hair near her ear, looking peacefully outward off-frame. Warm rustic plank decking holds neat folded bistro chairs tucked silently beside compact round cafe tables wiped clean for dusk. Overhead along slender black steel poles, delicate unlit string bulbs sway faintly against rich orange sunset clouds stretching eastward. Below the elevated rooftop edge, layered town rooftops and quiet narrow streets settle softly beneath cooling slate-blue twilight shadow. Warm golden sunset rim light highlights her smiling cheek against cool distant valley hues, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short lavender hair",
-      "hair over one eye",
-      "green eyes",
-      "tanned skin",
-      "apron",
-      "sleeveless top",
-      "bare shoulders",
-      "collarbone",
-      "balcony",
-      "rooftop",
-      "sunset",
-      "twilight",
-      "wind",
-      "blush",
-      "flustered",
-      "from behind",
-      "three-quarter view",
-      "looking back",
-      "cowboy shot"
+      "leaning",
+      "hand on railing",
+      "brushing hair back",
+      "looking away",
+      "looking at horizon",
+      "gaze away",
+      "relaxed smile",
+      "rooftop terrace",
+      "cafe deck",
+      "wooden railing",
+      "bistro chair",
+      "round cafe table",
+      "string lights",
+      "steel pole",
+      "town rooftops",
+      "twilight hills",
+      "sunset clouds",
+      "golden hour",
+      "warm sunset rim light",
+      "cool twilight blue",
+      "warm-cool contrast",
+      "evening breeze",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "open sky"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a three-quarter rear angle on a twilight cafe balcony, Mei unties her work apron over a sleeveless top and glances back with a flustered blush as the evening breeze ruffles her short lavender hair.",
+    "animaCaption": "She rests relaxed against a wooden rooftop railing, brushing stray hair softly behind her ear while admiring the twilight town vista off-frame. Neatly folded bistro chairs sit calmly next to clean round cafe tables across weathered timber planks. Slender steel poles hold dainty string lights silhouetted against vivid orange sunset clouds. Cool twilight blue settles gently across layered rooftops stretching softly toward the hills. Warm golden dusk light balances crisp evening air in candid horizontal framing with soft bokeh.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -60,6 +70,41 @@
       "three_quarter_view",
       "looking_back",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded outdoor metal bistro chair",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "swaying overhead cafe string bulb",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "layered twilight town rooftop vista",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

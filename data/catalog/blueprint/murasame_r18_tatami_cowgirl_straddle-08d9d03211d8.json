@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "murasame_r18_tatami_cowgirl_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1132,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "安静坐于榻榻米软垫上，双手轻搭矮几边缘低头凝视茶杯升起的白烟。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略低的四分之三广角抓拍，拉出和室纵深与纸门几何感。",
+    "camera": "vertical peaceful tatami room framing capturing low wooden table steam and soft paper lantern glow",
     "category": "深层欢愉",
     "characterId": "murasame",
     "coverageTags": [
@@ -25,38 +25,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "spirit_kimono",
-    "promptProse": "She sits composed on a thick woven floor cushion in the center of a quiet tatami room, resting her palms beside a low lacquered tray while looking down at a steaming ceramic teacup. On the low wooden table sit a cast-iron teapot, a dish of seasonal wagashi sweets, and a warm paper floor lantern illuminating the reed mat texture. Authentic room details scatter around her, including a folded linen cloth near her feet, a bamboo tea whisk on a ceramic holder, and a pair of wooden coasters. To the left slide open shoji doors framing moonlight across garden stepping stones and bamboo leaves, while a recessed alcove with a hanging calligraphy scroll anchors the background right. Golden lantern light pools across the tatami against blue garden shadows as tea steam curls upward, framed in a low-angle three-quarter view, candid shot with gentle depth of field.",
+    "promptProse": "She sits calmly atop a woven tatami cushion, resting both hands lightly along the rounded rim of a low timber table while watching pale steam curl upward from a warm teacup. High above, pale shoji panels diffuse gentle golden light from a mounted paper lantern across dark ceiling beams. Along the left side below, a handmade stoneware teacup rests gently beside drifting tendrils of translucent vapor. To the lower right, the polished dark grain of the low wooden tea table reflects quiet amber tones. Warm golden lamp radiance offsets cool evening slate shadows in a restful vertical candid view with soft shallow depth of field.",
     "promptTokens": [
-      "tatami room",
-      "woven floor cushion",
-      "sitting on cushion",
+      "1girl",
+      "solo",
+      "sitting",
       "looking down",
-      "lacquered tea tray",
+      "calm smile",
+      "hands on table",
+      "tatami room",
+      "low tea table",
       "ceramic teacup",
-      "cast-iron teapot",
-      "wagashi sweets",
-      "paper floor lantern",
-      "folded linen cloth",
-      "bamboo tea whisk",
-      "wooden coasters",
-      "shoji sliding doors",
-      "moonlit bamboo garden",
-      "stepping stones",
-      "alcove scroll",
-      "warm lantern glow",
-      "cool blue shadows",
-      "curling tea steam",
-      "reed mat texture",
-      "traditional japanese interior",
-      "serene night",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "quiet elegance",
-      "soft ambient light",
-      "natural wood"
+      "rising steam",
+      "paper lantern",
+      "shoji screen",
+      "lattice shadow",
+      "wooden ceiling",
+      "floor cushion",
+      "warm golden light",
+      "cool dusk shadow",
+      "traditional interior",
+      "quiet evening",
+      "cozy stillness",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "tea break",
+      "gentle atmosphere",
+      "wood grain",
+      "peaceful mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -69,39 +71,39 @@
     ],
     "timeOfDay": "夜间",
     "title": "丛雨 · 温热和室的纸灯与茶歇",
-    "animaCaption": "She sits on a thick floor cushion atop tatami mats, resting beside a lacquered tray while looking down at tea steam. A cast-iron teapot, small wagashi sweets, and a warm paper lantern anchor the low wooden table. A folded linen cloth near her feet, a bamboo whisk, and wooden coasters add understated everyday detail. Open shoji doors reveal moonlit bamboo on the left, while a scroll alcove defines the quiet background right. Golden lantern glow meets cool garden shadows through curling vapor, captured in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "She settles quietly on a flat cushion inside a hushed tatami room, fingers poised along the edge of a low wooden table as she gazes downward at rising tea steam. Diffused glow radiates softly from a warm paper lantern above shadowed shoji grids. A textured stoneware teacup and dark timber tabletop anchor the lower foreground evenly. Rich amber warmth contrasts against muted dusk shadows in a balanced vertical composition with softly blurred background depth. Soft plumes of vapor curl slowly upward into quiet air beneath glowing lattice woodwork.",
     "mossCharacterBox": [
       0.18,
-      0.28,
-      0.87,
-      0.56
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "warm glowing paper floor lantern on tatami mat",
+        "caption": "warm glowing paper wall lantern casting lattice shadows overhead",
         "bbox": [
-          0.48,
-          0.65,
-          0.78,
-          0.84
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "cast-iron teapot and ceramic cup on lacquered tray",
+        "caption": "ceramic teacup releasing delicate curls of pale rising steam",
         "bbox": [
-          0.62,
-          0.14,
-          0.78,
-          0.28
-        ]
-      },
-      {
-        "caption": "moonlit bamboo silhouettes outside open shoji doors",
-        "bbox": [
-          0.1,
+          0.83,
           0.03,
-          0.56,
-          0.19
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low dark timber tea table polished to a soft satin sheen",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

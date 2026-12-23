@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_moonlit_rooftop_stiletto",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 804,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yor_moonlit_rooftop_stiletto",
     "characterId": "yor_forger",
@@ -21,35 +21,38 @@
       "intense_eyes",
       "castle"
     ],
-    "promptProse": "She kneels on one knee beside the weathered concrete parapet of a high rooftop, looking away across the distant skyline while her fingertips lightly balance a pair of slender steel needles. A dark metallic chimney vent, an iron access hatch, and coiled maintenance cable rest just behind her on the gravel membrane. Scattered windblown scraps of paper, tiny puddles catching moonlight, and rusted bolt heads clutter the rooftop ledge. On the left, stepped brick gables descend toward glowing city streets far below, while on the right, tall wireless spires and drifting silver clouds stretch across the deep night background. Crisp lunar backlighting contrasts with warm amber glow rising from the avenue as faint mist shifts over the parapet in a low-angle three-quarter wide shot.",
+    "promptProse": "She kneels gracefully on one knee beside a concrete rooftop parapet resting one forearm calmly along the cool edge, turned in poised profile gazing silently toward drifting nocturnal clouds and a distant gothic spire. Towering high overhead, pale moonlight pierces thin wispy clouds painting brilliant silver highlights across deep indigo sky. To the left, weathered parapet concrete catches crisp geometric shadows, balanced on the right by silhouetted city towers shimmering faintly with distant windows. Along the bottom foreground, textured stone coping anchors the quiet elevated perch cleanly. Cool lunar silver offsets deep charcoal midnight shadows in a dramatic vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "looking away",
-      "rooftop parapet",
-      "concrete ledge",
-      "slender steel needles",
-      "metal vent",
-      "iron access hatch",
-      "coiled cable",
-      "gravel roof",
-      "rainwater puddles",
-      "rusted bolts",
-      "windblown scraps",
-      "brick gables",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "rooftop",
+      "moonlit night",
+      "concrete parapet",
+      "full moon",
+      "wispy clouds",
+      "distant spire",
       "city skyline",
-      "glowing streets",
-      "wireless spires",
-      "silver clouds",
-      "lunar backlighting",
-      "moonlight rim",
-      "amber glow",
-      "night mist",
-      "cool blue palette",
-      "cinematic tension",
-      "low-angle wide shot",
-      "three-quarter view",
-      "depth of field",
-      "photo background"
+      "indigo sky",
+      "cool mist",
+      "kneeling",
+      "resting forearm",
+      "side profile",
+      "looking away",
+      "composed calm",
+      "cool silver moonlight",
+      "charcoal shadow",
+      "shallow depth of field",
+      "dramatic stillness",
+      "elevated view",
+      "candid angle",
+      "concrete texture",
+      "midnight breeze",
+      "poised grace",
+      "no text"
     ],
     "negativeTokens": [],
     "adult": false,
@@ -59,37 +62,55 @@
     "action": "单膝半跪在混凝土女儿墙旁，前臂轻搭墙沿，侧脸望向夜空中浮动的薄云与远方尖塔",
     "timeOfDay": "night",
     "lighting": "清冽银蓝的月光勾勒出人物与屋顶轮廓，下方街区透出微弱琥珀色灯晕",
-    "camera": "低角度侧后方四分之三宽幅构图，拉大城市天际线的空间张力",
+    "camera": "竖屏高空月夜抓拍，冷银月光与远方城市尖塔拉开纵深",
     "mood": "冷艳、凛冽、静待时机",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "iconic",
       "combat"
     ],
-    "animaCaption": "She kneels on one knee along a high concrete rooftop parapet, looking away over the city skyline while balancing slender steel needles in her fingers. A metal vent, an iron hatch, and coiled cable sit behind her on the gravel roof. Windblown scraps, shallow rainwater puddles, and rusted bolts clutter the ledge. Brick gables drop leftward toward glowing avenues, while wireless spires and silver clouds fill the right background. Sharp moonlight meets distant amber street glow in a low-angle three-quarter wide shot.",
+    "animaCaption": "She kneels composed along the edge of a quiet high-rise rooftop on a moonlit night, forearm poised lightly on the concrete wall while gazing sideways toward drifting clouds and a distant city spire. Bright silver moonlight breaks through wispy sky overhead above dark silhouetted rooftops. Weathered concrete parapets frame the left and lower margins cleanly. Crisp cool lunar light contrasts strongly against deep midnight shadows across the quiet rooftop in a poised vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.84,
-      0.66
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "Dark metallic chimney vent and coiled maintenance cable",
+        "caption": "luminous cloud-veiled full moon glowing high above distant spire",
         "bbox": [
-          0.46,
-          0.68,
-          0.84,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "Distant glowing city skyline and drifting silver clouds",
+        "caption": "cool concrete parapet wall casting sharp geometric lunar shadow",
         "bbox": [
-          0.1,
-          0.04,
-          0.5,
-          0.34
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "distant silhouetted city towers shimmering beneath midnight mist",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered rooftop concrete ledge resting silently under cool sky",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

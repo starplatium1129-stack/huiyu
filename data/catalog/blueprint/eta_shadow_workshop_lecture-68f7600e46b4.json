@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_workshop_lecture",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2824,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "eta_shadow_workshop_lecture",
     "characterId": "eta_shadow",
@@ -79,37 +79,37 @@
       {
         "caption": "wide dark green blackboard covered in white formulas",
         "bbox": [
-          0.04,
-          0.04,
-          0.68,
-          0.94
+          0.01,
+          0.03,
+          0.16,
+          0.97
         ]
       },
       {
         "caption": "tall wooden lecture stool beside board",
         "bbox": [
-          0.54,
-          0.24,
-          0.94,
-          0.52
+          0.58,
+          0.01,
+          0.97,
+          0.22
         ]
       },
       {
         "caption": "rows of empty sloping timber desks",
         "bbox": [
-          0.64,
-          0.54,
-          0.98,
-          0.96
+          0.58,
+          0.58,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "rolled blueprints and brass calipers on ledge",
+        "caption": "rolled blueprints on ledge",
         "bbox": [
-          0.54,
-          0.62,
-          0.72,
-          0.88
+          0.18,
+          0.58,
+          0.56,
+          0.99
         ]
       }
     ]

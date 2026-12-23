@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_slime_suit_whisper_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2471,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "beta_slime_suit_whisper_embrace",
     "characterId": "beta_shadow",
@@ -12,81 +12,91 @@
     "title": "贝塔 · 荧光石廊中的低语驻足",
     "category": "暗夜密语",
     "description": "点缀青绿荧光苔藓的幽深石廊里，她轻倚在微凉的拱形石柱旁，双手安静合拢在身前，目光微微仰向天花板垂落的微光晶簇。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "生长着荧光苔藓与晶簇的地下石砌走廊",
-    "action": "轻倚石廊拱柱双手合拢身前，目光微仰注视垂落晶光。",
+    "action": "轻倚石廊拱柱双手合拢身前，目光微仰注视垂落晶光",
     "timeOfDay": "night",
     "lighting": "岩壁青绿荧光与远端壁炬暖橙火光交错，石砖边缘泛出微湿反光",
-    "camera": "略低斜侧广角构图，拉长拱形石廊的纵深透视",
+    "camera": "竖构图微仰视，强调拱廊纵向石柱与荧光晶簇",
     "mood": "神秘、轻柔、带着悄然秘语的氛围",
-    "promptProse": "She leans softly against a cool carved stone pillar inside an underground corridor, folding her hands gently near her collarbone while looking up and to the side toward clusters of softly glowing crystal moss. A small open notebook tied with twine, a tarnished brass pocket lantern resting on a low step, and scattered mineral shards sit near the pillar base. Damp puddles mirror flickering moss light across uneven flagstones, tiny root tendrils thread through mortar cracks, and faint chalk arrow marks point down the passage. On the left ribbed stone arches carry clusters of pale blue-green crystals, while the shadowed vaulted hallway narrows toward a distant glowing brazier in the right background. Ethereal cyan luminescence contrasts with warm amber firelight far down the hall as drifting spores shimmer midair, framed from a low-angle three-quarter wide shot with depth of field.",
+    "promptProse": "Leaning her back gently against a damp carved stone archway pillar, she folds both hands calmly together in front of her waist and tilts her face slightly upward, her quiet gaze admiring soft glowing crystals overhead off-frame. High above her, vaulted subterranean limestone arches glitter delicately with clusters of hanging pale cyan luminous crystals. Along the left side, textured masonry blocks carry soft velvety patches of faintly glowing emerald cavern moss. Along the right side, a rough natural stalactite ridge catches faint silver-blue mineral reflections inside the cavern recess. Along the bottom, damp smooth flagstones mirror scattered cyan crystal sparkles; faint warm torchlight echoes cool bioluminescence under shallow depth of field.",
     "promptTokens": [
-      "leaning against pillar",
+      "1girl",
+      "solo",
+      "leaning",
+      "stone pillar",
+      "clasped hands",
       "looking up",
-      "off-camera gaze",
-      "underground corridor",
-      "carved stone pillar",
-      "crystal moss",
-      "open notebook",
-      "brass lantern",
-      "mineral shards",
-      "damp puddles",
-      "uneven flagstones",
-      "mortar cracks",
-      "chalk marks",
-      "ribbed stone arches",
-      "pale crystals",
-      "vaulted hallway",
-      "distant brazier",
-      "drifting spores",
-      "cyan luminescence",
-      "amber firelight",
-      "wet stone reflections",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "dark fantasy",
-      "atmospheric mist"
+      "head tilted",
+      "underground",
+      "stone corridor",
+      "glowing crystals",
+      "cyan light",
+      "cavern moss",
+      "limestone arch",
+      "wet flagstone",
+      "bioluminescence",
+      "night",
+      "cool blue",
+      "faint warm glow",
+      "slightly low angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "mysterious",
+      "detailed stone"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans against a carved stone pillar with folded hands, looking up toward glowing crystal moss. An open twine-tied notebook, a brass lantern, and mineral shards rest near the pillar base. Damp puddles mirror soft light across flagstones beside tiny roots and chalk arrow marks. Ribbed arches and pale crystals anchor the left, and the vaulted corridor narrows toward firelight rightward. Cyan luminescence meets distant amber firelight across wet flagstones in a low-angle three-quarter wide shot.",
+    "animaCaption": "Resting quietly against a damp stone corridor pillar, she clasps both hands softly in front of her waist. Her calm face tilts slightly upward as her gaze follows the faint glowing crystal light above the archway. Overhead, carved limestone vaults sparkle gently with clusters of luminous pale cyan crystals. Flanking her are moss-dusted stone blocks on the left and shimmering rock ridges on the right above wet flagstones below. Cool bioluminescent highlights mingle with faint distant warm reflections in a vertical frame with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.2,
       0.28,
-      0.88,
-      0.6
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "tarnished brass pocket lantern glowing on stone step",
+        "caption": "luminous pale cyan crystal cluster hanging from a limestone vault",
         "bbox": [
-          0.64,
-          0.1,
-          0.86,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "carved pillar wrapped in glowing crystal moss",
-        "bbox": [
-          0.1,
-          0.04,
-          0.72,
-          0.26
-        ]
-      },
-      {
-        "caption": "distant amber brazier illuminating vaulted stone hall",
+        "caption": "damp carved stone wall speckled with glowing emerald cavern moss",
         "bbox": [
           0.28,
-          0.72,
-          0.58,
-          0.92
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "rough subterranean limestone ridge gleaming with mineral veins",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "wet smooth stone flagstone mirroring faint blue crystal sparkles",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

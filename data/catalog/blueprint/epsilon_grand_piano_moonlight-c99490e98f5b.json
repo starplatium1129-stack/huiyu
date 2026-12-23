@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_grand_piano_moonlight",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2479,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "epsilon_grand_piano_moonlight",
     "characterId": "epsilon_shadow",
@@ -64,28 +64,28 @@
       {
         "caption": "open black concert grand piano with curved raised lid",
         "bbox": [
-          0.34,
-          0.42,
-          0.88,
-          0.92
+          0.28,
+          0.58,
+          0.62,
+          0.99
         ]
       },
       {
         "caption": "towering gothic stained-glass rose window pouring silver moonlight",
         "bbox": [
-          0.02,
-          0.14,
-          0.44,
-          0.62
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
         "caption": "polished ebony stage floor reflecting pale lunar shafts",
         "bbox": [
-          0.76,
-          0.04,
-          0.99,
-          0.98
+          0.64,
+          0.58,
+          0.97,
+          0.99
         ]
       }
     ]

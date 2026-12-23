@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "alya_student_council_room",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 774,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "端坐在皮质沙发上，一手轻托白瓷茶杯，低头专注翻阅桌面文件。",
-    "camera": "略高斜侧广角取景，自然浅景深",
+    "camera": "竖屏偏右中近景抓拍，柔光透过窗棂洒在文件与茶杯上",
     "category": "现代日常",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
@@ -20,38 +20,41 @@
     "mood": "端庄、清爽、专注",
     "negativeTokens": [],
     "outfitId": "seirei_uniform",
-    "promptProse": "She sits poised on a dark tufted leather sofa in a sunlit student council room, looking down attentively at a tabbed binder open beside her while holding a delicate white porcelain teacup. On the polished low table rest a matching teapot, a small saucer holding two wrapped biscuits, and a neat stack of stamped forms. A capped fountain pen, a stray paperclip tray, and a tiny wooden calendar cube cluster near the blotter corner. On the left, tall wooden bookshelves hold neatly aligned archive boxes, while sheer white curtains glow beside tall windows framing campus treetops on the right. Warm afternoon sunlight balances cool wood shadows as faint steam rises in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "She sits poised on a dark leather sofa with her gaze lowered attentively over a stack of crisp printed documents, one hand lifting a delicate white porcelain teacup above its saucer. Above her, ornate plaster ceiling moldings frame a warm glass chandelier catching soft afternoon sunlight. Along the left side, a tall mahogany bookcase rises with neatly aligned bound ledgers and brass archive labels. Across the lower floor, a patterned wool rug spreads beneath the low glass table and polished hardwood planks. Warm sunlit dust motes blend with cool mahogany shadows in a crisp vertical candid view with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "looking down",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "office",
+      "afternoon",
       "leather sofa",
       "porcelain teacup",
-      "rising steam",
-      "tabbed binder",
-      "polished table",
-      "porcelain teapot",
-      "wrapped biscuits",
-      "stamped forms",
-      "fountain pen",
-      "paperclip tray",
-      "wooden calendar",
-      "archive boxes",
-      "wooden bookshelves",
-      "tall windows",
-      "sheer curtains",
-      "campus treetops",
-      "afternoon sunlight",
-      "soft shadows",
-      "student council room",
+      "paper documents",
+      "glass coffee table",
+      "mahogany bookcase",
+      "bound ledgers",
+      "plaster ceiling",
+      "glass chandelier",
+      "wool rug",
+      "hardwood floor",
+      "sitting",
+      "looking down",
+      "reading",
+      "calm expression",
+      "sunlight",
+      "dust motes",
+      "warm interior",
+      "cool shadow",
+      "shallow depth of field",
+      "candid framing",
       "wood paneling",
-      "tidy office",
-      "calm atmosphere",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "photo background"
+      "refined room",
+      "no text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "student_council_room",
       "office",
@@ -63,39 +66,48 @@
     ],
     "timeOfDay": "午后阳光",
     "title": "学生会室午后的红茶文件",
-    "animaCaption": "She sits on a dark leather sofa, looking down at an open binder while holding a white porcelain teacup. A low polished table holds a teapot, wrapped biscuits, and stamped forms. A fountain pen, paperclip tray, and wooden calendar rest nearby. Tall bookshelves line the left wall, while sunlit windows with sheer curtains frame treetops on the right. Warm afternoon light meets soft shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She rests calmly on a tufted leather sofa inside a quiet student council office during the afternoon, reading paper files with a focused downward gaze. One hand lifts a white porcelain teacup steaming lightly above the glass table. Ornate ceiling plaster and a warm chandelier frame the top edge, while a tall mahogany bookcase lines the left wall. A patterned rug anchors the dark hardwood floor below. Balanced daylight meets soft interior shadows in a refined vertical composition with blurred background.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "polished low table with teapot and forms",
+        "caption": "ornate plaster ceiling molding with a warm glass chandelier",
         "bbox": [
-          0.58,
-          0.56,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "mahogany bookcase packed with neatly bound ledger volumes",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "low glass coffee table holding a white porcelain teacup",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.88
+          0.28
         ]
       },
       {
-        "caption": "tall bookshelf with archive boxes",
+        "caption": "patterned wool rug across dark polished hardwood planks",
         "bbox": [
-          0.1,
-          0.04,
-          0.68,
-          0.26
-        ]
-      },
-      {
-        "caption": "sunlit window with sheer curtains",
-        "bbox": [
-          0.1,
-          0.68,
-          0.56,
-          0.96
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

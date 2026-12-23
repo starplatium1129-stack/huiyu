@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_evening_corridor",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2924,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "archetto_arknights_evening_corridor",
     "characterId": "archetto_arknights",
     "outfitId": "glory_of_the_devout",
-    "title": "空弦 · 回廊里的慢步",
+    "title": "空弦 · 暮色回廊的邀约回眸",
     "category": "亲密时刻",
     "description": "回廊里只剩晚风。她回头向你伸手，笑着说庭院还亮着灯，可以陪她慢慢走完这一圈。",
-    "location": "修道院回廊",
-    "action": "回眸伸手，邀请同行",
+    "location": "傍晚余晖漫入的静谧修道院石柱回廊",
+    "action": "轻倚在温润石拱栏边，单手轻扶石柱借力，另一手柔和前伸，侧首微笑望向回廊深处暖光",
     "timeOfDay": "傍晚",
     "lighting": "回廊暖灯与暮色",
-    "camera": "中近景，人物神态与互动清晰",
+    "camera": "竖幅微低斜侧构图，浅景深虚化连续拱券与庭院剪影，琥珀暮光与冷蓝石影相映",
     "mood": "亲密",
     "sceneTags": [
       "looking back",
@@ -27,29 +27,91 @@
       "dusk",
       "medium close-up"
     ],
-    "promptProse": "In a quiet, atmospheric monastery corridor at dusk, Archetto turns to look back, extending a welcoming hand toward the viewer with a gentle, inviting smile. Warm, antique-style lamps mounted on the stone walls cast a soft, golden glow that contrasts beautifully with the cool, deep purple tones of the twilight sky visible through the side arches, emphasizing an intimate, peaceful walk.",
-    "animaCaption": "Mid-stride along the stone monastery corridor at dusk, she looks back and extends an inviting hand toward the viewer with a gentle smile. Warm golden wall lamps meet cool twilight beyond the arches.",
+    "promptProse": "She leans gently sideways against a sun-warmed stone archway pillar, steadying one palm against the rough limestone edge while extending her other hand calmly forward into the corridor glow with an inviting sideways smile. Overhead, rhythmic vaulted monastery cloister ribs trap mellow golden twilight seeping smoothly down into quiet stone shade. Carved pale limestone columns repeat softly along the far left and right edges, rimmed narrowly by warm sunset light. Across the bottom border, worn smooth flagstone tiles dusted lightly with pale courtyard leaves anchor the shaded walkway. Warm honeyed dusk light contrasts calmly against cool slate-blue stone shadows in vertical candid framing with shallow depth of field.",
+    "animaCaption": "She leans softly beside a warm limestone cloister arch, bracing one palm gently on the stone pillar and extending her other hand calmly forward with a warm inviting smile directed off-frame. Overhead, sequential vaulted cloister arches catch soft sunset amber glow. Weathered stone columns flank the left and right margins smoothly. Worn pale flagstones scattered with dried leaves anchor the lower walkway. Golden dusk rays balance cool blue shaded recesses in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "walking",
-      "looking back",
-      "reaching toward viewer",
-      "outstretched hand",
-      "gentle smile",
-      "monastery corridor",
-      "stone arches",
-      "wall lamp",
-      "warm lighting",
-      "twilight",
-      "medium close-up",
-      "eye level"
+      "1girl",
+      "solo",
+      "leaning",
+      "stone archway",
+      "extended hand",
+      "warm smile",
+      "looking away",
+      "monastery cloister",
+      "vaulted corridor",
+      "sunset glow",
+      "limestone columns",
+      "worn flagstones",
+      "fallen leaves",
+      "amber twilight",
+      "cool blue shadows",
+      "peaceful evening",
+      "inviting mood",
+      "architectural rhythm",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "detailed masonry",
+      "gentle warmth",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet corridor",
+      "serene atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "vaulted stone cloister archway",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "weathered pale limestone column",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "sun-rimmed stone corridor pillar",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "worn pale flagstone tile",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

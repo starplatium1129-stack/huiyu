@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_clubroom_sunset_manuscript_struggle",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2599,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "komari_clubroom_sunset_manuscript_struggle",
     "title": "小鞠知花 · 百叶窗黄昏的原稿苦战",
@@ -15,79 +15,90 @@
     "action": "趴在散乱稿纸的木桌前手握铅笔轻抵额角，目光低垂注视草稿。",
     "timeOfDay": "黄昏",
     "lighting": "斜射的琥珀色落日穿过百叶窗木片，在桌面与墙面切出鲜明光栅",
-    "camera": "略高斜侧广角构图，舒展呈现旧书架、百叶窗与堆满稿纸的长桌",
+    "camera": "略高斜侧竖屏构图，纵深呈现百叶窗、旧书架与堆满稿纸的长桌。",
     "mood": "怀旧、焦急又带着温暖的创作沉浸感",
-    "promptProse": "She leans her elbows heavily onto a long wooden clubroom table littered with loose manuscript sheets, holding a stubby wooden pencil while rubbing her temple and looking down at crossed-out paragraphs. An open pocket thesaurus, a half-empty paper tea cup, and a rubber eraser dusted with gray shavings rest right beside her forearm. Paperclips spill near a stacked binder, crinkled draft pages curl off the table edge, and dusty chalk traces cling faintly to the far board. On the left dark oak bookcases sag beneath yellowed paperbacks and stacked club anthologies, while tall wooden window blinds cast warm horizontal sunset stripes across the right background. Deep amber sunset beams contrast with cool shadowed bookshelves as dust motes drift slowly across the light bands, framed in a slightly elevated three-quarter wide shot with depth of field.",
+    "promptProse": "She rests slumped across the cluttered wooden desk, pressing a wooden pencil lightly against her temple while staring downward at unfinished draft pages. Across the upper frame, slatted venetian blinds filter bright amber sunset beams into neat diagonal stripes along the wall. Along the middle right side, a retro metal shelving unit rises crammed with faded literary journals and cardboard archives. Beneath her elbow on the lower right, a chipped ceramic mug holds sharpened pencils beside scattered erasers above a scuffed tabletop strewn with lined sheets. Late golden afternoon light cuts across cool slate room shadows in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "leaning on table",
+      "clubroom",
+      "sunset",
+      "golden hour",
+      "venetian blinds",
+      "light stripes",
+      "wooden desk",
+      "leaning forward",
+      "holding pencil",
       "looking down",
-      "off-camera gaze",
-      "literature clubroom",
-      "wooden table",
-      "manuscript sheets",
-      "wooden pencil",
-      "pocket thesaurus",
-      "paper tea cup",
-      "eraser shavings",
-      "paperclips",
-      "stacked binder",
-      "curled paper",
-      "chalkboard",
-      "oak bookcases",
-      "yellowed paperbacks",
-      "club anthologies",
-      "wooden blinds",
-      "sunset stripes",
-      "dust motes",
-      "amber sunset",
+      "focused",
+      "manuscripts",
+      "scattered papers",
+      "bookshelf",
+      "literary journals",
+      "pencil cup",
+      "ceramic mug",
+      "nostalgic",
+      "warm sunlight",
       "cool shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "nostalgic room"
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "afternoon",
+      "dust motes"
     ],
-    "animaCaption": "She leans over a wooden clubroom table covered in draft pages, looking down while holding a pencil. A pocket thesaurus, a paper tea cup, and a shavings-dusted eraser rest beside her forearm. Spilled paperclips, curled manuscript corners, and a dusty chalkboard mark the quiet room. Yellowed bookcases sag on the left, while wooden window blinds stripe the right in sunset. Amber sunset light contrasts with cool book shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans over a crowded wooden desk in a vintage clubroom, resting a pencil at her temple while looking down at her draft sheets. Overhead, wooden venetian blinds cast striped sunset light across the wall. To the right, metal shelves hold literary journals above a ceramic pencil mug on the scuffed tabletop. Warm sunset gold meets cool corner shadows in a slightly elevated vertical candid frame with shallow depth of field. Faint dust motes float quietly within the slanted afternoon beams, giving the workspace a lived-in calm.",
     "characterId": "komari_chika",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "tall wooden window blinds casting golden sunset stripes",
+        "caption": "wooden venetian blinds striped with golden sunset beams",
         "bbox": [
-          0.09,
-          0.68,
-          0.68,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "dark oak bookcase packed with yellowed paperbacks",
+        "caption": "retro metal shelving unit crammed with literary journals",
         "bbox": [
-          0.1,
-          0.02,
+          0.21,
           0.72,
-          0.26
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "scattered manuscript drafts and paper cup on table",
+        "caption": "ceramic mug holding sharpened wooden pencils on desk",
         "bbox": [
-          0.56,
-          0.54,
-          0.84,
-          0.88
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "scuffed wooden tabletop strewn with lined draft sheets",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

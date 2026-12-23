@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_r18_cat_costume_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1265,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "安静地跪坐在铺着厚实软垫的休息室角落，一手轻扶垫面保持平衡，微微偏头望向身旁滚落的小闹钟与窗外夜色。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "微斜侧低角度构图，借由一排储物柜与软垫线条突出空间的安静私密。",
+    "camera": "微斜侧低角度竖屏构图，借由一排储物柜与软垫线条突出空间的安静私密。",
     "category": "深层欢愉",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -35,39 +35,40 @@
       "black thighhighs"
     ],
     "outfitId": "cat_costume",
-    "promptProse": "She kneels shyly on a thick padded gym mat resting atop the muted carpet of a quiet locker lounge late at night, resting one hand against the cushioned corner while glancing off-camera toward the cool moonlight filtering through high frosted glass. Nearby on the low wooden bench sit a digital desk clock, a chilled plastic sports bottle, and a neat coiled jump rope. after-hours clutter grounds the room, including faint chalk specks along the mat seam, minor scuffs near the steel bench legs, a discarded paper label, and dust motes lingering in the moonbeam. Left, pale blue shadows sweep across rows of closed vents, right, a warm wall lamp emits an amber glow, and behind, dark recessed doorways settle into silence. Cool moonlight contrasts with sparse warm fixture light, in a candid low angled perspective.",
+    "promptProse": "She kneels calmly across the thick cushioned mat in the dim lounge corner, steadying herself with one palm pressed flat while turning her face toward a small alarm clock beside the night window. Across the upper frame, muted metal lockers line the silent wall beneath narrow ceiling vents in cool shadow. Near the lower left edge, the compact round analog alarm clock rests slightly tilted on the matte vinyl cushion. Toward the lower right side, moonlight falls faintly across the sill beneath a rectangular pane framing the dark sky outside. Cool silver moonlight blends against soft dark ambient tones in a slightly low vertical candid framing with gentle shallow depth of field.",
     "promptTokens": [
-      "locker lounge",
-      "night",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "thick gym mat",
-      "kneeling pose",
-      "off-camera gaze",
-      "looking at window",
-      "hand on cushion",
-      "digital desk clock",
-      "sports bottle",
-      "jump rope",
-      "wooden bench",
-      "high frosted window",
-      "moonlight beam",
-      "small amber lamp",
-      "metal vents",
-      "scuff marks",
-      "chalk specks",
-      "dust motes",
-      "dark doorway",
-      "cool blue shadows",
-      "sparse warm glow",
-      "shy calm",
-      "after-hours silence",
-      "candid low angle",
-      "angled framing",
-      "natural clutter",
-      "intimate space",
-      "muted tones"
+      "lounge",
+      "night",
+      "padded mat",
+      "kneeling",
+      "palm on floor",
+      "looking away",
+      "quiet",
+      "metal lockers",
+      "ceiling vent",
+      "alarm clock",
+      "moonlight",
+      "dark window",
+      "night sky",
+      "vinyl mat",
+      "dim lighting",
+      "cool shadows",
+      "silver light",
+      "solitude",
+      "calm",
+      "low angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "minimal",
+      "stillness"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_room",
@@ -86,40 +87,40 @@
     ],
     "timeOfDay": "深夜",
     "title": "古手川唯 · 休息室软垫上的深夜静坐",
-    "animaCaption": "She kneels on a thick padded gym mat in a quiet locker lounge at night, one hand steadying on the cushion while gazing off-camera toward cool moonlight from high frosted glass. A digital clock, sports bottle, and coiled jump rope sit nearby. Faint chalk specks, scuffed bench legs, and drifting dust ground the room. Closed vents sit in shadow on the left, a small amber lamp glows on the right, and dark doorways recede behind her. Moonlight meets warm wall light in a candid angled shot.",
+    "animaCaption": "She kneels quietly on a thick cushioned mat inside a dim lounge at night, steadying one palm against the surface while looking sideways toward a small alarm clock. Overhead, muted metal lockers stretch across the shadowy wall. Below, the round analog clock sits beside faint moonlight creeping across the mat edge. Cool night light balances muted indoor tones in a low vertical candid perspective with shallow depth of field. Minimalist lines across the lockers and thick vinyl mat heighten the hush of the late-night lounge.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.9,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "digital desk clock and chilled sports bottle on low bench",
+        "caption": "tall row of muted metal lockers beneath ceiling vent",
         "bbox": [
-          0.58,
-          0.68,
-          0.84,
-          0.9
-        ]
-      },
-      {
-        "caption": "high frosted window pouring pale moonlight beam into lounge",
-        "bbox": [
-          0.09,
+          0.01,
           0.04,
-          0.44,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "neat coiled jump rope resting beside thick padded mat edge",
+        "caption": "compact round analog alarm clock resting on mat",
         "bbox": [
-          0.74,
-          0.08,
-          0.92,
-          0.3
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "high rectangular glass window showing dark night sky",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

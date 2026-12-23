@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_maid_table_cat_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1097,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "cheshire_r18_maid_table_cat_doggystyle_thrust",
     "title": "皇家茶室红木桌旁的午后",
@@ -93,7 +93,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "gilded tiered pastry stand and porcelain teapot",
+        "caption": "gilded tiered pastry stand",
         "bbox": [
           0.46,
           0.1,

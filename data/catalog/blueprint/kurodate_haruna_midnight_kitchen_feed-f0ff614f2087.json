@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_midnight_kitchen_feed",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2121,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kurodate_haruna_midnight_kitchen_feed",
     "characterId": "kurodate_haruna",
@@ -60,30 +60,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "a steaming ceramic bowl and copper saucepan on white marble",
+        "caption": "a steaming ceramic bowl",
         "bbox": [
-          0.58,
-          0.42,
-          0.88,
-          0.76
+          0.57,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "dark oak minimalist kitchen cabinets along the left wall",
         "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.24
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
         "caption": "tall frameless night windows glowing with city lights",
         "bbox": [
-          0.06,
-          0.68,
-          0.58,
-          0.98
+          0.16,
+          0.66,
+          0.55,
+          0.99
         ]
       }
     ]

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_01",
-  "revision": 15,
+  "revision": 17,
   "sortOrder": 1553,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:26:10.837824800+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_01",
-    "title": "宝多六花 · 旧电器店二楼长开衫主控跨坐",
+    "title": "旧电器店二楼午后小憩",
     "category": "主控骑乘",
     "characterId": "takarada_rikka",
     "description": "蝉鸣阵阵的夏天。六花只穿着标志性的米色长开衫，下身完全真空。那双引爆全网的肉感微胖大腿跨坐在你的腰间，黑色长发下的蓝色瞳孔带着慵懒又宠溺的气息，双手环住你的脖子主动沉下身段——「裕太……一直盯着我的大腿看……真拿你没办法……」",
-    "location": "旧货店Junk Shop二楼·闷热午后",
-    "action": "跨坐腰间长开衫半敞露肉腿，双臂环颈慵懒起伏，耳钉微闪吐气如兰",
+    "location": "闷热午后光影斑驳的旧电器店二楼起居角",
+    "action": "放松坐在老旧布艺矮沙发上，双臂轻松交叠搭在软垫靠背，侧首微仰望向百叶窗缝隙透出的日光。",
     "timeOfDay": "afternoon",
     "lighting": "warm_cinematic_lighting",
-    "camera": "low angle, pov, cowboy shot",
+    "camera": "竖屏略低斜侧抓拍，百叶窗条纹光影铺满室内，暖黄与冷灰对比，浅景深。",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
@@ -29,25 +29,41 @@
       "thick_thighs",
       "plump_thighs"
     ],
-    "promptProse": "In the warm upstairs room of the junk shop on a hushed summer afternoon, Rikka wears nothing beneath her unbuttoned oversized beige knit cardigan as she straddles her partner's lap. Looping both arms lazily around his neck while sinking her plush thighs down in cowgirl position, she gazes fondly into his eyes with flushed cheeks and parted lips under slanting afternoon sunlight.",
+    "promptProse": "She sits relaxed into a worn fabric loveseat inside a humid second-floor corner room, crossing her forearms comfortably atop the padded backrest while tilting her head slightly upward toward bright daylight strips slipping past tilted blinds. High above, dusty cream aluminum window blinds cast sharp alternating bands of warm afternoon sunlight across pale wallpaper. Along the lower left corner, textured muted gray sofa fabric gathers warm sunlit stripes beside a worn armrest seam. At the lower right margin, a low faux-wood laminate table holds an empty glass tumbler beside a small remote control. Warm hazy afternoon sunbeams offset cool shadowed indoor gray in a vertical candid angle with nostalgic shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "hetero",
-      "pov",
-      "straddling",
-      "arms around neck",
-      "blush",
-      "parted lips",
-      "thick thighs",
-      "indoors",
-      "sunlight",
-      "afternoon",
-      "from below",
-      "cowboy shot"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "shallow depth of field",
+      "upstairs lounge",
+      "fabric sofa",
+      "aluminum blinds",
+      "striped sunlight",
+      "humid afternoon",
+      "pale wallpaper",
+      "laminate table",
+      "glass tumbler",
+      "remote control",
+      "worn upholstery",
+      "relaxed seating",
+      "folded arms",
+      "tilted head",
+      "candid framing",
+      "warm yellow",
+      "cool gray",
+      "nostalgic room",
+      "soft bokeh",
+      "lived in charm",
+      "summer heat",
+      "quiet break",
+      "dusty light",
+      "retro shop",
+      "casual stillness",
+      "everyday mood",
+      "soft stripes"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,6 +87,41 @@
       "special_nsfw"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Straddling her partner's lap upstairs in the sunlit afternoon room wearing only an open beige knit cardigan with nothing underneath, Rikka loops her arms around his neck and sinks down with an affectionate blush. Warm afternoon sunlight lights her bare curves and plush thighs."
+    "animaCaption": "Lounging lazily across an old cloth sofa, she folds both arms along the backrest while tilting slightly toward slatted afternoon sunlight. Dusty aluminum window blinds above slice bright summer daylight into crisp golden strips. Worn gray upholstery gathers glowing linear sunlight bands along the lower left edge. A clear glass cup rests silently beside a plastic remote on the right table. Hazy warm golden beams contrast naturally with cool quiet room shadows in a vertical frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "dusty pale aluminum window blinds casting sharp golden sunlight stripes",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "worn gray fabric sofa armrest glowing beneath warm sunbeam bars",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low laminate table holding clear glass cup beside plastic remote",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_eva09_ruins",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1013,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "立于钢铁残骸之上，神情清冷孤傲",
-    "camera": "dramatic low-angle three-quarter wide shot looking up at rusted steel perch across vast crimson wasteland and distant cross",
+    "action": "她安静坐在倾斜的生锈钢梁表面，双手自然撑在身侧粗糙铁板上，微垂眼帘望向远处被夕阳染成赤红的破碎都市天际线。",
+    "camera": "宽幅横向抓拍构图，人物居于画面右侧，左侧延展坍塌的混凝土断壁与昏黄残阳，浅景深将远方烟尘柔和虚化。",
     "category": "科幻机甲",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -16,30 +16,45 @@
     "description": "近第三次冲击后的荒凉大地上，赤红色的结晶地貌向地平线无尽延伸。黑丽身着紧身哑光黑战斗服，站在锈蚀的钢铁骨架之上，红色眼眸茫然地环视着这片死寂的世界——「命令是什么？我必须驾驶九号机吗？除了命令之外……真正的我，又该去往何方？」",
     "id": "ayanami_rei_eva09_ruins",
     "lighting": "近第三次冲击荒原壮烈血色残阳与赤红大地反光",
-    "location": "近第三次冲击后废墟荒野",
+    "location": "黄昏时分的钢铁残骸荒野高地",
     "mood": "末世苍凉",
     "negativeTokens": [],
     "outfitId": "black_plugsuit_q",
-    "promptProse": "Captured from a dramatic low-angle three-quarter wide perspective looking up at her perched on rusted girders, Rei stands in her black plugsuit overlooking the desolate red wasteland and distant cross as radiant sunset beams rim her windblown hair.",
+    "promptProse": "She sits composedly on the slanted edge of a weathered steel girder, bracing both palms against the riveted iron surface while her quiet gaze drifts sideways across the rust-colored horizon. Shattered concrete slabs and twisted rebar jut from compacted red earth along the foreground slope where dry wind carries thin plumes of ash. In the middle distance, broken highway overpasses sag toward a shallow basin stained deep crimson by the sinking sun. Farther back, skeletal towers dissolve into low ochre dust haze beneath heavy bruised clouds. Warm copper sunset rays contrast with cold slate shadows in the girder crevices, captured in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "black plugsuit",
-      "standing on red wasteland",
-      "ruined horizon",
-      "giant cross in distance",
-      "sunset sky",
-      "radiant sunset glow",
-      "golden hour",
-      "warm sunlight",
+      "1girl",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "seated",
+      "hands on metal",
+      "looking away",
+      "calm expression",
+      "side gaze",
+      "rusted girder",
+      "steel wreckage",
+      "cracked concrete",
       "red earth",
-      "volumetric sunbeams",
-      "windblown hair",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "collapsed overpass",
+      "wasteland ruins",
+      "dust haze",
+      "dusk sky",
+      "dramatic clouds",
+      "sunset",
+      "warm orange light",
+      "cool slate shadows",
+      "high contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "gritty texture",
+      "weathered metal",
+      "atmospheric perspective",
+      "natural grain"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wasteland",
       "red_earth",
@@ -56,7 +71,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "黄昏",
-    "title": "绫波丽 · 漆黑作战服与赤红大地",
-    "animaCaption": "Captured from a dramatic low-angle three-quarter wide perspective atop rusted ruin beams, golden-crimson sunset rays cut across the red wasteland around Rei’s black plugsuit and quiet gaze."
+    "title": "绫波丽 · 暮色废墟与赤红大地",
+    "animaCaption": "A candid wide horizontal shot shows her seated calmly atop a tilted rusted steel beam, palms steadied on the cold metal as she looks sideways across a desolate crimson wasteland. Fractured concrete blocks, loose gravel, and bent iron rods cover the dusty ground stretching away from her perch. Collapsed viaducts and ruined skyline silhouettes sit beneath a smoky dusk sky tinged deep rust and muted violet. Warm low-angle sunset light scrapes across the metal edges against cool charcoal shadows, finished with natural depth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "jagged slab of shattered concrete protruding from dusty red ground",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "collapsed highway bridge span resting across dry rubble mounds",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "dense band of bruised dusk clouds glowing along the lower rim",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

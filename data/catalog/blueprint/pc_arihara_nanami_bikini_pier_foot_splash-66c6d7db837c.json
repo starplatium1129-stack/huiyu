@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_bikini_pier_foot_splash",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19021,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_arihara_nanami_bikini_pier_foot_splash",
     "characterId": "arihara_nanami",
@@ -84,28 +84,28 @@
       {
         "caption": "weathered stone breakwater steps descending into sea",
         "bbox": [
-          0.46,
-          0.04,
-          0.96,
-          0.72
+          0.52,
+          0.01,
+          0.84,
+          0.28
         ]
       },
       {
         "caption": "glittering white water splashes on turquoise surface",
         "bbox": [
-          0.64,
-          0.28,
-          0.98,
-          0.94
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "distant sailboats across bright morning bay",
         "bbox": [
-          0.06,
-          0.44,
-          0.4,
-          0.98
+          0.18,
+          0.66,
+          0.5,
+          0.99
         ]
       }
     ]

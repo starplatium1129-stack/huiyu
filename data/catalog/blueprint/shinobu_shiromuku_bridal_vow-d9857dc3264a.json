@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_shiromuku_bridal_vow",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 1453,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "action": "端正跪坐在神前光滑的榻榻米席上，双手轻轻十指相扣置于膝前，垂眸安静微笑祈福",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "微仰角三分之二侧面宽幅构图，展现庄重典雅的木殿纵深",
+    "camera": "平视正斜侧竖屏抓拍，右侧祭坛神镜与晨光柱影纵向拉开",
     "category": "圣洁花嫁",
     "characterId": "kochou_shinobu",
     "compositionIntent": "group",
@@ -26,38 +26,40 @@
     "mood": "圣洁、温柔、蕴含圆满祝愿与淡淡感怀的上午",
     "negativeTokens": [],
     "outfitId": "sfw_white_shiromuku",
-    "promptProse": "She kneels gracefully on pale woven tatami inside a sunlit traditional shrine sanctuary, fingers softly clasped together near her lap while she looks down in tranquil solemn devotion. Placed directly before her sit a ceremonial cypress offering table draped with folded white paper zigzags, twin ceramic sake flasks glistening quietly, and a wooden tray holding fresh evergreen sprigs. Quiet ceremonial details include polished cedar floor trims catching soft glare, brass nail covers gleaming softly along red columns, and faint dust motes floating near her feet. On the left, open lattice doors reveal sunlit green maple branches swaying in calm air, while on the right warm hanging lanterns illuminate gilded sanctuary screens behind blurred seated guests. Golden morning light balances cool interior cedar shadows as hanging white paper streamers stir delicately, framed in a slightly low three-quarter candid wide shot with serene depth of field.",
+    "promptProse": "She kneels with tranquil grace upon immaculate woven tatami inside the wooden shrine hall, lacing her fingers delicately before her while her lowered serene smile rests softly off-camera. High above span lofty unpainted cedar ceiling rafters crossed gently by diagonal shafts of crisp golden morning sunlight. Flanking both left and right sides stand massive smooth cypress pillars draped subtly with white braided paper zigzags. Beneath her stretch clean gold-bordered tatami mats catching broad soft pools of bright sacred dawn illumination. Radiant golden sunrise shafts contrast serenely with cool deep timber shade in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "shrine sanctuary",
-      "morning",
+      "1girl",
+      "solo",
       "kneeling",
+      "folded fingers",
+      "serene smile",
       "looking down",
-      "clasped hands",
-      "tatami mat",
-      "offering table",
-      "cypress wood",
-      "paper zigzags",
-      "ceramic flasks",
-      "evergreen sprigs",
-      "cedar pillars",
-      "brass studs",
-      "lattice doors",
-      "maple branches",
-      "hanging lanterns",
-      "gilded screens",
-      "distant guests",
-      "dust motes",
-      "golden sunlight",
-      "warm glow",
-      "cool timber shadows",
-      "ceremonial calm",
-      "slightly low angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "quiet prayer",
+      "shinto shrine",
+      "wooden sanctuary",
+      "cedar rafters",
+      "sunlight shafts",
+      "golden morning rays",
+      "cypress pillars",
+      "white paper zigzags",
+      "tatami mats",
+      "gold border",
+      "sacred stillness",
+      "cool wood shadow",
+      "bright sunrise",
+      "traditional japan",
+      "peaceful mood",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural daylight",
+      "clean architecture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "shiromuku",
@@ -71,6 +73,50 @@
     ],
     "timeOfDay": "婚礼上午",
     "title": "蝴蝶忍 · 圣洁花嫁之誓",
-    "animaCaption": "She kneels serenely on woven tatami inside a wooden shrine hall, fingers softly clasped as she looks down with quiet grace. A cypress offering table, twin ceramic flasks, and fresh evergreen sprigs sit cleanly ahead. Polished cedar trims, brass post studs, and floating dust motes add crisp texture. Open doors reveal bright maple leaves on the left while warm lanterns glow near gilded screens and blurred seated guests on the right. Golden morning light contrasts cool timber shade in a slightly low candid wide shot."
+    "animaCaption": "Kneeling gracefully on immaculate tatami inside an ancient wooden shrine hall, she laces her fingers softly while offering a serene downward smile in quiet prayer. Unpainted cedar rafters catch diagonal shafts of bright golden morning sunlight high overhead. Tall cypress pillars draped with white paper streamers frame both sides above clean woven shrine flooring. Sacred sunlit warmth balances hushed shadowed timber inside a poised vertical candid framing using shallow depth of field across the natural vertical frame.",
+    "mossCharacterBox": [
+      0.28,
+      0.18,
+      0.92,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "lofty unpainted cedar rafters pierced by diagonal golden morning sunbeams",
+        "bbox": [
+          0.01,
+          0.03,
+          0.26,
+          0.97
+        ]
+      },
+      {
+        "caption": "a massive cypress shrine pillar draped with crisp white paper streamers",
+        "bbox": [
+          0.28,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "a polished brass altar mirror reflecting soft radiant morning light",
+        "bbox": [
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "clean gold-bordered tatami mats bathed in quiet sacred morning light",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
+        ]
+      }
+    ]
   }
 }

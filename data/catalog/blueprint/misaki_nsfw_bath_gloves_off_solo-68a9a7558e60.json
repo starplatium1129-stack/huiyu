@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_bath_gloves_off_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 411,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚于飘满玫瑰花瓣的泡沫浴缸中，单手轻托下颌，星光眸影含笑凝望浮在水面的烛火",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "wide luxurious bathhouse framing centered on the sculpted porcelain tub, drifting steam, and flickering rose-scented candles",
+    "camera": "竖屏略高俯拍抓拍，柔和烛光与玫瑰泡沫营造典雅夜色",
     "category": "单人成人",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -28,39 +28,41 @@
     ],
     "nsfwProse": "",
     "outfitId": "sensual_lace_lingerie",
-    "promptProse": "She reclines luxuriously inside a deep sculpted porcelain soaking tub brimming with billowy white foam and drifting crimson rose petals. One hand rests delicately along the curved ceramic rim while her other fingertips trail slowly across fragrant floating blossoms near her chin. Her graceful teasing smile softens in the dim glow as her sparkling eyes linger upon small golden votive candles flickering along the marble ledge. Soft curls of warm fragrant steam spiral upward toward arched brass fixtures, fogged wall mirrors, and potted trailing ivy silhouetted in low nightlight. The expansive horizontal composition marries lavish floral tranquility with golden candlelight reflections and hushed midnight indulgence.",
+    "promptProse": "She reclines gracefully inside the sculpted porcelain tub piled with airy bubbles and drifting rose petals, cradling her chin softly with one hand while gazing warmly toward tiny flickering candles floating across the surface. Overhead, arched cream marble walls rise beneath a softly glowing frosted sconce veiled in curling translucent steam. Rich shadows hush the surrounding brass fixtures and tall ceramic vessels resting quietly near the tub corner. Beneath her folded wrist, glowing candlelight dances delicately across pearl-white foam and crimson petals lapping gently against the smooth porcelain rim. Warm honeyed candle glow balances cool pearl marble shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "luxury bathroom",
-      "porcelain bathtub",
-      "reclining",
-      "foam bubbles",
+      "vertical composition",
+      "bathroom",
+      "bathtub",
+      "night",
+      "bubble bath",
       "rose petals",
-      "hand on tub rim",
-      "playful smile",
-      "looking at candle",
-      "votive candles",
-      "marble ledge",
-      "rising steam",
-      "brass faucet",
-      "bath salts jar",
-      "fogged mirror",
-      "trailing ivy",
-      "warm candlelight",
-      "golden reflections",
-      "velvety shadows",
-      "wide shot",
-      "tub level",
-      "opulent calm",
-      "floral bath",
-      "intimate serenity",
-      "soft bokeh",
-      "atmospheric mist",
-      "midnight luxury",
-      "rich textures"
+      "reclining",
+      "chin on hand",
+      "gentle smile",
+      "looking away",
+      "floating candles",
+      "candlelight",
+      "porcelain tub",
+      "cream marble",
+      "arched wall",
+      "wall sconce",
+      "steam",
+      "mist",
+      "foam",
+      "crimson petals",
+      "brass fixtures",
+      "warm amber glow",
+      "cool marble shadow",
+      "serene",
+      "luxurious",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathtub",
@@ -74,40 +76,40 @@
     "timeOfDay": "深夜",
     "title": "食蜂操祈 · 玫瑰泡沫的浴缸夜色",
     "nsfwTokens": [],
-    "animaCaption": "She lounges leisurely back inside an ornate clawfoot tub overflowing with fluffy bubbles and scattered deep-red rose petals. Resting one slender hand smoothly along the porcelain rim, she watches flickering golden tea candles dancing along the wet marble shelf. Her playful poised smile softens beneath delicate wisps of rising bath steam catching warm honey candlelight. Vintage brass faucets, crystal bath salts jars, and misted arched mirrors recede gently into velvety twilight shadows behind her. Framed widely at tub level, the serene evening bath radiates opulent charm, luminous water shimmer, and quiet solitude.",
+    "animaCaption": "She leans calmly back inside a porcelain bathtub filled with soft bubbles and scattered crimson petals, resting her chin lightly while watching floating candle flames glow softly ahead. Cream marble arches fade gently into rising vapor above. Flickering candlelight glistens cleanly across foamy water and curved porcelain edges below. Elegant warm contrast frames this serene vertical evening scene. Warm honeyed candle glow contrasts cool pearl marble shadows across the misty bath chamber in a vertical candid framing with shallow depth of field.",
     "adultArtistHint": "@hiten (hitenkei)",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "deep sculpted porcelain soaking tub filled with fluffy bubbles and rose petals",
+        "caption": "arched cream marble wall veiled in rising bath steam",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.96,
-          0.92
-        ]
-      },
-      {
-        "caption": "cluster of warm glowing golden votive candles along the wet marble ledge",
-        "bbox": [
-          0.36,
-          0.72,
-          0.6,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "vintage curved brass faucet gleaming through pale curling bath steam",
+        "caption": "pearl-white foam dotted with glowing floating candle cups",
         "bbox": [
-          0.24,
-          0.08,
-          0.56,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "scattered crimson rose petals against smooth porcelain rim",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

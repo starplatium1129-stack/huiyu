@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_r18_b7_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1634,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kuonji_alice_r18_b7_02",
     "title": "久远寺有珠 · 雪夜古堡铸铁浴缸",
@@ -12,10 +12,10 @@
     "characterId": "kuonji_alice",
     "description": "暴风雪呼啸的深夜古堡顶楼浴室内，她安静倚靠在复古铸铁爪足浴缸沿，微阖眼眸听着窗外雪落声与温暖水汽。",
     "location": "暴风雪深夜古堡顶楼复古浴室",
-    "action": "安静靠坐在复古铸铁浴缸内壁，低头凝望温热水面与上升白雾",
+    "action": "安静靠坐在复古铸铁浴缸内壁，低头凝望温热水面与上升白雾。",
     "timeOfDay": "night",
     "lighting": "昏黄黄铜壁灯与窗外冷冽雪夜蓝光交错，氛围典雅幽静",
-    "camera": "略高斜侧广角，突显古典浴缸与雪窗对比",
+    "camera": "略高斜侧竖屏构图，突显古典浴缸与雪窗对比。",
     "mood": "冷艳静谧",
     "sceneTags": [
       "wet",
@@ -30,37 +30,41 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "She leans calmly against the curved rim of an antique claw-foot cast-iron bathtub atop a gothic manor during a snowy midnight, looking down peacefully at faint steam swirling above the warm still water. On a dark mahogany stool beside the tub sit a brass candle holder with a steady flame, a neatly folded linen cloth, and a fluted glass bottle of amber bath oil. Timeless moody details include frosted fern patterns creeping across mullioned glass panes, tiny condensation beads on dark wainscot panels, and soft glowing droplets clinging near the antique faucet. Dark stone fireplace moldings anchor the left wall, while swirling white snowflakes sweep past deep sapphire night windows across the right background. Warm amber candlelight contrasts delicately against icy blue blizzard light as delicate vapor rises smoothly, framed in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "promptProse": "She leans serenely back against the cool porcelain slope of the antique tub, lowering her quiet eyes toward curling steam rising gently from warm rippling water. High above the quiet attic bathhouse, a tall arched stone window reveals swirling blizzard snow drifting past pale slate clouds outside. Down along the lower left edge, gentle water ripples catch faint amber glimmers beneath pale transparent puffs of floating mist. Along the lower right rim, the smooth curved enamel lip of the clawfoot tub contrasts richly against dark damp stone tiles. Cool winter blue beyond the frosted glass balances warm amber bathlight in an elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
-      "leaning back",
-      "sitting in bathtub",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "castle bathroom",
+      "vintage bath",
+      "clawfoot tub",
+      "cast iron tub",
+      "snowstorm",
+      "blizzard window",
+      "arched window",
+      "steam",
+      "mist",
+      "warm water",
       "looking down",
-      "antique claw-foot tub",
-      "cast-iron bathtub",
-      "gothic manor bathroom",
-      "warm still water",
-      "rising steam",
-      "mahogany stool",
-      "brass candle holder",
-      "folded linen cloth",
-      "amber oil bottle",
-      "frosted window panes",
-      "dark wainscotting",
-      "antique faucet",
-      "condensation beads",
-      "stone moldings",
-      "falling snowflakes",
-      "snowy midnight window",
-      "amber candlelight",
-      "icy blue blizzard glow",
-      "rich contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "serene gothic mood"
+      "serene",
+      "quiet",
+      "night",
+      "winter",
+      "stone tiles",
+      "enamel rim",
+      "cool blue snow",
+      "warm indoor glow",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "solitude",
+      "tranquil"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -75,39 +79,39 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She leans calmly in an antique claw-foot bathtub during a snowy night, looking down at swirling warm steam. A brass candle holder, a folded linen cloth, and an amber oil bottle rest on a mahogany foreground stool. Frosted window panes, wall condensation, and gleaming antique brass faucets enrich the gothic bath. Dark stone moldings mark the left wall, while falling snowflakes drift past blue windows on the right. Amber candlelight contrasts against icy blizzard glow in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She reclines calmly inside a vintage cast-iron tub in a quiet castle bathroom, gazing down at warm rippling water and drifting steam. Overhead, an arched stone window reveals swirling snow drifting across the dark night sky. Below, steaming water meets the smooth curved enamel tub edge against damp stone flooring. Crisp winter blue balances warm mist glow in a vertical candid angle with shallow depth of field. Drifting snowflakes blur softly behind the arched glass, heightening the snug warmth within the quiet castle bath.",
     "mossCharacterBox": [
       0.18,
-      0.34,
-      0.86,
-      0.64
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a brass candle holder and folded linen cloth on a dark stool",
+        "caption": "tall arched stone window dusted with swirling blizzard snow",
         "bbox": [
-          0.54,
-          0.12,
-          0.88,
-          0.34
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "frosted mullioned windows with falling white snow outside",
+        "caption": "steaming dark water surface shimmering gently in mist",
         "bbox": [
-          0.06,
-          0.66,
-          0.62,
-          0.98
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "an antique brass faucet glistening near gentle water steam",
+        "caption": "curved enamel rim of antique cast-iron clawfoot tub",
         "bbox": [
-          0.46,
-          0.54,
-          0.72,
-          0.74
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

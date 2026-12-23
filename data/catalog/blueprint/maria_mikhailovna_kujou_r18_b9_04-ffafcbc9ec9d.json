@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 807,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚蓬松厚被环抱靠枕休憩，目光温柔侧望霜花窗格。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高斜侧广角构图，舒展呈现柔软床铺与冰霜窗景的冷暖对比，宽画幅",
+    "camera": "竖屏略高斜侧抓拍，呈现柔软床铺与冰霜窗景冷暖对比，浅景深。",
     "category": "私密自持",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -27,40 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She reclines warmly among deep plush white feather pillows on a wide winter bed, hugging a soft knitted cushion while looking to the side toward frost-patterned windowpanes glowing with faint snowy blue light. A steaming ceramic mug of herbal tea, a glass candle jar casting gentle amber flicker, and a wooden coaster rest neatly on the pale birch nightstand. Soft folded blankets pile smoothly across the mattress edge, a closed hardcover novel lies upside down beside a brass bookmark, and delicate snow crystals cling outside the lower sill. On the left a warm fabric-shaded floor lamp illuminates cream wallpaper and tiny string lights, while wide insulated windows overlook swirling midnight snowfall against distant pines in the right background. Golden tungsten light contrasts with icy indigo winter as snow drifts past, framed in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She reclines against a lofty stack of pale linen cushions, looping both arms around a fluffy bolster pillow while turning her gaze peacefully toward frost-rimmed window glass off to the side. High above, tall dark window panes patterned with delicate silver ice crystals overlook swirling blizzard snow beneath pale streetlamps. Across the lower left edge, heavily tufted white down duvet folds billow warmly around soft braided knit edges. At the lower right corner, a low wooden nightstand supports a dim amber reading lamp casting tranquil golden light. Warm bedside illumination contrasts sharply against icy sapphire storm light in a vertical candid angle with gentle shallow depth of field.",
     "promptTokens": [
+      "vertical composition",
       "photo background",
-      "reclining",
-      "on bed",
-      "hugging cushion",
-      "looking out window",
-      "off-camera gaze",
-      "winter bed",
-      "feather pillows",
-      "soft blanket",
-      "frost window",
-      "steaming mug",
-      "herbal tea",
-      "candle jar",
-      "wooden coaster",
-      "birch nightstand",
-      "hardcover novel",
-      "brass bookmark",
-      "snow crystals",
-      "floor lamp",
-      "string lights",
-      "cream wallpaper",
-      "midnight snowfall",
-      "distant pines",
-      "golden tungsten",
-      "icy blue night",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "cozy winter"
+      "blurred background",
+      "shallow depth of field",
+      "winter bedroom",
+      "blizzard night",
+      "frosted window",
+      "ice crystals",
+      "swirling snow",
+      "white duvet",
+      "linen cushions",
+      "bolster pillow",
+      "wooden nightstand",
+      "bedside lamp",
+      "amber light",
+      "sapphire storm",
+      "reclining posture",
+      "hugging pillow",
+      "side glance",
+      "candid framing",
+      "cozy shelter",
+      "warm contrast",
+      "soft bedding",
+      "quiet solitude",
+      "gentle bokeh",
+      "dim interior",
+      "winter evening",
+      "calm mood",
+      "frost pattern",
+      "snug refuge"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -76,40 +76,40 @@
       "pink_nipples"
     ],
     "timeOfDay": "night",
-    "title": "玛夏 · 暴雪夜羽绒被畔的温暖独处",
-    "animaCaption": "She reclines among plush feather pillows hugging a soft cushion, looking toward frost-patterned windows. A steaming mug of tea, a glowing candle jar, and a wooden coaster sit on the nightstand. Piled soft blankets, a closed hardcover novel, and sill snow crystals fill the warm corner. A shaded floor lamp glows left, while wide windows frame swirling midnight snow rightward. Golden interior light contrasts with icy indigo winter in a slightly elevated three-quarter wide shot.",
+    "title": "暴雪夜羽绒被畔的温暖独处",
+    "animaCaption": "Nestled back into thick pale pillows, she hugs a soft bolster cushion while looking quietly toward the frosted window. Dark glass panes above shimmer with intricate ice crystals against swirling blizzard snow outside. Fluffy pleated duvet layers curve softly along the lower left side of the mattress. A compact bedside lamp radiates cozy golden light from the lower right wooden table. Warm interior tones offset the chilly blue winter storm in a peaceful vertical shot.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "steaming mug and glowing candle jar on birch nightstand",
+        "caption": "tall bedroom window glass etched with delicate silver frost crystals",
         "bbox": [
-          0.54,
-          0.06,
-          0.84,
-          0.28
-        ]
-      },
-      {
-        "caption": "frost-patterned window overlooking midnight snowfall",
-        "bbox": [
-          0.09,
-          0.66,
-          0.64,
+          0.01,
+          0.04,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "warm fabric-shaded floor lamp beside cream wall",
+        "caption": "fluffy pleated white down duvet draped along mattress edge",
         "bbox": [
-          0.12,
-          0.02,
-          0.56,
-          0.22
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "low wooden nightstand glowing with warm amber bedside lamp",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

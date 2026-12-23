@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_intimate_bedroom_leash",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2099,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "amau_ako_intimate_bedroom_leash",
     "characterId": "amau_ako",
@@ -12,45 +12,50 @@
     "title": "居室床榻的柔和夜光",
     "category": "深层欢愉",
     "description": "安静私密的居室深夜里，她半跪在柔软床榻的蓬松枕间，微低头闭目浅笑，侧颊轻靠在松软被褥边缘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "柔和温暖的私密居室床榻",
     "action": "半跪在软床枕间，轻偏头靠向松软被褥，视线低垂温顺安静",
     "timeOfDay": "night",
     "lighting": "床头台灯洒下柔和琥珀光晕，与窗帘缝漏入的微凉月色融合",
-    "camera": "略高的斜侧三分之四广角抓拍，梦幻柔焦景深",
+    "camera": "竖构图平视微俯的柔和人像取景，收拢上下床品层次，浅景深营造宁静私密氛围",
     "mood": "信赖、依恋、安静柔和的深夜",
-    "promptProse": "She kneels softly across a wide bed heaped with plush linen pillows, tilting her head gently sideways while looking down toward her folded hands resting on the quilt. A warm parchment bedside lamp casts soft golden illumination across a neat oak nightstand holding a glass water tumbler and a folded linen cloth. Small everyday details including a tiny ceramic ring dish, a closed hardcover book, and a ribbon bookmark rest cleanly on the wood surface. Heavy velvet curtains hang along the left wall beside a soft armchair, while high bedroom windows hint at deep sapphire city night and distant stars to the right. Warm amber lamp glow contrasts delicately against cool twilight shadows as sheer edge drapes sway faintly, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She kneels lightly amidst plump stacked pillows on the soft mattress, tilting her head gently toward the plush bedding with lowered lashes and a tranquil, unhurried gaze resting just off-camera. Above her, the smooth matte plaster wall holds soft gradient washes of warm diffused glow rising gently from unseen bedside fixtures. Subtle vertical creases of cushioned headboard upholstery and draped pale bed curtains frame both edges without crowding the calm interior. Below, a fluffy white feather pillow settles deeply into the cotton cover on the left beside a ceramic aroma diffuser resting securely on a shallow wooden tray to the right. Honey-toned nightlight meets cool dusky blue shadows across the soft linens in a tender vertical frame with gentle shallow depth of field.",
     "promptTokens": [
-      "kneeling on bed",
-      "tilting head",
-      "looking down",
-      "gentle expression",
+      "1girl",
+      "solo",
+      "kneeling",
+      "bed",
+      "pillows",
+      "tilted head",
+      "lowered gaze",
+      "looking away",
+      "peaceful expression",
+      "soft bedding",
       "cozy bedroom",
-      "plush linen pillows",
-      "soft quilt",
-      "oak nightstand",
-      "parchment bedside lamp",
-      "glass water tumbler",
-      "folded linen cloth",
-      "ceramic ring dish",
-      "closed hardcover book",
-      "ribbon bookmark",
-      "velvet curtains",
-      "soft armchair",
-      "high night window",
-      "sapphire night sky",
-      "distant stars",
-      "warm amber glow",
-      "cool twilight shadows",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "night",
+      "matte wall",
+      "diffused glow",
+      "padded headboard",
+      "bed curtains",
+      "feather pillow",
+      "cotton cover",
+      "aroma diffuser",
+      "ceramic vessel",
+      "wooden tray",
+      "honey nightlight",
+      "cool blue shadows",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
       "shallow depth of field",
+      "soft focus",
+      "calm atmosphere",
+      "blurred background",
       "photo background",
-      "quiet midnight"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels gently among plush pillows on a wide bed, tilting her head softly while looking down at her folded hands. A glowing parchment bedside lamp on an oak nightstand illuminates a water glass and folded linen cloth. A ceramic dish, closed book, and ribbon bookmark rest neatly beside it. Velvet curtains hang left while high windows hint at a dark starry night on the right. Warm amber light balances cool indigo shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "Kneeling gently among soft pillows on a cozy bed, she inclines her head peacefully toward the plush bedding. Her lowered gaze rests quietly off-camera, creating an atmosphere of calm stillness and soft evening warmth. A smooth matte plaster wall rises softly above her, touched by diffused golden light and subtle shadow gradients. At the bottom edge sit a dented white feather pillow and a ceramic aroma diffuser resting on a shallow tray. Warm ambient lamplight contrasts with cool twilight shadows through creamy shallow depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
@@ -61,37 +66,37 @@
       "bare thighs"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing parchment bedside lamp on oak nightstand",
+        "caption": "smooth matte bedroom wall bathed in gentle diffused nightlight reflections",
         "bbox": [
-          0.18,
-          0.08,
-          0.54,
-          0.24
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "ceramic dish and closed book on wood surface",
+        "caption": "fluffy white feather pillow dented softly across the cotton mattress cover",
         "bbox": [
-          0.56,
-          0.08,
-          0.86,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "high night window showing dark sapphire sky",
+        "caption": "ceramic aroma diffuser emitting a faint wisp of vapor on a side tray",
         "bbox": [
-          0.06,
-          0.7,
-          0.56,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

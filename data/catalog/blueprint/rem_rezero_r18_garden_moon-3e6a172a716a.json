@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_garden_moon",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 440,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "rem_rezero_r18_garden_moon",
     "title": "雷姆 · 月光花园的石凳静思",
@@ -12,10 +12,10 @@
     "characterId": "rem_rezero",
     "description": "静谧的月光花园深处，她坐在被夜露浸润的雕花石凳上，指尖轻触绽放的蓝白花瓣，神情温柔沉静。",
     "location": "月色笼罩的古典宅邸夜色花园",
-    "action": "坐在花丛环绕的雕花石凳上微微侧身，一手搭在石凳边缘，另一手轻抚身旁盛开的月光花朵。",
+    "action": "坐在花丛环绕的雕花石凳上微微侧身，一手搭在石凳边缘，另一手轻抚身旁盛开的月光花朵",
     "timeOfDay": "夜晚",
     "lighting": "银白月光穿过枝叶洒下冷冽辉光，远处庭院壁灯透出微弱暖黄点缀",
-    "camera": "微低斜侧视角，透过前景花影构图呈现静谧层次",
+    "camera": "微低斜侧竖屏抓拍，透过前景花影呈现静谧层次，浅景深",
     "mood": "柔美、幽静、月夜奇幻的诗意氛围",
     "sceneTags": [
       "garden",
@@ -28,39 +28,41 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "She sits gracefully on a mossy carved stone bench tucked inside a blooming night garden, leaning gently sideways to brush a dew-damp flower petal while her quiet gaze lingers on the blossoms off-camera. A small wrought-iron garden lantern glowing dimly beside the bench, clusters of pale blue hydrangeas, and a stone pedestal holding a weathered birdbath anchor the immediate space. Dewdrops beading across broad leaves, a few fallen silver-white petals along the flagstones, curling ivy vines, and a forgotten woven basket corner add delicate texture. On the left a trimmed rose archway opens toward a misty lawn, on the right dark cypress trees tower beside a low stone balustrade, and in the background distant manor windows glint beneath a full moon. Cool moonlight contrasts with the warm lantern flame as mist drifts between shrubs, from a candid angled view.",
+    "promptProse": "She sits poised upon the carved stone garden bench leaning slightly sideways, bracing one palm against cool marble while brushing delicate moonlit petals gently with the other hand. High overhead, silver full moonlight illuminates slender manor garden trees against velvety star-speckled midnight skies. Along the left edge, blooming pale midnight blossoms rise softly amid manicured dark hedge greenery. To the right, ornate iron garden railings outline curving gravel pathways gleaming quietly under silver light. Cool silver moonlight pairs gently with muted garden shadows in a tranquil vertical view with shallow depth of field and delicate ambient textures across the surrounding scene.",
     "promptTokens": [
-      "sitting on stone bench",
-      "touching flower petal",
-      "looking at flowers",
-      "off-camera gaze",
-      "serene soft smile",
-      "moonlit garden",
-      "mossy carved stone bench",
-      "wrought-iron lantern",
-      "pale blue hydrangeas",
-      "stone birdbath",
-      "dewdrops on leaves",
-      "fallen white petals",
-      "ivy vines",
-      "woven basket",
-      "flagstone path",
-      "rose archway",
-      "tall cypress trees",
-      "stone balustrade",
-      "distant manor windows",
+      "1girl",
+      "solo",
+      "sitting",
+      "stone bench",
+      "touching flower",
+      "looking away",
+      "garden",
+      "mansion garden",
+      "moonlight",
       "full moon",
-      "silvery moonlight",
-      "warm lantern accent",
-      "drifting night mist",
-      "poetic tranquil mood",
-      "fantasy night",
-      "candid angled framing",
+      "night sky",
+      "flowers",
+      "pale blossoms",
+      "hedges",
+      "trees",
+      "iron fence",
+      "gravel path",
+      "night",
+      "outdoors",
+      "silver light",
+      "cool shadows",
+      "peaceful",
+      "serene",
+      "quiet",
+      "romantic",
       "shallow depth of field",
-      "luminous foliage"
+      "natural light",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,39 +71,48 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "lace_nightgown",
     "sampleRating": "R15",
-    "animaCaption": "She sits on a mossy carved stone bench in a moonlit garden, gently touching a dew-damp flower petal while gazing down at the blooms. A dim wrought-iron lantern, pale blue hydrangeas, and a weathered stone birdbath frame the spot. Glistening dewdrops, fallen petals, trailing ivy, and a corner of a woven basket enrich the ground. A rose archway marks the left, dark cypresses and a balustrade stand on the right, and distant glowing manor windows sit under the moon behind. Cool moonlight contrasts with warm lantern light and drifting mist from a candid angle.",
+    "animaCaption": "She rests calmly on the antique stone bench gently touching pale blooming petals glowing softly beneath moonlit skies. Tall dark estate tree boughs arch smoothly across starlit indigo clouds overhead. Lush pale garden blossoms frame the left edge while delicate iron fencing curves past the right hedge. Weathered carved marble anchors the bottom edge in a serene vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.18,
       0.28,
-      0.9,
-      0.66
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "dimly glowing wrought-iron garden lantern resting on the flagstones beside the bench",
+        "caption": "silver moonlit garden tree canopy beneath deep starlit midnight sky",
         "bbox": [
-          0.56,
-          0.06,
-          0.9,
-          0.28
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "clusters of pale blue hydrangeas and stone birdbath on the right",
+        "caption": "cluster of pale blooming night flowers amid dark green hedge",
         "bbox": [
-          0.36,
-          0.68,
-          0.88,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "distant lit manor windows emerging behind misty cypress silhouettes in the background",
+        "caption": "ornate dark wrought-iron garden fence lining curved gravel path",
         "bbox": [
-          0.06,
-          0.14,
-          0.36,
-          0.72
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "weathered carved limestone bench ledge flecked with fallen petals",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

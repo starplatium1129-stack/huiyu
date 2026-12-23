@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_rainy_car_interior_cigarette_talk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1202,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "yuria_rainy_car_interior_cigarette_talk",
     "title": "春寺由梨亚 · 雨夜防波堤车厢的静默靠歇",
@@ -82,28 +82,28 @@
       {
         "caption": "a rain-streaked car window reflecting amber harbor lights",
         "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.34
+          0.03,
+          0.01,
+          0.49,
+          0.26
         ]
       },
       {
-        "caption": "a matte center console with a travel mug and map",
+        "caption": "a matte center console with a travel mug",
         "bbox": [
-          0.6,
-          0.42,
-          0.94,
-          0.78
+          0.51,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "softly glowing dashboard gauges and steering wheel",
+        "caption": "softly glowing dashboard gauges",
         "bbox": [
-          0.46,
-          0.72,
-          0.88,
-          0.98
+          0.03,
+          0.68,
+          0.49,
+          0.99
         ]
       }
     ]

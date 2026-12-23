@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_fur_tent_pure_nude",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 704,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "typhon_arknights_r18_fur_tent_pure_nude",
     "characterId": "typhon_arknights",
@@ -83,28 +83,28 @@
       {
         "caption": "glowing iron brazier crackling with warm orange embers",
         "bbox": [
-          0.56,
-          0.08,
-          0.88,
-          0.32
+          0.61,
+          0.01,
+          0.97,
+          0.28
         ]
       },
       {
         "caption": "curved timber tent poles draped with thick layered hides",
         "bbox": [
-          0.02,
-          0.02,
-          0.52,
-          0.96
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
         "caption": "half-tied tent flap revealing pale snowy arctic twilight",
         "bbox": [
-          0.2,
-          0.72,
-          0.76,
-          0.96
+          0.22,
+          0.7,
+          0.59,
+          0.99
         ]
       }
     ]

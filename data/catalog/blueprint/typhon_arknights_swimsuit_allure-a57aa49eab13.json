@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3369,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "typhon_arknights_swimsuit_allure",
     "characterId": "typhon_arknights",
@@ -86,28 +86,28 @@
       {
         "caption": "wide fractured slab of half-melted sea ice supporting her balanced crouch",
         "bbox": [
-          0.68,
-          0.08,
-          0.96,
-          0.92
+          0.62,
+          0.7,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "sleek recurve hunting bow gripped steadily across both hands",
         "bbox": [
-          0.22,
-          0.16,
-          0.64,
-          0.56
+          0.24,
+          0.01,
+          0.6,
+          0.26
         ]
       },
       {
         "caption": "mist-shrouded jagged basalt cliffs rising past drifting cyan ice floes",
         "bbox": [
-          0.06,
-          0.54,
-          0.44,
-          0.98
+          0.24,
+          0.7,
+          0.6,
+          0.99
         ]
       }
     ]

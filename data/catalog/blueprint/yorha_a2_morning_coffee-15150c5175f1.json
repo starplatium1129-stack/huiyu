@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_morning_coffee",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2086,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yorha_a2_morning_coffee",
     "title": "A2 · 清晨的热饮",
@@ -15,77 +15,81 @@
     "action": "安坐在简陋床沿微微低头，双手捧着粗陶热饮杯轻轻吹散飘起的热气",
     "timeOfDay": "清晨",
     "lighting": "百叶窗间的晨光",
-    "camera": "stark atmospheric side framing contrasting cool dawn light from a narrow window against warm rising steam",
+    "camera": "竖屏居中晨光抓拍，粗陶杯白气与简朴木屋营造难得宁静",
     "mood": "松弛",
-    "promptProse": "Pale cool dawn filters through a narrow weathered window into a sparse quiet shelter room built from concrete and salvaged timber. Seated squarely on the firm edge of a simple cot, she cradles a heavy chipped ceramic mug close to her lips with both hands, blowing gently to cool the steaming dark drink inside. Her guarded expression softens marginally as her eyes remain lowered carefully on the dark rippling liquid, keeping her gaze completely off-camera. Wisps of translucent steam catch crisp morning rays while scuffed crates and quiet bedding sit behind in muted slate tones. Crisp dawn stillness and drifting warm steam lend quiet resilience to the sparse morning refuge.",
+    "promptProse": "She sits peacefully along the edge of a modest wooden cot holding a rough earthenware mug warmly in both palms, eyes lowered calmly as she blows gently to scatter thin wisps of rising morning steam. Overhead, cracked timber shelter walls glow brightly with crisp cool diagonal sunbeams slipping cleanly between gaps and floating dust motes. Quiet austere room shadows soften both edges gently creating restorative morning calm. Along the lower foreground, coarse folded gray wool blankets rest peacefully beside rugged rustic wood grain warming gradually in daylight. Crisp cool morning brightness offsets warm earthen ceramic tones in a tranquil vertical framing with shallow depth of field.",
     "promptTokens": [
-      "sparse concrete shelter",
-      "seated on simple cot",
-      "blowing steaming hot mug",
-      "chipped ceramic cup",
-      "pale cool dawn light",
-      "narrow weathered window",
-      "translucent rising steam",
-      "salvaged timber crate",
-      "folded gray bedding",
-      "guarded soft expression",
-      "lowered focused gaze",
-      "muted slate palette",
-      "subtle morning rays",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "shelter room",
+      "morning",
+      "wooden cot",
+      "earthenware mug",
+      "warm drink",
+      "steam",
+      "folded gray blanket",
+      "cracked wood wall",
+      "sunbeams",
+      "dust motes",
+      "sitting",
+      "blowing steam",
+      "looking down",
+      "rare peace",
+      "crisp morning light",
+      "cool wood shadow",
       "shallow depth of field",
-      "austere quiet sanctuary",
-      "scuffed concrete wall",
-      "relaxed resting shoulders",
-      "crisp steam highlights",
-      "minimalist morning ritual",
-      "side atmospheric framing",
-      "cool and warm contrast",
-      "weathered metal stool",
-      "peaceful solitary dawn",
-      "muted dusty shadows",
-      "calm resilient stillness",
-      "tactile ceramic surface"
+      "austere comfort",
+      "quiet start",
+      "candid angle",
+      "ceramic texture",
+      "soft glow",
+      "restful pause",
+      "no text"
     ],
-    "animaCaption": "She sits quietly on the edge of a simple bed inside a stark concrete shelter at dawn, holding a chipped ceramic mug up near her chin. Gently blowing across the rim, she watches delicate ribbons of steam curl upward into cold pale window light. Her calm guarded gaze stays bowed over the warm cup rather than looking outward. Weathered timber crates and folded gray bedding fade softly into muted shadows behind her. Subtle steam warmth softens the austere peaceful morning.",
+    "animaCaption": "She rests calmly on the edge of a simple shelter bed during early morning, holding a thick earthenware mug gently in both hands while blowing softly across faint wisps of warm steam. Crisp angled sunbeams slice quietly through weathered wooden wall cracks overhead, softly illuminating drifting dust motes. Folded gray blankets and rustic timber slats anchor the bottom edge cleanly. Fresh pale dawn light balances quiet muted shadows in a peaceful vertical portrait with blurred background.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "chipped ceramic mug",
+        "caption": "cracked shelter wall boards catching crisp pale morning sunbeams",
         "bbox": [
-          0.38,
-          0.36,
-          0.54,
-          0.5
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "narrow dawn window",
+        "caption": "rough earthenware mug exhaling thin wisps of rising hot steam",
         "bbox": [
-          0.08,
-          0.68,
-          0.58,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "simple cot bedding",
+        "caption": "simple folded coarse gray blanket resting across wooden cot",
         "bbox": [
-          0.54,
-          0.1,
-          0.94,
-          0.82
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

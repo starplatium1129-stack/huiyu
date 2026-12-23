@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_hearth_pajamas_headpat_plea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2546,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "delta_shadow_hearth_pajamas_headpat_plea",
     "title": "德尔塔 · 暖炉毛毯夜间依偎",
@@ -71,7 +71,7 @@
         ]
       },
       {
-        "caption": "a stack of split birch logs and brass fireplace tools",
+        "caption": "a stack of split birch logs",
         "bbox": [
           0.62,
           0.24,

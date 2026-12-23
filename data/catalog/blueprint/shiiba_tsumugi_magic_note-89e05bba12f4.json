@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_magic_note",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2415,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiiba_tsumugi_magic_note",
     "characterId": "shiiba_tsumugi",
@@ -16,43 +16,44 @@
     "action": "安静坐在矮木椅上轻俯桌面，指尖小心捏起墨迹未干的记事本纸页一角，微偏头轻声呼气",
     "timeOfDay": "evening",
     "lighting": "desk lamp",
-    "camera": "Warm evening desk framing angled softly toward open glowing notebook",
+    "camera": "暖调书桌斜侧竖屏抓拍，柔和聚焦发光的摊开记事本",
     "mood": "专注",
-    "promptProse": "Inside a quiet cozy room during early evening twilight, she sits neatly at a warm dark-wood desk illuminated softly by a shaded brass table lamp. Cautiously pinching the curled corner of a fresh notebook page with her fingertips, she leans lightly close to inspect glistening dark ink still drying across fine ruled lines. Her serene gaze stays carefully focused on the delicate calligraphy while a small smile hovers lightly near her lips. Beside the open leather journal rest an uncapped glass ink bottle, wooden pen tray, dried lavender sprig, and folded brass bookmark. Rich amber shadows soften the quiet wooden shelves behind her, turning a tiny evening habit into a moment of hushed enchantment.",
+    "promptProse": "She sits quietly hunched above a weathered wooden writing desk, delicately lifting the corner of a freshly inked notebook page between two fingertips while tilting her head slightly to blow softly off-camera. Overhead gleams a warm aged brass desk lamp casting a soft golden dome into deepening dusk shadows. Along the right flank stands a neat stack of clothbound journals resting beside a tiny glass inkwell reflecting amber sparks. Beneath her spreads dark grained oak timber washed with glowing pale parchment pages and soft cool evening shadow. Warm amber lamp glow contrasts gently with cool twilight blue in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated",
+      "sitting",
       "leaning forward",
-      "pinching page",
-      "looking down",
-      "gentle smile",
+      "lifting paper corner",
       "open notebook",
-      "leather journal",
-      "wet ink",
-      "glass inkwell",
+      "fresh ink",
+      "looking down",
+      "gentle expression",
       "wooden desk",
+      "old oak wood",
       "brass desk lamp",
-      "lavender sprig",
-      "brass bookmark",
-      "pen tray",
-      "evening",
-      "twilight window",
+      "glass inkwell",
+      "clothbound journals",
+      "glowing parchment",
       "warm amber light",
-      "indigo shadows",
-      "cozy study",
-      "dust motes",
-      "soft bokeh",
-      "horizontal framing",
+      "dusk shadows",
+      "twilight blue",
+      "quiet study",
+      "magical mood",
+      "soft glow",
+      "vertical composition",
+      "candid angle",
       "shallow depth of field",
-      "fantasy slice of life",
-      "nostalgic mood",
-      "quiet focus",
-      "intimate warmth"
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient lighting",
+      "natural grain",
+      "high detail"
     ],
-    "animaCaption": "She sits composed beside a dark wooden desk during a peaceful evening, carefully holding the corner of a freshly written notebook page. Her gentle eyes watch closely as faint glistening wet ink dries slowly across smooth cream paper under a warm amber desk lamp. A glass inkwell, wooden pen rest, dried lavender stem, and tiny brass bookmark crowd harmoniously beside the open leather cover. Deep twilight indigo outside a curtained window balances the inviting gold light washing across the cozy study corner. Soft nostalgic shadows frame the unhurried moment with gentle charm and quiet magical stillness.",
+    "animaCaption": "Seated quietly at an old wooden writing desk at dusk, she lifts the corner of a damp inked page carefully while exhaling gently toward the glowing notebook. An aged brass desk lamp pools warm golden light across the upper dusk shadow. Stacked cloth journals stand along the right beside a glass inkwell resting on dark oak timber. Warm amber lamp light balances cool evening shadows inside a gentle vertical candid perspective using shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -72,46 +73,46 @@
       "looking_down"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open leather notebook with glistening wet ink",
+        "caption": "an aged brass desk lamp casting a warm amber evening glow",
         "bbox": [
-          0.6,
-          0.36,
-          0.88,
-          0.68
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "brass shaded table lamp radiating amber glow",
+        "caption": "stacked clothbound journals resting beside a small clear glass inkwell",
         "bbox": [
-          0.14,
-          0.7,
-          0.56,
-          0.94
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "glass inkwell and dried lavender on wooden desk",
+        "caption": "an open feathered quill tray lying across dark oak grain",
         "bbox": [
-          0.62,
-          0.68,
+          0.66,
+          0.72,
           0.86,
-          0.9
+          0.99
         ]
       },
       {
-        "caption": "curtained window showing deep twilight sky",
+        "caption": "dark weathered oak desk wood lit by pale glowing parchment",
         "bbox": [
-          0.02,
-          0.04,
-          0.48,
-          0.3
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

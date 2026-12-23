@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_tree_midnight_miko_robe_frenzy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2344,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "ao_sacred_tree_midnight_miko_robe_frenzy",
     "characterId": "sorakado_ao",
@@ -17,41 +17,43 @@
     "action": "靠坐在古老巨木盘结的树根旁，仰望夜风中轻摆的白色纸垂",
     "timeOfDay": "night",
     "lighting": "透过树冠倾泻的清冷月光与远处石灯笼的微弱暖橙光线交相辉映",
-    "camera": "竖幅低角度广角构图，仰视凸显千年巨木的巍峨",
+    "camera": "低角度竖幅近景构图，以巨木树干与粗麻注连绳构筑上方纵深，林间月雾虚化",
     "mood": "神秘、庄严而静谧",
-    "promptProse": "She sits quietly against the moss-covered gnarled roots of an immense ancient cedar tree, looking up and to the side at crisp white paper zigzags swaying beneath a thick braided shimenawa rope. A small stone lantern rests beside the clearing path, casting a soft amber halo across damp fallen cedar needles and smooth river stones. Natural forest clutter includes curled tree bark fragments, clusters of pale woodland moss, and a wooden prayer plaque tied neatly with red cord near her feet. To the left, shadowed fern undergrowth frames a mossy stone boundary marker; to the right, slender bamboo stalks rise straight into misty moonlight filtering through towering cedar branches. Silver lunar rays pierce deep forest gloom alongside warm lantern flicker as night breeze stirs the paper streamers, framed in a low-angle vertical wide shot with cinematic depth of field.",
+    "promptProse": "She leans back comfortably against the gnarled base of an ancient cedar, letting her arms rest loosely on her knees while gazing upward past drifting night mist. High above her head, a heavy braided hemp rope wraps across furrowed bark where crisp white paper streamers sway gently in the breeze. Down along the left ground, velvety moss blankets twisting roots emerging from cool damp forest soil. To the right, dark fallen leaves gather across soft earth illuminated by faint dappled moonlight. Warm amber glow from an unseen distant lantern softens icy silver-blue woodland shadows in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting by roots",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning against tree",
       "looking up",
-      "looking to the side",
-      "off-camera gaze",
-      "ancient sacred cedar",
-      "gnarled tree roots",
-      "shimenawa rope",
-      "white paper streamers",
-      "stone lantern",
-      "cedar needles",
-      "river stones",
-      "woodland moss",
-      "bark fragments",
-      "wooden prayer plaque",
-      "red cord",
-      "fern undergrowth",
-      "stone marker",
-      "bamboo stalks",
+      "looking away",
+      "peaceful expression",
+      "ancient tree",
+      "sacred cedar",
       "forest clearing",
-      "midnight mist",
-      "silver moonlight",
-      "warm lantern flicker",
-      "night breeze",
-      "tall tree canopy",
-      "low-angle view",
-      "vertical framing",
-      "candid wide shot",
-      "depth of field"
+      "midnight",
+      "moonlight",
+      "shimenawa rope",
+      "braided hemp",
+      "paper streamers",
+      "gnarled roots",
+      "moss",
+      "damp soil",
+      "fallen leaves",
+      "night mist",
+      "dappled light",
+      "warm bounce light",
+      "cool shadows",
+      "serene night",
+      "quiet forest",
+      "candid framing",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits against the mossy roots of a gigantic ancient cedar, looking up and sideways at white paper streamers hanging from a braided shimenawa rope. A stone lantern casts warm light over damp cedar needles and smooth river stones. Bark fragments, pale moss, and a wooden prayer plaque clutter the ground near her feet. Fern undergrowth lines a stone marker on the left, while bamboo rises into mist on the right. Silver moonlight meets lantern warmth as breeze sways the streamers, captured in a low-angle vertical wide shot.",
+    "animaCaption": "She sits resting her back against the textured trunk of an immense ancient tree, arms relaxed over her knees as she looks quietly upward into the swaying canopy. Overhead, a thick braided hemp rope binds the dark cedar bark amidst drifting night haze. Moss-covered roots sprawl across the damp left foreground while scattered leaves darken the right forest floor. Gentle golden ambient bounce tempers cool blue moonlight within an intimate vertical portrait rendered with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -70,37 +72,37 @@
     ],
     "nsfwProse": "Her white wide-sleeved miko kosode hangs disheveled off her shoulders and her scarlet hakama is pulled down around her knees, leaving her hips and rear bare to the night air.",
     "mossCharacterBox": [
-      0.54,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "braided shimenawa rope with swaying white paper streamers",
+        "caption": "thick braided hemp rope draped across ancient cedar trunk",
         "bbox": [
-          0.22,
+          0.01,
+          0.04,
           0.16,
-          0.44,
-          0.84
+          0.96
         ]
       },
       {
-        "caption": "glowing stone lantern beside damp cedar needle path",
+        "caption": "mossy gnarled cedar root curving through dark forest soil",
         "bbox": [
-          0.64,
-          0.68,
-          0.9,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden prayer plaque tied near mossy roots",
+        "caption": "fallen autumn leaf cluster scattered over damp earth",
         "bbox": [
-          0.72,
-          0.08,
-          0.88,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

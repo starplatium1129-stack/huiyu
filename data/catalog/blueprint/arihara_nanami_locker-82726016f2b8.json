@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_locker",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2443,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "arihara_nanami_locker",
     "characterId": "arihara_nanami",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "caption": "thermos bottle, flashlight, and clipboard on timber bench",
+        "caption": "thermos bottle",
         "bbox": [
           0.58,
           0.56,

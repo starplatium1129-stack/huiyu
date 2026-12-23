@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3242,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "quillpen_arknights_lingerie_whisper",
     "characterId": "quillpen_arknights",
@@ -14,7 +14,7 @@
     "location": "凌晨打烊后暖灯静谧的小酒馆后室",
     "timeOfDay": "凌晨两点酒保打烊之后",
     "lighting": "吧台顶上一盏孤零零的暖橙色小射灯，将昏暗的小酒馆烘托得如归宿般温暖",
-    "camera": "warm dim tavern backroom framing linking the curved leather booth, empty tumblers on dark wood, and soft amber lamp",
+    "camera": "竖屏温暖昏暗后室视角，映衬皮质卡座与柔黄台灯",
     "mood": "天然呆少女的极度困倦与信赖，安心、静谧而充满软糯感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深夜打烊后的小酒馆后室，暖色调木桌上散落着几个空酒杯与一盘小坚果。缩在吧台角落的软皮沙发里，双手抱着抱枕昏昏欲睡，金色短发凌乱搭在额前，羽毛般的眼睫轻颤，揉着眼睛轻唤。 她微微抬眸轻语——“博士……今天店里打烊了哦。羽毛笔……好困……可以借你的肩膀靠一会儿吗……”",
     "outfitId": "lilac_chiffon_tube_slip",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,36 +41,40 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "closed wooden tavern lounge",
-      "curled in leather booth",
-      "hugging velvet cushion",
-      "sleepy lowered eyelashes",
-      "empty bar glass tumblers",
-      "small dish roasted nuts",
-      "warm dim amber sconce",
-      "shadowed bar shelving",
-      "dark polished wood table",
-      "late night quiet hush",
-      "sideways drowsy gaze",
-      "soft honey shadows",
+      "1girl",
+      "solo",
+      "curled up",
+      "drowsy",
+      "half-closed eyes",
+      "hugging pillow",
+      "relaxed",
+      "quiet",
+      "indoor",
+      "tavern",
+      "backroom",
+      "late night",
+      "leather booth",
+      "dark wood",
+      "amber lamp",
+      "wall sconce",
+      "glass tumblers",
+      "tumblers",
+      "velvet pillow",
+      "after hours",
+      "warm glow",
+      "deep shadow",
+      "intimate",
+      "sleepy",
+      "cozy",
       "shallow depth of field",
-      "cozy resting nook",
-      "relaxed sleepy posture",
-      "muted amber and walnut",
-      "tavern backroom framing",
-      "subtle glass highlights",
-      "peaceful closing wind-down",
-      "plump sofa pillows",
-      "quiet nocturnal solitude",
-      "warm intimate glow",
-      "delicate restful mood",
-      "rich dark upholstery",
-      "calm sleepy stillness",
-      "gentle ambient warmth"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Hours past closing inside the hushed back lounge of a cozy wooden tavern, a single low amber sconce casts honey shadows across silent tables. Empty glass tumblers and a small dish of roasted nuts rest neatly across dark polished wood in the warm dim stillness. Tucked deeply into a curved dark leather booth, she hugs a plump velvet cushion lazily against her chest. Deep late-night drowsiness softly lowers her feathered eyelashes while her resting face turns sideways away from the gentle wall lamp. Shadowed shelves and hushed amber glow cradle the tranquil closing wind-down in cozy nocturnal peace.",
-    "animaCaption": "She sits curled deeply in a soft leather booth inside a quiet tavern backroom long after closing time. Hugging a plump cushion loosely to her chest, she blinks slowly with heavy sleepy eyelids catching gentle amber light. Across the warm wood table sit empty tumblers and a small dish of toasted nuts wrapped in hushed shadow. Dimly lit bar shelving and silent glassware recede softly behind her. Warm honey glow and restful silence complete the cozy late-night wind-down.",
+    "promptProse": "She curls lazily inside a corner leather booth after closing hours, holding a soft cushion loosely against her chest with drowsy half-closed eyelids gazing softly nowhere in particular. Above her, dark wood-paneled tavern walls soak up restrained pools radiating gently from a warm vintage wall sconce. At the lower left, clean empty crystal tumblers glimmer dimly along glossy mahogany surfaces in undisturbed midnight calm. At the lower right, curved dark brown leather cushions fold smoothly beneath plush resting shadows glowing faintly amber. Warm hushed lamp glow offsets velvety nocturnal shadow in an intimate vertical candid perspective with shallow depth of field.",
+    "animaCaption": "She rests drowsily curled in a curved leather tavern booth late after closing, embracing a soft pillow gently with drooping lashes watching the quiet dimly lit room. A warm vintage wall lamp casts gentle amber glow down shadowed dark timber walls overhead. Empty glass tumblers sit softly at bottom left beside deep brown leather seating on the right. Mellow golden light softens rich midnight shadows in a cozy vertical candid framing with shallow depth of field.",
     "nsfwTokens": [
       "lilac slip dress",
       "strapless nightgown",
@@ -83,37 +87,37 @@
     "nsfwProse": "She wears a dusty-lilac crinkled chiffon strapless tube slip dress topped with feathery white lace ruffles along its shirred bodice.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.89,
-      0.64
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "plump velvet cushion",
+        "caption": "shadowed timber tavern walls bathed dimly by a warm amber wall lamp",
         "bbox": [
-          0.44,
-          0.34,
-          0.72,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "empty bar tumblers",
+        "caption": "empty crystal tumblers glistening quietly along a dark polished wood table",
         "bbox": [
-          0.56,
-          0.68,
-          0.78,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden tavern table",
+        "caption": "a curved deep brown leather booth sofa softened by velvet throw pillows",
         "bbox": [
-          0.56,
-          0.1,
-          0.96,
-          0.92
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

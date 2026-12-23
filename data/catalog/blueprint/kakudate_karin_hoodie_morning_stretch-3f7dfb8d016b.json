@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_hoodie_morning_stretch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2661,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kakudate_karin_hoodie_morning_stretch",
     "characterId": "kakudate_karin",
@@ -12,82 +12,94 @@
     "title": "角楯花凛 · 晨光居室的慵懒伸展",
     "category": "休闲时光",
     "description": "洒满清透晨光的现代公寓客厅里，阳台门半敞吹入微风，她盘坐在柔软地毯上高举双臂伸懒腰，侧颜惬意享受阳光。",
-    "recommendedSize": "1536x960",
-    "location": "sunlit modern apartment living room with open balcony door",
+    "recommendedSize": "1024x1536",
+    "location": "阳光明媚的现代公寓客厅与敞开的阳台门前",
     "action": "盘坐在洒满晨光的客厅地毯上高举双臂伸懒腰，侧颜享受阳台微风",
     "timeOfDay": "morning",
     "lighting": "清爽明亮晨光穿透敞开的阳台玻璃门，在木地板与柔软地毯上洒满暖白光晕",
-    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "camera": "竖屏略高三分之二侧角抓拍，柔化前景家具营造居家浅景深",
     "mood": "清新、松弛、晨风拂面的假日居家活力",
-    "promptProse": "She sits cross-legged on a textured cream rug inside a sunlit modern apartment, stretching both arms upward with a relaxed smile while turning sideways toward the breezy balcony door. A low pale oak table beside her holds a steaming coffee mug, a plate with buttered toast, and an open paperback novel. A folded soft blanket over the sofa edge, small hair ties, and drifting sunlight dust near her feet add morning calm. On the left, wide sliding glass doors rest partly open with sheer white curtains billowing inward; on the right, a neat kitchenette displays wooden shelves and a ceramic planter; in the background, balcony railings frame pale blue morning sky. Crisp warm-white morning light brightens oak grain against soft cool shadows as sheer fabric drifts gently, captured from a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits cross-legged upon a soft living room rug, lifting both arms high in a lazy morning stretch while turning her face peacefully toward the fresh balcony breeze. Above her, dazzling morning sun beams cleanly through tall sliding glass doors beneath airy fluttering curtains. Along the right flank, lush green leaves of a potted monstera sway lightly beside a clear water carafe resting on a pale oak table. Beneath her, textured oatmeal rug fibers catch crisp geometric sun patches stretching down smooth wooden flooring. Bright warm daylight counters cool indoor corner shadows in a relaxed vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "sitting cross-legged on rug",
-      "stretching both arms up",
-      "looking sideways at breeze",
-      "modern sunlit apartment",
-      "textured cream rug",
-      "pale oak coffee table",
-      "steaming ceramic mug",
-      "buttered toast plate",
-      "open paperback book",
-      "folded soft blanket",
-      "small hair ties",
-      "near her feet",
-      "open glass balcony door",
-      "billowing sheer curtains",
-      "modern kitchen shelves",
-      "ceramic indoor planter",
-      "bright morning sky",
-      "warm-white sunlight",
-      "soft cool shadows",
-      "drifting curtain motion",
-      "rising coffee steam",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "stretching",
+      "arms up",
+      "profile",
+      "looking away",
+      "relaxed",
+      "peaceful",
+      "indoor",
+      "living room",
+      "apartment",
+      "morning",
+      "morning light",
+      "balcony door",
+      "white curtains",
+      "monstera plant",
+      "oak table",
+      "water carafe",
+      "woven rug",
+      "hardwood floor",
+      "sunbeams",
+      "warm light",
+      "cool shadow",
       "shallow depth of field",
-      "photo background",
-      "refreshing morning mood"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits cross-legged on a cream living-room rug in bright morning light, raising both arms in a lazy stretch while looking sideways toward the breezy open balcony. A pale oak coffee table holds a steaming mug, a toast plate, and an open paperback book nearby. A rumpled soft blanket drapes over the sofa behind her beside small hair ties near the rug edge. Open glass balcony doors with billowing sheer curtains anchor the left, tidy shelves sit right, and morning sky glows brightly beyond. Clean sunlit warmth contrasts soft room shadows as curtains float in an elevated wide shot.",
+    "animaCaption": "She sits cross-legged on a cozy woven carpet during a bright morning, raising both arms gracefully overhead to stretch while turning happily toward the open balcony. Warm morning sunlight pours softly over tall open glass doors across the upper background. A potted green plant and a neat oak coffee table frame the right side above sunlit hardwood floors below. Clear golden daylight balances gentle apartment shadows in a natural vertical candid angle with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.3,
+      0.19,
+      0.06,
       0.87,
-      0.63
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a pale oak coffee table with a mug and toast plate",
+        "caption": "bright morning sunlight streaming above an open balcony doorway",
         "bbox": [
-          0.62,
-          0.63,
-          0.86,
-          0.86
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "billowing sheer white curtains at the open balcony door",
+        "caption": "a potted monstera plant swaying gently beside crisp white curtains",
         "bbox": [
-          0.06,
-          0.04,
+          0.21,
           0.72,
-          0.25
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "a small ceramic indoor planter on a wooden shelf",
+        "caption": "a sleek pale oak coffee table holding a clear water carafe",
         "bbox": [
-          0.24,
-          0.78,
-          0.48,
-          0.94
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "a textured oatmeal woven rug spread cleanly across hardwood planks",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

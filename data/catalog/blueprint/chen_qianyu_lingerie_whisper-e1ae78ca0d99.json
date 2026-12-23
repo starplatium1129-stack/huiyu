@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3404,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "chen_qianyu_lingerie_whisper",
     "characterId": "chen_qianyu",
@@ -14,7 +14,7 @@
     "location": "基地起居室练功软垫与木刀架旁",
     "timeOfDay": "清晨",
     "lighting": "基地通风窗透射入的一束清冽晨光，在金属刀鞘与黑色修身莫代尔背心上切出利落反光",
-    "camera": "clean diagonal dojo angle framing rack, sliding window, and floor mat",
+    "camera": "竖构图侧面微俯，突出木刀架与练功软垫的晨光纵深",
     "mood": "严苛自律、清爽利落、武者内心的沉静自持",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "终末地基地的晨曦初现。来自武陵的陈千语遵循每日黎明的调息传统，已在练功垫上端坐多时。她穿着一套玄黑武道修身莫代尔背心与束脚训练裤，身姿挺拔如松。双手持软布沿佩刀刀鞘缓缓滑过，黑色的发丝束于脑后，眼神澄澈锐利。见到你走进训练室，她手腕轻转收刀入架，利落起身行礼——「管理员，早安。每日清晨拭刀定心，方能在荒野战斗中剑不偏锋。今日的探索任务，我已准备就绪。」",
     "outfitId": "wuling_modal_sleep_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,72 +37,74 @@
       "martial_artist"
     ],
     "promptTokens": [
-      "minimalist martial quarters",
-      "early morning light",
-      "dark woven training mat",
-      "kneeling single knee",
-      "polishing lacquered scabbard",
-      "folded soft cloth",
-      "sharp focused gaze",
-      "off-camera downward gaze",
-      "wooden weapon rack",
-      "small oil dish",
-      "folded hemp cloths",
-      "slatted timber screen",
-      "matte wall paneling",
-      "pale dawn sunlight",
-      "long crisp shadows",
-      "clean diagonal angle",
-      "disciplined morning ritual",
-      "quiet poised composure",
-      "cool neutral tones",
-      "warm wood accents",
-      "subtle lacquer glint",
-      "tidy uncluttered space",
-      "serene focus",
-      "sci-fi wuxia blend",
-      "natural light bounce",
-      "tactile woven texture",
-      "calm stillness",
-      "solo composition"
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "one-knee kneel",
+      "training mat",
+      "wiping scabbard",
+      "soft cloth",
+      "lacquered scabbard",
+      "focused gaze",
+      "off-camera gaze",
+      "clear eyes",
+      "morning light",
+      "plaster wall",
+      "timber ceiling beams",
+      "wooden blade stand",
+      "oak floorboards",
+      "cool dawn light",
+      "warm wood grain",
+      "shallow depth of field",
+      "candid portrait",
+      "side angle",
+      "disciplined calm",
+      "crisp morning",
+      "clean composition",
+      "tactile wood",
+      "quiet routine",
+      "subtle sheen",
+      "balanced posture"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a tidy martial-inspired living room at crisp early morning, she kneels firmly on one knee atop a dark woven exercise mat directly beside a polished timber weapon rack. Both hands work carefully with a folded soft cloth to wipe along the dark lacquered scabbard of her blade, her focused sharp eyes tracking every clean sweep. A small round dish of maintenance oil, folded hemp cloths, and a neat kettle sit precisely lined up near the edge of the mat. Cool pale sunlight filters across pale wood slats and smooth matte wall panels, casting long crisp shadows toward the empty training corner. Disciplined morning stillness anchors every detail, balancing quiet domestic grace with honed martial composure.",
-    "animaCaption": "At crisp dawn inside a tidy living quarters room, she kneels steadily on one knee over a woven training mat beside a wooden blade rack. Using a folded soft cloth, she polishes a dark lacquered scabbard carefully while keeping her sharp gaze strictly on her work. A small oil dish and folded wiping cloths rest neatly aligned along the mat edge. Pale morning sunlight slices across slatted timber screens and clean matte flooring. Quiet focus and crisp minimal geometry give the morning routine poised, disciplined calm.",
+    "promptProse": "She kneels gracefully on one knee atop a thick padded training mat, both hands gripping a folded soft cloth to wipe carefully along the lacquered scabbard resting across her raised thigh while her clear gaze stays fixed intently on the blade line. Overhead, plain pale plaster walls meet high timber ceiling beams lit by crisp cool dawn light. Neat pale wood grain stretches vertically along the rear wall panel behind the quiet room corner. Below the mat edge, a low dark timber blade stand rests flat on warm oak floorboards beside the lower mat seam. Cool pale morning sunlight offsets warm lacquered wood tones at a candid vertical angle with shallow depth of field.",
+    "animaCaption": "Kneeling steadily on one knee on a padded floor mat, she uses both hands with a soft cloth to wipe along a lacquered scabbard supported on her thigh, eyes focused cleanly downward. Above, pale plaster walls meet timber ceiling beams catching crisp morning light. Along the lower margin, a low wooden blade stand sits solidly on warm oak planks next to the mat edge. Cool dawn illumination contrasts with warm wood grain through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "lacquered scabbard",
+        "caption": "pale timber ceiling beams framed against crisp early-morning plaster",
         "bbox": [
-          0.5,
-          0.36,
-          0.64,
-          0.66
-        ]
-      },
-      {
-        "caption": "wooden weapon rack",
-        "bbox": [
-          0.3,
-          0.08,
-          0.78,
-          0.28
-        ]
-      },
-      {
-        "caption": "slatted sunlit window",
-        "bbox": [
-          0.08,
-          0.66,
-          0.68,
+          0.01,
+          0.04,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "low dark wooden blade stand anchored on warm oak floorboards",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "corner seam of the thick padded training mat on timber flooring",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

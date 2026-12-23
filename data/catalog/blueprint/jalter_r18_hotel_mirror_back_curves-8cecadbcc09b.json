@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_hotel_mirror_back_curves",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 174,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "jalter_r18_hotel_mirror_back_curves",
     "characterId": "jeanne_alter",
@@ -19,36 +19,38 @@
       "shadow",
       "confessional"
     ],
-    "promptProse": "She leans sideways against a dark carved oak console before a tall fogged antique mirror, resting one hand firmly on the ornate bronze frame while tracing a slow line across the misty glass, her gaze fixed off-camera on the reflection edge. Two flickering beeswax candles in iron holders, a silver dish of ash, and a heavy velvet drape frame the foreground. Small moody clutter includes melted wax tears pooling on the wood, a stray brass key lying beside the candle base, and dust settled deep in the carvings. To the left rise tall arched stone ribs receding into darkness, to the right stretches a lattice wooden screen, and behind her glimmers faint silver moonlight from a high lancet window. Warm amber candlelight cuts sharply against cold slate-blue shadows as thin trails of smoke curl from a guttering wick, framed from a candid over-the-shoulder diagonal angle.",
+    "promptProse": "She leans slightly against a dark wooden ledge, steadying one hand on an ornate bronze frame while tracing a single slow line across the fogged mirror surface with her fingertip. Above her, a pointed gothic stone arch rises into muted charcoal darkness along the quiet sanctuary wall. At the lower left, tarnished metal scrollwork anchors the antique mirror edge beneath drifting ribbons of cool mist. At the lower right, the polished mahogany vanity reflects faint amber candlelight beading across light moisture. Cool silver glass mist contrasts warm bronze highlights in an atmospheric vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against console",
-      "tracing fogged mirror",
-      "off-camera gaze",
-      "looking at mirror edge",
-      "gothic stone chamber",
-      "antique bronze mirror",
-      "fogged glass surface",
-      "carved oak console",
-      "beeswax candles",
-      "iron candle holders",
-      "melted wax pools",
-      "silver ash dish",
-      "brass key",
-      "velvet drape",
-      "arched stone ribs",
-      "wooden lattice screen",
-      "high lancet window",
-      "amber candlelight",
-      "slate-blue shadows",
-      "rising wick smoke",
-      "deep dramatic mood",
-      "brooding elegance",
-      "over-the-shoulder angle",
-      "diagonal composition",
-      "candid framing",
-      "depth of field",
-      "textured stone",
-      "chiaroscuro lighting"
+      "1girl",
+      "solo",
+      "leaning",
+      "indoor",
+      "gothic interior",
+      "sanctuary",
+      "mirror",
+      "fogged glass",
+      "condensation",
+      "finger trace",
+      "looking at mirror",
+      "profile",
+      "bronze frame",
+      "ornate frame",
+      "stone arch",
+      "mahogany ledge",
+      "vanity",
+      "mist",
+      "dark atmosphere",
+      "moody lighting",
+      "cool silver",
+      "warm highlight",
+      "night",
+      "mysterious",
+      "reflections",
+      "shallow depth of field",
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "reflected face"
@@ -63,45 +65,45 @@
     "action": "微前倾倚靠深色木质台沿，一手扶住古铜雕花镜框，另一手食指缓缓在凝结水雾的镜面划出一道细线",
     "timeOfDay": "深夜",
     "lighting": "低矮烛台摇曳的暖橙火光与高窗冷灰月色交织，映亮镜面水雾轨迹",
-    "camera": "越过肩侧的斜向构图，突出镜面划痕与深邃哥特氛围",
+    "camera": "竖屏越过肩侧斜向构图，突出镜面划痕与深邃哥特氛围",
     "mood": "冷冽深沉、孤傲静谧",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "She leans against a dark oak console before a fogged antique mirror, resting one hand on the bronze frame while tracing a line across the mist, gazing off-camera. Flickering beeswax candles, a silver ash dish, and a velvet drape anchor the foreground. Melted wax pools, a brass key, and fine dust add gothic texture. Arched stone ribs rise left, a wooden lattice screen sits right, and faint moonlight enters behind. Warm candlelight cuts cold slate shadows as smoke curls, shot from an over-the-shoulder angle.",
+    "animaCaption": "She leans lightly over a shadowed vanity ledge, bracing her palm against a carved bronze mirror frame while dragging one fingertip down the condensation-filmed glass. A tall pointed gothic stone arch dominates the dim quiet sanctuary wall high above her. Tarnished metal scrollwork borders the lower left corner while a glossy mahogany ledge glints on the right. Muted cool mist balances faint warm candle reflections in a vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.9,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "tall fogged antique mirror with bronze frame",
+        "caption": "a pointed gothic stone arch spanning the shadowy upper wall",
         "bbox": [
-          0.08,
-          0.56,
-          0.72,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "flickering beeswax candles on oak console",
+        "caption": "an ornate bronze mirror frame tarnished along sculpted scrollwork",
         "bbox": [
-          0.58,
-          0.6,
-          0.9,
-          0.9
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "arched dark stone ribs on the left",
+        "caption": "a polished mahogany vanity ledge glistening with light condensation",
         "bbox": [
-          0.06,
-          0.02,
-          0.74,
-          0.26
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

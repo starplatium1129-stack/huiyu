@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_cafe_crepe_share",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1953,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_ichika_cafe_crepe_share",
     "title": "中野一花 · 街角可丽饼的秋日小憩",
@@ -64,7 +64,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "canvas tote bag and iced coffee cup on wooden bench",
+        "caption": "canvas tote bag on wooden bench",
         "bbox": [
           0.56,
           0.68,

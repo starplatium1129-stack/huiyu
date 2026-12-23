@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_raincoat",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2397,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yarai_miu_raincoat",
     "characterId": "yarai_miu",
@@ -16,41 +16,44 @@
     "action": "侧身轻倚街角低矮金属护栏，双手收拢滴水的透明雨伞，回头确认积水倒映霓虹的十字路口已恢复通行",
     "timeOfDay": "night",
     "lighting": "雨后柏油路倒映着红绿灯与便利店暖白灯牌，冷蓝湿光与暖色霓虹在空气里交融清晰",
-    "camera": "略低视角的斜侧广角，借用湿润地面倒影扩大街角纵深感，宽画幅",
+    "camera": "竖屏雨夜高景街拍，积水霓虹倒影与透明雨伞水珠交织层次",
     "mood": "清冽、安心、雨霁后街市重新归于平静的夜色",
-    "promptProse": "She leans against a corner pedestrian guardrail after the rain, securing a rolled wet clear umbrella with both hands while looking to the side toward the clearing intersection. Beside her base sit a small orange traffic cone, a dark cast-iron street bollard, and broad puddles reflecting glowing signal colors. Details include glistening water trails running toward the storm drain, scattered soggy leaves pasted to the curbstone, and faint tire mist lingering in the cool air. To the left, a lit convenience store window warms the damp sidewalk; to the right, striped crosswalk markings fade into reflective asphalt; behind, distant apartment windows twinkle beneath clearing indigo clouds. Cool aquamarine street reflections contrast sharply with warm amber shop light and emerald traffic signals as delicate droplets fall from the folded umbrella tip, in a low-angle three-quarter wide shot.",
+    "promptProse": "She leans lightly sideways against a damp metal street guardrail holding a closed clear umbrella dripping fine raindrops carefully, turning her head calmly back over her shoulder to check clearing neon-lit crosswalk traffic. High overhead, glowing sodium streetlamps pierce misty evening air casting soft halos over darkened city facades. To the left, wet painted metal rails gleam sharply with beads of rain, mirrored on the right by expansive wet asphalt glowing with blurred magenta and cyan reflections. Along the bottom foreground, damp concrete curbs cradle tiny shimmering puddles beside the umbrella tip. Vivid colorful street bokeh balances cool midnight rain blues in a cinematic vertical perspective with shallow depth of field.",
     "promptTokens": [
-      "leaning against guardrail",
-      "looking to the side",
-      "rolled clear umbrella",
-      "after rain night street",
-      "pedestrian guardrail",
-      "small orange traffic cone",
-      "cast-iron bollard",
-      "reflective asphalt puddles",
-      "storm drain grate",
-      "soggy fallen leaves",
-      "curbstone water trails",
-      "convenience store window",
-      "striped crosswalk",
-      "distant apartment windows",
-      "clearing indigo clouds",
-      "wet neon reflections",
-      "warm amber shop light",
-      "emerald traffic signal",
-      "cool aquamarine shadows",
-      "falling water droplets",
-      "crisp night air",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "rainy street corner",
+      "night",
+      "metal guardrail",
+      "clear umbrella",
+      "folded umbrella",
+      "wet asphalt",
+      "neon reflections",
+      "crosswalk",
+      "streetlamps",
+      "puddle",
+      "misty air",
+      "leaning",
+      "looking back",
+      "calm check",
+      "colorful neon bokeh",
+      "cool rain blue",
       "shallow depth of field",
-      "calm urban night",
-      "photo background"
+      "cinematic night",
+      "water droplets",
+      "candid angle",
+      "urban glow",
+      "damp concrete",
+      "evening rain",
+      "no text"
     ],
-    "animaCaption": "She leans against a corner guardrail after rain, rolling a wet clear umbrella shut while looking sideways at the quiet intersection. A small orange cone, dark bollard, and bright puddles sit nearby. Water trails run to the drain past wet leaves and faint tire mist. A glowing convenience store window warms the sidewalk left, crosswalk lines stretch right, and apartment windows blink under clearing clouds behind. Cool wet reflections meet amber light and emerald signals in a low-angle wide shot.",
+    "animaCaption": "She rests briefly against a low damp guardrail on a city corner after evening rain, folding a dripping clear umbrella in both hands while glancing calmly back toward the glistening neon crosswalk. Soft streetlamp halos glow dimly overhead through lingering mist, while wet asphalt reflects vivid blurred signage down the right margin. Damp curbstone and shimmering water droplets ground the lower edge cleanly. Rich neon reflections offset cool night rain blues in a stylish vertical portrait with blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -68,37 +71,46 @@
       "three_quarter_view"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.88,
-      0.58
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "small orange traffic cone",
+        "caption": "glowing night streetlamps diffusing misty rain haze above crosswalk",
         "bbox": [
-          0.66,
-          0.62,
-          0.88,
-          0.78
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "convenience store lit window",
+        "caption": "low painted metal guardrail dampened cleanly with rain beads",
         "bbox": [
-          0.16,
-          0.08,
-          0.62,
-          0.28
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "reflective corner puddle",
+        "caption": "wet asphalt intersection reflecting blurred neon coral signage",
         "bbox": [
-          0.74,
-          0.36,
-          0.9,
-          0.88
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "folded clear plastic umbrella dripping raindrops over damp curb",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

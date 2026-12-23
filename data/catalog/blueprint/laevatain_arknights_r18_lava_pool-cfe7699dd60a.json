@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_lava_pool",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 735,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜坐在高出熔池边缘的黑曜岩台上，单手撑住微热玄武岩面，偏头安静眺望翻涌的岩浆脉络",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "低角度仰拍广角构图，放大炽热岩浆与巍峨黑石溶洞的宏大史诗比例",
+    "camera": "低角度仰拍竖屏抓拍，放大炽热岩浆与黑石溶洞纵向压迫感",
     "category": "成人",
     "characterId": "laevatain_arknights",
     "description": "夜晚的炽热熔池岩岸赤红映天，她斜坐在黑曜岩峭壁边微靠岩柱，单手轻撑微烫石面，偏头静静凝望池中缓慢翻涌的橘红流光。",
@@ -26,36 +26,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits poised atop a flat basalt shelf overlooking a glowing pool of molten magma, bracing one hand against warm obsidian while looking away toward luminous drifting embers. Foreground details feature fractured volcanic glass slabs, glowing orange fissures, and curls of heat-shimmering ash near her feet. Dramatic cavern clutter includes jagged cooling slag boulders, powdery grey pumice dust, and crackling sparks rising from tiny vents. Towering striated rock pillars anchor the left cavern wall while blinding rivers of molten gold and crimson weave across the dark right horizon. Intense fiery under-lighting clashes fiercely against deep charcoal cavern shadows as sparks drift upward steadily, captured in a sweeping low-angle wide shot.",
+    "promptProse": "She sits angled upon a raised dark obsidian shelf, bracing one palm securely against warm basalt rock while turning her head quietly to watch glowing molten veins drift off-camera. High above arch rugged cavernous black rock ceilings faintly painted by drifting orange heat haze and sparse embers. Along the left side churns a vivid river of incandescent magma cracking brightly between jagged cooled rock crusts. Beneath her lie faceted dark obsidian ledges reflecting sharp crimson and amber light along their glassy edges. Intense molten orange radiance balances cool deep charcoal shadow in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on basalt ledge",
+      "1girl",
+      "solo",
+      "sitting",
+      "bracing hand",
       "looking away",
-      "molten lava pool",
-      "obsidian rock",
-      "glowing magma fissures",
-      "volcanic glass",
-      "drifting embers",
-      "ash dust",
-      "cooling slag boulders",
-      "pumice fragments",
-      "cavern pillars",
-      "crimson rivers",
-      "heat shimmer",
-      "rising sparks",
-      "fiery under-light",
-      "charcoal shadows",
+      "contemplative expression",
       "volcanic cavern",
-      "intense warmth",
-      "epic fantasy",
-      "dramatic solitude",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "high contrast",
-      "molten reflections"
+      "obsidian ledge",
+      "basalt rock",
+      "lava pool",
+      "molten veins",
+      "incandescent magma",
+      "cooled rock crust",
+      "drifting embers",
+      "heat haze",
+      "jagged cave ceiling",
+      "crimson reflections",
+      "charcoal shadows",
+      "fiery orange glow",
+      "dramatic contrast",
+      "quiet mood",
+      "vertical composition",
+      "low candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "ambient heat glow",
+      "rock texture",
+      "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "lava",
@@ -66,39 +70,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "莱万汀 · 熔池畔的炽焰沉思",
-    "animaCaption": "She sits on a flat basalt shelf overlooking a molten lava pool, bracing one hand on obsidian and looking away toward rising embers. Fractured volcanic glass, orange fissures, and ash dust mark the foreground. Cooling slag boulders and pumice fragments line the edge. Striated rock pillars tower on the left while glowing crimson rivers wind across the right cavern. Intense fiery under-light cuts through charcoal shadows as sparks float upward, framed in a low-angle wide shot.",
+    "animaCaption": "Seated quietly atop an elevated obsidian rock shelf inside a volcanic cavern, she props one hand against warm basalt while gazing sideways at glowing rivers of molten stone. Towering jagged cave ceilings glow dimly with rising heat haze and drifting embers above her. Bright incandescent lava cracks along the left side beside glossy dark rock ledges catching crimson reflections. Fiery orange glow counters deep charcoal shadows inside a vertical candid angle using shallow depth of field.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "glowing orange fissures across obsidian rock",
+        "caption": "rugged dark cavern rock ceilings lit dimly by drifting orange heat haze",
         "bbox": [
-          0.68,
-          0.06,
-          0.95,
-          0.4
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "molten crimson lava river with sparks",
+        "caption": "bright incandescent lava veins churning between dark cooled basalt crusts",
         "bbox": [
-          0.46,
-          0.66,
-          0.88,
-          0.96
-        ]
-      },
-      {
-        "caption": "towering striated basalt cavern pillar",
-        "bbox": [
-          0.09,
-          0.02,
-          0.62,
+          0.21,
+          0.01,
+          0.64,
           0.28
+        ]
+      },
+      {
+        "caption": "rising golden sparks drifting quietly above molten rock cracks",
+        "bbox": [
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "faceted black obsidian rock ledges reflecting sharp crimson magma light",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3335,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kanroji_mitsuri_lingerie_whisper",
     "characterId": "kanroji_mitsuri",
@@ -97,7 +97,7 @@
         ]
       },
       {
-        "caption": "a low wooden table with a clay teapot and sweet plate",
+        "caption": "a low wooden table with a clay teapot",
         "bbox": [
           0.58,
           0.5,

@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "cinderella_moonlit_ballroom_glass_waltz_curtsy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1814,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
     "id": "cinderella_moonlit_ballroom_glass_waltz_curtsy",
-    "title": "灰姑娘 · 月影舞池中央的冰晶礼步提裙",
+    "title": "灰姑娘 · 月影舞池的优雅行礼",
     "category": "华美誓约",
     "characterId": "cinderella_nikke",
     "outfitId": "moonlit_ballroom_gown",
     "adult": false,
     "description": "金碧辉煌的极昼宫殿大舞厅内，巨大的穹顶天窗将柔和清澈的银蓝月光倾泻在光滑如镜的黑色大理石地面上。灰姑娘身穿华美至极的银蓝层叠真丝舞会长裙，水晶质感的露肩带勾勒出她优美纤细的锁骨与天鹅颈，双手戴着及肘缎面长手套，轻轻捏起华丽的裙摆行屈膝礼。她微微垂下红宝石般的眼眸，银色波浪长发在月华下如同流淌的水银，神态端庄典雅却带着隐约期待，仿佛在等待唯一能够读懂她美丽的人走向舞池。",
     "location": "穹顶天窗映照月光的古典皇家大理石大舞厅",
-    "action": "双手轻提银蓝舞裙裙摆优雅行屈膝礼，侧颈微倾展颜",
+    "action": "她安静轻倚在舞池边缘优雅的雕花大理石栏杆旁，一手稳稳扶住冰凉石栏，微倾颈项带着端庄浅笑望向穹顶洒下的银白月光与反光地面。",
     "timeOfDay": "夜晚",
     "lighting": "柔和中性主光照亮人物面部，冷蓝月光与晶体光保留在背景",
-    "camera": "majestic wide anime shot, framing her flowing gown, reflective marble floor, and chandeliers",
+    "camera": "宽幅横向华美夜景，人物居于画面左侧，右侧铺展镜面般的大理石舞池、水晶吊灯与高耸拱柱，浅景深瑰丽空灵。，电影景深",
     "mood": "高贵典雅",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "formal_dress",
       "character_featured"
@@ -44,25 +44,38 @@
     ],
     "promptTokens": [
       "1girl",
-      "solo",
-      "grand ballroom",
-      "glass dome",
-      "crystal chandeliers",
-      "reflective marble floor",
-      "curtsy",
-      "skirt hold",
-      "looking down",
-      "serene smile",
-      "regal poise",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "off-center",
+      "leaning on balustrade",
+      "hand on marble",
+      "looking sideways",
+      "poised smile",
+      "elegant posture",
+      "royal ballroom",
+      "marble floor",
+      "crystal chandelier",
+      "gilded column",
+      "vaulted skylight",
+      "carved balustrade",
+      "moonbeam",
+      "checkered tiles",
       "night",
-      "cool blue moonlight",
-      "soft ivory key light",
-      "natural skin tone",
-      "wide shot",
-      "full body",
-      "depth of field"
+      "grand interior",
+      "indoor",
+      "cool silver light",
+      "warm candle glow",
+      "regal contrast",
+      "shallow depth of field",
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "polished stone sheen",
+      "airy dust motes",
+      "timeless elegance"
     ],
-    "promptProse": "Framed in a majestic wide full-body shot at the center of an opulent palace ballroom beneath a vast moonlit glass rotunda, Cinderella performs a poised curtsy, lifting the sides of her flowing gown with serene grace as her eyes lower gently. Soft ivory key light keeps her face and skin tone natural while cool blue moonlight and crystal chandelier sparkle shimmer across the black marble floor.",
+    "promptProse": "She rests gracefully against the sculpted marble balustrade framing the grand ballroom floor, steadying one palm along the smooth stone coping while bowing her head slightly with an elegant, serene smile aimed sideways across the gleaming expanse. Mirror-polished checkered marble reflects crisp silver shafts pouring straight downward from the vaulted glass skylight. Across the expansive hall, soaring gilded columns frame deep arched doorways glowing softly with warm candlelight. High above, ornate tiered crystal chandeliers shimmer calmly against midnight blue panes dotted with pale stars. Cool luminous moonlight contrasts exquisitely against faint honey chandelier warmth, framed candidly wide with a shallow depth of field.",
     "negativeTokens": [
       "blue skin",
       "monochrome blue",
@@ -70,6 +83,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a majestic wide full-body ballroom shot beneath crystal chandeliers and a glass dome, she lifts her gown hem in a graceful curtsy with soft ivory light on her face and cool blue moonlight across the marble floor."
+    "animaCaption": "In a wide horizontal night photograph, she pauses elegantly beside a carved marble balustrade at the edge of a grand ballroom, resting one hand gently on smooth stone while offering a poised smile sideways across the gleaming floor. Vast checkered marble tiles mirror crisp beams of silver moonlight streaming through high vaulted skylights. Gilded classical pillars and magnificent tiered crystal chandeliers line the cavernous hall in delicate symmetrical perspective. Cool silvery sky beams balance warm glowing candles along distant arches, yielding regal depth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate tiered crystal chandelier glowing softly beneath high vaulted dome",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "carved pale marble balustrade pillar catching sharp silver moonlight",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "grand arched skylight window framing a crisp starlit midnight sky",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

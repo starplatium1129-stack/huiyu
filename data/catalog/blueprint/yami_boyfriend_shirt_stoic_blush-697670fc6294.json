@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_boyfriend_shirt_stoic_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1771,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "yami_boyfriend_shirt_stoic_blush",
     "title": "金色暗影 · 晨光窗台的静默与微红",
@@ -13,12 +13,12 @@
     "adult": false,
     "category": "展会纪念",
     "action": "双手抱膝安静坐在阳光洒满的凸窗台上，面容沉静却耳尖微红，目光淡然望向窗外微风",
-    "camera": "bright side-lit bay window framing emphasizing clean morning rays, cream cushions, and calm profile",
+    "camera": "竖屏偏左清亮抓拍，晨光斜照木质窗台与微微泛红的耳尖",
     "lighting": "明净晨光穿过透明玻璃窗倾泻在窗台，金发与衬衫泛起清澈高光",
     "location": "洒满温暖晨曦的起居室木质凸窗台",
     "mood": "清冷娇羞",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "living_room",
       "window_sill",
@@ -36,70 +36,83 @@
     ],
     "description": "清晨安静的客厅里，小暗双膝微蜷坐在宽阔的木质窗台上。宽大松垮的男士白衬衫被她紧紧护在胸前，露出一侧白皙精巧的肩头。身旁一缕金发化作拳头微微垂下，赤足踩在窗台软垫上，迎着晨光望向你，虽维持着冷淡神情，两颊却透出难以掩饰的淡粉红晕。",
     "promptTokens": [
+      "vertical composition",
       "photo background",
-      "sunlit wooden bay window",
-      "seated hugging knees",
-      "stoic calm expression",
-      "faint rosy ear blush",
-      "bright morning sunlight",
-      "pale oak window frame",
-      "cream alcove cushions",
-      "ceramic morning mug",
-      "swaying green treetops",
-      "sheer window reflections",
-      "outward quiet gaze",
-      "floating morning dust motes",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "bay window",
+      "morning",
+      "wooden sill",
+      "oak bench",
+      "casement window",
+      "cyan sky",
+      "sunbeams",
+      "white molding",
+      "plaster wall",
+      "cotton cushion",
+      "hugging knees",
+      "looking away",
+      "stoic calm",
+      "subtle blush",
+      "warm morning sun",
+      "cool breeze shadow",
       "shallow depth of field",
-      "realistic living room",
-      "clean crisp daylight",
-      "gentle golden rim light",
-      "quiet introverted poise",
-      "side window framing",
-      "muted ivory and gold",
-      "warm wood grain sill",
-      "peaceful dawn stillness",
-      "soft morning shadows",
-      "airy domestic sanctuary",
-      "tender subtle contrast",
-      "calm bright morning"
+      "airy serenity",
+      "soft glow",
+      "candid view",
+      "wood grain",
+      "quiet morning",
+      "peaceful moment",
+      "no text"
     ],
-    "promptProse": "Clear golden morning sunlight fills a quiet living room bay window lined with neat pale cushions and pale oak framing. Seated compactly with both arms wrapped calmly around her drawn-up knees, she rests her back gently against the paneled alcove wall while a faint rosy blush warms her ears and cheeks. Her composed, stoic gaze drifts silently outward through sheer pane reflections toward bright leafy treetops swaying in the breeze, never glancing at the camera. A small ceramic mug rests beside her knee as radiant dust motes shimmer softly in the dawn light. Pure morning light and crisp oak framing soften quiet reserve with gentle, understated dawn warmth.",
+    "promptProse": "She sits quietly hugging both knees closely along a sunlit wooden bay window ledge, expression composed and cool while faint shy color warms her ears as she looks calmly out into fresh morning breeze. High above, pale painted window molding absorbs brilliant morning sunbeams spilling cleanly across smooth matte plaster walls. To the right, angled wooden casements frame soft airy clouds drifting quietly across pale cyan sky. Across the lower foreground, warm honeyed oak wood grain glows serenely beneath pale folded cotton cushions. Bright crisp morning sunlight balances cool shaded room corners in a clean vertical framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sits neatly on a sunlit wooden bay window seat with her arms wrapped calmly around her knees. Resting lightly against the pale oak frame, she keeps a serene stoic expression softened only by a delicate hint of rosy blush. Bright morning sun pours across clean cream cushions and a small ceramic mug placed nearby. Her quiet eyes look calmly outward through the glass toward sunlit treetops outside. Clean morning shadows and crisp golden light lend effortless quiet warmth.",
+    "animaCaption": "She curls quietly hugging her knees atop a sunlit wooden bay window sill during early morning, wearing a serene composed look tinged softly with rosy ears while gazing peacefully outside. Painted casement framing glows brightly overhead beneath fresh pale cyan sky visible along the right edge. Warm oak sill planks anchor the bottom margin cleanly. Crisp golden morning rays balance cool soft interior shadows across the sunlit window nook in a gentle vertical portrait with gentle blurred background.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.64
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wooden bay window seat",
+        "caption": "tall painted bay window header washed softly by morning sunlight",
         "bbox": [
-          0.56,
-          0.08,
-          0.92,
-          0.92
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "sunlit window glass",
+        "caption": "open wooden casement framing crisp cool morning sky breeze",
         "bbox": [
-          0.06,
-          0.54,
-          0.64,
-          0.96
-        ]
-      },
-      {
-        "caption": "ceramic morning mug",
-        "bbox": [
-          0.58,
-          0.16,
+          0.21,
           0.72,
-          0.28
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit cushion corner warming brightly along wide timber sill",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth oak bay window bench dusted lightly with morning glare",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

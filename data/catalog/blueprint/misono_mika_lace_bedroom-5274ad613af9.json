@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_lace_bedroom",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 902,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "跪坐在床榻柔软靠垫间，双手轻搭床单褶皱，侧脸望向窗外月光",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "略高的斜侧三分之四广角抓拍，梦幻浅景深",
+    "camera": "竖屏略高斜拍抓拍，梦幻月光浅景深凸显高塔夜静",
     "category": "成人私密",
     "characterId": "misono_mika",
     "coverageTags": [
@@ -26,37 +26,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_lace_nightgown",
-    "promptProse": "She kneels softly amid layered lace pillows at the center of an ornate canopy bed, resting both palms gently on the quilted blanket while looking out to the side toward the moonlit window. Delicate sheer canopy drapes hang around carved mahogany posts beside a tall brass bedside candelabrum casting gentle warmth. A crystal perfume bottle, an open ribbon-bound journal, and two scattered silk flowers rest neatly on the carved nightstand nearby. To the left stands a gilded vanity mirror flanked by soft stacked cushions, while arched stained-glass windows reveal a deep indigo night sky and drifting clouds to the right. Cool silvery moonlight blends softly against warm amber candlelight as sheer bed drapes stir subtly, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "promptProse": "She kneels softly amid plush tower pillows at the center of the broad bed, resting both hands lightly across folded pale sheets while turning her serene profile toward bright silver moonlight outside. Overhead, arched stone window alcoves frame deep midnight blue sky patterned faintly with tiny drifting stars. Delicate shadows cast gently by sheer curtains brush smoothly along curved plaster tower walls in hushed silver tint. Below her knees, rumpled cream bedding drapes warmly toward a compact walnut chest gleaming quietly beneath pale lunar glow. Cool silver moonlight balances soft warm bedside shadow in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "kneeling on bed",
-      "resting palms on blanket",
-      "looking out window",
-      "soft expression",
-      "ornate canopy bed",
-      "layered lace pillows",
-      "quilted blanket",
-      "sheer canopy drapes",
-      "carved mahogany posts",
-      "brass candelabrum",
-      "warm candlelight",
-      "crystal perfume bottle",
-      "ribbon-bound journal",
-      "silk flowers",
-      "carved nightstand",
-      "gilded vanity mirror",
-      "stacked cushions",
-      "arched stained-glass window",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "tower bedroom",
+      "night",
+      "moonlight",
+      "kneeling",
+      "bed",
+      "pillows",
+      "hands on sheets",
+      "profile",
+      "looking away",
+      "calm expression",
+      "arched window",
+      "starry sky",
+      "sheer curtains",
+      "stone alcove",
+      "plaster wall",
+      "cream bedding",
+      "wrinkled sheets",
+      "wooden chest",
       "silver moonlight",
-      "indigo night sky",
-      "drifting clouds",
-      "fantasy gothic chamber",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
+      "soft shadows",
+      "tranquil",
+      "dreamy",
+      "quiet night",
+      "candid",
       "shallow depth of field",
-      "tranquil midnight"
+      "soft bokeh",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -67,39 +71,39 @@
     ],
     "timeOfDay": "深夜",
     "title": "高塔寝室的蕾丝月光",
-    "animaCaption": "She kneels gently on layered pillows in a canopy bed, looking out to the side toward a tall moonlit window. Carved wood posts, sheer drapes, and a brass candelabrum frame the foreground bed. A crystal perfume bottle, ribboned journal, and silk flowers sit on the nightstand. A gilded mirror stands left while arched stained-glass panes glow with night sky to the right. Cool silver moonlight contrasts with warm candlelight as sheer drapes drift in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She kneels peacefully between fluffy cushions inside a high tower bedroom, hands lightly touching soft bedsheet folds while gazing quietly in profile toward the glowing window. Arched gothic glazing above frames deep starry night sky beyond drifting curtains. Pale creased covers spill cleanly down toward a small wooden chest lit by moonbeams. Tranquil silver tones fill this dreamy vertical night scene. Cool silver moonlight balances quiet warm bedside shadows across the curved tower interior in a dreamy vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.84,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "brass bedside candelabrum with warm flames",
+        "caption": "arched stone tower window framing starry midnight blue sky",
         "bbox": [
-          0.22,
-          0.1,
-          0.56,
-          0.24
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "carved nightstand with crystal perfume bottle",
+        "caption": "rumpled cream bedding draped across plush down cushions",
         "bbox": [
-          0.56,
-          0.08,
-          0.88,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "arched stained-glass window glowing in moonlight",
+        "caption": "small walnut chest bathed softly in silver lunar light",
         "bbox": [
-          0.06,
-          0.7,
-          0.64,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

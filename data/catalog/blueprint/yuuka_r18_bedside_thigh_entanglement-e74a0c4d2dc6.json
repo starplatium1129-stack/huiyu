@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_bedside_thigh_entanglement",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 925,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "安静地仰靠在微暖的床头软枕间，一手轻搭在起皱的浅色床单边缘，视线柔和地望向窗边缓缓浮动的晨光与微尘。",
     "adult": true,
@@ -85,7 +85,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "analog alarm clock and glass of water on oak nightstand",
+        "caption": "analog alarm clock",
         "bbox": [
           0.54,
           0.7,

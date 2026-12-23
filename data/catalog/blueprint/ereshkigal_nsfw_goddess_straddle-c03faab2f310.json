@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_goddess_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 273,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "ereshkigal_nsfw_goddess_straddle",
-    "title": "埃列什基伽勒 · 冥界寝宫的烛火悸动",
+    "title": "埃列什基伽勒 · 冥界寝宫的烛火低语",
     "category": "主控骑乘",
     "characterId": "ereshkigal_fate",
     "description": "「冥界的王……也、也要练习主动的……」埃列什基伽勒跨坐在你的腰间，蓝黑蕾丝的缎带解到一半，金发垂落成帘。她的动作生涩却认真，红瞳湿润地盯着你的表情变化——「表情管理……是冥界审判的必修课……嗯啊……可是、可是被你看着……就不、就不行了……」",
-    "location": "黑曜石柱与暖金烛火交错的冥界寝宫大床",
-    "action": "跪坐于宽大锦缎床褥边缘微倾身躯，金发垂落如帘，微红双瞳柔柔凝望身旁同伴",
+    "location": "黑曜石柱与暖金烛火交错的冥界寝宫",
+    "action": "跪坐于宽大锦缎床褥边缘微倾上身，指尖轻抚平滑床单褶皱，柔柔侧眸望向画外同伴",
     "timeOfDay": "深夜",
     "lighting": "魂火幽光与蕾丝柔光",
-    "camera": "wide regal chamber shot framing the obsidian columns, golden braziers, and draped canopy bed",
+    "camera": "横向宽幅暖暗室内构图，摇曳烛火金光与冷色石柱阴影对比，背景帷幕柔焦",
     "mood": "生涩认真、女王练习",
     "sceneTags": [
       "nsfw",
@@ -27,37 +27,40 @@
       "glowing",
       "night"
     ],
-    "promptProse": "She kneels poised amid lush crimson and obsidian cushions across a vast regal canopy bed inside a torchlit underworld palace late at night. Luminous cascades of golden hair drape forward around her flushed cheek as she inclines gently beside a quiet companion resting against stacked pillows. Massive carved stone columns and gleaming golden braziers burn steadily around the echoing chamber, casting dancing amber highlights over heavy velvet drapes. Her glowing crimson eyes soften earnestly sideways toward the companion beside her rather than outward. The opulent fantasy scene holds solemn grandeur, shy devotion, and radiant firelit intimacy.",
+    "promptProse": "She kneels gracefully near the edge of the wide plush mattress with her torso leaned slightly forward, resting her open palm lightly across crisp folded brocade sheets while turning her softened gaze sideways off-frame. Deeply tufted cushions and layered dark velvet throws texture the broad sleeping surface beside a low carved obsidian bedside ledge. Nearby, tall fluted pillars of matte dark stone rise quietly toward recessed wall alcoves holding clustered brass candlesticks with steady flickering flames. Long translucent curtains drift gently beside a towering arched gallery where cool indigo night air lingers outside the chamber. Warm flickering gold candlelight models her gentle contours against deep slate shadows, framed as a candid wide shot with shallow depth of field.",
     "nsfwProse": "Her sheer black peignoir and blue-and-black lace lingerie hang open around her hips, leaving her topless in sheer blue thighhighs as she earnestly rides astride her partner.",
     "promptTokens": [
-      "underworld palace",
-      "royal bedchamber",
-      "canopy bed",
-      "kneeling pose",
-      "leaning beside companion",
-      "crimson velvet cushions",
-      "obsidian stone pillars",
-      "golden braziers",
-      "flickering firelight",
-      "flowing golden hair",
-      "carved stone reliefs",
-      "heavy velvet drapes",
-      "shy earnest gaze",
-      "sideways warm look",
-      "flushed cheeks",
-      "regal grandeur",
-      "amber fire glow",
-      "deep dramatic shadows",
-      "wide fantasy framing",
+      "1girl",
+      "solo",
+      "kneeling",
+      "leaning forward",
+      "hand on bedsheet",
+      "looking away",
+      "looking to the side",
+      "soft gaze",
+      "gentle expression",
+      "wide plush bed",
+      "brocade bedding",
+      "dark cushions",
+      "obsidian pillar",
+      "brass candlestick",
+      "flickering candles",
+      "candlelight",
+      "translucent curtain",
+      "arched gallery",
+      "night chamber",
+      "dark interior",
+      "warm golden light",
+      "cool slate shadows",
+      "warm-cool contrast",
+      "quiet intimacy",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "opulent gold accents",
-      "solemn intimacy",
-      "warm rim lighting",
-      "nocturnal sanctuary",
-      "rich textures",
-      "glowing ember haze",
-      "mythic atmosphere",
-      "tender devotion"
+      "blurred background",
+      "photo background",
+      "atmospheric glow"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
@@ -92,7 +95,42 @@
       "hair_down",
       "red_eyes"
     ],
-    "animaCaption": "Kneeling gracefully among thick dark velvet cushions on a grand canopy bed inside a candlelit underworld palace, she leans softly near a companion. Flowing curtains of bright golden hair frame her gently flushed face while towering obsidian pillars rise behind her. Warm amber flames flicker inside gilded braziers, spilling soft golden ripples across embroidered drapes and carved stone reliefs. With shy earnest eyes glowing warmly sideways toward the person beside her, she radiates tender devotion. The wide regal framing balances dramatic obsidian shadows, opulent gold warmth, and intimate grandeur.",
-    "compositionIntent": "group"
+    "animaCaption": "She kneels softly beside the edge of a wide plush bed, pressing one palm lightly onto smooth brocade bedding while casting a tender sideways glance off-frame. Layered dark cushions rest across the expansive mattress next to a low obsidian side table. Tall fluted stone columns frame the shadowed chamber where clustered brass candleholders glow with quiet golden flames. Translucent dark drapes hang loosely against a tall archway opening onto cool night shadow. Warm amber candlelight balances against crisp indigo gloom in candid horizontal framing with soft depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "clustered brass candlestick flames",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "fluted dark obsidian column",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "sheer midnight archway drape",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_clocktower",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 77,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_clocktower",
     "title": "时崎狂三 · 月夜钟塔的鎏金刻度",
@@ -12,10 +12,10 @@
     "characterId": "tokisaki_kurumi",
     "description": "月光穿透巨型彩绘表盘的钟塔内殿里，她轻倚在缓缓转动的巨大鎏金齿轮与罗马数字框旁，指尖轻抚冰凉黄铜指针，目光诡魅地侧望向夜月。",
     "location": "巨型鎏金表盘映照月光的哥特钟塔内殿",
-    "action": "轻倚鎏金时钟齿轮边缘抚摸指针，目光侧望透月表盘。",
+    "action": "轻倚在鎏金巨型齿轮边缘，指尖轻触冰凉金属齿缘，侧首静望透入银辉的巨大表盘",
     "timeOfDay": "夜晚",
     "lighting": "清冷银白月光透过巨型圆窗投下清晰罗马数字剪影，与内部暗金光泽交映",
-    "camera": "略低仰角竖幅广角构图，突出高耸钟塔与巨型表盘的压迫美感",
+    "camera": "竖幅低机位构图，浅景深虚化巨型表盘与石拱，冷银月光与暗金黄铜形成鲜明冷暖对比",
     "mood": "华丽、诡谲、时间静止般的哥特幻想气息",
     "sceneTags": [
       "clock_tower",
@@ -25,36 +25,38 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She leans delicately against the rim of a massive gilded brass gear inside a soaring gothic clocktower chamber, resting one hand lightly along a curved clock hand while looking to the side toward bright moonbeams streaming through the giant glass dial. An antique silver pocket watch suspended on a fine chain, a wrought-iron lantern glowing softly, and scattered crimson rose petals rest neatly across the catwalk grating. Fine brass filings dust bolted steel trusses, thick iron pendulum cables stretch into deep shadows below, and faint clockwork oil gleams along worn gear teeth. On the left interlocking bronze cogs climb into arched stone vaults, while monumental translucent Roman numerals glow bright silver against the midnight sky across the upper right background. Silver moonlight clashes with antique gold reflections past drifting petals, framed in a low-angle three-quarter wide shot with depth of field.",
+    "promptProse": "She leans poised against the broad rim of a monumental bronze gearwheel, bracing one palm securely on the sturdy iron crossbar while lightly brushing the beveled brass rim with her fingertips and turning her gaze off toward the luminous frosted face. Overhead, curving iron lattice ribs frame a vast translucent clock dial glowing softly in pale sapphire moonlight. Heavy riveted cast-iron counterweights and vertical support struts border the outer left and right edges of the belfry. Across the lower edge, dark timber catwalk planks bolted with iron plates anchor the high tower floor. Cold pale lunar blue cuts softly against warm gilded bronze gleams in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "leaning against gear",
-      "looking to the side",
-      "off-camera gaze",
-      "gothic clocktower",
-      "gilded brass gear",
-      "clock hand",
-      "glass dial",
-      "roman numerals",
-      "pocket watch",
-      "iron lantern",
-      "crimson petals",
-      "catwalk grating",
-      "steel trusses",
-      "pendulum cables",
-      "bronze cogs",
-      "stone vaults",
-      "midnight sky",
-      "dust motes",
-      "silver moonlight",
-      "antique gold",
-      "deep shadows",
-      "dramatic contrast",
-      "low angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
+      "1girl",
+      "solo",
+      "leaning",
+      "giant gear",
+      "looking away",
+      "composed smile",
+      "clocktower interior",
+      "moonlit dial",
+      "iron lattice",
+      "gilded brass",
+      "counterweight",
+      "vertical struts",
+      "timber deck",
+      "nocturnal mood",
+      "cool blue light",
+      "warm gold highlights",
+      "industrial gothic",
+      "mysterious atmosphere",
+      "dramatic lighting",
+      "candid portrait",
+      "shallow depth of field",
+      "cinematic lighting",
+      "soft bokeh",
+      "metallic sheen",
       "vertical composition",
-      "dark fantasy"
+      "photo background",
+      "blurred background",
+      "high detail",
+      "quiet poise",
+      "deep shadows"
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
@@ -66,39 +68,48 @@
     "adultArtistHint": "@tsunako",
     "outfitId": "clock_corset",
     "sampleRating": "R15",
-    "animaCaption": "She leans against a massive gilded brass gear inside a gothic clocktower, looking toward moonlit glass. A chained pocket watch, a wrought-iron lantern, and crimson petals rest along the catwalk. Brass dust, iron pendulum cables, and gleams of oil detail the towering mechanical interior. Bronze cogs climb vaulted stone left, while giant Roman numerals glow against midnight rightward. Cold silver moonlight clashes sharply with warm antique gold reflections across iron in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans calmly against the thick curved edge of a monumental gilded clock gear, supporting one hand on the iron crossbar and trailing her fingertips along the cool brass bevel while gazing aside toward the glowing clock face. Above, iron lattice beams frame a giant moonlit dial washing the air in pale blue haze. Riveted iron weights and dark support trusses anchor the left and right edges. Dark bolted timber decking lines the bottom floor. Cold silver moonlight meets warm antique brass reflections in vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [
-      0.34,
       0.28,
-      0.88,
-      0.68
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "giant moonlit glass clock dial with Roman numerals",
+        "caption": "giant translucent moonlit clockface",
         "bbox": [
-          0.09,
-          0.14,
-          0.44,
-          0.88
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "wrought-iron lantern glowing on steel catwalk",
+        "caption": "heavy cast-iron counterweight",
         "bbox": [
-          0.66,
-          0.06,
-          0.88,
-          0.26
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "interlocking gilded bronze cogs along stone wall",
+        "caption": "riveted vertical steel strut",
         "bbox": [
-          0.4,
-          0.7,
-          0.78,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark bolted timber catwalk",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

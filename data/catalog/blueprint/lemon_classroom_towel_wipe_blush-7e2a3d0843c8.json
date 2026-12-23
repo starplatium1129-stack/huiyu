@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_classroom_towel_wipe_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2276,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "lemon_classroom_towel_wipe_blush",
     "characterId": "yakishio_lemon",
@@ -12,80 +12,93 @@
     "title": "烧盐柠檬 · 午后窗边的微风歇息",
     "category": "校园日常",
     "description": "放学后空旷的教室窗边，她坐在木质课桌上轻轻低头看着手边的冷饮罐，窗帘被午风吹起。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "午后阳光洒落的空教室窗边，白色薄帘轻扬",
     "action": "侧坐在窗边木课桌沿，手指轻触微凉水杯，视线垂向桌面",
     "timeOfDay": "afternoon",
     "lighting": "柔和斜阳穿过玻璃窗棂，在地板与桌面上拉出长影",
-    "camera": "斜向四分之三广角取景，利用前景空课桌营造纵深感",
+    "camera": "斜向四分之三竖屏抓拍，借前景空木课桌营造纵向景深",
     "mood": "清爽、柔和、带着一丝害羞的宁静",
-    "promptProse": "She sits perched along the edge of a wooden classroom desk beside an open sliding window, resting one hand on a cool plastic water bottle while looking down at the wood grain. Light linen curtains billow inward above the dusty aluminum window track and a chalk-dusted ledge. An open spiral notebook, a stray wooden pencil, and a small folded linen cloth lie scattered near her feet beside a canvas bookbag leaning on a metal chair leg. Rows of empty wooden desks and stacked chairs stretch across the left interior, while leafy green treetops and a sunlit schoolyard appear through the right windows. Warm afternoon sun cuts diagonally against cool shaded wall plaster as dust motes drift across a candid three-quarter wide shot with soft depth of field.",
+    "promptProse": "She perches sideways on the edge of a wooden classroom desk, touching the cool rim of a clear water cup lightly with her fingertips as her quiet gaze rests downward off-camera. High above gently billows a crisp white translucent curtain lifting into the warm sunlit ceiling shadows. Along the right flank open tall sliding aluminum windows framing lush bright green schoolyard tree branches. Beneath her sit neat rows of smooth beechwood desk surfaces crossed by clean cool window-frame shadows. Golden afternoon rays balance cool airy indoor breeze tones in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "sitting on desk edge",
-      "perching",
+      "1girl",
+      "solo",
+      "perched",
+      "touching glass cup",
       "looking down",
-      "off-camera gaze",
-      "open sliding window",
-      "billowing curtains",
-      "wooden school desk",
-      "metal chair frame",
-      "plastic water bottle",
-      "spiral notebook",
-      "wooden pencil",
-      "folded linen cloth",
-      "canvas bookbag",
-      "aluminum window track",
-      "chalkboard wall",
-      "green treetops",
+      "calm expression",
       "empty classroom",
-      "warm afternoon sunlight",
-      "diagonal sunbeams",
-      "floating dust motes",
-      "long shadows",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "quiet mood",
-      "photo background"
+      "wooden desk",
+      "white sheer curtain",
+      "billowing curtain",
+      "sliding aluminum windows",
+      "green tree branches",
+      "beechwood surface",
+      "window shadows",
+      "afternoon breeze",
+      "golden sunbeams",
+      "cool indoor shade",
+      "quiet break",
+      "after school",
+      "fresh atmosphere",
+      "water cup",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural sunlight",
+      "clean interior",
+      "high detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on the edge of a wooden desk by an open window, looking down at a cool water bottle. Billowing white curtains brush past the aluminum window frame and a weathered wooden sill. An open notebook, wooden pencil, and folded linen cloth rest beside a canvas bag leaning near a chair leg. Empty rows of desks recede into the left room while green treetops glow outside the right windows. Slanted afternoon light hits shaded wall plaster as fine dust floats in a candid three-quarter wide shot with soft bokeh.",
+    "animaCaption": "Seated casually on the edge of a sunny empty classroom desk, she rests her fingertips gently against a cool water glass while looking quietly down toward the tabletop. A thin white curtain billows gracefully high overhead in the warm afternoon breeze. Open sliding windows line the right side above smooth wooden desks painted with crisp afternoon shadows. Bright golden sunlight offsets cool shaded indoor air inside a fresh vertical candid view using airy shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.88,
-      0.68
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open wooden school desk with notebook",
+        "caption": "a billowing white translucent curtain lifting gently in afternoon breezes",
         "bbox": [
-          0.58,
-          0.08,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "open sliding classroom windows framing lush sunlit green tree branches",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a small aluminum chalkboard ledge resting softly in muted shade",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth beechwood classroom desks crossed by crisp window-frame shadows",
+        "bbox": [
           0.88,
-          0.33
-        ]
-      },
-      {
-        "caption": "billowing white window curtain in breeze",
-        "bbox": [
-          0.1,
-          0.68,
-          0.58,
-          0.96
-        ]
-      },
-      {
-        "caption": "rows of empty wooden desks and chairs",
-        "bbox": [
-          0.36,
-          0.06,
-          0.62,
-          0.29
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

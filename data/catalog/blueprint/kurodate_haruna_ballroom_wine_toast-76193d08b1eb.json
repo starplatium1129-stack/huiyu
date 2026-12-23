@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_ballroom_wine_toast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2120,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "kurodate_haruna_ballroom_wine_toast",
     "characterId": "kurodate_haruna",
@@ -12,79 +12,92 @@
     "title": "黑馆晴奈 · 宴会大厅的红酒微光",
     "category": "礼服名流",
     "description": "夜晚的宫廷迎宾舞厅金碧辉煌，她斜倚在雕花白石栏杆旁的矮桌边，指尖轻摇盛着醇厚红酒的高脚杯，目光优雅偏望远方水晶吊灯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "灯火辉煌的古典宫廷宴会舞厅",
-    "action": "斜倚在宴会大厅的白石栏杆边，单手轻举并轻晃红酒高脚杯，侧首优雅望向远处辉煌吊灯",
+    "action": "斜倚在宴会大厅的白石栏杆边，单手轻举并轻晃红酒高脚杯，侧首优雅望向远处辉煌吊灯。",
     "timeOfDay": "night",
     "lighting": "高悬的巨型水晶吊灯洒下璀璨琥珀金光，深红酒液在光影折射中宛如流动宝石",
-    "camera": "略微抬高的广角横幅构图，将穹顶华灯、宾客虚影与前景高脚杯层次融入",
+    "camera": "略微抬高的竖屏构图，将穹顶华灯、宾客虚影与前景高脚杯层次融入。",
     "mood": "优雅华贵、夜宴微醺、从容高贵",
-    "promptProse": "She leans gracefully beside a velvet-draped balcony rail inside an opulent palace ballroom, looking away toward glittering chandeliers while lifting a crystal wineglass filled with deep ruby liquid. Foreground details feature the long-stemmed glass catching golden facets, a silver serving salver, and a folded linen cloth resting neatly near the marble base. Subtle banquet clutter marks the side table with gilded dessert forks, scattered white rose petals, and a cooling ice bucket gleaming wetly. Tall gilded columns anchor the left gallery while blurred evening guests and towering arched mirrors shimmer across the right background. Radiant amber chandelier brilliance contrasts richly with deep burgundy shadows as tiny bubbles shimmer quietly inside the glass, captured in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She leans gracefully against the white stone balcony rail, raising and swirling a slender red wine glass lightly while glancing sideways toward the glittering ceiling fixture. High overhead, a tiered crystal centerpiece blazes with golden points of light across the soaring painted ballroom dome. Flanking her left side, a tall fluted marble pillar catches silky warm reflections cascading down the quiet gallery. Opposite on the right, an ornate gilded wall sconce glows above the crisp white stone balustrade framing blurred dancers below. Radiant golden ballroom warmth balances cool deep shadow alcoves in a slightly elevated vertical candid framing with creamy shallow depth of field.",
     "promptTokens": [
-      "leaning against rail",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "ballroom",
+      "palace",
+      "evening",
+      "gala",
+      "crystal lights",
+      "leaning on railing",
+      "wine glass",
+      "red wine",
+      "swirling glass",
       "looking away",
-      "palace ballroom",
-      "crystal wineglass",
-      "ruby red wine",
-      "silver salver",
-      "folded linen cloth",
-      "dessert forks",
-      "white rose petals",
-      "ice bucket",
-      "gilded columns",
-      "arched mirrors",
-      "crystal chandeliers",
-      "blurred guests",
-      "balcony rail",
-      "amber brilliance",
-      "burgundy shadows",
-      "luxury evening",
-      "elegant poise",
-      "shimmering glass",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "warm reflections",
-      "grand interior"
+      "elegant",
+      "graceful",
+      "marble pillar",
+      "gilded sconce",
+      "stone balustrade",
+      "dance floor",
+      "golden bokeh",
+      "warm lights",
+      "cool shadows",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "luxury",
+      "celebration"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans beside a balcony rail in a grand palace ballroom, looking away toward chandeliers while raising a ruby wineglass. A silver salver and folded linen cloth rest on the marble table. Dessert forks, white rose petals, and an ice bucket add elegant detail. Gilded columns line the left while blurred guests and mirrors gleam on the right. Warm amber crystal chandelier light contrasts richly with deep burgundy shadows as glass surfaces shimmer quietly, framed in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans gracefully along a white stone balcony inside a grand classical ballroom, swirling a red wine glass while glancing sideways toward dazzling overhead lights. Overhead, a tiered crystal fixture illuminates the soaring ceiling dome. On both sides, marble pillars and gilded sconces frame the stone balustrade above the shimmering dance floor below. Warm golden sparkle softens cool distant shadows in a vertical candid angle with shallow depth of field. Shimmering bokeh glints drift softly across the vast dome, emphasizing the poised grace of the evening gala.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.9,
-      0.65
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "crystal wineglass with deep ruby wine",
+        "caption": "tiered crystal ballroom fixture blazing with golden lights",
         "bbox": [
-          0.34,
-          0.56,
-          0.54,
-          0.72
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "silver serving salver and ice bucket",
+        "caption": "tall marble ballroom pillar reflecting shimmering warm bulbs",
         "bbox": [
-          0.64,
-          0.66,
-          0.92,
-          0.92
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "glowing crystal chandelier overhead",
+        "caption": "ornate gilded wall sconce casting soft ivory glow",
         "bbox": [
-          0.09,
-          0.04,
-          0.34,
-          0.36
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "white stone balcony balustrade overlooking polished dance floor",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

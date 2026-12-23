@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_convenience_store_haagen_dazs_date",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1342,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在便利店门外木质长椅上，单手托着冰淇淋小盒，另一手握着小勺微红着脸侧眸望向夜街",
     "camera": "wide candid night street framing showing the glowing storefront glass, outdoor wooden bench, and damp asphalt reflections",
@@ -84,28 +84,28 @@
       {
         "caption": "compact chilled strawberry ice cream cup held with a tiny plastic spoon",
         "bbox": [
-          0.46,
-          0.44,
-          0.62,
-          0.58
+          0.22,
+          0.66,
+          0.59,
+          0.99
         ]
       },
       {
         "caption": "brightly lit convenience store glass storefront glowing onto the sidewalk",
         "bbox": [
-          0.06,
-          0.02,
-          0.62,
-          0.56
+          0.22,
+          0.01,
+          0.59,
+          0.26
         ]
       },
       {
         "caption": "weathered outdoor wooden bench illuminated by fluorescent window reflections",
         "bbox": [
-          0.58,
-          0.14,
-          0.94,
-          0.84
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3285,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "kafka_swimsuit_allure",
     "characterId": "kafka",
@@ -84,30 +84,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "teak table with wine ice bucket and lantern",
+        "caption": "teak table with wine ice bucket",
         "bbox": [
-          0.54,
-          0.66,
-          0.9,
-          0.95
+          0.61,
+          0.74,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "glass cliff balustrade overlooking white surf",
         "bbox": [
-          0.26,
-          0.02,
-          0.76,
-          0.24
+          0.22,
+          0.01,
+          0.59,
+          0.2
         ]
       },
       {
         "caption": "violet-amber sunset over ocean horizon",
         "bbox": [
-          0.06,
-          0.08,
-          0.42,
-          0.94
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       }
     ]

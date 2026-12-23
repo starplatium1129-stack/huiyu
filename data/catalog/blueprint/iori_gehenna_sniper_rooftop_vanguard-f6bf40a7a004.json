@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "iori_gehenna_sniper_rooftop_vanguard",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 923,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
-    "action": "单膝稳稳跪在冷硬的黑石护栏边，肩抵长管狙击步枪精准瞄准远方，恶魔尾巴警觉卷曲，眼神凌厉专注。",
-    "camera": "Dramatic low-angle three-quarter shot sweeping past the carved stone gargoyle parapet toward sweeping afternoon clouds and gothic spires.",
+    "action": "单膝稳稳跪在冷硬的黑石护栏边，肩抵长管狙击步枪精准瞄准远方，恶魔尾巴警觉卷曲，眼神凌厉专注",
+    "camera": "竖构图低角度仰拍侧面取景，上方囊括哥特尖顶与午后云天，下方铺展黑石天台砖面",
     "category": "战术狙击",
     "characterId": "shiromi_iori",
     "coverageTags": [
@@ -16,42 +16,44 @@
     "description": "歌赫娜学院宏伟哥特式尖顶钟楼边缘，狂风呼啸。伊织单膝跪在冰凉的黑石雕花护栏上，沉稳地架起重型狙击步枪，银白色的双马尾与黑色恶魔尾巴在风中激烈舞动，绯红色的眼眸透过瞄准镜锁定目标——「风纪委员会突击队已就位！所有违纪分子，一个都别想逃掉！」",
     "id": "iori_gehenna_sniper_rooftop_vanguard",
     "lighting": "阴云间透射的冷冽夕阳束光与金属反光",
-    "location": "歌赫娜学院哥特式钟楼黑石护栏天台",
+    "location": "古典哥特式学院钟楼黑石护栏天台",
     "mood": "冷冽英勇",
     "negativeTokens": [],
     "outfitId": "disciplinary_uniform",
-    "promptProse": "Kneeling solidly on one knee beside the weathered black stone parapet of a towering gothic clock tower rooftop, she braces a long matte-black bolt-action rifle steadily across the beveled stone ledge. Her slender cheek rests tightly against the buttstock while one crisp crimson eye aligns fiercely through the telescopic scope toward an unseen distant target below. Behind her, a sleek tapered demon tail curls tautly in ready tension while wind-swept silver hair whips briskly sideways across the slate-blue sky. Carved spire silhouettes, ornate clockwork gables, and warm late-afternoon clouds stretch far behind her elevated perch. Sharp chiaroscuro shadows slash boldly across weathered masonry, underscoring razor-edge tactical focus.",
+    "promptProse": "Kneeling on one knee beside a heavy black stone parapet, she braces the stock of a long-barreled bolt-action rifle steadily against her shoulder, peering sharply off-camera along its optical scope with alert focus. Above her, towering gothic spire ridges cut dramatically across a sweeping afternoon sky streaked with pale wind-blown clouds. To either side, carved stone gargoyle ledges and distant spire rooftops fade cleanly into atmospheric height haze. Beneath her, weathered dark basalt rooftop flagstones meet a compact bipod mount anchored firmly along the stone ledge. Crisp cool afternoon sky light catches brushed steel rifle surfaces against warm amber sunlit stonework in a vertical candid angle with shallow depth of field.",
     "promptTokens": [
-      "gothic clock tower",
-      "rooftop perch",
-      "afternoon",
-      "kneeling on one knee",
-      "black stone parapet",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee down",
       "sniper rifle",
-      "telescopic scope",
       "aiming off-camera",
-      "focused gaze",
-      "silver hair",
-      "demon tail",
-      "tactical tension",
-      "carved spires",
-      "ornate stone ledge",
-      "slate-blue sky",
-      "afternoon clouds",
-      "windswept hair",
-      "stark shadows",
-      "high elevation",
-      "cool daylight",
-      "low-angle three-quarter",
-      "dramatic perspective",
+      "optical scope",
       "sharp focus",
-      "weathered masonry",
-      "cityscape below",
-      "alert posture",
-      "crisp linework",
-      "anime illustration"
+      "off-camera gaze",
+      "shoulder braced",
+      "metal bipod",
+      "black stone parapet",
+      "gothic bell tower",
+      "spire roof",
+      "afternoon sky",
+      "pale clouds",
+      "basalt flagstones",
+      "cool sky light",
+      "warm sunlit stone",
+      "warm-cool contrast",
+      "high altitude",
+      "tactical calm",
+      "shallow depth of field",
+      "soft bokeh",
+      "candid framing",
+      "blurred background",
+      "photo background",
+      "crisp metal texture",
+      "cinematic daylight"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "rooftop",
       "gothic_architecture",
@@ -68,39 +70,39 @@
     "title": "银镜伊织 · 歌赫娜尖顶的冷冽狙击",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Kneeling on one knee behind a carved black stone parapet on a gothic clock tower roof, she steadies a long bolt-action sniper rifle along the ledge. Pressing her cheek cleanly against the stock, she narrows her focused gaze through the optic scope toward distant rooftops far below. Her dark demon tail curves tightly behind her as silver hair sweeps briskly across the cool afternoon wind. Towering gothic spires and glowing cumulus clouds rise behind her high vanguard perch. Low-angle three-quarter framing emphasizes stark shadows and poised tactical precision.",
+    "animaCaption": "In a sharp vertical rooftop frame, she kneels firmly on one knee beside a dark stone parapet, bracing a long rifle steadily against her shoulder while aiming intently off-camera downrange. Overhead rise dramatic gothic spire silhouettes against a bright afternoon cloudscape. Beneath her lie weathered black stone rooftop tiles and a metal rifle bipod locked along the wall. Cool sky highlights glint across brushed steel beside warm sunlit stone with shallow depth of field. Crisp sky clarity and textured weathered stone reinforce the tense focused high-altitude lookout.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.28,
-      0.9,
-      0.68
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "sniper rifle",
+        "caption": "tall gothic bell tower spire silhouetted under cloudy sky",
         "bbox": [
-          0.36,
-          0.34,
-          0.62,
-          0.94
-        ]
-      },
-      {
-        "caption": "stone parapet",
-        "bbox": [
-          0.58,
+          0.01,
           0.04,
-          0.92,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "gothic spire",
+        "caption": "weathered dark basalt rooftop flagstone pavement surface",
         "bbox": [
-          0.04,
-          0.06,
-          0.46,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "black steel parapet ledge anchoring rifle bipod feet",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

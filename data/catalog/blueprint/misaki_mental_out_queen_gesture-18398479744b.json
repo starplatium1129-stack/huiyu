@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaki_mental_out_queen_gesture",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 401,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在常盘台中庭雕花石凳上轻点遥控器望向侧方",
     "adult": false,
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "caption": "structured handbag and teacup resting on stone bench",
+        "caption": "structured handbag resting on stone bench",
         "bbox": [
           0.54,
           0.14,

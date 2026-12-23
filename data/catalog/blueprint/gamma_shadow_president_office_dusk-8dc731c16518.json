@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_president_office_dusk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2795,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "gamma_shadow_president_office_dusk",
     "characterId": "gamma_shadow",
@@ -67,28 +67,28 @@
       {
         "caption": "mahogany desk",
         "bbox": [
-          0.56,
-          0.08,
-          0.96,
-          0.94
+          0.57,
+          0.62,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "leather ledgers",
         "bbox": [
-          0.42,
-          0.14,
-          0.64,
-          0.34
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "arched window",
         "bbox": [
-          0.04,
-          0.04,
-          0.5,
-          0.96
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       }
     ]

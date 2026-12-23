@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "makima_cinema",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 412,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "makima_cinema",
-    "title": "玛奇玛 · 电影院约会",
+    "title": "玛奇玛 · 电影院微光静坐",
     "category": "现代都市",
     "characterId": "makima",
     "description": "昏暗的放映厅内光影流转，银幕上的文艺片正迎来最后的落幕。并肩而坐的玛奇玛微微侧过头，金色的圈圈眼中倒映着微光，嘴角噙着神秘莫测而优雅的浅笑——「一部电影里哪怕有九十九处平庸，只要有一处能触动人心，就是值得被铭记的杰作。电次君……你觉得今天的约会如何呢？」",
-    "location": "电影院",
-    "action": "并肩而坐，荧幕光映在脸上",
+    "location": "昏暗静谧的电影院放映厅",
+    "action": "安静坐在红色绒面影院座椅中，一手轻搭扶手，侧颜被银幕柔光映亮",
     "timeOfDay": "夜晚",
     "lighting": "荧幕冷光",
-    "camera": "close-up two-shot",
+    "camera": "横向广角暗调构图，人物居左倚坐侧望，右侧成排空椅与银幕反光渐暗",
     "mood": "暧昧掌控",
     "sceneTags": [
       "cinema",
@@ -26,30 +26,83 @@
       "intimate",
       "city"
     ],
-    "promptProse": "A close two-shot of the cinema seats as Makima turns from the screen to smile at Denji. Her neatly collared white shirt, low salmon braid and ringed gold eyes are lit by the screen. Denji, seated to her right, has tousled blond hair and a loose necktie above an open collar.",
+    "promptProse": "She sits composed deep within the plush crimson auditorium chair, resting one poised forearm effortlessly along the velvet armrest while turning her calm gaze sideways toward the flickering silver screen off-frame. Long rows of curved velvet seat backs descend neatly across the hushed darkened theater hall. A faint diagonal shaft of pale projector light slices softly through fine floating dust motes overhead. Tiny recessed amber aisle bulbs trace gentle warm markers along the quiet carpeted steps. Warm aisle accents contrast cleanly with cool silver screen glow in candid wide framing with shallow depth of field.",
     "promptTokens": [
+      "movie theater",
+      "crimson seat",
+      "seated",
+      "arm on armrest",
+      "cinema screen glow",
+      "projector beam",
+      "dust particles",
+      "dim auditorium",
+      "aisle lights",
+      "calm expression",
+      "side profile",
+      "velvet chair",
+      "shadowy interior",
+      "quiet mood",
       "1girl",
-      "1boy",
-      "denji",
-      "cinema",
-      "theater seats",
-      "sitting",
-      "side by side",
-      "looking at another",
-      "enigmatic smile",
-      "screen light",
-      "dim lighting",
-      "night",
-      "portrait",
-      "eye level"
+      "solo",
+      "blurred background",
+      "photo background",
+      "shallow depth of field",
+      "cinematic lighting",
+      "natural pose",
+      "looking away",
+      "sideways gaze",
+      "candid wide shot",
+      "warm and cool contrast",
+      "environmental storytelling",
+      "fine texture",
+      "atmospheric perspective",
+      "soft bokeh",
+      "detailed background",
+      "wide angle",
+      "horizontal framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "work_suit",
     "compositionIntent": "group",
     "characterTokens": [
       "Denji"
     ],
-    "animaCaption": "Side by side in the darkened cinema, Makima turns from the screen with ringed golden eyes and a quiet, enigmatic smile toward tousled-blond Denji beside her. Cool flickering projector light glides across her white collar and low braid."
+    "animaCaption": "A poised woman sits calmly in a plush crimson cinema seat inside a dim theater, resting one hand effortlessly on the padded armrest while turning her serene gaze sideways toward the bright off-frame screen. Long curved rows of empty velvet seats fade softly into darkness across the right half of the wide frame. Pale projector beams drift quietly overhead through cool shadowy air above subtle amber floor markers. Warm low aisle lights balance cool silver screen reflections with soft shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved row of plush crimson cinema seats fading into deep shadow",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "soft pale projector beam dusting faintly through the cool dark auditorium",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "low amber floor aisle guide light reflecting on dark patterned carpet",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

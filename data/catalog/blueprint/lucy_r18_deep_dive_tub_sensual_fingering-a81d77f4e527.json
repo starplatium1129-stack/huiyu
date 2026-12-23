@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lucy_r18_deep_dive_tub_sensual_fingering",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1111,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "安静地半躺仰靠在微温水池的边缘，双臂松弛地搭在冷却金属与瓷质边沿上，微微仰头望向天花板上摇曳的霓虹水纹。",
+    "action": "安静地半躺仰靠在微温水池边缘，双臂松弛地搭在冷却金属与瓷质边沿上，微微仰头望向天花板上摇曳的霓虹水纹",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "微高斜侧俯拍构图，前景水波与薄雾营造抽离而安静的赛博氛围。",
+    "camera": "竖屏微高斜侧俯拍，前景水波与薄雾营造抽离而安静的赛博氛围",
     "category": "私密探索",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
@@ -27,39 +27,40 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines deeply against the rounded porcelain edge of a compact dark-tiled soaking tub inside a dim high-rise safehouse, resting both arms along the rim while tilting her gaze upward toward shimmering water reflections on the ceiling. Clustered along the adjacent chrome ledge sit a glowing holographic diagnostic pad, a half-empty chilled tumbler, and a sleek coiled interface cable. tech clutter occupies the dim space, including condensation droplets running down frosted glass, a small cooling fan humming quietly, stray translucent data chips, and faint water rings near the drain. Left, rain-streaked glass overlooks blurred neon towers in cyan and magenta, right, brushed-steel conduits snake across concrete panels, and in the background dim amber status LEDs blink steadily. Cool iridescent ripples clash with moody indigo shadows as faint steam rises slowly, in a candid angled selevated perspective.",
+    "promptProse": "She reclines quietly inside the recessed deep soaking tub, resting both forearms effortlessly along the cool brushed-metal and ceramic rim while tilting her head back to watch rippling neon reflections dance across the ceiling. Above her, damp matte concrete panels catch shifting electric cyan and soft violet water caustics shimmering gently through rising vapor. Around the vertical enclosure, narrow backlit architectural seams glow quietly amid hushed nocturnal darkness. Along the lower tiled rim sit a compact diagnostic tray and a folded charcoal towel resting cleanly on dark slate flooring. Cool neon cyan illumination contrasts faint warm amber status lights in a dreamy vertical candid perspective softened by shallow depth of field.",
     "promptTokens": [
-      "cyberpunk safehouse",
-      "night",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "reclining",
       "soaking tub",
-      "reclining pose",
-      "off-camera gaze",
       "looking up",
-      "arms on rim",
-      "water ripples",
-      "rising steam",
-      "dark tiles",
+      "relaxed pose",
+      "steam",
+      "cyberpunk apartment",
       "neon reflections",
-      "cyan and magenta",
-      "rain-streaked window",
-      "city towers blur",
-      "holographic pad",
-      "coiled cable",
-      "chilled tumbler",
-      "data chips",
-      "steel conduits",
-      "concrete wall",
-      "amber LEDs",
-      "condensation droplets",
-      "quiet solitude",
-      "moody lighting",
-      "candid angled framing",
-      "slightly elevated angle",
-      "scifi interior",
-      "atmospheric haze",
-      "serene tension"
+      "water caustics",
+      "concrete ceiling",
+      "cyan light",
+      "violet glow",
+      "brushed metal",
+      "dark slate floor",
+      "folded towel",
+      "metallic tray",
+      "night",
+      "quiet atmosphere",
+      "shallow depth of field",
+      "soft bokeh",
+      "cool tones",
+      "warm accent light",
+      "mist",
+      "candid framing",
+      "minimalist room",
+      "reflective water"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -73,39 +74,39 @@
     ],
     "timeOfDay": "夜间",
     "title": "露西 · 霓虹夜色中的微温水雾",
-    "animaCaption": "She reclines against the rim of a dark-tiled soaking tub in a high-rise safehouse, resting her arms lazily while gazing upward at shimmering ceiling reflections. Nearby sit a glowing diagnostic pad, a chilled glass tumbler, and a coiled interface cable. Condensation droplets, a quiet cooling fan, and stray data chips add realistic clutter. Rain-streaked glass reveals neon towers on the left, steel conduits line concrete on the right, and amber LEDs blink in the background. Cyan and magenta ripples contrast with indigo shadows in a candid angled shot.",
+    "animaCaption": "She leans back calmly inside a sleek high-rise soaking tub, draping her arms easily along the cool metal and ceramic rim as she gazes upward at rippling neon caustics on the ceiling. Thin drifting steam floats overhead against matte concrete panels washed in shifting cyan and pale violet light. Down along the dark floor margin sit a sleek metallic tray and a neatly folded dark towel. Cool glowing water reflections mingle with subtle warm amber accents in a hushed vertical candid scene with smooth shallow depth of field.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.72
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glowing holographic diagnostic pad and coiled cable on ledge",
+        "caption": "neon-lit concrete bathroom ceiling",
         "bbox": [
-          0.54,
-          0.7,
-          0.76,
-          0.94
-        ]
-      },
-      {
-        "caption": "rain-streaked tall window overlooking blurred neon skyline",
-        "bbox": [
-          0.09,
+          0.01,
           0.04,
-          0.62,
-          0.26
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "chilled glass tumbler resting beside damp condensation rings",
+        "caption": "compact brushed metal tray",
         "bbox": [
-          0.76,
-          0.74,
-          0.92,
-          0.88
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "folded charcoal bath towel",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_dorm_bed_cowgirl_straddle_devotion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1805,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "rapi_r18_dorm_bed_cowgirl_straddle_devotion",
     "title": "拉毗 · 深夜宿舍床畔柔光",
@@ -13,11 +13,11 @@
     "outfitId": "nsfw_nude",
     "adult": true,
     "description": "昏黄温暖的宿舍卧室内夜色静谧，柔和床头灯洒在略带褶皱的棉麻床单与木桌茶杯上。",
-    "location": "灯光温润柔和的私密宿舍卧室。",
-    "action": "安静盘坐在柔软床沿，指尖轻搭在身旁抱枕上，微垂眼帘望向床头暖光映亮的闹钟与水杯。",
+    "location": "灯光温润柔和的私密宿舍卧室",
+    "action": "安静盘坐在柔软床沿，指尖轻搭在身旁抱枕上，微垂眼帘望向床头暖光映亮的闹钟与水杯",
     "timeOfDay": "深夜",
     "lighting": "床头小台灯投出昏黄安心的暖晕，窗外深沉夜蓝静静停驻在窗帘边缘。",
-    "camera": "斜侧低角度抓拍，床单褶皱与木质床头柜构成自然前景，温暖光影笼罩室内。",
+    "camera": "平视宽幅横构图，人物偏左，右侧展现暖光床头柜上的小闹钟与整洁玻璃水杯",
     "mood": "温和、安然、静谧",
     "recommendedSize": "1536x960",
     "coverageTags": [
@@ -43,35 +43,38 @@
       "red_eyes"
     ],
     "promptTokens": [
-      "sitting on bed",
-      "hands on pillow",
-      "off-camera gaze",
-      "looking at lamp",
-      "cozy dorm bedroom",
-      "late night stillness",
-      "rumpled linen sheets",
-      "cotton pillow",
-      "wooden nightstand",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "sitting",
+      "cross-legged",
+      "bed",
+      "pillow",
+      "cushion",
+      "bedroom",
+      "dormitory",
+      "nightstand",
+      "alarm clock",
+      "water glass",
       "bedside lamp",
-      "analog alarm clock",
-      "glass of water",
-      "paperback book",
-      "small notebook",
-      "earbuds",
-      "wall pinboard",
-      "muted window drapes",
-      "warm amber glow",
-      "soft blue shadows",
-      "gentle contrast",
-      "peaceful mood",
-      "intimate warmth",
-      "low angle",
-      "candid framing",
-      "shallow depth of field",
-      "cinematic lighting",
+      "curtains",
+      "night",
+      "indoor",
+      "warm glow",
+      "cool shadows",
+      "looking away",
+      "calm expression",
+      "gentle",
+      "quiet",
+      "cozy",
+      "soft focus",
+      "depth of field",
+      "blurred background",
       "photo background"
     ],
-    "promptProse": "She sits calmly near the edge of a soft unmade bed, resting her hands gently against a creased cotton pillow while directing her gaze off-camera toward a glowing bedside lamp. A small timber nightstand holds an analog alarm clock, a clear glass of water, and a folded paperback book. A stray notebook, spare earbuds, and rumpled linen folds add honest late-night bedroom clutter. Warm painted plaster walls hold a small pinboard on the left, while drawn muted drapes on the right block faint blue corridor light behind her. Soft amber lamp light blends warmly into velvety evening shadows as subtle dust hovers peacefully in the air, captured from a candid low angled camera.",
+    "promptProse": "Seated peacefully cross-legged near the soft edge of the neatly made bed, she rests her fingertips gently atop a plump side cushion beside her, looking calmly sideways toward the glowing bedside lamp. Smooth pale linen sheets catch warm amber gradients along the tranquil dormitory mattress. A compact oak nightstand on the right holds a round analog alarm clock beside a clear glass of water. Cool dark night air presses quietly against drawn blackout drapes framing the far bedroom window. Warm intimate bedside lamp glow contrasts with cool muted blue room shadows in a candid wide frame with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "nude",
@@ -84,7 +87,42 @@
       "parted lips"
     ],
     "nsfwProse": "Unclothed in a cowgirl position over her partner's hips, her bare breasts sway with each motion and her skin flushes warmly in the dim candlelight.",
-    "animaCaption": "She sits quietly along the edge of a soft rumpled bed, resting her hands on a pillow while looking off-camera at a warm lamp. A wooden nightstand displays an alarm clock, a water glass, and a paperback book. A small notebook, stray earbuds, and creased sheets add authentic dorm clutter. A simple pinboard hangs along the left wall, while muted curtains on the right soften cool night glow. Amber bedside lighting melts gently into deep calm shadows with delicate atmospheric warmth, framed from a candid low angle.",
-    "compositionIntent": "group"
+    "animaCaption": "Seated quietly cross-legged at the soft edge of a tidy dormitory bed, she rests her fingers lightly upon a cushioned pillow while looking peacefully sideways toward the bedside light. Smooth pale bed linens reflect gentle amber warmth beside a neat oak nightstand holding a small round clock and clear water glass. Drawn curtains darken the quiet night window across the serene bedroom. Warm glowing lamp light balances cool shadowy edges in a candid wide horizontal view with shallow depth of field.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a warm glowing bedside lamp",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a clear glass water tumbler",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a dark drawn window curtain",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

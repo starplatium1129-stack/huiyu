@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_hotel_bed_embrace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1871,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
     "id": "firefly_r18_hotel_bed_embrace",
     "characterId": "firefly_hsr",
@@ -16,39 +16,44 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "清晨柔和的阳光漫进高空酒店套房，她安稳地侧卧在松软大床的白色棉被间，神情安静恬淡地沐浴着初升晨辉。",
-    "action": "安心侧卧在铺着柔软白色被褥的大床上，一手轻拥松软枕角，在温润晨光中微闭双眸放松小憩。",
+    "action": "安心侧卧在铺着柔软白色被褥的大床上，一手轻拥松软枕角，微闭双眸放松小憩",
     "location": "清晨高空酒店套房的柔软大床",
     "timeOfDay": "清晨",
     "mood": "安心、温柔、依恋、晨间静谧",
     "lighting": "清透温暖的晨光穿过半拉的落地纱帘，在洁白床品褶皱与暖木床头板上泛出柔滑光芒。",
-    "camera": "低机位斜侧柔和抓拍，前景带出白纱与床头暖灯虚影，氛围宁静温馨。",
+    "camera": "横向宽幅柔和晨光构图，落地窗暖金朝阳映照素白床褥，远景城市天际线柔焦虚化",
     "promptTokens": [
-      "reclining on bed",
-      "hugging pillow corner",
-      "off-camera gaze",
-      "looking at morning light",
-      "luxury hotel suite",
-      "plush white bedding",
-      "rumpled duvet",
-      "fluffy down pillow",
-      "glass water carafe",
-      "ceramic tea cups",
-      "walnut nightstand",
-      "warm bedside lamp",
-      "fine linen creases",
-      "sheer floor curtains",
-      "panoramic dawn clouds",
-      "dark walnut paneling",
-      "soft carpeted floor",
-      "pale golden sunrise",
-      "cool morning shadows",
-      "floating dust specks",
-      "swaying sheer fabric",
-      "peaceful intimate mood",
-      "serene rest",
-      "candid low angle",
+      "1girl",
+      "solo",
+      "lying on side",
+      "sleeping",
+      "closed eyes",
+      "hugging pillow",
+      "peaceful expression",
+      "relaxed posture",
+      "hotel suite",
+      "plush bed",
+      "white cotton sheets",
+      "down pillow",
+      "padded headboard",
+      "oak nightstand",
+      "glass carafe",
+      "ceramic teacup",
+      "panoramic window",
+      "morning skyline",
+      "early morning",
+      "sunrise light",
+      "warm golden rays",
+      "cool linen shadows",
+      "warm-cool contrast",
+      "serene morning",
+      "candid framing",
+      "wide shot",
+      "horizontal composition",
       "shallow depth of field",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft focus"
     ],
     "sceneTags": [
       "bed",
@@ -62,7 +67,7 @@
       "from_above",
       "cowboy_shot"
     ],
-    "promptProse": "She rests peacefully on her side atop plush white hotel bedding, hugging the soft corner of a fluffy down pillow gently while turning her serene gaze toward the warm morning light streaming across the suite. A softly rumpled duvet, a delicate glass water carafe, and a low warm bedside lamp frame the immediate foreground. Quiet morning details include fine linen creases spreading across the mattress, tiny golden dust specks floating lazily overhead, and a small tray holding two ceramic tea cups on the wooden nightstand. To the left floor-to-ceiling sheer curtains glow with panoramic dawn clouds, to the right dark walnut paneling anchors the sleek hotel wall, and soft carpeted floor stretches calmly into the background. Pale sunrise gold mixes softly with lingering cool blue shadows as sheer fabric sways gently near the window, captured from a candid low bedside angle.",
+    "promptProse": "She lies peacefully curled on her side across the plush crisp mattress, hugging the soft corner of a plump down pillow calmly beneath one hand while her eyelids rest gently closed away from the frame. Natural wrinkled cotton sheets spread brightly across the expansive bed frame bordered by a low padded fabric headboard and minimalist oak nightstand. A sleek clear glass carafe and ceramic teacup sit silently atop the warm wood slab catching bright golden morning reflections. Further across the high-rise suite, tall floor-to-ceiling panes reveal hazy sunlit skyline silhouettes beneath a tranquil pale blue dawn sky. Warm honeyed morning sunlight washes softly over crisp shadows of cool blue linen, framed as a candid wide shot with shallow depth of field.",
     "negativeTokens": [
       "merged limbs",
       "extra arms",
@@ -72,7 +77,42 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She lies peacefully on her side on plush white bedding, hugging a fluffy pillow corner while gazing toward warm morning light across the suite. A rumpled duvet, glass water carafe, and warm bedside lamp fill the foreground. Fine linen creases, floating dust specks, and a tea cup tray add serene detail. Floor-to-ceiling sheer curtains glow left, walnut paneling anchors right, and soft carpet fades behind. Pale sunrise meets cool shadows beside swaying curtains in a candid low angle.",
-    "compositionIntent": "group"
+    "animaCaption": "She sleeps peacefully curled on her side across a broad soft bed, resting one hand gently over the corner of a plump pillow with calm closed eyes turned slightly off-frame. Bright cotton sheets ripple across the comfortable mattress beside a minimalist oak nightstand. A simple glass water carafe catches soft dawn highlights atop the low wooden table. Tall panoramic suite windows frame the quiet pale-blue morning sky over blurred distant buildings. Warm golden sunrise tones balance crisp cool bedding shadows in candid horizontal framing with soft bokeh.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear glass bedside water carafe",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "minimalist polished oak nightstand",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "panoramic hazy dawn window view",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

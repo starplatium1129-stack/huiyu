@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "nana_sainan_corridor_tsundere_glare",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1263,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
   "data": {
-    "action": "双手叉腰前倾身躯，露出可爱小虎牙傲娇瞪视，粉发双马尾与爱心尾巴晃荡",
-    "camera": "cowboy shot, eye-level, classic tsundere confrontation framing",
+    "action": "侧倚在走廊拐角木柱旁，双手轻抵腰侧前倾身姿，微扬眉眼傲娇地偏望走廊一侧",
+    "camera": "微低机位宽幅横构图，人物偏左，右侧延伸明亮阳光洒满的长走廊",
     "category": "傲娇王女",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -20,22 +20,40 @@
     "mood": "傲娇好胜",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Nana blocks the sunlit corridor corner with her hands on her hips, pink twintails falling behind her sailor blouse and a little fang showing. Rito, with short spiky brown hair, a white school shirt and dark trousers, stops opposite her. Morning light crosses the floor between their feet.",
+    "promptProse": "Leaning playfully sideways against the sunlit hallway corner pillar, she sets both hands lightly on her hips and tilts forward slightly, giving a spirited side-glance down the corridor off-frame. Gleaming polished hardwood floorboards smoothly mirror the crisp bright morning daylight flowing through wide side classroom windows. Clean white plaster walls and neatly framed sliding timber doors recede smoothly down the long sunlit school passage. Lush green tree canopies shimmer brightly outside the open upper window panes against a crisp clear blue sky. Warm morning window beams balance cool shaded corridor angles in a candid wide frame with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "1boy",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "candid",
+      "leaning",
+      "pillar",
       "hands on hips",
-      "glaring",
-      "fang",
+      "school corridor",
       "hallway",
+      "wooden floor",
+      "sliding door",
+      "window",
       "morning",
-      "cowboy shot",
-      "leaning forward",
-      "rim light",
-      "floor shadow",
-      "yuuki rito"
+      "sunlight",
+      "bright lighting",
+      "indoor",
+      "trees",
+      "warm light",
+      "cool shadows",
+      "looking away",
+      "playful glare",
+      "spirited",
+      "smirk",
+      "clean architecture",
+      "receding lines",
+      "natural light",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_hallway",
       "hands_on_hips",
@@ -54,6 +72,41 @@
     "characterTokens": [
       "yuuki rito"
     ],
-    "animaCaption": "Pink-twintailed Nana blocks the corridor with both hands on her hips, a fang showing. Short brown-haired Rito halts on the other side in a white button-up and dark school trousers."
+    "animaCaption": "Leaning briskly sideways against a painted hallway corner pillar, she rests both hands lightly on her hips and leans slightly forward with a spirited playful glance along the passage. Bright morning sunlight streams through tall corridor windows onto polished hardwood floorboards and pale plaster walls. Distant sliding wooden classroom doors fade softly down the quiet school hallway. Warm sunlight highlights contrast cleanly with cool shaded corners in a candid wide horizontal view with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sliding wooden classroom door",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sunlit glass window pane",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a wooden hallway ceiling trim",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

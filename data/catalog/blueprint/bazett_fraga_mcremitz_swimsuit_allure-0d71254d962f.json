@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3494,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_swimsuit_allure",
     "characterId": "bazett_fraga_mcremitz",
@@ -92,7 +92,7 @@
         ]
       },
       {
-        "caption": "aluminum water flask and folded linen cloth on concrete ledge",
+        "caption": "aluminum water flask",
         "bbox": [
           0.64,
           0.08,

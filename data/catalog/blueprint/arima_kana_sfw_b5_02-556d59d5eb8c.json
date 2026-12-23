@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 969,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在木地板定位标记旁喝水歇息，目光侧望镜墙微光。",
     "adult": false,
@@ -81,7 +81,7 @@
     ],
     "mossObjects": [
       {
-        "caption": "open annotated script and black bluetooth speaker",
+        "caption": "open annotated script",
         "bbox": [
           0.64,
           0.62,
@@ -90,7 +90,7 @@
         ]
       },
       {
-        "caption": "heavy black stage curtain and stacked folding chairs",
+        "caption": "heavy black stage curtain",
         "bbox": [
           0.14,
           0.02,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3518,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "misaka_mikoto_lingerie_whisper",
     "characterId": "misaka_mikoto",
@@ -14,7 +14,7 @@
     "location": "万家灯火与巨大风车相伴的高层露台",
     "timeOfDay": "初夏夜风微凉时",
     "lighting": "学园都市璀璨的蓝白霓虹远景，伴随指间电火花跳跃出的瞬间冷蓝辉光",
-    "camera": "wide twilight balcony shot overlooking glowing skyline lights and towering wind turbines",
+    "camera": "竖屏略低斜拍抓拍，夜风与远方风车烘托城市高处层次",
     "mood": "王牌超能力者的羞涩少女心事，微电跃动的傲娇恋爱感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "常盘台宿舍高层露台，学园都市万家灯火与远方巨大风力发电风车相伴。靠在阳台栏杆上，手里握着游戏硬币，脸颊烧得通红，茶色短发随晚风拂动，指尖微有几缕无害的静电电火花跳跃，眼神躲闪却掩不住期待。 她微微抬眸轻语——“别、别看啦！虽然呱太很可爱……但这可是正式睡衣！笨蛋，再敢笑话我就用电击枪电焦你哦！”",
     "outfitId": "gekota_coral_camisole_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,73 +41,83 @@
       "low_angle"
     ],
     "promptTokens": [
-      "high-rise balcony",
-      "early summer night",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "balcony",
+      "rooftop",
+      "night",
+      "city lights",
+      "wind turbine",
+      "leaning on railing",
       "metal railing",
-      "leaning pose",
-      "metallic coin",
-      "blue static sparks",
-      "electric arcs",
-      "sideways shy gaze",
-      "soft blush",
-      "city skyline",
-      "giant wind turbines",
-      "twinkling city lights",
-      "cobalt twilight sky",
-      "urban bokeh",
-      "night breeze",
-      "breezy terrace",
-      "concrete ledge",
-      "distant towers",
-      "glowing horizon",
-      "cool electric blue",
-      "warm amber city glow",
-      "wide cinematic framing",
+      "holding coin",
+      "electric sparks",
+      "blue static",
+      "blush",
+      "shy expression",
+      "looking away",
+      "navy twilight",
+      "drifting clouds",
+      "urban skyline",
+      "concrete tiles",
+      "cyan highlight",
+      "warm city glow",
+      "evening breeze",
+      "dynamic light",
+      "candid",
       "shallow depth of field",
-      "youthful mood",
-      "quiet anticipation",
-      "night air clarity",
-      "modern urban view",
-      "soft rim light",
+      "soft bokeh",
+      "atmospheric",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She leans sideways against the cool brushed-steel railing of a high-rise dormitory terrace as early summer night air sweeps across the skyline. Pinching a gleaming brass coin lightly between her thumb and forefinger, she lets delicate crackles of faint blue static spark playfully around her knuckles. A soft flush warms her cheeks as her eyes dart shyly sideways toward the distant twinkling towers rather than lingering nearby. Far across the cobalt evening horizon, colossal illuminated wind turbines turn slowly above rivers of glowing urban traffic. The breezy rooftop view balances crisp electric shimmer, warm city bokeh, and tender youthful anticipation.",
-    "animaCaption": "Leaning relaxed against a metal railing on a high-altitude terrace at night, she gazes shyly across the sprawling glowing city below. Her fingers poise around a small metallic coin while tiny harmless threads of pale blue static flicker near her hand. Early summer wind ruffles softly around her cheek, carrying warm faint blush and hesitant anticipation. Distant white wind turbines spin serenely above sparkling apartment lights and twilight blue haze. The wide cityscape framing merges crisp electric blue accents, deep twilight skies, and shimmering urban bokeh.",
+    "promptProse": "She leans lightly against the steel balcony railing, pinching a small arcade coin between her fingertips where faint blue-white sparks dance softly while turning her flushed gaze shyly aside. Overhead, crisp navy twilight spreads beneath slow-turning distant wind turbines silhouetted softly against drifting clouds. Along the left side, towering urban apartments glitter with tiny warm window grids above the sweeping riverside breeze. Below her leaning elbow, damp concrete terrace tiles catch pale reflections of glowing blue static arcs beside slender rail posts. Cool electric cyan highlights contrast warm amber skyline glow in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "She leans comfortably on a high-rise balcony handrail, lifting a gleaming arcade coin accented by delicate blue sparks while looking shyly away from the bright city glow. Towering wind turbine blades turn quietly against deep twilight clouds overhead. Sparkling apartment windows stretch down the misty left horizon above concrete tiles below. Crisp electric highlights accent this breezy vertical night shot. Cool electric cyan highlights contrast warm amber skyline windows across the breezy balcony in a vertical candid framing with shallow depth of field.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.88,
-      0.6
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "metal balcony railing",
+        "caption": "towering wind turbine blades turning across navy twilight clouds",
         "bbox": [
-          0.56,
-          0.04,
-          0.72,
-          0.96
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "wind turbines",
+        "caption": "glittering city apartment windows fading into evening haze",
         "bbox": [
-          0.1,
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "slender steel balcony posts anchored into dark parapet",
+        "bbox": [
           0.66,
-          0.48,
-          0.94
+          0.01,
+          0.86,
+          0.28
         ]
       },
       {
-        "caption": "city skyline lights",
+        "caption": "cool concrete terrace tiles tinted with faint blue glow",
         "bbox": [
-          0.4,
-          0.52,
-          0.86,
-          0.98
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_eyjafjalla_arknights_inn_stone_notebook",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3920,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_eyjafjalla_arknights_inn_stone_notebook",
     "characterId": "eyjafjalla_arknights",
@@ -16,38 +16,43 @@
     "action": "安静跪坐在温润的木廊地板上，双手托起一块多孔火山石标本至摊开的笔记本上方，仔细对照手绘气孔剖面",
     "timeOfDay": "黄昏",
     "lighting": "lantern light at dusk",
-    "camera": "warm intimate low side angle focusing on the held volcanic rock sample, detailed field notebook, and golden harbor sunset",
+    "camera": "竖屏偏右黄昏暖拍，夕阳斜照火山石纹理与手绘笔记本",
     "mood": "安静",
     "promptTokens": [
-      "seaside inn veranda",
-      "golden hour sunset",
-      "kneeling on cedar deck",
-      "volcanic rock specimen",
-      "porous dark stone",
-      "open field notebook",
-      "pencil cross-section sketch",
-      "absorbed downward gaze",
-      "gentle scholarly smile",
-      "sliding paper doors",
-      "warm hanging lanterns",
-      "steaming garden edge",
-      "honey-gold sunlight",
-      "cedar wood grain",
-      "ocean horizon haze",
-      "low side perspective",
-      "tranquil dusk warmth",
-      "curious research mood",
-      "detailed rock texture",
-      "soft amber shadows",
-      "cozy coastal sanctuary",
-      "courtyard roof eaves",
-      "crisp natural highlights",
-      "peaceful study moment",
-      "warm wooden corridor",
-      "subtle dusk mist"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "wooden veranda",
+      "sunset",
+      "seaside inn",
+      "volcanic stone",
+      "field notebook",
+      "pencil sketch",
+      "cedar eaves",
+      "wooden pillar",
+      "ocean horizon",
+      "misty waves",
+      "kneeling",
+      "examining rock",
+      "looking down",
+      "curious focus",
+      "warm sunset light",
+      "cool coastal blue",
+      "shallow depth of field",
+      "scholarly calm",
+      "candid view",
+      "wood grain",
+      "porous texture",
+      "peaceful twilight",
+      "soft glow",
+      "field notes",
+      "no text"
     ],
-    "promptProse": "She kneels comfortably on smooth sunlit cedar decking along the quiet veranda of a seaside hot-spring inn during golden hour. Lifting a dark porous volcanic stone specimen carefully in one hand just above an open field notebook, she compares its tiny pitted cavities against intricate pencil cross-sections drawn across the page. Her gentle, absorbed gaze rests peacefully downward on the rock off-camera, lit by a soft scholarly smile. Steaming rock garden edges, paper sliding doors, and amber hanging lanterns glow warmly along the wooden walkway behind her. Crisp golden sunset light gilds the cedar grain and faint ocean horizon haze drifting beyond the courtyard eaves.",
-    "animaCaption": "Seated calmly on the sunlit wooden veranda of a peaceful coastal inn at dusk, she focuses intently over an open field notebook spread before her knee. One hand raises a rough dark volcanic rock specimen lightly to inspect its porous surface beside detailed hand-drawn geological sketches. Her warm attentive gaze looks gently downward off-axis with quiet scholarly delight. Sliding shoji panels, warm paper lanterns, and dark volcanic garden boulders line the cozy corridor behind her. Rich honey-gold sunset light drapes across the wooden deck and distant tranquil sea mist.",
+    "promptProse": "She kneels serenely across smooth cedar veranda boards lifting a porous dark volcanic rock specimen carefully above an open field notebook, eyes lowered intently as she compares tiny textured cavities against hand-drawn diagrams. High overhead, sloped wooden eaves frame rich amber sunset light glowing softly across misty coastal sky. Along the left edge, sturdy cedar pillars look out toward shimmering distant twilight waves. Across the lower veranda floor, warm timber grain frames open sketched pages beside a small wooden pencil resting flat. Golden sunset warmth offsets cool coastal blue shadows in a calm vertical framing with shallow depth of field.",
+    "animaCaption": "She kneels attentively along the warm wooden veranda of a seaside inn at sunset, holding a porous dark volcanic stone gently over an open sketchbook while studying its delicate cavities against her neat drawings. Sloped cedar eaves brighten overhead in rich amber dusk light facing the misty ocean horizon on the left. Smooth timber floorboards and sketched pages anchor the lower edge cleanly. Golden sunset beams balance cool sea breeze shadows in a focused vertical portrait with blurred background.",
     "sceneTags": [
       "veranda",
       "sitting",
@@ -69,39 +74,48 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "dark porous volcanic rock specimen held carefully in hand",
+        "caption": "sweeping wooden inn eaves framing glowing amber coastal sunset",
         "bbox": [
-          0.46,
-          0.44,
-          0.6,
-          0.58
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "open field notebook showing detailed pencil cross-section sketches",
+        "caption": "weathered cedar veranda post facing hazy ocean horizon",
         "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.3,
-          0.88,
-          0.68
+          0.28
         ]
       },
       {
-        "caption": "warm hanging paper lantern glowing beside sliding shoji panels",
+        "caption": "porous dark volcanic rock held carefully over open paper",
         "bbox": [
-          0.06,
-          0.04,
-          0.48,
-          0.3
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm polished cedar veranda planks lined with open sketchbook",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

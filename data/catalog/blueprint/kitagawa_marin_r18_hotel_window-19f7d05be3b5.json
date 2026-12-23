@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_hotel_window",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 502,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "action": "斜倚在宽大窗座软垫上，一条腿沿着落地玻璃自然舒展，一手轻撑坐垫安静凝望窗外夜景",
     "adult": true,
     "adultArtistHint": "@tiv",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "wide cinematic high-rise hotel angle sweeping along the cushioned window ledge against sprawling bokeh city lights",
+    "camera": "竖屏高层角度抓拍，沿着窗座软垫收拢漫延璀璨的城市光斑，浅景深",
     "category": "成人",
     "characterId": "kitagawa_marin",
     "description": "成年海梦靠在酒店落地窗旁的窗座上，一条腿沿着玻璃伸展，颈间保留细项圈；窗外霓虹映进室内。",
@@ -26,39 +26,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Perched comfortably along the wide cushioned ledge of a high-rise hotel window deep at night, she leans sideways against the sleek glass mullion overlooking a glittering ocean of skyline lights. One knee stays drawn close while her other leg extends casually along the soft bench cushion, supported lightly by one palm pressed firmly into the fabric behind her. Her serene, admiring gaze drifts outward toward sweeping amber highway ribbons and sparkling skyscraper grids receding toward the dark horizon. Subtle interior reflection glows softly across the cool windowpane alongside the dim golden pool of a recessed hotel floor lamp. Sophisticated dark slate tones juxtaposed with dazzling city bokeh cultivate a hushed, cinematic luxury night mood.",
+    "promptProse": "She reclines gracefully along the wide cushioned window bench stretching one leg easily beside the glass while resting a palm lightly on the seat to admire distant city lights. High overhead, soaring floor-to-ceiling panes frame deep navy midnight skies glistening far above distant skyscraper spires. Along the left edge, sleek dark aluminum mullions run vertically beside lush soft pleated blackout drapery. To the right, radiant golden and cyan city bokeh glitters intensely across sprawling high-rise horizons. Cool cobalt glass reflections contrast warm interior bedside amber in a dreamy vertical capture with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "reclining sideways",
-      "window ledge",
-      "hand on cushion",
-      "relaxed posture",
-      "looking outside",
-      "calm expression",
-      "floor-to-ceiling window",
-      "city skyline",
-      "high-rise hotel",
-      "bokeh city lights",
-      "amber ribbons",
-      "glass reflections",
-      "plush cushion",
-      "dark drapes",
-      "recessed lamp",
-      "luxury suite",
-      "midnight",
-      "slate shadows",
-      "panoramic view",
-      "wide angle",
-      "depth of field",
-      "high detail",
+      "solo",
+      "reclining",
+      "window seat",
+      "looking away",
+      "panoramic window",
+      "floor to ceiling window",
+      "hotel room",
+      "high-rise",
+      "cityscape",
+      "city lights",
+      "bokeh",
+      "night",
+      "night sky",
+      "skyscrapers",
+      "cushion",
+      "curtains",
+      "drapes",
+      "aluminum frame",
+      "peaceful",
+      "dreamy",
+      "warm bokeh",
+      "cool night",
+      "indoor",
+      "modern",
+      "shallow depth of field",
       "cinematic lighting",
-      "nocturnal mood",
+      "blurred background",
       "photo background",
-      "warm-cool contrast",
-      "sleek interior",
-      "quiet escape"
+      "vertical composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "hotel_room",
@@ -72,39 +73,48 @@
     ],
     "timeOfDay": "夜晚",
     "title": "喜多川海梦 · 夜景落地窗",
-    "animaCaption": "Relaxing along a wide upholstered window bench high above a sparkling metropolis at night, she leans smoothly against the dark window frame. One palm braces casually against the cushioned ledge as she stretches lazily beside the glass, her calm gaze absorbed by the panoramic skyline outside. Brilliant rivers of amber traffic and cool skyscraper bokeh shimmer across the horizon, casting faint colorful reflections across her poised silhouette. Soft dim lamplight from the sleek hotel suite warms the plush pillows and crisp dark drapes framing the view. Expansive scale and cinematic lighting capture a quiet, atmospheric nocturnal escape.",
+    "animaCaption": "She lounges effortlessly on the plush panoramic bench bracing one hand softly as she gazes outward over glittering evening towers. Immense dark glass sheets climb steeply toward the starless midnight horizon overhead. Thick slate drapery folds down the left edge while glowing bokeh skylines blaze brightly outside the right panes. Soft linen bolster cushions line the wide seat base in an airy vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
-      0.16,
-      0.24,
-      0.86,
-      0.62
+      0.28,
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "window ledge",
+        "caption": "deep navy midnight sky above soaring high-rise skyscraper spires",
         "bbox": [
-          0.58,
-          0.08,
-          0.92,
-          0.94
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "city skyline",
+        "caption": "dark floor-length pleated blackout curtains beside metal mullion",
         "bbox": [
-          0.04,
-          0.04,
-          0.6,
-          0.96
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "throw pillow",
+        "caption": "sparkling golden city bokeh glowing outside glass pane",
         "bbox": [
-          0.42,
-          0.12,
-          0.66,
-          0.3
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "plush gray upholstered window bench seat with soft bolster edge",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

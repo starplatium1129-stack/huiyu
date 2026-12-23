@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_thunder_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "raiden_shogun_thunder_night",
     "title": "雷电将军 · 离岛海滨的清凉微风",
@@ -89,28 +89,28 @@
       {
         "caption": "a wide cream canvas parasol planted diagonally into the white sand",
         "bbox": [
-          0.02,
-          0.14,
-          0.82,
-          0.72
+          0.22,
+          0.01,
+          0.59,
+          0.26
         ]
       },
       {
         "caption": "a small wooden folding stool holding a porcelain teacup",
         "bbox": [
+          0.61,
           0.64,
-          0.64,
-          0.9,
-          0.84
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "turquoise island surf curling onto pale sand near distant rocky islets",
         "bbox": [
-          0.2,
-          0.6,
-          0.62,
-          0.98
+          0.22,
+          0.64,
+          0.59,
+          0.99
         ]
       }
     ]

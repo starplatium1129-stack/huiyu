@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_hot_spring_research",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 550,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "action": "蹲坐在湿滑的灰色矿石岸边，稳稳握住玻璃温度计探入冒着热气的浅水区，专注记录水温变化。",
-    "camera": "Low-angle wide shot along the mossy rocky shoreline, early morning sunrays piercing rising vapor behind her crouched profile.",
+    "camera": "竖构图微俯斜拍，人物蹲坐中景矿石岸边，上方山岚薄雾与晨光留白，底部温泉水汽虚化",
     "category": "泰拉自然",
     "characterId": "eyjafjalla_arknights",
     "description": "群山环抱的地热温泉岸边，艾雅法拉穿着防水探险服，将精密温度计探入升腾着白色水汽的泉水中。她甩了甩被打湿的袖口开心地向你挥手——「前辈快来看！这里的温泉富含对神经舒缓极其有益的矿物质，考察结束后我们一起泡温泉吧！」",
@@ -17,38 +17,39 @@
     "mood": "清新好奇",
     "negativeTokens": [],
     "outfitId": "waterproof_explorer",
-    "promptProse": "Crouching carefully along the mossy slate shoreline of a wild mountain hot spring at daybreak, she stabilizes herself with one palm pressed against a dry flat boulder. Her other hand lowers a long glass research thermometer straight into the steaming mineral shallows, watching the rising indicator column with earnest focus. Pale morning sunlight slices diagonally through drifting sheets of vapor, illuminating glistening sulfur deposits, emerald moss cushions, and jagged volcanic ridges overhead. Beside her knee rests an open waterproof field notebook weighted down with a smooth river stone alongside a small sample vial case. Crisp dawn air contrasts vividly against the warm turquoise pool glowing beneath the sunlit mist.",
+    "promptProse": "She crouches carefully on a damp gray mineral rock ledge beside steaming water, steadying a glass thermometer with both hands dipped gently into the shallow thermal current while gazing down in quiet concentration. High above, pale dawn mist drifts past jagged highland ridge silhouettes catching soft blush-gold morning sunlight. Along the misty edges, rising vapor curls around dark volcanic boulders flecked with pale sulfur mineral crusts. Below, clear steaming spring water laps gently over smooth basalt pebbles beside a canvas field pouch resting solidly on dry rock. Warm sunrise peach meets cool slate-blue morning mist in a candid vertical slightly high angle with shallow depth of field.",
     "promptTokens": [
-      "natural hot spring",
-      "early morning",
-      "crouching pose",
-      "rocky shoreline",
-      "hand on boulder",
-      "glass thermometer",
-      "steaming shallows",
-      "measuring water",
-      "downward gaze",
+      "1girl",
+      "solo",
+      "crouching",
+      "holding thermometer",
+      "looking down",
+      "off-camera gaze",
       "focused expression",
-      "sheep horns",
-      "field notebook",
-      "sample vials",
-      "sulfur deposits",
-      "emerald moss",
-      "volcanic ridges",
-      "dawn sunbeams",
-      "drifting vapor",
-      "turquoise mineral water",
-      "wet slate rocks",
-      "crisp highland air",
-      "backlit mist",
-      "low-angle wide shot",
-      "environmental storytelling",
-      "warm cool contrast",
-      "wilderness field study",
+      "hot spring",
+      "mountain shore",
+      "mineral rock",
+      "volcanic boulder",
+      "rising steam",
+      "glass thermometer",
+      "shallow water",
+      "basalt pebbles",
+      "canvas pouch",
+      "early morning",
+      "dawn mist",
+      "highland ridge",
+      "peach sunlight",
+      "cool blue mist",
+      "warm-cool contrast",
+      "slightly high angle",
+      "candid angle",
       "shallow depth of field",
-      "anime illustration"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "hot_spring",
       "steam",
@@ -58,40 +59,40 @@
     ],
     "timeOfDay": "清晨",
     "title": "艾雅法拉 · 温泉考察",
-    "animaCaption": "Crouching carefully along the mossy rocky bank of a mountain hot spring at dawn, she braces one hand against a dry slate boulder. With her other hand, she dips a glass thermometer into the steaming shallow mineral water to measure its temperature. Diagonal morning sunbeams pierce thick vapor clouds, lighting up pale sulfur rims, wet boulders, and distant volcanic slopes. A waterproof field notebook and sample vial case rest nearby beside the water edge. Low-angle wide framing blends scientific curiosity with serene highland morning mist.",
+    "animaCaption": "A focused young woman crouches on a wet gray rock ledge beside a mountain hot spring at dawn, holding a glass thermometer carefully in the steaming shallow water as she watches the reading. Soft pale morning mist and jagged sunlit highland ridges rise gently overhead above rising vapor. Clear thermal ripples wash across basalt pebbles beside a dry rock ledge below. Warm peach sunrise light contrasts with cool slate-blue mist in a candid vertical slightly high angle with shallow bokeh.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "glass thermometer",
+        "caption": "layered highland ridge half-veiled by drifting golden dawn mist",
         "bbox": [
-          0.56,
-          0.56,
-          0.82,
-          0.72
-        ]
-      },
-      {
-        "caption": "field notebook",
-        "bbox": [
-          0.66,
-          0.12,
-          0.86,
-          0.34
-        ]
-      },
-      {
-        "caption": "steaming rock bank",
-        "bbox": [
-          0.28,
+          0.01,
           0.04,
-          0.62,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "damp dark volcanic boulder coated with pale sulfur mineral flecks",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "steaming clear thermal water lapping smoothly over basalt pebbles",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

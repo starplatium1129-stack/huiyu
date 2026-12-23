@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_warm_bath_petals",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1873,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "firefly_r18_warm_bath_petals",
     "characterId": "firefly_hsr",
@@ -21,35 +21,37 @@
     "timeOfDay": "夜晚",
     "mood": "温润迷醉",
     "lighting": "暖黄壁灯穿透水雾的柔和漫射",
-    "camera": "Soft elevated three-quarter framing skimming across drifting pink petals and shimmering water reflections lit warmly by recessed golden sconces.",
+    "camera": "竖构图低位斜拍，人物半靠中景石阶水边，上方暖灯与花雾留白，底部漂浮花瓣虚化",
     "promptTokens": [
-      "luxury thermal pool",
-      "nighttime",
-      "floating flower petals",
-      "rose petals",
-      "resting on stone step",
-      "warm turquoise water",
-      "rising luminous steam",
-      "damp pale hair",
-      "upward gaze",
+      "1girl",
+      "solo",
+      "leaning back",
+      "looking up",
       "off-camera gaze",
-      "serene expression",
-      "gentle hands",
-      "travertine ledge",
-      "recessed golden light",
-      "dark stone walls",
-      "amber reflections",
-      "soft rippling water",
-      "misty sanctuary",
-      "dreamy atmosphere",
-      "intimate warmth",
-      "elevated three-quarter",
+      "flushed cheeks",
+      "calm expression",
+      "private stone bath",
+      "hot spring",
+      "rising steam",
+      "pink petals",
+      "floating petals",
+      "clear water",
+      "travertine wall",
+      "stone step",
+      "recessed lighting",
+      "evening",
+      "indoor lighting",
+      "warm amber glow",
+      "cool pastel blue",
+      "warm-cool contrast",
+      "low angle",
+      "candid angle",
       "shallow depth of field",
-      "warm pastel highlights",
-      "quiet respite",
-      "soft glow",
-      "tranquil mood",
-      "anime illustration"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "realistic texture",
+      "serene mood"
     ],
     "sceneTags": [
       "bath",
@@ -61,45 +63,45 @@
       "covering_breasts",
       "heavy_blush"
     ],
-    "promptProse": "Resting quietly against the curved smooth travertine step of a secluded luxury thermal pool filled with fragrant floating rose and cherry petals, she lets soft ripples lap gently around her shoulders. Delicate silver-green hair clings lightly near her damp cheeks as her gentle teal-tinted eyes tilt peacefully upward toward drifting ribbons of warm luminous steam. Slender hands rest lightly beneath floating blossoms glowing coral-pink across the clear turquoise surface. Recessed golden floor lamps and dark polished stone walls surround the tranquil sanctuary with velvety amber reflections. An intimate dreamy respite lingers across the mist-softened stone basin in calm warmth.",
+    "promptProse": "She leans serenely back against a smooth submerged stone bench, cupping her hands gently near clear water dotted with pink petals while tilting her slightly flushed face upward toward curling warm vapor. Overhead, soft recessed warm ceiling coves glow softly through drifting steam above smooth honed travertine stone walls. Cool slate twilight shadows settle faintly near upper corners echoing quiet sanctuary calm. Below, crystal-clear emerald-tinted bath water shimmers delicately with floating blush-pink petals clinging smoothly to wet stone edges. Warm amber cove lighting balances cool pastel-blue steam bounce in a candid vertical low angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Resting softly against a smooth travertine step inside a secluded thermal bath strewn with floating pink flower petals, she relaxes quietly amid clear steaming turquoise water. Damp pale hair brushes gently along her cheek as serene shimmering eyes look peacefully upward toward curling wisps of luminous mist. Delicate blossoms drift around her resting hands across warm rippling reflections. Recessed golden lights softly illuminate polished dark stone walls and hushed corners of the misty sanctuary. Soft elevated three-quarter framing captures tender serenity and glowing floral warmth.",
+    "animaCaption": "A peaceful young woman rests against a smooth stone step inside a private warm bath filled with floating pink petals, hands gently near the clear water while tilting her flushed face up toward drifting steam. Soft recessed warm amber ceiling coves shine calmly through drifting bath vapor above honed travertine walls overhead. Delicate blush-pink flower petals drift softly across shimmering clear emerald-tinted water edges below. Warm amber glow balances cool pastel steam in a candid vertical low angle with shallow bokeh.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.7
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "floating flower petals",
+        "caption": "recessed warm cove ceiling light glowing softly through drifting bath steam",
         "bbox": [
-          0.56,
-          0.08,
-          0.92,
-          0.9
-        ]
-      },
-      {
-        "caption": "stone pool edge",
-        "bbox": [
-          0.16,
+          0.01,
           0.04,
-          0.48,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "recessed golden lamp",
+        "caption": "smooth honed travertine stone edge glistening cleanly with warm droplets",
         "bbox": [
-          0.26,
-          0.76,
-          0.48,
-          0.92
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "scattered blush-pink flower petals floating gently across clear ripples",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

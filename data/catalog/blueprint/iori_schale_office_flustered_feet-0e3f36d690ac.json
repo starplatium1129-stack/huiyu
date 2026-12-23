@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_schale_office_flustered_feet",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 929,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "action": "坐在接待区硬朗的实木扶手椅上微微偏转身体，双手抱臂靠向椅背，别过脸望向窗外晴空，眼神别扭又带着些许不甘。",
     "camera": "略低斜侧角度，突出简洁现代的办公空间线条与人物别扭有趣的姿态。",
@@ -76,30 +76,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "glass side table with clipboard and coffee cup",
+        "caption": "glass side table with clipboard",
         "bbox": [
-          0.54,
-          0.56,
-          0.88,
-          0.92
+          0.57,
+          0.68,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "floor-to-ceiling windows with sunlit blinds",
         "bbox": [
-          0.06,
-          0.02,
-          0.7,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.26
         ]
       },
       {
         "caption": "steel filing cabinets along wall",
         "bbox": [
-          0.14,
-          0.74,
-          0.76,
-          0.97
+          0.16,
+          0.68,
+          0.55,
+          0.99
         ]
       }
     ]

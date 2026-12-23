@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_rain_shelter_hot_cocoa",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1507,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "waguri_rain_shelter_hot_cocoa",
     "title": "雨檐下慢慢变暖的双手",
@@ -16,7 +16,7 @@
     "action": "坐在木质长凳上双手捧着温热纸杯，侧目静看屋檐滴落的雨水与路面反光。",
     "timeOfDay": "evening",
     "lighting": "店内透出暖橙色橱窗光，映亮潮湿的屋檐与冷蓝色雨幕。",
-    "camera": "低角度侧向三分之二广角，自然景深",
+    "camera": "vertical rainy awning framing glancing past wet wooden bench toward shimmering street droplets",
     "mood": "温柔、宁静、微暖",
     "sceneTags": [
       "shop_awning",
@@ -32,39 +32,41 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "She sits on a weathered wooden bench beneath a narrow shop awning, looking down to the side at silver raindrops splashing off the curb while warming her hands around a paper cup of hot cocoa. Beside her sits a clear plastic umbrella leaning against the storefront glass next to a folded canvas tote bag. A damp receipt flutters near a wicker basket of flyers, while a small puddle collects dark fallen leaves near her feet. On the left, a glowing bakery display window frames warm pastry trays, and on the right, a rain-slicked shopping lane recedes beneath misty streetlights. Warm amber window light contrasts with cool slate rain as droplets streak down in a low-angle wide shot, candid angled framing, depth of field.",
+    "promptProse": "She sits calmly on a damp wooden bench tucked neatly under a corner shop awning, wrapping both hands tenderly around a warm paper cup while glancing sideways at falling raindrops. High above, dark canvas awning edges release crisp silver water droplets glimmering against moody overcast sky. To her right, misted shop glass radiates cozy amber light softly above the worn wooden bench rim. Down along the bottom, glossy rain-soaked sidewalk stones mirror soft golden pools shimmering in evening mist. Cool rainy slate blues counterbalance warm comforting cocoa amber in a soothing vertical candid angle with soft shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "sitting",
-      "looking to the side",
-      "wooden bench",
-      "shop awning",
+      "cupping drink",
       "paper cup",
       "hot cocoa",
-      "clear umbrella",
-      "canvas tote bag",
-      "bakery display window",
-      "pastry trays",
-      "flyer basket",
-      "damp receipt",
-      "fallen leaves",
-      "shallow puddle",
-      "wet pavement",
-      "raindrops",
-      "rainy evening",
-      "streetlights",
+      "looking away",
+      "rain shelter",
+      "shop awning",
+      "falling raindrops",
+      "wooden bench",
+      "cafe window",
+      "wet sidewalk",
+      "amber reflection",
+      "overcast dusk",
+      "cool rainy blue",
       "warm amber glow",
-      "cool blue rain",
-      "misty street",
-      "storefront glass",
-      "quiet alley",
-      "reflections",
-      "depth of field",
-      "low-angle wide shot",
-      "candid angled framing",
-      "photo background"
+      "cozy evening",
+      "quiet street",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "soothing mood",
+      "gentle warmth",
+      "misty air",
+      "rainy day",
+      "peaceful pause"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,39 +74,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a wooden bench under a shop awning, looking down to the side while cradling a warm paper cup of hot cocoa. A clear umbrella leans against the glass beside a folded canvas tote. A damp receipt, flyer basket, and fallen leaves cluster near a shallow puddle. A glowing bakery window sits on the left, while a wet lane stretches beneath streetlights on the right. Warm window light meets cool rain droplets in a low-angle wide shot, depth of field.",
+    "animaCaption": "She rests seated upon a wooden storefront bench beneath shelter from steady rain, cupping both chilled hands around a warm paper drink while watching sparkling eaves drops sideways. Dark awning edges drip clear beads brightly against overcast evening skies overhead. Misted amber shop glass shines warmly across the right edge of the quiet street corner. Wet sidewalk reflections meet cool dusk rain tones in a comforting vertical composition featuring softly blurred street depth. Gentle warmth lingers around the cozy sheltered bench amid hushed city drizzle.",
     "mossCharacterBox": [
-      0.2,
-      0.25,
-      0.88,
-      0.6
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "clear plastic umbrella leaning on glass",
+        "caption": "dark storefront rain awning edge dripping clear glistening beads of rain",
         "bbox": [
-          0.42,
-          0.56,
-          0.86,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "warm illuminated bakery display window",
+        "caption": "steamy glass cafe window glowing gently with comforting amber warmth",
         "bbox": [
-          0.16,
-          0.04,
-          0.7,
-          0.3
-        ]
-      },
-      {
-        "caption": "wicker flyer basket on wet stoop",
-        "bbox": [
+          0.21,
+          0.72,
           0.64,
-          0.68,
-          0.84,
-          0.82
+          0.99
+        ]
+      },
+      {
+        "caption": "damp weathered wooden street bench resting snugly against shop brick",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "wet dark sidewalk pavement rippling brightly with amber storefront reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

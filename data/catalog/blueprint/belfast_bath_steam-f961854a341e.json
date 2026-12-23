@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_bath_steam",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2074,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "belfast_bath_steam",
     "title": "贝尔法斯特 · 港区浴室氤氲热雾",
@@ -15,40 +15,43 @@
     "action": "安静坐在石质浴台边缘，低头整理叠放整齐的温热亚麻布巾",
     "timeOfDay": "夜晚",
     "lighting": "黄铜壁灯散发出柔和暖光，在升腾白雾与瓷砖表面形成细腻反光",
-    "camera": "略高斜侧广角，前景雾气与器皿层次柔和",
+    "camera": "竖构图微俯平视，柔和雾气框定上下瓷砖与烛光层次",
     "mood": "典雅温润",
-    "promptProse": "She sits poised along the smooth marble rim of an elegant tiled bathroom late at night, looking down calmly while resting her hands beside a neatly folded linen cloth placed near a warm brass fixture. On the polished stone ledge in the foreground sit a crystal decanter of clear water, a small ceramic soap dish, and an ivory porcelain mug releasing delicate steam. Refined realistic details include fine condensation droplets beading across pale wall tiles, faint mist softening the gold-framed mirror, and a tiny wooden brush resting sideways. Antique brass wall sconces cast soft golden halos on the left, while tall frosted arched glass panels darken into calm midnight blue across the right background. Warm amber lamplight diffuses gracefully through curling white steam against cool slate tile shadows, captured in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "promptProse": "Seated gracefully on the broad rim of a carved stone tub platform, she smooths a neatly folded stack of warm linen towels with both hands, her quiet eyes lowered carefully toward the crisp woven fabric. Upper framing blurs pale glazed ceramic wall tiles veiled behind delicate rising wisps of silver bath steam. Below at the lower left, a brass pillar faucet glistens with tiny condensation droplets above smooth dark stone. Below at the lower right, a rounded wooden bath caddy sits steadily holding a small frosted amber soap bottle. Warm diffused sconce glow filters through cool misty tile reflections in a calm vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "sitting on marble edge",
+      "1girl",
+      "solo",
+      "sitting",
+      "stone ledge",
+      "folding towel",
+      "linen towel",
       "looking down",
-      "elegant tiled bathroom",
-      "marble rim",
-      "folded linen cloth",
-      "crystal decanter",
-      "ceramic soap dish",
-      "ivory porcelain mug",
-      "rising steam",
-      "wooden brush",
-      "condensation droplets",
-      "pale ceramic tiles",
-      "misted gold mirror",
-      "brass wall sconces",
-      "frosted arched glass",
-      "midnight blue tint",
-      "soft glowing mist",
-      "warm amber light",
-      "cool slate shadows",
-      "refined contrast",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "soft bokeh",
-      "depth of field",
-      "serene elegant mood",
-      "photo background"
+      "bathroom",
+      "night",
+      "steam",
+      "mist",
+      "ceramic tiles",
+      "brass faucet",
+      "amber bottle",
+      "wooden caddy",
+      "warm glow",
+      "cool reflections",
+      "quiet mood",
+      "indoor",
+      "slightly high angle",
+      "candid",
+      "vertical composition",
+      "portrait",
+      "shallow depth of field",
+      "soft focus",
+      "blurred background",
+      "photo background",
+      "tranquil",
+      "detailed"
     ],
-    "animaCaption": "She sits along the smooth marble rim of an elegant tiled bathroom, looking down beside a folded linen cloth. A crystal water decanter, a ceramic soap dish, and a steaming ivory mug sit on the foreground ledge. Condensation beads on pale tiles, a misted gold-framed mirror, and a small wooden brush enrich the scene. Brass wall sconces glow on the left, while frosted arched glass deepens into midnight blue on the right. Warm amber light diffuses through soft rising steam in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Seated calmly along the stone bath ledge, she folds and straightens a neat stack of warm linen towels with both hands. Her serene gaze remains lowered gently toward her careful handiwork amidst drifting wisps of steam. Above her, pale glazed ceramic tiles soften behind rising nocturnal bath vapor. At the bottom left gleams a brass faucet beside a wooden bath caddy holding a small amber bottle on the right. Warm ambient wall lighting balances cool misty shadows in a refined vertical frame with shallow depth of field.",
     "characterId": "belfast_azur",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": true,
     "isNsfw": true,
@@ -56,37 +59,37 @@
     "mature": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.86,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "a brass wall sconce casting warm light across misted tiles",
+        "caption": "pale glazed ceramic bathroom wall veiled in drifting silver steam",
         "bbox": [
-          0.12,
+          0.01,
           0.04,
-          0.46,
-          0.24
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "a crystal decanter and steaming ivory mug on the marble ledge",
+        "caption": "polished brass pillar faucet beaded with fine moisture droplets",
         "bbox": [
-          0.58,
-          0.56,
-          0.88,
-          0.86
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "tall frosted arched glass glowing cool blue on the right",
+        "caption": "small amber glass bottle resting steadily on a wooden bath caddy",
         "bbox": [
-          0.06,
-          0.7,
-          0.58,
-          0.98
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

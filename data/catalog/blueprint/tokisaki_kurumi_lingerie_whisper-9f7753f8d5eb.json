@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3517,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "tokisaki_kurumi_lingerie_whisper",
     "characterId": "tokisaki_kurumi",
@@ -90,28 +90,28 @@
       {
         "caption": "tufted crimson velvet chaise longue with ornate carved frame",
         "bbox": [
-          0.46,
-          0.08,
-          0.96,
-          0.92
+          0.86,
+          0.03,
+          0.99,
+          0.97
         ]
       },
       {
         "caption": "monumental floating antique clock face with Roman numerals",
         "bbox": [
-          0.04,
-          0.04,
-          0.44,
-          0.36
+          0.24,
+          0.01,
+          0.53,
+          0.22
         ]
       },
       {
-        "caption": "drifting red and obsidian feathers swirling in dark mist",
+        "caption": "drifting red",
         "bbox": [
-          0.08,
-          0.64,
-          0.48,
-          0.94
+          0.24,
+          0.76,
+          0.53,
+          0.99
         ]
       }
     ]

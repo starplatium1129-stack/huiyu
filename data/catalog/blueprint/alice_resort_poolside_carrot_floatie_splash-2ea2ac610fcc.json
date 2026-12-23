@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "alice_resort_poolside_carrot_floatie_splash",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1809,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "alice_resort_poolside_carrot_floatie_splash",
-    "title": "爱丽丝 · 阳光度假泳池的胡萝卜气垫戏水",
+    "title": "爱丽丝 · 阳光度假泳池的水畔嬉笑",
     "category": "盛夏狂欢",
     "characterId": "alice_nikke",
     "outfitId": "pastel_strawberry_swimsuit",
     "adult": false,
     "description": "明媚阳光照耀的度假泳池边，蔚蓝透明的池水波光粼粼。爱丽丝身穿粉色草莓印花露背泳装，趴在特大号充气胡萝卜水上浮排上。夸张饱满的乳房被挤压在浮排上，后背与雪白大腿尽显诱人曲线。她两只小脚在水面上欢快地踢起大片水花，双手捧着水泼向指挥官开怀大笑，粉色双马尾随波荡漾，青春与性感在此刻完美交融。",
-    "location": "热带植物环绕、澄澈蔚蓝的人工度假水上泳池",
-    "action": "趴在充气胡萝卜气垫上用双手泼水戏水，双脚踢起大片水花，笑靥如花",
+    "location": "热带绿植环绕、澄澈蔚蓝的户外度假泳池边",
+    "action": "坐在泳池边缘平滑的浅米色石砖上，双手轻扶身旁水面浮着的橙色充气泳圈边缘，侧头绽开明朗灿烂的笑意",
     "timeOfDay": "中午",
     "lighting": "盛夏透亮的强烈直射阳光与水面折射在肌肤上的晶莹网状水波纹光影",
-    "camera": "wide cinematic pool action shot, freeze-frame splash clarity",
+    "camera": "横构图平视略偏低机位，晴空日光在水面映出清透波纹",
     "mood": "灿烂欢快",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "character_featured"
@@ -40,33 +40,76 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "resort swimming pool",
-      "crystal clear water",
-      "water caustics",
-      "splashing water",
-      "inflatable carrot float",
-      "lying on stomach",
-      "playful laugh",
-      "kicking water",
-      "twintails",
-      "wet skin",
-      "sparkling droplets",
-      "bright sunshine",
-      "summer vacation",
+      "sitting",
+      "pool edge",
+      "stone coping",
+      "inflatable ring",
+      "orange float",
+      "bright smile",
+      "looking away",
+      "off-camera gaze",
       "swimming pool",
-      "inflatable float",
-      "kicking",
-      "laughing",
+      "turquoise water",
+      "ripples",
       "caustics",
+      "palm leaves",
+      "tropical ferns",
+      "resort",
+      "summer",
+      "daytime",
       "sunlight",
-      "wide shot"
+      "warm stone",
+      "cool azure",
+      "lighting contrast",
+      "outdoor",
+      "candid",
+      "cheerful",
+      "clear sky",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "promptProse": "Lounging playfully atop a giant inflatable orange carrot float in a sparkling resort swimming pool, Alice wears a pastel-pink strawberry monokini with a daring open back. Splashing crystal-clear water with kicking bare feet as droplets glisten on her luscious curves, her joyful laughter lights up the sunlit scene.",
+    "promptProse": "She sits happily on the sun-warmed pale stone coping at the pool's edge, resting both hands lightly against the rim of a bright orange inflatable ring floating calmly on the turquoise water beside her while turning a cheerful smile off-camera. Sparkling crystalline ripples scatter bright golden caustics across submerged mosaic tiles just beneath the clear surface. Lush broad-leafed palm fronds and potted tropical ferns border the manicured stone terrace behind the pool. Farther back, clean whitewashed resort arches settle softly into the bright summer haze. Warm sunlit stone tones contrast vividly with cool azure pool reflections, captured in candid framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She lies across the carrot float, splashing with her hands and kicking the water."
+    "animaCaption": "Seated on the pale stone edge of a sunny resort pool, she rests both hands on a bright orange inflatable float resting beside her in the clear water while smiling cheerfully off-camera. Sparkling caustics dance over submerged blue tiles beneath gentle ripples. Lush tropical palm fronds and whitewashed resort arches enclose the bright terrace. Warm golden sunshine balances cool azure water reflections, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "an arching lush tropical palm frond cluster",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a terracotta planter holding broad green ferns",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a sparkling turquoise corner of the tiled pool",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

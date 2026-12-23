@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_autumn_park_falling_leaves_date",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1091,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "cheshire_autumn_park_falling_leaves_date",
     "title": "柴郡 · 枫林小径的红叶暖意",
@@ -15,11 +15,11 @@
       "autumn"
     ],
     "description": "铺满红枫金杏的公园石子路上，秋风轻拂卷起落叶。柴郡身穿露背毛衣外搭一条格子围巾，小手紧紧挽着身旁人的臂弯不愿松开。她仰头注视着飘落的绯红枫叶，毛茸茸的猫耳顺从地靠在指挥官肩头，整个人如同一只黏人又温顺的小猫，散发着甜美的秋日恋爱芬芳。",
-    "location": "枫树与银杏交织的公园林荫小路",
-    "action": "在落叶铺满的石凳旁挽着同伴手臂依偎轻靠，猫耳微向肩头倾垂，眉眼含情望向身旁",
+    "location": "枫树与银杏交织的深秋公园林荫小路",
+    "action": "她与身旁同伴并肩坐在落叶铺满的木石长椅上，轻轻依偎在同伴肩侧，一手自然搭在长椅扶手，眉眼弯弯地带着笑意望向空中飘落的金红枫叶。",
     "timeOfDay": "黄昏",
     "lighting": "斜阳穿透金红枫叶树冠形成的浓郁暖色丁达尔束光",
-    "camera": "wide golden-hour park path shot bathed in swirling crimson maple and amber ginkgo leaves",
+    "camera": "宽幅横向深秋黄昏，人物居于画面右侧，左侧延展铺满落叶的曲折步道、暖光复古路灯与层林尽染的秋树，浅景深温暖浪漫。",
     "mood": "浪漫依恋",
     "sceneTags": [
       "park",
@@ -32,40 +32,78 @@
       "fake_hair_ornament",
       "clinging"
     ],
-    "promptProse": "She rests seated close beside a companion on a weathered stone path bench along a quiet autumn park lane bathed in sunset gold. Linking her hand warmly near the companion's arm, she angles her shoulder affectionately closer while delicate cat ears tilt gently sideways. Crimson maple leaves and bright yellow ginkgo fans drift downward through syrupy dusk sunbeams, blanketing the gravel path and bench edge. Her glowing eyes soften sideways toward the companion beside her rather than gazing outward. The luminous autumn scene radiates tender warmth, rustling serenity, and rich golden-hour nostalgia.",
+    "promptProse": "She sits cozy beside a companion on a weathered slatted park bench, leaning her shoulder gently inward while resting one palm on the scrolled iron armrest as she glances sideways toward drifting crimson maple leaves with a joyful smile. Crisp amber and scarlet foliage carpets the gravel walkway beside rounded stone curbing glowing softly in dusk rays. To the left, arched branches of gold ginkgo and fiery maple form a rich tunnel leading past an unlit wrought-iron lamppost. Soft autumn breeze scatters delicate floating leaves across the middle space, blurring them into gentle golden motes. Warm honey sunset rays contrast softly against cool mauve shadows tucked beneath the benches, shot in candid wide framing with a shallow depth of field.",
     "promptTokens": [
-      "autumn park",
+      "1girl",
+      "2people",
+      "horizontal composition",
+      "wide angle",
+      "candid",
+      "seated on bench",
+      "leaning inward",
+      "happy smile",
+      "looking sideways",
+      "cozy posture",
+      "park bench",
+      "autumn leaves",
+      "maple tree",
+      "ginkgo foliage",
+      "gravel path",
+      "iron lamppost",
+      "falling leaves",
+      "stone curb",
       "golden hour",
-      "dusk sunlight",
-      "stone bench",
-      "seated together",
-      "leaning affectionately",
-      "cat ears",
-      "crimson maple leaves",
-      "yellow ginkgo leaves",
-      "falling foliage",
-      "leaf-covered path",
-      "warm tree canopy",
-      "backlit sunbeams",
-      "tender smile",
-      "sideways gaze",
-      "soft companionship",
-      "winding gravel lane",
-      "warm amber palette",
-      "deep red accents",
-      "wide cinematic shot",
+      "autumn park",
+      "outdoor",
+      "warm honey light",
+      "cool mauve shadow",
+      "rich contrast",
       "shallow depth of field",
-      "rustling autumn mood",
-      "golden haze",
-      "nostalgic warmth",
-      "natural rim light",
-      "crisp dusk air",
-      "layered foliage",
-      "peaceful date"
+      "bokeh",
+      "blurred background",
+      "photo background",
+      "crisp leaf texture",
+      "floating bokeh",
+      "natural grain"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
     "compositionIntent": "group",
-    "animaCaption": "Seated affectionately beside a companion on a quiet park bench during a golden autumn dusk, she leans warmly against their arm. Soft cat ears angle gently toward her shoulder while vibrant red maple and golden ginkgo leaves swirl gracefully around them. Thick fallen foliage blankets the winding path under glowing amber tree canopies backlit by low sunset rays. With a tender, smiling gaze turned sideways toward the person beside her, she enjoys the crisp evening air. The wide cinematic framing bursts with warm autumn reds, dappled sunlight, and cozy companionship."
+    "animaCaption": "A candid wide horizontal autumn photo captures her sitting warmly next to a companion on a wooden park bench, leaning gently inward with a delighted smile aimed toward drifting maple leaves off to the side. Thick layers of crisp gold and crimson leaves blanket the quiet gravel footpath curving into the distance. Ancient maples, tall ginkgo trees, and a classic wrought-iron lamppost arch softly over the sheltered lane. Warm golden afternoon light meets cool shaded tree bark tones, yielding nostalgic depth and a softly blurred background.",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "classic wrought-iron park lamppost rising beside leaf-strewn stone curb",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "dense carpet of crisp golden ginkgo leaves covering gravel walkway",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "arching crimson maple canopy filtering soft amber late-afternoon sun",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

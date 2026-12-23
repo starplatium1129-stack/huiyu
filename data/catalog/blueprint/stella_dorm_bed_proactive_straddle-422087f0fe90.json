@@ -1,62 +1,62 @@
 {
   "kind": "blueprint",
   "id": "stella_dorm_bed_proactive_straddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2187,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "stella_dorm_bed_proactive_straddle",
     "characterId": "stella_vermillion",
     "outfitId": "hagun_academy_uniform",
-    "title": "宿舍落日 · 窗边床榻的暖橙余光",
+    "title": "史黛拉 · 宿舍落日的暖橙余光",
     "category": "私密温存",
     "description": "夕阳西沉的私密学生宿舍卧室内，她端坐在松软床榻中央，指尖轻搭膝旁摊开的笔记册，视线安静望向窗外被晚霞染红的操场树影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "夕阳洒满的私密学生宿舍卧室床榻",
     "action": "端坐在床榻中央，单手轻抚摊开的笔记册，侧首望向窗外落日晚霞",
     "timeOfDay": "sunset",
     "lighting": "浓郁夕阳橙红光束穿透百叶窗，在墙面切出暖色斜纹",
-    "camera": "略高机位斜侧广角构图，温柔日常景深",
+    "camera": "竖屏略高斜侧抓拍，温柔日常浅景深突出暖橙余晖",
     "mood": "青春静谧、带着晚课后余温的私密黄昏",
-    "promptProse": "She sits poised on a narrow dorm bed at sunset, resting her hand on an open notebook while looking toward the orange window. On the nearby wooden desk sit a switched-off brass study lamp, a ceramic tumbler holding pens, and a small framed snapshot beside a neat stack of textbooks. A pair of earbuds curl loosely across the bedsheets, faint pencil eraser shavings dot the corner blotter, and a light wooden chair sits slightly pulled out on the floor. To the left a pinned corkboard displays scribbled reminders and fading postcards, while on the right horizontal blinds slice the amber evening sun over lush campus treetops outside. Warm burnt-orange sunbeams carve crisp geometry against cool violet indoor shadows as dust drifts lazily in a slightly elevated candid wide shot with depth of field.",
+    "promptProse": "She sits squarely at the center of her neat dormitory bed, placing one open palm softly across an open lined notebook resting beside her while turning her serene gaze sideways toward vibrant orange sunset clouds glowing through the window. High above, smooth cream bedroom walls catch radiant warm apricot bands painted brightly across crisp afternoon shadows. Quiet cozy stillness wraps warmly around the modest uncluttered student room drenched in golden-hour light. Down beside the lower sheet fold rest a resting wooden pencil and a softly rumpled pale blanket corner bathed in fading sunset glow. Warm fiery orange dusk rays counter cool lavender shadows in a nostalgic vertical candid perspective framed with creamy shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
       "sitting",
+      "dorm bed",
+      "open notebook",
       "looking away",
-      "looking out window",
-      "off-camera gaze",
-      "dormitory bedroom",
-      "narrow bed",
-      "open spiral notebook",
-      "wooden desk",
-      "brass study lamp",
-      "ceramic pen cup",
-      "stacked textbooks",
-      "framed snapshot",
-      "earbuds",
-      "eraser shavings",
-      "wooden chair",
-      "corkboard",
-      "postcards",
-      "window blinds",
-      "campus treetops",
-      "sunset sky",
-      "orange sunbeams",
-      "striped light",
-      "violet shadows",
-      "dust motes",
-      "cozy dusk",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "sunset",
+      "golden hour",
+      "orange glow",
+      "dormitory",
+      "bedroom",
+      "pale wall",
+      "wooden pencil",
+      "blanket folds",
+      "warm sunlight",
+      "cool lavender shadows",
+      "shallow depth of field",
+      "soft bokeh",
+      "nostalgic mood",
+      "quiet afternoon",
+      "relaxed posture",
+      "candid framing",
+      "domestic scene",
+      "soft focus",
+      "high angle",
+      "peaceful moment",
+      "evening light"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "animaCaption": "She sits near the center of a sunlit dormitory bed at sunset, resting one hand on an open notebook while looking away toward the glowing window. A brass desk lamp, a ceramic pen cup, and stacked textbooks rest on the wooden study table nearby. Tangled earbuds lie on the blanket, eraser shavings speckle the blotter, and a wooden chair sits angled away. A corkboard covered in small notes hangs on the left, while window blinds stripe the sunset over campus trees on the right. Warm orange sunbeams contrast with cool violet shadows in a slightly elevated candid wide shot.",
+    "animaCaption": "She sits calmly at the center of a tidy student dormitory bed, resting one hand gently over an open notebook while glancing sideways toward fiery orange sunset clouds outside. Warm apricot evening rays stripe clean pale walls above the headboard. Along the lower quilt border sit a resting wooden pencil and soft sunlit cotton sheet folds. Warm golden-hour glow offsets cool evening shadows in a cozy vertical candid scene with gentle shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -77,37 +77,37 @@
     ],
     "nsfwProse": "She wears her Hagun Academy uniform with her black blazer left unbuttoned, her red necktie loosened, and her white blouse collar parted to show her bare collarbone above her high-slit red pleated skirt and black thighhighs.",
     "mossCharacterBox": [
+      0.18,
       0.14,
-      0.3,
-      0.87,
-      0.69
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden study desk holding a brass lamp, pen tumbler, and stacked textbooks",
+        "caption": "sunset-striped pale bedroom wall",
         "bbox": [
-          0.46,
-          0.72,
-          0.86,
-          0.94
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "pinned corkboard displaying small notes and postcards on the shadowed left wall",
+        "caption": "resting wooden study pencil",
         "bbox": [
-          0.12,
-          0.05,
-          0.56,
-          0.25
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "horizontal window blinds casting bright amber sunset stripes across the wall",
+        "caption": "sunlit rumpled cotton blanket",
         "bbox": [
-          0.06,
-          0.72,
-          0.42,
-          0.95
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

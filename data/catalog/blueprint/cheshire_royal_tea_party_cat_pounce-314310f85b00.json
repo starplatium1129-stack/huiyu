@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_royal_tea_party_cat_pounce",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1086,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "cheshire_royal_tea_party_cat_pounce",
     "title": "柴郡 · 皇家红茶会的俏皮撒娇",
@@ -74,30 +74,30 @@
     ],
     "mossObjects": [
       {
-        "caption": "tiered silver tray stacked with scones and macarons",
+        "caption": "tiered silver tray stacked with scones",
         "bbox": [
-          0.42,
-          0.68,
-          0.84,
-          0.93
+          0.6,
+          0.69,
+          0.97,
+          0.99
         ]
       },
       {
-        "caption": "floral porcelain teacup and matching teapot",
+        "caption": "floral porcelain teacup",
         "bbox": [
-          0.64,
-          0.28,
-          0.82,
-          0.56
+          0.6,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "white wrought-iron trellis overgrown with pink roses",
         "bbox": [
-          0.04,
-          0.04,
-          0.62,
-          0.34
+          0.21,
+          0.01,
+          0.58,
+          0.26
         ]
       }
     ]

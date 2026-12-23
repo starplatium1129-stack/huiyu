@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1688,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_04",
-    "title": "橘美花莉 · 深夜卧房的床头凝思",
+    "title": "深夜卧房的床头凝思",
     "category": "私密自持",
     "characterId": "tachibana_mikari",
     "description": "深夜幽静的卧室里灯光柔和，她侧身倚卧在柔软棉被中，长发散落在蓬松枕边，目光安静温柔地停留在床头柜的合照相框上。",
@@ -15,7 +15,7 @@
     "action": "安静侧卧在柔软的棉质被褥间，单手轻轻抵着脸颊下的枕角，微抬视线静静注视床头柜暖黄灯光照亮的木框合照。",
     "timeOfDay": "night",
     "lighting": "床头暖橘小夜灯柔和勾勒出相框与枕边轮廓，窗外深邃夜空带来静谧冷调反差",
-    "camera": "沿床沿斜切的微俯近景抓拍，以相框与夜灯作柔和前景引导",
+    "camera": "竖屏沿床沿斜切的微俯抓拍，以相框与夜灯作柔和前景引导，浅景深。",
     "mood": "柔和静谧、深夜独处时的细微思念",
     "sceneTags": [
       "adult",
@@ -29,39 +29,41 @@
       "brown hair",
       "lamplight"
     ],
-    "promptProse": "She reclines gently on her side beneath a soft cotton duvet, chestnut hair fanned across a plump pillow as her quiet gaze lingers on a small framed photograph resting on the bedside table. Nearby rest a warm glowing ceramic nightlight, the slender wooden photo frame tilted slightly toward the bed, and a delicate porcelain teacup left half-finished on a cork coaster. Small details include a closed paperback romance resting beside the lamp, a small silver wristwatch curled neatly on a dish, and a folded tissue tucked under the alarm clock edge. To the left, dark windowpanes framed by soft drapes mirror distant streetlamp bokeh; to the right, plush cushions lean against a smooth white wall fading softly into shadowed stillness. Warm amber bedside light softens indigo twilight spilling through the glass as dust drifts peacefully, in a candid angled low-side view.",
+    "promptProse": "She lies gently on her side nestled between soft cotton blankets, tucking one palm quietly beneath the pillow corner under her cheek while lifting her calm eyes toward a warm wooden photo frame on the nightstand. High above, pale cream bedroom walls dissolve into deep indigo twilight shadows lit faintly by diffused golden bounce. Along the lower left corner, softly folded cream cotton sheet layers trace quiet horizontal curves across the bed corner. At the lower right margin, a warm rounded night lamp glows peacefully beside a small oak-framed photograph facing slightly inward. Cozy golden bedside radiance softens cool late-night shadows in a vertical candid angle with tender shallow depth of field.",
     "promptTokens": [
-      "reclining on bed",
-      "head resting on pillow",
-      "looking at photo frame",
-      "off-camera gaze",
-      "soft cotton duvet",
-      "warm bedroom night",
-      "ceramic nightlight",
-      "wooden photo frame",
-      "porcelain teacup",
-      "cork coaster",
-      "paperback book",
-      "silver wristwatch",
-      "small ceramic dish",
-      "alarm clock",
-      "dark night window",
-      "soft window drapes",
-      "streetlamp bokeh",
-      "plush bed cushions",
-      "amber bedside glow",
-      "cool indigo shadows",
-      "warm cool contrast",
-      "floating dust motes",
-      "candid angled shot",
-      "low side perspective",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "gentle nostalgic mood",
-      "quiet late night",
-      "photo background"
+      "cozy bedroom",
+      "cotton bedding",
+      "pillow corner",
+      "photo frame",
+      "oak frame",
+      "night lamp",
+      "cream wall",
+      "indigo shadow",
+      "folded sheets",
+      "wooden nightstand",
+      "side lying",
+      "hand under cheek",
+      "gentle gaze",
+      "candid framing",
+      "amber glow",
+      "cool night",
+      "home warmth",
+      "soft bokeh",
+      "tender memory",
+      "quiet solitude",
+      "soft folds",
+      "still evening",
+      "mellow light",
+      "intimate corner",
+      "peaceful rest",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "",
@@ -81,40 +83,40 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines on her side under a soft cotton duvet, hair spread over a plump pillow while gazing quietly at a small framed photograph on the nightstand. A warm ceramic nightlight, the wooden photo frame, and a half-finished teacup on a coaster anchor the foreground. A paperback book, a wristwatch in a small dish, and a folded tissue rest nearby. Dark windowpanes hold faint streetlamp bokeh on the left, while cushions against a plain wall fade rightward. Warm amber light contrasts cool indigo night shadows in a candid angled frame.",
+    "animaCaption": "Lying peacefully sideways amid soft pale cream cotton bedding, she cushions her cheek near the pillow edge while gazing toward a lit wooden photo frame. Smooth cream bedroom walls fade softly overhead into gentle late-night shadows. Softly folded white sheet layers rest warmly across the lower left mattress edge. A glowing rounded lamp illuminates a small oak picture frame on the lower right. Mellow amber nightlight brings tender warmth to quiet shadows in a vertical composition.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "wooden framed photograph and glowing ceramic nightlight on nightstand",
+        "caption": "smooth pale cream bedroom wall fading gently into indigo night shadow",
         "bbox": [
-          0.28,
+          0.01,
           0.04,
-          0.68,
-          0.26
-        ]
-      },
-      {
-        "caption": "porcelain teacup and closed paperback book near the bed edge",
-        "bbox": [
-          0.62,
-          0.06,
-          0.86,
-          0.24
-        ]
-      },
-      {
-        "caption": "dark bedroom window with soft drapes showing night bokeh",
-        "bbox": [
-          0.08,
-          0.72,
-          0.6,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "softly folded cream cotton bedsheets resting neatly along bed corner",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "small oak-framed photograph lit softly by warm rounded bedside lamp",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

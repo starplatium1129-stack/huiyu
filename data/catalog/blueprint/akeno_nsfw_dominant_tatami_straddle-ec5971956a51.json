@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_dominant_tatami_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1296,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "akeno_nsfw_dominant_tatami_straddle",
-    "title": "姬岛朱乃 · 榻榻米和室的深夜雷光",
+    "title": "姬岛朱乃 · 榻榻米和室的深夜茶韵",
     "category": "主控骑乘",
     "characterId": "akeno_himejima",
     "description": "深夜的日式和室内纸灯微亮，她跪坐在铺开的深色织锦软席旁，身后羽翼微展，目光低垂落在木托盘上的清茶与茶筅上。",
-    "location": "私密日式和室榻榻米中央与纸门长廊",
-    "action": "跪坐在织锦软席上轻按茶托边缘，低头注视温热茶盏中荡开的浅纹，双翼在柔和纸灯下静静舒展",
+    "location": "深夜安静的日式和室榻榻米与木框障子长廊",
+    "action": "端坐于织锦软垫上，右手轻按深色木质茶托边缘，低头安静注视温热瓷盏中荡开的浅纹，神情沉静温和",
     "timeOfDay": "深夜",
     "lighting": "低置和纸地灯发出暖琥珀光，与纸门外微弱的青蓝月色形成冷暖对照",
-    "camera": "微俯角侧向广角构图，保留室内榻榻米线条与远端障子门层次",
+    "camera": "横构图平视略低机位，纸灯柔光映衬和室木格与庭院夜色",
     "mood": "神秘、沉静、暗潮涌动的深夜和风氛围",
     "sceneTags": [
       "tatami",
@@ -29,36 +29,38 @@
       "dominant_smile",
       "heavy_blush"
     ],
-    "promptProse": "She kneels beside a low dark-lacquered tray on the woven tatami mats, looking down quietly at a ceramic teacup swirling with pale steam. A dark brocade floor cushion sits behind a brass incense burner and a folded linen cloth near the center of the room. Scattered matchsticks, a small saucer of sweets, and a loosely rolled bamboo scroll rest near the tray edge. On the left, a shadowed alcove displays a hanging calligraphy scroll and a ceramic vase, while on the right translucent shoji screens reveal a moonlit courtyard background. Warm amber paper-lantern light contrasts against cool indigo moonlight as fine incense smoke curls upward, captured in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She kneels gracefully on a woven floor cushion beside a low lacquer table, steadying the rim of a dark wooden saucer with one hand while her calm gaze lowers off-camera toward the gentle ripples in a warm ceramic teacup. Crisp translucent paper shoji screens line the back wall, filtering faint midnight blues from the outer veranda. Freshly woven tatami mats patterned with dark cloth borders span the tranquil interior floor. Overhead, exposed cedar rafters and a slatted wooden ceiling anchor the traditional room geometry. Warm honey-colored paper lantern light contrasts with cool indigo night tones outside the lattice, rendered in candid framing with shallow depth of field.",
     "promptTokens": [
       "kneeling",
-      "looking down",
+      "floor cushion",
+      "low table",
+      "wooden saucer",
+      "teacup",
+      "looking away",
       "off-camera gaze",
-      "tatami mats",
-      "dark brocade cushion",
-      "lacquered tray",
-      "ceramic teacup",
-      "rising steam",
-      "brass incense burner",
-      "incense smoke",
-      "folded linen cloth",
-      "matchsticks",
-      "sweet saucer",
-      "bamboo scroll",
-      "shadowed alcove",
-      "calligraphy scroll",
-      "ceramic vase",
-      "shoji screens",
-      "moonlit courtyard",
+      "calm expression",
+      "tatami",
+      "shoji screen",
+      "japanese room",
+      "cedar ceiling",
       "paper lantern",
-      "amber light",
-      "indigo moonlight",
+      "indoor",
+      "night",
+      "warm honey light",
+      "cool indigo",
       "lighting contrast",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "depth of field",
-      "japanese room"
+      "tranquil",
+      "minimalist",
+      "lacquer tray",
+      "soft shadows",
+      "candid",
+      "peaceful mood",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo",
+      "resting"
     ],
     "negativeTokens": [
       "large flames",
@@ -88,7 +90,42 @@
       "heavy blush",
       "smirk"
     ],
-    "animaCaption": "She kneels beside a low lacquered tray on tatami mats, looking down at a steaming ceramic teacup. A dark brocade cushion sits behind a brass incense burner and a folded linen cloth on the floor. Scattered matchsticks, a saucer of sweets, and a bamboo scroll add natural evening clutter. A shadowed alcove with calligraphy hangs on the left, while shoji screens frame a moonlit courtyard on the right background. Amber lantern glow contrasts with indigo moonlight as incense smoke rises in a slightly elevated three-quarter wide shot.",
-    "compositionIntent": "group"
+    "animaCaption": "Kneeling gracefully on a woven cushion beside a low lacquer table, she steadies a dark wooden saucer while gazing calmly off-camera at a warm ceramic teacup. Translucent shoji screens line the room, admitting muted blue shadows from the outer garden veranda. Clean tatami mats and dark cedar ceiling beams frame the peaceful interior space. Warm glowing paper lantern light balances cool indigo midnight tones, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "compositionIntent": "group",
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing tall upright paper floor lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "a translucent lattice shoji sliding screen panel",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "a dark cast-iron teapot resting on a trivet",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
+    ]
   }
 }

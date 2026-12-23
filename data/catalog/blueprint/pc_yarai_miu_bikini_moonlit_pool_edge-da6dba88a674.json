@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19081,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
     "characterId": "yarai_miu",
@@ -15,13 +15,13 @@
     "action": "伏靠在池边石沿上双臂交叠支撑下巴，侧脸看向泛起涟漪的幽蓝水面微微笑着。",
     "timeOfDay": "夏夜",
     "lighting": "水底青蓝色灯带向上折射出粼粼波光，清冷月色勾勒出石沿与树梢轮廓",
-    "camera": "贴近水面的低角度斜侧视角，捕捉波光倒影与纵深层次，宽画幅",
+    "camera": "竖屏居中夜景水波抓拍，幽蓝水底灯映照池沿与温柔笑意",
     "mood": "静谧、清凉、微醺梦幻的夏夜氛围",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "night_pool",
       "pool_edge",
@@ -33,38 +33,40 @@
       "outdoors"
     ],
     "promptTokens": [
-      "leaning on pool edge",
-      "folded forearms",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "outdoors",
+      "swimming pool",
+      "moonlit night",
+      "stone pool edge",
+      "cyan water",
+      "underwater light",
+      "water ripples",
+      "indigo sky",
+      "wet limestone",
+      "palm silhouette",
+      "leaning on arms",
       "resting chin",
-      "looking across water",
-      "off-camera gaze",
-      "gentle night smile",
-      "outdoor swimming pool",
-      "smooth stone coping",
-      "aqua underwater lights",
-      "rippling reflections",
-      "wet poolside tiles",
-      "small deck lantern",
-      "frosty soda glass",
-      "wooden deck box",
-      "floating blossoms",
-      "glistening puddles",
-      "stone pool steps",
-      "ornamental grasses",
-      "glass safety fence",
-      "silhouetted palm trees",
-      "starry indigo sky",
-      "summer night",
-      "silvery moonlight",
-      "cool blue glow",
-      "dreamy tranquil mood",
-      "water-level low angle",
-      "candid angled framing",
+      "soft smile",
+      "looking away",
+      "peaceful night",
+      "cool cyan glow",
+      "midnight shadow",
       "shallow depth of field",
-      "photo background"
+      "dreamy water",
+      "summer evening",
+      "candid angle",
+      "rippling reflections",
+      "quiet pool",
+      "soft shimmer",
+      "serene mood",
+      "no text"
     ],
-    "promptProse": "She rests her forearms folded along the smooth stone coping of an outdoor swimming pool, partly submerged in the calm water with her gaze angled softly across the glowing ripples off-camera. A small lantern sitting on the wet tiles, a frosty glass of soda, and a neatly placed wooden deck box stand along the pool border. Splashed puddles glistening around the edge, a few floating frangipani blossoms, a stray plastic comb, and damp footprints lend natural poolside detail. To the left dark stone steps descend into the lit turquoise basin, to the right clipped ornamental grasses sway beside a glass fence, and in the background silhouetted palm trees meet a starry indigo sky. Luminous aqua underwater light contrasts with cool silvery moonlight as gentle ripples distort shimmering reflections, photographed from a candid low water-level angled view.",
-    "animaCaption": "She rests folded forearms along the smooth stone edge of an outdoor pool, gazing softly across the glowing water ripples. A small deck lantern, a frosty soda glass, and a wooden storage box sit nearby on wet tiles. Glistening puddles, floating blossoms, a stray comb, and faint footprints decorate the border. Stone pool steps descend on the left, ornamental grasses sway beside a glass fence on the right, and silhouetted palms stand against a starry sky behind. Aqua underwater lighting contrasts with silvery moonlight and rippling reflections from a candid low angle.",
+    "promptProse": "She rests comfortably leaning forward against a cool stone pool edge with her chin cradled gently upon crossed arms, smiling softly sideways toward gentle ripples glowing luminous cyan across dark water. Overhead, deep indigo midnight sky fades seamlessly behind faint poolside palms and distant silhouetted railings. Cool moonlit breezes scatter shimmering reflections cleanly across wet limestone paving surrounding the quiet deck. Along the lower edge, smooth damp stone coping meets glowing electric-blue waves rippling delicately beneath the surface. Luminous underwater cyan balances hushed midnight shadow in a dreamy vertical perspective with shallow depth of field.",
+    "animaCaption": "She rests peacefully leaning over the damp stone rim of an outdoor swimming pool on a moonlit night, propping her chin on crossed arms while smiling sideways at shimmering cyan ripples. Deep midnight sky stretches calmly across the upper background, bordered gently by quiet shadowed foliage. Wet limestone pool coping and glowing underwater reflections anchor the lower edge cleanly. Cool luminous blue light balances crisp night shadows in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
     "nsfwTokens": [
       "wet velvet monokini",
@@ -76,37 +78,37 @@
       "beach"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.86,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "small glowing deck lantern beside a frosty glass on the wet poolside tiles",
+        "caption": "glowing indigo midnight sky mirrored softly across open pool deck",
         "bbox": [
-          0.46,
+          0.01,
           0.04,
-          0.78,
-          0.28
-        ]
-      },
-      {
-        "caption": "aqua lit swimming pool water surface covered in gentle shimmering ripples",
-        "bbox": [
-          0.62,
-          0.04,
-          0.96,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "ornamental grasses swaying beside a low glass fence in the right midground",
+        "caption": "cool rough limestone pool coping rim wet with dark ripples",
         "bbox": [
-          0.18,
-          0.72,
-          0.56,
-          0.96
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "glowing cyan underwater pool lamp illuminating gentle waves",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

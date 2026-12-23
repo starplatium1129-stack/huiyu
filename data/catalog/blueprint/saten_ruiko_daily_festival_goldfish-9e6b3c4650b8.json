@@ -1,51 +1,55 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_festival_goldfish",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2022,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "saten_ruiko_daily_festival_goldfish",
     "title": "佐天泪子 · 纸网还没破",
     "description": "夏夜的小摊前，泪子把纸网慢慢伸进水里，耐心等一条金鱼游近。她侧过脸冲你笑，手腕却一点也没乱动。",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
       "photo background",
-      "summer festival night stall",
-      "crouching by water basin",
-      "thin paper fish scoop",
-      "swimming red goldfish",
-      "shallow wooden water trough",
-      "glowing red paper lanterns",
-      "rippling water reflections",
-      "focused playful gaze",
-      "warm crimson highlights",
-      "dark summer night sky",
-      "blurred festival booths",
-      "clear bowl splash",
-      "lively candid framing",
+      "summer festival",
+      "matsuri",
+      "night",
+      "goldfish scooping",
+      "wooden basin",
+      "crouching",
+      "paper scoop",
+      "looking down",
+      "focused",
+      "excited",
+      "red lanterns",
+      "paper lanterns",
+      "festival booths",
+      "rippling water",
+      "wet pavement",
+      "warm crimson",
+      "cool indigo",
+      "bokeh",
+      "nostalgic",
+      "low angle",
+      "candid",
       "shallow depth of field",
-      "realistic night festival",
-      "amber lantern bokeh",
-      "wooden stall counter",
-      "leaning eager posture",
-      "vivid orange and indigo",
-      "gentle water ripples",
-      "nostalgic summer joy",
-      "low waterside angle",
-      "warm festive glow",
-      "crisp surface shimmer",
-      "cheerful evening pause"
+      "outdoors",
+      "summer night",
+      "lively"
     ],
-    "promptProse": "Under rows of warm glowing paper lanterns lining a lively summer festival alley, she crouches happily beside a wide wooden trough filled with clear rippling water. Leaning forward carefully with elbows balanced near her knees, she lowers a delicate circular paper scoop just beneath the surface as bright vermilion goldfish dart gracefully near the rim. Her sparkling eyes stay intently fixed on the shimmering water, smiling slightly in playful concentration away from the camera. Warm crimson booth reflections, glowing plastic bowls, and cheerful festival bokeh shimmer richly behind her. Warm rippling lantern glow and dark summer air preserve the bright anticipation of a festival evening.",
-    "animaCaption": "She crouches eagerly beside a shallow wooden water basin at a lantern-lit summer festival stall. Carefully dipping a delicate round paper scoop into the rippling surface, she watches bright orange goldfish glide closer with playful focus. Overhead red paper lanterns cast shimmering amber and crimson reflections across the clear water and wooden stall edges. Blurred festival tents and soft warm crowd lights glow in the night sky behind her. Lively nocturnal sparkle brings joyful summer energy to the candid moment.",
-    "camera": "low waterside stall framing looking across rippling lantern-lit water toward glowing festival booths",
-    "recommendedSize": "1536x960",
+    "promptProse": "She crouches breathlessly beside the shallow wooden basin, gently lowering a delicate paper scoop into rippling water while watching intently downward for drifting red goldfish. High overhead along the summer shrine path, swaying strings of glowing crimson paper lanterns illuminate warm drifting evening humidity. Along the middle left side, cheerful blurred wooden festival booths buzz softly in warm tungsten glow across dark tree trunks. Lower down near the left edge, translucent water inside the round wooden basin reflects bright dancing red lantern orbs above damp pavement. Vivid warm crimson lantern light clashes cheerfully against cool indigo summer night in a low vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She crouches intently beside a shallow wooden stall basin at a summer night festival, dipping a thin paper scoop gently into rippling water while watching for goldfish. Overhead, glowing crimson paper lanterns sway brightly across the evening sky. To the left, blurred festival booths meet round wooden water basins reflecting vibrant amber glints below. Warm lantern glow contrasts playfully with cool indigo night air in a low vertical candid angle with shallow depth of field. Delicate water ripples shimmer steadily around the scoop, keeping the summer memory lively and nostalgic.",
+    "camera": "低位水边摊位竖屏构图，透过摇曳水波望向红灯笼祭典。",
+    "recommendedSize": "1024x1536",
     "lighting": "warm stall lanterns",
     "location": "夏夜红灯笼摇曳的祭典捞金鱼摊",
     "characterId": "saten_ruiko",
     "outfitId": "summer_yukata",
-    "action": "蹲在浅水木盆边缘，双手屏息将薄纸捞网缓缓探入水中静候游近的红金鱼",
+    "action": "蹲在浅水木盆边缘，双手屏息将薄纸捞网缓缓探入水中静候游近的红金鱼。",
     "timeOfDay": "夏夜",
     "mood": "屏息又忍不住笑",
     "category": "日常相处",
@@ -67,37 +71,46 @@
       "daily"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.89,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "shallow water basin",
+        "caption": "row of glowing red paper festival lanterns swaying overhead",
         "bbox": [
-          0.56,
-          0.36,
-          0.94,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "paper fish scoop",
+        "caption": "blurred summer festival wooden booth draped in warm light",
         "bbox": [
-          0.54,
-          0.44,
-          0.72,
-          0.6
+          0.21,
+          0.01,
+          0.64,
+          0.28
         ]
       },
       {
-        "caption": "glowing festival lanterns",
+        "caption": "round wooden basin filled with rippling lantern-lit water",
         "bbox": [
-          0.04,
-          0.1,
-          0.28,
-          0.88
+          0.66,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "damp festival pavement reflecting scattered red lantern glows",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

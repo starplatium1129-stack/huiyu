@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_mon3tr_guard",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 535,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
-    "action": "侧卧在整洁微皱的浅色床沿，单手支着脸颊，指尖轻点柔软床单，静静注视窗外沉暗的夜色轮廓。",
+    "action": "侧卧在整洁微皱的浅色床沿，单手支着脸颊，指尖轻点柔软床单，静静注视窗外沉暗的夜色轮廓",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Low horizontal side-angle wide shot framing her reclining silhouette along the bed edge against quiet nocturnal window light and shadowed doorway.",
+    "camera": "竖屏低角度斜侧抓拍，借窗外冷夜微光勾勒静谧轮廓",
     "category": "成人",
     "characterId": "kaltsit_arknights",
     "description": "私密卧室宽大的床榻上，赤裸侧卧在床沿的凯尔希指尖轻点着被单，身侧微缩休眠的 Mon3tr 化作温和的荧光护卫在床前。她眼中泛起一丝柔情——「今夜这间屋子被严密隔离，不会有任何公务与警报打扰……把你的全部思绪，都交给我吧。」",
@@ -28,37 +28,40 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Reclining softly on her side along the smooth edge of a low resting bed inside a dim private office alcove, she cushions her temple lightly against one curved forearm. The fingertips of her free hand tap absentmindedly across crisp pale bedsheets gathered in quiet diagonal folds beneath faint moonlight. Her composed emerald eyes gaze steadily sideways toward the shadowed threshold where a massive dark crystalline silhouette keeps silent watch along the corridor frame. Soft amber radiance from a dimmed wall sconce outlines the silver-green fall of her hair and pointed feline ears against slate-blue darkness. Every surface rests in taut, vigilant stillness suspended between exhaustion and constant readiness.",
+    "promptProse": "She lies gracefully along her side near the tidy bed edge, propping her cheek quietly on one hand while tapping her other fingertips gently on the sheet as she gazes out into the dark horizon. Above her, a crisp rectangular window frames faint industrial skyline silhouettes resting under muted charcoal clouds. At the lower left, clean pale cotton bedding holds gentle sculptural folds catching cool blue midnight light. At the lower right, a minimalist matte black sconce glows softly with faint amber warmth against the shadowed wall. Cool nocturnal blue window light balances restrained warm bedside shadows in a hushed vertical candid perspective with shallow depth of field.",
     "promptTokens": [
-      "private office alcove",
-      "late night",
-      "reclining on side",
+      "1girl",
+      "solo",
+      "lying",
+      "on side",
+      "resting chin",
+      "looking away",
+      "calm",
+      "contemplative",
+      "indoor",
+      "rest room",
       "bed edge",
-      "head propped on arm",
-      "fingertips on sheets",
-      "pale bedsheets",
-      "feline ears",
-      "silver-green hair",
-      "side gaze",
-      "off-camera gaze",
-      "calm expression",
-      "narrow window",
-      "cool moonlight",
-      "dim wall sconce",
-      "amber rim light",
-      "shadowed doorway",
-      "dark crystalline guardian",
-      "slate-blue shadows",
-      "quiet tension",
-      "horizontal wide shot",
+      "night",
+      "late night",
+      "rectangular window",
+      "skyline",
+      "pale sheets",
+      "cotton bedding",
+      "wall sconce",
+      "amber glow",
+      "cool blue",
+      "minimalist",
+      "quiet",
+      "nocturnal",
+      "soft shadow",
+      "dark room",
       "shallow depth of field",
-      "soft linen folds",
-      "minimalist interior",
-      "intimate stillness",
-      "moody lighting",
-      "anime illustration"
+      "vertical composition",
+      "candid angle",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -72,40 +75,40 @@
     "characterTokens": [
       "mon3tr (summon) (arknights)"
     ],
-    "animaCaption": "Reclining on her side along the edge of a low resting bed inside a hushed nocturnal alcove, she props her head gently against one arm. Her free fingertips rest lightly on pale folded sheets bathed in cool silver moonlight from a narrow window. She gazes sideways past the bed toward the shadowed doorway where an immense dark sentinel shape stands guard quietly. A dimmed wall sconce traces faint amber rim light along her silver-green hair and feline ears. Horizontal side-angle wide framing balances vulnerability with quiet watchful tension.",
+    "animaCaption": "She rests on her side along a quiet office cot late at night, supporting her cheek softly while watching dark skyline outlines beyond the windowpane. A tall rectangular night window quietly anchors the shadowed upper wall in faint silver gloom. Softly rumpled pale cotton sheets fill bottom left beside a dim amber wall sconce on the right. Cool steel night hues offset restrained bedside warmth in a serene vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.3,
-      0.24,
-      0.84,
-      0.68
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "narrow window",
+        "caption": "a tall rectangular night window revealing faint dark steel skyline",
         "bbox": [
-          0.08,
+          0.01,
           0.04,
-          0.56,
-          0.28
-        ]
-      },
-      {
-        "caption": "wall sconce",
-        "bbox": [
-          0.14,
-          0.72,
-          0.4,
-          0.88
-        ]
-      },
-      {
-        "caption": "shadowed guardian",
-        "bbox": [
-          0.24,
-          0.72,
-          0.88,
+          0.16,
           0.96
+        ]
+      },
+      {
+        "caption": "crisp pale gray cotton sheets creased softly along her fingertips",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "a minimal black reading sconce casting restrained warm amber edges",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

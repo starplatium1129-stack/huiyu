@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_r18_glasses_lounge",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 207,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "mash_kyrielight_r18_glasses_lounge",
-    "title": "玛修 · 阳光休息室的午后依偎",
+    "title": "阳光休息室的午后依偎",
     "category": "成人",
     "characterId": "mash_kyrielight",
     "description": "洒满暖阳的玻璃休息室里，她怀抱着松软大靠枕陷进宽大沙发里，隔着细框眼镜温柔地望着窗边盛开的绿植与光斑。",
-    "location": "迦勒底阳光玻璃休息室沙发",
-    "action": "屈腿坐在铺满阳光的米色布艺沙发里，双臂轻轻环抱一只松软靠枕微向前倾，透过轻盈眼镜微笑望着窗外浮动的云影。",
+    "location": "阳光玻璃休息室沙发",
+    "action": "屈腿坐在铺满阳光的米色布艺沙发里，双臂环抱松软靠枕微向前倾，微笑望着窗外浮动的云影。",
     "timeOfDay": "下午",
     "lighting": "明媚柔和的午后阳光穿透大幅落地玻璃，在沙发纹理与矮茶几上洒下通透温暖的光斑。",
-    "camera": "微斜侧平视构图，借前景绿植叶片轻度虚化烘托安心温暖的居家感。",
+    "camera": "竖屏微斜侧抓拍，借前景绿植叶片轻度虚化烘托安心温暖居家感，浅景深。",
     "mood": "安心温柔、阳光午后、松弛治愈、信赖柔和",
     "sceneTags": [
       "lounge",
@@ -31,38 +31,40 @@
       "blush",
       "daylight"
     ],
-    "promptProse": "She sinks into a wide sunlit cream fabric sofa in a sunlit glass lounge, hugging a plump knitted throw pilagainst her torso while leaning forward, her warm gentle gaze behind glasses drifting toward fluttering potted leaves athe window sill. On the birch coffee table sit a carafe of citrus-infused water, two ceramic mugs, and a thick hardcover field archive open with a bookmark. Clutter gathers nearby, including a folded knitted blanket draped over the sofa arm, a stray pen resting on a notepad, and a tray holding wrapped butter biscuits. On the left floor-to-ceiling panes frame pale sky clouds above terraced planters, while on the right neat wooden bookshelves hold stacked journals and small botanical pots, and clean paneled corridors gbehind her. Golden afternoon sunbeams cast warm dappled shadows across cool interior neutrals as small dust motes float steadily, from a candid angled view.",
+    "promptProse": "She sits tucked into a sunlit beige fabric sofa, cradling a plump linen cushion close against her chest while leaning gently forward with a soft smile turned toward drifting cloud shadows beyond the glass. High above, tall floor-to-ceiling glass conservatory panes reveal luminous blue sky crossed by thin wispy white clouds. Along the lower left corner, glossy green potted monstera leaves catch dappled afternoon sun beside the sofa cushion. At the lower right margin, textured cream upholstery folds rest above a smooth low maple coffee table edge. Radiant warm afternoon light offsets crisp cool sky reflections in a vertical candid angle with airy shallow depth of field.",
     "promptTokens": [
-      "sunlit glass lounge",
-      "sitting on cream sofa",
-      "hugging plump pillow",
-      "leaning slightly forward",
-      "slender wire glasses",
-      "off-camera gaze",
-      "looking at window plants",
-      "birch coffee table",
-      "citrus water carafe",
-      "ceramic tea mugs",
-      "open hardcover book",
-      "ribbon bookmark",
-      "draped knitted blanket",
-      "notepad and pen",
-      "wrapped butter biscuits",
-      "floor-to-ceiling windows",
-      "terraced plant boxes",
-      "wooden bookshelves",
-      "botanical pots",
-      "bright paneled corridor",
-      "golden afternoon sunbeams",
-      "dappled leaf shadows",
-      "cool neutral shadows",
-      "floating dust motes",
-      "gentle comforting mood",
-      "candid angled framing",
+      "vertical composition",
+      "photo background",
+      "blurred background",
       "shallow depth of field",
-      "cinematic daylight"
+      "glass lounge",
+      "beige sofa",
+      "linen cushion",
+      "conservatory window",
+      "blue sky",
+      "wispy clouds",
+      "potted plant",
+      "green leaves",
+      "maple table",
+      "afternoon sun",
+      "dappled light",
+      "curled posture",
+      "hugging pillow",
+      "gentle smile",
+      "off camera gaze",
+      "candid framing",
+      "warm sunlight",
+      "cool reflections",
+      "cozy lounge",
+      "soft bokeh",
+      "textured fabric",
+      "peaceful afternoon",
+      "airy space",
+      "quiet warmth",
+      "natural comfort",
+      "bright mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "outfitId": "lounge_cardigan",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,38 +73,38 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "She sinks into a wide cream sofa in a sunlit glass lounge, hugging a plump pillow while leaning slightly forward and gazing softly behind slender glasses toward window plants. The birch coffee table holds infused water, two ceramic mugs, and an open hardcover book. Clutter includes a draped blanket, a pen on a notepad, and wrapped biscuits. Tall sunlit windows stand left, wooden bookshelves sit right, and a bright paneled corridor stretches behind her. Golden sunbeams cast dappled shadows across cool neutral tones in a candid angled view.",
+    "animaCaption": "Curled lightly on a sunlit beige fabric sofa, she hugs a fluffy linen cushion and gazes contentedly toward floating outdoor clouds. Expansive glass conservatory panels overhead reveal bright blue sky framed by slim pale steel mullions. Glossy green potted houseplant leaves soften the lower left foreground in warm dappled light. Textured pale sofa fabric curves smoothly near a low maple table corner on the right. Golden sunbeams mix comfortably with cool glass reflections in a serene vertical view.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "birch table with water carafe and open book",
+        "caption": "expansive glass conservatory panes showing blue sky with wispy clouds",
         "bbox": [
-          0.58,
-          0.2,
-          0.92,
-          0.72
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "floor-to-ceiling windows with potted greenery",
+        "caption": "glossy green potted houseplant leaves catching warm dappled sunlight",
         "bbox": [
-          0.06,
-          0.02,
-          0.64,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "wooden bookshelves holding stacked journals",
+        "caption": "low pale maple wood coffee table corner beside sofa edge",
         "bbox": [
-          0.1,
-          0.72,
-          0.68,
+          0.83,
+          0.52,
+          0.99,
           0.97
         ]
       }

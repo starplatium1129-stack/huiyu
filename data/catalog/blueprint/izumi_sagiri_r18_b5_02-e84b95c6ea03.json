@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1534,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_02",
     "title": "和泉纱雾 · 清晨洗衣间的小帮忙",
@@ -15,7 +15,7 @@
     "action": "蹲在滚筒洗衣机前侧身低头，一手查看液晶按钮设定，另一手轻轻提起湿润的折叠白麻布",
     "timeOfDay": "清晨",
     "lighting": "磨砂小窗洒进清冽早晨日光，瓷砖地面与金属机门泛着洁净柔和的冷白微光",
-    "camera": "略低角度的斜侧广角抓拍，凸显明亮居家动线与前景洗衣篮细节",
+    "camera": "竖屏偏右清透抓拍，晨光斜照白瓷砖与洁净麻布质感",
     "mood": "清晨清爽、居家细碎、安静温柔",
     "sceneTags": [
       "laundry_room",
@@ -28,37 +28,42 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "She crouches neatly on pale ceramic tiles in front of a front-loading washing machine, looking down carefully as one hand adjusts the glowing dial and the other lifts folded linen cloth clear of the drum. Foreground details feature a woven plastic laundry basket, a translucent detergent cap, and a small bottle of fabric softener. Everyday clutter gathers along the side ledge with wooden clothespins in a cup, a spare sponge, and faint damp footprints near the drain. White wall cabinets mount along the left while frosted window glass floods the right background with cool morning haze. Soft daylight gleams across chrome trim and damp linen as faint water droplets bead on the glass door, captured in a low-angle three-quarter wide shot.",
+    "promptProse": "She crouches sideways beside a front-loading washing machine checking tiny glowing LCD settings with one hand while gently lifting a softly damp folded white linen cloth in the other, gaze lowered attentively. High overhead, glossy white ceramic wall tiles reflect crisp clear morning sunlight pouring brightly through the open utility window. Along the left side, sheer cotton window fabric stirs subtly in cool outdoor breeze above neat glass detergent jars. Across the bottom foreground, spotless pale floor tiles anchor the clean linen basket beside the rounded appliance door. Bright cool morning light warms softly against pale ivory linen folds in a fresh vertical framing with shallow depth of field.",
     "promptTokens": [
-      "crouching on tiles",
-      "looking down",
-      "home laundry room",
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "laundry room",
+      "morning",
       "washing machine",
-      "control dial",
-      "folded linen cloth",
-      "laundry basket",
-      "detergent cap",
-      "softener bottle",
-      "wooden clothespins",
-      "ceramic tile floor",
-      "wall cabinets",
-      "frosted window",
-      "chrome door trim",
-      "water droplets",
-      "morning daylight",
-      "cool white glow",
-      "soft shadows",
-      "clean home mood",
-      "quiet chore",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "natural grain",
-      "photo background"
+      "front loader",
+      "lcd panel",
+      "damp white linen",
+      "white wall tiles",
+      "open window",
+      "sheer valance",
+      "ceramic floor",
+      "crouching",
+      "checking dial",
+      "holding linen",
+      "looking down",
+      "attentive calm",
+      "crisp morning light",
+      "cool breeze",
+      "shallow depth of field",
+      "fresh atmosphere",
+      "clean home",
+      "candid angle",
+      "linen texture",
+      "soft bounce",
+      "bright day",
+      "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "kreaStyleHint": "anime_slice_of_life",
     "animaStyleHint": "anime_slice_of_life",
@@ -71,39 +76,48 @@
       "home"
     ],
     "compositionIntent": "single",
-    "animaCaption": "She crouches before a front-loading washing machine, looking down while turning the dial and lifting folded linen cloth. A laundry basket, detergent cap, and softener bottle sit in the foreground. Clothespins in a cup and a sponge clutter the ledge. Wall cabinets line the left while frosted morning windows glow on the right. Clean morning daylight reflects softly off polished chrome trim and damp glass droplets inside the quiet room, framed in a low-angle three-quarter wide shot.",
+    "animaCaption": "She squats quietly near a front-loading white washing machine in a bright sunlit laundry room, checking its small digital dial while holding up a clean folded sheet of damp linen. Glossy white tiles and an open window brighten the upper and left edges with crisp morning air. Cool pale floor tiles and the rounded machine base anchor the bottom foreground cleanly. Fresh daylight mixes softly with gentle white bounce reflections in an airy vertical portrait with blurred background.",
     "mossCharacterBox": [
-      0.18,
-      0.34,
-      0.9,
-      0.64
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "front-loading washing machine with glass door",
+        "caption": "bright white tiled utility wall receiving crisp morning rays",
         "bbox": [
-          0.24,
-          0.04,
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "open laundry window framed by light sheer cotton valance",
+        "bbox": [
+          0.21,
+          0.01,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "front-loading white washing machine glowing with pale LCD",
+        "bbox": [
+          0.66,
+          0.01,
           0.86,
-          0.34
+          0.28
         ]
       },
       {
-        "caption": "woven laundry basket with detergent cap",
+        "caption": "pale ceramic floor tiles holding a folded damp linen stack",
         "bbox": [
-          0.68,
-          0.68,
-          0.94,
-          0.94
-        ]
-      },
-      {
-        "caption": "frosted window glowing with morning light",
-        "bbox": [
-          0.1,
-          0.72,
-          0.44,
-          0.95
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

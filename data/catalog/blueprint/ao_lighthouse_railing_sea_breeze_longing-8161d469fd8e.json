@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_lighthouse_railing_sea_breeze_longing",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2577,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "ao_lighthouse_railing_sea_breeze_longing",
     "title": "白色灯塔护栏边的夏风",
@@ -15,79 +15,92 @@
     "action": "倚靠在白色铁栏杆前双手轻扶栏顶，侧首远眺湛蓝海面与远处白云。",
     "timeOfDay": "白天",
     "lighting": "清澈盛夏阳光照亮白漆塔身与深蓝海面，海风带来轻盈通透的光影。",
-    "camera": "低角度斜侧广角取景，深邃景深",
+    "camera": "竖构图平视略偏仰的海岸取景，拉开湛蓝天空与栏杆纵深，浅景深",
     "mood": "开阔、清爽、向往",
-    "promptProse": "She leans forward gently against the painted white iron railing of a high lighthouse balcony, looking away across the sparkling sapphire sea toward piled summer clouds. A weathered canvas daypack rests against the concrete curb beside a capped plastic water bottle and a folded paper ferry map. Flakes of salt-worn paint, a small brass anemometer bracket, and coiled signal twine cluster along the deck corner near her feet. On the left curves the sunlit white tower wall with a heavy riveted hatch door, while endless turquoise swells and a faint distant island line stretch across the right horizon. Crisp coastal sunlight meets cool blue sky shadows as hair drifts in sea breeze across a candid low-angle wide shot, depth of field.",
+    "promptProse": "She leans gently forward against a crisp white iron balcony railing, hands resting lightly atop the warm sunlit rail bar as her profile turns pensively outward toward the sparkling summer sea. High overhead, towering white cumulus clouds drift calmly through a vivid cerulean summer sky stretching clear to the top edge. On the left, the curved whitewashed masonry tower of the lighthouse reflects bright coastal light while sparkling distant ocean waves soften calmly along the right horizon. Beneath her posture, the painted iron deck border carries crisp angled midday shadows along weathered white paint. Brilliant salty daylight contrasts against cool sapphire ocean tones in a breezy vertical candid perspective with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "leaning",
-      "looking away",
       "iron railing",
+      "hands on rail",
+      "profile view",
+      "looking away",
+      "off-camera gaze",
+      "summer breeze",
+      "wistful calm",
       "lighthouse balcony",
-      "sapphire sea",
-      "summer clouds",
-      "canvas daypack",
-      "water bottle",
-      "ferry map",
-      "concrete curb",
-      "peeling paint",
-      "brass bracket",
-      "coiled twine",
-      "curved white wall",
-      "riveted hatch",
-      "distant island",
-      "turquoise waves",
+      "daytime",
+      "cumulus clouds",
+      "cerulean sky",
+      "whitewashed tower",
+      "masonry wall",
       "ocean horizon",
-      "coastal sunlight",
-      "sea breeze",
-      "crisp shadows",
-      "bright daylight",
-      "open sky",
-      "summertime",
-      "depth of field",
-      "low-angle wide shot",
-      "candid angled framing",
-      "photo background"
+      "sparkling sea",
+      "iron deck",
+      "coastal glare",
+      "summer sea",
+      "bright sunlight",
+      "cool sapphire sea",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly low angle",
+      "shallow depth of field",
+      "airy summer",
+      "soft bokeh",
+      "blurred background",
+      "photo background",
+      "vertical composition"
     ],
-    "animaCaption": "She leans against a white lighthouse balcony railing, looking away across the deep blue sea and summer clouds. A canvas daypack, water bottle, and folded ferry map rest beside the concrete curb. Weathered paint flakes, a brass bracket, and coiled twine sit nearby. The curved white tower wall rises on the left, while ocean waves and a distant island stretch on the right. Bright coastal sun cuts through breezy air in a candid low-angle wide shot, depth of field.",
+    "animaCaption": "Leaning calmly forward against the crisp white iron railing of a coastal lighthouse balcony, she rests both hands lightly on the warm bar. Her head turns slightly sideways in quiet contemplation, gazing off-camera across bright sunlit waves. High above rise puffy white cumulus clouds drifting steadily through a deep cerulean summer sky. The curved whitewashed lighthouse wall anchors the left while sparkling ocean fades on the right above painted iron decking. Warm seaside glare contrasts crisply with cool sapphire horizon tones under shallow depth of field.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.18,
       0.28,
-      0.86,
-      0.64
+      0.18,
+      0.92,
+      0.84
     ],
     "mossObjects": [
       {
-        "caption": "canvas daypack and water bottle by curb",
+        "caption": "towering cumulus clouds drifting gracefully across a clear cerulean summer sky",
         "bbox": [
-          0.64,
-          0.14,
-          0.88,
-          0.32
+          0.01,
+          0.03,
+          0.26,
+          0.97
         ]
       },
       {
-        "caption": "curved white lighthouse wall and hatch door",
+        "caption": "curved whitewashed masonry lighthouse tower catching bright seaside glare",
         "bbox": [
-          0.1,
-          0.04,
-          0.72,
-          0.24
+          0.28,
+          0.01,
+          0.76,
+          0.17
         ]
       },
       {
-        "caption": "sapphire ocean horizon with distant island",
+        "caption": "distant sparkling ocean horizon fading gently beneath warm hazy sky",
         "bbox": [
-          0.16,
-          0.62,
-          0.54,
-          0.96
+          0.28,
+          0.85,
+          0.76,
+          0.99
+        ]
+      },
+      {
+        "caption": "painted iron balcony deck edge brushed faintly with crisp coastal shadow",
+        "bbox": [
+          0.93,
+          0.05,
+          0.99,
+          0.95
         ]
       }
     ]

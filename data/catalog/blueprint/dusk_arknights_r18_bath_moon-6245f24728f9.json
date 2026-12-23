@@ -1,48 +1,63 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_bath_moon",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 573,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
   "data": {
-    "action": "斜倚浴池，一手扶池沿画笔，另一手留在水下。",
+    "action": "斜倚在青石温泉池沿，一手轻扶石面稳稳搁着一支细竹画笔，另一手垂入温水荡开轻柔涟漪，微微侧首望向水雾中的明月倒影",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, from above",
+    "camera": "竖幅清幽意境构图，暖橙石灯笼辉光与清冷青蓝月色水汽交织，浅景深虚化，电影景深",
     "category": "成人",
     "characterId": "dusk_arknights",
     "description": "成年夕斜倚石质浴池，半透薄袍松开，一手将画笔稳在池沿，另一手留在水下。月光与浮灯照着水面上的彩绘莲瓣。",
     "id": "dusk_arknights_r18_bath_moon",
     "kreaStyleHint": "",
     "lighting": "moonlight and floating lanterns",
-    "location": "岁家庭院浴池",
+    "location": "幽静岁家庭院露天温泉池畔",
     "mood": "月华如水",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "Reclining against the stone bath, she steadies a brush on the rim while her other hand moves beneath the water among painted lotus petals. Moonlight and floating lanterns reflect across the surface.",
+    "promptProse": "She reclines unhurriedly against the smooth stone bath edge, resting one hand calmly beside a slender bamboo brush on the dry ledge while trailing her free fingertips in gentle ripples with a quiet sideward gaze. High overhead, an ancient twisted pine branch frames hazy silver moonlight drifting across the tranquil night garden. At the lower left, clear dark thermal water ripples softly beneath curling wisps of pale glowing steam. At the lower right, a mossy grey stone rim holds the resting bamboo brush steady above faint amber stone-lantern reflections. Warm golden lantern light balances chilly slate-blue moonlit mist across wet stone textures, captured in vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "stone bath",
-      "translucent black robe",
-      "wide sleeves",
-      "open clothes",
-      "topless",
-      "knees up",
-      "brush",
-      "hand between legs",
-      "moonlight",
+      "blurred background",
+      "photo background",
+      "vertical composition",
       "reclining",
-      "water",
-      "lotus petals",
-      "floating lantern",
+      "side gaze",
+      "off-frame gaze",
+      "calm expression",
+      "bamboo brush",
+      "mossy stone ledge",
+      "water ripples",
+      "twisted pine branch",
+      "silver moonlight",
+      "thermal water",
+      "steam mist",
+      "garden bath",
       "night",
-      "cowboy shot",
-      "from above"
+      "amber lantern light",
+      "slate blue mist",
+      "warm-cool contrast",
+      "outdoor",
+      "candid",
+      "shallow depth of field",
+      "tranquil mood",
+      "ink painting vibe",
+      "wet stone",
+      "poetic atmosphere",
+      "quiet garden",
+      "soft bokeh",
+      "1girl",
+      "solo",
+      "portrait"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bath",
@@ -54,7 +69,42 @@
       "wet_skin"
     ],
     "timeOfDay": "夜晚",
-    "title": "夕 · 月下浴汤",
-    "animaCaption": "From above, one hand steadies the brush on the rim while the other stays beneath the water, her knees raised."
+    "title": "夕 · 月下浴汤的闲逸墨意",
+    "animaCaption": "She reclines leisurely along a smooth mossy stone bath edge beneath the night sky, resting one palm near a slender bamboo brush on the ledge while letting her free fingers stir soft ripples as she gazes peacefully sideways. Overhead, twisted pine branches meet misty silver moonlight. Below left, dark thermal water curls with warm steam; below right, damp grey stone holds gentle lantern reflections. Amber glow meets cool moonlit blue in vertical candid framing with shallow depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.14,
+      0.82,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "ancient twisted pine branch silhouetted against moonlight",
+        "bbox": [
+          0.01,
+          0.04,
+          0.16,
+          0.96
+        ]
+      },
+      {
+        "caption": "clear dark spring water swirling softly around rocks",
+        "bbox": [
+          0.83,
+          0.03,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "mossy grey stone basin rim holding thin bamboo brush",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }

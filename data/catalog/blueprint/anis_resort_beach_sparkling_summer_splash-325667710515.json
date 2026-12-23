@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "anis_resort_beach_sparkling_summer_splash",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1820,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
     "id": "anis_resort_beach_sparkling_summer_splash",
-    "title": "阿尼斯 · 阳光海滩的冰爽汽水水花飞溅",
+    "title": "阿尼斯 · 阳光海滩的冰爽汽水午后",
     "category": "盛夏回忆",
     "characterId": "anis_nikke",
     "outfitId": "sparkling_summer_swimwear",
     "adult": false,
     "description": "烈日炎炎的热带蔚蓝海岸边，清澈透明的浪花轻拍着金色细沙。阿尼斯身穿鲜艳的黄蓝双色运动分体泳装，头戴遮阳帽，湿漉漉的饱满双峰与紧致的小腹在阳光下闪烁着健康水光。她光脚踩在浅海浪花中，单手高高举起喷涌着清凉气泡的汽水瓶，另一手撩起浪花朝指挥官泼洒，伴随着恶作剧得逞般灿烂欢快的笑声，金发在碧海蓝天的映衬下熠熠生辉。",
-    "location": "阳光明媚的热带海滨沙滩与清澈浅海浪花",
-    "action": "踩在浅水浪花中单手举起冒泡汽水，另一手扬起水花欢笑",
+    "location": "阳光明媚的热带海滨浅白沙滩与遮阳伞旁",
+    "action": "坐在沙滩木质折椅上，单手稳稳举起刚从桌面冰桶取出的气泡汽水玻璃瓶，另一手自然搭在木质扶手上欢快侧笑",
     "timeOfDay": "白昼",
     "lighting": "通透明亮的盛夏正午日光与海水波光粼粼的动态折射",
-    "camera": "dynamic low angle, three-quarter view, full body",
+    "camera": "横构图平视略偏宽视角，白昼晴光映亮气泡瓶身与清澈海面",
     "mood": "活力四射",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "summer",
       "swimsuit",
@@ -38,31 +38,76 @@
       "full_body"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "tropical beach",
+      "sitting",
+      "beach chair",
+      "soda bottle",
+      "glass bottle",
+      "bright laugh",
+      "looking away",
+      "off-camera gaze",
+      "beach",
+      "white sand",
+      "ice bucket",
       "turquoise sea",
-      "waves",
-      "water splash",
-      "holding soda bottle",
-      "visor cap",
-      "blue and yellow swimsuit",
-      "open gray hoodie",
-      "wet skin",
-      "deep cleavage",
-      "wide hips",
-      "barefoot",
-      "cheerful laughter",
-      "bright sunlight",
-      "water droplets",
-      "dynamic low angle",
-      "three-quarter view",
-      "full body"
+      "summer",
+      "daytime",
+      "sunlight",
+      "clear sky",
+      "beach umbrella",
+      "warm sunlight",
+      "cool aqua",
+      "lighting contrast",
+      "outdoor",
+      "coastal",
+      "cheerful",
+      "candid",
+      "refreshing",
+      "breezy",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "1girl",
+      "solo"
     ],
-    "promptProse": "Captured from a lively dynamic low three-quarter angle in shallow tropical waves under blazing midday sun, Anis laughs brightly while lifting a fizzy soda bottle in one hand and kicking up a shimmering splash with the other. Bright reflections dance across her wet skin, sporty swimsuit, and sun visor.",
+    "promptProse": "She sits happily in a low slatted wooden beach chair, raising a frosted glass soda bottle braced slightly against her elbow near the side table while resting her other hand lightly on the warm armrest, turning a bright laugh off-camera. Fine powdery white sand cushions a small metal ice bucket placed neatly on the timber side stool beside her. Clear turquoise waves curl gently into bright white foam across the sunlit shallows farther down the shore. Striped canvas beach umbrellas and lush distant headland greenery dot the breezy summer horizon. Warm bright midday sun contrasts refreshingly with cool aqua sea tones, captured in candid framing with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from an exuberant low three-quarter beach angle amid turquoise surf, barefoot Anis raises a foaming soda bottle in her right hand and splashes sparkling water toward the camera with her left in her blue-and-yellow bikini, open gray hoodie, and sun visor."
+    "animaCaption": "Seated cheerfully on a slatted wooden beach chair, she holds a chilled glass soda bottle while resting her other hand lightly on the armrest and laughing brightly off-camera. A small metal ice bucket sits neatly beside her on the soft powdery sand. Gentle turquoise waves roll peacefully across the bright shore beneath sunlit summer skies. Warm midday sunlight balances cool aqua ocean reflections, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.04,
+      0.94,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "a small brushed-metal ice bucket resting on sand",
+        "bbox": [
+          0.02,
+          0.56,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a striped canvas beach umbrella tilting softly overhead",
+        "bbox": [
+          0.48,
+          0.56,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "a foamy turquoise wave sweeping across pale sand",
+        "bbox": [
+          0.01,
+          0.02,
+          0.14,
+          0.54
+        ]
+      }
+    ]
   }
 }

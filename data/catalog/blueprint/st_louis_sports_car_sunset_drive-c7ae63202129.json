@@ -1,62 +1,97 @@
 {
   "kind": "blueprint",
   "id": "st_louis_sports_car_sunset_drive",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2160,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
   "data": {
     "id": "st_louis_sports_car_sunset_drive",
     "characterId": "st_louis_azur",
     "outfitId": "cobalt_convertible_halter_jumpsuit",
-    "title": "圣路易斯 · 跑车副驾的落日兜风",
+    "title": "圣路易斯 · 沿海公路的落日兜风",
     "category": "浪漫约会",
     "description": "沿海观光公路在落日余晖中泛起金红流光。圣路易斯单手握着跑车方向盘，侧头向副驾的你轻眨蓝眸，水蓝单马尾随海风飞舞，唇下美人痣满是撩人的笑意。",
-    "recommendedSize": "832x1216",
-    "location": "open-top convertible driving along coastal highway at sunset",
-    "action": "单手握着跑车方向盘，侧头向副驾的你轻眨蓝眸，水蓝单马尾随海风飞舞，唇下美人痣满是撩人的笑意",
+    "recommendedSize": "1536x960",
+    "location": "夕阳金光铺洒的沿海盘山公路敞篷跑车内",
+    "action": "安稳坐在驾驶座上，一手轻搭方向盘上沿，一手撑在皮质中央扶手，侧首望向海天交界的晚霞",
     "timeOfDay": "sunset",
     "lighting": "radiant golden hour sun reflecting on car chrome and sea waves",
-    "camera": "glamorous passenger-side upper-body POV shot inside open-top convertible at coastal sunset",
+    "camera": "侧面宽幅横构图，车窗外海浪与夕照虚化，金橙与海蓝对比，电影景深",
     "mood": "温存与快意",
-    "promptProse": "Captured from a glamorous passenger-side POV upper-body shot inside an open-top convertible cruising along a coastal highway at sunset, St. Louis rests one hand effortlessly on the steering wheel with sunglasses pushed into her wind-swept hair, turning to flash a teasing, alluring wink. Radiant golden-hour sunlight gleams off the chrome and ocean waves behind.",
+    "promptProse": "She settles into the sculpted leather seat of an open-top roadster, resting one hand effortlessly on the upper rim of the steering wheel while her other elbow balances against the center console as she gazes sideways across the sea. Salt-bright coastal air sweeps across the brushed aluminum dashboard, curved windshield frame, and stitched interior panels bathed in amber glow. Beyond the low door line, weathered cliffside guardrails curve along the asphalt coastal highway high above white-crested surf. The Pacific horizon stretches wide under burning apricot clouds melting into cool indigo zenith skies over distant headlands. Warm molten sunset highlights contrast against cool ocean twilight shadows in candid wide horizontal framing with shallow depth of field.",
     "promptTokens": [
-      "open-top convertible",
-      "luxury car interior",
-      "coastal highway",
-      "ocean waves background",
-      "sitting in driver seat",
-      "one hand on steering wheel",
-      "sunglasses pushed on head",
-      "turning head",
-      "playful wink",
-      "alluring confident smile",
-      "sea breeze",
-      "windblown hair",
+      "1girl",
+      "solo",
+      "horizontal composition",
+      "wide shot",
+      "sitting",
+      "inside car",
+      "convertible",
+      "steering wheel",
+      "leather seat",
+      "looking away",
+      "looking at ocean",
+      "coastal road",
       "sunset",
       "golden hour",
-      "warm chrome reflections",
-      "upper body",
-      "three-quarter view",
-      "depth of field"
+      "ocean",
+      "cliffs",
+      "guardrail",
+      "clouds",
+      "warm and cool contrast",
+      "sea breeze",
+      "outdoor",
+      "shallow depth of field",
+      "cinematic lighting",
+      "candid",
+      "relaxed",
+      "side view",
+      "scenic",
+      "blurred background",
+      "photo background",
+      "detailed background"
     ],
     "negativeTokens": [],
-    "animaCaption": "From a passenger-side upper-body POV inside an open convertible on a coastal sunset highway, she steers with one hand and turns to flash an alluring wink with sunglasses on her head in golden-hour light.",
+    "animaCaption": "She sits relaxed in a convertible sports car seat, one hand resting atop the leather steering wheel and her other arm cushioned on the central console, looking sideways toward the ocean sunset. Golden light glints along the windshield frame and sleek dashboard dials as sea breeze moves across the cabin. Rugged coastal cliffs and shimmering turquoise waves unfold far below the curving cliffside road. Warm orange sunset meets cool deep blue ocean air in candid wide framing with shallow depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "convertible",
-      "sports_car",
-      "coastal_highway",
-      "driving",
-      "sunglasses_on_head",
-      "winking",
-      "alluring_smile",
-      "sunset",
-      "golden_hour",
-      "upper_body"
+    "mossCharacterBox": [
+      0.16,
+      0.46,
+      0.94,
+      0.96
+    ],
+    "mossObjects": [
+      {
+        "caption": "low coastal steel highway guardrail",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.44
+        ]
+      },
+      {
+        "caption": "sunlit cliffside ocean wave crest",
+        "bbox": [
+          0.48,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing apricot sunset cloud band",
+        "bbox": [
+          0.01,
+          0.46,
+          0.14,
+          0.98
+        ]
+      }
     ]
   }
 }

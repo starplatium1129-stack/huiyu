@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_black_silk_supine_devotion",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 227,
   "createdAt": null,
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "saber_alter_nsfw_black_silk_supine_devotion",
     "title": "黑呆 · 暗夜绸榻的静谧微光",
@@ -12,10 +12,10 @@
     "characterId": "artoria_pendragon_alter",
     "description": "黑化骑士王独自仰卧在黑色丝绸床褥上。暗色礼裙与胸甲已经解开并堆在腰侧，她屈起双腿，一手按住裸露胸部，另一手探向腿间；紫黑魔力从指尖沿床单扩散，金色眼睛在阴影里保持命令般的凝视。散落的王冠与黑剑只作背景，不出现任何伴侣。",
     "location": "铺着黑色丝绸床品的主卧大床中央",
-    "action": "独自仰卧于层叠暗色丝绸被褥间，一手轻搭心口，金眸微偏望向床畔飘散的淡淡紫光",
+    "action": "独自仰卧于层叠暗色丝绸被褥间，一手轻搭心口，目光微偏望向床畔飘散的淡淡紫光。",
     "timeOfDay": "深夜",
     "lighting": "卧榻烛光柔和漫射与窗外清冷月辉",
-    "camera": "Elevated diagonal bedroom shot framed by dark silk folds and moonlight",
+    "camera": "略高斜侧竖屏构图，暗色丝绸褶皱与清冷月光交织。",
     "mood": "傲慢交付",
     "sceneTags": [
       "bedroom",
@@ -31,40 +31,41 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Deep at night within a vaulted Gothic bedroom, she reclines calmly across expanses of smooth black silk bedding pooled in rippling silver highlights. One hand rests lightly over the center of her collarbone while the other lies relaxed along the dark folded sheet, her cool amber gaze angled toward the candlelit archway. Faint wisps of muted violet magic drift lazily along the edge of the mattress, reflecting delicately against hammered iron candelabras behind the tall headboard. Tall leaded windows admit pale slate-blue moonlight across carved stone floor tiles and heavy draped tapestries. The quiet contrast of cool stone shadow, lustrous dark silk, and distant ember light creates a regal, brooding nocturnal atmosphere.",
+    "promptProse": "She lies serenely supine amid layered dark silk bedding, resting one gentle palm lightly over her collarbone while glancing softly sideways toward faint violet light drifting nearby. High across the quiet master chamber, a tall shadowed window filters cool silver moonlight cleanly across matte dark wall paneling. Near the lower left edge, obsidian silk sheets fold naturally into glossy rippled contours reflecting soft silver sheen. Beside the lower right corner, subtle violet ambient glow illuminates dark dust motes hovering calmly above deep velvet shadows. Cool silver moonlight blends dramatically against muted violet accents in an elevated vertical candid perspective with soft shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
-      "lying on back",
-      "cool expression",
-      "looking aside",
-      "off-camera gaze",
-      "black silk sheets",
-      "luxury bed",
-      "carved headboard",
-      "gothic bedroom",
-      "violet glow",
-      "floating wisps",
-      "iron candelabra",
-      "flickering candles",
-      "leaded window",
-      "moonlight",
-      "slate blue shadows",
-      "stone arch",
-      "tapestry",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "master bedroom",
       "night",
-      "dramatic contrast",
-      "lustrous fabric",
-      "elevated angle",
-      "cinematic lighting",
-      "fantasy interior",
-      "regal mood",
-      "quiet solitude",
-      "soft bokeh"
+      "midnight",
+      "lying down",
+      "supine",
+      "on bed",
+      "dark silk",
+      "obsidian sheets",
+      "looking away",
+      "calm",
+      "serene",
+      "tall window",
+      "silver moonlight",
+      "violet glow",
+      "soft ripples",
+      "dim lighting",
+      "cool tones",
+      "dramatic shadows",
+      "elegant",
+      "quiet",
+      "high angle",
+      "candid",
+      "shallow depth of field",
+      "indoors",
+      "solitude"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -77,39 +78,39 @@
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
-    "animaCaption": "She reclines gracefully across dark black silk sheets in the center of a vaulted Gothic bedchamber at night. With one hand resting lightly over her collarbone and the other open on the silky folds, she gazes coolly toward the glowing candelabra beside the tall headboard. Delicate ribbons of pale violet light drift softly across the dark bedding surface like faint evening mist. Iron candleholders, carved stone arches, and heavy wall tapestries fade quietly into deep nocturnal shadow behind her. Cold blue moonlight from leaded windows meets lustrous dark fabric, shaping a composed, atmospheric royal solitude.",
+    "animaCaption": "She lies calmly upon layered dark silk sheets inside a quiet midnight bedroom, resting one hand gently over her chest while looking sideways toward faint violet glow. Overhead, a tall bedroom window filters pale silver moonlight across shadowy walls. Below, glossy dark silk ripples meet subtle muted purple light hovering near the floor edge. Cool silver tones balance soft violet highlights in a vertical candid angle with shallow depth of field. Smooth satin highlights define the stillness of the dark room with understated poise.",
     "mossCharacterBox": [
-      0.24,
-      0.2,
-      0.86,
-      0.78
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "rippling black silk bedding across wide bed",
+        "caption": "tall bedroom window admitting pale silver midnight moonlight",
         "bbox": [
-          0.42,
+          0.01,
           0.04,
-          0.98,
+          0.16,
           0.96
         ]
       },
       {
-        "caption": "tall iron candelabra with glowing tapers",
+        "caption": "smooth dark obsidian silk bedding folded in soft ripples",
         "bbox": [
-          0.1,
-          0.74,
-          0.56,
-          0.94
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "leaded gothic window casting cool moonlight",
+        "caption": "faint violet ambient glow floating beside dark wall",
         "bbox": [
-          0.02,
-          0.04,
-          0.48,
-          0.28
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

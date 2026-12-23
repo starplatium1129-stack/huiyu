@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_coffee_challenge",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2943,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "w_arknights_coffee_challenge",
     "characterId": "w_arknights",
@@ -12,11 +12,11 @@
     "title": "W / 维什戴尔 · 咖啡里的谜底",
     "category": "亲密时刻",
     "description": "傍晚的复古咖啡馆木桌光线低垂，杯中黑咖啡升腾着细腻热气。她坐在旧木圆桌前单手托腮，低头饶有兴致地打量冒着热气的陶瓷咖啡杯。",
-    "location": "咖啡馆",
+    "location": "复古咖啡馆",
     "action": "坐在复古咖啡馆圆桌前单手托腮，低头打量冒着热气的陶瓷咖啡杯",
     "timeOfDay": "傍晚",
     "lighting": "low golden sunset glow through dusty cafe glass meeting dim espresso-bar shadow",
-    "camera": "slightly elevated three-quarter wide shot, moody warm shallow depth of field",
+    "camera": "vertical vintage cafe angle looking across warm wooden tabletop and delicate rising coffee steam",
     "mood": "teasing, sly, dusk quiet",
     "sceneTags": [
       "sitting",
@@ -29,39 +29,42 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "She sits slightly slouched at a scarred vintage cafe round table, propping her chin on one palm while staring downward with an amused glint at the steaming black coffee swirling in her chipped ceramic cup. Across the dark wood sit an antique brass sugar shaker, a porcelain saucer with two sugar cubes, and a tiny folded paper riddle card tucked under the edge. Lived-in afternoon details linger around her elbow, including a scratched spoon, damp brown ring stains, and a bent paper napkin holder. On the left, tall rain-spotted glass panes glow softly with amber streetlamps coming to life, while the right falls away into dark wooden paneling, glass espresso jars, and vacant bistro booths. Warm sunset beams cut sideways through curling steam plumes against deep roasted-brown shadows from a slightly elevated three-quarter wide shot.",
-    "animaCaption": "She sits relaxed at a worn round wooden table in a vintage cafe, resting her chin in one palm while looking down intently at a steaming chipped ceramic mug of black coffee. A brass sugar shaker, two sugar cubes on a saucer, and a small folded paper note sit across from her. Faint cup rings, a tarnished teaspoon, and a vintage napkin dispenser add everyday realism. Amber evening glass brightens the left frame, while dark wood paneling and quiet empty booths sink into shadow on the right. Slanted dusk light curls through rising steam from a slightly elevated three-quarter wide view.",
+    "promptProse": "She sits comfortably at a round vintage cafe table, resting her chin loosely upon one open palm while gazing down intently at a steaming stoneware cup centered before her. High above, glowing amber filament bulbs hang softly from dark rafters illuminating quiet smoky shadows. To her right, weathered red brick walls display muted prints beside delicate white coffee vapor curling steadily upward from the thick mug rim. Along the bottom, polished walnut table grain gleams quietly with soft warm reflections around quiet corners. Moody amber tungsten light counterbalances deep cool espresso shadows in a cozy vertical candid angle with soft shallow depth of field.",
+    "animaCaption": "She perches casually at a dark round wooden cafe table, propping her cheek thoughtfully on one palm while studying wisps of steam rising softly from a ceramic coffee cup. Warm Edison bulbs shine dimly beneath shadowed dark ceiling timber overhead. Textured aged brick walls and delicate steaming stoneware fill the right side warmly. Rich golden tungsten light contrasts muted deep coffee shadows in a moody vertical composition featuring softly blurred cafe depth. Subtle lamp reflections linger smoothly across polished walnut wood grain throughout the quiet afternoon.",
     "promptTokens": [
-      "photo background",
-      "sitting at cafe table",
-      "chin on hand",
+      "1girl",
+      "solo",
+      "sitting",
+      "resting chin",
       "looking down",
-      "amused expression",
-      "steaming black coffee",
-      "chipped ceramic mug",
-      "round wooden table",
-      "brass sugar shaker",
-      "sugar cubes",
-      "porcelain saucer",
-      "folded paper note",
-      "tarnished teaspoon",
-      "coffee ring stains",
-      "napkin dispenser",
-      "rain-spotted windowpane",
-      "amber streetlamps",
-      "dark wood paneling",
-      "glass espresso jars",
-      "vacant bistro booths",
-      "golden dusk light",
-      "deep warm shadows",
+      "playful gaze",
+      "vintage cafe",
+      "coffee cup",
+      "stoneware mug",
       "rising steam",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "shallow depth of field"
+      "walnut table",
+      "filament bulb",
+      "brick wall",
+      "dark ceiling",
+      "moody lighting",
+      "warm amber glow",
+      "cool espresso shadow",
+      "cozy interior",
+      "quiet moment",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "nostalgic vibe",
+      "coffee break",
+      "wood grain",
+      "warm reflections",
+      "relaxed mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
@@ -69,37 +72,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.9,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "a steaming chipped ceramic mug of black coffee on a saucer with a teaspoon",
+        "caption": "warm amber filament pendant bulbs glowing dimly against dark ceiling",
         "bbox": [
-          0.56,
-          0.36,
-          0.74,
-          0.54
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "a brass sugar shaker and small folded paper note on dark worn wood",
+        "caption": "aged brick cafe wall lined with framed vintage botanical prints",
         "bbox": [
-          0.56,
+          0.21,
+          0.72,
           0.64,
-          0.76,
-          0.8
+          0.99
         ]
       },
       {
-        "caption": "tall rain-spotted cafe windows reflecting early evening amber streetlamps",
+        "caption": "thick stoneware coffee cup sending gentle curls of white steam",
         "bbox": [
-          0.06,
-          0.02,
-          0.76,
-          0.24
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "dark round walnut cafe tabletop reflecting muted golden lamp pools",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

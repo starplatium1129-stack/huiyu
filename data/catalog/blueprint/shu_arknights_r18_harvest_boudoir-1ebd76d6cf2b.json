@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_harvest_boudoir",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 713,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shu_arknights_r18_harvest_boudoir",
     "characterId": "shu_arknights",
@@ -16,9 +16,9 @@
     "mood": "慵懒而诱人",
     "lighting": "床头蜜金灯光与窗外深蓝夜色",
     "timeOfDay": "深夜",
-    "camera": "warm lantern-lit interior framing linking the restful wooden bed edge, golden rice stalks, and carved lattice window",
+    "camera": "竖屏暖灯室内斜侧抓拍，保留床榻木缘、金黄稻穗与雕花窗格",
     "outfitId": "sheer_nightgown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "bedroom",
       "silk_sheets",
@@ -33,34 +33,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "timber harvest bedroom",
-      "reclining on woven cushions",
-      "golden ripe rice stalks",
-      "tall paper lantern",
-      "ceramic bedside vase",
-      "carved lattice window",
-      "autumn harvest moonlight",
-      "deep indigo night fields",
-      "warm amber lantern glow",
-      "swaying indoor shadows",
-      "low wooden bed frame",
-      "gentle reaching fingers",
-      "off-camera serene gaze",
-      "softly folded bedding",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "blurred background",
+      "photo background",
+      "reclining",
+      "wooden bed",
+      "touching grain",
+      "rice stalks",
+      "looking away",
+      "harvest night",
+      "bedroom",
+      "lattice window",
+      "cedar beam",
+      "paper lantern",
+      "bamboo dish",
+      "warm amber glow",
+      "cool indigo night",
+      "autumn mood",
+      "soft pillows",
       "shallow depth of field",
-      "peaceful autumn sanctuary",
-      "rich cedar wood grain",
-      "warm golden palette",
-      "tranquil private warmth",
-      "open wooden shutters",
-      "subtle evening breeze",
-      "quiet seasonal stillness",
-      "side lantern framing",
-      "crisp straw texture",
-      "soft chiaroscuro light",
-      "graceful restful mood"
+      "soft bokeh",
+      "tender expression",
+      "quiet evening",
+      "traditional room",
+      "candid framing",
+      "cozy atmosphere",
+      "golden hues",
+      "peaceful night",
+      "soft shadows"
     ],
-    "promptProse": "Late on the calm night of the autumn harvest festival, warm golden light from a tall paper lantern fills a serene timber-framed bedroom smelling faintly of dry straw and cedar. Reclining gracefully sideways against plump woven cushions on a low wooden bed, she reaches softly toward a slender vase holding ripe arched rice stalks beside the sill. Her tranquil gentle gaze rests on the warm swaying shadows cast across carved lattice screens, completely off-camera. Subtle autumn breezes whisper past open shutters revealing deep indigo fields resting peacefully beneath a pale harvest moon. Quiet autumn fragrance and delicate amber shadows draw the hushed timber sanctuary into restful balance.",
+    "promptProse": "She lounges softly against plump pale cushions upon the warm wooden bed, extending relaxed fingertips gently to brush a bundle of freshly gathered golden rice stalks resting on the sill while her tender gaze drifts toward flickering lantern light. Above her, dark cedar beams frame intricately carved wooden lattice windows glowing gently against the quiet indigo harvest night. Soft amber shadows settle warmly along smooth plastered walls steeped in the restful scent of autumn grain. Down beside the lower bed rail rest a glowing clay paper lantern and a small woven bamboo dish holding neat golden ears of rice. Warm golden lantern light balances cool midnight indigo outside in a comforting vertical candid perspective finished with silky shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -71,39 +75,39 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She reclines gracefully sideways among soft woven cushions inside a warm timber bedroom on harvest festival night. Gentle fingers brush the arching tips of ripe golden rice stalks placed inside a ceramic vase beside the bed. Warm amber glow from a tall paper lantern illuminates wooden latticework and softly folded bedding. Her peaceful gaze rests thoughtfully on swaying shadows instead of outward. Beyond the shuttered window, deep indigo autumn fields rest calmly beneath pale harvest moonlight.",
+    "animaCaption": "She reclines warmly against plush pillows on a rustic wooden bed, brushing her fingertips gently over harvested golden rice stalks beside her while gazing peacefully at glowing lantern shadows. Carved dark lattice windows and heavy timber rafters rise calmly overhead against quiet indigo night sky. Along the lower bedside rest a warm paper lantern and a shallow bamboo tray holding ripe grain stalks. Warm amber indoor tones offset cool autumn midnight air in a cozy vertical candid scene with lush shallow depth of field.",
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.89,
-      0.64
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "ceramic vase rice",
+        "caption": "carved wooden lattice window",
         "bbox": [
-          0.34,
-          0.68,
-          0.72,
-          0.86
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "tall paper lantern",
+        "caption": "glowing clay paper lantern",
         "bbox": [
-          0.24,
-          0.1,
-          0.78,
-          0.28
+          0.83,
+          0.03,
+          0.99,
+          0.48
         ]
       },
       {
-        "caption": "woven bed cushions",
+        "caption": "woven bamboo rice tray",
         "bbox": [
-          0.46,
-          0.2,
-          0.9,
-          0.74
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

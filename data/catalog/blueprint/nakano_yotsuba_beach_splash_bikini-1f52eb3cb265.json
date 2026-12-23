@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_beach_splash_bikini",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1961,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "nakano_yotsuba_beach_splash_bikini",
     "title": "中野四叶 · 碧海晴空的踏浪水花",
@@ -66,28 +66,28 @@
       {
         "caption": "a sparkling arc of suspended seawater droplets glistening in bright sun",
         "bbox": [
-          0.08,
-          0.34,
-          0.48,
-          0.86
+          0.01,
+          0.03,
+          0.2,
+          0.97
         ]
       },
       {
         "caption": "clear turquoise shallow surf rippling over sunlit golden sand",
         "bbox": [
-          0.6,
-          0.04,
-          0.96,
-          0.96
+          0.61,
+          0.66,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "expansive azure horizon crowned with bright puffy summer clouds",
         "bbox": [
-          0.04,
-          0.04,
-          0.34,
-          0.44
+          0.22,
+          0.01,
+          0.59,
+          0.26
         ]
       }
     ]

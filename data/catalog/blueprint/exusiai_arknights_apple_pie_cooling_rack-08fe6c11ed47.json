@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_apple_pie_cooling_rack",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 694,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "apple_pie_bakery_patissiere",
@@ -83,28 +83,28 @@
       {
         "caption": "golden lattice apple pie cooling on wire rack with red apples",
         "bbox": [
-          0.54,
-          0.16,
-          0.9,
-          0.62
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       },
       {
         "caption": "wide sunlit morning window overlooking greenery on the left",
         "bbox": [
-          0.06,
-          0.03,
-          0.56,
-          0.28
+          0.16,
+          0.01,
+          0.55,
+          0.32
         ]
       },
       {
-        "caption": "stainless wall oven and ceramic spice shelves on the right",
+        "caption": "stainless wall oven on the right",
         "bbox": [
-          0.14,
-          0.72,
-          0.76,
-          0.96
+          0.16,
+          0.67,
+          0.55,
+          0.99
         ]
       }
     ]

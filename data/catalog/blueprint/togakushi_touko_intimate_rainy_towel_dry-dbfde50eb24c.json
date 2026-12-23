@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_rainy_towel_dry",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2006,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "quiet_silk_robe",
@@ -12,80 +12,91 @@
     "title": "户隐憧子 · 雨夜玄关归来整理暖饮与棉巾",
     "category": "私密温存",
     "description": "雨夜暖灯倾泻的公寓玄关里，她坐在低矮木换鞋凳上低头细致折叠温热干棉巾，身旁雨伞水迹犹湿。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "location": "雨夜暖黄玄关灯照亮、摆有伞架与低木凳的温馨公寓入口",
     "action": "坐在公寓玄关木换鞋凳上，低头双手细致折叠温热干棉巾等候晚归",
     "timeOfDay": "night",
     "lighting": "玄关顶部琥珀暖灯与门缝透出的冷蓝雨夜反光形成温柔对比",
-    "camera": "略高机位四分之三广角抓拍，将门廊木阶、湿伞与内室暖光分层呈现",
+    "camera": "竖屏略高斜拍抓拍，玄关木阶与湿伞分层呈现暖意",
     "mood": "静谧温存、安心治愈",
-    "promptProse": "She sits peacefully on a low wooden entryway bench inside a warmly lit apartment foyer during a night rainstorm, looking down gently as she neatly folds a thick dry cotton cloth across her lap. A small ceramic umbrella stand holding two dripping dark umbrellas sits on the slate entrance tile beside a brass tray holding spare keys. Rainwater droplets pool softly around the umbrella tips, a slightly wrinkled newspaper waits on the narrow entryway cabinet ledge, and a woven entryway mat lies dry near her feet. A closed rain-streaked glass-paneled front door anchored by a brass handle frames the left side, while warm polished hardwood flooring leads into a dimly lit quiet hallway on the right. Cozy amber overhead light contrasts gently with cool rainy blues outside as water streaks shimmer on the glass in an elevated three-quarter candid wide shot.",
+    "promptProse": "She sits gracefully upon the low wooden entryway bench, folding a thick warm dry towel neatly between both hands while gazing calmly downward inside the hushed rain-night foyer. Overhead, a frosted amber entry pendant casts welcoming honeyed pools softly over smooth pale cream walls and dark door trim. On the right, a dark ceramic umbrella stand holds damp dripping umbrellas beside rain-speckled glass overlooking midnight street puddles. Beneath her feet, smooth gray slate entryway tiles contrast warmly against the slightly elevated oak step catching glowing indoor light. Warm golden foyer light contrasts cool wet rainy shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [
-      "apartment entryway",
-      "genkan foyer",
-      "wooden bench",
-      "sitting on bench",
-      "looking down",
-      "folded cotton cloth",
-      "ceramic umbrella stand",
-      "wet umbrellas",
-      "slate floor tiles",
-      "water puddles",
-      "brass key tray",
-      "newspaper",
-      "woven mat",
-      "entryway cabinet",
-      "rain-streaked door",
-      "hardwood hallway",
+      "1girl",
+      "solo",
+      "vertical composition",
+      "entryway",
+      "foyer",
       "rainy night",
-      "amber overhead light",
-      "cool blue rain glow",
-      "warm contrast",
-      "cozy shelter",
-      "intimate mood",
-      "elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "realistic clutter",
+      "night",
+      "sitting",
+      "wooden bench",
+      "folding towel",
+      "cotton towel",
+      "looking down",
+      "looking away",
+      "gentle expression",
+      "umbrella stand",
+      "wet umbrella",
+      "frosted pendant",
+      "amber glow",
+      "cream wall",
+      "rain-speckled glass",
+      "slate tiles",
+      "oak step",
+      "warm home",
+      "cool rain",
+      "cozy",
+      "candid",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on a low wooden bench in a warm rainy entryway, looking down while folding a dry cotton cloth. A ceramic umbrella stand holding two wet umbrellas and a narrow cabinet with a brass key tray sit nearby. Small puddles on slate tiles, a folded evening paper, and a dry woven mat near her feet make the foyer feel genuinely lived in. A rain-streaked entry door stands to the left, while warm hardwood flooring recedes into the quiet hallway on the right. Amber interior light contrasts against cool rainy night blue in an elevated three-quarter candid wide shot.",
+    "animaCaption": "She rests calmly upon a low entryway wooden bench, folding a plush dry cotton towel neatly with both palms while gazing gently downward. Soft amber ceiling illumination warms clean cream walls overhead. On the right, wet umbrellas gather inside a dark ceramic stand near rain-beaded door glass. Smooth gray slate floor tiles lead up toward glowing oak interior steps in a welcoming vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "mossCharacterBox": [
-      0.15,
-      0.34,
+      0.19,
+      0.06,
       0.87,
-      0.62
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "ceramic umbrella stand holding two wet dark umbrellas on slate floor tile",
+        "caption": "warm frosted entry pendant illuminating smooth cream foyer wall",
         "bbox": [
-          0.46,
-          0.12,
-          0.88,
-          0.28
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "narrow wooden entryway cabinet topped with a brass key tray and folded paper",
+        "caption": "dark ceramic umbrella stand holding damp dripping umbrellas",
         "bbox": [
-          0.42,
-          0.68,
-          0.88,
-          0.92
-        ]
-      },
-      {
-        "caption": "rain-streaked glass panel in front door reflecting cool blue storm light",
-        "bbox": [
-          0.06,
-          0.02,
+          0.21,
           0.72,
-          0.22
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "rain-speckled glass door panel overlooking dim wet pavement",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "smooth gray slate entryway tiles meeting glowing oak step",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

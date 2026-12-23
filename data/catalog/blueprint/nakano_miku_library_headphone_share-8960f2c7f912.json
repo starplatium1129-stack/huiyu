@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_library_headphone_share",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1850,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "nakano_miku_library_headphone_share",
     "characterId": "nakano_miku",
@@ -12,41 +12,43 @@
     "category": "校园日常",
     "outfitId": "asahi_high_school_uniform",
     "description": "安静高挑的学校图书馆靠窗木桌前，她低头整理着手中的蓝黑耳罩耳机与历史笔记，窗外树影在书页上轻轻摇晃。",
-    "action": "坐在图书馆温润的长木桌前微微侧身，一手轻扶摊开的战国历史参考书，另一手轻轻将一只蓝黑头戴耳机平放在笔记本旁，神情温柔微红地望着跳动的播放界面。",
+    "action": "坐在图书馆温润的长木桌前微微侧身，一手轻扶摊开的战国历史参考书，另一手轻轻将一只蓝黑音乐播放器平放在笔记本旁，神情温柔微红地望着跳动的屏幕。",
     "location": "静谧图书馆靠窗木桌座",
     "timeOfDay": "午后",
     "mood": "静谧书香、含蓄温柔、校园午后、心动细节",
     "lighting": "午后斜阳穿过高大的格栅木窗在厚重书页与桌面形成柔和明亮的光带，深处书架隐于安静暖暗之中。",
-    "camera": "微斜侧平视角度，透过前景堆叠书脊形成安静私密的阅读角构图。",
+    "camera": "vertical quiet reading nook framing angled softly past foreground stacked reference books",
     "promptTokens": [
-      "quiet school library",
-      "sitting at oak table",
-      "leaning near open book",
-      "off-camera gaze",
-      "blushing downward look",
-      "over-ear headphones",
-      "portable music player",
-      "coiled audio cable",
-      "open history volume",
-      "handwritten notebook",
-      "index tabs",
-      "unzipped pencil pouch",
-      "capped highlighter",
-      "wooden ruler",
-      "sticky notes",
-      "glass water bottle",
-      "mullioned tall windows",
-      "green tree canopy",
-      "towering wooden bookshelves",
-      "ceiling pendant lamps",
-      "slanted afternoon light",
-      "cool bookshelf shadows",
-      "warm cool contrast",
-      "floating dust motes",
-      "gentle scholarly mood",
-      "candid angled framing",
-      "bookstack foreground",
-      "photo background"
+      "1girl",
+      "solo",
+      "sitting",
+      "looking down",
+      "gentle blush",
+      "soft smile",
+      "open book",
+      "history textbook",
+      "spiral notebook",
+      "music player",
+      "library table",
+      "oak desk",
+      "stacked books",
+      "tall window",
+      "diffused daylight",
+      "afternoon sun",
+      "quiet nook",
+      "cool daylight",
+      "warm wood tones",
+      "study time",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background",
+      "soft focus",
+      "peaceful mood",
+      "calm atmosphere",
+      "window reflections",
+      "library interior"
     ],
     "sceneTags": [
       "library",
@@ -64,9 +66,9 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "She sits at a scarred oak reading table beside library windows, one elbow near an open hardcover history volume the other placing a pair of blue-black over-ear headphones notebook, her soft blushing gaze focused down on the handwritten page. The table holds a portable music player with coiled wire, a pencil pouch unzipped slightly, and two colorful index tabs clipped to open chapters. Clutter spreads nearby, including a capped highlighter rolling near a ruler, a crumpled sticky note with dates, and a cork coaster holding a water bottle. On the left sunlit mullioned windows reveal swaying green tree canopies outside, while on the right towering wooden bookshelves filled with encyclopedias stretch into quiet aisles, and ceiling pendant lamps gin the background. Slanted afternoon daylight ignites drifting paper dust against cool bookshelf shadows as pages flutter in the vent draft, from a candid angled view.",
+    "promptProse": "She sits angled softly at a long wooden reading table, steadying an open history reference book with one palm while gently placing a compact blue music player beside her notebook with the other. Overhead, tall library window panes glow softly with cool diffused afternoon daylight illuminating high ceiling moldings. To her right, thick stacked reference volumes frame neat pages beside the quiet resting audio device along the desk edge. Below her arms, polished honey-toned oak wood reflects gentle pale rectangles of soft sky light. Cool crisp window daylight meets warm wooden interior tones in an quiet vertical candid angle with soft shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "daily"
     ],
@@ -82,38 +84,47 @@
       "5-toubun_no_hanayome"
     ],
     "identityProseOverride": "Adult Nakano Miku from The Quintessential Quintuplets, a quiet woman with medium chestnut-brown hair falling over one eye, deep-blue eyes, and a shy expression.",
-    "animaCaption": "She sits at an oak library table beside tall windows, resting one elbow by an open history book while placing dark blue-black over-ear headphones beside her notebook with a soft blushing downward gaze. Nearby sit a portable music player, a pencil pouch, and clipped index tabs. Clutter includes a highlighter, a ruler, sticky notes, and a water bottle on cork. Sunlit mullioned windows stand left, tall wooden bookshelves stretch right, and pendant lamps glow in the background. Slanted daylight contrasts cool bookshelf shadows with floating dust in a candid angled view.",
+    "animaCaption": "She rests beside a quiet sunlit library table, holding an open reference book steady while gently laying a small blue music player next to her study notebook. High window glass admits diffused pale daylight softly across the upper room. Stacks of thick hardcover books and open handwritten notes occupy the right desktop cleanly. Cool afternoon window hues balance warm honeyed oak in a calm vertical composition with softly blurred background depth. Afternoon sunlight lingers smoothly across open reference pages and quiet honeyed wood grain.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "open history book and blue headphones on table",
+        "caption": "tall arched library window admitting pale diffused afternoon sky",
         "bbox": [
-          0.56,
-          0.22,
-          0.92,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "tall sunlit mullioned library windows",
+        "caption": "stacked hardcover history volumes resting neatly on polished oak wood",
         "bbox": [
-          0.06,
-          0.02,
-          0.68,
-          0.28
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "towering wooden bookshelves in receding aisle",
+        "caption": "open spiral study notebook beside a resting blue music player",
         "bbox": [
-          0.08,
-          0.7,
-          0.76,
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "long warm oak study tabletop catching gentle window reflections",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
           0.97
         ]
       }

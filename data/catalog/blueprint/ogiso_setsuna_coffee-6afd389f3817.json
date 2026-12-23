@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_coffee",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2374,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
   "data": {
     "id": "ogiso_setsuna_coffee",
     "characterId": "ogiso_setsuna",
@@ -16,79 +16,90 @@
     "action": "坐在木桌前轻握钢笔在便签纸上写下歌单，停笔微思后轻添一行",
     "timeOfDay": "afternoon",
     "lighting": "warm window light",
-    "camera": "soft diagonal cafe angle framing steaming cup, window light, and notebook",
+    "camera": "竖屏偏左暖光抓拍，窗光与台面木纹勾勒安静书写氛围",
     "mood": "轻松",
-    "promptProse": "Inside a serene neighborhood café during warm afternoon hours, she sits angled gently at a round wooden table beside a wide street-facing glass window. Pausing with a slim fountain pen poised between her fingertips, she gazes thoughtfully down over a handwritten cream paper setlist tucked beside her forearm. A freshly poured ceramic coffee cup releases delicate wisps of steam next to a small chrome spoon, folded napkin, and saucer ringed with soft window reflections. Warm timber shelving, hanging Edison bulbs, and soft blurred plants fill the quiet interior behind her chair. Crisp slanted daylight catches golden dust motes above the tabletop, giving the reflective songwriting pause calm nostalgic grace.",
+    "promptProse": "She sits poised at a window-side wooden cafe table holding a sleek fountain pen lightly over a cream notepad, pausing thoughtfully mid-line with eyes lowered peacefully toward her neat handwritten song list. High above, dark vintage timber ceiling beams frame a warm hanging filament bulb glowing calmly against plaster. To the right, bright street-facing panes reveal muted green roadside trees drifting softly beyond the glass. Across the lower tabletop, glossy walnut wood grain supports a small white porcelain coffee cup beside folded paper notes. Warm interior amber balances cool overcast daylight outside in a thoughtful vertical framing with shallow depth of field.",
     "promptTokens": [
-      "retro neighborhood cafe",
-      "warm afternoon sun",
-      "round wooden table",
-      "seated leaning forward",
-      "slim fountain pen",
-      "handwritten song list",
-      "cream paper sheet",
-      "pausing thoughtfully",
-      "off-camera downward gaze",
-      "steaming porcelain coffee",
-      "ceramic saucer",
-      "small chrome spoon",
-      "folded paper napkin",
-      "street-facing glass window",
-      "hanging edison bulbs",
-      "timber cafe shelving",
-      "potted indoor greenery",
-      "soft diagonal angle",
-      "reflective nostalgic mood",
-      "crisp slanted daylight",
-      "golden dust motes",
-      "cozy quiet interior",
-      "shallow background blur",
-      "warm amber bounce",
-      "tactile wood grain",
-      "delicate steam wisps",
-      "unhurried cafe pause",
-      "solo composition",
-      "photo background"
+      "vertical composition",
+      "photo background",
+      "blurred background",
+      "1girl",
+      "solo",
+      "indoors",
+      "vintage cafe",
+      "afternoon",
+      "walnut table",
+      "fountain pen",
+      "memo notepad",
+      "coffee cup",
+      "porcelain saucer",
+      "filament bulb",
+      "timber ceiling",
+      "street window",
+      "green trees",
+      "sitting",
+      "writing",
+      "paused thinking",
+      "looking down",
+      "calm concentration",
+      "warm interior light",
+      "cool daylight",
+      "shallow depth of field",
+      "quiet creativity",
+      "candid angle",
+      "wood grain",
+      "paper texture",
+      "peaceful cafe",
+      "no text"
     ],
-    "animaCaption": "At a quiet wooden café table in bright afternoon sun, she leans softly over a small cream sheet of paper listing favorite songs with a slim pen. Her pen pauses gently above the page as her thoughtful eyes linger downward considering one more classic tune. A steaming porcelain coffee cup and saucer rest beside the handwritten list, glowing under warm window light. Blurred wooden café shelves and glowing pendant bulbs frame the tranquil interior background. Crisp golden highlights and gentle quiet create a heartfelt, cozy afternoon pause.",
+    "animaCaption": "She rests calmly beside a window table in a vintage wooden cafe, pausing her fountain pen softly over a cream notepad while thinking through her song list. Warm filament bulbs illuminate dark overhead beams, while street trees filter gentle daylight across the right glass pane. A small coffee cup and neat handwritten notes anchor the polished walnut tabletop below. Cozy interior warmth mixes peacefully with cool window daylight inside this calm corner cafe in a softly blurred vertical portrait.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "mossCharacterBox": [
-      0.18,
-      0.28,
-      0.88,
-      0.62
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "steaming coffee cup",
+        "caption": "vintage dark timber ceiling with warm filament hanging bulb",
         "bbox": [
-          0.58,
-          0.56,
-          0.76,
-          0.72
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "handwritten song list",
+        "caption": "rain-clear glass window overlooking quiet street trees",
         "bbox": [
-          0.62,
-          0.34,
-          0.82,
-          0.54
+          0.21,
+          0.72,
+          0.64,
+          0.99
         ]
       },
       {
-        "caption": "sunlit cafe window",
+        "caption": "fountain pen resting beside a cream memo note pad",
         "bbox": [
-          0.08,
-          0.68,
-          0.6,
-          0.96
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "polished walnut cafe tabletop with small white coffee cup",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

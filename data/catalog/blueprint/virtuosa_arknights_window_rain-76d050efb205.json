@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_window_rain",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3102,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "virtuosa_arknights_window_rain",
     "characterId": "virtuosa_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "阴雨午后的室内窗台边，她斜靠窗框坐下，指尖随雨点轻叩玻璃，神情安静而专注。",
     "location": "雨幕笼罩的木质拱窗窗台",
-    "action": "坐在窗台软垫上，侧身轻靠木框，指尖抵着玻璃聆听雨滴落下的节拍，目光投向窗外湿润的街景",
+    "action": "坐在窗台软垫上，侧身轻靠木框，指尖抵着玻璃聆听雨滴落下的节拍，目光投向窗外湿润的街景。",
     "timeOfDay": "雨天",
     "lighting": "冷灰雨天漫射自然光穿透玻璃，与室内角落暖黄台灯形成柔和冷暖对比",
-    "camera": "略微抬高的四分之三斜侧广角，前景虚化，柔和景深",
+    "camera": "竖构图略高斜侧近景，前景虚化，柔和景深烘托雨天诗意",
     "mood": "沉静、细腻、带着旋律感的雨日余韵",
     "sceneTags": [
       "standing",
@@ -25,42 +25,42 @@
       "overcast light",
       "medium shot"
     ],
-    "promptProse": "She sits on the cushioned ledge of a tall timber window, leaning her shoulder against the frame while looking out at the rain-streaked glass with one fingertip resting near a falling droplet. Beside her on the sill sit a dark cello case latch, a ceramic teacup on a cork coaster, and a half-open sheet music notebook weighted by a brass clip. Details include a folded linen cloth near her feet, two sharpened graphite pencils tucked inside the spine, and scattered condensation rings along the painted wood. To the left, tall potted ferns frame heavy indoor drapes; to the right, a small round side table holds a warm amber desk lamp; beyond the glass, wet slate rooftops fade into silver mist. Cool overcast window light contrasts against the amber lamp glow as fresh raindrops slide downward across the pane, in a selevated three-quarter wide shot.",
-    "animaCaption": "She sits curled slightly on a cushioned wooden window sill, leaning against the frame and gazing outward at the rain. On the sill rest a ceramic teacup, an open sheet music notebook, and a brass paper clip. Nearby lie a folded linen cloth, two wooden pencils, and damp water rings on the paint. Potted ferns and draped curtains sit on the left, an amber lamp glows on the right, and misty rooftops recede outside. Cool daylight meets warm lamp glow as raindrops streak the glass in a slightly elevated three-quarter wide shot.",
+    "promptProse": "She sits sideways on the cushioned window seat leaning lightly against the carved timber frame, touching cool glass gently with her fingertips as if counting falling raindrops while gazing serenely out over wet misty rooftops. High above, tall arched wooden mullions enclose pale overcast sky behind streaming beads of clear rainwater gliding down dark glass. Along the left side, blurred wet tiled roofs and glowing amber streetlamps shimmer softly through misty gray rainfall outside the pane. Across the lower edge, rich tufted linen bench upholstery borders warm aged walnut wainscoting reflecting faint cool rain light. Cool overcast slate rain tones balance faint warm distant streetlamp glow, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seated sideways on a padded wooden arched window seat during a soft rain, she rests her fingertips gently against cool glass listening calmly while looking over wet streets. Arched timber mullions frame pale overcast rain clouds high overhead. To the left, blurred glistening rooftops and distant lamps glimmer softly over linen bench edges below. Cool rainy slate tones contrast delicately with faint amber lamp warmth in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
     "promptTokens": [
-      "sitting on window sill",
-      "leaning against window frame",
+      "1girl",
+      "solo",
+      "seated sideways",
+      "padded window seat",
+      "fingertips on glass",
+      "listening to rain",
       "looking out window",
-      "fingertip touching glass",
-      "rainy afternoon",
-      "raindrops on window",
-      "condensation streaks",
-      "timber arch window",
-      "cushioned window ledge",
-      "ceramic teacup",
-      "cork coaster",
-      "sheet music notebook",
-      "brass paper clip",
-      "graphite pencils",
-      "folded linen cloth",
-      "water rings on wood",
-      "potted ferns",
-      "heavy indoor drapes",
-      "round side table",
-      "amber desk lamp",
-      "wet slate rooftops",
-      "silver mist",
-      "overcast daylight",
-      "warm cool contrast",
+      "serene poetic gaze",
+      "arched wooden window",
+      "raindrops on glass",
+      "overcast gray sky",
+      "curved timber mullions",
+      "wet misty rooftops",
+      "distant amber streetlamp",
+      "tufted linen cushion",
+      "aged walnut wainscoting",
+      "cool rain light",
+      "soft window reflection",
+      "tranquil rainy day",
+      "melancholic calm mood",
+      "vertical composition",
+      "slightly elevated angle",
+      "candid framing",
       "shallow depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "quiet atmosphere",
-      "natural wood grain",
-      "photo background"
+      "blurred background",
+      "photo background",
+      "soft rain bokeh",
+      "natural diffused light",
+      "intimate corner",
+      "quiet solitude"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -68,37 +68,46 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.24,
-      0.88,
-      0.62
+      0.19,
+      0.3,
+      0.87,
+      0.94
     ],
     "mossObjects": [
       {
-        "caption": "ceramic teacup on cork coaster",
+        "caption": "tall arched wooden window frame covered in glistening rain streaks",
         "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "blurred wet rooftops illuminated softly by misty distant streetlamps",
+        "bbox": [
+          0.21,
+          0.01,
           0.64,
-          0.58,
-          0.78,
-          0.72
+          0.28
         ]
       },
       {
-        "caption": "open sheet music notebook",
+        "caption": "cool clear raindrops gathering neatly along wooden window sill",
         "bbox": [
-          0.68,
-          0.68,
+          0.66,
+          0.01,
           0.86,
-          0.88
+          0.28
         ]
       },
       {
-        "caption": "amber desk lamp on side table",
+        "caption": "tufted pale linen window bench cushion beside dark wainscoting",
         "bbox": [
-          0.36,
-          0.76,
-          0.68,
-          0.94
+          0.88,
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1516,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_05",
     "title": "椎名真白 · 画室里的赭色指印",
@@ -16,7 +16,7 @@
     "action": "坐在高木凳上略微前倾，指尖轻持细画笔，视线垂向画纸上的赭色叶纹",
     "timeOfDay": "afternoon",
     "lighting": "通透自然天光从高大玻璃窗倾泻而入，柔和照亮颜料质感与纸纹",
-    "camera": "略高的四分之三广角取景，兼顾画架画作与堆满工具的画室纵深",
+    "camera": "略高四分之三竖屏抓拍，兼顾画架画作与堆满工具的画室纵深",
     "mood": "安静、专注、带着纯粹艺术气息的午后",
     "sceneTags": [
       "art_studio",
@@ -30,38 +30,41 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "She sits quietly on a tall paint-speckled wooden stool beside an angled easel near a bright studio window, holding a fine wooden brush while looking down at an ochre smudge turning into a painted leaf on heavy paper. A worn glass jar of cloudy rinse water, ceramic palettes smeared with warm sienna pigment, and scattered wooden paint tubes rest on a side cart. Stray crumpled tissues, a folded linen cloth, and charcoal shavings clutter the sunlit pine floor near her feet. Stacked framed canvases lean densely against the left plaster wall, while tall multi-pane windows reveal sunlit treetops and drifting clouds on the right background. Crisp afternoon window daylight balances rich studio corner shadows as floating dust glints softly in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
+    "promptProse": "She perches slightly forward atop a tall wooden studio stool, holding a fine paintbrush gently between fingertips while her calm gaze rests down upon ochre leaf patterns off-camera. High above rise sunlit tall loft windows streaming bright golden afternoon dust motes through clear air. Along the right flank stands an angled timber easel holding a cream paper sheet touched with warm sienna washes. Beneath her extend sunlit pine floorboards resting a wooden mixing palette flecked with fresh terracotta pigments. Warm radiant afternoon sun balances cool shaded studio corners in a vertical candid angle using shallow depth of field.",
     "promptTokens": [
-      "sitting on stool",
-      "leaning slightly",
+      "1girl",
+      "solo",
+      "perched",
+      "tall wooden stool",
+      "holding paintbrush",
       "looking down",
-      "off-camera gaze",
-      "wooden easel",
-      "fine paintbrush",
-      "ochre pigment",
-      "watercolor paper",
-      "ceramic palette",
-      "glass rinse jar",
-      "paint tubes",
-      "folded linen cloth",
-      "rolling art cart",
-      "stacked canvases",
-      "multi-pane studio window",
-      "paint-speckled floor",
-      "charcoal dust",
-      "crumpled tissues",
-      "treetops outside",
-      "soft natural daylight",
-      "studio corner shadows",
-      "floating dust motes",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "photo background"
+      "calm focus",
+      "sunlit art studio",
+      "afternoon sunlight",
+      "loft windows",
+      "dust motes",
+      "timber easel",
+      "ochre leaf study",
+      "cream paper",
+      "mixing palette",
+      "terracotta pigment",
+      "pine floorboards",
+      "creative clutter",
+      "warm golden sun",
+      "cool studio shade",
+      "peaceful painting",
+      "vertical composition",
+      "candid angle",
+      "shallow depth of field",
+      "soft bokeh",
+      "photo background",
+      "blurred background",
+      "natural daylight",
+      "high detail",
+      "painterly texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,39 +72,48 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on a paint-flecked wooden stool before a windowside easel, guiding a slender brush while looking down at warm ochre paint on heavy paper. A cloudy glass rinse jar, smeared ceramic palette, and squeezed paint tubes crowd a nearby rolling cart. Crumpled tissues, a folded linen cloth, and charcoal dust scatter across the sunlit floor below. Stacked canvases lean against the left wall while bright studio panes open onto treetops on the right. Soft window daylight meets quiet indoor shadows as dust floats in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Perched attentively on a tall wooden stool beside sunlit studio windows, she guides a slim brush calmly across warm ochre leaf studies off-camera. Bright afternoon dust motes drift through tall golden loft windows overhead. An angled timber easel anchors the right side above sunlit pine floorboards holding a paint-flecked mixing palette. Radiant amber sunlight balances soft cool shadows inside a vivid vertical candid view rendered with shallow depth of field across the natural vertical frame.",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.66
+      0.19,
+      0.06,
+      0.87,
+      0.7
     ],
     "mossObjects": [
       {
-        "caption": "wooden easel holding textured painted canvas",
+        "caption": "tall sunlit loft windows streaming bright golden afternoon dust motes",
         "bbox": [
-          0.16,
-          0.62,
-          0.82,
-          0.9
+          0.01,
+          0.03,
+          0.17,
+          0.97
         ]
       },
       {
-        "caption": "rolling art cart with paint tubes and jar",
+        "caption": "an angled wooden easel displaying warm ochre leaf watercolor washes",
         "bbox": [
-          0.56,
-          0.08,
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "a stacked wooden crate holding glass jars of clear solvent",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "sunlit pine studio floorboards resting a paint-flecked wooden palette",
+        "bbox": [
           0.88,
-          0.3
-        ]
-      },
-      {
-        "caption": "stacked canvases leaning against studio wall",
-        "bbox": [
-          0.12,
-          0.04,
-          0.52,
-          0.24
+          0.03,
+          0.99,
+          0.97
         ]
       }
     ]

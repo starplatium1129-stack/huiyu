@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_garden_wheel",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3013,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "blemishine_arknights_garden_wheel",
     "characterId": "blemishine_arknights",
@@ -78,27 +78,27 @@
       {
         "caption": "wooden wheelbarrow",
         "bbox": [
-          0.34,
-          0.45,
-          0.89,
-          0.88
+          0.61,
+          0.64,
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "tool pouch",
         "bbox": [
-          0.68,
-          0.14,
-          0.88,
-          0.31
+          0.61,
+          0.01,
+          0.97,
+          0.26
         ]
       },
       {
         "caption": "stone planters",
         "bbox": [
-          0.24,
-          0.02,
-          0.62,
+          0.22,
+          0.01,
+          0.59,
           0.26
         ]
       }

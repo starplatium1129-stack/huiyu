@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aoyama_nanami_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3473,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
   "data": {
     "id": "aoyama_nanami_lingerie_whisper",
     "characterId": "aoyama_nanami",
@@ -14,7 +14,7 @@
     "location": "深夜暖灯映照的整洁和室榻榻米房间",
     "timeOfDay": "深夜",
     "lighting": "矮桌上小台灯聚焦在翻开的剧本上，暖色光圈衬托出少女素颜的清秀白皙",
-    "camera": "wide low tatami-level view framing the warm floor lamp, woven mat geometry, and annotated script booklet in her hands",
+    "camera": "竖构图平视略俯的和室取景，利用拉门格子与榻榻米线条构建纵深，浅景深",
     "mood": "刻苦坚韧、青涩倔强与让人心疼的努力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "破旧却充满回忆的樱花庄和室。青山七海结束了便利店的打工，换上一件洗得发软的蜜桃粉条纹纯棉睡裙。平日紧扎的高马尾在就寝前拆开，柔顺的长发散在肩侧。她正坐在小圆桌前，用荧光笔一遍遍核对声优养成所的试音台词，嘴里小声念诵着发音练习，眼神满是不服输的倔强——「神田同学……？呜哇，你怎么直接进来了！等、等一下，我还在练习明天的台词呢……不准笑话我的大阪腔啦！」",
     "outfitId": "sheer_peach_camisole_nightwear",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,38 +38,41 @@
     ],
     "promptTokens": [
       "1girl",
-      "kneeling upright",
-      "seated on cushion",
-      "holding script",
-      "open booklet",
-      "reading",
+      "solo",
+      "kneeling",
+      "seiza",
+      "floor cushion",
+      "holding booklet",
+      "open script",
       "focused expression",
       "looking down",
-      "highlighter marks",
-      "tatami mats",
-      "floor cushion",
-      "paper floor lantern",
-      "low wooden table",
-      "ceramic teacup",
-      "highlighter pens",
-      "alarm clock",
-      "shoji screens",
-      "warm amber glow",
-      "midnight study",
-      "traditional room",
-      "wide angle",
-      "low angle",
-      "depth of field",
-      "high detail",
-      "quiet perseverance",
+      "late night study",
+      "tatami room",
+      "night",
+      "paper pendant",
+      "ceiling beams",
+      "shoji screen",
+      "sliding door",
+      "tatami mat",
+      "woven border",
+      "cedar table",
+      "highlighter pen",
+      "japanese room",
+      "warm lantern glow",
+      "cool screen shadow",
+      "warm cool contrast",
+      "candid portrait",
+      "slightly high angle",
+      "shallow depth of field",
+      "diligent mood",
+      "soft bokeh",
+      "blurred background",
       "photo background",
-      "straw texture",
-      "warm shadows",
-      "calm atmosphere"
+      "vertical composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a serene traditional tatami room illuminated deep at night by a soft paper floor lantern, she sits upright with neat poise atop a plump square floor cushion. Both hands hold an open paperback script filled with crisp pastel highlighter streaks and tidy handwritten margins, keeping her earnest gaze focused firmly upon the printed lines. A low timber folding table nearby carries a ceramic teacup, two uncapped highlighter pens, and a quiet digital alarm clock glowing softly in the shadows. Sliding shoji screens softly diffuse the nocturnal room, drawing gentle geometric borders along woven green-gold straw mats. Warm amber lantern light and quiet perseverance lend the midnight study session heartfelt warmth and steady grace.",
-    "animaCaption": "Seated upright in neat posture on a square floor cushion inside a quiet tatami room at night, she cradles an open script booklet marked heavily with pastel highlighter lines. Her determined eyes trace the pages carefully, absorbed fully in silent late-evening rehearsal. Warm honeyed light from a paper floor lantern glows smoothly over woven straw mats, sliding shoji screens, and a low wooden table holding pens and a ceramic teacup. Deep tranquil shadows gather softly along the timber beams overhead. Natural fabric and straw textures evoke earnest dedication and cozy late-night solitude.",
+    "promptProse": "She kneels neatly upright upon a square quilted floor cushion, holding an open script booklet steadily with both hands while her earnest gaze concentrates quietly on lines across the page. Above her, a square wooden paper pendant fixture casts warm golden light smoothly across timber ceiling beams and calm plaster walls. Tidy sliding shoji lattice screens flank both vertical sides, softening midnight coolness outside into faint translucent ivory planes. Lower down, a freshly woven tatami mat stretches neatly beneath her cushion beside a compact low cedar table holding a capped highlighter pen. Golden lantern warmth balances cool quiet indigo shadows along the paper screens in a diligent candid vertical view with shallow depth of field.",
+    "animaCaption": "Kneeling neatly upright on a soft floor cushion in a serene tatami room, she studies late into the quiet night. Both hands hold an open script booklet steady as her focused gaze tracks quietly across marked lines. Overhead hangs a square wood-and-paper pendant lamp bathing ceiling beams and shoji lattice screens in warm golden glow. Below stretches a crisp woven tatami floor beside a low cedar table supporting a single capped highlighter pen. Amber lantern warmth contrasts softly with cool nighttime screen shadows under shallow depth of field.",
     "nsfwTokens": [
       "peach nightgown",
       "white stripes",
@@ -82,37 +85,37 @@
     "nsfwProse": "She wears a loose peach-and-white striped cotton dorm nightdress with a modest buttoned henley neckline and side pockets.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.26,
-      0.88,
-      0.62
+      0.18,
+      0.14,
+      0.82,
+      0.86
     ],
     "mossObjects": [
       {
-        "caption": "script booklet",
+        "caption": "square wooden paper pendant light casting warm even radiance across ceiling beams",
         "bbox": [
-          0.42,
-          0.36,
-          0.64,
-          0.56
+          0.01,
+          0.04,
+          0.16,
+          0.96
         ]
       },
       {
-        "caption": "floor lantern",
+        "caption": "thick woven tatami mat border running neatly past a quilted floor cushion",
         "bbox": [
-          0.24,
-          0.72,
-          0.7,
-          0.9
-        ]
-      },
-      {
-        "caption": "low wooden table",
-        "bbox": [
-          0.62,
-          0.1,
-          0.92,
+          0.83,
+          0.03,
+          0.99,
           0.48
+        ]
+      },
+      {
+        "caption": "compact low cedar table holding a closed highlighter pen beside stacked notes",
+        "bbox": [
+          0.83,
+          0.52,
+          0.99,
+          0.97
         ]
       }
     ]

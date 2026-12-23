@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mikasa_ackerman_red_scarf_on_clothesline",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3931,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
   "data": {
     "id": "pc_mikasa_ackerman_red_scarf_on_clothesline",
     "characterId": "mikasa_ackerman",
@@ -81,28 +81,28 @@
       {
         "caption": "crimson wool wrap held gently under the clothesline",
         "bbox": [
-          0.24,
-          0.42,
-          0.46,
-          0.62
+          0.01,
+          0.03,
+          0.14,
+          0.97
         ]
       },
       {
         "caption": "shallow woven basket resting beside spare wooden pegs",
         "bbox": [
+          0.57,
           0.66,
-          0.64,
-          0.88,
-          0.88
+          0.97,
+          0.99
         ]
       },
       {
         "caption": "ceramic water pitcher on the rustic bench",
         "bbox": [
-          0.54,
-          0.12,
-          0.78,
-          0.28
+          0.57,
+          0.01,
+          0.97,
+          0.32
         ]
       }
     ]

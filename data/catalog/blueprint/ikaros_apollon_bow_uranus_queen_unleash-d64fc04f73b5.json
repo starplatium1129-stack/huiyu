@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_apollon_bow_uranus_queen_unleash",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1210,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
   "data": {
-    "action": "在空中完全拉满金色阿波罗光之巨弓，深红光子翼喷薄能量，眼神冷静凌厉如霜",
-    "camera": "dynamic low angle, sweeping wide shot, epic warhead impact",
+    "action": "半跪悬浮于凝结的云台残影上，双手稳稳拉满金色光弓弓弦，神情沉静锐利凝望斜前方",
+    "camera": "竖构图微仰左侧三分构图，右上方预留雷云空间，浅景深聚焦拉弦姿态",
     "category": "终极觉醒",
     "characterId": "ikaros",
     "coverageTags": [
@@ -16,24 +16,44 @@
     "description": "被硝烟与赤红火海吞噬的残破空域之中，伊卡洛斯完全解放战略作战形态。白羽化作狂暴喷射的深红光子能量翼，左眼变色战术瞄准镜锁定目标。她悬立虚空拉满黄金巨弓「阿波罗」，炽烈耀眼的毁灭光矢将整片天幕照亮如白昼，平日温顺的天使在这一刻显现出摧毁地表的绝对神罚威能——「变态主人……由我来彻底消灭！」",
     "id": "ikaros_apollon_bow_uranus_queen_unleash",
     "lighting": "阿波罗光矢爆发的极亮炽金强光与深红能量翼的烈焰粒子光效",
-    "location": "雷云密布与高热能量涡流天空战场",
+    "location": "雷云翻涌的夜晚高空云层之间",
     "mood": "毁灭霸气",
     "negativeTokens": [],
     "outfitId": "apollon_battle",
-    "promptProse": "Ikaros holds the golden Apollon bow in her left hand and draws its string with her right toward the unseen target. Her transformed crimson photon wings spread through smoke as the arrow lights her face.",
+    "promptProse": "She kneels poised upon a luminous floating cloud ledge, drawing a radiant golden bowstring back firmly with both hands while fixing her calm, determined gaze diagonally away toward the dark horizon. Above her, dense charcoal storm clouds billow beneath a thin silver crescent veiled in mist. Along the distant right expanse, branching violet arcs of atmospheric light illuminate misty vapor layers. Beneath her, swirling translucent cloud wisps drift past faint golden ember sparks sinking into the gloom. Radiant warm amber light from the bow contrasts sharply with deep cobalt storm clouds in dramatic vertical framing and shallow depth of field.",
     "promptTokens": [
-      "holding bow",
-      "aiming",
-      "flying",
-      "smoke",
-      "night",
-      "wide shot",
-      "from below",
-      "spread wings",
-      "golden light",
-      "red lighting"
+      "blurred background",
+      "photo background",
+      "vertical composition",
+      "1girl",
+      "solo",
+      "kneeling",
+      "archery pose",
+      "golden bow",
+      "storm clouds",
+      "night sky",
+      "off-camera gaze",
+      "determined expression",
+      "warm golden glow",
+      "cool blue atmosphere",
+      "dynamic framing",
+      "misty air",
+      "shallow depth of field",
+      "natural posture",
+      "candid photography",
+      "soft bokeh",
+      "realistic texture",
+      "natural lighting",
+      "subtle film grain",
+      "balanced framing",
+      "depth layering",
+      "organic shadows",
+      "rich atmosphere",
+      "cinematic tones",
+      "crisp focus",
+      "gentle contrast"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "sky",
       "energy_wings",
@@ -46,7 +66,7 @@
       "laser"
     ],
     "timeOfDay": "夜晚",
-    "title": "伊卡洛斯 · 空之女王阿波罗天诛之箭",
+    "title": "伊卡洛斯 · 雷云高空的金色光弓",
     "nsfwTokens": [],
     "nsfwProse": "",
     "identityTokensOverride": [
@@ -65,6 +85,50 @@
       "ahoge"
     ],
     "identityProseOverride": "Ikaros from Sora no Otoshimono, an angeloid with long pink twintails, an ahoge, green eyes, mechanical ear winglets, a metal collar with a broken chain and crimson photon wings.",
-    "animaCaption": "Her left hand holds Apollon while her right draws its string toward the unseen target."
+    "animaCaption": "High above dark storm clouds at night, she kneels gracefully on a misty cloud ledge while drawing back a glowing golden bow with steady hands, gazing intently toward the far horizon. Thick slate thunderclouds roll heavily across the upper sky. To the right, soft violet mist catches distant lightning glow above drifting vapor banks along the bottom edge. Intense golden radiance meets cold midnight blue in candid vertical framing with shallow depth of field, highlighting realistic textures and quiet atmospheric depth throughout.",
+    "mossCharacterBox": [
+      0.19,
+      0.06,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "dense charcoal storm cloud bank spanning the night sky",
+        "bbox": [
+          0.01,
+          0.03,
+          0.17,
+          0.97
+        ]
+      },
+      {
+        "caption": "distant pale lightning arc glowing inside mist",
+        "bbox": [
+          0.21,
+          0.72,
+          0.64,
+          0.99
+        ]
+      },
+      {
+        "caption": "drifting blue-grey vapor swirl in the dark air",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.99
+        ]
+      },
+      {
+        "caption": "layered pale cloud wisps stretching across the bottom",
+        "bbox": [
+          0.88,
+          0.03,
+          0.99,
+          0.97
+        ]
+      }
+    ]
   }
 }
